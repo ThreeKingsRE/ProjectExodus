@@ -4,150 +4,68 @@ Live at Riverknoll, or want to? Tell us what matters most to you in upperclass h
 
 [Take the Riverknoll housing survey](https://forms.gle/ZZmocqQbpuf9BHMW8)
 
-Riverknoll Renewal is a student-led proposal for affordable upperclass housing at RIT. RIT plans to close Riverknoll after the 2026–27 year. This page asks what it would take to rebuild it as affordable, all-electric townhomes, and shows all of our work, every version and every option, so anyone can check it and choose for themselves.
+Riverknoll Renewal is a student-led proposal for affordable upperclass housing at RIT. RIT plans to close Riverknoll after the 2026–27 year. We ask what it would take to rebuild it as 744 beds of affordable, all-electric townhomes, and we show every version and every option side by side so anyone can check the work and choose.
 
-The initiative is independent. RIT has not approved or funded it. Figures are concept research and allowances, not bids. Updated November 27, 2026 (model v24.4 with the approvals timeline, phase by phase).
+The initiative is independent. RIT has not approved or funded it. Figures are concept research and allowances, not bids. Updated November 29, 2026.
 
-## Latest version: model v24.4, the approvals path, phase by phase
+## Latest version: model v24.4
 
-Why does the Town review housing on RIT's own land? New York gives towns site plan review over all private land, colleges included; only state campuses such as SUNY skip it. RIT went through the same steps for Riverknoll's 2019 renovation.
+Model v24.4 adds what it costs and how long it takes to get the Town, state and county approvals, phase by phase. Total: $172.0M, $231,125 a bed, about $288 a sq ft for the buildings and $570 all in. The same building in ordinary wood framing is $170.2M, $228,808 a bed, $564 a sq ft all in.
 
-Approve once, build in phases. State environmental rules (6 NYCRR 617.3(g)) treat every phase as one project; reviewing only the pilot is "segmentation", allowed only if the agency shows it is no less protective. So the plan is one environmental review, one site plan with a phasing diagram and one height permit for every 3-story row, then a building permit for each phase. Approving phase by phase would repeat lawyers, hearings and studies four more times (about $0.4M, our rough estimate) and risk a year's slip each round. Henrietta's code lets a site plan lapse if work stalls, so we will ask the Town to confirm in writing that starting the pilot keeps the whole plan valid.
+Approvals add about $1.5M in today's dollars beyond the design allowance, about $2.1M with contingency, inflation and financing. About $0.9M of that is a Town surcharge that applies only if the Town counts campus housing as commercial. Missing fall 2029 by a year adds about $7.7M ($10,400 a bed).
 
-Cost: fees, legal work, hearings and a stormwater guarantee add about $1.5M in today's dollars beyond the design allowance, about $2.1M with contingency, inflation and financing. That makes $172.0M, $231,125 a bed, about $288 a sq ft for the buildings and $570 all in. About $0.9M is a Town surcharge that applies only if the Town counts campus housing as commercial. Missing fall 2029 by a year adds about $7.7M ($10,400 a bed).
+The tables on this page are read straight from the latest model, so they update when a new version is added.
 
-| # | Step | Who | Agency | Takes | After | Target |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Meet RIT; letter naming RIT owner and applicant | Organizer, RIT | RIT housing, facilities, finance | 6 to 10 weeks | | Ask by Dec 11, 2026; letter by Feb 26, 2027 |
-| 2 | Ask in writing: is campus housing a college use, and commercial for fees? | Organizer drafts, RIT signs | Town Building and Fire Prevention | 2 to 6 weeks | 1 | Send by Jan 8; answer about Feb 12, 2027 |
-| 3 | Pre-application meeting: lead agency, height, stormwater, fees, phasing | Organizer, RIT | Town Engineering and Planning | 1 meeting | 1, 2 | Ask by Feb 26; meet March 2027 |
-| 4 | Trustees approve concept and financing | RIT | RIT Board of Trustees | 1 meeting | 1 to 3 | Spring 2027 (July fallback) |
-| 5 | Design team; survey, borings, traffic, wetlands | RIT, consultants | RIT | 3 to 4 months | 4 | Jul to Sep 2027 |
-| 6 | Close Riverknoll; asbestos survey | RIT, licensed contractor | State Labor Dept, EPA, Town | 2 to 3 months | 4 | Closed May 2027; survey by Aug 2027 |
-| 7 | Site plan set and environmental form, all 18 rows | Consultants | | 3 to 4 months | 5 | Jul to Oct 2027 |
-| 8 | Environmental review (SEQR), all phases | Town Planning Board or DASNY | Lead agency | About 2 months; a full EIS adds 9 to 12 | 7 | Nov 2027 to Jan 2028 |
-| 9 | State historic review | Consultant, RIT | State Historic Preservation Office | About 30 days | 7 | Dec 2027 |
-| 10 | Site plan with phasing diagram; county referral | RIT; organizer attends | Town Planning Board; Monroe County | Hearing within 62 days, decision within 62 after | 3, 7, 8 | Hearing Jan; approval Mar 2028 |
-| 11 | Height permit for every 3-story row | RIT; organizer attends | Town Board | About 2 months | 3, 8 | Hearing Jan to Feb; decision Mar 2028 |
-| 12 | Stormwater plan, guarantee and state permit | Civil engineer, RIT | Town, State DEC | 1 to 2 months | 10 | Mar to Apr 2028 |
-| 13 | DASNY financing, if used | RIT, DASNY | DASNY, state PACB | 2 to 4 months | 4 | Spring 2028 |
-| 14 | Pilot building permit | RIT, contractor | Town Building and Fire Prevention | 6 to 8 weeks | 10 to 12 | Submit May; issue Jul 2028 |
-| 15 | Building permit for each later phase, filed about a year ahead | RIT | Town Building and Fire Prevention | 6 to 8 weeks | 14 | See phases below |
-
-Then each phase, under the one approval:
-
-| Phase | Rows and beds | Old buildings cleared | Building permit | Build | Opens |
-| --- | --- | --- | --- | --- | --- |
-| Pilot | 2 two-story, 72 beds | 2, Apr to Jun 2028 | Issued Jul 2028 | Aug 2028 to Aug 2029 | Fall 2029 |
-| 2 | 3 two-story, 1 three-story, 160 beds | 6, spring 2029 | Filed fall 2028 | Aug 2029 to Aug 2030 | Fall 2030 |
-| 3 | 2 two-story, 2 three-story, 176 beds | 6, spring 2030 | Filed fall 2029 | Aug 2030 to Aug 2031 | Fall 2031 |
-| 4 | 3 two-story, 1 three-story, 160 beds | 5, spring 2031 | Filed fall 2030 | Aug 2031 to Aug 2032 | Fall 2032 |
-| 5 | 2 two-story, 2 three-story, 176 beds | 5, spring 2032 | Filed fall 2031 | Aug 2032 to Aug 2033 | Fall 2033 |
-
-About one month of slack before the pilot. A full environmental impact statement, or RIT signing on after summer 2027, moves everything a year. What to bring and the rules for each step are in model v24.4 (Approvals_Timeline and Approvals_Budget tabs).
-
-## Walls compared three ways: model v24.3, timber upper floors
-
-Asked by the organizer on November 26: a concrete slab with vinyl plank, timber upper floors, and the walls in System 3E, ordinary 2x6 wood framing and factory-built prefab wood panels. Every figure is all in for the same 744 beds; v24.4 adds about $2.1M to each. Timber floors save about $3.9M over the concrete floors of v24 to v24.2.
-
-| What | System 3E, future US plant (base) | System 3E from Poland today | 2x6 wood + R-5 outside insulation | Prefab wood panels (Middleport NY) |
-| --- | --- | --- | --- | --- |
-| Total | $169.8M | $180.8M | $168.1M | $169.0M |
-| Per bed | $228,266 | $243,017 | $225,948 | $227,183 |
-| Per sq ft, buildings / all in | $288 / $562 | $307 / $599 | $285 / $557 | $286 / $560 |
-| Outside walls per sq ft of wall | $20.50 | $35.22 | $24.25 | $25.24 |
-| Walls alone, per bed | $8,527 | $14,652 | $10,087 | $10,499 |
-| Pays back on upkeep | About year 23, only with cheaper insurance | Not within 50 years | Base | No yearly saving |
-| 50-year total per bed (5.15%) | $224,330 | $239,082 | $225,948 | $227,183 |
-
-The straight answer: System 3E walls win only if blocks come from a US plant near our assumed $12 a sq ft (not a quote; no US plant is open yet). From Poland they cost about $4,600 a bed more than wood. Even at the US price the whole building costs about $2,300 a bed more, because block inner walls cost more. Over half the yearly saving is cheaper insurance, which RIT has not confirmed. System 3E meets NY code with no added insulation and can't rot, but has one maker, freight and tariff risk, and a European fire test a US official must accept. The line-by-line wall costs are in walls compared v1.
-
-## What we propose now
+## The plan
 
 | Item | Current plan |
 | --- | --- |
 | New beds | 744, sized from RIT's own enrollment and housing data (sourced range 444 to 871) |
 | Homes | 18 rows of 10 townhomes, private bedrooms, System 3E perlite blocks on a slab, timber upper floors |
 | Accessible beds | 72 single-level ground-floor beds, against about 38 required |
-| Phasing | Design and permits first, a 72-bed pilot in fall 2029, then 4 rows a year, last homes 2033 |
-| Total cost | About $172M, or $231k a bed with approvals (v24.4); about $170M in wood frame |
+| Phasing | Approvals first, a 72-bed pilot in fall 2029, then 4 rows a year, last homes 2033 |
+| Total cost | $172.0M, $231,125 a bed (v24.4); $170.2M in wood frame |
 | Old buildings | Cleared by RIT's decommissioning (our estimate about $22.6M, not in the total) |
 
 The bed count comes first and the design meets it: 744 beds would house about 53% of RIT undergraduates on campus (peer median about 60%).
 
-## Zoning: what the Town of Henrietta allows
+## Timeline: approve once, build in phases
 
-The Riverknoll area sits in the campus's R-1-15 residential zone. That zone allows colleges but not apartment complexes, so the 18 rows work as RIT's own campus housing. If another group owned or ran them, the site would first need rezoning to R-2-15.
+The Town reviews housing even on RIT's own land: New York gives towns site plan review over all private land, colleges included, and RIT went through the same steps for Riverknoll's 2019 renovation. State environmental rules treat every phase as one project, so the plan is one environmental review, one site plan with a phasing diagram and one height permit for every 3-story row, then a building permit for each phase. Approving phase by phase would repeat hearings and studies four more times (about $0.4M, our rough estimate) and risk a year's slip each round.
 
-The 2-story rows fit the height rules; the 3-story rows likely top 35 ft and need a Town Board height permit after a hearing, as RIT won in 2022 and 2023. Still to confirm with the Town: that it counts student housing as a college use. Rules are in model v24.4 (Zoning tab).
+{{table:cmx27kau70003l2081vjx33uj}}
 
-## History: how Riverknoll got there
+{{table:cmx27ksbe0005l208ciixq5d4}}
 
-RIT decided in 1961 to leave downtown Rochester for about 1,300 acres of Henrietta farmland, broke ground in 1964 and opened the campus in 1968. RIT's archives say Riverknoll (275 apartments and townhouses) and Perkins Green were built then (a 2019 state review says 1970) "because of demand for on campus housing for married students and staff." RIT now says further investment "is neither feasible nor sustainable" and will close it after spring 2027.
+About one month of slack before the pilot. A full environmental impact statement, or RIT signing on after summer 2027, moves everything a year. We will ask the Town to confirm in writing that starting the pilot keeps the whole site plan valid.
 
-Why housing in a zone that bars apartments? Riverknoll predates today's code (1978) and we found no record of its approval. Most likely the Town counts campus housing as part of the college use; an old nonconforming use would lapse a year after closing. Either way, RIT has to own and run the new rows.
+## Walls compared
 
-## Who could pay for it
+System 3E perlite blocks are the base, with ordinary 2x6 wood framing and factory-built prefab wood panels side by side, all on the same slab with timber upper floors.
 
-Today's Riverknoll rent can repay about a fifth to a quarter of the cost, whoever borrows. A nonprofit owner or private developer on an RIT ground lease changes who signs the loan, not the size of the gap.
+{{table:cmx27l9p70007l208tvybrat7}}
 
-| Scenario | RIT's share |
-| --- | --- |
-| RIT borrows (base), Riverknoll-level rent | About $119M |
-| Other owners and loan terms, same rent | About $108M to $129M |
-| Smaller peer-sized homes | About $92M |
-| Plus rent near off-campus levels (about 1.5 times today) | About $57M |
-| Plus every gift and grant at its high end | About $29M |
-
-Gifts and grants we found add about $10.7M, up to $38.6M at best; housing tax credits and HUD college loans don't apply to student housing. The less RIT pays, the more students pay or the smaller the homes.
+The straight answer: System 3E wins only if blocks come from a future US plant near our assumed $12 a sq ft (not a quote; no US plant is open yet). Walls alone cost $8,527 a bed at that price, $14,652 from Poland today, $10,087 in wood and $10,499 in prefab panels. The whole building still costs about $2,300 a bed more than wood, because block inner walls cost more. It pays back on upkeep around year 23, and only if insurance is cheaper, which RIT has not confirmed. System 3E meets NY energy code with no added insulation and can't rot, but has one maker, freight and tariff risk, and a European fire test a US official must accept.
 
 ## All 35 options, side by side
 
-All keep 744 beds. RIT's share is what's left after rent-backed debt and $10.7M of outside money (v24.3, before approvals).
+All keep 744 beds. RIT's share is what's left after rent-backed debt and $10.7M of outside money. Descriptions, risks and sources are in model v24.4 (Options_Compared tab). Which would you choose?
 
-| ID | Option | Total | RIT share | Status |
-| --- | --- | --- | --- | --- |
-| D1 | Rows of 10, two- and three-story | $169.8M | $119.4M | Adopted |
-| D2 | Rows of 20 | $167.4M | $117.0M | Option |
-| D3 | L-shaped rows of 20 | $167.7M | $117.3M | Option |
-| D4 | All rows three-story | $165.7M | $115.2M | Option |
-| D5 | Peer-sized homes (on the System 3E base) | $142.7M | $92.2M | Option |
-| D6 | System 3E perlite blocks, whole building | $169.8M | $119.4M | Adopted |
-| D7 | Conventional wood framing (the wood-frame plan) | $168.1M | $117.6M | Replaced |
-| D8 | Earlier detached-home mix (v18) | $253.1M | $202.7M | Replaced |
-| P1 | Pilot of 2 rows, then 4 a year | $169.8M | $119.4M | Adopted |
-| P2 | Three even phases of 6 rows | $159.9M | $109.4M | Option |
-| P3 | Pilot, then two phases of 8 | $162.2M | $111.8M | Option |
-| P4 | Pilot, then 3 a year | $175.6M | $125.2M | Option |
-| P5 | 2 rows a year | $186.6M | $136.1M | Option |
-| P6 | All 18 rows at once | $155.1M | $104.6M | Option |
-| C1 | New slabs, reuse roads and tested mains | $169.8M | $119.4M | Adopted |
-| C2 | Reuse old slabs where they fit | $168.2M | $117.7M | Upside |
-| C3 | Reuse all utility mains | $168.5M | $118.0M | Best case |
-| C4 | Replace all utility mains | $172.0M | $121.6M | Worst case |
-| C5 | Salvage fittings | $169.8M | $119.3M | Option |
-| C6 | We pay demolition and asbestos | $192.4M | $142.0M | Reference |
-| C7 | Same, whole site cleared in year 1 | $189.8M | $139.3M | Reference |
-| C8 | Contractor price near $250 a sq ft | $141.9M | $91.4M | Price check |
-| F1 | RIT bonds through DASNY, 30 years | $169.8M | $119.4M | Base |
-| F2 | RIT bonds, 40 years | $169.8M | $114.0M | Option |
-| F3 | Nonprofit owner on a ground lease | $169.8M | $125.7M | Option |
-| F4 | Nonprofit owner, weaker terms | $169.8M | $128.9M | Stress |
-| F5 | Private developer on a ground lease | $169.8M | $108.1M | Option |
-| F6 | Stack B: peer-sized homes | $142.7M | $92.2M | Option |
-| F7 | Stack C: off-campus-level rent | $169.8M | $83.7M | Option |
-| F8 | Stack D: B and C together | $142.7M | $56.5M | Option |
-| F9 | Stack E: D with high gifts and grants | $142.7M | $28.7M | Best case |
-| F10 | Stack F: D through a nonprofit owner | $142.7M | $68.5M | Option |
-| W1 | System 3E, blocks shipped from Poland today | $180.8M | $130.3M | Comparison |
-| W2 | Wood frame with prefab wall panels | $169.0M | $118.6M | Comparison |
-| W3 | System 3E with concrete plank upper floors | $173.7M | $123.2M | Not chosen |
+{{table:cmx27lqwz0009l208eak85n6c}}
 
-Descriptions, risks and sources are in model v24.3 (Options_Compared tab). Which would you choose?
+## Who could pay for it
 
-## Every earlier version
+Today's Riverknoll rent can repay about a fifth to a quarter of the cost, whoever borrows. RIT's share is about $121.5M in the base case and about $110M to $131M with other owners or loan terms. Smaller peer-sized homes bring it to about $94M, rent near off-campus levels to about $59M, and every gift and grant at its high end to about $31M. Housing tax credits and HUD college loans don't apply to student housing. The less RIT pays, the more students pay or the smaller the homes.
 
-We keep every model, deck and study, so you can follow how the plan moved and check our work.
+## Zoning and history, in short
+
+Riverknoll sits in the campus's R-1-15 zone, which allows colleges but not apartment complexes, so the new rows work as RIT's own campus housing. The 3-story rows likely need a Town Board height permit, as RIT won in 2022 and 2023. Still to confirm: that the Town counts student housing as a college use.
+
+RIT opened its Henrietta campus in 1968 and built Riverknoll (275 apartments and townhouses) then "because of demand for on campus housing for married students and staff." RIT now says further investment "is neither feasible nor sustainable." We found no record of the 1960s Town approval, so we are asking. The full zoning and history notes are in the update posts.
+
+## Every version, side by side
+
+We keep every model, deck and study, so you can follow how the plan moved and check our work. Each version also has its own update post.
 
 | Model | What changed | Headline |
 | --- | --- | --- |
@@ -157,25 +75,23 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | v22–v23 | System 3E walls (v22 wrongly as panels); no added insulation needed | 744 beds, $158.4M |
 | v24–v24.2 | Whole building in System 3E, concrete upper floors; wood-frame plans | 744 beds, $177.0M to $173.7M |
 | v24.3 | Timber upper floors; Poland and prefab comparisons | 744 beds, $169.8M, $228,266 a bed |
-| v24.4 (latest) | Approvals budget and phase-by-phase timeline | 744 beds, $172.0M, $231,125 a bed |
+| v24.4 (latest) | Approvals budget and phase-by-phase timeline; comparisons include approvals | 744 beds, $172.0M, $231,125 a bed |
 
-Decks v19 to v28 track the models. Material list v2 matches the design. The Feasibility and Viability Study v16 covers v16 and v17.
-
-Anyone can preview every file here; signed-in team members get the originals from the Workspace.
+Decks v19 to v28 track the models. Material list v2 matches the design. The Feasibility and Viability Study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
 ## Still to confirm
 
 RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
 
-## Help shape the next revision
+## How to help
 
-Students can share their housing priorities through the voluntary survey: https://forms.gle/ZZmocqQbpuf9BHMW8
+Take the survey: https://forms.gle/ZZmocqQbpuf9BHMW8
 
 Residents, designers, builders, researchers and alumni are invited to check the plans. Sign in to follow or collaborate; joining does not imply institutional endorsement. For interviews or collaboration inquiries, message the organizer, Mr. Nobody, through Project Exodus.
 
 Riverknoll Renewal applies Exodology by considering housing, food, water, energy, and community decisions together.
 
-## Public context and sources
+## Sources
 
 [RIT Housing: Riverknoll](https://www.rit.edu/housing/riverknoll)
 
@@ -189,4 +105,4 @@ Riverknoll Renewal applies Exodology by considering housing, food, water, energy
 
 [System 3E manufacturer information](https://system3e.us/technology.html)
 
-The full source list, with every figure's origin, is in the research library and in each model's Sources tab.
+Every figure's origin is in each model's Sources tab.
