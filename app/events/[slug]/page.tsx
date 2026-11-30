@@ -60,7 +60,7 @@ interface Event {
 
 export default function EventPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params)
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const router = useRouter()
   const [event, setEvent] = useState<Event | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -96,6 +96,7 @@ export default function EventPage({ params }: { params: Promise<{ slug: string }
   }
 
   const handleRSVP = async (status: 'GOING' | 'MAYBE' | 'NOT_GOING') => {
+    if (sessionStatus === 'loading') return
     if (!session?.user) {
       router.push('/auth/signin?callbackUrl=/events/' + slug)
       return

@@ -795,7 +795,7 @@ export default function MyVolitionPage() {
   }
 
   // Loading state
-  if ((hasMounted && status === 'loading') || isLoading) {
+  if ((!hasMounted || status === 'loading') || isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--background)]">
         <div className="text-center space-y-4">

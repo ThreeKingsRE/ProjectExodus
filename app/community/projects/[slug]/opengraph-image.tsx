@@ -4,6 +4,8 @@ import { getPublicProject } from '@/lib/projects/get-public-project'
 export const alt = 'A public initiative on Project Exodus'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
+// Drawing this picture is heavy; keep each initiative's copy for a day instead of redrawing it for every link preview
+export const revalidate = 86400
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

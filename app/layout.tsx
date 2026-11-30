@@ -4,7 +4,6 @@ import { SessionProvider } from "@/components/providers/SessionProvider";
 import { TimeThemeProvider } from "@/components/providers/TimeThemeProvider";
 import { SkyThemeProvider } from "@/components/theme/SkyThemeProvider";
 import { generateMetadata, siteConfig } from "@/lib/metadata";
-import { auth } from "@/auth";
 import { Toaster } from "react-hot-toast";
 import { MainLayoutWrapper } from "@/components/layout/MainLayoutWrapper";
 import { DigitalScrollProvider } from "@/components/learning/DigitalScroll/DigitalScrollContext";
@@ -78,13 +77,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await auth();
-
+  // No auth() here: reading the sign-in cookie in the root layout made every page on the site render on the
+  // server for every visit (Vercel function time). The browser now asks for the session itself, so pages without
+  // their own per-user data can be served from Vercel's cache. Pages that need the user still call auth() themselves.
   return (
     <html lang="en" suppressHydrationWarning style={{
       '--font-geist-sans': 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
@@ -126,7 +126,7 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <SessionProvider session={session}>
+        <SessionProvider>
           <TimeThemeProvider>
             <SkyThemeProvider>
               <DigitalScrollProvider>

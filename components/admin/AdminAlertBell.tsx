@@ -55,8 +55,8 @@ export function AdminAlertBell() {
 
   useEffect(() => {
     fetchAlerts()
-    // Poll every 30 seconds for new alerts
-    const interval = setInterval(fetchAlerts, 30000)
+    // Check for new alerts every minute, only while the tab is on screen
+    const interval = setInterval(() => { if (!document.hidden) fetchAlerts() }, 60000)
     return () => clearInterval(interval)
   }, [fetchAlerts])
 

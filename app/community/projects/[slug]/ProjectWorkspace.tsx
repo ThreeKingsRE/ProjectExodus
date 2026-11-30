@@ -420,7 +420,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
     const pusher = getPusherClient()
     if (!pusher) {
       console.warn('Pusher client not available, falling back to polling')
-      const interval = setInterval(fetchMessages, 5000)
+      const interval = setInterval(() => { if (!document.hidden) fetchMessages() }, 20000)   // only while the tab is on screen
       return () => clearInterval(interval)
     }
 

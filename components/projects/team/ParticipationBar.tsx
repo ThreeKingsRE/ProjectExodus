@@ -42,6 +42,7 @@ export function ParticipationBar({ projectId, projectName, isCreator, isTeam, is
   useEffect(() => { load() }, [load])
 
   const call = async (key: string, url: string, body: unknown, method = 'POST') => {
+    if (status === 'loading') return
     if (status !== 'authenticated') { router.push('/auth/signin'); return }
     setBusy(key)
     setError(null)

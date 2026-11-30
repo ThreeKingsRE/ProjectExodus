@@ -40,23 +40,19 @@ export function Header() {
   const { isScrollOpen } = useDigitalScrollContext()
   const sageContext = useSageContextSafe()
 
-  // Fetch top users for dropdown
+  // Fetch top users for the Community dropdown the first time it opens (not on every page load)
+  const topUsersRequested = useRef(false)
   useEffect(() => {
-    const controller = new AbortController()
-    async function fetchTopUsers() {
-      try {
-        const res = await fetch('/api/gamification/leaderboard?type=all-time&limit=10', { signal: controller.signal })
-        const data = await res.json()
-        if (data.success && data.data?.leaderboard) {
-          setTopUsers(data.data.leaderboard)
-        }
-      } catch {
-        // Silently handle abort or network errors
-      }
-    }
-    fetchTopUsers()
-    return () => controller.abort()
-  }, [])
+    if (!communityMenuOpen || topUsersRequested.current) return
+    topUsersRequested.current = true
+    fetch('/api/gamification/leaderboard?type=all-time&limit=10')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.data?.leaderboard) setTopUsers(data.data.leaderboard)
+        else topUsersRequested.current = false
+      })
+      .catch(() => { topUsersRequested.current = false })
+  }, [communityMenuOpen])
 
   // Community dropdown hover handlers
   const handleCommunityMouseEnter = () => {

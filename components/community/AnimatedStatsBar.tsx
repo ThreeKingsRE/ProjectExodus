@@ -113,7 +113,7 @@ export function AnimatedStatsBar() {
     fetchStats()
 
     // Refresh stats every 5 minutes
-    const interval = setInterval(fetchStats, 5 * 60 * 1000)
+    const interval = setInterval(() => { if (!document.hidden) fetchStats() }, 5 * 60 * 1000)   // only while the tab is on screen
     return () => {
       controller.abort()
       clearInterval(interval)

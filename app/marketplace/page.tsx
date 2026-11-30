@@ -3,6 +3,9 @@ import { Button } from '@/components/ui/Button'
 import { Package, ExternalLink, Heart, User } from 'lucide-react'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
+
+// Rebuilt from the database at most every 10 minutes and served from Vercel's cache in between
+export const revalidate = 600
 import { Suspense } from 'react'
 import dynamic from 'next/dynamic'
 

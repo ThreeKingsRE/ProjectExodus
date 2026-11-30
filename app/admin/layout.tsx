@@ -42,7 +42,7 @@ export default function AdminLayout({
     if (status === 'authenticated') {
       fetchStats()
       // Refresh stats every minute
-      const interval = setInterval(fetchStats, 60000)
+      const interval = setInterval(() => { if (!document.hidden) fetchStats() }, 60000)   // only while the tab is on screen
       return () => clearInterval(interval)
     }
   }, [status, fetchStats])

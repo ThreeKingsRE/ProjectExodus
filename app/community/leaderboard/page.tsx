@@ -4,6 +4,9 @@ import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
 
+// Rebuilt from the database at most every 5 minutes and served from Vercel's cache in between
+export const revalidate = 300
+
 async function getLeaderboardData() {
   try {
     // Top Contributors by Articles

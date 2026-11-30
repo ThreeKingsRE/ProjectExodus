@@ -92,7 +92,7 @@ interface OtherUser {
 
 export default function ConversationPage({ params }: { params: Promise<{ userId: string }> }) {
   const { userId } = use(params)
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
   const router = useRouter()
   const [messages, setMessages] = useState<Message[]>([])
   const [otherUser, setOtherUser] = useState<OtherUser | null>(null)
@@ -150,6 +150,7 @@ export default function ConversationPage({ params }: { params: Promise<{ userId:
   }
 
   useEffect(() => {
+    if (status === 'loading') return   // the browser is still loading the sign-in
     if (!session?.user) {
       router.push('/auth/signin?callbackUrl=/messages')
       return
@@ -189,7 +190,7 @@ export default function ConversationPage({ params }: { params: Promise<{ userId:
       channel.unsubscribe()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session?.user, userId, playNotificationSound])
+  }, [status, session?.user, userId, playNotificationSound])
 
   useEffect(() => {
     scrollToBottom()

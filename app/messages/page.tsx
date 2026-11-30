@@ -79,6 +79,7 @@ export default function MessagesPage() {
   }, [])
 
   useEffect(() => {
+    if (status === 'loading') return   // the browser is still loading the sign-in
     if (!session?.user) {
       router.push('/auth/signin?callbackUrl=/messages')
       return
@@ -89,7 +90,7 @@ export default function MessagesPage() {
       setIsLoading(false)
     }
     loadData()
-  }, [session?.user, fetchConversations, fetchFollowing, router])
+  }, [status, session?.user, fetchConversations, fetchFollowing, router])
 
   // Handle pre-selected user from URL parameter
   useEffect(() => {
