@@ -20,7 +20,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     headers: {
       'Content-Type': 'image/jpeg',
       'Content-Disposition': 'inline',
-      'Cache-Control': 'public, max-age=300, s-maxage=3600',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',   // a new deploy clears Vercel's cache, so a day is safe
       'X-Content-Type-Options': 'nosniff',
     },
   })

@@ -96,7 +96,7 @@ export default function SettingsPage() {
     }
   }
 
-  if (hasMounted && status === 'loading') {
+  if (!hasMounted || status === 'loading') {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center space-y-4">

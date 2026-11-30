@@ -241,7 +241,7 @@ function CommentComponent({
 
 export default function DiscussionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
-  const { data: session } = useSession()
+  const { data: session, status: sessionStatus } = useSession()
   const router = useRouter()
 
   const [discussion, setDiscussion] = useState<Discussion | null>(null)
@@ -280,6 +280,7 @@ export default function DiscussionPage({ params }: { params: Promise<{ id: strin
   }
 
   const handleLike = async () => {
+    if (sessionStatus === 'loading') return
     if (!session?.user) {
       router.push('/auth/signin')
       return
@@ -304,6 +305,7 @@ export default function DiscussionPage({ params }: { params: Promise<{ id: strin
 
   const handleSubmitComment = async () => {
     if (!newComment.trim() || isSubmittingComment) return
+    if (sessionStatus === 'loading') return
     if (!session?.user) {
       router.push('/auth/signin')
       return

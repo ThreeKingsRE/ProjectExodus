@@ -96,8 +96,8 @@ export function LiveActivityStream() {
     }
 
     fetchActivity()
-    // Refresh every 30 seconds to get new updates
-    const interval = setInterval(fetchActivity, 30000)
+    // Refresh every minute while the tab is on screen (hidden tabs don't call the server)
+    const interval = setInterval(() => { if (!document.hidden) fetchActivity() }, 60000)
     return () => {
       controller.abort()
       clearInterval(interval)

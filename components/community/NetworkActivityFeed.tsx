@@ -161,10 +161,10 @@ export function NetworkActivityFeed() {
   useEffect(() => {
     fetchActivities()
 
-    // Auto-refresh every 30 seconds
+    // Auto-refresh every minute while the tab is on screen (hidden tabs don't call the server)
     const interval = setInterval(() => {
-      fetchActivities(true)
-    }, 30000)
+      if (!document.hidden) fetchActivities(true)
+    }, 60000)
 
     return () => {
       abortControllerRef.current?.abort()

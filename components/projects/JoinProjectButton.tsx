@@ -42,6 +42,7 @@ export function JoinProjectButton({ projectId, projectName, isMember = false, is
     e.preventDefault()
     e.stopPropagation()
 
+    if (status === 'loading') return
     if (status !== 'authenticated') {
       router.push('/auth/signin')
       return

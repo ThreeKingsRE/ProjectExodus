@@ -83,7 +83,7 @@ const MEETING_PLATFORMS = [
 ]
 
 export default function CreateEventPage() {
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [selectedPlatform, setSelectedPlatform] = useState('zoom')
@@ -104,6 +104,7 @@ export default function CreateEventPage() {
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   })
 
+  if (status === 'loading') return null   // the browser is still loading the sign-in
   if (!session?.user) {
     router.push('/auth/signin?callbackUrl=/events/create')
     return null
