@@ -2,28 +2,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/Button'
 import { MessageSquare, Users, Pin } from 'lucide-react'
 import Link from 'next/link'
+import { getForumCategories } from '@/lib/forum/data'
 
-async function getForumCategories() {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/forum`, {
-      next: { revalidate: 120 },
-    })
+// Cached under the 'forum' tag; a new post or reply refreshes it.
+export const revalidate = 3600
 
-    if (!res.ok) {
-      throw new Error('Failed to fetch forum categories')
-    }
-
-    const data = await res.json()
-    return data.success ? data.data : []
-  } catch (error) {
-    console.error('Error fetching forum categories:', error)
-    return []
-  }
-}
 
 export default async function ForumPage() {
-  const categories = await getForumCategories()
+  const categories = await getForumCategories().catch((error) => {
+    console.error('Error fetching forum categories:', error)
+    return []
+  })
 
   return (
     <div className="min-h-screen">
@@ -37,9 +26,11 @@ export default async function ForumPage() {
             <p className="text-xl font-semibold text-[var(--foreground)]">
               Connect, share, and learn with fellow sustainability enthusiasts
             </p>
-            <Button size="lg" className="text-lg px-10 py-6 font-black shadow-lg">
-              START A ROUND TABLE
-            </Button>
+            <Link href="/community/forum/new">
+              <Button size="lg" className="text-lg px-10 py-6 font-black shadow-lg">
+                START A ROUND TABLE
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

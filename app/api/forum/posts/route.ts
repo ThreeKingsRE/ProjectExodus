@@ -3,6 +3,10 @@ import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
+import { refreshForum } from '@/lib/forum/data'
+
+const MAX_TITLE = 200
+const MAX_CONTENT = 20_000
 
 // POST /api/forum/posts - Create new forum post
 export async function POST(request: NextRequest) {
@@ -18,71 +22,66 @@ export async function POST(request: NextRequest) {
       return rateLimitResponse(rateLimitResult.reset)
     }
 
-    // Check authentication
     const session = await auth()
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized - Please sign in to create posts' },
         { status: 401 }
       )
     }
 
-    const body = await request.json()
+    const body = await request.json().catch(() => null)
+    const title = typeof body?.title === 'string' ? body.title.trim() : ''
+    const content = typeof body?.content === 'string' ? body.content.trim() : ''
+    const categoryId = typeof body?.categoryId === 'string' ? body.categoryId : ''
 
-    // Validate required fields
-    if (!body.title || !body.content || !body.categoryId) {
+    if (!title || !content || !categoryId) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields: title, content, categoryId' },
         { status: 400 }
       )
     }
+    if (title.length > MAX_TITLE || content.length > MAX_CONTENT) {
+      return NextResponse.json(
+        { success: false, error: `Title must be under ${MAX_TITLE} characters and the post under ${MAX_CONTENT}` },
+        { status: 400 }
+      )
+    }
 
-    // Generate slug from title
-    const baseSlug = body.title
+    const category = await prisma.forumCategory.findUnique({
+      where: { id: categoryId },
+      select: { id: true, slug: true },
+    })
+    if (!category) {
+      return NextResponse.json(
+        { success: false, error: 'Category not found' },
+        { status: 404 }
+      )
+    }
+
+    const baseSlug = title
       .toLowerCase()
       .replace(/[^a-z0-9\s-]/g, '')
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-')
       .substring(0, 60)
-
-    // Add timestamp to ensure uniqueness
-    const slug = `${baseSlug}-${Date.now()}`
+    const slug = `${baseSlug || 'post'}-${Date.now()}`
 
     const post = await prisma.forumPost.create({
       data: {
-        title: body.title,
-        slug: slug,
-        content: body.content,
-        categoryId: body.categoryId,
+        title,
+        slug,
+        content,
+        categoryId: category.id,
         userId: session.user.id,
-        pinned: false,
-        locked: false,
       },
-      include: {
-        category: true,
-        user: {
-          select: {
-            id: true,
-            name: true,
-            image: true,
-          },
-        },
-        _count: {
-          select: {
-            replies: true,
-            likes: true,
-          },
-        },
-      },
+      select: { id: true, categoryId: true },
     })
 
-    // Award stock points for creating a forum post
     incrementStockScore(session.user.id, STOCK_POINTS.FORUM_POST).catch(() => {})
+    refreshForum()
 
-    return NextResponse.json({
-      success: true,
-      data: post,
-    })
+    return NextResponse.json({ success: true, data: { ...post, categorySlug: category.slug } })
   } catch (error) {
     console.error('Error creating forum post:', error)
     return NextResponse.json(

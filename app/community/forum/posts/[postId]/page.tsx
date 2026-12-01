@@ -1,28 +1,15 @@
 import { notFound } from 'next/navigation'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { User, ThumbsUp, MessageSquare, Pin, Clock } from 'lucide-react'
+import { User, MessageSquare, Pin, Clock } from 'lucide-react'
 import Link from 'next/link'
 import { formatDate } from '@/lib/utils/format'
+import { getForumPost } from '@/lib/forum/data'
+import { ForumLikeButton, ForumReplyForm } from '../../ForumClient'
 
-async function getPost(postId: string) {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/forum/posts/${postId}`, {
-      cache: 'no-store',
-    })
-
-    if (!res.ok) {
-      return null
-    }
-
-    const data = await res.json()
-    return data.success ? data.data : null
-  } catch (error) {
-    console.error('Error fetching post:', error)
-    return null
-  }
-}
+// Cached under the 'forum' tag; a reply or like on this post refreshes it.
+export const revalidate = 3600
+export async function generateStaticParams() { return [] }
 
 export default async function PostPage({
   params,
@@ -30,7 +17,7 @@ export default async function PostPage({
   params: Promise<{ postId: string }>
 }) {
   const { postId } = await params
-  const post = await getPost(postId)
+  const post = await getForumPost(postId)
 
   if (!post) {
     notFound()
@@ -63,7 +50,7 @@ export default async function PostPage({
             <div className="flex items-center gap-6 text-sm font-semibold text-[var(--muted-foreground)]">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                <span>{post.author.name || 'Anonymous'}</span>
+                <span>{post.user.name || 'Anonymous'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
@@ -73,10 +60,7 @@ export default async function PostPage({
                 <MessageSquare className="w-4 h-4" />
                 <span>{post._count.replies} replies</span>
               </div>
-              <div className="flex items-center gap-2">
-                <ThumbsUp className="w-4 h-4" />
-                <span>{post._count.likes} likes</span>
-              </div>
+              <ForumLikeButton type="post" id={post.id} count={post._count.likes} />
             </div>
           </div>
         </div>
@@ -92,10 +76,10 @@ export default async function PostPage({
                   {/* Author */}
                   <div className="flex-shrink-0">
                     <div className="w-16 h-16 rounded-full bg-moss-100 flex items-center justify-center mb-2">
-                      {post.author.image ? (
+                      {post.user.image ? (
                         <img
-                          src={post.author.image}
-                          alt={post.author.name || 'User'}
+                          src={post.user.image}
+                          alt={post.user.name || 'User'}
                           className="w-full h-full rounded-full object-cover"
                         />
                       ) : (
@@ -104,7 +88,7 @@ export default async function PostPage({
                     </div>
                     <div className="text-center">
                       <p className="text-sm font-black text-[var(--foreground)]">
-                        {post.author.name || 'Anonymous'}
+                        {post.user.name || 'Anonymous'}
                       </p>
                     </div>
                   </div>
@@ -131,17 +115,17 @@ export default async function PostPage({
             </h2>
 
             <div className="space-y-4 mb-8">
-              {post.replies.map((reply: any) => (
+              {post.replies.map((reply) => (
                 <Card key={reply.id} className="border-2 border-moss-200">
                   <CardContent className="p-6">
                     <div className="flex gap-4">
                       {/* Author */}
                       <div className="flex-shrink-0">
                         <div className="w-12 h-12 rounded-full bg-ocean-100 flex items-center justify-center">
-                          {reply.author.image ? (
+                          {reply.user.image ? (
                             <img
-                              src={reply.author.image}
-                              alt={reply.author.name || 'User'}
+                              src={reply.user.image}
+                              alt={reply.user.name || 'User'}
                               className="w-full h-full rounded-full object-cover"
                             />
                           ) : (
@@ -154,7 +138,7 @@ export default async function PostPage({
                       <div className="flex-grow">
                         <div className="flex items-center gap-4 mb-2">
                           <span className="font-black text-[var(--foreground)]">
-                            {reply.author.name || 'Anonymous'}
+                            {reply.user.name || 'Anonymous'}
                           </span>
                           <span className="text-sm font-semibold text-[var(--muted-foreground)]">
                             {formatDate(new Date(reply.createdAt))}
@@ -164,10 +148,7 @@ export default async function PostPage({
                           {reply.content}
                         </p>
                         <div className="mt-3 flex items-center gap-2 text-sm font-bold text-[var(--muted-foreground)]">
-                          <button className="flex items-center gap-1 hover:text-ocean-600 transition-colors">
-                            <ThumbsUp className="w-4 h-4" />
-                            <span>{reply._count.likes}</span>
-                          </button>
+                          <ForumLikeButton type="reply" id={reply.id} count={reply._count.likes} />
                         </div>
                       </div>
                     </div>
@@ -176,26 +157,10 @@ export default async function PostPage({
               ))}
             </div>
 
-            {/* Reply Form Placeholder */}
+            {/* Reply Form */}
             <Card className="border-4 border-moss-300">
               <CardContent className="p-8">
-                <h3 className="text-xl font-black mb-4 text-[var(--foreground)]">
-                  ADD YOUR REPLY
-                </h3>
-                <textarea
-                  className="w-full p-4 border-2 border-sand-300 rounded-xl font-semibold resize-none focus:outline-none focus:border-moss-500"
-                  rows={4}
-                  placeholder="Share your thoughts..."
-                  disabled
-                />
-                <div className="mt-4 flex justify-between items-center">
-                  <p className="text-sm font-semibold text-[var(--muted-foreground)]">
-                    Sign in to post a reply
-                  </p>
-                  <Button size="lg" className="font-black" disabled>
-                    POST REPLY
-                  </Button>
-                </div>
+                <ForumReplyForm postId={post.id} locked={post.locked} />
               </CardContent>
             </Card>
           </div>
