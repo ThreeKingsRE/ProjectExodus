@@ -17,5 +17,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const follows: { jurisdictionId: string }[] = await prisma.meetingCalendarFollow.findMany({ where: { userId: feed.userId }, select: { jurisdictionId: true }, take: 60 })
   const meetings = await listMeetings(follows.map((f) => f.jurisdictionId), new Date(Date.now() - 14 * 86400000), new Date(Date.now() + 180 * 86400000), true)
   const ics = buildMeetingFeed('Project Exodus meetings', meetings, { week: feed.user.meetingRemindWeek, day: feed.user.meetingRemindDay, today: feed.user.meetingRemindToday }, siteUrl())
-  return new Response(ics, { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'private, max-age=600', 'X-Content-Type-Options': 'nosniff' } })
+  return new Response(ics, { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=600, s-maxage=900' /* the secret link is the credential; the CDN keeps a copy for that link only, so a replaced link stops within 15 min */, 'X-Content-Type-Options': 'nosniff' } })
 }

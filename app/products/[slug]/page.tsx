@@ -12,6 +12,10 @@ import { computeSustainabilityScore } from '@/lib/products/score'
 // ISR: Revalidate product pages every 30 minutes (1800 seconds)
 // Products may have price/availability changes, so shorter cache time
 export const revalidate = 1800
+// No pages are built ahead; each product page is built on its first visit, then served from cache
+export async function generateStaticParams() {
+  return []
+}
 
 const getProduct = cache(async (slug: string) => {
   try {

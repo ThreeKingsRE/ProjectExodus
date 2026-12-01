@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { publicCache } from '@/lib/http/cache'
 
 export async function GET(request: NextRequest) {
   try {
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       data: trending
-    })
+    }, { headers: publicCache(300) })
   } catch (error) {
     console.error('Error fetching trending hashtags:', error)
     return NextResponse.json(
