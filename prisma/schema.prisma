@@ -4072,6 +4072,7 @@ model Jurisdiction {
   follows  MeetingCalendarFollow[]
 
   @@index([state, kind])
+  @@index([kind]) // states list, federal row and the browse page filter on kind alone
   @@index([name])
   @@index([countyKey])
 }
@@ -4092,6 +4093,7 @@ model MeetingSource {
   meetings       Meeting[]
 
   @@unique([jurisdictionId, kind, ref])
+  @@index([enabled, lastFetchedAt]) // the cron and page refreshes look for enabled, stale calendars
 }
 
 model Meeting {
