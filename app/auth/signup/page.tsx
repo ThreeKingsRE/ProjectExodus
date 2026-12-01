@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import SocialLoginButtons from '@/components/auth/SocialLoginButtons'
+import { RedirectIfSignedIn } from '@/components/auth/RedirectIfSignedIn'
 
 export default function SignUpPage() {
   const router = useRouter()
@@ -153,6 +154,7 @@ export default function SignUpPage() {
   return (
     <div className="min-h-screen bg-[var(--muted)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md">
+        <RedirectIfSignedIn />
         <div className="mb-8">
           <Link href="/">
             <Button variant="ghost" size="sm">

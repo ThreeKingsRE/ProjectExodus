@@ -3,11 +3,12 @@ import { authConfig } from "./auth.config"
 
 export default NextAuth(authConfig).auth
 
-// Configure which routes the proxy (formerly middleware) runs on
+// Configure which routes the proxy (formerly middleware) runs on.
+// /auth/* is no longer here: those pages are public, and the sign-in and sign-up
+// pages send an already signed-in visitor onward themselves (RedirectIfSignedIn).
 export const config = {
   matcher: [
     '/admin/:path*',      // Protect all admin routes
-    '/auth/:path*',       // Handle auth route redirects
     '/profile/:path*',    // Protect user profile routes
     '/my/:path*',         // Protect user dashboards (analytics, volition)
     '/messages/:path*',   // Protect private messages
@@ -16,8 +17,11 @@ export const config = {
     '/dashboard',         // Protect user dashboard
     '/articles/write',    // Protect article creation
     '/events/create',     // Protect event creation
-    '/community/:path*', // Public tab landings; member-only pages below them
-    '/fishbowl/:path*',   // Public Fish Tank landing; private personal tank
+    // Pages below the public tab landings. The landings themselves (/community,
+    // /community/projects, /community/discussions, /fishbowl) are left out: they
+    // are public and check the session in the page, so the proxy only added a call.
+    '/community/((?!(?:projects|discussions)/?$).+)',
+    '/fishbowl/:path+',   // Private personal tank; /fishbowl itself is public
     '/api/projects/:path*', // Protect underlying community data as well as pages
     '/api/social/:path*',
     '/api/users/:path*',
