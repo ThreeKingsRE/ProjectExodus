@@ -8,7 +8,6 @@ import {
   updateArticleContent,
   deleteArticleContent,
 } from '@/lib/article/contentStorage'
-import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 
 /** Strip HTML tags from plain-text fields */
 function stripHtml(text: string): string {
@@ -156,49 +155,8 @@ export async function GET(
       )
     }
 
-    // Track unique user views - only increment if this user hasn't viewed before
-    if (session?.user?.id) {
-      // For authenticated users, check if they've already viewed this article
-      const existingRead = await prisma.articleRead.findUnique({
-        where: {
-          userId_articleId: {
-            userId: session.user.id,
-            articleId: article.id,
-          },
-        },
-      })
-
-      // Only increment view count for new unique viewers
-      if (!existingRead) {
-        await Promise.all([
-          prisma.article.update({
-            where: { id: article.id },
-            data: { views: { increment: 1 } },
-          }),
-          prisma.articleRead.create({
-            data: {
-              userId: session.user.id,
-              articleId: article.id,
-            },
-          }),
-        ])
-
-        // Award stock points for every 5 articles read
-        const totalReads = await prisma.articleRead.count({
-          where: { userId: session.user.id },
-        })
-        if (totalReads % 5 === 0) {
-          incrementStockScore(session.user.id, STOCK_POINTS.ARTICLE_READS_PER_5).catch(() => {})
-        }
-      }
-    } else {
-      // For anonymous users, still increment (but this is less precise)
-      // Could track by IP or session if needed, but for now just increment
-      await prisma.article.update({
-        where: { id: article.id },
-        data: { views: { increment: 1 } },
-      })
-    }
+    // Views are counted by POST /api/articles/[slug]/view, which the page sends from the
+    // browser, so this read never writes.
 
     // Get user's liked review IDs if logged in
     let userLikedReviewIds: Set<string> = new Set()

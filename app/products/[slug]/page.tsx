@@ -8,6 +8,7 @@ import type { Metadata } from 'next'
 import { cache } from 'react'
 import { prisma } from '@/lib/db'
 import { computeSustainabilityScore } from '@/lib/products/score'
+import { CountView } from '@/components/analytics/CountView'
 
 // ISR: Revalidate product pages every 30 minutes (1800 seconds)
 // Products may have price/availability changes, so shorter cache time
@@ -98,6 +99,7 @@ export default async function ProductDetailPage({
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
+      <CountView url={`/api/products/${encodeURIComponent(slug)}/view`} />
       {/* Hero Section */}
       <section className="py-12 sm:py-20 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_15%,var(--background))] via-[color-mix(in_srgb,var(--accent)_15%,var(--background))] to-[color-mix(in_srgb,var(--secondary)_15%,var(--background))]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

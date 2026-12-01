@@ -9,6 +9,7 @@ import { BackButton } from '@/components/navigation/BackButton'
 import { formatDate } from '@/lib/utils/format'
 import Link from 'next/link'
 import { ArticleClientWrapper } from '@/components/article/ArticleClientWrapper'
+import { CountView } from '@/components/analytics/CountView'
 import { ReadingProgress } from '@/components/article/ReadingProgress'
 import { ShareButtons } from '@/components/article/ShareButtons'
 import { siteConfig } from '@/lib/metadata'
@@ -288,6 +289,7 @@ export default async function ArticleDetailPage({
               </div>
             )}
             <ArticleClientWrapper article={article} />
+            <CountView url={`/api/articles/${encodeURIComponent(slug)}/view`} />
           </div>
         </div>
       </section>
