@@ -5,6 +5,7 @@ Every model, deck and study we have made, oldest to newest, so anyone can see ho
 ## Latest version (start here)
 
 - **Pitch deck v29** (Dec 1, 2026): the v24.4 numbers, approvals included: about $172M for 744 beds, $231k a bed, $292 a sq ft for a two-story row, $6.5M in year 1. Adds an approvals slide ($1.5M in 2026 dollars, one site plan and one height permit for every phase, 15 steps to the fall 2029 pilot, about $7.7M if the pilot slips a year).
+- **Feasibility and Viability Study for model v24.4** (Dec 1, 2026): the written study brought up to date from v16 (513 beds) to v24.4 (744 beds, System 3E, zoning and approvals), 7 pages.
 - **Model v24.4 fix** (Dec 1, 2026): the 444, 513 and 871-bed cases now carry the same approvals cost as the 744-bed base: $94.3M ($212,444 a bed), $111.1M ($216,552) and $191.3M ($219,654). The 744-bed base is unchanged.
 - **Feasibility model v24.4** (Nov 27, 2026): adds what the Town, state and county approvals cost (fees, environmental review, legal, hearings, stormwater guarantee: $1.48M in 2026 dollars on top of the design allowance, about $2.1M all in) and a 15-step approvals timeline from today to the fall 2029 pilot, with one site plan approval for all phases and a building permit per phase. 744 beds, **$172.0M, $231,125 a bed**; **$288 a sq ft** for the buildings and **$570 a sq ft** all in; RIT's net share about $121.5M (71%). Fix the same day: every comparison plan now carries the same approvals cost as the base, so the wood-frame plan is **$170.2M, $228,808 a bed, $564 all in**, System 3E from Poland $182.9M and prefab panels $171.2M. Adds a Page_Tables tab that the public page reads as live tables.
 
@@ -74,6 +75,7 @@ Dollar figures are total project cost ("uses") in nominal dollars unless noted.
 | Version | Date | What it covers |
 | --- | --- | --- |
 | Feasibility and Viability Study v16 | Nov 25, 2026 | The written v16 audit (513 beds, $168.6M), later extended with long-run payback, wider value and neighbors (v17). Numbers after v17 are in the models and decks above. |
+| **Study for model v24.4 (latest)** | Dec 1, 2026 | The whole study rewritten for model v24.4: 744 beds in 18 rows of 10 townhomes, System 3E walls, $172.0M, $231k a bed, $288 a sq ft for the buildings and $570 all in; zoning and approvals, funding range, long run, wider value and neighbors. |
 
 ## Material lists (Excel)
 

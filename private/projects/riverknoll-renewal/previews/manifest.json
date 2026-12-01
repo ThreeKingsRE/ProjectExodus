@@ -316,12 +316,22 @@
       "current": false
     },
     {
+      "id": "feasibility-study-v24.4",
+      "title": "Feasibility and Viability Study, model v24.4 (current)",
+      "group": "Study and notes",
+      "kind": "pages",
+      "pages": 7,
+      "summary": "Dec 1 2026. The written study brought up to model v24.4: 744 beds in 18 rows of 10 townhomes, System 3E walls, $172.0M, $231k a bed, $288 a sq ft for the buildings and $570 all in; zoning and the approvals path, funding range, long run, wider value and neighbors.",
+      "current": true
+    },
+    {
       "id": "feasibility-study-v16",
       "title": "Feasibility and Viability Study v16",
       "group": "Study and notes",
       "kind": "pages",
       "pages": 8,
-      "summary": "The written v16 audit, extended with long-run payback, wider value and neighbors (v17)."
+      "summary": "The written v16 audit, extended with long-run payback, wider value and neighbors (v17). Replaced by the study for model v24.4.",
+      "current": false
     },
     {
       "id": "wall-comparison-v1",

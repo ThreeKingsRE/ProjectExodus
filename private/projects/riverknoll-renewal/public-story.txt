@@ -77,7 +77,7 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | v24.3 | Timber upper floors; Poland and prefab comparisons | 744 beds, $169.8M, $228,266 a bed |
 | v24.4 (latest) | Approvals budget and phase-by-phase timeline; comparisons include approvals | 744 beds, $172.0M, $231,125 a bed |
 
-Decks v19 to v28 track the models. Material list v2 matches the design. The Feasibility and Viability Study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
+Decks v19 to v29 track the models. Material list v2 matches the design. The written Feasibility and Viability Study is rewritten for v24.4; study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
 ## Still to confirm
 
