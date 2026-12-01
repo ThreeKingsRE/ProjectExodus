@@ -6,6 +6,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { useRouter } from 'next/navigation'
 import { Check, MapPin, Plus } from 'lucide-react'
 import type { MeetingView, PlaceBrief } from '@/lib/meetings/server'
@@ -50,7 +51,7 @@ export default function PlaceView({ place, upcoming, past, sources, signedIn, fo
               {following ? <><Check className="h-4 w-4" aria-hidden />On my calendar</> : <><Plus className="h-4 w-4" aria-hidden />Add to my calendar</>}
             </button>
           </div>
-          {note && <p role="status" className="mt-2 text-xs">{note} {!signedIn && <Link href={`/auth/signin?callbackUrl=/meetings/${place.slug}`} className="font-semibold text-[var(--primary)] underline">Sign in</Link>}</p>}
+          {note && <p role="status" className="mt-2 text-xs">{note} {!signedIn && <SignInLink callbackUrl={`/meetings/${place.slug}`} className="font-semibold text-[var(--primary)] underline">Sign in</SignInLink>}</p>}
         </header>
 
         <div role="tablist" className="flex rounded-full border border-[var(--border)] bg-[var(--card)] p-1">
@@ -79,7 +80,7 @@ export default function PlaceView({ place, upcoming, past, sources, signedIn, fo
 
         {signedIn
           ? <div className="space-y-2"><AddMeeting slug={place.slug} tz={place.tz} onAdded={refresh} /><ConnectSource slug={place.slug} onConnected={refresh} /></div>
-          : <p className="text-xs text-[var(--muted-foreground)]"><Link href={`/auth/signin?callbackUrl=/meetings/${place.slug}`} className="font-semibold text-[var(--primary)] underline">Sign in</Link> to add meetings, connect the official calendar or leave notes.</p>}
+          : <p className="text-xs text-[var(--muted-foreground)]"><SignInLink callbackUrl={`/meetings/${place.slug}`} className="font-semibold text-[var(--primary)] underline">Sign in</SignInLink> to add meetings, connect the official calendar or leave notes.</p>}
 
         {sources.length > 0 && (
           <section aria-label="Sources" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs">

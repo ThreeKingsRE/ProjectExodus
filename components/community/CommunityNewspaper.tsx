@@ -5,6 +5,7 @@
 // same page as a look-only preview.
 
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, BookOpen, CalendarDays, ExternalLink, Hash, Newspaper, Rocket, Users } from 'lucide-react'
 import { SustainableTechBillboard } from '@/components/community/SustainableTechBillboard'
 import { CareerFeed } from '@/components/community/CareerFeed'
@@ -81,7 +82,7 @@ export function CommunityNewspaper({ guest = false, careerPosts = [], news = [],
             <p className="min-w-0 flex-1 text-[11px] leading-snug text-[var(--muted-foreground)] sm:text-sm">
               <span className="font-bold text-[var(--foreground)]">You’re viewing a preview.</span> Sign in to read, post and join in.
             </p>
-            <Link href="/auth/signin?callbackUrl=/community" className="no-min-size inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--border)] px-3 text-xs font-semibold">Sign in</Link>
+            <SignInLink callbackUrl="/community" className="no-min-size inline-flex h-8 shrink-0 items-center rounded-full border border-[var(--border)] px-3 text-xs font-semibold">Sign in</SignInLink>
             <Link href="/auth/signup" style={{ color: 'var(--primary-foreground)' }} className="no-min-size inline-flex h-8 shrink-0 items-center rounded-full bg-[var(--primary)] px-3 text-xs font-bold">Join</Link>
           </div>
         </div>

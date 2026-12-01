@@ -37,12 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'daily' as const,
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/community/forum`,
-      lastModified: new Date(),
-      changeFrequency: 'hourly' as const,
-      priority: 0.8,
-    },
+    // /community/forum is members-only for now; add it back when the forum opens to the public
     {
       url: `${baseUrl}/community/projects`,
       lastModified: new Date(),
