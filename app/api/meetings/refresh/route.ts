@@ -3,7 +3,8 @@ import { ensureDirectory, ensureFederal, ensureKnownSources, refreshSource, stal
 
 export const maxDuration = 300
 
-// Nightly calendar import. Vercel Cron sends `Authorization: Bearer $CRON_SECRET`.
+// Calendar import, every 6 hours. It is the only scheduled writer of meetings; page views and
+// API reads never refresh calendars. Unchanged feeds are skipped without writing. Vercel Cron sends `Authorization: Bearer $CRON_SECRET`.
 // Reminder delivery runs independently at /api/meetings/reminders.
 export async function GET(request: NextRequest) {
   const secret = process.env.CRON_SECRET
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
   }
   await ensureDirectory(); await ensureFederal(); await ensureKnownSources()
   let refreshed = 0, failed = 0
-  for (const id of await staleSourceIds(null, 6 * 3600000, 150)) {
+  for (const id of await staleSourceIds(null, 5 * 3600000, 150)) {
     const r = await refreshSource(id)
     if (r.error) failed++; else refreshed++
   }

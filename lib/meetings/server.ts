@@ -11,6 +11,7 @@ import { parseRochesterMeetings, ROCHESTER_KEY, ROCHESTER_LIST, ROCHESTER_REF } 
 import { legistarGuesses, looksLikeThisPlace } from './guess'
 import { findCalendarLinks, looksLikeCalendar, looksLikeHtml } from './discover'
 import { expandEvents, parseIcs } from '@/lib/calendar/ics'
+import { createHash } from 'node:crypto'
 import { revalidatePlace } from './revalidate'
 
 const DAY = 86400000
@@ -153,12 +154,23 @@ async function rochesterMeetings(now: Date, to: Date): Promise<MeetingInput[]> {
   return parseRochesterMeetings(html, now).filter(meeting => meeting.startsAt < to)
 }
 
-/** Pull a source’s meetings (a year back, 150 days ahead) and keep the database in step with it. */
-export async function refreshSource(sourceId: string): Promise<{ count: number; error: string | null }> {
+const CORE_KEYS = ['title', 'body', 'startsAt', 'endsAt', 'timezone', 'timeKnown', 'location', 'status', 'statusNote'] as const
+const LINK_KEYS = ['agendaUrl', 'minutesUrl', 'recordingUrl', 'sourceUrl'] as const
+const same = (a: unknown, b: unknown) => (a instanceof Date || b instanceof Date ? +(a as Date) === +(b as Date) : (a ?? null) === (b ?? null))
+
+/**
+ * Pull a source’s meetings and keep the database in step with it, writing only what changed.
+ * The first import reaches a year back; later ones look 120 days back (older meetings stay as
+ * they are) and 150 days ahead. A feed whose meetings are exactly what was imported last time
+ * is skipped without touching any meeting row.
+ */
+export async function refreshSource(sourceId: string): Promise<{ count: number; error: string | null; changed?: boolean }> {
   const src = await prisma.meetingSource.findUnique({ where: { id: sourceId }, include: { jurisdiction: { select: { id: true, state: true, key: true, slug: true } } } })
   if (!src || !src.enabled) return { count: 0, error: null }
   const tz = src.timezone || tzFor(src.jurisdiction.state)
-  const from = new Date(Date.now() - 365 * DAY), to = new Date(Date.now() + 150 * DAY)
+  // Whole days, so the same feed gives the same result (and hash) all day
+  const today = Math.floor(Date.now() / DAY) * DAY
+  const from = new Date(today - (src.lastFetchedAt ? 120 : 365) * DAY), to = new Date(today + 150 * DAY)
   try {
     // Keep Rochester's existing source ID so re-connecting the city URL cannot register a second feed.
     const rochester = src.jurisdiction.key === ROCHESTER_KEY && src.kind === 'LEGISTAR' && src.ref === ROCHESTER_REF
@@ -179,29 +191,56 @@ export async function refreshSource(sourceId: string): Promise<{ count: number; 
         (row.sourceUrl === meeting.sourceUrl || sameTitle(row.title) === sameTitle(meeting.title)))
       if (matching.length === 1 && matching[0].externalId) meeting.externalId = matching[0].externalId
     }
-    for (let i = 0; i < found.length; i += 25) {
-      await prisma.$transaction(found.slice(i, i + 25).map((m) => {
-        // The source owns the schedule; links it doesn't have yet (added by members) are kept
-        const links = Object.fromEntries(Object.entries({ agendaUrl: m.agendaUrl, minutesUrl: m.minutesUrl, recordingUrl: m.recordingUrl, sourceUrl: m.sourceUrl }).filter(([, v]) => v))
-        const core = { title: m.title, body: m.body, startsAt: m.startsAt, endsAt: m.endsAt, timezone: m.timezone, timeKnown: m.timeKnown, location: m.location, status: m.status, statusNote: m.statusNote }
-        return prisma.meeting.upsert({
-          where: { sourceId_externalId: { sourceId: src.id, externalId: m.externalId } },
-          create: { ...core, ...links, jurisdictionId: src.jurisdictionId, sourceId: src.id, externalId: m.externalId },
-          update: { ...core, ...links },
-        })
-      }))
+    // One row per meeting (a feed can list the same event twice; the last copy wins, as before)
+    const unique = [...new Map(found.map((m) => [m.externalId, m])).values()]
+    const hash = createHash('sha256').update(JSON.stringify(unique)).digest('base64url')
+    if (hash === src.contentHash && !src.lastError) {
+      await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date() } })
+      return { count: unique.length, error: null, changed: false }
+    }
+    // Compare with what's stored and write only new or changed meetings
+    const stored = new Map<string, Record<string, unknown> & { id: string }>()
+    for (let i = 0; i < unique.length; i += 1000) {
+      const rows: (Record<string, unknown> & { id: string; externalId: string | null })[] = await prisma.meeting.findMany({
+        where: { sourceId: src.id, externalId: { in: unique.slice(i, i + 1000).map((m) => m.externalId) } },
+        select: { id: true, externalId: true, title: true, body: true, startsAt: true, endsAt: true, timezone: true, timeKnown: true, location: true, status: true, statusNote: true, agendaUrl: true, minutesUrl: true, recordingUrl: true, sourceUrl: true },
+      })
+      for (const row of rows) if (row.externalId) stored.set(row.externalId, row)
+    }
+    const fresh: typeof unique = []
+    const updates: { id: string; data: Record<string, unknown> }[] = []
+    for (const m of unique) {
+      const row = stored.get(m.externalId)
+      if (!row) { fresh.push(m); continue }
+      // The source owns the schedule; links it doesn't have yet (added by members) are kept
+      const data: Record<string, unknown> = {}
+      for (const k of CORE_KEYS) if (!same(row[k], m[k])) data[k] = m[k]
+      for (const k of LINK_KEYS) if (m[k] && !same(row[k], m[k])) data[k] = m[k]
+      if (Object.keys(data).length) updates.push({ id: row.id, data })
+    }
+    if (fresh.length) {
+      await prisma.meeting.createMany({
+        data: fresh.map((m) => ({ ...Object.fromEntries([...CORE_KEYS, ...LINK_KEYS].map((k) => [k, m[k]])), externalId: m.externalId, jurisdictionId: src.jurisdictionId, sourceId: src.id }) as never),
+        skipDuplicates: true,
+      })
+    }
+    for (let i = 0; i < updates.length; i += 25) {
+      await prisma.$transaction(updates.slice(i, i + 25).map((u) => prisma.meeting.update({ where: { id: u.id }, data: u.data })))
     }
     // Upcoming meetings that vanished from the official calendar were removed there
-    if (found.length && !rochester && src.kind !== 'LEGISTAR_HTML') {
-      await prisma.meeting.deleteMany({ where: { sourceId: src.id, startsAt: { gte: new Date(), lt: to }, externalId: { notIn: found.map((m) => m.externalId) } } })
+    let removed = 0
+    if (unique.length && !rochester && src.kind !== 'LEGISTAR_HTML') {
+      removed = (await prisma.meeting.deleteMany({ where: { sourceId: src.id, startsAt: { gte: new Date(), lt: to }, externalId: { notIn: unique.map((m) => m.externalId) } } })).count
     }
-    await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: null, ...(rochester ? { label: 'City of Rochester official meetings' } : {}) } })
-    revalidatePlace(src.jurisdiction.slug)
-    return { count: found.length, error: null }
+    await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: null, contentHash: hash, ...(rochester ? { label: 'City of Rochester official meetings' } : {}) } })
+    // The page shows each calendar's status, so it's rebuilt after an error clears too
+    const changed = fresh.length > 0 || updates.length > 0 || removed > 0 || !!src.lastError || !src.lastFetchedAt
+    if (changed) revalidatePlace(src.jurisdiction.slug)
+    return { count: unique.length, error: null, changed }
   } catch (e) {
     const error = e instanceof Error ? e.message.slice(0, 300) : 'Refresh failed'
-    await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: error } }).catch(() => {})
-    revalidatePlace(src.jurisdiction.slug) // the page shows each calendar's last error
+    await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: error, contentHash: null } }).catch(() => {})
+    if (error !== src.lastError) revalidatePlace(src.jurisdiction.slug) // the page shows each calendar's last error
     return { count: 0, error }
   }
 }
@@ -210,7 +249,7 @@ export async function refreshSource(sourceId: string): Promise<{ count: number; 
 export async function staleSourceIds(jurisdictionIds: string[] | null, staleMs: number, take = 20): Promise<string[]> {
   const rows: { id: string }[] = await prisma.meetingSource.findMany({
     where: { enabled: true, ...(jurisdictionIds ? { jurisdictionId: { in: jurisdictionIds } } : {}), OR: [{ lastFetchedAt: null }, { lastFetchedAt: { lt: new Date(Date.now() - staleMs) } }] },
-    select: { id: true }, orderBy: { lastFetchedAt: 'asc' }, take,
+    select: { id: true }, orderBy: { lastFetchedAt: { sort: 'asc', nulls: 'first' } }, take, // never-fetched calendars first
   })
   return rows.map((r) => r.id)
 }

@@ -4089,6 +4089,7 @@ model MeetingSource {
   enabled        Boolean           @default(true)
   lastFetchedAt  DateTime?
   lastError      String?
+  contentHash    String? // hash of the last import; an unchanged feed is skipped
   createdAt      DateTime          @default(now())
   meetings       Meeting[]
 

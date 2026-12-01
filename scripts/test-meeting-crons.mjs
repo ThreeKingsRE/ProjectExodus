@@ -49,7 +49,7 @@ assert.equal(delivered.data.reminders.sent, 3)
 assert.equal(calls.join(','), 'reminders', 'Reminders must not wait on calendar imports')
 const { crons } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
 assert.deepEqual(crons, [
-  { path: '/api/meetings/refresh', schedule: '0 8 * * *' },
+  { path: '/api/meetings/refresh', schedule: '0 */6 * * *' },
   { path: '/api/meetings/reminders', schedule: '0 12 * * *' },
 ])
-console.log('Meeting cron checks passed: authorization, independent execution, import results, and daily schedules.')
+console.log('Meeting cron checks passed: authorization, independent execution, import results, and schedules (imports every 6 hours, reminders daily).')
