@@ -1255,6 +1255,9 @@ model Project {
 
   // Customizable layout configuration (JSON)
   layoutConfig Json? @default("{}")
+  // Secret token for the subscribable timeline calendar (/api/calendar/<token>),
+  // also kept in layoutConfig. Its own column so the feed finds the project by index.
+  calendarFeedToken String?
 
   // Creator/Owner
   creatorId String
@@ -1293,6 +1296,7 @@ model Project {
   @@index([visibility])
   @@index([createdAt])
   @@index([status, visibility]) // Composite: Active public projects
+  @@index([calendarFeedToken])
 }
 
 // ============================================

@@ -21,7 +21,7 @@ async function setup(projectId: string) {
 
 async function saveToken(projectId: string, layout: Record<string, unknown>) {
   const token = randomBytes(24).toString('hex')
-  await prisma.project.update({ where: { id: projectId }, data: { layoutConfig: { ...layout, calendarFeedToken: token } } })
+  await prisma.project.update({ where: { id: projectId }, data: { calendarFeedToken: token, layoutConfig: { ...layout, calendarFeedToken: token } } })
   return token
 }
 
