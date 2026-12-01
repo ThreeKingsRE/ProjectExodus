@@ -352,6 +352,9 @@ export async function GET(request: NextRequest) {
         weeklyActivity,
         latestAt,
       },
+    }, {
+      // The same for every visitor (no session is read), so Vercel's CDN can serve it for a minute
+      headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' },
     })
   } catch (error) {
     console.error('Error fetching discussions hub:', error)
