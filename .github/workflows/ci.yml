@@ -40,6 +40,9 @@ jobs:
       - name: Home skyline images up to date
         run: npm run skyline -- --check
 
+      - name: Learn topic outline up to date
+        run: npm run learn:outline -- --check
+
       - name: Type check
         run: npx tsc --noEmit
 
