@@ -54,6 +54,7 @@ import {
   UserPlus,
 } from 'lucide-react'
 import { useTimeTheme } from '@/components/providers/TimeThemeProvider'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 
 // Category data for interactive bookshelves
 const BOOK_CATEGORIES = [
@@ -155,6 +156,8 @@ export default function ArticlesPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
+  // Search the server once typing pauses, not on every letter
+  const debouncedSearch = useDebouncedValue(searchQuery.trim(), 300)
   const [activeSort, setActiveSort] = useState<SortOption>('all')
   const [showFilters, setShowFilters] = useState(false)
   const [hasMore, setHasMore] = useState(true)
@@ -442,7 +445,7 @@ export default function ArticlesPage() {
 
   // Fetch reading progress for displayed articles
   useEffect(() => {
-    if (!session) return
+    if (!session?.user?.id) return
 
     const fetchReadingProgress = async () => {
       try {
@@ -459,7 +462,9 @@ export default function ArticlesPage() {
     }
 
     fetchReadingProgress()
-  }, [session, articles])
+    // The progress list covers every article, so load it once per member, not
+    // again each time the article list changes
+  }, [session?.user?.id])
 
   // Check if first-time visitor (no articles read yet, no localStorage flag)
   useEffect(() => {
@@ -535,8 +540,8 @@ export default function ArticlesPage() {
         offset: currentOffset.toString(),
         sort: apiSort,
       })
-      if (searchQuery) {
-        params.set('search', searchQuery)
+      if (debouncedSearch) {
+        params.set('search', debouncedSearch)
       }
 
       const res = await fetch(`/api/articles?${params}`)
@@ -555,7 +560,7 @@ export default function ArticlesPage() {
           // Set featured article from the first article if it exists and is actually featured
           // Show featured article for 'all' and 'newest' filters when not searching
           const featured = data.data?.find((a: Article) => a.featured)
-          if (featured && (activeSort === 'all' || activeSort === 'newest') && !searchQuery) {
+          if (featured && (activeSort === 'all' || activeSort === 'newest') && !debouncedSearch) {
             setFeaturedArticle(featured)
             setArticles(data.data?.filter((a: Article) => a.id !== featured.id) || [])
           } else {
@@ -580,7 +585,7 @@ export default function ArticlesPage() {
     } finally {
       setIsLoading(false)
     }
-  }, [activeSort, searchQuery])
+  }, [activeSort, debouncedSearch])
 
   // Fetch trending on mount
   useEffect(() => {
@@ -591,7 +596,7 @@ export default function ArticlesPage() {
     setIsLoading(true)
     offsetRef.current = 0
     fetchArticles(true)
-  }, [activeSort, searchQuery, fetchArticles])
+  }, [activeSort, debouncedSearch, fetchArticles])
 
   // Infinite scroll observer
   useEffect(() => {

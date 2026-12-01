@@ -14,6 +14,7 @@ import Link from 'next/link'
 import { Sparkles, X } from 'lucide-react'
 
 const STORAGE_PREFIX = 'onboarding-reminder-dismissed-'
+const DONE_PREFIX = 'onboarding-complete-'
 
 export function OnboardingReminderBanner() {
   const { data: session } = useSession()
@@ -24,24 +25,23 @@ export function OnboardingReminderBanner() {
     if (!userId) return
 
     // Per-user dismissal: once dismissed, this user won't see it again
-    // on this device unless localStorage is cleared.
+    // on this device unless localStorage is cleared. Once setup is finished
+    // it's remembered the same way, so the home page stops asking.
     try {
       if (localStorage.getItem(`${STORAGE_PREFIX}${userId}`)) return
+      if (localStorage.getItem(`${DONE_PREFIX}${userId}`)) return
     } catch { return }
 
     let cancelled = false
-    fetch(`/api/users/${userId}`)
+    fetch('/api/users/onboarding')
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(data => {
+      .then((data: { profileComplete?: boolean; fishComplete?: boolean }) => {
         if (cancelled) return
-        const u = data?.user ?? data?.data ?? data
-        if (!u) return
-        // Treat onboarding as "incomplete" if either profile or fish
-        // is still empty. Image OR bio missing → profile incomplete.
-        const profileIncomplete = !u.image && !u.bio
-        const fishIncomplete = !u.fishCustomization
-        if (profileIncomplete || fishIncomplete) {
+        // Incomplete if the profile (photo or bio) or the fish design is still empty
+        if (!data.profileComplete || !data.fishComplete) {
           setShow(true)
+        } else {
+          try { localStorage.setItem(`${DONE_PREFIX}${userId}`, '1') } catch {}
         }
       })
       .catch(() => {})

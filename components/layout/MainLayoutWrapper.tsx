@@ -70,93 +70,32 @@ export function MainLayoutWrapper({
     return <>{children}</>
   }
 
-  // Architecture game pages get minimal UI - no footer, no scroll
-  if (isArchitectureGame) {
-    return (
-      <>
-        {sky}
-        <div className="relative z-10 h-screen flex flex-col" style={{ height: '100dvh' }}>
-          <Header />
-          <div className="flex-1 overflow-hidden min-h-0">
-            {children}
-          </div>
-        </div>
-        {ai}
-      </>
-    )
-  }
+  // Every other page type shares one tree, so the header (its menu, badges and live
+  // notifications) stays mounted when moving between page types instead of
+  // remounting and fetching everything again.
+  // - Architecture game, learning module, project wizard and full-screen pages
+  //   (messages, notifications, fishbowl): viewport height, no footer.
+  // - Network: no footer, content scrolls.
+  // - Everything else: decorations, header, page and footer.
+  const fixedHeight = isArchitectureGame || isLearningPage || isProjectWizard || isFullScreenPage
+  const showFooter = !fixedHeight && !isScrollableFullPage
+  const outerClass = fixedHeight
+    ? `relative z-10 h-screen flex flex-col${isProjectWizard ? ' overflow-hidden' : ''}`
+    : 'relative z-10'
+  const contentClass = isProjectWizard
+    ? 'flex-1 overflow-y-auto min-h-0'
+    : fixedHeight
+      ? 'flex-1 overflow-hidden min-h-0'
+      : 'contents'
 
-  // Learning pages get minimal UI - no footer, no scroll
-  if (isLearningPage) {
-    return (
-      <>
-        {sky}
-        <div className="relative z-10 h-screen flex flex-col" style={{ height: '100dvh' }}>
-          <Header />
-          <div className="flex-1 overflow-hidden min-h-0">
-            {children}
-          </div>
-        </div>
-        {ai}
-      </>
-    )
-  }
-
-  // Project wizard - no footer, scrollable content
-  if (isProjectWizard) {
-    return (
-      <>
-        {sky}
-        <div className="relative z-10 h-screen flex flex-col overflow-hidden" style={{ height: '100dvh' }}>
-          <Header />
-          <div className="flex-1 overflow-y-auto min-h-0">
-            {children}
-          </div>
-        </div>
-        {ai}
-      </>
-    )
-  }
-
-  // Scrollable full-screen pages (network) - no footer, but content scrolls
-  if (isScrollableFullPage) {
-    return (
-      <>
-        {sky}
-        <div className="relative z-10">
-          <Header />
-          {children}
-        </div>
-        {ai}
-      </>
-    )
-  }
-
-  // Full-screen pages (messages, notifications, fishbowl) - no footer, viewport height with internal scroll only
-  if (isFullScreenPage) {
-    return (
-      <>
-        {sky}
-        <div className="relative z-10 h-screen flex flex-col" style={{ height: '100dvh' }}>
-          <Header />
-          <div className="flex-1 overflow-hidden min-h-0">
-            {children}
-          </div>
-        </div>
-        {ai}
-      </>
-    )
-  }
-
-  // Regular pages get all the bells and whistles
   return (
     <>
       {sky}
-      {branches}
-      <div className="relative z-10">
+      {showFooter ? branches : null}
+      <div className={outerClass} style={fixedHeight ? { height: '100dvh' } : undefined}>
         <Header />
-        {children}
-        <Footer />
+        <div className={contentClass}>{children}</div>
+        {showFooter ? <Footer /> : null}
       </div>
       {ai}
     </>

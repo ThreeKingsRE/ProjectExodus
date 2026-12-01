@@ -14,6 +14,14 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url)
+
+    // The header badge only needs the unread count: one query instead of three
+    if (searchParams.get('countOnly') === 'true') {
+      const unreadCount = await prisma.notification.count({
+        where: { userId: session.user.id, read: false }
+      })
+      return NextResponse.json({ success: true, data: { unreadCount } })
+    }
     const limit = Math.min(parseInt(searchParams.get('limit') || '50') || 50, 100)
     const offset = parseInt(searchParams.get('offset') || '0')
     const unreadOnly = searchParams.get('unreadOnly') === 'true'

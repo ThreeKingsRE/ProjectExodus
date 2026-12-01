@@ -100,25 +100,29 @@ export function TimeThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  // Load theme preference from database when user logs in
+  // Load the theme preference saved to the account once per member per browser tab
+  // (it's kept in local storage after that), not on every page load or session refresh
+  const themeUserId = session?.user?.id
   useEffect(() => {
-    if (status === 'authenticated' && session?.user) {
-      fetch('/api/users/theme')
-        .then(res => res.json())
-        .then(data => {
-          if (data.themePreference) {
-            // Migrate old modes to simplified set
-            let pref: ThemeMode = data.themePreference
-            if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto'
-            if (pref !== mode) {
-              setModeState(pref)
-              savePreferences({ mode: pref })
-            }
+    if (status !== 'authenticated' || !themeUserId) return
+    const syncedKey = `theme-synced:${themeUserId}`
+    try { if (sessionStorage.getItem(syncedKey)) return } catch { /* no storage */ }
+    fetch('/api/users/theme')
+      .then(res => res.json())
+      .then(data => {
+        if (data.themePreference) {
+          // Migrate old modes to simplified set
+          let pref: ThemeMode = data.themePreference
+          if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto'
+          if (pref !== mode) {
+            setModeState(pref)
+            savePreferences({ mode: pref })
           }
-        })
-        .catch(() => { /* Failed to load preference from database */ })
-    }
-  }, [status, session?.user])
+        }
+      })
+      .then(() => { try { sessionStorage.setItem(syncedKey, '1') } catch { /* no storage */ } })
+      .catch(() => { /* Failed to load preference from database */ })
+  }, [status, themeUserId])
 
   // Mode setter that persists to storage
   const setMode = useCallback((newMode: ThemeMode) => {

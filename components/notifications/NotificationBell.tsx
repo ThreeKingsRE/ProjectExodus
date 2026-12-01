@@ -55,6 +55,7 @@ const getNotificationIcon = (type: NotificationType): string => {
 
 export default function NotificationBell() {
   const { data: session } = useSession()
+  const userId = session?.user?.id
   const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -64,10 +65,10 @@ export default function NotificationBell() {
 
   // Fetch notifications when dropdown opens
   useEffect(() => {
-    if (isOpen && session?.user) {
+    if (isOpen && userId) {
       fetchNotifications()
     }
-  }, [isOpen, session])
+  }, [isOpen, userId])
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -85,12 +86,13 @@ export default function NotificationBell() {
     }
   }, [isOpen])
 
-  // Fetch unread count on mount
+  // Fetch the unread count once per signed-in member (not every time the session
+  // object refreshes); Pusher keeps it current after that
   useEffect(() => {
-    if (session?.user) {
+    if (userId) {
       fetchUnreadCount()
     }
-  }, [session])
+  }, [userId])
 
   // Subscribe to real-time notifications via Pusher
   useEffect(() => {
@@ -142,7 +144,7 @@ export default function NotificationBell() {
 
   const fetchUnreadCount = async () => {
     try {
-      const response = await fetch('/api/notifications?limit=1')
+      const response = await fetch('/api/notifications?countOnly=true')
       const data: NotificationsResponse = await response.json()
 
       if (data.success) {
