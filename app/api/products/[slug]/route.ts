@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { publicCache } from '@/lib/http/cache'
 import { auth } from '@/auth'
 
 type Params = {
@@ -64,16 +65,12 @@ export async function GET(
       )
     }
 
-    // Increment view count
-    await prisma.product.update({
-      where: { id: product.id },
-      data: { viewCount: { increment: 1 } },
-    })
-
+    // Views are counted by POST /api/products/[slug]/view from the product page,
+    // so this read is the same for everyone and the CDN can serve it.
     return NextResponse.json({
       success: true,
       data: product,
-    })
+    }, { headers: publicCache(300) })
   } catch (error) {
     console.error('Error fetching product:', error)
     return NextResponse.json(
