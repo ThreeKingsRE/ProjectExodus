@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { revalidateArticleById } from '@/lib/articles/revalidate'
 import { auth } from '@/auth'
 
 type Params = {
@@ -239,6 +240,7 @@ export async function POST(
         },
       },
     })
+    await revalidateArticleById(article.id)
 
     return NextResponse.json({
       success: true,
@@ -283,7 +285,7 @@ export async function DELETE(
     // Find the review
     const review = await prisma.articlePeerReview.findUnique({
       where: { id: reviewId },
-      select: { userId: true }
+      select: { userId: true, articleId: true }
     })
 
     if (!review) {
@@ -305,6 +307,7 @@ export async function DELETE(
     await prisma.articlePeerReview.delete({
       where: { id: reviewId }
     })
+    await revalidateArticleById(review.articleId)
 
     return NextResponse.json({
       success: true,

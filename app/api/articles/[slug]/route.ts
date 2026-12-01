@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { revalidateArticle } from '@/lib/articles/revalidate'
 import { auth } from '@/auth'
+import { loadArticle, shapeArticle } from '@/lib/articles/load-article'
 import { sanitizeHtml, isValidUrl } from '@/lib/article/contentSecurity'
 import {
   resolveArticleContent,
@@ -39,103 +41,7 @@ export async function GET(
     // status: PUBLISHED which 404'd a user trying to see their own draft.
     const session = await auth()
 
-    const article = await prisma.article.findUnique({
-      where: { slug },
-      include: {
-        category: true,
-        author: {
-          select: {
-            id: true,
-            name: true,
-            image: true,
-            bio: true,
-            headline: true,
-            location: true,
-            phone: true,
-            showPhone: true,
-            showEmail: true,
-            interests: true,
-            expertise: true,
-            guardianArchetype: true,
-            declaration: true,
-            // Used by the published article's minimal author card to
-            // render the user's fishbowl fish as the default avatar
-            // when they don't have a profile image set.
-            stockScore: true,
-            fishCustomization: true,
-            _count: {
-              select: {
-                followers: true,
-                following: true,
-                projectMemberships: true,
-                articles: true,
-                createdProjects: true,
-              }
-            }
-          },
-        },
-        tags: {
-          include: {
-            tag: true,
-          },
-        },
-        comments: {
-          where: {
-            parentId: null, // Only top-level comments
-          },
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                image: true,
-              },
-            },
-            replies: {
-              include: {
-                user: {
-                  select: {
-                    id: true,
-                    name: true,
-                    image: true,
-                  },
-                },
-              },
-              orderBy: {
-                createdAt: 'asc',
-              },
-              take: 10,
-            },
-          },
-          orderBy: {
-            createdAt: 'desc',
-          },
-          take: 30,
-        },
-        peerReviews: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                image: true,
-              },
-            },
-            _count: {
-              select: { likes: true }
-            }
-          },
-          orderBy: {
-            createdAt: 'desc',
-          },
-        },
-        references: {
-          orderBy: {
-            order: 'asc',
-          },
-        },
-      },
-    })
+    const article = await loadArticle(slug)
 
     if (!article) {
       return NextResponse.json(
@@ -171,30 +77,7 @@ export async function GET(
       userLikedReviewIds = new Set(userLikes.map((l: { reviewId: string }) => l.reviewId))
     }
 
-    // Process peer reviews to include likeCount and liked status
-    const processedPeerReviews = article.peerReviews.map((review: PeerReviewWithCount) => ({
-      ...review,
-      likeCount: review._count?.likes || 0,
-      liked: userLikedReviewIds.has(review.id),
-      _count: undefined
-    }))
-
-    // Resolve content from cloud storage (CDN) or fall back to DB content
-    const resolvedContent = await resolveArticleContent(article)
-
-    // Filter author's private data based on privacy settings
-    const filteredArticle = {
-      ...article,
-      content: resolvedContent, // Always return full content from best source
-      peerReviews: processedPeerReviews,
-      author: {
-        ...article.author,
-        email: article.author.showEmail ? article.author.email : undefined,
-        phone: article.author.showPhone ? article.author.phone : undefined,
-        showEmail: undefined,
-        showPhone: undefined,
-      },
-    }
+    const filteredArticle = await shapeArticle(article, userLikedReviewIds)
 
     return NextResponse.json({
       success: true,
@@ -323,6 +206,7 @@ export async function PUT(
         },
       },
     })
+    revalidateArticle(article.slug)
 
     return NextResponse.json({
       success: true,
@@ -391,6 +275,7 @@ export async function DELETE(
     await prisma.article.delete({
       where: { id: article.id }
     })
+    revalidateArticle(article.slug)
 
     return NextResponse.json({
       success: true,
