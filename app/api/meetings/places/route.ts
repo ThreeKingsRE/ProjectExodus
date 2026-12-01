@@ -12,7 +12,11 @@ export async function GET(request: NextRequest) {
   try {
     await ensureDirectory()
     await ensureFederal(); await ensureKnownSources()
-    return NextResponse.json({ success: true, data: q.trim().length >= 2 ? await searchPlaces(q) : [] })
+    // The same search gives the same places for everyone, so the CDN can answer repeats
+    return NextResponse.json(
+      { success: true, data: q.trim().length >= 2 ? await searchPlaces(q) : [] },
+      { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } },
+    )
   } catch (e) {
     console.error('Place search failed:', e)
     return NextResponse.json({ success: false, error: 'Search is unavailable right now.' }, { status: 500 })

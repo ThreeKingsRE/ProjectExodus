@@ -35,17 +35,28 @@ export async function seedDirectory(): Promise<{ total: number; added: number }>
 }
 
 let seeding: Promise<unknown> | null = null
+// Once a server instance has seen a seeded directory it never checks again, so a
+// Meetings page or API call no longer costs a full row count. `npm run meetings:seed`
+// (or the nightly cron) does the seeding; this stays as a safety net for a new database.
+let directoryReady = false
 /** First visit on an empty database loads the directory (a federal row alone is not enough). */
 export async function ensureDirectory(): Promise<void> {
-  const n = await prisma.jurisdiction.count()
-  if (n >= 1000) return
+  if (directoryReady) return
+  // "Is there a 1,000th row?" reads at most 1,000 index entries, unlike count() over ~39,000
+  const seeded = await prisma.jurisdiction.findFirst({ skip: 999, select: { id: true } })
+  if (seeded) { directoryReady = true; return }
   if (!seeding) seeding = seedDirectory().catch((e) => { console.error('Directory seed failed:', e) }).finally(() => { seeding = null })
   await seeding
 }
 
-export async function ensureFederal() {
+let federalId: string | null = null
+/** Make sure the federal row exists: a read once per server instance, a write only when missing. */
+export async function ensureFederal(): Promise<void> {
+  if (federalId) return
   const f = federalRow()
-  return prisma.jurisdiction.upsert({ where: { key: f.key }, create: f, update: {} })
+  const row = await prisma.jurisdiction.findUnique({ where: { key: f.key }, select: { id: true } })
+    ?? await prisma.jurisdiction.upsert({ where: { key: f.key }, create: f, update: {}, select: { id: true } })
+  federalId = row.id
 }
 
 const brief = (j: JurisdictionRow & { id: string }) => ({ id: j.id, slug: j.slug, kind: j.kind, label: placeLabel(j), subtitle: placeSubtitle(j), state: j.state })
@@ -54,8 +65,11 @@ export { brief as placeBrief }
 
 const KIND_ORDER: Record<string, number> = { TOWNSHIP: 0, PLACE: 0, COUNTY: 1, STATE: 2, FEDERAL: 3 }
 
+let stateList: { abbr: string; name: string }[] | null = null
 export async function searchPlaces(q: string, limit = 30): Promise<PlaceBrief[]> {
-  const states: { abbr: string; name: string }[] = (await prisma.jurisdiction.findMany({ where: { kind: 'STATE' }, select: { state: true, name: true } })).map((s: { state: string; name: string }) => ({ abbr: s.state, name: s.name }))
+  // The ~57 states and territories don't change, so read them once per server instance
+  const states = stateList?.length ? stateList
+    : (stateList = (await prisma.jurisdiction.findMany({ where: { kind: 'STATE' }, select: { state: true, name: true } })).map((s: { state: string; name: string }) => ({ abbr: s.state, name: s.name })))
   const { text, state } = parseSearch(q, states)
   if (!text && !state) return []
   const where: Record<string, unknown> = {}
@@ -255,9 +269,10 @@ export async function coverageStats() {
   const [places, upcoming, connected] = await Promise.all([
     prisma.jurisdiction.count(),
     prisma.meeting.count({ where: { startsAt: { gte: new Date() } } }),
-    prisma.meetingSource.groupBy({ by: ['jurisdictionId'], where: { enabled: true } }),
+    // Count in the database rather than returning one row per connected place
+    prisma.$queryRaw<{ n: bigint }[]>`SELECT COUNT(DISTINCT "jurisdictionId") AS n FROM "MeetingSource" WHERE "enabled" = true`,
   ])
-  return { places, connected: connected.length, upcoming }
+  return { places, connected: Number(connected[0]?.n ?? 0), upcoming }
 }
 
 // ── Phone calendar feed ─────────────────────────────────────────────────────
