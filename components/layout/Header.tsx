@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MENU_ICONS } from '@/components/layout/menuIcons'
 import { isItemActive, resolveMenu } from '@/lib/menu/layout'
@@ -549,13 +550,13 @@ export function Header() {
                   <Search className="w-5 h-5 text-[var(--foreground)]" />
                 </Link>
                 <Link
-                  href="/auth/signin"
+                  href="/auth/signin" rel="nofollow"
                   className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--muted)] bg-transparent"
                 >
                   Sign In
                 </Link>
                 <Link
-                  href="/auth/signup"
+                  href="/auth/signup" rel="nofollow"
                   className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
                 >
                   Get Started
@@ -615,14 +616,14 @@ export function Header() {
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
-                    href="/auth/signin"
+                    href="/auth/signin" rel="nofollow"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex h-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-sm font-semibold text-[var(--foreground)]"
                   >
                     Sign in
                   </Link>
                   <Link
-                    href="/auth/signup"
+                    href="/auth/signup" rel="nofollow"
                     onClick={() => setMobileMenuOpen(false)}
                     style={{ color: 'var(--primary-foreground)' }}
                     className="flex h-11 items-center justify-center rounded-xl bg-[var(--primary)] text-sm font-semibold"
@@ -642,7 +643,7 @@ export function Header() {
                       <MenuRow
                         key={it.id}
                         label={it.label}
-                        href={locked ? `/auth/signin?callbackUrl=${encodeURIComponent(it.href)}` : it.href}
+                        href={it.href}
                         icon={Icon}
                         active={isItemActive(it, pathname)}
                         locked={locked}
@@ -694,13 +695,9 @@ function MenuRow({ label, href, icon: Icon, active, locked, onNavigate, extra }:
   /** Decoration shown between the label and the arrow */
   extra?: React.ReactNode
 }) {
-  return (
-    <Link
-      href={href}
-      onClick={onNavigate}
-      aria-current={active ? 'page' : undefined}
-      className={`flex min-h-[52px] items-center gap-3 px-4 transition-colors active:bg-[var(--muted)] ${active ? 'bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]' : ''}`}
-    >
+  const className = `flex min-h-[52px] items-center gap-3 px-4 transition-colors active:bg-[var(--muted)] ${active ? 'bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]' : ''}`
+  const body = (
+    <>
       <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]'}`}>
         <Icon className="h-[18px] w-[18px]" />
       </span>
@@ -709,6 +706,9 @@ function MenuRow({ label, href, icon: Icon, active, locked, onNavigate, extra }:
       {locked
         ? <span className="flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><Lock className="h-3.5 w-3.5" />Sign in</span>
         : <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted-foreground)] opacity-70" />}
-    </Link>
+    </>
   )
+  // A locked item sends people to sign in and back here; crawlers only see one plain /auth/signin link
+  if (locked) return <SignInLink callbackUrl={href} onNavigate={onNavigate} className={className}>{body}</SignInLink>
+  return <Link href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={className}>{body}</Link>
 }

@@ -4,6 +4,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { HeartHandshake } from 'lucide-react'
 import { tzFor } from '@/lib/meetings/directory'
 import { PlaceSearch, type Place } from './PlaceSearch'
@@ -30,7 +31,7 @@ export function ContributeCard({ signedIn }: { signedIn: boolean }) {
       {!open ? (
         <button type="button" onClick={() => setOpen(true)} style={{ color: 'var(--primary-foreground)' }} className="no-min-size mt-3 inline-flex h-11 w-full items-center justify-center rounded-full bg-[var(--primary)] text-sm font-bold">Add a calendar or meetings</button>
       ) : !signedIn ? (
-        <p className="mt-3 rounded-xl bg-[var(--card)] p-3 text-sm"><Link href="/auth/signin?callbackUrl=/meetings" className="font-bold text-[var(--primary)] underline">Sign in</Link> to add a calendar. It takes a minute.</p>
+        <p className="mt-3 rounded-xl bg-[var(--card)] p-3 text-sm"><SignInLink callbackUrl="/meetings" className="font-bold text-[var(--primary)] underline">Sign in</SignInLink> to add a calendar. It takes a minute.</p>
       ) : (
         <div className="mt-3 space-y-3">
           <PlaceSearch onPick={(p) => { setPlace(p); setDone(false) }} placeholder="Find the town, county or school district" autoFocus />

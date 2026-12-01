@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ClipboardList, Eye, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
@@ -37,8 +38,7 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false }:
 /** The same saved overview works for any initiative whose creator enables public view. */
 export function PublicInitiativeOverview({ project, previews = [] }: { project: PublicProject; previews?: PreviewItem[] }) {
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
-  const signIn = `/auth/signin?callbackUrl=${encodeURIComponent(path)}`
-  const contact = `/auth/signin?callbackUrl=${encodeURIComponent(`/messages/${project.organizer.id}`)}`
+  const contact = `/messages/${project.organizer.id}`
   return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
     {project.coverImage && <img src={project.coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover" />}
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
@@ -51,8 +51,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         <p className="mt-3 sm:mt-5 text-xs sm:text-sm">Posted by {project.organizer.name} · {project.participants} {project.participants === 1 ? 'participant' : 'participants'}</p>
         <div className="mt-4 sm:mt-7 flex flex-wrap gap-2 sm:gap-3 [&>:not(dialog)]:!px-3 [&>:not(dialog)]:!py-2 [&>:not(dialog)]:!text-xs [&>:not(dialog)]:!rounded-lg sm:[&>:not(dialog)]:!px-5 sm:[&>:not(dialog)]:!py-3 sm:[&>:not(dialog)]:!text-base sm:[&>:not(dialog)]:!rounded-xl [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-[17px] sm:[&_svg]:!h-[17px]">
           {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary-foreground)' }} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold"><ClipboardList size={17} /> Take the survey</a>}
-          <Link href={signIn} style={project.surveyUrl ? undefined : { color: 'var(--primary-foreground)' }} className={project.surveyUrl ? 'inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold' : 'inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold'}><Users size={17} /> Follow this initiative <ArrowRight size={17} /></Link>
-          <Link href={contact} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold"><MessageSquare size={17} /> Message the organizer</Link>
+          <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--primary-foreground)' }} className={project.surveyUrl ? 'inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold' : 'inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold'}><Users size={17} /> Follow this initiative <ArrowRight size={17} /></SignInLink>
+          <SignInLink callbackUrl={contact} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold"><MessageSquare size={17} /> Message the organizer</SignInLink>
           <InitiativeShare slug={project.slug} name={project.name} />
         </div>
       </div>
@@ -78,13 +78,13 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
               </li>
             ))}
           </ul>
-          <Link href={signIn} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to like, comment, and follow <ArrowRight size={17} /></Link>
+          <SignInLink callbackUrl={path} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to like, comment, and follow <ArrowRight size={17} /></SignInLink>
         </section>
       )}
       <aside className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-xl font-black"><Lock size={20} /> Join the conversation</h2>
         <p className="mt-4 leading-7 text-[var(--muted-foreground)]">This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team's workspace is for collaborators the organizer invites; followers can ask to join.</p>
-        <Link href={signIn} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to get involved <ArrowRight size={17} /></Link>
+        <SignInLink callbackUrl={path} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to get involved <ArrowRight size={17} /></SignInLink>
       </aside>
     </div>
   </main>

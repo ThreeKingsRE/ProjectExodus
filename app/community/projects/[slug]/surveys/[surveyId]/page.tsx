@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Loader2, CheckCircle2, ArrowLeft, Send, Eye } from 'lucide-react'
@@ -93,9 +94,9 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
           <CardContent className="p-8 text-center space-y-4">
             <p className="font-bold">{loadError.message}</p>
             {loadError.needsSignIn && (
-              <Link href={`/auth/signin?callbackUrl=${encodeURIComponent(`/community/projects/${slug}/surveys/${surveyId}`)}`}>
+              <SignInLink callbackUrl={`/community/projects/${slug}/surveys/${surveyId}`}>
                 <Button className="font-bold">SIGN IN</Button>
-              </Link>
+              </SignInLink>
             )}
           </CardContent>
         </Card>

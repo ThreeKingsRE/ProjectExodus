@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import { Bell, BellRing, ChevronLeft, ChevronRight, Loader2, X } from 'lucide-react'
 import { holidaysBetween } from '@/lib/meetings/holidays'
 import type { MeetingView } from '@/lib/meetings/server'
@@ -76,10 +77,10 @@ export default function MeetingsHome() {
 
       <PlaceSearch onPick={addPlace} placeholder="Add a state, county, city or town" />
       <p className="-mt-2 text-xs text-[var(--muted-foreground)]">Or <Link href="/meetings/browse" className="font-semibold text-[var(--primary)] underline">browse by state</Link>.</p>
-      {note && <p role="status" className="rounded-xl bg-[var(--muted)] p-2.5 text-xs">{note} {!me?.signedIn && <Link href="/auth/signin?callbackUrl=/meetings" className="font-semibold text-[var(--primary)] underline">Sign in</Link>}</p>}
+      {note && <p role="status" className="rounded-xl bg-[var(--muted)] p-2.5 text-xs">{note} {!me?.signedIn && <SignInLink callbackUrl="/meetings" className="font-semibold text-[var(--primary)] underline">Sign in</SignInLink>}</p>}
 
       {me && !me.signedIn && isDefault && (
-        <p className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--muted-foreground)]"><strong className="text-[var(--foreground)]">Showing the federal default.</strong> <Link href="/auth/signin?callbackUrl=/meetings" className="font-semibold text-[var(--primary)] underline">Sign in</Link> to choose your own towns. Your calendar is saved to your account.</p>
+        <p className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--muted-foreground)]"><strong className="text-[var(--foreground)]">Showing the federal default.</strong> <SignInLink callbackUrl="/meetings" className="font-semibold text-[var(--primary)] underline">Sign in</SignInLink> to choose your own towns. Your calendar is saved to your account.</p>
       )}
 
       <ContributeCard signedIn={!!me?.signedIn} />

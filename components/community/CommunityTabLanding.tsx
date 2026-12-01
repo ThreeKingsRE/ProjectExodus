@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SignInLink } from '@/components/auth/SignInLink'
 import type { ReactNode } from 'react'
 import { ArrowRight, ChevronDown, Lock, MessageSquare, Rocket, Waves } from 'lucide-react'
 
@@ -37,9 +38,9 @@ export function CommunityTabLanding({ tab, children }: { tab: keyof typeof tabs;
           <h1 className={`font-black tracking-tight sm:text-6xl ${children ? 'text-[1.75rem] leading-tight' : 'text-4xl'}`}>{content.title}</h1>
           <p className={`mx-auto max-w-2xl leading-relaxed text-[var(--muted-foreground)] ${children ? 'mt-3 text-sm sm:mt-6 sm:text-lg' : 'mt-6 text-lg'}`}>{content.description}</p>
           <div className={`flex flex-wrap justify-center gap-2 sm:gap-3 ${children ? 'mt-5 sm:mt-9' : 'mt-9'}`}>
-            <Link href={`/auth/signin?callbackUrl=${encodeURIComponent(content.href)}`} style={{ color: 'var(--primary-foreground)' }} className={`inline-flex items-center gap-2 rounded-full bg-[var(--primary)] font-bold hover:opacity-90 ${children ? 'px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base' : 'px-6 py-3'}`}>
+            <SignInLink callbackUrl={content.href} style={{ color: 'var(--primary-foreground)' }} className={`inline-flex items-center gap-2 rounded-full bg-[var(--primary)] font-bold hover:opacity-90 ${children ? 'px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base' : 'px-6 py-3'}`}>
               Sign in to participate <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 sm:h-[18px] sm:w-[18px]" />
-            </Link>
+            </SignInLink>
             <Link href="/auth/signup" className={`inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)] font-bold hover:border-[var(--primary)] ${children ? 'px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-base' : 'px-6 py-3'}`}>Join the community</Link>
           </div>
           {children && (
