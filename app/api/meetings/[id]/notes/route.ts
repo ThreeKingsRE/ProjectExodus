@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
+import { revalidatePlace } from '@/lib/meetings/revalidate'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
 import { parseNote } from '@/lib/meetings/input'
 
@@ -20,7 +21,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   const { id } = await params
   const content = parseNote((await request.json().catch(() => ({}))).content)
   if (!content) return NextResponse.json({ success: false, error: 'Write something first.' }, { status: 400 })
-  if (!(await prisma.meeting.findUnique({ where: { id }, select: { id: true } }))) return NextResponse.json({ success: false, error: 'Meeting not found.' }, { status: 404 })
+  const meeting = await prisma.meeting.findUnique({ where: { id }, select: { jurisdiction: { select: { slug: true } } } })
+  if (!meeting) return NextResponse.json({ success: false, error: 'Meeting not found.' }, { status: 404 })
   const n = await prisma.meetingNote.create({ data: { meetingId: id, userId: session.user.id, content }, select: { id: true, content: true, createdAt: true, user: { select: { id: true, name: true } } } })
+  revalidatePlace(meeting.jurisdiction.slug) // the page shows each meeting's note count
   return NextResponse.json({ success: true, data: n }, { status: 201 })
 }

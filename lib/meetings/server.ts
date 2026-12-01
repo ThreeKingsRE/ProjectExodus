@@ -11,6 +11,7 @@ import { parseRochesterMeetings, ROCHESTER_KEY, ROCHESTER_LIST, ROCHESTER_REF } 
 import { legistarGuesses, looksLikeThisPlace } from './guess'
 import { findCalendarLinks, looksLikeCalendar, looksLikeHtml } from './discover'
 import { expandEvents, parseIcs } from '@/lib/calendar/ics'
+import { revalidatePlace } from './revalidate'
 
 const DAY = 86400000
 
@@ -154,7 +155,7 @@ async function rochesterMeetings(now: Date, to: Date): Promise<MeetingInput[]> {
 
 /** Pull a source’s meetings (a year back, 150 days ahead) and keep the database in step with it. */
 export async function refreshSource(sourceId: string): Promise<{ count: number; error: string | null }> {
-  const src = await prisma.meetingSource.findUnique({ where: { id: sourceId }, include: { jurisdiction: { select: { id: true, state: true, key: true } } } })
+  const src = await prisma.meetingSource.findUnique({ where: { id: sourceId }, include: { jurisdiction: { select: { id: true, state: true, key: true, slug: true } } } })
   if (!src || !src.enabled) return { count: 0, error: null }
   const tz = src.timezone || tzFor(src.jurisdiction.state)
   const from = new Date(Date.now() - 365 * DAY), to = new Date(Date.now() + 150 * DAY)
@@ -195,10 +196,12 @@ export async function refreshSource(sourceId: string): Promise<{ count: number; 
       await prisma.meeting.deleteMany({ where: { sourceId: src.id, startsAt: { gte: new Date(), lt: to }, externalId: { notIn: found.map((m) => m.externalId) } } })
     }
     await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: null, ...(rochester ? { label: 'City of Rochester official meetings' } : {}) } })
+    revalidatePlace(src.jurisdiction.slug)
     return { count: found.length, error: null }
   } catch (e) {
     const error = e instanceof Error ? e.message.slice(0, 300) : 'Refresh failed'
     await prisma.meetingSource.update({ where: { id: src.id }, data: { lastFetchedAt: new Date(), lastError: error } }).catch(() => {})
+    revalidatePlace(src.jurisdiction.slug) // the page shows each calendar's last error
     return { count: 0, error }
   }
 }

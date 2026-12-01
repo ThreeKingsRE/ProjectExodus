@@ -3,7 +3,7 @@
 // One meeting: when, what, and (tap to open) every link: join, agenda, minutes,
 // recording, the official page. Members can fill in a missing link or add a summary.
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronDown, CircleSlash, ExternalLink, FileText, MapPin, MessageSquarePlus, Plus, ShieldCheck, Video } from 'lucide-react'
 import type { MeetingView } from '@/lib/meetings/server'
 import { dayKey, whenText } from './format'
@@ -14,6 +14,8 @@ const link = 'no-min-size inline-flex h-9 items-center gap-1.5 rounded-full bg-[
 
 export function MeetingRow({ m: initial, signedIn, showPlace = false }: { m: MeetingView; signedIn: boolean; showPlace?: boolean }) {
   const [m, setM] = useState(initial)
+  // A member's join link arrives after the cached page loads
+  useEffect(() => { if (initial.joinUrl) setM((x) => (x.joinUrl ? x : { ...x, joinUrl: initial.joinUrl })) }, [initial.joinUrl])
   const [open, setOpen] = useState(false)
   const [notes, setNotes] = useState<Note[] | null>(null)
   const [note, setNote] = useState('')
