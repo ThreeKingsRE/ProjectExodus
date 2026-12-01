@@ -2,13 +2,18 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { auth } from '@/auth'
+import { cache } from 'react'
 import { loadPortfolio } from '@/lib/career/server'
 import PortfolioView from './PortfolioView'
+
+// One load per request and viewer: a signed-out visit used to load the portfolio twice
+// (metadata, then page)
+const getPortfolio = cache((handle: string, viewerId: string | null) => loadPortfolio(handle, viewerId))
 
 type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ tab?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await loadPortfolio((await params).handle, null)
+  const p = await getPortfolio((await params).handle, null)
   if (!p) return { title: 'Portfolio not found' }
   const cover = p.work.find((w) => w.photos[0])?.photos[0]?.url
   return {
@@ -22,7 +27,7 @@ export default async function CareerPortfolioPage({ params, searchParams }: Prop
   const { handle } = await params
   const tab = (await searchParams).tab === 'tagged' ? 'tagged' : 'work'
   const session = await auth()
-  const data = await loadPortfolio(handle, session?.user?.id)
+  const data = await getPortfolio(handle, session?.user?.id ?? null)
   if (!data) notFound()
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">

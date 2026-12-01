@@ -11,8 +11,9 @@ export async function GET(request: NextRequest) {
   if (!rl.success) return rateLimitResponse(rl.reset)
   const sp = request.nextUrl.searchParams
   const from = new Date(sp.get('from') ?? ''), to = new Date(sp.get('to') ?? '')
-  if (isNaN(+from) || isNaN(+to) || +to <= +from || +to - +from > 400 * 86400000) {
-    return NextResponse.json({ success: false, error: 'Give a valid date range (up to a year).' }, { status: 400 })
+  // The calendar asks for one month's grid (six weeks); three months is the most one request may load
+  if (isNaN(+from) || isNaN(+to) || +to <= +from || +to - +from > 93 * 86400000) {
+    return NextResponse.json({ success: false, error: 'Give a valid date range (up to three months).' }, { status: 400 })
   }
   const session = await auth()
   const me = session?.user?.id ?? null

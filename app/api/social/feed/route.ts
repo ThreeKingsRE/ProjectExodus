@@ -8,8 +8,9 @@ export async function GET(request: Request) {
   try {
     const session = await auth()
     const { searchParams } = new URL(request.url)
-    const page = parseInt(searchParams.get('page') || '1')
-    const limit = parseInt(searchParams.get('limit') || '20')
+    // Page size is capped so one request can't load the whole feed
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1') || 1)
+    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '20') || 20))
     const skip = (page - 1) * limit
     // Discussions tabs and filters
     const tab = searchParams.get('tab') // following | saved | meetings | past
