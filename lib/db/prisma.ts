@@ -21,7 +21,8 @@ try {
       datasourceUrl: process.env.DATABASE_URL,
     })
 
-  if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+  // Keep one client per instance everywhere (in development this also survives hot reloads)
+  globalForPrisma.prisma = prisma
 } catch (e) {
   // During build time when Prisma client isn't generated, provide a mock
   console.warn('Prisma client not initialized. Using mock for build time.')
