@@ -1,9 +1,8 @@
-import { auth } from '@/auth'
 import { CommunityTabLanding } from '@/components/community/CommunityTabLanding'
+import { MemberSwap } from '@/components/community/MemberSwap'
 import DiscussionsContent from './DiscussionsContent'
 
-export default async function Page() {
-  const session = await auth()
-  if (!session?.user?.id) return <CommunityTabLanding tab="discussions" />
-  return <DiscussionsContent />
+// Cached for everyone; members get their view in the browser (see MemberSwap)
+export default function Page() {
+  return <MemberSwap guest={<CommunityTabLanding tab="discussions" />} member={<DiscussionsContent />} />
 }
