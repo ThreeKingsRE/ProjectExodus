@@ -2,7 +2,7 @@
 
 Draft for review, November 26 2026. Concept research by the initiative organizer and collaborators. Not an approved RIT project, bid or permit set. Every figure is an estimate from the feasibility model unless it says otherwise, and each section names where to check it.
 
-Latest working files: feasibility model v24.2 (System 3E stacked at the maker's speed) with its wood-frame comparison plan, material list v2, the System 3E vs wood frame life cycle v2 and pitch deck v28 with the model v24.3 numbers (November 26 2026). Every earlier version is listed in version-history.md.
+Latest working files: feasibility model v24.4 (System 3E stacked at the maker's speed, with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2 and pitch deck v29 (December 1 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from model v24.4 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
 
 ## 1. What happens to Riverknoll
 
@@ -135,8 +135,52 @@ The realistic route for the initiative: Projxodus as initiator and advocate; an 
 
 ## 8. Still to confirm
 
-RIT's decommissioning plan, asbestos survey and budget; the current bed inventory; utility as-builts and capacity; Henrietta zoning; contractor pricing; a System 3E USA quote, US plant and freight; code acceptance of the European fire test; prices from the local suppliers; and whether any grant program accepts student housing.
+RIT's decommissioning plan, asbestos survey and budget; the current bed inventory; utility as-builts and capacity; Riverknoll's original 1960s Town approval and opening year; the Town of Henrietta's reading of campus student housing as a college use under R-1-15; contractor pricing; a System 3E USA quote, US plant and freight; code acceptance of the European fire test; prices from the local suppliers; and whether any grant program accepts student housing.
 
 ## All options
 
 See options-compared.md for every titled option with its cost per bed, RIT's share, status, main risk and where to check it.
+
+## Henrietta zoning (checked November 27, 2026)
+
+- Town of Henrietta zoning map (MapLink, he0056.zoninghub.com): the RIT campus around Riverknoll is in the R-1-15 district; the main RIT parcel is split between I Industrial and R-1-15. Riverknoll's own parcel was not looked up.
+- Town Code Chapter 295 (ecode360 and ZoningHub text): § 295-7A(6) allows institutions of higher education in R-1, with no building within 50 ft of an adjoining lot line; § 295-7C bars unlisted uses; multiple dwellings need R-2-15, B-2 or a mixed-use overlay plus a Town Board special use permit (§ 295-7B(4), § 295-13).
+- § 295-8 height: 2 stories, institutions up to 35 ft, taller by Town Board special use permit after a public hearing. Precedents: RIT Research Building, 54 ft (2023), and Music Performance Theater, 86.5 ft (2022).
+- § 295-9 coverage 25%; § 295-10 setbacks 40 or 60 ft front, 8 ft side, 10 ft rear.
+- 6 NYCRR 617.4 (SEQR): 180 units sits under the 200-unit Type I threshold, so likely Unlisted.
+- Full check table and approvals list: model v24.3, Zoning tab.
+
+## Riverknoll history (checked November 27, 2026)
+
+- RIT Archives, Henrietta Campus planning documents (RITArc-0146): trustees voted November 20, 1961 to move; about 1,300 acres of Henrietta farmland; ground broken November 2, 1964; first classes September 1968; about $60M including residence halls.
+- Rochester Beacon, "RIT's decisive moment" (November 21, 2018): land at about $1,000 an acre from donor gifts; the rest from New York State Dormitory Authority bonds; campus dedicated October 1968.
+- RIT Archives, Married Student Housing collection (RITArc-0193, circa 1965-1977): Riverknoll and Perkins Green were built "because of demand for on campus housing for married students and staff"; Riverknoll had 275 apartments and townhouses; by 2011 mostly undergraduates.
+- Reporter (November 9, 2026), RochesterFirst (November 10, 2026), 13WHAM (November 2026): RIT says continued investment "is neither feasible nor sustainable"; closes after spring 2027; residents report power failures and disrepair.
+- Town of Henrietta: Zoning Board of Appeals first set up August 7, 1946 (Town FAQ); prior Zoning Ordinance adopted June 2, 1954; current Chapter 295 adopted July 19, 1978 (code history note and savings clause).
+- Town Code § 295-47: a use lawful before the chapter may continue; lost after one year of discontinuance; buildings damaged over 50% are rebuilt to current rules.
+- New York courts: Cornell University v. Bagnardi, 68 N.Y.2d 583 (1986), and Trustees of Union College v. Schenectady City Council, 91 N.Y.2d 161 (1997): towns may not wholly exclude educational uses from residential zones and must weigh them case by case. Neither settles whether student housing always counts as educational use.
+- Not found: who designed or financed Riverknoll specifically, its exact opening year, and its original Town approval. Next sources: Town Clerk and Planning Board records from the late 1960s, RIT Archives (RITArc-0193 in person), and Monroe County property records.
+- Full table: model v24.3, Zoning tab (History rows).
+
+## Approvals budget and timeline (checked November 27, 2026; model v24.4)
+
+- Why the Town reviews RIT's land: NY Town Law 261 (zoning power over all private land) and 274-a (site plan review); Cornell University v. Bagnardi, 68 N.Y.2d 583 (1986), limits exclusion of colleges, not review. State-owned campuses (SUNY) are exempt from local zoning; RIT is private.
+- Precedent: DASNY 2019 SEQR record for RIT's Riverknoll renovation (DASNY lead agency, negative declaration; states Riverknoll was constructed in 1970) and DASNY 2022 RIT project record; RIT also won Town Board height permits in 2022 and 2023.
+- Town fees: Town of Henrietta fee schedule, ecode360.com/8226730 (latest amendment shown 9-13-2023, effective 1-1-2024; confirm current). Building permit $0.50 a sq ft; large project surcharge 0.8% of construction value if classed commercial; site plan, special use permit, certificates of occupancy, fire, plumbing, rental unit, erosion control inspections, zoning compliance letter $50, demolition per building.
+- Stormwater: Henrietta Code ch. 236 Article III, ecode360.com/8582851 (SWPPP acceptance before final site plan, financial guarantee); DEC Construction General Permit (eNOI, written OK to disturb more than 5 acres); ECL 72-0602 (initial and annual per-acre fees).
+- Environmental review: 6 NYCRR Part 617; 617.4(b)(6)(v) Type I over 100,000 sq ft; 617.6 lead agency within 30 days, determination within 20 days after; 617.20 Full EAF.
+- Historic review: NY Parks, Recreation and Historic Preservation Law 14.09, via CRIS (about 30 days).
+- County referral: General Municipal Law 239-m (near the town line on the Genesee River and county or state roads).
+- Boards: Henrietta Planning Board meets 3rd Tuesday, submittals about 5 weeks ahead; ZBA monthly with a 5-week closing date; hearings and decisions within 62 days (Town Law 274-a, 267-a).
+- Asbestos and demolition: 12 NYCRR Part 56 (Industrial Code Rule 56: survey, 10-day notice); 40 CFR 61 Subpart M (EPA asbestos NESHAP).
+- RIT trustees meet several times a year (RIT Reporter coverage of trustee meetings).
+- Result: base adds $1.48M (2026 $), $2.13M all in; $231,125 a bed; $287.87/sf buildings, $569.55/sf all in. A one-year delay adds about $7.7M. Full tables: model v24.4, Approvals_Budget and Approvals_Timeline tabs.
+
+## Phased approvals: approve once or phase by phase (checked November 27, 2026; model v24.4 Approvals_Budget Part F)
+
+- SEQR treats all phases as one action. 6 NYCRR 617.2(aj) defines segmentation; 617.3(g) says "the entire set of activities or steps must be considered the action" and 617.3(g)(1) allows a segmented review only if the lead agency shows it is "clearly no less protective of the environment". 617.3(g)(2): one draft and one final EIS can cover a multi-step action. 617.7(c)(2): the review must weigh any long-range plan the action is part of. Source: DEC's reproduction of Part 617 (rev. April 24, 2026, effective June 11, 2026), https://dec.ny.gov/sites/default/files/2026-08/part617seqr.pdf ; SEQR Handbook 4th ed. (2020), https://extapps.dec.ny.gov/docs/permits_ej_operations_pdf/seqrhandbook.pdf (Ch. 1 §C: no site clearing or demolition until SEQR is done for the whole project).
+- Later phases: under a full EIS, a supplement is needed only for changes, new information or changed circumstances (617.9(a)(7)). Under a generic EIS, later actions inside its conditions need no further SEQR (617.10(d)(1), read in summary; verify against official text). The rules we read set no fixed life for a negative declaration after approval; ask counsel.
+- 617.2(ah): "residential" excludes dormitories, which affects which Type I thresholds apply. Phase totals are counted together.
+- Henrietta site plan stages and expiry: ecode360.com/8662408 (sketch and preliminary optional; final required before a building permit; lapses unless work has materially commenced within 1 year of the building permit or 36 months of final approval; preliminary checklist includes a construction phasing diagram; changes over 20% or 2,000 sq ft go back to the Planning Board). A second section, ecode360.com/8225842, says a site plan expires after 1 year unless a building permit is applied for, with 6-month extensions. The two conflict; the Town must confirm.
+- Henrietta special use permits are granted by the Town Board after a public hearing (henrietta.org/node/14441). No expiry stated.
+- Verdict used on the page: one SEQR, one site plan with a phasing diagram, one height permit for every 3-story row; then a building permit per phase. Repeating approvals in 4 more rounds would cost about $0.4M (rough estimate, Part F) and risk a year's slip per round.

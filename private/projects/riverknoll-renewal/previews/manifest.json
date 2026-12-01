@@ -1,13 +1,22 @@
 {
   "items": [
     {
+      "id": "pitch-v29",
+      "title": "Pitch deck v29 (current): approvals and timeline",
+      "group": "Pitch decks",
+      "kind": "pages",
+      "pages": 33,
+      "summary": "Matches model v24.4: about $172M for 744 beds with Town, state and county approvals included, $231k a bed, $292 a sq ft for a two-story row. New approvals slide: $1.5M in 2026 dollars, one site plan for every phase, 15 steps to the fall 2029 pilot.",
+      "current": true
+    },
+    {
       "id": "pitch-v28",
-      "title": "Pitch deck v28 (current): slab with vinyl and timber upper floors",
+      "title": "Pitch deck v28",
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 32,
-      "summary": "Matches model v24.3: about $170M for 744 beds, $228k a bed, $292 a sq ft for a two-story row, timber upper floors; System 3E about $1.7M more than a code-compliant wood-frame building.",
-      "current": true
+      "summary": "Matches model v24.3: about $170M for 744 beds, $228k a bed, $292 a sq ft for a two-story row, timber upper floors; System 3E about $1.7M more than a code-compliant wood-frame building. Replaced by v29.",
+      "current": false
     },
     {
       "id": "pitch-v27",
@@ -96,7 +105,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.4.json",
-      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.2M all in) and a 15-step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page.",
+      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.1M all in) and a 15-step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page. Fix Dec 1 2026: the 444, 513 and 871-bed cases now carry the same approvals cost ($94.3M, $111.1M and $191.3M).",
       "current": true
     },
     {

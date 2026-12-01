@@ -4,7 +4,9 @@ Every model, deck and study we have made, oldest to newest, so anyone can see ho
 
 ## Latest version (start here)
 
-- **Feasibility model v24.4** (Nov 27, 2026): adds what the Town, state and county approvals cost (fees, environmental review, legal, hearings, stormwater guarantee: $1.48M in 2026 dollars on top of the design allowance, about $2.2M all in) and a 15-step approvals timeline from today to the fall 2029 pilot, with one site plan approval for all phases and a building permit per phase. 744 beds, **$172.0M, $231,125 a bed**; **$288 a sq ft** for the buildings and **$570 a sq ft** all in; RIT's net share about $121.5M (71%). Fix the same day: every comparison plan now carries the same approvals cost as the base, so the wood-frame plan is **$170.2M, $228,808 a bed, $564 all in**, System 3E from Poland $182.9M and prefab panels $171.2M. Adds a Page_Tables tab that the public page reads as live tables.
+- **Pitch deck v29** (Dec 1, 2026): the v24.4 numbers, approvals included: about $172M for 744 beds, $231k a bed, $292 a sq ft for a two-story row, $6.5M in year 1. Adds an approvals slide ($1.5M in 2026 dollars, one site plan and one height permit for every phase, 15 steps to the fall 2029 pilot, about $7.7M if the pilot slips a year).
+- **Model v24.4 fix** (Dec 1, 2026): the 444, 513 and 871-bed cases now carry the same approvals cost as the 744-bed base: $94.3M ($212,444 a bed), $111.1M ($216,552) and $191.3M ($219,654). The 744-bed base is unchanged.
+- **Feasibility model v24.4** (Nov 27, 2026): adds what the Town, state and county approvals cost (fees, environmental review, legal, hearings, stormwater guarantee: $1.48M in 2026 dollars on top of the design allowance, about $2.1M all in) and a 15-step approvals timeline from today to the fall 2029 pilot, with one site plan approval for all phases and a building permit per phase. 744 beds, **$172.0M, $231,125 a bed**; **$288 a sq ft** for the buildings and **$570 a sq ft** all in; RIT's net share about $121.5M (71%). Fix the same day: every comparison plan now carries the same approvals cost as the base, so the wood-frame plan is **$170.2M, $228,808 a bed, $564 all in**, System 3E from Poland $182.9M and prefab panels $171.2M. Adds a Page_Tables tab that the public page reads as live tables.
 
 Earlier, on Nov 26, 2026:
 
@@ -64,7 +66,8 @@ Dollar figures are total project cost ("uses") in nominal dollars unless noted.
 | v25 | Nov 26, 2026 | v22 numbers: System 3E prebuilt panels in the base, $159.3M, $214k a bed. |
 | v26 | Nov 26, 2026 | v24 numbers: whole building in System 3E perlite blocks, $177.0M, $238k a bed, with the fire test, insulation and local sourcing findings. |
 | v27 | Nov 26, 2026 | v24.2 numbers: System 3E stacked at the maker's speed, $173.7M, $233k a bed, $299 a sq ft for a two-story row; about $5.6M more than a code-compliant wood-frame building. |
-| **v28 (latest)** | Nov 26, 2026 | v24.3 numbers: slab with vinyl plank and timber upper floors, $169.8M, $228k a bed, $292 a sq ft for a two-story row; System 3E about $1.7M more than a code-compliant wood-frame building. |
+| v28 | Nov 26, 2026 | v24.3 numbers: slab with vinyl plank and timber upper floors, $169.8M, $228k a bed, $292 a sq ft for a two-story row; System 3E about $1.7M more than a code-compliant wood-frame building. |
+| **v29 (latest)** | Dec 1, 2026 | v24.4 numbers, approvals included: $172.0M, $231k a bed, $292 a sq ft for a two-story row; new approvals slide (one site plan for every phase, 15 steps to the fall 2029 pilot). |
 
 ## Written study
 

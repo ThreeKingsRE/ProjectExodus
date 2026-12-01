@@ -2,7 +2,7 @@
 
 Draft for review, November 26 2026. Concept research by the initiative organizer and collaborators. Not an approved RIT project, bid or permit set. Every figure is an estimate from the feasibility model unless it says otherwise, and each section names where to check it.
 
-Latest working files: feasibility model v24.4 (System 3E stacked at the maker's speed, with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2 and pitch deck v28 (November 29 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from model v24.4 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
+Latest working files: feasibility model v24.4 (System 3E stacked at the maker's speed, with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2 and pitch deck v29 (December 1 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from model v24.4 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
 
 ## 1. What happens to Riverknoll
 
