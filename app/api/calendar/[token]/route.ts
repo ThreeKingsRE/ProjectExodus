@@ -14,11 +14,20 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const clean = token.replace(/\.ics$/, '')
     if (!/^[a-f0-9]{48}$/.test(clean)) return new NextResponse('Not found', { status: 404 })
 
-    const project = await prisma.project.findFirst({
-      where: { layoutConfig: { path: ['calendarFeedToken'], equals: clean } },
+    // Indexed column first. Links made before the column existed live only in
+    // layoutConfig: find those once by the JSON path and copy the token across.
+    let project = await prisma.project.findFirst({
+      where: { calendarFeedToken: clean },
       select: { id: true, name: true, slug: true },
     })
-    if (!project) return new NextResponse('Not found', { status: 404 })
+    if (!project) {
+      project = await prisma.project.findFirst({
+        where: { layoutConfig: { path: ['calendarFeedToken'], equals: clean } },
+        select: { id: true, name: true, slug: true },
+      })
+      if (!project) return new NextResponse('Not found', { status: 404 })
+      await prisma.project.update({ where: { id: project.id }, data: { calendarFeedToken: clean } }).catch(() => {})
+    }
 
     const since = new Date(Date.now() - 180 * DAY)
     const [items, members] = await Promise.all([
