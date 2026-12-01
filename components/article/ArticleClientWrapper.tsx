@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -59,6 +59,8 @@ interface ArticleClientWrapperProps {
       }
     }
   }
+  /** The body already converted and sanitized on the server, so it is in the page's HTML */
+  bodyHtml?: string
 }
 
 // Star Rating Display Component
@@ -80,7 +82,7 @@ function StarRatingDisplay({ value, size = 'sm' }: { value: number; size?: 'sm' 
   )
 }
 
-export function ArticleClientWrapper({ article }: ArticleClientWrapperProps) {
+export function ArticleClientWrapper({ article, bodyHtml }: ArticleClientWrapperProps) {
   const { data: session } = useSession()
   const router = useRouter()
   const [reviews, setReviews] = useState(article.peerReviews || [])
@@ -91,6 +93,26 @@ export function ArticleClientWrapper({ article }: ArticleClientWrapperProps) {
 
   // Check if current user is the author
   const isAuthor = session?.user?.id === article.authorId
+
+  // The page is cached for everyone, so a signed-in reader's own likes (and fresh like
+  // counts) are fetched here rather than baked into the page.
+  const viewerId = session?.user?.id
+  useEffect(() => {
+    const ids = (article.peerReviews || []).map((r: { id: string }) => r.id)
+    if (!viewerId || ids.length === 0) return
+    let cancelled = false
+    fetch(`/api/articles/${article.id}/reviews/like?reviewIds=${ids.join(',')}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const likes: Record<string, { liked: boolean; likeCount: number }> | undefined = data?.data
+        if (cancelled || !likes) return
+        setReviews((prev: any[]) => prev.map((r) => (likes[r.id] ? { ...r, liked: likes[r.id].liked, likeCount: likes[r.id].likeCount } : r)))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [viewerId, article.id, article.peerReviews])
 
   // Pull footnotes out of the article body so they render in a sidebar
   // widget instead of getting buried at the bottom of the body content.
@@ -179,7 +201,7 @@ export function ArticleClientWrapper({ article }: ArticleClientWrapperProps) {
         <Card className="bg-[var(--card)] border-2 border-[var(--border)]">
           <CardContent className="p-6 sm:p-8 md:p-12 select-text">
             {bodyWithoutFootnotes ? (
-              <MarkdownContent content={bodyWithoutFootnotes} />
+              <MarkdownContent content={bodyWithoutFootnotes} html={bodyHtml} />
             ) : (
               <p className="text-lg font-medium leading-relaxed text-theme-muted">
                 {article.excerpt || 'Article content coming soon...'}

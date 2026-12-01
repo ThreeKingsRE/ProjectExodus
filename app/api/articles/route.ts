@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { revalidateArticle } from '@/lib/articles/revalidate'
 import { PRIVATE_NO_STORE, publicCache } from '@/lib/http/cache'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
@@ -478,6 +479,8 @@ export async function POST(request: NextRequest) {
         },
       },
     })
+    // A page cached as "not found" under this slug must not linger once the article exists
+    revalidateArticle(article.slug)
 
     // Award stock points for published articles
     if (article.status === 'PUBLISHED') {
