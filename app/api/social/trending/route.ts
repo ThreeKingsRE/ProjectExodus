@@ -17,7 +17,11 @@ export async function GET(request: NextRequest) {
       select: {
         hashtags: true,
         content: true
-      }
+      },
+      // The newest 2,000 posts are plenty to rank the top 10 tags, and keep this read
+      // from growing with every post the community writes
+      orderBy: { createdAt: 'desc' },
+      take: 2000
     })
 
     // Count hashtags from the hashtags array field

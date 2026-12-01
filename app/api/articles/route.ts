@@ -153,6 +153,9 @@ export async function GET(request: NextRequest) {
             content: true,
             contentUrl: true,
             contentPublicId: true,
+            // Lesson tabs and quizzes are read by the Learn routes, never from this list
+            moduleTabs: true,
+            quizQuestions: true,
           },
           include: {
             category: true,
