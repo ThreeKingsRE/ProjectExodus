@@ -1,11 +1,9 @@
 import NextAuth from "next-auth"
-import { prisma } from "@/lib/db"
 import Credentials from "next-auth/providers/credentials"
 import Google from "next-auth/providers/google"
 import GitHub from "next-auth/providers/github"
 import Facebook from "next-auth/providers/facebook"
 import Apple from "next-auth/providers/apple"
-import bcrypt from "bcryptjs"
 import { authConfig } from "./auth.config"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -54,6 +52,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           throw new Error("Missing credentials")
         }
 
+        // The database client and bcrypt load only here, for an email-and-password sign-in.
+        // Every other use of this module (reading the session on a page or API route,
+        // the OAuth providers) never touches them, so those functions start faster.
+        const [{ prisma }, { default: bcrypt }] = await Promise.all([import("@/lib/db"), import("bcryptjs")])
         const user = await prisma.user.findUnique({
           where: {
             email: credentials.email.trim().toLowerCase()
