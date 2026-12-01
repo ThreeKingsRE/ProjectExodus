@@ -19,11 +19,13 @@ export default function FollowConnectButtons({ userId, variant = 'default' }: Fo
   const [showMessage, setShowMessage] = useState(false)
   const [connectionMessage, setConnectionMessage] = useState('')
 
+  // Once per member and profile, not again every time the session object refreshes
+  const viewerId = session?.user?.id
   useEffect(() => {
-    if (session?.user?.id && userId && userId !== session.user.id) {
+    if (viewerId && userId && userId !== viewerId) {
       fetchStatus()
     }
-  }, [session, userId])
+  }, [viewerId, userId])
 
   const fetchStatus = async () => {
     try {

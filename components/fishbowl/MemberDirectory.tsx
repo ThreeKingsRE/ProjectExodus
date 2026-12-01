@@ -8,6 +8,7 @@ import { Search, MapPin, Briefcase, Sparkles, Filter, X, ChevronLeft, ChevronRig
 import Link from 'next/link'
 import Image from 'next/image'
 import FollowConnectButtons from '@/components/network/FollowConnectButtons'
+import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 
 interface DirectoryUser {
   id: string
@@ -40,6 +41,9 @@ export default function MemberDirectory() {
   const [totalPages, setTotalPages] = useState(1)
   const [total, setTotal] = useState(0)
   const controllerRef = useRef<AbortController | null>(null)
+  // Search the server once typing pauses, not on every letter
+  const debouncedQuery = useDebouncedValue(searchQuery.trim(), 300)
+  const debouncedLocation = useDebouncedValue(locationFilter.trim(), 300)
 
   const fetchUsers = useCallback(async () => {
     if (!session?.user?.id) return
@@ -52,8 +56,8 @@ export default function MemberDirectory() {
     setIsLoading(true)
     try {
       const params = new URLSearchParams({
-        q: searchQuery,
-        location: locationFilter,
+        q: debouncedQuery,
+        location: debouncedLocation,
         page: currentPage.toString(),
         limit: '12',
       })
@@ -73,7 +77,7 @@ export default function MemberDirectory() {
     } finally {
       setIsLoading(false)
     }
-  }, [session?.user?.id, searchQuery, locationFilter, skillsFilter, interestsFilter, currentPage])
+  }, [session?.user?.id, debouncedQuery, debouncedLocation, skillsFilter, interestsFilter, currentPage])
 
   useEffect(() => {
     fetchUsers()

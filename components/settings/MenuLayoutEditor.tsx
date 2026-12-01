@@ -13,7 +13,7 @@ import { useMenuLayout } from '@/lib/menu/useMenuLayout'
 const btn = 'no-min-size inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] disabled:opacity-30'
 
 export function MenuLayoutEditor({ userId }: { userId: string }) {
-  const { layout: saved, custom, save } = useMenuLayout(userId)
+  const { layout: saved, custom, save } = useMenuLayout(userId, { fresh: true })
   const [draft, setDraft] = useState<MenuLayout>(saved)
   const [dirty, setDirty] = useState(false)
   const [busy, setBusy] = useState(false)
