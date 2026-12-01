@@ -1,10 +1,8 @@
-import { NextRequest, NextResponse, after } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
-import { ensureDirectory, ensureFederal, ensureKnownSources, listMeetings, placeBrief, refreshSource, staleSourceIds } from '@/lib/meetings/server'
-
-export const maxDuration = 60
+import { ensureDirectory, ensureFederal, ensureKnownSources, listMeetings, placeBrief } from '@/lib/meetings/server'
 
 // GET /api/meetings/events?from=ISO&to=ISO[&places=slug,slug]
 // Public. Without `places`: a signed-in member's followed places, or the federal default for visitors.
@@ -28,7 +26,6 @@ export async function GET(request: NextRequest) {
 
   const ids = places.map((p) => p.id)
   const meetings = await listMeetings(ids, from, to, !!me)
-  // Keep official calendars fresh: refresh stale ones after the response is sent
-  after(async () => { for (const id of await staleSourceIds(ids, 2 * 3600000, 5)) await refreshSource(id) })
+  // Calendars are kept fresh by the import that runs every 6 hours, not by reads
   return NextResponse.json({ success: true, data: { meetings, places: places.map((p) => placeBrief(p as never)), isDefault: !slugs.length && !me } })
 }
