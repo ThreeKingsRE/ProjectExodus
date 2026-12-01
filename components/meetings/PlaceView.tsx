@@ -95,7 +95,7 @@ export default function PlaceView({ place, upcoming, past, sources, signedIn, fo
           <section aria-label="Places inside" className="space-y-2">
             <h2 style={{ fontSize: '1rem', lineHeight: 1.2 }} className="font-black">{place.kind === 'STATE' ? `Counties in ${place.label}` : 'Cities, towns and townships in this county'}</h2>
             <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {childPlaces.map((c) => <li key={c.id}><Link href={`/meetings/${c.slug}`} className="no-min-size block truncate rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[13px] font-semibold hover:border-[var(--primary)]">{c.label}</Link></li>)}
+              {childPlaces.map((c) => <li key={c.id}><Link prefetch={false} href={`/meetings/${c.slug}`} className="no-min-size block truncate rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[13px] font-semibold hover:border-[var(--primary)]">{c.label}</Link></li>)}
             </ul>
           </section>
         )}

@@ -294,7 +294,7 @@ export function Header() {
                                 <span className="font-medium whitespace-nowrap text-sm">{menuItem.label}</span>
                               </div>
                             ) : (
-                              <Link
+                              <Link prefetch={false}
                                 key={menuItem.label}
                                 href={menuItem.href}
                                 className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg font-medium text-[var(--foreground)] hover:bg-[var(--muted)]/50 hover:text-emerald-600 transition-colors whitespace-nowrap text-sm"
@@ -353,7 +353,7 @@ export function Header() {
                             const isLocked = !session
 
                             return isLocked ? (
-                              <Link
+                              <Link prefetch={false}
                                 key={menuItem.label}
                                 href={menuItem.href}
                                 onClick={() => setCommunityMenuOpen(false)}
@@ -363,7 +363,7 @@ export function Header() {
                                 <span className="text-sm font-medium">{menuItem.label}</span>
                               </Link>
                             ) : (
-                              <Link
+                              <Link prefetch={false}
                                 key={menuItem.label}
                                 href={menuItem.href}
                                 className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[var(--foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--primary)] transition-colors whitespace-nowrap"
@@ -386,7 +386,7 @@ export function Header() {
                               </div>
                               <div className="space-y-0.5">
                                 {topUsers.slice(0, 10).map((user) => (
-                                  <Link
+                                  <Link prefetch={false}
                                     key={user.userId}
                                     href={`/profile/${user.userId}`}
                                     className="flex items-center gap-2 px-3 py-1.5 rounded-lg hover:bg-[var(--muted)]/50 transition-colors group"

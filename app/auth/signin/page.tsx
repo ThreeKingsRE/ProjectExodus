@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ArrowLeft } from 'lucide-react'
 import SocialLoginButtons from '@/components/auth/SocialLoginButtons'
+import { RedirectIfSignedIn } from '@/components/auth/RedirectIfSignedIn'
 
 function SignInForm() {
   const searchParams = useSearchParams()
@@ -63,6 +64,7 @@ function SignInForm() {
   return (
     <div className="min-h-screen bg-[var(--muted)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md">
+        <RedirectIfSignedIn to={callbackUrl} />
         <div className="mb-8">
           <Link href="/">
             <Button variant="ghost" size="sm">

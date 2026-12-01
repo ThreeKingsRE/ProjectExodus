@@ -37,10 +37,17 @@ const privateApis = [
 
 test('tab introductions and individual initiatives reach their server-side public-view checks', () => {
   for (const path of [...landings, '/community/projects/riverknoll-renewal', '/community/projects/another-initiative']) {
-    assert.equal(matches(path), true, path)
     assert.equal(authorize(path), true, path)
     assert.equal(authorize(`${path}/`), true, `${path}/`)
   }
+  // Initiative pages still pass through the proxy and its public-view check
+  for (const path of ['/community/projects/riverknoll-renewal', '/community/projects/another-initiative']) {
+    assert.equal(matches(path), true, path)
+  }
+})
+
+test('the four public tab landings skip the proxy; they check the session in the page', () => {
+  for (const path of landings) assert.equal(matches(path), false, path)
 })
 
 test('survey pages reach their own audience check; nested paths stay private', () => {

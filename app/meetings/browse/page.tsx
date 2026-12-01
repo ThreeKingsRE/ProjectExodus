@@ -18,7 +18,7 @@ export default async function BrowsePage() {
         <p className="text-sm text-[var(--muted-foreground)]">Pick a state, then a county, then a city, town or township.</p>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           <li><Link href="/meetings/united-states" className="no-min-size block rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-sm font-semibold hover:border-[var(--primary)]">United States (federal)</Link></li>
-          {states.map((s) => <li key={s.slug}><Link href={`/meetings/${s.slug}`} className="no-min-size block rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-sm font-semibold hover:border-[var(--primary)]">{s.name}</Link></li>)}
+          {states.map((s) => <li key={s.slug}><Link prefetch={false} href={`/meetings/${s.slug}`} className="no-min-size block rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-sm font-semibold hover:border-[var(--primary)]">{s.name}</Link></li>)}
         </ul>
       </div>
     </div>
