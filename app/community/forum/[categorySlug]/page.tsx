@@ -4,29 +4,11 @@ import { Button } from '@/components/ui/Button'
 import { MessageSquare, User, Pin, ThumbsUp, Clock } from 'lucide-react'
 import Link from 'next/link'
 import { formatDate } from '@/lib/utils/format'
+import { getForumCategory } from '@/lib/forum/data'
 
-// ISR: Revalidate forum category pages every 5 minutes (300 seconds)
-// Forum content is more dynamic, so shorter cache time
-export const revalidate = 300
-
-async function getCategoryData(slug: string) {
-  try {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/forum/category/${slug}`, {
-      next: { revalidate: 300 }, // Cache for 5 minutes, matching page revalidate
-    })
-
-    if (!res.ok) {
-      return null
-    }
-
-    const data = await res.json()
-    return data.success ? data.data : null
-  } catch (error) {
-    console.error('Error fetching category data:', error)
-    return null
-  }
-}
+// Cached under the 'forum' tag; a new post, reply or like refreshes it.
+export const revalidate = 3600
+export async function generateStaticParams() { return [] }
 
 export default async function CategoryPage({
   params,
@@ -34,7 +16,7 @@ export default async function CategoryPage({
   params: Promise<{ categorySlug: string }>
 }) {
   const { categorySlug } = await params
-  const data = await getCategoryData(categorySlug)
+  const data = await getForumCategory(categorySlug)
 
   if (!data) {
     notFound()
@@ -68,9 +50,11 @@ export default async function CategoryPage({
             </p>
 
             <div className="flex items-center gap-4">
-              <Button size="lg" className="text-lg px-8 py-5 font-black shadow-lg">
-                NEW POST
-              </Button>
+              <Link href={`/community/forum/new?category=${category.slug}`}>
+                <Button size="lg" className="text-lg px-8 py-5 font-black shadow-lg">
+                  NEW POST
+                </Button>
+              </Link>
               <div className="text-base font-bold text-[var(--muted-foreground)]">
                 {category._count.posts} posts in this category
               </div>
@@ -84,17 +68,17 @@ export default async function CategoryPage({
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="space-y-4">
-              {posts.map((post: any) => (
+              {posts.map((post) => (
                 <Link key={post.id} href={`/community/forum/posts/${post.id}`}>
                   <Card className="hover-lift border-4 border-ocean-200 hover:border-ocean-400 transition-all">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
                         {/* Author Avatar */}
                         <div className="w-12 h-12 rounded-full bg-moss-100 flex items-center justify-center flex-shrink-0">
-                          {post.author.image ? (
+                          {post.user.image ? (
                             <img
-                              src={post.author.image}
-                              alt={post.author.name || 'User'}
+                              src={post.user.image}
+                              alt={post.user.name || 'User'}
                               className="w-full h-full rounded-full object-cover"
                             />
                           ) : (
@@ -121,7 +105,7 @@ export default async function CategoryPage({
                           <div className="flex items-center gap-6 text-sm font-semibold text-[var(--muted-foreground)]">
                             <div className="flex items-center gap-1">
                               <User className="w-4 h-4" />
-                              <span>{post.author.name || 'Anonymous'}</span>
+                              <span>{post.user.name || 'Anonymous'}</span>
                             </div>
                             <div className="flex items-center gap-1">
                               <Clock className="w-4 h-4" />
@@ -158,9 +142,11 @@ export default async function CategoryPage({
                     <p className="font-semibold mb-6 text-[var(--muted-foreground)]">
                       Be the first to start a conversation!
                     </p>
-                    <Button size="lg" className="font-black">
-                      CREATE FIRST POST
-                    </Button>
+                    <Link href={`/community/forum/new?category=${category.slug}`}>
+                      <Button size="lg" className="font-black">
+                        CREATE FIRST POST
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               )}

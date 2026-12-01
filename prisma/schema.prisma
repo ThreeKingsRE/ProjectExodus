@@ -203,6 +203,10 @@ model User {
   careerTags                CareerPostTag[]
   discussionFollows         DiscussionFollow[]
   discussionSaves           DiscussionSave[]
+  forumPosts                ForumPost[]
+  forumReplies              ForumReply[]
+  forumPostLikes            PostLike[]
+  forumReplyLikes           ReplyLike[]
   discussionRulesAcceptedAt DateTime? // Accepted the posting rules before their first discussion
   discussionTown            String? // 'My town' filter in Discussions (city or region)
   meetingFollows            MeetingCalendarFollow[]
@@ -1254,7 +1258,7 @@ model Project {
   coverImage  String?
 
   // Customizable layout configuration (JSON)
-  layoutConfig Json? @default("{}")
+  layoutConfig      Json?   @default("{}")
   // Secret token for the subscribable timeline calendar (/api/calendar/<token>),
   // also kept in layoutConfig. Its own column so the feed finds the project by index.
   calendarFeedToken String?
@@ -4179,4 +4183,81 @@ model MeetingFeed {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   token     String   @unique
   createdAt DateTime @default(now())
+}
+
+// Community Forum ("round tables"). Five new tables; nothing else in the
+// database changes. Reports on forum content use Report's contentType/contentId.
+model ForumCategory {
+  id          String      @id @default(cuid())
+  name        String
+  slug        String      @unique
+  description String?     @db.Text
+  icon        String?
+  order       Int         @default(0)
+  posts       ForumPost[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model ForumPost {
+  id         String        @id @default(cuid())
+  title      String
+  slug       String        @unique
+  content    String        @db.Text
+  pinned     Boolean       @default(false)
+  locked     Boolean       @default(false)
+  userId     String
+  categoryId String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  replies    ForumReply[]
+  likes      PostLike[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([categoryId, pinned, createdAt])
+}
+
+model ForumReply {
+  id        String       @id @default(cuid())
+  content   String       @db.Text
+  postId    String
+  userId    String
+  parentId  String?
+  post      ForumPost    @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent    ForumReply?  @relation("ForumReplyThread", fields: [parentId], references: [id], onDelete: Cascade)
+  children  ForumReply[] @relation("ForumReplyThread")
+  likes     ReplyLike[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([postId, createdAt])
+  @@index([userId])
+  @@index([parentId])
+}
+
+model PostLike {
+  id        String    @id @default(cuid())
+  userId    String
+  postId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model ReplyLike {
+  id        String     @id @default(cuid())
+  userId    String
+  replyId   String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reply     ForumReply @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+
+  @@unique([userId, replyId])
+  @@index([replyId])
 }

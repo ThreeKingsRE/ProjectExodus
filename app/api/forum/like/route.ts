@@ -1,21 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
+import { refreshForum } from '@/lib/forum/data'
 
 // POST /api/forum/like - Toggle like on post or reply
 export async function POST(request: NextRequest) {
   try {
     // Check authentication
     const session = await auth()
-    if (!session?.user) {
+    if (!session?.user?.id) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized - Please sign in to like' },
         { status: 401 }
       )
     }
 
-    const body = await request.json()
-    const { type, id } = body // type: 'post' or 'reply', id: postId or replyId
+    const body = await request.json().catch(() => null)
+    const type = body?.type
+    const id = typeof body?.id === 'string' ? body.id : '' // type: 'post' or 'reply', id: postId or replyId
 
     if (!type || !id) {
       return NextResponse.json(
@@ -24,7 +26,9 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    let postIdForRefresh: string | undefined
     if (type === 'post') {
+      postIdForRefresh = id
       // Check if already liked
       const existing = await prisma.postLike.findUnique({
         where: {
@@ -46,6 +50,7 @@ export async function POST(request: NextRequest) {
           },
         })
 
+        refreshForum(postIdForRefresh)
         return NextResponse.json({
           success: true,
           action: 'unliked',
@@ -59,12 +64,18 @@ export async function POST(request: NextRequest) {
           },
         })
 
+        refreshForum(postIdForRefresh)
         return NextResponse.json({
           success: true,
           action: 'liked',
         })
       }
     } else if (type === 'reply') {
+      const reply = await prisma.forumReply.findUnique({ where: { id }, select: { postId: true } })
+      if (!reply) {
+        return NextResponse.json({ success: false, error: 'Reply not found' }, { status: 404 })
+      }
+      postIdForRefresh = reply.postId
       // Check if already liked
       const existing = await prisma.replyLike.findUnique({
         where: {
@@ -86,6 +97,7 @@ export async function POST(request: NextRequest) {
           },
         })
 
+        refreshForum(postIdForRefresh)
         return NextResponse.json({
           success: true,
           action: 'unliked',
@@ -99,6 +111,7 @@ export async function POST(request: NextRequest) {
           },
         })
 
+        refreshForum(postIdForRefresh)
         return NextResponse.json({
           success: true,
           action: 'liked',
