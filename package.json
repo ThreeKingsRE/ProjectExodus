@@ -24,7 +24,8 @@
     "typecheck": "tsc --noEmit",
     "arch:summaries": "tsx scripts/architecture/build-summaries.ts",
     "arch:drawings": "tsx scripts/architecture/drawings/build.ts",
-    "skyline": "tsx scripts/decorative/build-skyline.tsx"
+    "skyline": "tsx scripts/decorative/build-skyline.tsx",
+    "learn:outline": "tsx scripts/learn/build-outline.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

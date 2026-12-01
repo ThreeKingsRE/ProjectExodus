@@ -10,7 +10,10 @@ type TableRow = Parameters<typeof toView>[0]
 // Files the site hosts for initiatives live in /private (not /public), so they are
 // only reachable through the access-checked /projects/... route. Reading them for a
 // live table happens on the server, from disk.
-export const PRIVATE_FILES_DIR = path.join(process.cwd(), 'private')
+// turbopackIgnore stops the build tracer from copying all of /private into every
+// function that imports this module. next.config.ts (outputFileTracingIncludes)
+// lists exactly which routes get which files.
+export const PRIVATE_FILES_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), 'private')
 
 export async function readHostedFile(sitePath: string): Promise<Uint8Array | null> {
   const clean = path.posix.normalize(sitePath)

@@ -26,16 +26,39 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['pdf-parse', 'mammoth'],
   // Initiative files live in /private (not public). Bundle them only with the
   // server routes that read them: the access-checked file route and live tables.
-  outputFileTracingIncludes: {
-    '/projects/[...path]': ['./private/projects/**/*'],
-    '/api/projects/[projectId]/live-tables': ['./private/projects/**/*'],
-    '/api/projects/[projectId]/files': ['./private/projects/**/*'],
-    '/api/projects/[projectId]/files/[fileId]': ['./private/projects/**/*'],
-    // Public read-only previews (page images, sheet values, text), never the originals
-    '/community/projects/[slug]': ['./private/projects/*/previews/manifest.json'],
-    '/community/projects/[slug]/preview/[id]': ['./private/projects/*/previews/**/*.{json,md}'],
-    '/community/projects/[slug]/preview/[id]/[page]': ['./private/projects/*/previews/**/*'],
+  // Every server function was shipping Prisma's runtimes for edge, wasm, React Native
+  // and four other databases (~70 MB). The Node client only loads
+  // runtime/library.js and the native query engine (*.so.node), so leave the rest out.
+  outputFileTracingExcludes: {
+    '*': [
+      'node_modules/@prisma/client/runtime/query_compiler_bg.*',
+      'node_modules/@prisma/client/runtime/query_engine_bg.*',
+      'node_modules/@prisma/client/runtime/{edge,edge-esm,react-native,binary,client,wasm-compiler-edge,wasm-engine-edge}.*',
+      'node_modules/@prisma/client/runtime/*.d.mts',
+      'node_modules/.prisma/client/{edge,wasm,index-browser}.js',
+      'node_modules/.prisma/client/query_engine_bg.*',
+      'node_modules/.prisma/client/wasm-*',
+    ],
+    // The initiative page only reads the previews manifest, and the preview page only
+    // the sheet and text copies; the page images are served by the [page] route.
+    '/community/projects/\\[slug\\]/page': ['private/projects/*/previews/*/**'],
+    '/community/projects/\\[slug\\]/preview/\\[id\\]/page': ['private/projects/**/*.jpg'],
   },
+  // Keys are globs matched anywhere in the route's entry name (e.g.
+  // "app/community/projects/[slug]/page"), so brackets must be escaped and each key
+  // ends in /page or /route. Unescaped, "[...path]" matched "/projects/page" and
+  // copied every private file into the public initiatives list as well.
+  outputFileTracingIncludes: {
+    '/projects/\\[...path\\]/route': ['./private/projects/**/*'],
+    '/api/projects/\\[projectId\\]/live-tables/route': ['./private/projects/**/*'],
+    '/api/projects/\\[projectId\\]/files/route': ['./private/projects/**/*'],
+    '/api/projects/\\[projectId\\]/files/\\[fileId\\]/route': ['./private/projects/**/*'],
+    // Public read-only previews (page images, sheet values, text), never the originals
+    '/community/projects/\\[slug\\]/page': ['./private/projects/*/previews/manifest.json'],
+    '/community/projects/\\[slug\\]/preview/\\[id\\]/page': ['./private/projects/*/previews/**/*.{json,md}'],
+    '/community/projects/\\[slug\\]/preview/\\[id\\]/\\[page\\]/route': ['./private/projects/*/previews/**/*'],
+  },
+
   experimental: {
     optimizePackageImports: [
       'lucide-react',

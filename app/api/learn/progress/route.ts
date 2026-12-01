@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import { TOPICS, getTopic, CoreTopic } from '@/data/modules'
+import type { CoreTopic } from '@/data/modules'
+import { TOPIC_OUTLINE as TOPICS, getTopicOutline as getTopic } from '@/lib/learning/topic-outline'
 import { LEARNING_LEVELS, LearningLevel } from '@/types/learning'
 import { moduleProgressKeys } from '@/lib/learning/topicVolumes'
 
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
       }
       const topic = getTopic(target.topicId)!
       const index = moduleProgressKeys(topic.modules).indexOf(target.moduleKey)
-      const passingScore = topic.modules[index]?.quiz.passingScore ?? 80
+      const passingScore = topic.modules[index]?.passingScore ?? 80
       const passed = score >= passingScore
 
       const existing = await prisma.topicModuleProgress.findUnique({ where })

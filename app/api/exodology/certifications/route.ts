@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import { getCertificationRequirementIds, type CertPathId } from '@/lib/exodology/requirements'
+import type { CertPathId } from '@/lib/exodology/requirements'
+import { CERT_REQUIREMENT_IDS } from '@/lib/exodology/requirement-ids'
 
 // Type definitions for progress/certification records
 type ProgressRecord = {
@@ -15,7 +16,8 @@ type CertRecord = {
 }
 
 // Certification requirements. Each path requires every openable lesson and a
-// passed assessment for every module (lib/exodology/requirements.ts).
+// passed assessment for every module (lib/exodology/requirements.ts, precomputed
+// into lib/exodology/requirement-ids.ts by npm run learn:outline).
 const CERTIFICATION_REQUIREMENTS = {
   foundations: { id: 'exodology-literacy', name: 'Exodological Literacy', pathId: 'foundations' as CertPathId },
   applied: { id: 'exodology-application', name: 'Exodological Application', pathId: 'applied' as CertPathId },
@@ -30,7 +32,7 @@ const CERTIFICATION_REQUIREMENTS = {
 
 /** How many of a path's required items the learner has completed, and how many there are. */
 function pathCompletion(progress: ProgressRecord[], pathId: CertPathId) {
-  const required = getCertificationRequirementIds(pathId)
+  const required = CERT_REQUIREMENT_IDS[pathId]
   const done = new Set(
     progress.filter((p) => p.pathId === pathId && p.status === 'COMPLETED').map((p) => p.lessonId)
   )

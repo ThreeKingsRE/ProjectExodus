@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import { TOPICS, CoreTopic } from '@/data/modules'
+import type { CoreTopic } from '@/data/modules'
+import { TOPIC_OUTLINE as TOPICS } from '@/lib/learning/topic-outline'
 import { moduleProgressKeys } from '@/lib/learning/topicVolumes'
 
 // Type for topic structure
