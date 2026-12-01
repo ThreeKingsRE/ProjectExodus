@@ -3,8 +3,13 @@
 // One place's meetings: what's coming up, and what happened (with the minutes,
 // agendas and recordings). Members can follow it, add a meeting, or connect the
 // official calendar so it keeps itself current.
+//
+// The page arrives from the cache, the same for everyone. What depends on the
+// visitor (signed in or not, the follow button, join links, member tools) is
+// filled in here after it loads.
 
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { useRouter } from 'next/navigation'
@@ -16,23 +21,49 @@ import { FindForMe } from './FindForMe'
 
 interface Source { id: string; kind: string; host: string; lastFetchedAt: string | null; error: string | null }
 
-function ago(iso: string | null) {
+const RECENT = 3 * 3600000 // a meeting counts as upcoming until 3 hours after it starts
+
+function ago(iso: string | null, now: number) {
   if (!iso) return 'not yet'
-  const m = (Date.now() - new Date(iso).getTime()) / 60000
+  const m = (now - new Date(iso).getTime()) / 60000
   return m < 2 ? 'just now' : m < 60 ? `${Math.floor(m)} min ago` : m < 1440 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`
 }
 
-export default function PlaceView({ place, upcoming, past, sources, signedIn, following: initialFollowing, memberFed, childPlaces }: {
-  place: PlaceBrief & { tz: string }; upcoming: MeetingView[]; past: MeetingView[]; sources: Source[]; signedIn: boolean; following: boolean; memberFed: string | null; childPlaces: PlaceBrief[]
+export default function PlaceView({ place, upcoming: cachedUpcoming, past: cachedPast, renderedAt, sources, memberFed, childPlaces }: {
+  place: PlaceBrief & { tz: string }; upcoming: MeetingView[]; past: MeetingView[]; renderedAt: number; sources: Source[]; memberFed: string | null; childPlaces: PlaceBrief[]
 }) {
   const router = useRouter()
-  const [tab, setTab] = useState<'upcoming' | 'past'>(upcoming.length || !past.length ? 'upcoming' : 'past')
-  const [following, setFollowing] = useState(initialFollowing)
+  const { status } = useSession()
+  const signedIn = status === 'authenticated'
+  // Start from the time the page was built (so the first paint matches the server), then use the visitor's clock
+  const [now, setNow] = useState(renderedAt)
+  useEffect(() => setNow(Date.now()), [])
+  const [following, setFollowing] = useState(false)
+  const [joins, setJoins] = useState<Record<string, string>>({})
+  useEffect(() => {
+    if (!signedIn) return
+    let live = true
+    fetch(`/api/meetings/follow?slug=${encodeURIComponent(place.slug)}`).then((r) => r.json()).then((j) => {
+      if (live && j.success) { setFollowing(!!j.following); setJoins(j.joins ?? {}) }
+    }).catch(() => {})
+    return () => { live = false }
+  }, [signedIn, place.slug])
+
+  const { upcoming, past } = useMemo(() => {
+    const all = [...cachedUpcoming, ...cachedPast].map((m) => (joins[m.id] ? { ...m, joinUrl: joins[m.id] } : m))
+    const cut = now - RECENT
+    return {
+      upcoming: all.filter((m) => +new Date(m.startsAt) >= cut).sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt)),
+      past: all.filter((m) => +new Date(m.startsAt) < cut).sort((a, b) => +new Date(b.startsAt) - +new Date(a.startsAt)),
+    }
+  }, [cachedUpcoming, cachedPast, joins, now])
+  const [tab, setTab] = useState<'upcoming' | 'past'>(cachedUpcoming.length || !cachedPast.length ? 'upcoming' : 'past')
   const [note, setNote] = useState<string | null>(null)
   const list = tab === 'upcoming' ? upcoming : past
   const refresh = () => router.refresh()
 
   const toggleFollow = async () => {
+    if (status === 'loading') return
     if (!signedIn) { setNote('Sign in to add this place to your calendar.'); return }
     const res = await fetch('/api/meetings/follow', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug: place.slug, follow: !following }) })
     const j = await res.json(); if (j.success) setFollowing(j.following); else setNote(j.error)
@@ -86,7 +117,7 @@ export default function PlaceView({ place, upcoming, past, sources, signedIn, fo
           <section aria-label="Sources" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs">
             <p className="font-bold">Official calendars</p>
             <ul className="mt-1.5 space-y-1">
-              {sources.map((s) => <li key={s.id} className="flex flex-wrap gap-x-2 text-[var(--muted-foreground)]"><span className="font-semibold text-[var(--foreground)]">{s.host}</span> updated {ago(s.lastFetchedAt)}{s.error && <span className="text-red-500">· {s.error}</span>}</li>)}
+              {sources.map((s) => <li key={s.id} className="flex flex-wrap gap-x-2 text-[var(--muted-foreground)]"><span className="font-semibold text-[var(--foreground)]">{s.host}</span> updated {ago(s.lastFetchedAt, now)}{s.error && <span className="text-red-500">· {s.error}</span>}</li>)}
             </ul>
           </section>
         )}

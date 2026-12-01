@@ -2,6 +2,28 @@ import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 
+// GET /api/meetings/follow?slug= -> is this place on my calendar, plus the join links
+// for its meetings. Place pages are cached for everyone, so a member's parts load here.
+export async function GET(request: Request) {
+  const session = await auth()
+  if (!session?.user?.id) return NextResponse.json({ success: true, signedIn: false, following: false, joins: {} })
+  const slug = new URL(request.url).searchParams.get('slug')
+  const j = slug ? await prisma.jurisdiction.findUnique({ where: { slug }, select: { id: true } }) : null
+  if (!j) return NextResponse.json({ success: false, error: 'Place not found.' }, { status: 404 })
+  const now = Date.now()
+  const [follow, withJoin] = await Promise.all([
+    prisma.meetingCalendarFollow.findUnique({ where: { userId_jurisdictionId: { userId: session.user.id, jurisdictionId: j.id } }, select: { id: true } }),
+    prisma.meeting.findMany({
+      where: { jurisdictionId: j.id, joinUrl: { not: null }, startsAt: { gte: new Date(now - 3 * 365 * 86400000), lt: new Date(now + 400 * 86400000) } },
+      select: { id: true, joinUrl: true }, take: 400,
+    }),
+  ])
+  return NextResponse.json(
+    { success: true, signedIn: true, following: !!follow, joins: Object.fromEntries(withJoin.map((m: { id: string; joinUrl: string | null }) => [m.id, m.joinUrl])) },
+    { headers: { 'Cache-Control': 'private, no-store' } },
+  )
+}
+
 // POST /api/meetings/follow { slug, follow: boolean } - add or remove a place on my calendar
 export async function POST(request: Request) {
   const session = await auth()
