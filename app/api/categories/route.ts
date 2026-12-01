@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { publicCache } from '@/lib/http/cache'
 import { auth } from '@/auth'
 
 // GET /api/categories - List all categories
@@ -26,7 +27,7 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       data: categories,
-    })
+    }, { headers: publicCache(300) })
   } catch (error) {
     console.error('Error fetching categories:', error)
     return NextResponse.json(

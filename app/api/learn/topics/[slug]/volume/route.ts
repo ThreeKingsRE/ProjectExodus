@@ -30,6 +30,6 @@ export async function GET(
 
   return NextResponse.json(
     { success: true, data: getTopicVolume(topic, volume, levelParam as LearningLevel) },
-    { headers: { 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400' } }
+    { headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800' } }
   )
 }

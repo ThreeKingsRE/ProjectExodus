@@ -6,6 +6,10 @@ export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 // Drawing this picture is heavy; keep each initiative's copy for a day instead of redrawing it for every link preview
 export const revalidate = 86400
+// Without this the picture is redrawn on every request; with it, each one is drawn on first use and cached
+export async function generateStaticParams() {
+  return []
+}
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params

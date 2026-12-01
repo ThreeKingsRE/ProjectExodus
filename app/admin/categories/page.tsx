@@ -41,7 +41,7 @@ export default function CategoriesManagementPage() {
   const fetchCategories = async () => {
     try {
       setLoading(true)
-      const res = await fetch('/api/categories')
+      const res = await fetch(`/api/categories?fresh=${Date.now()}`) // skip the CDN copy so edits show at once
       const data = await res.json()
 
       if (data.success) {

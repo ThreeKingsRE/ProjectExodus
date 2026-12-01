@@ -58,7 +58,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       headers: {
         'Content-Type': 'text/calendar; charset=utf-8',
         'Content-Disposition': `inline; filename="${project.slug}.ics"`,
-        'Cache-Control': 'private, max-age=900',
+        // The secret link is the credential, so the CDN may keep a copy for that link only (15 min; a revoked link stops working within that time)
+        'Cache-Control': 'public, max-age=900, s-maxage=900',
       },
     })
   } catch (error) {

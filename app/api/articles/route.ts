@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { PRIVATE_NO_STORE, publicCache } from '@/lib/http/cache'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import {
@@ -77,16 +78,19 @@ function withTimeout<T>(promise: Promise<T>, ms: number, name: string): Promise<
 export async function GET(request: NextRequest) {
   const startTime = Date.now()
   try {
-    // Auth is optional - used for read tracking only (with 5s timeout)
+    const searchParams = request.nextUrl.searchParams
+    // Only the "Studied" list (sort=read) depends on who is asking. Every other list is
+    // the same for everyone, so it skips the session and Vercel's CDN can serve it.
+    const personal = searchParams.get('sort') === 'read'
     let session = null
-    try {
-      session = await withTimeout(auth(), 5000, 'Auth')
-    } catch (authError) {
-      console.error('[API /articles] Auth error (continuing without auth):', authError)
-      // Continue without auth - articles are public
+    if (personal) {
+      try {
+        session = await withTimeout(auth(), 5000, 'Auth')
+      } catch (authError) {
+        console.error('[API /articles] Auth error (continuing without auth):', authError)
+      }
     }
 
-    const searchParams = request.nextUrl.searchParams
     const category = searchParams.get('category')
     const featured = searchParams.get('featured')
     const limit = Math.min(parseInt(searchParams.get('limit') || '50') || 50, 100)
@@ -207,7 +211,7 @@ export async function GET(request: NextRequest) {
         offset,
         hasMore: offset + limit < total,
       },
-    })
+    }, { headers: personal ? PRIVATE_NO_STORE : publicCache(60, 600) })
   } catch (error) {
     console.error('Error fetching articles:', error)
     return NextResponse.json(
