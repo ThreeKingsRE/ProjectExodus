@@ -300,9 +300,6 @@ export default function CookiesPage() {
                         You can manage your cookie preferences through our cookie settings tool (typically accessible
                         via a banner when you first visit or through your account settings).
                       </p>
-                      <Button className="font-black">
-                        MANAGE COOKIE PREFERENCES
-                      </Button>
                     </div>
                   </div>
                 </CardContent>
@@ -388,7 +385,7 @@ export default function CookiesPage() {
             </p>
             <div className="space-y-4 mb-8">
               <p className="font-bold text-[var(--foreground)]">
-                Email: <a href="mailto:privacy@projectexodus.com" className="text-theme-primary hover:opacity-80">privacy@projectexodus.com</a>
+                Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
               </p>
             </div>
             <Link href="/contact">

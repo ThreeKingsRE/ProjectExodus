@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart, MessageCircle, Share2, MoreHorizontal, Trash2, Eye, User } from 'lucide-react'
+import { Heart, MessageCircle, MoreHorizontal, Trash2, Eye, User } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -203,9 +203,6 @@ export function FeedPostCard({
           <span className="font-medium">{commentsCount}</span>
         </Link>
 
-        <button className="flex items-center gap-2 text-sm text-[var(--foreground)]/60 hover:text-[var(--primary)] transition-colors ml-auto">
-          <Share2 className="w-4 h-4" />
-        </button>
       </div>
     </div>
   )

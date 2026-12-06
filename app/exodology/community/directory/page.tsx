@@ -206,7 +206,7 @@ export default function PractitionerDirectoryPage() {
                   Connect with a growing network of scholars and practitioners working on system transitions.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <Link href="/exodology/paths">
+                  <Link href="/exodology#paths">
                     <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white border-0">
                       Start Learning <ChevronRight className="w-4 h-4 ml-1" />
                     </Button>

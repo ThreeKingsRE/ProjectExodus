@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db'
 import { isLinkLive } from '@/lib/features'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://projectexodus.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://projxodus.com'
 
   // Static pages
   const allStaticPages = [

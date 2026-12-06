@@ -74,5 +74,5 @@ export function generateFallbackResponse(userMessage: string): string {
   }
 
   // Default response
-  return `That's a great question! While I can help with general information about Project Exodus, sustainable living practices, our educational resources (LEED, Passive House, Acorn Land Labs, etc.), ${SHOP ? 'community features, and shopping' : 'and community features'}, I might need to direct you to more specific resources. You can browse our comprehensive FAQ page, explore our Learn section, or contact our support team at support@projectexodus.com for detailed assistance. What specific topic would you like to explore?`
+  return `That's a great question! While I can help with general information about Project Exodus, sustainable living practices, our educational resources (LEED, Passive House, Acorn Land Labs, etc.), ${SHOP ? 'community features, and shopping' : 'and community features'}, I might need to direct you to more specific resources. You can browse our comprehensive FAQ page, explore our Learn section, or reach the team through the contact form at projxodus.com/contact for detailed assistance. What specific topic would you like to explore?`
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE, isLinkLive } from '@/lib/features'
 import { useState } from 'react'
-import { Facebook, Twitter, Instagram, Linkedin, Youtube, Mail, Send, Leaf } from 'lucide-react'
+import { Mail, Send, Leaf } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 
 // Static data extracted to module scope — avoids re-creating on every render
@@ -27,7 +27,7 @@ const allFooterSections = {
     { name: 'Sustainability Guide', href: '/learn/guide' },
     { name: 'Community Forum', href: '/community/forum' },
     { name: 'Projects', href: '/community/projects' },
-    { name: 'Blog', href: '/learn#articles' },
+    { name: 'Articles', href: '/articles' },
   ],
   support: [
     { name: 'Help Center', href: '/support' },
@@ -42,14 +42,6 @@ const allFooterSections = {
 const footerSections = Object.fromEntries(
   Object.entries(allFooterSections).map(([k, links]) => [k, links.filter((l) => isLinkLive(l.href))])
 ) as typeof allFooterSections
-
-const socialLinks = [
-  { name: 'Facebook', href: 'https://facebook.com/projectexodus' },
-  { name: 'Twitter', href: 'https://twitter.com/projectexodus' },
-  { name: 'Instagram', href: 'https://instagram.com/projectexodus' },
-  { name: 'LinkedIn', href: 'https://linkedin.com/company/projectexodus' },
-  { name: 'YouTube', href: 'https://youtube.com/@projectexodus' },
-]
 
 const legalLinks = [
   { name: 'Privacy Policy', href: '/privacy' },
@@ -100,25 +92,13 @@ export function Footer() {
     }
   }
 
-  const getSocialIcon = (name: string) => {
-    const iconProps = { className: "w-6 h-6 text-theme-accent group-hover:text-[var(--primary-foreground)] transition-colors" }
-    switch (name) {
-      case 'Facebook': return <Facebook {...iconProps} />
-      case 'Twitter': return <Twitter {...iconProps} />
-      case 'Instagram': return <Instagram {...iconProps} />
-      case 'LinkedIn': return <Linkedin {...iconProps} />
-      case 'YouTube': return <Youtube {...iconProps} />
-      default: return null
-    }
-  }
-
   return (
     <footer className="bg-[var(--card)] text-[var(--card-foreground)] border-t-8 border-theme-primary">
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        {/* Top Section - Newsletter & Social */}
+        {/* Top Section - Newsletter */}
         <div className="mb-16 pb-12 border-b border-[var(--border)]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center [&>*]:min-w-0">
+          <div className="grid grid-cols-1 gap-12 items-center [&>*]:min-w-0">
             {/* Newsletter Signup */}
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -165,26 +145,6 @@ export function Footer() {
               </form>
             </div>
 
-            {/* Social Links */}
-            <div className="lg:text-right">
-              <h3 className="text-2xl font-black mb-6 tracking-tight">
-                CONNECT WITH US
-              </h3>
-              <div className="flex gap-4 lg:justify-end">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-14 h-14 rounded-full bg-[var(--muted)] border-2 border-[var(--border)] hover:border-theme-primary hover:bg-theme-primary flex items-center justify-center transition-all duration-300 group"
-                    aria-label={social.name}
-                  >
-                    {getSocialIcon(social.name)}
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
 

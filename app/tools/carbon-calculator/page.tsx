@@ -229,7 +229,7 @@ export default function CarbonCalculatorPage() {
       <section className="py-20 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_20%,var(--background))] via-[var(--background)] to-[color-mix(in_srgb,var(--accent)_20%,var(--background))]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <BackButton label="Back to Tools" fallbackUrl="/tools" />
+            <BackButton label="Back to Learn" fallbackUrl="/learn" />
           </div>
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <Calculator className="w-16 h-16 text-theme-primary mx-auto" />

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { isLinkLive } from '@/lib/features'
 import {
   GraduationCap, ShoppingBag, Users, Fish,
-  Share2, Brain, Trophy, FileText, ArrowRight,
+  Share2, Trophy, FileText, ArrowRight,
   Leaf, Droplet, Zap, UserPlus
 } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
@@ -83,16 +83,6 @@ const allFeatures: Feature[] = [
     icon: Fish,
     accentColor: '#36763d',
     accentRgb: '54,118,61',
-  },
-  {
-    id: 'mindmaps',
-    title: 'Creative Tools',
-    tagline: 'Mind Maps & Docs',
-    description: 'Mind maps, collaborative docs, and architecture tools.',
-    href: '/mindmaps',
-    icon: Brain,
-    accentColor: '#c24f31',
-    accentRgb: '194,79,49',
   },
   {
     id: 'gamification',

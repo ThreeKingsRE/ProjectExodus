@@ -265,12 +265,6 @@ export default function ResearchPapersPage() {
                                 </div>
                               </div>
                             )}
-                            <div className="pt-2">
-                              <Button variant="outline" size="sm" className="gap-2">
-                                <Download className="w-4 h-4" />
-                                Download PDF
-                              </Button>
-                            </div>
                           </div>
                         )}
                       </CardContent>

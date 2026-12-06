@@ -43,7 +43,7 @@ export default async function MyProductsPage() {
       <section className="py-8 bg-gradient-to-br from-[var(--accent)] via-[var(--primary)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <BackButton label="Back to Profile" fallbackUrl="/profile" />
+            <BackButton label="Back to Dashboard" fallbackUrl="/dashboard" />
           </div>
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">

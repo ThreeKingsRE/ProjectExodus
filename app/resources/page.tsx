@@ -268,9 +268,7 @@ export default function ResourcesPage() {
                           </Button>
                         </Link>
                       ) : (
-                        <Button size="sm" className="font-bold">
-                          Download <Download className="w-4 h-4 ml-1" />
-                        </Button>
+                        <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Coming soon</span>
                       )}
                     </div>
                   </CardContent>
@@ -336,9 +334,7 @@ export default function ResourcesPage() {
                         </Button>
                       </Link>
                     ) : (
-                      <Button size="sm" variant="outline" className="font-bold">
-                        Download <Download className="w-3 h-3 ml-1" />
-                      </Button>
+                      <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Coming soon</span>
                     )}
                   </div>
                 </CardContent>

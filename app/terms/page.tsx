@@ -94,7 +94,7 @@ export default function TermsPage() {
         },
         {
           subtitle: 'Copyright Infringement',
-          text: 'We respect intellectual property rights. If you believe content on our Platform infringes your copyright, please contact us at copyright@projectexodus.com with detailed information.'
+          text: 'We respect intellectual property rights. If you believe content on our Platform infringes your copyright, please contact us through our contact form (projxodus.com/contact) with detailed information.'
         }
       ]
     },
@@ -185,7 +185,7 @@ export default function TermsPage() {
       content: [
         {
           subtitle: 'Informal Resolution',
-          text: 'If you have a dispute with us, please contact us first at legal@projectexodus.com to attempt to resolve it informally.'
+          text: 'If you have a dispute with us, please contact us first through our contact form (projxodus.com/contact) to attempt to resolve it informally.'
         },
         {
           subtitle: 'Arbitration',
@@ -265,7 +265,7 @@ export default function TermsPage() {
                 </p>
                 <p className="text-base font-medium text-theme-muted leading-relaxed">
                   We've written these Terms in plain language to make them as clear as possible. If you have questions,
-                  please contact us at <a href="mailto:legal@projectexodus.com" className="font-bold text-theme-primary hover:opacity-80">legal@projectexodus.com</a>.
+                  please contact us at <Link href="/contact" className="font-bold text-theme-primary hover:opacity-80">our contact form</Link>.
                 </p>
               </CardContent>
             </Card>
@@ -348,7 +348,7 @@ export default function TermsPage() {
                 </p>
                 <div className="space-y-4">
                   <p className="font-bold text-[var(--foreground)]">
-                    Email: <a href="mailto:legal@projectexodus.com" className="text-theme-primary hover:opacity-80">legal@projectexodus.com</a>
+                    Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                   </p>
                   <p className="font-bold text-[var(--foreground)]">
                     Mail: Project Exodus Legal Department, 123 Sustainability Lane, Green City, CA 94016

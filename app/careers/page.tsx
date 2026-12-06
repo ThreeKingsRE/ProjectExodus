@@ -180,9 +180,11 @@ export default function CareersPage() {
                         </p>
                       </div>
                       <div className="md:ml-6">
-                        <Button className="w-full md:w-auto font-black">
-                          APPLY NOW →
-                        </Button>
+                        <Link href="/contact" className="block">
+                          <Button className="w-full md:w-auto font-black">
+                            APPLY NOW →
+                          </Button>
+                        </Link>
                       </div>
                     </div>
                   </CardContent>

@@ -268,11 +268,11 @@ export default function SignUpPage() {
                   <input type="checkbox" required className="mt-1 rounded" />
                   <span className="text-theme-muted">
                     I agree to the{' '}
-                    <Link href="/legal/terms" className="text-theme-primary hover:opacity-80 font-medium underline">
+                    <Link href="/terms" className="text-theme-primary hover:opacity-80 font-medium underline">
                       Terms of Service
                     </Link>
                     {' '}and{' '}
-                    <Link href="/legal/privacy" className="text-theme-primary hover:opacity-80 font-medium underline">
+                    <Link href="/privacy" className="text-theme-primary hover:opacity-80 font-medium underline">
                       Privacy Policy
                     </Link>
                   </span>

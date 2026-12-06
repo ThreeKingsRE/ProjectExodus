@@ -25,7 +25,7 @@ import {
   History,
   Info,
   List,
-  MoreVertical,
+ 
   Download,
   Copy,
   Trash2,
@@ -748,14 +748,6 @@ export default function DocumentPage({
                 onPrint={() => window.print()}
               />
 
-              {/* More options */}
-              <Button
-                variant="ghost"
-                size="sm"
-                className="h-8 w-8 p-0"
-              >
-                <MoreVertical className="w-4 h-4" />
-              </Button>
             </div>
           </div>
 

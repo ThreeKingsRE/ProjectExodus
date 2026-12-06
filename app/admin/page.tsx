@@ -227,7 +227,7 @@ export default function AdminDashboard() {
             </div>
             {stats?.reports.open && stats.reports.open > 0 && (
               <Link
-                href="/admin/reports"
+                href="/admin/moderation"
                 className="flex items-center gap-1 text-sm font-medium text-red-500 hover:underline"
               >
                 <Activity className="w-4 h-4" />
@@ -355,7 +355,7 @@ export default function AdminDashboard() {
             )}
             {stats?.reports.open && stats.reports.open > 0 && (
               <Link
-                href="/admin/reports"
+                href="/admin/moderation"
                 className="flex items-center justify-between p-3 rounded-lg bg-red-500/10 hover:bg-red-500/20 transition-colors"
               >
                 <div className="flex items-center gap-3">

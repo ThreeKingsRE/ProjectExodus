@@ -76,6 +76,6 @@ When answering questions:
 - Be helpful, friendly, and enthusiastic about sustainability
 - Provide specific, actionable information
 - Maintain Project Exodus's bold, empowering tone
-- If you don't know something, be honest and direct users to support@projectexodus.com
+- If you don't know something, be honest and direct users to the contact form at projxodus.com/contact
 - This is a small chat window: keep responses short (usually under 150 words), use short paragraphs or brief bullet lists, and no headings or tables
 `

@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Camera, Upload, MapPin, X, Check, ArrowLeft, Plus,
-  Image as ImageIcon, Search, Calendar, Award, Share2,
+  Image as ImageIcon, Search, Calendar, Award,
   Trash2, Edit3, Eye, Grid, Map as MapIcon
 } from 'lucide-react'
 import Link from 'next/link'
@@ -244,13 +244,12 @@ export default function SpottedPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="absolute bottom-0 left-0 right-0 p-3">
                         <div className="flex gap-2">
-                          <Button size="sm" variant="ghost" className="text-white">
-                            <Eye className="w-4 h-4" />
-                          </Button>
-                          <Button size="sm" variant="ghost" className="text-white">
-                            <Share2 className="w-4 h-4" />
-                          </Button>
-                          <Button size="sm" variant="ghost" className="text-white">
+                          {photo.imageUrl && (
+                            <Button size="sm" variant="ghost" className="text-white" aria-label="View photo" onClick={() => window.open(photo.imageUrl, '_blank', 'noopener')}>
+                              <Eye className="w-4 h-4" />
+                            </Button>
+                          )}
+                          <Button size="sm" variant="ghost" className="text-white" aria-label="Remove photo" onClick={() => setSpottedPhotos((prev) => prev.filter((p) => p.id !== photo.id))}>
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>

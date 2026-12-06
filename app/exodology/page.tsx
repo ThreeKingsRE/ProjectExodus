@@ -433,7 +433,7 @@ export default function ExodologyPage() {
       </section>
 
       {/* Learning Paths */}
-      <section className="py-20 bg-[var(--muted)]/30">
+      <section id="paths" className="py-20 bg-[var(--muted)]/30 scroll-mt-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <motion.h2
@@ -590,7 +590,7 @@ export default function ExodologyPage() {
                     </Button>
                   </Link>
                 ) : (
-                  <Link href="/auth/login">
+                  <Link href="/auth/signin">
                     <Button size="lg" className="font-bold text-lg px-8 py-6">
                       Sign In to Start
                       <ChevronRight className="w-5 h-5 ml-2" />

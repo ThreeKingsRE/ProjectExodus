@@ -160,7 +160,7 @@ export default function GuidePage() {
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
                   </Link>
-                  <Link href="/exodology/paths">
+                  <Link href="/exodology#paths">
                     <Button variant="outline" size="lg" className="px-8">
                       Explore Curriculum
                     </Button>

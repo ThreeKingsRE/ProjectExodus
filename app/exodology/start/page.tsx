@@ -352,7 +352,7 @@ export default function StartPage() {
                   className="mt-6"
                 >
                   <Link
-                    href="/exodology/paths"
+                    href="/exodology#paths"
                     className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors"
                   >
                     Or browse all learning paths

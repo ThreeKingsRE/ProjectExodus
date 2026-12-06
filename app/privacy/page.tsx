@@ -244,7 +244,7 @@ export default function PrivacyPage() {
                 </p>
                 <p className="text-base font-medium text-theme-muted leading-relaxed">
                   By using Project Exodus, you agree to the practices described in this policy. If you have questions or concerns,
-                  please contact us at <a href="mailto:privacy@projectexodus.com" className="font-bold text-theme-primary hover:opacity-80">privacy@projectexodus.com</a>.
+                  please contact us at <Link href="/contact" className="font-bold text-theme-primary hover:opacity-80">our contact form</Link>.
                 </p>
               </CardContent>
             </Card>
@@ -325,7 +325,7 @@ export default function PrivacyPage() {
                 </p>
                 <div className="space-y-4">
                   <p className="font-bold text-[var(--foreground)]">
-                    Email: <a href="mailto:privacy@projectexodus.com" className="text-theme-primary hover:opacity-80">privacy@projectexodus.com</a>
+                    Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                   </p>
                   <p className="font-bold text-[var(--foreground)]">
                     Mail: Project Exodus Privacy Team, 123 Sustainability Lane, Green City, CA 94016

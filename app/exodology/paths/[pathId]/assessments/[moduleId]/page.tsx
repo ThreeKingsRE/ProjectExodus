@@ -144,7 +144,7 @@ export default function AssessmentPage() {
 
                   <p className="text-sm text-[var(--muted-foreground)]">
                     Don't have an account?{' '}
-                    <Link href="/auth/register" className="text-[var(--primary)] font-bold hover:underline">
+                    <Link href="/auth/signup" className="text-[var(--primary)] font-bold hover:underline">
                       Register for free
                     </Link>
                   </p>

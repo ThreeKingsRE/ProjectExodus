@@ -882,6 +882,7 @@ export function LearningCanvas({
   const [currentPage, setCurrentPage] = useState(0)
   const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set())
   const [showQuiz, setShowQuiz] = useState(false)
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({})
   const [showFlashcards, setShowFlashcards] = useState(false)
   const [showDiscussions, setShowDiscussions] = useState(false)
   const [selectedPioneer, setSelectedPioneer] = useState<Founder | null>(null)
@@ -1028,15 +1029,30 @@ export function LearningCanvas({
                 <div key={q.id} className="bg-gray-50 rounded-lg sm:rounded-xl p-3 sm:p-4">
                   <p className="font-bold text-gray-800 mb-2 sm:mb-3 text-sm sm:text-base">{idx + 1}. {q.question}</p>
                   <div className="space-y-1.5 sm:space-y-2">
-                    {q.options.map((opt, optIdx) => (
+                    {q.options.map((opt, optIdx) => {
+                      const picked = quizAnswers[q.id]
+                      const answered = picked !== undefined
+                      const state = !answered ? '' : optIdx === q.correctIndex ? ' !border-green-500 !bg-green-50' : optIdx === picked ? ' !border-red-400 !bg-red-50' : ' opacity-70'
+                      return (
                       <button
                         key={optIdx}
-                        className="w-full text-left p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_5%,white)] transition-all text-xs sm:text-sm"
+                        type="button"
+                        aria-pressed={picked === optIdx}
+                        disabled={answered}
+                        onClick={() => setQuizAnswers((prev) => ({ ...prev, [q.id]: optIdx }))}
+                        className={`w-full text-left p-2 sm:p-3 rounded-lg border-2 border-gray-200 hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_5%,white)] transition-all text-xs sm:text-sm${state}`}
                       >
                         {opt}
                       </button>
-                    ))}
+                      )
+                    })}
                   </div>
+                  {quizAnswers[q.id] !== undefined && (
+                    <p className="mt-2 text-xs sm:text-sm text-gray-700">
+                      <span className="font-bold">{quizAnswers[q.id] === q.correctIndex ? 'Correct. ' : 'Not quite. '}</span>
+                      {q.explanation}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

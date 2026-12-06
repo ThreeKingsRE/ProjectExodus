@@ -355,7 +355,17 @@ export default function ExplorePage() {
                   <h2 className="text-xl sm:text-2xl font-black text-white">{selectedElement.name}</h2>
                   <div className="flex items-center gap-2 text-white/80 text-xs sm:text-sm">
                     <span>{selectedElement.phonetic}</span>
-                    <button className="p-1 rounded-full hover:bg-white/20">
+                    <button
+                      type="button"
+                      className="p-1 rounded-full hover:bg-white/20"
+                      aria-label={`Hear how to say ${selectedElement.name}`}
+                      onClick={() => {
+                        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                          window.speechSynthesis.cancel()
+                          window.speechSynthesis.speak(new SpeechSynthesisUtterance(selectedElement.name))
+                        }
+                      }}
+                    >
                       <Volume2 className="w-3 h-3 sm:w-4 sm:h-4" />
                     </button>
                   </div>
