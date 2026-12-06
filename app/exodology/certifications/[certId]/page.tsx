@@ -281,7 +281,7 @@ export default function CertificateViewPage() {
                       Project Exodus • Exodology Learning System
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
-                      Verify at projectexodus.com/verify/{certData.certificateNumber}
+                      Certificate number: {certData.certificateNumber}
                     </p>
                   </div>
                 </div>

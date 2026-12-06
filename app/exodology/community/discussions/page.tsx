@@ -245,10 +245,12 @@ export default function DiscussionsPage() {
                   />
                 </div>
                 {session && (
-                  <Button className="bg-gradient-to-r from-indigo-500 to-blue-600">
-                    <Plus className="w-4 h-4 mr-2" />
-                    New Topic
-                  </Button>
+                  <Link href="/community/forum/new">
+                    <Button className="bg-gradient-to-r from-indigo-500 to-blue-600">
+                      <Plus className="w-4 h-4 mr-2" />
+                      New Topic
+                    </Button>
+                  </Link>
                 )}
               </div>
 

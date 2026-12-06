@@ -158,7 +158,7 @@ export default function TimelinePage() {
                   Through study, practice, and contribution, you can help shape the next chapter.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
-                  <Link href="/exodology/paths">
+                  <Link href="/exodology#paths">
                     <button className="px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-bold hover:opacity-90 transition-opacity">
                       Begin Learning <ChevronRight className="w-4 h-4 inline ml-1" />
                     </button>

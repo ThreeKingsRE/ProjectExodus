@@ -197,13 +197,13 @@ export default function SocialFeedPage() {
                       </div>
                     ) : trendingHashtags.length > 0 ? (
                       trendingHashtags.slice(0, 5).map((tag, i) => (
-                        <button
+                        <div
                           key={i}
-                          className="block w-full text-left px-4 py-2 rounded-lg hover:bg-[var(--muted)] transition-colors"
+                          className="block w-full text-left px-4 py-2 rounded-lg"
                         >
                           <div className="font-black text-theme-primary">{tag.hashtag}</div>
                           <div className="text-xs font-semibold text-theme-muted">{tag.count} {tag.count === 1 ? 'post' : 'posts'}</div>
-                        </button>
+                        </div>
                       ))
                     ) : (
                       <p className="text-sm font-semibold text-theme-muted text-center py-4">

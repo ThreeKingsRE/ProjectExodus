@@ -188,6 +188,7 @@ export default async function LearningPathPage({
 
   const Icon = path.icon
   const availableModules = path.modules.filter(m => m.available).length
+  const firstModule = path.modules.find(m => m.available && m.slug)
   const totalLessons = path.modules.reduce((acc, m) => acc + m.lessons, 0)
 
   // Group modules by week
@@ -342,9 +343,13 @@ export default async function LearningPathPage({
                   <p className="text-earth-600 dark:text-sand-400 mb-4">
                     {availableModules} modules available now
                   </p>
-                  <Button className="w-full font-bold text-lg py-6">
-                    Begin Learning <ChevronRight className="w-5 h-5 ml-2" />
-                  </Button>
+                  {firstModule && (
+                    <Link href={`/learn/modules/${firstModule.slug}`} className="block">
+                      <Button className="w-full font-bold text-lg py-6">
+                        Begin Learning <ChevronRight className="w-5 h-5 ml-2" />
+                      </Button>
+                    </Link>
+                  )}
                 </CardContent>
               </Card>
 

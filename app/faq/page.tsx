@@ -68,7 +68,7 @@ export default function FAQPage() {
         },
         {
           q: 'What if I have issues with my order?',
-          a: 'Contact the vendor directly first, as they handle fulfillment and customer service for their products. If you need additional assistance, our support team at support@projectexodus.com is happy to help mediate.'
+          a: 'Contact the vendor directly first, as they handle fulfillment and customer service for their products. If you need additional assistance, our team is happy to help mediate through the contact form (projxodus.com/contact).'
         },
         {
           q: 'Can I cancel or modify my order?',

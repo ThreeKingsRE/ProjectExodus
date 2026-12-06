@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
-  MessageCircle,
   Mail,
   BookOpen,
   HelpCircle,
@@ -48,7 +47,7 @@ export default function SupportPage() {
         },
         {
           q: 'What if I have issues with my order?',
-          a: 'Contact the vendor directly first, as they handle fulfillment. If you need additional support, reach out to us at support@projectexodus.com with your order details.'
+          a: 'Contact the vendor directly first, as they handle fulfillment. If you need additional support, reach out through our contact form (projxodus.com/contact) with your order details.'
         },
         {
           q: 'Do you offer refunds?',
@@ -96,20 +95,12 @@ export default function SupportPage() {
 
   const contactOptions = [
     {
-      icon: MessageCircle,
-      title: 'Live Chat',
-      description: 'Chat with our support team',
-      availability: 'Mon-Fri, 9am-6pm EST',
-      action: 'Start Chat',
-      href: '#'
-    },
-    {
       icon: Mail,
-      title: 'Email Support',
-      description: 'We respond within 24 hours',
-      availability: 'support@projectexodus.com',
-      action: 'Send Email',
-      href: 'mailto:support@projectexodus.com'
+      title: 'Contact Us',
+      description: 'Send the team a message',
+      availability: 'Contact form',
+      action: 'Send a Message',
+      href: '/contact'
     },
     {
       icon: BookOpen,
@@ -194,7 +185,7 @@ export default function SupportPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {contactOptions.map((option, i) => (
               <Card key={i} className="border-4 border-theme-primary hover:border-theme-accent transition-all transform hover:scale-105">
                 <CardHeader className="text-center">
@@ -235,7 +226,7 @@ export default function SupportPage() {
 
             <div className="space-y-12">
               {faqs.map((section, i) => (
-                <div key={i} id={section.category.toLowerCase().replace(/\s+/g, '-')}>
+                <div key={i} id={section.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center shadow-lg">
                       <section.icon className="w-6 h-6 text-[var(--primary-foreground)]" />
@@ -280,10 +271,10 @@ export default function SupportPage() {
               Our support team is here for you. We typically respond within a few hours.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Link href="mailto:support@projectexodus.com">
+              <Link href="/contact">
                 <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
                   <Mail className="w-5 h-5 mr-2" />
-                  Email Support
+                  Contact Us
                 </Button>
               </Link>
               <Link href="/community">

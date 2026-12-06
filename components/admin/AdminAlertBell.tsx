@@ -187,7 +187,7 @@ export function AdminAlertBell() {
             {/* Footer */}
             <div className="p-3 border-t-2 border-[var(--border)] bg-[var(--muted)]">
               <Link
-                href="/admin/alerts"
+                href="/admin"
                 className="block text-center text-sm font-medium text-theme-primary hover:underline"
                 onClick={() => setIsOpen(false)}
               >

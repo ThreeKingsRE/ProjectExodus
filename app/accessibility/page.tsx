@@ -394,7 +394,7 @@ export default function AccessibilityPage() {
                       Accessibility Coordinator
                     </p>
                     <p className="font-bold text-[var(--foreground)]">
-                      Email: <a href="mailto:accessibility@projectexodus.com" className="text-theme-primary hover:opacity-80">accessibility@projectexodus.com</a>
+                      Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                     </p>
                   </div>
                 </div>

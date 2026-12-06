@@ -345,10 +345,6 @@ export default function ArchitecturePage() {
                       <p className="text-xs text-[var(--muted-foreground)]">Free for all community members</p>
                     </div>
                   </div>
-                  <Button size="sm" variant="outline" className="font-semibold text-sm whitespace-nowrap">
-                    <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-                    Get Notified
-                  </Button>
                 </CardContent>
               </Card>
             </motion.div>

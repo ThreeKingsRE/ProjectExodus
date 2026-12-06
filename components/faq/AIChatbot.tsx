@@ -85,7 +85,7 @@ export function AIChatbot() {
       console.error('Chat error:', error)
       const errorMessage: Message = {
         role: 'assistant',
-        content: 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment or contact our support team at support@projectexodus.com.',
+        content: 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment or reach us through the contact form at projxodus.com/contact.',
         timestamp: new Date()
       }
       setMessages(prev => [...prev, errorMessage])

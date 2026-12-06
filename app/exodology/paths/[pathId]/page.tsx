@@ -2404,7 +2404,7 @@ export default function ExodologyPathPage() {
                     </Link>
                     <p className="text-xs text-[var(--muted-foreground)] mt-3">
                       Don't have an account?{' '}
-                      <Link href="/auth/register" className="text-[var(--primary)] font-bold hover:underline">
+                      <Link href="/auth/signup" className="text-[var(--primary)] font-bold hover:underline">
                         Register free
                       </Link>
                     </p>

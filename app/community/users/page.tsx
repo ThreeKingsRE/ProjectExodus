@@ -155,11 +155,13 @@ export default async function MemberDirectoryPage() {
                       </div>
                     </Link>
 
-                    {/* Follow Button */}
-                    <Button size="sm" className="w-full mt-4 font-black">
-                      <UserPlus className="w-4 h-4 mr-2" />
-                      FOLLOW
-                    </Button>
+                    {/* Follow from the profile page, where the follow button lives */}
+                    <Link href={`/profile/${user.id}`} className="block">
+                      <Button size="sm" className="w-full mt-4 font-black">
+                        <UserPlus className="w-4 h-4 mr-2" />
+                        VIEW PROFILE
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               ))}

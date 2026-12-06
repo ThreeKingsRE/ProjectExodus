@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { Heart, MessageCircle, Share2, MoreHorizontal, Globe, Users, Lock, Rocket, Pin } from 'lucide-react'
+import { Heart, MessageCircle, Share2, Globe, Users, Lock, Rocket, Pin } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 
@@ -207,11 +207,7 @@ export function FeedPost({ post, onLike, onComment, menu, hideInitiative }: Feed
           </div>
 
           {/* More Options */}
-          {menu ?? (
-            <button className="p-2 hover:bg-[var(--muted)] rounded-lg transition-colors" aria-label="More options">
-              <MoreHorizontal className="w-5 h-5 text-theme-muted" />
-            </button>
-          )}
+          {menu}
         </div>
 
         {/* Post Content */}
@@ -392,8 +388,6 @@ export function FeedPost({ post, onLike, onComment, menu, hideInitiative }: Feed
                     </div>
                     <div className="flex items-center gap-4 px-4 mt-1 text-xs font-semibold text-theme-muted">
                       <span>{formatDate(comment.createdAt)}</span>
-                      <button className="hover:text-theme-primary transition-colors">Like</button>
-                      <button className="hover:text-theme-primary transition-colors">Reply</button>
                     </div>
                   </div>
                 </div>

@@ -39,9 +39,7 @@ import {
   ChevronRight,
   CheckCircle,
   Clock,
-  Play,
   FileText,
-  ExternalLink,
   Plus,
   Loader2,
   Sparkles,
@@ -115,6 +113,7 @@ interface Subgroup {
   name: string
   description: string
   memberLimit: number | null
+  isPrivate?: boolean
   _count: {
     members: number
   }
@@ -159,6 +158,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
   const [showResearchComposer, setShowResearchComposer] = useState(false)
   const [editingResearch, setEditingResearch] = useState<ResearchPost | null>(null)
   const [subgroups, setSubgroups] = useState<Subgroup[]>([])
+  const [joiningSubgroup, setJoiningSubgroup] = useState<string | null>(null)
   const [membersWithBadges, setMembersWithBadges] = useState<MemberWithBadges[]>([])
   const [documents, setDocuments] = useState<any[]>([])
   const [loadingModules, setLoadingModules] = useState(false)
@@ -1328,10 +1328,9 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                                         {progress}% Complete
                                       </span>
                                     ) : (
-                                      <Button size="sm" variant="outline" className="font-bold">
-                                        <Play className="w-4 h-4 mr-1" />
-                                        Start
-                                      </Button>
+                                      <span className="px-3 py-1 bg-[var(--muted)] text-theme-muted font-bold text-sm rounded-full">
+                                        Not started
+                                      </span>
                                     )}
                                   </div>
                                 </div>
@@ -1420,9 +1419,6 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                                 </span>
                               </div>
                             </div>
-                            <Button variant="ghost" size="sm">
-                              <ExternalLink className="w-4 h-4" />
-                            </Button>
                           </div>
                         </CardContent>
                       </Card>
@@ -1722,8 +1718,29 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                                 {sg._count.members}{sg.memberLimit ? `/${sg.memberLimit}` : ''} members
                               </span>
                               {isTeam && !sg.userMembership && (
-                                <Button size="sm" variant="outline" className="font-bold">
-                                  Join
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  className="font-bold"
+                                  disabled={joiningSubgroup === sg.id}
+                                  onClick={async () => {
+                                    setJoiningSubgroup(sg.id)
+                                    try {
+                                      const res = await fetch(`/api/projects/${project.id}/subgroups/${sg.id}/join-requests`, {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({}),
+                                      })
+                                      const data = await res.json().catch(() => ({}))
+                                      if (!res.ok || !data.success) window.alert(data.error || 'Could not join this subgroup.')
+                                      else if (sg.isPrivate) window.alert('Request sent. A subgroup leader will review it.')
+                                      fetchSubgroups()
+                                    } finally {
+                                      setJoiningSubgroup(null)
+                                    }
+                                  }}
+                                >
+                                  {sg.isPrivate ? 'Ask to join' : 'Join'}
                                 </Button>
                               )}
                             </div>

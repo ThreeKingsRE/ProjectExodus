@@ -137,7 +137,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission Statement */}
-      <section className="py-32 bg-[var(--card)]">
+      <section id="mission" className="py-32 bg-[var(--card)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -206,7 +206,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team Structure */}
-      <section className="py-32 bg-[var(--card)]">
+      <section id="team" className="py-32 bg-[var(--card)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-20">

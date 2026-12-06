@@ -1,16 +1,15 @@
 'use client'
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
   Mail,
-  Phone,
   MapPin,
-  MessageCircle,
   Send,
   Clock,
   Leaf
 } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 
 export default function ContactPage() {
@@ -21,34 +20,33 @@ export default function ContactPage() {
     message: ''
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Form submission logic would go here
-  }
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [error, setError] = useState('')
+  const [website, setWebsite] = useState('') // honeypot
 
-  const contactMethods = [
-    {
-      icon: Mail,
-      title: 'Email Us',
-      value: 'hello@projectexodus.com',
-      description: 'We respond within 24 hours',
-      href: 'mailto:hello@projectexodus.com'
-    },
-    {
-      icon: Phone,
-      title: 'Call Us',
-      value: '1-800-ECO-LIFE',
-      description: 'Mon-Fri, 9am-6pm EST',
-      href: 'tel:1-800-326-5433'
-    },
-    {
-      icon: MessageCircle,
-      title: 'Live Chat',
-      value: 'Chat with us',
-      description: 'Available during business hours',
-      href: '#'
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus('sending')
+    setError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.ok && data.success) {
+        setStatus('sent')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } else {
+        setStatus('error')
+        setError(data.error || 'Your message could not be sent. Please try again.')
+      }
+    } catch {
+      setStatus('error')
+      setError('Your message could not be sent. Please try again.')
     }
-  ]
+  }
 
   return (
     <div className="min-h-screen">
@@ -69,37 +67,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact Methods */}
-      <section className="py-16 bg-[var(--background)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {contactMethods.map((method, i) => (
-              <Card key={i} className="border-4 border-theme-primary hover:border-theme-accent transition-all transform hover:scale-105">
-                <CardHeader className="text-center">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[color-mix(in_srgb,var(--primary)_20%,var(--background))] flex items-center justify-center">
-                    <method.icon className="w-8 h-8 text-theme-primary" />
-                  </div>
-                  <CardTitle className="text-2xl font-black text-[var(--foreground)]">
-                    {method.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-center space-y-3">
-                  <a
-                    href={method.href}
-                    className="block text-lg font-bold text-theme-primary hover:opacity-80 transition-colors"
-                  >
-                    {method.value}
-                  </a>
-                  <p className="text-sm font-medium text-theme-muted">
-                    {method.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Contact Form */}
       <section className="py-20 bg-[var(--muted)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -113,7 +80,21 @@ export default function ContactPage() {
 
             <Card className="border-4 border-theme-primary shadow-xl">
               <CardContent className="p-8">
+                {status === 'sent' ? (
+                  <div role="status" className="text-center space-y-3 py-8">
+                    <Send className="w-10 h-10 mx-auto text-theme-primary" />
+                    <p className="text-2xl font-black text-[var(--foreground)]">Message sent</p>
+                    <p className="text-base font-medium text-theme-muted">Thanks for reaching out. We&apos;ll reply to the email you gave.</p>
+                    <Button type="button" variant="outline" onClick={() => setStatus('idle')}>Send another</Button>
+                  </div>
+                ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="hidden" aria-hidden="true">
+                    <label>
+                      Leave this empty
+                      <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                    </label>
+                  </div>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-bold text-[var(--foreground)] mb-2">
@@ -171,11 +152,16 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full text-lg py-6 font-black shadow-lg">
+                  {status === 'error' && (
+                    <p role="alert" className="text-sm font-bold text-theme-secondary">{error}</p>
+                  )}
+
+                  <Button type="submit" size="lg" disabled={status === 'sending'} className="w-full text-lg py-6 font-black shadow-lg">
                     <Send className="w-5 h-5 mr-2" />
-                    SEND MESSAGE
+                    {status === 'sending' ? 'SENDING…' : 'SEND MESSAGE'}
                   </Button>
                 </form>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -246,9 +232,11 @@ export default function ContactPage() {
             <p className="text-xl font-semibold opacity-90">
               Connect with thousands of changemakers building a sustainable future
             </p>
-            <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
-              JOIN NOW →
-            </Button>
+            <Link href="/auth/signup" className="inline-block">
+              <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
+                JOIN NOW →
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

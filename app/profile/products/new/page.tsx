@@ -91,7 +91,7 @@ export default function NewProductPage() {
       <section className="py-8 bg-gradient-to-br from-[var(--accent)] via-[var(--primary)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-6">
-            <BackButton label="Back to Profile" fallbackUrl="/profile" />
+            <BackButton label="Back to Dashboard" fallbackUrl="/dashboard" />
           </div>
           <div className="max-w-4xl mx-auto">
             <Link href="/profile/products">

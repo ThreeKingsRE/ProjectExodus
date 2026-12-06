@@ -563,9 +563,11 @@ export default function LearnPage() {
               Join thousands of learners transforming knowledge into action.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 lg:gap-6 justify-center pt-2 sm:pt-4">
-              <Button size="lg" className="text-sm sm:text-base lg:text-xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-2xl rounded-xl sm:rounded-2xl">
-                START YOUR JOURNEY
-              </Button>
+              <Link href="/learn/paths/beginner">
+                <Button size="lg" className="text-sm sm:text-base lg:text-xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-2xl rounded-xl sm:rounded-2xl w-full sm:w-auto">
+                  START YOUR JOURNEY
+                </Button>
+              </Link>
               <Link href="/community">
                 <Button size="lg" variant="outline" className="text-sm sm:text-base lg:text-xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 border-2 sm:border-4 border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] font-black rounded-xl sm:rounded-2xl w-full sm:w-auto">
                   JOIN THE COMMUNITY

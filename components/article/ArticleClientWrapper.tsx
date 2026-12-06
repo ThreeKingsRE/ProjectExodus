@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { User, MessageCircle, Tag, Star, Users, Edit, Trash2, AlertTriangle } from 'lucide-react'
 import Link from 'next/link'
@@ -462,25 +462,6 @@ export function ArticleClientWrapper({ article, bodyHtml }: ArticleClientWrapper
           onReviewsChange={setReviews}
         />
 
-        {/* Share Card */}
-        <Card className="bg-[var(--card)] border-2 border-[var(--border)]">
-          <CardHeader>
-            <CardTitle className="text-base text-[var(--foreground)]">Share Article</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              <Button variant="outline" className="w-full text-sm" size="sm">
-                Share on Twitter
-              </Button>
-              <Button variant="outline" className="w-full text-sm" size="sm">
-                Share on Facebook
-              </Button>
-              <Button variant="outline" className="w-full text-sm" size="sm">
-                Copy Link
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
       </aside>
 
       {/* Delete Confirmation Modal */}

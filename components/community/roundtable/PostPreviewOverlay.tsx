@@ -83,14 +83,14 @@ export function PostPreviewOverlay({ post, onClose }: PostPreviewOverlayProps) {
         {/* Actions */}
         <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--border)]">
           <div className="flex items-center gap-4">
-            <button className="flex items-center gap-1.5 text-sm text-[var(--foreground)]/60 hover:text-rose-500 transition-colors">
+            <span className="flex items-center gap-1.5 text-sm text-[var(--foreground)]/60">
               <Heart className="w-4 h-4" />
               <span className="font-semibold">{post._count?.likes || 0}</span>
-            </button>
-            <button className="flex items-center gap-1.5 text-sm text-[var(--foreground)]/60 hover:text-blue-500 transition-colors">
+            </span>
+            <span className="flex items-center gap-1.5 text-sm text-[var(--foreground)]/60">
               <MessageCircle className="w-4 h-4" />
               <span className="font-semibold">{post._count?.comments || 0}</span>
-            </button>
+            </span>
           </div>
           <Link
             href={`/community/feed`}

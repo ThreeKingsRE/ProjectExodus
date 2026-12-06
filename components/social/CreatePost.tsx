@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
@@ -70,9 +71,11 @@ export function CreatePost({ onPostCreated }: CreatePostProps) {
           <p className="text-lg font-semibold text-theme-muted mb-4">
             Sign in to share your sustainability journey
           </p>
-          <Button size="lg" className="font-black">
-            SIGN IN
-          </Button>
+          <Link href="/auth/signin">
+            <Button size="lg" className="font-black">
+              SIGN IN
+            </Button>
+          </Link>
         </CardContent>
       </Card>
     )
