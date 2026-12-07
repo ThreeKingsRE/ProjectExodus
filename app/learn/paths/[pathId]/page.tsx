@@ -34,32 +34,32 @@ const pathsData: Record<string, {
   'beginner': {
     id: 'beginner',
     title: 'SUSTAINABILITY 101',
-    subtitle: 'Start Your Journey',
-    description: 'Perfect for newcomers. Learn the fundamentals of sustainable living.',
+    subtitle: 'The basics',
+    description: 'For newcomers. The basic ideas of sustainable living.',
     level: 'Beginner',
     duration: '4 weeks',
     totalModules: 8,
     icon: Sprout,
     color: 'moss',
     heroEmoji: '🌱',
-    overview: 'This foundational path is designed for anyone new to sustainability. You\'ll learn the core concepts, understand your environmental impact, and discover practical steps you can take today to live more sustainably. No prior knowledge required!',
+    overview: 'This path is for anyone new to sustainability. It covers the basic ideas, how to estimate your own impact, and practical steps you can take at home. No prior knowledge needed. Two of the eight modules are written so far; the rest are planned.',
     whatYoullLearn: [
       'Understanding sustainability and why it matters',
       'Calculating and reducing your carbon footprint',
       'Building sustainable daily habits',
       'Making eco-friendly choices at home',
       'Reducing waste and consumption',
-      'Connecting with the sustainability community'
+      'Finding people near you who care about the same things'
     ],
     modules: [
       { week: 1, title: 'What is Sustainability?', description: 'Core concepts and the triple bottom line', available: false, lessons: 3 },
       { week: 1, title: 'Understanding Your Carbon Footprint', slug: 'carbon-footprint', description: 'Measure and understand your impact', available: true, lessons: 4 },
-      { week: 2, title: 'Sustainable Daily Habits', description: 'Small changes with big impact', available: false, lessons: 4 },
+      { week: 2, title: 'Sustainable Daily Habits', description: 'Everyday habits that cut waste and energy use', available: false, lessons: 4 },
       { week: 2, title: 'The Zero Waste Mindset', description: 'Reduce, reuse, recycle, and beyond', available: false, lessons: 3 },
-      { week: 3, title: 'Water Conservation', slug: 'water-conservation', description: 'Protecting our most precious resource', available: true, lessons: 4 },
+      { week: 3, title: 'Water Conservation', slug: 'water-conservation', description: 'Using less water at home', available: true, lessons: 4 },
       { week: 3, title: 'Energy at Home', description: 'Simple ways to reduce energy use', available: false, lessons: 3 },
       { week: 4, title: 'Sustainable Shopping', description: 'Making better purchasing decisions', available: false, lessons: 3 },
-      { week: 4, title: 'Building Your Green Community', description: 'Connect and grow together', available: false, lessons: 2 }
+      { week: 4, title: 'Building Your Green Community', description: 'Finding and starting local groups', available: false, lessons: 2 }
     ],
     requirements: [
       'No prior knowledge needed',
@@ -76,15 +76,15 @@ const pathsData: Record<string, {
   'intermediate': {
     id: 'intermediate',
     title: 'HOME & LIFESTYLE',
-    subtitle: 'Transform Your Space',
-    description: 'Dive deeper into sustainable home practices and energy efficiency.',
+    subtitle: 'Your home',
+    description: 'Energy, water and materials at home.',
     level: 'Intermediate',
     duration: '6 weeks',
     totalModules: 12,
     icon: Home,
     color: 'ocean',
     heroEmoji: '🏠',
-    overview: 'Ready to take your sustainability journey further? This intermediate path focuses on transforming your home into an eco-friendly haven. Learn about renewable energy, water systems, green cleaning, and sustainable design principles.',
+    overview: 'This path focuses on the home: energy use, solar basics, water systems, cleaning products and materials. Two of the twelve modules are written so far; the rest are planned.',
     whatYoullLearn: [
       'Home energy audits and efficiency',
       'Solar and renewable energy basics',
@@ -103,7 +103,7 @@ const pathsData: Record<string, {
       { week: 4, title: 'Non-Toxic Cleaning', description: 'DIY natural cleaning products', available: false, lessons: 3 },
       { week: 4, title: 'Indoor Air Quality', description: 'Plants and ventilation for health', available: false, lessons: 3 },
       { week: 5, title: 'Sustainable Materials', description: 'Choosing eco-friendly furnishings', available: false, lessons: 4 },
-      { week: 5, title: 'Composting Masterclass', slug: 'composting', description: 'From kitchen scraps to garden gold', available: true, lessons: 4 },
+      { week: 5, title: 'Composting Masterclass', slug: 'composting', description: 'Turning kitchen scraps into compost', available: true, lessons: 4 },
       { week: 6, title: 'Smart Home Integration', description: 'Technology for sustainability', available: false, lessons: 3 },
       { week: 6, title: 'Home Sustainability Audit', description: 'Putting it all together', available: false, lessons: 2 }
     ],
@@ -113,25 +113,24 @@ const pathsData: Record<string, {
       'About 3-4 hours per week'
     ],
     outcomes: [
-      'Significantly reduced home energy use',
-      'Implemented water-saving systems',
-      'Created a healthier indoor environment',
-      'Saved money on utilities',
-      'Ready for advanced sustainability topics'
+      'Know where your home uses the most energy and water',
+      'Understand the main options for saving energy and water',
+      'Know what to look for in cleaning products and materials',
+      'Be ready for the advanced path'
     ]
   },
   'advanced': {
     id: 'advanced',
     title: 'SYSTEMS THINKING',
-    subtitle: 'Lead The Change',
-    description: 'Explore regenerative systems, community organizing, and policy advocacy.',
+    subtitle: 'Communities and policy',
+    description: 'Regenerative systems, community organizing and local policy.',
     level: 'Advanced',
     duration: '8 weeks',
     totalModules: 16,
     icon: Globe,
     color: 'terra',
     heroEmoji: '🌍',
-    overview: 'For committed changemakers ready to think bigger. This advanced path covers systems-level thinking, regenerative design, community leadership, and how to advocate for policy change. Become a sustainability leader in your community.',
+    overview: 'This path looks beyond the household: systems thinking, regenerative design, community organizing and how local policy works. Two of the sixteen modules are written so far; the rest are planned.',
     whatYoullLearn: [
       'Systems thinking and interconnections',
       'Regenerative agriculture principles',
@@ -141,35 +140,33 @@ const pathsData: Record<string, {
       'Building resilient communities'
     ],
     modules: [
-      { week: 1, title: 'Introduction to Systems Thinking', description: 'See the bigger picture', available: false, lessons: 4 },
-      { week: 1, title: 'Regenerative Agriculture Principles', slug: 'regenerative-agriculture', description: 'Farming that heals the land', available: true, lessons: 5 },
+      { week: 1, title: 'Introduction to Systems Thinking', description: 'How parts of a system affect each other', available: false, lessons: 4 },
+      { week: 1, title: 'Regenerative Agriculture Principles', slug: 'regenerative-agriculture', description: 'Farming methods that aim to rebuild soil', available: true, lessons: 5 },
       { week: 2, title: 'Carbon Sequestration', description: 'Drawing down atmospheric carbon', available: false, lessons: 4 },
       { week: 2, title: 'Permaculture Design', description: 'Design with nature', available: false, lessons: 5 },
       { week: 3, title: 'Local Food Systems', description: 'Building food sovereignty', available: false, lessons: 4 },
       { week: 3, title: 'Community Gardens', description: 'Growing together', available: false, lessons: 3 },
       { week: 4, title: 'Sustainable Fashion', slug: 'sustainable-wardrobe', description: 'Building an ethical wardrobe', available: true, lessons: 4 },
       { week: 4, title: 'Circular Economy', description: 'Beyond recycling', available: false, lessons: 4 },
-      { week: 5, title: 'Community Organizing', description: 'Mobilize for change', available: false, lessons: 4 },
+      { week: 5, title: 'Community Organizing', description: 'How local groups organize', available: false, lessons: 4 },
       { week: 5, title: 'Environmental Justice', description: 'Equity in sustainability', available: false, lessons: 4 },
-      { week: 6, title: 'Policy & Advocacy', description: 'Influence systemic change', available: false, lessons: 4 },
+      { week: 6, title: 'Policy & Advocacy', description: 'How policy is made and how to take part', available: false, lessons: 4 },
       { week: 6, title: 'Local Government Engagement', description: 'Work with your city', available: false, lessons: 3 },
-      { week: 7, title: 'Sustainable Business Models', description: 'Purpose-driven enterprise', available: false, lessons: 4 },
+      { week: 7, title: 'Sustainable Business Models', description: 'How businesses can be built around sustainability', available: false, lessons: 4 },
       { week: 7, title: 'Green Jobs & Careers', description: 'Work in sustainability', available: false, lessons: 3 },
       { week: 8, title: 'Community Resilience', description: 'Prepare for climate change', available: false, lessons: 4 },
-      { week: 8, title: 'Your Leadership Journey', description: 'Create your action plan', available: false, lessons: 2 }
+      { week: 8, title: 'Your Action Plan', description: 'Plan a project for your own community', available: false, lessons: 2 }
     ],
     requirements: [
       'Completed intermediate path or equivalent',
-      'Passion for community leadership',
-      'Ready to take action beyond your home',
+      'Interest in local or community projects',
       'About 4-5 hours per week'
     ],
     outcomes: [
       'Think in systems and interconnections',
-      'Lead sustainability initiatives',
-      'Advocate effectively for policy change',
-      'Build and strengthen community networks',
-      'Create lasting systemic impact'
+      'Know how to start and run a local project',
+      'Understand how local policy decisions are made',
+      'Know how to find and work with local groups'
     ]
   }
 }

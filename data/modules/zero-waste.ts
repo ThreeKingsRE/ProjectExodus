@@ -55,7 +55,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-elem-q1">
 <p>"In nature, nothing is wasted. Everything that was once alive becomes food for new life!"</p>
-<cite>— Planet Earth Recycling Team</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>What Can Join the Compost Party?</h3>
@@ -79,7 +79,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-elem-q2">
 <p>"Compost is like magic! Throw in scraps, wait a while, and out comes food for plants!"</p>
-<cite>— Kids Composting Club</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>A gardener scooped up the compost and spread it on a garden. Soon, new banana plants were growing!</p>
@@ -107,7 +107,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-mid-q1">
 <p>"A single gram of compost can contain over a billion bacteria, 100,000 protozoa, and thousands of feet of fungal threads—all working to recycle nutrients."</p>
-<cite>— US Composting Council</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>The Four Essential Ingredients</h3>
@@ -126,7 +126,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-mid-q2">
 <p>"Think of browns as the bread and greens as the filling. You want about 3 parts brown to 1 part green—like a really boring sandwich that microbes love!"</p>
-<cite>— Master Composter Training Program</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="The brown-to-green ratio visualized">
@@ -171,7 +171,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-high-q1">
 <p>"Microorganisms need about 25-30 parts carbon for every part nitrogen. Carbon provides energy; nitrogen builds proteins. Get this ratio wrong, and your compost either stalls or smells terrible."</p>
-<cite>— Cornell Waste Management Institute</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <table class="cn-ratio-table">
@@ -202,7 +202,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-high-q2">
 <p>"The thermophilic phase is critical for sanitation. At 55°C (131°F) for three days, most human pathogens, plant diseases, and weed seeds are destroyed. This is why temperature monitoring matters."</p>
-<cite>— EPA Composting Guidelines</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Temperature profile of active composting">
@@ -226,7 +226,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-high-q3">
 <p>"Turning your compost isn't about mixing—it's about introducing oxygen. Without oxygen, anaerobic bacteria take over, producing methane and hydrogen sulfide. That's why bad compost smells like rotten eggs."</p>
-<cite>— BioCycle Journal</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -244,7 +244,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-undergrad-q1">
 <p>"There is no single 'best' composting system. Optimal design depends on feedstock characteristics, throughput requirements, available land, capital constraints, and end-product markets. Technology selection requires systematic analysis."</p>
-<cite>— Solid Waste Association of North America (SWANA)</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <table class="system-comparison-table">
@@ -275,7 +275,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-undergrad-q2">
 <p>"The 'squeeze test' for moisture—material should feel like a wrung-out sponge, releasing only a few drops when squeezed hard—remains surprisingly effective even compared to laboratory methods."</p>
-<cite>— On-Farm Composting Handbook, NRAES</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Regulatory Framework</h3>
@@ -302,7 +302,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-undergrad-q3">
 <p>"Contamination—plastics, glass, metals—is the Achilles heel of compost quality. Source separation is far more cost-effective than post-processing contamination removal."</p>
-<cite>— Institute for Local Self-Reliance</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -320,7 +320,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-grad-q1">
 <p>"The choice between composting, anaerobic digestion, and other organic processing technologies should be based on life cycle assessment, not ideology. Each has appropriate applications depending on feedstock, energy context, and end-product needs."</p>
-<cite>— Journal of Cleaner Production</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <table class="technology-table">
@@ -351,7 +351,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-grad-q2">
 <p>"Well-managed aerobic composting avoids the methane emissions of landfilling, but poorly managed composting can be a significant GHG source. Process control matters enormously for climate outcomes."</p>
-<cite>— IPCC Guidelines for National Greenhouse Gas Inventories</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Circular Bioeconomy Integration</h3>
@@ -367,7 +367,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-grad-q3">
 <p>"The circular bioeconomy reframes 'waste' as misplaced resources. Organic materials cycle through use, processing, and return to biological systems—but the design of these cycles determines whether they're sustainable."</p>
-<cite>— Ellen MacArthur Foundation</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Circular bioeconomy flows for organic materials">
@@ -385,7 +385,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-grad-q4">
 <p>"California's SB 1383 mandates 75% organic waste diversion by 2025. This single policy is driving more investment in composting and digestion infrastructure than any market force."</p>
-<cite>— CalRecycle</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -403,7 +403,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-phd-q1">
 <p>"Composting microbial communities undergo dramatic succession—from mesophilic bacteria to thermophilic specialists to fungal-dominated cooling phases. Understanding these dynamics enables process optimization and product engineering."</p>
-<cite>— Applied and Environmental Microbiology</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Research Frontiers:</h4>
@@ -435,7 +435,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-phd-q2">
 <p>"Emission factors for composting vary by orders of magnitude in the literature—from 0.1 to 10 kg CH4 per ton processed. This uncertainty reflects both methodological differences and genuine process variability. Improving emission inventories requires standardized protocols."</p>
-<cite>— Waste Management</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Process-Based Modeling:</h4>
@@ -450,7 +450,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-phd-q3">
 <p>"Insect-mediated bioconversion—particularly Black Soldier Fly larvae—represents a paradigm shift in organic processing. Unlike microbial composting, insect systems produce protein suitable for animal feed while generating processing residue comparable to compost."</p>
-<cite>— Annual Review of Entomology</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Emerging Technologies:</h4>
@@ -469,7 +469,7 @@ export const zeroWasteModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="zw-phd-q4">
 <p>"LCA of organic waste processing must consider displaced impacts—what would have happened to the waste otherwise, and what products the process outputs displace. A composting system that produces soil amendment displacing synthetic fertilizer has different impacts than one serving disposal functions only."</p>
-<cite>— International Journal of Life Cycle Assessment</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Methodological Issues:</h4>

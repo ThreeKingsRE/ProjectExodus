@@ -43,7 +43,7 @@ export default function RegenerativeAgriculturePage() {
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>restores ecosystems</span>, sequesters carbon, and regenerates soil health
+              }}>rebuilds soil</span>, stores some carbon and supports wildlife on the farm
             </p>
           </div>
         </div>
@@ -90,8 +90,8 @@ export default function RegenerativeAgriculturePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">THE INDUSTRIAL AGRICULTURE CRISIS</h2>
-              <p className="text-xl font-semibold text-theme-muted">Understanding what we must transform</p>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">PROBLEMS WITH INDUSTRIAL AGRICULTURE</h2>
+              <p className="text-xl font-semibold text-theme-muted">What regenerative methods are trying to fix</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -115,7 +115,7 @@ export default function RegenerativeAgriculturePage() {
                 <CardContent className="p-8 text-center">
                   <Bug className="w-12 h-12 text-theme-primary mx-auto mb-4" />
                   <div className="text-5xl font-black text-theme-primary mb-2">75%</div>
-                  <p className="font-bold text-[var(--foreground)]">Decline in insect biomass over past 50 years</p>
+                  <p className="font-bold text-[var(--foreground)]">Drop in flying insect biomass over 27 years in German nature reserves (Hallmann et al., 2017)</p>
                 </CardContent>
               </Card>
             </div>
@@ -132,21 +132,21 @@ export default function RegenerativeAgriculturePage() {
                         <AlertCircle className="w-5 h-5 text-theme-secondary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Soil Depletion</p>
-                          <p className="text-sm text-theme-muted">60 years of topsoil remaining at current erosion rates</p>
+                          <p className="text-sm text-theme-muted">Topsoil is being lost faster than it forms in many farming regions</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Water Pollution</p>
-                          <p className="text-sm text-theme-muted">Agriculture causes 70% of freshwater pollution globally</p>
+                          <p className="text-sm text-theme-muted">Fertilizer and manure runoff are a major source of water pollution</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-theme-primary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Biodiversity Loss</p>
-                          <p className="text-sm text-theme-muted">Agriculture is #1 driver of species extinction</p>
+                          <p className="text-sm text-theme-muted">Clearing land for farming is a leading driver of species loss</p>
                         </div>
                       </li>
                     </ul>
@@ -159,21 +159,21 @@ export default function RegenerativeAgriculturePage() {
                         <AlertCircle className="w-5 h-5 text-theme-secondary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Emissions</p>
-                          <p className="text-sm text-theme-muted">26% of global greenhouse gas emissions from food systems</p>
+                          <p className="text-sm text-theme-muted">About 26% of global greenhouse gas emissions come from food (Poore & Nemecek, 2018)</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Monoculture</p>
-                          <p className="text-sm text-theme-muted">Just 9 crops provide 66% of total agricultural production</p>
+                          <p className="text-sm text-theme-muted">Just 9 plant species make up about 66% of total crop production (FAO, 2019)</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
                         <AlertCircle className="w-5 h-5 text-theme-primary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Chemical Dependency</p>
-                          <p className="text-sm text-theme-muted">Synthetic fertilizer use increased 800% since 1961</p>
+                          <p className="text-sm text-theme-muted">Synthetic nitrogen fertilizer use has grown many times over since the 1960s</p>
                         </div>
                       </li>
                     </ul>
@@ -227,7 +227,7 @@ export default function RegenerativeAgriculturePage() {
                   </div>
 
                   <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                    Healthy soil is the foundation of regenerative agriculture. Through practices that build organic matter, regenerative farms can sequester <span className="font-black text-2xl text-theme-primary">3-8 tons of CO₂ per hectare annually</span>—transforming agriculture from climate problem to climate solution.
+                    Healthy soil is the foundation of regenerative agriculture. Through practices that build organic matter, regenerative farms can <span className="font-black text-2xl text-theme-primary">store some carbon in their soil</span>. How much, and for how long, varies a lot with soil, climate and practice, and is still debated by researchers.
                   </p>
 
                   <div className="grid md:grid-cols-3 gap-6 my-8">
@@ -345,7 +345,7 @@ export default function RegenerativeAgriculturePage() {
                   </div>
 
                   <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                    Nature doesn't do monocultures—and neither should agriculture. Regenerative farms that embrace biodiversity see <span className="font-black text-2xl text-theme-accent">30-50% higher yields</span> while using <span className="font-bold text-theme-accent">70% fewer inputs</span> through natural pest control, pollination, and nutrient cycling.
+                    Growing many crops together, instead of one, can <span className="font-black text-2xl text-theme-accent">reduce pests and the need for inputs</span> through natural pest control, pollination and nutrient cycling. Results depend on the crops and the farm.
                   </p>
 
                   <div className="grid md:grid-cols-2 gap-8">
@@ -437,7 +437,7 @@ export default function RegenerativeAgriculturePage() {
                   </div>
 
                   <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                    Regenerative agriculture transforms water relationships. Healthy soil acts like a sponge, absorbing and holding water that would otherwise run off. Farms implementing regenerative practices see <span className="font-black text-2xl text-theme-secondary">infiltration rates increase 5-10x</span> and water use decrease by <span className="font-bold text-theme-secondary">30-50%</span>.
+                    Healthy soil acts like a sponge, absorbing and holding water that would otherwise run off. Soils with more organic matter and ground cover <span className="font-black text-2xl text-theme-secondary">soak up rain faster</span> and hold more water between rains.
                   </p>
 
                   <div className="grid md:grid-cols-3 gap-6">
@@ -541,18 +541,18 @@ export default function RegenerativeAgriculturePage() {
 
                 <div className="grid md:grid-cols-3 gap-8 mb-8">
                   <div className="text-center">
-                    <div className="text-6xl font-black text-theme-primary mb-2">78%</div>
-                    <p className="font-bold text-[var(--foreground)]">Higher Profit Margins</p>
-                    <p className="text-sm text-theme-muted mt-2">vs. conventional farming (Rodale 40-year trial)</p>
+                    <div className="text-6xl font-black text-theme-primary mb-2">Profit</div>
+                    <p className="font-bold text-[var(--foreground)]">Can be higher per acre</p>
+                    <p className="text-sm text-theme-muted mt-2">Reported in some long-term trials, such as the Rodale Institute Farming Systems Trial, often helped by organic price premiums</p>
                   </div>
                   <div className="text-center">
-                    <div className="text-6xl font-black text-theme-accent mb-2">60%</div>
-                    <p className="font-bold text-[var(--foreground)]">Lower Input Costs</p>
-                    <p className="text-sm text-theme-muted mt-2">Elimination of synthetic fertilizers & pesticides</p>
+                    <div className="text-6xl font-black text-theme-accent mb-2">Inputs</div>
+                    <p className="font-bold text-[var(--foreground)]">Lower input costs</p>
+                    <p className="text-sm text-theme-muted mt-2">Less spending on synthetic fertilizer and pesticide</p>
                   </div>
                   <div className="text-center">
-                    <div className="text-6xl font-black text-theme-secondary mb-2">3-5x</div>
-                    <p className="font-bold text-[var(--foreground)]">Premium Prices</p>
+                    <div className="text-6xl font-black text-theme-secondary mb-2">Price</div>
+                    <p className="font-bold text-[var(--foreground)]">Premium prices</p>
                     <p className="text-sm text-theme-muted mt-2">For regeneratively certified products</p>
                   </div>
                 </div>
@@ -565,7 +565,7 @@ export default function RegenerativeAgriculturePage() {
                         <CheckCircle className="w-5 h-5 text-theme-primary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Carbon Credits</p>
-                          <p className="text-sm text-theme-muted">$15-40/ton CO₂, average farm: $10,000-30,000/year</p>
+                          <p className="text-sm text-theme-muted">Some programs pay farmers for stored soil carbon, though measuring it is hard</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
@@ -581,7 +581,7 @@ export default function RegenerativeAgriculturePage() {
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Direct-to-Consumer Sales</p>
-                          <p className="text-sm text-theme-muted">CSAs, farmers markets: 3-5x wholesale prices</p>
+                          <p className="text-sm text-theme-muted">CSAs and farmers markets let farms keep more of the sale price</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
@@ -631,9 +631,9 @@ export default function RegenerativeAgriculturePage() {
       <section className="py-32 bg-gradient-to-br from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">REGENERATE THE EARTH</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              Agriculture can heal the planet. Join the regenerative revolution.
+              Read the full regenerative agriculture textbook, or see how Havana grew food in the city.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {SHOP_PAGES_LIVE && (

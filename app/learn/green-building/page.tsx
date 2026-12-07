@@ -24,12 +24,12 @@ export default function GreenBuildingPage() {
               GREEN BUILDING
             </h1>
             <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-              Designing and constructing <span style={{
+              How to design and build <span style={{
                 background: 'linear-gradient(135deg, var(--accent), var(--primary))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>healthy, efficient, and resilient</span> buildings for a sustainable future
+              }}>efficient, healthy</span> buildings that use less energy and material
             </p>
           </div>
         </div>
@@ -40,7 +40,7 @@ export default function GreenBuildingPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">BUILDINGS & THE CLIMATE CRISIS</h2>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">BUILDINGS AND CLIMATE</h2>
               <p className="text-xl font-semibold text-theme-muted">Why green building matters</p>
             </div>
 
@@ -611,9 +611,9 @@ export default function GreenBuildingPage() {
       <section className="py-32 bg-gradient-to-br from-[var(--accent)] via-[var(--primary)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">BUILD FOR THE FUTURE</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              Every building is an opportunity to fight climate change and improve lives.
+              Read about the main green building certifications and how they compare.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/learn/leed-certification">

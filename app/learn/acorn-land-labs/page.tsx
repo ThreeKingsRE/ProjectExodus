@@ -97,49 +97,39 @@ export default function AcornLandLabsPage() {
 
   const educationalPrograms = [
     {
-      title: '10-Hour Comprehensive Course',
-      description: 'Deep dive into off-grid systems and sustainable living practices',
+      title: 'Outdoor Lab',
+      description: 'A working test site in Georgia, USA, where they try out off-grid systems',
       icon: BookOpen,
       features: [
-        'Complete coverage of all 5 core areas',
-        'Hands-on practical demonstrations',
-        'System design and implementation',
-        'Troubleshooting and maintenance',
-        'Real-world case studies',
-        'Certification upon completion'
-      ],
-      duration: '10 Hours',
-      format: 'Online & In-Person'
-    },
-    {
-      title: 'Land Lab Simulator App',
-      description: 'Interactive digital tool for designing and planning off-grid homesteads',
-      icon: Laptop,
-      features: [
-        'Site analysis and assessment tools',
-        'System sizing calculators',
-        'Cost estimation and budgeting',
-        'Component selection guidance',
-        'Timeline and project planning',
-        'Resource library and references'
-      ],
-      duration: 'Self-Paced',
-      format: 'Mobile & Web App'
-    },
-    {
-      title: 'Community Learning Network',
-      description: 'Connect with experienced practitioners and fellow learners',
-      icon: Users,
-      features: [
-        'Expert mentorship programs',
-        'Peer learning circles',
-        'Project showcase and feedback',
-        'Monthly Q&A sessions',
-        'Regional meetups and workshops',
-        'Shared resource library'
+        'Food growing and composting',
+        'Rainwater collection',
+        'Solar power',
+        'Biogas digesters and waste handling'
       ],
       duration: 'Ongoing',
-      format: 'Online Community'
+      format: 'Physical site'
+    },
+    {
+      title: 'Land Lab SIM',
+      description: 'A planning tool they made for sketching out off-grid homestead systems',
+      icon: Laptop,
+      features: [
+        'Lay out a site and its systems',
+        'Compare options before building'
+      ],
+      duration: 'Self-paced',
+      format: 'Software'
+    },
+    {
+      title: 'Videos and Guides',
+      description: 'Videos and written material about what they build and test',
+      icon: Users,
+      features: [
+        'Walkthroughs of their systems',
+        'Lessons from what worked and what did not'
+      ],
+      duration: 'Self-paced',
+      format: 'Online'
     }
   ]
 
@@ -216,7 +206,7 @@ export default function AcornLandLabsPage() {
     {
       category: 'ENVIRONMENTAL',
       benefits: [
-        'Zero fossil fuel dependency',
+        'Less dependence on fossil fuels',
         'Carbon sequestration through regenerative practices',
         'Biodiversity enhancement',
         'Soil health restoration'
@@ -226,8 +216,7 @@ export default function AcornLandLabsPage() {
     {
       category: 'ECONOMIC',
       benefits: [
-        '80-90% reduction in utility bills',
-        'Increased property value',
+        'Lower or no utility bills once systems are paid off',
         'Lower long-term operating costs',
         'Revenue from surplus production'
       ],
@@ -239,7 +228,7 @@ export default function AcornLandLabsPage() {
         'Connection to natural cycles',
         'Enhanced self-sufficiency skills',
         'Community building opportunities',
-        'Meaningful sustainable living'
+        'Hands-on work with your own systems'
       ],
       icon: Heart
     }
@@ -275,7 +264,7 @@ export default function AcornLandLabsPage() {
               ACORN LAND LABS
             </h1>
             <p className="text-2xl font-bold text-theme-muted leading-relaxed">
-              Off-Grid Systems Education & Sustainable Living Design
+              An outside project that teaches off-grid living. We are not affiliated with it.
             </p>
             <div className="flex justify-center gap-4">
               <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
@@ -303,13 +292,13 @@ export default function AcornLandLabsPage() {
                 </div>
                 <div className="space-y-4 text-lg font-semibold text-theme-muted leading-relaxed">
                   <p>
-                    Acorn Land Labs is a comprehensive educational platform dedicated to teaching the essential systems and skills needed for sustainable off-grid living. Founded on permaculture principles and regenerative design, Acorn Land Labs empowers individuals and communities to create resilient, self-sufficient homesteads.
+                    Acorn Land Labs is an independent project that tests and teaches off-grid living. It runs an outdoor lab in Georgia, USA, shares videos about what it builds, and has made a homestead planning tool called Land Lab SIM. We include it here because it is a useful example. Project Exodus is not connected to it.
                   </p>
                   <p>
-                    The program focuses on five critical infrastructure areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. Through hands-on education, digital simulation tools, and community support, Acorn Land Labs provides a complete pathway from conceptual design to practical implementation.
+                    This page groups off-grid living into five areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. The techniques listed under each are common permaculture and off-grid practices, not a description of any one course.
                   </p>
                   <p className="font-black text-[var(--foreground)]">
-                    Whether you're planning a small urban homestead or a complete off-grid property, Acorn Land Labs offers the knowledge, tools, and community support to make sustainable living accessible and achievable.
+                    For their current courses, tools and prices, check their own website.
                   </p>
                 </div>
               </CardContent>
@@ -327,7 +316,7 @@ export default function AcornLandLabsPage() {
                 FIVE CORE INFRASTRUCTURE AREAS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
-                Master the essential systems for complete self-sufficiency
+                The basic systems a self-sufficient home needs
               </p>
             </div>
 
@@ -379,10 +368,10 @@ export default function AcornLandLabsPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-5xl font-black mb-4 text-[var(--foreground)]">
-                EDUCATIONAL PROGRAMS
+                WHAT THEY SHARE
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
-                Comprehensive learning paths for every stage of your journey
+                Based on their public material. Details may have changed.
               </p>
             </div>
 
@@ -446,7 +435,7 @@ export default function AcornLandLabsPage() {
                 PERMACULTURE DESIGN PRINCIPLES
               </h2>
               <p className="text-xl font-semibold text-[var(--primary-foreground)]">
-                Time-tested ethics guiding regenerative system design
+                Common permaculture design principles
               </p>
             </div>
 
@@ -492,7 +481,7 @@ export default function AcornLandLabsPage() {
                 BENEFITS OF OFF-GRID SYSTEMS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
-                Transform your life through sustainable living practices
+                Possible benefits, depending on climate, site and cost
               </p>
             </div>
 
@@ -543,15 +532,15 @@ export default function AcornLandLabsPage() {
                 <div className="text-center space-y-6">
                   <Target className="w-16 h-16 text-theme-accent mx-auto" />
                   <h2 className="text-4xl font-black text-[var(--foreground)]">
-                    START YOUR OFF-GRID JOURNEY
+                    WHERE TO GO NEXT
                   </h2>
                   <p className="text-xl font-bold text-theme-muted leading-relaxed">
-                    Whether you're planning a complete homestead or starting with a single system, Acorn Land Labs provides the education and tools you need to succeed. Join thousands of learners building resilient, sustainable futures.
+                    To learn more about Acorn Land Labs, visit their website. For more on low-energy building, see the related pages below.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
                     <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
                       <Button size="lg" className="text-lg px-10 py-6 font-black shadow-lg">
-                        EXPLORE COURSES
+                        VISIT THEIR SITE
                         <ExternalLink className="w-5 h-5 ml-2" />
                       </Button>
                     </a>

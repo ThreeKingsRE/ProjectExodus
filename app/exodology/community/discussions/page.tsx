@@ -44,7 +44,7 @@ const forumCategories = [
   {
     id: 'practice',
     name: 'Practitioner Exchange',
-    description: 'Share experiences from real-world transition work',
+    description: 'Share what you learned trying these ideas in practice',
     icon: Users,
     color: 'from-teal-500 to-cyan-600',
     topics: 0,
@@ -113,30 +113,15 @@ export default function DiscussionsPage() {
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">Discussion Forum</h1>
                 <p className="text-xl text-white/80">
-                  Academic discourse and knowledge exchange
+                  Questions and discussion about the Exodology lessons
                 </p>
               </div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-4 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{forumCategories.reduce((sum, c) => sum + c.topics, 0)}</div>
-                <div className="text-sm text-white/70">Topics</div>
-              </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{forumCategories.reduce((sum, c) => sum + c.posts, 0)}</div>
-                <div className="text-sm text-white/70">Posts</div>
-              </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{forumCategories.length}</div>
-                <div className="text-sm text-white/70">Categories</div>
-              </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">42</div>
-                <div className="text-sm text-white/70">Active Members</div>
-              </div>
-            </div>
+            <p className="mt-6 text-white/80 max-w-2xl">
+              There are no Exodology threads here yet. Members can post questions about the lessons in the
+              Community Forum.
+            </p>
           </div>
         </div>
       </header>
@@ -151,7 +136,7 @@ export default function DiscussionsPage() {
                 <div className="flex-1">
                   <h3 className="font-bold text-[var(--foreground)]">Sign in to participate</h3>
                   <p className="text-sm text-[var(--muted-foreground)]">
-                    You can browse discussions, but need to sign in to post or reply.
+                    You need to sign in to post or reply in the Community Forum.
                   </p>
                 </div>
                 <Link href="/auth/signin">
@@ -210,7 +195,7 @@ export default function DiscussionsPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[var(--primary)]">•</span>
-                      Cite sources and evidence
+                      Back claims with evidence
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[var(--primary)]">•</span>
@@ -218,7 +203,7 @@ export default function DiscussionsPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-[var(--primary)]">•</span>
-                      Follow academic conventions
+                      Say where your facts come from
                     </li>
                   </ul>
                   <Link href="/exodology/about/ethics" className="block mt-3">
@@ -318,9 +303,9 @@ export default function DiscussionsPage() {
                   <Card className="border border-[var(--border)]">
                     <CardContent className="p-8 text-center">
                       <MessageCircle className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
-                      <h3 className="font-bold text-[var(--foreground)] mb-2">No discussions found</h3>
+                      <h3 className="font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">
-                        {searchQuery ? 'Try adjusting your search terms.' : 'Be the first to start a discussion in this category!'}
+                        {searchQuery ? 'Nothing matches that search.' : 'Nothing has been posted here yet. Signed-in members can start a topic in the Community Forum.'}
                       </p>
                     </CardContent>
                   </Card>

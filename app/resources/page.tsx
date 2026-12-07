@@ -18,11 +18,9 @@ interface Resource {
   description: string
   category: ResourceCategory
   format: string
-  size?: string
   topic: string
   topicIcon: any
   topicColor: string
-  downloadCount: number
   featured?: boolean
   url?: string
   isExternal?: boolean
@@ -32,27 +30,22 @@ const resources: Resource[] = [
   {
     id: '1',
     title: 'Carbon Footprint Reduction Guide',
-    description: 'A comprehensive 20-page guide with actionable steps to reduce your carbon footprint by up to 50%.',
+    description: 'A guide to the biggest parts of a personal carbon footprint and practical ways to shrink them.',
     category: 'guides',
     format: 'PDF',
-    size: '2.4 MB',
     topic: 'Carbon',
     topicIcon: Leaf,
-    topicColor: 'moss',
-    downloadCount: 3420,
-    featured: true
+    topicColor: 'moss'
   },
   {
     id: '2',
     title: 'Home Energy Audit Checklist',
-    description: 'Walk through your home room-by-room and identify opportunities to save energy and money.',
+    description: 'Walk through your home room by room and note where energy is being wasted.',
     category: 'checklists',
     format: 'PDF',
-    size: '450 KB',
     topic: 'Energy',
     topicIcon: Sun,
     topicColor: 'terra',
-    downloadCount: 2180
   },
   {
     id: '3',
@@ -60,22 +53,19 @@ const resources: Resource[] = [
     description: 'Track your daily water usage and monitor your progress toward conservation goals.',
     category: 'worksheets',
     format: 'PDF',
-    size: '380 KB',
     topic: 'Water',
     topicIcon: Droplet,
     topicColor: 'ocean',
-    downloadCount: 1560
   },
   {
     id: '4',
     title: 'Carbon Footprint Calculator',
-    description: 'Interactive tool to calculate your annual carbon footprint with personalized recommendations.',
+    description: 'Estimate your yearly carbon footprint from travel, home energy, food and shopping.',
     category: 'calculators',
     format: 'Interactive',
     topic: 'Carbon',
     topicIcon: Leaf,
     topicColor: 'moss',
-    downloadCount: 8750,
     featured: true,
     url: '/tools/carbon-calculator',
     isExternal: false
@@ -83,39 +73,35 @@ const resources: Resource[] = [
   {
     id: '5',
     title: 'Water Footprint Calculator',
-    description: 'Discover your total water usage including virtual water hidden in food and products.',
+    description: 'Estimate your water use, including the water used to produce your food and goods.',
     category: 'calculators',
     format: 'Interactive',
     topic: 'Water',
     topicIcon: Droplet,
     topicColor: 'ocean',
-    downloadCount: 5230,
+    featured: true,
     url: '/tools/water-calculator',
     isExternal: false
   },
   {
     id: '6',
     title: 'Zero Waste Kitchen Guide',
-    description: 'Transform your kitchen with tips for reducing food waste, plastic-free storage, and composting.',
+    description: 'Tips for wasting less food, storing food without plastic, and composting.',
     category: 'guides',
     format: 'PDF',
-    size: '3.1 MB',
     topic: 'Zero Waste',
     topicIcon: Recycle,
     topicColor: 'moss',
-    downloadCount: 2890
   },
   {
     id: '7',
     title: 'Sustainable Shopping Checklist',
-    description: 'Questions to ask before every purchase to ensure you\'re making eco-friendly choices.',
+    description: 'Questions to ask yourself before buying something new.',
     category: 'checklists',
     format: 'PDF',
-    size: '290 KB',
     topic: 'Shopping',
     topicIcon: Home,
     topicColor: 'ocean',
-    downloadCount: 1890
   },
   {
     id: '8',
@@ -123,48 +109,39 @@ const resources: Resource[] = [
     description: 'Month-by-month guide to eating locally and seasonally in your region.',
     category: 'worksheets',
     format: 'PDF',
-    size: '1.2 MB',
     topic: 'Food',
     topicIcon: Utensils,
     topicColor: 'terra',
-    downloadCount: 2340
   },
   {
     id: '9',
     title: 'DIY Natural Cleaning Recipes',
-    description: '15 easy recipes for non-toxic cleaning products using common household ingredients.',
+    description: 'Simple cleaning recipes that use common household ingredients.',
     category: 'guides',
     format: 'PDF',
-    size: '890 KB',
     topic: 'Home',
     topicIcon: Home,
     topicColor: 'ocean',
-    downloadCount: 4120
   },
   {
     id: '10',
     title: 'Solar Panel Assessment Worksheet',
-    description: 'Evaluate if solar is right for your home with this comprehensive assessment tool.',
+    description: 'Questions to help you judge whether solar panels suit your home.',
     category: 'worksheets',
     format: 'PDF',
-    size: '520 KB',
     topic: 'Energy',
     topicIcon: Sun,
     topicColor: 'terra',
-    downloadCount: 1670
   },
   {
     id: '11',
     title: 'Composting Quick Start Guide',
-    description: 'Everything you need to know to start composting in 10 minutes or less.',
+    description: 'The basics of starting a compost pile or bin.',
     category: 'guides',
     format: 'PDF',
-    size: '1.5 MB',
     topic: 'Zero Waste',
     topicIcon: Recycle,
-    topicColor: 'moss',
-    downloadCount: 3560,
-    featured: true
+    topicColor: 'moss'
   },
   {
     id: '12',
@@ -172,11 +149,9 @@ const resources: Resource[] = [
     description: 'Assess your closet and create a plan for building a more sustainable wardrobe.',
     category: 'checklists',
     format: 'PDF',
-    size: '410 KB',
     topic: 'Fashion',
     topicIcon: Home,
     topicColor: 'terra',
-    downloadCount: 2010
   }
 ]
 
@@ -215,11 +190,11 @@ export default function ResourcesPage() {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white/20 backdrop-blur-sm mb-6">
               <Download className="w-6 h-6" />
-              <span className="font-bold">FREE RESOURCES</span>
+              <span className="font-bold">RESOURCES</span>
             </div>
-            <h1 className="text-5xl font-black mb-4">RESOURCE LIBRARY</h1>
+            <h1 className="text-5xl font-black mb-4">Resources</h1>
             <p className="text-xl font-medium opacity-90 mb-8">
-              Guides, checklists, worksheets, and tools to support your sustainability journey
+              Two free calculators work today. The guides, checklists and worksheets listed below are planned but not written yet.
             </p>
 
             {/* Search */}
@@ -240,7 +215,7 @@ export default function ResourcesPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Featured Resources */}
         <section className="mb-16">
-          <h2 className="text-3xl font-black mb-6 text-earth-900 dark:text-sand-100">Featured Resources</h2>
+          <h2 className="text-3xl font-black mb-6 text-earth-900 dark:text-sand-100">Available now</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {featuredResources.map((resource) => {
               const TopicIcon = resource.topicIcon
@@ -259,7 +234,7 @@ export default function ResourcesPage() {
                     <p className="text-sm text-earth-600 dark:text-sand-400 mb-4">{resource.description}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-earth-500 dark:text-sand-500">
-                        {resource.downloadCount.toLocaleString()} downloads
+                        Free, runs in your browser
                       </span>
                       {resource.url ? (
                         <Link href={resource.url}>
@@ -268,7 +243,7 @@ export default function ResourcesPage() {
                           </Button>
                         </Link>
                       ) : (
-                        <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Coming soon</span>
+                        <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Not written yet</span>
                       )}
                     </div>
                   </CardContent>
@@ -312,12 +287,6 @@ export default function ResourcesPage() {
                         <span className="text-xs font-bold text-earth-500 dark:text-sand-500 uppercase">{resource.topic}</span>
                         <span className="text-xs text-earth-400">•</span>
                         <span className="text-xs font-medium text-earth-400 dark:text-sand-600">{resource.format}</span>
-                        {resource.size && (
-                          <>
-                            <span className="text-xs text-earth-400">•</span>
-                            <span className="text-xs text-earth-400 dark:text-sand-600">{resource.size}</span>
-                          </>
-                        )}
                       </div>
                       <h3 className="font-black text-earth-900 dark:text-sand-100">{resource.title}</h3>
                     </div>
@@ -325,7 +294,7 @@ export default function ResourcesPage() {
                   <p className="text-sm text-earth-600 dark:text-sand-400 mb-4">{resource.description}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-earth-500 dark:text-sand-500">
-                      {resource.downloadCount.toLocaleString()} downloads
+                      {resource.url ? 'Available now' : 'Planned'}
                     </span>
                     {resource.url ? (
                       <Link href={resource.url}>
@@ -334,7 +303,7 @@ export default function ResourcesPage() {
                         </Button>
                       </Link>
                     ) : (
-                      <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Coming soon</span>
+                      <span className="text-xs font-bold text-earth-500 dark:text-sand-500">Not written yet</span>
                     )}
                   </div>
                 </CardContent>

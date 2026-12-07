@@ -17,7 +17,7 @@ export function AIChatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: `Hello! I'm Sage, your sustainability guide. I can help answer questions about sustainable living, ${SHOP_PAGES_LIVE ? 'our products, ' : ''}community, and anything else related to Project Exodus. How can I help you today?`,
+      content: `Hi, I'm Sage, the site's AI assistant. Ask me about sustainable living, ${SHOP_PAGES_LIVE ? 'our products, ' : ''}the community pages or how Project Exodus works.`,
       timestamp: new Date()
     }
   ])
@@ -85,7 +85,7 @@ export function AIChatbot() {
       console.error('Chat error:', error)
       const errorMessage: Message = {
         role: 'assistant',
-        content: 'I apologize, but I\'m having trouble connecting right now. Please try again in a moment or reach us through the contact form at projxodus.com/contact.',
+        content: 'Sorry, I can\'t connect right now. Try again in a moment, or use the contact form at projxodus.com/contact.',
         timestamp: new Date()
       }
       setMessages(prev => [...prev, errorMessage])

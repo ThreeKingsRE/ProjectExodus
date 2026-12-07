@@ -2769,7 +2769,7 @@ export default function ArticlesPage() {
                   fontSize: 'clamp(0.8125rem, 2.5vw, 1rem)',
                 }}
               >
-                "Wisdom is not consumed — it is received."
+                Articles written by members of the community
               </p>
 
               {/* Stats in ornate frames - clickable to highlight scrolls */}
@@ -2787,7 +2787,7 @@ export default function ArticlesPage() {
                 <div className={`relative px-3 sm:px-4 py-1.5 sm:py-2 bg-gradient-to-b from-slate-800/80 to-slate-900/80 border rounded-sm transition-all duration-300 ${highlightScrolls ? 'border-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.4)]' : 'border-amber-600/40 group-hover:border-amber-500/60'}`}>
                   <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-amber-500/10 to-amber-500/5" />
                   <span className="text-[10px] sm:text-xs font-bold text-amber-200 relative whitespace-nowrap">
-                    {totalViews.toLocaleString()} Readers
+                    {totalViews.toLocaleString()} Reads
                   </span>
                 </div>
               </div>
@@ -2827,7 +2827,7 @@ export default function ArticlesPage() {
                   </Link>
                 )}
                 <p className="mt-2 text-[10px] sm:text-xs text-amber-300/60 font-medium px-4">
-                  {session ? 'Share a case study, lesson, or sustainability journey' : 'Sign up free to share your wisdom'}
+                  {session ? 'Share a case study, a lesson or something you tried' : 'Sign up free to write an article'}
                 </p>
               </div>
             </div>
@@ -4315,7 +4315,7 @@ export default function ArticlesPage() {
                 lineHeight: 1.15,
               }}
             >
-              Unlock the Grand Library
+              Sign in to read more
             </h2>
 
             {/* Description */}
@@ -4323,8 +4323,8 @@ export default function ArticlesPage() {
               className="text-amber-300/80 text-center max-w-md mb-6 sm:mb-8 leading-relaxed px-2"
               style={{ fontSize: 'clamp(0.8125rem, 2.5vw, 1rem)' }}
             >
-              Join our community to access the full collection of wisdom scrolls,
-              contribute your own articles, and track your reading journey.
+              Create a free account to read every article, write your own,
+              and keep track of what you have read.
             </p>
 
             {/* CTA Buttons */}
@@ -4349,17 +4349,17 @@ export default function ArticlesPage() {
               <div className="flex flex-col items-center text-center p-4">
                 <BookOpen className="w-8 h-8 text-amber-500 mb-2" />
                 <p className="text-sm font-semibold text-amber-200">Browse All Articles</p>
-                <p className="text-xs text-amber-400/70 mt-1">Access our full library</p>
+                <p className="text-xs text-amber-400/70 mt-1">Read every article</p>
               </div>
               <div className="flex flex-col items-center text-center p-4">
                 <PenSquare className="w-8 h-8 text-amber-500 mb-2" />
                 <p className="text-sm font-semibold text-amber-200">Write & Share</p>
-                <p className="text-xs text-amber-400/70 mt-1">Contribute your wisdom</p>
+                <p className="text-xs text-amber-400/70 mt-1">Publish your own article</p>
               </div>
               <div className="flex flex-col items-center text-center p-4">
                 <TrendingUp className="w-8 h-8 text-amber-500 mb-2" />
                 <p className="text-sm font-semibold text-amber-200">Track Progress</p>
-                <p className="text-xs text-amber-400/70 mt-1">Monitor your journey</p>
+                <p className="text-xs text-amber-400/70 mt-1">See what you have read</p>
               </div>
             </div>
           </div>
@@ -4843,8 +4843,8 @@ export default function ArticlesPage() {
                     Welcome to Articles
                   </h3>
                   <p className="text-xs sm:text-sm text-theme-muted font-medium mb-3">
-                    These texts are sustainability case studies and personal journeys - written to be accessible regardless of your background.
-                    Start anywhere. Every path leads somewhere meaningful.
+                    These are case studies and personal accounts about sustainability, written by community members for a general reader.
+                    Start with any of them.
                   </p>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-medium">
@@ -4928,10 +4928,10 @@ export default function ArticlesPage() {
 
                 <div>
                   <p className="text-sm sm:text-base font-bold text-[var(--foreground)]" style={{ fontFamily: 'Georgia, serif' }}>
-                    Become a Scribe of Wisdom
+                    Write an article
                   </p>
                   <p className="text-[10px] sm:text-xs text-theme-muted font-medium">
-                    Your knowledge can illuminate paths for fellow seekers
+                    Share what you know or what you have tried
                   </p>
                 </div>
               </div>

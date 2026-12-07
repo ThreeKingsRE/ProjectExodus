@@ -146,7 +146,7 @@ export default function ExodologyDashboard() {
             <BookOpen className="w-16 h-16 mx-auto mb-4 text-[var(--primary)]" />
             <h1 className="text-2xl font-bold mb-2">Sign In to Track Progress</h1>
             <p className="text-[var(--muted-foreground)] mb-6">
-              Create an account to track your learning progress and earn certifications.
+              Create an account to track your progress and get certificates when you finish a course.
             </p>
             <Link href="/auth/signin">
               <Button className="w-full">Sign In</Button>
@@ -368,7 +368,7 @@ export default function ExodologyDashboard() {
                       Recommended Next
                     </h3>
                     <p className="text-sm text-[var(--muted-foreground)] mb-4">
-                      Continue your learning journey with:
+                      Your next lesson:
                     </p>
                     <div className="flex items-center gap-3 mb-4">
                       <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${recommendedPath.gradient} flex items-center justify-center`}>

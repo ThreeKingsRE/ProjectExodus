@@ -231,7 +231,7 @@ export default function PassiveHousePage() {
                 PASSIVE HOUSE
               </h1>
               <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The world's most rigorous voluntary energy-based standard - achieving up to 90% reduction in heating and cooling energy
+                A voluntary building standard that aims to cut heating and cooling energy by up to 90% compared with typical buildings
               </p>
             </div>
           </div>

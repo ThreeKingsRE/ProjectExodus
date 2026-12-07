@@ -32,9 +32,9 @@ export default function WelcomeOnboardingPage() {
           Welcome{firstName ? `, ${firstName}` : ''}!
         </h1>
         <p className="text-lg text-theme-muted mb-8 leading-relaxed">
-          You&apos;re officially part of Project Exodus. Explore the
-          community, read or publish articles, dive into projects —
-          have a look around.
+          Your account is set up. You can now post in discussions,
+          comment on initiatives, write articles and keep track of
+          your lessons.
         </p>
 
         <button

@@ -17,15 +17,11 @@ interface ActivityItem {
   createdAt: string
 }
 
-// Daily wisdom quotes about sustainability
+// Daily quotes about nature, each checked against its original published source
 const dailyWisdom = [
-  { quote: "The greatest threat to our planet is the belief that someone else will save it.", author: "Robert Swan" },
-  { quote: "We do not inherit the earth from our ancestors; we borrow it from our children.", author: "Native American Proverb" },
-  { quote: "In every walk with nature, one receives far more than they seek.", author: "John Muir" },
-  { quote: "The Earth does not belong to us. We belong to the Earth.", author: "Chief Seattle" },
-  { quote: "What we are doing to the forests of the world is but a mirror reflection of what we are doing to ourselves.", author: "Mahatma Gandhi" },
-  { quote: "Nature always wears the colors of the spirit.", author: "Ralph Waldo Emerson" },
-  { quote: "Look deep into nature, and then you will understand everything better.", author: "Albert Einstein" },
+  { quote: "In every walk with nature one receives far more than he seeks.", author: "John Muir, 1877" },
+  { quote: "In wildness is the preservation of the world.", author: "Henry David Thoreau, Walking, 1862" },
+  { quote: "Nature always wears the colors of the spirit.", author: "Ralph Waldo Emerson, Nature, 1836" },
 ]
 
 // Get a quote based on the day of year for consistency

@@ -132,7 +132,7 @@ export default function AssessmentPage() {
                   Sign In to Take Assessment
                 </h2>
                 <p className="text-lg text-[var(--muted-foreground)] mb-8 max-w-md mx-auto">
-                  Create a free account to take assessments, track your progress, and earn certifications.
+                  Create a free account to take assessments, track your progress, and get certificates of completion.
                 </p>
 
                 <div className="space-y-4">
@@ -192,10 +192,10 @@ export default function AssessmentPage() {
               <CardContent className="p-12">
                 <Award className={`w-16 h-16 text-${meta.color}-500 mx-auto mb-4`} />
                 <h2 className="text-2xl font-black text-[var(--foreground)] mb-2">
-                  Assessment Coming Soon
+                  No Assessment Yet
                 </h2>
                 <p className="text-[var(--muted-foreground)] mb-6">
-                  This module assessment is being prepared. Complete all lessons in the module first, then return to take the assessment.
+                  This module does not have an assessment yet. You can still work through its lessons.
                 </p>
                 <Link href={`/exodology/paths/${pathId}`}>
                   <Button variant="outline">

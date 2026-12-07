@@ -151,7 +151,7 @@ export default function LEEDCertificationPage() {
                 LEED CERTIFICATION
               </h1>
               <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-                Leadership in Energy and Environmental Design - The world's most recognized green building certification system
+                Leadership in Energy and Environmental Design, one of the most widely used green building rating systems
               </p>
             </div>
           </div>
@@ -484,9 +484,9 @@ export default function LEEDCertificationPage() {
       <section className="py-20 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-5xl font-black text-[var(--primary-foreground)]">READY TO GO GREEN?</h2>
+            <h2 className="text-5xl font-black text-[var(--primary-foreground)]">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold text-[var(--primary-foreground)]">
-              Explore more sustainable building certifications and techniques
+              Compare LEED with other building certifications
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/learn/building-certifications">

@@ -3,7 +3,7 @@ import { generateMetadata as pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Press',
-  description: 'News and press resources for Project Exodus.',
+  description: 'Basic facts about Project Exodus for journalists, and how to get in touch.',
 })
 
 export default function Layout({ children }: { children: React.ReactNode }) {

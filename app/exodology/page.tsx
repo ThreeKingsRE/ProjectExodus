@@ -113,7 +113,7 @@ export default function ExodologyPage() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--muted)] border border-[var(--border)] mb-6"
             >
               <GitBranch className="w-4 h-4 text-amber-500" />
-              <span className="text-sm font-bold text-[var(--foreground)]">Emerging Discipline</span>
+              <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
             </motion.div>
 
             {/* Title */}
@@ -304,7 +304,7 @@ export default function ExodologyPage() {
                 <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Strategic departure
+                    Planned departure
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
@@ -312,7 +312,7 @@ export default function ExodologyPage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    System transcendence
+                    Replacing what no longer works
                   </li>
                 </ul>
               </motion.div>
@@ -349,7 +349,7 @@ export default function ExodologyPage() {
               transition={{ delay: 0.1 }}
               className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
             >
-              Master all three pillars to earn your Master Exodologist credential
+              The three courses follow these three ideas, from understanding to doing to leading
             </motion.p>
           </div>
 
@@ -425,7 +425,7 @@ export default function ExodologyPage() {
                 <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center shadow-xl">
                   <Award className="w-8 h-8 text-white" />
                 </div>
-                <span className="mt-2 text-sm font-bold text-[var(--foreground)]">Certified</span>
+                <span className="mt-2 text-sm font-bold text-[var(--foreground)]">Complete</span>
               </motion.div>
             </div>
           </motion.div>
@@ -562,10 +562,10 @@ export default function ExodologyPage() {
                 </motion.div>
 
                 <h3 className="text-3xl font-black text-[var(--foreground)] mb-2">
-                  CERTIFIED EXODOLOGIST
+                  PROJXODUS COURSE CERTIFICATES
                 </h3>
                 <p className="text-lg text-[var(--muted-foreground)] mb-6">
-                  The Exodology Trinity Certification
+                  Proof that you finished a course on Projxodus
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-4 mb-8">
@@ -578,14 +578,15 @@ export default function ExodologyPage() {
                 </div>
 
                 <p className="text-[var(--muted-foreground)] mb-8 max-w-xl mx-auto">
-                  Complete all three Exodology learning paths to earn your certification badge,
-                  downloadable certificate, and unlock advanced community features.
+                  Finish every lesson in a course and pass each module check to get a downloadable
+                  certificate of completion. These are not college credit or a professional license,
+                  and no university recognizes them.
                 </p>
 
                 {isAuthenticated ? (
                   <Link href="/exodology/paths/foundations">
                     <Button size="lg" className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-amber-500 to-purple-500 hover:from-amber-600 hover:to-purple-600">
-                      Begin Your Journey
+                      Start EXO 101
                       <ChevronRight className="w-5 h-5 ml-2" />
                     </Button>
                   </Link>
@@ -613,7 +614,7 @@ export default function ExodologyPage() {
               viewport={{ once: true }}
               className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
             >
-              ACADEMIC RESOURCES
+              READING AND REFERENCE
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -622,7 +623,7 @@ export default function ExodologyPage() {
               transition={{ delay: 0.1 }}
               className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
             >
-              Scholarly foundations for rigorous study and practice
+              Case studies, sources, draft founding documents and a place to talk
             </motion.p>
           </div>
 
@@ -630,28 +631,28 @@ export default function ExodologyPage() {
             {[
               {
                 title: 'Research Hub',
-                description: 'Case studies, bibliography, and working papers',
+                description: 'Case studies and a bibliography of published work',
                 href: '/exodology/research',
                 icon: BookOpen,
                 gradient: 'from-indigo-500 to-purple-600'
               },
               {
                 title: 'Founding Documents',
-                description: 'Charter, ethics, and academic standards',
+                description: 'Draft charter, ethics guidelines and style guide',
                 href: '/exodology/about/charter',
                 icon: Scale,
                 gradient: 'from-violet-500 to-indigo-600'
               },
               {
                 title: 'Practitioner Directory',
-                description: 'Connect with scholars and practitioners',
+                description: 'People working on Exodology, once they agree to be named',
                 href: '/exodology/community/directory',
                 icon: Users,
                 gradient: 'from-teal-500 to-cyan-600'
               },
               {
                 title: 'Discussion Forum',
-                description: 'Academic discourse and knowledge exchange',
+                description: 'Questions and discussion about the lessons',
                 href: '/exodology/community/discussions',
                 icon: Globe,
                 gradient: 'from-blue-500 to-indigo-600'
@@ -686,7 +687,7 @@ export default function ExodologyPage() {
           {/* Quick links */}
           <div className="flex flex-wrap justify-center gap-4 mt-8">
             {[
-              { label: 'Historical Timeline', href: '/exodology/about/timeline' },
+              { label: 'Timeline', href: '/exodology/about/timeline' },
               { label: 'Ethics Guidelines', href: '/exodology/about/ethics' },
               { label: 'Style Guide', href: '/exodology/about/style-guide' },
               { label: 'Certifications', href: '/exodology/certifications' }

@@ -34,7 +34,7 @@ export function generateFallbackResponse(userMessage: string): string {
 
   // Acorn Land Labs related
   if (lowerMessage.includes('acorn') || lowerMessage.includes('off-grid') || lowerMessage.includes('land lab')) {
-    return "Acorn Land Labs is an educational platform focused on off-grid systems and sustainable living. They teach the 5 essential infrastructure areas: Food, Water, Shelter, Sanitation, and Energy. They offer a comprehensive 10-hour course, a Land Lab Simulator App for designing homesteads, and a community learning network. It's perfect for anyone interested in self-sufficient living! Visit acornlandlabs.com or check out our dedicated page in the Learn section."
+    return "Acorn Land Labs is an educational platform focused on off-grid systems and sustainable living. They teach the 5 essential infrastructure areas: Food, Water, Shelter, Sanitation, and Energy. Project Exodus isn't affiliated with them. See their own site for what they currently offer, or read our page about them in the Learn section."
   }
 
   // Products/shopping related
@@ -52,7 +52,7 @@ export function generateFallbackResponse(userMessage: string): string {
 
   // Sustainability/environmental questions
   if (lowerMessage.includes('sustain') || lowerMessage.includes('eco') || lowerMessage.includes('green') || lowerMessage.includes('environment')) {
-    return "Sustainability is at the core of everything we do at Project Exodus. We focus on Food, Water, and Energy infrastructure through sustainable innovations. We follow 10 Commandments of Sustainable Agriculture including Stewardship, Biodiversity, Integrity, and more. Our Learn section has comprehensive guides on green building certifications, passive house design, off-grid systems, and regenerative practices. What specific aspect of sustainability interests you most?"
+    return "Project Exodus is a small student-run volunteer project focused on Food, Water, and Energy. We follow 10 Commandments of Sustainable Agriculture including Stewardship, Biodiversity, Integrity, and more. Our Learn section has reading on green building certifications, passive house design, off-grid systems, and regenerative practices. What specific aspect of sustainability interests you most?"
   }
 
   // Account/signup related

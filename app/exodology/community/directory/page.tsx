@@ -21,10 +21,10 @@ const certificationColors = {
 
 const certificationLabels = {
   'founding': 'Founding Member',
-  'master': 'Master Certification',
-  'stewardship': 'Stewardship Certification',
-  'application': 'Application Certification',
-  'literacy': 'Literacy Certification'
+  'master': 'Master course completed',
+  'stewardship': 'Stewardship course completed',
+  'application': 'Application course completed',
+  'literacy': 'Literacy course completed'
 }
 
 export default function PractitionerDirectoryPage() {
@@ -68,12 +68,13 @@ export default function PractitionerDirectoryPage() {
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">Practitioner Directory</h1>
                 <p className="text-xl text-white/80">
-                  Scholars and practitioners contributing to Exodology
+                  People working on Exodology who have agreed to be listed
                 </p>
               </div>
             </div>
 
             {/* Quick Stats */}
+            {practitioners.length > 0 && (
             <div className="grid grid-cols-3 gap-6 mt-8">
               <div className="text-center p-4 rounded-xl bg-white/10">
                 <div className="text-3xl font-black">{practitioners.length}</div>
@@ -88,6 +89,7 @@ export default function PractitionerDirectoryPage() {
                 <div className="text-sm text-white/70">Countries</div>
               </div>
             </div>
+            )}
           </div>
         </div>
       </header>
@@ -128,7 +130,7 @@ export default function PractitionerDirectoryPage() {
                   onChange={(e) => setSelectedCertification(e.target.value || null)}
                   className="px-3 py-2 rounded-lg bg-[var(--muted)]/50 text-[var(--foreground)] text-sm border border-[var(--border)]"
                 >
-                  <option value="">All certifications</option>
+                  <option value="">All courses</option>
                   {Object.entries(certificationLabels).map(([key, label]) => (
                     <option key={key} value={key}>{label}</option>
                   ))}
@@ -147,7 +149,7 @@ export default function PractitionerDirectoryPage() {
           </Card>
 
           {/* Featured Practitioners */}
-          {!searchQuery && !selectedExpertise && !selectedCertification && (
+          {featuredPractitioners.length > 0 && !searchQuery && !selectedExpertise && !selectedCertification && (
             <section className="mb-12">
               <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Featured Contributors</h2>
               <div className="grid md:grid-cols-3 gap-6">
@@ -199,11 +201,11 @@ export default function PractitionerDirectoryPage() {
             <Card className="border-2 border-teal-500/30 bg-gradient-to-br from-teal-500/5 to-cyan-500/5">
               <CardContent className="p-8 text-center">
                 <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
-                  Join the Community
+                  Want to Take Part?
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">
-                  Begin your Exodology learning journey and earn certifications to be listed in the practitioner directory.
-                  Connect with a growing network of scholars and practitioners working on system transitions.
+                  The directory is empty for now. Anyone can take the free Exodology courses. Listing here will be
+                  opt-in, and only for people who agree to be named.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link href="/exodology#paths">

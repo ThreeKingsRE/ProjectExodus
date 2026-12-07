@@ -297,7 +297,7 @@ export default function ReviewsPage() {
                   Spaced Repetition
                 </h1>
                 <p className="text-white/80">
-                  Review lessons at optimal intervals to strengthen long-term retention.
+                  Review lessons again at growing intervals so you remember them longer.
                 </p>
               </div>
 

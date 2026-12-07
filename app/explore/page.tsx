@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import Link from 'next/link'
+import { SHOP_PAGES_LIVE } from '@/lib/features'
 import Image from 'next/image'
 import {
   Search,
@@ -342,7 +343,7 @@ export default function ExplorePage() {
               Explore Project Exodus
             </h1>
             <p className="text-lg font-semibold text-[var(--muted-foreground)]">
-              Search across articles, products, projects, people, and more
+              Search articles, initiatives, people, discussions and lessons
             </p>
 
             {/* Search bar */}
@@ -377,7 +378,7 @@ export default function ExplorePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-hide">
-            {CATEGORIES.map((cat) => {
+            {CATEGORIES.filter((cat) => SHOP_PAGES_LIVE || cat.key !== 'products').map((cat) => {
               const Icon = cat.icon
               const isActive = activeTab === cat.key
               return (
@@ -416,7 +417,7 @@ export default function ExplorePage() {
               </div>
               <h2 className="text-2xl font-bold text-[var(--foreground)] mb-2">Search across all of Project Exodus</h2>
               <p className="text-[var(--muted-foreground)] font-medium max-w-md">
-                Find articles, sustainable products, community projects, people, discussions, and learning modules.
+                Find articles, community initiatives, member profiles, discussions and lessons.
               </p>
             </div>
           )}

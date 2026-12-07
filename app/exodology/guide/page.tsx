@@ -23,32 +23,32 @@ const guideSteps = [
   {
     id: 'trinity',
     title: 'The Exodology Trinity',
-    subtitle: 'Three pillars of mastery',
-    content: 'Complete mastery requires understanding across three domains: Literacy (why systems fail), Application (building alternatives), and Stewardship (leading transitions).',
+    subtitle: 'Three ideas, three courses',
+    content: 'The courses are built around three ideas: Literacy (why systems fail), Application (building alternatives), and Stewardship (leading transitions). Each course covers one.',
     visual: 'trinity',
     icon: Award
   },
   {
     id: 'paths',
     title: 'Choose Your Path',
-    subtitle: 'Structured learning journeys',
-    content: 'Each path builds progressively. Start with Foundations if you\'re new, or dive into Applied or Strategic if you have experience. All paths lead to certification.',
+    subtitle: 'Three courses in order',
+    content: 'Each course builds on the one before. Start with Foundations (EXO 101) if you\'re new. Finishing a course gets you a Projxodus certificate of completion, which is not college credit.',
     visual: 'paths',
     icon: Map
   },
   {
     id: 'features',
     title: 'Your Learning Experience',
-    subtitle: 'Tools to help you succeed',
-    content: 'Track your progress, earn certifications, take notes, and engage with a community of practitioners. Everything you need to master transition science.',
+    subtitle: 'What the site gives you',
+    content: 'When you sign in, the site saves your progress and notes, schedules review of past lessons, and gives you a certificate when you finish a course.',
     visual: 'features',
     icon: Lightbulb
   },
   {
     id: 'start',
     title: 'Ready to Begin?',
-    subtitle: 'Take the first step',
-    content: 'Take our quick quiz to find the right starting path, or explore the curriculum at your own pace. Your journey toward transition mastery starts now.',
+    subtitle: 'Where to go next',
+    content: 'Take the four-question quiz to pick a starting course, or browse the lessons yourself. The courses are free.',
     visual: 'cta',
     icon: Play
   }
@@ -272,7 +272,7 @@ function PathsVisual() {
 function FeaturesVisual() {
   const features = [
     { icon: Zap, label: 'Progress' },
-    { icon: Award, label: 'Certifications' },
+    { icon: Award, label: 'Certificates' },
     { icon: BookOpen, label: 'Resources' },
     { icon: Users, label: 'Community' }
   ]

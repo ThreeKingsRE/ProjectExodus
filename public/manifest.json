@@ -1,7 +1,7 @@
 {
   "name": "Project Exodus",
   "short_name": "ProjExodus",
-  "description": "Sustainability hub platform featuring products, articles, community forums, learning modules, and social networking",
+  "description": "A student-run volunteer project on food, water and energy: open initiatives, Exodology lessons, sustainability reading and a discussion forum",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

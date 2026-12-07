@@ -6,21 +6,21 @@ import { ArrowRight, ChevronDown, Lock, MessageSquare, Rocket, Waves } from 'luc
 const tabs = {
   discussions: {
     label: 'Discussions', title: 'ROUND TABLE',
-    description: 'Where every voice shapes the future. Bring a question, share an idea, and learn from people working toward a more sustainable world.',
+    description: 'The discussion forum. Ask a question, post an idea or a source, and reply to other members.',
     href: '/community/discussions', icon: MessageSquare,
-    features: ['Start a conversation', 'Share ideas and research', 'Build understanding together'],
+    features: ['Start a thread', 'Post sources and research', 'Reply to other members'],
   },
   initiatives: {
-    label: 'Initiatives', title: 'Ideas take root here.',
-    description: 'Turn shared purpose into practical change. Discover community-led initiatives, follow their progress, and bring your skills to a shared goal.',
+    label: 'Initiatives', title: 'Initiatives',
+    description: 'Projects that members are working on in the open. Read each plan and its sources, follow updates, and ask to join the team.',
     href: '/community/projects', icon: Rocket,
-    features: ['Join an initiative', 'Contribute research', 'Collaborate in project workspaces'],
+    features: ['Read the plans', 'Follow updates', 'Ask to join a team'],
   },
   fishTank: {
-    label: 'Fish Tank', title: 'Find your community.',
-    description: 'A living network of people making a difference. Meet fellow changemakers, grow your connections, and build your place in the community.',
+    label: 'Fish Tank', title: 'Fish Tank',
+    description: 'Member profiles. See who else is on the site, follow people, and set up your own profile.',
     href: '/fishbowl', icon: Waves,
-    features: ['Meet community members', 'Grow your network', 'Make your tank your own'],
+    features: ['Browse members', 'Follow people', 'Set up your profile'],
   },
 } as const
 

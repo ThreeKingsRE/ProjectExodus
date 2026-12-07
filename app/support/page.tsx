@@ -8,8 +8,7 @@ import {
   Users,
   ShieldCheck,
   Leaf,
-  ChevronDown,
-  Search
+  ChevronDown
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -21,37 +20,25 @@ export default function SupportPage() {
       questions: [
         {
           q: 'What is Project Exodus?',
-          a: 'Project Exodus is a sustainable living marketplace and community platform. We connect conscious consumers with eco-friendly products, educational resources, and like-minded changemakers building a better future.'
+          a: 'A small student-run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public meeting listings.'
         },
         {
           q: 'How do I create an account?',
-          a: 'Click the "Sign Up" button in the top right corner. You can create an account with your email or sign in with social providers. All accounts are free!'
+          a: 'Use the "Sign Up" button at the top of the page. You can sign up with an email address, and with Google or GitHub where those buttons are shown. Accounts are free.'
         },
         {
           q: 'Is Project Exodus free to use?',
-          a: 'Yes! Browsing products, reading articles, and joining the community is completely free. We only earn commission when you purchase products through our verified vendor partners.'
+          a: 'Yes. Reading lessons and articles, posting in discussions and commenting on initiatives are all free. The site does not sell anything right now.'
         }
       ]
     },
     {
-      category: 'Shopping',
+      category: 'Shop',
       icon: Package,
       questions: [
         {
-          q: 'How do I purchase products?',
-          a: 'Browse our curated product listings, click on items you\'re interested in, and you\'ll be directed to our verified vendor partners to complete your purchase securely.'
-        },
-        {
-          q: 'Are all vendors verified?',
-          a: 'Yes! We carefully vet every vendor for authentic sustainability practices, ethical manufacturing, and transparent business practices. Look for the "Verified" badge.'
-        },
-        {
-          q: 'What if I have issues with my order?',
-          a: 'Contact the vendor directly first, as they handle fulfillment. If you need additional support, reach out through our contact form (projxodus.com/contact) with your order details.'
-        },
-        {
-          q: 'Do you offer refunds?',
-          a: 'Refund policies vary by vendor. Check the individual vendor\'s return policy on their page or contact them directly for specific questions about returns and exchanges.'
+          q: 'Can I buy products on the site?',
+          a: 'No. A shop section was planned, but it is switched off. There are no products, vendors, orders or returns on the site at the moment.'
         }
       ]
     },
@@ -60,16 +47,16 @@ export default function SupportPage() {
       icon: Users,
       questions: [
         {
-          q: 'How do I join the community?',
-          a: 'Create a free account and visit the Community section to join forums, start discussions, contribute to projects, and connect with other sustainability enthusiasts.'
+          q: 'How do I take part in the community?',
+          a: 'Create a free account, then go to Community to post in discussions, comment on initiatives and see current events.'
         },
         {
-          q: 'Can I share my own sustainability projects?',
-          a: 'Absolutely! Head to Community > Projects and click "Create Project" to share your initiatives. We love seeing community-led sustainability efforts!'
+          q: 'Can I share my own sustainability project?',
+          a: 'Yes. Go to Community > Initiatives to propose one. Proposals are public, so only post what you are happy for others to read.'
         },
         {
           q: 'How do I earn badges?',
-          a: 'Badges are awarded for active community participation: posting helpful content, contributing to discussions, completing projects, and supporting other members.'
+          a: 'Badges and points are given for activity on the site. Your dashboard shows what you have earned.'
         }
       ]
     },
@@ -78,16 +65,16 @@ export default function SupportPage() {
       icon: ShieldCheck,
       questions: [
         {
-          q: 'How is my data protected?',
-          a: 'We use industry-standard encryption and security practices. Your personal information is never sold to third parties. Read our Privacy Policy for full details.'
+          q: 'How is my data handled?',
+          a: 'We do not sell personal information. The Privacy Policy explains what is collected and why.'
         },
         {
           q: 'How do I update my profile?',
-          a: 'Click on your profile icon in the top right, select "Profile Settings", and you can update your information, preferences, and notification settings.'
+          a: 'Click your profile icon at the top of the page and open your profile settings to change your details.'
         },
         {
           q: 'Can I delete my account?',
-          a: 'Yes, you can delete your account anytime from Profile Settings > Account > Delete Account. This action is permanent and cannot be undone.'
+          a: 'Yes. Open your profile settings and use Delete Account. This is permanent and cannot be undone.'
         }
       ]
     }
@@ -97,28 +84,26 @@ export default function SupportPage() {
     {
       icon: Mail,
       title: 'Contact Us',
-      description: 'Send the team a message',
+      description: 'Send a question or correction',
       availability: 'Contact form',
       action: 'Send a Message',
       href: '/contact'
     },
     {
       icon: BookOpen,
-      title: 'Documentation',
-      description: 'Browse our help articles',
-      availability: '100+ articles',
-      action: 'Browse Docs',
+      title: 'Lessons',
+      description: 'The sustainability learning pages',
+      availability: 'Free to read',
+      action: 'Open Lessons',
       href: '/learn'
     }
   ]
 
   const popularTopics = [
     { title: 'Account Setup', href: '#getting-started', icon: '🚀' },
-    { title: 'Product Returns', href: '#shopping', icon: '📦' },
-    { title: 'Vendor Verification', href: '#shopping', icon: '✓' },
-    { title: 'Community Guidelines', href: '#community', icon: '👥' },
-    { title: 'Privacy & Security', href: '#account-privacy', icon: '🔒' },
-    { title: 'Sustainability Scoring', href: '#shopping', icon: '🌱' }
+    { title: 'Is There a Shop?', href: '#shop', icon: '📦' },
+    { title: 'Community', href: '#community', icon: '👥' },
+    { title: 'Privacy & Account', href: '#account-privacy', icon: '🔒' }
   ]
 
   return (
@@ -134,20 +119,9 @@ export default function SupportPage() {
               HOW CAN WE HELP?
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Search our knowledge base or browse popular topics below
+              Answers to common questions, and how to reach us
             </p>
 
-            {/* Search Bar */}
-            <div className="max-w-2xl mx-auto pt-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-theme-muted" />
-                <input
-                  type="text"
-                  placeholder="Search for help articles, guides, FAQs..."
-                  className="w-full pl-12 pr-4 py-4 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-[var(--foreground)] placeholder:text-theme-muted focus:outline-none focus:border-theme-primary transition-colors text-base font-medium"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -156,7 +130,7 @@ export default function SupportPage() {
       <section className="py-16 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-2xl font-black mb-6 text-[var(--foreground)]">POPULAR TOPICS</h2>
+            <h2 className="text-2xl font-black mb-6 text-[var(--foreground)]">TOPICS</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {popularTopics.map((topic, i) => (
                 <a
@@ -181,7 +155,7 @@ export default function SupportPage() {
           <div className="text-center mb-12">
             <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">GET IN TOUCH</h2>
             <p className="text-lg font-semibold text-theme-muted">
-              Choose your preferred way to reach us
+              Two ways to get an answer
             </p>
           </div>
 
@@ -220,7 +194,7 @@ export default function SupportPage() {
                 FREQUENTLY ASKED QUESTIONS
               </h2>
               <p className="text-lg font-semibold text-theme-muted">
-                Quick answers to common questions
+                Short answers about the site
               </p>
             </div>
 
@@ -268,7 +242,7 @@ export default function SupportPage() {
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-4xl font-black">STILL NEED HELP?</h2>
             <p className="text-xl font-semibold opacity-90">
-              Our support team is here for you. We typically respond within a few hours.
+              Use the contact form. The project is run by volunteers, so a reply may take a few days.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link href="/contact">

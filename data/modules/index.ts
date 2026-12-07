@@ -89,7 +89,7 @@ export interface AccreditationMetadata {
   }
   academicLevel: 'lower-division' | 'upper-division' | 'graduate'
   discipline: string // e.g., "Environmental Science", "Sustainability Studies"
-  institutionalPartner?: string // e.g., "Golisano Institute for Sustainability, RIT"
+  institutionalPartner?: string // partner institution, only once one is confirmed
 }
 
 export interface Module {
@@ -225,7 +225,6 @@ export const TOPICS: TopicDefinition[] = [
         { letter: 'F', range: 'Below 60%', description: 'Does not meet minimum standards for course completion' }
       ],
       aceJustification: 'This course meets ACE credit recommendation standards through: (1) college-level content depth equivalent to an upper-division undergraduate course in environmental science or engineering; (2) measurable learning outcomes aligned with Bloom\'s taxonomy at the analyze, evaluate, and create levels; (3) rigorous assessment including proctored examinations, applied projects, and reflective writing; (4) total learning hours (45) consistent with a 3-credit semester course; (5) content developed with reference to peer-reviewed sources and industry standards from NREL, IEA, IRENA, and IEEE; (6) interactive simulations and applied activities that develop professional competencies.',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     }
   },
   {

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function PrivacyPage() {
   const SHOP = SHOP_PAGES_LIVE
-  const lastUpdated = SHOP ? 'November 20, 2025' : 'November 25, 2026'
+  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 7, 2026'
 
   const sections = [
     {
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
           subtitle: 'Our Security Measures',
           text: SHOP
             ? 'We implement industry-standard security measures including encryption (SSL/TLS), secure servers, access controls, regular security audits, and employee training on data protection. Payment information is handled by PCI-compliant payment processors - we never store your full credit card details.'
-            : 'We implement industry-standard security measures including encryption (SSL/TLS), secure servers, access controls, regular security audits, and employee training on data protection. We do not take payments on the platform today, so we hold no credit card details.'
+            : 'All traffic to the site uses HTTPS (TLS). Passwords are stored hashed, never in plain text. We have not had an outside security audit. We do not take payments on the platform today, so we hold no credit card details.'
         },
         {
           subtitle: 'Your Responsibility',
@@ -140,7 +140,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Do Not Track',
-          text: 'We respect Do Not Track signals. When enabled, we limit data collection to essential functions only.'
+          text: 'We do not use analytics or advertising trackers, so a Do Not Track signal does not change anything on this site.'
         }
       ]
     },
@@ -151,11 +151,11 @@ export default function PrivacyPage() {
       content: [
         {
           subtitle: 'What Are Cookies',
-          text: 'Cookies are small text files stored on your device. We use them to remember your preferences, maintain your session, and analyze how you use our platform.'
+          text: 'Cookies are small text files stored on your device. We use them to keep you signed in and remember your preferences.'
         },
         {
           subtitle: 'Types of Cookies We Use',
-          text: 'Essential cookies (required for platform operation), Functional cookies (remember preferences), Analytics cookies (understand usage patterns), and Marketing cookies (with consent, for relevant advertising).'
+          text: 'Essential cookies (sign-in and security) and functional cookies (remember preferences such as theme). We do not use analytics or marketing cookies at the moment. The Cookie Policy lists them.'
         },
         {
           subtitle: 'Managing Cookies',
@@ -223,7 +223,7 @@ export default function PrivacyPage() {
               PRIVACY POLICY
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Your privacy matters to us. Here's how we protect and use your information.
+              What information the site collects, why, and what you can do about it.
             </p>
             <p className="text-sm font-bold text-theme-primary">
               Last Updated: {lastUpdated}
@@ -321,14 +321,11 @@ export default function PrivacyPage() {
                   QUESTIONS ABOUT YOUR PRIVACY?
                 </h2>
                 <p className="text-lg font-semibold text-theme-muted mb-8">
-                  We're here to help. Contact our privacy team with any questions or concerns.
+                  Send privacy questions through the contact form. They go to the student who runs the project.
                 </p>
                 <div className="space-y-4">
                   <p className="font-bold text-[var(--foreground)]">
-                    Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
-                  </p>
-                  <p className="font-bold text-[var(--foreground)]">
-                    Mail: Project Exodus Privacy Team, 123 Sustainability Lane, Green City, CA 94016
+                    Use <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                   </p>
                 </div>
                 <div className="mt-8">

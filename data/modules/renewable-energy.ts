@@ -1,5 +1,5 @@
 // Renewable Energy Modules - Complete Content for All Learning Levels
-// ACE Credit Recommendation Ready - Golisano Institute for Sustainability Partnership
+// Renewable energy module
 import { Module } from './index'
 
 export const renewableEnergyModules: Module[] = [
@@ -82,7 +82,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [
       {
@@ -110,7 +109,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-elem-q1">
 <p>"Every hour, enough sunlight hits Earth to power the whole world for a year!"</p>
-<cite>— Dr. Elena Rodriguez, Solar Scientist</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>How Solar Panels Work</h3>
@@ -157,7 +156,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-elem-q2">
 <p>"The sun gives us free energy every single day. We just need to catch it!"</p>
-<cite>— Kids Solar Club</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Solar Power Around the World</h3>
@@ -258,7 +257,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-mid-q1">
 <p>"I was experimenting with metal electrodes in a liquid when I noticed they produced more electricity when exposed to light."</p>
-<cite>— Edmond Becquerel, 1839</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>The word "photovoltaic" comes from two words:</p>
@@ -330,7 +329,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-mid-q2">
 <p>"Solar energy is now the cheapest electricity in history in many parts of the world."</p>
-<cite>— International Energy Agency, 2020</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Factors That Affect Solar Production</h3>
@@ -403,7 +402,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-high-q1">
 <p>"The photovoltaic effect occurs when photons with sufficient energy excite electrons from the valence band to the conduction band, creating electron-hole pairs that can be separated by an internal electric field."</p>
-<cite>— Introduction to Semiconductor Physics</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Understanding the Bandgap</h4>
@@ -466,7 +465,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-high-q2">
 <p>"Optimal panel orientation in the Northern Hemisphere is true south at a tilt angle roughly equal to latitude, though actual optimization depends on local weather patterns and time-of-use electricity rates."</p>
-<cite>— Solar Energy Engineering Handbook</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Key Design Factors:</h4>
@@ -552,7 +551,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-undergrad-q1">
 <p>"The Shockley-Queisser limit establishes that a single-junction solar cell cannot exceed approximately 33.7% efficiency under standard solar illumination, due to thermodynamic constraints on photon absorption and carrier thermalization."</p>
-<cite>— Shockley & Queisser, "Detailed Balance Limit of Efficiency," 1961</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Loss Mechanisms in Solar Cells</h4>
@@ -587,7 +586,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-undergrad-q2">
 <p>"Modern inverters with wide MPPT ranges and multiple string inputs provide flexibility, but optimal system design still requires careful matching of array characteristics to inverter specifications across all operating temperatures."</p>
-<cite>— PV System Design Best Practices, NREL</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Performance Metrics</h4>
@@ -613,7 +612,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-undergrad-q3">
 <p>"Utility-scale solar LCOE has fallen from $359/MWh in 2009 to $33/MWh in 2022—a 91% reduction driven by manufacturing scale, module efficiency gains, and soft cost reductions."</p>
-<cite>— Lazard's Levelized Cost of Energy Analysis, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Grid Integration Considerations</h3>
@@ -643,7 +642,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-grad-q1">
 <p>"Perovskite solar cells have progressed from 3.8% efficiency in 2009 to over 25% today—the fastest efficiency improvement of any PV technology in history. The key challenges now are stability and scaling."</p>
-<cite>— Nature Energy Review, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Key research challenges:</p>
@@ -671,7 +670,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-grad-q2">
 <p>"Bifacial modules can capture 5-30% additional energy from rear-side irradiance depending on albedo, mounting height, and ground cover. Combined with single-axis tracking, bifacial systems achieve capacity factors exceeding 30% in high-resource locations."</p>
-<cite>— NREL Bifacial PV Workshop Proceedings</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Grid Integration at High Penetration</h3>
@@ -708,7 +707,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-grad-q3">
 <p>"The transition from grid-following to grid-forming inverters represents a fundamental shift in how renewable resources interact with the power system—from passive generators to active participants in maintaining grid stability."</p>
-<cite>— IEEE Power Electronics Society</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Storage Integration and Hybrid Systems</h3>
@@ -739,7 +738,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-phd-q1">
 <p>"The detailed balance limit assumes: (1) one electron-hole pair per absorbed photon, (2) radiative recombination only, (3) infinite carrier mobility, (4) step-function absorption at the bandgap. Real cells violate all these assumptions to varying degrees."</p>
-<cite>— Würfel, "Physics of Solar Cells," 2016</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>For AM1.5G solar spectrum, optimal single-junction bandgap is ~1.34 eV, yielding 33.7% maximum efficiency. However, several mechanisms can theoretically exceed this limit:</p>
@@ -763,7 +762,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-phd-q2">
 <p>"The defect tolerance of lead halide perovskites—enabling high efficiency despite high defect densities—arises from their unusual band structure: antibonding states at the valence band maximum and a shallow nature of dominant intrinsic defects."</p>
-<cite>— Stranks & Snaith, Nature Nanotechnology, 2015</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Open Research Questions:</h4>
@@ -782,7 +781,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-phd-q3">
 <p>"Solar PV has followed a remarkably consistent learning curve for over four decades. The implications are profound: if current learning rates continue, solar becomes the cheapest electricity source virtually everywhere by 2030, fundamentally reshaping optimal decarbonization pathways."</p>
-<cite>— Way et al., Joule, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Critical Systems Questions:</h4>
@@ -804,7 +803,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-phd-q4">
 <p>"The geography of solar production—concentrated manufacturing in China, polysilicon from Xinjiang, cobalt from DRC—raises critical questions about whether the 'clean' energy transition reproduces extractive relationships and labor abuses."</p>
-<cite>— Mulvaney, "Solar Power: Innovation, Sustainability, and Environmental Justice," 2019</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Research Frontiers:</h4>
@@ -1120,7 +1119,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [
       {
@@ -1380,7 +1378,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-wind-q1">
 <p>"If a turbine extracted all the wind's energy, the air would stop moving and pile up behind it. The optimal extraction leaves enough energy for air to continue flowing through."</p>
-<cite>— Albert Betz, 1919</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Modern turbines achieve 35-45% efficiency—quite close to the theoretical maximum when accounting for real-world losses.</p>
@@ -1597,7 +1595,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-wind-grad-q1">
 <p>"Wake losses in large wind farms can exceed 15% of potential energy capture. Wake steering through yaw misalignment offers 1-3% recovery, while layout optimization remains the primary mitigation strategy."</p>
-<cite>— Wind Energy Science, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Wake Modeling Approaches</h4>
@@ -1679,7 +1677,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-wind-phd-q1">
 <p>"While BEM remains the industry standard for design, its assumptions break down in complex inflow conditions, motivating ongoing development of vortex methods and actuator-line CFD approaches."</p>
-<cite>— Wind Energy Handbook, Burton et al.</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Dynamic Stall</h4>
@@ -1954,7 +1952,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [
       {
@@ -1991,7 +1988,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-undergrad-q1">
 <p>"Hydropower remains the most efficient large-scale electricity generation technology, with modern turbines achieving peak efficiencies of 90-95%, compared to 35-60% for thermal plants. The challenge lies in optimizing across variable hydrological conditions."</p>
-<cite>— International Hydropower Association, Hydropower Status Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Turbine Selection Engineering</h3>
@@ -2037,7 +2034,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-undergrad-q2">
 <p>"Pumped storage remains the most cost-effective form of large-scale, long-duration energy storage, with round-trip efficiencies of 70-85% and asset lifetimes exceeding 50 years. New closed-loop designs reduce environmental impact and expand siting options."</p>
-<cite>— U.S. Department of Energy, Pumped Storage Hydropower Valuation Guidebook, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>PSH Economics and Grid Services</h4>
@@ -2081,7 +2078,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-undergrad-q3">
 <p>"The levelized cost of electricity from hydropower ranges from $0.03/kWh to $0.09/kWh depending on project scale, site characteristics, and regulatory requirements. Existing facilities with paid-off capital represent some of the lowest-cost generation on any grid."</p>
-<cite>— IRENA, Renewable Power Generation Costs in 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Dam Safety and Instrumentation</h3>
@@ -2117,7 +2114,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-grad-q1">
 <p>"Variable-speed pumped storage technology represents a paradigm shift in grid flexibility services. The ability to regulate power in pump mode—impossible with conventional synchronous machines—provides critical balancing capability for grids with high wind and solar penetration."</p>
-<cite>— IEEE Transactions on Power Systems, "Variable-Speed Pumped Storage in Future Power Systems," 2021</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Computational Fluid Dynamics in Turbine Design</h4>
@@ -2141,7 +2138,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-grad-q2">
 <p>"In scenarios achieving 90-100% renewable electricity, existing hydropower with reservoir storage provides 30-50% of required system flexibility, significantly reducing the need for battery storage and curtailment. Regions without hydropower face substantially higher decarbonization costs."</p>
-<cite>— Nature Energy, "The Role of Hydropower in Deeply Decarbonized Electricity Systems," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Flexibility Services Portfolio</h4>
@@ -2182,7 +2179,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-hydro-grad-q3">
 <p>"The removal of four dams on the Klamath River—the largest dam removal project in U.S. history—demonstrates that dam removal can achieve ecological restoration at scale, but requires decade-long planning and multi-stakeholder negotiation frameworks."</p>
-<cite>— Science, "Klamath River Dam Removal: Ecological and Social Dimensions," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Fish Passage Technologies</h3>
@@ -2404,7 +2401,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [
       {
@@ -2441,7 +2437,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-undergrad-q1">
 <p>"Geothermal energy provides continuous, weather-independent baseload power with capacity factors of 90-95%, higher than any other renewable energy technology. A single geothermal well can produce 5-10 MW of electricity for 30+ years with proper reservoir management."</p>
-<cite>— U.S. Department of Energy, Geothermal Technologies Office, GeoVision Report, 2019</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Power Plant Technologies</h3>
@@ -2476,7 +2472,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-undergrad-q2">
 <p>"Enhanced Geothermal Systems represent a transformative technology that could increase U.S. geothermal potential from 3.7 GW to over 100 GW by accessing the vast thermal energy stored in hot dry rock formations across the western states and beyond."</p>
-<cite>— Stanford Geothermal Workshop Proceedings, "EGS Development Pathways," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>EGS Engineering Process</h4>
@@ -2522,7 +2518,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-undergrad-q3">
 <p>"Drilling accounts for 30-50% of total geothermal project costs, with deep wells (>3 km) costing $5-20 million each. Reducing drilling costs through advanced technologies is the single most impactful pathway to making geothermal competitive across broader resource grades."</p>
-<cite>— Geothermal Energy Association, Annual U.S. and Global Geothermal Power Production Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <table class="technical-table">
@@ -2554,7 +2550,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-grad-q1">
 <p>"The 2017 Pohang earthquake (M5.5) in South Korea, triggered by an EGS stimulation project, fundamentally changed the geothermal industry's approach to induced seismicity risk. Probabilistic seismic hazard assessment and adaptive traffic-light protocols are now essential components of any EGS development plan."</p>
-<cite>— Nature Geoscience, "Induced Seismicity and Geothermal Energy: Lessons from Pohang," 2019</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Traffic Light Protocol (TLP)</h4>
@@ -2584,7 +2580,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-grad-q2">
 <p>"The Iceland Deep Drilling Project (IDDP) demonstrated that supercritical geothermal wells can produce up to 36 MW of thermal power—approximately ten times that of a conventional geothermal well. IDDP-1 encountered magma at 2.1 km depth, producing superheated steam at 452 C."</p>
-<cite>— Geothermics, "Results from the IDDP: Accessing Supercritical Geothermal Resources," 2020</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Research Challenges for Supercritical Systems</h4>
@@ -2633,7 +2629,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo-grad-q3">
 <p>"Eavor Technologies' Eavor-Loop closed-loop geothermal system eliminates the need for permeable reservoirs, induced seismicity risk, and water consumption by circulating fluid through a sealed multilateral wellbore system. The thermosiphon effect drives circulation without pumping energy in suitable configurations."</p>
-<cite>— Nature Energy, "Closed-Loop Geothermal: A New Paradigm for Geothermal Energy," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Closed-Loop Advantages and Limitations</h4>
@@ -2845,7 +2841,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [
       {
@@ -2882,7 +2877,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-undergrad-q1">
 <p>"LFP batteries have become the dominant chemistry for utility-scale storage, commanding over 80% of new grid installations globally by 2023. The combination of lower cost, superior cycle life, elimination of cobalt supply chain concerns, and inherent thermal stability outweighs the lower energy density for stationary applications."</p>
-<cite>— BloombergNEF, Energy Storage Market Outlook, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Battery Degradation Mechanisms</h3>
@@ -2958,7 +2953,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-undergrad-q2">
 <p>"The need for long-duration energy storage grows non-linearly as renewable penetration exceeds 80%. At 60% renewables, 4-hour batteries address most variability. At 90%+, systems require 100+ hours of storage to maintain reliability during extended low-wind, low-solar events."</p>
-<cite>— NREL, Storage Futures Study: The Role of Long-Duration Energy Storage, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Levelized Cost of Storage (LCOS)</h3>
@@ -2976,7 +2971,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-undergrad-q3">
 <p>"The levelized cost of storage for utility-scale lithium-ion systems has declined from $1,100/MWh in 2012 to approximately $140-200/MWh in 2023, a reduction of over 80%. Further cost declines are expected as LFP chemistry scales and manufacturing capacity expands."</p>
-<cite>— Lazard, Levelized Cost of Storage Analysis, Version 8.0, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Revenue Stacking for Grid Storage</h3>
@@ -3026,7 +3021,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-grad-q1">
 <p>"Flow batteries occupy a critical niche in the storage technology portfolio: durations of 6-12 hours where lithium-ion costs scale linearly with duration but flow battery costs plateau. For storage durations beyond 8 hours, flow batteries achieve lower LCOS than lithium-ion despite higher power costs."</p>
-<cite>— Joule, "Techno-Economic Analysis of Flow Batteries for Grid-Scale Energy Storage," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Solid-State Battery Research and Commercialization</h3>
@@ -3045,7 +3040,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-grad-q2">
 <p>"Green hydrogen produced via electrolysis during periods of renewable surplus offers the only proven pathway for seasonal energy storage at the terawatt-hour scale. While round-trip efficiency is low (25-40%), the ability to store energy for weeks or months addresses a grid reliability challenge that no battery technology can solve economically."</p>
-<cite>— Nature Energy, "The Role of Hydrogen in Long-Duration Energy Storage," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Round-Trip Efficiency Analysis</h4>
@@ -3085,7 +3080,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor-grad-q3">
 <p>"FERC Order 841 removed most barriers to energy storage participation in wholesale electricity markets, but implementation varies significantly across ISOs. The order requires that market rules recognize the unique physical and operational characteristics of storage, including its ability to both inject and withdraw energy."</p>
-<cite>— IEEE Transactions on Power Systems, "Market Design for Energy Storage: Current Practice and Future Directions," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Second-Life EV Batteries for Stationary Storage</h3>
@@ -3302,7 +3297,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-bio-1', title: 'Energy from Plants', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Plant Power!</h2><p>Plants store energy from the sun. When we burn them or turn them into fuel, we release that energy!</p>', MIDDLE_SCHOOL: '<h2>Biomass Basics</h2><p>Biomass includes wood, crops, animal waste, and food scraps. These can be burned for heat or converted to biofuels.</p>', HIGH_SCHOOL: '<h2>Conversion Technologies</h2><p>Direct combustion, gasification, pyrolysis, and anaerobic digestion convert biomass to useful energy.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Biomass Energy Systems: Conversion Technologies, Supply Chains, and Lifecycle Analysis</h2>
@@ -3327,7 +3321,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-bio-undergrad-q1">
 <p>"Modern bioenergy, when sustainably sourced, can provide dispatchable renewable power and low-carbon fuels for hard-to-electrify sectors. The key challenge is ensuring feedstock sustainability across the full supply chain."</p>
-<cite>— IEA, Net Zero by 2050: A Roadmap for the Global Energy Sector, 2021</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Supply Chain Engineering</h3>
@@ -3394,7 +3388,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-bio-grad-q1">
 <p>"Bioenergy with carbon capture and storage is one of few technologies capable of delivering net-negative emissions at scale. IPCC scenarios limiting warming to 1.5°C deploy 100-300 EJ/yr of bioenergy by 2050, with BECCS removing 2-10 GtCO₂/yr."</p>
-<cite>— IPCC, Sixth Assessment Report, Working Group III: Mitigation of Climate Change, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>BECCS: Engineering and Feasibility</h3>
@@ -3410,7 +3404,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-bio-grad-q2">
 <p>"The sustainability of large-scale bioenergy deployment depends critically on governance: robust certification systems, lifecycle accounting that captures indirect land use change, and integration with food security and biodiversity objectives."</p>
-<cite>— Nature Climate Change, "Bioenergy and Land Use: Current Status and Governance Challenges," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Advanced Biofuel Pathways</h3>
@@ -3532,7 +3526,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-ocean-1', title: 'Power from the Sea', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Ocean Power!</h2><p>The ocean is always moving - waves crash, tides rise and fall. We can capture this motion to make electricity!</p>', MIDDLE_SCHOOL: '<h2>Types of Ocean Energy</h2><p>Wave energy uses surface motion. Tidal energy uses predictable water flow. Ocean thermal uses temperature differences.</p>', HIGH_SCHOOL: '<h2>Ocean Energy Technologies</h2><p>Point absorbers, oscillating water columns, attenuators for waves. Tidal barrages, stream turbines, and lagoons for tides.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Ocean Energy Systems: Wave, Tidal, and OTEC Resource Engineering</h2>
@@ -3558,7 +3551,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean-undergrad-q1">
 <p>"Ocean energy offers predictable, high-capacity-factor renewable generation. Tidal resources offer near-perfect predictability decades in advance, while wave energy provides seasonal complementarity with solar and wind."</p>
-<cite>— European Commission, Strategic Energy Technology Plan: Ocean Energy, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Wave Energy Converter Technologies</h3>
@@ -3599,7 +3592,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean-grad-q1">
 <p>"The fundamental challenge in wave energy is not the theoretical capture width but achieving reliable reactive control in irregular seas while surviving extreme loads that exceed operational forces by an order of magnitude."</p>
-<cite>— Renewable and Sustainable Energy Reviews, "Wave Energy Technology Review," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Advanced Control Strategies</h3>
@@ -3618,7 +3611,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean-grad-q2">
 <p>"Model predictive control with deterministic sea wave prediction using upstream sensors can increase wave energy capture by 100-300% compared to passive damping, fundamentally changing device economics."</p>
-<cite>— IEEE Transactions on Sustainable Energy, "Optimal Control of Wave Energy Converters," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Marine Environmental Assessment</h3>
@@ -3724,7 +3717,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-grid-1', title: 'The Smart Power Network', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Smart Electricity!</h2><p>A smart grid is like the internet for electricity - it knows where power is needed and sends it there!</p>', MIDDLE_SCHOOL: '<h2>What Makes a Grid Smart?</h2><p>Sensors, smart meters, computers, and communication networks work together to manage electricity flow efficiently.</p>', HIGH_SCHOOL: '<h2>Smart Grid Components</h2><p>Advanced metering infrastructure (AMI), distribution automation, demand response, and distributed energy resources.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Smart Grid Engineering: Digital Transformation of Electricity Systems</h2>
@@ -3746,7 +3738,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg-undergrad-q1">
 <p>"Smart grid investments deliver a 4:1 benefit-to-cost ratio when considering reduced outage costs, deferred infrastructure, lower losses, and enabled DER integration. The challenge is coordinating utility, customer, and third-party investments across the distribution system."</p>
-<cite>— Electric Power Research Institute (EPRI), Smart Grid Benefits Assessment, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Demand Response and Load Flexibility</h3>
@@ -3784,7 +3776,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg-grad-q1">
 <p>"Transactive energy represents a paradigm shift from centralized dispatch to decentralized coordination. Early demonstrations show that price-responsive DERs can provide distribution services equivalent to traditional infrastructure at 30-50% lower cost."</p>
-<cite>— Pacific Northwest National Laboratory, GridWise Transactive Energy Framework, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Machine Learning in Grid Operations</h3>
@@ -3798,7 +3790,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg-grad-q2">
 <p>"Deep reinforcement learning agents have demonstrated the ability to manage distribution voltage within ±5% of nominal across all nodes while minimizing curtailment, outperforming rule-based Volt-VAR optimization by 15-25%."</p>
-<cite>— IEEE Transactions on Power Systems, "Deep RL for Distribution Voltage Control," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Utility Business Model Transformation</h3>
@@ -3895,7 +3887,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-micro-1', title: 'Mini Power Systems', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Your Own Power Grid!</h2><p>A microgrid is like having your own small power system. If the big grid goes down, you still have power!</p>', MIDDLE_SCHOOL: '<h2>What is a Microgrid?</h2><p>A local energy system with generation, storage, and loads that can operate connected to or separate from the main grid.</p>', HIGH_SCHOOL: '<h2>Microgrid Components</h2><p>Distributed generation (solar, wind, generators), storage, smart controls, and the ability to island.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Microgrid Engineering: Design, Control, and Economic Optimization</h2>
@@ -3917,7 +3908,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-micro-undergrad-q1">
 <p>"Microgrids reduce outage costs by 80-95% for critical facilities. The average cost of a power outage for commercial customers exceeds $20,000 per event, making microgrid resilience investments increasingly cost-effective."</p>
-<cite>— U.S. Department of Energy, Microgrid Portfolio of Activities, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Control Architecture</h3>
@@ -3954,7 +3945,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-micro-grad-q1">
 <p>"Networked microgrids can improve system reliability by sharing reserves and balancing resources across interconnected islands, reducing required storage capacity by 20-40% compared to isolated microgrids providing equivalent resilience."</p>
-<cite>— IEEE Transactions on Smart Grid, "Optimal Operation of Networked Microgrids," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Resilience Valuation Methods</h3>
@@ -3970,7 +3961,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-micro-grad-q2">
 <p>"Multi-agent reinforcement learning enables autonomous microgrid operation with near-optimal dispatch while requiring only local measurements and neighbor communication, achieving within 3% of centralized optimal at a fraction of the communication overhead."</p>
-<cite>— Applied Energy, "Multi-Agent RL for Microgrid Energy Management," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4059,7 +4050,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-ev-1', title: 'Cars That Plug In', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Electric Cars!</h2><p>Electric vehicles (EVs) use batteries instead of gas tanks. You charge them like a big phone!</p>', MIDDLE_SCHOOL: '<h2>How EVs Work</h2><p>A battery stores electricity. An electric motor turns the wheels. Regenerative braking recaptures energy when stopping.</p>', HIGH_SCHOOL: '<h2>EV Technology</h2><p>Lithium-ion batteries, permanent magnet motors, power electronics, and charging standards (Level 1/2/3).</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Electric Vehicle Engineering: Battery Technology, Charging Infrastructure, and Grid Integration</h2>
@@ -4080,7 +4070,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev-undergrad-q1">
 <p>"Electric vehicles have reached total-cost-of-ownership parity with ICE vehicles in most segments when considering fuel, maintenance, and resale value. The remaining barrier is upfront purchase price, which battery cost reductions will address by 2025-2027 in most markets."</p>
-<cite>— BloombergNEF, Electric Vehicle Outlook 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Charging Infrastructure</h3>
@@ -4125,7 +4115,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev-grad-q1">
 <p>"With 50 million EVs on US roads, managed charging alone could provide 50-100 GW of flexible load—equivalent to all US pumped storage capacity. V2G could add 200-500 GW of distributed storage, fundamentally reshaping grid operations."</p>
-<cite>— Nature Energy, "The Potential of Vehicle-Grid Integration," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Distribution System Impacts</h3>
@@ -4141,7 +4131,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev-grad-q2">
 <p>"Medium- and heavy-duty vehicle electrification is the next frontier. Electric transit buses achieve TCO parity today, delivery vans by 2025, and long-haul trucks by 2030 as battery energy density improves and megawatt charging infrastructure deploys."</p>
-<cite>— ICCT, Total Cost of Ownership for Heavy-Duty Vehicles, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4230,7 +4220,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-h2-1', title: 'The Lightest Fuel', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Hydrogen Power!</h2><p>Hydrogen is the lightest thing in the universe. When it combines with oxygen, it makes electricity and water!</p>', MIDDLE_SCHOOL: '<h2>How Hydrogen Works</h2><p>We can split water into hydrogen and oxygen using electricity. Later, fuel cells recombine them to make electricity.</p>', HIGH_SCHOOL: '<h2>Hydrogen Production</h2><p>Green hydrogen uses renewable electricity for electrolysis. Gray hydrogen comes from natural gas. Blue hydrogen captures the CO2.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Hydrogen Energy Systems: Electrolysis, Storage, and Applications</h2>
@@ -4250,7 +4239,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-h2-undergrad-q1">
 <p>"Green hydrogen costs are projected to fall to $1.5-3/kg by 2030 driven by electrolyzer manufacturing scale-up, declining renewable electricity costs, and improved capacity factors. At $2/kg, hydrogen becomes competitive with natural gas in many industrial applications."</p>
-<cite>— IRENA, Green Hydrogen Cost Reduction: Scaling Up Electrolysers, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Hydrogen Storage and Transport</h3>
@@ -4296,7 +4285,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-h2-grad-q1">
 <p>"The economics of green hydrogen are primarily determined by three factors: electricity cost (50-70% of production cost), electrolyzer capital cost (20-30%), and capacity factor (10-20%). Optimizing the coupling between variable renewables and electrolyzer operation is the central engineering challenge."</p>
-<cite>— Nature Energy, "The Future of Green Hydrogen," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Sector Coupling Analysis</h3>
@@ -4309,7 +4298,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-h2-grad-q2">
 <p>"Hydrogen infrastructure decisions made in the next decade will create path dependencies lasting 50+ years. Pipeline routing, storage site selection, and end-use technology choices will shape the spatial economics of the hydrogen economy for generations."</p>
-<cite>— Energy Policy, "Infrastructure Planning for the Hydrogen Economy," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4398,7 +4387,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-stor-1', title: 'Saving Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Energy Piggy Bank!</h2><p>Sometimes the sun shines when we dont need power. We save that energy in batteries for nighttime!</p>', MIDDLE_SCHOOL: '<h2>Why Store Energy?</h2><p>Wind and solar dont always match demand. Storage bridges the gap, saving excess and releasing when needed.</p>', HIGH_SCHOOL: '<h2>Storage Technologies</h2><p>Lithium-ion batteries, pumped hydro, compressed air, flywheels, and thermal storage each have different strengths.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Advanced Energy Storage: Technologies, Economics, and Grid Applications</h2>
@@ -4420,7 +4408,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor2-undergrad-q1">
 <p>"Long-duration energy storage is the missing piece of the clean energy puzzle. While lithium-ion dominates short-duration applications, technologies providing 10-100+ hours of storage at costs below $20/kWh are essential for achieving 90%+ renewable grids."</p>
-<cite>— LDES Council/McKinsey, Net-Zero Power: Long Duration Energy Storage for a Renewable Grid, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Revenue Stacking</h3>
@@ -4455,7 +4443,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor2-grad-q1">
 <p>"Storage capacity accreditation must move beyond simple nameplate ratings to reflect actual reliability contributions. ELCC analysis shows that as storage penetration increases, the marginal capacity value of 4-hour batteries declines from 90% to 40-60% of nameplate, requiring longer durations or portfolio approaches."</p>
-<cite>— NREL, Storage Futures Study: The Challenge of Defining Long-Duration Storage, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Degradation-Aware Dispatch Optimization</h3>
@@ -4469,7 +4457,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor2-grad-q2">
 <p>"Degradation-aware dispatch increases battery net present value by 10-25% compared to revenue-maximizing strategies that ignore degradation, extending useful life from 8 to 12+ years."</p>
-<cite>— IEEE Transactions on Energy Conversion, "Degradation-Aware Optimal Operation of Storage," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4558,7 +4546,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-cs-1', title: 'Sharing Solar', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Solar for Everyone!</h2><p>Not everyone has a sunny roof. Community solar lets many people share one big solar farm!</p>', MIDDLE_SCHOOL: '<h2>How Community Solar Works</h2><p>A solar farm is built nearby. People subscribe and get credits on their electric bill for their share of the power.</p>', HIGH_SCHOOL: '<h2>Community Solar Models</h2><p>Utility-led programs, third-party developers, and cooperative models each have different structures and benefits.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Community Solar: Project Development, Subscriber Economics, and Equitable Access</h2>
@@ -4581,7 +4568,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-cs-undergrad-q1">
 <p>"Community solar can serve the 77% of U.S. households unable to install rooftop solar due to renting, shading, roof condition, or cost barriers. Low-income carve-outs in program design are essential to ensuring equitable participation."</p>
-<cite>— NREL, Sharing the Sun: Community Solar Deployment, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Project Development Economics</h3>
@@ -4631,7 +4618,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-cs-grad-q1">
 <p>"The fundamental tension in community solar policy is between developer-friendly programs that drive deployment volume and equity-centered programs that prioritize access for underserved communities. The most effective programs achieve both through thoughtful incentive design and dedicated LMI channels."</p>
-<cite>— Lawrence Berkeley National Laboratory, Community Solar in the U.S.: Market Update, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Cross-Subsidy and Rate Design</h3>
@@ -4644,7 +4631,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-cs-grad-q2">
 <p>"Evidence from over 100 low-income community solar projects shows that program design features—auto-enrollment, on-bill financing, guaranteed savings, and simplified subscription—are more important than the discount rate in driving LMI participation and retention."</p>
-<cite>— Clean Energy States Alliance, Low-Income Community Solar: Lessons Learned, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4733,7 +4720,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-nm-1', title: 'Meter Magic', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Backwards Meter!</h2><p>When your solar panels make more power than you use, the extra goes to your neighbors and your meter spins backwards!</p>', MIDDLE_SCHOOL: '<h2>How Net Metering Works</h2><p>Solar panels generate during the day. Excess goes to the grid. At night, you draw from the grid. You pay (or get paid) for the net.</p>', HIGH_SCHOOL: '<h2>Net Metering Policy</h2><p>States set net metering rules. Compensation rates, system size caps, and rollover policies vary widely.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Net Metering and Distributed Solar Compensation: Policy Frameworks and Economic Analysis</h2>
@@ -4756,7 +4742,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-nm-undergrad-q1">
 <p>"The transition from retail-rate net metering to value-based compensation represents one of the most significant distributed energy policy shifts in a decade. Getting the export rate right—high enough to support continued solar adoption but low enough to avoid cost shifting—is the central challenge."</p>
-<cite>— LBNL, Designing Distributed Generation Tariffs Well, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Value of Solar Components</h3>
@@ -4797,7 +4783,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-nm-grad-q1">
 <p>"The 'value of solar' is not a single number but a time-varying, location-specific, and penetration-dependent function. Simplifying it to a single tariff rate necessarily involves policy choices about which values to include and how to weight present versus future benefits."</p>
-<cite>— The Electricity Journal, "Valuing Distributed Solar: Methodological Challenges," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Rate Design Principles</h3>
@@ -4811,7 +4797,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-nm-grad-q2">
 <p>"California's NEM 3.0 transition reduced the solar-only payback period from 5-6 years to 8-12 years, while making solar-plus-storage payback competitive at 6-8 years. This policy-driven shift toward storage co-deployment may ultimately accelerate grid flexibility."</p>
-<cite>— Utility Dive analysis of CPUC Decision 22-12-056, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -4900,7 +4886,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-eff-1', title: 'Doing More with Less', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Energy Superheroes!</h2><p>Saving energy is like having a superpower. LED lights, good insulation, and smart habits help us waste less!</p>', MIDDLE_SCHOOL: '<h2>Why Efficiency Matters</h2><p>The cheapest, cleanest energy is the energy we dont use. Efficiency is often called the first fuel.</p>', HIGH_SCHOOL: '<h2>Efficiency Strategies</h2><p>Building envelope improvements, high-efficiency HVAC, LED lighting, and smart controls reduce consumption.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Energy Efficiency Engineering: Building Science, Economic Analysis, and Program Design</h2>
@@ -4924,7 +4909,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-eff-undergrad-q1">
 <p>"Energy efficiency is the 'first fuel'—the cleanest, cheapest energy resource available. Every dollar invested in efficiency avoids $2-4 in supply-side infrastructure costs. The challenge is not technology but deployment: overcoming market barriers to capture cost-effective savings at scale."</p>
-<cite>— American Council for an Energy-Efficient Economy (ACEEE), State Energy Efficiency Scorecard, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Economic Evaluation Methods</h3>
@@ -4973,7 +4958,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-eff-grad-q1">
 <p>"The gap between technically cost-effective energy efficiency and actual adoption remains substantial—estimated at 20-50% of current energy consumption. Closing this gap requires not just better technology but better program design informed by behavioral science and institutional analysis."</p>
-<cite>— Journal of Economic Perspectives, "The Energy Efficiency Gap," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Program Evaluation: EM&V</h3>
@@ -4986,7 +4971,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-eff-grad-q2">
 <p>"Behavioral interventions—social comparison reports, default enrollment, and commitment devices—can reduce household energy consumption by 2-5% at very low cost per kWh saved. When combined with traditional rebate programs, behavioral approaches amplify overall program effectiveness."</p>
-<cite>— Science, "Behavioral Science and Energy Policy," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5075,7 +5060,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-geo-1', title: 'Earth\'s Heat', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Hot Earth!</h2><p>Deep underground, the Earth is very hot. We can use this heat to warm buildings and make electricity!</p>', MIDDLE_SCHOOL: '<h2>Geothermal Basics</h2><p>Heat from Earths core flows upward. In some places, hot water and steam can be tapped for energy.</p>', HIGH_SCHOOL: '<h2>Geothermal Systems</h2><p>Flash steam, binary cycle, and dry steam plants. Ground source heat pumps use shallow earth temperature.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Advanced Geothermal Energy: Enhanced Systems, Resource Exploration, and Next-Generation Technologies</h2>
@@ -5099,7 +5083,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo2-undergrad-q1">
 <p>"Enhanced geothermal has the potential to provide over 100 GW of firm, baseload clean electricity in the U.S. alone—enough to replace a significant fraction of retiring fossil generation. The key challenge is reducing drilling costs, which represent 40-60% of total project cost."</p>
-<cite>— DOE, Geothermal Technologies Office: Enhanced Geothermal Shot Analysis, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>EGS Engineering</h3>
@@ -5148,7 +5132,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo2-grad-q1">
 <p>"The Fervo Energy Cape Station project in Nevada achieved a major EGS milestone: sustained flow rates of 63 liters/second at 191°C through a horizontal well pair with fiber-optic distributed sensing, demonstrating that oil and gas horizontal drilling techniques can be successfully adapted for geothermal applications."</p>
-<cite>— Fervo Energy / DOE FORGE Project Technical Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Induced Seismicity Risk Governance</h3>
@@ -5177,7 +5161,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-geo2-grad-q2">
 <p>"Superhot rock geothermal could fundamentally change the economics of firm clean power. The Iceland Deep Drilling Project's IDDP-1 well produced 35 MW of steam at 450°C—the most powerful geothermal well ever drilled. The challenge is developing materials and drilling systems that reliably operate in these extreme conditions."</p>
-<cite>— Geothermics, "Superhot Geothermal Resources: A Global Assessment," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5266,7 +5250,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-osw-1', title: 'Wind at Sea', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Ocean Windmills!</h2><p>Big wind turbines can be built in the ocean where wind blows strong and steady!</p>', MIDDLE_SCHOOL: '<h2>Why Offshore?</h2><p>Ocean winds are stronger and steadier than on land. Offshore turbines can be much larger too.</p>', HIGH_SCHOOL: '<h2>Offshore Technology</h2><p>Fixed-bottom foundations in shallow water, floating platforms in deep water, and submarine cables.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Offshore Wind Engineering: Foundation Design, Transmission, and Project Economics</h2>
@@ -5290,7 +5273,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-osw-undergrad-q1">
 <p>"Offshore wind LCOE has fallen 60% since 2015, driven by larger turbines, competitive auctions, and supply chain maturation. However, recent cost increases from inflation and supply chain bottlenecks highlight the importance of stable policy frameworks and port infrastructure investment."</p>
-<cite>— IRENA, Offshore Wind Outlook, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Electrical Transmission</h3>
@@ -5329,7 +5312,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-osw-grad-q1">
 <p>"Floating offshore wind opens access to 80% of global offshore wind resources located in waters deeper than 60 meters. Achieving cost parity with fixed-bottom offshore wind—targeted by 2030—requires industrializing manufacturing, standardizing platform designs, and developing dynamic cable technology for array-scale deployment."</p>
-<cite>— Wind Europe, Floating Offshore Wind: A Global Opportunity, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Coupled Dynamic Modeling</h3>
@@ -5355,7 +5338,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-osw-grad-q2">
 <p>"A meshed North Sea offshore grid connecting wind farms across multiple countries could reduce total system costs by 10-20% compared to radial connections, while improving reliability and enabling cross-border renewable energy trading."</p>
-<cite>— Nature Energy, "The Value of a North Sea Offshore Grid," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5444,7 +5427,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-ss-1', title: 'Saving Sunshine', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Sunshine in a Battery!</h2><p>Solar panels make electricity when the sun shines. Batteries save that power for nighttime!</p>', MIDDLE_SCHOOL: '<h2>Why Add Storage?</h2><p>Solar only works during the day. Batteries shift solar energy to when you need it most.</p>', HIGH_SCHOOL: '<h2>System Design</h2><p>Sizing solar and storage together. AC vs DC coupling. Backup power vs daily cycling.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Solar-Plus-Storage Systems: Design, Dispatch Optimization, and Hybrid Project Economics</h2>
@@ -5466,7 +5448,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ss-undergrad-q1">
 <p>"Solar-plus-storage projects now consistently underbid standalone gas peakers in competitive procurement. The 2023 NREL Annual Technology Baseline projects hybrid system LCOE reaching $30-45/MWh by 2030, fundamentally changing resource planning economics."</p>
-<cite>— NREL, Annual Technology Baseline: Solar-Plus-Storage, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Dispatch Optimization</h3>
@@ -5514,7 +5496,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ss-grad-q1">
 <p>"The joint ELCC of solar-plus-storage exceeds the sum of individual component ELCCs because the storage addresses solar's primary capacity limitation—non-production during peak evening hours. A 100 MW solar + 50 MW/200 MWh storage hybrid may achieve 70-85% capacity credit versus 30-50% for solar alone."</p>
-<cite>— NREL, Capacity Credit of Solar-Plus-Storage in Resource Adequacy, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Investment and Operations Co-Optimization</h3>
@@ -5527,7 +5509,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ss-grad-q2">
 <p>"Co-locating storage with solar reduces interconnection costs by 20-40% and enables shared land, permits, and grid connection infrastructure. However, interconnection rules for hybrid resources remain inconsistent across ISOs, creating regulatory uncertainty."</p>
-<cite>— The Electricity Journal, "Hybrid Resource Interconnection Challenges," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5616,7 +5598,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-fin-1', title: 'Paying for Clean Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Money for Solar!</h2><p>Solar panels cost money, but there are many ways for people to pay for them over time.</p>', MIDDLE_SCHOOL: '<h2>Financing Options</h2><p>Buying, loans, leases, and PPAs let people go solar even if they cant pay all at once.</p>', HIGH_SCHOOL: '<h2>Ownership vs Service</h2><p>Loans let you own and get tax credits. Leases and PPAs mean someone else owns the system.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Clean Energy Project Finance: Tax Equity, Incentive Structures, and Capital Markets</h2>
@@ -5639,7 +5620,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin-undergrad-q1">
 <p>"The IRA's transferability provision—allowing tax credits to be sold for cash—democratizes clean energy finance by eliminating the need for tax equity partnerships, potentially reducing transaction costs by 2-5% of project value and expanding the investor base."</p>
-<cite>— Lazard, Levelized Cost of Energy Analysis, Version 17.0, 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Tax Equity Partnership Structures</h3>
@@ -5688,7 +5669,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin-grad-q1">
 <p>"The emergence of tax credit transferability under the IRA is creating a new $50+ billion annual market for clean energy tax credits. Early transactions in 2023-2024 established pricing at $0.90-0.95 per dollar of credit, with standardization of documentation and due diligence evolving rapidly."</p>
-<cite>— Norton Rose Fulbright, U.S. Clean Energy Tax Credit Transfer Market Report, 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Risk Quantification and Allocation</h3>
@@ -5702,7 +5683,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin-grad-q2">
 <p>"Institutional investors managing $130+ trillion in assets are increasingly allocating to clean energy infrastructure, driven by ESG mandates, inflation-hedging characteristics, and stable contracted cash flows. This capital shift is reducing the cost of capital for renewable projects by 100-200 basis points."</p>
-<cite>— BloombergNEF, Energy Transition Investment Trends, 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5791,7 +5772,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-gd-1', title: 'Clean Grid', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>All Clean Power!</h2><p>We can make all our electricity from sun, wind, and other clean sources instead of burning fossil fuels!</p>', MIDDLE_SCHOOL: '<h2>100% Clean</h2><p>Many places are planning for 100% clean electricity. It takes solar, wind, storage, and other sources working together.</p>', HIGH_SCHOOL: '<h2>Decarbonization Pathways</h2><p>Different mixes of solar, wind, storage, nuclear, and other sources can achieve deep decarbonization.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Grid Decarbonization: Pathways, Reliability, and System Integration at High Renewable Penetration</h2>
@@ -5814,7 +5794,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gd-undergrad-q1">
 <p>"The last 10-20% of grid decarbonization is disproportionately expensive and technically challenging. Achieving 90% clean electricity costs roughly $40-60/MWh on average, but reaching 100% may add $20-50/MWh due to the need for long-duration storage and firm clean resources to cover extended renewable droughts."</p>
-<cite>— NREL, 100% Clean Electricity by 2035 Study, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Transmission as a Decarbonization Enabler</h3>
@@ -5863,7 +5843,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gd-grad-q1">
 <p>"Capacity expansion models reveal that the cost-optimal path to a clean grid is not linear—it follows an S-curve where rapid initial progress from cheap solar and wind gives way to diminishing returns as the system must accommodate increasingly costly solutions for residual emissions."</p>
-<cite>— Joule, "The Cost of Decarbonizing the U.S. Electricity Sector," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Resource Adequacy Reform</h3>
@@ -5876,7 +5856,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gd-grad-q2">
 <p>"Traditional resource adequacy analysis based on independent generator outages fundamentally underestimates risk in high-renewable systems where weather-driven generation shortfalls are correlated across space and time. New methods incorporating climate-informed weather years and cross-regional correlations are essential."</p>
-<cite>— IEEE Transactions on Power Systems, "Resource Adequacy for Decarbonized Grids," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -5964,7 +5944,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-ev-1', title: 'Electric Cars', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Cars Without Tailpipes!</h2><p>Electric cars run on batteries instead of gasoline. They dont make any smoke from a tailpipe!</p>', MIDDLE_SCHOOL: '<h2>How EVs Work</h2><p>Electric vehicles use batteries to store electricity that powers motors. No engine, no gas, no emissions.</p>', HIGH_SCHOOL: '<h2>EV Technology</h2><p>Battery chemistry, range, charging levels, and infrastructure needs for widespread adoption.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Fleet Electrification: Total Cost Analysis, Depot Infrastructure, and Operational Optimization</h2>
@@ -5987,7 +5966,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev2-undergrad-q1">
 <p>"For fleets operating 20,000+ miles annually, electric vehicles already achieve lower total cost of ownership than diesel or gasoline equivalents in most use cases. The economic advantage grows as battery costs decline and electricity rates remain stable relative to volatile fuel prices."</p>
-<cite>— Atlas Public Policy, Electric Vehicle Fleet Economics Database, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Depot Charging Infrastructure</h3>
@@ -6026,7 +6005,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev2-grad-q1">
 <p>"Managed EV charging—using TOU rates, demand response, and smart charging protocols—can defer 50-70% of distribution system upgrades that would otherwise be needed at high EV adoption levels. The key is deploying managed charging programs before infrastructure constraints bind."</p>
-<cite>— EPRI, Distribution System Planning for Transportation Electrification, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Transportation Equity</h3>
@@ -6039,7 +6018,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ev2-grad-q2">
 <p>"The Justice40 initiative requires that 40% of federal clean energy investment benefits flow to disadvantaged communities. For transportation electrification, this means prioritizing EV charging infrastructure, clean transit, and electric school buses in communities with the highest pollution burden."</p>
-<cite>— White House Environmental Justice Council, Justice40 Implementation Guidance, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -6127,7 +6106,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-sg-1', title: 'Smarter Power', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Computers Help the Grid!</h2><p>Smart grids use computers to know when you need power and send it to you more efficiently.</p>', MIDDLE_SCHOOL: '<h2>What is a Smart Grid?</h2><p>Smart grids add sensors and communication to the electricity network, enabling better management and reliability.</p>', HIGH_SCHOOL: '<h2>Smart Grid Components</h2><p>Smart meters, sensors, automated switches, and communication networks enable two-way power and information flow.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Advanced Distribution Technology: AMI Analytics, DERMS, and Grid-Edge Computing</h2>
@@ -6151,7 +6129,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg2-undergrad-q1">
 <p>"Utilities that have deployed advanced analytics on AMI data report 2-5% reductions in distribution system losses through voltage optimization, 30-50% reductions in estimated billing, and 20-40% faster outage restoration through automated detection and switching."</p>
-<cite>— Electric Power Research Institute (EPRI), AMI Analytics Value Assessment, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>DERMS Architecture</h3>
@@ -6190,7 +6168,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg2-grad-q1">
 <p>"Distribution locational marginal prices can vary by 5-10x across a single feeder during peak conditions, reflecting the highly localized nature of distribution system constraints. This spatial granularity creates opportunities for DERs to provide targeted grid services at much higher value than system-average rates."</p>
-<cite>— IEEE Transactions on Power Systems, "Distribution Locational Marginal Pricing," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Blockchain and Peer-to-Peer Energy Trading</h3>
@@ -6203,7 +6181,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-sg2-grad-q2">
 <p>"While blockchain-enabled peer-to-peer energy trading captures public imagination, the real transformation may come from centrally-coordinated distribution markets operated by DSOs, which can achieve similar outcomes with lower transaction costs and better integration with physical grid constraints."</p>
-<cite>— Nature Energy, "Rethinking Peer-to-Peer Energy Trading," 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -6291,7 +6269,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-mg-1', title: 'Small but Mighty', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Mini Power Grids!</h2><p>A microgrid is a small power system that can keep the lights on even when the big grid has problems.</p>', MIDDLE_SCHOOL: '<h2>What is a Microgrid?</h2><p>Microgrids are local energy systems with generation and storage that can operate independently from the main grid.</p>', HIGH_SCHOOL: '<h2>Microgrid Components</h2><p>Generation sources, energy storage, loads, and smart controllers that manage islanding and reconnection.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Community Microgrids and Resilience: Value Quantification, Design Standards, and Policy Frameworks</h2>
@@ -6315,7 +6292,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-mg2-undergrad-q1">
 <p>"Community resilience hubs—microgrids serving cooling centers, communication nodes, and medical facilities during grid outages—provide social value that transcends traditional benefit-cost analysis. Their value is measured in lives saved, not just dollars."</p>
-<cite>— DOE, Community Resilience Planning Guide for Microgrids, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Community Microgrid Design Considerations</h3>
@@ -6364,7 +6341,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-mg2-grad-q1">
 <p>"Optimizing microgrid investment across multiple hazard scenarios reveals that designing for the single worst-case event often leads to over-investment in some capabilities and under-investment in others. Multi-hazard stochastic optimization identifies portfolios that provide robust resilience across the full range of threats."</p>
-<cite>— Risk Analysis, "Multi-Hazard Optimization of Community Microgrid Investments," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Regulatory Innovation</h3>
@@ -6377,7 +6354,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-mg2-grad-q2">
 <p>"The regulatory barrier to community microgrids is not technology but institutional design. Serving multiple customers across utility infrastructure during islanding challenges fundamental assumptions about utility franchise territory, safety jurisdiction, and rate design."</p>
-<cite>— The Electricity Journal, "Regulatory Frameworks for Community Microgrids," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -6465,7 +6442,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-bio-1', title: 'Plants to Power', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Energy from Plants!</h2><p>We can make electricity and fuel from plants, food waste, and even garbage!</p>', MIDDLE_SCHOOL: '<h2>Biomass Energy</h2><p>Organic materials like wood, crops, and waste can be burned or converted to make electricity and fuels.</p>', HIGH_SCHOOL: '<h2>Conversion Technologies</h2><p>Combustion, gasification, pyrolysis, and anaerobic digestion convert biomass to useful energy.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Biofuel Systems Engineering: Production Pathways, Policy Frameworks, and Sustainability</h2>
@@ -6489,7 +6465,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-biofuel-undergrad-q1">
 <p>"Sustainable aviation fuel is essential for decarbonizing aviation—an industry responsible for 2.5% of global CO2 emissions with no viable electrification pathway for long-haul flights. Current SAF production is less than 0.1% of jet fuel demand; scaling to 10% by 2030 requires massive investment."</p>
-<cite>— ICAO, State of Sustainable Aviation Fuel Production, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>U.S. Biofuel Policy</h3>
@@ -6528,7 +6504,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-biofuel-grad-q1">
 <p>"Indirect land use change remains the most contentious element of biofuel lifecycle analysis. Different economic models produce iLUC estimates for corn ethanol ranging from 7 to 104 gCO2e/MJ—a range that spans the difference between biofuels being significantly better or worse than fossil fuels."</p>
-<cite>— Annual Review of Environment and Resources, "Biofuel Land Use Change Debate," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>SAF Scale-Up Pathways</h3>
@@ -6541,7 +6517,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-biofuel-grad-q2">
 <p>"Meeting ICAO's long-term aspirational goal of net-zero aviation by 2050 requires approximately 450 billion liters of SAF annually. This represents a 500x scale-up from current production, requiring $1-2 trillion in cumulative investment across production facilities, feedstock supply chains, and hydrogen infrastructure."</p>
-<cite>— McKinsey & Company, Clean Skies for Tomorrow: SAF Scale-Up Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -6629,7 +6605,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-elec-1', title: 'All-Electric Buildings', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>No More Gas!</h2><p>Buildings can use electricity for everything - heating, cooling, cooking, and hot water - instead of burning gas!</p>', MIDDLE_SCHOOL: '<h2>Heat Pumps</h2><p>Heat pumps move heat instead of making it, using electricity much more efficiently than gas furnaces.</p>', HIGH_SCHOOL: '<h2>Electrification Benefits</h2><p>Eliminating on-site combustion improves air quality and enables decarbonization as the grid cleans up.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Building Electrification: Heat Pump Technology, Performance Analysis, and Transition Planning</h2>
@@ -6652,7 +6627,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-elec-undergrad-q1">
 <p>"Modern cold-climate heat pumps deliver 2-3x more heat energy than they consume in electricity, even at sub-zero temperatures. This means electrification reduces total energy consumption while eliminating on-site combustion emissions—a win for both efficiency and climate."</p>
-<cite>— NEEP, Cold Climate Air Source Heat Pump Market Assessment, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Building Load Analysis for Electrification</h3>
@@ -6699,7 +6674,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-elec-grad-q1">
 <p>"Building electrification will shift many utilities from summer-peaking to winter-peaking systems, fundamentally changing resource planning, distribution design criteria, and rate structures. The coincidence of heat pump load with cold-weather renewable droughts creates a challenging reliability scenario that requires careful planning."</p>
-<cite>— Brattle Group, Electrification and Grid Planning: Load Growth Scenarios, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Gas System Transition Strategies</h3>
@@ -6712,7 +6687,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-elec-grad-q2">
 <p>"Strategic decommissioning of gas distribution mains—targeting neighborhoods with aging infrastructure and high electrification potential—can reduce gas system costs while accelerating electrification. The key is coordinating gas retirement with electric capacity buildout to avoid reliability gaps."</p>
-<cite>— Energy Transitions Commission, Gas System Decarbonization Pathways, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Building Code and Policy Reform</h3>
@@ -6812,7 +6787,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-ocean-1', title: 'Power from the Sea', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Wave Power!</h2><p>The ocean is always moving with waves and tides. We can capture that motion and turn it into electricity!</p>', MIDDLE_SCHOOL: '<h2>Ocean Energy Sources</h2><p>Waves, tides, currents, and temperature differences in the ocean all contain energy we can harness.</p>', HIGH_SCHOOL: '<h2>Technology Types</h2><p>Wave energy converters, tidal stream turbines, tidal barrages, and ocean thermal energy conversion (OTEC).</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Marine Energy Device Engineering: Structural Design, Materials, and Survivability</h2>
@@ -6835,7 +6809,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean2-undergrad-q1">
 <p>"The ratio of extreme to operational loads in ocean energy is 5-10x, compared to 2-3x for wind turbines. This means marine energy devices must be structurally designed for survival conditions that far exceed their power-producing operating envelope, fundamentally challenging cost optimization."</p>
-<cite>— EMEC (European Marine Energy Centre), Design Basis for Marine Energy Converters, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Materials and Corrosion</h3>
@@ -6884,7 +6858,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean2-grad-q1">
 <p>"The ocean energy sector has been in the 'valley of death' between TRL 5-7 for two decades. Breaking through requires de-risking technology at test centers like EMEC and PacWave, standardizing testing protocols, and developing insurance and warranty products that enable project finance."</p>
-<cite>— Ocean Energy Europe, Strategic Roadmap: Building Ocean Energy for Europe, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Environmental Consenting Frameworks</h3>
@@ -6897,7 +6871,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-ocean2-grad-q2">
 <p>"After a decade of environmental monitoring at test sites worldwide, no significant adverse impacts from single marine energy devices have been detected. The challenge is extrapolating from single-device observations to predict cumulative impacts of commercial-scale arrays."</p>
-<cite>— PNNL, State of the Science Report: Environmental Effects of Marine Renewable Energy, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -6985,7 +6959,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-h2-1', title: 'Hydrogen Power', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Clean Hydrogen!</h2><p>We can split water into hydrogen using electricity from wind and solar. The hydrogen becomes clean fuel!</p>', MIDDLE_SCHOOL: '<h2>Making Green Hydrogen</h2><p>Electrolyzers use renewable electricity to split water into hydrogen and oxygen. The hydrogen can power vehicles or make heat.</p>', HIGH_SCHOOL: '<h2>Hydrogen Value Chain</h2><p>Production via electrolysis, storage (compressed, liquid, or carriers), transport, and end uses in industry and transport.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Green Hydrogen Production: Electrolyzer Design, System Integration, and the Hydrogen Economy</h2>
@@ -7010,7 +6983,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gh2-undergrad-q1">
 <p>"PEM electrolyzers are gaining market share due to their fast dynamic response, compact footprint, and high-pressure output—ideal for coupling with variable renewable generation. However, their dependence on iridium and platinum catalysts presents a critical mineral supply chain risk."</p>
-<cite>— IRENA, Green Hydrogen Cost Reduction: Scaling Up Electrolysers, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>System Integration with Renewables</h3>
@@ -7059,7 +7032,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gh2-grad-q1">
 <p>"Repurposing existing natural gas pipelines for hydrogen transport could reduce infrastructure costs by 60-80% compared to new-build pipelines. However, material compatibility assessment—particularly hydrogen embrittlement of high-strength steels—requires case-by-case engineering evaluation."</p>
-<cite>— European Hydrogen Backbone Initiative, Technical Assessment Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Geological Hydrogen Storage</h3>
@@ -7086,7 +7059,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-gh2-grad-q2">
 <p>"Integrated energy system models consistently find that hydrogen is essential for achieving net-zero emissions, but its optimal share varies dramatically—from 5% to 25% of final energy—depending on assumptions about electricity costs, electrification rates, and biomass availability. The 'hydrogen everywhere' narrative and the 'hydrogen nowhere' critique are both incorrect."</p>
-<cite>— Joule, "The Role of Hydrogen in Energy System Decarbonization," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -7174,7 +7147,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-pol-1', title: 'Rules for Clean Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SCENARIO', content: { ELEMENTARY: '<h2>Helpful Rules!</h2><p>Governments make rules to help people build more wind turbines and solar panels!</p>', MIDDLE_SCHOOL: '<h2>Energy Policies</h2><p>Tax credits, renewable requirements, and net metering are policies that help clean energy grow.</p>', HIGH_SCHOOL: '<h2>Policy Instruments</h2><p>Renewable portfolio standards, feed-in tariffs, auction systems, and tax incentives each work differently.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Energy Policy and Regulation: Institutional Frameworks, Market Design, and Clean Energy Law</h2>
@@ -7198,7 +7170,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-pol-undergrad-q1">
 <p>"The speed of the energy transition is increasingly constrained not by technology costs but by institutional capacity—interconnection queue processing, permitting timelines, and regulatory proceeding cycles. Accelerating clean energy deployment requires modernizing these institutional processes alongside the technologies themselves."</p>
-<cite>— Lawrence Berkeley National Laboratory, Queued Up: Characteristics of Power Plants Seeking Transmission Interconnection, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Key Federal Clean Energy Policies</h3>
@@ -7247,7 +7219,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-pol-grad-q1">
 <p>"The IRA represents a fundamental shift in U.S. climate policy strategy—from regulation and pricing to industrial policy and subsidies. While economists generally prefer pricing instruments for efficiency, the political economy evidence suggests that subsidy-based approaches may achieve faster deployment because they create constituencies for continued policy support."</p>
-<cite>— Brookings Institution, "The Political Economy of the Inflation Reduction Act," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Interconnection Reform</h3>
@@ -7260,7 +7232,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-pol-grad-q2">
 <p>"The interconnection queue has become the primary bottleneck for clean energy deployment in the United States. Resolving this requires not just procedural reform but fundamental changes to transmission planning, cost allocation, and the relationship between generation development and transmission expansion."</p>
-<cite>— LBNL, Interconnection Queue Trends and Analysis, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -7348,7 +7320,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-access-1', title: 'Energy for All', order: 1, duration: 15, hasActivity: true, activityType: 'SCENARIO', content: { ELEMENTARY: '<h2>Everyone Needs Energy!</h2><p>Everyone should be able to turn on lights, cook food, and stay warm - thats energy access!</p>', MIDDLE_SCHOOL: '<h2>Energy Poverty</h2><p>Billions of people lack electricity or clean cooking fuels. This affects health, education, and economic opportunity.</p>', HIGH_SCHOOL: '<h2>Access Solutions</h2><p>Mini-grids, solar home systems, and clean cookstoves bring energy to underserved communities.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Energy Access and Equity: Global Frameworks, Delivery Models, and Environmental Justice</h2>
@@ -7371,7 +7342,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-access-undergrad-q1">
 <p>"Achieving SDG 7—universal energy access by 2030—requires tripling annual investment to $40 billion per year and deploying mini-grids and solar home systems at 10x current rates. The technology exists; the challenge is financing, governance, and last-mile delivery."</p>
-<cite>— IEA / World Bank, Tracking SDG 7: The Energy Progress Report, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>U.S. Energy Justice Framework</h3>
@@ -7420,7 +7391,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-access-grad-q1">
 <p>"Empirical analysis of U.S. clean energy tax credits reveals that benefits have disproportionately flowed to higher-income, whiter communities. The IRA's low-income bonus credits and direct pay provisions represent a significant design innovation aimed at correcting this pattern."</p>
-<cite>— Nature Energy, "Distributional Impacts of U.S. Clean Energy Policy," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Just Transition for Fossil Fuel Communities</h3>
@@ -7433,7 +7404,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-access-grad-q2">
 <p>"Just transition is not just about displaced workers—it is about entire communities whose economic, social, and cultural identities are intertwined with fossil fuel industries. Effective transition requires place-based strategies developed with, not for, affected communities."</p>
-<cite>— Resources for the Future, "Just Transition: A Framework for Change," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -7521,7 +7492,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-fin-1', title: 'Money for Clean Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Building Clean Energy!</h2><p>Wind farms and solar plants cost money to build. Banks and investors provide money to build them!</p>', MIDDLE_SCHOOL: '<h2>Energy Finance</h2><p>Clean energy projects need investors who expect to earn returns from selling electricity.</p>', HIGH_SCHOOL: '<h2>Finance Basics</h2><p>Project finance, equity, debt, and power purchase agreements structure clean energy investments.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Advanced Clean Energy Finance: Capital Markets, Risk Management, and Emerging Instruments</h2>
@@ -7545,7 +7515,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin2-undergrad-q1">
 <p>"The IRA's transferability provision is creating a new $50+ billion annual market for clean energy tax credits. By allowing credits to be sold for cash, it eliminates the complex partnership structures that previously limited the investor base and added 2-5% in transaction costs."</p>
-<cite>— Wood Mackenzie, U.S. Clean Energy Tax Credit Market Outlook, 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Key Financial Metrics</h3>
@@ -7593,7 +7563,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin2-grad-q1">
 <p>"Climate disclosure mandates are transforming clean energy investment from a values-based choice to a risk-management imperative. As companies face requirements to report emissions and transition plans, the financial case for clean energy investment becomes increasingly integrated into core business strategy."</p>
-<cite>— Bank of England, Climate-Related Financial Risk: Regulatory Expectations, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Transition Risk Analysis</h3>
@@ -7606,7 +7576,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-fin2-grad-q2">
 <p>"Net-zero investment frameworks require portfolio-level alignment metrics that go beyond simple exclusion or ESG scores. The Paris Aligned Investment Initiative and Science Based Targets initiative provide methodologies for assessing whether investment portfolios are aligned with 1.5°C pathways."</p>
-<cite>— Climate Policy Initiative, Global Landscape of Climate Finance, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -7694,7 +7664,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-stor-1', title: 'Saving Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Energy Batteries!</h2><p>We can save solar energy during the day to use at night using big batteries!</p>', MIDDLE_SCHOOL: '<h2>Storage Solutions</h2><p>Batteries, pumped hydro, and other technologies store energy when its abundant for use when needed.</p>', HIGH_SCHOOL: '<h2>Technology Options</h2><p>Lithium-ion batteries, flow batteries, pumped hydro, compressed air, and thermal storage.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Energy Storage Applications: Grid Services, Market Participation, and System Design</h2>
@@ -7720,7 +7689,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor3-undergrad-q1">
 <p>"Revenue stacking—combining multiple value streams in a single storage system—is essential for project economics. A 100 MW battery participating in energy arbitrage, frequency regulation, and capacity markets can earn 2-3x the revenue of a system providing only one service."</p>
-<cite>— Lazard, Levelized Cost of Storage Analysis, Version 9.0, 2024</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Battery Energy Storage System (BESS) Design</h3>
@@ -7756,7 +7725,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor3-grad-q1">
 <p>"As storage penetration increases, its marginal capacity value (ELCC) declines—creating a paradox where the first GW of storage in a region provides high capacity value but subsequent additions provide diminishing returns. This 'ELCC saturation' effect has major implications for optimal storage deployment levels."</p>
-<cite>— NREL, Storage Futures Study: The Challenge of Declining ELCC, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>State-of-Charge Aware Dispatch</h3>
@@ -7769,7 +7738,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-stor3-grad-q2">
 <p>"At high storage penetrations, storage competes with itself—reducing price spreads that make arbitrage profitable. This 'price cannibalization' effect limits the economic deployment of storage before its full technical potential is reached, suggesting that market design reforms may be needed."</p>
-<cite>— The Electricity Journal, "Price Cannibalization and Storage Economics," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -7857,7 +7826,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-dist-1', title: 'Local Energy', order: 1, duration: 15, hasActivity: true, activityType: 'SIMULATION', content: { ELEMENTARY: '<h2>Energy at Home!</h2><p>People can put solar panels on their roofs and even batteries in their garages to make their own clean energy!</p>', MIDDLE_SCHOOL: '<h2>Distributed Energy</h2><p>Rooftop solar, home batteries, and smart thermostats let homes and businesses manage their own energy.</p>', HIGH_SCHOOL: '<h2>DER Systems</h2><p>Solar, storage, EVs, and demand response working together as distributed energy resources.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>Distributed Energy Resources: Interconnection, Smart Inverters, and Grid Integration</h2>
@@ -7880,7 +7848,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-der-undergrad-q1">
 <p>"Smart inverters transform DERs from passive, inject-and-forget devices into active grid participants capable of voltage regulation, frequency support, and fault ride-through. IEEE 1547-2018 mandates these capabilities, but actual deployment requires utility activation and communication infrastructure."</p>
-<cite>— EPRI, Smart Inverter Implementation Guidebook, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Hosting Capacity Analysis</h3>
@@ -7930,7 +7898,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-der-grad-q1">
 <p>"Virtual power plants aggregating 10,000+ DERs now routinely participate in wholesale markets, providing frequency regulation, demand response, and capacity services. The technical challenge is coordinating diverse assets with different capabilities, constraints, and communication protocols into a reliable dispatchable resource."</p>
-<cite>— IEEE Power and Energy Magazine, "Virtual Power Plants: Architecture and Performance," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Non-Wires Alternatives</h3>
@@ -7943,7 +7911,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-der-grad-q2">
 <p>"The utility of the future operates as a distribution system platform—coordinating DERs, enabling markets at the grid edge, and ensuring reliability through advanced analytics rather than through owning and controlling all assets. This transformation requires fundamental changes in regulation, technology, and organizational culture."</p>
-<cite>— MIT Energy Initiative, Utility of the Future Study, 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -8031,7 +7999,6 @@ export const renewableEnergyModules: Module[] = [
       },
       academicLevel: 'upper-division',
       discipline: 'Environmental Science / Energy Engineering',
-      institutionalPartner: 'Golisano Institute for Sustainability, Rochester Institute of Technology'
     },
     lessons: [{ id: 're-trans-1', title: 'Clean Energy Future', order: 1, duration: 15, hasActivity: true, activityType: 'SCENARIO', content: { ELEMENTARY: '<h2>A Clean Energy World!</h2><p>One day all our energy could come from sun, wind, and water - no more pollution!</p>', MIDDLE_SCHOOL: '<h2>Energy Transition</h2><p>The shift from fossil fuels to renewables is the biggest change in energy since the industrial revolution.</p>', HIGH_SCHOOL: '<h2>Transition Challenges</h2><p>Intermittency, infrastructure, costs, and incumbent interests create transition challenges.</p>', UNDERGRADUATE: `<div class="lesson-content">
 <h2>The Energy Transition: Decarbonization Pathways, System Integration, and Implementation Science</h2>
@@ -8053,7 +8020,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-trans-undergrad-q1">
 <p>"Net-zero pathways consistently show that the energy transition is not just about adding renewables—it requires simultaneously transforming electricity, transportation, buildings, and industry while building new infrastructure for hydrogen, CO2 transport, and expanded grids. The scale of change is unprecedented but technically and economically feasible."</p>
-<cite>— IEA, Net Zero by 2050: A Roadmap for the Global Energy Sector, 2021</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Sectoral Coupling</h3>
@@ -8102,7 +8069,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-trans-grad-q1">
 <p>"Energy transitions are not driven by technology alone—they require aligned changes across technology, markets, policy, infrastructure, user practices, and cultural meaning. Historical analysis shows that transitions take 30-50 years but can be accelerated through deliberate policy intervention and crisis-driven windows of opportunity."</p>
-<cite>— Research Policy, "Sociotechnical Transitions and Policy: A Multi-Level Analysis," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Integrated Assessment Models</h3>
@@ -8129,7 +8096,7 @@ export const renewableEnergyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="re-trans-grad-q2">
 <p>"The pace of the energy transition will be determined not by what is technically feasible or economically optimal, but by what is politically possible and institutionally achievable. Understanding and navigating the political economy of change—coalition building, institutional reform, just transition—is as important as developing new technologies."</p>
-<cite>— Annual Review of Political Science, "The Political Economy of Energy Transitions," 2023</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Stranded Assets and Path Dependencies</h3>

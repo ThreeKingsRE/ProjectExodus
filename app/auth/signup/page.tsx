@@ -170,7 +170,7 @@ export default function SignUpPage() {
               JOIN PROJECT EXODUS
             </CardTitle>
             <CardDescription className="text-base font-semibold text-theme-muted">
-              Create your account and start your sustainability journey
+              A free account for posting, commenting and saving your lesson progress
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -278,12 +278,6 @@ export default function SignUpPage() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-3 text-sm">
-                  <input type="checkbox" className="mt-1 rounded" />
-                  <span className="text-theme-muted">
-                    Send me updates about new sustainable products and features
-                  </span>
-                </label>
               </div>
 
               <Button
@@ -306,24 +300,24 @@ export default function SignUpPage() {
               <div className="space-y-3">
                 <p className="text-sm font-bold text-theme-primary flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
-                  Why Join Project Exodus?
+                  What an account lets you do
                 </p>
                 <ul className="space-y-2 text-sm text-[var(--foreground)]">
                   <li className="flex items-start gap-2">
                     <span className="text-theme-primary mt-0.5">✓</span>
-                    <span>Save your favorite sustainable products</span>
+                    <span>Keep track of the lessons you have read</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-theme-primary mt-0.5">✓</span>
-                    <span>Track your environmental impact</span>
+                    <span>Post in discussions and comment on initiatives</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-theme-primary mt-0.5">✓</span>
-                    <span>Connect with the sustainability community</span>
+                    <span>Propose your own initiative</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-theme-primary mt-0.5">✓</span>
-                    <span>Get personalized product recommendations</span>
+                    <span>Design a fish for the Fish Tank</span>
                   </li>
                 </ul>
               </div>

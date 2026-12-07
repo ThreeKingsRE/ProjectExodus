@@ -131,61 +131,61 @@ const certifications = [
   {
     id: 'exodology-literacy',
     name: 'Exodological Literacy',
-    description: 'Demonstrates mastery of foundational Exodology concepts, frameworks, and vocabulary.',
+    description: 'Shows that you finished EXO 101, Foundations of Exodology, on Projxodus.',
     pathId: 'foundations',
     icon: Compass,
     color: 'amber',
     gradient: 'from-amber-500 to-orange-600',
     badge: '/badges/exodology-literacy.svg',
     requirements: [
-      'Complete all 11 Foundations modules',
+      'Complete every lesson in the 11 Foundations modules',
       'Pass every module assessment (70% or higher)',
-      'Complete final synthesis project'
+      'The synthesis lessons in Module 11 are self-checked; no one grades them'
     ]
   },
   {
     id: 'exodology-application',
     name: 'Exodological Application',
-    description: 'Demonstrates ability to apply Exodology principles to real-world system transitions.',
+    description: 'Shows that you finished EXO 201, Applied Exodology, on Projxodus.',
     pathId: 'applied',
     icon: Map,
     color: 'teal',
     gradient: 'from-teal-500 to-cyan-600',
     badge: '/badges/exodology-application.svg',
     requirements: [
-      'Complete all 9 Applied modules',
+      'Complete every lesson in the 9 Applied modules',
       'Pass every module assessment (70% or higher)',
-      'Submit a complete exit plan'
+      'The exit plan capstone lesson is self-checked; there is no submission or grading yet'
     ]
   },
   {
     id: 'exodology-stewardship',
     name: 'Exodological Stewardship',
-    description: 'Demonstrates capability to lead and guide large-scale system transitions.',
+    description: 'Shows that you finished EXO 301, Strategic Exodology, on Projxodus.',
     pathId: 'strategic',
     icon: Target,
     color: 'purple',
     gradient: 'from-purple-500 to-indigo-600',
     badge: '/badges/exodology-stewardship.svg',
     requirements: [
-      'Complete all 10 Strategic modules',
+      'Complete every lesson in the 10 Strategic modules',
       'Pass every module assessment (70% or higher)',
-      'Complete capstone project'
+      'The capstone lessons are self-checked; there is no submission or grading yet'
     ]
   },
   {
     id: 'exodology-master',
     name: 'Master Exodologist',
-    description: 'The highest credential in Exodology, demonstrating complete mastery of all three pillars plus original research contribution.',
+    description: 'Given on Projxodus to learners who hold all three course certificates. It is a completion record, not a degree.',
     pathId: null,
     icon: Crown,
     color: 'yellow',
     gradient: 'from-yellow-400 via-amber-500 to-orange-600',
     badge: '/badges/exodology-master.svg',
     requirements: [
-      'Earn Exodological Literacy certification',
-      'Earn Exodological Application certification',
-      'Earn Exodological Stewardship certification',
+      'Earn the Exodological Literacy certificate',
+      'Earn the Exodological Application certificate',
+      'Earn the Exodological Stewardship certificate',
       'Once it opens: complete EXO 401, Exodology Research and Capstone, and defend the capstone before reviewers'
     ]
   }
@@ -316,7 +316,7 @@ export default function CertificationsPage() {
           >
             <div className="bg-gradient-to-br from-amber-500 via-orange-500 to-purple-600 text-white px-8 py-6 rounded-2xl shadow-2xl text-center max-w-md mx-4">
               <Trophy className="w-16 h-16 mx-auto mb-4 animate-bounce" />
-              <h2 className="text-2xl font-black mb-2">Certification Earned!</h2>
+              <h2 className="text-2xl font-black mb-2">Certificate Earned!</h2>
               <p className="text-white/90">{celebrationMessage}</p>
             </div>
           </motion.div>
@@ -342,7 +342,7 @@ export default function CertificationsPage() {
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black mb-2">Certifications</h1>
                 <p className="text-lg text-white/80">
-                  Earn credentials that demonstrate your Exodology expertise
+                  Certificates of completion for the Projxodus Exodology courses
                 </p>
               </div>
             </div>
@@ -361,7 +361,7 @@ export default function CertificationsPage() {
                   Sign In to Track Progress
                 </h2>
                 <p className="text-[var(--muted-foreground)] mb-6">
-                  Create a free account to track your learning progress and earn certifications.
+                  Create a free account to track your progress and get certificates when you finish a course.
                 </p>
                 <Link href="/auth/signin">
                   <Button className="bg-gradient-to-r from-amber-500 to-orange-600 font-bold">
@@ -555,12 +555,12 @@ export default function CertificationsPage() {
           {/* Info Box */}
           <Card className="mt-8 border-2 border-[var(--border)]">
             <CardContent className="p-6">
-              <h3 className="text-lg font-black text-[var(--foreground)] mb-2">About Exodology Certifications</h3>
+              <h3 className="text-lg font-black text-[var(--foreground)] mb-2">What These Certificates Are</h3>
               <p className="text-[var(--muted-foreground)] text-sm mb-4">
-                Exodology certifications are credentials that demonstrate your knowledge and capability in designing ethical exits from systems. Each certification requires completing a structured learning path and passing assessments.
+                Each certificate shows that you completed one Exodology course on Projxodus: every lesson, plus a passing score on each module assessment. Projxodus issues them itself. They are not accredited, and no university or employer has agreed to recognize them.
               </p>
               <p className="text-[var(--muted-foreground)] text-sm">
-                The <strong>Master Exodologist</strong> credential is the highest achievement, awarded to those who have earned all three path certificates: Literacy, Application, and Stewardship. Once EXO 401 opens, it will also require the research capstone below.
+                The <strong>Master Exodologist</strong> certificate goes to learners who hold all three course certificates: Literacy, Application, and Stewardship. Once EXO 401 is written and opens, it will also require the research capstone below.
               </p>
               <p className="text-[var(--muted-foreground)] text-sm mt-4">{CREDIT_NOTE}</p>
             </CardContent>

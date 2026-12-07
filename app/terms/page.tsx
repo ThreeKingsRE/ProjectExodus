@@ -259,7 +259,7 @@ export default function TermsPage() {
             <Card className="border-4 border-theme-primary shadow-xl">
               <CardContent className="p-10">
                 <p className="text-base font-medium text-theme-muted leading-relaxed mb-4">
-                  Welcome to Project Exodus! These Terms of Service ("Terms") govern your use of our sustainable living{' '}
+                  These Terms of Service ("Terms") govern your use of our sustainable living{' '}
                   {SHOP ? 'marketplace and community platform' : 'learning and community platform'}. By using our services, you agree to these
                   Terms.
                 </p>
@@ -344,14 +344,11 @@ export default function TermsPage() {
                   QUESTIONS ABOUT THESE TERMS?
                 </h2>
                 <p className="text-lg font-semibold text-theme-muted mb-8">
-                  Our legal team is available to help clarify any questions about our Terms of Service.
+                  Project Exodus is a volunteer project with no legal team. Send questions through the contact form and we will answer as best we can.
                 </p>
                 <div className="space-y-4">
                   <p className="font-bold text-[var(--foreground)]">
-                    Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
-                  </p>
-                  <p className="font-bold text-[var(--foreground)]">
-                    Mail: Project Exodus Legal Department, 123 Sustainability Lane, Green City, CA 94016
+                    Use <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                   </p>
                 </div>
                 <div className="mt-8">

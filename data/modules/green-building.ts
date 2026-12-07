@@ -51,7 +51,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-elem-q1">
               <p>"The best heater is already in the sky - we just need to invite it inside!"</p>
-              <cite>— Sunny the Sunbeam</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <p>Sunny had a brilliant idea. "I can help warm your house for FREE! We just need to make some changes."</p>
@@ -73,7 +73,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-elem-q2">
               <p>"A house that faces the sun is like a flower - it opens up to warmth and life!"</p>
-              <cite>— Mr. Chen, Green Builder</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Chapter 3: Walls That Remember Warmth</h3>
@@ -101,7 +101,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-elem-q3">
               <p>"The sun takes a high path in summer and a low path in winter - and smart builders use this dance!"</p>
-              <cite>— Grandpa Joe, Solar Designer</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <p>In winter, the sun stays low in the sky, so sunlight goes deep into the house. But in summer, the sun is HIGH overhead!</p>
@@ -132,7 +132,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-elem-q4">
               <p>"When we build with nature instead of against it, everyone wins - people, planet, and pocketbooks!"</p>
-              <cite>— Maya's Mom, after their home makeover</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="fun-facts">
@@ -172,7 +172,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mid-q1">
               <p>"Passive solar design is about cooperation with nature - letting the building itself do the work that machines would otherwise do."</p>
-              <cite>— Edward Mazria, Architect and Environmental Advocate</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>The Five Principles of Passive Solar</h3>
@@ -199,7 +199,7 @@ export const greenBuildingModules: Module[] = [
 
               <blockquote class="scavenger-quote" data-quote-id="gb-mid-q2">
                 <p>"Thermal mass is nature's thermostat - it smooths out temperature swings by storing energy when there's too much and releasing it when there's too little."</p>
-                <cite>— Dr. Sarah Chen, Building Scientist</cite>
+                <cite>— Key point from this lesson</cite>
               </blockquote>
 
               <div class="principle">
@@ -256,7 +256,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mid-q3">
               <p>"An Earthship doesn't need to be hooked up to any utilities - it heats and cools itself, collects its own water, and grows its own food."</p>
-              <cite>— Michael Reynolds, Earthship Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <p>Key Earthship features:</p>
@@ -283,7 +283,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mid-q4">
               <p>"There's no one-size-fits-all in passive design. The best building is one that's designed for its specific place on Earth."</p>
-              <cite>— Ken Yeang, Eco-Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="chapter-summary">
@@ -315,7 +315,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-hs-q1">
               <p>"Understanding solar geometry is the first step in passive design - it tells us exactly where the sun will be at any hour of any day of the year."</p>
-              <cite>— Ralph Knowles, Professor of Architecture, USC</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="formula-box">
@@ -351,7 +351,7 @@ export const greenBuildingModules: Module[] = [
 
                 <blockquote class="scavenger-quote" data-quote-id="gb-hs-q2">
                   <p>"The Trombe wall acts as a thermal buffer - it absorbs solar radiation, stores it as heat, and releases it with a time delay of 8-10 hours."</p>
-                  <cite>— Felix Trombe, French Engineer (inventor)</cite>
+                  <cite>— Key point from this lesson</cite>
                 </blockquote>
 
                 <p>Trombe wall specifications:</p>
@@ -433,7 +433,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-hs-q3">
               <p>"Water has the highest heat capacity of any common material - a water wall stores twice as much heat per volume as concrete."</p>
-              <cite>— Steve Baer, Solar Pioneer</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Overhang Design</h3>
@@ -464,7 +464,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-hs-q4">
               <p>"A Passive House uses 90% less energy for heating than a typical building - that's not incremental improvement, it's a paradigm shift."</p>
-              <cite>— Dr. Wolfgang Feist, Passive House Institute Founder</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="chapter-summary">
@@ -501,7 +501,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-ug-q1">
               <p>"Buildings are not static objects but dynamic thermal systems that respond to climate, occupancy, and time in complex ways."</p>
-              <cite>— Dr. Gregg Ander, FAIA, Southern California Edison</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h4>Heat Gain Components</h4>
@@ -554,7 +554,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-ug-q2">
               <p>"Window selection in passive solar design is a delicate balance - we want high solar heat gain in winter but low U-values to prevent heat loss."</p>
-              <cite>— Stephen Selkowitz, LBNL Windows Research</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <table>
@@ -614,7 +614,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-ug-q3">
               <p>"Thermal comfort in passive buildings follows adaptive principles - occupants accept wider temperature ranges when they have control over their environment."</p>
-              <cite>— Dr. Gail Brager, UC Berkeley Center for the Built Environment</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="concept-section">
@@ -664,7 +664,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-ug-q4">
               <p>"The first law of sustainable design: Don't fight the climate - work with it. Every climate has free energy available; our job is to capture it."</p>
-              <cite>— Dr. Vivian Loftness, Carnegie Mellon University</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="chapter-summary">
@@ -697,7 +697,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-grad-q1">
               <p>"Post-occupancy studies consistently show a 'performance gap' of 30-150% between designed and actual energy use. Understanding why is essential for advancing passive design."</p>
-              <cite>— Dr. Rajat Gupta, Oxford Brookes University</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="concept-section">
@@ -764,7 +764,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-grad-q2">
               <p>"Natural ventilation is not the absence of mechanical systems - it's a sophisticated engineering approach that requires as much analysis as HVAC design."</p>
-              <cite>— Dr. Malcolm Cook, Loughborough University</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="concept-section">
@@ -824,7 +824,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-grad-q3">
               <p>"A 1cm layer of PCM can provide equivalent thermal storage to 9cm of concrete, enabling high thermal mass in lightweight construction."</p>
-              <cite>— Dr. Luisa Cabeza, University of Lleida</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Urban Solar Access and Solar Envelopes</h3>
@@ -880,7 +880,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-grad-q4">
               <p>"Building codes are the floor, not the ceiling. The Passive House standard shows what's technically and economically achievable today."</p>
-              <cite>— Katrin Klingenberg, PHIUS Executive Director</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Research Frontiers</h3>
@@ -923,7 +923,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-phd-q1">
               <p>"The passive solar principles developed in the 1970s were revolutionary, but they assumed a stable climate. We must now ask: how do we design passive systems for a climate that's actively changing?"</p>
-              <cite>— Dr. Shady Attia, University of Liege</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="research-questions">
@@ -988,7 +988,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-phd-q2">
               <p>"The holy grail of glazing research is independent control of visible light and infrared radiation - admitting daylight while rejecting or admitting heat as needed."</p>
-              <cite>— Dr. Ariel Liebman, MIT Department of Mechanical Engineering</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Computational Fluid Dynamics in Natural Ventilation</h3>
@@ -1017,7 +1017,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-phd-q3">
               <p>"Fanger's PMV model was developed for air-conditioned spaces. In passive buildings, psychological adaptation, perceived control, and air movement preferences fundamentally change comfort equations."</p>
-              <cite>— Dr. Richard de Dear, University of Sydney</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <div class="concept-section">
@@ -1093,7 +1093,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-phd-q4">
               <p>"Machine learning doesn't replace physics-based models - it augments them. The future is hybrid models that combine physical understanding with data-driven calibration."</p>
-              <cite>— Dr. Zoltan Nagy, University of Texas at Austin</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Resilience and Climate Adaptation</h3>
@@ -1223,11 +1223,11 @@ export const greenBuildingModules: Module[] = [
           id: 'pq1',
           question: {
             ELEMENTARY: 'According to Sunny, where is the best heater already located?',
-            MIDDLE_SCHOOL: 'What does Edward Mazria say passive solar design is about?',
-            HIGH_SCHOOL: 'According to Ralph Knowles, what is the first step in passive design?',
-            UNDERGRADUATE: 'What does Dr. Gregg Ander say buildings are?',
-            GRADUATE: 'According to Dr. Rajat Gupta, what percentage is the typical performance gap?',
-            PHD: 'What does Dr. Shady Attia say the 1970s passive principles assumed?'
+            MIDDLE_SCHOOL: 'What does the lesson say passive solar design is about?',
+            HIGH_SCHOOL: 'According to the lesson, what is the first step in passive design?',
+            UNDERGRADUATE: 'What does the lesson say buildings are?',
+            GRADUATE: 'According to the lesson, what percentage is the typical performance gap?',
+            PHD: 'What does the lesson say the 1970s passive principles assumed?'
           },
           options: {
             ELEMENTARY: ['In the sky', 'Underground', 'In the walls', 'In the basement'],
@@ -1242,20 +1242,20 @@ export const greenBuildingModules: Module[] = [
             ELEMENTARY: 'Sunny said "The best heater is already in the sky - we just need to invite it inside!"',
             MIDDLE_SCHOOL: 'Mazria said passive solar design is about "cooperation with nature - letting the building itself do the work."',
             HIGH_SCHOOL: 'Knowles said "Understanding solar geometry is the first step in passive design."',
-            UNDERGRADUATE: 'Dr. Ander said "Buildings are not static objects but dynamic thermal systems."',
-            GRADUATE: 'Dr. Gupta noted that post-occupancy studies show a performance gap of 30-150%.',
-            PHD: 'Dr. Attia pointed out that 1970s passive principles assumed a stable climate that is now changing.'
+            UNDERGRADUATE: 'The lesson said "Buildings are not static objects but dynamic thermal systems."',
+            GRADUATE: 'The lesson noted that post-occupancy studies show a performance gap of 30-150%.',
+            PHD: 'The lesson pointed out that 1970s passive principles assumed a stable climate that is now changing.'
           }
         },
         {
           id: 'pq2',
           question: {
-            ELEMENTARY: 'What did Mr. Chen compare a house that faces the sun to?',
-            MIDDLE_SCHOOL: 'What does Dr. Sarah Chen call thermal mass?',
-            HIGH_SCHOOL: 'How long does Felix Trombe say a Trombe wall delays heat release?',
-            UNDERGRADUATE: 'What does Stephen Selkowitz say window selection requires?',
-            GRADUATE: 'According to Dr. Malcolm Cook, what does natural ventilation require?',
-            PHD: 'What does Dr. Ariel Liebman call the "holy grail" of glazing research?'
+            ELEMENTARY: 'What did the lesson compare a house that faces the sun to?',
+            MIDDLE_SCHOOL: 'What does the lesson call thermal mass?',
+            HIGH_SCHOOL: 'How long does the lesson say a Trombe wall delays heat release?',
+            UNDERGRADUATE: 'What does the lesson say window selection requires?',
+            GRADUATE: 'According to the lesson, what does natural ventilation require?',
+            PHD: 'What does the lesson call the "holy grail" of glazing research?'
           },
           options: {
             ELEMENTARY: ['A flower', 'A car', 'A computer', 'A refrigerator'],
@@ -1267,23 +1267,23 @@ export const greenBuildingModules: Module[] = [
           },
           correctIndex: 0,
           explanation: {
-            ELEMENTARY: 'Mr. Chen said "A house that faces the sun is like a flower - it opens up to warmth and life!"',
-            MIDDLE_SCHOOL: 'Dr. Chen called thermal mass "nature\'s thermostat" that smooths out temperature swings.',
+            ELEMENTARY: 'The lesson said "A house that faces the sun is like a flower - it opens up to warmth and life!"',
+            MIDDLE_SCHOOL: 'The lesson called thermal mass "nature\'s thermostat" that smooths out temperature swings.',
             HIGH_SCHOOL: 'Trombe said his wall "releases heat with a time delay of 8-10 hours."',
             UNDERGRADUATE: 'Selkowitz said window selection is "a delicate balance" between solar gain and heat loss.',
-            GRADUATE: 'Dr. Cook said natural ventilation "requires as much analysis as HVAC design."',
-            PHD: 'Dr. Liebman called independent control of light and heat "the holy grail of glazing research."'
+            GRADUATE: 'The lesson said natural ventilation "requires as much analysis as HVAC design."',
+            PHD: 'The lesson called independent control of light and heat "the holy grail of glazing research."'
           }
         },
         {
           id: 'pq3',
           question: {
-            ELEMENTARY: 'What does Grandpa Joe say the sun does differently in summer and winter?',
-            MIDDLE_SCHOOL: 'What did Michael Reynolds say Earthships don\'t need?',
-            HIGH_SCHOOL: 'According to Steve Baer, how does water compare to concrete for heat storage?',
-            UNDERGRADUATE: 'What does Dr. Gail Brager say about thermal comfort in passive buildings?',
-            GRADUATE: 'What does Dr. Luisa Cabeza say about 1cm of PCM compared to concrete?',
-            PHD: 'What does Dr. Richard de Dear say Fanger\'s PMV model was developed for?'
+            ELEMENTARY: 'What does the lesson say the sun does differently in summer and winter?',
+            MIDDLE_SCHOOL: 'What did the lesson say Earthships don\'t need?',
+            HIGH_SCHOOL: 'According to the lesson, how does water compare to concrete for heat storage?',
+            UNDERGRADUATE: 'What does the lesson say about thermal comfort in passive buildings?',
+            GRADUATE: 'What does the lesson say about 1cm of PCM compared to concrete?',
+            PHD: 'What does the lesson say Fanger\'s PMV model was developed for?'
           },
           options: {
             ELEMENTARY: ['Takes a high path in summer, low path in winter', 'Disappears in winter', 'Is brighter in summer', 'Changes color'],
@@ -1295,23 +1295,23 @@ export const greenBuildingModules: Module[] = [
           },
           correctIndex: 0,
           explanation: {
-            ELEMENTARY: 'Grandpa Joe explained that "the sun takes a high path in summer and a low path in winter."',
+            ELEMENTARY: 'The lesson explained that "the sun takes a high path in summer and a low path in winter."',
             MIDDLE_SCHOOL: 'Reynolds said Earthships don\'t need "to be hooked up to any utilities."',
             HIGH_SCHOOL: 'Baer said "water stores twice as much heat per volume as concrete."',
-            UNDERGRADUATE: 'Dr. Brager said "occupants accept wider temperature ranges when they have control."',
-            GRADUATE: 'Dr. Cabeza said "1cm of PCM can provide equivalent thermal storage to 9cm of concrete."',
-            PHD: 'Dr. de Dear noted that Fanger\'s PMV model was developed for air-conditioned spaces, not passive buildings.'
+            UNDERGRADUATE: 'The lesson said "occupants accept wider temperature ranges when they have control."',
+            GRADUATE: 'The lesson said "1cm of PCM can provide equivalent thermal storage to 9cm of concrete."',
+            PHD: 'The lesson noted that Fanger\'s PMV model was developed for air-conditioned spaces, not passive buildings.'
           }
         },
         {
           id: 'pq4',
           question: {
             ELEMENTARY: 'What did Maya\'s Mom say happens when we build with nature?',
-            MIDDLE_SCHOOL: 'According to Ken Yeang, what is the best building?',
-            HIGH_SCHOOL: 'What does Dr. Wolfgang Feist say about Passive House energy use?',
-            UNDERGRADUATE: 'What does Dr. Vivian Loftness call the first law of sustainable design?',
-            GRADUATE: 'What does Katrin Klingenberg say building codes are?',
-            PHD: 'What does Dr. Zoltan Nagy say about machine learning and physics models?'
+            MIDDLE_SCHOOL: 'According to the lesson, what is the best building?',
+            HIGH_SCHOOL: 'What does the lesson say about Passive House energy use?',
+            UNDERGRADUATE: 'What does the lesson call the first law of sustainable design?',
+            GRADUATE: 'What does the lesson say building codes are?',
+            PHD: 'What does the lesson say about machine learning and physics models?'
           },
           options: {
             ELEMENTARY: ['Everyone wins - people, planet, and pocketbooks', 'It costs more money', 'Buildings fall down', 'Nothing changes'],
@@ -1325,10 +1325,10 @@ export const greenBuildingModules: Module[] = [
           explanation: {
             ELEMENTARY: 'Maya\'s Mom said "When we build with nature instead of against it, everyone wins!"',
             MIDDLE_SCHOOL: 'Yeang said "The best building is one designed for its specific place on Earth."',
-            HIGH_SCHOOL: 'Dr. Feist said "A Passive House uses 90% less energy for heating than a typical building."',
-            UNDERGRADUATE: 'Dr. Loftness called it "Don\'t fight the climate - work with it."',
+            HIGH_SCHOOL: 'The lesson said "A Passive House uses 90% less energy for heating than a typical building."',
+            UNDERGRADUATE: 'The lesson called it "Don\'t fight the climate - work with it."',
             GRADUATE: 'Klingenberg said "Building codes are the floor, not the ceiling."',
-            PHD: 'Dr. Nagy said "Machine learning doesn\'t replace physics-based models - it augments them."'
+            PHD: 'The lesson said "Machine learning doesn\'t replace physics-based models - it augments them."'
           }
         },
         {
@@ -1428,7 +1428,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-elem-q1">
               <p>"Bamboo is the green steel of the 21st century - it grows from the earth and returns to the earth."</p>
-              <cite>— Simon Velez, Bamboo Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Chapter 2: Straw - Not Just for Scarecrows!</h3>
@@ -1476,7 +1476,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-elem-q2">
               <p>"Building with earth connects us to our ancestors and to the land itself. It's the original green building material!"</p>
-              <cite>— Nader Khalili, Earth Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Chapter 5: Recycled Materials - Giving Trash a Second Life</h3>
@@ -1536,7 +1536,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-mid-q1">
               <p>"The greenest building is one that already exists, and the greenest material is one that was never extracted."</p>
-              <cite>— Carl Elefante, Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Natural Materials: Working with Nature</h3>
@@ -1655,7 +1655,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-mid-q2">
               <p>"Waste is just a resource in the wrong place."</p>
-              <cite>— William McDonough, Sustainable Design Pioneer</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Innovative New Materials</h3>
@@ -1761,7 +1761,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-hs-q1">
               <p>"We can't solve the climate crisis by focusing only on building operations. Embodied carbon is the carbon we can't get back."</p>
-              <cite>— Larry Strain, Carbon Leadership Forum</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Operational vs. Embodied Carbon</h3>
@@ -1848,7 +1848,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-hs-q2">
               <p>"We should be building with materials that grow, not materials that are mined."</p>
-              <cite>— Michael Green, Architect</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Transparency and Reporting</h3>
@@ -1993,7 +1993,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-und-q1">
               <p>"Life cycle thinking transforms how we see buildings - not as static objects, but as flows of materials and energy through time."</p>
-              <cite>— Kathrina Simonen, Carbon Leadership Forum</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Environmental Product Declarations (EPDs)</h3>
@@ -2148,7 +2148,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-und-q2">
               <p>"The best time to influence embodied carbon is at project inception; the ability to make changes decreases dramatically as design progresses."</p>
-              <cite>— SE 2050 Commitment</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Specification and Procurement</h3>
@@ -2235,7 +2235,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-grad-q1">
               <p>"We need to reduce embodied carbon by 65% before 2030 for new buildings. This is not optional—it's physics."</p>
-              <cite>— Architecture 2030</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h3>Concrete Decarbonization Pathways</h3>
@@ -2366,7 +2366,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-grad-q2">
               <p>"Substituting wood for steel and concrete in mid-rise construction can reduce lifecycle carbon emissions by 60-75%."</p>
-              <cite>— Churkina et al., Nature Sustainability (2020)</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h4>Mass Timber at Scale</h4>
@@ -2502,7 +2502,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-phd-q1">
               <p>"Mycelium represents a fundamentally different manufacturing paradigm—growing materials rather than extracting and processing them."</p>
-              <cite>— Dr. Mitchell Joachim, Terreform ONE</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h4>Engineered Living Materials</h4>
@@ -2613,7 +2613,7 @@ export const greenBuildingModules: Module[] = [
 
             <blockquote class="scavenger-quote" data-quote-id="gb-mat-phd-q2">
               <p>"We're not just developing new materials—we're developing new paradigms for how materials can be made, used, and returned to natural cycles."</p>
-              <cite>— Dr. Wil Srubar, University of Colorado Boulder</cite>
+              <cite>— Key point from this lesson</cite>
             </blockquote>
 
             <h4>Standards Development</h4>

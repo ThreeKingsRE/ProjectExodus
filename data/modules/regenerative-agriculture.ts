@@ -54,7 +54,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-elem-q1">
 <p>"One handful of healthy soil contains more living things than there are people on Earth!"</p>
-<cite>— Dr. Elaine Ingham, Soil Scientist</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Soil creatures working together">
@@ -74,7 +74,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-elem-q2">
 <p>"Earthworms are like nature's farmers. They plow the soil, mix it up, and make it perfect for plants!"</p>
-<cite>— The Earthworm Foundation</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Wally's Important Lesson</h3>
@@ -112,7 +112,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-mid-q1">
 <p>"A teaspoon of healthy soil contains more microorganisms than there are humans on Earth. We've identified less than 1% of these species."</p>
-<cite>— USDA Natural Resources Conservation Service</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>The Soil Food Web</h3>
@@ -137,7 +137,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-mid-q2">
 <p>"Trees use fungal networks to share nutrients with their seedlings and even warn each other about insect attacks. Scientists call it the 'Wood Wide Web.'"</p>
-<cite>— Dr. Suzanne Simard, Forest Ecologist</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Why Soil Life Matters</h3>
@@ -169,7 +169,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-high-q1">
 <p>"Plants don't actually take up nutrients from the soil—they trade sugars with soil organisms in exchange for minerals. It's a marketplace, not a mine."</p>
-<cite>— Dr. David Montgomery, "Growing a Revolution"</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>The Major Players:</h4>
@@ -201,7 +201,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-high-q2">
 <p>"Nature doesn't till, nature doesn't leave soil bare, and nature doesn't do monocultures. When we mimic nature, soil health improves dramatically."</p>
-<cite>— Gabe Brown, Regenerative Rancher</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="The four soil health principles illustrated">
@@ -221,7 +221,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-high-q3">
 <p>"For every 1% increase in soil organic matter, soil can hold an additional 20,000 gallons of water per acre. That's drought resilience you can build."</p>
-<cite>— NRCS Soil Health Division</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -239,7 +239,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-undergrad-q1">
 <p>"Soil health encompasses biological, chemical, and physical properties that together determine a soil's ability to provide ecosystem services. No single indicator captures soil health—it requires multiple measurements interpreted in context."</p>
-<cite>— Soil Science Society of America</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Soil Functions Framework:</h4>
@@ -280,7 +280,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-undergrad-q2">
 <p>"The challenge in soil health assessment isn't measuring individual properties—it's interpreting them in context. A sandy soil and a clay soil with identical organic matter percentages have very different management implications."</p>
-<cite>— Journal of Soil and Water Conservation</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Management Practices for Soil Health</h3>
@@ -306,7 +306,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-undergrad-q3">
 <p>"Building soil health is not a quick fix—it typically takes 3-7 years of consistent practice to see substantial biological improvements. But the trajectory, once established, can continue for decades."</p>
-<cite>— Rodale Institute Long-Term Farming Systems Trial</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -324,7 +324,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-grad-q1">
 <p>"Soils provide ecosystem services valued at trillions of dollars annually, yet these services remain largely invisible in economic decision-making. Valuing soil health is essential for policy that supports sustainable land management."</p>
-<cite>— FAO Status of the World's Soil Resources Report</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Soil-Mediated Ecosystem Services:</h4>
@@ -358,7 +358,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-grad-q2">
 <p>"The permanence of soil carbon depends critically on the mechanism of stabilization. Carbon protected within soil aggregates or bound to mineral surfaces can persist for centuries, while particulate organic matter can decompose within years."</p>
-<cite>— Nature Reviews Earth & Environment, 2021</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Sequestration Potential Debates:</h4>
@@ -374,7 +374,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-grad-q3">
 <p>"The transition to soil health-focused management often involves a 'yield dip' in years 2-4 as farmers reduce inputs before biological systems fully establish. Supporting farmers through this transition is critical for adoption."</p>
-<cite>— Journal of Soil and Water Conservation</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Transition Dynamics:</h4>
@@ -393,7 +393,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-grad-q4">
 <p>"Soil health practices generate public benefits—carbon storage, water quality, biodiversity—that farmers cannot capture in markets. This 'positive externality' justifies public investment in soil health transitions."</p>
-<cite>— Ecological Economics</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Policy Instruments:</h4>
@@ -419,7 +419,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-phd-q1">
 <p>"The soil microbiome may be the most complex community on Earth—a gram of soil can contain 10,000 bacterial species. Yet linking this taxonomic diversity to functional outcomes remains the central challenge of soil microbial ecology."</p>
-<cite>— Fierer, "Embracing the Unknown: Disentangling the Complexities of the Soil Microbiome," Nature Reviews Microbiology, 2017</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Methodological Evolution:</h4>
@@ -442,7 +442,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-phd-q2">
 <p>"Plants are not passive recipients of soil microbial communities. Through root exudates, they actively recruit beneficial microbes while suppressing pathogens—a phenomenon termed 'cry for help' when plants are stressed."</p>
-<cite>— Berendsen et al., "The Rhizosphere Microbiome and Plant Health," Trends in Plant Science</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <ul>
@@ -471,7 +471,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-phd-q3">
 <p>"The emerging view is that soil carbon persistence is primarily determined by environmental conditions and mineral associations rather than molecular structure. Microbial processing may actually increase carbon stability by producing mineral-binding compounds."</p>
-<cite>— Lehmann & Kleber, "The Contentious Nature of Soil Organic Matter," Nature, 2015</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Soil carbon stabilization mechanisms">
@@ -482,7 +482,7 @@ export const regenerativeAgricultureModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ra-phd-q4">
 <p>"The extreme spatial heterogeneity of soil—properties can vary by orders of magnitude within centimeters—challenges both sampling design and scaling from point measurements to field, landscape, and global predictions."</p>
-<cite>— Global Change Biology</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Scale Bridging:</h4>

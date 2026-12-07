@@ -25,12 +25,12 @@ export default function SustainableFashionPage() {
               SUSTAINABLE FASHION
             </h1>
             <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-              Transforming the fashion industry through <span style={{
+              The environmental cost of clothing, and how <span style={{
                 background: 'linear-gradient(135deg, var(--accent), var(--secondary))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>ethical practices and circular design</span>
+              }}>repair, reuse and better materials</span> can reduce it
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function SustainableFashionPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">THE FASHION CRISIS</h2>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">FASHION&apos;S FOOTPRINT</h2>
               <p className="text-xl font-semibold text-theme-muted">Understanding the scale of the problem</p>
             </div>
 
@@ -599,9 +599,9 @@ export default function SustainableFashionPage() {
       <section className="py-32 bg-gradient-to-br from-[var(--accent)] via-[var(--secondary)] to-[var(--primary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">TRANSFORM FASHION TOGETHER</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              Every purchase is a vote for the kind of world you want to live in.
+              Start by looking at what you already own and how often you wear it.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {SHOP_PAGES_LIVE && (

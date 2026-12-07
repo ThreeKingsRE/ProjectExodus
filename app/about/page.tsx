@@ -80,7 +80,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero - Company Description */}
+      {/* Hero - Project Description */}
       <section className="py-32 bg-gradient-to-br from-moss-50 via-ocean-50 to-sand-50 relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto text-center space-y-12">
@@ -92,14 +92,14 @@ export default function AboutPage() {
               PROJECT EXODUS
             </h1>
             <p className="text-3xl font-black leading-relaxed text-[var(--foreground)]">
-              WE ARE DEVELOPING{' '}
+              A STUDENT-RUN PROJECT ON{' '}
               <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>SUSTAINABLE INNOVATIONS</span>{' '}
-              TO IMPLEMENT AS NEW ENVIRONMENTAL INFRASTRUCTURE
+              }}>FOOD, WATER AND ENERGY</span>{' '}
+              IN THE PLACES WE LIVE
             </p>
 
             {/* Food, Water, Energy Icons */}
@@ -109,7 +109,7 @@ export default function AboutPage() {
                   <Leaf className="w-16 h-16 text-moss-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--primary)]">FOOD</h3>
                   <p className="mt-3 text-base font-bold text-[var(--muted-foreground)]">
-                    Sustainable agriculture and food systems
+                    How food is grown, shared and composted
                   </p>
                 </CardContent>
               </Card>
@@ -118,7 +118,7 @@ export default function AboutPage() {
                   <Droplet className="w-16 h-16 text-ocean-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--accent)]">WATER</h3>
                   <p className="mt-3 text-base font-bold text-[var(--muted-foreground)]">
-                    Clean water access and conservation
+                    Collecting, saving and reusing water
                   </p>
                 </CardContent>
               </Card>
@@ -127,7 +127,7 @@ export default function AboutPage() {
                   <Zap className="w-16 h-16 text-terra-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--secondary)]">ENERGY</h3>
                   <p className="mt-3 text-base font-bold text-[var(--muted-foreground)]">
-                    Renewable energy solutions
+                    Solar, wind and storage at building scale
                   </p>
                 </CardContent>
               </Card>
@@ -205,14 +205,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Structure */}
-      <section id="team" className="py-32 bg-[var(--card)]">
+      {/* Planned Structure */}
+      <section id="structure" className="py-32 bg-[var(--card)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-20">
-              <h2 className="text-6xl font-black mb-6 text-[var(--foreground)]">OUR TEAM STRUCTURE</h2>
+              <h2 className="text-6xl font-black mb-6 text-[var(--foreground)]">PLANNED STRUCTURE</h2>
               <p className="text-xl font-semibold text-[var(--muted-foreground)]">
-                Building the future together through collaborative leadership
+                How we plan to organize the project as more people join. These groups are not set up yet.
               </p>
             </div>
 
@@ -228,7 +228,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-base font-bold text-[var(--muted-foreground)]">
-                    Our Senate - Collaborative decision-making body guiding strategic direction
+                    Planned: a group of members who would vote on the project&apos;s direction. Today, Round Table is the name of the site&apos;s discussion forum.
                   </p>
                 </CardContent>
               </Card>
@@ -244,7 +244,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-base font-bold text-[var(--muted-foreground)]">
-                    Innovation, Technology & Justice - Driving our technical and ethical initiatives
+                    Innovation, Technology &amp; Justice. Planned: a committee to review the technical and ethical side of each initiative.
                   </p>
                 </CardContent>
               </Card>
@@ -260,7 +260,7 @@ export default function AboutPage() {
                 </CardHeader>
                 <CardContent className="text-center">
                   <p className="text-base font-bold text-[var(--muted-foreground)]">
-                    Business Operations - Managing partnerships, growth, and sustainability
+                    Business Operations. Planned: a group to handle funding, budgets and outside contacts.
                   </p>
                 </CardContent>
               </Card>
@@ -269,14 +269,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Business Philosophy */}
-      <section className="pt-20 pb-32 bg-sand-50">
+      {/* What exists today */}
+      <section id="today" className="pt-20 pb-32 bg-sand-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto flex flex-col items-center justify-center">
             <div className="text-center mb-16">
-              <h2 className="text-6xl font-black mb-6 text-[var(--foreground)]">OUR PHILOSOPHY</h2>
+              <h2 className="text-6xl font-black mb-6 text-[var(--foreground)]">WHERE THINGS STAND</h2>
               <p className="text-xl font-semibold text-[var(--muted-foreground)]">
-                Every action we take today becomes the foundation for tomorrow
+                Project Exodus is run by a student with a few volunteer collaborators. There is no office and no paid staff.
               </p>
             </div>
 
@@ -286,35 +286,28 @@ export default function AboutPage() {
                   <div className="text-center mb-8">
                     <Building2 className="w-16 h-16 text-moss-600 mx-auto" />
                   </div>
-                  <blockquote className="text-xl font-bold leading-relaxed text-center space-y-6 text-[var(--foreground)]">
+                  <div className="text-lg leading-relaxed space-y-6 text-[var(--foreground)]">
                     <p>
-                      When you <span style={{
-                        background: 'linear-gradient(135deg, #36763d, #357777)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        fontWeight: 900
-                      }}>build a foundation</span>, it grows into an enterprise.
+                      <span className="font-black text-[var(--primary)]">On the site now:</span>{' '}
+                      sustainability lessons written at six reading levels, the Exodology learning paths,
+                      architecture and structural learning games, a discussion forum, the Fish Tank, public local-government
+                      meeting listings, and community initiatives.
+                    </p>
+                    <p>
+                      <span className="font-black text-[var(--primary)]">Exodology</span> is a field we are trying to establish.
+                      It blends architecture, entrepreneurship and philanthropy. It is not accredited and has no university recognition.
+                    </p>
+                    <p>
+                      <span className="font-black text-[var(--primary)]">Riverknoll Renewal</span> is our first public initiative:
+                      a student proposal to rebuild RIT&apos;s Riverknoll housing. RIT has not approved it.
                     </p>
                     <p className="text-[var(--muted-foreground)]">
-                      Every stakeholder who engages with that enterprise experiences it differently.
+                      Not built yet: the shop is switched off, and the groups described above are plans.
                     </p>
-                    <p className="text-[var(--muted-foreground)]">
-                      Some find opportunity. Others find value. Some find purpose.
-                    </p>
-                    <p className="font-black text-[var(--primary)]">
-                      But the enterprise stands as a testament to the vision that was built with intention.
-                    </p>
-                  </blockquote>
+                  </div>
                 </div>
               </CardContent>
             </Card>
-
-            <div className="mt-12 text-center">
-              <p className="text-lg font-bold text-[var(--muted-foreground)]">
-                This is how we build at Project Exodus. Every innovation, every partnership, every decision—
-                <span className="font-black text-[var(--primary)]"> crafted with purpose, developed with care, shared with all.</span>
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -323,14 +316,14 @@ export default function AboutPage() {
       <section className="py-32 bg-gradient-to-br from-moss-500 via-ocean-500 to-terra-500 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">JOIN OUR FAMILY</h2>
+            <h2 className="text-6xl font-black">TAKE PART</h2>
             <p className="text-2xl font-semibold">
-              Be part of the movement building sustainable infrastructure for Food, Water, and Energy
+              A free account lets you post in discussions, comment on initiatives and keep track of lessons.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/auth/signup">
                 <Button size="lg" className="text-xl px-12 py-8 bg-white text-earth-900 hover:bg-sand-100 font-black shadow-2xl rounded-2xl">
-                  GET STARTED
+                  CREATE AN ACCOUNT
                 </Button>
               </Link>
               {SHOP_PAGES_LIVE && (

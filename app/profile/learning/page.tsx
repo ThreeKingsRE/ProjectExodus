@@ -92,7 +92,7 @@ export default async function MyLearningPage() {
   const quickLinks = [
     { title: 'Havana Organopónicos', subtitle: 'Urban Agriculture Case Study', href: '/learn/havana-organoponicos', icon: Sprout, color: 'secondary' },
     { title: 'Emerging Technologies', subtitle: 'Carbon capture, green hydrogen & more', href: '/learn/emerging-tech', icon: Zap, color: 'primary' },
-    { title: 'Success Stories', subtitle: 'Real-world sustainability wins', href: '/learn/success-stories', icon: Award, color: 'accent' },
+    { title: 'Case Studies', subtitle: 'Real projects, with sources', href: '/learn/success-stories', icon: Award, color: 'accent' },
     { title: 'LEED Certification', subtitle: 'Green building standards', href: '/learn/leed-certification', icon: CheckCircle, color: 'primary' },
   ]
 

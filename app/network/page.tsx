@@ -369,7 +369,7 @@ export default function NetworkPage() {
                         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center">
                           <Orbit className="w-8 h-8 text-white" />
                         </div>
-                        <h3 className="text-xl font-black mb-2">Begin Your Journey</h3>
+                        <h3 className="text-xl font-black mb-2">Start here</h3>
                         <p className="text-sm text-theme-muted mb-4 italic max-w-sm mx-auto">
                           "We provide the space to connect. You bring the intention to relate."
                         </p>

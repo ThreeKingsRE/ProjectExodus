@@ -1,5 +1,5 @@
 // Exodology Case Study Library
-// Documented system transitions analyzed through the Exodological framework
+// Real historical transitions, written up using the ideas taught in the Exodology courses
 
 export interface CaseStudy {
   id: string
@@ -41,8 +41,6 @@ export interface CaseStudy {
   lessonsLearned: string[]
   implications: string
   references: { title: string; author: string; year: number; type: string }[]
-  contributors: string[]
-  lastUpdated: string
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -169,12 +167,10 @@ export const caseStudies: CaseStudy[] = [
     implications: 'The Energiewende demonstrates that national-scale energy system transitions are technically and politically feasible, while revealing the complexity of managing multiple simultaneous transformations. Key Exodological insights include the importance of opening political windows during catalytic events, the power of distributed ownership in building transition constituencies, and the necessity of adaptive governance as unexpected dynamics emerge. The case underscores that transitions are non-linear, contested, and require sustained political commitment over decades.',
     references: [
       { title: 'The German Energiewende: History and Status Quo', author: 'Hake et al.', year: 2015, type: 'Journal Article' },
-      { title: 'Germany\'s Energy Transition: A Comparative Perspective', author: 'Beveridge & Kern', year: 2013, type: 'Book Chapter' },
-      { title: 'The Political Economy of Energy Transition', author: 'Geels et al.', year: 2017, type: 'Journal Article' },
-      { title: 'Energiewende: The German Energy Transition', author: 'Morris & Jungjohann', year: 2016, type: 'Book' }
-    ],
-    contributors: ['Prof. Maria Steinberg', 'Dr. Klaus Weber', 'Exodology Research Collective'],
-    lastUpdated: '2024-01-15'
+      { title: 'The Energiewende in Germany: Background, Developments and Future Challenges', author: 'Beveridge & Kern', year: 2013, type: 'Journal Article' },
+      { title: 'Sociotechnical transitions for deep decarbonization (Science 357)', author: 'Geels, Sovacool, Schwanen & Sorrell', year: 2017, type: 'Journal Article' },
+      { title: 'Energy Democracy: Germany\'s Energiewende to Renewables', author: 'Morris & Jungjohann', year: 2016, type: 'Book' }
+    ]
   },
   {
     id: 'cuba-urban-agriculture',
@@ -299,11 +295,9 @@ export const caseStudies: CaseStudy[] = [
     implications: 'Cuba\'s experience offers crucial Exodological insights into crisis-driven transitions. It demonstrates that societies can reorganize fundamental systems rapidly when survival demands it, but also that such transitions carry high human costs and may not be fully replicable under non-crisis conditions. The case highlights the importance of pre-existing social organization, scientific capacity, and government responsiveness in enabling rapid adaptation. It challenges assumptions about the time required for agricultural transitions and demonstrates the viability of agroecological approaches at urban scale.',
     references: [
       { title: 'Sustainable Agriculture and Resistance: Transforming Food Production in Cuba', author: 'Funes et al.', year: 2002, type: 'Book' },
-      { title: 'Cuba\'s Urban Agriculture Movement', author: 'Altieri & Funes-Monzote', year: 2012, type: 'Journal Article' },
+      { title: 'The Paradox of Cuban Agriculture', author: 'Altieri & Funes-Monzote', year: 2012, type: 'Journal Article' },
       { title: 'The Power of Community: How Cuba Survived Peak Oil', author: 'Morgan', year: 2006, type: 'Documentary' }
-    ],
-    contributors: ['Dr. Fernando Funes-Monzote', 'Prof. Miguel Altieri', 'Exodology Research Collective'],
-    lastUpdated: '2024-02-20'
+    ]
   },
   {
     id: 'rotterdam-climate-adaptation',
@@ -427,11 +421,9 @@ export const caseStudies: CaseStudy[] = [
     implications: 'Rotterdam demonstrates that proactive, anticipatory system transitions are possible when supported by credible risk assessments, political leadership, and innovative solutions that provide co-benefits. The case offers Exodological insights into how transitions can be initiated before crisis, the role of knowledge institutions in supporting change, and the importance of making adaptation visible and valuable beyond its primary function. It also illustrates the longer timescales and different dynamics of planned versus crisis-driven transitions.',
     references: [
       { title: 'Rotterdam Climate Change Adaptation Strategy', author: 'City of Rotterdam', year: 2013, type: 'Report' },
-      { title: 'Urban Climate Adaptation in the Netherlands', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
-      { title: 'Climate Adaptation and Flood Risk in Coastal Cities', author: 'Aerts et al.', year: 2014, type: 'Book' }
-    ],
-    contributors: ['Dr. Arnoud Molenaar', 'Rotterdam Climate Initiative Team', 'Exodology Research Collective'],
-    lastUpdated: '2024-03-10'
+      { title: 'Adaptation to Climate Change-Related Risks in Dutch Urban Areas: Stimuli and Barriers', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
+      { title: 'Climate Adaptation and Flood Risk in Coastal Cities', author: 'Aerts et al.', year: 2012, type: 'Book' }
+    ]
   },
   {
     id: 'denmark-wind-power',
@@ -552,12 +544,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     implications: 'Denmark\'s wind transition illustrates the full arc of a successful energy system transformation over nearly five decades. Key Exodological insights include the importance of crisis in opening political windows, the role of distributed ownership in building and maintaining transition constituencies, and the value of patient industrial policy. The case demonstrates that transitions to renewable energy are not merely technical but profoundly political and social, requiring alignment of institutions, ownership structures, and public narratives.',
     references: [
-      { title: 'The Danish Wind Industry: A Success Story', author: 'Meyer', year: 2007, type: 'Journal Article' },
-      { title: 'Windfall: The Booming Business of Rural Wind Farms', author: 'Gipe', year: 2004, type: 'Book' },
-      { title: 'Danish Energy Policy 1970-2010', author: 'Danish Energy Agency', year: 2011, type: 'Report' }
-    ],
-    contributors: ['Dr. Preben Maegaard', 'Dr. Niels Meyer', 'Exodology Research Collective'],
-    lastUpdated: '2024-01-30'
+      { title: 'Bricolage versus breakthrough: distributed and embedded agency in technology entrepreneurship (Research Policy 32)', author: 'Garud & Karnøe', year: 2003, type: 'Journal Article' },
+      { title: 'Wind Energy Comes of Age', author: 'Paul Gipe', year: 1995, type: 'Book' }
+    ]
   },
   {
     id: 'bhutan-gross-national-happiness',
@@ -679,11 +668,9 @@ export const caseStudies: CaseStudy[] = [
     implications: 'Bhutan\'s GNH case offers unique Exodological insights into paradigmatic transitions at the level of fundamental development philosophy. It demonstrates that alternatives to dominant paradigms can be institutionalized, but require exceptional political conditions (in this case, respected monarchy transitioning to democracy). The case raises questions about replicability while providing concrete tools (GNH Index, policy screening) that have influenced wellbeing measurement globally. It illustrates how transitions in measurement paradigms can precede and enable transitions in material practices.',
     references: [
       { title: 'Happiness: Lessons from a New Science', author: 'Layard', year: 2005, type: 'Book' },
-      { title: 'GNH and Development: An Overview', author: 'Ura et al.', year: 2012, type: 'Report' },
-      { title: 'Bhutan\'s Gross National Happiness Index', author: 'Centre for Bhutan Studies', year: 2015, type: 'Report' }
-    ],
-    contributors: ['Dr. Karma Ura', 'Centre for Bhutan Studies', 'Exodology Research Collective'],
-    lastUpdated: '2024-02-15'
+      { title: 'A Short Guide to Gross National Happiness Index', author: 'Ura et al.', year: 2012, type: 'Report' },
+      { title: 'A Compass Towards a Just and Harmonious Society: 2015 GNH Survey Report', author: 'Centre for Bhutan Studies', year: 2015, type: 'Report' }
+    ]
   }
 ]
 

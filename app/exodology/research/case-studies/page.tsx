@@ -60,7 +60,7 @@ export default function CaseStudiesPage() {
               <div>
                 <h1 className="text-4xl font-black">Case Study Library</h1>
                 <p className="text-white/80">
-                  {caseStudies.length} documented system transitions analyzed through the Exodological framework
+                  {caseStudies.length} real transitions from history, written up using the ideas in the Exodology courses
                 </p>
               </div>
             </div>

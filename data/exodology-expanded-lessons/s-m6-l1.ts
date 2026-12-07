@@ -65,7 +65,7 @@ For Exodology, demonstrations of capability are the natural form of assessment b
 - Facilitating a short group discussion and receiving feedback on how well all voices were heard.
 - Writing a case study using the structure in the Academic Style Guide: context, stakeholders, analysis, narrative, outcomes and lessons.
 
-Feedback that guides improvement is specific, timely and focused on the work rather than the person. It names what was done well, what is missing and what to try next. The Charter states that certification at each level requires demonstrated competence, so a well-designed course prepares learners for that standard by letting them practice the actual tasks and receive feedback on them, not only by testing definitions.`
+Feedback that guides improvement is specific, timely and focused on the work rather than the person. It names what was done well, what is missing and what to try next. A well-designed course lets learners practice the actual tasks and receive feedback on them, not only by testing definitions.`
       },
       {
         title: 'Implications for Exit Education',

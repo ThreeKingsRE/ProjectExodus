@@ -10,12 +10,13 @@ import {
 import Link from 'next/link'
 import { caseStudies } from '@/data/exodology-case-studies'
 import { bibliographyEntries, readingLists } from '@/data/exodology-bibliography'
+import { researchPapers } from '@/data/exodology-papers'
 
 const researchSections = [
   {
     id: 'case-studies',
     title: 'Case Study Library',
-    description: 'Documented system transitions analyzed through the Exodological framework',
+    description: 'Real transitions from history, written up using the ideas in the Exodology courses',
     icon: Library,
     count: caseStudies.length,
     href: '/exodology/research/case-studies',
@@ -24,8 +25,8 @@ const researchSections = [
   },
   {
     id: 'bibliography',
-    title: 'Academic Bibliography',
-    description: 'Curated reading lists connecting to established fields',
+    title: 'Bibliography',
+    description: 'Published books and papers from older fields, grouped into reading lists',
     icon: BookOpen,
     count: bibliographyEntries.length,
     href: '/exodology/research/bibliography',
@@ -34,10 +35,10 @@ const researchSections = [
   },
   {
     id: 'papers',
-    title: 'Research Repository',
-    description: 'Working papers, theses, and research documents',
+    title: 'Papers',
+    description: 'Original Exodology papers. None are published yet.',
     icon: FileText,
-    count: 12,
+    count: researchPapers.length,
     href: '/exodology/research/papers',
     color: 'purple',
     gradient: 'from-purple-500 to-indigo-600'
@@ -66,7 +67,7 @@ export default function ResearchPage() {
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">Research Hub</h1>
                 <p className="text-xl text-white/80">
-                  Scholarly resources for the study of system transitions
+                  Case studies and readings for the Exodology courses
                 </p>
               </div>
             </div>
@@ -176,7 +177,7 @@ export default function ResearchPage() {
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-black text-[var(--foreground)] flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-teal-500" />
-                Curated Reading Lists
+                Reading Lists
               </h2>
               <Link href="/exodology/research/bibliography">
                 <Button variant="outline" size="sm">
@@ -220,14 +221,14 @@ export default function ResearchPage() {
           <section>
             <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
               <ScrollText className="w-6 h-6 text-purple-500" />
-              Founding Documents
+              Draft Founding Documents
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { href: '/exodology/about/charter', title: 'Charter of Exodology', desc: 'Founding principles', icon: ScrollText },
-                { href: '/exodology/about/timeline', title: 'Historical Timeline', desc: 'Evolution of the discipline', icon: Globe },
-                { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Professional standards', icon: Users },
-                { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'Academic conventions', icon: GraduationCap }
+                { href: '/exodology/about/charter', title: 'Charter of Exodology', desc: 'Draft principles', icon: ScrollText },
+                { href: '/exodology/about/timeline', title: 'Timeline', desc: 'Older fields it draws on', icon: Globe },
+                { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Draft standards for learners', icon: Users },
+                { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'How to write about Exodology', icon: GraduationCap }
               ].map((item, i) => (
                 <motion.div
                   key={item.href}
