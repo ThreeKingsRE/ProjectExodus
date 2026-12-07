@@ -5,6 +5,8 @@ Every model, deck and study we have made, oldest to newest, so anyone can see ho
 ## Latest version (start here)
 
 - **Feasibility model v24.5** (Dec 7, 2026): accepts every demand of the Riverknoll tenants (from their own petition, credited to them, paraphrased) as a requirement of the plan. Current tenants stay in their own buildings through 2027-28; the first 2 buildings come down only after spring 2028 move-out (mid-May to Jul 2028), and the pilot still opens fall 2029. Tenants keep the 2026-27 rate until they graduate: comparable RIT apartments with the gap paid in 2028-29, then first right to the new homes. First pick in RIT housing selection, no tenants in first-year halls, a permanent FoodShare West pantry and community room in the pilot, and a list of the RIT data that would replace our assumptions. Meeting every demand costs about **$2.0M** ($3.2M high): $1.2M of RIT tenant commitments 2027 to 2031 and $0.8M all in for the FoodShare West room. 744 beds, **$172.8M, $232,204 a bed**; **$288 a sq ft** for the buildings and **$572 a sq ft** all in; wood-frame plan $171.0M, $229,888 a bed.
+- **Pitch deck v30** (Dec 7, 2026): the v24.5 numbers: about $173M for 744 beds with every tenants' demand met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21 on the Riverknoll tenants' demands (theirs, paraphrased): about $2.0M to meet all 7 ($3.2M high), current tenants stay to May 2028, the 2026-27 rate kept until each tenant graduates, the pilot still opens fall 2029. 34 slides.
+- **Feasibility and Viability Study for model v24.5** (Dec 7, 2026): the written study brought up to model v24.5, with a new section on the tenants' seven demands and how the plan meets each, 8 pages.
 - **Pitch deck v29** (Dec 1, 2026): the v24.4 numbers, approvals included: about $172M for 744 beds, $231k a bed, $292 a sq ft for a two-story row, $6.5M in year 1. Adds an approvals slide ($1.5M in 2026 dollars, one site plan and one height permit for every phase, 15 steps to the fall 2029 pilot, about $7.7M if the pilot slips a year).
 - **Feasibility and Viability Study for model v24.4** (Dec 1, 2026): the written study brought up to date from v16 (513 beds) to v24.4 (744 beds, System 3E, zoning and approvals), 7 pages.
 - **Model v24.4 fix** (Dec 1, 2026): the 444, 513 and 871-bed cases now carry the same approvals cost as the 744-bed base: $94.3M ($212,444 a bed), $111.1M ($216,552) and $191.3M ($219,654). The 744-bed base is unchanged.
@@ -70,14 +72,16 @@ Dollar figures are total project cost ("uses") in nominal dollars unless noted.
 | v26 | Nov 26, 2026 | v24 numbers: whole building in System 3E perlite blocks, $177.0M, $238k a bed, with the fire test, insulation and local sourcing findings. |
 | v27 | Nov 26, 2026 | v24.2 numbers: System 3E stacked at the maker's speed, $173.7M, $233k a bed, $299 a sq ft for a two-story row; about $5.6M more than a code-compliant wood-frame building. |
 | v28 | Nov 26, 2026 | v24.3 numbers: slab with vinyl plank and timber upper floors, $169.8M, $228k a bed, $292 a sq ft for a two-story row; System 3E about $1.7M more than a code-compliant wood-frame building. |
-| **v29 (latest)** | Dec 1, 2026 | v24.4 numbers, approvals included: $172.0M, $231k a bed, $292 a sq ft for a two-story row; new approvals slide (one site plan for every phase, 15 steps to the fall 2029 pilot). |
+| v29 | Dec 1, 2026 | v24.4 numbers, approvals included: $172.0M, $231k a bed, $292 a sq ft for a two-story row; new approvals slide (one site plan for every phase, 15 steps to the fall 2029 pilot). |
+| **v30 (latest)** | Dec 7, 2026 | v24.5 numbers: $172.8M, $232k a bed, $288 a sq ft for the buildings and $572 all in; new slide on the Riverknoll tenants' demands ($2.0M to meet all 7, tenants stay to May 2028, pilot still fall 2029). |
 
 ## Written study
 
 | Version | Date | What it covers |
 | --- | --- | --- |
 | Feasibility and Viability Study v16 | Nov 25, 2026 | The written v16 audit (513 beds, $168.6M), later extended with long-run payback, wider value and neighbors (v17). Numbers after v17 are in the models and decks above. |
-| **Study for model v24.4 (latest)** | Dec 1, 2026 | The whole study rewritten for model v24.4: 744 beds in 18 rows of 10 townhomes, System 3E walls, $172.0M, $231k a bed, $288 a sq ft for the buildings and $570 all in; zoning and approvals, funding range, long run, wider value and neighbors. |
+| Study for model v24.4 | Dec 1, 2026 | The whole study rewritten for model v24.4: 744 beds in 18 rows of 10 townhomes, System 3E walls, $172.0M, $231k a bed, $288 a sq ft for the buildings and $570 all in; zoning and approvals, funding range, long run, wider value and neighbors. |
+| **Study for model v24.5 (latest)** | Dec 7, 2026 | Brought up to model v24.5: a new section on the Riverknoll tenants' seven demands (theirs, paraphrased) and how the plan meets each; $172.8M, $232k a bed, $288 a sq ft for the buildings and $572 all in; meeting every demand about $2.0M ($3.2M high). |
 
 ## Material lists (Excel)
 

@@ -87,7 +87,7 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | v24.4 | Approvals budget and phase-by-phase timeline; comparisons include approvals | 744 beds, $172.0M, $231,125 a bed |
 | v24.5 (latest) | The Riverknoll tenants' demands accepted and built in | 744 beds, $172.8M, $232,204 a bed |
 
-Decks v19 to v29 track the models. Material list v2 matches the design. The written Feasibility and Viability Study is rewritten for v24.4; study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
+Decks v19 to v30 track the models. Material list v2 matches the design. The written Feasibility and Viability Study is brought up to v24.5, with a section on the tenants' demands; study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
 ## Still to confirm
 
