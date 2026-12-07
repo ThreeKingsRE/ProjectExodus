@@ -3,6 +3,7 @@
 Live at Riverknoll, or want to? Tell us what matters most to you in upperclass housing: rent, privacy, shared space, and what should stay. Your answers shape the next revision.
 
 [Take the Riverknoll housing survey](https://forms.gle/ZZmocqQbpuf9BHMW8)
+Sign the petition: https://actionnetwork.org/petitions/meet-the-demands-of-riverknoll-tenants?source=direct_link&
 
 Riverknoll Renewal is a student-led proposal for affordable upperclass housing at RIT. RIT plans to close Riverknoll after the 2026–27 year. We ask what it would take to rebuild it as 744 beds of affordable, all-electric townhomes, and we show every version and every option side by side so anyone can check the work and choose.
 
@@ -20,7 +21,7 @@ The tables on this page are read straight from the latest model, so they update 
 
 ## The tenants' demands and how the plan meets them
 
-{{table:DEMANDS_TABLE}}
+{{table:cmxcjwyad0001lb08hibn239h}}
 
 What only RIT can do: keep Riverknoll open and maintained for 2027–28, fund the rent gap and an interim home for FoodShare West, write the selection priority into its rules, and confirm upperclass apartment space for fall 2028. The demand to publish RIT's financial data matters to this plan too. Our tenant count (about 400, from the tenants' petition), how many years each tenant has left, Riverknoll's running cost and the space free in other apartments are our assumptions until RIT publishes the real figures, and the first thing we would replace. The full working is in model v24.5 (Tenant_Demands tab).
 
