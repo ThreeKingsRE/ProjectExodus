@@ -340,7 +340,7 @@ export default function Home() {
               <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[var(--primary)] to-transparent" />
             </div>
 
-            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-black text-center mb-4 md:mb-8 text-[var(--foreground)]">WHAT WE DO</h2>
+            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-black text-center mb-4 md:mb-8 text-[var(--foreground)]">OUR PHILOSOPHY</h2>
 
             {/* Decorative framed content */}
             <div className="relative">
@@ -351,6 +351,27 @@ export default function Home() {
               <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[var(--primary)]/30" />
 
               <div className="px-5 py-8 md:px-8 md:py-12 text-center space-y-4 md:space-y-6">
+                {/* Core message */}
+                <p className="text-lg sm:text-2xl font-serif italic text-[var(--foreground)] leading-relaxed">
+                  "Every action we take today becomes the foundation for tomorrow."
+                </p>
+
+                {/* The seed metaphor */}
+                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
+                  When you <span className="font-bold text-[var(--foreground)]" style={{
+                    background: 'linear-gradient(135deg, #36763d, #357777)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    fontWeight: 900
+                  }}>plant a seed</span>, it grows into a tree.
+                  Everyone who encounters that tree interacts with it differently.
+                </p>
+
+                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
+                  Some find shade. Others find fruit. Some find shelter.
+                  But the tree stands as a testament to <span className="font-bold text-[var(--foreground)]">the seed that was planted with intention</span>.
+                </p>
+
                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
                   Project Exodus is a small student-run project with a few volunteer collaborators.
                   The site is where we write up proposals, build learning material and talk them through in the open.

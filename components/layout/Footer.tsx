@@ -257,7 +257,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             {/* Copyright */}
             <p className="text-theme-muted font-bold tracking-wide text-center md:text-left">
-              © 2025 PROJECT EXODUS • IN COLLABORATION WITH SAGE AND MR. NOBODY
+              © 2025 PROJECT EXODUS • IN COLLABORATION WITH MR. NOBODY
             </p>
 
             {/* Legal Links */}
