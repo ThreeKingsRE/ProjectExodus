@@ -90,9 +90,15 @@ export async function findDeadControls(page: Page): Promise<DeadControl[]> {
 export async function signIn(page: Page, callbackUrl = '/dashboard') {
   await page.goto(`/auth/signin?callbackUrl=${encodeURIComponent(callbackUrl)}`)
   await waitForHydration(page)
-  await page.locator('input[type="email"]').fill(E2E.member.email)
-  await page.locator('input[type="password"]').fill(E2E.member.password)
-  await page.locator('form button[type="submit"]').click()
+  await fillSignInForm(page, E2E.member.email, E2E.member.password)
   await page.waitForURL((url) => !url.pathname.startsWith('/auth/signin'), { timeout: 20_000 })
   await expect(page).not.toHaveURL(/\/auth\/signin/)
+}
+
+/** Fills and submits the sign-in form (not the newsletter box in the footer, which also asks for an email). */
+export async function fillSignInForm(page: Page, email: string, password: string) {
+  const form = page.locator('form', { has: page.locator('input[type="password"]') })
+  await form.locator('input[type="email"]').fill(email)
+  await form.locator('input[type="password"]').fill(password)
+  await form.locator('button[type="submit"]').click()
 }

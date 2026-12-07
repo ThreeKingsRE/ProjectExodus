@@ -139,8 +139,8 @@ jobs:
     name: Dependency audit (report only)
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # Shows known vulnerabilities in the job summary without blocking merges.
-    continue-on-error: true
+    # Lists known vulnerabilities in the job summary and as a warning. Never fails,
+    # so it can't block a merge; fix what it lists in a separate change.
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -149,12 +149,13 @@ jobs:
       - name: npm audit (production dependencies)
         run: |
           set +e
-          npm audit --omit=dev --audit-level=critical > audit.txt 2>&1
-          code=$?
+          npm audit --omit=dev > audit.txt 2>&1
+          summary=$(grep -E '^[0-9]+ vulnerabilit' audit.txt || echo 'No known vulnerabilities')
           {
-            echo "### Dependency audit"
+            echo "### Dependency audit: $summary"
             echo '```'
-            tail -n 40 audit.txt
+            tail -n 60 audit.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          exit $code
+          if grep -qE '(critical|high)' <<< "$summary"; then echo "::warning title=Dependency audit::$summary"; fi
+          exit 0

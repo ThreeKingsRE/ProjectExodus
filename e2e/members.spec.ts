@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { E2E } from './fixtures/data'
 import { seeded } from './fixtures/pages'
-import { signIn, waitForHydration, watchPageErrors } from './fixtures/helpers'
+import { signIn, fillSignInForm, waitForHydration, watchPageErrors } from './fixtures/helpers'
 
 /** Sign-in, initiatives, Exodology lessons and the forum, with the seeded test data. */
 test.skip(!seeded, 'needs the local test server and its seeded data')
@@ -41,9 +41,7 @@ test.describe('signed out', () => {
   test('a wrong password is refused with a clear message', async ({ page }) => {
     await page.goto('/auth/signin')
     await waitForHydration(page)
-    await page.locator('input[type="email"]').fill(E2E.member.email)
-    await page.locator('input[type="password"]').fill('wrong-password')
-    await page.locator('form button[type="submit"]').click()
+    await fillSignInForm(page, E2E.member.email, 'wrong-password')
     await expect(page.getByText('Invalid email or password')).toBeVisible()
     await expect(page).toHaveURL(/\/auth\/signin/)
   })

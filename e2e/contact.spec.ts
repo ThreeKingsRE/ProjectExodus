@@ -34,7 +34,8 @@ test('a visitor sees the reason when the message cannot be sent', async ({ page 
   )
   await fillForm(page)
   await page.getByRole('button', { name: /send message/i }).click()
-  await expect(page.getByRole('alert')).toContainText('can’t be sent right now')
+  // The form's own alert, not Next.js's hidden route announcer (also role="alert").
+  await expect(page.locator('form [role="alert"]')).toContainText('can’t be sent right now')
 })
 
 test.describe('contact API', () => {

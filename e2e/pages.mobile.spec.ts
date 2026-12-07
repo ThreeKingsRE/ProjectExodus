@@ -10,7 +10,7 @@ for (const path of PHONE_PAGES) {
     const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
     expect(response?.status()).toBeLessThan(400)
     await waitForHydration(page)
-    expect(await findDeadControls(page), `buttons or links on ${path} that do nothing`).toEqual([])
+    expect.soft(await findDeadControls(page), `buttons or links on ${path} that do nothing`).toEqual([])
     expect(errors, `uncaught script errors on ${path}`).toEqual([])
   })
 }

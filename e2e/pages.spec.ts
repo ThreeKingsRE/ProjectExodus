@@ -23,7 +23,7 @@ for (const path of [...PUBLIC_PAGES, ...SEEDED_PAGES]) {
     await waitForHydration(page)
 
     const dead = await findDeadControls(page)
-    expect(dead, `buttons or links on ${path} that do nothing`).toEqual([])
+    expect.soft(dead, `buttons or links on ${path} that do nothing`).toEqual([])
 
     const origin = new URL(baseURL!).origin
     const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => (a as HTMLAnchorElement).href))
@@ -38,7 +38,7 @@ for (const path of [...PUBLIC_PAGES, ...SEEDED_PAGES]) {
       const code = linkStatus.get(link)!
       if (code >= 400) broken.push(`${code} ${link}`)
     }
-    expect(broken, `broken links on ${path}`).toEqual([])
+    expect.soft(broken, `broken links on ${path}`).toEqual([])
     expect(errors, `uncaught script errors on ${path}`).toEqual([])
   })
 }
