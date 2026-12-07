@@ -27,21 +27,6 @@ export default function CareersPage() {
     }
   ]
 
-  const perks = [
-    '🌿 Competitive salary + equity',
-    '🏥 Health, dental, and vision insurance',
-    '🏖️ Unlimited PTO',
-    '🏠 Remote-first culture',
-    '📚 Learning & development budget',
-    '🌱 Sustainability stipend',
-    '💻 Top-tier equipment',
-    '🤝 Team retreats & events',
-    '👶 Parental leave',
-    '🧘 Wellness benefits',
-    '📈 Career growth opportunities',
-    '🌍 Make a real impact'
-  ]
-
   return (
     <div className="min-h-screen">
       {/* Hero */}
@@ -104,31 +89,6 @@ export default function CareersPage() {
                     </p>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Perks & Benefits */}
-      <section className="py-20 bg-[var(--muted)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-4xl font-black mb-4 text-center text-[var(--foreground)]">
-              PERKS & BENEFITS
-            </h2>
-            <p className="text-lg font-semibold text-theme-muted text-center mb-12">
-              We invest in our team's wellbeing and growth
-            </p>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {perks.map((perk, i) => (
-                <div key={i} className="flex items-center gap-3 p-4 rounded-lg bg-[var(--card)] border-2 border-[var(--border)]">
-                  <span className="text-2xl">{perk.split(' ')[0]}</span>
-                  <span className="font-bold text-[var(--foreground)]">
-                    {perk.substring(perk.indexOf(' ') + 1)}
-                  </span>
-                </div>
               ))}
             </div>
           </div>
