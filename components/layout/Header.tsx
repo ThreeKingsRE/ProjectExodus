@@ -311,7 +311,8 @@ export function Header() {
                 )
               }
 
-              // Community gets a hover dropdown - click navigates to page
+              // Community gets a dropdown: it opens on hover, and on a click or key
+              // press too (touch screens and keyboards have no hover). Escape closes it.
               if (item.name === 'Community') {
                 return (
                   <div
@@ -321,6 +322,11 @@ export function Header() {
                     onMouseLeave={handleCommunityMouseLeave}
                   >
                     <button
+                      type="button"
+                      aria-haspopup="true"
+                      aria-expanded={communityMenuOpen}
+                      onClick={() => setCommunityMenuOpen(true)}
+                      onKeyDown={(e) => { if (e.key === 'Escape') setCommunityMenuOpen(false) }}
                       className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 ${
                         isActive || communityMenuOpen
                           ? 'text-theme-primary'
