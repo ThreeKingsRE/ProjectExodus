@@ -39,3 +39,5 @@ previews also need `VERCEL_AUTOMATION_BYPASS_SECRET`.
 
 Add public pages to `PUBLIC_PAGES` in `e2e/fixtures/pages.ts` so they get the
 page, button and link checks.
+
+<!-- CI trigger check, safe to ignore -->
