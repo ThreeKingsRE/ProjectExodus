@@ -60,9 +60,9 @@ export default function BibliographyPage() {
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Academic Bibliography</h1>
+                <h1 className="text-4xl sm:text-5xl font-black">Bibliography</h1>
                 <p className="text-xl text-white/80">
-                  Foundational texts and curated reading lists for Exodological study
+                  Published books and papers from older fields that the Exodology courses draw on
                 </p>
               </div>
             </div>
@@ -349,7 +349,7 @@ function EntryCard({ entry, expanded, onToggle, compact }: {
         {expanded && (
           <div className="border-t border-[var(--border)] p-5 space-y-4">
             <div>
-              <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">Abstract</h4>
+              <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">Summary</h4>
               <p className="text-sm text-[var(--muted-foreground)]">{entry.abstract}</p>
             </div>
             <div>

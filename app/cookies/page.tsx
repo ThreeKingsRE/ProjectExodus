@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 
 export default function CookiesPage() {
-  const lastUpdated = 'November 20, 2025'
+  const lastUpdated = 'December 7, 2026'
 
   const cookieTypes = [
     {
@@ -28,10 +28,8 @@ export default function CookiesPage() {
       description: 'Enhance functionality and personalization but are not essential.',
       purpose: 'Remember your preferences and provide enhanced features',
       examples: [
-        'Language and region preferences',
-        'Display settings and accessibility options',
-        'Recently viewed items',
-        'Shopping cart contents (if not logged in)'
+        'Display settings such as light or dark theme',
+        'Menu and layout preferences'
       ],
       retention: 'Up to 1 year'
     },
@@ -39,54 +37,48 @@ export default function CookiesPage() {
       icon: TrendingUp,
       name: 'Analytics Cookies',
       required: false,
-      description: 'Help us understand how visitors use our Platform.',
-      purpose: 'Collect anonymous data about site usage and performance',
+      description: 'We do not use analytics cookies at the moment.',
+      purpose: 'None today. If we add an analytics tool, we will list it on this page first.',
       examples: [
-        'Pages visited and time spent',
-        'Traffic sources and navigation patterns',
-        'Device and browser information',
-        'Error tracking and performance metrics'
+        'Not in use'
       ],
-      retention: 'Up to 2 years'
+      retention: 'Not applicable'
     },
     {
       icon: Eye,
       name: 'Marketing Cookies',
       required: false,
-      description: 'Used to deliver relevant advertising and measure campaign effectiveness.',
-      purpose: 'Show relevant ads and measure marketing performance',
+      description: 'We do not use marketing or advertising cookies.',
+      purpose: 'None. The site shows no ads.',
       examples: [
-        'Track ad campaign effectiveness',
-        'Display personalized recommendations',
-        'Remember products you\'ve viewed',
-        'Social media integration'
+        'Not in use'
       ],
-      retention: 'Up to 2 years'
+      retention: 'Not applicable'
     }
   ]
 
   const thirdPartyCookies = [
     {
-      provider: 'Google Analytics',
-      purpose: 'Website analytics and traffic analysis',
-      type: 'Analytics',
+      provider: 'Google',
+      purpose: 'Only if you choose to sign in with a Google account',
+      type: 'Functional',
       link: 'https://policies.google.com/privacy'
     },
     {
-      provider: 'Stripe',
-      purpose: 'Payment processing and fraud prevention',
+      provider: 'GitHub',
+      purpose: 'Only if you choose to sign in with a GitHub account',
       type: 'Functional',
-      link: 'https://stripe.com/privacy'
+      link: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
     },
     {
       provider: 'Facebook',
-      purpose: 'Social login and marketing pixels',
-      type: 'Marketing',
+      purpose: 'Only if you choose to sign in with a Facebook account. No marketing pixels.',
+      type: 'Functional',
       link: 'https://www.facebook.com/privacy/explanation'
     },
     {
       provider: 'Cloudflare',
-      purpose: 'Security and performance optimization',
+      purpose: 'Runs the live collaboration feature for shared documents',
       type: 'Necessary',
       link: 'https://www.cloudflare.com/privacypolicy/'
     }
@@ -297,8 +289,8 @@ export default function CookiesPage() {
                         OUR COOKIE SETTINGS
                       </h3>
                       <p className="text-base font-medium text-theme-muted mb-6">
-                        You can manage your cookie preferences through our cookie settings tool (typically accessible
-                        via a banner when you first visit or through your account settings).
+                        The site only sets necessary and functional cookies, so there is no cookie settings tool.
+                        You can clear or block cookies in your browser, as shown below.
                       </p>
                     </div>
                   </div>
@@ -363,9 +355,8 @@ export default function CookiesPage() {
                   DO NOT TRACK SIGNALS
                 </h2>
                 <p className="text-base font-medium text-theme-muted leading-relaxed">
-                  We respect Do Not Track (DNT) browser signals. When DNT is enabled, we limit our data collection
-                  to strictly necessary functions only. We disable analytics and marketing cookies and do not track
-                  your activity across other websites. You can enable DNT in your browser's privacy settings.
+                  We do not use analytics or advertising cookies and do not track you across other websites, so a
+                  Do Not Track (DNT) signal does not change anything on this site.
                 </p>
               </CardContent>
             </Card>
@@ -385,7 +376,7 @@ export default function CookiesPage() {
             </p>
             <div className="space-y-4 mb-8">
               <p className="font-bold text-[var(--foreground)]">
-                Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
+                Use <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
               </p>
             </div>
             <Link href="/contact">

@@ -2,7 +2,6 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
   HelpCircle,
-  Search,
   Package,
   ShoppingCart,
   Users,
@@ -28,19 +27,19 @@ export default function FAQPage() {
           q: 'What is Project Exodus?',
           a: SHOP
             ? 'Project Exodus is a sustainable living marketplace and community platform. We connect conscious consumers with eco-friendly products, educational resources, and like-minded changemakers committed to building a better, more sustainable future.'
-            : 'Project Exodus is a sustainable living learning and community platform. We bring together educational resources, community initiatives, and like-minded changemakers committed to building a better, more sustainable future.'
+            : 'A small student-run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public local-government meeting listings.'
         },
         {
           q: 'How does Project Exodus work?',
           a: SHOP
             ? 'We curate products from verified sustainable vendors, provide educational content about sustainable living, and host a community where members can share knowledge, collaborate on projects, and support each other\'s sustainability journeys. You can browse products, read articles, join discussions, and make purchases all in one place.'
-            : 'We provide educational content about sustainable living and host a community where members can share knowledge, collaborate on initiatives, and support each other\'s sustainability journeys. You can take lessons, read articles, and join discussions all in one place.'
+            : 'Anyone can read the lessons, articles and initiatives. With a free account you can post in discussions, comment on initiatives, propose your own and keep track of your lessons.'
         },
         {
           q: 'Is Project Exodus free to use?',
           a: SHOP
             ? 'Yes! Creating an account, browsing products, reading articles, and joining the community is completely free. We only earn a small commission when you purchase products through our verified vendor partners.'
-            : 'Yes! Creating an account, taking lessons, reading articles, and joining the community is completely free.'
+            : 'Yes. Accounts, lessons, articles and discussions are free. The site does not sell anything right now.'
         },
         {
           shopOnly: true,
@@ -132,20 +131,20 @@ export default function FAQPage() {
       icon: Users,
       questions: [
         {
-          q: 'How do I join the community?',
-          a: 'Create a free account and head to the Community section. There you can join forums, start discussions, collaborate on projects, and connect with other sustainability enthusiasts from around the world.'
+          q: 'How do I take part in the community?',
+          a: 'Create a free account and go to Community. There you can post in discussions, comment on initiatives and see current events.'
         },
         {
-          q: 'Can I share my own sustainability projects?',
-          a: 'Absolutely! We encourage members to share their initiatives. Go to Community > Projects and click "Create Project" to showcase your sustainability efforts and invite others to collaborate.'
+          q: 'Can I share my own sustainability project?',
+          a: 'Yes. Go to Community > Initiatives to propose one. Proposals are public, so only post what you are happy for others to read.'
         },
         {
           q: 'How do I earn badges and reputation?',
-          a: 'Badges are awarded for active participation: posting helpful content, contributing to discussions, completing sustainability challenges, supporting other members, and reaching milestones in your journey.'
+          a: 'Badges and points are given for activity on the site. Your dashboard shows what you have earned.'
         },
         {
           q: 'Are there community guidelines?',
-          a: 'Yes. We maintain a respectful, supportive environment. Be kind, stay on-topic, don\'t spam, respect others\' opinions, and focus on constructive conversations about sustainability.'
+          a: 'Yes. Be kind, stay on topic, don\'t spam, and argue with ideas rather than people. Posts that break these rules may be removed.'
         }
       ]
     },
@@ -171,7 +170,7 @@ export default function FAQPage() {
         },
         {
           q: 'How can I live more sustainably?',
-          a: 'Visit our Learn section for comprehensive guides on sustainable living topics: reducing waste, conserving energy, eating sustainably, sustainable fashion, green cleaning, and more. Start small and build habits over time!'
+          a: 'The Learn section has free pages on reducing waste, saving energy and water, growing food, green building and more. Pick one topic and start there.'
         }
       ]
     },
@@ -182,19 +181,19 @@ export default function FAQPage() {
       questions: [
         {
           q: 'How do I create an account?',
-          a: 'Click "Sign Up" in the top navigation. You can create an account with your email or sign in using social providers like Google or Facebook. All accounts are free!'
+          a: 'Click "Sign Up" at the top of the page. You can sign up with an email address, and with Google or GitHub where those buttons are shown. Accounts are free.'
         },
         {
-          q: 'Is my personal information secure?',
-          a: 'Yes. We use industry-standard encryption and security practices. Your personal information is never sold to third parties. Read our Privacy Policy for complete details on how we protect your data.'
+          q: 'Is my personal information safe?',
+          a: 'The site uses HTTPS and stores passwords hashed, not in plain text. We do not sell personal information. The Privacy Policy explains what is collected and why.'
         },
         {
           q: 'How do I update my profile information?',
-          a: 'Click your profile icon in the top right corner, select "Profile Settings", and you can update your personal information, preferences, notification settings, and more.'
+          a: 'Click your profile icon at the top of the page and open your profile settings to change your details and notification settings.'
         },
         {
           q: 'Can I delete my account?',
-          a: 'Yes, you have complete control over your data. Go to Profile Settings > Account > Delete Account. This action is permanent and cannot be undone, so make sure you\'re ready before proceeding.'
+          a: 'Yes. Open your profile settings and use Delete Account. This is permanent and cannot be undone.'
         },
         {
           q: 'What data do you collect?',
@@ -246,20 +245,9 @@ export default function FAQPage() {
               FREQUENTLY ASKED QUESTIONS
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Find answers to common questions about Project Exodus
+              Short answers about Project Exodus and how the site works
             </p>
 
-            {/* Search Bar */}
-            <div className="max-w-2xl mx-auto pt-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-theme-muted" />
-                <input
-                  type="text"
-                  placeholder="Search FAQs..."
-                  className="w-full pl-12 pr-4 py-4 rounded-xl bg-[var(--card)] border-2 border-[var(--border)] text-[var(--foreground)] placeholder:text-theme-muted focus:outline-none focus:border-theme-primary transition-colors text-base font-medium"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -333,12 +321,12 @@ export default function FAQPage() {
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-4xl font-black">STILL HAVE QUESTIONS?</h2>
             <p className="text-xl font-semibold opacity-90">
-              Can't find what you're looking for? Try our AI assistant or contact our support team.
+              Ask the site&apos;s AI assistant, Sage, or send us a message. Sage can make mistakes, so check anything important.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link href="/contact">
                 <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
-                  CONTACT SUPPORT
+                  CONTACT US
                 </Button>
               </Link>
               <Link href="/community">

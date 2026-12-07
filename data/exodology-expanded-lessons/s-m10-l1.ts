@@ -6,9 +6,9 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `The Strategic Exodology capstone demonstrates comprehensive mastery through a real-world project.
+    introduction: `The Strategic Exodology capstone is a project on a real place or problem that pulls together what you learned in this course.
 
-The Charter of Exodology states that certification at each level requires demonstrated competence. For the Stewardship level, the capstone is where that competence is shown: not through recall of concepts, but through applying them to a real place, domain, curriculum or practice. In the previous module you chose a focus, gathered evidence and scoped your plan. This lesson explains the shape of the finished project: the options open to you, the components every project includes, how it is evaluated, and what comes after.
+The module assessments check what you remember. The capstone asks you to use it: not through recall of concepts, but through applying them to a real place, domain, curriculum or practice. In the previous module you chose a focus, gathered evidence and scoped your plan. This lesson explains the shape of the finished project: the options open to you, the components every project includes, how it is evaluated, and what comes after.
 
 A good capstone is honest about uncertainty, grounded in evidence and useful to the people it concerns. It is also a piece of Exodological scholarship in its own right, so the Academic Style Guide applies: clear, systematic, grounded, reflexive and practical.`,
 
@@ -65,23 +65,21 @@ The style guide's list of common errors is a useful checklist: avoid conflating 
       },
       {
         title: 'Next Steps',
-        content: `Complete the capstone project. Join the practitioner community. Continue your Exodology practice. Welcome to stewardship.
+        content: `Complete the capstone project. Share it with people who can critique it. Keep practicing on real problems.
 
 Completing the capstone is the immediate task. Plan the work in stages: confirm your option, revisit the scope you set in the previous module, complete the components in the workbook, and leave time for review and revision. Where your project involves real people, practice informed engagement: tell them what you are doing and why, and respect their decisions about participation.
 
-Joining the practitioner community matters because, as the Strategic path has stressed, no steward knows everything. Sharing your capstone with peers, asking for critique and offering it in return is how practitioners improve and how the discipline learns from its cases. The ethics guidelines name peer review and community feedback as accountability mechanisms for this reason.
+Sharing your work matters because, as the Strategic path has stressed, no steward knows everything. There is no formal review of capstones on Projxodus yet, so show yours to classmates, mentors or people affected by the plan, ask for critique and offer it in return. The ethics guidelines name review and community feedback as ways to stay accountable for this reason.
 
-Continuing your practice means treating the capstone as a beginning. A regional plan can be refined as conditions change; a guide can be tested and revised; a curriculum can be taught and improved; a portfolio can grow. Adaptive management, learning while doing, applies to your own development as much as to any transition.
-
-"Welcome to stewardship" marks a change of role: from learning about the guidance of transitions to taking responsibility for it, with the humility, care and accountability the Charter asks of every Exodologist.`
+Continuing your practice means treating the capstone as a beginning. A regional plan can be refined as conditions change; a guide can be tested and revised; a curriculum can be taught and improved; a portfolio can grow. Adaptive management, learning while doing, applies to your own development as much as to any transition.`
       }
     ],
 
     keyTakeaways: [
-      'Capstone demonstrates comprehensive mastery',
+      'The capstone pulls the whole course together',
       'Choose project aligned with your calling',
       'Include all required components',
-      'Join the community of practice',
+      'Ask others to critique your work',
       'Plan the project around the evaluation criteria from the start'
     ],
 

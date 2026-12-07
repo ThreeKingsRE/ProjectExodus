@@ -175,9 +175,9 @@ export default function StyleGuidePage() {
           {/* Related Documents */}
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {[
-              { href: '/exodology/about/charter', title: 'Charter', desc: 'Founding principles' },
-              { href: '/exodology/about/timeline', title: 'Timeline', desc: 'History of the discipline' },
-              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Professional standards' }
+              { href: '/exodology/about/charter', title: 'Charter', desc: 'Draft principles' },
+              { href: '/exodology/about/timeline', title: 'Timeline', desc: 'Older fields it draws on' },
+              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Draft standards for learners' }
             ].map((item, i) => (
               <motion.div
                 key={item.href}

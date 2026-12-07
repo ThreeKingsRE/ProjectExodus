@@ -73,8 +73,8 @@ export default function LearnPage() {
     {
       id: 'beginner',
       title: 'SUSTAINABILITY 101',
-      subtitle: 'Start Your Journey',
-      description: 'Perfect for newcomers. Learn the fundamentals of sustainable living, understand key concepts, and take your first steps toward a greener lifestyle.',
+      subtitle: 'The basics',
+      description: 'For newcomers. Covers the basic ideas, your carbon footprint, everyday habits and cutting waste. Only some modules are written so far.',
       level: 'Beginner',
       duration: '4 weeks',
       modules: 8,
@@ -85,8 +85,8 @@ export default function LearnPage() {
     {
       id: 'intermediate',
       title: 'HOME & LIFESTYLE',
-      subtitle: 'Transform Your Space',
-      description: 'Ready to level up? Dive into sustainable home practices, energy efficiency, water conservation, and creating an eco-friendly living environment.',
+      subtitle: 'Your home',
+      description: 'Energy use, water, cleaning and materials at home. Only some modules are written so far.',
       level: 'Intermediate',
       duration: '6 weeks',
       modules: 12,
@@ -97,8 +97,8 @@ export default function LearnPage() {
     {
       id: 'advanced',
       title: 'SYSTEMS THINKING',
-      subtitle: 'Lead The Change',
-      description: 'For committed changemakers. Explore regenerative systems, community organizing, policy advocacy, and building sustainable infrastructure.',
+      subtitle: 'Communities and policy',
+      description: 'Regenerative design, community organizing, local policy and how larger systems fit together. Only some modules are written so far.',
       level: 'Advanced',
       duration: '8 weeks',
       modules: 16,
@@ -109,12 +109,10 @@ export default function LearnPage() {
   ]
 
   const quickFacts = [
-    { fact: 'The average person generates 4.4 lbs of trash per day', source: 'EPA' },
-    { fact: 'Solar energy costs have dropped 89% since 2010', source: 'IRENA' },
-    { fact: 'Composting can divert 30% of household waste from landfills', source: 'USDA' },
-    { fact: 'A single tree absorbs 48 lbs of CO2 per year', source: 'Arbor Day Foundation' },
-    { fact: 'Regenerative agriculture can sequester 3-6 tons of carbon per acre annually', source: 'Rodale Institute' },
-    { fact: 'LED bulbs use 75% less energy than incandescent lighting', source: 'DOE' }
+    { fact: 'Americans threw away about 4.9 lbs of trash per person per day in 2018', source: 'EPA' },
+    { fact: 'The cost of electricity from large solar farms fell about 89% between 2010 and 2022', source: 'IRENA' },
+    { fact: 'Food scraps and yard waste make up more than 30% of what Americans throw away, and most of it can be composted', source: 'EPA' },
+    { fact: 'Home LED bulbs use at least 75% less energy than incandescent bulbs', source: 'U.S. Department of Energy' }
   ]
 
   const topics = [
@@ -127,10 +125,10 @@ export default function LearnPage() {
   ]
 
   const resourceTypes = [
-    { type: 'Video Tutorials', count: 150, icon: Play, color: 'moss' },
-    { type: 'Written Guides', count: 200, icon: FileText, color: 'ocean' },
-    { type: 'Worksheets & Templates', count: 75, icon: Download, color: 'terra' },
-    { type: 'Interactive Calculators', count: 12, icon: Calculator, color: 'moss' }
+    { type: 'Topic textbooks', count: '6', icon: BookOpen, color: 'moss' },
+    { type: 'Chapters per book', count: '33', icon: FileText, color: 'ocean' },
+    { type: 'Calculators', count: '2', icon: Calculator, color: 'terra' },
+    { type: 'Video links', count: '12', icon: Play, color: 'moss' }
   ]
 
   return (
@@ -152,7 +150,7 @@ export default function LearnPage() {
                 LEARN SUSTAINABILITY
               </h1>
               <p className="mt-3 text-base sm:text-2xl font-bold text-theme-muted">
-                Knowledge that <span style={{ background: 'linear-gradient(135deg, var(--primary), var(--accent))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 900 }}>empowers</span> real change
+                <span style={{ background: 'linear-gradient(135deg, var(--primary), var(--accent))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontWeight: 900 }}>Free</span> reading on energy, water, food, waste and building
               </p>
             </div>
             {/* Sacred divider */}
@@ -164,7 +162,7 @@ export default function LearnPage() {
 
             {/* Mission Title */}
             <h2 className="text-2xl sm:text-4xl font-black text-center mb-4 sm:mb-8 text-[var(--foreground)]">
-              OUR PHILOSOPHY
+              HOW WE TEACH
             </h2>
 
             {/* The Sacred Covenant */}
@@ -183,50 +181,40 @@ export default function LearnPage() {
 
                 {/* Expanded Philosophy */}
                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  We at Project Exodus believe that <span className="font-bold text-[var(--foreground)]">knowledge belongs to everyone</span>.
-                  No certificates. No paywalls. No gatekeepers standing between you and understanding.
-                </p>
-
-                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  The traditional systems demand credentials before they trust you to learn.
-                  We believe the opposite: <span className="font-bold text-[var(--foreground)]">your will to learn is the only credential you need</span>.
+                  Everything on these pages is <span className="font-bold text-[var(--foreground)]">free to read</span>.
+                  You do not need a degree or a prior course to start. We do not give out certificates.
                 </p>
 
                 {/* The Covenant */}
                 <div className="pt-6 space-y-4">
                   <h3 className="text-lg font-black text-[var(--primary)] uppercase tracking-wider">
-                    Our Covenant
+                    How it works
                   </h3>
 
                   <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
                     <div className="p-4 bg-[var(--card)] rounded-xl border border-[var(--border)]">
-                      <p className="font-bold text-[var(--foreground)] mb-1">We Provide:</p>
+                      <p className="font-bold text-[var(--foreground)] mb-1">What the site gives you:</p>
                       <ul className="text-sm text-[var(--muted-foreground)] space-y-1">
-                        <li>• The knowledge, sourced and cited</li>
-                        <li>• The structure, thoughtfully designed</li>
-                        <li>• The tools, freely accessible</li>
+                        <li>• Lessons with their sources listed</li>
+                        <li>• A suggested order to read them in</li>
+                        <li>• Free calculators and quizzes</li>
                       </ul>
                     </div>
 
                     <div className="p-4 bg-[var(--card)] rounded-xl border border-[var(--border)]">
-                      <p className="font-bold text-[var(--foreground)] mb-1">You Bring:</p>
+                      <p className="font-bold text-[var(--foreground)] mb-1">What you bring:</p>
                       <ul className="text-sm text-[var(--muted-foreground)] space-y-1">
-                        <li>• The will to learn</li>
-                        <li>• The curiosity to question</li>
-                        <li>• The courage to act</li>
+                        <li>• Time to read</li>
+                        <li>• Questions</li>
+                        <li>• A willingness to check our sources</li>
                       </ul>
                     </div>
                   </div>
                 </div>
 
-                {/* Final Statement */}
-                <p className="text-base text-[var(--muted-foreground)] italic pt-4">
-                  This is not a platform. It is a partnership.
-                </p>
-
                 {/* Attribution */}
                 <p className="text-xs text-[var(--muted-foreground)]/60 tracking-widest uppercase pt-4">
-                  — The Project Exodus Vision
+                  Quote from the Project Exodus vision
                 </p>
               </div>
             </div>
@@ -270,7 +258,7 @@ export default function LearnPage() {
           <div className="text-center mb-4 sm:mb-6 lg:mb-8">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-2 sm:mb-4 text-[var(--foreground)]">CORE TOPICS</h2>
             <p className="text-xs sm:text-sm md:text-base lg:text-xl font-semibold text-theme-muted px-2 sm:px-4 mb-4 sm:mb-6 lg:mb-8">
-              Six textbooks, each written for every level from elementary to PhD. Pick one up.
+              Six topic textbooks. Each chapter has versions for reading levels from elementary school to PhD.
             </p>
 
           </div>
@@ -346,7 +334,7 @@ export default function LearnPage() {
           <div className="text-center mb-6 sm:mb-10 lg:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-2 sm:mb-4 text-[var(--foreground)]">LEARNING PATHS</h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-theme-muted px-2 sm:px-4">
-              Structured courses designed to take you from curious to expert
+              Suggested reading orders through the topics. Each path lists which modules are written and which are still planned.
             </p>
           </div>
 
@@ -426,7 +414,7 @@ export default function LearnPage() {
               <div className="inline-block px-3 sm:px-4 py-1.5 sm:py-2 bg-orange-500/20 rounded-full border-2 border-orange-500 mb-3 sm:mb-4">
                 <span className="text-[10px] sm:text-xs font-black text-orange-500 uppercase tracking-wider flex items-center gap-1.5 sm:gap-2">
                   <span className="w-1.5 sm:w-2 h-1.5 sm:h-2 bg-orange-500 rounded-full animate-pulse"></span>
-                  CALCULATED FROM ANNUAL DATA
+                  ESTIMATES FROM ANNUAL DATA
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-2 sm:mb-4" style={{
@@ -437,7 +425,7 @@ export default function LearnPage() {
                 THE PLANET IN NUMBERS
               </h2>
               <p className="text-sm sm:text-base font-semibold text-theme-muted max-w-3xl mx-auto px-2">
-                Statistics calculated from latest annual reports. Click any card to verify the source data.
+                Each counter spreads a published yearly total evenly over the year, so it is an estimate, not a live reading. Click a card to see its source.
               </p>
             </div>
 
@@ -454,7 +442,7 @@ export default function LearnPage() {
           <div className="text-center mb-6 sm:mb-8 lg:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black mb-2 sm:mb-4 text-[var(--foreground)]">INTERACTIVE TOOLS</h2>
             <p className="text-xs sm:text-sm md:text-base lg:text-xl font-semibold text-theme-muted px-2 sm:px-4">
-              Learn by doing with hands-on resources
+              Calculators and reference lists you can use now
             </p>
           </div>
 
@@ -468,7 +456,7 @@ export default function LearnPage() {
                   </div>
                   <h3 style={{ fontSize: 'clamp(0.68rem, 2.4vw, 1.125rem)', lineHeight: 1.2 }} className="font-black mb-1 sm:mb-2 text-[var(--foreground)] break-words">{resource.type}</h3>
                   <div className="text-base sm:text-2xl lg:text-3xl font-black text-theme-primary">
-                    {resource.count}+
+                    {resource.count}
                   </div>
                 </CardContent>
               </Card>
@@ -478,10 +466,10 @@ export default function LearnPage() {
           {/* Tool cards - 2x2 grid on all sizes, compact on mobile */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-7xl mx-auto">
             {[
-              { icon: Calculator, title: 'CARBON CALCULATOR', desc: 'Calculate your environmental footprint and get personalized reduction tips', cta: 'CALCULATE NOW', href: '/tools/carbon-calculator' },
-              { icon: Droplet, title: 'WATER CALCULATOR', desc: 'Discover your total water footprint including hidden virtual water', cta: 'CALCULATE NOW', href: '/tools/water-calculator' },
-              { icon: Play, title: 'VIDEO LIBRARY', desc: 'Curated educational videos from trusted sources on sustainability topics', cta: 'WATCH VIDEOS', href: '/videos' },
-              { icon: Download, title: 'RESOURCE LIBRARY', desc: 'PDFs, worksheets, checklists, and templates for sustainable living', cta: 'BROWSE RESOURCES', href: '/resources' }
+              { icon: Calculator, title: 'CARBON CALCULATOR', desc: 'Estimate your yearly carbon footprint and see which parts are largest', cta: 'OPEN', href: '/tools/carbon-calculator' },
+              { icon: Droplet, title: 'WATER CALCULATOR', desc: 'Estimate your water footprint, including water used to make food and goods', cta: 'OPEN', href: '/tools/water-calculator' },
+              { icon: Play, title: 'VIDEO LIBRARY', desc: 'A short list of videos by other channels on sustainability topics', cta: 'WATCH VIDEOS', href: '/videos' },
+              { icon: Download, title: 'RESOURCE LIBRARY', desc: 'Links to the calculators, plus guides and checklists we plan to write', cta: 'SEE RESOURCES', href: '/resources' }
             ].map((tool, i) => (
               <Link key={i} href={tool.href} className="min-w-0">
                 <Card className="h-full min-w-0 border-2 sm:border-4 border-theme-primary bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_15%,var(--background))] to-[var(--background)] transform hover:scale-[1.02] lg:hover:scale-105 transition-all cursor-pointer">
@@ -529,10 +517,10 @@ export default function LearnPage() {
                     <Compass className="w-10 h-10 text-white" />
                   </div>
                   <div className="flex-1 text-center lg:text-left">
-                    <span className="text-xs font-bold uppercase tracking-wider text-amber-500">Advanced Discipline</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-500">A new field</span>
                     <h3 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] mt-1 mb-2">EXODOLOGY</h3>
                     <p className="text-[var(--muted-foreground)] mb-4">
-                      When sustainability reaches its limits, Exodology provides frameworks for designing ethical exits from systems that no longer serve people or the planet.
+                      Exodology is a field we are trying to start. It blends architecture, entrepreneurship and philanthropy. It is not an accredited course.
                     </p>
                     <div className="flex flex-wrap gap-2 justify-center lg:justify-start mb-4">
                       <span className="text-xs px-3 py-1 rounded-full bg-amber-500/20 text-amber-600 font-semibold">Food Systems</span>
@@ -557,20 +545,19 @@ export default function LearnPage() {
       <section className="sm:min-h-screen flex items-center justify-center py-10 sm:py-16 lg:py-24 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-4 sm:space-y-6 lg:space-y-8">
-            <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl">🎓</div>
-            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-[var(--primary-foreground)] px-2 sm:px-4 leading-tight">READY TO BECOME A SUSTAINABILITY EXPERT?</h2>
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-[var(--primary-foreground)] px-2 sm:px-4 leading-tight">WHERE TO START</h2>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-semibold text-[var(--primary-foreground)] opacity-90 px-2 sm:px-4">
-              Join thousands of learners transforming knowledge into action.
+              Start with the beginner path, or ask questions in the community discussions.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 lg:gap-6 justify-center pt-2 sm:pt-4">
               <Link href="/learn/paths/beginner">
                 <Button size="lg" className="text-sm sm:text-base lg:text-xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-2xl rounded-xl sm:rounded-2xl w-full sm:w-auto">
-                  START YOUR JOURNEY
+                  BEGINNER PATH
                 </Button>
               </Link>
               <Link href="/community">
                 <Button size="lg" variant="outline" className="text-sm sm:text-base lg:text-xl px-6 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 border-2 sm:border-4 border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] font-black rounded-xl sm:rounded-2xl w-full sm:w-auto">
-                  JOIN THE COMMUNITY
+                  COMMUNITY
                 </Button>
               </Link>
             </div>

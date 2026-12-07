@@ -25,12 +25,12 @@ export default function ZeroWastePage() {
               ZERO WASTE LIVING
             </h1>
             <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-              Redesigning our lives to <span style={{
+              Practical ways to <span style={{
                 background: 'linear-gradient(135deg, var(--secondary), var(--primary))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>eliminate waste</span> and create circular systems
+              }}>throw away less</span> at home and in your community
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function ZeroWastePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">THE GLOBAL WASTE CRISIS</h2>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">HOW MUCH WE THROW AWAY</h2>
               <p className="text-xl font-semibold text-theme-muted">Understanding the scale of the problem</p>
             </div>
 
@@ -611,9 +611,9 @@ export default function ZeroWastePage() {
       <section className="py-32 bg-gradient-to-br from-[var(--secondary)] via-[var(--primary)] to-[var(--accent)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">START YOUR ZERO WASTE JOURNEY</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              Every small change adds up. Begin today.
+              Pick one room from the guide above and start there.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {SHOP_PAGES_LIVE && (

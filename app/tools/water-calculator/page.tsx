@@ -345,7 +345,7 @@ export default function WaterCalculatorPage() {
             </div>
             <h1 className="text-5xl font-black mb-4">WATER FOOTPRINT CALCULATOR</h1>
             <p className="text-xl font-medium text-ocean-100">
-              Discover your total water usage - direct and virtual (hidden in products)
+              A rough estimate of the water you use directly and the water used to make your food and goods
             </p>
           </div>
         </div>
@@ -521,8 +521,8 @@ export default function WaterCalculatorPage() {
                   <>
                     <div className="p-4 rounded-xl bg-ocean-50 dark:bg-ocean-900/30 border-2 border-ocean-200 dark:border-ocean-800">
                       <p className="text-sm font-medium text-ocean-700 dark:text-ocean-300">
-                        <strong>Virtual Water:</strong> The hidden water used to produce food.
-                        Beef requires 1,800 gallons per serving - 10x more than chicken!
+                        <strong>Virtual water</strong> is the water used to produce food. This calculator counts a serving of beef
+                        as about 1,800 gallons and a serving of chicken as about 520, rough figures based on Water Footprint Network averages.
                       </p>
                     </div>
 
@@ -645,7 +645,7 @@ export default function WaterCalculatorPage() {
                           ? "You're below the global average!"
                           : footprint.total <= usAverage
                           ? "Below US average, room to improve"
-                          : "Higher than average - let's reduce it!"}
+                          : "Above the US average"}
                       </div>
                     </div>
                   </div>
@@ -781,6 +781,13 @@ export default function WaterCalculatorPage() {
                   </p>
                 </CardContent>
               </Card>
+
+              <p className="text-sm text-earth-600 dark:text-sand-400">
+                <strong>How this estimate works:</strong> indoor figures use typical fixture flow rates (for example about 2 gallons per minute
+                for a shower and 1.6 gallons per flush for a modern toilet, in line with EPA WaterSense figures). Food and product figures are rough
+                averages based on Water Footprint Network data and vary a lot by where and how things are produced. The US (2,000 gallons a day)
+                and global (1,000 gallons a day) averages are rounded per-person water footprints. Treat the result as a ballpark, not a measurement.
+              </p>
             </div>
           )}
         </div>

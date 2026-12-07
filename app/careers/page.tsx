@@ -7,23 +7,23 @@ export default function CareersPage() {
   const values = [
     {
       icon: Leaf,
-      title: 'Sustainability First',
-      description: 'Every decision we make considers environmental impact'
+      title: 'Unpaid, for now',
+      description: 'There are no paid jobs. Everyone who works on the project is a volunteer.'
     },
     {
       icon: Users,
-      title: 'Community Driven',
-      description: 'We build together with our users and team'
+      title: 'Small group',
+      description: 'A student runs the project with a few volunteer collaborators.'
     },
     {
       icon: Heart,
-      title: 'Purpose & Impact',
-      description: 'Your work directly contributes to positive change'
+      title: 'Real work',
+      description: 'Code for the site, lesson writing, research for initiatives, and design.'
     },
     {
       icon: Zap,
-      title: 'Innovation',
-      description: 'We embrace new ideas and creative solutions'
+      title: 'Your own pace',
+      description: 'Help on one task or stay longer. Tell us how much time you have.'
     }
   ]
 
@@ -37,10 +37,10 @@ export default function CareersPage() {
               <Briefcase className="w-10 h-10 text-[var(--primary-foreground)]" />
             </div>
             <h1 className="text-5xl md:text-6xl font-black text-[var(--foreground)]">
-              CAREERS AT PROJECT EXODUS
+              VOLUNTEER WITH PROJECT EXODUS
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Join us in building the future of sustainable living
+              There are no paid positions. If you want to help as a volunteer collaborator, this page explains what that looks like.
             </p>
           </div>
         </div>
@@ -53,13 +53,13 @@ export default function CareersPage() {
             <Card className="border-4 border-theme-primary shadow-xl">
               <CardContent className="p-10 text-center">
                 <h2 className="text-3xl font-black mb-6 text-[var(--foreground)]">
-                  WORK THAT MATTERS
+                  WHAT VOLUNTEERS DO
                 </h2>
                 <p className="text-lg font-medium text-theme-muted leading-relaxed">
-                  At Project Exodus, you'll work alongside passionate people who care deeply about
-                  sustainability, community, and creating positive change. Every line of code, every piece
-                  of content, and every user interaction contributes to making sustainable living more
-                  accessible to everyone.
+                  The site is built and written by volunteers. Help is useful on the Next.js code,
+                  on sustainability and Exodology lessons, on research for initiatives such as the
+                  Riverknoll Renewal proposal, and on design. You can do this alongside school or work.
+                  There is no pay, no contract and no office.
                 </p>
               </CardContent>
             </Card>
@@ -72,7 +72,7 @@ export default function CareersPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-black mb-12 text-center text-[var(--foreground)]">
-              OUR VALUES
+              HOW IT WORKS
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {values.map((value, i) => (
@@ -100,9 +100,9 @@ export default function CareersPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <Globe className="w-16 h-16 mx-auto" />
-            <h2 className="text-4xl font-black">DON'T SEE THE RIGHT ROLE?</h2>
+            <h2 className="text-4xl font-black">WANT TO HELP?</h2>
             <p className="text-xl font-semibold opacity-90">
-              We're always looking for talented people who share our mission
+              Send a short note through the contact page about what you would like to work on and how much time you have.
             </p>
             <div className="pt-4">
               <Link href="/contact">

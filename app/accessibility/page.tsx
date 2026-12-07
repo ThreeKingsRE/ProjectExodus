@@ -16,79 +16,69 @@ import {
 import Link from 'next/link'
 
 export default function AccessibilityPage() {
-  const lastUpdated = 'November 20, 2025'
+  const lastUpdated = 'December 7, 2026'
 
   const features = [
     {
       icon: Keyboard,
       title: 'Keyboard Navigation',
-      description: 'Full keyboard navigation support for users who cannot use a mouse',
+      description: 'What we aim for so the site works without a mouse',
       items: [
-        'All interactive elements are keyboard accessible',
-        'Logical tab order throughout the site',
-        'Visible focus indicators on all interactive elements',
-        'Keyboard shortcuts for common actions',
-        'Skip navigation links to bypass repetitive content'
+        'Links, buttons and form fields reachable with the Tab key',
+        'A sensible tab order',
+        'Visible focus outlines',
+        'Some games and animations may still need a mouse or touch'
       ]
     },
     {
       icon: Eye,
-      title: 'Screen Reader Compatibility',
-      description: 'Optimized for screen readers and assistive technologies',
+      title: 'Screen Readers',
+      description: 'What we aim for with screen readers',
       items: [
-        'Semantic HTML structure for proper content hierarchy',
-        'ARIA labels and descriptions where needed',
-        'Alternative text for all meaningful images',
-        'Form labels properly associated with inputs',
-        'Dynamic content announcements'
+        'Headings and landmarks in a logical order',
+        'ARIA labels where plain HTML is not enough',
+        'Alt text for images that carry meaning',
+        'Labels tied to form fields'
       ]
     },
     {
       icon: Monitor,
       title: 'Visual Accessibility',
-      description: 'Design choices that support users with visual impairments',
+      description: 'Design choices that help people with low vision',
       items: [
-        'WCAG AA compliant color contrast ratios',
-        'Responsive text that scales up to 200% without loss of functionality',
-        'No reliance on color alone to convey information',
-        'Clear, readable typography with adequate spacing',
-        'Support for dark mode and high contrast themes'
+        'Text that can be zoomed in the browser',
+        'Not using color alone to show meaning',
+        'Readable type sizes and spacing',
+        'Light and dark themes'
       ]
     },
     {
       icon: Mouse,
       title: 'Motor Accessibility',
-      description: 'Features for users with motor impairments',
+      description: 'Design choices that help people with limited movement',
       items: [
-        'Large, easy-to-click interactive elements',
-        'Adequate spacing between clickable elements',
-        'No time-sensitive interactions required',
-        'Support for voice control and dictation',
-        'Alternative input methods supported'
+        'Reasonably large click and tap targets',
+        'Space between clickable elements',
+        'No time limits on forms'
       ]
     },
     {
       icon: Ear,
-      title: 'Audio/Visual Content',
-      description: 'Accessible multimedia content',
+      title: 'Audio and Video',
+      description: 'The site has very little audio or video',
       items: [
-        'Captions for all video content',
-        'Transcripts for audio content',
-        'No auto-playing media',
-        'Visual alternatives for audio cues',
-        'Adjustable playback speed'
+        'Media does not start playing on its own',
+        'If we add video, we will add captions'
       ]
     },
     {
       icon: Smartphone,
-      title: 'Mobile Accessibility',
-      description: 'Full accessibility on mobile devices',
+      title: 'Phones and Tablets',
+      description: 'The site is built to work on small screens',
       items: [
-        'Responsive design that works on all screen sizes',
-        'Touch-friendly interactive elements',
-        'Pinch-to-zoom support',
-        'Screen reader compatibility on mobile',
-        'Simplified navigation for smaller screens'
+        'Layouts that adapt to screen size',
+        'Pinch-to-zoom is not blocked',
+        'Touch-friendly buttons and menus'
       ]
     }
   ]
@@ -96,29 +86,26 @@ export default function AccessibilityPage() {
   const standards = [
     {
       name: 'WCAG 2.1 Level AA',
-      description: 'We strive to meet Web Content Accessibility Guidelines 2.1 Level AA standards',
-      status: 'In Progress'
+      description: 'The guideline we use as our target. The site has not been formally audited against it.',
+      status: 'Target, not audited'
     },
     {
-      name: 'ADA Compliance',
-      description: 'Following Americans with Disabilities Act digital accessibility requirements',
-      status: 'Committed'
+      name: 'ADA',
+      description: 'We take the Americans with Disabilities Act into account, but have not had a legal review.',
+      status: 'Not reviewed'
     },
     {
       name: 'Section 508',
-      description: 'Adhering to Section 508 of the Rehabilitation Act standards',
-      status: 'In Progress'
+      description: 'Section 508 applies to US federal agencies. We use it as a reference only.',
+      status: 'Reference only'
     }
   ]
 
   const assistiveTech = [
-    'JAWS (Job Access With Speech)',
-    'NVDA (NonVisual Desktop Access)',
+    'NVDA (Windows)',
     'VoiceOver (macOS and iOS)',
     'TalkBack (Android)',
-    'ZoomText',
-    'Dragon NaturallySpeaking',
-    'Browser built-in accessibility features'
+    'Browser zoom and built-in reader modes'
   ]
 
   return (
@@ -134,7 +121,7 @@ export default function AccessibilityPage() {
               ACCESSIBILITY STATEMENT
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Project Exodus is committed to ensuring digital accessibility for people of all abilities
+              What we have done for accessibility, what we have not, and how to report a problem
             </p>
             <p className="text-sm font-bold text-theme-primary">
               Last Updated: {lastUpdated}
@@ -154,18 +141,16 @@ export default function AccessibilityPage() {
                 </h2>
                 <div className="space-y-4 text-base font-medium text-theme-muted leading-relaxed">
                   <p>
-                    At Project Exodus, we believe that sustainability is for everyone. We're committed to making our
-                    platform accessible to all users, including those with disabilities. Accessibility is not just
-                    a requirement—it's a core value that guides our design and development decisions.
+                    Project Exodus is a small student-run project built by volunteers. We want people with
+                    disabilities to be able to use the site, and we try to follow common accessibility practice
+                    when we build pages.
                   </p>
                   <p>
-                    We continually work to enhance the accessibility of our website to ensure that all visitors can
-                    easily navigate, understand, and interact with our content regardless of their abilities or the
-                    technologies they use.
+                    We have not had a professional accessibility audit, and some parts of the site, such as the
+                    learning games and animated scenes, are likely harder to use with a keyboard or screen reader.
                   </p>
                   <p>
-                    This accessibility statement outlines our ongoing efforts, the features we've implemented, and
-                    how you can get help if you encounter accessibility barriers.
+                    This page lists what we aim for and how to tell us when something does not work for you.
                   </p>
                 </div>
               </CardContent>
@@ -182,7 +167,7 @@ export default function AccessibilityPage() {
               ACCESSIBILITY FEATURES
             </h2>
             <p className="text-lg font-semibold text-theme-muted">
-              How we make Project Exodus accessible to everyone
+              What we aim for when building pages
             </p>
           </div>
 
@@ -227,7 +212,7 @@ export default function AccessibilityPage() {
                 STANDARDS & COMPLIANCE
               </h2>
               <p className="text-lg font-semibold text-theme-muted">
-                We follow established accessibility standards and guidelines
+                The standards we use as a reference, and where we stand
               </p>
             </div>
 
@@ -263,7 +248,7 @@ export default function AccessibilityPage() {
                   COMPATIBLE ASSISTIVE TECHNOLOGIES
                 </h2>
                 <p className="text-center text-base font-medium text-theme-muted mb-8">
-                  Project Exodus is designed to work with the following assistive technologies:
+                  We try to check pages with these tools. We have not tested every page with each of them:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4">
                   {assistiveTech.map((tech, i) => (
@@ -298,18 +283,17 @@ export default function AccessibilityPage() {
                       </p>
                       <ul className="space-y-2 ml-6">
                         <li className="list-disc">
-                          Some third-party vendor storefronts may have varying levels of accessibility
+                          The architecture and structural learning games rely on drawing and dragging
                         </li>
                         <li className="list-disc">
                           Certain user-generated content may not meet accessibility standards
                         </li>
                         <li className="list-disc">
-                          Some legacy features are being updated to meet current standards
+                          Decorative animations on some pages cannot yet be turned off from the site
                         </li>
                       </ul>
                       <p>
-                        We're actively working to address these limitations and welcome your feedback on how we
-                        can improve.
+                        If one of these blocks you, tell us and we will try to find another way to give you the content.
                       </p>
                     </div>
                   </div>
@@ -334,11 +318,11 @@ export default function AccessibilityPage() {
               <Card className="border-2 border-[var(--border)]">
                 <CardContent className="p-6">
                   <h3 className="font-black text-lg mb-3 text-[var(--foreground)]">
-                    REGULAR AUDITS
+                    AUTOMATED CHECKS
                   </h3>
                   <p className="font-medium text-theme-muted">
-                    We conduct regular accessibility audits using both automated tools and manual testing with
-                    assistive technologies to identify and fix accessibility issues.
+                    We use automated tools and our own testing to catch common problems. These miss many issues,
+                    so they are not a substitute for a full audit.
                   </p>
                 </CardContent>
               </Card>
@@ -346,11 +330,11 @@ export default function AccessibilityPage() {
               <Card className="border-2 border-[var(--border)]">
                 <CardContent className="p-6">
                   <h3 className="font-black text-lg mb-3 text-[var(--foreground)]">
-                    USER TESTING
+                    YOUR REPORTS
                   </h3>
                   <p className="font-medium text-theme-muted">
-                    We involve users with disabilities in our testing process to get real-world feedback on our
-                    accessibility features and identify areas for improvement.
+                    We have not run formal testing with disabled users. Reports from people using the site are
+                    the best way for us to find what is broken.
                   </p>
                 </CardContent>
               </Card>
@@ -358,11 +342,10 @@ export default function AccessibilityPage() {
               <Card className="border-2 border-[var(--border)]">
                 <CardContent className="p-6">
                   <h3 className="font-black text-lg mb-3 text-[var(--foreground)]">
-                    ONGOING IMPROVEMENT
+                    FIXES
                   </h3>
                   <p className="font-medium text-theme-muted">
-                    Accessibility is an ongoing commitment. We continuously update our platform based on user
-                    feedback, evolving standards, and new accessibility best practices.
+                    When a problem is reported, we fix it as soon as a volunteer can get to it.
                   </p>
                 </CardContent>
               </Card>
@@ -386,15 +369,15 @@ export default function AccessibilityPage() {
                 </p>
                 <div className="space-y-4 mb-8">
                   <p className="text-base font-medium text-theme-muted leading-relaxed">
-                    If you encounter any accessibility barriers on our platform, please let us know. We're committed
-                    to providing accessible content and will work with you to find solutions.
+                    If something on the site does not work for you, tell us which page and what happened.
+                    We will try to fix it or get you the content another way.
                   </p>
                   <div className="pt-4">
                     <p className="font-bold text-[var(--foreground)] mb-2">
-                      Accessibility Coordinator
+                      Accessibility reports
                     </p>
                     <p className="font-bold text-[var(--foreground)]">
-                      Email: <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
+                      Send them through <Link href="/contact" className="text-theme-primary hover:opacity-80">our contact form</Link>
                     </p>
                   </div>
                 </div>
@@ -404,7 +387,7 @@ export default function AccessibilityPage() {
                   </Button>
                 </Link>
                 <p className="text-sm font-medium text-theme-muted mt-6">
-                  We aim to respond to accessibility feedback within 3 business days
+                  The project is run by volunteers, so a reply may take a few days
                 </p>
               </CardContent>
             </Card>

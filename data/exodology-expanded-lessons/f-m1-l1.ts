@@ -8,9 +8,9 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `Exodology is the systematic study of exit—how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
 
-The term derives from "exodus" (departure) and "logos" (study/reason). It emerged as scholars and practitioners recognized that some systems cannot be reformed from within—they must be departed from. This is not about abandonment or collapse, but about intentional, ethical transition.
+The term derives from "exodus" (departure) and "logos" (study/reason). It is a new field, proposed on Projxodus, built on the idea that some systems cannot be reformed from within and have to be left. This is not about abandonment or collapse, but about intentional, ethical transition.
 
-A word of honesty before going further. Exodology, as taught in this course, is a **new discipline that is being established now**, on Projxodus. It has no long scholarly lineage of its own, no founding texts from past centuries and no settled body of research. What it does have is a set of older, well-established fields to draw on, each of which has studied part of the problem of leaving:
+To be clear about what this is: Exodology, as taught in this course, is a **new field that is being established now**, on Projxodus. It has no long scholarly lineage of its own, no founding texts from past centuries and no settled body of research. What it does have is a set of older, well-established fields to draw on, each of which has studied part of the problem of leaving:
 
 - **Exit, voice and loyalty.** The economist Albert O. Hirschman's 1970 book of that name asked how people respond when a firm, organization or state declines: they can leave (exit), complain and push for change (voice), or stay out of attachment (loyalty).
 - **Migration studies.** Researchers have long asked why people move. Everett S. Lee's 1966 article "A Theory of Migration," in the journal Demography, set out the familiar idea of push and pull factors and the obstacles that lie between them.
@@ -73,10 +73,10 @@ A simple test helps: if a question is mainly about **how a system breaks down**,
         content: `The concept of exodus has deep historical roots. The Biblical Exodus—the departure of Israelites from Egypt—represents one of humanity's foundational narratives about leaving oppressive systems. Throughout history, we see patterns of exit:
 
 - **The Great Migration** (1916-1970): Six million African Americans left the rural South for northern cities, exiting a system of racial oppression.
-- **The Green Revolution Exit**: Communities worldwide have begun exiting industrial agriculture for regenerative alternatives.
+- **Moving away from industrial farming**: Some farmers and communities have shifted from industrial agriculture toward agroecology, organic and regenerative methods.
 - **Energy Transitions**: Societies have repeatedly transitioned from one energy system to another—wood to coal, coal to oil, and now fossil fuels to renewables.
 
-Exodology synthesizes these historical patterns into a coherent discipline.
+Exodology tries to learn from these patterns.
 
 A few clarifications make these examples more accurate and more useful.
 
@@ -84,7 +84,7 @@ A few clarifications make these examples more accurate and more useful.
 
 **The Great Migration.** Historians date it in slightly different ways (often from around 1910 or 1915 to 1970), and the figure of roughly six million people is widely used. Isabel Wilkerson's The Warmth of Other Suns (2010) tells the story through individual lives. It is a strong example of exit because people left a whole system of segregation, low-wage farm labor and violence, not just a place. It also shows exit's limits: many migrants met discrimination in housing and jobs in the North, a reminder that the destination system may carry its own problems.
 
-**The "Green Revolution Exit" label.** This heading is misleading and needs correcting. The Green Revolution of the 1950s to 1970s was the spread of high-yielding crop varieties, synthetic fertilizer, pesticides and irrigation, in other words the spread of industrial agriculture, not an exit from it. What the original bullet describes is something different and more recent: farmers and communities moving away from some industrial practices toward approaches such as agroecology, organic farming and regenerative agriculture. That movement is real but still small compared with conventional farming.
+**Moving away from industrial farming.** This is not the Green Revolution. The Green Revolution of the 1950s to 1970s was the spread of high-yielding crop varieties, synthetic fertilizer, pesticides and irrigation, in other words the spread of industrial agriculture. The shift described above is more recent: farmers and communities moving away from some industrial practices toward agroecology, organic farming and regenerative agriculture. That movement is real but still small compared with conventional farming.
 
 **Energy transitions.** These were real, but slow and usually additive. As Vaclav Smil's Energy Transitions (2010) shows, new energy sources have typically taken many decades to become dominant, and older ones were often added to rather than replaced; the world still burns a great deal of coal, for instance. The current shift toward renewables is under way, but it is far from complete.
 
@@ -100,7 +100,7 @@ The common thread is that large exits took a long time, involved many partial st
 
 **3. Stewardship (Strategic)**: Guiding large-scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
 
-Mastery of all three pillars constitutes full Exodology competence.
+Each pillar is taught in one of the three courses.
 
 On Projxodus, the three pillars correspond to the three learning paths: **Foundations** teaches Literacy, **Applied** teaches Application, and **Strategic** teaches Stewardship. The next lesson looks at how they fit together; here is a quick way to tell them apart.
 

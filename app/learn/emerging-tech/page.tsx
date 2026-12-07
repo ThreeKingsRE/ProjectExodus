@@ -48,7 +48,7 @@ export default function EmergingTechPage() {
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>breakthrough innovations</span> transforming sustainability and climate action
+              }}>newer technologies</span> being developed to cut emissions, and how far along each one is
             </p>
           </div>
         </div>
@@ -60,26 +60,19 @@ export default function EmergingTechPage() {
           <div className="max-w-4xl mx-auto">
             <Card className="border-4 border-theme-primary">
               <CardContent className="p-12">
-                <h2 className="text-4xl font-black mb-6 text-[var(--foreground)]">The Innovation Revolution</h2>
+                <h2 className="text-4xl font-black mb-6 text-[var(--foreground)]">Overview</h2>
                 <div className="space-y-6 text-lg font-medium text-theme-muted leading-relaxed">
                   <p>
-                    <span className="font-black text-theme-primary text-2xl">$1.4 trillion</span> was invested in climate tech in 2023, marking a <span className="font-bold text-[var(--foreground)]">70% increase</span> from 2020. Breakthrough innovations in carbon capture, battery technology, green hydrogen, vertical farming, and AI-driven climate solutions are accelerating the transition to a sustainable future.
+                    This page covers five areas that get a lot of attention: carbon capture, batteries, green hydrogen, indoor farming and AI. Some are already in use. Others are still expensive or unproven at scale. Costs and project plans change quickly, so check the sources under each section before quoting a figure.
                   </p>
                   <p>
-                    These technologies aren't just reducing emissions—they're creating entirely new industries, generating <span className="font-bold text-[var(--foreground)]">65 million new jobs</span> by 2030 and unlocking <span className="font-bold text-[var(--foreground)]">$26 trillion</span> in economic opportunities by 2030 according to the ILO and Global Commission on the Economy and Climate.
+                    A 2018 report by the Global Commission on the Economy and Climate estimated that bold climate action could create <span className="font-bold text-[var(--foreground)]">over 65 million new low-carbon jobs</span> in 2030 and deliver <span className="font-bold text-[var(--foreground)]">$26 trillion</span> in economic benefits through 2030. These are projections, not results.
                   </p>
                 </div>
 
                 <Citation
-                  statistic="$1.4T climate tech investment in 2023"
+                  statistic="Jobs and economic estimates"
                   sources={[
-                    {
-                      title: "State of Climate Tech 2023",
-                      author: "PwC & London Stock Exchange Group",
-                      organization: "PwC Climate Tech Report",
-                      year: 2023,
-                      url: "https://www.pwc.com/gx/en/services/sustainability/publications/state-of-climate-tech.html"
-                    },
                     {
                       title: "World Employment and Social Outlook 2018: Greening with Jobs",
                       author: "International Labour Organization",
@@ -122,13 +115,13 @@ export default function EmergingTechPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-primary">Direct Air Capture (DAC)</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">Climeworks' Orca plant</span> in Iceland captures <span className="font-bold">4,000 tons of CO₂ annually</span>, storing it permanently in basalt rock formations where it mineralizes in 2 years.
+                      <span className="font-bold text-[var(--foreground)]">Climeworks&apos; Orca plant</span> in Iceland (2021) was designed to capture up to <span className="font-bold">4,000 tons of CO₂ a year</span>. The CO₂ is injected into basalt, where most of it turns to rock within about two years.
                     </p>
                     <p>
-                      Their new <span className="font-bold text-[var(--foreground)]">Mammoth facility</span> (2024) captures <span className="font-bold">36,000 tons/year</span>—a 9x scale-up. Target: <span className="font-bold">1 million tons/year by 2030</span>.
+                      Its larger <span className="font-bold text-[var(--foreground)]">Mammoth plant</span> (2024) is designed for up to <span className="font-bold">36,000 tons a year</span>. The company aims for megaton-scale capture by 2030.
                     </p>
                     <p className="text-theme-primary font-bold">
-                      💰 Cost declining from $600-$1,000/ton to target of $100/ton by 2030
+                      Direct air capture still costs several hundred dollars per ton. Many companies aim for about $100 per ton.
                     </p>
                   </div>
                 </CardContent>
@@ -139,13 +132,13 @@ export default function EmergingTechPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-accent">Point-Source Capture</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">NRG's Petra Nova</span> (Texas) captures <span className="font-bold">90% of CO₂</span> from coal plant flue gas—<span className="font-bold">1.6 million tons/year</span>.
+                      <span className="font-bold text-[var(--foreground)]">Petra Nova</span> (Texas) captured CO₂ from part of a coal plant&apos;s exhaust starting in 2017. It was shut down in 2020 when oil prices fell and restarted in 2023, which shows how much these projects depend on economics.
                     </p>
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">Carbon Engineering</span> partnered with Occidental to build world's largest DAC facility in Texas: <span className="font-bold">1 million tons CO₂/year by 2025</span>.
+                      <span className="font-bold text-[var(--foreground)]">Occidental</span>, which bought Carbon Engineering in 2023, is building a large direct air capture plant in Texas called Stratos.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      🌍 IEA projects 1.7 Gt CO₂/year capture needed by 2050 for net-zero
+                      The IEA&apos;s net-zero scenario relies on capturing billions of tons of CO₂ a year by 2050.
                     </p>
                   </div>
                 </CardContent>
@@ -194,7 +187,7 @@ export default function EmergingTechPage() {
               </div>
               <div>
                 <h2 className="text-5xl font-black text-[var(--foreground)]">ADVANCED BATTERY TECHNOLOGIES</h2>
-                <p className="text-xl font-semibold text-theme-muted mt-2">Next-generation energy storage revolutionizing renewables</p>
+                <p className="text-xl font-semibold text-theme-muted mt-2">Newer battery types being developed for cars and the grid</p>
               </div>
             </div>
 
@@ -204,9 +197,9 @@ export default function EmergingTechPage() {
                   <div className="text-4xl mb-4">🔋</div>
                   <h3 className="text-xl font-black mb-4 text-theme-primary">SOLID-STATE BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
-                    <p><span className="font-bold text-[var(--foreground)]">QuantumScape</span> (backed by VW) achieved <span className="font-bold">80% charge in 15 minutes</span> with <span className="font-bold">800+ cycles</span></p>
-                    <p><span className="font-bold">2-3x energy density</span> vs. lithium-ion = 500+ mile EV range</p>
-                    <p className="text-theme-primary font-bold">Commercialization: 2025-2027</p>
+                    <p>Companies such as <span className="font-bold text-[var(--foreground)]">QuantumScape</span> and Toyota are developing them</p>
+                    <p>Could hold <span className="font-bold">more energy per kilogram</span> than today&apos;s lithium-ion cells and charge faster</p>
+                    <p className="text-theme-primary font-bold">Not yet in mass-market cars as of 2024</p>
                   </div>
                 </CardContent>
               </Card>
@@ -217,8 +210,8 @@ export default function EmergingTechPage() {
                   <h3 className="text-xl font-black mb-4 text-theme-accent">SODIUM-ION BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p><span className="font-bold text-[var(--foreground)]">CATL</span> launched commercial sodium-ion cells: <span className="font-bold">160 Wh/kg energy density</span></p>
-                    <p><span className="font-bold">70% cheaper than lithium-ion</span>, abundant materials, safer chemistry</p>
-                    <p className="text-theme-accent font-bold">Perfect for grid storage & budget EVs</p>
+                    <p>Uses <span className="font-bold">cheaper, more common materials</span> than lithium-ion, but stores less energy per kilogram</p>
+                    <p className="text-theme-accent font-bold">Suited to grid storage and low-cost cars</p>
                   </div>
                 </CardContent>
               </Card>
@@ -228,33 +221,14 @@ export default function EmergingTechPage() {
                   <div className="text-4xl mb-4">🌊</div>
                   <h3 className="text-xl font-black mb-4 text-theme-secondary">FLOW BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
-                    <p><span className="font-bold text-[var(--foreground)]">ESS Inc.</span> iron flow batteries: <span className="font-bold">20,000+ cycle lifespan</span> (20-25 years)</p>
-                    <p>100% recyclable, no degradation, <span className="font-bold">scalable from kW to GW</span></p>
-                    <p className="text-theme-secondary font-bold">Ideal for long-duration storage (8-12 hrs)</p>
+                    <p><span className="font-bold text-[var(--foreground)]">ESS Inc.</span> says its iron flow batteries last for <span className="font-bold">tens of thousands of cycles</span></p>
+                    <p>Bulky, so better for fixed sites than vehicles</p>
+                    <p className="text-theme-secondary font-bold">Used for storing power over many hours</p>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card className="border-4 border-theme-primary bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_10%,var(--background))] to-[var(--background)]">
-              <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-primary">📊 Market Transformation</h3>
-                <div className="grid md:grid-cols-3 gap-8 text-center">
-                  <div>
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">89%</div>
-                    <p className="text-sm font-bold text-theme-muted">Battery cost decline since 2010 (now $139/kWh)</p>
-                  </div>
-                  <div>
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">1,200 GWh</div>
-                    <p className="text-sm font-bold text-theme-muted">Global battery production capacity by 2030</p>
-                  </div>
-                  <div>
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">$400B</div>
-                    <p className="text-sm font-bold text-theme-muted">Battery market value by 2030</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
 
             <div className="mt-8">
               <Citation
@@ -308,10 +282,10 @@ export default function EmergingTechPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-primary">Why Green Hydrogen Matters</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      Sectors like steel, cement, aviation, and shipping account for <span className="font-bold text-[var(--foreground)]">30% of global emissions</span> and are <span className="font-bold">extremely difficult to electrify</span>. Green hydrogen (produced via renewable-powered electrolysis) offers a zero-carbon solution.
+                      Sectors like steel, cement, aviation, and shipping account for <span className="font-bold text-[var(--foreground)]">a large share of global emissions</span> and are <span className="font-bold">hard to electrify</span>. Green hydrogen, made by splitting water with renewable electricity, could replace fossil fuels in some of them.
                     </p>
                     <p>
-                      <span className="font-bold text-theme-primary">1 kg of H₂</span> stores <span className="font-bold">3x more energy than gasoline</span> by weight and produces only water when burned.
+                      <span className="font-bold text-theme-primary">1 kg of H₂</span> holds <span className="font-bold">about 3 times more energy than gasoline</span> by weight, though it takes up far more space. Used in a fuel cell, its only exhaust is water.
                     </p>
                   </div>
                 </CardContent>
@@ -319,13 +293,13 @@ export default function EmergingTechPage() {
 
               <Card className="border-4 border-theme-accent">
                 <CardContent className="p-8">
-                  <h3 className="text-2xl font-black mb-4 text-theme-accent">Breakthrough Projects</h3>
+                  <h3 className="text-2xl font-black mb-4 text-theme-accent">Large Planned Projects</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      🇸🇦 <span className="font-bold text-[var(--foreground)]">NEOM Green Hydrogen</span> (Saudi Arabia): <span className="font-bold">650 tons/day by 2026</span>—world's largest plant powered by 4 GW solar+wind
+                      <span className="font-bold text-[var(--foreground)]">NEOM Green Hydrogen</span> (Saudi Arabia): a plant under construction, planned to run on solar and wind power. It would be one of the largest of its kind.
                     </p>
                     <p>
-                      🇦🇺 <span className="font-bold text-[var(--foreground)]">Asian Renewable Energy Hub</span> (Australia): <span className="font-bold">26 GW renewable capacity</span> producing 1.75 million tons H₂/year for export to Asia
+                      <span className="font-bold text-[var(--foreground)]">Asian Renewable Energy Hub</span> (Australia): a proposed project that would use large wind and solar farms to make hydrogen for export. Plans have changed several times.
                     </p>
                   </div>
                 </CardContent>
@@ -334,7 +308,7 @@ export default function EmergingTechPage() {
 
             <Card className="border-4 border-theme-secondary bg-gradient-to-br from-[color-mix(in_srgb,var(--secondary)_10%,var(--background))] to-[var(--background)]">
               <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-secondary">📈 Cost Trajectory</h3>
+                <h3 className="text-3xl font-black mb-6 text-theme-secondary">Rough Costs</h3>
                 <div className="space-y-4 text-lg font-medium text-theme-muted">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--foreground)]">Today (2024):</span>
@@ -350,7 +324,7 @@ export default function EmergingTechPage() {
                   </div>
                 </div>
                 <p className="mt-6 text-sm font-bold text-theme-muted">
-                  IEA projects green H₂ production costs will fall <span className="text-theme-primary">70-85%</span> by 2050 due to electrolyzer cost reductions and cheap renewable electricity
+                  These are rough ranges. Real costs depend heavily on the price of electricity and of electrolyzers.
                 </p>
               </CardContent>
             </Card>
@@ -397,23 +371,23 @@ export default function EmergingTechPage() {
               </div>
               <div>
                 <h2 className="text-5xl font-black text-[var(--foreground)]">VERTICAL FARMING & AGTECH</h2>
-                <p className="text-xl font-semibold text-theme-muted mt-2">Growing more food with 95% less water and 99% less land</p>
+                <p className="text-xl font-semibold text-theme-muted mt-2">Growing food indoors and using data to farm more precisely</p>
               </div>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8 mb-8">
               <Card className="border-4 border-theme-primary">
                 <CardContent className="p-8">
-                  <h3 className="text-2xl font-black mb-4 text-theme-primary">Vertical Farming Revolution</h3>
+                  <h3 className="text-2xl font-black mb-4 text-theme-primary">Vertical Farming</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">AeroFarms</span> (New Jersey) grows leafy greens in <span className="font-bold">95% less water</span> and <span className="font-bold">390x higher yield per sq ft</span> than field farming using LED lighting and aeroponics.
+                      Indoor farms such as <span className="font-bold text-[var(--foreground)]">AeroFarms</span> (New Jersey) grow leafy greens in stacked trays under LED light. They use <span className="font-bold">much less water and land</span> than field farms, by the companies&apos; own figures.
                     </p>
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">Plenty Unlimited</span> (backed by Bezos, SoftBank) operates <span className="font-bold">year-round farms near cities</span>, cutting food miles by <span className="font-bold">90%</span> and eliminating pesticides entirely.
+                      They can grow <span className="font-bold">year-round near cities</span>, but electricity for lighting is expensive. AeroFarms filed for bankruptcy in 2023, and other indoor farm companies have struggled too.
                     </p>
                     <p className="text-theme-primary font-bold">
-                      🌱 Harvest every 14-21 days vs. 60-90 days in fields
+                      Best suited to fast-growing greens and herbs, not staple crops.
                     </p>
                   </div>
                 </CardContent>
@@ -424,38 +398,19 @@ export default function EmergingTechPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-accent">Precision Agriculture AI</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">John Deere's See & Spray</span> uses computer vision to apply herbicides only where weeds exist, reducing chemical use by <span className="font-bold">77%</span>.
+                      <span className="font-bold text-[var(--foreground)]">John Deere's See & Spray</span> uses cameras to spray herbicide only where it sees weeds, which <span className="font-bold">cuts the amount of chemical used</span>.
                     </p>
                     <p>
-                      <span className="font-bold text-[var(--foreground)]">Climate FieldView</span> uses satellite imagery, soil sensors, and AI to optimize irrigation, fertilizer, and planting—increasing yields <span className="font-bold">10-15%</span> while cutting inputs <span className="font-bold">20-30%</span>.
+                      Farm software such as <span className="font-bold text-[var(--foreground)]">Climate FieldView</span> combines satellite images and field data to help plan planting, watering and fertilizer.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      🚜 Autonomous tractors reduce labor costs 30-50%
+                      Self-driving tractors are being tested to reduce labor needs.
                     </p>
                   </div>
                 </CardContent>
               </Card>
             </div>
 
-            <Card className="border-4 border-theme-secondary bg-gradient-to-br from-[color-mix(in_srgb,var(--secondary)_10%,var(--background))] to-[var(--background)]">
-              <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-secondary">🌍 Global Impact Potential</h3>
-                <div className="grid md:grid-cols-3 gap-8">
-                  <div className="text-center">
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">$24.8B</div>
-                    <p className="text-sm font-bold text-theme-muted">Vertical farming market by 2030 (CAGR 24.8%)</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">4 Billion</div>
-                    <p className="text-sm font-bold text-theme-muted">People fed if 10% of crops moved to vertical farms</p>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-5xl font-black text-[var(--foreground)] mb-2">99%</div>
-                    <p className="text-sm font-bold text-theme-muted">Less land needed vs. traditional agriculture</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
 
             <div className="mt-8">
               <Citation
@@ -509,9 +464,9 @@ export default function EmergingTechPage() {
                   <div className="text-4xl mb-4">🔬</div>
                   <h3 className="text-xl font-black mb-4 text-theme-primary">Materials Discovery</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
-                    <p><span className="font-bold text-[var(--foreground)]">DeepMind's GNoME</span> discovered <span className="font-bold">2.2 million new materials</span> using AI—more than humanity had found in 250 years</p>
-                    <p><span className="font-bold">800+ verified</span> for batteries, solar cells, catalysts</p>
-                    <p className="text-theme-primary font-bold">Accelerates R&D by 10-100x</p>
+                    <p><span className="font-bold text-[var(--foreground)]">Google DeepMind&apos;s GNoME</span> (2023) predicted about <span className="font-bold">2.2 million new crystal structures</span>, of which roughly 380,000 were judged likely to be stable</p>
+                    <p>Other labs have since made a few hundred of them. Whether they prove useful for batteries or solar cells is still being tested</p>
+                    <p className="text-theme-primary font-bold">Can narrow down which materials are worth testing in a lab</p>
                   </div>
                 </CardContent>
               </Card>
@@ -522,8 +477,8 @@ export default function EmergingTechPage() {
                   <h3 className="text-xl font-black mb-4 text-theme-accent">Grid Optimization</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p><span className="font-bold text-[var(--foreground)]">Google DeepMind</span> AI reduced data center cooling energy by <span className="font-bold">40%</span></p>
-                    <p>Smart grid AI from <span className="font-bold">AutoGrid</span> cuts renewable curtailment by <span className="font-bold">30%</span></p>
-                    <p className="text-theme-accent font-bold">Predicts demand with 99% accuracy</p>
+                    <p>Grid operators use forecasting software to plan for changing wind and solar output</p>
+                    <p className="text-theme-accent font-bold">Better forecasts mean less backup power is needed</p>
                   </div>
                 </CardContent>
               </Card>
@@ -533,9 +488,9 @@ export default function EmergingTechPage() {
                   <div className="text-4xl mb-4">🌍</div>
                   <h3 className="text-xl font-black mb-4 text-theme-secondary">Climate Modeling</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
-                    <p><span className="font-bold text-[var(--foreground)]">Microsoft's AI for Earth</span> grants $50M+ to 600+ projects using AI for climate</p>
-                    <p>AI models predict extreme weather <span className="font-bold">5-7 days earlier</span> with <span className="font-bold">90%+ accuracy</span></p>
-                    <p className="text-theme-secondary font-bold">Satellite imagery + AI detects deforestation in real-time</p>
+                    <p><span className="font-bold text-[var(--foreground)]">Microsoft&apos;s AI for Earth</span> program (2017) committed $50 million over five years to AI projects on climate and nature</p>
+                    <p>Machine-learning weather models such as Google DeepMind&apos;s GraphCast (2023) have <span className="font-bold">matched or beaten</span> traditional forecasts on many measures</p>
+                    <p className="text-theme-secondary font-bold">Satellite images and AI can flag new deforestation within days</p>
                   </div>
                 </CardContent>
               </Card>
@@ -543,28 +498,10 @@ export default function EmergingTechPage() {
 
             <Card className="border-4 border-theme-primary bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_10%,var(--background))] to-[var(--background)]">
               <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-primary">🚀 AI Climate Impact Projections</h3>
+                <h3 className="text-3xl font-black mb-6 text-theme-primary">AI Climate Impact Projections</h3>
                 <p className="text-lg font-medium text-theme-muted mb-6">
-                  According to PwC, AI applications could reduce global GHG emissions by <span className="font-black text-2xl text-[var(--foreground)]">4% by 2030</span>—equivalent to <span className="font-bold text-[var(--foreground)]">2.4 Gt CO₂e</span>, matching the annual emissions of Australia, Canada, and Japan combined.
+                  A 2019 report by PwC for Microsoft estimated that AI used for environmental purposes could cut global greenhouse gas emissions by <span className="font-black text-2xl text-[var(--foreground)]">up to 4% by 2030</span>, or about <span className="font-bold text-[var(--foreground)]">2.4 Gt CO₂e</span>. That is a modelled estimate, not a measured result.
                 </p>
-                <div className="grid md:grid-cols-4 gap-6 text-center">
-                  <div>
-                    <div className="text-3xl font-black text-theme-primary mb-2">1.5-3.0%</div>
-                    <p className="text-sm font-bold text-theme-muted">Transportation</p>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-black text-theme-primary mb-2">0.7-1.5%</div>
-                    <p className="text-sm font-bold text-theme-muted">Energy</p>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-black text-theme-primary mb-2">0.5-1.2%</div>
-                    <p className="text-sm font-bold text-theme-muted">Agriculture</p>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-black text-theme-primary mb-2">0.4-0.7%</div>
-                    <p className="text-sm font-bold text-theme-muted">Buildings</p>
-                  </div>
-                </div>
               </CardContent>
             </Card>
 
@@ -604,7 +541,7 @@ export default function EmergingTechPage() {
       <section className="py-24 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-5xl font-black text-center mb-16 text-[var(--foreground)]">MORE BREAKTHROUGH INNOVATIONS</h2>
+            <h2 className="text-5xl font-black text-center mb-16 text-[var(--foreground)]">OTHER AREAS TO READ ABOUT</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 { icon: Recycle, title: 'Circular Economy Tech', desc: 'Chemical recycling, bio-plastics' },
@@ -631,9 +568,9 @@ export default function EmergingTechPage() {
       <section className="py-32 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">JOIN THE INNOVATION REVOLUTION</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              These technologies are scaling NOW. Be part of the exponential transformation.
+              Most of these technologies are still early. Your own footprint is something you can measure today.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {SHOP_PAGES_LIVE && (
@@ -645,7 +582,7 @@ export default function EmergingTechPage() {
               )}
               <Link href="/tools/carbon-calculator">
                 <button className="text-xl px-12 py-8 border-4 border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] font-black rounded-xl">
-                  CALCULATE YOUR IMPACT
+                  CARBON CALCULATOR
                 </button>
               </Link>
             </div>

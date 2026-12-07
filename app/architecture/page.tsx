@@ -218,7 +218,7 @@ export default function ArchitecturePage() {
               transition={{ delay: 0.2 }}
               className="text-xl sm:text-2xl font-light text-[var(--muted-foreground)] mb-10 mt-4 tracking-wide"
             >
-              Master Architectural Elements Through Play
+              Learn columns, arches, vaults and other building elements through drawings, games and quizzes
             </motion.p>
 
             {/* Stats */}
@@ -278,15 +278,15 @@ export default function ArchitecturePage() {
             >
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
                 <Mic className="w-4 h-4 text-amber-500" />
-                <span className="text-xs font-medium tracking-[0.15em] uppercase text-amber-500">Coming Soon</span>
+                <span className="text-xs font-medium tracking-[0.15em] uppercase text-amber-500">Planned</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-3 tracking-tight">
                 Guest Speaker Series
               </h2>
               <SectionDivider variant="ornate" />
               <p className="text-base text-[var(--muted-foreground)] max-w-lg mx-auto mt-3 font-light leading-relaxed">
-                We&apos;re bringing in scholars, architects, and historians for live talks
-                on the stories behind the world&apos;s most significant structures.
+                We would like to host live talks on the history behind well-known buildings.
+                Nothing is scheduled yet. These are topics we have in mind.
               </p>
             </motion.div>
 
@@ -341,8 +341,8 @@ export default function ArchitecturePage() {
                       <CalendarDays className="w-5 h-5 text-white" />
                     </div>
                     <div className="text-left">
-                      <p className="font-semibold text-sm text-[var(--foreground)]">Speakers announced soon</p>
-                      <p className="text-xs text-[var(--muted-foreground)]">Free for all community members</p>
+                      <p className="font-semibold text-sm text-[var(--foreground)]">No speakers booked yet</p>
+                      <p className="text-xs text-[var(--muted-foreground)]">Talks would be free to attend</p>
                     </div>
                   </div>
                 </CardContent>
@@ -508,7 +508,7 @@ export default function ArchitecturePage() {
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-500 text-xs font-medium tracking-wide uppercase mb-4">
                   <Zap className="w-3.5 h-3.5" />
-                  Unique Feature
+                  Ghost Mode
                 </div>
                 <h2 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-2 tracking-tight">
                   Ghost Racing
@@ -664,7 +664,7 @@ export default function ArchitecturePage() {
               viewport={{ once: true }}
               className="text-xs font-medium tracking-[0.2em] uppercase text-purple-500 mb-3"
             >
-              Your Journey
+              Two Ways to Play
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -703,7 +703,7 @@ export default function ArchitecturePage() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-lg font-bold text-[var(--foreground)] group-hover:text-amber-500 transition-colors truncate">
-                          Timeline Journey
+                          Timeline
                         </h3>
                         <p className="text-xs text-amber-500 font-medium tracking-wide">Ancient to Modern</p>
                       </div>
@@ -750,7 +750,7 @@ export default function ArchitecturePage() {
                       across all periods and avoiding pattern memorization.
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {['Varied', 'Challenging', 'Adaptive', 'Comprehensive'].map((tag) => (
+                      {['Varied', 'All eras', 'All regions', 'Mixed'].map((tag) => (
                         <span key={tag} className="text-[11px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 font-medium">
                           {tag}
                         </span>
@@ -838,12 +838,12 @@ export default function ArchitecturePage() {
               <Award className="w-7 h-7 text-white" />
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-3 tracking-tight">
-              Ready to Master Architecture?
+              Start Playing
             </h2>
             <SectionDivider variant="subtle" />
             <p className="text-base text-[var(--muted-foreground)] mb-8 mt-3 font-light leading-relaxed">
               Start with a quick flashcard round or dive deep into the element library.
-              Your progress is saved automatically.
+              Sign in to save your progress.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link href="/architecture/play/flashcard">

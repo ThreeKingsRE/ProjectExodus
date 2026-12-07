@@ -35,7 +35,7 @@ const STEPS = [
     icon: Sparkles,
     gradient: 'from-indigo-500 via-blue-400 to-cyan-500',
     color: 'text-indigo-400',
-    description: 'Plant the seed of your vision'
+    description: 'Name the initiative and say what it is for'
   },
   {
     id: 2,
@@ -44,7 +44,7 @@ const STEPS = [
     icon: Shield,
     gradient: 'from-blue-500 via-cyan-400 to-teal-500',
     color: 'text-cyan-400',
-    description: 'Establish your project foundation'
+    description: 'Pick a category, status and visibility'
   },
   {
     id: 3,
@@ -53,7 +53,7 @@ const STEPS = [
     icon: Eye,
     gradient: 'from-violet-500 via-purple-400 to-fuchsia-500',
     color: 'text-violet-400',
-    description: 'Design your ecosystem architecture'
+    description: 'Add sub-projects and a theme'
   },
   {
     id: 4,
@@ -62,7 +62,7 @@ const STEPS = [
     icon: Compass,
     gradient: 'from-emerald-500 via-teal-400 to-cyan-500',
     color: 'text-emerald-400',
-    description: 'Visualize your project roadmap'
+    description: 'Sketch a mind map of tasks and ideas (optional)'
   },
   {
     id: 5,
@@ -71,7 +71,7 @@ const STEPS = [
     icon: Heart,
     gradient: 'from-pink-500 via-rose-400 to-red-400',
     color: 'text-rose-400',
-    description: 'Configure collaboration & team settings'
+    description: 'Choose collaboration settings'
   },
   {
     id: 6,
@@ -80,7 +80,7 @@ const STEPS = [
     icon: Flame,
     gradient: 'from-orange-500 via-red-400 to-pink-500',
     color: 'text-orange-400',
-    description: 'Review and bring your vision to life'
+    description: 'Review and publish'
   }
 ]
 
@@ -521,7 +521,7 @@ export default function NewProjectPage() {
       const data = await res.json()
 
       if (data.success) {
-        setSubmitMessage('Project created successfully! Launching your ecosystem...')
+        setSubmitMessage('Initiative created. Opening it now...')
         try { if (draftKey) localStorage.removeItem(draftKey) } catch { /* Publishing succeeded even if device storage is unavailable. */ }
         setTimeout(() => {
           router.push(`/community/projects/${slug}`)
@@ -755,11 +755,11 @@ export default function NewProjectPage() {
               <div className="inline-flex items-center gap-2 mb-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--primary)]/20">
                 <Rocket className="w-3.5 h-3.5 text-theme-primary" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-theme-primary">
-                  Project Creation Wizard
+                  New Initiative
                 </span>
               </div>
               <h1 className="text-2xl font-bold bg-gradient-to-r from-[var(--foreground)] via-[var(--primary)] to-[var(--foreground)] bg-clip-text text-transparent mb-1">
-                Build Your Ecosystem
+                Start an Initiative
               </h1>
               <p className="text-sm text-theme-muted font-medium">
                 Step {currentStep} of {STEPS.length}: {currentStepData.description}
@@ -873,7 +873,7 @@ export default function NewProjectPage() {
                             type="text"
                             value={tagline}
                             onChange={(e) => setTagline(e.target.value)}
-                            placeholder="A punchy one-liner that captures your vision..."
+                            placeholder="One sentence on what this initiative is..."
                             maxLength={80}
                             className="w-full px-3 py-2 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold focus:border-theme-primary focus:outline-none transition-colors"
                           />
@@ -904,7 +904,7 @@ export default function NewProjectPage() {
                           <textarea
                             value={mission}
                             onChange={(e) => setMission(e.target.value)}
-                            placeholder="Optional: Your guiding principles and long-term impact vision..."
+                            placeholder="Optional: what you hope this leads to in the long run..."
                             maxLength={300}
                             rows={2}
                             className="w-full px-3 py-2 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold focus:border-theme-primary focus:outline-none transition-colors resize-none"
@@ -1000,7 +1000,7 @@ export default function NewProjectPage() {
                             <div className="p-6 border-2 border-dashed border-[var(--border)] rounded-lg text-center">
                               <Sparkles className="w-8 h-8 mx-auto mb-2 text-theme-muted" />
                               <p className="text-xs text-theme-muted">
-                                Add images that inspire your project vision
+                                Add reference images for the initiative
                               </p>
                             </div>
                           )}
@@ -1771,10 +1771,10 @@ export default function NewProjectPage() {
                             </div>
                             <div>
                               <h3 className="text-sm font-bold text-[var(--foreground)] mb-1">
-                                Ready to Launch Your Project!
+                                Ready to Publish
                               </h3>
                               <p className="text-xs text-theme-muted leading-relaxed">
-                                Review your project settings and bring your vision to life.
+                                Check your settings below, then publish.
                               </p>
                             </div>
                           </div>

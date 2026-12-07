@@ -10,7 +10,6 @@ import {
   ShoppingBag,
   Utensils,
   Zap,
-  TreePine,
   Wind,
   Sun,
   Heart,
@@ -28,7 +27,7 @@ export default function SustainabilityGuidePage() {
       icon: Recycle,
       title: 'Reduce, Reuse, Recycle',
       slug: 'waste-reduction',
-      description: 'Master the art of waste reduction and zero-waste living',
+      description: 'Ways to throw away less',
       tips: [
         'Start with a waste audit to understand what you throw away',
         'Replace single-use items with reusable alternatives',
@@ -54,7 +53,7 @@ export default function SustainabilityGuidePage() {
       icon: Droplet,
       title: 'Water Conservation',
       slug: 'water',
-      description: 'Protect our most precious resource',
+      description: 'Use less water at home',
       tips: [
         'Fix leaks promptly - a dripping faucet wastes gallons daily',
         'Install low-flow showerheads and faucet aerators',
@@ -67,7 +66,7 @@ export default function SustainabilityGuidePage() {
       icon: Utensils,
       title: 'Sustainable Eating',
       slug: 'food',
-      description: 'Make eco-friendly food choices',
+      description: 'Food choices with a smaller footprint',
       tips: [
         'Buy local, seasonal produce to reduce transportation emissions',
         'Reduce meat consumption - try Meatless Mondays',
@@ -80,7 +79,7 @@ export default function SustainabilityGuidePage() {
       icon: ShoppingBag,
       title: 'Conscious Consumption',
       slug: 'shopping',
-      description: 'Shop mindfully and support sustainable businesses',
+      description: 'Buy less, and buy things that last',
       tips: [
         'Buy quality items that last rather than cheap disposable goods',
         'Support businesses with transparent sustainability practices',
@@ -93,7 +92,7 @@ export default function SustainabilityGuidePage() {
       icon: Home,
       title: 'Green Living Spaces',
       slug: 'home',
-      description: 'Create an eco-friendly home environment',
+      description: 'A healthier, more efficient home',
       tips: [
         'Use natural, non-toxic cleaning products',
         'Choose sustainable materials for furniture and decor',
@@ -104,57 +103,36 @@ export default function SustainabilityGuidePage() {
     }
   ]
 
-  const impactStats = [
-    {
-      icon: TreePine,
-      stat: '15+ Tons',
-      label: 'CO₂ Reduced by our community',
-      color: 'primary'
-    },
-    {
-      icon: Recycle,
-      stat: '50K+ lbs',
-      label: 'Waste diverted from landfills',
-      color: 'accent'
-    },
-    {
-      icon: Users,
-      stat: '10,000+',
-      label: 'People taking action',
-      color: 'secondary'
-    }
-  ]
-
   const quickWins = [
     {
       icon: ShoppingBag,
       action: 'Bring reusable bags',
-      impact: 'Save 500+ plastic bags per year'
+      impact: 'Fewer single-use bags thrown away'
     },
     {
       icon: Droplet,
       action: 'Take shorter showers',
-      impact: 'Save 2,500+ gallons annually'
+      impact: 'Less water, and less energy to heat it'
     },
     {
       icon: Utensils,
       action: 'Meal plan weekly',
-      impact: 'Reduce food waste by 40%'
+      impact: 'Less food thrown out'
     },
     {
       icon: Zap,
       action: 'Switch to LEDs',
-      impact: 'Cut lighting costs by 75%'
+      impact: 'LEDs use at least 75% less energy (DOE)'
     },
     {
       icon: Recycle,
       action: 'Start composting',
-      impact: 'Divert 30% of household waste'
+      impact: 'Food and yard scraps are over 30% of US trash (EPA)'
     },
     {
       icon: Home,
       action: 'Use natural cleaners',
-      impact: 'Eliminate toxic chemicals'
+      impact: 'Fewer harsh chemicals at home'
     }
   ]
 
@@ -174,7 +152,7 @@ export default function SustainabilityGuidePage() {
               SUSTAINABILITY GUIDE
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Your comprehensive resource for living a more sustainable, eco-conscious life
+              Practical habits for using less energy, water and stuff at home
             </p>
           </div>
         </div>
@@ -194,17 +172,15 @@ export default function SustainabilityGuidePage() {
                     </h2>
                     <div className="space-y-4 text-base font-medium text-theme-muted leading-relaxed">
                       <p>
-                        Every day, our choices impact the planet. From the products we buy to the energy we use,
-                        each decision creates ripples that affect our environment, communities, and future generations.
+                        This guide collects everyday habits that cut waste, energy and water use. Some save money,
+                        some take a bit more effort.
                       </p>
                       <p>
-                        Sustainable living isn't about perfection - it's about progress. Small, consistent changes
-                        in our daily habits can lead to significant positive impacts over time. Whether you're just
-                        starting your sustainability journey or looking to deepen your commitment, this guide will
-                        help you make informed, impactful choices.
+                        You do not need to do everything at once. Pick a few changes that fit your life and keep them up.
+                        For bigger decisions, like solar panels or a new heating system, read the topic pages.
                       </p>
                       <p>
-                        Remember: <span className="font-black text-[var(--foreground)]">Every action matters. Every person counts.</span>
+                        Individual habits help, but <span className="font-black text-[var(--foreground)]">the largest cuts usually come from homes, transport and energy systems</span>, so the topic pages cover those too.
                       </p>
                     </div>
                   </div>
@@ -220,10 +196,10 @@ export default function SustainabilityGuidePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">
-              QUICK WINS - START TODAY
+              QUICK WINS
             </h2>
             <p className="text-lg font-semibold text-theme-muted">
-              Simple actions with immediate impact
+              Simple things you can start this week
             </p>
           </div>
 
@@ -256,10 +232,10 @@ export default function SustainabilityGuidePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">
-              COMPREHENSIVE GUIDE TOPICS
+              GUIDE TOPICS
             </h2>
             <p className="text-lg font-semibold text-theme-muted">
-              Deep dive into key areas of sustainable living
+              Tips grouped by area
             </p>
           </div>
 
@@ -298,30 +274,6 @@ export default function SustainabilityGuidePage() {
         </div>
       </section>
 
-      {/* Impact Stats */}
-      <section className="py-20 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-black mb-4">OUR COLLECTIVE IMPACT</h2>
-            <p className="text-xl font-semibold opacity-90">
-              Together, we're making a real difference
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {impactStats.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[var(--primary-foreground)] bg-opacity-20 flex items-center justify-center backdrop-blur-sm">
-                  <stat.icon className="w-10 h-10" />
-                </div>
-                <div className="text-5xl font-black mb-3">{stat.stat}</div>
-                <p className="text-lg font-semibold opacity-90">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Advanced Topics */}
       <section className="py-20 bg-[var(--muted)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -331,7 +283,7 @@ export default function SustainabilityGuidePage() {
                 TAKE IT FURTHER
               </h2>
               <p className="text-lg font-semibold text-theme-muted">
-                Ready to deepen your impact? Explore these advanced topics
+                Topics for after the basics
               </p>
             </div>
 
@@ -388,19 +340,19 @@ export default function SustainabilityGuidePage() {
             <Card className="border-4 border-theme-primary shadow-xl">
               <CardHeader>
                 <CardTitle className="text-3xl font-black text-center text-[var(--foreground)]">
-                  CONTINUE YOUR LEARNING
+                  KEEP READING
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-8">
                 <p className="text-center text-lg font-semibold text-theme-muted mb-8">
-                  This guide is just the beginning. Explore these resources to learn more:
+                  Other places on the site to learn more:
                 </p>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="p-6 rounded-lg bg-[var(--muted)]">
                     <Lightbulb className="w-8 h-8 text-theme-primary mb-3" />
                     <h4 className="font-black text-lg mb-2 text-[var(--foreground)]">Articles & Guides</h4>
                     <p className="text-sm font-medium text-theme-muted mb-4">
-                      Browse our library of in-depth articles on sustainability topics
+                      Articles and topic textbooks on sustainability
                     </p>
                     <Link href="/learn">
                       <Button className="w-full font-black">
@@ -412,7 +364,7 @@ export default function SustainabilityGuidePage() {
                     <Users className="w-8 h-8 text-theme-accent mb-3" />
                     <h4 className="font-black text-lg mb-2 text-[var(--foreground)]">Join the Community</h4>
                     <p className="text-sm font-medium text-theme-muted mb-4">
-                      Connect with others on the same journey and share experiences
+                      Ask questions and share what has worked for you
                     </p>
                     <Link href="/community">
                       <Button variant="outline" className="w-full font-black border-2">
@@ -436,10 +388,10 @@ export default function SustainabilityGuidePage() {
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent'
             }}>
-              START YOUR JOURNEY TODAY
+              PICK ONE THING
             </h2>
             <p className="text-xl font-semibold text-theme-muted">
-              Small steps lead to big changes. Begin with one action today.
+              Choose one habit from the list above and try it for a month.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               {SHOP_PAGES_LIVE && (

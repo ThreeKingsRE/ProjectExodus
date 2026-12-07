@@ -97,7 +97,7 @@ export default function Home() {
         <FlyingBirds />
       </Suspense>
 
-      {/* Hero Section - BOLD & EXPERIMENTAL */}
+      {/* Hero Section */}
       <section className="relative min-h-[60vh] h-[85vh] md:h-[85vh] flex items-start justify-center overflow-hidden pt-5">
         {/* Daytime: Sun Ray Gradient Background - Subtle with slight prominence */}
         <div className="absolute inset-0 z-0 day-only" style={{
@@ -184,7 +184,7 @@ export default function Home() {
               fontWeight: 600,
               lineHeight: 1.3
             }}>
-              Building sustainable infrastructure for <span style={{
+              A student-run project on sustainable <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -270,9 +270,9 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-6 md:mb-20">
-              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-black mb-2 md:mb-6 text-[var(--foreground)]">OUR TEAM STRUCTURE</h2>
+              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-black mb-2 md:mb-6 text-[var(--foreground)]">PLANNED STRUCTURE</h2>
               <p className="text-base md:text-xl font-semibold text-theme-muted">
-                Building the future together through collaborative leadership
+                How we plan to organize the project as more people join. These groups are not set up yet.
               </p>
             </div>
 
@@ -288,7 +288,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
                   <p className="text-sm md:text-base font-bold text-theme-muted">
-                    Our Senate - Collaborative prosumer decision-making body guiding strategic direction
+                    Planned: a group of members who would vote on the project&apos;s direction. Today, Round Table is the name of the site&apos;s discussion forum.
                   </p>
                 </CardContent>
               </Card>
@@ -304,7 +304,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
                   <p className="text-sm md:text-base font-bold text-theme-muted">
-                    Innovation, Technology & Justice - Driving our technical and ethical initiatives
+                    Innovation, Technology &amp; Justice. Planned: a committee to review the technical and ethical side of each initiative.
                   </p>
                 </CardContent>
               </Card>
@@ -320,7 +320,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
                   <p className="text-sm md:text-base font-bold text-theme-muted">
-                    Business Operations - Managing partnerships, growth, and sustainability
+                    Business Operations. Planned: a group to handle funding, budgets and outside contacts.
                   </p>
                 </CardContent>
               </Card>
@@ -340,7 +340,7 @@ export default function Home() {
               <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[var(--primary)] to-transparent" />
             </div>
 
-            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-black text-center mb-4 md:mb-8 text-[var(--foreground)]">OUR PHILOSOPHY</h2>
+            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-black text-center mb-4 md:mb-8 text-[var(--foreground)]">WHAT WE DO</h2>
 
             {/* Decorative framed content */}
             <div className="relative">
@@ -351,63 +351,32 @@ export default function Home() {
               <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[var(--primary)]/30" />
 
               <div className="px-5 py-8 md:px-8 md:py-12 text-center space-y-4 md:space-y-6">
-                {/* Core message */}
-                <p className="text-lg sm:text-2xl font-serif italic text-[var(--foreground)] leading-relaxed">
-                  "Every action we take today becomes the foundation for tomorrow."
-                </p>
-
-                {/* The seed metaphor */}
                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  When you <span className="font-bold text-[var(--foreground)]" style={{
-                    background: 'linear-gradient(135deg, #36763d, #357777)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    fontWeight: 900
-                  }}>plant a seed</span>, it grows into a tree.
-                  Everyone who encounters that tree interacts with it differently.
+                  Project Exodus is a small student-run project with a few volunteer collaborators.
+                  The site is where we write up proposals, build learning material and talk them through in the open.
                 </p>
 
-                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  Some find shade. Others find fruit. Some find shelter.
-                  But the tree stands as a testament to <span className="font-bold text-[var(--foreground)]">the seed that was planted with intention</span>.
-                </p>
-
-                {/* The Covenant */}
-                <div className="pt-6 space-y-4">
-                  <h3 className="text-lg font-black text-[var(--primary)] uppercase tracking-wider">
-                    Our Covenant
-                  </h3>
-
+                <div className="pt-2 space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
                     <div className="p-4 bg-[var(--card)] rounded-xl border border-[var(--border)]">
-                      <p className="font-bold text-[var(--foreground)] mb-1">We Build With:</p>
+                      <p className="font-bold text-[var(--foreground)] mb-1">On the site today:</p>
                       <ul className="text-sm text-[var(--muted-foreground)] space-y-1">
-                        <li>• Purpose in every innovation</li>
-                        <li>• Care in every partnership</li>
-                        <li>• Intention in every decision</li>
+                        <li>• Initiatives, such as the Riverknoll Renewal proposal</li>
+                        <li>• Exodology lessons and sustainability learning pages</li>
+                        <li>• A discussion forum and public meeting listings</li>
                       </ul>
                     </div>
 
                     <div className="p-4 bg-[var(--card)] rounded-xl border border-[var(--border)]">
-                      <p className="font-bold text-[var(--foreground)] mb-1">We Share With:</p>
+                      <p className="font-bold text-[var(--foreground)] mb-1">Not done yet:</p>
                       <ul className="text-sm text-[var(--muted-foreground)] space-y-1">
-                        <li>• Transparency in every action</li>
-                        <li>• Generosity in every harvest</li>
-                        <li>• Vision for every tomorrow</li>
+                        <li>• Riverknoll Renewal is a proposal, not approved by RIT</li>
+                        <li>• Exodology is not accredited by any university</li>
+                        <li>• The shop is switched off</li>
                       </ul>
                     </div>
                   </div>
                 </div>
-
-                {/* Final statement */}
-                <p className="text-base text-[var(--muted-foreground)] italic pt-4">
-                  Planted with purpose, grown with care, shared with all.
-                </p>
-
-                {/* Attribution */}
-                <p className="text-xs text-[var(--muted-foreground)]/60 tracking-widest uppercase pt-4">
-                  — The Project Exodus Vision
-                </p>
               </div>
             </div>
 
@@ -436,10 +405,10 @@ export default function Home() {
               lineHeight: 1.1,
               marginBottom: '1.25rem'
             }}>
-              READY TO START YOUR SUSTAINABLE JOURNEY?
+              WANT TO TAKE PART?
             </h2>
             <p className="text-base md:text-2xl font-semibold mb-8 md:mb-12 opacity-90 text-[var(--primary-foreground)]">
-              Every choice matters. Every action counts. Join us today.
+              Make a free account to post in discussions, comment on initiatives and track your lessons.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 md:gap-6 justify-center">
               <Link

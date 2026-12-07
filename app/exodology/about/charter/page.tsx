@@ -116,9 +116,9 @@ export default function CharterPage() {
           {/* Related Documents */}
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {[
-              { href: '/exodology/about/timeline', title: 'Historical Timeline', desc: 'Evolution of the discipline' },
-              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Professional standards' },
-              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'Academic conventions' }
+              { href: '/exodology/about/timeline', title: 'Timeline', desc: 'Older fields it draws on' },
+              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Draft standards for learners' },
+              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'How to write about Exodology' }
             ].map((item, i) => (
               <motion.div
                 key={item.href}

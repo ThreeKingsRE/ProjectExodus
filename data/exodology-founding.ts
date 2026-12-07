@@ -7,14 +7,12 @@
 
 export const exodologyCharter = {
   title: 'The Charter of Exodology',
-  subtitle: 'Founding Principles for the Study and Practice of Ethical Exit',
-  preamble: `Recognizing that humanity faces unprecedented challenges requiring fundamental transformations of social, technical, and ecological systems;
+  subtitle: 'What Exodology Is For and the Principles It Follows',
+  preamble: `Some food, water, energy, housing and economic systems stop serving the people who depend on them, and reform from inside does not always work.
 
-Acknowledging that existing disciplines, while valuable, often study systems in isolation or assume stability rather than change;
+Older fields study how systems change and how they fail. Fewer ask when leaving a system is the right choice, and how to leave without harming the people who stay.
 
-Understanding that intentional, ethical transitions are possible but require systematic study, rigorous methods, and principled practice;
-
-We hereby establish Exodology as a distinct discipline dedicated to the scholarly study and ethical practice of exit: leaving, and helping others leave, systems that no longer serve people or the planet.`,
+This charter is a working draft written for Projxodus. It proposes Exodology as a field of its own: the study and practice of exit, meaning leaving, and helping others leave, systems that no longer serve people or the planet. It is not adopted by any university or professional body.`,
 
   articles: [
     {
@@ -36,15 +34,15 @@ The scope of Exodology encompasses:
       title: 'Core Commitments',
       content: `Exodology commits to:
 
-**Rigor**: Employing systematic methods of observation, analysis, and validation in the study of transitions.
+**Rigor**: Using careful observation and checking claims against evidence.
 
-**Integration**: Drawing from and synthesizing insights across disciplines while maintaining coherent theoretical frameworks.
+**Integration**: Borrowing from other fields and saying clearly where each idea comes from.
 
-**Reflexivity**: Acknowledging that Exodologists are embedded in the systems they study and examining implications of this positionality.
+**Reflexivity**: Remembering that Exodologists live inside the systems they study, and asking how that shapes their view.
 
-**Praxis**: Connecting theoretical understanding with practical application in service of beneficial transitions.
+**Practice**: Putting ideas to work on real problems, not only describing them.
 
-**Justice**: Centering equity, participation, and the concerns of marginalized communities in transition analysis and practice.`
+**Justice**: Paying attention to who is included, who pays the costs, and the concerns of marginalized communities.`
     },
     {
       number: 3,
@@ -58,80 +56,79 @@ The scope of Exodology encompasses:
 • Innovation studies and technological change
 • Ethics and political philosophy
 
-While drawing from these traditions, Exodology synthesizes them into a coherent framework oriented specifically toward ethical exit: when to leave a system, how to leave it well, and what to build in its place.`
+Exodology uses these fields to answer three narrower questions: when to leave a system, how to leave it well, and what to build in its place.`
     },
     {
       number: 4,
       title: 'Methodological Principles',
       content: `Exodological inquiry adheres to the following methodological principles:
 
-**Systemic Perspective**: Analyzing transitions as involving interconnected technological, institutional, behavioral, and cultural dimensions.
+**Whole systems**: Looking at technology, rules, habits and culture together, not one at a time.
 
-**Historical Grounding**: Drawing lessons from documented transitions across contexts and time periods.
+**History**: Learning from transitions that are documented, in many places and periods.
 
-**Multi-scale Analysis**: Attending to dynamics at multiple scales and the interactions between them.
+**Scale**: Asking how a household, a town and a region each experience the same change.
 
-**Longitudinal Orientation**: Studying transitions over their full temporal arc rather than isolated snapshots.
+**Time**: Following a transition from start to finish where possible, not only one moment of it.
 
-**Comparative Approach**: Learning through systematic comparison across cases and contexts.
+**Comparison**: Comparing cases to see what holds across them and what does not.
 
-**Participatory Methods**: Including stakeholder knowledge and perspectives in analysis.`
+**Participation**: Asking the people affected what they know and what they want.`
     },
     {
       number: 5,
       title: 'Ethical Obligations',
       content: `Exodologists accept the following ethical obligations:
 
-**Do No Harm**: Carefully considering potential negative consequences of recommendations and interventions.
+**Do No Harm**: Thinking through what could go wrong before recommending anything.
 
-**Transparency**: Being explicit about assumptions, uncertainties, and the values embedded in analysis.
+**Transparency**: Stating assumptions, uncertainties and values openly.
 
-**Inclusion**: Ensuring that affected communities have voice in transition processes.
+**Inclusion**: Giving affected communities a real say.
 
-**Justice**: Actively considering distributional effects and working to prevent transitions that worsen inequality.
+**Justice**: Checking who gains and who loses, and avoiding transitions that widen inequality.
 
-**Humility**: Acknowledging the limits of prediction and control in complex systems.
+**Humility**: Admitting that complex systems cannot be predicted or controlled with confidence.
 
-**Accountability**: Taking responsibility for the outcomes of Exodological practice.`
+**Accountability**: Owning the results of the advice you give.`
     },
     {
       number: 6,
       title: 'Educational Standards',
-      content: `Exodological education prepares practitioners to:
-• Analyze system dynamics and identify transition leverage points
-• Assess transition readiness and barriers
-• Design and facilitate transition processes
-• Navigate stakeholder conflicts and build coalitions
-• Evaluate transition progress and adapt strategies
-• Communicate complex dynamics to diverse audiences
+      content: `Exodology courses aim to teach learners to:
+• Analyze how a system works and where it can be changed
+• Judge whether people are ready to leave a system and what stands in the way
+• Plan and run a transition
+• Work through disagreements between the people involved
+• Check how a transition is going and adjust the plan
+• Explain all of this plainly to different audiences
 
-Certification at each level (Literacy, Application, Stewardship, Master) requires demonstrated competence in corresponding domains.`
+The Projxodus course certificates (Literacy, Application, Stewardship, and Master once its course is written) show that a learner finished a course on Projxodus. They are not college credit or a professional license.`
     },
     {
       number: 7,
       title: 'Contribution to Knowledge',
-      content: `The Exodological community commits to:
-• Documenting and analyzing transition cases systematically
-• Developing and testing theoretical frameworks
-• Creating practical tools and methodologies
-• Sharing knowledge openly within appropriate ethical bounds
-• Collaborating across institutional and disciplinary boundaries
-• Critically examining and refining Exodological frameworks`
+      content: `People who study Exodology on Projxodus are asked to:
+• Write up transition cases carefully and cite their sources
+• Test the field's ideas against real cases and drop what does not hold
+• Build practical tools
+• Share what they learn openly, while protecting the people involved
+• Work with people from other fields
+• Criticize and improve the field's own frameworks`
     },
     {
       number: 8,
       title: 'Governance and Evolution',
-      content: `This Charter establishes foundational principles that may be refined through:
-• Scholarly discourse and peer review
-• Practical experience and case learning
-• Community deliberation and consensus
-• Periodic review and amendment processes
+      content: `This charter is a draft and will change. It can be revised through:
+• Criticism from readers and scholars
+• What learners find when they apply it
+• Discussion with the people who use it
 
-The discipline evolves through the collective wisdom of its practitioners while maintaining fidelity to core commitments.`
+Today it is maintained by the Projxodus team. There is no formal body that governs Exodology.`
     }
   ],
 
-  closing: `In establishing Exodology, we recognize both the urgency of our moment and the long tradition of human inquiry into change and transformation. We commit to building a discipline worthy of the challenges before us—rigorous in its methods, wise in its practice, and humble before the complexity of the systems we seek to understand.`,
+  closing: `Exodology is new, and much of it is untested. It builds on a long line of work on how systems change. The aim is to keep it careful in its methods, honest about what it does not know, and useful to the people it is meant to serve.`,
 
   version: '1.0'
 }
@@ -163,24 +160,24 @@ export const exodologyTimeline = {
     {
       name: 'Intellectual Foundations',
       period: '1940s-1970s',
-      description: 'Development of the theoretical building blocks that would inform Exodology.',
+      description: 'Older work on systems and change that Exodology draws on.',
       events: [
         { year: 1948, title: 'Cybernetics Emerges', description: 'Norbert Wiener publishes "Cybernetics," establishing feedback as central to understanding system behavior.' },
         { year: 1962, title: 'Structure of Scientific Revolutions', description: 'Thomas Kuhn introduces paradigm shifts, showing how systems of thought undergo fundamental transformation.' },
         { year: 1968, title: 'General System Theory', description: 'Ludwig von Bertalanffy publishes "General System Theory," collecting decades of his work on studying wholes rather than parts.' },
         { year: 1968, title: 'Tragedy of the Commons', description: 'Garrett Hardin\'s influential (and later contested) article stimulates thinking about collective action and system governance.' },
-        { year: 1972, title: 'Limits to Growth', description: 'Club of Rome report uses systems modeling to project resource constraints, catalyzing sustainability discourse.' },
+        { year: 1972, title: 'Limits to Growth', description: 'A report for the Club of Rome uses systems modeling to project resource constraints and shapes later debate about sustainability.' },
         { year: 1973, title: 'Resilience Concept Introduced', description: 'C.S. Holling publishes on ecological resilience, distinguishing it from stability.' }
       ]
     },
     {
       name: 'Conceptual Development',
       period: '1980s-1990s',
-      description: 'Emergence of key frameworks and concepts that would become central to Exodology.',
+      description: 'Ideas about lock-in, leverage and sustainable development that Exodology uses.',
       events: [
         { year: 1987, title: 'Brundtland Report', description: 'Our Common Future defines sustainable development, framing need for systemic change.' },
         { year: 1989, title: 'Increasing Returns and Lock-in', description: 'Brian Arthur shows how positive feedback creates path dependence and technological lock-in.' },
-        { year: 1990, title: 'Innovation Systems', description: 'National innovation systems concept emerges, connecting technology change to institutional context.' },
+        { year: 1992, title: 'Innovation Systems', description: 'The book "National Systems of Innovation," edited by Bengt-Åke Lundvall, links technological change to the institutions around it.' },
         { year: 1992, title: 'Earth Summit', description: 'Rio Conference establishes global sustainability governance framework.' },
         { year: 1999, title: 'Leverage Points', description: 'Donella Meadows identifies twelve leverage points for system change, from parameters to paradigms.' }
       ]
@@ -188,7 +185,7 @@ export const exodologyTimeline = {
     {
       name: 'Framework Integration',
       period: '2000s-2010s',
-      description: 'Synthesis of multiple streams into coherent frameworks for understanding transitions.',
+      description: 'Transition studies takes shape as a field with its own frameworks.',
       events: [
         { year: 2000, title: 'Carbon Lock-in Concept', description: 'Gregory Unruh explains why energy systems resist change through techno-institutional lock-in.' },
         { year: 2002, title: 'Panarchy Framework', description: 'Gunderson and Holling publish on panarchy, integrating adaptive cycles across scales.' },
@@ -201,9 +198,9 @@ export const exodologyTimeline = {
     {
       name: 'Founding',
       period: 'Today',
-      description: 'Exodology is founded as a new discipline, with its first learning platform on Projxodus.',
+      description: 'Exodology is proposed as a new field on Projxodus, a small student-run project.',
       events: [
-        { year: 'Now', title: 'First Learning Platform Opens', description: 'Projxodus opens free Exodology learning paths (EXO 101, 201 and 301), a charter of founding principles and certificates of completion.' }
+        { year: 'Now', title: 'First Courses on Projxodus', description: 'Projxodus publishes free Exodology courses (EXO 101, 201 and 301), a draft charter and certificates of completion. No university recognizes the field yet.' }
       ]
     }
   ]
@@ -215,9 +212,9 @@ export const exodologyTimeline = {
 
 export const exodologyEthics = {
   title: 'Ethics Guidelines for Exodological Practice',
-  subtitle: 'Standards for Responsible Transition Stewardship',
+  subtitle: 'How to Act When Your Advice Affects Other People',
 
-  preamble: `Exodological practice involves intervening in complex systems where actions can have far-reaching and sometimes unforeseeable consequences. These guidelines establish ethical standards for practitioners navigating these responsibilities.`,
+  preamble: `Helping people leave a system can hurt them or the people who stay, sometimes in ways no one predicted. These guidelines are the standards Projxodus asks its learners to follow. They are a draft, not a code adopted by a professional body.`,
 
   principles: [
     {
@@ -309,13 +306,13 @@ export const exodologyEthics = {
 
   enforcement: {
     title: 'Accountability Mechanisms',
-    content: `Exodological practitioners are accountable to:
+    content: `There is no licensing board for Exodology. Practitioners hold themselves accountable by:
 
-• **Peer Review**: Subjecting work to scrutiny by qualified colleagues
-• **Community Feedback**: Actively seeking input from affected communities
-• **Institutional Oversight**: Compliance with applicable professional and organizational standards
-• **Self-Reflection**: Regular examination of one's own practice against ethical standards
-• **Case Documentation**: Contributing to shared learning about ethical challenges in practice`
+• **Review**: Asking qualified people to check their work
+• **Community Feedback**: Asking affected communities what they think, and listening
+• **Existing Rules**: Following the professional and legal standards that already apply to their work
+• **Self-Reflection**: Checking their own practice against these guidelines
+• **Case Notes**: Writing down ethical problems they meet so others can learn from them`
   }
 }
 
@@ -325,7 +322,7 @@ export const exodologyEthics = {
 
 export const exodologyStyleGuide = {
   title: 'Exodology Academic Style Guide',
-  subtitle: 'Standards for Scholarly Writing in the Discipline',
+  subtitle: 'How to Write About Exodology',
 
   sections: [
     {
@@ -340,7 +337,7 @@ export const exodologyStyleGuide = {
     },
     {
       title: 'Key Terminology',
-      content: `Exodology has developed specific terminology that should be used consistently:
+      content: `Most of these terms come from transition studies, especially Frank Geels's multi-level perspective (2002). Use them consistently:
 
 **Transition**: Fundamental transformation of a system from one stable configuration to another (not merely incremental change)
 
@@ -368,7 +365,7 @@ export const exodologyStyleGuide = {
 4. **Credit Appropriately**: Recognize intellectual debts, including to non-academic sources
 5. **Follow Standard Formats**: Use consistent citation formatting (APA, Chicago, or publication standard)
 
-When referencing Exodological frameworks, cite both the original sources and the Exodological synthesis.`
+When you use an Exodology framework, also cite the older work it comes from.`
     },
     {
       title: 'Case Study Writing',

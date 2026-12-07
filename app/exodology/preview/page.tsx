@@ -470,7 +470,7 @@ function SummarySection({ section }: { section: typeof lessonContent[4] }) {
             You've completed the sample lesson!
           </h3>
           <p className="text-sm text-[var(--muted-foreground)] mb-4">
-            This is just a taste of what you'll learn. Ready to master transition science?
+            That was one short sample. The full courses go deeper and are free with an account.
           </p>
           <Link href="/exodology/start">
             <Button className="bg-gradient-to-r from-amber-500 to-orange-600 text-white border-0">

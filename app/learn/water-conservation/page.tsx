@@ -25,12 +25,12 @@ export default function WaterConservationPage() {
               WATER CONSERVATION
             </h1>
             <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-              Protecting our most <span style={{
+              How homes, farms and cities can use less <span style={{
                 background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>precious resource</span> through smart use and innovative technology
+              }}>fresh water</span>, and why it matters
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ export default function WaterConservationPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">THE GLOBAL WATER CRISIS</h2>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">WATER SCARCITY</h2>
               <p className="text-xl font-semibold text-theme-muted">Understanding water scarcity and stress</p>
             </div>
 
@@ -566,7 +566,7 @@ export default function WaterConservationPage() {
       <section className="py-20 bg-[var(--muted)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-5xl font-black text-[var(--foreground)] mb-12 text-center">INNOVATIVE WATER TECHNOLOGIES</h2>
+            <h2 className="text-5xl font-black text-[var(--foreground)] mb-12 text-center">NEWER WATER TECHNOLOGIES</h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="border-4 border-theme-accent">
@@ -707,9 +707,9 @@ export default function WaterConservationPage() {
       <section className="py-32 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">EVERY DROP COUNTS</h2>
+            <h2 className="text-6xl font-black">WHERE TO GO NEXT</h2>
             <p className="text-2xl font-semibold">
-              Water conservation isn't optional—it's essential for survival. Start today.
+              Estimate your own water footprint, or read the water systems textbook.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {SHOP_PAGES_LIVE && (

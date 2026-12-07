@@ -291,7 +291,7 @@ export default function FishbowlPage() {
                     <Footprints className="w-4 h-4 text-blue-500" />
                     <p className="text-lg sm:text-xl font-black text-blue-500">{followingUsers.length}</p>
                   </div>
-                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Walking With</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Following</p>
                 </button>
                 <button
                   onClick={() => setActiveView('followers')}
@@ -305,7 +305,7 @@ export default function FishbowlPage() {
                     <Heart className="w-4 h-4 text-pink-500" />
                     <p className="text-lg sm:text-xl font-black text-pink-500">{followers.length}</p>
                   </div>
-                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Fellow Travelers</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Followers</p>
                 </button>
                 <button
                   onClick={() => setActiveView('tree')}
@@ -319,7 +319,7 @@ export default function FishbowlPage() {
                     <Link2 className="w-4 h-4 text-emerald-500" />
                     <p className="text-lg sm:text-xl font-black text-emerald-500">{mutualCount}</p>
                   </div>
-                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Kindred Spirits</p>
+                  <p className="text-[10px] sm:text-xs font-bold text-theme-muted">Mutual</p>
                 </button>
               </div>
             </div>
@@ -333,13 +333,13 @@ export default function FishbowlPage() {
           <div className="max-w-6xl mx-auto">
             <div className="flex overflow-x-auto scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 gap-1">
               {[
-                { id: 'feed' as ViewMode, label: 'The Journey', icon: Activity },
-                { id: 'following' as ViewMode, label: 'Walking With', icon: Footprints, count: followingUsers.length },
-                { id: 'followers' as ViewMode, label: 'Fellow Travelers', icon: Heart, count: followers.length },
-                { id: 'discover' as ViewMode, label: 'Seek New Paths', icon: Compass },
+                { id: 'feed' as ViewMode, label: 'Feed', icon: Activity },
+                { id: 'following' as ViewMode, label: 'Following', icon: Footprints, count: followingUsers.length },
+                { id: 'followers' as ViewMode, label: 'Followers', icon: Heart, count: followers.length },
+                { id: 'discover' as ViewMode, label: 'Discover', icon: Compass },
                 { id: 'directory' as ViewMode, label: 'Directory', icon: Search },
                 { id: 'events' as ViewMode, label: 'Events', icon: Calendar },
-                { id: 'tree' as ViewMode, label: 'Constellation', icon: Orbit },
+                { id: 'tree' as ViewMode, label: 'Map', icon: Orbit },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -387,13 +387,13 @@ export default function FishbowlPage() {
                         <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center">
                           <Orbit className="w-8 h-8 text-white" />
                         </div>
-                        <h3 className="text-xl font-black mb-2">Begin Your Journey</h3>
+                        <h3 className="text-xl font-black mb-2">Sign in to see your feed</h3>
                         <p className="text-sm text-theme-muted mb-4 italic max-w-sm mx-auto">
-                          &quot;We provide the space to connect. You bring the intention to relate.&quot;
+                          Follow other members to see their activity here.
                         </p>
                         <Link href="/auth/signin">
                           <Button className="font-bold">
-                            Enter the Tapestry <ArrowRight className="w-4 h-4 ml-2" />
+                            Sign In <ArrowRight className="w-4 h-4 ml-2" />
                           </Button>
                         </Link>
                       </CardContent>
@@ -405,7 +405,7 @@ export default function FishbowlPage() {
                         <CardContent className="p-4">
                           <h3 className="text-sm font-black mb-4 flex items-center gap-2">
                             <Activity className="w-4 h-4 text-theme-primary" />
-                            Paths Crossing
+                            Recent Activity
                           </h3>
 
                           {/* Recent followers section */}
@@ -468,13 +468,13 @@ export default function FishbowlPage() {
                             <div className="flex items-center justify-between mb-4">
                               <h3 className="text-sm font-black flex items-center gap-2">
                                 <Heart className="w-4 h-4 text-pink-500" />
-                                Souls Seeking Connection
+                                Suggested Members
                               </h3>
                               <button
                                 onClick={() => setActiveView('discover')}
                                 className="text-xs text-theme-primary font-bold hover:underline"
                               >
-                                Seek More
+                                See More
                               </button>
                             </div>
                             <div className="space-y-3">
@@ -532,7 +532,7 @@ export default function FishbowlPage() {
                           <div className="flex items-center justify-between mb-4">
                             <h3 className="text-sm font-black flex items-center gap-2">
                               <Compass className="w-4 h-4 text-emerald-500" />
-                              New Paths to Explore
+                              Members You Don&apos;t Follow Yet
                             </h3>
                             <button
                               onClick={() => setActiveView('discover')}
@@ -602,8 +602,8 @@ export default function FishbowlPage() {
                         >
                           <Orbit className="w-5 h-5" />
                           <div className="text-left">
-                            <p className="text-sm font-bold">View Constellation</p>
-                            <p className="text-xs opacity-80">See your threads of connection</p>
+                            <p className="text-sm font-bold">View Map</p>
+                            <p className="text-xs opacity-80">See who you follow and who follows you</p>
                           </div>
                           <ChevronRight className="w-4 h-4 ml-auto" />
                         </button>
@@ -613,8 +613,8 @@ export default function FishbowlPage() {
                         >
                           <Compass className="w-5 h-5 text-emerald-500" />
                           <div className="text-left">
-                            <p className="text-sm font-bold">Seek New Paths</p>
-                            <p className="text-xs text-theme-muted">Find kindred spirits</p>
+                            <p className="text-sm font-bold">Discover Members</p>
+                            <p className="text-xs text-theme-muted">Browse members you don&apos;t follow yet</p>
                           </div>
                           <ChevronRight className="w-4 h-4 ml-auto text-theme-muted" />
                         </button>
@@ -628,23 +628,23 @@ export default function FishbowlPage() {
                       <CardContent className="p-4">
                         <h3 className="text-sm font-black mb-3 flex items-center gap-2">
                           <Flame className="w-4 h-4 text-amber-500" />
-                          Tapestry Threads
+                          Your Connections
                         </h3>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-theme-muted">Total Threads</span>
+                            <span className="text-xs text-theme-muted">Total</span>
                             <span className="text-sm font-bold">{followingUsers.length + followers.length}</span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-theme-muted">Kindred Spirits</span>
+                            <span className="text-xs text-theme-muted">Mutual</span>
                             <span className="text-sm font-bold text-emerald-500">{mutualCount}</span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-theme-muted">Walking With</span>
+                            <span className="text-xs text-theme-muted">Following</span>
                             <span className="text-sm font-bold text-blue-500">{followingUsers.length}</span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs text-theme-muted">Fellow Travelers</span>
+                            <span className="text-xs text-theme-muted">Followers</span>
                             <span className="text-sm font-bold text-pink-500">{followers.length}</span>
                           </div>
                         </div>
@@ -695,14 +695,14 @@ export default function FishbowlPage() {
                       {activeView === 'followers' && <Heart className="w-12 h-12 text-pink-400/50 mx-auto mb-3" />}
                       {activeView === 'discover' && <Compass className="w-12 h-12 text-emerald-400/50 mx-auto mb-3" />}
                       <h3 className="text-lg font-black mb-2 text-[var(--foreground)]">
-                        {activeView === 'following' && 'No paths walked yet'}
-                        {activeView === 'followers' && 'No travelers found you yet'}
-                        {activeView === 'discover' && 'All paths explored'}
+                        {activeView === 'following' && 'You are not following anyone yet'}
+                        {activeView === 'followers' && 'No followers yet'}
+                        {activeView === 'discover' && 'No one new to show'}
                       </h3>
                       <p className="text-sm text-theme-muted">
-                        {activeView === 'following' && 'Find kindred spirits to walk with'}
-                        {activeView === 'followers' && 'Share your journey to attract fellow travelers'}
-                        {activeView === 'discover' && "You've connected with everyone in the community"}
+                        {activeView === 'following' && 'Use Discover to find members to follow'}
+                        {activeView === 'followers' && 'Post in discussions or initiatives so others can find you'}
+                        {activeView === 'discover' && "You already follow every member"}
                       </p>
                     </CardContent>
                   </Card>
@@ -759,9 +759,9 @@ function NetworkTreeMap({
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center">
             <Orbit className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-xl font-black mb-2">Sign In to View Your Constellation</h3>
+          <h3 className="text-xl font-black mb-2">Sign In to View Your Map</h3>
           <p className="text-sm text-theme-muted mb-4">
-            See the connections that form your network
+            See who you follow and who follows you
           </p>
           <Link href="/auth/signin">
             <Button className="font-bold">
@@ -784,15 +784,15 @@ function NetworkTreeMap({
       <div className="flex flex-wrap items-center justify-center gap-6 py-4">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 ring-2 ring-emerald-300/30" />
-          <span className="text-xs font-medium text-theme-muted">Kindred ({mutualConnections.length})</span>
+          <span className="text-xs font-medium text-theme-muted">Mutual ({mutualConnections.length})</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 ring-2 ring-blue-300/30" />
-          <span className="text-xs font-medium text-theme-muted">Walking With ({onlyFollowing.length})</span>
+          <span className="text-xs font-medium text-theme-muted">Following ({onlyFollowing.length})</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 ring-2 ring-pink-300/30" />
-          <span className="text-xs font-medium text-theme-muted">Fellow Travelers ({onlyFollowers.length})</span>
+          <span className="text-xs font-medium text-theme-muted">Followers ({onlyFollowers.length})</span>
         </div>
       </div>
 
@@ -807,7 +807,7 @@ function NetworkTreeMap({
               <span className="text-2xl">✦</span>
             </div>
           </div>
-          <p className="text-sm font-bold mt-4 text-[var(--foreground)]">Your Center</p>
+          <p className="text-sm font-bold mt-4 text-[var(--foreground)]">You</p>
           <p className="text-xs text-theme-muted">{followingUsers.length + followers.length} threads woven</p>
         </div>
 
@@ -819,7 +819,7 @@ function NetworkTreeMap({
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
                 <Link2 className="w-4 h-4 text-emerald-500" />
                 <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                  Kindred
+                  Mutual
                 </span>
               </div>
               <div className="w-px h-6 bg-gradient-to-b from-emerald-500/50 to-transparent mx-auto" />
@@ -851,7 +851,7 @@ function NetworkTreeMap({
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full">
                 <Footprints className="w-4 h-4 text-blue-500" />
                 <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
-                  Walking With
+                  Following
                 </span>
               </div>
               <div className="w-px h-6 bg-gradient-to-b from-blue-500/50 to-transparent mx-auto" />
@@ -883,7 +883,7 @@ function NetworkTreeMap({
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500/10 border border-pink-500/20 rounded-full">
                 <Heart className="w-4 h-4 text-pink-500" />
                 <span className="text-sm font-bold text-pink-600 dark:text-pink-400">
-                  Fellow Travelers
+                  Followers
                 </span>
               </div>
               <div className="w-px h-6 bg-gradient-to-b from-pink-500/50 to-transparent mx-auto" />
@@ -903,7 +903,7 @@ function NetworkTreeMap({
               {onlyFollowers.length === 0 && (
                 <div className="text-center py-6 text-theme-muted">
                   <Heart className="w-6 h-6 mx-auto mb-2 opacity-30" />
-                  <p className="text-xs">Share your journey</p>
+                  <p className="text-xs">No followers yet</p>
                 </div>
               )}
             </div>

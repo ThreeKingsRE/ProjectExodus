@@ -79,7 +79,7 @@ export default function BuildingCertificationsPage() {
     { level: 'Good', score: '45-54%', stars: 2, description: 'Good sustainability performance' },
     { level: 'Very Good', score: '55-69%', stars: 3, description: 'Advanced sustainability practices' },
     { level: 'Excellent', score: '70-84%', stars: 4, description: 'Exemplary sustainability achievement' },
-    { level: 'Outstanding', score: '85%+', stars: 5, description: 'World-class sustainability leadership' }
+    { level: 'Outstanding', score: '85%+', stars: 5, description: 'Top rating in the BREEAM scheme' }
   ]
 
   const wellConcepts = [
@@ -221,7 +221,7 @@ export default function BuildingCertificationsPage() {
                 GLOBAL GREEN BUILDING STANDARDS
               </h1>
               <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-                Explore BREEAM, WELL Building Standard, and Living Building Challenge - three transformative certification systems
+                BREEAM, the WELL Building Standard and the Living Building Challenge: what each one measures and how they differ
               </p>
             </div>
           </div>

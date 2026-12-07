@@ -16,7 +16,7 @@ const certificateInfo = {
   'exodology-literacy': {
     name: 'Exodological Literacy',
     fullTitle: 'Certificate of Exodological Literacy',
-    description: 'Has demonstrated mastery of foundational Exodology concepts, frameworks, and vocabulary through rigorous study and assessment.',
+    description: 'Completed every lesson of EXO 101, Foundations of Exodology, and passed each module assessment on Projxodus.',
     icon: Compass,
     color: 'amber',
     gradient: 'from-amber-500 to-orange-600',
@@ -26,7 +26,7 @@ const certificateInfo = {
   'exodology-application': {
     name: 'Exodological Application',
     fullTitle: 'Certificate of Exodological Application',
-    description: 'Has demonstrated the ability to apply Exodology principles to real-world system transitions through practical exercises and case studies.',
+    description: 'Completed every lesson of EXO 201, Applied Exodology, and passed each module assessment on Projxodus.',
     icon: Map,
     color: 'teal',
     gradient: 'from-teal-500 to-cyan-600',
@@ -36,7 +36,7 @@ const certificateInfo = {
   'exodology-stewardship': {
     name: 'Exodological Stewardship',
     fullTitle: 'Certificate of Exodological Stewardship',
-    description: 'Has demonstrated the capability to lead and guide large-scale system transitions with wisdom and strategic foresight.',
+    description: 'Completed every lesson of EXO 301, Strategic Exodology, and passed each module assessment on Projxodus.',
     icon: Target,
     color: 'purple',
     gradient: 'from-purple-500 to-indigo-600',
@@ -45,8 +45,8 @@ const certificateInfo = {
   },
   'exodology-master': {
     name: 'Master Exodologist',
-    fullTitle: 'Master Exodologist Certification',
-    description: 'Has achieved complete mastery of all three pillars of Exodology: Foundations, Application, and Strategic Stewardship.',
+    fullTitle: 'Master Exodologist Certificate',
+    description: 'Earned all three Projxodus Exodology course certificates: Literacy, Application, and Stewardship.',
     icon: Crown,
     color: 'yellow',
     gradient: 'from-yellow-400 via-amber-500 to-orange-600',
@@ -221,7 +221,7 @@ export default function CertificateViewPage() {
                     </div>
                   </div>
                   <h1 className="text-3xl sm:text-4xl font-serif font-bold text-gray-800 mb-2">
-                    Certificate of Achievement
+                    Certificate of Completion
                   </h1>
                   <div className="flex items-center justify-center gap-4">
                     <div className="h-px w-20 bg-gray-400" />
@@ -232,13 +232,13 @@ export default function CertificateViewPage() {
 
                 {/* Body */}
                 <div className="text-center space-y-6">
-                  <p className="text-lg text-gray-600">This certifies that</p>
+                  <p className="text-lg text-gray-600">This is to record that</p>
 
                   <h2 className="text-4xl sm:text-5xl font-serif font-bold" style={{ color: certInfo.accentColor }}>
                     {certData.userName}
                   </h2>
 
-                  <p className="text-lg text-gray-600">has successfully completed all requirements for</p>
+                  <p className="text-lg text-gray-600">completed the Projxodus course requirements for</p>
 
                   <h3 className={`text-2xl sm:text-3xl font-black bg-gradient-to-r ${certInfo.gradient} bg-clip-text text-transparent`}>
                     {certInfo.fullTitle}
@@ -270,7 +270,7 @@ export default function CertificateViewPage() {
                         </div>
                       </div>
                       <p className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-xs text-gray-500 whitespace-nowrap">
-                        Official Seal
+                        Projxodus
                       </p>
                     </div>
                   </div>
@@ -278,10 +278,13 @@ export default function CertificateViewPage() {
                   {/* Footer */}
                   <div className="pt-12 text-center">
                     <p className="text-sm text-gray-500">
-                      Project Exodus • Exodology Learning System
+                      Projxodus (Project Exodus) • Non-credit online course
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
                       Certificate number: {certData.certificateNumber}
+                    </p>
+                    <p className="text-xs text-gray-400 mt-1">
+                      Not college credit, a degree or a professional license.
                     </p>
                   </div>
                 </div>
@@ -294,13 +297,13 @@ export default function CertificateViewPage() {
               animate={{ opacity: 1, y: 0 }}
               className="mt-8 text-center print:hidden"
             >
-              <p className="text-[var(--muted-foreground)] mb-4">Share your achievement</p>
+              <p className="text-[var(--muted-foreground)] mb-4">Share your certificate</p>
               <div className="flex justify-center gap-4">
                 <Button variant="outline" onClick={() => {
                   if (navigator.share) {
                     navigator.share({
                       title: `${certInfo.name} Certificate`,
-                      text: `I just earned my ${certInfo.name} certification from Project Exodus!`,
+                      text: `I earned the ${certInfo.name} certificate for an Exodology course on Projxodus.`,
                       url: window.location.href
                     })
                   }

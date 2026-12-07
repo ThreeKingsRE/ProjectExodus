@@ -1,5 +1,5 @@
-// Exodology Academic Bibliography
-// Curated reading lists organized by topic and level
+// Exodology bibliography: published works from older fields, grouped into
+// reading lists. Every entry must be a real, checkable publication.
 
 export interface BibliographyEntry {
   id: string
@@ -184,7 +184,7 @@ export const bibliographyEntries: BibliographyEntry[] = [
   {
     id: 'scoones-2016',
     title: 'The Politics of Sustainability and Development',
-    authors: ['Ian Scoones', 'Melissa Leach', 'Peter Newell'],
+    authors: ['Ian Scoones'],
     year: 2016,
     type: 'article',
     publication: 'Annual Review of Environment and Resources',
@@ -241,20 +241,19 @@ export const bibliographyEntries: BibliographyEntry[] = [
   },
   {
     id: 'sengers-2019',
-    title: 'Experimentation in the City: Unpacking Notions of Experimentation for Sustainability',
+    title: 'Experimenting for Sustainability Transitions: A Systematic Literature Review',
     authors: ['Frans Sengers', 'Anna J. Wieczorek', 'Rob Raven'],
     year: 2019,
     type: 'article',
-    publication: 'Environmental Innovation and Societal Transitions',
-    doi: '10.1016/j.eist.2018.09.001',
-    abstract: 'Analyzes different forms of urban experimentation for sustainability and their roles in transitions.',
+    publication: 'Technological Forecasting and Social Change, 145, 153-164',
+    abstract: 'Reviews research on experiments for sustainability, including urban experiments, and how they feed into wider transitions.',
     topics: ['urban-transitions', 'experimentation', 'cities'],
     level: 'intermediate',
     relevance: 'Practical insights for designing and implementing transition experiments.',
     keyInsights: [
       'Experiments can test technical, social, and institutional innovations',
       'Embedding and scaling experiments requires deliberate strategies',
-      'Urban settings offer fertile ground for transition experimentation',
+      'Cities are a common setting for transition experiments',
       'Learning from experiments requires structured reflection'
     ]
   },
@@ -317,12 +316,12 @@ export const bibliographyEntries: BibliographyEntry[] = [
   },
   {
     id: 'hess-2019',
-    title: 'Social Movements and Energy Democracy',
+    title: 'Social Movements and Energy Democracy: Types and Processes of Mobilization',
     authors: ['David J. Hess'],
-    year: 2019,
+    year: 2018,
     type: 'article',
-    publication: 'Energy Research & Social Science',
-    doi: '10.1016/j.erss.2019.06.023',
+    publication: 'Frontiers in Energy Research',
+    doi: '10.3389/fenrg.2018.00135',
     abstract: 'Examines how social movements advance energy democracy through alternative ownership, participation, and justice claims.',
     topics: ['social-movements', 'energy-democracy', 'ownership'],
     level: 'intermediate',
@@ -419,7 +418,7 @@ export const readingLists: ReadingList[] = [
   {
     id: 'transitions-fundamentals',
     name: 'Transitions Theory Fundamentals',
-    description: 'Core theoretical texts for understanding how sociotechnical transitions occur. Essential reading for all Exodology students.',
+    description: 'Core texts on how sociotechnical transitions happen. Start here.',
     topics: ['transitions-theory', 'multi-level-perspective'],
     level: 'foundational',
     entries: ['geels-2002', 'geels-schot-2007', 'grin-2010']

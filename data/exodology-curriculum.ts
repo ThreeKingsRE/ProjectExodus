@@ -90,7 +90,7 @@ export const foundationsLessons = {
     content: {
       introduction: `Exodology is the systematic study of exit—how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
 
-The term derives from "exodus" (departure) and "logos" (study/reason). It emerged as scholars and practitioners recognized that some systems cannot be reformed from within—they must be departed from. This is not about abandonment or collapse, but about intentional, ethical transition.`,
+The term derives from "exodus" (departure) and "logos" (study/reason). It is a new field, proposed on Projxodus, built on the idea that some systems cannot be reformed from within and have to be left. This is not about abandonment or collapse, but about intentional, ethical transition.`,
 
       sections: [
         {
@@ -120,10 +120,10 @@ The term derives from "exodus" (departure) and "logos" (study/reason). It emerge
           content: `The concept of exodus has deep historical roots. The Biblical Exodus—the departure of Israelites from Egypt—represents one of humanity's foundational narratives about leaving oppressive systems. Throughout history, we see patterns of exit:
 
 - **The Great Migration** (1916-1970): Six million African Americans left the rural South for northern cities, exiting a system of racial oppression.
-- **The Green Revolution Exit**: Communities worldwide have begun exiting industrial agriculture for regenerative alternatives.
+- **Moving away from industrial farming**: Some farmers and communities have shifted from industrial agriculture toward agroecology, organic and regenerative methods.
 - **Energy Transitions**: Societies have repeatedly transitioned from one energy system to another—wood to coal, coal to oil, and now fossil fuels to renewables.
 
-Exodology synthesizes these historical patterns into a coherent discipline.`
+Exodology tries to learn from these patterns.`
         },
         {
           title: 'The Three Pillars of Exodology',
@@ -135,7 +135,7 @@ Exodology synthesizes these historical patterns into a coherent discipline.`
 
 **3. Stewardship (Strategic)**: Guiding large-scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
 
-Mastery of all three pillars constitutes full Exodology competence.`
+Each pillar is taught in one of the three courses.`
         }
       ],
 
@@ -157,7 +157,7 @@ Mastery of all three pillars constitutes full Exodology competence.`
         {
           author: 'Deleuze, Gilles & Guattari, Félix',
           title: 'A Thousand Plateaus: Capitalism and Schizophrenia',
-          year: 1980,
+          year: 1987,
           publisher: 'University of Minnesota Press',
           relevance: 'Philosophical framework for "lines of flight" and system departure'
         }
@@ -242,7 +242,7 @@ A truly competent exodologist moves fluidly between all three modes of practice.
         'The Trinity comprises Literacy, Application, and Stewardship',
         'Each pillar is necessary but insufficient alone',
         'The pillars are cyclical, not linear',
-        'Certification requires demonstrated competence in all three'
+        'The Master Exodologist certificate needs all three course certificates'
       ]
     },
     learningObjectives: [
@@ -282,7 +282,7 @@ A truly competent exodologist moves fluidly between all three modes of practice.
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The early 21st century presents unique conditions that make Exodology not just relevant but necessary. Multiple converging crises—climate change, resource depletion, institutional erosion, and technological disruption—are exposing the limits of systems we've long depended upon. This lesson examines why Exodology has emerged as a discipline precisely at this moment.`,
+      introduction: `Several pressures at once (climate change, resource depletion, falling trust in institutions, and fast technological change) are exposing the limits of systems many people depend on. This lesson looks at why the idea of a planned, ethical exit matters now.`,
 
       sections: [
         {
@@ -327,7 +327,7 @@ When reform is insufficient, exit becomes necessary—not as abandonment, but as
 
 **Crisis Pressure**: As mainstream systems become less reliable, the risk calculation for exit changes.
 
-Exodology systematizes these possibilities, making ethical exit available to more people.`
+Exodology tries to make these options easier to judge and use well.`
         },
         {
           title: 'The Emergence of Exit Movements',
@@ -343,7 +343,7 @@ Exodology systematizes these possibilities, making ethical exit available to mor
 
 **Intentional Communities**: Settlements designed around different social and economic principles.
 
-Exodology provides the theoretical framework to understand, evaluate, and improve these movements.`
+Exodology offers one way to study, compare and improve these movements.`
         }
       ],
 
@@ -364,7 +364,7 @@ Exodology provides the theoretical framework to understand, evaluate, and improv
         {
           author: 'World Bank',
           title: 'Groundswell: Preparing for Internal Climate Migration',
-          year: 2021,
+          year: 2018,
           relevance: 'Projects climate-driven displacement and system stress'
         }
       ]
@@ -3370,14 +3370,14 @@ Every exit plan should include explicit answers to these questions.`
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The Strategic Exodology capstone demonstrates comprehensive mastery through a real-world project.`,
+      introduction: `The Strategic Exodology capstone is a project on a real place or problem that pulls together what you learned in this course.`,
       sections: [
         { title: 'Project Options', content: `Regional transition plan for a specific place. Exit guide for a specific domain. Teaching curriculum design. Stewardship portfolio documenting your practice. Choose based on your calling.` },
         { title: 'Project Components', content: `Situational analysis, stakeholder mapping, strategic framework, implementation plan, justice assessment, sustainability plan, reflection on learning.` },
         { title: 'Evaluation Criteria', content: `Application of concepts, realism of analysis, creativity of approach, ethical grounding, quality of reflection.` },
-        { title: 'Next Steps', content: `Complete the capstone project. Join the practitioner community. Continue your Exodology practice. Welcome to stewardship.` }
+        { title: 'Next Steps', content: `Complete the capstone project. Share it with people who can critique it. Keep practicing on real problems.` }
       ],
-      keyTakeaways: ['Capstone demonstrates comprehensive mastery', 'Choose project aligned with your calling', 'Include all required components', 'Join the community of practice']
+      keyTakeaways: ['The capstone pulls the whole course together', 'Choose project aligned with your calling', 'Include all required components', 'Ask others to critique your work']
     },
     learningObjectives: ['Select appropriate capstone project', 'Understand project components and criteria', 'Plan capstone completion']
   },

@@ -17,7 +17,7 @@ export default function PressPage() {
               PRESS & MEDIA
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              News, resources, and media assets for journalists and content creators
+              Plain facts about the project for journalists. There has been no press coverage yet.
             </p>
           </div>
         </div>
@@ -34,18 +34,19 @@ export default function PressPage() {
                 </h2>
                 <div className="space-y-4 text-base font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Project Exodus is a sustainable living marketplace and community platform that connects
-                    conscious consumers with eco-friendly products, educational resources, and like-minded
-                    changemakers.
+                    Project Exodus (projxodus.com) is a small student-run project with a few volunteer
+                    collaborators. It has no office and no paid staff.
                   </p>
                   <p>
-                    Our mission is to make sustainable living accessible, practical, and impactful by providing
-                    a curated marketplace of verified sustainable vendors, comprehensive educational content,
-                    and a vibrant community of sustainability advocates.
+                    The site has free sustainability lessons, the Exodology learning paths,
+                    architecture and structural learning games, a discussion forum, public local-government
+                    meeting listings, and community initiatives. Exodology is a field the project is trying to
+                    establish, blending architecture, entrepreneurship and philanthropy. It is not accredited.
                   </p>
                   <p>
-                    Founded in 2025, Project Exodus serves thousands of users worldwide committed to reducing
-                    their environmental impact and building a more sustainable future.
+                    The first public initiative is Riverknoll Renewal, a student proposal to rebuild RIT&apos;s
+                    Riverknoll housing. RIT has not approved it. The shop section of the site is switched off,
+                    and we do not publish user numbers.
                   </p>
                 </div>
               </CardContent>
@@ -61,7 +62,7 @@ export default function PressPage() {
             <Mail className="w-16 h-16 mx-auto" />
             <h2 className="text-4xl font-black">MEDIA INQUIRIES</h2>
             <p className="text-xl font-semibold opacity-90">
-              For press inquiries, interviews, or media requests
+              For interviews or questions, use the contact page.
             </p>
             <div className="pt-4">
               <Link href="/contact">

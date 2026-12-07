@@ -45,24 +45,15 @@ export default function HavanaOrganoponicosPage() {
               Havana, Cuba
             </p>
             <p className="text-xl font-semibold text-theme-muted max-w-3xl mx-auto">
-              How crisis sparked innovation: Transforming vacant city spaces into thriving centers of <span style={{
+              How Havana turned vacant lots into small organic farms after the food shortages of the 1990s, and what other cities can learn about <span style={{
                 background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>food production and community life</span>
+              }}>growing food in cities</span>
             </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm font-bold text-theme-muted">
-              <span>Dylan Harvey</span>
-              <span>•</span>
-              <span>Selin Kahyaoglu</span>
-              <span>•</span>
-              <span>Julia Resnick</span>
-              <span>•</span>
-              <span>Stefan Rogowski</span>
-            </div>
             <p className="text-sm font-semibold text-theme-muted">
-              Sustainable Built Environment (ARCH-662) - Fall 2025
+              Adapted from a student group report for a Sustainable Built Environment course (ARCH-662), Fall 2025
             </p>
           </div>
         </div>
@@ -74,13 +65,13 @@ export default function HavanaOrganoponicosPage() {
           <div className="max-w-4xl mx-auto">
             <Card className="border-4 border-theme-primary">
               <CardContent className="p-12">
-                <h2 className="text-4xl font-black mb-6 text-[var(--foreground)]">From Crisis to Global Model</h2>
+                <h2 className="text-4xl font-black mb-6 text-[var(--foreground)]">Summary</h2>
                 <div className="space-y-6 text-lg font-medium text-theme-muted leading-relaxed">
                   <p>
-                    The Organopónicos of Havana represent one of the most remarkable examples of urban resilience and sustainability in the modern era. Developed in response to the severe food shortages that followed Cuba's "Special Period" in the early 1990s, these urban gardens transformed vacant city spaces into thriving centers of food production and community life.
+                    Organopónicos are urban organic gardens, usually built as raised beds on vacant land. They spread across Havana in response to the severe food shortages of Cuba's "Special Period" in the early 1990s, and turned many empty lots into places that grow vegetables and employ local people.
                   </p>
                   <p>
-                    Built on principles of <span className="font-bold text-[var(--foreground)]">organic farming, self-sufficiency and ecological care</span>, the Organopónicos redefined how a dense urban environment could feed itself with limited resources. What began as a survival strategy during a time of crisis evolved into <span className="font-bold text-[var(--foreground)]">a global model for sustainable urban agriculture</span>, demonstrating the power of community-driven adaptation and ecological resilience.
+                    They rely on <span className="font-bold text-[var(--foreground)]">compost, crop rotation and biological pest control</span> because synthetic fertilizer and pesticides were scarce at the time. What began as an emergency measure became a lasting part of Havana&apos;s food supply and is now <span className="font-bold text-[var(--foreground)]">widely studied by researchers of urban agriculture</span>.
                   </p>
                 </div>
               </CardContent>
@@ -95,7 +86,7 @@ export default function HavanaOrganoponicosPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">THE SPECIAL PERIOD CRISIS</h2>
-              <p className="text-xl font-semibold text-theme-muted">Necessity drives innovation</p>
+              <p className="text-xl font-semibold text-theme-muted">Why the gardens were needed</p>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8">
@@ -136,7 +127,7 @@ export default function HavanaOrganoponicosPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-primary">The Response</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
-                      The initiative transformed <span className="font-bold text-[var(--foreground)]">underused urban land</span>—empty lots, rooftops, and roadside areas—into highly productive organic gardens. These gardens addressed all urban issues simultaneously.
+                      The program turned <span className="font-bold text-[var(--foreground)]">underused urban land</span> such as empty lots, rooftops and roadsides into organic gardens. The gardens helped with several of these problems at once.
                     </p>
                     <p className="font-bold text-theme-primary">
                       Core sustainability principles:
@@ -173,7 +164,7 @@ export default function HavanaOrganoponicosPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">KEY INNOVATIONS</h2>
-              <p className="text-xl font-semibold text-theme-muted">Sustainable, high-yield farms within the urban environment</p>
+              <p className="text-xl font-semibold text-theme-muted">Methods used in the gardens</p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -258,45 +249,22 @@ export default function HavanaOrganoponicosPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">REMARKABLE RESULTS</h2>
-              <p className="text-xl font-semibold text-theme-muted">From survival to sustainability</p>
+              <h2 className="text-5xl font-black text-[var(--foreground)] mb-4">RESULTS</h2>
+              <p className="text-xl font-semibold text-theme-muted">What the research describes</p>
             </div>
-
-            <Card className="border-4 border-theme-primary bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_10%,var(--background))] to-[var(--background)] mb-8">
-              <CardContent className="p-10">
-                <div className="grid md:grid-cols-4 gap-8 text-center">
-                  <div>
-                    <div className="text-5xl font-black text-theme-primary mb-2">35,000</div>
-                    <p className="text-sm font-bold text-theme-muted">Hectares under urban/suburban agriculture nationwide</p>
-                  </div>
-                  <div>
-                    <div className="text-5xl font-black text-theme-primary mb-2">200,000</div>
-                    <p className="text-sm font-bold text-theme-muted">Tons of produce annually at peak</p>
-                  </div>
-                  <div>
-                    <div className="text-5xl font-black text-theme-primary mb-2">30,000+</div>
-                    <p className="text-sm font-bold text-theme-muted">Urban farmers employed</p>
-                  </div>
-                  <div>
-                    <div className="text-5xl font-black text-theme-primary mb-2">50-60%</div>
-                    <p className="text-sm font-bold text-theme-muted">Of Havana's vegetable consumption from local production</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
 
             <Card className="border-4 border-theme-accent">
               <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-accent">🌱 Agricultural Performance</h3>
+                <h3 className="text-3xl font-black mb-6 text-theme-accent">Agricultural Performance</h3>
                 <div className="space-y-4 text-base font-medium text-theme-muted">
                   <p>
-                    <span className="font-bold text-[var(--foreground)]">Leafy greens yielding 15-20 kg/m²/year</span>—one of the highest rates in Latin America
+                    <span className="font-bold text-[var(--foreground)]">Intensive raised beds</span> produce high vegetable yields for the space they use, especially leafy greens
                   </p>
                   <p>
-                    Dramatic reduction in dependence on imported food and long-distance transport
+                    Less need to truck fresh vegetables into the city
                   </p>
                   <p>
-                    Cleaner soils, restored pollinator populations, and healthier urban ecosystems
+                    Vacant lots put to productive use, with more plant variety than before
                   </p>
                 </div>
               </CardContent>
@@ -370,13 +338,13 @@ export default function HavanaOrganoponicosPage() {
 
             <Card className="border-4 border-theme-secondary mb-8">
               <CardContent className="p-10">
-                <h3 className="text-3xl font-black mb-6 text-theme-secondary">Why It Works Everywhere</h3>
+                <h3 className="text-3xl font-black mb-6 text-theme-secondary">Could it work elsewhere?</h3>
                 <div className="space-y-4 text-lg font-medium text-theme-muted">
                   <p>
-                    This initiative can be widely adapted globally to promote <span className="font-bold text-[var(--foreground)]">urban resiliency</span>, as resilience is directly embedded in its design. Essential resources such as food and oil were in short supply when Cuba adapted the organopónicos, which is an increasing issue in many countries today due to climate change impacts.
+                    Parts of the model can be adapted in other cities to make their food supply <span className="font-bold text-[var(--foreground)]">less fragile</span>. Cuba built the organopónicos when food and fuel were scarce. Other cities may face similar shortages as the climate changes, though their land, laws and economies differ.
                   </p>
                   <p className="font-bold text-theme-secondary">
-                    Universal benefits:
+                    Possible benefits:
                   </p>
                   <ul className="space-y-2 ml-6">
                     <li className="flex items-start gap-2">
@@ -558,13 +526,13 @@ export default function HavanaOrganoponicosPage() {
                 </div>
                 <div className="space-y-6 text-lg font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Havana's Organopónicos stand as a powerful example of how <span className="font-bold text-[var(--foreground)]">necessity can drive innovation and resilience</span>. What began as an emergency response to economic crisis became a long-term model for food security, ecological restoration and social empowerment.
+                    Havana&apos;s organopónicos show how a city can <span className="font-bold text-[var(--foreground)]">grow a real share of its own vegetables</span> when it has to. What began as an emergency response became a long-term part of the city&apos;s food system.
                   </p>
                   <p>
-                    Through <span className="font-bold text-[var(--foreground)]">cooperative governance, organic farming methods and community participation</span>, Havana reimagined its urban landscape as both productive and sustainable. The success of this system continues to inspire cities around the world facing similar challenges of climate change, resource scarcity and food inequality.
+                    It relied on <span className="font-bold text-[var(--foreground)]">state support, cooperatives, organic methods and local labor</span>. Other cities studying it face different conditions, so the methods need adapting rather than copying.
                   </p>
                   <p className="text-xl font-bold text-theme-primary">
-                    With careful adaptation to local conditions, the principles behind the Organopónicos—self-reliance, ecological stewardship and social cooperation—can offer a pathway toward more resilient and sustainable urban futures.
+                    The ideas that transfer best are simple: use vacant land, feed the soil with compost, and let local people run the gardens.
                   </p>
                 </div>
               </CardContent>
@@ -625,9 +593,9 @@ export default function HavanaOrganoponicosPage() {
       <section className="py-32 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">BRING ORGANOPÓNICOS TO YOUR CITY</h2>
+            <h2 className="text-6xl font-black">FURTHER READING</h2>
             <p className="text-2xl font-semibold">
-              Every city can transform vacant lots into thriving food centers.
+              Read more about regenerative farming or other case studies.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link href="/learn/agriculture">
@@ -637,7 +605,7 @@ export default function HavanaOrganoponicosPage() {
               </Link>
               <Link href="/learn/success-stories">
                 <button className="text-xl px-12 py-8 border-4 border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] font-black rounded-xl">
-                  MORE SUCCESS STORIES
+                  MORE CASE STUDIES
                 </button>
               </Link>
             </div>

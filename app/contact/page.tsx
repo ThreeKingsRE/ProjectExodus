@@ -59,7 +59,7 @@ export default function ContactPage() {
               GET IN TOUCH
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Have a question or feedback? We'd love to hear from you. Our team is here to help.
+              Questions, corrections or feedback go to the student who runs the project. Replies may take a few days.
             </p>
           </div>
         </div>
@@ -72,7 +72,7 @@ export default function ContactPage() {
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">SEND US A MESSAGE</h2>
               <p className="text-lg font-semibold text-theme-muted">
-                Fill out the form below and we'll get back to you as soon as possible
+                We&apos;ll reply to the email address you give.
               </p>
             </div>
 
@@ -171,13 +171,13 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <Leaf className="w-16 h-16 mx-auto opacity-90" />
-            <h2 className="text-4xl font-black">JOIN OUR COMMUNITY</h2>
+            <h2 className="text-4xl font-black">MAKE AN ACCOUNT</h2>
             <p className="text-xl font-semibold opacity-90">
-              Connect with thousands of changemakers building a sustainable future
+              A free account lets you post in discussions and comment on initiatives.
             </p>
             <Link href="/auth/signup" className="inline-block">
               <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
-                JOIN NOW →
+                SIGN UP →
               </Button>
             </Link>
           </div>

@@ -42,8 +42,8 @@ export default function TimelinePage() {
             </div>
 
             <p className="mt-6 text-lg text-white/80 max-w-2xl">
-              Exodology is a new discipline, founded on Projxodus. It draws on decades of work in older fields,
-              from systems thinking to transition studies. This page tells why it was founded, then traces those roots.
+              Exodology is a new field, started on Projxodus and not yet recognized by any university. It draws on
+              older work, from systems thinking to transition studies. This page says why it was started, then lists those roots.
             </p>
           </div>
         </div>
@@ -151,11 +151,11 @@ export default function TimelinePage() {
             <Card className="border-2 border-cyan-500/30 bg-gradient-to-br from-cyan-500/5 to-blue-500/5">
               <CardContent className="p-8 text-center">
                 <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
-                  Be Part of the Story
+                  Take Part
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">
-                  Exodology is an emerging discipline, and its future is being written now.
-                  Through study, practice, and contribution, you can help shape the next chapter.
+                  Exodology is still being worked out. You can take the courses, read the case studies,
+                  and tell us where the ideas fall short.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link href="/exodology#paths">
@@ -176,9 +176,9 @@ export default function TimelinePage() {
           {/* Related Documents */}
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {[
-              { href: '/exodology/about/charter', title: 'Charter', desc: 'Founding principles' },
-              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Professional standards' },
-              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'Academic conventions' }
+              { href: '/exodology/about/charter', title: 'Charter', desc: 'Draft principles' },
+              { href: '/exodology/about/ethics', title: 'Ethics Guidelines', desc: 'Draft standards for learners' },
+              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'How to write about Exodology' }
             ].map((item, i) => (
               <motion.div
                 key={item.href}

@@ -9,10 +9,10 @@ import { Button } from '@/components/ui/Button'
 // Static data extracted to module scope — avoids re-creating on every render
 const allFooterSections = {
   company: [
-    { name: 'About Us', href: '/about' },
+    { name: 'About', href: '/about' },
     { name: 'Our Mission', href: '/about#mission' },
-    { name: 'Team', href: '/about#team' },
-    { name: 'Careers', href: '/careers' },
+    { name: 'Where Things Stand', href: '/about#today' },
+    { name: 'Volunteer', href: '/careers' },
     { name: 'Press', href: '/press' },
   ],
   products: [
@@ -104,7 +104,7 @@ export function Footer() {
               <div className="flex items-center gap-3 mb-4">
                 <Mail className="w-8 h-8 text-theme-primary" />
                 <h3 className="text-3xl font-black tracking-tight">
-                  STAY IN THE LOOP
+                  NEWSLETTER
                 </h3>
               </div>
               <p className="text-theme-muted text-lg mb-6 font-medium">
@@ -169,14 +169,14 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-theme-muted font-medium leading-relaxed">
-              Building sustainable infrastructure for a better tomorrow. Food, Water, Energy.
+              A student-run volunteer project on food, water and energy.
             </p>
           </div>
 
           {/* Company */}
           <div>
             <h4 className="text-lg font-black mb-6 text-theme-primary tracking-wide">
-              COMPANY
+              PROJECT
             </h4>
             <ul className="space-y-3">
               {footerSections.company.map((link) => (

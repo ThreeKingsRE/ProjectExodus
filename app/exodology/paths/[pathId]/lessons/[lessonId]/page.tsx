@@ -859,7 +859,7 @@ function MatchingPlayer({ content }: { content: NonNullable<LessonData['content'
           className="p-6 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border-2 border-purple-500/30 text-center"
         >
           <h3 className="text-2xl font-black text-[var(--foreground)] mb-2">All Matched!</h3>
-          <p className="text-[var(--muted-foreground)]">Excellent work completing the matching exercise.</p>
+          <p className="text-[var(--muted-foreground)]">You matched every pair.</p>
         </motion.div>
       )}
     </div>
@@ -1486,7 +1486,7 @@ export default function LessonPage() {
                   Sign In to Access This Lesson
                 </h2>
                 <p className="text-lg text-[var(--muted-foreground)] mb-8 max-w-md mx-auto">
-                  Create a free account to unlock all lessons, track your progress, and earn certifications in Exodology.
+                  Create a free account to open every lesson, track your progress, and get a certificate of completion when you finish a course.
                 </p>
 
                 <div className="space-y-4">
@@ -1643,7 +1643,7 @@ export default function LessonPage() {
                     {lessonData.title}
                   </h2>
                   <p className="text-[var(--muted-foreground)] max-w-md mx-auto">
-                    This lesson content is being prepared. Check back soon for the full learning experience.
+                    This lesson has not been written yet.
                   </p>
                 </div>
               )}

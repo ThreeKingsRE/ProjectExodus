@@ -37,7 +37,6 @@ export default function ResearchPapersPage() {
   })
 
   const featuredPapers = researchPapers.filter(p => p.featured)
-  const totalDownloads = researchPapers.reduce((sum, p) => sum + (p.downloads || 0), 0)
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -58,28 +57,16 @@ export default function ResearchPapersPage() {
                 <FileText className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Research Repository</h1>
+                <h1 className="text-4xl sm:text-5xl font-black">Papers</h1>
                 <p className="text-xl text-white/80">
-                  Working papers, theses, and research documents
+                  Working papers and other writing on Exodology
                 </p>
               </div>
             </div>
 
-            {/* Quick Stats */}
-            <div className="grid grid-cols-3 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{researchPapers.length}</div>
-                <div className="text-sm text-white/70">Documents</div>
-              </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{featuredPapers.length}</div>
-                <div className="text-sm text-white/70">Featured Papers</div>
-              </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{totalDownloads}</div>
-                <div className="text-sm text-white/70">Total Downloads</div>
-              </div>
-            </div>
+            <p className="mt-6 text-white/80 max-w-2xl">
+              No Exodology papers have been written or published yet. This page will list them when they are.
+            </p>
           </div>
         </div>
       </header>
@@ -290,12 +277,11 @@ export default function ResearchPapersPage() {
             <Card className="border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 to-indigo-500/5">
               <CardContent className="p-8 text-center">
                 <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
-                  Contribute to Research
+                  Want to Write One?
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">
-                  The Exodology research repository welcomes submissions of working papers,
-                  case studies, and methodological contributions. All submissions undergo
-                  peer review to maintain academic standards.
+                  There is no submission or peer review process yet. If you want to write about Exodology,
+                  start with the style guide and the case studies to see the format.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link href="/exodology/about/style-guide">
@@ -305,7 +291,7 @@ export default function ResearchPapersPage() {
                   </Link>
                   <Link href="/exodology/research/case-studies">
                     <Button variant="outline">
-                      Case Study Template
+                      See Case Studies
                     </Button>
                   </Link>
                 </div>

@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '18 min',
   type: 'instruction',
   content: {
-    introduction: `The early 21st century presents unique conditions that make Exodology not just relevant but necessary. Multiple converging crises—climate change, resource depletion, institutional erosion, and technological disruption—are exposing the limits of systems we've long depended upon. This lesson examines why Exodology has emerged as a discipline precisely at this moment.
+    introduction: `Several pressures at once (climate change, resource depletion, falling trust in institutions, and fast technological change) are exposing the limits of systems many people depend on. This lesson looks at why the idea of a planned, ethical exit matters now.
 
 "Emerged" should be read in its plainest sense: Exodology is a new discipline that is being put together now, on Projxodus, from older fields such as exit-voice-loyalty theory, migration studies, transition studies and resilience thinking. The argument of this lesson is not that the world has suddenly discovered a hidden science. It is that present conditions make the old question of when and how to leave a failing system more pressing, and more widely relevant, than it used to be.
 
@@ -77,7 +77,7 @@ The balanced conclusion: reform and exit are not rivals so much as tools for dif
 
 **Crisis Pressure**: As mainstream systems become less reliable, the risk calculation for exit changes.
 
-Exodology systematizes these possibilities, making ethical exit available to more people.
+Exodology tries to make these options easier to judge and use well.
 
 Some of these changes are dramatic. The cost of solar panels fell steeply during the 2010s, which is why small solar systems now power homes, clinics and phone-charging businesses in places with no grid connection. Mobile phones and the internet let a cooperative in one country learn from another in a different continent within days.
 
@@ -106,7 +106,7 @@ This matters for ethics. If only better-off people can leave a failing system, t
 
 **Intentional Communities**: Settlements designed around different social and economic principles.
 
-Exodology provides the theoretical framework to understand, evaluate, and improve these movements.
+Exodology offers one way to study, compare and improve these movements.
 
 A short, concrete example of each, with its limits:
 

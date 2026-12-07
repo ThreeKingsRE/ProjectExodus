@@ -725,12 +725,10 @@ const foundationsPath: ExodologyPath = {
   ],
   certification: {
     name: 'Exodological Literacy',
-    description: 'Demonstrates foundational understanding of Exodology principles and frameworks.',
+    description: 'A Projxodus certificate of completion for EXO 101. Not college credit or a professional license.',
     requirements: [
-      'Complete all 11 modules',
-      'Pass every module assessment (70% or higher)',
-      'Complete all reflection exercises',
-      'Finish comprehensive final assessment'
+      'Complete every lesson in all 11 modules, including the reflections',
+      'Pass every module assessment (70% or higher)'
     ]
   }
 }
@@ -749,7 +747,7 @@ const appliedPath: ExodologyPath = {
   heroEmoji: '🗺️',
   color: 'teal',
   gradient: 'from-teal-500 to-cyan-600',
-  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit-capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you will be capable of advising real projects and communities.',
+  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit-capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
   philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced—through design, building, and supporting communities in transition.',
   whatYoullLearn: [
     'Map system dependencies and identify exit leverage points',
@@ -1246,12 +1244,11 @@ const appliedPath: ExodologyPath = {
   ],
   certification: {
     name: 'Exodological Application',
-    description: 'Demonstrates practical ability to design and advise on exit-capable systems.',
+    description: 'A Projxodus certificate of completion for EXO 201. Not college credit or a professional license.',
     requirements: [
-      'Complete all 9 modules',
-      'Submit all design projects',
-      'Pass all module assessments',
-      'Complete applied portfolio'
+      'Complete every lesson in all 9 modules',
+      'Pass every module assessment (70% or higher)',
+      'Design exercises are self-checked; there is no project submission yet'
     ]
   }
 }
@@ -1270,7 +1267,7 @@ const strategicPath: ExodologyPath = {
   heroEmoji: '🎯',
   color: 'purple',
   gradient: 'from-purple-500 to-indigo-600',
-  overview: 'This expert path prepares you to guide large-scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit-compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
+  overview: 'This advanced path prepares you to guide large-scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit-compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
   philosophy: 'Strategic Exodology is about stewardship—guiding transitions that protect the vulnerable, maintain stability, and create lasting alternatives.',
   whatYoullLearn: [
     'Apply Exodology at regional and national scales',
@@ -1812,17 +1809,16 @@ const strategicPath: ExodologyPath = {
   ],
   certification: {
     name: 'Exodological Stewardship',
-    description: 'Demonstrates strategic leadership capability for guiding large-scale transitions.',
+    description: 'A Projxodus certificate of completion for EXO 301. Not college credit or a professional license.',
     requirements: [
-      'Complete all 10 modules',
-      'Pass all module assessments',
-      'Submit and pass capstone project',
-      'Demonstrate integrated strategic thinking'
+      'Complete every lesson in all 10 modules',
+      'Pass every module assessment (70% or higher)',
+      'The capstone is self-checked; there is no submission or review yet'
     ]
   },
   capstone: {
     title: 'Complete Exodology Transition Plan',
-    description: 'Design a comprehensive transition plan for a community, region, or sector that demonstrates mastery of all Strategic Exodology competencies.',
+    description: 'Design a transition plan for a community, region, or sector that uses what you learned across the Strategic course.',
     deliverables: [
       'Comprehensive dependency analysis of current systems',
       'Detailed exit strategy with phased implementation',
@@ -2075,7 +2071,7 @@ export default function ExodologyPathPage() {
                 { icon: Clock, label: studyHours },
                 { icon: BookOpen, label: `${totalModules} Modules` },
                 { icon: Target, label: `${totalLessons} Lessons` },
-                { icon: Award, label: 'Certification' },
+                { icon: Award, label: 'Certificate of completion' },
               ].map(({ icon: ChipIcon, label }) => (
                 <div key={label} className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-sm font-semibold">
                   <ChipIcon className="w-4 h-4" />
@@ -2459,7 +2455,7 @@ export default function ExodologyPathPage() {
                 <CardContent className="p-6">
                   <h3 className="text-xl font-black mb-4 text-[var(--foreground)] flex items-center gap-2">
                     <Award className={`w-6 h-6 ${accent.icon}`} />
-                    Certification
+                    Certificate
                   </h3>
                   <p className="font-bold text-[var(--foreground)] mb-2">{path.certification.name}</p>
                   <p className="text-sm text-[var(--muted-foreground)] mb-4">{path.certification.description}</p>
@@ -2500,7 +2496,7 @@ export default function ExodologyPathPage() {
                     </div>
                   </div>
                   <p className="text-xs text-[var(--muted-foreground)] mt-4 text-center">
-                    Complete all three to earn the Master Exodologist credential
+                    Complete all three to get the Master Exodologist certificate
                   </p>
                 </CardContent>
               </Card>

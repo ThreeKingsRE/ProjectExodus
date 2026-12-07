@@ -15,7 +15,7 @@ const quizQuestions = [
   {
     id: 'background',
     question: 'What best describes your current background?',
-    subtitle: 'This helps us understand where you\'re starting from',
+    subtitle: 'So the quiz knows where you\'re starting from',
     options: [
       { id: 'new', label: 'New to systems thinking and transitions', icon: Sparkles, points: { foundations: 3, applied: 1, strategic: 0 } },
       { id: 'aware', label: 'Familiar with sustainability concepts', icon: Lightbulb, points: { foundations: 2, applied: 2, strategic: 1 } },
@@ -26,12 +26,12 @@ const quizQuestions = [
   {
     id: 'goal',
     question: 'What\'s your primary goal?',
-    subtitle: 'Understanding your motivation shapes your path',
+    subtitle: 'Different goals fit different courses',
     options: [
       { id: 'understand', label: 'Understand why systems fail and how change happens', icon: BookOpen, points: { foundations: 3, applied: 1, strategic: 1 } },
       { id: 'build', label: 'Build or contribute to alternative systems', icon: Wrench, points: { foundations: 1, applied: 3, strategic: 1 } },
       { id: 'lead', label: 'Lead large-scale transition initiatives', icon: Target, points: { foundations: 1, applied: 2, strategic: 3 } },
-      { id: 'all', label: 'Comprehensive mastery of all aspects', icon: Crown, points: { foundations: 2, applied: 2, strategic: 2 } }
+      { id: 'all', label: 'A bit of everything', icon: Crown, points: { foundations: 2, applied: 2, strategic: 2 } }
     ]
   },
   {
@@ -62,7 +62,7 @@ const pathData = {
     id: 'foundations',
     name: 'Foundations of Exodology',
     subtitle: 'Exodological Literacy',
-    description: 'Build a deep understanding of why systems fail, how transitions occur, and the ethical dimensions of intentional change.',
+    description: 'Learn why systems fail, how transitions happen, and the ethics of choosing to leave.',
     icon: Compass,
     color: 'from-amber-500 to-orange-600',
     duration: '4 weeks',
@@ -72,7 +72,7 @@ const pathData = {
     id: 'applied',
     name: 'Applied Exodology',
     subtitle: 'Exodological Application',
-    description: 'Learn to design, build, and evaluate exit-capable systems with practical frameworks for food, water, and energy.',
+    description: 'Learn to plan and judge alternatives for food, water and energy at household and community scale.',
     icon: Map,
     color: 'from-teal-500 to-cyan-600',
     duration: '6 weeks',
@@ -82,7 +82,7 @@ const pathData = {
     id: 'strategic',
     name: 'Strategic Exodology',
     subtitle: 'Exodological Stewardship',
-    description: 'Master the governance, policy, and leadership skills needed to guide large-scale system transitions.',
+    description: 'Study the policy, governance and leadership side of large transitions.',
     icon: Target,
     color: 'from-purple-500 to-indigo-600',
     duration: '8 weeks',

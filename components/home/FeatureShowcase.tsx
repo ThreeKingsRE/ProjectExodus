@@ -33,21 +33,21 @@ const allFeatures: Feature[] = [
   {
     id: 'learn',
     title: 'Learning Academy',
-    tagline: 'Interactive Digital Scrolls',
-    description: 'Interactive Digital Scrolls with deep-dive courses across 6 sustainability topics, from elementary to PhD level.',
+    tagline: 'Digital Scrolls',
+    description: 'Free reading on 6 sustainability topics, each written at six reading levels from elementary school to PhD.',
     href: '/learn',
     icon: GraduationCap,
     accentColor: '#36763d',
     accentRgb: '54,118,61',
     gridClass: 'md:col-span-2 lg:col-span-2 md:row-span-2 lg:row-span-2',
     hero: true,
-    stats: ['330+ Questions', '6 Topics', '6 Learning Levels'],
+    stats: ['6 Topics', '6 Reading Levels', 'Free'],
   },
   {
     id: 'products',
     title: 'Marketplace',
     tagline: 'Sustainable Products',
-    description: 'Browse thousands of sustainable products across every category.',
+    description: 'A planned shop for sustainable products. Not open yet.',
     href: '/products',
     icon: ShoppingBag,
     accentColor: '#357777',
@@ -57,7 +57,7 @@ const allFeatures: Feature[] = [
     id: 'community',
     title: 'Community',
     tagline: 'Forums & Events',
-    description: 'Discussions, events, and a vibrant community of advocates.',
+    description: 'A discussion forum, initiatives you can comment on, and current events.',
     href: '/community',
     icon: Users,
     accentColor: '#c24f31',
@@ -66,8 +66,8 @@ const allFeatures: Feature[] = [
   {
     id: 'networking',
     title: 'Network',
-    tagline: 'Build Connections',
-    description: 'Connect with changemakers, collaborate on projects, and grow your impact together.',
+    tagline: 'Profiles',
+    description: 'Find other members by their profiles and get in touch about a project.',
     href: '/network',
     icon: Share2,
     accentColor: '#357777',
@@ -77,8 +77,8 @@ const allFeatures: Feature[] = [
   {
     id: 'tank',
     title: 'My Tank',
-    tagline: 'Your Impact Hub',
-    description: 'Track analytics and manage your sustainability journey.',
+    tagline: 'Your Fish',
+    description: 'Your own fish tank page, with the fish you designed and your activity on the site.',
     href: '/my/volition',
     icon: Fish,
     accentColor: '#36763d',
@@ -87,8 +87,8 @@ const allFeatures: Feature[] = [
   {
     id: 'gamification',
     title: 'Achievements',
-    tagline: 'Level Up',
-    description: 'Badges, streaks, leaderboards, and rewards as you grow.',
+    tagline: 'Points',
+    description: 'Points, badges and reading streaks for your activity on the site.',
     href: '/dashboard',
     icon: Trophy,
     accentColor: '#36763d',
@@ -97,8 +97,8 @@ const allFeatures: Feature[] = [
   {
     id: 'articles',
     title: 'Resources',
-    tagline: 'Articles & Media',
-    description: 'Curated articles, videos, and sustainability resources.',
+    tagline: 'Articles',
+    description: 'Articles and links on sustainability topics.',
     href: '/articles',
     icon: FileText,
     accentColor: '#357777',
@@ -508,10 +508,10 @@ export function FeatureShowcase() {
               fontWeight: 900,
               lineHeight: 1.1,
             }}>
-              EVERYTHING UNDER ONE ROOF
+              WHAT&apos;S ON THE SITE
             </h2>
             <p className="mt-3 md:mt-4 text-base md:text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto font-medium">
-              One platform for sustainable living — discover, learn, connect, and create.
+              Learning pages, initiatives and discussions. All free to read.
             </p>
           </motion.div>
 
@@ -657,13 +657,13 @@ export function FeatureShowcase() {
                 {/* Heading */}
                 <div className="text-center mb-6 md:mb-14">
                   <p className="text-[10px] md:text-xs font-bold tracking-[0.3em] mb-3 text-white/70">
-                    THREE PILLARS · ONE MISSION
+                    FOOD · WATER · ENERGY
                   </p>
                   <h3 style={{ color: '#fff' }} className="text-[1.65rem] leading-tight md:text-5xl font-black text-white tracking-tight">
-                    Off-Grid by Design
+                    Three Topics We Focus On
                   </h3>
                   <p className="mt-3 md:mt-4 text-sm md:text-lg font-medium text-white/85 max-w-2xl mx-auto">
-                    Sustainable systems engineered to work together within every built environment.
+                    How buildings and neighborhoods can grow food, handle water and make power on site.
                   </p>
                 </div>
 
@@ -673,20 +673,20 @@ export function FeatureShowcase() {
                     {
                       icon: Leaf,
                       title: 'FOOD',
-                      description: 'Regenerative growing, permaculture, aquaponics, and closed-loop nutrition systems.',
-                      stat: 'Grow · Harvest · Share',
+                      description: 'Growing food close to where people live: permaculture, aquaponics and composting.',
+                      stat: 'Grow · Harvest · Compost',
                     },
                     {
                       icon: Droplet,
                       title: 'WATER',
-                      description: 'Rainwater capture, greywater recycling, purification, and resilient irrigation.',
+                      description: 'Collecting rainwater, reusing greywater, filtering and irrigating.',
                       stat: 'Capture · Clean · Reuse',
                     },
                     {
                       icon: Zap,
                       title: 'ENERGY',
-                      description: 'Solar, wind, and storage systems engineered for true energy independence.',
-                      stat: 'Generate · Store · Thrive',
+                      description: 'Solar, wind and batteries, and how they fit into a building.',
+                      stat: 'Generate · Store · Use',
                     },
                   ].map((pillar, i) => {
                     const PillarIcon = pillar.icon
@@ -767,7 +767,7 @@ export function FeatureShowcase() {
               >
                 <UserPlus style={{ width: 18, height: 18, color: '#36763d' }} />
                 <span className="text-base font-bold text-[var(--foreground)]">
-                  Ready to unlock everything?
+                  Want to post or track lessons?
                 </span>
                 <span className="font-black" style={{ color: '#36763d' }}>
                   Sign Up Free

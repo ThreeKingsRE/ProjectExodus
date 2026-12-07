@@ -237,7 +237,7 @@ export default function CarbonCalculatorPage() {
               CARBON FOOTPRINT CALCULATOR
             </h1>
             <p className="text-xl font-semibold text-theme-muted">
-              Measure your climate impact and discover personalized ways to reduce it
+              Get a rough estimate of your yearly carbon footprint and see which parts are largest
             </p>
           </div>
         </div>
@@ -624,14 +624,14 @@ export default function CarbonCalculatorPage() {
                           <span>20 flights</span>
                         </div>
                         <p className="text-sm text-theme-muted mt-2">
-                          Each flight = ~0.6 tons CO₂ (domestic) to 2.0 tons (international)
+                          This calculator counts each flight as about 0.6 tons CO₂, a rough average. A long international flight can emit 2 tons or more.
                         </p>
                       </div>
 
                       <div className="bg-[color-mix(in_srgb,var(--accent)_10%,var(--background))] p-6 rounded-lg border-2 border-theme-accent">
                         <p className="font-bold text-[var(--foreground)] mb-2">💡 Did you know?</p>
                         <p className="text-theme-muted">
-                          A single round-trip transatlantic flight can emit more CO₂ than an entire year of driving for some people. Air travel is one of the most carbon-intensive activities.
+                          For people who drive little, one long round-trip flight can emit more CO₂ than a year of driving. Per hour, flying is one of the most carbon-intensive things most people do.
                         </p>
                       </div>
 
@@ -757,7 +757,7 @@ export default function CarbonCalculatorPage() {
 
                 {/* Recommendations */}
                 <h2 className="text-4xl font-black text-[var(--foreground)] mb-8 text-center">
-                  PERSONALIZED RECOMMENDATIONS
+                  WAYS TO REDUCE IT
                 </h2>
 
                 <div className="grid md:grid-cols-2 gap-6">
@@ -811,6 +811,17 @@ export default function CarbonCalculatorPage() {
           <section className="py-12 bg-[var(--muted)]">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-5xl mx-auto">
+                <div className="mb-6 p-6 bg-[var(--background)] rounded-lg border-2 border-[var(--border)] text-sm text-theme-muted space-y-2">
+                  <p className="font-bold text-[var(--foreground)]">How this estimate works</p>
+                  <p>This is a rough estimate, not a full carbon audit. It uses simple average factors:</p>
+                  <ul className="list-disc ml-5 space-y-1">
+                    <li>Grid electricity: 0.92 lbs CO₂ per kWh (an older US average from EPA eGRID data; your local grid may be cleaner or dirtier). Renewable electricity is counted at 0.1 lbs per kWh, a rough figure.</li>
+                    <li>Natural gas: 11.7 lbs CO₂ per therm (EPA).</li>
+                    <li>Gasoline: 19.6 lbs CO₂ per gallon burned (EPA). Electric cars are counted at 0.35 lbs per mile, a rough average that includes power generation.</li>
+                    <li>Food, shopping, transit and flights use rough estimates made for this calculator, loosely based on published averages (for diet, Poore &amp; Nemecek, 2018). The savings shown under each suggestion come from the same assumptions.</li>
+                    <li>The US average (16 tons) and global average (4 tons) are rounded per-person figures. Recent estimates put the US slightly lower.</li>
+                  </ul>
+                </div>
                 <Citation
                   statistic="Carbon footprint calculation methodology"
                   sources={[
@@ -829,17 +840,17 @@ export default function CarbonCalculatorPage() {
                       url: "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator"
                     },
                     {
-                      title: "Diet and the Environment: Does What You Eat Matter?",
+                      title: "Reducing food's environmental impacts through producers and consumers",
                       author: "Poore & Nemecek",
-                      organization: "Science Journal",
-                      year: 2024,
+                      organization: "Science",
+                      year: 2018,
                       url: "https://www.science.org/doi/10.1126/science.aaq0216"
                     },
                     {
-                      title: "Carbon Footprint of Electricity Generation",
+                      title: "Climate Change 2022: Mitigation of Climate Change (Working Group III)",
                       author: "Intergovernmental Panel on Climate Change",
                       organization: "IPCC",
-                      year: 2024,
+                      year: 2022,
                       url: "https://www.ipcc.ch/report/ar6/wg3/"
                     }
                   ]}

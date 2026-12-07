@@ -155,9 +155,9 @@ export default function EthicsPage() {
           {/* Related Documents */}
           <div className="mt-12 grid sm:grid-cols-3 gap-4">
             {[
-              { href: '/exodology/about/charter', title: 'Charter', desc: 'Founding principles' },
-              { href: '/exodology/about/timeline', title: 'Timeline', desc: 'History of the discipline' },
-              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'Academic conventions' }
+              { href: '/exodology/about/charter', title: 'Charter', desc: 'Draft principles' },
+              { href: '/exodology/about/timeline', title: 'Timeline', desc: 'Older fields it draws on' },
+              { href: '/exodology/about/style-guide', title: 'Style Guide', desc: 'How to write about Exodology' }
             ].map((item, i) => (
               <motion.div
                 key={item.href}
