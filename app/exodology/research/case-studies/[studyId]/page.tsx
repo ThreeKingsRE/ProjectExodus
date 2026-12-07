@@ -64,10 +64,6 @@ export default function CaseStudyPage() {
                 <Clock className="w-4 h-4" />
                 {study.duration}
               </span>
-              <span className="flex items-center gap-1">
-                <Users className="w-4 h-4" />
-                {study.contributors.length} contributors
-              </span>
             </div>
           </div>
         </div>
@@ -392,19 +388,10 @@ export default function CaseStudyPage() {
             </Card>
           </section>
 
-          {/* Contributors & Meta */}
+          {/* About this summary */}
           <Card className="border border-[var(--border)]">
-            <CardContent className="p-6">
-              <div className="flex flex-wrap justify-between gap-4 text-sm text-[var(--muted-foreground)]">
-                <div>
-                  <span className="font-bold text-[var(--foreground)]">Contributors:</span>{' '}
-                  {study.contributors.join(', ')}
-                </div>
-                <div>
-                  <span className="font-bold text-[var(--foreground)]">Last Updated:</span>{' '}
-                  {new Date(study.lastUpdated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-                </div>
-              </div>
+            <CardContent className="p-6 text-sm text-[var(--muted-foreground)]">
+              Summary written for Projxodus from the published sources listed above. It is not peer reviewed.
             </CardContent>
           </Card>
         </div>

@@ -26,7 +26,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Established the permaculture diploma system',
       'Received the Right Livelihood Award (1981)'
     ],
-    quote: 'The greatest change we need to make is from consumption to production, even if on a small scale, in our own gardens.',
     relatedTopics: ['permaculture', 'food-sovereignty', 'regenerative-agriculture'],
     learnMoreUrl: 'https://en.wikipedia.org/wiki/Bill_Mollison'
   },
@@ -46,7 +45,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Created the Melliodora permaculture demonstration site',
       'Developed RetroSuburbia concept for suburban transformation'
     ],
-    quote: 'Permaculture is revolution disguised as gardening.',
     relatedTopics: ['permaculture', 'regenerative-agriculture', 'sustainable-design'],
     learnMoreUrl: 'https://holmgren.com.au/'
   },
@@ -67,7 +65,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Influenced organic and regenerative agriculture globally',
       'Demonstrated grain yields comparable to modern methods without chemicals'
     ],
-    quote: 'The ultimate goal of farming is not the growing of crops, but the cultivation and perfection of human beings.',
     relatedTopics: ['regenerative-agriculture', 'natural-farming', 'food-sovereignty'],
     learnMoreUrl: 'https://en.wikipedia.org/wiki/Masanobu_Fukuoka'
   },
@@ -88,7 +85,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Served as Kenya\'s Assistant Minister for Environment',
       'Connected environmental activism with democracy and women\'s rights'
     ],
-    quote: 'When we plant trees, we plant the seeds of peace and seeds of hope.',
     relatedTopics: ['reforestation', 'climate-action', 'food-sovereignty'],
     learnMoreUrl: 'https://www.greenbeltmovement.org/'
   },
@@ -108,7 +104,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Popularized concept of using livestock as tool for land restoration',
       'TED Talk on reversing desertification viewed millions of times'
     ],
-    quote: 'Only livestock can save us. Because we cannot combat desertification, poverty, rural violence, and climate change with technology alone.',
     relatedTopics: ['regenerative-agriculture', 'climate-action', 'holistic-management'],
     learnMoreUrl: 'https://savory.global/'
   },
@@ -133,7 +128,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Authored "The Solar Economy" and "Energy Autonomy"',
       'Received Right Livelihood Award and World Solar Prize'
     ],
-    quote: 'The sun sends us a bill. The fuel is free. We only have to invest in the technology to use it.',
     relatedTopics: ['renewable-energy', 'solar-power', 'energy-policy'],
     learnMoreUrl: 'https://en.wikipedia.org/wiki/Hermann_Scheer'
   },
@@ -153,7 +147,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Consulted for governments and Fortune 500 companies',
       'Designed ultra-efficient buildings and vehicles'
     ],
-    quote: 'Energy efficiency is the invisible powerhouse - it\'s the cheapest, fastest, safest way to meet our energy needs.',
     relatedTopics: ['renewable-energy', 'energy-efficiency', 'green-building'],
     learnMoreUrl: 'https://rmi.org/'
   },
@@ -177,7 +170,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Demonstrated a family can produce only a jar of trash per year',
       'Inspired zero-waste shops and communities worldwide'
     ],
-    quote: 'Zero waste is not about recycling more, but consuming less.',
     relatedTopics: ['zero-waste', 'circular-economy', 'sustainable-living'],
     learnMoreUrl: 'https://zerowastehome.com/'
   },
@@ -197,7 +189,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Created C2C certification standard',
       'Received Presidential Award for Sustainable Development'
     ],
-    quote: 'Design is the first signal of human intention. Our goal is a delightfully diverse, safe, healthy, and just world with clean air, water, soil, and power.',
     relatedTopics: ['zero-waste', 'circular-economy', 'green-building'],
     learnMoreUrl: 'https://mcdonough.com/'
   },
@@ -221,7 +212,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Influenced building codes and standards worldwide',
       'Pioneered passive solar design principles'
     ],
-    quote: 'Buildings are the major source of demand for energy and materials that produce by-product greenhouse gases.',
     relatedTopics: ['green-building', 'passive-design', 'climate-action'],
     learnMoreUrl: 'https://architecture2030.org/'
   },
@@ -241,7 +231,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Created PHPP (Passive House Planning Package)',
       'Trained thousands of certified Passive House designers'
     ],
-    quote: 'A Passive House is a building in which thermal comfort can be achieved solely by post-heating or post-cooling the fresh air flow.',
     relatedTopics: ['green-building', 'passive-house', 'energy-efficiency'],
     learnMoreUrl: 'https://passivehouse.com/'
   },
@@ -265,7 +254,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Created demonstration sites in one of America\'s driest cities',
       'Trained thousands in water harvesting techniques'
     ],
-    quote: 'Don\'t drain the rain - let it sustain.',
     relatedTopics: ['water-systems', 'rainwater-harvesting', 'permaculture'],
     learnMoreUrl: 'https://www.harvestingrainwater.com/'
   },
@@ -285,7 +273,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Advocated for community-based water management',
       'Received Stockholm Water Prize'
     ],
-    quote: 'Water security is about capturing every raindrop and using it wisely.',
     relatedTopics: ['water-systems', 'environmental-justice', 'traditional-knowledge'],
     learnMoreUrl: 'https://www.cseindia.org/'
   },
@@ -309,7 +296,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Led global campaigns against seed patents',
       'Received Right Livelihood Award'
     ],
-    quote: 'Seed freedom is the foundation of food freedom.',
     relatedTopics: ['food-sovereignty', 'seed-saving', 'organic-farming'],
     learnMoreUrl: 'https://www.navdanya.org/'
   },
@@ -329,7 +315,6 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Received MacArthur "Genius" Grant',
       'Trained thousands in urban farming techniques'
     ],
-    quote: 'We can grow food anywhere, and we can grow it year-round.',
     relatedTopics: ['food-sovereignty', 'urban-farming', 'aquaponics'],
     learnMoreUrl: 'https://en.wikipedia.org/wiki/Will_Allen_(urban_farmer)'
   }

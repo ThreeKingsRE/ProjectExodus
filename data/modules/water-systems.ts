@@ -49,7 +49,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-elem-q1">
 <p>"Every drop of rain is a tiny gift from the sky. When we catch it, we save it for thirsty plants!"</p>
-<cite>— Grandpa Water Wise</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>What is Rainwater Harvesting?</h3>
@@ -79,7 +79,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-elem-q2">
 <p>"Rain is free water falling from the sky. Catching it is one of the smartest things we can do!"</p>
-<cite>— Kids Water Conservation Club</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Drip's Happy Ending</h3>
@@ -109,7 +109,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-mid-q1">
 <p>"Rainwater harvesting isn't new technology—it's old wisdom we're finally remembering. Ancient civilizations survived droughts by capturing every precious drop."</p>
-<cite>— World Water Council</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>How Modern Systems Work</h3>
@@ -135,7 +135,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-mid-q2">
 <p>"The first flush diverter is the unsung hero of rainwater systems. It ensures only clean water reaches your storage tank."</p>
-<cite>— Texas Water Development Board</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>How Much Can You Collect?</h3>
@@ -177,7 +177,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-high-q1">
 <p>"The theoretical harvest from any catchment equals precipitation times area. But real-world efficiency rarely exceeds 85% due to evaporation, splash loss, absorption, and system inefficiencies."</p>
-<cite>— American Rainwater Catchment Systems Association</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>The Collection Equation</h4>
@@ -213,7 +213,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-high-q2">
 <p>"The first 0.5-1.0 mm of rainfall—approximately 10 gallons per 1,000 square feet of roof—should be diverted. This 'first flush' contains 70-90% of the total contaminant load from the catchment surface."</p>
-<cite>— EPA Rainwater Harvesting Guide</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>First Flush Diverter Types:</h4>
@@ -242,7 +242,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-high-q3">
 <p>"Optimal tank sizing depends not just on total rainfall, but on its distribution throughout the year. A system designed for average annual rainfall will fail during the months that matter most—the dry season."</p>
-<cite>— University of Arizona Water Resources Research Center</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -260,7 +260,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-undergrad-q1">
 <p>"Rainwater harvesting system design must account for stochastic rainfall variability. Using average precipitation leads to undersized systems that fail precisely when needed most—during dry periods."</p>
-<cite>— ASCE Journal of Water Resources Planning and Management</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Design Rainfall Analysis</h4>
@@ -300,7 +300,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-undergrad-q2">
 <p>"A 90% reliable system will, on average, fail to meet full demand in 36.5 days per year. Whether this is acceptable depends entirely on the consequences of shortage and availability of backup supply."</p>
-<cite>— Water Resources Engineering, Mays 2010</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Water Quality Engineering</h3>
@@ -337,7 +337,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-undergrad-q3">
 <p>"Life cycle cost analysis of rainwater harvesting must include not only system capital and O&M costs but also the avoided costs of municipal water, stormwater management fees, and the value of supply resilience."</p>
-<cite>— Journal of Environmental Management</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Key Economic Parameters:</h4>
@@ -364,7 +364,7 @@ export const waterSystemsModules: Module[] = [
 <h4>The Water Rights Question</h4>
 <blockquote class="scavenger-quote" data-quote-id="ws-grad-q1">
 <p>"In prior appropriation states of the American West, rainwater that falls on your roof is not legally 'yours' until it percolates to groundwater or flows to a stream. Colorado only legalized residential rain barrels in 2016, and still limits collection to two 55-gallon barrels."</p>
-<cite>— Colorado Water Law Review</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Water rights frameworks affecting rainwater harvesting:</p>
@@ -397,7 +397,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-grad-q2">
 <p>"Austin's rainwater harvesting rebate program achieved 85% higher adoption rates than neighboring cities with similar rainfall—demonstrating that policy design, not just incentive amount, drives uptake."</p>
-<cite>— Journal of the American Planning Association</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Urban Water Cycle Integration</h3>
@@ -419,7 +419,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-grad-q3">
 <p>"Climate projections suggest intensification of the hydrological cycle—more intense precipitation events separated by longer dry periods. Rainwater harvesting addresses both challenges: capturing intense rainfall while providing storage to bridge extended droughts."</p>
-<cite>— IPCC Special Report on Climate Change and Water</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Adaptation Considerations:</h4>
@@ -442,7 +442,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-grad-q4">
 <p>"Singapore's ABC Waters program demonstrates that urban rainwater management can simultaneously address water supply, flood control, and urban livability—transforming drainage infrastructure into community amenities."</p>
-<cite>— Singapore PUB, National Water Agency</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="key-concept">
@@ -461,7 +461,7 @@ export const waterSystemsModules: Module[] = [
 <h4>Non-Stationary Design Challenges</h4>
 <blockquote class="scavenger-quote" data-quote-id="ws-phd-q1">
 <p>"Traditional hydrological design assumes stationarity—that statistical properties of rainfall remain constant. Climate change invalidates this assumption, requiring new frameworks that explicitly incorporate non-stationary processes and deep uncertainty."</p>
-<cite>— Milly et al., "Stationarity is Dead," Science, 2008</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Research frontiers in system reliability:</p>
@@ -488,7 +488,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-phd-q2">
 <p>"Microplastic contamination in rainwater harvesting systems remains largely uncharacterized. Preliminary studies suggest atmospheric deposition and roof runoff contribute significant microplastic loads, with implications for treatment design and human health risk assessment."</p>
-<cite>— Environmental Science & Technology, 2022</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Smart Systems and IoT Integration</h3>
@@ -504,7 +504,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-phd-q3">
 <p>"Real-time controlled rainwater tanks that discharge before forecast storms can provide 40-60% greater stormwater detention benefit than passive systems of the same size, while maintaining equivalent supply reliability."</p>
-<cite>— Water Research, 2021</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Smart rainwater harvesting system architecture">
@@ -524,7 +524,7 @@ export const waterSystemsModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="ws-phd-q4">
 <p>"The transition to decentralized water systems faces significant regime resistance from utilities whose revenue models depend on volumetric sales. Research must examine not just technical feasibility but the political economy of infrastructure transitions."</p>
-<cite>— Environmental Innovation and Societal Transitions</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Life Cycle Assessment and Sustainability</h3>

@@ -565,16 +565,9 @@ export default function HavanaOrganoponicosPage() {
                 {
                   title: "Food Security through Urban Agriculture in Havana, Cuba",
                   author: "Metropolis",
-                  organization: "Use: Metropolis",
+                  organization: "Metropolis Urban Sustainability Exchange",
                   year: 2025,
                   url: "https://use.metropolis.org/case-studies/food-security-through-urban-agriculture-in-havana-cuba"
-                },
-                {
-                  title: "Havana Homegrown: Inside Cuba's Urban Agriculture Revolution",
-                  author: "Seed Money",
-                  organization: "YouTube Documentary",
-                  year: 2010,
-                  url: "https://youtu.be/iGuipXzxPFY"
                 },
                 {
                   title: "Urban Farm-Fed Cities: Lessons from Cuba's Organopónicos",

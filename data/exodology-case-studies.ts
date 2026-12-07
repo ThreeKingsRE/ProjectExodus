@@ -41,8 +41,6 @@ export interface CaseStudy {
   lessonsLearned: string[]
   implications: string
   references: { title: string; author: string; year: number; type: string }[]
-  contributors: string[]
-  lastUpdated: string
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -170,11 +168,9 @@ export const caseStudies: CaseStudy[] = [
     references: [
       { title: 'The German Energiewende: History and Status Quo', author: 'Hake et al.', year: 2015, type: 'Journal Article' },
       { title: 'The Energiewende in Germany: Background, Developments and Future Challenges', author: 'Beveridge & Kern', year: 2013, type: 'Journal Article' },
-      { title: 'The Political Economy of Energy Transition', author: 'Geels et al.', year: 2017, type: 'Journal Article' },
+      { title: 'Sociotechnical transitions for deep decarbonization (Science 357)', author: 'Geels, Sovacool, Schwanen & Sorrell', year: 2017, type: 'Journal Article' },
       { title: 'Energy Democracy: Germany\'s Energiewende to Renewables', author: 'Morris & Jungjohann', year: 2016, type: 'Book' }
-    ],
-    contributors: ['Prof. Maria Steinberg', 'Dr. Klaus Weber', 'Exodology Research Collective'],
-    lastUpdated: '2024-01-15'
+    ]
   },
   {
     id: 'cuba-urban-agriculture',
@@ -301,9 +297,7 @@ export const caseStudies: CaseStudy[] = [
       { title: 'Sustainable Agriculture and Resistance: Transforming Food Production in Cuba', author: 'Funes et al.', year: 2002, type: 'Book' },
       { title: 'The Paradox of Cuban Agriculture', author: 'Altieri & Funes-Monzote', year: 2012, type: 'Journal Article' },
       { title: 'The Power of Community: How Cuba Survived Peak Oil', author: 'Morgan', year: 2006, type: 'Documentary' }
-    ],
-    contributors: ['Dr. Fernando Funes-Monzote', 'Prof. Miguel Altieri', 'Exodology Research Collective'],
-    lastUpdated: '2024-02-20'
+    ]
   },
   {
     id: 'rotterdam-climate-adaptation',
@@ -429,9 +423,7 @@ export const caseStudies: CaseStudy[] = [
       { title: 'Rotterdam Climate Change Adaptation Strategy', author: 'City of Rotterdam', year: 2013, type: 'Report' },
       { title: 'Adaptation to Climate Change-Related Risks in Dutch Urban Areas: Stimuli and Barriers', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
       { title: 'Climate Adaptation and Flood Risk in Coastal Cities', author: 'Aerts et al.', year: 2012, type: 'Book' }
-    ],
-    contributors: ['Dr. Arnoud Molenaar', 'Rotterdam Climate Initiative Team', 'Exodology Research Collective'],
-    lastUpdated: '2024-03-10'
+    ]
   },
   {
     id: 'denmark-wind-power',
@@ -552,12 +544,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     implications: 'Denmark\'s wind transition illustrates the full arc of a successful energy system transformation over nearly five decades. Key Exodological insights include the importance of crisis in opening political windows, the role of distributed ownership in building and maintaining transition constituencies, and the value of patient industrial policy. The case demonstrates that transitions to renewable energy are not merely technical but profoundly political and social, requiring alignment of institutions, ownership structures, and public narratives.',
     references: [
-      { title: 'The Danish Wind Industry: A Success Story', author: 'Meyer', year: 2007, type: 'Journal Article' },
-      { title: 'Windfall: The Booming Business of Rural Wind Farms', author: 'Gipe', year: 2004, type: 'Book' },
-      { title: 'Danish Energy Policy 1970-2010', author: 'Danish Energy Agency', year: 2011, type: 'Report' }
-    ],
-    contributors: ['Dr. Preben Maegaard', 'Dr. Niels Meyer', 'Exodology Research Collective'],
-    lastUpdated: '2024-01-30'
+      { title: 'Bricolage versus breakthrough: distributed and embedded agency in technology entrepreneurship (Research Policy 32)', author: 'Garud & Karnøe', year: 2003, type: 'Journal Article' },
+      { title: 'Wind Energy Comes of Age', author: 'Paul Gipe', year: 1995, type: 'Book' }
+    ]
   },
   {
     id: 'bhutan-gross-national-happiness',
@@ -681,9 +670,7 @@ export const caseStudies: CaseStudy[] = [
       { title: 'Happiness: Lessons from a New Science', author: 'Layard', year: 2005, type: 'Book' },
       { title: 'A Short Guide to Gross National Happiness Index', author: 'Ura et al.', year: 2012, type: 'Report' },
       { title: 'A Compass Towards a Just and Harmonious Society: 2015 GNH Survey Report', author: 'Centre for Bhutan Studies', year: 2015, type: 'Report' }
-    ],
-    contributors: ['Dr. Karma Ura', 'Centre for Bhutan Studies', 'Exodology Research Collective'],
-    lastUpdated: '2024-02-15'
+    ]
   }
 ]
 

@@ -45,7 +45,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-elem-q1">
 <p>"When we grow our own food, we feed our bodies AND our community."</p>
-<cite>— Grandma Rosa, Community Gardener</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>What is Food Sovereignty?</h3>
@@ -76,7 +76,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-elem-q2">
 <p>"Food sovereignty means the people who grow food and the people who eat food work together."</p>
-<cite>— La Vía Campesina, Farmers Organization</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Maria's Discovery</h3>
@@ -108,7 +108,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-mid-q1">
 <p>"Food sovereignty is the right of peoples to define their own food and agriculture systems."</p>
-<cite>— Declaration of Nyéléni, 2007</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>The Seven Pillars of Food Sovereignty</h3>
@@ -137,7 +137,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-mid-q2">
 <p>"We are not just fighting for food. We are fighting for the right to continue existing as peoples."</p>
-<cite>— Indigenous farmer from Guatemala</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Why Should You Care?</h3>
@@ -174,7 +174,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-high-q1">
 <p>"Food sovereignty is the right of each nation to maintain and develop its own capacity to produce its basic foods respecting cultural and productive diversity."</p>
-<cite>— La Vía Campesina, Rome Declaration, 1996</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Food Security vs. Food Sovereignty: Understanding the Difference</h3>
@@ -198,7 +198,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-high-q2">
 <p>"Food sovereignty is the right of peoples to healthy and culturally appropriate food produced through ecologically sound and sustainable methods, and their right to define their own food and agriculture systems."</p>
-<cite>— Nyéléni Declaration, 2007</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Delegates at the Nyéléni Forum, Mali, 2007">
@@ -211,7 +211,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-high-q3">
 <p>"Food sovereignty constitutes a strategic objective and an obligation of the State to guarantee that individuals, communities, peoples and nations achieve self-sufficiency in healthy and culturally appropriate food on a permanent basis."</p>
-<cite>— Constitution of Ecuador, Article 281, 2008</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>This constitutional protection means Ecuador must:</p>
@@ -257,7 +257,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-undergrad-q1">
 <p>"The corporate food regime represents a historically specific constellation of governments, corporations, and international institutions aligned around neoliberal prescriptions for agriculture."</p>
-<cite>— Philip McMichael, "Food Regimes and Agrarian Questions," 2013</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Timeline of global food regimes">
@@ -279,7 +279,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-undergrad-q2">
 <p>"Comparative advantage in agriculture is not a natural fact but a political construction that benefits those with power to shape the terms of trade."</p>
-<cite>— Raj Patel, "Stuffed and Starved," 2007</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>The Commodity Critique</h4>
@@ -318,7 +318,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-undergrad-q3">
 <p>"Food sovereignty is not just an alternative policy framework but a fundamentally different way of organizing social relations around food production and consumption."</p>
-<cite>— Hannah Wittman, "Food Sovereignty: Reconnecting Food, Nature and Community," 2010</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Analytical Framework for Assessment</h3>
@@ -356,7 +356,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-grad-q1">
 <p>"The persistence of peasant farming is not a residual phenomenon but represents active resistance to and partial autonomy from capitalist relations."</p>
-<cite>— Jan Douwe van der Ploeg, "The New Peasantries," 2008</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Theoretical traditions informing food sovereignty">
@@ -377,7 +377,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-grad-q2">
 <p>"Food sovereignty represents an epistemic break from colonial frameworks that positioned the Global South as supplier of raw materials and importer of 'development.'"</p>
-<cite>— Raj Patel, "Food Sovereignty: Power, Gender, and the Right to Food," 2009</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Indigenous Food Sovereignty</h4>
@@ -395,7 +395,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-grad-q3">
 <p>"Without a feminist perspective, food sovereignty risks reproducing patriarchal relations within peasant households and movements."</p>
-<cite>— Bina Agarwal, "Gender and Green Governance," 2010</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Critical gender questions include:</p>
@@ -438,7 +438,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-grad-q4">
 <p>"Food sovereignty represents a 'counter-hegemonic' challenge not merely to neoliberal policies but to the very 'common sense' that defines food as commodity rather than commons."</p>
-<cite>— Eric Holt-Giménez and Annie Shattuck, "Food Crises, Food Regimes and Food Movements," 2011</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h3>Methodological Considerations</h3>
@@ -477,7 +477,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-phd-q1">
 <p>"What if, instead of analyzing food sovereignty as a demand for rights within existing political ontologies, we understood it as performing alternative ontologies—different ways of composing worlds with food, land, and community?"</p>
-<cite>— Arturo Escobar, "Designs for the Pluriverse," 2018</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <div class="image-placeholder" data-caption="Ontological mapping of food sovereignty">
@@ -490,7 +490,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-phd-q2">
 <p>"There is no way to disentangle the biological and the cultural in seed-saving practices; seeds are naturecultures, simultaneously genetic material and cultural heritage."</p>
-<cite>— Adapted from Donna Haraway, "Staying with the Trouble," 2016</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <p>Implications for food sovereignty analysis:</p>
@@ -514,7 +514,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-phd-q3">
 <p>"The power of the corporate food regime lies not primarily in coercion but in its capacity to define the very terms in which food policy debates are conducted—making alternatives appear utopian, inefficient, or backward."</p>
-<cite>— Philip McMichael, "Historicizing Food Sovereignty," 2014</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Counter-Hegemonic Strategies</h4>
@@ -536,7 +536,7 @@ export const foodSovereigntyModules: Module[] = [
 
 <blockquote class="scavenger-quote" data-quote-id="fs-phd-q4">
 <p>"Food sovereignty is not simply about producing food differently within the existing world but about defending and enacting different worlds—relational worlds where food, land, water, and community are not separable resources to be optimized but constitutive elements of being."</p>
-<cite>— Arturo Escobar, "Thinking-Feeling with the Earth," 2020</cite>
+<cite>— Key point from this lesson</cite>
 </blockquote>
 
 <h4>Research Implications</h4>

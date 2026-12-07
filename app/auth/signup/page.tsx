@@ -278,12 +278,6 @@ export default function SignUpPage() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-3 text-sm">
-                  <input type="checkbox" className="mt-1 rounded" />
-                  <span className="text-theme-muted">
-                    Send me occasional updates about new lessons and features
-                  </span>
-                </label>
               </div>
 
               <Button

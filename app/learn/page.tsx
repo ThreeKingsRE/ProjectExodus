@@ -127,8 +127,7 @@ export default function LearnPage() {
   const resourceTypes = [
     { type: 'Topic textbooks', count: '6', icon: BookOpen, color: 'moss' },
     { type: 'Chapters per book', count: '33', icon: FileText, color: 'ocean' },
-    { type: 'Calculators', count: '2', icon: Calculator, color: 'terra' },
-    { type: 'Video links', count: '12', icon: Play, color: 'moss' }
+    { type: 'Calculators', count: '2', icon: Calculator, color: 'terra' }
   ]
 
   return (
@@ -446,8 +445,8 @@ export default function LearnPage() {
             </p>
           </div>
 
-          {/* Resource counts - 2x2 on phones, one row on desktop, always on screen */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 lg:gap-6 max-w-6xl mx-auto mb-6 sm:mb-8 lg:mb-12">
+          {/* Resource counts - one row on all sizes */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6 max-w-6xl mx-auto mb-6 sm:mb-8 lg:mb-12">
             {resourceTypes.map((resource, i) => (
               <Card key={i} className="min-w-0 border sm:border-2 border-[var(--border)] bg-[var(--card)] hover:shadow-xl transition-shadow cursor-pointer">
                 <CardContent className="p-2 sm:p-4 lg:p-6 text-center">
@@ -463,12 +462,11 @@ export default function LearnPage() {
             ))}
           </div>
 
-          {/* Tool cards - 2x2 grid on all sizes, compact on mobile */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 max-w-7xl mx-auto">
+          {/* Tool cards - stacked on phones, one row from small screens up */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 max-w-7xl mx-auto">
             {[
               { icon: Calculator, title: 'CARBON CALCULATOR', desc: 'Estimate your yearly carbon footprint and see which parts are largest', cta: 'OPEN', href: '/tools/carbon-calculator' },
               { icon: Droplet, title: 'WATER CALCULATOR', desc: 'Estimate your water footprint, including water used to make food and goods', cta: 'OPEN', href: '/tools/water-calculator' },
-              { icon: Play, title: 'VIDEO LIBRARY', desc: 'A short list of videos by other channels on sustainability topics', cta: 'WATCH VIDEOS', href: '/videos' },
               { icon: Download, title: 'RESOURCE LIBRARY', desc: 'Links to the calculators, plus guides and checklists we plan to write', cta: 'SEE RESOURCES', href: '/resources' }
             ].map((tool, i) => (
               <Link key={i} href={tool.href} className="min-w-0">
