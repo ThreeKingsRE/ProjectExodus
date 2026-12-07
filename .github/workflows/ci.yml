@@ -1,23 +1,32 @@
 name: CI
 
+# Runs on every pull request and on every push to the live branch, so nothing
+# reaches projxodus.com without passing. Everything runs on GitHub's machines
+# against a throwaway database: it uses none of the site's Vercel allowance.
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      # The repository's default branch, which Vercel deploys to production.
+      - claude/create-progress-docs-01MAdXzhs1JLtTNeFKuw47ou
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
 jobs:
-  check:
+  checks:
+    name: Checks (types, lint, unit tests)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      NEXT_TELEMETRY_DISABLED: 1
-      # Build-time placeholder. DATABASE_URL is intentionally unset so the build
-      # uses the Prisma build-time fallback (lib/db/prisma.ts).
-      AUTH_SECRET: ci-placeholder-secret
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -46,29 +55,106 @@ jobs:
       - name: Type check
         run: npx tsc --noEmit
 
-      - name: Community guest access
-        run: npm run test:community
-
-      - name: Password reset and email delivery behavior
-        run: node scripts/test-password-reset.mjs
-
-      - name: Public initiative QR sharing
-        run: node scripts/test-initiative-sharing.mjs
-
-      - name: Initiative ownership and contribution permissions
-        run: node scripts/test-project-message-editing.mjs
-
-      - name: Meeting cron authorization and schedules
-        run: node scripts/test-meeting-crons.mjs
-
-      - name: Meeting refresh writes only changes
-        run: node scripts/test-meeting-refresh.mjs
-
       - name: Type check drawing scripts
         run: npx tsc -p scripts/architecture/tsconfig.json
 
       - name: Lint
         run: npm run lint:ci
 
-      - name: Build
+      - name: Unit tests
+        run: npm test
+
+  e2e:
+    name: Build and browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: exodus_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Throwaway database that lives only for this job. Never a real one.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/exodus_e2e
+      AUTH_SECRET: ci-placeholder-secret
+      AUTH_TRUST_HOST: 'true'
+      # The contact form needs a recipient; no email provider is set, so nothing is ever sent.
+      CONTACT_EMAIL: e2e-inbox@example.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Create the test database and seed test data
+        run: |
+          npx prisma db push --skip-generate
+          npm run e2e:seed
+
+      - name: Production build
         run: npx next build
+
+      - name: Get the Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the test browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests (pages, links, buttons, contact form, sign-in)
+        run: npx playwright test
+
+      - name: Upload the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  audit:
+    name: Dependency audit (report only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Shows known vulnerabilities in the job summary without blocking merges.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm audit (production dependencies)
+        run: |
+          set +e
+          npm audit --omit=dev --audit-level=critical > audit.txt 2>&1
+          code=$?
+          {
+            echo "### Dependency audit"
+            echo '```'
+            tail -n 40 audit.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $code

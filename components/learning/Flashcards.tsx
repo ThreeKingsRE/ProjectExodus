@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
 import { LearningLevel } from '@/types/learning'
 import { Founder } from './FounderCard'
+import { principlePatterns } from '@/lib/learning/flashcard-patterns'
 
 // Flashcard types
 export interface Flashcard {
@@ -628,12 +629,7 @@ export function generateFlashcardsFromContent(
   })
 
   // Extract principles (patterns like "The X principle", "Rule of X")
-  const principlePatterns = [
-    /(?:the\s+)?([A-Z][a-z]+(?:\s+[A-Z]?[a-z]+)*)\s+(?:principle|rule|law|method|technique|approach)/gi,
-    /(?:principle|rule|law)\s+of\s+([A-Z][a-z]+(?:\s+[a-z]+)*)/gi
-  ]
-
-  principlePatterns.forEach(pattern => {
+  principlePatterns().forEach(pattern => {
     let match
     while ((match = pattern.exec(textContent)) !== null) {
       const principle = match[0].trim()
