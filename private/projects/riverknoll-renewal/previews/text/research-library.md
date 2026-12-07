@@ -2,7 +2,7 @@
 
 Draft for review, November 26 2026. Concept research by the initiative organizer and collaborators. Not an approved RIT project, bid or permit set. Every figure is an estimate from the feasibility model unless it says otherwise, and each section names where to check it.
 
-Latest working files: feasibility model v24.4 (System 3E stacked at the maker's speed, with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2 and pitch deck v29 (December 1 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from model v24.4 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
+Latest working files: feasibility model v24.5 (the Riverknoll tenants' demands built in, on v24.4's System 3E plan with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2 and pitch deck v29 (December 1 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from model v24.4 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
 
 ## 1. What happens to Riverknoll
 
@@ -184,3 +184,28 @@ See options-compared.md for every titled option with its cost per bed, RIT's sha
 - Henrietta site plan stages and expiry: ecode360.com/8662408 (sketch and preliminary optional; final required before a building permit; lapses unless work has materially commenced within 1 year of the building permit or 36 months of final approval; preliminary checklist includes a construction phasing diagram; changes over 20% or 2,000 sq ft go back to the Planning Board). A second section, ecode360.com/8225842, says a site plan expires after 1 year unless a building permit is applied for, with 6-month extensions. The two conflict; the Town must confirm.
 - Henrietta special use permits are granted by the Town Board after a public hearing (henrietta.org/node/14441). No expiry stated.
 - Verdict used on the page: one SEQR, one site plan with a phasing diagram, one height permit for every 3-story row; then a building permit per phase. Repeating approvals in 4 more rounds would cost about $0.4M (rough estimate, Part F) and risk a year's slip per round.
+
+## The Riverknoll tenants' demands (read December 7, 2026; model v24.5 Tenant_Demands)
+
+Riverknoll's tenants, organized as Riverknoll Tenants United, published seven demands to RIT in a petition ("Meet the Demands of Riverknoll Tenants!", https://actionnetwork.org/petitions/meet-the-demands-of-riverknoll-tenants/) and on a campus flyer. They ask that the demands be met before the spring 2027 semester ends. The demands are theirs; this initiative accepts every one as a requirement of the plan. Paraphrased:
+
+1. A published multi-year phase-out plan, with current tenants staying in their own building for 2027–28 and regular upkeep.
+2. FoodShare West, RIT's food bank at Riverknoll, relocated to a place that serves its users as well, running before spring 2027 ends.
+3. Advanced housing selection rights for tenants moving to other RIT housing.
+4. Guaranteed on-campus housing with comparable amenities (kitchen, unfurnished option, singles) until degree completion; units they choose made unfurnished and renewable.
+5. The gap between the 2026–27 Riverknoll rate and the other RIT rate (or an equal or cheaper off-campus rate) paid each year until degree completion.
+6. The first-year housing guarantee kept, with no Riverknoll tenants in residence halls at first-years' expense.
+7. RIT's financial data and contracts made public, including its private consultant's recommendations.
+
+The petition says up to about 400 students are displaced, that Riverknoll is RIT's only unfurnished option, its cheapest rent and its only renewable lease, and that tenants displaced by the 2019 Colony Manor closure got 40% off RIT housing.
+
+How the plan meets them (model v24.5):
+
+- Phasing: every current tenant stays in their own building to May 2028 at the 2026–27 rate. The 2 pilot-zone buildings are cleared mid-May to July 2028 (was April to June), after move-out. The pilot permit (July 2028), build start (August 2028) and opening (fall 2029) are unchanged; slack before the pilot drops below a month, so the asbestos survey of the pilot buildings is done by August 2027.
+- Swing housing: in fall 2028, tenants with two or more years left move to comparable RIT apartments (singles with kitchens, never first-year halls) with the gap paid. From fall 2029 they have first right to the new homes at their 2026–27 rate. The new homes are private bedrooms with full kitchens, unfurnished on request (the budget already excludes resident furniture), with renewable leases.
+- Selection: current tenants choose first in every RIT selection until they graduate.
+- FoodShare West: a permanent 1,500 sq ft pantry and community room in the pilot phase, about $492,000 in mid-2026 dollars and $802,650 all in; RIT funds an interim space from spring 2027 to fall 2029.
+- Cost: RIT tenant commitments 2027 to 2031 about $1.20M base ($2.41M high): about $163,000 to keep the buildings open one more year, $982,000 rent gap in 2028–29, then about $55,000 for the kept rate in the new homes. With the FoodShare room, meeting every demand is about $2.0M ($3.2M high), about 1.2% of the project, $5,005 per current tenant.
+- Result: 744 beds, $172.8M, $232,204 a bed, $288 a sq ft building, $572 all in; wood-frame plan $171.0M; RIT's share plus tenant commitments about $123.5M.
+
+Our assumptions until RIT publishes the real figures (demand 7): 400 tenants (high 460); 35% graduating May 2027, then 30/20/10/5% with one to four more years (high 25/30/25/12/8%); old-building running cost 1.5 times the new-building $2,800 a bed-year (high 2 times); 444 beds kept open (high 513); comparable rate $12,987, the average of University Commons and Global Village singles with kitchens (high $13,172); 1,500 sq ft and $60,000 fit-out for FoodShare West. The RIT data that would replace them: the tenant list and years left, Riverknoll's operating cost and revenue, the condition study and consultant's advice, the asbestos survey and decommissioning budget, upperclass apartment space for fall 2028, and closure contracts and fees.

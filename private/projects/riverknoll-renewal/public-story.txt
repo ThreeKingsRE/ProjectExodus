@@ -6,15 +6,23 @@ Live at Riverknoll, or want to? Tell us what matters most to you in upperclass h
 
 Riverknoll Renewal is a student-led proposal for affordable upperclass housing at RIT. RIT plans to close Riverknoll after the 2026–27 year. We ask what it would take to rebuild it as 744 beds of affordable, all-electric townhomes, and we show every version and every option side by side so anyone can check the work and choose.
 
-The initiative is independent. RIT has not approved or funded it. Figures are concept research and allowances, not bids. Updated December 1, 2026.
+The initiative is independent. RIT has not approved or funded it. Figures are concept research and allowances, not bids. Updated December 7, 2026.
 
-## Latest version: model v24.4
+## Latest version: model v24.5, the tenants' demands built in
 
-Model v24.4 adds what it costs and how long it takes to get the Town, state and county approvals, phase by phase. Total: $172.0M, $231,125 a bed, about $288 a sq ft for the buildings and $570 all in. The same building in ordinary wood framing is $170.2M, $228,808 a bed, $564 a sq ft all in.
+Riverknoll's tenants have organized as Riverknoll Tenants United and published seven demands to RIT. This initiative accepts every one of them as a requirement of the plan. The demands are theirs, not ours: we paraphrase them below, and their own words are in their petition (linked in Sources).
 
-Approvals add about $1.5M in today's dollars beyond the design allowance, about $2.1M with contingency, inflation and financing. About $0.9M of that is a Town surcharge that applies only if the Town counts campus housing as commercial. Missing fall 2029 by a year adds about $7.7M ($10,400 a bed).
+Model v24.5 builds them in. Current tenants stay in their own buildings through 2027–28; the first 2 buildings come down only after spring 2028 move-out, and the pilot still opens fall 2029. Tenants keep the 2026–27 Riverknoll rate until they graduate. FoodShare West gets a permanent pantry and community room in the pilot. Meeting every demand costs about $2.0M (about $3.2M in our high case), about 1.2% of the project. The bed count stays at 744.
+
+Total: $172.8M, $232,204 a bed, about $288 a sq ft for the buildings and $572 all in. The same building in ordinary wood framing is $171.0M, $229,888 a bed, $566 a sq ft all in.
 
 The tables on this page are read straight from the latest model, so they update when a new version is added.
+
+## The tenants' demands and how the plan meets them
+
+{{table:DEMANDS_TABLE}}
+
+What only RIT can do: keep Riverknoll open and maintained for 2027–28, fund the rent gap and an interim home for FoodShare West, write the selection priority into its rules, and confirm upperclass apartment space for fall 2028. The demand to publish RIT's financial data matters to this plan too. Our tenant count (about 400, from the tenants' petition), how many years each tenant has left, Riverknoll's running cost and the space free in other apartments are our assumptions until RIT publishes the real figures, and the first thing we would replace. The full working is in model v24.5 (Tenant_Demands tab).
 
 ## The plan
 
@@ -23,21 +31,22 @@ The tables on this page are read straight from the latest model, so they update 
 | New beds | 744, sized from RIT's own enrollment and housing data (sourced range 444 to 871) |
 | Homes | 18 rows of 10 townhomes, private bedrooms, System 3E perlite blocks on a slab, timber upper floors |
 | Accessible beds | 72 single-level ground-floor beds, against about 38 required |
+| Current tenants | Stay in their own buildings through 2027–28 and keep the 2026–27 rate until they graduate, with first right to the new homes |
 | Phasing | Approvals first, a 72-bed pilot in fall 2029, then 4 rows a year, last homes 2033 |
-| Total cost | $172.0M, $231,125 a bed (v24.4); $170.2M in wood frame |
+| Total cost | $172.8M, $232,204 a bed (v24.5); $171.0M in wood frame |
 | Old buildings | Cleared by RIT's decommissioning (our estimate about $22.6M, not in the total) |
 
 The bed count comes first and the design meets it: 744 beds would house about 53% of RIT undergraduates on campus (peer median about 60%).
 
 ## Timeline: approve once, build in phases
 
-The Town reviews housing even on RIT's own land: New York gives towns site plan review over all private land, colleges included, and RIT went through the same steps for Riverknoll's 2019 renovation. State environmental rules treat every phase as one project, so the plan is one environmental review, one site plan with a phasing diagram and one height permit for every 3-story row, then a building permit for each phase. Approving phase by phase would repeat hearings and studies four more times (about $0.4M, our rough estimate) and risk a year's slip each round.
+The Town reviews housing even on RIT's own land: New York gives towns site plan review over all private land, colleges included, and RIT went through the same steps for Riverknoll's 2019 renovation. State environmental rules treat every phase as one project, so the plan is one environmental review, one site plan with a phasing diagram and one height permit for every 3-story row, then a building permit for each phase. Clearing the pilot zone waits until mid-May to July 2028, after current tenants move out. Approving phase by phase would repeat hearings and studies four more times (about $0.4M, our rough estimate) and risk a year's slip each round.
 
 {{table:cmx27kau70003l2081vjx33uj}}
 
 {{table:cmx27ksbe0005l208ciixq5d4}}
 
-About one month of slack before the pilot. A full environmental impact statement, or RIT signing on after summer 2027, moves everything a year. We will ask the Town to confirm in writing that starting the pilot keeps the whole site plan valid.
+Waiting for tenants to move out leaves less than a month of slack before the pilot. A full environmental impact statement, or RIT signing on after summer 2027, moves everything a year. We will ask the Town to confirm in writing that starting the pilot keeps the whole site plan valid.
 
 ## Walls compared
 
@@ -49,13 +58,13 @@ The straight answer: System 3E wins only if blocks come from a future US plant n
 
 ## All 35 options, side by side
 
-All keep 744 beds. RIT's share is what's left after rent-backed debt and $10.7M of outside money. Descriptions, risks and sources are in model v24.4 (Options_Compared tab). Which would you choose?
+All keep 744 beds. RIT's share is what's left after rent-backed debt and $10.7M of outside money. Descriptions, risks and sources are in model v24.5 (Options_Compared tab). Which would you choose?
 
 {{table:cmx27lqwz0009l208eak85n6c}}
 
 ## Who could pay for it
 
-Today's Riverknoll rent can repay about a fifth to a quarter of the cost, whoever borrows. RIT's share is about $121.5M in the base case and about $110M to $131M with other owners or loan terms. Smaller peer-sized homes bring it to about $94M, rent near off-campus levels to about $59M, and every gift and grant at its high end to about $31M. Housing tax credits and HUD college loans don't apply to student housing. The less RIT pays, the more students pay or the smaller the homes.
+Today's Riverknoll rent can repay about a fifth to a quarter of the cost, whoever borrows. RIT's share is about $122.3M in the base case, plus about $1.2M of tenant commitments from 2027 to 2031, and about $110M to $131M with other owners or loan terms. Smaller peer-sized homes bring it to about $94M, rent near off-campus levels to about $59M, and every gift and grant at its high end to about $31M. Housing tax credits and HUD college loans don't apply to student housing. The less RIT pays, the more students pay or the smaller the homes.
 
 ## Zoning and history, in short
 
@@ -75,13 +84,14 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | v22–v23 | System 3E walls (v22 wrongly as panels); no added insulation needed | 744 beds, $158.4M |
 | v24–v24.2 | Whole building in System 3E, concrete upper floors; wood-frame plans | 744 beds, $177.0M to $173.7M |
 | v24.3 | Timber upper floors; Poland and prefab comparisons | 744 beds, $169.8M, $228,266 a bed |
-| v24.4 (latest) | Approvals budget and phase-by-phase timeline; comparisons include approvals | 744 beds, $172.0M, $231,125 a bed |
+| v24.4 | Approvals budget and phase-by-phase timeline; comparisons include approvals | 744 beds, $172.0M, $231,125 a bed |
+| v24.5 (latest) | The Riverknoll tenants' demands accepted and built in | 744 beds, $172.8M, $232,204 a bed |
 
 Decks v19 to v29 track the models. Material list v2 matches the design. The written Feasibility and Viability Study is rewritten for v24.4; study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
 ## Still to confirm
 
-RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
+RIT's response to the tenants' demands and the real tenant figures, RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
 
 ## How to help
 
@@ -92,6 +102,8 @@ Residents, designers, builders, researchers and alumni are invited to check the 
 Riverknoll Renewal applies Exodology by considering housing, food, water, energy, and community decisions together.
 
 ## Sources
+
+[Riverknoll Tenants United: Meet the Demands of Riverknoll Tenants (petition)](https://actionnetwork.org/petitions/meet-the-demands-of-riverknoll-tenants/)
 
 [RIT Housing: Riverknoll](https://www.rit.edu/housing/riverknoll)
 

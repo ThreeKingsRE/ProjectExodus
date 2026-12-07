@@ -100,13 +100,22 @@
       "current": false
     },
     {
+      "id": "feasibility-v24.5",
+      "title": "Feasibility model v24.5 (current): the Riverknoll tenants' demands built in",
+      "group": "Feasibility models",
+      "kind": "sheets",
+      "source": "models/feasibility-v24.5.json",
+      "summary": "Dec 7 2026. Accepts all seven demands of the Riverknoll tenants (their petition, credited in the new Tenant_Demands tab) as requirements of the plan: current tenants stay in their own buildings through 2027-28, keep the 2026-27 rate until they graduate, get first pick in RIT housing and first right to the new homes, and FoodShare West gets a permanent room in the pilot. Meeting every demand costs about .0M (.2M high). 72.8M, 32,204 a bed, 88 a sq ft for the buildings and 72 all in; 744 beds and the fall 2029 pilot unchanged.",
+      "current": true
+    },
+    {
       "id": "feasibility-v24.4",
-      "title": "Feasibility model v24.4 (current): approvals budget and timeline",
+      "title": "Feasibility model v24.4: approvals budget and timeline",
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.4.json",
-      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.1M all in) and a 15-step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page. Fix Dec 1 2026: the 444, 513 and 871-bed cases now carry the same approvals cost ($94.3M, $111.1M and $191.3M).",
-      "current": true
+      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.1M all in) and a 15-step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page. Fix Dec 1 2026: the 444, 513 and 871-bed cases now carry the same approvals cost ($94.3M, $111.1M and $191.3M). Replaced by v24.5.",
+      "current": false
     },
     {
       "id": "feasibility-v24.3",
