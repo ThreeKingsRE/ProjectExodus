@@ -1,6 +1,6 @@
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import { Briefcase, Heart, Users, Zap, Globe, Leaf, MapPin, Clock, DollarSign } from 'lucide-react'
+import { Briefcase, Heart, Users, Zap, Globe, Leaf } from 'lucide-react'
 import Link from 'next/link'
 
 export default function CareersPage() {
@@ -24,37 +24,6 @@ export default function CareersPage() {
       icon: Zap,
       title: 'Innovation',
       description: 'We embrace new ideas and creative solutions'
-    }
-  ]
-
-  const openings = [
-    {
-      title: 'Senior Full Stack Engineer',
-      department: 'Engineering',
-      location: 'Remote (US)',
-      type: 'Full-time',
-      description: 'Build scalable features for our sustainable living platform using Next.js, React, and Prisma.'
-    },
-    {
-      title: 'Content Strategist',
-      department: 'Content',
-      location: 'Remote',
-      type: 'Full-time',
-      description: 'Create compelling educational content about sustainability topics and eco-friendly living.'
-    },
-    {
-      title: 'Vendor Success Manager',
-      department: 'Partnerships',
-      location: 'Hybrid (SF Bay Area)',
-      type: 'Full-time',
-      description: 'Support our sustainable vendor partners and help them succeed on the platform.'
-    },
-    {
-      title: 'Product Designer',
-      department: 'Design',
-      location: 'Remote',
-      type: 'Full-time',
-      description: 'Design beautiful, accessible user experiences that make sustainable living easy and delightful.'
     }
   ]
 
@@ -133,60 +102,6 @@ export default function CareersPage() {
                     <p className="text-sm font-medium text-theme-muted">
                       {value.description}
                     </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Open Positions */}
-      <section className="py-20 bg-[var(--background)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-4xl font-black mb-4 text-center text-[var(--foreground)]">
-              OPEN POSITIONS
-            </h2>
-            <p className="text-lg font-semibold text-theme-muted text-center mb-12">
-              Join our growing team and help build the future of sustainability
-            </p>
-
-            <div className="space-y-6">
-              {openings.map((job, i) => (
-                <Card key={i} className="border-2 border-[var(--border)] hover:border-theme-primary transition-all">
-                  <CardContent className="p-8">
-                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-                      <div className="flex-1">
-                        <h3 className="text-2xl font-black mb-3 text-[var(--foreground)]">
-                          {job.title}
-                        </h3>
-                        <div className="flex flex-wrap gap-4 mb-4">
-                          <span className="flex items-center gap-2 text-sm font-bold text-theme-primary">
-                            <Briefcase className="w-4 h-4" />
-                            {job.department}
-                          </span>
-                          <span className="flex items-center gap-2 text-sm font-bold text-theme-muted">
-                            <MapPin className="w-4 h-4" />
-                            {job.location}
-                          </span>
-                          <span className="flex items-center gap-2 text-sm font-bold text-theme-muted">
-                            <Clock className="w-4 h-4" />
-                            {job.type}
-                          </span>
-                        </div>
-                        <p className="text-base font-medium text-theme-muted">
-                          {job.description}
-                        </p>
-                      </div>
-                      <div className="md:ml-6">
-                        <Link href="/contact" className="block">
-                          <Button className="w-full md:w-auto font-black">
-                            APPLY NOW →
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
                   </CardContent>
                 </Card>
               ))}

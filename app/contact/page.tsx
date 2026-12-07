@@ -4,9 +4,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
   Mail,
-  MapPin,
   Send,
-  Clock,
   Leaf
 } from 'lucide-react'
 import Link from 'next/link'
@@ -164,61 +162,6 @@ export default function ContactPage() {
                 )}
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Office Location */}
-      <section className="py-20 bg-[var(--background)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">
-                FIND US
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              <Card className="border-4 border-theme-accent">
-                <CardContent className="p-8">
-                  <div className="flex items-start gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-[color-mix(in_srgb,var(--accent)_20%,var(--background))] flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-theme-accent" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-black text-[var(--foreground)] mb-3">
-                        HEADQUARTERS
-                      </h3>
-                      <p className="text-base font-medium text-theme-muted leading-relaxed">
-                        123 Sustainability Lane<br />
-                        Green City, CA 94016<br />
-                        United States
-                      </p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border-4 border-theme-secondary">
-                <CardContent className="p-8">
-                  <div className="flex items-start gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-full bg-[color-mix(in_srgb,var(--secondary)_20%,var(--background))] flex items-center justify-center flex-shrink-0">
-                      <Clock className="w-6 h-6 text-theme-secondary" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-black text-[var(--foreground)] mb-3">
-                        BUSINESS HOURS
-                      </h3>
-                      <div className="text-base font-medium text-theme-muted space-y-2">
-                        <p><span className="font-bold">Monday - Friday:</span> 9:00 AM - 6:00 PM EST</p>
-                        <p><span className="font-bold">Saturday:</span> 10:00 AM - 4:00 PM EST</p>
-                        <p><span className="font-bold">Sunday:</span> Closed</p>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </section>
