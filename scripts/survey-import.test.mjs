@@ -48,3 +48,26 @@ test('only Google Sheets links are fetched, converted to CSV addresses', () => {
     assert.equal(googleSheetCsvUrl(bad), null, bad)
   }
 })
+
+test('Google Forms multi-select choices that hold commas are counted as whole choices', () => {
+  assert.deepEqual(
+    m.splitChoices('Total cost, including utilities and required charges, A private bedroom, Flexible housing during co-op, summer, or breaks', ', '),
+    ['Total cost, including utilities and required charges', 'A private bedroom', 'Flexible housing during co-op, summer, or breaks'],
+  )
+  const header = ['Timestamp', 'Which features matter most?']
+  const rows = [
+    ['1', 'Total cost, including utilities and required charges, A private bedroom, Reliable maintenance and building condition'],
+    ['2', 'Total cost, including utilities and required charges, Flexible housing during co-op, summer, or breaks'],
+    ['3', 'A private bedroom, Reliable maintenance and building condition, Flexible housing during co-op, summer, or breaks'],
+    ['4', 'Total cost, including utilities and required charges, A private bedroom'],
+    ['5', 'Reliable maintenance and building condition'],
+  ]
+  const [q] = m.summarizeImported({ header, rows })
+  assert.equal(q.type, 'MULTIPLE_CHOICE')
+  assert.deepEqual(Object.fromEntries(q.counts.map(c => [c.option, c.count])), {
+    'Total cost, including utilities and required charges': 3,
+    'A private bedroom': 3,
+    'Reliable maintenance and building condition': 3,
+    'Flexible housing during co-op, summer, or breaks': 2,
+  })
+})

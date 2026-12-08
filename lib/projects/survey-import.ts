@@ -58,6 +58,22 @@ const isNumeric = (v: string) => /^-?\d+(\.\d+)?$/.test(v)
 const SKIP = /^(timestamp|submitted|submitted at|start time|completion time|submission id|id)$/i
 
 /** Summarize each column like a survey question; time and ID columns are skipped. */
+/**
+ * Split one multi-select answer into its choices. Google Forms joins choices
+ * with ", ", and a choice can hold commas itself ("Total cost, including
+ * utilities"), so a piece that starts in lower case belongs to the choice before it.
+ */
+export function splitChoices(value: string, sep: string): string[] {
+  const pieces = value.split(sep).map(p => p.trim()).filter(Boolean)
+  if (sep !== ', ') return pieces
+  const out: string[] = []
+  for (const piece of pieces) {
+    if (out.length && /^[a-z]/.test(piece)) out[out.length - 1] += `, ${piece}`
+    else out.push(piece)
+  }
+  return out
+}
+
 export function summarizeImported(data: ImportedResults, textLimit = 200): QuestionSummary[] {
   const out: QuestionSummary[] = []
   data.header.forEach((label, col) => {
@@ -81,13 +97,14 @@ export function summarizeImported(data: ImportedResults, textLimit = 200): Quest
 
     // Multi-select answers arrive joined with ", " (Google Forms) or ";" (Microsoft Forms)
     const sep = values.some(v => v.includes(';')) ? ';' : ', '
-    const parts = values.flatMap(v => v.split(sep).map(p => p.trim()).filter(Boolean))
+    const parts = values.flatMap(v => splitChoices(v, sep))
     const distinctParts = new Set(parts)
     const distinctWhole = new Set(values)
     const multi = parts.length > values.length && distinctParts.size <= 20 && distinctParts.size < distinctWhole.size + 1
     const choiceSet = multi ? distinctParts : distinctWhole
     // A choice question repeats short answers; all-different or long answers are free text
-    const avgLength = values.reduce((n, v) => n + v.length, 0) / values.length
+    const pieces = multi ? parts : values
+    const avgLength = pieces.reduce((n, v) => n + v.length, 0) / pieces.length
     const repeats = (multi ? parts.length : values.length) > choiceSet.size
     const isChoice = repeats && avgLength <= 60 && choiceSet.size <= 15 && (choiceSet.size <= 6 || choiceSet.size <= values.length * 0.5)
     if (isChoice) {
