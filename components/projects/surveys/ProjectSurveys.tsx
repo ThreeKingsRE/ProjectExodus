@@ -280,10 +280,17 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
           )}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-theme-muted">{resultsFor.responseCount} responses</p>
-            {resultsFor.responseCount > 0 && !resultsFor.externalUrl && (
-              <a href={`/api/projects/${projectId}/surveys/${resultsFor.id}/export`}>
-                <Button size="sm" variant="outline" className="font-bold"><Download className="w-4 h-4 mr-1" />DOWNLOAD CSV</Button>
-              </a>
+            {resultsFor.responseCount > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <a href={`/api/projects/${projectId}/surveys/${resultsFor.id}/pdf`} download>
+                  <Button size="sm" className="font-bold"><Download className="w-4 h-4 mr-1" />DOWNLOAD PDF</Button>
+                </a>
+                {!resultsFor.externalUrl && (
+                  <a href={`/api/projects/${projectId}/surveys/${resultsFor.id}/export`} download>
+                    <Button size="sm" variant="outline" className="font-bold"><Download className="w-4 h-4 mr-1" />DOWNLOAD CSV</Button>
+                  </a>
+                )}
+              </div>
             )}
           </div>
           {resultsFor.responseCount === 0 ? (
