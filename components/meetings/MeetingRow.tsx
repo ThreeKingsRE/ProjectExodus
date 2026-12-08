@@ -58,7 +58,7 @@ export function MeetingRow({ m: initial, signedIn, showPlace = false }: { m: Mee
           <span className="block text-xs text-[var(--muted-foreground)]">{whenText(m)}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px] font-bold">
             {canceled && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/15 px-2 py-0.5 text-rose-600 dark:text-rose-300"><CircleSlash className="h-3 w-3" aria-hidden />Canceled</span>}
-            {m.official ? <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"><ShieldCheck className="h-3 w-3" aria-hidden />Official calendar</span> : <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[var(--muted-foreground)]">Added by a member</span>}
+            {m.official ? <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"><ShieldCheck className="h-3 w-3" aria-hidden />Imported from an official calendar</span> : <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[var(--muted-foreground)]">Added by a member</span>}
             {m.agendaUrl && <span className="rounded-full bg-[var(--muted)] px-2 py-0.5">Agenda</span>}
             {m.minutesUrl && <span className="rounded-full bg-[var(--muted)] px-2 py-0.5">Minutes</span>}
             {m.recordingUrl && <span className="rounded-full bg-[var(--muted)] px-2 py-0.5">Video</span>}

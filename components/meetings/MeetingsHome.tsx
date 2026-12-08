@@ -72,7 +72,7 @@ export default function MeetingsHome() {
       <header>
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--primary)] sm:text-xs">Project Exodus</p>
         <h1 style={{ fontSize: 'clamp(1.5rem, 6vw, 2.25rem)', lineHeight: 1.1 }} className="mt-1 font-black">Meetings</h1>
-        <p className="mt-1 text-xs text-[var(--muted-foreground)] sm:text-sm">Government meetings in one place: when they are, how to join, and the agendas, minutes and recordings after. Pick your towns to build your own calendar.</p>
+        <p className="mt-1 text-xs text-[var(--muted-foreground)] sm:text-sm">Government meetings added by members: when they are, how to join, and the agendas, minutes and recordings after. Follow your towns to build your own calendar, and add the meetings you know about.</p>
       </header>
 
       <PlaceSearch onPick={addPlace} placeholder="Add a state, county, city or town" />
