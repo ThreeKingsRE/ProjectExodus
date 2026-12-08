@@ -119,7 +119,7 @@ export function CommunityNewspaper({ guest = false, careerPosts = [], news = [],
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--primary)]/15 text-[var(--primary)]"><CalendarDays className="h-6 w-6" aria-hidden /></span>
             <span className="min-w-0">
               <span className="block text-[15px] font-bold">Town halls, boards and councils</span>
-              <span className="block text-xs text-[var(--muted-foreground)]">Search any state, county or town. See when meetings are, how to join, and the minutes and recordings after.</span>
+              <span className="block text-xs text-[var(--muted-foreground)]">Meetings added by members: when they are, how to join, and the minutes and recordings after. Add the ones you know about.</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
           </Link>

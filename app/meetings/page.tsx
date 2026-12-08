@@ -3,7 +3,7 @@ import MeetingsHome from '@/components/meetings/MeetingsHome'
 
 export const metadata: Metadata = {
   title: 'Meetings',
-  description: 'Government meetings in one place: schedules, how to join, and the agendas, minutes and recordings after. Search any state, county, city or town.',
+  description: 'Government meetings added by Project Exodus members: schedules, how to join, and the agendas, minutes and recordings after. Find your town, follow it, and add the meetings you know about.',
 }
 
 export default function MeetingsPage() {

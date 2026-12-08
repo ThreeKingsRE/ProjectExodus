@@ -1,14 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
-import { ensureDirectory, ensureFederal } from '@/lib/meetings/server'
+import { ensureFederal } from '@/lib/meetings/server'
 
 export const metadata: Metadata = { title: 'Browse meetings by state' }
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 export default async function BrowsePage() {
-  await ensureDirectory(); await ensureFederal()
+  await ensureFederal()
   const states: { slug: string; name: string }[] = await prisma.jurisdiction.findMany({ where: { kind: 'STATE' }, select: { slug: true, name: true }, orderBy: { name: 'asc' } })
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
