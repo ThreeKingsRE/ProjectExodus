@@ -264,7 +264,7 @@ export default function AcornLandLabsPage() {
               ACORN LAND LABS
             </h1>
             <p className="text-2xl font-bold text-theme-muted leading-relaxed">
-              An outside project that teaches off-grid living. We are not affiliated with it.
+              An outside project that teaches off grid living. We are not affiliated with it.
             </p>
             <div className="flex justify-center gap-4">
               <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
@@ -292,10 +292,10 @@ export default function AcornLandLabsPage() {
                 </div>
                 <div className="space-y-4 text-lg font-semibold text-theme-muted leading-relaxed">
                   <p>
-                    Acorn Land Labs is an independent project that tests and teaches off-grid living. It runs an outdoor lab in Georgia, USA, shares videos about what it builds, and has made a homestead planning tool called Land Lab SIM. We include it here because it is a useful example. Project Exodus is not connected to it.
+                    Acorn Land Labs is an independent project that tests and teaches off grid living. It runs an outdoor lab in Georgia, USA, shares videos about what it builds, and has made a homestead planning tool called Land Lab SIM. We include it here because it is a useful example. Project Exodus is not connected to it.
                   </p>
                   <p>
-                    This page groups off-grid living into five areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. The techniques listed under each are common permaculture and off-grid practices, not a description of any one course.
+                    This page groups off grid living into five areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. The techniques listed under each are common permaculture and off grid practices, not a description of any one course.
                   </p>
                   <p className="font-black text-[var(--foreground)]">
                     For their current courses, tools and prices, check their own website.
@@ -316,7 +316,7 @@ export default function AcornLandLabsPage() {
                 FIVE CORE INFRASTRUCTURE AREAS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
-                The basic systems a self-sufficient home needs
+                The basic systems a self sufficient home needs
               </p>
             </div>
 
@@ -478,7 +478,7 @@ export default function AcornLandLabsPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-5xl font-black mb-4 text-[var(--foreground)]">
-                BENEFITS OF OFF-GRID SYSTEMS
+                BENEFITS OF OFF GRID SYSTEMS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
                 Possible benefits, depending on climate, site and cost
@@ -535,7 +535,7 @@ export default function AcornLandLabsPage() {
                     WHERE TO GO NEXT
                   </h2>
                   <p className="text-xl font-bold text-theme-muted leading-relaxed">
-                    To learn more about Acorn Land Labs, visit their website. For more on low-energy building, see the related pages below.
+                    To learn more about Acorn Land Labs, visit their website. For more on low energy building, see the related pages below.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
                     <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
@@ -575,7 +575,7 @@ export default function AcornLandLabsPage() {
                       PASSIVE HOUSE
                     </h3>
                     <p className="text-sm font-semibold text-theme-muted">
-                      Ultra-efficient building standards
+                      Ultra efficient building standards
                     </p>
                   </CardContent>
                 </Card>

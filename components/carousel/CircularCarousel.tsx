@@ -312,7 +312,7 @@ export function CircularCarousel({ items }: CircularCarouselProps) {
       <div className="text-center mt-2">
         <p className="text-xs font-bold text-theme-muted">
           {isAutoPlaying ? (
-            <>⟳ Auto-rotating • Hover to pause</>
+            <>⟳ Autorotating • Hover to pause</>
           ) : (
             <>⏸ Paused • Click arrows or dots to navigate</>
           )}

@@ -192,7 +192,7 @@ export function LiveActivityStream() {
               "{wisdom.quote}"
             </p>
             <p className="text-[9px] text-[var(--muted-foreground)] font-medium">
-              — {wisdom.author}
+              {wisdom.author}
             </p>
           </motion.div>
 

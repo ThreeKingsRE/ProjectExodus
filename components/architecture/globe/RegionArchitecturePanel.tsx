@@ -321,7 +321,7 @@ export function RegionArchitecturePanel({
                   <div className="px-3 py-2 space-y-2">
                     <div>
                       <p className="text-[8px] font-bold tracking-wider uppercase mb-1" style={{ color: 'rgba(255,255,255,0.25)' }}>
-                        {inf.fromPeriod.icon} Origin — {inf.fromPeriod.name} ({formatYear(inf.fromPeriod.startYear)} – {inf.fromPeriod.ongoing ? 'present' : formatYear(inf.fromPeriod.endYear)})
+                        {inf.fromPeriod.icon} Origin: {inf.fromPeriod.name} ({formatYear(inf.fromPeriod.startYear)} to {inf.fromPeriod.ongoing ? 'present' : formatYear(inf.fromPeriod.endYear)})
                       </p>
                       {inf.fromBuildings.map((b, bi) => (
                         <div key={bi} className="flex items-start gap-1.5 mb-1">
@@ -341,7 +341,7 @@ export function RegionArchitecturePanel({
                     {/* Building examples — influenced period */}
                     <div>
                       <p className="text-[8px] font-bold tracking-wider uppercase mb-1" style={{ color: 'rgba(255,255,255,0.25)' }}>
-                        {inf.toPeriod.icon} Result — {inf.toPeriod.name} ({formatYear(inf.toPeriod.startYear)} – {inf.toPeriod.ongoing ? 'present' : formatYear(inf.toPeriod.endYear)})
+                        {inf.toPeriod.icon} Result: {inf.toPeriod.name} ({formatYear(inf.toPeriod.startYear)} to {inf.toPeriod.ongoing ? 'present' : formatYear(inf.toPeriod.endYear)})
                       </p>
                       {inf.toBuildings.map((b, bi) => (
                         <div key={bi} className="flex items-start gap-1.5 mb-1">

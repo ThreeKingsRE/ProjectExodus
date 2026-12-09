@@ -2705,7 +2705,7 @@ export const MicropileSVG: React.FC<SVGProps> = ({ showHalo }) => (
         <path d="M55 55 L62 55" />
         <path d="M38 55 L40 53 M38 55 L40 57" />
         <path d="M62 55 L60 53 M62 55 L60 57" />
-        <text x="50" y="60" fontSize="3" textAnchor="middle" fill="currentColor">150-300mm</text>
+        <text x="50" y="60" fontSize="3" textAnchor="middle" fill="currentColor">150 to 300mm</text>
       </g>
     </g>
   </svg>

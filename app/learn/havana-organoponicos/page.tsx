@@ -199,7 +199,7 @@ export default function HavanaOrganoponicosPage() {
                   </div>
                   <h3 className="text-xl font-black mb-3 text-[var(--foreground)] text-center">AGROECOLOGY</h3>
                   <p className="text-sm font-medium text-theme-muted text-center">
-                    Biological pest control for aphids, crop rotation techniques to protect plants. Chemical-free methods ensured successful harvests and healthy soil.
+                    Biological pest control for aphids, crop rotation techniques to protect plants. Chemical free methods ensured successful harvests and healthy soil.
                   </p>
                 </CardContent>
               </Card>
@@ -308,7 +308,7 @@ export default function HavanaOrganoponicosPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-accent">Evolved Model (2000s+)</h3>
                   <div className="space-y-3 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-theme-accent">Decentralized:</span> State-managed, cooperative, and private gardens
+                      <span className="font-bold text-theme-accent">Decentralized:</span> State managed, cooperative, and private gardens
                     </p>
                     <p>
                       <span className="font-bold text-theme-accent">Self sustaining:</span> Small cooperatives sell directly to consumers/markets
@@ -377,7 +377,7 @@ export default function HavanaOrganoponicosPage() {
                 <h3 className="text-3xl font-black mb-6 text-theme-primary">Case Study: Rochester, NY Adaptation</h3>
                 <div className="space-y-4 text-base font-medium text-theme-muted">
                   <p>
-                    Both Rochester and Havana share post-industrial landscapes with <span className="font-bold text-[var(--foreground)]">vacant lots, underused land, and food insecurity</span> in low-income neighborhoods, making urban agriculture a relevant tool for community revitalization.
+                    Both Rochester and Havana share postindustrial landscapes with <span className="font-bold text-[var(--foreground)]">vacant lots, underused land, and food insecurity</span> in low income neighborhoods, making urban agriculture a relevant tool for community revitalization.
                   </p>
                   <div className="grid md:grid-cols-2 gap-6 mt-6">
                     <div>
@@ -449,7 +449,7 @@ export default function HavanaOrganoponicosPage() {
                     <h3 className="text-xl font-black text-theme-primary">COMMUNITY</h3>
                   </div>
                   <p className="text-sm font-medium text-theme-muted text-center">
-                    <span className="font-bold">Regenerative Design</span> - Long-term economic, educational, and social benefits achieved
+                    <span className="font-bold">Regenerative Design</span>: long term economic, educational, and social benefits achieved
                   </p>
                 </CardContent>
               </Card>
@@ -526,7 +526,7 @@ export default function HavanaOrganoponicosPage() {
                 </div>
                 <div className="space-y-6 text-lg font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Havana&apos;s organopónicos show how a city can <span className="font-bold text-[var(--foreground)]">grow a real share of its own vegetables</span> when it has to. What began as an emergency response became a long-term part of the city&apos;s food system.
+                    Havana&apos;s organopónicos show how a city can <span className="font-bold text-[var(--foreground)]">grow a real share of its own vegetables</span> when it has to. What began as an emergency response became a long term part of the city&apos;s food system.
                   </p>
                   <p>
                     It relied on <span className="font-bold text-[var(--foreground)]">state support, cooperatives, organic methods and local labor</span>. Other cities studying it face different conditions, so the methods need adapting rather than copying.

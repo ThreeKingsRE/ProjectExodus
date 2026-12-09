@@ -209,7 +209,7 @@ export default function NewProductPage() {
                       className="font-medium"
                     />
                     <p className="text-xs font-medium text-theme-muted mt-1">
-                      List the sustainable materials that make your product eco-friendly
+                      List the sustainable materials that make your product eco friendly
                     </p>
                   </div>
 

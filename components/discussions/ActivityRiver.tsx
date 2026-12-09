@@ -60,7 +60,7 @@ export function ActivityRiver({ items }: ActivityRiverProps) {
         <div className="bg-[var(--background)] px-2 sm:px-0">
           <div className="text-center py-6">
             <p className="font-body-serif italic text-sm text-[var(--muted-foreground)]">
-              The community is just getting started — here's what it'll look like as it grows.
+              The community is just getting started. Here's what it'll look like as it grows.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

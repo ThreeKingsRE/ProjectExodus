@@ -254,7 +254,7 @@ export default function RegenerativeAgriculturePage() {
                     </div>
 
                     <div className="bg-[var(--muted)] p-6 rounded-xl border-2 border-theme-accent">
-                      <h4 className="text-xl font-black text-theme-accent mb-4">No-Till / Minimal Tillage</h4>
+                      <h4 className="text-xl font-black text-theme-accent mb-4">No Till / Minimal Tillage</h4>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -262,7 +262,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Increases water infiltration <span className="font-bold">2-3x</span></span>
+                          <span className="text-[var(--foreground)]">Increases water infiltration <span className="font-bold">2 to 3x</span></span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -270,7 +270,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Reduces fuel costs by <span className="font-bold">50-70%</span></span>
+                          <span className="text-[var(--foreground)]">Reduces fuel costs by <span className="font-bold">50 to 70%</span></span>
                         </li>
                       </ul>
                     </div>
@@ -284,7 +284,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Increases soil carbon <span className="font-bold">15-25%</span></span>
+                          <span className="text-[var(--foreground)]">Increases soil carbon <span className="font-bold">15 to 25%</span></span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -355,7 +355,7 @@ export default function RegenerativeAgriculturePage() {
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-accent">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Intercropping</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
-                            <li>• Yields increase <span className="font-bold">20-60%</span> vs. monoculture</li>
+                            <li>• Yields increase <span className="font-bold">20 to 60%</span> vs. monoculture</li>
                             <li>• Natural pest management (push pull systems)</li>
                             <li>• Complementary root depths maximize nutrient use</li>
                             <li>• Risk diversification for farmers</li>
@@ -368,7 +368,7 @@ export default function RegenerativeAgriculturePage() {
                             <li>• Breaks pest and disease cycles</li>
                             <li>• Legumes fix <span className="font-bold">50 to 300 lbs nitrogen/acre</span></li>
                             <li>• Improves soil structure diversity</li>
-                            <li>• Yields increase <span className="font-bold">10-20%</span> over time</li>
+                            <li>• Yields increase <span className="font-bold">10 to 20%</span> over time</li>
                           </ul>
                         </div>
                       </div>
@@ -382,7 +382,7 @@ export default function RegenerativeAgriculturePage() {
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Mimics natural herd behavior</li>
                             <li>• Sequesters <span className="font-bold">1.47 tons CO₂/acre/year</span></li>
-                            <li>• Increases plant diversity <span className="font-bold">50-100%</span></li>
+                            <li>• Increases plant diversity <span className="font-bold">50 to 100%</span></li>
                             <li>• Restores degraded grasslands</li>
                           </ul>
                         </div>
@@ -454,7 +454,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <Droplet className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Reduces runoff by <span className="font-bold">80-95%</span></span>
+                          <span className="text-[var(--foreground)]">Reduces runoff by <span className="font-bold">80 to 95%</span></span>
                         </li>
                       </ul>
                     </div>

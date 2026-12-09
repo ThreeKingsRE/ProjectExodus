@@ -92,7 +92,7 @@ export default function AboutPage() {
               PROJECT EXODUS
             </h1>
             <p className="text-3xl font-black leading-relaxed text-[var(--foreground)]">
-              A STUDENT-RUN PROJECT ON{' '}
+              A STUDENT RUN PROJECT ON{' '}
               <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
@@ -290,7 +290,7 @@ export default function AboutPage() {
                     <p>
                       <span className="font-black text-[var(--primary)]">On the site now:</span>{' '}
                       sustainability lessons written at six reading levels, the Exodology learning paths,
-                      architecture and structural learning games, a discussion forum, the Fish Tank, public local-government
+                      architecture and structural learning games, a discussion forum, the Fish Tank, public local government
                       meeting listings, and community initiatives.
                     </p>
                     <p>

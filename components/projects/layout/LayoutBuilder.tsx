@@ -163,7 +163,7 @@ export function LayoutBuilder({
           </p>
           <p className="text-sm text-[var(--muted-foreground)]">
             For research projects, prioritize the Research Hub. For community initiatives,
-            lead with Discussions. Enable only what you need - you can always add more later.
+            lead with Discussions. Enable only what you need. You can always add more later.
           </p>
         </div>
       </div>

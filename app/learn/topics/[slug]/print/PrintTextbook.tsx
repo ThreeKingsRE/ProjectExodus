@@ -167,7 +167,7 @@ export default function PrintTextbook(props: {
           </div>
           <p className="mt-2 text-xs text-gray-600">
             PDF: choose &ldquo;Save as PDF&rdquo; in the print dialog. The web page works offline in any browser and with screen
-            readers; plain text suits braille and text-to-speech tools.
+            readers; plain text suits braille and text to speech tools.
           </p>
         </div>
       </div>

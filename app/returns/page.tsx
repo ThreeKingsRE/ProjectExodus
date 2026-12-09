@@ -173,7 +173,7 @@ export default function ReturnsPage() {
                 <div className="flex items-center gap-4 justify-center">
                   <AlertCircle className="w-12 h-12 text-theme-secondary" />
                   <CardTitle className="text-3xl font-black text-[var(--foreground)]">
-                    NON-RETURNABLE ITEMS
+                    NONRETURNABLE ITEMS
                   </CardTitle>
                 </div>
               </CardHeader>
@@ -213,7 +213,7 @@ export default function ReturnsPage() {
                     <div>
                       <h3 className="font-black text-lg text-[var(--foreground)] mb-2">REFUND PROCESSING TIME</h3>
                       <p className="font-medium text-theme-muted">
-                        Once we receive and inspect your return, we'll process your refund within 5-7 business days.
+                        Once we receive and inspect your return, we'll process your refund within 5 to 7 business days.
                         The refund will be issued to your original payment method.
                       </p>
                     </div>
@@ -295,14 +295,14 @@ export default function ReturnsPage() {
                   <FileText className="w-12 h-12 text-theme-primary flex-shrink-0" />
                   <div>
                     <h3 className="text-2xl font-black mb-4 text-[var(--foreground)]">
-                      VENDOR-SPECIFIC POLICIES
+                      VENDOR SPECIFIC POLICIES
                     </h3>
                     <p className="text-base font-medium text-theme-muted leading-relaxed mb-4">
                       Project Exodus is a marketplace connecting you with sustainable vendors. While we strive for consistency,
                       some vendors may have their own return policies that differ slightly from ours.
                     </p>
                     <p className="text-base font-medium text-theme-muted leading-relaxed">
-                      Always check the product page for vendor-specific return information, or contact the vendor directly
+                      Always check the product page for vendor specific return information, or contact the vendor directly
                       through their storefront. If you need assistance, our support team is happy to help mediate.
                     </p>
                   </div>

@@ -135,7 +135,7 @@ export default function Step0Picker({
           <h2 className="text-3xl font-black mb-2">Paste your plan</h2>
           <p className="text-theme-muted">
             Sage will read your business plan, LCA, outline, or any other document
-            describing your initiative and pre-fill the form for you.
+            describing your initiative and prefill the form for you.
           </p>
         </div>
 
@@ -189,7 +189,7 @@ export default function Step0Picker({
             <div className="flex items-start gap-2 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-sm">
               <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-500" />
               <span>
-                Heads up — your plan was longer than Sage can process at once. She read the first
+                Heads up, your plan was longer than Sage can process at once. She read the first
                 ~30 pages. For richer extraction on the rest, paste the most important sections directly.
               </span>
             </div>
@@ -275,7 +275,7 @@ export default function Step0Picker({
           <h3 className="text-lg font-black mb-2">Start blank</h3>
           <p className="text-sm text-theme-muted leading-relaxed">
             Skip the assist and build your initiative manually using the
-            existing 6-step wizard.
+            existing 6 step wizard.
           </p>
         </button>
       </div>

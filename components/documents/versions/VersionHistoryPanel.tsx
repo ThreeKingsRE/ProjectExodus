@@ -204,7 +204,7 @@ export function VersionHistoryPanel({
           className="h-7 px-2 text-xs flex-1"
         >
           <Clock className="w-3 h-3 mr-1" />
-          Auto-saved
+          Autosaved
         </Button>
       </div>
 

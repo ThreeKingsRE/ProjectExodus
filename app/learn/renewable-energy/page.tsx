@@ -25,7 +25,7 @@ export default function RenewableEnergyPage() {
               RENEWABLE ENERGY
             </h1>
             <p className="text-2xl font-bold text-theme-muted max-w-3xl mx-auto">
-              How solar, wind, storage and other low-carbon sources work, what they cost, and where they fit on a <span style={{
+              How solar, wind, storage and other low carbon sources work, what they cost, and where they fit on a <span style={{
                 background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -235,7 +235,7 @@ export default function RenewableEnergyPage() {
                         </li>
                         <li>
                           <p className="font-bold text-lg text-[var(--foreground)] mb-2">Dish Stirling</p>
-                          <p className="text-theme-muted">Highest solar-to-electric efficiency (up to 31.25%)</p>
+                          <p className="text-theme-muted">Highest solar to electric efficiency (up to 31.25%)</p>
                         </li>
                       </ul>
                     </div>
@@ -305,7 +305,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Capacity factor: <span className="font-bold">35-45%</span></span>
+                        <span className="text-[var(--foreground)]">Capacity factor: <span className="font-bold">35 to 45%</span></span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -327,7 +327,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Capacity factor: <span className="font-bold">45-55%</span></span>
+                        <span className="text-[var(--foreground)]">Capacity factor: <span className="font-bold">45 to 55%</span></span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -422,7 +422,7 @@ export default function RenewableEnergyPage() {
                 <h3 className="text-3xl font-black text-theme-secondary mb-6">Why Storage Matters</h3>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  Solar and wind rise and fall with the weather, so storage helps keep the grid stable and moves power to the hours it is needed. <span className="font-black text-2xl text-theme-secondary">Battery storage</span> is now being installed <span className="font-bold text-theme-secondary">faster each year</span>, mostly lithium-ion.
+                  Solar and wind rise and fall with the weather, so storage helps keep the grid stable and moves power to the hours it is needed. <span className="font-black text-2xl text-theme-secondary">Battery storage</span> is now being installed <span className="font-bold text-theme-secondary">faster each year</span>, mostly lithium ion.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-8 my-8">
@@ -432,10 +432,10 @@ export default function RenewableEnergyPage() {
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-primary">
                         <h5 className="font-black text-lg text-theme-primary mb-2">Lithium Ion Batteries</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
-                          <li>• <span className="font-bold">Most new grid batteries</span> are lithium-ion</li>
+                          <li>• <span className="font-bold">Most new grid batteries</span> are lithium ion</li>
                           <li>• Cost declined <span className="font-bold">90% since 2010</span></li>
                           <li>• Now <span className="font-bold">$139/kWh</span> per kWh for battery packs (2023, BloombergNEF)</li>
-                          <li>• Round trip efficiency: <span className="font-bold">85-95%</span></li>
+                          <li>• Round trip efficiency: <span className="font-bold">85 to 95%</span></li>
                         </ul>
                       </div>
 
@@ -455,7 +455,7 @@ export default function RenewableEnergyPage() {
                           <li>• <span className="font-bold">10 to 20 hour</span> duration capability</li>
                           <li>• <span className="font-bold">25+ year lifespan</span></li>
                           <li>• Very long cycle life</li>
-                          <li>• Ideal for grid-scale storage</li>
+                          <li>• Ideal for grid scale storage</li>
                         </ul>
                       </div>
                     </div>
@@ -480,7 +480,7 @@ export default function RenewableEnergyPage() {
                           <li>• Long duration: <span className="font-bold">8 to 24 hours</span></li>
                           <li>• <span className="font-bold">42 to 54% efficiency</span> (improving)</li>
                           <li>• Lower environmental impact</li>
-                          <li>• Scalable to GW-scale</li>
+                          <li>• Scalable to GW scale</li>
                         </ul>
                       </div>
 
@@ -499,10 +499,10 @@ export default function RenewableEnergyPage() {
                 <div className="bg-[color-mix(in_srgb,var(--secondary)_10%,var(--background))] p-8 rounded-xl border-2 border-theme-secondary my-8">
                   <h4 className="text-2xl font-black text-theme-secondary mb-4">Newer Storage Technologies</h4>
                   <p className="text-[var(--foreground)] leading-relaxed mb-4">
-                    Solid-state batteries replace the flammable liquid inside lithium-ion cells with a solid. Developers hope they will <span className="font-bold">store more energy per kilogram</span> and <span className="font-bold">charge faster</span>, but they are not yet made at large scale.
+                    Solid state batteries replace the flammable liquid inside lithium ion cells with a solid. Developers hope they will <span className="font-bold">store more energy per kilogram</span> and <span className="font-bold">charge faster</span>, but they are not yet made at large scale.
                   </p>
                   <p className="text-[var(--foreground)] leading-relaxed">
-                    Companies such as QuantumScape, Solid Power and Toyota are working on them. For long-duration storage, Form Energy is building iron-air batteries designed to discharge for <span className="font-bold">about 100 hours</span>, with a cost target of under $20/kWh.
+                    Companies such as QuantumScape, Solid Power and Toyota are working on them. For long duration storage, Form Energy is building iron air batteries designed to discharge for <span className="font-bold">about 100 hours</span>, with a cost target of under $20/kWh.
                   </p>
                 </div>
 
@@ -656,7 +656,7 @@ export default function RenewableEnergyPage() {
                       <CheckCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Development Time</p>
-                        <p className="text-sm text-theme-muted">2-4 years planning to operation</p>
+                        <p className="text-sm text-theme-muted">2 to 4 years planning to operation</p>
                       </div>
                     </li>
                   </ul>

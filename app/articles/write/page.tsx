@@ -795,7 +795,7 @@ We support MLA, APA, and Chicago citation formats."
                       >
                         Drive
                       </a>
-                      , right-click → <em>Open with → Google Docs</em>, then{' '}
+                      , right click → <em>Open with → Google Docs</em>, then{' '}
                       <em>File → Download → Microsoft Word (.docx)</em>.
                     </li>
                     <li>
@@ -827,7 +827,7 @@ We support MLA, APA, and Chicago citation formats."
                   </ol>
                   <p className="text-xs">
                     Already have a .docx? Just use the <strong className="text-[var(--foreground)]">Upload File</strong>{' '}
-                    button above — footnotes and headers will carry over automatically.
+                    button above, footnotes and headers will carry over automatically.
                   </p>
                 </div>
               </details>
@@ -860,7 +860,7 @@ We support MLA, APA, and Chicago citation formats."
                   <div className="p-4 bg-[var(--background)] rounded-lg">
                     <h4 className="font-bold text-[var(--foreground)] mb-2">Documents (up to 20MB)</h4>
                     <p className="text-sm text-[var(--muted-foreground)]">
-                      PDF, Word (.doc, .docx), OpenDocument (.odt) — full text extraction with formatting preserved.
+                      PDF, Word (.doc, .docx), OpenDocument (.odt), full text extraction with formatting preserved.
                     </p>
                   </div>
                   <div className="p-4 bg-[var(--background)] rounded-lg">
@@ -1124,8 +1124,8 @@ We support MLA, APA, and Chicago citation formats."
                               />
                               <p className="text-[11px] text-theme-muted mt-2 leading-relaxed">
                                 When set, this appears as an amber banner above
-                                the article body — used for transparency on
-                                post-publish corrections.
+                                the article body, used for transparency on
+                                corrections after publishing.
                               </p>
                             </CardContent>
                           </Card>
@@ -1149,7 +1149,7 @@ We support MLA, APA, and Chicago citation formats."
                 className="shadow-lg bg-[var(--background)]"
               >
                 <ClipboardPaste className="w-4 h-4 mr-2" />
-                Re-paste Content
+                Repaste Content
               </Button>
             </div>
           </motion.div>

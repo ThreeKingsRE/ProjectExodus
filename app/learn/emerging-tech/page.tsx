@@ -118,7 +118,7 @@ export default function EmergingTechPage() {
                       <span className="font-bold text-[var(--foreground)]">Climeworks&apos; Orca plant</span> in Iceland (2021) was designed to capture up to <span className="font-bold">4,000 tons of CO₂ a year</span>. The CO₂ is injected into basalt, where most of it turns to rock within about two years.
                     </p>
                     <p>
-                      Its larger <span className="font-bold text-[var(--foreground)]">Mammoth plant</span> (2024) is designed for up to <span className="font-bold">36,000 tons a year</span>. The company aims for megaton-scale capture by 2030.
+                      Its larger <span className="font-bold text-[var(--foreground)]">Mammoth plant</span> (2024) is designed for up to <span className="font-bold">36,000 tons a year</span>. The company aims for megaton scale capture by 2030.
                     </p>
                     <p className="text-theme-primary font-bold">
                       Direct air capture still costs several hundred dollars per ton. Many companies aim for about $100 per ton.
@@ -138,7 +138,7 @@ export default function EmergingTechPage() {
                       <span className="font-bold text-[var(--foreground)]">Occidental</span>, which bought Carbon Engineering in 2023, is building a large direct air capture plant in Texas called Stratos.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      The IEA&apos;s net-zero scenario relies on capturing billions of tons of CO₂ a year by 2050.
+                      The IEA&apos;s net zero scenario relies on capturing billions of tons of CO₂ a year by 2050.
                     </p>
                   </div>
                 </CardContent>
@@ -198,7 +198,7 @@ export default function EmergingTechPage() {
                   <h3 className="text-xl font-black mb-4 text-theme-primary">SOLID STATE BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p>Companies such as <span className="font-bold text-[var(--foreground)]">QuantumScape</span> and Toyota are developing them</p>
-                    <p>Could hold <span className="font-bold">more energy per kilogram</span> than today&apos;s lithium-ion cells and charge faster</p>
+                    <p>Could hold <span className="font-bold">more energy per kilogram</span> than today&apos;s lithium ion cells and charge faster</p>
                     <p className="text-theme-primary font-bold">Not yet in mass market cars as of 2024</p>
                   </div>
                 </CardContent>
@@ -211,7 +211,7 @@ export default function EmergingTechPage() {
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p><span className="font-bold text-[var(--foreground)]">CATL</span> launched commercial sodium ion cells: <span className="font-bold">160 Wh/kg energy density</span></p>
                     <p>Uses <span className="font-bold">cheaper, more common materials</span> than lithium ion, but stores less energy per kilogram</p>
-                    <p className="text-theme-accent font-bold">Suited to grid storage and low-cost cars</p>
+                    <p className="text-theme-accent font-bold">Suited to grid storage and low cost cars</p>
                   </div>
                 </CardContent>
               </Card>
@@ -320,7 +320,7 @@ export default function EmergingTechPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--foreground)]">Price Competitive with:</span>
-                    <span className="font-bold">Grey hydrogen ($1-2/kg) + carbon tax</span>
+                    <span className="font-bold">Grey hydrogen ($1 to 2/kg) + carbon tax</span>
                   </div>
                 </div>
                 <p className="mt-6 text-sm font-bold text-theme-muted">
@@ -387,7 +387,7 @@ export default function EmergingTechPage() {
                       They can grow <span className="font-bold">year round near cities</span>, but electricity for lighting is expensive. AeroFarms filed for bankruptcy in 2023, and other indoor farm companies have struggled too.
                     </p>
                     <p className="text-theme-primary font-bold">
-                      Best suited to fast-growing greens and herbs, not staple crops.
+                      Best suited to fast growing greens and herbs, not staple crops.
                     </p>
                   </div>
                 </CardContent>
@@ -404,7 +404,7 @@ export default function EmergingTechPage() {
                       Farm software such as <span className="font-bold text-[var(--foreground)]">Climate FieldView</span> combines satellite images and field data to help plan planting, watering and fertilizer.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      Self-driving tractors are being tested to reduce labor needs.
+                      Self driving tractors are being tested to reduce labor needs.
                     </p>
                   </div>
                 </CardContent>
@@ -489,7 +489,7 @@ export default function EmergingTechPage() {
                   <h3 className="text-xl font-black mb-4 text-theme-secondary">Climate Modeling</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p><span className="font-bold text-[var(--foreground)]">Microsoft&apos;s AI for Earth</span> program (2017) committed $50 million over five years to AI projects on climate and nature</p>
-                    <p>Machine-learning weather models such as Google DeepMind&apos;s GraphCast (2023) have <span className="font-bold">matched or beaten</span> traditional forecasts on many measures</p>
+                    <p>Machine learning weather models such as Google DeepMind&apos;s GraphCast (2023) have <span className="font-bold">matched or beaten</span> traditional forecasts on many measures</p>
                     <p className="text-theme-secondary font-bold">Satellite images and AI can flag new deforestation within days</p>
                   </div>
                 </CardContent>

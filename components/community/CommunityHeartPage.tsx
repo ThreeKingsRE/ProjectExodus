@@ -463,7 +463,7 @@ export function CommunityHeartPage({ isAuthenticated, featuredContributors }: Co
                 className="inline-flex items-center text-sm text-[var(--muted-foreground)]/50 italic mx-20"
                 style={{ fontFamily: 'Georgia, serif' }}
               >
-                "{item.quote}" <span className="ml-2 not-italic text-xs text-[var(--primary)]/40 font-medium">— {item.author}</span>
+                "{item.quote}" <span className="ml-2 not-italic text-xs text-[var(--primary)]/40 font-medium">{item.author}</span>
               </span>
             ))}
           </motion.div>
@@ -1594,8 +1594,7 @@ export function CommunityHeartPage({ isAuthenticated, featuredContributors }: Co
 
                       <div className="bg-[var(--muted)]/40 rounded-lg px-2.5 py-2 border border-[var(--border)]/30 mb-2">
                         <p className="text-[10px] text-[var(--muted-foreground)] leading-relaxed">
-                          Every action compounds. Your journey builds <span className="font-semibold text-[var(--primary)]">STOCK</span> —
-                          Sustainable Total Outcome Capital Knowledge.
+                          Every action compounds. Your journey builds <span className="font-semibold text-[var(--primary)]">STOCK</span>: Sustainable Total Outcome Capital Knowledge.
                         </p>
                       </div>
 

@@ -184,7 +184,7 @@ export default function Home() {
               fontWeight: 600,
               lineHeight: 1.3
             }}>
-              A student-run project on sustainable <span style={{
+              A student run project on sustainable <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -373,7 +373,7 @@ export default function Home() {
                 </p>
 
                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  Project Exodus is a small student-run project with a few volunteer collaborators.
+                  Project Exodus is a small student run project with a few volunteer collaborators.
                   The site is where we write up proposals, build learning material and talk them through in the open.
                 </p>
 

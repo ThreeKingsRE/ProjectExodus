@@ -605,7 +605,7 @@ export function CollaborativeEditor({
         )}
         {collabFailed && enableCollaboration && !readOnly && (
           <p className="px-6 pt-4 text-xs text-yellow-600" role="status">
-            Live co-editing is unavailable right now. Your changes still save normally.
+            Live coediting is unavailable right now. Your changes still save normally.
           </p>
         )}
         <EditorContent editor={editor} />
@@ -681,7 +681,7 @@ export function CollaborativeEditor({
             {readOnly && (
               <Badge size="sm" variant="outline">
                 <Eye className="w-3 h-3 mr-1"/>
-                Read-only
+                Read only
               </Badge>
             )}
           </div>

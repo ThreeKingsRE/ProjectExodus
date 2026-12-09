@@ -227,10 +227,10 @@ export default function CookiesPage() {
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black mb-4 text-[var(--foreground)]">
-                THIRD-PARTY COOKIES
+                THIRD PARTY COOKIES
               </h2>
               <p className="text-lg font-semibold text-theme-muted">
-                Some cookies are set by third-party services we use
+                Some cookies are set by third party services we use
               </p>
             </div>
 
