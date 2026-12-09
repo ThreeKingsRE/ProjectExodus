@@ -173,10 +173,10 @@ export const exodologyTimeline = {
     {
       name: 'Conceptual Development',
       period: '1980s-1990s',
-      description: 'Ideas about lock-in, leverage and sustainable development that Exodology uses.',
+      description: 'Ideas about lock in, leverage and sustainable development that Exodology uses.',
       events: [
         { year: 1987, title: 'Brundtland Report', description: 'Our Common Future defines sustainable development, framing need for systemic change.' },
-        { year: 1989, title: 'Increasing Returns and Lock-in', description: 'Brian Arthur shows how positive feedback creates path dependence and technological lock-in.' },
+        { year: 1989, title: 'Increasing Returns and Lock in', description: 'Brian Arthur shows how positive feedback creates path dependence and technological lock in.' },
         { year: 1992, title: 'Innovation Systems', description: 'The book "National Systems of Innovation," edited by Bengt-Åke Lundvall, links technological change to the institutions around it.' },
         { year: 1992, title: 'Earth Summit', description: 'Rio Conference establishes global sustainability governance framework.' },
         { year: 1999, title: 'Leverage Points', description: 'Donella Meadows identifies twelve leverage points for system change, from parameters to paradigms.' }
@@ -187,18 +187,18 @@ export const exodologyTimeline = {
       period: '2000s-2010s',
       description: 'Transition studies takes shape as a field with its own frameworks.',
       events: [
-        { year: 2000, title: 'Carbon Lock-in Concept', description: 'Gregory Unruh explains why energy systems resist change through techno-institutional lock-in.' },
+        { year: 2000, title: 'Carbon Lock in Concept', description: 'Gregory Unruh explains why energy systems resist change through techno institutional lock in.' },
         { year: 2002, title: 'Panarchy Framework', description: 'Gunderson and Holling publish on panarchy, integrating adaptive cycles across scales.' },
-        { year: 2002, title: 'Multi-Level Perspective', description: 'Frank Geels introduces MLP, providing core framework for analyzing sociotechnical transitions.' },
+        { year: 2002, title: 'Multi Level Perspective', description: 'Frank Geels introduces MLP, providing core framework for analyzing sociotechnical transitions.' },
         { year: 2007, title: 'Transition Pathways Typology', description: 'Geels and Schot identify four distinct transition pathway patterns.' },
         { year: 2010, title: 'Transition Management', description: 'Derk Loorbach systematizes transition management as governance approach.' },
-        { year: 2015, title: 'Paris Agreement', description: 'Global climate accord creates framework requiring large-scale system transitions.' }
+        { year: 2015, title: 'Paris Agreement', description: 'Global climate accord creates framework requiring large scale system transitions.' }
       ]
     },
     {
       name: 'Founding',
       period: 'Today',
-      description: 'Exodology is proposed as a new field on Projxodus, a small student-run project.',
+      description: 'Exodology is proposed as a new field on Projxodus, a small student run project.',
       events: [
         { year: 'Now', title: 'First Courses on Projxodus', description: 'Projxodus publishes free Exodology courses (EXO 101, 201 and 301), a draft charter and certificates of completion. No university recognizes the field yet.' }
       ]
@@ -422,13 +422,13 @@ export const exodologyCorePrinciples = [
     number: 2,
     name: 'Non-Linearity',
     short: 'Change is rarely smooth',
-    description: 'Recognize that transitions involve thresholds, feedback loops, and emergent dynamics that defy simple cause-effect reasoning.'
+    description: 'Recognize that transitions involve thresholds, feedback loops, and emergent dynamics that defy simple cause effect reasoning.'
   },
   {
     number: 3,
     name: 'Path Dependence',
     short: 'History matters',
-    description: 'Acknowledge that past decisions constrain future possibilities through lock-in, infrastructure, and institutional memory.'
+    description: 'Acknowledge that past decisions constrain future possibilities through lock in, infrastructure, and institutional memory.'
   },
   {
     number: 4,

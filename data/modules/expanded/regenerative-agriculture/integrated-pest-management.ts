@@ -63,7 +63,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Cultural</td><td>Rotating crops so pests that live in the soil lose their food source</td></tr>
 <tr><td>Biological</td><td>Encouraging ladybugs, lacewings and tiny wasps that attack pests</td></tr>
-<tr><td>Physical or mechanical</td><td>Row covers, traps, hand-picking and barriers</td></tr>
+<tr><td>Physical or mechanical</td><td>Row covers, traps, hand picking and barriers</td></tr>
 <tr><td>Chemical</td><td>Carefully chosen pesticides, used as a last step and aimed at the specific pest</td></tr>
 </tbody>
 </table>
@@ -86,14 +86,14 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>IPM Strategies: Prevention, Monitoring and Biological Control</h2>
-<p>Integrated Pest Management is a decision-making framework rather than a single technique. It accepts that some pests will always be present and focuses on keeping their populations below levels that cause meaningful harm. In regenerative systems, IPM fits naturally with diverse rotations, cover crops and habitat for wildlife, because these practices build the ecological balance that keeps pests in check.</p>
+<p>Integrated Pest Management is a decision making framework rather than a single technique. It accepts that some pests will always be present and focuses on keeping their populations below levels that cause meaningful harm. In regenerative systems, IPM fits naturally with diverse rotations, cover crops and habitat for wildlife, because these practices build the ecological balance that keeps pests in check.</p>
 
 <h3>The IPM Pyramid</h3>
 <p>Many educators picture IPM as a pyramid. The wide base is prevention, which should do most of the work. Each layer above is used less often, and chemical control sits at the narrow top.</p>
 <ol>
 <li><strong>Prevention and cultural practices:</strong> rotations, resistant varieties, planting dates that avoid peak pest periods, healthy soil and sanitation.</li>
 <li><strong>Habitat and conservation biological control:</strong> flowering strips, hedgerows and reduced spraying that support natural enemies.</li>
-<li><strong>Monitoring and thresholds:</strong> scouting, traps and weather-based models to know when pests are actually a problem.</li>
+<li><strong>Monitoring and thresholds:</strong> scouting, traps and weather based models to know when pests are actually a problem.</li>
 <li><strong>Physical and mechanical controls:</strong> netting, row covers, mulches and traps.</li>
 <li><strong>Targeted chemical control:</strong> selective products applied at the right time and place, only when justified.</li>
 </ol>
@@ -109,7 +109,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Monitoring in Practice</h3>
-<p>Scouting means walking fields in a pattern and recording pests, natural enemies and damage. Sticky traps and pheromone traps catch flying insects and show when a pest arrives. Some regions use degree-day models, which track accumulated warmth to predict when insects will hatch, so farmers can time their actions precisely.</p>
+<p>Scouting means walking fields in a pattern and recording pests, natural enemies and damage. Sticky traps and pheromone traps catch flying insects and show when a pest arrives. Some regions use degree day models, which track accumulated warmth to predict when insects will hatch, so farmers can time their actions precisely.</p>
 
 <h3>Comparing Approaches</h3>
 <table>
@@ -121,14 +121,14 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <p>IPM takes skill. Farmers must identify insects correctly, and scouting takes labor. Some markets demand cosmetically perfect produce, which pushes growers to spray even when damage is minor. Advice services and good training make IPM easier to adopt.</p>
 
-<h3>Real-World Applications</h3>
-<p>Greenhouse growers commonly rely on released predators and parasitoids instead of routine sprays. Orchards use pheromones to disrupt moth mating. Field crop farmers use rotations to break the life cycles of soil-dwelling pests. Each example shows the same idea: understand the pest's biology, then interrupt it at its weakest point.</p>
+<h3>Real World Applications</h3>
+<p>Greenhouse growers commonly rely on released predators and parasitoids instead of routine sprays. Orchards use pheromones to disrupt moth mating. Field crop farmers use rotations to break the life cycles of soil dwelling pests. Each example shows the same idea: understand the pest's biology, then interrupt it at its weakest point.</p>
 `,
         UNDERGRADUATE: `
-<h2>IPM Decision-Making and Pesticide Reduction</h2>
+<h2>IPM Decision Making and Pesticide Reduction</h2>
 <p>Integrated Pest Management formalizes pest control as an economic and ecological decision. The central question is not "Is a pest present?" but "Will the expected damage exceed the cost of acting, now or soon?" Answering it requires population ecology, sampling theory and economics. This lesson examines the analytical core of IPM and how it supports pesticide reduction in regenerative systems.</p>
 
 <h3>Core Concepts</h3>
@@ -138,7 +138,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Sequential sampling:</strong> a scouting method that keeps sampling only until there is enough evidence to decide whether to treat</li>
 <li><strong>Selective pesticide:</strong> a product that acts on a narrow group of pests while sparing most natural enemies and pollinators</li>
 <li><strong>Pest resurgence:</strong> a rapid rebound of a pest after spraying because its natural enemies were killed</li>
-<li><strong>Secondary pest outbreak:</strong> a previously minor species becoming a major pest after broad-spectrum spraying removes its predators</li>
+<li><strong>Secondary pest outbreak:</strong> a previously minor species becoming a major pest after broad spectrum spraying removes its predators</li>
 </ul>
 
 <h3>Reasoning About Thresholds</h3>
@@ -154,9 +154,9 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Crop rotation</td><td>Slow, seasonal</td><td>Neutral</td><td>Low, though some pests adapt</td></tr>
 <tr><td>Conservation biological control</td><td>Gradual</td><td>Strongly positive</td><td>Very low</td></tr>
-<tr><td>Mating disruption with pheromones</td><td>Season-long</td><td>Neutral</td><td>Low</td></tr>
+<tr><td>Mating disruption with pheromones</td><td>Season long</td><td>Neutral</td><td>Low</td></tr>
 <tr><td>Selective insecticide</td><td>Fast</td><td>Mild</td><td>Moderate</td></tr>
-<tr><td>Broad-spectrum insecticide</td><td>Fast</td><td>Strongly negative</td><td>High with repeated use</td></tr>
+<tr><td>Broad spectrum insecticide</td><td>Fast</td><td>Strongly negative</td><td>High with repeated use</td></tr>
 </tbody>
 </table>
 
@@ -174,13 +174,13 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Area-Wide IPM, Climate Change and Policy Frameworks</h2>
-<p>Field-level IPM has clear limits. Mobile pests move between farms, natural enemies depend on landscape habitat, and resistance evolves at regional scales. Climate change is shifting pest ranges and life cycles faster than local knowledge can adapt. This lesson examines IPM as a landscape and governance problem, considering coordination, policy instruments, economics and equity.</p>
+<h2>Area Wide IPM, Climate Change and Policy Frameworks</h2>
+<p>Field level IPM has clear limits. Mobile pests move between farms, natural enemies depend on landscape habitat, and resistance evolves at regional scales. Climate change is shifting pest ranges and life cycles faster than local knowledge can adapt. This lesson examines IPM as a landscape and governance problem, considering coordination, policy instruments, economics and equity.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Area-wide IPM:</strong> coordinated pest management across many farms or a whole region, targeting the pest population rather than individual fields</li>
-<li><strong>Landscape complexity:</strong> the amount and variety of non-crop habitat around fields, which influences natural enemy populations</li>
+<li><strong>Area wide IPM:</strong> coordinated pest management across many farms or a whole region, targeting the pest population rather than individual fields</li>
+<li><strong>Landscape complexity:</strong> the amount and variety of noncrop habitat around fields, which influences natural enemy populations</li>
 <li><strong>Sterile insect technique:</strong> releasing large numbers of sterilized males so that wild females produce no offspring, reducing the population over time</li>
 <li><strong>Refuge strategy:</strong> planting areas of non-resistant crops to maintain susceptible pests and slow the evolution of resistance</li>
 <li><strong>Collective action problem:</strong> a situation where individuals have weak incentives to act even though coordinated action would benefit everyone</li>
@@ -188,18 +188,18 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Why Coordination Matters</h3>
-<p>A farmer who sprays carefully can still be overwhelmed by pests migrating from a neighbor's neglected field. Conversely, a farmer who invests in hedgerows creates natural enemies that benefit surrounding farms without compensation. These spillovers create classic collective action problems. Area-wide programs address them by organizing growers to monitor jointly, time treatments together and share costs. Successful examples have often relied on strong grower associations or public agencies to coordinate effort.</p>
+<p>A farmer who sprays carefully can still be overwhelmed by pests migrating from a neighbor's neglected field. Conversely, a farmer who invests in hedgerows creates natural enemies that benefit surrounding farms without compensation. These spillovers create classic collective action problems. Area wide programs address them by organizing growers to monitor jointly, time treatments together and share costs. Successful examples have often relied on strong grower associations or public agencies to coordinate effort.</p>
 
 <h3>Climate Impacts on Pest Dynamics</h3>
-<p>Warmer temperatures can speed insect development, allowing extra generations per season. Milder winters may allow some pests to survive farther from the equator or higher in elevation. Shifts in timing can also disconnect pests from their natural enemies when the two respond differently to warming. These changes make historical thresholds and calendars less reliable and increase the value of real-time monitoring networks and forecasting models.</p>
+<p>Warmer temperatures can speed insect development, allowing extra generations per season. Milder winters may allow some pests to survive farther from the equator or higher in elevation. Shifts in timing can also disconnect pests from their natural enemies when the two respond differently to warming. These changes make historical thresholds and calendars less reliable and increase the value of real time monitoring networks and forecasting models.</p>
 
 <h3>Policy Instruments</h3>
 <table>
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Pesticide regulation and registration</td><td>Restricts or removes high-risk products</td><td>Can leave growers without alternatives if not paired with support</td></tr>
+<tr><td>Pesticide regulation and registration</td><td>Restricts or removes high risk products</td><td>Can leave growers without alternatives if not paired with support</td></tr>
 <tr><td>Pesticide taxes or levies</td><td>Raises the cost of use, encouraging thresholds and alternatives</td><td>Demand may be inelastic; revenue use matters</td></tr>
-<tr><td>Cost-share and agri-environment payments</td><td>Pays for habitat, scouting or biocontrol adoption</td><td>Funding instability; uneven uptake</td></tr>
+<tr><td>Cost share and agri environment payments</td><td>Pays for habitat, scouting or biocontrol adoption</td><td>Funding instability; uneven uptake</td></tr>
 <tr><td>Extension and advisory services</td><td>Builds farmer knowledge and confidence</td><td>Often underfunded; advice may come from product sellers</td></tr>
 <tr><td>Reduction targets</td><td>Sets national goals for lower use or risk</td><td>Hard to measure; may focus on volume rather than toxicity</td></tr>
 </tbody>
@@ -209,20 +209,20 @@ const expansion: ModuleExpansion = {
 <p>In many places, the most frequent source of pest advice is the company selling the product, which creates a conflict of interest. Crop insurance rules, contract specifications and cosmetic standards can discourage tolerating minor damage. Measuring "IPM adoption" is also difficult: surveys may count farmers who scout occasionally but still spray by calendar, overstating progress.</p>
 
 <h3>Equity Considerations</h3>
-<p>Farmworkers and nearby rural communities bear much of the exposure risk from pesticides, and smallholders in lower-income countries often lack protective equipment and access to advice. Farmer field schools, where growers learn by observing their own plots together, have been widely used to make IPM knowledge accessible and to value farmers' own observations.</p>
+<p>Farmworkers and nearby rural communities bear much of the exposure risk from pesticides, and smallholders in lower income countries often lack protective equipment and access to advice. Farmer field schools, where growers learn by observing their own plots together, have been widely used to make IPM knowledge accessible and to value farmers' own observations.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Define the relevant spatial scale based on pest mobility and natural enemy habitat.</li>
 <li>Measure outcomes in terms of risk and toxicity, not just volume applied.</li>
-<li>Assess spillovers between farms and design cost-sharing accordingly.</li>
-<li>Account for climate-driven shifts in pest phenology and range.</li>
+<li>Assess spillovers between farms and design cost sharing accordingly.</li>
+<li>Account for climate driven shifts in pest phenology and range.</li>
 <li>Examine who bears exposure risk and who controls advisory channels.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers: Pest Ecology, Resistance and Systems Approaches</h2>
-<p>IPM research has moved from optimizing single tactics toward understanding agroecosystems as coupled ecological, evolutionary and social systems. Key questions include how landscape structure shapes pest suppression, how to slow the evolution of resistance, and how to represent farmer decision-making in models. This lesson surveys methods, contested findings and open directions.</p>
+<p>IPM research has moved from optimizing single tactics toward understanding agroecosystems as coupled ecological, evolutionary and social systems. Key questions include how landscape structure shapes pest suppression, how to slow the evolution of resistance, and how to represent farmer decision making in models. This lesson surveys methods, contested findings and open directions.</p>
 
 <h3>Methodological Toolkit</h3>
 <ul>
@@ -231,26 +231,26 @@ const expansion: ModuleExpansion = {
 <li><strong>Landscape ecology analysis:</strong> methods that relate habitat composition and configuration around fields to pest and predator abundance</li>
 <li><strong>Exclusion experiments:</strong> field trials using cages or barriers to measure how much natural enemies actually reduce pest populations</li>
 <li><strong>Molecular gut content analysis:</strong> DNA-based identification of prey inside predators to reconstruct food webs</li>
-<li><strong>Socio-ecological modeling:</strong> approaches that couple ecological dynamics with models of how farmers make management decisions</li>
+<li><strong>Socio ecological modeling:</strong> approaches that couple ecological dynamics with models of how farmers make management decisions</li>
 </ul>
 
 <h3>Resistance Management</h3>
 <p>Resistance arises when repeated selection favors individuals that survive a control tactic. Using one mode of action frequently and over large areas accelerates this process. Standard strategies include rotating or mixing modes of action, maintaining refuges of susceptible individuals, and using high doses that kill heterozygotes. Each rests on assumptions about inheritance, fitness costs and pest movement that may not hold. Debate continues over whether rotations or mixtures better delay resistance, since the answer depends on genetics, dominance and the degree of cross-resistance. Resistance also evolves to non-chemical tactics; for example, some pests have adapted to crop rotation by changing their egg-laying or diapause behavior.</p>
 
 <h3>Landscape Effects: A Contested Picture</h3>
-<p>The hypothesis that more complex landscapes enhance natural pest control has strong theoretical grounding, and many studies find more natural enemies in complex landscapes. However, translating higher enemy abundance into reduced pest damage and yield benefits has proven inconsistent. Pests may also benefit from non-crop habitat, effects differ among taxa, and outcomes depend on spatial scale and configuration rather than total habitat area alone.</p>
+<p>The hypothesis that more complex landscapes enhance natural pest control has strong theoretical grounding, and many studies find more natural enemies in complex landscapes. However, translating higher enemy abundance into reduced pest damage and yield benefits has proven inconsistent. Pests may also benefit from noncrop habitat, effects differ among taxa, and outcomes depend on spatial scale and configuration rather than total habitat area alone.</p>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Does landscape complexity reliably reduce pest damage?</td><td>Enemy abundance gains do not consistently translate to pest suppression or yield</td></tr>
 <tr><td>Rotations versus mixtures for resistance management</td><td>Outcomes depend on genetic and ecological parameters that are rarely known</td></tr>
-<tr><td>How to measure pesticide risk reduction</td><td>Volume, toxicity-weighted and exposure-based indicators can rank policies differently</td></tr>
+<tr><td>How to measure pesticide risk reduction</td><td>Volume, toxicity weighted and exposure based indicators can rank policies differently</td></tr>
 <tr><td>Transferability of thresholds</td><td>Thresholds derived in one region or price regime may not hold elsewhere</td></tr>
 </tbody>
 </table>
 
 <h3>Climate and Novel Pest Dynamics</h3>
-<p>Warming can alter voltinism, overwintering survival and host-plant quality, and may decouple pest and enemy phenology. Range-shift projections typically rely on species distribution or physiologically based models, each with strengths and weaknesses. Interactions among elevated carbon dioxide, plant defenses and herbivore performance remain an active area with mixed results.</p>
+<p>Warming can alter voltinism, overwintering survival and host plant quality, and may decouple pest and enemy phenology. Range shift projections typically rely on species distribution or physiologically based models, each with strengths and weaknesses. Interactions among elevated carbon dioxide, plant defenses and herbivore performance remain an active area with mixed results.</p>
 
 <h3>Human Dimensions</h3>
 <p>Adoption of IPM is often lower than its demonstrated benefits would predict. Research on risk perception, information sources and social networks suggests that farmers weigh the risk of crop loss more heavily than chemical costs, and that peer learning influences adoption. Modeling these behaviors can reveal why technically optimal strategies fail in practice.</p>
@@ -258,9 +258,9 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Linking natural enemy abundance to measurable pest suppression and economic outcomes at landscape scale.</li>
-<li>Integrating evolutionary dynamics into area-wide management and policy design.</li>
+<li>Integrating evolutionary dynamics into area wide management and policy design.</li>
 <li>Developing dynamic thresholds that incorporate natural enemies, forecasts and price uncertainty.</li>
-<li>Assessing climate-driven pest emergence using coupled physiological and ecological models.</li>
+<li>Assessing climate driven pest emergence using coupled physiological and ecological models.</li>
 <li>Designing indicators of pesticide risk that are comparable across regions and over time.</li>
 <li>Coupling farmer behavior with ecological models to evaluate realistic adoption pathways.</li>
 </ol>
@@ -276,7 +276,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is the first step in IPM?',
         HIGH_SCHOOL: 'What is biological control?',
         UNDERGRADUATE: 'What is the economic injury level?',
-        GRADUATE: 'What is area-wide IPM?',
+        GRADUATE: 'What is area wide IPM?',
         PHD: 'What accelerates the evolution of pesticide resistance?',
       },
       options: {
@@ -293,7 +293,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'IPM starts with prevention, making the farm a hard place for pests to thrive.',
         HIGH_SCHOOL: 'Biological control uses predators, parasitoids and other living organisms to keep pests down.',
         UNDERGRADUATE: 'At the economic injury level, the value of damage equals the cost of control.',
-        GRADUATE: 'Area-wide IPM targets the regional pest population through coordinated action among growers.',
+        GRADUATE: 'Area wide IPM targets the regional pest population through coordinated action among growers.',
         PHD: 'Repeated selection with one mode of action favors resistant individuals and speeds resistance evolution.',
       },
     },
@@ -304,7 +304,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why can spraying broad pesticides make pest problems worse?',
         HIGH_SCHOOL: 'Which form of biological control protects natural enemies already present on the farm?',
         UNDERGRADUATE: 'What is pest resurgence?',
-        GRADUATE: 'Why does area-wide pest management face a collective action problem?',
+        GRADUATE: 'Why does area wide pest management face a collective action problem?',
         PHD: 'What has been inconsistent in research on landscape complexity and pest control?',
       },
       options: {
@@ -330,7 +330,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How can flowers near vegetables help a garden?',
         MIDDLE_SCHOOL: 'Which of these is a cultural control method?',
-        HIGH_SCHOOL: 'What do degree-day models help farmers predict?',
+        HIGH_SCHOOL: 'What do degree day models help farmers predict?',
         UNDERGRADUATE: 'Why is the economic threshold set below the economic injury level?',
         GRADUATE: 'What is the purpose of a refuge strategy?',
         PHD: 'What do exclusion experiments measure?',
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Flowers give food and shelter to ladybugs and other helpers that eat pests.',
         MIDDLE_SCHOOL: 'Crop rotation is a cultural method that breaks pest life cycles by removing their food source.',
-        HIGH_SCHOOL: 'Degree-day models track warmth over time to predict insect development and hatching.',
+        HIGH_SCHOOL: 'Degree day models track warmth over time to predict insect development and hatching.',
         UNDERGRADUATE: 'Pests keep multiplying during the decision and treatment period, so action must begin before injury level.',
         GRADUATE: 'Refuges maintain susceptible individuals whose genes dilute resistance in the population.',
         PHD: 'By keeping natural enemies out with cages or barriers, researchers can compare pest growth with and without them.',
@@ -397,7 +397,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['An insect, often a tiny wasp, whose larvae develop in and kill a pest', 'A type of chemical pesticide', 'A crop disease', 'A plastic insect trap'],
         UNDERGRADUATE: ['A minor species becoming a major pest after broad sprays remove its predators', 'The first pest of the season', 'A pest that only appears in greenhouses', 'A pest controlled entirely by rotation'],
         GRADUATE: ['Warming can add pest generations, shift ranges and disconnect pests from natural enemies', 'Climate has no effect on insects', 'Warming always eliminates pests', 'Only rainfall affects pests'],
-        PHD: ['Volume, toxicity-weighted and exposure-based indicators can rank policies differently', 'Everyone agrees on a single indicator', 'Pesticide use cannot be recorded', 'Risk is identical for all products'],
+        PHD: ['Volume, toxicity weighted and exposure based indicators can rank policies differently', 'Everyone agrees on a single indicator', 'Pesticide use cannot be recorded', 'Risk is identical for all products'],
       },
       correctIndex: 0,
       explanation: {

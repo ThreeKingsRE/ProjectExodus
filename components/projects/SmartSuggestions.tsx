@@ -131,7 +131,7 @@ const generateGoalSuggestions = (category?: string, mission?: string): Suggestio
     id: `goal-${idx}`,
     type: 'goal',
     content: goal,
-    reasoning: 'SMART goal (Specific, Measurable, Achievable, Relevant, Time-bound)',
+    reasoning: 'SMART goal (Specific, Measurable, Achievable, Relevant, Time bound)',
     confidence: idx === 0 ? 'high' : 'medium'
   }))
 }

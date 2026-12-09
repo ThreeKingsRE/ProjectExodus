@@ -13,7 +13,7 @@ const expansion: ModuleExpansion = {
 <p>Imagine you want to fill a bucket with water, but the bucket has a hole in it. You would have to pour and pour and pour! If you fix the hole, you need much less water to fill it. Using energy is a lot like that. When we stop energy from leaking away, we can stay warm, see in the dark and play games while using less of it. That is called <em>energy efficiency</em>.</p>
 
 <h3>What Does Efficient Mean?</h3>
-<p>Something is efficient when it does a job without wasting much. An old-style light bulb gets very hot when it is on. That heat is wasted energy, because we only wanted light! An LED bulb stays cool and gives the same bright light using much less electricity.</p>
+<p>Something is efficient when it does a job without wasting much. An old style light bulb gets very hot when it is on. That heat is wasted energy, because we only wanted light! An LED bulb stays cool and gives the same bright light using much less electricity.</p>
 <ul>
 <li><strong>Energy:</strong> the power that makes things move, light up, heat up or cool down</li>
 <li><strong>Efficient:</strong> doing a job well while wasting as little energy as possible</li>
@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 <li>Switch off lights and screens when you leave a room.</li>
 <li>Close the fridge door quickly after you take out a snack.</li>
 <li>Put on a cozy sweater before asking to turn up the heat.</li>
-<li>Feel around doors and windows for cold drafts and tell a grown-up.</li>
+<li>Feel around doors and windows for cold drafts and tell a grown up.</li>
 <li>Open curtains on sunny winter days to let free warmth in, and close them at night.</li>
 </ol>
 
@@ -60,7 +60,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Job to do</th><th>Less efficient way</th><th>More efficient way</th></tr></thead>
 <tbody>
 <tr><td>Lighting a room</td><td>Incandescent bulb</td><td>LED bulb, which uses a fraction of the electricity and lasts much longer</td></tr>
-<tr><td>Keeping a home warm</td><td>Drafty walls and single-pane windows</td><td>Good insulation, sealed gaps and double-pane windows</td></tr>
+<tr><td>Keeping a home warm</td><td>Drafty walls and single pane windows</td><td>Good insulation, sealed gaps and double pane windows</td></tr>
 <tr><td>Heating a home</td><td>Electric resistance heater</td><td>Heat pump, which moves heat and can deliver several times more heat than the electricity it uses</td></tr>
 <tr><td>Washing clothes</td><td>Hot water every time</td><td>Cold water wash with a full load</td></tr>
 </tbody>
@@ -70,7 +70,7 @@ const expansion: ModuleExpansion = {
 <p>Efficiency is about better equipment and buildings. Conservation is about our choices and habits. Both matter. An efficient fridge saves energy every hour of every day for years. Turning off a game console when you are done is a free habit that adds up over a whole school year.</p>
 
 <h3>Why It Matters for the Planet</h3>
-<p>Most electricity in many places still comes partly from burning fossil fuels. Every kilowatt-hour we save means less carbon dioxide in the air. Efficiency also makes it easier to switch to renewable energy, because a smaller, smarter energy demand needs fewer solar panels and wind turbines to meet it.</p>
+<p>Most electricity in many places still comes partly from burning fossil fuels. Every kilowatt hour we save means less carbon dioxide in the air. Efficiency also makes it easier to switch to renewable energy, because a smaller, smarter energy demand needs fewer solar panels and wind turbines to meet it.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Energy Efficiency in Buildings, Appliances and Behavior</h2>
@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 <h3>The Building Envelope</h3>
 <p>The <em>building envelope</em> is the boundary between inside and outside: walls, roof, floor, windows and doors. Heat moves through it in three ways: conduction through solid materials, convection as air leaks through gaps, and radiation through glass. A well-designed envelope slows all three.</p>
 <ul>
-<li><strong>R-value:</strong> a measure of how well a material resists heat flow, where a higher number means better insulation</li>
+<li><strong>R value:</strong> a measure of how well a material resists heat flow, where a higher number means better insulation</li>
 <li><strong>Air sealing:</strong> closing gaps and cracks so warm or cool air cannot leak through the envelope</li>
 <li><strong>Thermal bridge:</strong> a path of conductive material, such as a metal frame, that lets heat bypass insulation</li>
 <li><strong>Energy audit:</strong> a professional checkup that finds where a building wastes energy and recommends fixes</li>
@@ -88,7 +88,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Equipment and Appliances</h3>
-<p>Inside the envelope, efficient equipment does the work. Heat pumps are a standout: instead of generating heat by burning fuel or using resistance coils, they use a refrigerant cycle to move heat from outdoors to indoors, often delivering two to four units of heat for every unit of electricity. LED lighting, efficient refrigerators, induction cooktops and variable-speed motors all reduce demand. Appliance standards set by governments steadily remove the least efficient models from store shelves.</p>
+<p>Inside the envelope, efficient equipment does the work. Heat pumps are a standout: instead of generating heat by burning fuel or using resistance coils, they use a refrigerant cycle to move heat from outdoors to indoors, often delivering two to four units of heat for every unit of electricity. LED lighting, efficient refrigerators, induction cooktops and variable speed motors all reduce demand. Appliance standards set by governments steadily remove the least efficient models from store shelves.</p>
 
 <h3>Comparing Common Upgrades</h3>
 <table>
@@ -105,8 +105,8 @@ const expansion: ModuleExpansion = {
 <h3>Behavioral Strategies</h3>
 <p>Technology is only half the story. Smart thermostats that lower temperatures at night, feedback that shows households how their use compares with neighbors, and simple habits like full dishwasher loads all reduce consumption. Behavioral savings are cheap, but they can fade if habits slip, so they work best alongside equipment upgrades.</p>
 
-<h3>Trade-offs and Barriers</h3>
-<p>If efficiency saves money, why is it not everywhere? Upfront costs can be a barrier, especially for low-income households. Renters often cannot upgrade a building they do not own, while landlords may not benefit from lower tenant bills; this is called the <em>split incentive</em>. Many people also lack information about where their energy goes. Programs such as rebates, low-interest loans, building codes and free audits help overcome these barriers.</p>
+<h3>Trade offs and Barriers</h3>
+<p>If efficiency saves money, why is it not everywhere? Upfront costs can be a barrier, especially for low-income households. Renters often cannot upgrade a building they do not own, while landlords may not benefit from lower tenant bills; this is called the <em>split incentive</em>. Many people also lack information about where their energy goes. Programs such as rebates, low interest loans, building codes and free audits help overcome these barriers.</p>
 
 <h3>Solutions in Action</h3>
 <ol>
@@ -118,7 +118,7 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Efficiency Economics, Program Design and Measurement</h2>
-<p>Energy efficiency is often described as a resource that utilities and governments can "procure" just like generation. A kilowatt-hour avoided through a lighting retrofit or a better motor has value to the customer, to the utility system and to society. Treating efficiency as a resource raises analytical questions: how to measure something that did not happen, how to compare it fairly with supply options and how to design programs that actually change decisions. This lesson introduces the core economic tools and the discipline of measurement and verification.</p>
+<p>Energy efficiency is often described as a resource that utilities and governments can "procure" just like generation. A kilowatt hour avoided through a lighting retrofit or a better motor has value to the customer, to the utility system and to society. Treating efficiency as a resource raises analytical questions: how to measure something that did not happen, how to compare it fairly with supply options and how to design programs that actually change decisions. This lesson introduces the core economic tools and the discipline of measurement and verification.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -127,13 +127,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Additionality:</strong> the extent to which savings would not have happened without a program, excluding free riders</li>
 <li><strong>Free rider:</strong> a participant who receives a program incentive but would have installed the measure anyway</li>
 <li><strong>Persistence:</strong> how long savings continue after installation, accounting for equipment life and behavior</li>
-<li><strong>Total resource cost test:</strong> a cost-effectiveness test comparing all costs of a program with the avoided supply costs it produces</li>
+<li><strong>Total resource cost test:</strong> a cost effectiveness test comparing all costs of a program with the avoided supply costs it produces</li>
 </ul>
 
 <h3>Quantitative Reasoning</h3>
-<p>The cost of saved energy annualizes an upfront investment using a capital recovery factor that depends on the discount rate and measure life. A measure with a long life and modest cost can show a very low cost of saved energy, often well below the cost of new generation. Simple payback ignores the time value of money and measure life, so it can understate long-lived measures like insulation and overstate short-lived ones. Net present value and internal rate of return provide a fuller picture. Importantly, the value of savings depends on <em>when</em> they occur: a kilowatt-hour saved on a hot summer afternoon, when the grid is stretched, can be worth far more than one saved at night.</p>
+<p>The cost of saved energy annualizes an upfront investment using a capital recovery factor that depends on the discount rate and measure life. A measure with a long life and modest cost can show a very low cost of saved energy, often well below the cost of new generation. Simple payback ignores the time value of money and measure life, so it can understate long lived measures like insulation and overstate short lived ones. Net present value and internal rate of return provide a fuller picture. Importantly, the value of savings depends on <em>when</em> they occur: a kilowatt hour saved on a hot summer afternoon, when the grid is stretched, can be worth far more than one saved at night.</p>
 
-<h3>Cost-Effectiveness Tests</h3>
+<h3>Cost Effectiveness Tests</h3>
 <table>
 <thead><tr><th>Test</th><th>Perspective</th><th>Main question</th></tr></thead>
 <tbody>
@@ -141,33 +141,33 @@ const expansion: ModuleExpansion = {
 <tr><td>Program administrator cost test</td><td>The utility or program</td><td>Do avoided supply costs exceed what the program spends?</td></tr>
 <tr><td>Total resource cost test</td><td>Participants plus utility</td><td>Do total avoided costs exceed total measure and program costs?</td></tr>
 <tr><td>Societal cost test</td><td>Society as a whole</td><td>Including environmental and health benefits, is the program worthwhile?</td></tr>
-<tr><td>Ratepayer impact measure</td><td>Non-participating customers</td><td>Will rates rise for those who do not participate?</td></tr>
+<tr><td>Ratepayer impact measure</td><td>Nonparticipating customers</td><td>Will rates rise for those who do not participate?</td></tr>
 </tbody>
 </table>
 <p>Different tests can give different answers for the same program, and the choice of test is ultimately a policy decision about whose costs and benefits count.</p>
 
 <h3>Program Design</h3>
-<p>Common program types include prescriptive rebates for standard equipment, custom incentives for complex industrial projects, upstream incentives paid to manufacturers or distributors, behavioral programs using feedback reports, and low-income weatherization. Upstream designs can reach many customers cheaply but make attribution harder. Well-designed programs target market barriers explicitly: information gaps, split incentives, high upfront costs and hassle.</p>
+<p>Common program types include prescriptive rebates for standard equipment, custom incentives for complex industrial projects, upstream incentives paid to manufacturers or distributors, behavioral programs using feedback reports, and low income weatherization. Upstream designs can reach many customers cheaply but make attribution harder. Well designed programs target market barriers explicitly: information gaps, split incentives, high upfront costs and hassle.</p>
 
 <h3>Measurement and Verification</h3>
-<p>Because savings are the difference between actual use and a counterfactual baseline, they cannot be metered directly. Measurement and verification (M and V) protocols offer several options: isolating a single measure and metering key parameters, metering the whole facility and adjusting for weather and occupancy, or using calibrated simulation where no reliable pre-installation data exist. Large behavioral programs often use randomized control trials, which give highly credible estimates.</p>
+<p>Because savings are the difference between actual use and a counterfactual baseline, they cannot be metered directly. Measurement and verification (M and V) protocols offer several options: isolating a single measure and metering key parameters, metering the whole facility and adjusting for weather and occupancy, or using calibrated simulation where no reliable preinstallation data exist. Large behavioral programs often use randomized control trials, which give highly credible estimates.</p>
 
 <h3>Applied Checklist</h3>
 <ol>
 <li>Define the baseline and the adjustment variables, such as weather and production levels.</li>
 <li>Estimate gross savings, then net savings after removing free riders.</li>
 <li>Value savings by time of use and include capacity and transmission benefits.</li>
-<li>Run more than one cost-effectiveness test and explain any differences.</li>
+<li>Run more than one cost effectiveness test and explain any differences.</li>
 <li>Plan for persistence by tracking savings across the measure's life.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Efficiency Policy, Market Transformation and Integrated Resource Planning</h2>
-<p>At the policy level, energy efficiency raises a puzzle often called the <em>energy efficiency gap</em>: many measures appear cost-effective on engineering analysis, yet households and firms do not adopt them. Explanations range from genuine market failures to hidden costs and measurement error. How one explains the gap shapes which policies are justified. This lesson examines the main policy instruments, the logic of market transformation and how efficiency is integrated into utility and system planning.</p>
+<p>At the policy level, energy efficiency raises a puzzle often called the <em>energy efficiency gap</em>: many measures appear cost effective on engineering analysis, yet households and firms do not adopt them. Explanations range from genuine market failures to hidden costs and measurement error. How one explains the gap shapes which policies are justified. This lesson examines the main policy instruments, the logic of market transformation and how efficiency is integrated into utility and system planning.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Energy efficiency gap:</strong> the difference between the efficiency investments that appear cost-effective and those actually made</li>
+<li><strong>Energy efficiency gap:</strong> the difference between the efficiency investments that appear cost effective and those actually made</li>
 <li><strong>Market transformation:</strong> a lasting shift in markets so that efficient products and practices become standard without ongoing subsidies</li>
 <li><strong>Energy efficiency resource standard:</strong> a requirement that utilities achieve a set level of savings over time</li>
 <li><strong>Decoupling:</strong> a regulatory mechanism that separates utility revenue from sales volume so utilities do not lose money when customers save energy</li>
@@ -185,9 +185,9 @@ const expansion: ModuleExpansion = {
 <tr><td>Appliance and equipment standards</td><td>Remove least efficient products from the market</td><td>Broad reach, low administrative cost</td><td>Must be updated as technology improves</td></tr>
 <tr><td>Building energy codes</td><td>Set minimum performance for new construction and major renovation</td><td>Locks in savings for decades</td><td>Enforcement and compliance can be weak; slow to affect existing stock</td></tr>
 <tr><td>Building performance standards</td><td>Require existing buildings to meet energy or emissions targets</td><td>Addresses the existing stock</td><td>Compliance costs and equity concerns for owners</td></tr>
-<tr><td>Utility programs</td><td>Incentives, audits and financing funded by ratepayers</td><td>Targets specific barriers</td><td>Attribution and free-ridership challenges</td></tr>
+<tr><td>Utility programs</td><td>Incentives, audits and financing funded by ratepayers</td><td>Targets specific barriers</td><td>Attribution and free ridership challenges</td></tr>
 <tr><td>Labels and disclosure</td><td>Make energy performance visible at purchase or sale</td><td>Corrects information gaps</td><td>Impact depends on whether people use the information</td></tr>
-<tr><td>Carbon pricing</td><td>Raises the price of fossil energy</td><td>Economy-wide signal</td><td>Weak response where barriers are non-price</td></tr>
+<tr><td>Carbon pricing</td><td>Raises the price of fossil energy</td><td>Economy wide signal</td><td>Weak response where barriers are nonprice</td></tr>
 </tbody>
 </table>
 
@@ -198,20 +198,20 @@ const expansion: ModuleExpansion = {
 <p>In integrated resource planning, efficiency is modeled as a resource with a supply curve: increasing amounts of savings available at rising costs. Its value includes avoided energy, avoided generation capacity, deferred transmission and distribution upgrades, reduced line losses and lower emissions. As grids add more variable renewables, the time and location of savings matter more. Efficiency that reduces winter peak demand from electrified heating, for example, may be especially valuable. Utility business models matter too: without decoupling or performance incentives, utilities may resist programs that reduce sales.</p>
 
 <h3>Equity and Governance</h3>
-<p>Low-income households often spend a larger share of income on energy and live in less efficient housing, yet they participate less in many programs because of upfront costs and renter status. Dedicated weatherization programs, on-bill financing with tenant protections, and engagement with community organizations improve reach. Programs should also avoid pushing up rents after upgrades, which can displace the people they aimed to help.</p>
+<p>Low income households often spend a larger share of income on energy and live in less efficient housing, yet they participate less in many programs because of upfront costs and renter status. Dedicated weatherization programs, on bill financing with tenant protections, and engagement with community organizations improve reach. Programs should also avoid pushing up rents after upgrades, which can displace the people they aimed to help.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Identify the specific barrier the policy targets and the evidence for it.</li>
 <li>Estimate net savings with credible counterfactuals and realistic persistence.</li>
 <li>Value savings by time, location and avoided infrastructure.</li>
-<li>Assess distributional impacts on participants, non-participants and renters.</li>
+<li>Assess distributional impacts on participants, nonparticipants and renters.</li>
 <li>Plan the path from incentives to standards for durable market transformation.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Efficiency Potential, Rebound and Cost-Effectiveness</h2>
-<p>Energy efficiency research sits at the intersection of engineering, economics and behavioral science. Three debates dominate: how much efficiency potential really exists, how much of it is eroded by rebound effects, and how cost-effectiveness should be measured when savings are counterfactual, time-varying and entangled with other benefits. This lesson surveys methods and contested questions in each area and identifies open research directions.</p>
+<h2>Research Frontiers: Efficiency Potential, Rebound and Cost Effectiveness</h2>
+<p>Energy efficiency research sits at the intersection of engineering, economics and behavioral science. Three debates dominate: how much efficiency potential really exists, how much of it is eroded by rebound effects, and how cost effectiveness should be measured when savings are counterfactual, time varying and entangled with other benefits. This lesson surveys methods and contested questions in each area and identifies open research directions.</p>
 
 <h3>Efficiency Potential Studies</h3>
 <p>Potential studies estimate how much energy could be saved, typically in nested layers: technical potential (all feasible measures), economic potential (those passing a cost-effectiveness screen) and achievable potential (what programs can realistically deliver given adoption behavior). Bottom-up engineering models sum measure-level savings across building and equipment stocks; top-down econometric models infer responsiveness from historical data. The two approaches often diverge substantially.</p>
@@ -220,7 +220,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Achievable potential:</strong> the portion of economic potential that can realistically be captured given adoption rates and program constraints</li>
 <li><strong>Direct rebound:</strong> increased use of an energy service because efficiency has lowered its effective cost</li>
 <li><strong>Indirect rebound:</strong> energy used when money saved through efficiency is spent on other goods and services</li>
-<li><strong>Economy-wide rebound:</strong> macroeconomic adjustments in prices, productivity and growth that change total energy demand after efficiency improvements</li>
+<li><strong>Economy wide rebound:</strong> macroeconomic adjustments in prices, productivity and growth that change total energy demand after efficiency improvements</li>
 <li><strong>Backfire:</strong> the theoretical case in which rebound exceeds the original savings so total energy use rises</li>
 </ul>
 
@@ -231,26 +231,26 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Challenge</th><th>Why it matters</th><th>Methodological responses</th></tr></thead>
 <tbody>
-<tr><td>Counterfactual baselines</td><td>Savings are unobservable directly</td><td>Randomized trials, quasi-experimental designs, interval-meter comparison groups</td></tr>
+<tr><td>Counterfactual baselines</td><td>Savings are unobservable directly</td><td>Randomized trials, quasi experimental designs, interval meter comparison groups</td></tr>
 <tr><td>Engineering versus realized savings</td><td>Projected savings may differ from what is actually achieved</td><td>Ex post evaluation, realization rate studies, calibrated models</td></tr>
-<tr><td>Self-selection</td><td>Participants differ systematically from non-participants</td><td>Matching methods, instrumental variables, encouragement designs</td></tr>
-<tr><td>Spillover and market effects</td><td>Benefits extend beyond participants</td><td>Market-level panel studies, diffusion models</td></tr>
-<tr><td>Time-varying value</td><td>Savings at peak hours are worth more</td><td>Hourly load shapes from smart meter data</td></tr>
+<tr><td>Self selection</td><td>Participants differ systematically from non-participants</td><td>Matching methods, instrumental variables, encouragement designs</td></tr>
+<tr><td>Spillover and market effects</td><td>Benefits extend beyond participants</td><td>Market level panel studies, diffusion models</td></tr>
+<tr><td>Time varying value</td><td>Savings at peak hours are worth more</td><td>Hourly load shapes from smart meter data</td></tr>
 </tbody>
 </table>
 
-<h3>Rethinking Cost-Effectiveness</h3>
+<h3>Rethinking Cost Effectiveness</h3>
 <p>Standard cost-effectiveness tests were developed for utility-scale programs in an era of stable, fossil-dominated grids. Researchers question how to value non-energy benefits such as health, comfort and productivity; how to treat discount rates that may differ sharply between private and social perspectives; and how to integrate efficiency with flexibility, since a building that can shift load may be more valuable than one that only reduces it. Frameworks that value efficiency, demand response, storage and electrification jointly are an active area of work.</p>
 
 <h3>Data and Modeling Frontiers</h3>
-<p>Smart meter data enable high-frequency evaluation and machine learning baselines, but raise questions about interpretability, overfitting and privacy. Building stock models increasingly combine physics-based simulation with statistical calibration. Agent-based models explore how adoption spreads through social networks and supply chains, linking micro-level behavior to market transformation.</p>
+<p>Smart meter data enable high frequency evaluation and machine learning baselines, but raise questions about interpretability, overfitting and privacy. Building stock models increasingly combine physics based simulation with statistical calibration. Agent based models explore how adoption spreads through social networks and supply chains, linking microlevel behavior to market transformation.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Credible identification of economy-wide rebound using natural experiments and improved general equilibrium models.</li>
-<li>Methods to value efficiency jointly with flexibility in high-renewable, electrified systems.</li>
+<li>Credible identification of economy wide rebound using natural experiments and improved general equilibrium models.</li>
+<li>Methods to value efficiency jointly with flexibility in high renewable, electrified systems.</li>
 <li>Robust machine learning baselines for measurement and verification with transparent uncertainty.</li>
-<li>Integration of distributional outcomes and energy poverty into potential and cost-effectiveness studies.</li>
+<li>Integration of distributional outcomes and energy poverty into potential and cost effectiveness studies.</li>
 <li>Reconciling engineering and econometric estimates of efficiency potential.</li>
 </ol>
 `,
@@ -269,16 +269,16 @@ const expansion: ModuleExpansion = {
         PHD: 'What is direct rebound?',
       },
       options: {
-        ELEMENTARY: ['An LED bulb', 'An old-style bulb that gets very hot', 'A bulb left on all night', 'A broken bulb'],
+        ELEMENTARY: ['An LED bulb', 'An old style bulb that gets very hot', 'A bulb left on all night', 'A broken bulb'],
         MIDDLE_SCHOOL: ['Saved energy is cheap and clean because it never has to be produced', 'It is used first every morning', 'It is the hottest kind of fuel', 'It was the first fuel ever discovered'],
         HIGH_SCHOOL: ['The upfront cost divided by the money saved each year', 'The time it takes to install the upgrade', 'The first monthly bill after an upgrade', 'The number of years a warranty lasts'],
         UNDERGRADUATE: ['All program and measure costs against the avoided supply costs they produce', 'Only the price of a new car', 'The cost of extracting fossil fuels', 'Only the utility marketing budget'],
-        GRADUATE: ['A lasting shift so efficient products become standard without ongoing subsidies', 'Daily changes in stock prices', 'Moving a market to a new building', 'A one-time sale on appliances'],
+        GRADUATE: ['A lasting shift so efficient products become standard without ongoing subsidies', 'Daily changes in stock prices', 'Moving a market to a new building', 'A one time sale on appliances'],
         PHD: ['Increased use of an energy service because efficiency lowered its effective cost', 'Energy bouncing off walls', 'Recovery of a market after a recession', 'A spring returning to its shape'],
       },
       correctIndex: 0,
       explanation: {
-        ELEMENTARY: 'LED bulbs stay cool and give bright light using much less electricity than old-style bulbs.',
+        ELEMENTARY: 'LED bulbs stay cool and give bright light using much less electricity than old style bulbs.',
         MIDDLE_SCHOOL: 'Energy we never have to use produces no pollution and costs nothing to deliver.',
         HIGH_SCHOOL: 'Simple payback tells you roughly how many years it takes for savings to cover the cost.',
         UNDERGRADUATE: 'The TRC test looks at participants plus the utility, comparing total costs with avoided supply costs.',
@@ -337,7 +337,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Insulation is a thick layer that keeps your home cozy by stopping heat from leaking out.',
         MIDDLE_SCHOOL: 'A heat pump moves heat instead of making it by burning fuel.',
         HIGH_SCHOOL: 'Moving heat takes less energy than generating it, so the coefficient of performance can exceed one.',
-        UNDERGRADUATE: 'Long-lived measures keep saving for decades, which simple payback does not capture.',
+        UNDERGRADUATE: 'Long lived measures keep saving for decades, which simple payback does not capture.',
         GRADUATE: 'Building performance standards require existing buildings to meet energy or emissions targets.',
         PHD: 'When households were cold before, using more heat afterward improves health and comfort.',
       },
@@ -357,7 +357,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['As extra light', 'As new electricity', 'As sound only', 'As unwanted heat'],
         HIGH_SCHOOL: ['Buying the largest furnace available', 'Adding more windows', 'Turning off the thermostat forever', 'Sealing and insulating the building envelope'],
         UNDERGRADUATE: ['They need no data at all', 'They guarantee every household saves energy', 'They avoid having a baseline', 'Random assignment gives a credible comparison group for the counterfactual'],
-        GRADUATE: ['The gap between walls in a house', 'The difference between gas and electricity prices', 'The time between audits', 'The difference between cost-effective efficiency investments and those actually made'],
+        GRADUATE: ['The gap between walls in a house', 'The difference between gas and electricity prices', 'The time between audits', 'The difference between cost effective efficiency investments and those actually made'],
         PHD: ['Because rebound never happens', 'Because only direct effects exist', 'Because there is plenty of data from controlled experiments on whole economies', 'Because general equilibrium results depend heavily on assumptions such as substitution elasticities'],
       },
       correctIndex: 3,
@@ -366,7 +366,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Energy is not destroyed; wasted energy mostly turns into heat we did not want.',
         HIGH_SCHOOL: 'A tighter, better insulated home needs smaller and cheaper heating and cooling equipment.',
         UNDERGRADUATE: 'Randomly assigned control groups show what would have happened without the program.',
-        GRADUATE: 'The gap is the puzzle of apparently cost-effective measures going unadopted.',
+        GRADUATE: 'The gap is the puzzle of apparently cost effective measures going unadopted.',
         PHD: 'Economy-wide effects are modeled rather than observed, so results vary with model assumptions.',
       },
     },
@@ -393,7 +393,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Drafts let cold air in, so sealing them keeps your home warm with less energy.',
         MIDDLE_SCHOOL: 'Both matter: efficient equipment plus good habits save the most.',
         HIGH_SCHOOL: 'An audit identifies losses such as air leaks and poor insulation and suggests upgrades.',
-        UNDERGRADUATE: 'Peak-hour savings avoid expensive generation and network capacity.',
+        UNDERGRADUATE: 'Peak hour savings avoid expensive generation and network capacity.',
         GRADUATE: 'Decoupling removes the link between sales and revenue that makes utilities reluctant.',
         PHD: 'Technical potential is the outermost layer, before economic and achievable screens are applied.',
       },

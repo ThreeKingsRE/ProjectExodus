@@ -156,12 +156,12 @@ Signals are evidence, not proof. A few cautions make them more reliable:
         title: "The Collapse of Complex Societies",
         year: 1988,
         publisher: "Cambridge University Press",
-        relevance: "Defines collapse as a rapid loss of social complexity and explains it through diminishing returns on problem-solving.",
+        relevance: "Defines collapse as a rapid loss of social complexity and explains it through diminishing returns on problem solving.",
         url: "https://openlibrary.org/works/OL4741769W"
       },
       {
         author: "Geels, Frank W.",
-        title: "Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis",
+        title: "Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis",
         year: 2005,
         publisher: "Edward Elgar",
         relevance: "Shows how new practices grow in niches alongside dominant systems, the basis of the hybrid zone between reform and exit.",

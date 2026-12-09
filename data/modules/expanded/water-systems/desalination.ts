@@ -30,10 +30,10 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>What About the Leftover Salt?</h3>
-<p>After the fresh water is taken out, the plant has extra-salty water left over called brine. People must be careful with brine, because too much salt in one spot can hurt sea animals and plants. Engineers mix it gently back into the ocean or find other safe ways to handle it.</p>
+<p>After the fresh water is taken out, the plant has extra salty water left over called brine. People must be careful with brine, because too much salt in one spot can hurt sea animals and plants. Engineers mix it gently back into the ocean or find other safe ways to handle it.</p>
 
 <h3>Try It at Home</h3>
-<p>With a grown-up, mix a spoonful of salt into a bowl of warm water. Put a small empty cup in the middle and cover the bowl with plastic wrap. Place a pebble on top so the wrap dips over the cup. Leave it in the sun. Water will rise as invisible vapor, stick to the wrap, and drip into the cup. Taste a drop from the cup: it is not salty! The sun did desalination for you.</p>
+<p>With a grown up, mix a spoonful of salt into a bowl of warm water. Put a small empty cup in the middle and cover the bowl with plastic wrap. Place a pebble on top so the wrap dips over the cup. Leave it in the sun. Water will rise as invisible vapor, stick to the wrap, and drip into the cup. Taste a drop from the cup: it is not salty! The sun did desalination for you.</p>
 
 <h3>Think About It</h3>
 <p>Desalination uses a lot of energy, so saving the fresh water we already have is still very important. Every drop counts!</p>
@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Intake:</strong> Seawater is drawn in through pipes or wells near the shore, with screens that keep out fish and seaweed.</li>
 <li><strong>Pretreatment:</strong> Sand, tiny particles and living things are filtered out so they do not clog the equipment.</li>
 <li><strong>Salt removal:</strong> The main step, using either membranes or heat.</li>
-<li><strong>Post-treatment:</strong> Small amounts of minerals are added back and the water is disinfected so it is safe and does not corrode pipes.</li>
+<li><strong>Posttreatment:</strong> Small amounts of minerals are added back and the water is disinfected so it is safe and does not corrode pipes.</li>
 <li><strong>Brine handling:</strong> The leftover salty water is safely returned to the sea or treated another way.</li>
 </ol>
 
@@ -85,18 +85,18 @@ const expansion: ModuleExpansion = {
 <p>Desalination separates dissolved salts from water to produce fresh water. Seawater typically contains around 35 grams of dissolved salts per liter, while drinking water must contain only a tiny fraction of that. Removing so much salt is physically demanding, which explains why desalination costs more and uses more energy than most other water sources. This lesson explains how the main processes work and where the energy goes.</p>
 
 <h3>Osmosis and Osmotic Pressure</h3>
-<p>When pure water and salt water are separated by a semi-permeable membrane, water flows naturally toward the salty side. The pressure needed to stop that flow is the <em>osmotic pressure</em>, and it rises with salt concentration. In reverse osmosis, pumps apply pressure higher than the osmotic pressure, forcing water through the membrane in the opposite direction. Seawater plants run at high pressures, many times the pressure in a car tire, while brackish groundwater, which is far less salty, needs much lower pressure.</p>
+<p>When pure water and salt water are separated by a semipermeable membrane, water flows naturally toward the salty side. The pressure needed to stop that flow is the <em>osmotic pressure</em>, and it rises with salt concentration. In reverse osmosis, pumps apply pressure higher than the osmotic pressure, forcing water through the membrane in the opposite direction. Seawater plants run at high pressures, many times the pressure in a car tire, while brackish groundwater, which is far less salty, needs much lower pressure.</p>
 <ul>
 <li><strong>Osmotic pressure:</strong> the pressure that must be overcome to push water out of a salt solution through a membrane</li>
-<li><strong>Semi-permeable membrane:</strong> a barrier that allows water to pass while rejecting most dissolved salts</li>
+<li><strong>Semipermeable membrane:</strong> a barrier that allows water to pass while rejecting most dissolved salts</li>
 <li><strong>Permeate:</strong> the fresh water that passes through a reverse osmosis membrane</li>
 <li><strong>Recovery rate:</strong> the share of incoming feed water that becomes fresh water</li>
 <li><strong>Brackish water:</strong> water saltier than fresh water but much less salty than seawater</li>
-<li><strong>Fouling:</strong> the build-up of particles, minerals or microbes on a membrane that reduces its performance</li>
+<li><strong>Fouling:</strong> the build up of particles, minerals or microbes on a membrane that reduces its performance</li>
 </ul>
 
 <h3>Thermal Desalination</h3>
-<p>Thermal methods mimic the natural water cycle. In <em>multi-stage flash</em> plants, heated seawater flows into chambers at progressively lower pressures, where part of it boils instantly. In <em>multi-effect distillation</em>, vapor from one stage heats the next, reusing energy several times. Thermal plants tolerate poor feed water quality and have long histories in the Gulf region, often paired with power plants that supply waste heat.</p>
+<p>Thermal methods mimic the natural water cycle. In <em>multistage flash</em> plants, heated seawater flows into chambers at progressively lower pressures, where part of it boils instantly. In <em>multieffect distillation</em>, vapor from one stage heats the next, reusing energy several times. Thermal plants tolerate poor feed water quality and have long histories in the Gulf region, often paired with power plants that supply waste heat.</p>
 
 <h3>Comparing Processes</h3>
 <table>
@@ -104,8 +104,8 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Seawater reverse osmosis</td><td>Electricity</td><td>Moderate</td><td>Dominant choice for new plants</td></tr>
 <tr><td>Brackish reverse osmosis</td><td>Electricity</td><td>Low</td><td>Higher recovery; inland brine disposal is a challenge</td></tr>
-<tr><td>Multi-stage flash</td><td>Heat plus some electricity</td><td>High</td><td>Robust; usually co-located with power plants</td></tr>
-<tr><td>Multi-effect distillation</td><td>Heat plus some electricity</td><td>High but lower than flash</td><td>Reuses vapor heat across effects</td></tr>
+<tr><td>Multistage flash</td><td>Heat plus some electricity</td><td>High</td><td>Robust; usually co-located with power plants</td></tr>
+<tr><td>Multieffect distillation</td><td>Heat plus some electricity</td><td>High but lower than flash</td><td>Reuses vapor heat across effects</td></tr>
 <tr><td>Electrodialysis</td><td>Electricity</td><td>Low for brackish water</td><td>Uses electric fields to move ions; unsuited to seawater</td></tr>
 </tbody>
 </table>
@@ -113,7 +113,7 @@ const expansion: ModuleExpansion = {
 <h3>Why Energy Matters</h3>
 <p>Energy is often the largest operating cost of a desalination plant. If that energy comes from fossil fuels, desalination adds greenhouse gas emissions. Modern reverse osmosis plants have cut energy use dramatically by using better membranes and devices that recover pressure from the brine stream before it is discharged.</p>
 
-<h3>Environmental Trade-Offs</h3>
+<h3>Environmental Trade Offs</h3>
 <ol>
 <li><strong>Intakes:</strong> open ocean intakes can trap fish and kill plankton; subsurface wells reduce this.</li>
 <li><strong>Brine:</strong> concentrated brine is denser than seawater and can sink, harming seafloor life unless diffused well.</li>
@@ -127,7 +127,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Specific energy consumption:</strong> the electricity used to produce one cubic meter of fresh water, typically in kilowatt-hours per cubic meter</li>
+<li><strong>Specific energy consumption:</strong> the electricity used to produce one cubic meter of fresh water, typically in kilowatt hours per cubic meter</li>
 <li><strong>Thermodynamic minimum energy:</strong> the theoretical least work needed to separate fresh water from a salt solution at a given recovery</li>
 <li><strong>Energy recovery device:</strong> equipment such as a pressure exchanger that transfers pressure from the outgoing brine to incoming feed water</li>
 <li><strong>Salt rejection:</strong> the percentage of dissolved salt that a membrane prevents from passing into the permeate</li>
@@ -141,21 +141,21 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Intake</td><td>Draw seawater with minimal marine harm</td><td>Open intakes with screens, beach wells, infiltration galleries</td></tr>
 <tr><td>Pretreatment</td><td>Remove particles, organics and microbes that foul membranes</td><td>Coagulation, media filters, ultrafiltration, cartridge filters</td></tr>
-<tr><td>Reverse osmosis</td><td>Separate salts from water</td><td>Spiral-wound thin-film composite membranes in pressure vessels</td></tr>
+<tr><td>Reverse osmosis</td><td>Separate salts from water</td><td>Spiral wound thin film composite membranes in pressure vessels</td></tr>
 <tr><td>Energy recovery</td><td>Recapture brine pressure</td><td>Isobaric pressure exchangers, turbochargers</td></tr>
-<tr><td>Post-treatment</td><td>Stabilize and disinfect product water</td><td>Lime or calcite contact, carbon dioxide dosing, chlorination</td></tr>
+<tr><td>Posttreatment</td><td>Stabilize and disinfect product water</td><td>Lime or calcite contact, carbon dioxide dosing, chlorination</td></tr>
 <tr><td>Brine discharge</td><td>Return concentrate safely</td><td>Diffuser outfalls, blending with other discharges</td></tr>
 </tbody>
 </table>
 
-<h3>Energy: Where the Kilowatt-Hours Go</h3>
-<p>The high-pressure pump dominates the energy budget. The required pressure rises with feed salinity and with recovery, because the salt left behind makes the remaining water progressively saltier. Higher recovery therefore produces more water per unit of intake and pretreatment, but raises pumping pressure and brine concentration. Designers seek the recovery that minimizes total cost, which for seawater usually lands in a moderate range of roughly 40 to 50 percent. Energy recovery devices transformed the economics of reverse osmosis: isobaric pressure exchangers return most of the brine's pressure energy to the feed, and modern plants operate within a few multiples of the thermodynamic minimum, leaving limited room for further gains from the separation step alone.</p>
+<h3>Energy: Where the Kilowatt Hours Go</h3>
+<p>The high pressure pump dominates the energy budget. The required pressure rises with feed salinity and with recovery, because the salt left behind makes the remaining water progressively saltier. Higher recovery therefore produces more water per unit of intake and pretreatment, but raises pumping pressure and brine concentration. Designers seek the recovery that minimizes total cost, which for seawater usually lands in a moderate range of roughly 40 to 50 percent. Energy recovery devices transformed the economics of reverse osmosis: isobaric pressure exchangers return most of the brine's pressure energy to the feed, and modern plants operate within a few multiples of the thermodynamic minimum, leaving limited room for further gains from the separation step alone.</p>
 
 <h3>Water Quality Details</h3>
 <p>Seawater membranes reject most salts very well, but some constituents, notably boron, pass more readily and may require a second pass or pH adjustment for irrigation or drinking standards. Permeate is very low in minerals and slightly aggressive toward pipes, so remineralization is essential before the water enters a distribution network.</p>
 
 <h3>Brine Management Options</h3>
-<p>Coastal plants usually discharge brine through outfalls equipped with diffusers that mix it rapidly to near-ambient salinity. Inland brackish plants face harder choices: evaporation ponds need land and suit arid climates, deep well injection requires suitable geology, and discharge to sewers is limited by treatment plant tolerance. Zero liquid discharge systems evaporate and crystallize brine into solids but use large amounts of energy.</p>
+<p>Coastal plants usually discharge brine through outfalls equipped with diffusers that mix it rapidly to near ambient salinity. Inland brackish plants face harder choices: evaporation ponds need land and suit arid climates, deep well injection requires suitable geology, and discharge to sewers is limited by treatment plant tolerance. Zero liquid discharge systems evaporate and crystallize brine into solids but use large amounts of energy.</p>
 
 <h3>Design Checklist</h3>
 <ol>
@@ -163,21 +163,21 @@ const expansion: ModuleExpansion = {
 <li>Select an intake that balances marine protection, cost and feasibility.</li>
 <li>Design pretreatment to keep fouling indicators within membrane supplier limits.</li>
 <li>Choose recovery and membrane arrangement to minimize lifetime cost.</li>
-<li>Include energy recovery and efficient, variable-speed pumping.</li>
+<li>Include energy recovery and efficient, variable speed pumping.</li>
 <li>Model brine dilution and confirm compliance with discharge limits.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Desalination Policy, Environmental Impacts and Supply Integration</h2>
-<p>Desalination offers something rare in water management: a supply largely independent of rainfall. That reliability makes it attractive to drought-prone coastal regions, but it comes with high capital costs, energy demand and environmental concerns. Graduate-level analysis treats desalination not as an engineering project alone but as a choice within a water supply portfolio, governed by environmental law, utility finance and public acceptance.</p>
+<p>Desalination offers something rare in water management: a supply largely independent of rainfall. That reliability makes it attractive to drought prone coastal regions, but it comes with high capital costs, energy demand and environmental concerns. Graduate level analysis treats desalination not as an engineering project alone but as a choice within a water supply portfolio, governed by environmental law, utility finance and public acceptance.</p>
 
 <h3>Key Policy Concepts</h3>
 <ul>
-<li><strong>Climate-independent supply:</strong> a water source whose yield does not depend on precipitation, such as seawater desalination or advanced reuse</li>
+<li><strong>Climate independent supply:</strong> a water source whose yield does not depend on precipitation, such as seawater desalination or advanced reuse</li>
 <li><strong>Portfolio approach:</strong> planning a mix of conservation, reuse, storage and new supply rather than relying on one source</li>
-<li><strong>Take-or-pay contract:</strong> an agreement in which a utility pays for contracted water whether or not it is used</li>
+<li><strong>Take or pay contract:</strong> an agreement in which a utility pays for contracted water whether or not it is used</li>
 <li><strong>Environmental impact assessment:</strong> a formal study of a project's likely effects on ecosystems and communities before approval</li>
-<li><strong>Least-cost planning:</strong> comparing supply and demand options on lifetime cost per unit of reliable water</li>
+<li><strong>Least cost planning:</strong> comparing supply and demand options on lifetime cost per unit of reliable water</li>
 <li><strong>Social license:</strong> the ongoing acceptance of a project by affected communities and stakeholders</li>
 </ul>
 
@@ -185,16 +185,16 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Impact</th><th>Mechanism</th><th>Mitigation and regulatory tools</th></tr></thead>
 <tbody>
-<tr><td>Impingement and entrainment</td><td>Organisms trapped on screens or drawn through the plant</td><td>Subsurface intakes, low-velocity screens, intake siting rules</td></tr>
+<tr><td>Impingement and entrainment</td><td>Organisms trapped on screens or drawn through the plant</td><td>Subsurface intakes, low velocity screens, intake siting rules</td></tr>
 <tr><td>Brine discharge</td><td>Dense, saline plumes affecting seafloor communities</td><td>Diffusers, mixing zone limits, ecological monitoring</td></tr>
 <tr><td>Chemical residues</td><td>Antiscalants, coagulants and cleaning agents in effluent</td><td>Discharge permits, treatment of cleaning wastes</td></tr>
 <tr><td>Greenhouse gas emissions</td><td>Electricity from fossil sources</td><td>Renewable power purchase agreements, efficiency standards</td></tr>
-<tr><td>Coastal land use</td><td>Large facilities on valuable shoreline</td><td>Siting reviews, co-location with existing industrial sites</td></tr>
+<tr><td>Coastal land use</td><td>Large facilities on valuable shoreline</td><td>Siting reviews, colocation with existing industrial sites</td></tr>
 </tbody>
 </table>
 
 <h3>The Economics of Insurance</h3>
-<p>Desalination functions partly as drought insurance. Its value is highest in dry years and lowest in wet ones, yet its capital costs are fixed. Several regions have built large plants during severe droughts and then run them at low output or placed them on standby when rains returned, while customers continued to pay for the capital. Whether this represents prudent insurance or over-investment depends on how planners valued reliability, how quickly demand-side measures could have been scaled, and how contracts allocated risk between the utility and private operators.</p>
+<p>Desalination functions partly as drought insurance. Its value is highest in dry years and lowest in wet ones, yet its capital costs are fixed. Several regions have built large plants during severe droughts and then run them at low output or placed them on standby when rains returned, while customers continued to pay for the capital. Whether this represents prudent insurance or over investment depends on how planners valued reliability, how quickly demand side measures could have been scaled, and how contracts allocated risk between the utility and private operators.</p>
 
 <h3>Integration Strategies</h3>
 <ol>
@@ -206,7 +206,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Equity and Governance</h3>
-<p>Because desalinated water is expensive, its costs flow into tariffs. Planners must consider how rate increases affect low-income households, and whether communities near intake and outfall sites bear disproportionate burdens. Transparent decision processes, independent review of demand forecasts and genuine public participation help build the social license that large infrastructure requires.</p>
+<p>Because desalinated water is expensive, its costs flow into tariffs. Planners must consider how rate increases affect low income households, and whether communities near intake and outfall sites bear disproportionate burdens. Transparent decision processes, independent review of demand forecasts and genuine public participation help build the social license that large infrastructure requires.</p>
 
 <h3>Evaluation Framework</h3>
 <ul>
@@ -223,16 +223,16 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Research Concepts</h3>
 <ul>
-<li><strong>Permeability-selectivity trade-off:</strong> the tendency for membranes that pass water faster to also pass more salt</li>
+<li><strong>Permeability selectivity trade off:</strong> the tendency for membranes that pass water faster to also pass more salt</li>
 <li><strong>Zero liquid discharge:</strong> treatment that recovers nearly all water and leaves only solid residues, with no liquid waste stream</li>
-<li><strong>Minimum liquid discharge:</strong> a less energy-intensive goal that greatly reduces, but does not eliminate, brine volume</li>
+<li><strong>Minimum liquid discharge:</strong> a less energy intensive goal that greatly reduces, but does not eliminate, brine volume</li>
 <li><strong>Membrane distillation:</strong> a thermally driven process in which vapor crosses a hydrophobic membrane, tolerant of very high salinity</li>
 <li><strong>Brine valorization:</strong> recovering useful products such as salts, minerals or chemicals from concentrated brine</li>
 <li><strong>Variable operation:</strong> running desalination at changing output to follow fluctuating renewable energy supply</li>
 </ul>
 
 <h3>Novel Membranes</h3>
-<p>Thin-film composite polyamide membranes dominate the market. Candidate successors include graphene and graphene oxide, carbon nanotubes, biomimetic membranes incorporating aquaporin water channels, and other nanostructured materials. Laboratory results have sometimes reported very high permeability, but analyses have argued that, for seawater, raising permeability yields diminishing returns because concentration polarization and the osmotic pressure of the brine set a floor on pressure. Many researchers therefore argue that improvements in selectivity for specific solutes such as boron, fouling resistance, chlorine tolerance and manufacturability at scale may matter more than raw flux.</p>
+<p>Thin film composite polyamide membranes dominate the market. Candidate successors include graphene and graphene oxide, carbon nanotubes, biomimetic membranes incorporating aquaporin water channels, and other nanostructured materials. Laboratory results have sometimes reported very high permeability, but analyses have argued that, for seawater, raising permeability yields diminishing returns because concentration polarization and the osmotic pressure of the brine set a floor on pressure. Many researchers therefore argue that improvements in selectivity for specific solutes such as boron, fouling resistance, chlorine tolerance and manufacturability at scale may matter more than raw flux.</p>
 
 <h3>Renewable Energy Integration</h3>
 <p>Coupling desalination with solar and wind can cut emissions, but variability poses engineering challenges. Reverse osmosis membranes and pretreatment prefer steady operation; frequent ramping can affect fouling and component wear. Research explores hybrid approaches: grid-connected plants that act as flexible loads, battery or water storage to smooth operation, and small off-grid systems for remote communities. Modeling studies co-optimize plant capacity, storage and renewable generation, raising the question of how much oversizing is worth the flexibility.</p>
@@ -242,7 +242,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Approach</th><th>Principle</th><th>Main barrier</th></tr></thead>
 <tbody>
 <tr><td>Brine concentrators and crystallizers</td><td>Thermal evaporation to solids</td><td>Very high energy and capital cost</td></tr>
-<tr><td>High-pressure and osmotically assisted RO</td><td>Push membranes beyond conventional salinity limits</td><td>Membrane and module durability</td></tr>
+<tr><td>High pressure and osmotically assisted RO</td><td>Push membranes beyond conventional salinity limits</td><td>Membrane and module durability</td></tr>
 <tr><td>Membrane distillation</td><td>Vapor transport driven by temperature difference</td><td>Thermal efficiency, wetting of membranes</td></tr>
 <tr><td>Selective mineral recovery</td><td>Extract magnesium, lithium or other valuable ions</td><td>Low concentrations and market uncertainty</td></tr>
 </tbody>
@@ -250,19 +250,19 @@ const expansion: ModuleExpansion = {
 
 <h3>Methodological Debates</h3>
 <ul>
-<li>Laboratory membrane tests often use simple salt solutions and short durations, which may not predict performance with real seawater and long-term fouling.</li>
-<li>Techno-economic analyses depend heavily on assumed energy prices, plant scale and discount rates, making cross-study comparison difficult.</li>
-<li>Ecological studies of brine discharge are often site-specific and short in duration, limiting general conclusions about long-term effects.</li>
-<li>Life-cycle assessments vary in whether they include construction, chemicals and end-of-life membrane disposal.</li>
+<li>Laboratory membrane tests often use simple salt solutions and short durations, which may not predict performance with real seawater and long term fouling.</li>
+<li>Techno economic analyses depend heavily on assumed energy prices, plant scale and discount rates, making cross study comparison difficult.</li>
+<li>Ecological studies of brine discharge are often site specific and short in duration, limiting general conclusions about long term effects.</li>
+<li>Life cycle assessments vary in whether they include construction, chemicals and end of life membrane disposal.</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Fouling-resistant and chlorine-tolerant membranes manufacturable at commercial scale.</li>
-<li>Energy-efficient pathways from minimum to zero liquid discharge for inland plants.</li>
+<li>Fouling resistant and chlorine tolerant membranes manufacturable at commercial scale.</li>
+<li>Energy efficient pathways from minimum to zero liquid discharge for inland plants.</li>
 <li>Control strategies that allow flexible operation without accelerating membrane degradation.</li>
 <li>Selective separation processes that make brine mining economically viable.</li>
-<li>Long-term ecological monitoring that links discharge characteristics to marine community responses.</li>
+<li>Long term ecological monitoring that links discharge characteristics to marine community responses.</li>
 <li>Standardized testing and reporting protocols for emerging membrane materials.</li>
 </ol>
 `,
@@ -277,7 +277,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What are the two main ways desalination plants remove salt?',
         HIGH_SCHOOL: 'In reverse osmosis, what must the applied pressure exceed?',
         UNDERGRADUATE: 'What does an energy recovery device do in a reverse osmosis plant?',
-        GRADUATE: 'What makes seawater desalination a climate-independent supply?',
+        GRADUATE: 'What makes seawater desalination a climate independent supply?',
         PHD: 'What is the permeability-selectivity trade-off?',
       },
       options: {
@@ -301,11 +301,11 @@ const expansion: ModuleExpansion = {
     {
       id: 'wdslq2',
       question: {
-        ELEMENTARY: 'What is the extra-salty water left over called?',
+        ELEMENTARY: 'What is the extra salty water left over called?',
         MIDDLE_SCHOOL: 'Why are minerals added back to desalinated water?',
         HIGH_SCHOOL: 'Why can brine harm seafloor life if it is not mixed well?',
         UNDERGRADUATE: 'Why does seawater RO usually operate at a moderate recovery rather than a very high one?',
-        GRADUATE: 'What is a take-or-pay contract?',
+        GRADUATE: 'What is a take or pay contract?',
         PHD: 'Why do some analyses argue that much higher membrane permeability gives limited benefit for seawater?',
       },
       options: {
@@ -314,7 +314,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It is lighter and floats away', 'It is denser and can sink to the seafloor', 'It is colder than ice', 'It contains no salt'],
         UNDERGRADUATE: ['Higher recovery reduces pressure needs', 'Higher recovery raises pressure and brine concentration', 'Recovery has no effect on energy', 'Membranes cannot exceed 10 percent recovery'],
         GRADUATE: ['A contract where the utility pays only for water used', 'A contract where the utility pays for contracted water even if unused', 'A ban on private operators', 'A tax on brine'],
-        PHD: ['Permeability does not affect flux at all', 'Concentration polarization and brine osmotic pressure set a floor on pressure', 'Seawater has no osmotic pressure', 'High-permeability membranes cannot be made'],
+        PHD: ['Permeability does not affect flux at all', 'Concentration polarization and brine osmotic pressure set a floor on pressure', 'Seawater has no osmotic pressure', 'High permeability membranes cannot be made'],
       },
       correctIndex: 1,
       explanation: {
@@ -322,7 +322,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Water with almost no minerals can corrode pipes, so minerals are added and the water is disinfected.',
         HIGH_SCHOOL: 'Brine is denser than seawater and can form salty layers on the seabed unless diffused.',
         UNDERGRADUATE: 'As recovery rises, the remaining water gets saltier, so pressure and brine salinity increase.',
-        GRADUATE: 'Take-or-pay contracts shift demand risk onto the utility, which pays even in wet years.',
+        GRADUATE: 'Take or pay contracts shift demand risk onto the utility, which pays even in wet years.',
         PHD: 'Because the required pressure is bounded by osmotic effects, faster membranes save relatively little energy.',
       },
     },
@@ -339,7 +339,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['The salt jumps into the cup', 'Fish carry it there', 'Water rises as vapor, then drips from the wrap', 'The wrap makes new water'],
         MIDDLE_SCHOOL: ['Salt is added to the water', 'The water is heated to boiling', 'Sand, particles and living things are filtered out', 'Brine is mixed back in'],
-        HIGH_SCHOOL: ['Multi-stage flash', 'Reverse osmosis', 'Electrodialysis', 'Distillation'],
+        HIGH_SCHOOL: ['Multistage flash', 'Reverse osmosis', 'Electrodialysis', 'Distillation'],
         UNDERGRADUATE: ['Sodium', 'Chloride', 'Boron', 'Oxygen'],
         GRADUATE: ['Building one very large plant immediately', 'Ignoring demand forecasts', 'Staged, modular capacity', 'Banning conservation programs'],
         PHD: ['They are identical', 'Minimum liquid discharge produces more brine than standard RO', 'Minimum liquid discharge greatly reduces brine volume without eliminating it', 'Zero liquid discharge uses less energy'],
@@ -368,7 +368,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Desalination uses a lot of energy', 'Fresh water is not needed', 'Oceans are running out of salt', 'Desalination makes too much water'],
         MIDDLE_SCHOOL: ['Freezing', 'Thermal distillation in every case', 'Settling ponds', 'Reverse osmosis'],
         HIGH_SCHOOL: ['They add salt to the sea', 'They heat the ocean', 'They make plants louder', 'They reduce fish and plankton being trapped'],
-        UNDERGRADUATE: ['The chlorination tank', 'The office lighting', 'The cartridge filter housing', 'The high-pressure pump'],
+        UNDERGRADUATE: ['The chlorination tank', 'The office lighting', 'The cartridge filter housing', 'The high pressure pump'],
         GRADUATE: ['They produced too little brine', 'They had no capital costs', 'They were too small to measure', 'They ran at low output while customers kept paying capital costs'],
         PHD: ['Renewables produce too much steady power', 'Membranes require no pressure', 'Variable power never affects plants', 'Frequent ramping can worsen fouling and wear'],
       },
@@ -377,7 +377,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Making fresh water from the sea takes lots of energy, so saving water still matters.',
         MIDDLE_SCHOOL: 'Reverse osmosis uses less energy than thermal methods and is the usual choice today.',
         HIGH_SCHOOL: 'Drawing water through sand and wells keeps fish and plankton from being trapped or pulled in.',
-        UNDERGRADUATE: 'The high-pressure pump supplies the pressure needed to overcome osmosis and uses most of the energy.',
+        UNDERGRADUATE: 'The high pressure pump supplies the pressure needed to overcome osmosis and uses most of the energy.',
         GRADUATE: 'Plants built for droughts may sit at low output in wet years, raising questions about investment.',
         PHD: 'RO prefers steady operation; frequent changes can accelerate fouling and component wear.',
       },
@@ -395,7 +395,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['It is too salty and makes you more thirsty', 'It is too cold', 'It is too sweet', 'It is too thick'],
         MIDDLE_SCHOOL: ['Water naturally moving through a barrier toward saltier water', 'Salt jumping out of water', 'Water freezing into ice', 'Boiling water at high heat'],
-        HIGH_SCHOOL: ['Build-up on membranes that reduces performance', 'A way to add salt', 'A type of fish', 'Painting pipes'],
+        HIGH_SCHOOL: ['Build up on membranes that reduces performance', 'A way to add salt', 'A type of fish', 'Painting pipes'],
         UNDERGRADUATE: ['Adding calcium and alkalinity so water is stable and less corrosive', 'Removing all minerals completely', 'Adding seawater back', 'Heating water'],
         GRADUATE: ['Planning a mix of conservation, reuse, storage and new supply', 'Relying on a single source', 'Buying shares in water companies', 'Building only dams'],
         PHD: ['Recovering useful products such as minerals from concentrated brine', 'Dumping brine without treatment', 'Diluting brine with fresh drinking water', 'Measuring brine temperature'],

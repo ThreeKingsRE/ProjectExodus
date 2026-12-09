@@ -106,8 +106,8 @@ Hirschman's analysis of decline is useful here: when members leave quietly or st
 
     keyTakeaways: [
       'Alternatives fail often, and usually for social, financial and organizational reasons rather than technical ones',
-      'Capacity failures such as key-person dependence, burnout, financial exhaustion and maintenance neglect build slowly and appear suddenly',
-      'Governance failures, hidden dependencies, scale mismatch and over-optimization are common design and relationship weaknesses',
+      'Capacity failures such as key person dependence, burnout, financial exhaustion and maintenance neglect build slowly and appear suddenly',
+      'Governance failures, hidden dependencies, scale mismatch and over optimization are common design and relationship weaknesses',
       'Drift, capture and exclusion can leave an alternative running while it stops serving its purpose',
       'Watching for warning signs in your own alternatives is what allows failure to be managed rather than endured'
     ],
@@ -115,7 +115,7 @@ Hirschman's analysis of decline is useful here: when members leave quietly or st
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Shows how failures in complex, tightly connected systems arise from unexpected interactions, supporting a realistic view of how alternatives fail.',
@@ -146,7 +146,7 @@ Hirschman's analysis of decline is useful here: when members leave quietly or st
     'Analyze an alternative for mission drift, capture and exclusion as well as breakdown'
   ],
   keyTerms: [
-    { term: 'Key-Person Dependence', definition: 'A critical node formed by a single person whose knowledge, access or effort the alternative cannot function without.' },
+    { term: 'Key Person Dependence', definition: 'A critical node formed by a single person whose knowledge, access or effort the alternative cannot function without.' },
     { term: 'Mission Drift', definition: 'The gradual shift of an alternative toward the practices of the system it set out to leave, often under financial pressure.' },
     { term: 'Capture', definition: 'The process by which an alternative comes to be controlled or redirected by incumbents, funders or regulators so that it no longer builds exit capability.' },
     { term: 'Maintenance Neglect', definition: 'The decay of equipment, records and skills in an alternative that is used rarely because the dominant system still works most of the time.' },

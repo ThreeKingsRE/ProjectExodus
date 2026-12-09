@@ -564,7 +564,7 @@ export default function NewArticlePage() {
                     value={formData.excerpt}
                     onChange={handleChange}
                     placeholder="A brief summary for article listings..."
-                    hint="1-2 sentences that appear in search results"
+                    hint="1 to 2 sentences that appear in search results"
                   />
 
                   <Select
@@ -587,7 +587,7 @@ export default function NewArticlePage() {
                     value={formData.tags}
                     onChange={handleChange}
                     placeholder="solar, renewable, beginner"
-                    hint="Comma-separated tags"
+                    hint="Comma separated tags"
                   />
                 </CardContent>
               </Card>

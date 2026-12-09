@@ -110,7 +110,7 @@ Whatever role you choose, the applied tools remain the foundation. Strategic wor
         title: 'The Transition Handbook: From Oil Dependency to Local Resilience',
         year: 2008,
         publisher: 'Green Books',
-        relevance: 'A practitioner guide to staged, community-based transitions that combines organizing, design and shared learning.',
+        relevance: 'A practitioner guide to staged, community based transitions that combines organizing, design and shared learning.',
         url: 'https://openlibrary.org/works/OL12011785W'
       }
     ]
@@ -125,7 +125,7 @@ Whatever role you choose, the applied tools remain the foundation. Strategic wor
     { term: 'Dependency Map', definition: 'A visual representation of how a system relies on external inputs, services, and resources.' },
     { term: 'Parallel Systems', definition: 'Alternative infrastructure built alongside existing systems to enable future exit.' },
     { term: 'Exit Window', definition: 'The period when exit is possible before collapse becomes inevitable.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
     { term: 'Adaptive Management', definition: 'An iterative approach that allows for learning and course correction as transitions unfold.' }
   ]
 }

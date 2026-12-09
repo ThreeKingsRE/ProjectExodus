@@ -43,7 +43,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Farming Through Floods, Droughts and Heat</h2>
-<p>Farming has always depended on the weather, but climate change is making weather harder to predict. Warmer temperatures, longer dry spells, heavier downpours and new pests all affect how much food farms can grow. Climate-resilient agriculture means farming in ways that can handle these shocks and bounce back afterward.</p>
+<p>Farming has always depended on the weather, but climate change is making weather harder to predict. Warmer temperatures, longer dry spells, heavier downpours and new pests all affect how much food farms can grow. Climate resilient agriculture means farming in ways that can handle these shocks and bounce back afterward.</p>
 
 <h3>What Climate Change Does to Farms</h3>
 <p>Here are the main challenges farmers face:</p>
@@ -64,8 +64,8 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Problem</th><th>Practice that helps</th><th>How it helps</th></tr></thead>
 <tbody>
 <tr><td>Drought</td><td>Mulching and drip irrigation</td><td>Keeps moisture in the soil and delivers water right to the roots</td></tr>
-<tr><td>Heat</td><td>Shade trees and heat-tolerant varieties</td><td>Cools the area and uses plants that can handle high temperatures</td></tr>
-<tr><td>Flooding</td><td>Raised beds and flood-tolerant varieties</td><td>Lifts roots above standing water and uses plants that survive being soaked</td></tr>
+<tr><td>Heat</td><td>Shade trees and heat tolerant varieties</td><td>Cools the area and uses plants that can handle high temperatures</td></tr>
+<tr><td>Flooding</td><td>Raised beds and flood tolerant varieties</td><td>Lifts roots above standing water and uses plants that survive being soaked</td></tr>
 <tr><td>Uncertain seasons</td><td>Growing many different crops</td><td>If one crop fails, others can still provide food and income</td></tr>
 </tbody>
 </table>
@@ -78,7 +78,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Climate Adaptation Strategies for Agriculture</h2>
-<p>Agriculture is both a victim and a cause of climate change. Rising temperatures, shifting rainfall and more frequent extreme events threaten yields, while farming itself releases greenhouse gases through fertilizer use, livestock and land clearing. Climate-resilient agriculture focuses on helping farms adapt to these changes, ideally in ways that also cut emissions and protect natural resources.</p>
+<p>Agriculture is both a victim and a cause of climate change. Rising temperatures, shifting rainfall and more frequent extreme events threaten yields, while farming itself releases greenhouse gases through fertilizer use, livestock and land clearing. Climate resilient agriculture focuses on helping farms adapt to these changes, ideally in ways that also cut emissions and protect natural resources.</p>
 
 <h3>How Climate Change Affects Crops</h3>
 <p>Plants respond to climate in several ways. Short periods of extreme heat during flowering can reduce pollination and grain set even if the rest of the season is mild. Warmer nights increase plant respiration, which can lower yields. Drought limits growth, and heavy rain causes waterlogging and erosion. Milder winters can let pests survive further from where they used to live. Higher carbon dioxide can boost the growth of some crops, but this benefit is often reduced by heat and water stress and can lower the nutrient content of some grains.</p>
@@ -87,7 +87,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Adaptation:</strong> adjusting practices and systems to reduce harm from current or expected climate change</li>
 <li><strong>Mitigation:</strong> actions that reduce greenhouse gas emissions or remove carbon from the air</li>
-<li><strong>Drought-tolerant variety:</strong> a crop variety bred or selected to keep producing with less water</li>
+<li><strong>Drought tolerant variety:</strong> a crop variety bred or selected to keep producing with less water</li>
 <li><strong>Conservation agriculture:</strong> a system based on minimal tillage, permanent soil cover and crop rotation</li>
 <li><strong>Water harvesting:</strong> capturing and storing rainfall or runoff for later use on crops or livestock</li>
 <li><strong>Crop diversification:</strong> growing a wider range of crops to spread risk across different weather conditions</li>
@@ -95,7 +95,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Adaptation Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade-off or limit</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade off or limit</th></tr></thead>
 <tbody>
 <tr><td>Improved varieties</td><td>Quick to adopt; tolerates drought, heat or flooding</td><td>Seed may be costly; can narrow genetic diversity if few varieties dominate</td></tr>
 <tr><td>Irrigation expansion</td><td>Protects yields in dry years</td><td>Can deplete groundwater and uses energy</td></tr>
@@ -108,18 +108,18 @@ const expansion: ModuleExpansion = {
 <h3>Beyond the Field</h3>
 <p>Adaptation is not only about seeds and soil. Weather forecasts and early warning systems help farmers decide when to plant or harvest. Crop insurance and savings groups help families recover after a bad year. Community seed banks keep local varieties available. Roads, storage and markets matter too, because a good harvest is wasted if it rots before reaching buyers.</p>
 
-<h3>Real-World Solutions</h3>
+<h3>Real World Solutions</h3>
 <ol>
 <li><strong>Diversify:</strong> mix crops, livestock and trees so no single shock wipes out a whole farm.</li>
-<li><strong>Build soil:</strong> compost, cover crops and reduced tillage raise water-holding capacity.</li>
+<li><strong>Build soil:</strong> compost, cover crops and reduced tillage raise water holding capacity.</li>
 <li><strong>Use water wisely:</strong> drip irrigation, ponds and terraces stretch scarce rainfall.</li>
 <li><strong>Share information:</strong> farmer field schools and local knowledge networks spread what works.</li>
 </ol>
-<p>The most resilient approaches respect local conditions. A practice that works on flat, irrigated land may fail on steep, rain-fed hillsides, so farmers need options rather than a single recipe.</p>
+<p>The most resilient approaches respect local conditions. A practice that works on flat, irrigated land may fail on steep, rain fed hillsides, so farmers need options rather than a single recipe.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Climate Risk and Resilience in Agriculture</h2>
-<p>Climate-resilient agriculture requires moving from general concern to structured analysis: which hazards matter, who is exposed, how sensitive production systems are, and what capacity farmers and institutions have to respond. This lesson introduces the risk framework used in climate science, applies it to farming systems and examines how adaptation options are compared.</p>
+<p>Climate resilient agriculture requires moving from general concern to structured analysis: which hazards matter, who is exposed, how sensitive production systems are, and what capacity farmers and institutions have to respond. This lesson introduces the risk framework used in climate science, applies it to farming systems and examines how adaptation options are compared.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -132,10 +132,10 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>From Hazard to Risk</h3>
-<p>In the framework commonly used by climate assessments, risk emerges from the interaction of hazard, exposure and vulnerability. Two farms facing the same drought may experience very different losses: one with irrigation, diversified income and insurance, and another that is rain-fed, dependent on a single crop and without savings. Reducing vulnerability is often cheaper and more within local control than changing exposure.</p>
+<p>In the framework commonly used by climate assessments, risk emerges from the interaction of hazard, exposure and vulnerability. Two farms facing the same drought may experience very different losses: one with irrigation, diversified income and insurance, and another that is rain fed, dependent on a single crop and without savings. Reducing vulnerability is often cheaper and more within local control than changing exposure.</p>
 
 <h3>Thinking Quantitatively About Yield Response</h3>
-<p>Crop yields typically respond non-linearly to temperature. Yields may rise or stay stable as temperatures warm modestly, then fall steeply once temperatures cross crop-specific thresholds. This means the frequency of extreme days can matter more than the change in average temperature. Analysts therefore track measures such as days above a critical temperature during sensitive growth stages, rather than seasonal means alone. Similarly, the timing of rainfall matters as much as the total: a dry spell at flowering can do more damage than a larger deficit early in the season.</p>
+<p>Crop yields typically respond nonlinearly to temperature. Yields may rise or stay stable as temperatures warm modestly, then fall steeply once temperatures cross crop specific thresholds. This means the frequency of extreme days can matter more than the change in average temperature. Analysts therefore track measures such as days above a critical temperature during sensitive growth stages, rather than seasonal means alone. Similarly, the timing of rainfall matters as much as the total: a dry spell at flowering can do more damage than a larger deficit early in the season.</p>
 
 <h3>Comparing Adaptation Options</h3>
 <table>
@@ -143,12 +143,12 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Agronomic</td><td>Planting dates, varieties, mulching</td><td>Low cost, fast</td><td>May not keep pace with larger warming</td></tr>
 <tr><td>Ecological</td><td>Agroforestry, cover crops, landscape restoration</td><td>Moderate cost, slow to mature</td><td>Upfront labor and delayed returns</td></tr>
-<tr><td>Infrastructure</td><td>Irrigation, storage, drainage</td><td>High cost, long-lived</td><td>Lock-in and resource depletion</td></tr>
+<tr><td>Infrastructure</td><td>Irrigation, storage, drainage</td><td>High cost, long lived</td><td>Lock in and resource depletion</td></tr>
 <tr><td>Financial and social</td><td>Insurance, credit, savings groups, extension</td><td>Variable</td><td>Uneven access for smallholders and women farmers</td></tr>
 </tbody>
 </table>
 
-<h3>Co-Benefits and Conflicts</h3>
+<h3>Co Benefits and Conflicts</h3>
 <p>Some practices serve several goals at once. Building soil organic matter improves water retention and can store carbon, though how much and for how long depends on soil type, climate and management. Other practices conflict: expanding groundwater irrigation protects yields but may draw down aquifers, increasing future vulnerability. Recognizing these interactions is central to avoiding maladaptation.</p>
 
 <h3>Applied Method: Assessing a Farming System</h3>
@@ -162,21 +162,21 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Climate-Smart Agriculture: Policy, Finance and Implementation</h2>
-<p>Climate-smart agriculture (CSA) is a framing promoted by international agencies that seeks three outcomes together: sustainably increasing productivity and incomes, adapting and building resilience to climate change, and reducing or removing greenhouse gas emissions where possible. At the graduate level the key questions concern how these goals are balanced in policy, how adaptation is financed, and why promising practices often fail to scale.</p>
+<h2>Climate Smart Agriculture: Policy, Finance and Implementation</h2>
+<p>Climate smart agriculture (CSA) is a framing promoted by international agencies that seeks three outcomes together: sustainably increasing productivity and incomes, adapting and building resilience to climate change, and reducing or removing greenhouse gas emissions where possible. At the graduate level the key questions concern how these goals are balanced in policy, how adaptation is financed, and why promising practices often fail to scale.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Climate-smart agriculture:</strong> an approach that pursues productivity, adaptation and mitigation together, prioritized according to local context</li>
-<li><strong>National adaptation planning:</strong> government processes that identify medium and long-term adaptation needs and integrate them into development policy</li>
-<li><strong>Index-based insurance:</strong> insurance that pays out based on a measured index such as rainfall or area yield rather than on assessed individual losses</li>
+<li><strong>Climate smart agriculture:</strong> an approach that pursues productivity, adaptation and mitigation together, prioritized according to local context</li>
+<li><strong>National adaptation planning:</strong> government processes that identify medium and long term adaptation needs and integrate them into development policy</li>
+<li><strong>Index based insurance:</strong> insurance that pays out based on a measured index such as rainfall or area yield rather than on assessed individual losses</li>
 <li><strong>Basis risk:</strong> the mismatch between the index used for payouts and the actual losses experienced by an insured farmer</li>
 <li><strong>Extension services:</strong> public or private advisory systems that bring knowledge and technical support to farmers</li>
 <li><strong>Adaptation finance gap:</strong> the shortfall between estimated adaptation needs and the funding actually provided</li>
 </ul>
 
 <h3>Debates Around the CSA Framing</h3>
-<p>Supporters value CSA for linking agriculture to climate policy and for its flexibility. Critics argue that the label is broad enough to include almost any practice, that it can emphasize mitigation in places where smallholders contribute little to emissions, and that it may favor input-intensive solutions over agroecological or rights-based approaches. Food sovereignty movements in particular stress farmer control over seeds, land and decision-making as part of resilience. A careful analyst treats CSA as a set of goals to be negotiated locally rather than a fixed package.</p>
+<p>Supporters value CSA for linking agriculture to climate policy and for its flexibility. Critics argue that the label is broad enough to include almost any practice, that it can emphasize mitigation in places where smallholders contribute little to emissions, and that it may favor input intensive solutions over agroecological or rights based approaches. Food sovereignty movements in particular stress farmer control over seeds, land and decision making as part of resilience. A careful analyst treats CSA as a set of goals to be negotiated locally rather than a fixed package.</p>
 
 <h3>Financing Adaptation</h3>
 <p>Adaptation finance has historically been much smaller than mitigation finance, and only a small share is generally thought to reach smallholder farmers directly. Instruments vary in who bears risk and who benefits:</p>
@@ -184,10 +184,10 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Public grants and budgets</td><td>Can target public goods such as research and extension</td><td>Competing budget priorities and short political cycles</td></tr>
-<tr><td>Index-based insurance</td><td>Fast, low-cost payouts without field loss assessment</td><td>Basis risk and low uptake without subsidies</td></tr>
+<tr><td>Index based insurance</td><td>Fast, low cost payouts without field loss assessment</td><td>Basis risk and low uptake without subsidies</td></tr>
 <tr><td>Concessional credit</td><td>Supports investment in irrigation, storage and trees</td><td>Collateral requirements exclude many farmers, especially those without secure land titles</td></tr>
 <tr><td>Payments for ecosystem services</td><td>Rewards soil, water and carbon benefits</td><td>Monitoring costs and uncertain permanence</td></tr>
-<tr><td>Shock-responsive social protection</td><td>Scales up support quickly after disasters</td><td>Requires existing delivery systems and good targeting data</td></tr>
+<tr><td>Shock responsive social protection</td><td>Scales up support quickly after disasters</td><td>Requires existing delivery systems and good targeting data</td></tr>
 </tbody>
 </table>
 
@@ -209,21 +209,21 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Climate Modeling, Adaptation Pathways and Transformation</h2>
-<p>Research on climate-resilient agriculture has moved from estimating average yield impacts toward understanding how farming systems change over time under deep uncertainty. Three threads dominate current debates: how well models capture climate impacts and adaptation, how adaptation can be sequenced as conditions evolve, and when incremental adjustment gives way to the need for transformation. This lesson surveys methods, contested questions and open directions.</p>
+<p>Research on climate resilient agriculture has moved from estimating average yield impacts toward understanding how farming systems change over time under deep uncertainty. Three threads dominate current debates: how well models capture climate impacts and adaptation, how adaptation can be sequenced as conditions evolve, and when incremental adjustment gives way to the need for transformation. This lesson surveys methods, contested questions and open directions.</p>
 
 <h3>Modeling Climate Impacts on Agriculture</h3>
 <ul>
-<li><strong>Process-based crop models:</strong> simulations of plant growth based on physiology, soil water and weather that can represent mechanisms such as heat stress and carbon dioxide effects</li>
+<li><strong>Process based crop models:</strong> simulations of plant growth based on physiology, soil water and weather that can represent mechanisms such as heat stress and carbon dioxide effects</li>
 <li><strong>Statistical yield models:</strong> empirical models that estimate yield responses from historical variation in weather and outcomes</li>
-<li><strong>Multi-model ensembles:</strong> combining several climate and crop models to characterize uncertainty across model structures</li>
+<li><strong>Multimodel ensembles:</strong> combining several climate and crop models to characterize uncertainty across model structures</li>
 <li><strong>Downscaling:</strong> methods that translate coarse global climate projections into finer spatial and temporal detail</li>
-<li><strong>Integrated assessment models:</strong> frameworks linking climate, land use, economics and trade to explore system-wide responses</li>
+<li><strong>Integrated assessment models:</strong> frameworks linking climate, land use, economics and trade to explore system wide responses</li>
 <li><strong>Compound events:</strong> combinations of hazards, such as concurrent heat and drought, whose joint impacts exceed the sum of their parts</li>
 </ul>
 <p>Process-based and statistical approaches often disagree in magnitude, reflecting differences in how they treat adaptation, carbon dioxide fertilization and extreme events. Statistical models capture realized responses but may not extrapolate to unprecedented conditions; process models represent mechanisms but depend on calibration and may underrepresent pests, diseases and management. Ensembles reveal that structural model uncertainty can rival uncertainty from emissions scenarios.</p>
 
 <h3>Adaptation Pathways</h3>
-<p>Adaptation pathways approaches treat adaptation as a sequence of decisions rather than a one-time choice. Analysts identify adaptation tipping points, the conditions under which a current strategy no longer meets its objectives, and map alternative routes that keep options open. This framing emphasizes flexibility, monitoring of signposts and avoidance of path dependency, for example not locking a region into irrigation infrastructure that becomes unviable as aquifers decline.</p>
+<p>Adaptation pathways approaches treat adaptation as a sequence of decisions rather than a one time choice. Analysts identify adaptation tipping points, the conditions under which a current strategy no longer meets its objectives, and map alternative routes that keep options open. This framing emphasizes flexibility, monitoring of signposts and avoidance of path dependency, for example not locking a region into irrigation infrastructure that becomes unviable as aquifers decline.</p>
 
 <h3>Incremental, Systemic and Transformative Adaptation</h3>
 <table>
@@ -239,11 +239,11 @@ const expansion: ModuleExpansion = {
 <p>How much autonomous adaptation should models assume, and does assuming it hide real costs? Is transformation something to be planned, or does it emerge from crises? Whose values define a successful transformation, and how are losses to identity, culture and place accounted for? Scholars also debate the limits of adaptation, distinguishing soft limits, which better finance or institutions could overcome, from hard limits where no feasible action prevents loss. Critical perspectives warn that resilience language can shift responsibility onto vulnerable farmers rather than addressing structural causes such as land concentration and market power.</p>
 
 <h3>Methodological Debates</h3>
-<p>Evaluating adaptation empirically is difficult because counterfactuals are unobserved and benefits appear mainly in bad years. Randomized and quasi-experimental studies offer causal estimates for specific interventions but may not generalize across climates or capture long-term dynamics. Participatory and mixed-method research captures local knowledge and context but faces challenges of comparability. Increasingly, researchers combine remote sensing, household surveys and model experiments to triangulate.</p>
+<p>Evaluating adaptation empirically is difficult because counterfactuals are unobserved and benefits appear mainly in bad years. Randomized and quasi experimental studies offer causal estimates for specific interventions but may not generalize across climates or capture long term dynamics. Participatory and mixed method research captures local knowledge and context but faces challenges of comparability. Increasingly, researchers combine remote sensing, household surveys and model experiments to triangulate.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Better representation of pests, diseases, livestock and farmer decision-making in impact models.</li>
+<li>Better representation of pests, diseases, livestock and farmer decision making in impact models.</li>
 <li>Methods for detecting adaptation tipping points early using monitoring and remote sensing.</li>
 <li>Empirical study of how transformative adaptation unfolds and who benefits or loses.</li>
 <li>Integrating Indigenous and local knowledge with scientific models on equitable terms.</li>
@@ -260,9 +260,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What are farmers learning to do?',
         MIDDLE_SCHOOL: 'Which set of challenges does climate change bring to farms?',
-        HIGH_SCHOOL: 'What is a drought-tolerant variety?',
+        HIGH_SCHOOL: 'What is a drought tolerant variety?',
         UNDERGRADUATE: 'What is vulnerability mapping?',
-        GRADUATE: 'What three outcomes does climate-smart agriculture seek together?',
+        GRADUATE: 'What three outcomes does climate smart agriculture seek together?',
         PHD: 'What is transformative adaptation?',
       },
       options: {
@@ -277,7 +277,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Farmers are learning clever tricks, like tough seeds and mulch, to keep growing food when weather gets tricky.',
         MIDDLE_SCHOOL: 'Climate change brings more droughts, floods, heat stress and pests that spread to new areas.',
-        HIGH_SCHOOL: 'Drought-tolerant varieties are bred or selected to keep producing when water is scarce.',
+        HIGH_SCHOOL: 'Drought tolerant varieties are bred or selected to keep producing when water is scarce.',
         UNDERGRADUATE: 'Vulnerability mapping overlays hazards, exposure and social conditions to show where risk is highest.',
         GRADUATE: 'CSA pursues productivity, adaptation and mitigation together, prioritized by local context.',
         PHD: 'Transformative adaptation changes the system itself rather than adjusting practices within it.',
@@ -290,14 +290,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why does soil full of organic matter help during droughts and heavy rain?',
         HIGH_SCHOOL: 'What are the three parts of conservation agriculture?',
         UNDERGRADUATE: 'Why can the number of extreme hot days matter more than the change in average temperature?',
-        GRADUATE: 'What is basis risk in index-based insurance?',
+        GRADUATE: 'What is basis risk in index based insurance?',
         PHD: 'What is an adaptation tipping point?',
       },
       options: {
         ELEMENTARY: ['It makes the soil hotter', 'It scares away all the worms', 'It keeps water in the soil like a cozy blanket', 'It turns soil into sand'],
         MIDDLE_SCHOOL: ['It makes the soil harder', 'It stops all plants from growing', 'It works like a sponge, soaking up rain and holding water', 'It makes rain fall faster'],
         HIGH_SCHOOL: ['Heavy plowing, bare soil and one crop', 'Burning fields, irrigation and pesticides', 'Minimal tillage, permanent soil cover and crop rotation', 'Greenhouses, fertilizer and drones'],
-        UNDERGRADUATE: ['Averages are always zero', 'Crops never respond to temperature', 'Yields often fall steeply once temperatures cross crop-specific thresholds', 'Hot days only affect livestock'],
+        UNDERGRADUATE: ['Averages are always zero', 'Crops never respond to temperature', 'Yields often fall steeply once temperatures cross crop specific thresholds', 'Hot days only affect livestock'],
         GRADUATE: ['The risk that premiums are too cheap', 'The risk that the insurer goes bankrupt', 'The mismatch between the index used for payouts and the actual losses a farmer experiences', 'The risk that farmers plant too many crops'],
         PHD: ['The point where a crop reaches full maturity', 'The date when planting must begin each year', 'The conditions under which a current strategy no longer meets its objectives', 'The moment a model finishes running'],
       },
@@ -306,7 +306,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Mulch covers the soil so the sun does not dry it out as quickly.',
         MIDDLE_SCHOOL: 'Organic matter lets soil absorb heavy rain and store water for dry weeks.',
         HIGH_SCHOOL: 'Conservation agriculture rests on minimal tillage, permanent soil cover and crop rotation.',
-        UNDERGRADUATE: 'Yield responses are non-linear, so extreme days during sensitive stages drive much of the damage.',
+        UNDERGRADUATE: 'Yield responses are nonlinear, so extreme days during sensitive stages drive much of the damage.',
         GRADUATE: 'A farmer can suffer losses while the index shows no trigger, or the reverse; that gap is basis risk.',
         PHD: 'Pathways approaches identify when a strategy stops working and plan alternatives in advance.',
       },
@@ -316,14 +316,14 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Why do smart farmers grow many different plants?',
         MIDDLE_SCHOOL: 'Which practice helps most when fields flood?',
-        HIGH_SCHOOL: 'What is a trade-off of expanding irrigation?',
+        HIGH_SCHOOL: 'What is a trade off of expanding irrigation?',
         UNDERGRADUATE: 'What is maladaptation?',
-        GRADUATE: 'Why does insecure land tenure slow climate-resilient practices?',
+        GRADUATE: 'Why does insecure land tenure slow climate resilient practices?',
         PHD: 'Why do process-based and statistical crop models often disagree?',
       },
       options: {
         ELEMENTARY: ['Because one kind of plant is boring to look at', 'If one plant has a bad week, others may still do fine', 'Because stores only sell mixed seeds', 'So they can skip watering'],
-        MIDDLE_SCHOOL: ['Removing all the trees', 'Raised beds and flood-tolerant varieties', 'Planting only in the lowest spots', 'Adding more water'],
+        MIDDLE_SCHOOL: ['Removing all the trees', 'Raised beds and flood tolerant varieties', 'Planting only in the lowest spots', 'Adding more water'],
         HIGH_SCHOOL: ['It always lowers yields', 'It can deplete groundwater and uses energy', 'It removes all pests forever', 'It requires no money'],
         UNDERGRADUATE: ['Any adaptation that costs money', 'An action that reduces risk now or for one group but increases it later or for others', 'Adaptation that works perfectly everywhere', 'A type of crop disease'],
         GRADUATE: ['Tenure has nothing to do with farming', 'Farmers may not invest in trees or soil when long-term benefits may not be theirs to keep', 'Secure tenure makes farming illegal', 'Tenure only matters in cities'],
@@ -332,7 +332,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'Many different plants are like a team: if one struggles, the others can still give us food.',
-        MIDDLE_SCHOOL: 'Raised beds lift roots above standing water, and flood-tolerant plants survive being soaked.',
+        MIDDLE_SCHOOL: 'Raised beds lift roots above standing water, and flood tolerant plants survive being soaked.',
         HIGH_SCHOOL: 'Irrigation protects yields but can draw down aquifers and needs energy for pumping.',
         UNDERGRADUATE: 'Maladaptation shifts or delays risk, such as irrigation that drains an aquifer needed in the future.',
         GRADUATE: 'Investments with delayed payoffs, like trees or soil building, need secure rights to the land.',
@@ -346,7 +346,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why can heat be especially harmful while a plant is flowering?',
         HIGH_SCHOOL: 'Why is the benefit of higher carbon dioxide for crops limited?',
         UNDERGRADUATE: 'In the climate risk framework, risk comes from the interaction of which three things?',
-        GRADUATE: 'What is one criticism of the climate-smart agriculture label?',
+        GRADUATE: 'What is one criticism of the climate smart agriculture label?',
         PHD: 'What is the difference between soft and hard limits to adaptation?',
       },
       options: {
@@ -363,7 +363,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Heat stress is especially damaging at flowering, when the plant is forming its seeds or fruit.',
         HIGH_SCHOOL: 'Higher carbon dioxide can boost some crops, but heat and drought cut the gain and some grains become less nutritious.',
         UNDERGRADUATE: 'Climate assessments describe risk as emerging from hazard, exposure and vulnerability together.',
-        GRADUATE: 'Critics say the broad label can include almost anything and may sideline agroecological or rights-based approaches.',
+        GRADUATE: 'Critics say the broad label can include almost anything and may sideline agroecological or rights based approaches.',
         PHD: 'Soft limits reflect current constraints that could change; hard limits mark losses no feasible action can avoid.',
       },
     },
@@ -374,7 +374,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does resilience mean for a farm?',
         HIGH_SCHOOL: 'Which kind of support helps farm families recover after a bad year?',
         UNDERGRADUATE: 'Which type of adaptation option is usually low cost and quick to adopt?',
-        GRADUATE: 'What should monitoring of climate-resilience programs track besides adoption rates?',
+        GRADUATE: 'What should monitoring of climate resilience programs track besides adoption rates?',
         PHD: 'Why is evaluating adaptation empirically difficult?',
       },
       options: {

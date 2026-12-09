@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 's-m6-n2',
-  title: 'Exit-Enabling Governance',
+  title: 'Exit Enabling Governance',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -22,7 +22,7 @@ Governance that blocks exit tends to weaken voice over time, because those in ch
 This connects to the **response spectrum**. Optimization and reform depend on voice. Exit depends on alternatives and low enough exit friction. Collapse becomes more likely when both are blocked. Governance that keeps both channels open widens the range of responses available when an institution starts to fail and helps keep the exit window open long enough for a managed transition.`
       },
       {
-        title: 'Design Feature: Low-Friction Membership and Portability',
+        title: 'Design Feature: Low Friction Membership and Portability',
         content: `The most direct way to keep exit open is to reduce the cost of leaving without destroying what members have built. Several well-documented practices show how:
 
 **Voluntary and open membership.** The International Co-operative Alliance's Statement on the Cooperative Identity lists voluntary and open membership as the first cooperative principle. Members join by choice and can withdraw, typically under rules set out in advance.
@@ -36,7 +36,7 @@ This connects to the **response spectrum**. Optimization and reform depend on vo
 In dependency mapping terms, each of these features lowers exit friction at a critical node.`
       },
       {
-        title: 'Design Feature: Distributed and Nested Decision-Making',
+        title: 'Design Feature: Distributed and Nested Decision Making',
         content: `Exit is easier when power is not concentrated in a single point. Elinor Ostrom's research on long-enduring commons, summarized in her design principles for common-pool resource institutions, found that durable self-governance usually involves clearly defined boundaries, rules matched to local conditions, collective-choice arrangements in which those affected can help change the rules, monitoring, graduated sanctions, accessible conflict resolution, recognition of the right to organize, and, for larger systems, nested enterprises. Her later work describes such arrangements as **polycentric**: many centers of decision-making, each with real authority, linked by shared rules.
 
 For Exodology, polycentric and nested structures matter because they allow partial exit. A local unit can change course, leave a federation or join another without the whole system breaking apart. The Governance Models lesson introduced **subsidiarity**, deciding at the lowest appropriate level; subsidiarity also keeps exit possible at that level.
@@ -44,7 +44,7 @@ For Exodology, polycentric and nested structures matter because they allow parti
 Open-source software offers a documented example from another domain. Because the code is openly licensed, a community dissatisfied with a project's governance can copy the code and continue separately, as happened when LibreOffice was created from OpenOffice.org in 2010. The possibility of such a fork is widely regarded as a check on how open-source projects are governed.`
       },
       {
-        title: 'Design Feature: Built-in Review and Course Correction',
+        title: 'Design Feature: Built in Review and Course Correction',
         content: `Institutions do not only trap individual members; they can trap whole communities in arrangements that once made sense. Exit-enabling governance therefore includes ways for the institution itself to change course, so that exit is not the only remedy.
 
 **Sunset clauses and periodic review.** As the Governance Models lesson noted, temporary structures with sunset clauses prevent transition arrangements from becoming permanent by default. Requiring a rule or contract to be renewed forces a fresh decision.
@@ -66,7 +66,7 @@ Several governance practices help. **Fair division of shared assets** ensures th
 These practices express **residual duty** in institutional form: continuing obligations to those who remain in systems we have left. They also reflect the Principle of Distributive Justice, which asks practitioners to analyze who gains and who loses. A governance design that makes exit easy for the well-resourced while concentrating costs on those who cannot leave is not exit-compatible in the sense the discipline intends; it simply relocates lock-in to the most vulnerable.`
       },
       {
-        title: 'Tensions and Trade-offs',
+        title: 'Tensions and Trade offs',
         content: `Keeping exit open is not costless, and honest design acknowledges the tensions:
 
 **Commitment versus flexibility.** Some institutions only work if members stay through hard times. A commons that members abandon during a drought may not recover. Ostrom's work shows that durable commons often have clear boundaries and real obligations. Exit-compatibility has to be balanced against the commitment that makes collective action possible.
@@ -82,11 +82,11 @@ There is no formula that resolves these tensions. A practical approach is to mat
     ],
 
     keyTakeaways: [
-      'Exit-compatible governance keeps exit open so that participation reflects real benefit rather than entrapment',
+      'Exit compatible governance keeps exit open so that participation reflects real benefit rather than entrapment',
       'Exit and voice work best together: credible exit strengthens voice, and effective voice gives reason to stay',
-      'Key design features include low-friction membership, portability, open standards, nested decision-making and built-in review',
-      'Governance must protect those who stay, expressing residual duty through fair exit terms and shared-asset safeguards',
-      'Exit-compatibility must be balanced against the commitment and stability that collective institutions need'
+      'Key design features include low friction membership, portability, open standards, nested decision making and built in review',
+      'Governance must protect those who stay, expressing residual duty through fair exit terms and shared asset safeguards',
+      'Exit compatibility must be balanced against the commitment and stability that collective institutions need'
     ],
 
     references: [
@@ -103,7 +103,7 @@ There is no formula that resolves these tensions. A practical approach is to mat
         title: 'Understanding Institutional Diversity',
         year: 2005,
         publisher: 'Princeton University Press',
-        relevance: 'Develops the analysis of rules and polycentric, nested governance underlying durable self-governing institutions.',
+        relevance: 'Develops the analysis of rules and polycentric, nested governance underlying durable self governing institutions.',
         url: 'https://openlibrary.org/works/OL3956154W'
       },
       {
@@ -121,12 +121,12 @@ There is no formula that resolves these tensions. A practical approach is to mat
     'Identify governance features that lower exit friction without destroying shared value',
     'Apply polycentric and nested decision-making to keep partial exit possible',
     'Design safeguards that protect members who remain when others leave',
-    'Evaluate trade-offs between exit-compatibility, commitment and stability in a specific institution'
+    'Evaluate trade offs between exit compatibility, commitment and stability in a specific institution'
   ],
   keyTerms: [
-    { term: 'Exit-Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' },
+    { term: 'Exit Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' },
     { term: 'Portability', definition: 'The ability of members to take an essential asset, such as data, a phone number or a share, with them when they leave.' },
-    { term: 'Polycentric Governance', definition: 'A term from Ostrom\'s work for systems with many centers of decision-making, each with real authority, linked by shared rules.' },
+    { term: 'Polycentric Governance', definition: 'A term from Ostrom\'s work for systems with many centers of decision making, each with real authority, linked by shared rules.' },
     { term: 'Subsidiarity', definition: 'The practice of making decisions at the lowest appropriate level.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]

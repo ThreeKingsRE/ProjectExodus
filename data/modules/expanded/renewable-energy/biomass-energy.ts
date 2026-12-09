@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <p>Biomass is any material that comes from living or recently living things, such as wood, crops, grass, manure and food waste. It is one of the oldest energy sources people have used, and it is still one of the largest renewable sources in the world. Let's explore how it works and why it needs careful management.</p>
 
 <h3>Where the Energy Comes From</h3>
-<p>Through photosynthesis, plants turn sunlight, water and carbon dioxide into sugars and other carbon-rich materials. That stored chemical energy can be released later. When biomass is burned or broken down, the carbon goes back into the air as carbon dioxide, which new plants can absorb again. This is why biomass is called a <em>renewable</em> energy source, as long as plants are allowed to regrow.</p>
+<p>Through photosynthesis, plants turn sunlight, water and carbon dioxide into sugars and other carbon rich materials. That stored chemical energy can be released later. When biomass is burned or broken down, the carbon goes back into the air as carbon dioxide, which new plants can absorb again. This is why biomass is called a <em>renewable</em> energy source, as long as plants are allowed to regrow.</p>
 
 <h3>Key Words</h3>
 <ul>
@@ -85,7 +85,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Forestry residues:</strong> branches, bark and sawdust left over from logging and sawmills</li>
 <li><strong>Agricultural residues:</strong> stalks, husks and straw left after harvesting food crops</li>
-<li><strong>Energy crops:</strong> fast-growing plants such as switchgrass, miscanthus or willow grown mainly for fuel</li>
+<li><strong>Energy crops:</strong> fast growing plants such as switchgrass, miscanthus or willow grown mainly for fuel</li>
 <li><strong>Wet wastes:</strong> manure, food waste and sewage sludge, best suited to biological processing</li>
 <li><strong>Lignocellulose:</strong> the tough, woody structure of plants made of cellulose, hemicellulose and lignin</li>
 <li><strong>Moisture content:</strong> the share of water in biomass, which lowers usable energy and raises transport costs</li>
@@ -98,7 +98,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Combustion</td><td>Plenty of oxygen, high temperature</td><td>Heat and steam</td></tr>
 <tr><td>Gasification</td><td>Limited oxygen, high temperature</td><td>Syngas (carbon monoxide and hydrogen)</td></tr>
-<tr><td>Pyrolysis</td><td>No oxygen, moderate to high temperature</td><td>Bio-oil, biochar and gases</td></tr>
+<tr><td>Pyrolysis</td><td>No oxygen, moderate to high temperature</td><td>Bio oil, biochar and gases</td></tr>
 <tr><td>Anaerobic digestion</td><td>No oxygen, microbes, warm temperatures</td><td>Biogas (methane and carbon dioxide)</td></tr>
 <tr><td>Fermentation</td><td>Yeast or bacteria acting on sugars</td><td>Ethanol</td></tr>
 </tbody>
@@ -113,11 +113,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Making Biomass Sustainable</h3>
 <ol>
-<li>Prioritize wastes and residues over purpose-grown crops on prime farmland.</li>
-<li>Use CHP or heat-only systems where heat is needed nearby.</li>
+<li>Prioritize wastes and residues over purpose grown crops on prime farmland.</li>
+<li>Use CHP or heat only systems where heat is needed nearby.</li>
 <li>Replace smoky open fires with clean cookstoves to protect health.</li>
 <li>Protect soil by leaving enough residue on fields to maintain fertility.</li>
-<li>Certify that forest feedstocks come from well-managed, regrowing forests.</li>
+<li>Certify that forest feedstocks come from well managed, regrowing forests.</li>
 </ol>
 `,
         UNDERGRADUATE: `
@@ -131,19 +131,19 @@ const expansion: ModuleExpansion = {
 <li><strong>Conversion efficiency:</strong> the share of feedstock energy delivered as useful heat, power or fuel</li>
 <li><strong>Carbon payback period:</strong> the time needed for regrowth or avoided emissions to offset the initial carbon released</li>
 <li><strong>Counterfactual:</strong> what would have happened to the biomass and land without the energy project</li>
-<li><strong>Indirect land-use change:</strong> land conversion elsewhere caused when energy crops displace food or feed production</li>
+<li><strong>Indirect land use change:</strong> land conversion elsewhere caused when energy crops displace food or feed production</li>
 </ul>
 
 <h3>The Supply Chain</h3>
-<p>Biomass is bulky, often wet and geographically dispersed. Harvesting, collection, drying, size reduction and transport can consume a meaningful fraction of the delivered energy and dominate cost. Densification into pellets or briquettes raises energy density and makes long-distance shipping feasible, but drying and pelletizing require energy themselves. As a result, most biomass plants draw feedstock from a limited radius, and plant size is constrained by the economics of collection.</p>
+<p>Biomass is bulky, often wet and geographically dispersed. Harvesting, collection, drying, size reduction and transport can consume a meaningful fraction of the delivered energy and dominate cost. Densification into pellets or briquettes raises energy density and makes long distance shipping feasible, but drying and pelletizing require energy themselves. As a result, most biomass plants draw feedstock from a limited radius, and plant size is constrained by the economics of collection.</p>
 <table>
 <thead><tr><th>Stage</th><th>Main cost and emissions drivers</th><th>Key levers</th></tr></thead>
 <tbody>
-<tr><td>Production or collection</td><td>Fertilizer, machinery fuel, yield per hectare</td><td>Residue use, perennial crops, low-input management</td></tr>
-<tr><td>Preprocessing</td><td>Drying energy, chipping, pelletizing</td><td>Waste-heat drying, appropriate particle size</td></tr>
+<tr><td>Production or collection</td><td>Fertilizer, machinery fuel, yield per hectare</td><td>Residue use, perennial crops, low input management</td></tr>
+<tr><td>Preprocessing</td><td>Drying energy, chipping, pelletizing</td><td>Waste heat drying, appropriate particle size</td></tr>
 <tr><td>Transport</td><td>Distance, bulk density, mode</td><td>Densification, rail or ship for long hauls</td></tr>
 <tr><td>Conversion</td><td>Plant efficiency, parasitic loads</td><td>CHP, scale, technology choice</td></tr>
-<tr><td>End use</td><td>Which fuel or service is displaced</td><td>Target high-carbon displacement</td></tr>
+<tr><td>End use</td><td>Which fuel or service is displaced</td><td>Target high carbon displacement</td></tr>
 </tbody>
 </table>
 
@@ -155,25 +155,25 @@ const expansion: ModuleExpansion = {
 
 <h3>An Applied Checklist</h3>
 <ol>
-<li>Define the functional unit, such as one megawatt-hour of electricity or one gigajoule of heat.</li>
+<li>Define the functional unit, such as one megawatt hour of electricity or one gigajoule of heat.</li>
 <li>Specify the feedstock and its counterfactual fate.</li>
 <li>Account for moisture, transport distance and preprocessing energy.</li>
 <li>Use realistic conversion efficiencies for the actual plant scale.</li>
-<li>Include land-use change, direct and indirect, where crops are purpose-grown.</li>
+<li>Include land use change, direct and indirect, where crops are purpose grown.</li>
 <li>Report results over several time horizons to reveal carbon timing.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Advanced Biofuels, Biorefineries and Bioenergy Policy</h2>
-<p>At the graduate level, biomass is best understood as a scarce, multi-use resource. The same hectare or tonne of residue can supply food, materials, soil carbon, heat, power or liquid fuels. Planning and policy must decide where biomass delivers the most value, given that solar, wind and electrification now compete in many end uses. This lesson examines advanced conversion routes, the biorefinery concept and the policy frameworks that shape investment.</p>
+<p>At the graduate level, biomass is best understood as a scarce, multiuse resource. The same hectare or tonne of residue can supply food, materials, soil carbon, heat, power or liquid fuels. Planning and policy must decide where biomass delivers the most value, given that solar, wind and electrification now compete in many end uses. This lesson examines advanced conversion routes, the biorefinery concept and the policy frameworks that shape investment.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Advanced biofuel:</strong> a fuel made from non-food feedstocks such as residues, wastes or lignocellulosic crops</li>
+<li><strong>Advanced biofuel:</strong> a fuel made from nonfood feedstocks such as residues, wastes or lignocellulosic crops</li>
 <li><strong>Biorefinery:</strong> a facility that converts biomass into several products, such as fuels, chemicals, materials and power</li>
-<li><strong>Cascading use:</strong> using biomass first for higher-value products and only later, at end of life, for energy</li>
-<li><strong>Drop-in fuel:</strong> a biofuel chemically similar enough to petroleum fuels to use existing engines and infrastructure</li>
-<li><strong>Low-carbon fuel standard:</strong> a policy that requires declining average carbon intensity of transport fuels and credits cleaner fuels</li>
+<li><strong>Cascading use:</strong> using biomass first for higher value products and only later, at end of life, for energy</li>
+<li><strong>Drop in fuel:</strong> a biofuel chemically similar enough to petroleum fuels to use existing engines and infrastructure</li>
+<li><strong>Low carbon fuel standard:</strong> a policy that requires declining average carbon intensity of transport fuels and credits cleaner fuels</li>
 <li><strong>Sustainability criteria:</strong> rules on land, emissions and biodiversity that feedstocks must meet to qualify for support</li>
 </ul>
 
@@ -182,50 +182,50 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Pathway</th><th>Feedstock</th><th>Main challenge</th></tr></thead>
 <tbody>
-<tr><td>Cellulosic ethanol</td><td>Residues, energy grasses</td><td>Pretreatment and enzyme costs, scale-up</td></tr>
+<tr><td>Cellulosic ethanol</td><td>Residues, energy grasses</td><td>Pretreatment and enzyme costs, scale up</td></tr>
 <tr><td>Gasification plus synthesis</td><td>Woody biomass, wastes</td><td>Syngas cleanup, capital intensity</td></tr>
-<tr><td>Pyrolysis and upgrading</td><td>Woody biomass</td><td>Bio-oil instability, hydrogen demand</td></tr>
+<tr><td>Pyrolysis and upgrading</td><td>Woody biomass</td><td>Bio oil instability, hydrogen demand</td></tr>
 <tr><td>Hydroprocessed oils and fats</td><td>Used cooking oil, tallow, vegetable oils</td><td>Limited waste supply, crop oil competition</td></tr>
 </tbody>
 </table>
 
 <h3>Where Biomass Adds Most Value</h3>
-<p>Because sustainable biomass supply is finite, many energy system analyses steer it toward uses that are hard to electrify, such as aviation fuel, some industrial heat and chemical feedstocks, and toward applications that can pair with carbon capture. Using biomass for light-duty vehicle fuel or low-temperature heat increasingly competes with more efficient electric options.</p>
+<p>Because sustainable biomass supply is finite, many energy system analyses steer it toward uses that are hard to electrify, such as aviation fuel, some industrial heat and chemical feedstocks, and toward applications that can pair with carbon capture. Using biomass for light duty vehicle fuel or low temperature heat increasingly competes with more efficient electric options.</p>
 
 <h3>Policy Frameworks</h3>
-<p>Bioenergy markets are largely policy-created. Common instruments include blending mandates, renewable fuel credits, low-carbon fuel standards, feed-in support for biomass power, and carbon pricing. Their design determines which pathways win: volume mandates reward cheap gallons, while carbon-intensity standards reward low lifecycle emissions. Sustainability criteria and default emission values for indirect land-use change are among the most politically contested parameters, because small changes can make or break entire feedstock categories.</p>
+<p>Bioenergy markets are largely policy created. Common instruments include blending mandates, renewable fuel credits, low carbon fuel standards, feed in support for biomass power, and carbon pricing. Their design determines which pathways win: volume mandates reward cheap gallons, while carbon intensity standards reward low lifecycle emissions. Sustainability criteria and default emission values for indirect land use change are among the most politically contested parameters, because small changes can make or break entire feedstock categories.</p>
 
 <h3>Equity and Governance</h3>
-<p>Bioenergy policy interacts with rural livelihoods, land tenure and food security. Large plantations can displace smallholders or customary land users, while well-designed residue and waste markets can add farm income. Traditional biomass use for cooking remains a major source of household air pollution in many low-income regions, so access to clean cooking is a distinct policy priority from modern bioenergy.</p>
+<p>Bioenergy policy interacts with rural livelihoods, land tenure and food security. Large plantations can displace smallholders or customary land users, while well designed residue and waste markets can add farm income. Traditional biomass use for cooking remains a major source of household air pollution in many low income regions, so access to clean cooking is a distinct policy priority from modern bioenergy.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Assess sustainable supply realistically, after food, materials and soil needs.</li>
 <li>Compare the pathway against the best alternative, including electrification.</li>
-<li>Test lifecycle results against land-use and carbon-timing assumptions.</li>
+<li>Test lifecycle results against land use and carbon timing assumptions.</li>
 <li>Examine how policy instruments value carbon intensity versus volume.</li>
 <li>Identify who controls land and benefits from the value chain.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Conversion, Negative Emissions and Land Trade-offs</h2>
-<p>Bioenergy research sits at the intersection of chemical engineering, ecology, agronomy and energy systems modeling. Its central questions have shifted from whether biomass can replace fossil fuels to how a finite, land-intensive resource should be used in a decarbonizing system, and whether bioenergy with carbon capture can deliver durable carbon removal at scale without unacceptable land, water and biodiversity costs.</p>
+<h2>Research Frontiers: Conversion, Negative Emissions and Land Trade offs</h2>
+<p>Bioenergy research sits at the intersection of chemical engineering, ecology, agronomy and energy systems modeling. Its central questions have shifted from whether biomass can replace fossil fuels to how a finite, land intensive resource should be used in a decarbonizing system, and whether bioenergy with carbon capture can deliver durable carbon removal at scale without unacceptable land, water and biodiversity costs.</p>
 
 <h3>Methods and Concepts</h3>
 <ul>
 <li><strong>BECCS:</strong> bioenergy with carbon capture and storage, which can remove carbon dioxide if biogenic emissions are captured and stored durably</li>
 <li><strong>Consequential LCA:</strong> lifecycle assessment that models market responses and system changes caused by a decision</li>
 <li><strong>Attributional LCA:</strong> lifecycle assessment that allocates a share of existing system flows to a product</li>
-<li><strong>Integrated assessment model:</strong> a model linking economy, energy, land and climate to explore long-term pathways</li>
+<li><strong>Integrated assessment model:</strong> a model linking economy, energy, land and climate to explore long term pathways</li>
 <li><strong>Biochar:</strong> a stable carbon-rich solid from pyrolysis that may store carbon in soils for long periods</li>
-<li><strong>Techno-economic analysis:</strong> combined process modeling and cost estimation used to screen conversion routes</li>
+<li><strong>Techno economic analysis:</strong> combined process modeling and cost estimation used to screen conversion routes</li>
 </ul>
 
 <h3>Conversion Science</h3>
-<p>Lignin recalcitrance remains a core barrier for biochemical routes. Research directions include lignin-first fractionation, engineered microbes that tolerate inhibitors, consolidated bioprocessing that combines enzyme production and fermentation, and catalytic upgrading of lignin to aromatics. On the thermochemical side, work focuses on catalytic fast pyrolysis, tar reduction in gasification and co-processing bio-intermediates in petroleum refineries. A recurring finding is that process intensification and coproduct valorization matter as much as yield improvements.</p>
+<p>Lignin recalcitrance remains a core barrier for biochemical routes. Research directions include lignin first fractionation, engineered microbes that tolerate inhibitors, consolidated bioprocessing that combines enzyme production and fermentation, and catalytic upgrading of lignin to aromatics. On the thermochemical side, work focuses on catalytic fast pyrolysis, tar reduction in gasification and coprocessing bio intermediates in petroleum refineries. A recurring finding is that process intensification and coproduct valorization matter as much as yield improvements.</p>
 
 <h3>Negative Emissions</h3>
-<p>Many modeled pathways consistent with ambitious temperature goals rely on carbon removal, and BECCS has featured prominently in integrated assessment scenarios. Its net removal depends on the full chain: feedstock carbon payback, supply chain emissions, capture rate, transport and storage permanence. Fermentation produces a nearly pure carbon dioxide stream, making capture comparatively cheap, while capture from biomass combustion flue gas is more energy-intensive. Biochar offers an alternative removal route whose permanence and soil effects vary with feedstock, pyrolysis conditions and soil type.</p>
+<p>Many modeled pathways consistent with ambitious temperature goals rely on carbon removal, and BECCS has featured prominently in integrated assessment scenarios. Its net removal depends on the full chain: feedstock carbon payback, supply chain emissions, capture rate, transport and storage permanence. Fermentation produces a nearly pure carbon dioxide stream, making capture comparatively cheap, while capture from biomass combustion flue gas is more energy intensive. Biochar offers an alternative removal route whose permanence and soil effects vary with feedstock, pyrolysis conditions and soil type.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -233,7 +233,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Carbon neutrality of forest bioenergy</td><td>Results depend on counterfactual harvest, forest growth models and time horizon</td></tr>
 <tr><td>Scale of sustainable biomass supply</td><td>Estimates span a wide range depending on diet, yields, land protection and residue assumptions</td></tr>
-<tr><td>Indirect land-use change values</td><td>Model-dependent, hard to validate, but decisive for policy eligibility</td></tr>
+<tr><td>Indirect land use change values</td><td>Model dependent, hard to validate, but decisive for policy eligibility</td></tr>
 <tr><td>Reliance on BECCS in scenarios</td><td>Large modeled deployment raises concerns about land, biodiversity and moral hazard</td></tr>
 </tbody>
 </table>
@@ -244,9 +244,9 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Robust measurement, reporting and verification for biogenic carbon removal.</li>
-<li>Spatially explicit assessment of land trade-offs with food, water and biodiversity.</li>
-<li>Low-cost conversion of lignin and mixed wastes into fuels and chemicals.</li>
-<li>Comparative analysis of BECCS, biochar and non-biological removal options.</li>
+<li>Spatially explicit assessment of land trade offs with food, water and biodiversity.</li>
+<li>Low cost conversion of lignin and mixed wastes into fuels and chemicals.</li>
+<li>Comparative analysis of BECCS, biochar and nonbiological removal options.</li>
 <li>Governance models that protect land rights and community benefit in bioeconomy expansion.</li>
 </ol>
 `,
@@ -270,11 +270,11 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Gasification', 'Fermentation', 'Anaerobic digestion', 'Composting'],
         UNDERGRADUATE: ['Bulky, wet biomass makes collection and transport costly', 'Laws forbid moving biomass', 'Biomass loses all energy after one day', 'Plants can only burn local wood'],
         GRADUATE: ['A facility that converts biomass into several products such as fuels, chemicals and power', 'A plant that only burns wood for heat', 'An oil refinery that ignores biomass', 'A greenhouse for growing energy crops'],
-        PHD: ['Biogenic carbon dioxide must be captured and stored durably across a low-emission supply chain', 'Any biomass combustion is automatically negative', 'Only fossil carbon must be stored', 'Storage permanence does not matter'],
+        PHD: ['Biogenic carbon dioxide must be captured and stored durably across a low emission supply chain', 'Any biomass combustion is automatically negative', 'Only fossil carbon must be stored', 'Storage permanence does not matter'],
       },
       correctIndex: 0,
       explanation: {
-        ELEMENTARY: 'Plants catch sunlight and store its energy as they grow. Biomass energy is saved-up sunshine!',
+        ELEMENTARY: 'Plants catch sunlight and store its energy as they grow. Biomass energy is saved up sunshine!',
         MIDDLE_SCHOOL: 'Microbes break down waste without oxygen and release biogas, which is mostly methane.',
         HIGH_SCHOOL: 'Gasification heats biomass with limited oxygen, producing syngas made of carbon monoxide and hydrogen.',
         UNDERGRADUATE: 'Low bulk density and moisture make collection and transport expensive, which limits plant size and supply radius.',
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Burning plastic trash', 'Turning food scraps into biogas', 'Cutting down a whole forest', 'Leaving lights on'],
         MIDDLE_SCHOOL: ['It never releases carbon dioxide', 'New plants can grow back and absorb carbon again', 'It comes from deep underground', 'It is always free'],
-        HIGH_SCHOOL: ['Burning biomass with plenty of air', 'Heating biomass without oxygen to make bio-oil, biochar and gas', 'Using yeast to make ethanol', 'Composting leaves in a garden'],
+        HIGH_SCHOOL: ['Burning biomass with plenty of air', 'Heating biomass without oxygen to make bio oil, biochar and gas', 'Using yeast to make ethanol', 'Composting leaves in a garden'],
         UNDERGRADUATE: ['The time to pay off a biomass loan', 'The time for regrowth or avoided emissions to offset carbon released', 'How long a pellet stays dry', 'The lifespan of a boiler'],
         GRADUATE: ['Biomass is cheaper than all other fuels there', 'These uses are hard to electrify, so biomass adds more value there', 'Cars cannot burn biofuels', 'Aviation needs no fuel standards'],
         PHD: ['They use different units', 'They answer different questions: allocating existing flows versus modeling system responses to a decision', 'One ignores carbon entirely', 'They always agree in practice'],
@@ -304,7 +304,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Food scraps would just rot, so making biogas from them turns waste into useful energy.',
         MIDDLE_SCHOOL: 'As long as plants regrow, they reabsorb the carbon dioxide released when biomass is used.',
-        HIGH_SCHOOL: 'Pyrolysis heats biomass in the absence of oxygen, producing bio-oil, biochar and gases.',
+        HIGH_SCHOOL: 'Pyrolysis heats biomass in the absence of oxygen, producing bio oil, biochar and gases.',
         UNDERGRADUATE: 'Payback depends on feedstock: residues that would rot pay back fast, while stemwood can take decades.',
         GRADUATE: 'Where electric options exist, biomass competes poorly; hard-to-electrify uses get more value from scarce supply.',
         PHD: 'Attributional LCA assigns shares of current flows; consequential LCA models market and land responses to a change.',
@@ -317,7 +317,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Which method turns sugary crops into a fuel for cars?',
         HIGH_SCHOOL: 'How does a combined heat and power plant improve biomass efficiency?',
         UNDERGRADUATE: 'Why can manure digesters produce large net climate benefits?',
-        GRADUATE: 'What is a drop-in fuel?',
+        GRADUATE: 'What is a drop in fuel?',
         PHD: 'Why is capturing carbon dioxide from ethanol fermentation comparatively cheap?',
       },
       options: {
@@ -332,9 +332,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Burning trash and plastic makes harmful smoke that hurts people and nature.',
         MIDDLE_SCHOOL: 'Yeast ferments sugars from crops like corn or sugarcane into ethanol.',
-        HIGH_SCHOOL: 'CHP plants put waste heat to use, capturing far more of the fuel energy than electricity-only plants.',
+        HIGH_SCHOOL: 'CHP plants put waste heat to use, capturing far more of the fuel energy than electricity only plants.',
         UNDERGRADUATE: 'Without a digester, manure would release methane; capturing it avoids that and makes fuel.',
-        GRADUATE: 'Drop-in fuels such as hydroprocessed diesel and jet fuel work in existing engines and pipelines.',
+        GRADUATE: 'Drop in fuels such as hydroprocessed diesel and jet fuel work in existing engines and pipelines.',
         PHD: 'A concentrated stream needs little separation, unlike dilute combustion flue gas.',
       },
     },
@@ -344,8 +344,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What do plants use to make their own food?',
         MIDDLE_SCHOOL: 'What is a problem with burning wood in old stoves or open fires indoors?',
         HIGH_SCHOOL: 'Why is burning a whole tree not instantly carbon neutral?',
-        UNDERGRADUATE: 'What is indirect land-use change?',
-        GRADUATE: 'How does a low-carbon fuel standard differ from a volume mandate?',
+        UNDERGRADUATE: 'What is indirect land use change?',
+        GRADUATE: 'How does a low carbon fuel standard differ from a volume mandate?',
         PHD: 'Why are estimates of sustainable biomass supply so wide?',
       },
       options: {
@@ -362,7 +362,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Smoky stoves and fires release particles that can damage our lungs.',
         HIGH_SCHOOL: 'Timing matters: the release is immediate, while reabsorption by regrowth is slow.',
         UNDERGRADUATE: 'If energy crops push food production onto new land elsewhere, that conversion can release stored carbon.',
-        GRADUATE: 'Carbon-intensity standards credit fuels by lifecycle emissions, favoring cleaner pathways.',
+        GRADUATE: 'Carbon intensity standards credit fuels by lifecycle emissions, favoring cleaner pathways.',
         PHD: 'Supply depends on many uncertain assumptions about food systems, land protection and agricultural productivity.',
       },
     },
@@ -381,7 +381,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['It can be stored and used any time of day', 'It never needs land', 'It produces no smoke ever', 'It works only at night'],
         HIGH_SCHOOL: ['Dry hardwood logs', 'Manure and food waste', 'Coal', 'Sand and gravel'],
         UNDERGRADUATE: ['To make reports longer', 'To reveal how carbon timing changes the result', 'Because emissions never change', 'Because regulators ignore time'],
-        GRADUATE: ['Burning biomass several times', 'Using biomass for higher-value products first and for energy at end of life', 'Shipping biomass down rivers', 'Growing crops in terraces'],
+        GRADUATE: ['Burning biomass several times', 'Using biomass for higher value products first and for energy at end of life', 'Shipping biomass down rivers', 'Growing crops in terraces'],
         PHD: ['Lignin is too easy to break down', 'Lignin recalcitrance resists breakdown into fermentable sugars', 'Lignocellulose contains no carbon', 'Enzymes are not used at all'],
       },
       correctIndex: 1,

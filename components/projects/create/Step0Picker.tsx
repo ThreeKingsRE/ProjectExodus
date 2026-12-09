@@ -65,7 +65,7 @@ export default function Step0Picker({
         endpoint = '/api/articles/parse-docx'
         fieldName = 'docx'
       } else {
-        throw new Error('Only PDF or DOCX files are supported. (Older .doc files aren\'t — re-save as .docx, or paste the text directly.)')
+        throw new Error('Only PDF or DOCX files are supported. (Older .doc files aren\'t, resave as .docx, or paste the text directly.)')
       }
       const fd = new FormData()
       fd.append(fieldName, file)
@@ -76,7 +76,7 @@ export default function Step0Picker({
       }
       const text: string = body?.data?.text || ''
       if (text.length < MIN_PASTE_CHARS) {
-        throw new Error('That file didn\'t contain enough readable text. (Image-only PDFs won\'t work.) Paste the contents directly instead.')
+        throw new Error('That file didn\'t contain enough readable text. (Image only PDFs won\'t work.) Paste the contents directly instead.')
       }
       setPlanText(text)
     } catch (err) {
@@ -180,7 +180,7 @@ export default function Step0Picker({
             <span>
               {charCount.toLocaleString()} / {MAX_PASTE_CHARS.toLocaleString()} characters
               {tooShort && ' · a bit more text helps Sage extract more'}
-              {tooLong && ' · over the limit — trim or upload as a file'}
+              {tooLong && ' · over the limit, trim or upload as a file'}
             </span>
             <span>~{Math.max(1, Math.round(charCount / 1500))} pages</span>
           </div>

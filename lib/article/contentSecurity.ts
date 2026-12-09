@@ -143,7 +143,7 @@ export function containsCodeLanguage(content: string): { isCode: boolean; score:
     return {
       isCode: true,
       score,
-      detail: `Content appears to be programming code (${codeHits} code patterns detected). Articles about code topics are fine — please write about the topic rather than pasting raw source code.`,
+      detail: `Content appears to be programming code (${codeHits} code patterns detected). Articles about code topics are fine, please write about the topic rather than pasting raw source code.`,
     }
   }
 

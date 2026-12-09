@@ -32,7 +32,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Try one new fruit or vegetable this week, even just one bite.</li>
 <li>Drink water when you are thirsty.</li>
-<li>Help a grown-up wash vegetables or stir a pot.</li>
+<li>Help a grown up wash vegetables or stir a pot.</li>
 <li>Count how many colors are on your plate at dinner.</li>
 <li>Grow a small plant, like herbs or beans, and taste what you grow.</li>
 </ol>
@@ -86,12 +86,12 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Dietary guidelines:</strong> evidence-based recommendations about healthy eating patterns, published by governments and health bodies</li>
+<li><strong>Dietary guidelines:</strong> evidence based recommendations about healthy eating patterns, published by governments and health bodies</li>
 <li><strong>Nutrient density:</strong> how many vitamins, minerals and other beneficial nutrients a food provides relative to its calories</li>
 <li><strong>Whole foods:</strong> foods that are unprocessed or minimally processed, such as fresh vegetables, beans and whole grains</li>
-<li><strong>Ultra-processed foods:</strong> industrial products made mostly from refined ingredients and additives, often high in sugar, salt or fat</li>
+<li><strong>Ultra processed foods:</strong> industrial products made mostly from refined ingredients and additives, often high in sugar, salt or fat</li>
 <li><strong>Micronutrient deficiency:</strong> a shortage of a vitamin or mineral, such as iron or vitamin A, that can harm health and development</li>
-<li><strong>Chronic disease:</strong> a long-lasting condition such as type 2 diabetes or heart disease that diet can influence</li>
+<li><strong>Chronic disease:</strong> a long lasting condition such as type 2 diabetes or heart disease that diet can influence</li>
 </ul>
 
 <h3>What Dietary Guidelines Generally Agree On</h3>
@@ -109,10 +109,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Pattern</th><th>Typical features</th><th>Common observations</th></tr></thead>
 <tbody>
-<tr><td>Mediterranean-style</td><td>Vegetables, legumes, olive oil, fish, whole grains</td><td>Widely associated with good heart health</td></tr>
-<tr><td>Plant-forward</td><td>Mostly plant foods with smaller amounts of animal foods</td><td>Linked to lower risk of several chronic diseases and lower environmental impact</td></tr>
+<tr><td>Mediterranean style</td><td>Vegetables, legumes, olive oil, fish, whole grains</td><td>Widely associated with good heart health</td></tr>
+<tr><td>Plant forward</td><td>Mostly plant foods with smaller amounts of animal foods</td><td>Linked to lower risk of several chronic diseases and lower environmental impact</td></tr>
 <tr><td>Traditional local diets</td><td>Varies by culture; often based on staple grains, legumes and local produce</td><td>Often nutritious when access to traditional foods is maintained</td></tr>
-<tr><td>Diets high in ultra-processed foods</td><td>Packaged snacks, sugary drinks, fast food</td><td>Associated with higher risk of obesity and diet-related disease</td></tr>
+<tr><td>Diets high in ultra processed foods</td><td>Packaged snacks, sugary drinks, fast food</td><td>Associated with higher risk of obesity and diet related disease</td></tr>
 </tbody>
 </table>
 
@@ -122,7 +122,7 @@ const expansion: ModuleExpansion = {
 <h3>From Knowledge to Action</h3>
 <p>Research consistently shows that information alone rarely changes eating habits. Effective nutrition education builds practical skills such as cooking, gardening, budgeting and reading labels, and it works alongside changes to the food environment, like healthier school meals and better access to fresh produce.</p>
 <ul>
-<li>Hands-on cooking classes build confidence with whole ingredients.</li>
+<li>Hands on cooking classes build confidence with whole ingredients.</li>
 <li>School gardens connect students to where food comes from.</li>
 <li>Culturally relevant lessons respect family food traditions instead of dismissing them.</li>
 <li>Media literacy helps people question food marketing and health claims.</li>
@@ -130,30 +130,30 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Designing and Evaluating Nutrition Education Programs</h2>
-<p>Nutrition education is any combination of learning experiences designed to help people adopt eating behaviors that support health and well-being. Analyzing it well means asking three questions: what behavior are we trying to change, what determines that behavior, and how will we know whether the program worked? This lesson introduces behavior change theory, program design principles and evaluation methods.</p>
+<p>Nutrition education is any combination of learning experiences designed to help people adopt eating behaviors that support health and well being. Analyzing it well means asking three questions: what behavior are we trying to change, what determines that behavior, and how will we know whether the program worked? This lesson introduces behavior change theory, program design principles and evaluation methods.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Food literacy:</strong> the knowledge, skills and confidence needed to plan, select, prepare and eat food that supports health</li>
-<li><strong>Self-efficacy:</strong> a person's belief in their ability to carry out a specific behavior, such as cooking a healthy meal</li>
+<li><strong>Self efficacy:</strong> a person's belief in their ability to carry out a specific behavior, such as cooking a healthy meal</li>
 <li><strong>Social cognitive theory:</strong> a framework explaining behavior as the interaction of personal factors, behavior and the environment</li>
-<li><strong>Socio-ecological model:</strong> a framework showing that behavior is shaped by individual, interpersonal, organizational, community and policy levels</li>
-<li><strong>Logic model:</strong> a diagram linking program inputs and activities to expected outputs, outcomes and long-term impacts</li>
+<li><strong>Socio ecological model:</strong> a framework showing that behavior is shaped by individual, interpersonal, organizational, community and policy levels</li>
+<li><strong>Logic model:</strong> a diagram linking program inputs and activities to expected outputs, outcomes and long term impacts</li>
 <li><strong>Process evaluation:</strong> assessment of whether a program was delivered as planned and reached its intended audience</li>
 </ul>
 
 <h3>Why Knowledge Is Not Enough</h3>
-<p>Early nutrition education often assumed a simple chain: give people information, their attitudes change, and then their behavior follows. Evaluations repeatedly found that this "knowledge deficit" approach produced gains in knowledge but small or short-lived changes in diet. Behavior is influenced by habits, taste, cost, time, social norms and the availability of food. Programs that are grounded in behavior change theory and target specific behaviors tend to perform better than general information campaigns.</p>
+<p>Early nutrition education often assumed a simple chain: give people information, their attitudes change, and then their behavior follows. Evaluations repeatedly found that this "knowledge deficit" approach produced gains in knowledge but small or short lived changes in diet. Behavior is influenced by habits, taste, cost, time, social norms and the availability of food. Programs that are grounded in behavior change theory and target specific behaviors tend to perform better than general information campaigns.</p>
 
 <h3>Comparing Program Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>Main mechanism</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
 <tr><td>Classroom information sessions</td><td>Knowledge transfer</td><td>Low cost, wide reach</td><td>Weak link to behavior on its own</td></tr>
-<tr><td>Cooking and food skills programs</td><td>Skill building, self-efficacy</td><td>Practical, engaging, builds confidence</td><td>Requires kitchens, ingredients and trained staff</td></tr>
-<tr><td>Garden-based education</td><td>Exposure, experiential learning</td><td>Increases willingness to try vegetables</td><td>Seasonal, needs space and maintenance</td></tr>
-<tr><td>Point-of-purchase prompts</td><td>Cues at the moment of choice</td><td>Acts where decisions happen</td><td>Effects often modest and context-dependent</td></tr>
-<tr><td>Multi-component interventions</td><td>Education plus environmental change</td><td>Addresses several levels at once</td><td>Harder to implement and to attribute effects</td></tr>
+<tr><td>Cooking and food skills programs</td><td>Skill building, self efficacy</td><td>Practical, engaging, builds confidence</td><td>Requires kitchens, ingredients and trained staff</td></tr>
+<tr><td>Garden based education</td><td>Exposure, experiential learning</td><td>Increases willingness to try vegetables</td><td>Seasonal, needs space and maintenance</td></tr>
+<tr><td>Point of purchase prompts</td><td>Cues at the moment of choice</td><td>Acts where decisions happen</td><td>Effects often modest and context dependent</td></tr>
+<tr><td>Multicomponent interventions</td><td>Education plus environmental change</td><td>Addresses several levels at once</td><td>Harder to implement and to attribute effects</td></tr>
 </tbody>
 </table>
 
@@ -166,37 +166,37 @@ const expansion: ModuleExpansion = {
 <li>Choose a small number of specific, measurable target behaviors.</li>
 <li>Identify the determinants of those behaviors using a theory such as social cognitive theory.</li>
 <li>Design activities that address those determinants, emphasizing skills and practice.</li>
-<li>Build a logic model linking activities to short-, medium- and long-term outcomes.</li>
+<li>Build a logic model linking activities to short-, medium- and long term outcomes.</li>
 <li>Plan both process and outcome evaluation before the program starts.</li>
 <li>Pair education with changes to the food environment wherever possible.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Nutrition Policy, Food Environments and Health Equity</h2>
-<p>Diet-related disease is unevenly distributed. Lower-income communities and marginalized groups often experience higher rates of diet-related chronic disease, not because they lack knowledge or willpower, but because of the conditions in which they live. At the graduate level, nutrition education is analyzed as one tool within a broader policy mix that includes food environment interventions, economic measures and institutional food procurement. This lesson examines that mix through an equity lens.</p>
+<p>Diet related disease is unevenly distributed. Lower income communities and marginalized groups often experience higher rates of diet related chronic disease, not because they lack knowledge or willpower, but because of the conditions in which they live. At the graduate level, nutrition education is analyzed as one tool within a broader policy mix that includes food environment interventions, economic measures and institutional food procurement. This lesson examines that mix through an equity lens.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Food environment:</strong> the physical, economic, political and sociocultural context in which people acquire and eat food</li>
 <li><strong>Health equity:</strong> the condition in which everyone has a fair and just opportunity to be as healthy as possible</li>
 <li><strong>Upstream intervention:</strong> a policy that acts on the underlying causes of behavior, such as pricing or availability, rather than on individuals</li>
-<li><strong>Intervention-generated inequality:</strong> a widening of health gaps when a program benefits advantaged groups more than disadvantaged ones</li>
+<li><strong>Intervention generated inequality:</strong> a widening of health gaps when a program benefits advantaged groups more than disadvantaged ones</li>
 <li><strong>Public procurement:</strong> the purchasing of food by public institutions such as schools, hospitals and prisons</li>
 <li><strong>Policy coherence:</strong> the alignment of policies across sectors so they reinforce rather than undermine shared goals</li>
 </ul>
 
 <h3>What Shapes Food Choices</h3>
-<p>Food choices are shaped by availability, affordability, convenience, marketing exposure, cultural meaning and time. Neighborhoods with many convenience stores and few full-service grocers, heavy marketing of energy-dense products to children, and long working hours all push diets in predictable directions. Individual-level education that ignores these forces can inadvertently blame people for outcomes driven by structure.</p>
+<p>Food choices are shaped by availability, affordability, convenience, marketing exposure, cultural meaning and time. Neighborhoods with many convenience stores and few full service grocers, heavy marketing of energy dense products to children, and long working hours all push diets in predictable directions. Individual level education that ignores these forces can inadvertently blame people for outcomes driven by structure.</p>
 
 <h3>The Policy Toolkit</h3>
 <table>
 <thead><tr><th>Policy lever</th><th>Mechanism</th><th>Equity considerations</th></tr></thead>
 <tbody>
 <tr><td>Nutrition education in schools and benefit programs</td><td>Builds knowledge and skills</td><td>Can widen gaps if not paired with access; works best when culturally grounded</td></tr>
-<tr><td>Healthy school meal standards</td><td>Changes what children are served every day</td><td>Often progressive, since lower-income children rely more on school meals</td></tr>
-<tr><td>Taxes on sugary drinks</td><td>Raises the relative price of a target product</td><td>Debated as regressive in cost, though health benefits may be larger for lower-income groups</td></tr>
-<tr><td>Fruit and vegetable incentives</td><td>Lowers the effective price of produce for program participants</td><td>Directly targets affordability for low-income households</td></tr>
-<tr><td>Front-of-pack labeling</td><td>Simplifies information at the point of purchase</td><td>Easier to use than detailed labels across literacy levels</td></tr>
+<tr><td>Healthy school meal standards</td><td>Changes what children are served every day</td><td>Often progressive, since lower income children rely more on school meals</td></tr>
+<tr><td>Taxes on sugary drinks</td><td>Raises the relative price of a target product</td><td>Debated as regressive in cost, though health benefits may be larger for lower income groups</td></tr>
+<tr><td>Fruit and vegetable incentives</td><td>Lowers the effective price of produce for program participants</td><td>Directly targets affordability for low income households</td></tr>
+<tr><td>Front of pack labeling</td><td>Simplifies information at the point of purchase</td><td>Easier to use than detailed labels across literacy levels</td></tr>
 <tr><td>Restrictions on marketing to children</td><td>Reduces exposure to persuasive advertising</td><td>Protects groups with highest exposure</td></tr>
 </tbody>
 </table>
@@ -226,16 +226,16 @@ const expansion: ModuleExpansion = {
 <li><strong>Structural determinants:</strong> the economic, social and policy conditions, such as income distribution and labor markets, that shape access to food and health</li>
 <li><strong>Complex intervention:</strong> a program with several interacting components whose effects depend on context and implementation</li>
 <li><strong>Natural experiment:</strong> a study design exploiting a policy change or event that exposes some groups and not others, without researcher assignment</li>
-<li><strong>Community-based participatory research:</strong> an approach in which community members share power over research questions, methods and use of findings</li>
-<li><strong>Measurement error:</strong> differences between reported and true values, a major problem in self-reported dietary intake</li>
-<li><strong>Systems science:</strong> methods such as system dynamics and agent-based modeling that represent feedbacks among many actors</li>
+<li><strong>Community based participatory research:</strong> an approach in which community members share power over research questions, methods and use of findings</li>
+<li><strong>Measurement error:</strong> differences between reported and true values, a major problem in self reported dietary intake</li>
+<li><strong>Systems science:</strong> methods such as system dynamics and agent based modeling that represent feedbacks among many actors</li>
 </ul>
 
 <h3>Measurement Challenges</h3>
-<p>Dietary assessment remains a methodological bottleneck. Food frequency questionnaires, 24-hour recalls and food records each carry distinct biases, and energy intake is commonly underreported. Biomarkers can validate some nutrients but not whole dietary patterns. Digital tools such as image-based food logging and purchase data offer new possibilities, but raise questions about representativeness, privacy and whether purchases reflect consumption. Measurement error can attenuate or distort estimated effects, which complicates comparisons across studies.</p>
+<p>Dietary assessment remains a methodological bottleneck. Food frequency questionnaires, 24 hour recalls and food records each carry distinct biases, and energy intake is commonly underreported. Biomarkers can validate some nutrients but not whole dietary patterns. Digital tools such as image based food logging and purchase data offer new possibilities, but raise questions about representativeness, privacy and whether purchases reflect consumption. Measurement error can attenuate or distort estimated effects, which complicates comparisons across studies.</p>
 
 <h3>Causal Inference for Complex Interventions</h3>
-<p>Randomized trials of individual-level education are feasible, but many structural interventions, such as taxes, zoning or benefit changes, cannot be randomized. Researchers increasingly use quasi-experimental methods, including difference-in-differences, interrupted time series and synthetic control approaches, to evaluate policies. Each relies on assumptions, such as parallel trends, that must be argued and tested. Realist evaluation asks not only whether an intervention works but for whom, in what context and through which mechanisms.</p>
+<p>Randomized trials of individual level education are feasible, but many structural interventions, such as taxes, zoning or benefit changes, cannot be randomized. Researchers increasingly use quasi experimental methods, including difference in differences, interrupted time series and synthetic control approaches, to evaluate policies. Each relies on assumptions, such as parallel trends, that must be argued and tested. Realist evaluation asks not only whether an intervention works but for whom, in what context and through which mechanisms.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -243,25 +243,25 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Do food environment changes alone shift diets?</td><td>Studies of new supermarkets in underserved areas have often found limited dietary change, suggesting price, habit and preference also matter</td></tr>
 <tr><td>Individual versus structural framing</td><td>Behavioral approaches risk victim-blaming; structural approaches can neglect agency and culture</td></tr>
-<tr><td>How to define and classify processing</td><td>Classification systems for ultra-processed foods are debated regarding consistency and mechanism</td></tr>
+<tr><td>How to define and classify processing</td><td>Classification systems for ultra processed foods are debated regarding consistency and mechanism</td></tr>
 <tr><td>Role of industry in research and policy</td><td>Funding and partnerships raise concerns about conflicts of interest</td></tr>
 <tr><td>Universal versus targeted programs</td><td>Targeting may be efficient but can stigmatize and miss people near eligibility thresholds</td></tr>
 </tbody>
 </table>
 
-<h3>Community-Based and Decolonizing Approaches</h3>
-<p>Community-based participatory research positions communities as partners rather than subjects. In nutrition, this has supported programs centered on traditional foods, community kitchens and local food production. Researchers working with Indigenous communities increasingly follow principles of data sovereignty, which assert community authority over how data about them is collected and used. Methodological debates concern how to combine participatory processes with rigorous evaluation designs and how to value outcomes communities prioritize, such as cultural continuity, that standard dietary metrics may miss.</p>
+<h3>Community Based and Decolonizing Approaches</h3>
+<p>Community based participatory research positions communities as partners rather than subjects. In nutrition, this has supported programs centered on traditional foods, community kitchens and local food production. Researchers working with Indigenous communities increasingly follow principles of data sovereignty, which assert community authority over how data about them is collected and used. Methodological debates concern how to combine participatory processes with rigorous evaluation designs and how to value outcomes communities prioritize, such as cultural continuity, that standard dietary metrics may miss.</p>
 
 <h3>Systems Approaches</h3>
-<p>Diet emerges from interacting systems: agriculture, retail, marketing, income, time use and culture. System dynamics models and agent-based models allow researchers to explore feedbacks, such as how retailer stocking decisions respond to demand, and to test policy combinations virtually. These models are limited by data and by the difficulty of validating behavioral rules, and their outputs depend heavily on assumptions that should be made transparent.</p>
+<p>Diet emerges from interacting systems: agriculture, retail, marketing, income, time use and culture. System dynamics models and agent based models allow researchers to explore feedbacks, such as how retailer stocking decisions respond to demand, and to test policy combinations virtually. These models are limited by data and by the difficulty of validating behavioral rules, and their outputs depend heavily on assumptions that should be made transparent.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Improved dietary measurement that combines biomarkers, digital data and validated self-report.</li>
+<li>Improved dietary measurement that combines biomarkers, digital data and validated self report.</li>
 <li>Evaluation of policy packages rather than single interventions, including interaction effects.</li>
-<li>Methods to assess differential impacts and avoid intervention-generated inequalities.</li>
+<li>Methods to assess differential impacts and avoid intervention generated inequalities.</li>
 <li>Integration of sustainability and nutrition outcomes in the same evaluative frameworks.</li>
-<li>Participatory designs that center community-defined outcomes while maintaining causal rigor.</li>
+<li>Participatory designs that center community defined outcomes while maintaining causal rigor.</li>
 <li>Longitudinal studies of how structural changes in income and work affect diet over the life course.</li>
 </ol>
 `,
@@ -282,7 +282,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Vitamins to help you stay well', 'Nothing at all', 'Only sugar', 'Just a pretty color'],
         MIDDLE_SCHOOL: ['Help build and repair muscles, skin and other tissues', 'Make you tired', 'Measure how much energy food has', 'Only add flavor'],
-        HIGH_SCHOOL: ['Evidence-based recommendations about healthy eating patterns', 'Random suggestions from advertisers', 'Rules that ban all treats', 'Recipes printed on packages'],
+        HIGH_SCHOOL: ['Evidence based recommendations about healthy eating patterns', 'Random suggestions from advertisers', 'Rules that ban all treats', 'Recipes printed on packages'],
         UNDERGRADUATE: ['The knowledge, skills and confidence to plan, choose, prepare and eat healthy food', 'The ability to read nutrition labels only', 'A reading test about cookbooks', 'Knowing calorie counts by heart'],
         GRADUATE: ['The physical, economic, political and sociocultural context in which people get and eat food', 'Only the inside of a kitchen', 'A single grocery store', 'The temperature at which food is stored'],
         PHD: ['Economic, social and policy conditions that shape access to food and health', 'Only individual choices', 'The chemical structure of nutrients', 'Random factors with no pattern'],
@@ -303,8 +303,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does "eat the rainbow" mean?',
         MIDDLE_SCHOOL: 'On a balanced plate, about how much should be fruits and vegetables?',
         HIGH_SCHOOL: 'What does nutrient density describe?',
-        UNDERGRADUATE: 'What is self-efficacy?',
-        GRADUATE: 'What is intervention-generated inequality?',
+        UNDERGRADUATE: 'What is self efficacy?',
+        GRADUATE: 'What is intervention generated inequality?',
         PHD: 'What is a natural experiment?',
       },
       options: {
@@ -319,8 +319,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Different colored fruits and vegetables have different good things inside, so many colors help your body.',
         MIDDLE_SCHOOL: 'A common guide is to fill about half your plate with fruits and vegetables.',
-        HIGH_SCHOOL: 'Nutrient-dense foods give many vitamins and minerals for their calories.',
-        UNDERGRADUATE: 'Self-efficacy is confidence in your ability to do something, such as cooking a healthy meal, and it predicts behavior.',
+        HIGH_SCHOOL: 'Nutrient dense foods give many vitamins and minerals for their calories.',
+        UNDERGRADUATE: 'Self efficacy is confidence in your ability to do something, such as cooking a healthy meal, and it predicts behavior.',
         GRADUATE: 'If advantaged groups benefit more from a program, the gap between groups can grow even as averages improve.',
         PHD: 'Natural experiments exploit exposures the researcher did not assign, such as a new tax in one city.',
       },
@@ -339,8 +339,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Soda', 'Water', 'Syrup', 'Milkshakes'],
         MIDDLE_SCHOOL: ['The color of the box', 'The serving size', 'The brand logo', 'The price sticker'],
         HIGH_SCHOOL: ['Eating two meals a day', 'Undernutrition and overnutrition occurring together', 'Paying twice for food', 'Eating only two food groups'],
-        UNDERGRADUATE: ['Information alone rarely overcomes habits, cost, time, norms and food availability', 'People cannot learn about nutrition', 'Knowledge always changes behavior immediately', 'Programs were too hands-on'],
-        GRADUATE: ['They cost families more money', 'Lower-income children rely more on school meals, so they benefit more', 'They only apply to private schools', 'They remove all fruit from menus'],
+        UNDERGRADUATE: ['Information alone rarely overcomes habits, cost, time, norms and food availability', 'People cannot learn about nutrition', 'Knowledge always changes behavior immediately', 'Programs were too hands on'],
+        GRADUATE: ['They cost families more money', 'Lower income children rely more on school meals, so they benefit more', 'They only apply to private schools', 'They remove all fruit from menus'],
         PHD: ['It is always perfectly accurate', 'It is prone to recall error and underreporting, which can distort estimated effects', 'It cannot be collected at all', 'It only measures water intake'],
       },
       correctIndex: 1,
@@ -349,7 +349,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Check the serving size first, because a package may contain several servings.',
         HIGH_SCHOOL: 'Many communities face both too little nutrition and excess calories with poor quality at the same time.',
         UNDERGRADUATE: 'Evaluations found knowledge gains but small diet changes, because many other factors drive eating behavior.',
-        GRADUATE: 'Because lower-income children depend more on school meals, better standards tend to help them most.',
+        GRADUATE: 'Because lower income children depend more on school meals, better standards tend to help them most.',
         PHD: 'People misremember and underreport intake, and these errors weaken or bias study results.',
       },
     },
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Your body sends a full feeling, and eating slowly helps you notice it.',
         MIDDLE_SCHOOL: 'Carbohydrates are the main fuel for your brain and muscles.',
         HIGH_SCHOOL: 'Skills like cooking and gardening, plus better access to healthy food, work better than information alone.',
-        UNDERGRADUATE: 'A logic model shows how activities are expected to lead to short-, medium- and long-term outcomes.',
+        UNDERGRADUATE: 'A logic model shows how activities are expected to lead to short-, medium- and long term outcomes.',
         GRADUATE: 'Upstream interventions change the conditions that shape behavior rather than targeting individuals.',
         PHD: 'Realist evaluation focuses on context and mechanisms, not just whether something works on average.',
       },
@@ -401,7 +401,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 0,
       explanation: {
-        ELEMENTARY: 'Washing vegetables, cooking with grown-ups and growing plants are fun ways to learn about food.',
+        ELEMENTARY: 'Washing vegetables, cooking with grown ups and growing plants are fun ways to learn about food.',
         MIDDLE_SCHOOL: 'What is sold nearby, prices, family cooking and advertising all influence food choices.',
         HIGH_SCHOOL: 'Lessons that honor family traditions are more respectful and more likely to change habits.',
         UNDERGRADUATE: 'Process evaluation checks reach and fidelity, helping explain why outcomes did or did not change.',

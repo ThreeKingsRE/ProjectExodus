@@ -87,7 +87,7 @@ From an Exodological perspective, community scale is often the most realistic pa
       'Treatment must match contamination risks',
       'Closing loops reduces water demand',
       'Community scale enables better solutions',
-      'Begin with partial water alternatives for lower-risk uses, and treat drinking water only after testing and multiple barriers are in place'
+      'Begin with partial water alternatives for lower risk uses, and treat drinking water only after testing and multiple barriers are in place'
     ],
 
     references: [
@@ -112,7 +112,7 @@ From an Exodological perspective, community scale is often the most realistic pa
         title: 'Resilience Thinking: Sustaining Ecosystems and People in a Changing World',
         year: 2006,
         publisher: 'Island Press',
-        relevance: 'Accessible introduction to resilience in social-ecological systems, relevant to redundancy, multiple barriers and shared water governance.',
+        relevance: 'Accessible introduction to resilience in social ecological systems, relevant to redundancy, multiple barriers and shared water governance.',
         url: 'https://openlibrary.org/works/OL18760646W'
       }
     ]
@@ -120,11 +120,11 @@ From an Exodological perspective, community scale is often the most realistic pa
   learningObjectives: [
     'Evaluate water source options',
     'Design appropriate treatment systems',
-    'Apply water-loop closure principles',
+    'Apply water loop closure principles',
     'Sequence a water exit so that lower-risk uses move to alternatives before drinking water'
   ],
   keyTerms: [
-    { term: 'Multi-Barrier Approach', definition: 'Placing several independent protections (source protection, filtration, disinfection, safe storage) in sequence so that one failure does not make water unsafe.' },
+    { term: 'Multi Barrier Approach', definition: 'Placing several independent protections (source protection, filtration, disinfection, safe storage) in sequence so that one failure does not make water unsafe.' },
     { term: 'Greywater', definition: 'Lightly used household water from showers, baths, sinks and laundry that can be reused, for example for irrigation.' },
     { term: 'Blackwater', definition: 'Wastewater from toilets, which carries human waste and requires the most careful treatment.' },
     { term: 'Closing Loops', definition: 'Reusing water and nutrients within a household or community instead of treating them as waste, which reduces demand on outside supply.' },

@@ -128,19 +128,19 @@ export const bracingTypesComparison: ComparisonSet = {
     {
       label: 'Historical Origin',
       values: {
-        'diagonal-bracing': 'Ancient - timber framing since antiquity',
-        'x-bracing': '19th century - steel frame buildings',
-        'chevron-bracing': '20th century - modern steel construction',
-        'eccentric-bracing': '1970s - developed for seismic zones',
+        'diagonal-bracing': 'Ancient, timber framing since antiquity',
+        'x-bracing': '19th century, steel frame buildings',
+        'chevron-bracing': '20th century, modern steel construction',
+        'eccentric-bracing': '1970s, developed for seismic zones',
       },
     },
     {
       label: 'Seismic Performance',
       values: {
-        'diagonal-bracing': 'Basic - can buckle in compression',
+        'diagonal-bracing': 'Basic, can buckle in compression',
         'x-bracing': 'Good - redundancy from two members',
-        'chevron-bracing': 'Good - but beam must resist unbalanced forces',
-        'eccentric-bracing': 'Excellent - link beam yields and absorbs energy',
+        'chevron-bracing': 'Good, but beam must resist unbalanced forces',
+        'eccentric-bracing': 'Excellent, link beam yields and absorbs energy',
       },
     },
     {
@@ -155,27 +155,27 @@ export const bracingTypesComparison: ComparisonSet = {
     {
       label: 'Best Applications',
       values: {
-        'diagonal-bracing': 'Low-rise buildings, temporary structures',
+        'diagonal-bracing': 'Low rise buildings, temporary structures',
         'x-bracing': 'Industrial buildings, parking garages',
         'chevron-bracing': 'Commercial buildings, moderate seismic zones',
-        'eccentric-bracing': 'High-rise buildings in earthquake zones',
+        'eccentric-bracing': 'High rise buildings in earthquake zones',
       },
     },
   ],
 
   culturalContext: 'Bracing systems evolved from intuitive timber construction (knee braces in medieval barns) to scientifically engineered steel systems. The 1906 San Francisco earthquake and 1971 San Fernando earthquake drove major innovations, leading to eccentric braced frames that can absorb earthquake energy by controlled yielding of "link" beams.',
 
-  historicalTimeline: 'Knee bracing (ancient) → Diagonal bracing (1800s) → X-bracing (1880s steel frames) → Chevron/V-bracing (1950s) → Eccentric bracing (1970s) → Buckling-restrained braces (1990s)',
+  historicalTimeline: 'Knee bracing (ancient) → Diagonal bracing (1800s) → X bracing (1880s steel frames) → Chevron/V-bracing (1950s) → Eccentric bracing (1970s) → Buckling restrained braces (1990s)',
 
   memoryTip: '**D**iagonal = **D**irect (one way), **X** = e**X**tra coverage (both ways), **C**hevron = **C**enter meeting (at beam), **E**ccentric = **E**nergy absorbing (offset link)',
 
   matchingGame: {
     question: 'Match each description to the correct bracing type',
     items: [
-      { id: 'single-diagonal', text: 'Single diagonal - resists force in one direction', correctElementId: 'diagonal-bracing' },
-      { id: 'crossing-diagonals', text: 'Two crossing diagonals - resists both directions', correctElementId: 'x-bracing' },
+      { id: 'single-diagonal', text: 'Single diagonal, resists force in one direction', correctElementId: 'diagonal-bracing' },
+      { id: 'crossing-diagonals', text: 'Two crossing diagonals, resists both directions', correctElementId: 'x-bracing' },
       { id: 'v-shape', text: 'Inverted V meeting at beam center', correctElementId: 'chevron-bracing' },
-      { id: 'link-beam', text: 'Offset connection creating energy-absorbing link', correctElementId: 'eccentric-bracing' },
+      { id: 'link-beam', text: 'Offset connection creating energy absorbing link', correctElementId: 'eccentric-bracing' },
     ],
   },
 
@@ -186,7 +186,7 @@ export const bracingTypesComparison: ComparisonSet = {
       type: 'multiple-choice',
       correctAnswer: 'x-bracing',
       options: ['diagonal-bracing', 'x-bracing', 'knee-bracing'],
-      explanation: 'X-bracing uses two crossing diagonals, so one is always in tension regardless of which direction the force comes from.',
+      explanation: 'X bracing uses two crossing diagonals, so one is always in tension regardless of which direction the force comes from.',
     },
     {
       id: 'seismic-best',
@@ -224,8 +224,8 @@ export const trussTypesComparison: ComparisonSet = {
       values: {
         'pratt-truss': 'Diagonals slope TOWARD center (V pattern)',
         'howe-truss': 'Diagonals slope AWAY from center (A pattern)',
-        'warren-truss': 'Alternating diagonals - NO verticals',
-        'king-post-truss': 'No diagonals - single central vertical',
+        'warren-truss': 'Alternating diagonals, NO verticals',
+        'king-post-truss': 'No diagonals, single central vertical',
       },
       highlighted: true,
     },
@@ -242,9 +242,9 @@ export const trussTypesComparison: ComparisonSet = {
     {
       label: 'Year Invented',
       values: {
-        'pratt-truss': '1844 - Thomas & Caleb Pratt (USA)',
-        'howe-truss': '1840 - William Howe (USA)',
-        'warren-truss': '1848 - James Warren (UK)',
+        'pratt-truss': '1844, Thomas & Caleb Pratt (USA)',
+        'howe-truss': '1840, William Howe (USA)',
+        'warren-truss': '1848, James Warren (UK)',
         'king-post-truss': 'Medieval - origin unknown',
       },
     },
@@ -262,7 +262,7 @@ export const trussTypesComparison: ComparisonSet = {
       values: {
         'pratt-truss': 'Steel bridges, industrial roofs',
         'howe-truss': 'Historic covered bridges, timber frames',
-        'warren-truss': 'Modern bridges, long-span roofs',
+        'warren-truss': 'Modern bridges, long span roofs',
         'king-post-truss': 'Residential roofs, small spans',
       },
     },
@@ -277,7 +277,7 @@ export const trussTypesComparison: ComparisonSet = {
     },
   ],
 
-  culturalContext: 'The "Truss Wars" of the 1840s-50s saw American engineers racing to patent better bridge designs. William Howe\'s 1840 truss worked well with wood (compression diagonals), while the Pratt brothers\' 1844 design became dominant when steel replaced timber because tension members can be much lighter than compression members.',
+  culturalContext: 'The "Truss Wars" of the 1840s 50s saw American engineers racing to patent better bridge designs. William Howe\'s 1840 truss worked well with wood (compression diagonals), while the Pratt brothers\' 1844 design became dominant when steel replaced timber because tension members can be much lighter than compression members.',
 
   historicalTimeline: 'King Post (Medieval) → Queen Post (Medieval) → Howe Truss (1840) → Pratt Truss (1844) → Warren Truss (1848) → Fink Truss (1854) → Modern variations (1900s+)',
 
@@ -286,10 +286,10 @@ export const trussTypesComparison: ComparisonSet = {
   matchingGame: {
     question: 'Match each description to the correct truss type',
     items: [
-      { id: 'tension-diagonals', text: 'Diagonals in tension - slope toward center', correctElementId: 'pratt-truss' },
+      { id: 'tension-diagonals', text: 'Diagonals in tension, slope toward center', correctElementId: 'pratt-truss' },
       { id: 'compression-diagonals', text: 'Diagonals in compression - slope away from center', correctElementId: 'howe-truss' },
-      { id: 'no-verticals', text: 'Equilateral triangles - no vertical members', correctElementId: 'warren-truss' },
-      { id: 'single-post', text: 'Simplest form - single central vertical post', correctElementId: 'king-post-truss' },
+      { id: 'no-verticals', text: 'Equilateral triangles, no vertical members', correctElementId: 'warren-truss' },
+      { id: 'single-post', text: 'Simplest form, single central vertical post', correctElementId: 'king-post-truss' },
     ],
   },
 
@@ -323,7 +323,7 @@ export const foundationTypesComparison: ComparisonSet = {
   difficulty: 'intermediate',
   title: 'Foundation Systems',
   subtitle: 'How buildings transfer loads to the earth',
-  description: 'Foundations are the hidden heroes of construction, transferring building loads safely to the ground. The choice depends on soil conditions, load magnitude, and groundwater - get it wrong and buildings sink, tilt, or crack.',
+  description: 'Foundations are the hidden heroes of construction, transferring building loads safely to the ground. The choice depends on soil conditions, load magnitude, and groundwater, get it wrong and buildings sink, tilt, or crack.',
 
   elements: [
     { id: 'spread-footing', name: 'Spread Footing', component: SpreadFootingSVG },
@@ -336,10 +336,10 @@ export const foundationTypesComparison: ComparisonSet = {
     {
       label: 'Depth Category',
       values: {
-        'spread-footing': 'SHALLOW - near surface (< 3m typically)',
-        'mat-foundation': 'SHALLOW - full building footprint slab',
-        'driven-pile': 'DEEP - extends to bearing stratum (10-50m+)',
-        'caisson-foundation': 'DEEP - large diameter shaft (10-80m+)',
+        'spread-footing': 'SHALLOW, near surface (< 3m typically)',
+        'mat-foundation': 'SHALLOW, full building footprint slab',
+        'driven-pile': 'DEEP, extends to bearing stratum (10 to 50m+)',
+        'caisson-foundation': 'DEEP, large diameter shaft (10 to 80m+)',
       },
       highlighted: true,
     },
@@ -374,8 +374,8 @@ export const foundationTypesComparison: ComparisonSet = {
     {
       label: 'Typical Uses',
       values: {
-        'spread-footing': 'Residential, low-rise commercial',
-        'mat-foundation': 'High-rise towers, industrial facilities',
+        'spread-footing': 'Residential, low rise commercial',
+        'mat-foundation': 'High rise towers, industrial facilities',
         'driven-pile': 'Bridges, waterfront, variable soils',
         'caisson-foundation': 'Major bridges, skyscrapers, heavy industry',
       },
@@ -403,7 +403,7 @@ export const foundationTypesComparison: ComparisonSet = {
       { id: 'column-pad', text: 'Single pad spreading column load near surface', correctElementId: 'spread-footing' },
       { id: 'full-slab', text: 'Entire building on one thick slab', correctElementId: 'mat-foundation' },
       { id: 'hammered-deep', text: 'Prefab elements hammered into ground', correctElementId: 'driven-pile' },
-      { id: 'large-shaft', text: 'Large diameter shaft - workers can enter', correctElementId: 'caisson-foundation' },
+      { id: 'large-shaft', text: 'Large diameter shaft, workers can enter', correctElementId: 'caisson-foundation' },
     ],
   },
 
@@ -437,7 +437,7 @@ export const loadTypesComparison: ComparisonSet = {
   difficulty: 'beginner',
   title: 'Structural Loads',
   subtitle: 'Understanding forces that act on buildings',
-  description: 'Every structure must resist multiple types of forces. Engineers must account for permanent loads, occupancy, weather, earthquakes, and more. Understanding loads is the first step in structural design. Use the multi-view feature to see symbolic icons and structural effects.',
+  description: 'Every structure must resist multiple types of forces. Engineers must account for permanent loads, occupancy, weather, earthquakes, and more. Understanding loads is the first step in structural design. Use the multiview feature to see symbolic icons and structural effects.',
 
   elements: [
     {
@@ -496,18 +496,18 @@ export const loadTypesComparison: ComparisonSet = {
     {
       label: 'Variability',
       values: {
-        'dead-load': 'CONSTANT - calculated from material weights',
-        'live-load': 'VARIABLE - changes with building use',
-        'wind-load': 'VARIABLE - depends on weather conditions',
-        'seismic-load': 'RARE but EXTREME - unpredictable occurrence',
+        'dead-load': 'CONSTANT, calculated from material weights',
+        'live-load': 'VARIABLE, changes with building use',
+        'wind-load': 'VARIABLE, depends on weather conditions',
+        'seismic-load': 'RARE but EXTREME, unpredictable occurrence',
       },
       highlighted: true,
     },
     {
       label: 'Direction',
       values: {
-        'dead-load': 'Vertical (gravity) - always downward',
-        'live-load': 'Vertical (gravity) - always downward',
+        'dead-load': 'Vertical (gravity), always downward',
+        'live-load': 'Vertical (gravity), always downward',
         'wind-load': 'Horizontal (lateral) + uplift on roofs',
         'seismic-load': 'Horizontal (lateral) - from ground motion',
       },
@@ -533,17 +533,17 @@ export const loadTypesComparison: ComparisonSet = {
     {
       label: 'Design Philosophy',
       values: {
-        'dead-load': 'Always present - must support 100%',
+        'dead-load': 'Always present, must support 100%',
         'live-load': 'May reduce for large areas (statistical)',
-        'wind-load': 'Probabilistic - 50 or 100 year return period',
-        'seismic-load': 'Life safety - survive major earthquake',
+        'wind-load': 'Probabilistic, 50 or 100 year return period',
+        'seismic-load': 'Life safety, survive major earthquake',
       },
     },
   ],
 
   culturalContext: 'Understanding loads transformed construction from craft to science. Romans knew dead loads intuitively. Live loads became standardized after floor collapses in the 1800s. Wind engineering advanced after the 1940 Tacoma Narrows Bridge collapse. Seismic design revolutionized after major earthquakes in Japan (1923) and California (1971).',
 
-  historicalTimeline: 'Intuitive construction (ancient) → Dead load calculations (1700s) → Live load standards (1850s) → Wind tunnel testing (1900s) → Seismic codes (1920s Japan, 1970s USA) → Modern performance-based design (2000s)',
+  historicalTimeline: 'Intuitive construction (ancient) → Dead load calculations (1700s) → Live load standards (1850s) → Wind tunnel testing (1900s) → Seismic codes (1920s Japan, 1970s USA) → Modern performance based design (2000s)',
 
   memoryTip: '**D**ead = **D**oesn\'t move (permanent), **L**ive = **L**iving things (people, movable), **W**ind = **W**eather lateral, **S**eismic = **S**haking ground',
 
@@ -587,7 +587,7 @@ export const advancedBracingComparison: ComparisonSet = {
   difficulty: 'advanced',
   title: 'Advanced Bracing Systems',
   subtitle: 'Specialized systems for seismic and architectural requirements',
-  description: 'Beyond basic bracing, modern structures use sophisticated systems that balance structural performance with architectural flexibility. These include both traditional approaches and cutting-edge seismic technologies.',
+  description: 'Beyond basic bracing, modern structures use sophisticated systems that balance structural performance with architectural flexibility. These include both traditional approaches and cutting edge seismic technologies.',
 
   elements: [
     { id: 'k-bracing', name: 'K-Bracing', component: KBracingSVG },
@@ -602,23 +602,23 @@ export const advancedBracingComparison: ComparisonSet = {
     {
       label: 'Key Feature',
       values: {
-        'k-bracing': 'Diagonals meet at column mid-height',
+        'k-bracing': 'Diagonals meet at column mid height',
         'inverted-chevron-bracing': 'V-shape with apex at bottom beam',
         'knee-bracing': 'Short diagonals at corners only',
-        'moment-frame': 'NO bracing - rigid beam-column connections',
+        'moment-frame': 'NO bracing, rigid beam column connections',
         'zipper-bracing': 'Vertical "zippers" connect chevron brace points',
-        'buckling-restrained-brace': 'Steel core in concrete-filled tube',
+        'buckling-restrained-brace': 'Steel core in concrete filled tube',
       },
       highlighted: true,
     },
     {
       label: 'Seismic Performance',
       values: {
-        'k-bracing': 'CAUTION: Can cause column failure - limited use',
+        'k-bracing': 'CAUTION: Can cause column failure, limited use',
         'inverted-chevron-bracing': 'Good: Similar to chevron performance',
-        'knee-bracing': 'Limited: For low-seismic zones only',
+        'knee-bracing': 'Limited: For low seismic zones only',
         'moment-frame': 'Excellent: Ductile behavior, but expensive',
-        'zipper-bracing': 'Excellent: Prevents soft-story failure',
+        'zipper-bracing': 'Excellent: Prevents soft story failure',
         'buckling-restrained-brace': 'Superior: Yields in tension AND compression',
       },
       highlighted: true,
@@ -628,8 +628,8 @@ export const advancedBracingComparison: ComparisonSet = {
       values: {
         'k-bracing': 'Allows door/window at frame corner',
         'inverted-chevron-bracing': 'Upper portion of frame open',
-        'knee-bracing': 'Frame mostly open - traditional aesthetics',
-        'moment-frame': 'Completely open - no diagonal obstructions',
+        'knee-bracing': 'Frame mostly open, traditional aesthetics',
+        'moment-frame': 'Completely open, no diagonal obstructions',
         'zipper-bracing': 'Moderate obstruction, but excellent safety',
         'buckling-restrained-brace': 'Thinner braces possible, cleaner look',
       },
@@ -637,7 +637,7 @@ export const advancedBracingComparison: ComparisonSet = {
     {
       label: 'Historical Context',
       values: {
-        'k-bracing': '20th century - now avoided in seismic zones',
+        'k-bracing': '20th century, now avoided in seismic zones',
         'inverted-chevron-bracing': 'Modern alternative to chevron',
         'knee-bracing': 'Medieval timber framing tradition',
         'moment-frame': '1890s Chicago School, perfected 1960s+',
@@ -647,19 +647,19 @@ export const advancedBracingComparison: ComparisonSet = {
     },
   ],
 
-  culturalContext: 'The moment frame emerged from the Chicago School architects who wanted open floor plans. After seismic failures in the 1994 Northridge earthquake revealed welding defects, connection design was revolutionized. K-bracing, once common, is now restricted after failures showed it could buckle columns. Zipper bracing and BRBs represent Japanese engineering innovations that have become global best practices.',
+  culturalContext: 'The moment frame emerged from the Chicago School architects who wanted open floor plans. After seismic failures in the 1994 Northridge earthquake revealed welding defects, connection design was revolutionized. K bracing, once common, is now restricted after failures showed it could buckle columns. Zipper bracing and BRBs represent Japanese engineering innovations that have become global best practices.',
 
   memoryTip: '**K** = meets at column (K shape), **Z**ipper = **Z**ig-zag verticals connecting brace points, **BRB** = **B**uckling **R**estrained by encasing',
 
   matchingGame: {
     question: 'Match each description to the correct system',
     items: [
-      { id: 'column-mid', text: 'Diagonals meet at column mid-height', correctElementId: 'k-bracing' },
-      { id: 'apex-bottom', text: 'V-shape with apex at lower beam', correctElementId: 'inverted-chevron-bracing' },
+      { id: 'column-mid', text: 'Diagonals meet at column mid height', correctElementId: 'k-bracing' },
+      { id: 'apex-bottom', text: 'V shape with apex at lower beam', correctElementId: 'inverted-chevron-bracing' },
       { id: 'corners-only', text: 'Short diagonals at corners only', correctElementId: 'knee-bracing' },
-      { id: 'no-diagonals', text: 'No diagonals - rigid connections only', correctElementId: 'moment-frame' },
+      { id: 'no-diagonals', text: 'No diagonals, rigid connections only', correctElementId: 'moment-frame' },
       { id: 'vertical-zippers', text: 'Vertical members connect brace intersections', correctElementId: 'zipper-bracing' },
-      { id: 'encased-core', text: 'Steel core inside concrete-filled tube', correctElementId: 'buckling-restrained-brace' },
+      { id: 'encased-core', text: 'Steel core inside concrete filled tube', correctElementId: 'buckling-restrained-brace' },
     ],
   },
 }
@@ -670,7 +670,7 @@ export const advancedTrussComparison: ComparisonSet = {
   difficulty: 'advanced',
   title: 'Specialized Truss Systems',
   subtitle: 'Complex trusses for long spans and special requirements',
-  description: 'These truss types represent engineering innovations for specific challenges - curved roofs, open passages, vaulted ceilings, and record-breaking spans.',
+  description: 'These truss types represent engineering innovations for specific challenges, curved roofs, open passages, vaulted ceilings, and record breaking spans.',
 
   elements: [
     { id: 'bowstring-truss', name: 'Bowstring', component: BowstringTrussSVG },
@@ -687,8 +687,8 @@ export const advancedTrussComparison: ComparisonSet = {
       label: 'Unique Feature',
       values: {
         'bowstring-truss': 'CURVED top chord (like an archer\'s bow)',
-        'vierendeel-truss': 'NO DIAGONALS - rectangular openings',
-        'fink-truss': 'W-PATTERN web members',
+        'vierendeel-truss': 'NO DIAGONALS, rectangular openings',
+        'fink-truss': 'W PATTERN web members',
         'lattice-truss': 'DENSE mesh of overlapping diagonals',
         'baltimore-truss': 'SUBDIVIDED Pratt with extra diagonals',
         'scissors-truss': 'CROSSING diagonal bottom chords',
@@ -711,11 +711,11 @@ export const advancedTrussComparison: ComparisonSet = {
     {
       label: 'Best Application',
       values: {
-        'bowstring-truss': 'Long-span roofs, arenas, hangars',
+        'bowstring-truss': 'Long span roofs, arenas, hangars',
         'vierendeel-truss': 'Bridges needing unobstructed view/access',
-        'fink-truss': 'Residential roofs, long-span pitched roofs',
+        'fink-truss': 'Residential roofs, long span pitched roofs',
         'lattice-truss': 'Historic covered bridges, decorative trusses',
-        'baltimore-truss': 'Long-span railroad bridges',
+        'baltimore-truss': 'Long span railroad bridges',
         'scissors-truss': 'Churches, cathedral ceilings, great halls',
         'gambrel-truss': 'Barns, Dutch Colonial houses, loft spaces',
       },
@@ -723,13 +723,13 @@ export const advancedTrussComparison: ComparisonSet = {
     {
       label: 'Origin',
       values: {
-        'bowstring-truss': '1840s - efficiency for arch roofs',
-        'vierendeel-truss': '1896 - Belgian engineer Arthur Vierendeel',
-        'fink-truss': '1854 - Albert Fink for railways',
-        'lattice-truss': '1820 - Ithiel Town\'s patented design',
-        'baltimore-truss': '1870s - Baltimore & Ohio Railroad',
-        'scissors-truss': 'Medieval - Gothic cathedral tradition',
-        'gambrel-truss': '17th century - Dutch Colonial America',
+        'bowstring-truss': '1840s, efficiency for arch roofs',
+        'vierendeel-truss': '1896, Belgian engineer Arthur Vierendeel',
+        'fink-truss': '1854, Albert Fink for railways',
+        'lattice-truss': '1820, Ithiel Town\'s patented design',
+        'baltimore-truss': '1870s, Baltimore & Ohio Railroad',
+        'scissors-truss': 'Medieval, Gothic cathedral tradition',
+        'gambrel-truss': '17th century, Dutch Colonial America',
       },
     },
   ],
@@ -742,10 +742,10 @@ export const advancedTrussComparison: ComparisonSet = {
     question: 'Match each description to the correct truss',
     items: [
       { id: 'curved-top', text: 'Curved top chord - arch efficiency', correctElementId: 'bowstring-truss' },
-      { id: 'no-diagonals', text: 'No diagonals - rectangular openings only', correctElementId: 'vierendeel-truss' },
-      { id: 'w-pattern', text: 'W-pattern subdivided web members', correctElementId: 'fink-truss' },
+      { id: 'no-diagonals', text: 'No diagonals, rectangular openings only', correctElementId: 'vierendeel-truss' },
+      { id: 'w-pattern', text: 'W pattern subdivided web members', correctElementId: 'fink-truss' },
       { id: 'dense-mesh', text: 'Dense overlapping diagonal mesh', correctElementId: 'lattice-truss' },
-      { id: 'subdivided-pratt', text: 'Pratt truss with additional sub-diagonals', correctElementId: 'baltimore-truss' },
+      { id: 'subdivided-pratt', text: 'Pratt truss with additional subdiagonals', correctElementId: 'baltimore-truss' },
       { id: 'crossing-chords', text: 'Crossing diagonals create vaulted ceiling', correctElementId: 'scissors-truss' },
       { id: 'two-slopes', text: 'Two different slopes maximize loft space', correctElementId: 'gambrel-truss' },
     ],
@@ -773,11 +773,11 @@ export const advancedFoundationsComparison: ComparisonSet = {
     {
       label: 'Key Principle',
       values: {
-        'bored-pile': 'Drilled and cast-in-place - no vibration',
+        'bored-pile': 'Drilled and cast in place, no vibration',
         'strip-footing': 'Continuous footing under walls',
         'combined-footing': 'Single footing under multiple columns',
         'floating-foundation': 'Excavated weight = building weight',
-        'helical-pile': 'Steel shaft with helical plates - screwed in',
+        'helical-pile': 'Steel shaft with helical plates, screwed in',
         'micropile': 'Small diameter drilled pile with steel core',
       },
       highlighted: true,
@@ -786,7 +786,7 @@ export const advancedFoundationsComparison: ComparisonSet = {
       label: 'When Used',
       values: {
         'bored-pile': 'Urban areas, near existing structures',
-        'strip-footing': 'Load-bearing wall construction',
+        'strip-footing': 'Load bearing wall construction',
         'combined-footing': 'Closely spaced columns, property lines',
         'floating-foundation': 'Very soft compressible soils',
         'helical-pile': 'Quick install, residential, retrofits',
@@ -808,12 +808,12 @@ export const advancedFoundationsComparison: ComparisonSet = {
     {
       label: 'Origin',
       values: {
-        'bored-pile': '1890s - development of drilling technology',
-        'strip-footing': 'Ancient - continuous wall foundations',
-        'combined-footing': '19th century - steel frame buildings',
-        'floating-foundation': '1930s - Mexico City clay soils',
-        'helical-pile': '1830s - Alexander Mitchell\'s lighthouse piles',
-        'micropile': '1950s - Italian "pali radice" for monuments',
+        'bored-pile': '1890s, development of drilling technology',
+        'strip-footing': 'Ancient, continuous wall foundations',
+        'combined-footing': '19th century, steel frame buildings',
+        'floating-foundation': '1930s, Mexico City clay soils',
+        'helical-pile': '1830s, Alexander Mitchell\'s lighthouse piles',
+        'micropile': '1950s, Italian "pali radice" for monuments',
       },
     },
   ],
@@ -830,7 +830,7 @@ export const advancedFoundationsComparison: ComparisonSet = {
       { id: 'multi-column', text: 'One footing for multiple columns', correctElementId: 'combined-footing' },
       { id: 'weight-balance', text: 'Excavation weight balances building', correctElementId: 'floating-foundation' },
       { id: 'screw-in', text: 'Screwed into ground like a giant screw', correctElementId: 'helical-pile' },
-      { id: 'small-drill', text: 'Small diameter - fits anywhere', correctElementId: 'micropile' },
+      { id: 'small-drill', text: 'Small diameter, fits anywhere', correctElementId: 'micropile' },
     ],
   },
 }
@@ -841,7 +841,7 @@ export const environmentalLoadsComparison: ComparisonSet = {
   difficulty: 'intermediate',
   title: 'Environmental Loads',
   subtitle: 'Nature\'s forces on structures',
-  description: 'Beyond occupancy, structures must resist environmental forces - snow, rain, temperature changes, water pressure, soil pressure, and buoyancy.',
+  description: 'Beyond occupancy, structures must resist environmental forces, snow, rain, temperature changes, water pressure, soil pressure, and buoyancy.',
 
   elements: [
     { id: 'snow-load', name: 'Snow Load', component: SnowLoadSVG },
@@ -868,7 +868,7 @@ export const environmentalLoadsComparison: ComparisonSet = {
     {
       label: 'Critical Location',
       values: {
-        'snow-load': 'Roofs - especially valleys and parapets',
+        'snow-load': 'Roofs, especially valleys and parapets',
         'rain-load': 'Flat roofs with blocked drains',
         'thermal-load': 'Long structures, exposed elements',
         'hydrostatic-load': 'Basements, retaining walls, pools',
@@ -884,7 +884,7 @@ export const environmentalLoadsComparison: ComparisonSet = {
         'thermal-load': 'Expansion joints at intervals',
         'hydrostatic-load': 'Waterproofing + structural resistance',
         'earth-pressure': 'Retaining wall design, drainage',
-        'buoyancy-load': 'Weight anchors, tie-downs, drainage',
+        'buoyancy-load': 'Weight anchors, tie downs, drainage',
       },
     },
     {

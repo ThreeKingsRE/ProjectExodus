@@ -95,17 +95,17 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Light:</strong> trees capture sunlight above the crop; too much shade reduces crop yield, so spacing and pruning matter.</li>
 <li><strong>Water:</strong> tree roots can reach deeper water, but near the tree row they may compete with crops in dry periods.</li>
-<li><strong>Nutrients:</strong> leaf litter returns nutrients to the surface, and nitrogen-fixing trees can add nitrogen to the system.</li>
+<li><strong>Nutrients:</strong> leaf litter returns nutrients to the surface, and nitrogen fixing trees can add nitrogen to the system.</li>
 <li><strong>Wind and temperature:</strong> rows of trees lower wind speed and evaporation, protecting crops and animals from heat stress.</li>
 </ul>
 
 <h3>The Main Practices Compared</h3>
 <table>
-<thead><tr><th>Practice</th><th>Design</th><th>Typical products</th><th>Key trade-off</th></tr></thead>
+<thead><tr><th>Practice</th><th>Design</th><th>Typical products</th><th>Key trade off</th></tr></thead>
 <tbody>
 <tr><td>Alley cropping</td><td>Tree rows spaced wide enough for machinery, annual crops in between</td><td>Grain or vegetables plus nuts, fruit or timber</td><td>Alleys narrow as trees grow, so crops change over time</td></tr>
 <tr><td>Silvopasture</td><td>Trees, forage and livestock managed together</td><td>Meat or milk plus timber or nuts</td><td>Animals must be kept from damaging young trees</td></tr>
-<tr><td>Forest farming</td><td>Shade-tolerant crops grown under a managed forest canopy</td><td>Mushrooms, medicinal plants, syrup</td><td>Lower yields, specialized markets</td></tr>
+<tr><td>Forest farming</td><td>Shade tolerant crops grown under a managed forest canopy</td><td>Mushrooms, medicinal plants, syrup</td><td>Lower yields, specialized markets</td></tr>
 <tr><td>Windbreaks</td><td>One or more tree rows on field edges</td><td>Protected crops, sometimes wood</td><td>Small strip of land taken out of crops</td></tr>
 <tr><td>Riparian buffers</td><td>Trees, shrubs and grasses along waterways</td><td>Cleaner water, habitat</td><td>Land near streams leaves production</td></tr>
 </tbody>
@@ -115,21 +115,21 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Complementarity:</strong> when different plants use resources in different ways so the total system produces more</li>
 <li><strong>Competition:</strong> when trees and crops reduce each other's growth by using the same light, water or nutrients</li>
-<li><strong>Nitrogen-fixing tree:</strong> a tree whose root partners capture nitrogen from the air and add it to the soil</li>
-<li><strong>Forest farming:</strong> cultivating shade-loving crops under the canopy of an existing or planted forest</li>
+<li><strong>Nitrogen fixing tree:</strong> a tree whose root partners capture nitrogen from the air and add it to the soil</li>
+<li><strong>Forest farming:</strong> cultivating shade loving crops under the canopy of an existing or planted forest</li>
 <li><strong>Land equivalent ratio:</strong> a measure comparing the land needed to grow the same harvest separately versus together</li>
 <li><strong>Canopy:</strong> the upper layer of branches and leaves that intercepts most of the sunlight</li>
 </ul>
 
-<h3>Real-World Applications</h3>
-<p>Agroforestry is found on every inhabited continent. Shade-grown coffee and cocoa are grown under taller trees in the tropics. Farmers in parts of Africa encourage useful trees to regrow from stumps and roots in their fields, a low-cost way to restore tree cover. In temperate regions, walnut or poplar rows with grain crops, and pine or oak silvopastures with cattle, are well-studied examples. Many Indigenous and traditional farming systems, such as tropical home gardens, have long combined trees with food plants.</p>
+<h3>Real World Applications</h3>
+<p>Agroforestry is found on every inhabited continent. Shade grown coffee and cocoa are grown under taller trees in the tropics. Farmers in parts of Africa encourage useful trees to regrow from stumps and roots in their fields, a low cost way to restore tree cover. In temperate regions, walnut or poplar rows with grain crops, and pine or oak silvopastures with cattle, are well studied examples. Many Indigenous and traditional farming systems, such as tropical home gardens, have long combined trees with food plants.</p>
 
 <h3>Benefits and Limitations</h3>
 <ol>
 <li><strong>Climate:</strong> trees store carbon in wood and roots and buffer crops against heat and drought.</li>
 <li><strong>Water:</strong> buffers slow runoff and trap sediment and fertilizer before they reach streams.</li>
 <li><strong>Biodiversity:</strong> tree rows act as habitat and corridors for wildlife and pest predators.</li>
-<li><strong>Limitations:</strong> high upfront costs, slow tree growth, more complex management, and land tenure that may not reward long-term investment.</li>
+<li><strong>Limitations:</strong> high upfront costs, slow tree growth, more complex management, and land tenure that may not reward long term investment.</li>
 </ol>
 <p>Agroforestry asks farmers to think in decades rather than single seasons, which is both its main challenge and its main strength.</p>
 `,
@@ -140,14 +140,14 @@ const expansion: ModuleExpansion = {
 <h3>Ecological Principles of Design</h3>
 <p>The central hypothesis of agroforestry is that trees capture resources the crop cannot. Trees intercept light early and late in the season when crops are absent, and deep roots may take up water and nutrients that have leached below the crop root zone, an idea often described as a <em>safety net</em>. Whether this advantage holds depends on design choices:</p>
 <ul>
-<li><strong>Species selection:</strong> pairing deep-rooted trees with shallow-rooted crops, and choosing trees whose leaf-out timing reduces shading during critical crop stages.</li>
-<li><strong>Spatial arrangement:</strong> orienting tree rows roughly north-south in mid latitudes spreads shade more evenly across the alley through the day.</li>
+<li><strong>Species selection:</strong> pairing deep rooted trees with shallow rooted crops, and choosing trees whose leaf out timing reduces shading during critical crop stages.</li>
+<li><strong>Spatial arrangement:</strong> orienting tree rows roughly north south in mid latitudes spreads shade more evenly across the alley through the day.</li>
 <li><strong>Row spacing:</strong> alleys sized to multiples of machinery width keep field operations efficient.</li>
 <li><strong>Management:</strong> pruning, root pruning along the tree row and thinning keep competition within acceptable limits as trees mature.</li>
 </ul>
 
 <h3>Measuring Productivity: The Land Equivalent Ratio</h3>
-<p>The land equivalent ratio (LER) sums the relative yields of each component compared with its monoculture. If an alley-cropped field produces 80 percent of a pure crop yield and 50 percent of a pure plantation's timber, the LER is 1.3, meaning separate monocultures would need about 30 percent more land to produce the same output. Values above 1 indicate overyielding. LER is useful but incomplete: it ignores product prices, timing of harvests and the services the system provides.</p>
+<p>The land equivalent ratio (LER) sums the relative yields of each component compared with its monoculture. If an alley cropped field produces 80 percent of a pure crop yield and 50 percent of a pure plantation's timber, the LER is 1.3, meaning separate monocultures would need about 30 percent more land to produce the same output. Values above 1 indicate overyielding. LER is useful but incomplete: it ignores product prices, timing of harvests and the services the system provides.</p>
 
 <h3>Economics Over Time</h3>
 <table>
@@ -155,11 +155,11 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Establishment (early years)</td><td>Negative: planting, protection and weed control costs</td><td>Annual crops in wide alleys</td></tr>
 <tr><td>Transition</td><td>Improving as trees start bearing</td><td>Crops plus early fruit, nuts or forage</td></tr>
-<tr><td>Maturity</td><td>Positive, often diverse</td><td>Nuts, fruit, timber, livestock, shade-tolerant crops</td></tr>
-<tr><td>Harvest or renewal</td><td>Large one-time income if timber is sold</td><td>Timber, followed by replanting</td></tr>
+<tr><td>Maturity</td><td>Positive, often diverse</td><td>Nuts, fruit, timber, livestock, shade tolerant crops</td></tr>
+<tr><td>Harvest or renewal</td><td>Large one time income if timber is sold</td><td>Timber, followed by replanting</td></tr>
 </tbody>
 </table>
-<p>Because returns come at different times, economists compare systems using <em>net present value</em> (NPV), which discounts future income. A higher discount rate makes long-term timber value look smaller, which helps explain why farmers with limited credit or short leases favor fast annual returns. Diversification can reduce risk: when one product has a bad year, others may compensate.</p>
+<p>Because returns come at different times, economists compare systems using <em>net present value</em> (NPV), which discounts future income. A higher discount rate makes long term timber value look smaller, which helps explain why farmers with limited credit or short leases favor fast annual returns. Diversification can reduce risk: when one product has a bad year, others may compensate.</p>
 
 <h3>Ecosystem Services</h3>
 <ul>
@@ -175,7 +175,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Land equivalent ratio:</strong> the total relative yield of an intercrop compared with growing each part alone</li>
 <li><strong>Overyielding:</strong> when a mixed system produces more total output per unit area than its parts grown separately</li>
 <li><strong>Net present value:</strong> the value today of future costs and revenues after discounting them for time</li>
-<li><strong>Safety-net hypothesis:</strong> the idea that deep tree roots recapture nutrients that leach below crop roots</li>
+<li><strong>Safety net hypothesis:</strong> the idea that deep tree roots recapture nutrients that leach below crop roots</li>
 <li><strong>Root pruning:</strong> cutting tree roots along the row edge to reduce competition with nearby crops</li>
 <li><strong>Ecosystem service:</strong> a benefit people receive from ecosystems, such as clean water or pollination</li>
 </ul>
@@ -200,7 +200,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Time horizon and credit:</strong> establishment costs come early while returns arrive years later, which is hard to finance for smallholders and for farmers with high borrowing costs.</li>
 <li><strong>Land and tree tenure:</strong> tenants and farmers without secure rights have little reason to plant trees they may not harvest; in some places rules about who owns trees discourage planting.</li>
 <li><strong>Knowledge and extension:</strong> designing and managing mixed systems needs skills that conventional advisory services may not provide.</li>
-<li><strong>Markets and supply chains:</strong> products such as specialty nuts or non-timber forest products may lack processing and buyers.</li>
+<li><strong>Markets and supply chains:</strong> products such as specialty nuts or nontimber forest products may lack processing and buyers.</li>
 <li><strong>Policy misalignment:</strong> subsidy programs sometimes treat land as either farm or forest, so mixed land uses fall between categories.</li>
 </ul>
 
@@ -208,7 +208,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>How it works</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Cost-share programs</td><td>Public funds cover part of establishment</td><td>Targets the upfront barrier</td><td>Does not fund long-term maintenance</td></tr>
+<tr><td>Cost share programs</td><td>Public funds cover part of establishment</td><td>Targets the upfront barrier</td><td>Does not fund long-term maintenance</td></tr>
 <tr><td>Payments for ecosystem services</td><td>Ongoing payments for buffers, carbon or habitat</td><td>Rewards public benefits</td><td>Monitoring costs, permanence concerns</td></tr>
 <tr><td>Tenure reform</td><td>Secures rights to land and trees</td><td>Addresses root cause for many smallholders</td><td>Politically complex and slow</td></tr>
 <tr><td>Extension and farmer networks</td><td>Training, demonstration farms, peer learning</td><td>Builds lasting capacity</td><td>Slow to scale, needs sustained funding</td></tr>
@@ -217,7 +217,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Agroforestry and Carbon Markets</h3>
-<p>Trees store carbon in measurable biomass, which makes agroforestry more amenable to carbon accounting than soil-only practices. Even so, project developers face familiar challenges: establishing a credible baseline, demonstrating additionality, accounting for leakage if production shifts elsewhere, and ensuring permanence when trees may be harvested or lost to fire, drought or pests. Aggregating many small farms reduces per-hectare transaction costs but raises questions about benefit sharing between farmers and intermediaries. Equity matters: if carbon revenue flows mainly to developers, adoption incentives for farmers may stay weak.</p>
+<p>Trees store carbon in measurable biomass, which makes agroforestry more amenable to carbon accounting than soil only practices. Even so, project developers face familiar challenges: establishing a credible baseline, demonstrating additionality, accounting for leakage if production shifts elsewhere, and ensuring permanence when trees may be harvested or lost to fire, drought or pests. Aggregating many small farms reduces per hectare transaction costs but raises questions about benefit sharing between farmers and intermediaries. Equity matters: if carbon revenue flows mainly to developers, adoption incentives for farmers may stay weak.</p>
 
 <h3>Landscape Integration</h3>
 <p>Many agroforestry benefits are landscape-scale. A single riparian buffer helps one stream reach; coordinated buffers along a watershed can materially improve water quality. Hedgerows and tree lines connect habitat patches into corridors. Planning at landscape scale requires coordination across ownership boundaries, often through watershed groups, cooperatives or public agencies, and needs spatial targeting so that limited funds go where trees deliver the most benefit, such as erosion hotspots and stream margins.</p>
@@ -238,12 +238,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Efficiency:</strong> what is the cost per unit of benefit, such as tons of carbon or kilograms of sediment avoided?</li>
 <li><strong>Equity:</strong> who receives payments, and are women, tenants and smallholders able to participate?</li>
 <li><strong>Durability:</strong> do trees persist after payments end?</li>
-<li><strong>Co-benefits and trade-offs:</strong> how does the program affect food production, water use and local livelihoods?</li>
+<li><strong>Cobenefits and trade offs:</strong> how does the program affect food production, water use and local livelihoods?</li>
 </ol>
-<p>Well-designed programs combine upfront support, secure rights, long-term technical help and market development rather than relying on a single instrument.</p>
+<p>Well designed programs combine upfront support, secure rights, long term technical help and market development rather than relying on a single instrument.</p>
 `,
         PHD: `
-<h2>Research Frontiers in Tree-Crop Interactions and Agroforestry Modeling</h2>
+<h2>Research Frontiers in Tree Crop Interactions and Agroforestry Modeling</h2>
 <p>Agroforestry research sits at the intersection of crop physiology, forest ecology, soil science, hydrology and social science. Its central scientific difficulty is that the outcomes of interest emerge from interactions between plants of very different size, lifespan and architecture, which vary in space (distance from the tree row) and time (as trees grow over decades). This lesson reviews how these interactions are studied and modeled, which questions remain contested, and where research is heading under climate change.</p>
 
 <h3>Above- and Belowground Interactions</h3>
@@ -253,24 +253,24 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>What it represents</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Process-based biophysical models</td><td>Light interception, water and nutrient uptake by tree and crop in spatial cells</td><td>Mechanistic, can explore new designs and climates</td><td>Many parameters, root data scarce, hard to validate</td></tr>
+<tr><td>Process based biophysical models</td><td>Light interception, water and nutrient uptake by tree and crop in spatial cells</td><td>Mechanistic, can explore new designs and climates</td><td>Many parameters, root data scarce, hard to validate</td></tr>
 <tr><td>Coupled crop and tree models</td><td>Existing crop models linked to tree growth models</td><td>Reuses tested components</td><td>Interfaces can miss feedbacks</td></tr>
-<tr><td>Empirical and meta-analytic models</td><td>Statistical relationships from field trials</td><td>Grounded in data</td><td>Poor transfer to new sites and designs</td></tr>
-<tr><td>Bioeconomic and agent-based models</td><td>Farm decisions, prices and adoption</td><td>Links biophysics to livelihoods</td><td>Behavioral assumptions are uncertain</td></tr>
+<tr><td>Empirical and meta analytic models</td><td>Statistical relationships from field trials</td><td>Grounded in data</td><td>Poor transfer to new sites and designs</td></tr>
+<tr><td>Bioeconomic and agent based models</td><td>Farm decisions, prices and adoption</td><td>Links biophysics to livelihoods</td><td>Behavioral assumptions are uncertain</td></tr>
 </tbody>
 </table>
-<p>A recurring methodological challenge is the timescale mismatch: crop models typically run daily over one season, while trees accumulate structure over decades. Long-term field experiments are scarce and expensive, so models are often calibrated on young systems and extrapolated to mature ones, where competition is strongest.</p>
+<p>A recurring methodological challenge is the timescale mismatch: crop models typically run daily over one season, while trees accumulate structure over decades. Long term field experiments are scarce and expensive, so models are often calibrated on young systems and extrapolated to mature ones, where competition is strongest.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li><strong>Carbon accounting:</strong> estimates of agroforestry sequestration vary widely, and soil carbon changes under trees are particularly uncertain. Scaling from plot to national inventories relies on allometric equations that may not fit open-grown farm trees.</li>
+<li><strong>Carbon accounting:</strong> estimates of agroforestry sequestration vary widely, and soil carbon changes under trees are particularly uncertain. Scaling from plot to national inventories relies on allometric equations that may not fit open grown farm trees.</li>
 <li><strong>Water use:</strong> trees can improve infiltration and groundwater recharge, but they also transpire. Whether tree planting increases or decreases water availability depends on tree density, species and climate, and some research suggests an intermediate tree cover may optimize recharge in drylands.</li>
-<li><strong>Overyielding generality:</strong> meta-analyses show many systems with land equivalent ratios above one, but publication bias and site selection may inflate apparent benefits.</li>
-<li><strong>Adoption and impact:</strong> causal identification of livelihood effects is difficult because adopters differ systematically from non-adopters.</li>
+<li><strong>Overyielding generality:</strong> meta analyses show many systems with land equivalent ratios above one, but publication bias and site selection may inflate apparent benefits.</li>
+<li><strong>Adoption and impact:</strong> causal identification of livelihood effects is difficult because adopters differ systematically from nonadopters.</li>
 </ul>
 
 <h3>Climate Adaptation</h3>
-<p>Under warming, the buffering function of trees may become more valuable, particularly for heat-sensitive crops and livestock. Yet trees themselves face drought, new pests and shifting suitable ranges, and long rotations lock in species choices made under today's climate. Research is exploring climate-matched species portfolios, assisted migration of tree genotypes and designs that remain productive across a range of future climates rather than optimized for one.</p>
+<p>Under warming, the buffering function of trees may become more valuable, particularly for heat sensitive crops and livestock. Yet trees themselves face drought, new pests and shifting suitable ranges, and long rotations lock in species choices made under today's climate. Research is exploring climate matched species portfolios, assisted migration of tree genotypes and designs that remain productive across a range of future climates rather than optimized for one.</p>
 
 <h3>Key Terms</h3>
 <ul>
@@ -284,11 +284,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Non-destructive methods for root distribution and belowground competition, such as isotopes, sensors and imaging.</li>
-<li>Long-term networks of agroforestry trials with shared protocols to support model validation across climates.</li>
+<li>Nondestructive methods for root distribution and belowground competition, such as isotopes, sensors and imaging.</li>
+<li>Long term networks of agroforestry trials with shared protocols to support model validation across climates.</li>
 <li>Integration of remote sensing to map trees outside forests and estimate their carbon and microclimate effects.</li>
 <li>Robust decision methods that account for deep uncertainty in climate and markets over tree rotations.</li>
-<li>Co-designed research with farmers and Indigenous knowledge holders that respects local systems and data rights.</li>
+<li>Codesigned research with farmers and Indigenous knowledge holders that respects local systems and data rights.</li>
 </ol>
 `,
       },
@@ -357,14 +357,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What happens to leaves that fall from farm trees?',
         MIDDLE_SCHOOL: 'Why do farmers need patience with agroforestry?',
         HIGH_SCHOOL: 'What is forest farming?',
-        UNDERGRADUATE: 'Why are tree rows often oriented north-south in mid latitudes?',
-        GRADUATE: 'Why are cost-share programs alone often not enough?',
+        UNDERGRADUATE: 'Why are tree rows often oriented north south in mid latitudes?',
+        GRADUATE: 'Why are cost share programs alone often not enough?',
         PHD: 'Why is tree water use a contested question in drylands?',
       },
       options: {
         ELEMENTARY: ['They turn into plastic', 'They fly back onto the tree', 'They turn into food for the soil', 'They make the soil sick'],
         MIDDLE_SCHOOL: ['Trees grow in one week', 'Animals refuse to go near trees', 'Trees take years before giving nuts or timber', 'Crops cannot grow anywhere near trees'],
-        HIGH_SCHOOL: ['Cutting a forest down for fields', 'Planting trees inside a barn', 'Growing shade-tolerant crops like mushrooms under a forest canopy', 'Spraying forests with fertilizer'],
+        HIGH_SCHOOL: ['Cutting a forest down for fields', 'Planting trees inside a barn', 'Growing shade tolerant crops like mushrooms under a forest canopy', 'Spraying forests with fertilizer'],
         UNDERGRADUATE: ['To keep the trees out of the wind', 'To grow taller trees', 'To spread shade more evenly across the alley through the day', 'To block all sunlight from crops'],
         GRADUATE: ['They pay too much for maintenance', 'They forbid tree planting', 'They cover establishment but not long-term maintenance and markets', 'They always pay farmers twice'],
         PHD: ['Trees never use any water', 'All studies agree on the outcome', 'Trees aid infiltration but also transpire, so the net effect depends on density and climate', 'Water use cannot be measured at all'],
@@ -373,9 +373,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Fallen leaves break down and become food for the soil and the tiny creatures in it.',
         MIDDLE_SCHOOL: 'Trees take years to grow before they produce nuts, fruit or timber.',
-        HIGH_SCHOOL: 'Forest farming grows shade-loving crops such as mushrooms or medicinal plants under trees.',
-        UNDERGRADUATE: 'North-south rows let the moving sun shift shade across the alley rather than shading one side all day.',
-        GRADUATE: 'Upfront cost-share helps planting, but trees also need years of care, skills and buyers for their products.',
+        HIGH_SCHOOL: 'Forest farming grows shade loving crops such as mushrooms or medicinal plants under trees.',
+        UNDERGRADUATE: 'North south rows let the moving sun shift shade across the alley rather than shading one side all day.',
+        GRADUATE: 'Upfront cost share helps planting, but trees also need years of care, skills and buyers for their products.',
         PHD: 'Trees can increase infiltration and recharge but also use water, so outcomes depend on tree cover, species and climate.',
       },
     },
@@ -384,8 +384,8 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How do farm trees help cows and sheep?',
         MIDDLE_SCHOOL: 'How can trees on farms help control crop pests?',
-        HIGH_SCHOOL: 'What is a nitrogen-fixing tree?',
-        UNDERGRADUATE: 'What is the safety-net hypothesis?',
+        HIGH_SCHOOL: 'What is a nitrogen fixing tree?',
+        UNDERGRADUATE: 'What is the safety net hypothesis?',
         GRADUATE: 'What is spatial targeting?',
         PHD: 'Why can allometric equations mislead farm-tree carbon estimates?',
       },
@@ -395,14 +395,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A tree whose root partners add nitrogen from the air to the soil', 'A tree that removes all nitrogen from soil', 'A tree made of metal', 'A tree that grows only in water'],
         UNDERGRADUATE: ['Deep tree roots recapture nutrients that leach below crop roots', 'Trees protect farmers from falling', 'Crops shade trees to save them', 'Fertilizer never leaches'],
         GRADUATE: ['Directing funds to places where trees deliver the most benefit', 'Planting trees randomly', 'Funding only the largest farms', 'Mapping only national borders'],
-        PHD: ['They were often built for forest trees, while open-grown farm trees have different shapes', 'They measure tree height in seconds', 'They only apply to crops', 'They ignore trunk diameter on purpose'],
+        PHD: ['They were often built for forest trees, while open grown farm trees have different shapes', 'They measure tree height in seconds', 'They only apply to crops', 'They ignore trunk diameter on purpose'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Trees give animals cool shade so they do not get too hot.',
         MIDDLE_SCHOOL: 'Birds, bats and predatory insects living in trees can eat pests that would harm crops.',
-        HIGH_SCHOOL: 'Nitrogen-fixing trees host root partners that take nitrogen from the air and add it to soil.',
-        UNDERGRADUATE: 'The safety-net idea is that deep roots catch nutrients that would otherwise be lost below the crop.',
+        HIGH_SCHOOL: 'Nitrogen fixing trees host root partners that take nitrogen from the air and add it to soil.',
+        UNDERGRADUATE: 'The safety net idea is that deep roots catch nutrients that would otherwise be lost below the crop.',
         GRADUATE: 'Spatial targeting puts trees where they do the most good, such as stream edges and erosion hotspots.',
         PHD: 'Equations calibrated on forest trees may not fit the wider, branchier form of trees grown in the open.',
       },
@@ -421,7 +421,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A plastic tree', 'A walnut tree', 'A tree drawn on paper', 'A tree made of stone'],
         MIDDLE_SCHOOL: ['Crops always grow twice as fast', 'Too much shade and competition for water', 'Trees stop growing leaves', 'The soil turns into sand'],
         HIGH_SCHOOL: ['Trees produce harvests instantly', 'High upfront costs and slow tree growth', 'Trees never store carbon', 'Buffers increase erosion'],
-        UNDERGRADUATE: ['It makes future timber income look smaller today', 'It makes trees grow faster', 'It increases crop yields', 'It has no effect on long-term value'],
+        UNDERGRADUATE: ['It makes future timber income look smaller today', 'It makes trees grow faster', 'It increases crop yields', 'It has no effect on long term value'],
         GRADUATE: ['How tall are the trees?', 'Who receives payments, and can tenants and women participate?', 'What color are the leaves?', 'How many tractors are used?'],
         PHD: ['Crop models run over a season while trees grow over decades', 'Trees and crops grow at exactly the same pace', 'Models cannot use daily data', 'Field trials always last centuries'],
       },

@@ -384,7 +384,7 @@ function ResultsImport({ projectId, survey, onImported }: { projectId: string; s
         <summary className="cursor-pointer text-xs font-bold">Connect a Google Form’s results (updates when you refresh)</summary>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs text-theme-muted">
           <li>In Google Forms, open <strong>Responses</strong> and choose <strong>Link to Sheets</strong>.</li>
-          <li>In that sheet, choose <strong>File → Share → Publish to web</strong>, pick the responses sheet and <strong>Comma-separated values (.csv)</strong>, then Publish. (Or share the sheet as “Anyone with the link can view”.)</li>
+          <li>In that sheet, choose <strong>File → Share → Publish to web</strong>, pick the responses sheet and <strong>Comma separated values (.csv)</strong>, then Publish. (Or share the sheet as “Anyone with the link can view”.)</li>
           <li>Paste the link here.</li>
         </ol>
         <p className="mt-1 text-xs text-theme-muted">Published or shared sheets can be opened by anyone who has the link. If the answers are sensitive, use <strong>Upload CSV</strong> instead (Forms: Responses → ⋮ → Download responses).</p>

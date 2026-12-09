@@ -37,7 +37,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Be a Rain Detective</h3>
-<p>Next time it rains, look outside with a grown-up. Where does the water go? Does it soak into the grass or run along the road to a drain? You are now thinking like a real stormwater engineer!</p>
+<p>Next time it rains, look outside with a grown up. Where does the water go? Does it soak into the grass or run along the road to a drain? You are now thinking like a real stormwater engineer!</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Managing Rain in Cities</h2>
@@ -76,7 +76,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Stormwater Management: Gray, Green and Low Impact Development</h2>
-<p>Urban stormwater sits at the intersection of engineering, ecology and city planning. Every new roof and road changes how quickly water leaves a site and what it carries. Modern stormwater management aims to control flooding, protect water quality and keep streams healthy, using a mix of conventional pipes and basins and nature-based solutions.</p>
+<p>Urban stormwater sits at the intersection of engineering, ecology and city planning. Every new roof and road changes how quickly water leaves a site and what it carries. Modern stormwater management aims to control flooding, protect water quality and keep streams healthy, using a mix of conventional pipes and basins and nature based solutions.</p>
 
 <h3>The Urban Hydrograph</h3>
 <p>A hydrograph is a graph of stream flow over time during a storm. When a watershed is paved, the hydrograph changes shape: the peak flow gets higher, it arrives sooner, and the total runoff volume grows, while the slow baseflow fed by groundwater often shrinks between storms. Scientists use the phrase urban stream syndrome to describe the eroded channels, warmer water, more pollutants and fewer sensitive species often found downstream of developed land.</p>
@@ -106,7 +106,7 @@ const expansion: ModuleExpansion = {
 <h3>Combined Sewers</h3>
 <p>Many older cities have combined sewer systems, where stormwater and household sewage share the same pipes. In dry weather everything goes to the treatment plant, but in heavy rain the pipes can overflow and send a mix of stormwater and untreated sewage into rivers. Reducing runoff at the source is one way these cities cut overflows.</p>
 
-<h3>Real-World Solutions</h3>
+<h3>Real World Solutions</h3>
 <ol>
 <li><strong>Disconnect downspouts:</strong> direct roof water to lawns, rain barrels or rain gardens instead of the street.</li>
 <li><strong>Green streets:</strong> add planted curb extensions and tree trenches that capture runoff from the road.</li>
@@ -130,7 +130,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Estimating Runoff</h3>
-<p>For small drainage areas, the Rational Method estimates peak flow as the product of a runoff coefficient, rainfall intensity and drainage area. Its logic is intuitive: a larger, more impervious area under more intense rain produces a larger peak. Rainfall intensity is chosen for a duration equal to the time of concentration, because that is when the whole area contributes at once. For larger or more complex watersheds, engineers use curve number methods that relate runoff depth to soil type and land cover, and they route hydrographs through storage using continuous or event-based simulation models.</p>
+<p>For small drainage areas, the Rational Method estimates peak flow as the product of a runoff coefficient, rainfall intensity and drainage area. Its logic is intuitive: a larger, more impervious area under more intense rain produces a larger peak. Rainfall intensity is chosen for a duration equal to the time of concentration, because that is when the whole area contributes at once. For larger or more complex watersheds, engineers use curve number methods that relate runoff depth to soil type and land cover, and they route hydrographs through storage using continuous or event based simulation models.</p>
 <p>A key insight is that most annual rainfall arrives in small storms. Capturing the first portion of runoff from each event, often called the first flush, can treat a large share of the yearly pollutant load even though big storms dominate flood design.</p>
 
 <h3>Selecting BMPs</h3>
@@ -145,10 +145,10 @@ const expansion: ModuleExpansion = {
 <tr><td>Constructed wetland</td><td>Low</td><td>Moderate to high</td><td>Settling, plant uptake, microbial processes</td></tr>
 </tbody>
 </table>
-<p>Pollutants differ in behavior: sediment and particle-bound metals settle readily, dissolved nutrients need biological uptake or sorption, and bacteria respond to filtration and sunlight. A treatment train links several BMPs in series so each handles what it does best.</p>
+<p>Pollutants differ in behavior: sediment and particle bound metals settle readily, dissolved nutrients need biological uptake or sorption, and bacteria respond to filtration and sunlight. A treatment train links several BMPs in series so each handles what it does best.</p>
 
 <h3>Regulatory Context</h3>
-<p>In the United States, stormwater discharges are regulated under the Clean Water Act through the National Pollutant Discharge Elimination System, which covers municipal systems, construction sites and certain industrial facilities. Other countries use different frameworks, but most require development projects to limit post-development runoff and include erosion and sediment control during construction.</p>
+<p>In the United States, stormwater discharges are regulated under the Clean Water Act through the National Pollutant Discharge Elimination System, which covers municipal systems, construction sites and certain industrial facilities. Other countries use different frameworks, but most require development projects to limit postdevelopment runoff and include erosion and sediment control during construction.</p>
 
 <h3>A Design Checklist</h3>
 <ol>
@@ -160,30 +160,30 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Integrated Stormwater Management: Permits, Programs and Green-Gray Systems</h2>
-<p>At the scale of a city, stormwater management becomes a long-term program rather than a series of site designs. Municipalities must meet permit obligations, prioritize investment across thousands of drainage assets, coordinate with transportation and parks departments, and respond to communities who experience flooding unequally. This lesson examines the institutional, economic and planning dimensions of integrated stormwater management.</p>
+<h2>Integrated Stormwater Management: Permits, Programs and Green Gray Systems</h2>
+<p>At the scale of a city, stormwater management becomes a long term program rather than a series of site designs. Municipalities must meet permit obligations, prioritize investment across thousands of drainage assets, coordinate with transportation and parks departments, and respond to communities who experience flooding unequally. This lesson examines the institutional, economic and planning dimensions of integrated stormwater management.</p>
 
 <h3>The MS4 Permit Framework</h3>
-<p>In the United States, cities that operate a municipal separate storm sewer system (MS4) discharge under permits that require a stormwater management program. Typical program elements include public education and participation, detection and elimination of illicit discharges, construction site runoff control, post-construction stormwater management, and pollution prevention in municipal operations. Where a water body is impaired, permits may also require reductions consistent with a pollutant load allocation. Comparable obligations exist elsewhere through river basin and urban drainage regulation.</p>
+<p>In the United States, cities that operate a municipal separate storm sewer system (MS4) discharge under permits that require a stormwater management program. Typical program elements include public education and participation, detection and elimination of illicit discharges, construction site runoff control, postconstruction stormwater management, and pollution prevention in municipal operations. Where a water body is impaired, permits may also require reductions consistent with a pollutant load allocation. Comparable obligations exist elsewhere through river basin and urban drainage regulation.</p>
 <ul>
 <li><strong>MS4:</strong> a municipal separate storm sewer system that conveys stormwater separately from sanitary sewage</li>
-<li><strong>Illicit discharge:</strong> any non-stormwater flow entering a storm sewer, such as a misconnected sewer line or dumped waste</li>
-<li><strong>Green-gray integration:</strong> designing pipes, tunnels and basins together with vegetated systems so each performs its best role</li>
+<li><strong>Illicit discharge:</strong> any nonstormwater flow entering a storm sewer, such as a misconnected sewer line or dumped waste</li>
+<li><strong>Green gray integration:</strong> designing pipes, tunnels and basins together with vegetated systems so each performs its best role</li>
 <li><strong>Stormwater utility fee:</strong> a charge based on a property's impervious area that funds stormwater programs</li>
-<li><strong>Asset management:</strong> a systematic approach to maintaining infrastructure based on condition, risk and life-cycle cost</li>
-<li><strong>Co-benefits:</strong> additional gains beyond runoff control, such as shade, habitat, recreation and lower urban heat</li>
+<li><strong>Asset management:</strong> a systematic approach to maintaining infrastructure based on condition, risk and life cycle cost</li>
+<li><strong>Cobenefits:</strong> additional gains beyond runoff control, such as shade, habitat, recreation and lower urban heat</li>
 </ul>
 
 <h3>Financing and Incentives</h3>
-<p>Stormwater programs historically relied on general tax revenue, which competes with other priorities. Many jurisdictions have adopted fees tied to impervious area, which link cost to the runoff each parcel generates and allow credits for on-site management. Fee design raises questions of fairness, legal authority and administrative burden. Some cities also use in-lieu fees, credit trading between sites, and public-private partnerships to deliver distributed green infrastructure on private land.</p>
+<p>Stormwater programs historically relied on general tax revenue, which competes with other priorities. Many jurisdictions have adopted fees tied to impervious area, which link cost to the runoff each parcel generates and allow credits for on site management. Fee design raises questions of fairness, legal authority and administrative burden. Some cities also use in lieu fees, credit trading between sites, and public private partnerships to deliver distributed green infrastructure on private land.</p>
 
-<h3>Green-Gray Portfolios</h3>
+<h3>Green Gray Portfolios</h3>
 <table>
 <thead><tr><th>Consideration</th><th>Gray infrastructure</th><th>Green infrastructure</th></tr></thead>
 <tbody>
 <tr><td>Performance certainty</td><td>Well understood and standardized</td><td>More variable, depends on design and upkeep</td></tr>
 <tr><td>Spatial footprint</td><td>Concentrated, often underground</td><td>Distributed across many sites</td></tr>
-<tr><td>Co-benefits</td><td>Limited</td><td>Heat reduction, habitat, amenity</td></tr>
+<tr><td>Cobenefits</td><td>Limited</td><td>Heat reduction, habitat, amenity</td></tr>
 <tr><td>Maintenance model</td><td>Centralized crews and equipment</td><td>Many small sites, landscaping skills</td></tr>
 <tr><td>Adaptability</td><td>Hard to expand once built</td><td>Can be added incrementally</td></tr>
 </tbody>
@@ -197,31 +197,31 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Define program objectives across flood risk, water quality, ecology and community benefit.</li>
 <li>Inventory assets and condition, and map where impacts and needs overlap.</li>
-<li>Compare green, gray and hybrid portfolios using life-cycle cost and co-benefit valuation.</li>
+<li>Compare green, gray and hybrid portfolios using life cycle cost and cobenefit valuation.</li>
 <li>Set measurable performance indicators and a monitoring plan tied to permit reporting.</li>
 <li>Revisit design standards as rainfall patterns change.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Urban Stormwater Hydrology</h2>
-<p>Urban stormwater research has moved from site-scale BMP performance studies toward questions about how distributed systems behave at watershed scale, how nonstationary rainfall should reshape design, and how competing objectives can be optimized together. This lesson surveys modeling approaches, open debates and research directions for advanced study.</p>
+<p>Urban stormwater research has moved from site scale BMP performance studies toward questions about how distributed systems behave at watershed scale, how nonstationary rainfall should reshape design, and how competing objectives can be optimized together. This lesson surveys modeling approaches, open debates and research directions for advanced study.</p>
 
 <h3>Modeling Approaches</h3>
 <ul>
 <li><strong>Distributed hydrologic model:</strong> a model that represents spatial variation in land cover, soils and drainage across many computational units</li>
 <li><strong>Dual drainage model:</strong> a coupled model of the underground pipe network and the surface flow paths that carry water when pipes surcharge</li>
 <li><strong>Nonstationarity:</strong> the condition in which the statistical properties of rainfall change over time, undermining fixed design storms</li>
-<li><strong>Multi-objective optimization:</strong> searching for sets of designs that trade off cost, flood reduction, water quality and co-benefits</li>
-<li><strong>Real-time control:</strong> using sensors and actuated valves to operate storage dynamically ahead of and during storms</li>
+<li><strong>Multiobjective optimization:</strong> searching for sets of designs that trade off cost, flood reduction, water quality and co-benefits</li>
+<li><strong>Real time control:</strong> using sensors and actuated valves to operate storage dynamically ahead of and during storms</li>
 <li><strong>Effective impervious area:</strong> the portion of impervious surface hydraulically connected to the drainage network</li>
 </ul>
-<p>Lumped models calibrated on outlet flow can reproduce hydrographs while misrepresenting internal processes, which matters when evaluating distributed interventions. Fully distributed and dual drainage models resolve surface pathways but demand high-resolution terrain and network data and substantial computing resources. Surrogate models and emulators are increasingly used to make optimization over many design alternatives tractable.</p>
+<p>Lumped models calibrated on outlet flow can reproduce hydrographs while misrepresenting internal processes, which matters when evaluating distributed interventions. Fully distributed and dual drainage models resolve surface pathways but demand high resolution terrain and network data and substantial computing resources. Surrogate models and emulators are increasingly used to make optimization over many design alternatives tractable.</p>
 
 <h3>Scaling From Sites to Watersheds</h3>
-<p>Plot-scale studies of bioretention and permeable pavement show substantial volume and pollutant reductions, but evidence that widespread adoption restores stream ecology is more mixed. Hypotheses for the gap include insufficient coverage, poor placement relative to connected impervious area, legacy channel degradation and groundwater interactions. Research that links spatial configuration of controls to in-stream outcomes, through paired watershed designs or long-term monitoring, remains a priority.</p>
+<p>Plot scale studies of bioretention and permeable pavement show substantial volume and pollutant reductions, but evidence that widespread adoption restores stream ecology is more mixed. Hypotheses for the gap include insufficient coverage, poor placement relative to connected impervious area, legacy channel degradation and groundwater interactions. Research that links spatial configuration of controls to in stream outcomes, through paired watershed designs or long term monitoring, remains a priority.</p>
 
 <h3>Design Under Changing Rainfall</h3>
-<p>Design standards often rely on intensity-duration-frequency relationships derived from historical records. Warming increases the atmosphere's capacity to hold moisture, and many studies anticipate more intense short-duration rainfall, though projections at the subdaily scale relevant to urban drainage are uncertain. Approaches include adjusting design curves with climate factors, stress testing designs across scenarios, and adopting adaptive pathways that stage investment as evidence accumulates.</p>
+<p>Design standards often rely on intensity duration frequency relationships derived from historical records. Warming increases the atmosphere's capacity to hold moisture, and many studies anticipate more intense short duration rainfall, though projections at the subdaily scale relevant to urban drainage are uncertain. Approaches include adjusting design curves with climate factors, stress testing designs across scenarios, and adopting adaptive pathways that stage investment as evidence accumulates.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -229,21 +229,21 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Should targets aim for predevelopment flow regimes?</td><td>Full restoration may be infeasible in dense areas; partial targets risk ecological ineffectiveness</td></tr>
 <tr><td>How to value co-benefits in optimization</td><td>Monetizing heat, amenity and habitat involves contested methods and equity weights</td></tr>
-<tr><td>Long-term performance of green infrastructure</td><td>Clogging, vegetation change and maintenance variation are poorly characterized over decades</td></tr>
+<tr><td>Long term performance of green infrastructure</td><td>Clogging, vegetation change and maintenance variation are poorly characterized over decades</td></tr>
 <tr><td>Infiltration and groundwater risks</td><td>Increased recharge can raise water tables, mobilize contaminants or affect basements</td></tr>
 </tbody>
 </table>
 
-<h3>Smart Systems and Real-Time Control</h3>
-<p>Low-cost sensors, weather forecasts and controllable outlets allow existing storage to be operated actively, releasing water before a storm or holding it to improve settling. Research questions concern control algorithms, robustness to forecast error, coordination across many assets, and cybersecurity of networked infrastructure. Data assimilation methods that update model states from sensor observations are an active area.</p>
+<h3>Smart Systems and Real Time Control</h3>
+<p>Low cost sensors, weather forecasts and controllable outlets allow existing storage to be operated actively, releasing water before a storm or holding it to improve settling. Research questions concern control algorithms, robustness to forecast error, coordination across many assets, and cybersecurity of networked infrastructure. Data assimilation methods that update model states from sensor observations are an active area.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Linking distributed control placement to measurable stream ecological recovery.</li>
 <li>Characterizing subdaily rainfall extremes under warming for design use.</li>
-<li>Long-term field evaluation of green infrastructure hydrology and maintenance needs.</li>
+<li>Long term field evaluation of green infrastructure hydrology and maintenance needs.</li>
 <li>Optimization frameworks that integrate equity and procedural justice alongside cost and performance.</li>
-<li>Coupled surface-subsurface models capturing urban groundwater responses to infiltration.</li>
+<li>Coupled surface subsurface models capturing urban groundwater responses to infiltration.</li>
 </ol>
 `,
       },
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Soft garden soil', 'A forest floor', 'A surface like asphalt that water cannot pass through', 'A grassy field'],
         HIGH_SCHOOL: ['The pipes freeze solid', 'All sewage disappears', 'Stormwater and untreated sewage can overflow into rivers', 'Rain turns into drinking water'],
         UNDERGRADUATE: ['A railway for moving water', 'A single large detention pond', 'Several BMPs linked in series so each handles what it does best', 'A training course for engineers'],
-        GRADUATE: ['Rain falling on a roof', 'Snowmelt entering a stream', 'Any non-stormwater flow entering a storm sewer, such as a misconnected sewer line', 'Water leaving a rain garden'],
+        GRADUATE: ['Rain falling on a roof', 'Snowmelt entering a stream', 'Any nonstormwater flow entering a storm sewer, such as a misconnected sewer line', 'Water leaving a rain garden'],
         PHD: ['Building bigger pipes', 'Removing all sensors', 'Using sensors, forecasts and actuated valves to operate storage before and during storms', 'Letting ponds fill without any management'],
       },
       correctIndex: 2,
@@ -369,7 +369,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a swale?',
         HIGH_SCHOOL: 'Which practice uses roof space to hold rain?',
         UNDERGRADUATE: 'Why does BMP performance often decline over time?',
-        GRADUATE: 'What are co-benefits of green infrastructure?',
+        GRADUATE: 'What are cobenefits of green infrastructure?',
         PHD: 'Why is long-term green infrastructure performance a contested research question?',
       },
       options: {

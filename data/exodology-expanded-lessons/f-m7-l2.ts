@@ -115,7 +115,7 @@ Throughout, the Principle of Distributive Justice applies. Failure patterns fall
   ],
   keyTerms: [
     { term: 'Generation', definition: 'The production of electricity in power plants or other sources such as solar panels and wind turbines.' },
-    { term: 'Transmission', definition: 'The high-voltage network that carries electricity over long distances from generators to regions where it is used.' },
+    { term: 'Transmission', definition: 'The high voltage network that carries electricity over long distances from generators to regions where it is used.' },
     { term: 'Distribution', definition: 'The local network of lines, poles, transformers and cables that delivers electricity to homes and businesses.' },
     { term: 'Rolling Blackout', definition: 'A planned, rotating cut in power to groups of customers, used when demand exceeds supply to avoid a wider collapse.' },
     { term: 'Deferred Maintenance', definition: 'Postponing repairs or replacement of equipment to save money in the short term, which raises the risk of later failure.' }

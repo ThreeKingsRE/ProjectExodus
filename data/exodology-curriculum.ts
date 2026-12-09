@@ -55,12 +55,12 @@ export const exodologyGlossary = {
     level: 'applied'
   },
   'exit-compatible-governance': {
-    term: 'Exit-Compatible Governance',
+    term: 'Exit Compatible Governance',
     definition: 'Institutional structures designed to enable rather than prevent system departure.',
     level: 'strategic'
   },
   'post-exit-precarity': {
-    term: 'Post-Exit Precarity',
+    term: 'Post Exit Precarity',
     definition: 'The vulnerability and instability experienced after leaving an established system.',
     level: 'strategic'
   },
@@ -182,7 +182,7 @@ Each pillar is taught in one of the three courses.`
     duration: '15 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The Exodology Trinity represents the three interconnected competencies required for complete Exodology practice. Like a three-legged stool, removing any one leg causes the whole to fail. Understanding this structure helps learners see how the three learning paths connect and why all three are necessary for certification.`,
+      introduction: `The Exodology Trinity represents the three interconnected competencies required for complete Exodology practice. Like a three legged stool, removing any one leg causes the whole to fail. Understanding this structure helps learners see how the three learning paths connect and why all three are necessary for certification.`,
 
       sections: [
         {
@@ -349,8 +349,8 @@ Exodology offers one way to study, compare and improve these movements.`
 
       keyTakeaways: [
         'Multiple converging crises create conditions where exit becomes necessary',
-        'Reform faces structural limits in growth-dependent systems',
-        'Technology and knowledge-sharing make exit more accessible',
+        'Reform faces structural limits in growth dependent systems',
+        'Technology and knowledge sharing make exit more accessible',
         'Exit movements already exist across food, water, energy, and economic systems'
       ],
 
@@ -365,7 +365,7 @@ Exodology offers one way to study, compare and improve these movements.`
           author: 'World Bank',
           title: 'Groundswell: Preparing for Internal Climate Migration',
           year: 2018,
-          relevance: 'Projects climate-driven displacement and system stress'
+          relevance: 'Projects climate driven displacement and system stress'
         }
       ]
     },
@@ -408,7 +408,7 @@ Exodology offers one way to study, compare and improve these movements.`
         }
       ],
 
-      closingNote: 'Your responses are private and for your own reflection. They will inform how you engage with the rest of this curriculum. There are no wrong answers—only honest assessments of your current position.'
+      closingNote: 'Your responses are private and for your own reflection. They will inform how you engage with the rest of this curriculum. There are no wrong answers, only honest assessments of your current position.'
     },
     learningObjectives: [
       'Identify personal system dependencies',
@@ -425,7 +425,7 @@ Exodology offers one way to study, compare and improve these movements.`
     duration: '22 min',
     type: 'instruction' as const,
     content: {
-      introduction: `When systems fail to serve their purposes, communities face a choice about how to respond. This lesson maps the full spectrum of responses—from minor optimization to complete exit—and provides frameworks for determining which response is appropriate in different contexts.`,
+      introduction: `When systems fail to serve their purposes, communities face a choice about how to respond. This lesson maps the full spectrum of responses, from minor optimization to complete exit, and provides frameworks for determining which response is appropriate in different contexts.`,
 
       sections: [
         {
@@ -545,7 +545,7 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Reform is often the first and most appropriate response to system dysfunction. But reform has limits—structural constraints that prevent even the most determined reform efforts from succeeding. This lesson examines these limits and helps you recognize when you've reached them.`,
+      introduction: `Reform is often the first and most appropriate response to system dysfunction. But reform has limits, structural constraints that prevent even the most determined reform efforts from succeeding. This lesson examines these limits and helps you recognize when you've reached them.`,
 
       sections: [
         {
@@ -664,7 +664,7 @@ Is it easier to build an alternative than to fix the existing system? If yes, ex
           explanation: 'This is unplanned, chaotic system failure, not a chosen transition.'
         },
         {
-          scenario: 'A city installs water-efficient fixtures in all public buildings',
+          scenario: 'A city installs water efficient fixtures in all public buildings',
           response: 'Optimization',
           explanation: 'This improves efficiency within the existing water system structure.'
         },
@@ -676,10 +676,10 @@ Is it easier to build an alternative than to fix the existing system? If yes, ex
         {
           scenario: 'A community builds a microgrid while remaining connected to the main grid as backup',
           response: 'Exit (partial)',
-          explanation: 'This creates alternatives while maintaining some connection—a soft exodus.'
+          explanation: 'This creates alternatives while maintaining some connection, a soft exodus.'
         },
         {
-          scenario: 'A national healthcare system adopts new cost-control measures and expands coverage',
+          scenario: 'A national healthcare system adopts new cost control measures and expands coverage',
           response: 'Reform',
           explanation: 'This changes system parameters while maintaining the fundamental structure.'
         }
@@ -694,7 +694,7 @@ Is it easier to build an alternative than to fix the existing system? If yes, ex
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Collapse is not a response to choose but a fate to avoid. Understanding collapse—its characteristics, causes, and consequences—helps us appreciate why managed exit is preferable. This lesson examines collapse dynamics so we can recognize warning signs and act before collapse becomes inevitable.`,
+      introduction: `Collapse is not a response to choose but a fate to avoid. Understanding collapse, its characteristics, causes, and consequences, helps us appreciate why managed exit is preferable. This lesson examines collapse dynamics so we can recognize warning signs and act before collapse becomes inevitable.`,
 
       sections: [
         {
@@ -778,7 +778,7 @@ The goal is not to save failing systems but to enable dignified departure before
     duration: '15 min',
     type: 'interactive' as const,
     content: {
-      introduction: 'Apply your understanding of the response spectrum to real-world scenarios. For each case, analyze whether reform or exit is the more appropriate response, and justify your reasoning.',
+      introduction: 'Apply your understanding of the response spectrum to real world scenarios. For each case, analyze whether reform or exit is the more appropriate response, and justify your reasoning.',
       gameType: 'scenario-decision',
       scenarios: [
         {
@@ -797,7 +797,7 @@ The goal is not to save failing systems but to enable dignified departure before
             },
             {
               choice: 'Wait and see what happens',
-              analysis: 'This risks collapse—sudden closure without alternatives in place.',
+              analysis: 'This risks collapse, sudden closure without alternatives in place.',
               score: 1
             }
           ],
@@ -813,7 +813,7 @@ The goal is not to save failing systems but to enable dignified departure before
               score: 3
             },
             {
-              choice: 'Hybrid: Support both municipal repairs and household-level water independence',
+              choice: 'Hybrid: Support both municipal repairs and household level water independence',
               analysis: 'This reduces dependence on the centralized system while buying time for infrastructure investment.',
               score: 5
             },
@@ -823,7 +823,7 @@ The goal is not to save failing systems but to enable dignified departure before
               score: 2
             }
           ],
-          lesson: 'Complex systems often require hybrid approaches—reforming what can be reformed while building alternatives for those who can access them.'
+          lesson: 'Complex systems often require hybrid approaches, reforming what can be reformed while building alternatives for those who can access them.'
         },
         {
           title: 'The Corporate Sustainability Program',
@@ -859,11 +859,11 @@ The goal is not to save failing systems but to enable dignified departure before
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Understanding why people leave systems requires analyzing both the forces that push them out and the attractions that pull them toward alternatives. This dual-force model—borrowed from migration studies but adapted for Exodology—provides a framework for predicting, planning, and supporting system exits.`,
+      introduction: `Understanding why people leave systems requires analyzing both the forces that push them out and the attractions that pull them toward alternatives. This dual force model, borrowed from migration studies but adapted for Exodology, provides a framework for predicting, planning, and supporting system exits.`,
 
       sections: [
         {
-          title: 'The Push-Pull Framework',
+          title: 'The Push Pull Framework',
           content: `Every exit decision involves two sets of forces:
 
 **Push Factors**: Conditions within the current system that make staying difficult, painful, or impossible. These are the "away from" motivations.
@@ -943,7 +943,7 @@ This explains why people stay in clearly failing systems—not because they're u
           author: 'Lee, Everett S.',
           title: 'A Theory of Migration',
           year: 1966,
-          relevance: 'Foundational push-pull framework adapted for Exodology'
+          relevance: 'Foundational push pull framework adapted for Exodology'
         }
       ]
     },
@@ -951,7 +951,7 @@ This explains why people stay in clearly failing systems—not because they're u
       'Apply the push-pull framework to exit analysis',
       'Categorize exit motivations by type',
       'Calculate exit threshold factors',
-      'Use push-pull analysis in practice'
+      'Use push pull analysis in practice'
     ],
     keyTerms: [
       { term: 'Push Factors', definition: 'Conditions within a system that drive people to seek exit.' },
@@ -1216,7 +1216,7 @@ Understanding these costs helps plan transitions that maintain social support th
 
   'f-m3-l5': {
     id: 'f-m3-l5',
-    title: 'Drag-and-Drop: Mapping Exit Motivations',
+    title: 'Drag and Drop: Mapping Exit Motivations',
     duration: '12 min',
     type: 'game' as const,
     content: {
@@ -1253,7 +1253,7 @@ Understanding these costs helps plan transitions that maintain social support th
     duration: '22 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The Great Migration—the movement of six million African Americans from the rural South to northern and western cities between 1916 and 1970—represents one of history's most significant examples of mass system exit. Studying it illuminates patterns relevant to contemporary Exodology.`,
+      introduction: `The Great Migration, the movement of six million African Americans from the rural South to northern and western cities between 1916 and 1970, represents one of history's most significant examples of mass system exit. Studying it illuminates patterns relevant to contemporary Exodology.`,
 
       sections: [
         {
@@ -1356,7 +1356,7 @@ The Great Migration shows that exit can transform societies—but also that dest
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Humanity has undergone several major agricultural transitions—from foraging to cultivation, from subsistence to commercial farming, and from traditional to industrial agriculture. Each involved system exit at massive scale. Understanding these transitions informs contemporary food system Exodology.`,
+      introduction: `Humanity has undergone several major agricultural transitions, from foraging to cultivation, from subsistence to commercial farming, and from traditional to industrial agriculture. Each involved system exit at massive scale. Understanding these transitions informs contemporary food system Exodology.`,
 
       sections: [
         {
@@ -1448,11 +1448,11 @@ Agricultural Exodology applies lessons from historical transitions to contempora
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Energy transitions—from wood to coal, coal to oil, and now fossil fuels to renewables—represent system exits at societal scale. These transitions reshape economies, politics, and daily life. Understanding past energy transitions informs the current transition we must navigate.`,
+      introduction: `Energy transitions, from wood to coal, coal to oil, and now fossil fuels to renewables, represent system exits at societal scale. These transitions reshape economies, politics, and daily life. Understanding past energy transitions informs the current transition we must navigate.`,
 
       sections: [
         {
-          title: 'The Wood-to-Coal Transition',
+          title: 'The Wood to Coal Transition',
           content: `Britain's shift from wood to coal (16th-18th centuries) was the first fossil fuel transition:
 
 **The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass-making). Timber for construction and ships.
@@ -1468,7 +1468,7 @@ Agricultural Exodology applies lessons from historical transitions to contempora
 **Key Lesson**: Energy transitions reshape everything—economy, geography, politics, daily life.`
         },
         {
-          title: 'The Coal-to-Oil Transition',
+          title: 'The Coal to Oil Transition',
           content: `The 20th century shift from coal to oil transformed modernity:
 
 **The Coal System**: Coal powered factories, trains, ships, and home heating. Coal mining employed millions. Coal regions held political power.
@@ -1523,7 +1523,7 @@ Understanding these patterns helps navigate the transition we're in.`
       ],
 
       keyTakeaways: [
-        'Energy transitions are societal-scale system exits',
+        'Energy transitions are societal scale system exits',
         'Each transition has been faster than the previous',
         'Transitions create winners, losers, and unplanned consequences',
         'The current transition requires managed Exodology at unprecedented speed'
@@ -1543,7 +1543,7 @@ Understanding these patterns helps navigate the transition we're in.`
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Contemporary exit movements are emerging across food, energy, governance, and economic systems. These movements—often fragmented and small—represent the leading edge of 21st century Exodology. This lesson surveys the landscape.`,
+      introduction: `Contemporary exit movements are emerging across food, energy, governance, and economic systems. These movements, often fragmented and small, represent the leading edge of 21st century Exodology. This lesson surveys the landscape.`,
 
       sections: [
         {
@@ -1651,7 +1651,7 @@ These movements create spaces where different social rules apply.`
         { event: 'Great Migration begins', date: '1916', category: 'Social' },
         { event: 'Oil begins displacing coal in transportation', date: '~1920', category: 'Energy' },
         { event: 'Green Revolution transforms global agriculture', date: '~1960', category: 'Agricultural' },
-        { event: 'Back-to-the-land movement peaks', date: '~1970', category: 'Social' },
+        { event: 'Back to the land movement peaks', date: '~1970', category: 'Social' },
         { event: 'First community solar projects', date: '~1990', category: 'Energy' },
         { event: 'Local food movement goes mainstream', date: '~2005', category: 'Agricultural' }
       ],
@@ -1674,21 +1674,21 @@ These movements create spaces where different social rules apply.`
         },
         {
           title: 'The Seed and Genetic Dependency',
-          content: `Hybrid seeds don't breed true—farmers must buy new seed annually. GMO patents prohibit seed saving. Genetic diversity has collapsed as industrial varieties focus on yield over resilience. A handful of corporations control most commercial seed.`
+          content: `Hybrid seeds don't breed true, farmers must buy new seed annually. GMO patents prohibit seed saving. Genetic diversity has collapsed as industrial varieties focus on yield over resilience. A handful of corporations control most commercial seed.`
         },
         {
           title: 'The Water and Soil Dependency',
-          content: `Aquifer depletion, soil degradation, erosion, and salinization are mining the resource base. Industrial agriculture is consuming the foundations it depends on. This creates a slow-motion exit crisis.`
+          content: `Aquifer depletion, soil degradation, erosion, and salinization are mining the resource base. Industrial agriculture is consuming the foundations it depends on. This creates a slow motion exit crisis.`
         },
         {
           title: 'The Supply Chain Dependency',
-          content: `Just-in-time delivery means grocery stores hold days of inventory, not weeks. Global sourcing means problems anywhere affect everywhere. Concentration means disruption at one facility affects millions.`
+          content: `Just in time delivery means grocery stores hold days of inventory, not weeks. Global sourcing means problems anywhere affect everywhere. Concentration means disruption at one facility affects millions.`
         }
       ],
       keyTakeaways: [
         'Industrial agriculture depends on fossil fuels at every stage',
         'Seed and genetic dependencies create corporate control and fragility',
-        'Industrial methods deplete soil and water—their own resource base',
+        'Industrial methods deplete soil and water, their own resource base',
         'Long, concentrated supply chains create systemic vulnerability'
       ]
     },
@@ -1706,7 +1706,7 @@ These movements create spaces where different social rules apply.`
         { title: 'Supply Disruption Failures', content: `Energy shocks, input unavailability, weather events, transportation collapse, and labor gaps reveal brittleness beneath apparent abundance.` },
         { title: 'Economic Failure Modes', content: `Price volatility, farm debt crisis, consolidation death spiral, market access collapse, and subsidy dependency often precede physical failure.` },
         { title: 'Ecological Failure Modes', content: `Soil exhaustion, water depletion, pollinator collapse, pest explosions, and climate mismatch operate on longer timescales but are more fundamental.` },
-        { title: 'Cascade Failures', content: `Food-energy nexus, financial-physical nexus, ecological-economic nexus, and regional cascades are most dangerous because intervention points are unclear.` }
+        { title: 'Cascade Failures', content: `Food energy nexus, financial physical nexus, ecological economic nexus, and regional cascades are most dangerous because intervention points are unclear.` }
       ],
       keyTakeaways: ['Supply disruptions reveal hidden dependencies', 'Economic failures often precede physical failures', 'Ecological failures are slow but fundamental', 'Cascade failures are most dangerous']
     },
@@ -1719,10 +1719,10 @@ These movements create spaces where different social rules apply.`
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Food sovereignty—the right of peoples to define their own food systems—represents a comprehensive alternative to industrial food.`,
+      introduction: `Food sovereignty, the right of peoples to define their own food systems, represents a comprehensive alternative to industrial food.`,
       sections: [
         { title: 'What is Food Sovereignty?', content: `Food sovereignty goes beyond food security (having enough food) to controlling how food is produced, distributed, and consumed. It was introduced by La Vía Campesina (founded in 1993) at the 1996 World Food Summit and includes rights to define policy, prioritize local production, and control land, water, and seeds.` },
-        { title: 'Global Movements', content: `La Vía Campesina says it represents about 200 million farmers. MST in Brazil, National Family Farm Coalition in US, GRAIN, and Indigenous food sovereignty movements combine political advocacy with practical alternative-building.` },
+        { title: 'Global Movements', content: `La Vía Campesina says it represents about 200 million farmers. MST in Brazil, National Family Farm Coalition in US, GRAIN, and Indigenous food sovereignty movements combine political advocacy with practical alternative building.` },
         { title: 'Food Sovereignty in Practice', content: `Seed sovereignty through community seed banks, land access through trusts and reform, direct marketing through CSAs and farmers markets, agroecology, food policy councils, and cooperative processing.` },
         { title: 'Challenges', content: `Scale questions about feeding cities, affordability, knowledge gaps where industrial agriculture eroded or marginalized traditional knowledge, land access barriers, and policy environments favoring industrial production.` }
       ],
@@ -1743,7 +1743,7 @@ These movements create spaces where different social rules apply.`
         { instruction: 'List what you ate yesterday', prompt: 'Write down every food item consumed in the last 24 hours' },
         { instruction: 'Trace items backward', prompt: 'For 3 items, trace: Where did you get it? Where did the store get it? Where was it produced?' },
         { instruction: 'Identify dependencies', prompt: 'What systems does your food depend on? What would break first in a disruption?' },
-        { instruction: 'Rate your food autonomy', prompt: 'On a scale of 1-5, how able are you to meet food needs if supply chains failed for 2 weeks?' },
+        { instruction: 'Rate your food autonomy', prompt: 'On a scale of 1 to 5, how able are you to meet food needs if supply chains failed for 2 weeks?' },
         { instruction: 'Identify one exit opportunity', prompt: 'What is one realistic step to increase your food autonomy?' }
       ],
       completionRequirement: 'Complete all steps to finish this lesson'
@@ -1757,16 +1757,16 @@ These movements create spaces where different social rules apply.`
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Modern water systems seem invisible—turn the tap, water flows. But this invisibility masks deep dependencies and vulnerabilities.`,
+      introduction: `Modern water systems seem invisible, turn the tap, water flows. But this invisibility masks deep dependencies and vulnerabilities.`,
       sections: [
         { title: 'Centralized Water Infrastructure', content: `Source dependency on limited rivers or aquifers, treatment requiring power and chemicals, distribution through aging pipes, pressure requiring pumps, and centralized control by utilities and governments.` },
-        { title: 'Energy-Water Nexus', content: `Pumping and treating drinking water and wastewater accounts for roughly 2% of US energy use, by common estimates. Power plants need water for cooling. Climate change stresses both systems simultaneously.` },
+        { title: 'Energy Water Nexus', content: `Pumping and treating drinking water and wastewater accounts for roughly 2% of US energy use, by common estimates. Power plants need water for cooling. Climate change stresses both systems simultaneously.` },
         { title: 'Supply Dependencies', content: `Treatment requires chemicals, replacement parts, trained expertise, testing capacity, and continuous funding.` },
         { title: 'Climate Dependencies', content: `Systems were designed for historical precipitation. Climate change is shifting patterns. Snowpack is declining. Aquifers recharge slowly.` }
       ],
       keyTakeaways: ['Centralized infrastructure creates efficiency and vulnerability', 'Water and energy are deeply interdependent', 'Climate change threatens water systems']
     },
-    learningObjectives: ['Identify key dependencies in centralized water systems', 'Understand the energy-water nexus', 'Connect climate change to water system stress']
+    learningObjectives: ['Identify key dependencies in centralized water systems', 'Understand the energy water nexus', 'Connect climate change to water system stress']
   },
 
   'f-m6-l2': {
@@ -1775,12 +1775,12 @@ These movements create spaces where different social rules apply.`
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Water system failures have become increasingly visible—from Flint to Jackson to Cape Town.`,
+      introduction: `Water system failures have become increasingly visible, from Flint to Jackson to Cape Town.`,
       sections: [
-        { title: 'Flint, Michigan', content: `In 2014, Flint switched water sources to save money. The new source was more corrosive and lacked corrosion-control treatment, so lead leached from old pipes into the water. Infrastructure failure combined with governance failure and environmental racism. Years later, residents still don't trust tap water.` },
-        { title: 'Cape Town, South Africa', content: `Multi-year drought depleted reservoirs. "Day Zero" announced—the day taps would be turned off. Aggressive conservation reduced consumption 50%. Wealthy residents installed private storage while poorer households, many relying on shared standpipes, bore the hardest restrictions. Day Zero was ultimately avoided.` },
+        { title: 'Flint, Michigan', content: `In 2014, Flint switched water sources to save money. The new source was more corrosive and lacked corrosion control treatment, so lead leached from old pipes into the water. Infrastructure failure combined with governance failure and environmental racism. Years later, residents still don't trust tap water.` },
+        { title: 'Cape Town, South Africa', content: `Multiyear drought depleted reservoirs. "Day Zero" announced, the day taps would be turned off. Aggressive conservation reduced consumption 50%. Wealthy residents installed private storage while poorer households, many relying on shared standpipes, bore the hardest restrictions. Day Zero was ultimately avoided.` },
         { title: 'Jackson, Mississippi', content: `Flooding disabled the treatment plant, leaving much of the city's roughly 150,000 residents without reliable running water. Decades of underinvestment, population loss reducing tax base, and climate events created compounding failure.` },
-        { title: 'Patterns', content: `Infrastructure age, governance failures, environmental justice issues, climate stress as threat multiplier, slow-motion crises before acute events, and loss of trust once broken.` }
+        { title: 'Patterns', content: `Infrastructure age, governance failures, environmental justice issues, climate stress as threat multiplier, slow motion crises before acute events, and loss of trust once broken.` }
       ],
       keyTakeaways: ['Water failures combine infrastructure, governance, and environmental factors', 'Environmental justice shapes who experiences water crises', 'Climate change acts as threat multiplier']
     },
@@ -1793,11 +1793,11 @@ These movements create spaces where different social rules apply.`
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Water alternatives exist between complete grid-dependence and complete self-sufficiency. Water commons offer both resilience and justice.`,
+      introduction: `Water alternatives exist between complete grid dependence and complete self sufficiency. Water commons offer both resilience and justice.`,
       sections: [
-        { title: 'Household-Scale', content: `Rainwater harvesting, greywater systems, cisterns and storage, point-of-use treatment, and demand reduction through low-flow fixtures and efficient landscaping.` },
+        { title: 'Household-Scale', content: `Rainwater harvesting, greywater systems, cisterns and storage, point of use treatment, and demand reduction through low flow fixtures and efficient landscaping.` },
         { title: 'Community-Scale', content: `Community wells, spring development, cooperative water systems, community cisterns, constructed wetlands for treatment, and water user associations for governance.` },
-        { title: 'Water as Commons', content: `Resources managed collectively by communities rather than states or markets. Historical water commons and modern cooperatives continue traditions. Community governance, user-developed rules, need-based access, and sustainability as core value.` },
+        { title: 'Water as Commons', content: `Resources managed collectively by communities rather than states or markets. Historical water commons and modern cooperatives continue traditions. Community governance, user developed rules, need based access, and sustainability as core value.` },
         { title: 'Transition Strategies', content: `Start with resilience through emergency storage. Layer systems combining municipal with rainwater and greywater. Build community to spread costs. Advocate for water as a right. Learn skills now.` }
       ],
       keyTakeaways: ['Household measures provide resilience but have limits', 'Community scale achieves what individuals cannot', 'Water commons offer alternative to public and private models']
@@ -1815,7 +1815,7 @@ These movements create spaces where different social rules apply.`
       gameType: 'matching',
       pairs: [
         { scenario: 'Lead contamination after source switch', cause: 'Infrastructure age + governance failure' },
-        { scenario: 'Near-complete reservoir depletion', cause: 'Climate drought + demand growth' },
+        { scenario: 'Near complete reservoir depletion', cause: 'Climate drought + demand growth' },
         { scenario: 'Treatment plant disabled by flooding', cause: 'Infrastructure fragility + climate events' },
         { scenario: 'Aquifer requiring deeper wells', cause: 'Overpumping + slow recharge' }
       ],
@@ -1835,7 +1835,7 @@ These movements create spaces where different social rules apply.`
         { title: 'What Depends on the Grid', content: `Water systems, food refrigeration, communication, transportation (gas pumps need electricity), healthcare, finance, and heating/cooling. Modern life is electrified life.` },
         { title: 'Grid Vulnerabilities', content: `Generation concentration, transmission bottlenecks, aging infrastructure, cybersecurity risks, physical attack vulnerability, weather exposure, and fuel dependence.` },
         { title: 'Failure Examples', content: `Texas 2021: Cold caused failures across gas, coal, nuclear and wind generation, with gas the largest; hundreds died. California rolling blackouts from heat and wildfire. Puerto Rico 2017: Hurricane destroyed grid, restoration took nearly a year. Northeast 2003: Lines sagging into trees, unnoticed because an alarm system failed, cascaded into a blackout affecting about 50 million people.` },
-        { title: 'Cascade Dynamics', content: `Initial failure causes load redistribution, which causes overload, which causes more failures, leading to blackout. Recovery is complex—"black start" capability is limited.` }
+        { title: 'Cascade Dynamics', content: `Initial failure causes load redistribution, which causes overload, which causes more failures, leading to blackout. Recovery is complex, "black start" capability is limited.` }
       ],
       keyTakeaways: ['Nearly every system depends on the grid', 'Multiple vulnerability points exist', 'Cascade dynamics mean small failures become large']
     },
@@ -1866,7 +1866,7 @@ These movements create spaces where different social rules apply.`
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Decentralized energy alternatives offer exit from grid dependence. Microgrids represent a middle path between complete grid dependence and full off-grid living.`,
+      introduction: `Decentralized energy alternatives offer exit from grid dependence. Microgrids represent a middle path between complete grid dependence and full off grid living.`,
       sections: [
         { title: 'What is a Microgrid?', content: `A local energy system that can operate independently or connected to the main grid. Includes generation (solar, wind), storage (batteries), distribution, and controls.` },
         { title: 'Microgrid Benefits', content: `Resilience through islanding during outages. Local control over energy. Integration of renewables. Reduced transmission losses. Community economic benefits.` },
@@ -1908,8 +1908,8 @@ These movements create spaces where different social rules apply.`
       sections: [
         { title: 'Staying vs Leaving', content: `Arguments for staying: responsibility to improve from within, solidarity with those who cannot leave. Arguments for leaving: participation legitimizes harmful systems, resources could build alternatives, some systems cannot be reformed. Neither is automatically ethical.` },
         { title: 'The Lifeboat Problem', content: `The critique: exit movements often serve the privileged. Valid when exit requires resources most lack, exiters extract value, alternatives exclude the vulnerable. Less valid when exiters create replicable models and maintain solidarity. (Not to be confused with Garrett Hardin's 1974 "lifeboat ethics," which argued against aid; here the term names a critique of exit itself.)` },
-        { title: 'Responsibility to Those Who Stay', content: `Residual duty: obligations that persist after leaving. Forms include sharing knowledge, creating on-ramps for others, avoiding actions that harm those remaining, and advocacy for better conditions.` },
-        { title: 'When Exit is Obligatory', content: `Sometimes exit is required: when staying makes you complicit in serious harm, when participation enables continued harm, when self-preservation demands it, when exit models possibilities for others.` }
+        { title: 'Responsibility to Those Who Stay', content: `Residual duty: obligations that persist after leaving. Forms include sharing knowledge, creating on ramps for others, avoiding actions that harm those remaining, and advocacy for better conditions.` },
+        { title: 'When Exit is Obligatory', content: `Sometimes exit is required: when staying makes you complicit in serious harm, when participation enables continued harm, when self preservation demands it, when exit models possibilities for others.` }
       ],
       keyTakeaways: ['Both staying and leaving have ethical dimensions', 'Lifeboat critique is valid when exit serves only privileged', 'Residual duty persists after exit']
     },
@@ -1928,12 +1928,12 @@ These movements create spaces where different social rules apply.`
     content: {
       introduction: `Exiting a system doesn't end all obligations. This lesson examines what we owe to those who remain.`,
       sections: [
-        { title: 'Forms of Residual Duty', content: `Knowledge sharing about how to exit. Creating on-ramps for others to follow. Avoiding extraction that harms those remaining. Advocacy for improved conditions. Resource sharing across the exit divide.` },
+        { title: 'Forms of Residual Duty', content: `Knowledge sharing about how to exit. Creating on ramps for others to follow. Avoiding extraction that harms those remaining. Advocacy for improved conditions. Resource sharing across the exit divide.` },
         { title: 'Limits of Residual Duty', content: `You cannot save everyone. Your own wellbeing has value. Those remaining by choice bear less claim. Infinite obligation is paralyzing. Judgment is required, not just rules.` },
         { title: 'Practical Applications', content: `Document and share your exit process. Mentor those beginning exit. Maintain solidarity even after distance. Avoid actions that accelerate system decline for those still inside.` },
-        { title: 'When Duty Conflicts', content: `Sometimes duties conflict—self-preservation vs solidarity, helping many weakly vs few strongly. Ethical Exodology requires navigating these tensions thoughtfully.` }
+        { title: 'When Duty Conflicts', content: `Sometimes duties conflict, self preservation vs solidarity, helping many weakly vs few strongly. Ethical Exodology requires navigating these tensions thoughtfully.` }
       ],
-      keyTakeaways: ['Residual duty takes multiple forms', 'Limits exist—you cannot save everyone', 'Practical applications make duty concrete']
+      keyTakeaways: ['Residual duty takes multiple forms', 'Limits exist, you cannot save everyone', 'Practical applications make duty concrete']
     },
     learningObjectives: ['Identify forms of residual duty', 'Recognize limits of obligation', 'Apply duty in practical contexts']
   },
@@ -1969,8 +1969,8 @@ These movements create spaces where different social rules apply.`
           title: 'The Skilled Professional',
           description: 'You are a doctor in a rural community with few healthcare providers. You want to leave for a sustainable community elsewhere. The nearest replacement is 100 miles away.',
           options: [
-            { choice: 'Leave immediately—your life is your own', analysis: 'Autonomy is valid, but abandonment harms those depending on you.', score: 2 },
-            { choice: 'Stay forever—your community needs you', analysis: 'Self-sacrifice may be noble but isn\'t required and may lead to burnout.', score: 2 },
+            { choice: 'Leave immediately, your life is your own', analysis: 'Autonomy is valid, but abandonment harms those depending on you.', score: 2 },
+            { choice: 'Stay forever, your community needs you', analysis: 'Self sacrifice may be noble but isn\'t required and may lead to burnout.', score: 2 },
             { choice: 'Plan transition: train replacements, then leave', analysis: 'Balances autonomy with residual duty.', score: 5 }
           ]
         },
@@ -2008,20 +2008,20 @@ These movements create spaces where different social rules apply.`
   // MODULE 9: Barriers to Exit
   'f-m9-l1': {
     id: 'f-m9-l1',
-    title: 'Psychological Lock-in',
+    title: 'Psychological Lock in',
     duration: '20 min',
     type: 'instruction' as const,
     content: {
       introduction: `Even when exit is possible and desirable, psychological factors keep people in failing systems. Understanding these barriers is essential for designing effective exits.`,
       sections: [
         { title: 'Cognitive Biases', content: `Status quo bias: preference for current state. Sunk cost fallacy: continuing because of past investment. Loss aversion: losses loom larger than equivalent gains. Normalcy bias: assuming current conditions will continue.` },
-        { title: 'Identity Lock-in', content: `When identity is tied to a system (I am a coal miner, I am a corporate employee), exit threatens identity. Exit requires becoming someone new, which is psychologically challenging.` },
+        { title: 'Identity Lock in', content: `When identity is tied to a system (I am a coal miner, I am a corporate employee), exit threatens identity. Exit requires becoming someone new, which is psychologically challenging.` },
         { title: 'Fear and Uncertainty', content: `Fear of the unknown exceeds fear of known problems. Uncertainty about alternatives creates paralysis. Risk aversion prevents action even when current path is riskier.` },
         { title: 'Learned Helplessness', content: `Repeated inability to affect change creates belief that change is impossible. People stop trying even when opportunities exist. Systems can create helplessness intentionally.` }
       ],
       keyTakeaways: ['Cognitive biases favor staying in current systems', 'Identity attachment creates psychological exit costs', 'Fear and uncertainty create paralysis', 'Learned helplessness must be overcome']
     },
-    learningObjectives: ['Identify cognitive biases affecting exit', 'Understand identity lock-in', 'Recognize learned helplessness patterns']
+    learningObjectives: ['Identify cognitive biases affecting exit', 'Understand identity lock in', 'Recognize learned helplessness patterns']
   },
 
   'f-m9-l2': {
@@ -2034,7 +2034,7 @@ These movements create spaces where different social rules apply.`
       sections: [
         { title: 'Social Ties', content: `Family, friends, and community create attachment to place and system. Exit often means leaving relationships. The more embedded, the higher the exit cost.` },
         { title: 'Cultural Norms', content: `Cultures define acceptable life paths. Exit may violate norms about success, responsibility, or belonging. Social sanctions follow norm violations.` },
-        { title: 'Stigma', content: `Exiters may face stigma—seen as dropouts, failures, or abandoners. Stigma creates social cost that must be weighed against exit benefits.` },
+        { title: 'Stigma', content: `Exiters may face stigma, seen as dropouts, failures, or abandoners. Stigma creates social cost that must be weighed against exit benefits.` },
         { title: 'Information Control', content: `Systems control information about alternatives. Exit options may be unknown, understated, or actively discredited. Information asymmetry favors staying.` }
       ],
       keyTakeaways: ['Social ties create attachment and exit costs', 'Cultural norms define acceptable paths', 'Stigma creates additional exit costs', 'Information control shapes perceived options']
@@ -2044,20 +2044,20 @@ These movements create spaces where different social rules apply.`
 
   'f-m9-l3': {
     id: 'f-m9-l3',
-    title: 'Economic Lock-in Mechanisms',
+    title: 'Economic Lock in Mechanisms',
     duration: '18 min',
     type: 'instruction' as const,
     content: {
       introduction: `Economic structures often create intentional exit barriers. Understanding these mechanisms reveals how systems maintain participation despite dysfunction.`,
       sections: [
-        { title: 'Debt and Obligation', content: `Student loans, mortgages, and consumer debt create obligations that require system participation to service. Debt is a lock-in mechanism.` },
+        { title: 'Debt and Obligation', content: `Student loans, mortgages, and consumer debt create obligations that require system participation to service. Debt is a lock in mechanism.` },
         { title: 'Benefits Tied to Participation', content: `Health insurance tied to employment. Pensions requiring years of service. Social security requiring wage history. Benefits become chains.` },
         { title: 'Credential Requirements', content: `Professional credentials valid only within systems. Licenses that don't transfer. Skills that aren't valued in alternative contexts.` },
         { title: 'Exit Costs', content: `Penalties for early withdrawal from contracts. Relocation costs. Transition periods without income. Exit is made expensive.` }
       ],
       keyTakeaways: ['Debt creates forced system participation', 'Benefits tied to participation become chains', 'Credentials may not transfer', 'Exit costs are often intentionally created']
     },
-    learningObjectives: ['Identify economic lock-in mechanisms', 'Understand how benefits become barriers', 'Recognize intentional exit cost creation']
+    learningObjectives: ['Identify economic lock in mechanisms', 'Understand how benefits become barriers', 'Recognize intentional exit cost creation']
   },
 
   'f-m9-l4': {
@@ -2070,9 +2070,9 @@ These movements create spaces where different social rules apply.`
       gameType: 'guided-exercise',
       steps: [
         { instruction: 'Choose a system you might want to exit', prompt: 'Select: employment, housing, food system, energy system, or other' },
-        { instruction: 'Assess psychological barriers', prompt: 'Rate 1-5: Status quo bias, identity attachment, fear of unknown, learned helplessness' },
-        { instruction: 'Assess social barriers', prompt: 'Rate 1-5: Relationship ties, cultural norm pressure, potential stigma, information gaps' },
-        { instruction: 'Assess economic barriers', prompt: 'Rate 1-5: Debt obligations, benefit dependencies, credential limits, exit costs' },
+        { instruction: 'Assess psychological barriers', prompt: 'Rate 1 to 5: Status quo bias, identity attachment, fear of unknown, learned helplessness' },
+        { instruction: 'Assess social barriers', prompt: 'Rate 1 to 5: Relationship ties, cultural norm pressure, potential stigma, information gaps' },
+        { instruction: 'Assess economic barriers', prompt: 'Rate 1 to 5: Debt obligations, benefit dependencies, credential limits, exit costs' },
         { instruction: 'Identify the biggest barrier', prompt: 'Which single barrier is most significant? What would it take to address it?' }
       ],
       completionRequirement: 'Complete full assessment'
@@ -2086,16 +2086,16 @@ These movements create spaces where different social rules apply.`
     duration: '18 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Not all exits are wise. Sometimes exit is premature—reform is still possible, alternatives aren't ready, or conditions don't warrant departure.`,
+      introduction: `Not all exits are wise. Sometimes exit is premature, reform is still possible, alternatives aren't ready, or conditions don't warrant departure.`,
       sections: [
-        { title: 'Signs Reform is Still Viable', content: `Genuine decision-making power is available. Resources exist for change. Leadership is open to reform. Structural barriers haven't calcified. Time exists to implement change.` },
+        { title: 'Signs Reform is Still Viable', content: `Genuine decision making power is available. Resources exist for change. Leadership is open to reform. Structural barriers haven't calcified. Time exists to implement change.` },
         { title: 'Alternatives Not Ready', content: `Exit destination doesn't yet exist or function. Transition path is unclear. Resources for transition are insufficient. Knowledge gaps remain unfilled.` },
         { title: 'Costs Exceed Benefits', content: `What's lost in exit exceeds what's gained. Relationships, resources, or position can't be replaced. The exit destination isn't actually better.` },
         { title: 'Timing Matters', content: `The same exit can be premature now but appropriate later. Windows open and close. Patience is sometimes strategic.` }
       ],
       keyTakeaways: ['Reform viability should be honestly assessed', 'Exit requires ready alternatives', 'Costs and benefits must be weighed', 'Timing matters strategically']
     },
-    learningObjectives: ['Recognize when reform remains viable', 'Assess alternative readiness', 'Calculate exit cost-benefit']
+    learningObjectives: ['Recognize when reform remains viable', 'Assess alternative readiness', 'Calculate exit cost benefit']
   },
 
   'f-m10-l2': {
@@ -2118,7 +2118,7 @@ These movements create spaces where different social rules apply.`
 
   'f-m10-l3': {
     id: 'f-m10-l3',
-    title: 'The Stay-and-Fight Option',
+    title: 'The Stay and Fight Option',
     duration: '15 min',
     type: 'instruction' as const,
     content: {
@@ -2145,10 +2145,10 @@ These movements create spaces where different social rules apply.`
       scenarios: [
         {
           title: 'The Reformable Institution',
-          description: 'You work at a university with problematic investment policies. Student and faculty pressure has achieved some changes. More campaigns are planned. You\'re considering leaving for an already-sustainable institution.',
+          description: 'You work at a university with problematic investment policies. Student and faculty pressure has achieved some changes. More campaigns are planned. You\'re considering leaving for an already sustainable institution.',
           options: [
             { choice: 'Leave for the sustainable institution', analysis: 'Your talents serve better there, but removes a voice for change.', score: 3 },
-            { choice: 'Stay and continue reform campaigns', analysis: 'Reform seems possible here—your presence may matter.', score: 4 },
+            { choice: 'Stay and continue reform campaigns', analysis: 'Reform seems possible here, your presence may matter.', score: 4 },
             { choice: 'Set a timeline: stay 2 more years, then reassess', analysis: 'Strategic patience with exit option preserved.', score: 5 }
           ]
         }
@@ -2169,7 +2169,7 @@ These movements create spaces where different social rules apply.`
         { title: 'The Core Framework', content: `Exodology studies ethical exit from failing systems. The Trinity of Literacy, Application, and Stewardship guides practice. Exit exists on a spectrum from optimization through reform to exit to collapse.` },
         { title: 'Understanding Why People Leave', content: `Push factors drive people out; pull factors attract them to alternatives. Exit occurs when push + pull > inertia + barriers. Economic, social, environmental, and existential factors all matter.` },
         { title: 'System Analysis', content: `Food, water, and energy systems have deep dependencies that create vulnerability. Understanding failure modes helps anticipate crises. Alternatives exist across these domains.` },
-        { title: 'Ethical Navigation', content: `Exit has ethical dimensions: responsibilities to those who stay, avoiding harmful patterns, knowing when not to exit. Barriers—psychological, social, economic—must be understood and addressed.` }
+        { title: 'Ethical Navigation', content: `Exit has ethical dimensions: responsibilities to those who stay, avoiding harmful patterns, knowing when not to exit. Barriers, psychological, social, economic, must be understood and addressed.` }
       ],
       keyTakeaways: ['Exodology provides a coherent framework for understanding exit', 'Multiple factors determine when and how to exit', 'System analysis reveals vulnerabilities and alternatives', 'Ethics guides responsible exit practice']
     },
@@ -2193,10 +2193,10 @@ These movements create spaces where different social rules apply.`
         { front: 'System Collapse', back: 'Unplanned, chaotic disintegration of a system.' },
         { front: 'Residual Duty', back: 'Obligations to those who remain after you exit.' },
         { front: 'Food Sovereignty', back: 'Community control over food systems, not just access to food.' },
-        { front: 'Water Commons', back: 'Community-controlled water resources managed collectively.' },
+        { front: 'Water Commons', back: 'Community controlled water resources managed collectively.' },
         { front: 'Microgrid', back: 'Local energy system that can operate independently.' },
-        { front: 'Psychological Lock-in', back: 'Cognitive biases and fears that prevent exit.' },
-        { front: 'The Exodology Trinity', back: 'Literacy, Application, and Stewardship—the three pillars.' }
+        { front: 'Psychological Lock in', back: 'Cognitive biases and fears that prevent exit.' },
+        { front: 'The Exodology Trinity', back: 'Literacy, Application, and Stewardship, the three pillars.' }
       ],
       completionRequirement: 'Score 90% or higher'
     }
@@ -2208,10 +2208,10 @@ These movements create spaces where different social rules apply.`
     duration: '30 min',
     type: 'interactive' as const,
     content: {
-      introduction: 'Apply all frameworks to a comprehensive real-world case.',
+      introduction: 'Apply all frameworks to a comprehensive real world case.',
       gameType: 'guided-exercise',
       steps: [
-        { instruction: 'Read the case', prompt: 'A coastal community faces rising seas, declining fisheries, and an aging population. Young people are leaving. Infrastructure is deteriorating. Tourism—the main economy—is declining as climate impacts increase.' },
+        { instruction: 'Read the case', prompt: 'A coastal community faces rising seas, declining fisheries, and an aging population. Young people are leaving. Infrastructure is deteriorating. Tourism, the main economy, is declining as climate impacts increase.' },
         { instruction: 'Analyze push and pull factors', prompt: 'What\'s pushing people to consider exit? What might pull them to alternatives?' },
         { instruction: 'Map dependencies', prompt: 'What systems does this community depend on? What are the vulnerabilities?' },
         { instruction: 'Evaluate response options', prompt: 'Is reform possible? What would exit look like? What would prevent collapse?' },
@@ -2251,7 +2251,7 @@ export const appliedLessons = {
     duration: '25 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Before you can exit a system, you must understand how you depend on it. Dependency mapping is the foundational skill of Applied Exodology—the ability to visualize, analyze, and prioritize the connections that bind you to systems. This lesson teaches the core methodology.`,
+      introduction: `Before you can exit a system, you must understand how you depend on it. Dependency mapping is the foundational skill of Applied Exodology, the ability to visualize, analyze, and prioritize the connections that bind you to systems. This lesson teaches the core methodology.`,
 
       sections: [
         {
@@ -2359,17 +2359,17 @@ Which dependencies should be addressed first based on criticality and feasibilit
         },
         {
           instruction: 'Identify core functions',
-          prompt: 'List 3-5 specific functions this system provides for you (e.g., "refrigerated food storage" not just "food")',
+          prompt: 'List 3 to 5 specific functions this system provides for you (e.g., "refrigerated food storage" not just "food")',
           example: 'For energy: lighting, heating, cooking, refrigeration, communication devices'
         },
         {
-          instruction: 'Trace first-layer dependencies',
+          instruction: 'Trace first layer dependencies',
           prompt: 'For each function, what immediate source provides it?',
           example: 'Lighting ← Electrical outlets ← Grid connection ← Utility company'
         },
         {
-          instruction: 'Trace second-layer dependencies',
-          prompt: 'Go one layer deeper: what does each first-layer source depend on?',
+          instruction: 'Trace second layer dependencies',
+          prompt: 'Go one layer deeper: what does each first layer source depend on?',
           example: 'Utility company ← Power plants ← Fuel supply (natural gas pipeline, coal delivery)'
         },
         {
@@ -2394,7 +2394,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
 
   'a-m1-l5': {
     id: 'a-m1-l5',
-    title: 'Drag-and-Drop: Dependency Classification',
+    title: 'Drag and Drop: Dependency Classification',
     duration: '12 min',
     type: 'game' as const,
     content: {
@@ -2408,7 +2408,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
         },
         {
           name: 'Critical / Low Friction',
-          description: 'Urgent and addressable - prioritize these',
+          description: 'Urgent and addressable, prioritize these',
           examples: ['Emergency food supplies', 'Basic lighting alternatives']
         },
         {
@@ -2418,7 +2418,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
         },
         {
           name: 'Non-Critical / Low Friction',
-          description: 'Easy wins - good for building momentum',
+          description: 'Easy wins, good for building momentum',
           examples: ['Rainwater collection for gardens', 'LED lighting conversion']
         }
       ],
@@ -2443,10 +2443,10 @@ Which dependencies should be addressed first based on criticality and feasibilit
     duration: '22 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Exit without an alternative is just chaos. The practical work of Exodology is building parallel systems—alternatives that can meet needs currently served by systems you're exiting.`,
+      introduction: `Exit without an alternative is just chaos. The practical work of Exodology is building parallel systems, alternatives that can meet needs currently served by systems you're exiting.`,
       sections: [
         { title: 'What Are Parallel Systems?', content: `Systems built alongside existing ones that can eventually replace them. The parallel system operates now, meeting real needs, while the old system continues. This allows gradual transition rather than sudden rupture.` },
-        { title: 'Design Principles', content: `Start with function, not form. Community-owned solar isn't interesting because it's solar—it's interesting because it provides energy without fossil fuels. Design for resilience over optimization. Optimize for maintainability by the community that will use it.` },
+        { title: 'Design Principles', content: `Start with function, not form. Community owned solar isn't interesting because it's solar, it's interesting because it provides energy without fossil fuels. Design for resilience over optimization. Optimize for maintainability by the community that will use it.` },
         { title: 'The Minimum Viable System', content: `Like minimum viable products, start with the smallest system that actually functions. A CSA with 10 members is a minimum viable food system. One home with solar and batteries is a minimum viable energy system. Start small, learn, expand.` },
         { title: 'Integration Points', content: `Where will the parallel system connect to the existing one during transition? How will people move between systems? Design for graceful interoperability.` }
       ],
@@ -2463,7 +2463,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Food is among the most fundamental human needs and one of the most actionable areas for building parallel systems.`,
       sections: [
-        { title: 'Production Alternatives', content: `Home gardens, community gardens, urban farms, small-scale farms, agroforestry, permaculture systems. Each provides food production at different scales with different resource requirements.` },
+        { title: 'Production Alternatives', content: `Home gardens, community gardens, urban farms, small scale farms, agroforestry, permaculture systems. Each provides food production at different scales with different resource requirements.` },
         { title: 'Distribution Alternatives', content: `CSAs, farmers markets, food hubs, community buying clubs, food cooperatives. These connect producers to consumers outside industrial supply chains.` },
         { title: 'Preservation and Processing', content: `Canning, fermenting, drying, freezing, root cellaring. Community kitchens for shared processing. These reduce dependence on industrial processing and extend seasons.` },
         { title: 'Seed and Knowledge Systems', content: `Seed libraries, seed exchanges, community seed banks. Farming knowledge sharing, mentorship programs. These preserve the foundational resources of food sovereignty.` }
@@ -2483,10 +2483,10 @@ Which dependencies should be addressed first based on criticality and feasibilit
       sections: [
         { title: 'Generation Alternatives', content: `Solar PV, small wind, micro-hydro, biomass. Each has different resource requirements and applicability. Solar is most broadly applicable; hydro needs water flow; biomass needs sustainable fuel supply.` },
         { title: 'Storage Solutions', content: `Batteries for short-term storage. Thermal mass and ice storage for daily heating and cooling; hydrogen for longer durations. Pumped hydro where terrain allows, though usually at utility rather than community scale. Storage is often more challenging than generation.` },
-        { title: 'Demand Reduction', content: `The cheapest watt is the one you don't use. Efficiency improvements, passive design, behavior change. Often more cost-effective than generation.` },
-        { title: 'Grid Relationship', content: `Complete off-grid, grid-tied with backup, community microgrid. Each has tradeoffs in cost, complexity, and resilience. Most situations benefit from hybrid approaches.` }
+        { title: 'Demand Reduction', content: `The cheapest watt is the one you don't use. Efficiency improvements, passive design, behavior change. Often more cost effective than generation.` },
+        { title: 'Grid Relationship', content: `Complete off grid, grid tied with backup, community microgrid. Each has tradeoffs in cost, complexity, and resilience. Most situations benefit from hybrid approaches.` }
       ],
-      keyTakeaways: ['Multiple generation technologies for different contexts', 'Storage is often the limiting factor', 'Demand reduction is most cost-effective', 'Hybrid grid relationships usually optimal']
+      keyTakeaways: ['Multiple generation technologies for different contexts', 'Storage is often the limiting factor', 'Demand reduction is most cost effective', 'Hybrid grid relationships usually optimal']
     },
     learningObjectives: ['Evaluate energy generation options', 'Understand storage requirements', 'Design hybrid energy systems']
   },
@@ -2500,13 +2500,13 @@ Which dependencies should be addressed first based on criticality and feasibilit
       introduction: `Water independence is challenging but essential for true resilience.`,
       sections: [
         { title: 'Source Alternatives', content: `Rainwater harvesting, well drilling, spring development. Each requires different conditions and has different costs. Rainwater works in most climates but is volume-limited, weak in arid regions and restricted in some jurisdictions; wells require groundwater; springs need specific geography.` },
-        { title: 'Treatment Options', content: `Filtration (sediment, carbon, ceramic), UV sterilization, ozone, chlorination. Multi-barrier approaches provide redundancy. Match treatment to contamination risks.` },
+        { title: 'Treatment Options', content: `Filtration (sediment, carbon, ceramic), UV sterilization, ozone, chlorination. Multibarrier approaches provide redundancy. Match treatment to contamination risks.` },
         { title: 'Greywater and Blackwater', content: `Greywater reuse for irrigation. Composting toilets eliminate blackwater, though the compost itself must be managed safely. Constructed wetlands for treatment. Closing loops reduces water demand.` },
-        { title: 'Community Scale', content: `Shared wells, community treatment, cooperative maintenance. Community scale reduces per-household cost and enables more sophisticated treatment.` }
+        { title: 'Community Scale', content: `Shared wells, community treatment, cooperative maintenance. Community scale reduces per household cost and enables more sophisticated treatment.` }
       ],
       keyTakeaways: ['Multiple source options with different requirements', 'Treatment must match contamination risks', 'Closing loops reduces water demand', 'Community scale enables better solutions']
     },
-    learningObjectives: ['Evaluate water source options', 'Design appropriate treatment systems', 'Apply water-loop closure principles']
+    learningObjectives: ['Evaluate water source options', 'Design appropriate treatment systems', 'Apply water loop closure principles']
   },
 
   'a-m2-l5': {
@@ -2536,12 +2536,12 @@ Which dependencies should be addressed first based on criticality and feasibilit
     duration: '22 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The transition itself—moving from current systems to alternatives—is often the most challenging part. This lesson teaches transition path design.`,
+      introduction: `The transition itself, moving from current systems to alternatives, is often the most challenging part. This lesson teaches transition path design.`,
       sections: [
         { title: 'Mapping the Gap', content: `Current state → desired state. What's the gap? Resources needed, skills to develop, infrastructure to build, relationships to form. Map the gap comprehensively.` },
         { title: 'Sequencing', content: `What must happen first? Dependencies between steps. Critical path analysis. Some steps unlock others; identify these enablers.` },
         { title: 'Resource Staging', content: `When will resources be needed? Financial planning for transition costs. Skill development timing. Material acquisition sequence.` },
-        { title: 'Fallback Points', content: `What if transition stalls? Identify stable intermediate states. Design off-ramps where you can pause. Never burn bridges before alternatives are proven.` }
+        { title: 'Fallback Points', content: `What if transition stalls? Identify stable intermediate states. Design off ramps where you can pause. Never burn bridges before alternatives are proven.` }
       ],
       keyTakeaways: ['Map the gap between current and desired states', 'Sequence steps based on dependencies', 'Stage resources for when they are needed', 'Design fallback points for stalled transitions']
     },
@@ -2574,9 +2574,9 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Transitions rarely succeed alone. Building effective transition teams accelerates exit and provides resilience.`,
       sections: [
-        { title: 'Team Composition', content: `Skills needed: technical, financial, social, emotional. Roles: builders, connectors, sustainers. Diversity of perspective improves problem-solving.` },
+        { title: 'Team Composition', content: `Skills needed: technical, financial, social, emotional. Roles: builders, connectors, sustainers. Diversity of perspective improves problem solving.` },
         { title: 'Team Formation', content: `Start with trusted relationships. Expand through shared work. Vet through small commitments before large ones. Build trust before crisis.` },
-        { title: 'Team Dynamics', content: `Clear communication norms. Decision-making processes. Conflict resolution methods. Burnout prevention. Teams that last are intentionally maintained.` },
+        { title: 'Team Dynamics', content: `Clear communication norms. Decision making processes. Conflict resolution methods. Burnout prevention. Teams that last are intentionally maintained.` },
         { title: 'Network Effects', content: `Teams connected to other teams multiply capacity. Build networks, not just teams. Share learning across groups.` }
       ],
       keyTakeaways: ['Teams need diverse skills and roles', 'Build trust through small commitments', 'Maintain teams intentionally', 'Network teams for greater impact']
@@ -2613,7 +2613,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Individual exits are limited. Collective exit multiplies capacity and creates systemic change. This lesson teaches community organizing for Exodology.`,
       sections: [
-        { title: 'Why Collective Exit?', content: `Shared infrastructure reduces per-person costs. Collective action changes systems individuals can't. Community provides support through difficulties. Many exits only make sense at community scale.` },
+        { title: 'Why Collective Exit?', content: `Shared infrastructure reduces per person costs. Collective action changes systems individuals can't. Community provides support through difficulties. Many exits only make sense at community scale.` },
         { title: 'Organizing Principles', content: `Start with shared concerns, not ideology. Build relationships before asking for commitment. Move at the speed of trust. Power comes from relationships, not just ideas.` },
         { title: 'Entry Points', content: `Find issues where exit makes sense to people already. Utility rate increases, food access gaps, water concerns. Connect Exodology to felt needs.` },
         { title: 'Building Commitment', content: `Graduated engagement: attend → participate → contribute → lead. Don't ask for large commitments before small ones. Celebrate small wins to build momentum.` }
@@ -2629,12 +2629,12 @@ Which dependencies should be addressed first based on criticality and feasibilit
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Cooperatives—enterprises owned and governed by their members—provide legal and organizational structures for collective exit.`,
+      introduction: `Cooperatives, enterprises owned and governed by their members, provide legal and organizational structures for collective exit.`,
       sections: [
         { title: 'Types of Cooperatives', content: `Consumer co-ops (members are customers), worker co-ops (members are employees), producer co-ops (members are producers), housing co-ops (members are residents), multi-stakeholder co-ops (multiple types).` },
-        { title: 'Cooperative Principles', content: `Voluntary membership, democratic control, member economic participation, autonomy, education, cooperation among cooperatives, concern for community. These distinguish co-ops from other business forms.` },
+        { title: 'Cooperative Principles', content: `Voluntary membership, democratic control, member economic participation, autonomy, education, cooperation among cooperatives, concern for community. These distinguish cooperatives from other business forms.` },
         { title: 'Legal Considerations', content: `State laws vary on cooperative formation. Some states have strong cooperative statutes; others require workarounds. Legal structure affects governance, liability, and taxation.` },
-        { title: 'Cooperative Development', content: `Feasibility study, organizing committee, business plan, legal formation, capitalization, launch. Development typically takes 1-3 years.` }
+        { title: 'Cooperative Development', content: `Feasibility study, organizing committee, business plan, legal formation, capitalization, launch. Development typically takes 1 to 3 years.` }
       ],
       keyTakeaways: ['Multiple cooperative types for different purposes', 'Cooperative principles guide governance', 'Legal structure varies by state', 'Development requires patient process']
     },
@@ -2647,12 +2647,12 @@ Which dependencies should be addressed first based on criticality and feasibilit
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Commons—shared resources governed by communities—offer alternatives to both market and state. Understanding commons governance enables collective exit.`,
+      introduction: `Commons, shared resources governed by communities, offer alternatives to both market and state. Understanding commons governance enables collective exit.`,
       sections: [
-        { title: 'What Are Commons?', content: `Resources managed collectively by user communities. Can be natural (water, forests), cultural (knowledge, creative works), or infrastructural (shared tools, spaces). Not unregulated—they have rules, but rules made by users.` },
+        { title: 'What Are Commons?', content: `Resources managed collectively by user communities. Can be natural (water, forests), cultural (knowledge, creative works), or infrastructural (shared tools, spaces). Not unregulated, they have rules, but rules made by users.` },
         { title: 'Ostrom\'s Principles', content: `Elinor Ostrom identified 8 principles for successful commons: defined boundaries, fit between rules and conditions, collective choice, monitoring, graduated sanctions, conflict resolution, recognition by external authorities, nested enterprises.` },
         { title: 'Modern Commons', content: `Open source software, Wikipedia, community land trusts, tool libraries, makerspaces. New commons emerge when communities claim collective governance.` },
-        { title: 'Designing for Commons', content: `Clear boundaries for who is included. Rules that match local conditions. Member participation in rule-making. Monitoring and enforcement by community. Conflict resolution mechanisms.` }
+        { title: 'Designing for Commons', content: `Clear boundaries for who is included. Rules that match local conditions. Member participation in rule making. Monitoring and enforcement by community. Conflict resolution mechanisms.` }
       ],
       keyTakeaways: ['Commons are shared resources with community governance', 'Ostrom\'s principles guide sustainable commons', 'Modern commons include digital and physical resources', 'Design requires attention to boundaries, rules, and enforcement']
     },
@@ -2661,19 +2661,19 @@ Which dependencies should be addressed first based on criticality and feasibilit
 
   'a-m4-l4': {
     id: 'a-m4-l4',
-    title: 'Scenario: Community Food Co-op',
+    title: 'Scenario: Community Food Cooperative',
     duration: '15 min',
     type: 'interactive' as const,
     content: {
-      introduction: 'Apply organizing and cooperative principles to develop a community food co-op.',
+      introduction: 'Apply organizing and cooperative principles to develop a community food cooperative.',
       gameType: 'scenario-decision',
       scenarios: [
         {
           title: 'Initial Organizing',
-          description: 'You want to start a food co-op in your neighborhood. Several people are interested but commitments vary.',
+          description: 'You want to start a food cooperative in your neighborhood. Several people are interested but commitments vary.',
           options: [
-            { choice: 'Hold a public meeting and ask for founding member commitments', analysis: 'Too early—you need relationships first.', score: 2 },
-            { choice: 'Start a buying club with 5-10 committed people to test the concept', analysis: 'Graduated engagement—build proof of concept before expansion.', score: 5 },
+            { choice: 'Hold a public meeting and ask for founding member commitments', analysis: 'Too early, you need relationships first.', score: 2 },
+            { choice: 'Start a buying club with 5-10 committed people to test the concept', analysis: 'Graduated engagement, build proof of concept before expansion.', score: 5 },
             { choice: 'Write a detailed business plan and seek funding', analysis: 'Planning before organizing may produce plans nobody owns.', score: 2 }
           ]
         },
@@ -2701,9 +2701,9 @@ Which dependencies should be addressed first based on criticality and feasibilit
       introduction: `Economic security is often the biggest barrier to exit. This lesson addresses personal economic transition strategies.`,
       sections: [
         { title: 'Reducing Exit Costs', content: `Debt reduction expands exit options. Lower fixed costs reduce income requirements. Skills that transfer across contexts increase options. Relationship capital provides safety nets.` },
-        { title: 'Building Transition Capital', content: `Financial reserves for transition period. Skills for alternative livelihoods. Equipment and tools for self-provisioning. Knowledge of alternative systems.` },
+        { title: 'Building Transition Capital', content: `Financial reserves for transition period. Skills for alternative livelihoods. Equipment and tools for self provisioning. Knowledge of alternative systems.` },
         { title: 'Income Diversification', content: `Multiple income streams reduce dependence on any single source. Some income from exited systems during transition. Some income from alternative systems. Gradual shift of balance.` },
-        { title: 'Expense Restructuring', content: `Which expenses support exit? (tools, skills) Which oppose it? (debt service, high fixed costs) Restructure toward exit-supporting expenses.` }
+        { title: 'Expense Restructuring', content: `Which expenses support exit? (tools, skills) Which oppose it? (debt service, high fixed costs) Restructure toward exit supporting expenses.` }
       ],
       keyTakeaways: ['Reduce exit costs through debt reduction and lower fixed costs', 'Build capital in multiple forms', 'Diversify income across systems', 'Restructure expenses toward exit support']
     },
@@ -2721,11 +2721,11 @@ Which dependencies should be addressed first based on criticality and feasibilit
         { title: 'Solidarity Economy', content: `Economic practices prioritizing people and planet over profit. Includes cooperatives, community land trusts, local currencies, time banks, mutual aid.` },
         { title: 'Local and Complementary Currencies', content: `Community currencies keep wealth local. Time banks exchange labor directly. LETS (Local Exchange Trading Systems) create credit within communities.` },
         { title: 'Gift Economy', content: `Giving without expectation of direct return. Builds relationships and community. Works at neighborhood scale. Platforms like Buy Nothing groups facilitate.` },
-        { title: 'Commons-Based Production', content: `Open source, creative commons, community-owned infrastructure. Produce collectively, share freely. Wikipedia and Linux as examples.` }
+        { title: 'Commons Based Production', content: `Open source, creative commons, community owned infrastructure. Produce collectively, share freely. Wikipedia and Linux as examples.` }
       ],
-      keyTakeaways: ['Solidarity economy prioritizes people and planet', 'Local currencies keep wealth circulating locally', 'Gift economy builds community', 'Commons-based production shares freely']
+      keyTakeaways: ['Solidarity economy prioritizes people and planet', 'Local currencies keep wealth circulating locally', 'Gift economy builds community', 'Commons based production shares freely']
     },
-    learningObjectives: ['Identify solidarity economy practices', 'Understand complementary currency systems', 'Apply gift economy principles', 'Participate in commons-based production']
+    learningObjectives: ['Identify solidarity economy practices', 'Understand complementary currency systems', 'Apply gift economy principles', 'Participate in commons based production']
   },
 
   'a-m5-l3': {
@@ -2737,8 +2737,8 @@ Which dependencies should be addressed first based on criticality and feasibilit
       introduction: 'Develop a personal financial plan for your exit transition.',
       gameType: 'guided-exercise',
       steps: [
-        { instruction: 'Assess current financial position', prompt: 'Income, expenses, debts, assets, skills-as-assets' },
-        { instruction: 'Identify exit-opposing elements', prompt: 'What debts, expenses, or dependencies constrain exit?' },
+        { instruction: 'Assess current financial position', prompt: 'Income, expenses, debts, assets, skills as assets' },
+        { instruction: 'Identify exit opposing elements', prompt: 'What debts, expenses, or dependencies constrain exit?' },
         { instruction: 'Estimate transition costs', prompt: 'What will the exit itself cost? Timeline to functional alternative?' },
         { instruction: 'Plan transition capital', prompt: 'How much reserve is needed? How will you build it?' },
         { instruction: 'Design income bridge', prompt: 'How will income flow during transition? From which systems?' },
@@ -2759,7 +2759,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
       sections: [
         { title: 'Skill Categories', content: `Production skills (growing, making, building), maintenance skills (repair, preservation), social skills (organizing, teaching, mediating), systems skills (design, planning, troubleshooting).` },
         { title: 'Skill Assessment', content: `What skills do you have? What skills does exit require? Gap analysis. Prioritization by criticality and difficulty.` },
-        { title: 'Skill Development', content: `Learning pathways: formal training, apprenticeship, self-teaching, learning-by-doing. Different skills require different approaches.` },
+        { title: 'Skill Development', content: `Learning pathways: formal training, apprenticeship, self teaching, learning by doing. Different skills require different approaches.` },
         { title: 'Community Skill Networks', content: `No one needs all skills. Skill sharing within communities. Identify and develop complementary skills. Teach what you know.` }
       ],
       keyTakeaways: ['Skills span production, maintenance, social, and systems categories', 'Gap analysis identifies learning priorities', 'Different skills require different learning approaches', 'Community skill networks reduce individual burden']
@@ -2912,7 +2912,7 @@ Individual exit affects one household. National exit affects millions, including
 The strategic exodologist understands how to apply principles across scales and recognizes when scale-specific considerations require different approaches.`
         },
         {
-          title: 'Multi-Scale Strategy',
+          title: 'Multi Scale Strategy',
           content: `Effective strategic Exodology often works across multiple scales simultaneously:
 
 **Bottom-Up**: Individual and community exits create models that larger scales can adopt. The first solar homes enabled the solar industry.
@@ -2937,7 +2937,7 @@ A comprehensive exit strategy considers how actions at one scale affect possibil
           author: 'Geels, Frank W.',
           title: 'Technological Transitions and System Innovations',
           year: 2005,
-          relevance: 'Multi-level perspective on sociotechnical transitions'
+          relevance: 'Multilevel perspective on sociotechnical transitions'
         },
         {
           author: 'IPCC',
@@ -2961,7 +2961,7 @@ A comprehensive exit strategy considers how actions at one scale affect possibil
     duration: '25 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Large-scale exits raise profound questions of justice: Who gets to exit? Who bears the costs? How do we protect those who cannot leave? This lesson introduces justice frameworks specifically adapted for Exodology practice, ensuring that transitions are not just effective but fair.`,
+      introduction: `Large scale exits raise profound questions of justice: Who gets to exit? Who bears the costs? How do we protect those who cannot leave? This lesson introduces justice frameworks specifically adapted for Exodology practice, ensuring that transitions are not just effective but fair.`,
 
       sections: [
         {
@@ -3007,7 +3007,7 @@ The critique is less valid when exits:
 Strategic exodologists must honestly assess whether their exits are lifeboats or ladders.`
         },
         {
-          title: 'Justice-Centered Exit Design',
+          title: 'Justice Centered Exit Design',
           content: `Design exits with justice at the center:
 
 **Access**: Who can participate in this exit? What barriers exist? How can they be reduced?
@@ -3028,7 +3028,7 @@ Every exit plan should include explicit answers to these questions.`
         'Exit capability is unequally distributed; justice requires addressing this',
         'Key concepts include exit equity, transition burden, and procedural justice',
         'The "lifeboats" critique challenges exits that serve only the privileged',
-        'Justice-centered design asks: access, voice, burdens, benefits, responsibility'
+        'Justice centered design asks: access, voice, burdens, benefits, responsibility'
       ],
 
       references: [
@@ -3068,14 +3068,14 @@ Every exit plan should include explicit answers to these questions.`
     content: {
       introduction: `Policy shapes the landscape of exit possibility. Some policies enable exit; others block it. Strategic exodologists understand policy levers and how to move them.`,
       sections: [
-        { title: 'Exit-Enabling Policies', content: `Right-to-repair laws enable technology exit. Net metering enables energy exit. Land use policy affects food system exit. Cooperative formation laws affect economic exit.` },
-        { title: 'Exit-Blocking Policies', content: `Utility monopolies block energy alternatives. Zoning blocks food production. Licensing blocks economic alternatives. Debt policy creates lock-in.` },
-        { title: 'Policy Advocacy', content: `Identify blocking policies. Build coalitions for change. Frame exit-enabling policies in terms policymakers understand. Work at local, state, and federal levels.` },
-        { title: 'Prefigurative Policy', content: `Some communities create their own policy environments. Intentional communities with internal governance. Cooperatives with member-determined policies. Working within constraints while advocating for change.` }
+        { title: 'Exit Enabling Policies', content: `Right to repair laws enable technology exit. Net metering enables energy exit. Land use policy affects food system exit. Cooperative formation laws affect economic exit.` },
+        { title: 'Exit Blocking Policies', content: `Utility monopolies block energy alternatives. Zoning blocks food production. Licensing blocks economic alternatives. Debt policy creates lock in.` },
+        { title: 'Policy Advocacy', content: `Identify blocking policies. Build coalitions for change. Frame exit enabling policies in terms policymakers understand. Work at local, state, and federal levels.` },
+        { title: 'Prefigurative Policy', content: `Some communities create their own policy environments. Intentional communities with internal governance. Cooperatives with member determined policies. Working within constraints while advocating for change.` }
       ],
       keyTakeaways: ['Policy enables or blocks exit', 'Advocacy can shift policy environment', 'Prefigurative approaches create alternative policy environments', 'Work at multiple policy levels']
     },
-    learningObjectives: ['Identify exit-enabling and blocking policies', 'Develop policy advocacy strategies', 'Apply prefigurative policy approaches']
+    learningObjectives: ['Identify exit enabling and blocking policies', 'Develop policy advocacy strategies', 'Apply prefigurative policy approaches']
   },
 
   's-m2-l2': {
@@ -3086,14 +3086,14 @@ Every exit plan should include explicit answers to these questions.`
     content: {
       introduction: `How we govern transitions matters as much as what we transition to. This lesson explores governance models appropriate for different scales.`,
       sections: [
-        { title: 'Small-Scale Governance', content: `Consensus for small groups. Modified consensus with fallbacks. Sociocracy for nested circles. Holacracy for organizational structure. Match governance to group size and culture.` },
-        { title: 'Community-Scale Governance', content: `Town meetings, participatory budgeting, citizen assemblies. Representative structures with accountability. Hybrid approaches combining direct and representative democracy.` },
-        { title: 'Multi-Scale Governance', content: `Subsidiarity: decide at lowest appropriate level. Nested governance linking scales. Bioregional organization following ecological boundaries.` },
-        { title: 'Transition Governance', content: `Governance for transition differs from steady-state. Need for quick decisions during crisis. Balance of speed and participation. Temporary structures with sunset clauses.` }
+        { title: 'Small Scale Governance', content: `Consensus for small groups. Modified consensus with fallbacks. Sociocracy for nested circles. Holacracy for organizational structure. Match governance to group size and culture.` },
+        { title: 'Community Scale Governance', content: `Town meetings, participatory budgeting, citizen assemblies. Representative structures with accountability. Hybrid approaches combining direct and representative democracy.` },
+        { title: 'Multi Scale Governance', content: `Subsidiarity: decide at lowest appropriate level. Nested governance linking scales. Bioregional organization following ecological boundaries.` },
+        { title: 'Transition Governance', content: `Governance for transition differs from steady state. Need for quick decisions during crisis. Balance of speed and participation. Temporary structures with sunset clauses.` }
       ],
-      keyTakeaways: ['Match governance to scale', 'Multiple models exist for each scale', 'Subsidiarity guides level of decision-making', 'Transition may require special governance']
+      keyTakeaways: ['Match governance to scale', 'Multiple models exist for each scale', 'Subsidiarity guides level of decision making', 'Transition may require special governance']
     },
-    learningObjectives: ['Select appropriate governance models', 'Design multi-scale governance', 'Apply transition-specific governance']
+    learningObjectives: ['Select appropriate governance models', 'Design multiscale governance', 'Apply transition-specific governance']
   },
 
   's-m2-l3': {
@@ -3111,16 +3111,16 @@ Every exit plan should include explicit answers to these questions.`
           options: [
             { choice: 'File a regulatory complaint', analysis: 'Regulatory process is slow and utility has resources to fight.', score: 2 },
             { choice: 'Build coalition with environmental and ratepayer groups for legislation', analysis: 'Coalition building creates political power for systemic change.', score: 5 },
-            { choice: 'Focus on individual rooftop solar which isn\'t restricted', analysis: 'Avoids the fight but doesn\'t solve community-scale problem.', score: 3 }
+            { choice: 'Focus on individual rooftop solar which isn\'t restricted', analysis: 'Avoids the fight but doesn\'t solve community scale problem.', score: 3 }
           ]
         },
         {
           title: 'Food Production',
-          description: 'Zoning prohibits backyard chickens and front-yard gardens in your city.',
+          description: 'Zoning prohibits backyard chickens and front yard gardens in your city.',
           options: [
             { choice: 'Seek variance for your property', analysis: 'Solves individual problem but doesn\'t change policy.', score: 2 },
             { choice: 'Organize neighbors to petition for zoning amendment', analysis: 'Collective action changes policy for everyone.', score: 5 },
-            { choice: 'Move to a less restrictive area', analysis: 'Individual exit—may be appropriate but doesn\'t help community.', score: 3 }
+            { choice: 'Move to a less restrictive area', analysis: 'Individual exit, may be appropriate but doesn\'t help community.', score: 3 }
           ]
         }
       ],
@@ -3135,7 +3135,7 @@ Every exit plan should include explicit answers to these questions.`
     duration: '25 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Regional transitions—at the city, county, or bioregional level—require different approaches than individual or community exits.`,
+      introduction: `Regional transitions, at the city, county, or bioregional level, require different approaches than individual or community exits.`,
       sections: [
         { title: 'Regional Assessment', content: `Regional dependency mapping. Critical infrastructure analysis. Stakeholder mapping. Political landscape assessment. What are the unique vulnerabilities and opportunities of this region?` },
         { title: 'Regional Strategy', content: `Identify early adopter communities. Build demonstration projects. Create regional networks. Develop scalable models. Sequence interventions for cascade effects.` },
@@ -3153,14 +3153,14 @@ Every exit plan should include explicit answers to these questions.`
     duration: '22 min',
     type: 'instruction' as const,
     content: {
-      introduction: `The largest transitions—national energy policy, global food systems—require understanding dynamics that operate beyond regional scope.`,
+      introduction: `The largest transitions, national energy policy, global food systems, require understanding dynamics that operate beyond regional scope.`,
       sections: [
         { title: 'National Transition Dynamics', content: `Policy at national scale. Industrial policy and transition. Labor market implications. International trade considerations. National infrastructure.` },
         { title: 'Global Transition Dynamics', content: `International coordination challenges. Climate agreements as exit frameworks. Global supply chain transformation. Technology transfer. International justice.` },
-        { title: 'Multi-Level Alignment', content: `How local exits contribute to national/global transition. How national/global frameworks enable local exits. Aligning action across scales.` },
-        { title: 'Strategic Positioning', content: `Where can individuals and communities influence large-scale transitions? Leverage points. Movement building. Coalition strategies.` }
+        { title: 'Multi Level Alignment', content: `How local exits contribute to national/global transition. How national/global frameworks enable local exits. Aligning action across scales.` },
+        { title: 'Strategic Positioning', content: `Where can individuals and communities influence large scale transitions? Leverage points. Movement building. Coalition strategies.` }
       ],
-      keyTakeaways: ['National transitions involve industrial and labor policy', 'Global transitions require international coordination', 'Multi-level alignment is essential', 'Strategic positioning identifies leverage points']
+      keyTakeaways: ['National transitions involve industrial and labor policy', 'Global transitions require international coordination', 'Multilevel alignment is essential', 'Strategic positioning identifies leverage points']
     },
     learningObjectives: ['Understand national transition dynamics', 'Analyze global transition challenges', 'Align action across scales', 'Position for maximum leverage']
   },
@@ -3176,8 +3176,8 @@ Every exit plan should include explicit answers to these questions.`
       sections: [
         { title: 'What Stewards Do', content: `Provide frameworks for thinking about exit. Share knowledge of alternatives. Facilitate transition planning. Connect people with resources and networks. Support through difficulties.` },
         { title: 'Steward Ethics', content: `Never push exit on those not ready. Respect autonomy in decisions. Maintain confidentiality. Acknowledge limits of knowledge. Refer when appropriate.` },
-        { title: 'Steward Development', content: `Deep knowledge through personal exit experience. Broad knowledge across domains. Facilitation and coaching skills. Self-care and sustainability.` },
-        { title: 'Steward Networks', content: `No steward knows everything. Networks of mutual support and referral. Collective learning and knowledge sharing. Regional and domain-specific networks.` }
+        { title: 'Steward Development', content: `Deep knowledge through personal exit experience. Broad knowledge across domains. Facilitation and coaching skills. Self care and sustainability.` },
+        { title: 'Steward Networks', content: `No steward knows everything. Networks of mutual support and referral. Collective learning and knowledge sharing. Regional and domain specific networks.` }
       ],
       keyTakeaways: ['Stewards guide others through transitions', 'Ethics require respect for autonomy', 'Development requires experience and skills', 'Networks extend individual capacity']
     },
@@ -3193,11 +3193,11 @@ Every exit plan should include explicit answers to these questions.`
       introduction: `Stewards use facilitation and coaching to help others navigate exit without imposing solutions.`,
       sections: [
         { title: 'Exit Coaching', content: `Help clients identify their own motivations. Facilitate dependency mapping. Support option exploration. Assist transition planning. Provide accountability without judgment.` },
-        { title: 'Group Facilitation', content: `Guide community exit discussions. Facilitate decision-making processes. Manage conflict. Build consensus or navigate disagreement. Document and track progress.` },
+        { title: 'Group Facilitation', content: `Guide community exit discussions. Facilitate decision making processes. Manage conflict. Build consensus or navigate disagreement. Document and track progress.` },
         { title: 'Common Challenges', content: `Clients who want to be told what to do. Groups stuck in analysis paralysis. Conflict that threatens to derail process. Unrealistic expectations. Burnout.` },
-        { title: 'Self-Care for Stewards', content: `Boundaries on time and emotional investment. Supervision and peer support. Personal practice and renewal. Knowing when to step back.` }
+        { title: 'Self Care for Stewards', content: `Boundaries on time and emotional investment. Supervision and peer support. Personal practice and renewal. Knowing when to step back.` }
       ],
-      keyTakeaways: ['Coaching elicits client wisdom', 'Facilitation guides groups', 'Common challenges require preparation', 'Self-care enables sustainable service']
+      keyTakeaways: ['Coaching elicits client wisdom', 'Facilitation guides groups', 'Common challenges require preparation', 'Self care enables sustainable service']
     },
     learningObjectives: ['Apply coaching techniques', 'Facilitate group processes', 'Navigate common challenges', 'Practice self-care']
   },
@@ -3215,16 +3215,16 @@ Every exit plan should include explicit answers to these questions.`
           title: 'The Eager Exiter',
           description: 'A client wants to quit their job and move to an ecovillage immediately. They have debt, no savings, and haven\'t visited any communities.',
           options: [
-            { choice: 'Support their excitement and help them plan the move', analysis: 'Ignores red flags—this exit is premature.', score: 1 },
+            { choice: 'Support their excitement and help them plan the move', analysis: 'Ignores red flags, this exit is premature.', score: 1 },
             { choice: 'Tell them it\'s a bad idea and they should wait', analysis: 'Imposes judgment rather than facilitating reflection.', score: 2 },
-            { choice: 'Ask questions that help them examine their readiness', analysis: 'Coaching approach—help them discover what they need.', score: 5 }
+            { choice: 'Ask questions that help them examine their readiness', analysis: 'Coaching approach, help them discover what they need.', score: 5 }
           ]
         },
         {
           title: 'The Stuck Group',
-          description: 'A community group has been discussing a food co-op for two years. They keep researching but never decide anything.',
+          description: 'A community group has been discussing a food cooperative for two years. They keep researching but never decide anything.',
           options: [
-            { choice: 'Present a detailed plan for them to adopt', analysis: 'Takes over rather than facilitating—may create dependence.', score: 2 },
+            { choice: 'Present a detailed plan for them to adopt', analysis: 'Takes over rather than facilitating, may create dependence.', score: 2 },
             { choice: 'Help them identify what would make them ready to decide', analysis: 'Facilitates their process while addressing the block.', score: 5 },
             { choice: 'Tell them they\'re overthinking it and should just start', analysis: 'May be true but doesn\'t address underlying hesitation.', score: 3 }
           ]
@@ -3243,14 +3243,14 @@ Every exit plan should include explicit answers to these questions.`
     content: {
       introduction: `Teaching Exodology extends its reach. Effective education design ensures knowledge transfers and multiplies.`,
       sections: [
-        { title: 'Learner-Centered Design', content: `Start with learner needs, not content. What do learners need to be able to do? What knowledge supports those abilities? What experiences develop that knowledge?` },
+        { title: 'Learner Centered Design', content: `Start with learner needs, not content. What do learners need to be able to do? What knowledge supports those abilities? What experiences develop that knowledge?` },
         { title: 'Experiential Methods', content: `Exodology is learned by doing, not just studying. Simulations, projects, fieldwork. Reflection on experience. Learning from failure.` },
         { title: 'Scaffolding Complexity', content: `Foundation before application before strategy. Simple before complex. Concrete before abstract. Build on what learners already know.` },
         { title: 'Assessment for Learning', content: `How do learners know they\'re progressing? Demonstrations of capability, not just knowledge tests. Feedback that guides improvement.` }
       ],
       keyTakeaways: ['Design from learner needs', 'Emphasize experiential learning', 'Scaffold from simple to complex', 'Assess capability, not just knowledge']
     },
-    learningObjectives: ['Apply learner-centered design', 'Create experiential activities', 'Scaffold learning appropriately', 'Design meaningful assessment']
+    learningObjectives: ['Apply learner centered design', 'Create experiential activities', 'Scaffold learning appropriately', 'Design meaningful assessment']
   },
 
   's-m6-l2': {
@@ -3280,10 +3280,10 @@ Every exit plan should include explicit answers to these questions.`
     content: {
       introduction: `Individual exits add up to movement. Understanding movement dynamics helps strategic exodologists contribute to larger change.`,
       sections: [
-        { title: 'Movement Characteristics', content: `Shared identity and framing. Networks of individuals and organizations. Collective action toward change. Cultural production and meaning-making. Movement infrastructure.` },
+        { title: 'Movement Characteristics', content: `Shared identity and framing. Networks of individuals and organizations. Collective action toward change. Cultural production and meaning making. Movement infrastructure.` },
         { title: 'Movement Strategy', content: `Theory of change: how does change happen? Target analysis: who can deliver change? Tactic selection: what actions advance the goal? Escalation: how to build power over time?` },
         { title: 'Movement Roles', content: `Different people play different roles: organizers, spokespeople, researchers, supporters. Movement ecology includes diverse organizations. Find your role.` },
-        { title: 'Movement Sustainability', content: `Movements burn out. Care for participants. Celebrate victories. Sustainable pace. Long-term thinking.` }
+        { title: 'Movement Sustainability', content: `Movements burn out. Care for participants. Celebrate victories. Sustainable pace. Long term thinking.` }
       ],
       keyTakeaways: ['Exits aggregate into movement', 'Movement strategy guides collective action', 'Diverse roles and organizations needed', 'Sustainability requires intentional care']
     },
@@ -3300,12 +3300,12 @@ Every exit plan should include explicit answers to these questions.`
       sections: [
         { title: 'Framing Effects', content: `The same action can be framed as abandonment or transformation, as dropping out or stepping up. Frames shape perception and response.` },
         { title: 'Narrative Structure', content: `Effective narratives have characters, conflict, and resolution. Who are the characters in exit stories? What is the conflict? What resolution is sought?` },
-        { title: 'Counter-Narratives', content: `Dominant narratives frame exit as failure. Counter-narratives frame exit as courage, responsibility, innovation. Identify dominant frames and construct alternatives.` },
-        { title: 'Story-Based Strategy', content: `Battles of the story: who is telling what story to whom? Story of self, us, and now. Using stories strategically while maintaining authenticity.` }
+        { title: 'Counter-Narratives', content: `Dominant narratives frame exit as failure. Counter narratives frame exit as courage, responsibility, innovation. Identify dominant frames and construct alternatives.` },
+        { title: 'Story Based Strategy', content: `Battles of the story: who is telling what story to whom? Story of self, us, and now. Using stories strategically while maintaining authenticity.` }
       ],
-      keyTakeaways: ['Framing shapes perception and response', 'Narrative structure makes stories compelling', 'Counter-narratives challenge dominant frames', 'Story-based strategy uses narrative intentionally']
+      keyTakeaways: ['Framing shapes perception and response', 'Narrative structure makes stories compelling', 'Counter narratives challenge dominant frames', 'Story based strategy uses narrative intentionally']
     },
-    learningObjectives: ['Analyze framing effects', 'Construct compelling narratives', 'Develop counter-narratives', 'Apply story-based strategy']
+    learningObjectives: ['Analyze framing effects', 'Construct compelling narratives', 'Develop counter narratives', 'Apply story based strategy']
   },
 
   // MODULE 8: Long-Term Thinking
@@ -3354,9 +3354,9 @@ Every exit plan should include explicit answers to these questions.`
     content: {
       introduction: `This lesson integrates all Strategic Exodology concepts into a coherent stewardship framework.`,
       sections: [
-        { title: 'The Strategic Toolkit', content: `Scaling, justice, policy, regional/global transitions, stewardship, teaching, movement building, long-term thinking. These tools enable systemic change.` },
+        { title: 'The Strategic Toolkit', content: `Scaling, justice, policy, regional/global transitions, stewardship, teaching, movement building, long term thinking. These tools enable systemic change.` },
         { title: 'Steward as Linchpin', content: `Strategic exodologists connect scales: individual to community to region to world. Connect timescales: immediate to generational. Connect domains: food, energy, water, economy.` },
-        { title: 'Finding Your Work', content: `Where are you called to serve? What scale? What domain? What role—facilitator, teacher, organizer, builder? What is yours to do?` },
+        { title: 'Finding Your Work', content: `Where are you called to serve? What scale? What domain? What role, facilitator, teacher, organizer, builder? What is yours to do?` },
         { title: 'The Path Forward', content: `Exodology as ongoing practice. Continuous learning. Community of practitioners. The work of a lifetime.` }
       ],
       keyTakeaways: ['Strategic tools enable systemic change', 'Stewards connect scales, times, and domains', 'Find your particular contribution', 'Exodology is lifelong practice']
@@ -3416,9 +3416,9 @@ Every exit plan should include explicit answers to these questions.`
         { question: 'What is your particular contribution to Exodology?', guidance: 'Consider your skills, circumstances, calling.' },
         { question: 'What exits are you personally committed to pursuing?', guidance: 'Be specific about systems and timelines.' },
         { question: 'How will you continue developing as a practitioner?', guidance: 'Consider learning, practice, community.' },
-        { question: 'What is your vision for a post-exit world?', guidance: 'What are we exiting toward, not just from?' }
+        { question: 'What is your vision for a postexit world?', guidance: 'What are we exiting toward, not just from?' }
       ],
-      closingNote: 'You have completed the full Exodology curriculum. You are now equipped for literacy, application, and stewardship. The work begins—the work of a lifetime, the work of generations, the work of building the world we need.'
+      closingNote: 'You have completed the full Exodology curriculum. You are now equipped for literacy, application, and stewardship. The work begins, the work of a lifetime, the work of generations, the work of building the world we need.'
     }
   }
 }
@@ -3465,7 +3465,7 @@ export const moduleAssessments = {
           'The legal permission to exit a contract'
         ],
         correctAnswer: 1,
-        explanation: 'Exit capability refers to the structural capacity—resources, alternatives, knowledge, and support—that enable departure from a system.'
+        explanation: 'Exit capability refers to the structural capacity, resources, alternatives, knowledge, and support, that enable departure from a system.'
       },
       {
         question: 'According to Exodology, why is managed exit preferable to collapse?',
@@ -3531,7 +3531,7 @@ The population is aging, with many chronic conditions requiring ongoing care. Th
 export const strategicCapstone = {
   title: 'Complete Exodology Transition Plan',
   description: 'Design a comprehensive transition plan for a community, region, or sector that demonstrates mastery of all Strategic Exodology competencies.',
-  duration: '3-4 weeks',
+  duration: '3 to 4 weeks',
 
   phases: [
     {
@@ -3544,7 +3544,7 @@ export const strategicCapstone = {
         'Assess current exit capability',
         'Document stakeholders and their interests'
       ],
-      deliverable: 'System Diagnosis Report (3-5 pages)'
+      deliverable: 'System Diagnosis Report (3 to 5 pages)'
     },
     {
       phase: 2,
@@ -3556,7 +3556,7 @@ export const strategicCapstone = {
         'Identify resource requirements',
         'Plan for hybrid/partial exit phases'
       ],
-      deliverable: 'Exit Strategy Document (5-7 pages)'
+      deliverable: 'Exit Strategy Document (5 to 7 pages)'
     },
     {
       phase: 3,
@@ -3568,7 +3568,7 @@ export const strategicCapstone = {
         'Plan for backlash and resistance',
         'Address vulnerable populations'
       ],
-      deliverable: 'Risk and Equity Report (3-5 pages)'
+      deliverable: 'Risk and Equity Report (3 to 5 pages)'
     },
     {
       phase: 4,
@@ -3576,11 +3576,11 @@ export const strategicCapstone = {
       tasks: [
         'Design governance structure for transition',
         'Develop stakeholder engagement plan',
-        'Create long-term stewardship framework',
+        'Create long term stewardship framework',
         'Plan for adaptive management',
         'Define success metrics and monitoring'
       ],
-      deliverable: 'Governance Plan (3-5 pages)'
+      deliverable: 'Governance Plan (3 to 5 pages)'
     },
     {
       phase: 5,

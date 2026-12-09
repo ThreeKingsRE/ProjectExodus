@@ -76,7 +76,7 @@ The image of a fully self-sufficient individual who can do everything is appeali
 Equity matters here. Access to training is unequal, and some skills, such as care work and organizing, are often undervalued even when they hold groups together. A fair skill network recognizes these contributions and makes learning accessible to people with less time and money.`
       },
       {
-        title: 'Skills, Failure and Re-entry',
+        title: 'Skills, Failure and Reentry',
         content: `Skills connect directly to the rest of this module. When an alternative system shows the warning signs of failure discussed earlier, the presence or absence of maintenance, troubleshooting and mediation skills often decides whether it can be repaired or must be abandoned.
 
 Skills also shape re-entry. A household returning to conventional systems after an exit that did not work out loses much of its investment in equipment and infrastructure, but keeps what it has learned. Skills in repair, food production, accounting or organizing are often valued in mainstream employment and community life as well. This is one reason to choose, where possible, skills that transfer across contexts, as the lesson on personal economic transition suggested.

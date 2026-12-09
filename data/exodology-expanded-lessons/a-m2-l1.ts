@@ -98,7 +98,7 @@ Three implications follow for practice.
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Explains feedback, resilience and the trade-off between efficiency and resilience that underlies designing for resilience over optimization.',
+        relevance: 'Explains feedback, resilience and the trade off between efficiency and resilience that underlies designing for resilience over optimization.',
         url: 'https://openlibrary.org/works/OL3737036W'
       },
       {

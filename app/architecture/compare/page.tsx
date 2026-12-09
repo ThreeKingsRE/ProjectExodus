@@ -43,7 +43,7 @@ export default function CompareMainPage() {
     ? 'Featured: Bracing Systems'
     : 'Featured: The Three Greek Orders'
   const defaultDescription = activeCategory === 'structural'
-    ? 'Start here with lateral force resisting systems - essential for earthquake and wind engineering'
+    ? 'Start here with lateral force resisting systems, essential for earthquake and wind engineering'
     : 'Start here with the most fundamental comparison in Classical architecture'
 
   return (

@@ -17,7 +17,7 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     UNDERGRADUATE:
       'A complete introduction to renewable energy systems, from photovoltaic physics and wind aerodynamics to hydro, ocean, geothermal, bioenergy and hydrogen. The book covers storage technologies, grid integration, microgrids and distributed generation, then efficiency in transport and buildings. The final parts examine energy policy, project finance and equity, and the planning challenges of a resilient transition.',
     GRADUATE:
-      'This volume treats renewable energy as an integrated system. It moves from resource assessment and conversion technologies (solar, wind, hydro, marine, geothermal, bioenergy, hydrogen) to storage economics, grid stability, distributed and microgrid architectures, and demand-side efficiency in transport and buildings. It closes with policy design, financing structures, distributional equity and resilience planning for the energy transition.',
+      'This volume treats renewable energy as an integrated system. It moves from resource assessment and conversion technologies (solar, wind, hydro, marine, geothermal, bioenergy, hydrogen) to storage economics, grid stability, distributed and microgrid architectures, and demand side efficiency in transport and buildings. It closes with policy design, financing structures, distributional equity and resilience planning for the energy transition.',
     PHD:
       'An advanced survey of renewable energy science, engineering and governance. It examines conversion limits and resource variability across solar, wind, hydro, marine, geothermal, bioenergy and hydrogen pathways; storage and flexibility in high-renewable grids; and decarbonisation of transport and the built environment. The closing parts address open research questions in market design, finance, energy justice and resilient transition modelling.',
   },
@@ -31,7 +31,7 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     UNDERGRADUATE:
       'An introduction to sustainable water management across the full cycle: rainwater harvesting, storm water and green infrastructure, treatment and reuse, and groundwater. The book covers irrigation efficiency and aquaculture, watershed ecosystems and conservation, sensing and data systems, and water policy, economics and governance. It ends with integrated approaches to water security, climate adaptation and urban water futures.',
     GRADUATE:
-      'This volume treats water as a coupled human and natural system. It covers decentralised supply and green infrastructure, treatment and reuse technologies, groundwater management, agricultural water efficiency and aquaculture, ecosystem services, and monitoring and data infrastructure. Its final parts address pricing, allocation and governance, the water–energy–food nexus, traditional knowledge, and planning for water security under climate change.',
+      'This volume treats water as a coupled human and natural system. It covers decentralised supply and green infrastructure, treatment and reuse technologies, groundwater management, agricultural water efficiency and aquaculture, ecosystem services, and monitoring and data infrastructure. Its final parts address pricing, allocation and governance, the water to energy to food nexus, traditional knowledge, and planning for water security under climate change.',
     PHD:
       'An advanced treatment of water systems science and governance. It examines hydrological processes and decentralised supply, advanced treatment and potable reuse, aquifer management, irrigation and aquaculture efficiency, and ecosystem services. The closing parts take up open questions in water economics and institutional design, nexus modelling, the integration of traditional knowledge, and resilience of water systems under climate uncertainty.',
   },
@@ -43,11 +43,11 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     HIGH_SCHOOL:
       'Regenerative agriculture rebuilds the soil instead of using it up. This book starts with soil health, then covers cover crops, rotation and reduced tillage, composting, agroforestry and perennial crops, and livestock grazing that works with the land. It finishes with natural pest and water management, biodiversity, and the economics, seeds and carbon that keep regenerative farms going.',
     UNDERGRADUATE:
-      'An introduction to regenerative agricultural systems, grounded in soil science. The book covers soil biology and structure, cover cropping, rotation and conservation tillage, composting and organic matter, agroforestry and perennial systems, and managed grazing. Later parts examine integrated pest and water management, biodiversity, farm economics, seed systems, carbon accounting and landscape-scale design.',
+      'An introduction to regenerative agricultural systems, grounded in soil science. The book covers soil biology and structure, cover cropping, rotation and conservation tillage, composting and organic matter, agroforestry and perennial systems, and managed grazing. Later parts examine integrated pest and water management, biodiversity, farm economics, seed systems, carbon accounting and landscape scale design.',
     GRADUATE:
-      'This volume examines regenerative agriculture as an ecological and economic system. It covers soil biogeochemistry and structure, cover crop and rotation design, tillage regimes, compost and organic matter dynamics, agroforestry and perennial polycultures, and adaptive grazing. It closes with integrated pest and water management, on-farm biodiversity, enterprise economics, seed sovereignty, soil carbon measurement and landscape planning.',
+      'This volume examines regenerative agriculture as an ecological and economic system. It covers soil biogeochemistry and structure, cover crop and rotation design, tillage regimes, compost and organic matter dynamics, agroforestry and perennial polycultures, and adaptive grazing. It closes with integrated pest and water management, on farm biodiversity, enterprise economics, seed sovereignty, soil carbon measurement and landscape planning.',
     PHD:
-      'An advanced survey of regenerative agriculture research. It examines soil microbial ecology and carbon dynamics, cropping-system design, tillage effects, organic amendments, agroforestry and perennial systems, and grazing management. The closing parts address open questions in biodiversity outcomes, pest ecology, farm economics, seed systems, soil carbon verification and the scaling of regenerative practice across landscapes.',
+      'An advanced survey of regenerative agriculture research. It examines soil microbial ecology and carbon dynamics, cropping system design, tillage effects, organic amendments, agroforestry and perennial systems, and grazing management. The closing parts address open questions in biodiversity outcomes, pest ecology, farm economics, seed systems, soil carbon verification and the scaling of regenerative practice across landscapes.',
   },
   'zero-waste': {
     ELEMENTARY:
@@ -57,11 +57,11 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     HIGH_SCHOOL:
       'This book follows what we use from design to disposal and shows how to close the loop. It covers composting and food waste, recycling and materials like plastics, designing waste out from the start, and the circular economy of reuse. It also looks at electronics and textiles, then the community action, policy, data and careers that turn good habits into whole systems.',
     UNDERGRADUATE:
-      'An introduction to zero-waste systems and the circular economy. The book covers organics and food waste, materials recovery and plastics, design for prevention, reuse and circular business models, and waste streams from industry, electronics and textiles. It closes with community programmes, policy instruments, safety, data and system-level strategies for moving beyond linear production.',
+      'An introduction to zero waste systems and the circular economy. The book covers organics and food waste, materials recovery and plastics, design for prevention, reuse and circular business models, and waste streams from industry, electronics and textiles. It closes with community programmes, policy instruments, safety, data and system level strategies for moving beyond linear production.',
     GRADUATE:
       'This volume treats waste as a design and systems failure. It covers organics management, materials recovery and polymer streams, prevention through design, circular business models and reuse systems, and industrial, electronic and textile waste. Its final parts address extended producer responsibility and other policy tools, data and measurement, occupational safety, and systems thinking for circular transitions.',
     PHD:
-      'An advanced examination of zero-waste and circular-economy research. It covers material flows, organics and polymer recovery, design for prevention and disassembly, circular business models, and industrial, electronic and textile waste streams. The closing parts take up open questions in policy instruments, measurement and data, rebound effects and the systemic conditions for circular transitions.',
+      'An advanced examination of zero waste and circular economy research. It covers material flows, organics and polymer recovery, design for prevention and disassembly, circular business models, and industrial, electronic and textile waste streams. The closing parts take up open questions in policy instruments, measurement and data, rebound effects and the systemic conditions for circular transitions.',
   },
   'green-building': {
     ELEMENTARY:
@@ -69,19 +69,19 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     MIDDLE_SCHOOL:
       'The buildings we live and learn in use a lot of energy. This book shows how they can use much less. You will learn how windows, walls and sunshine keep a building comfortable, which materials are better for the planet, how buildings save water and electricity, and why fresh air and daylight matter for our health.',
     HIGH_SCHOOL:
-      'The buildings we live and work in shape our energy use, our health and the climate. This book starts with passive design that heats, cools and lights a building with the sun and air, then covers sustainable materials, efficient energy systems and net-zero buildings, water-wise landscaping and indoor health. It ends with certification, embodied carbon, and renovating the buildings we already have.',
+      'The buildings we live and work in shape our energy use, our health and the climate. This book starts with passive design that heats, cools and lights a building with the sun and air, then covers sustainable materials, efficient energy systems and net zero buildings, water wise landscaping and indoor health. It ends with certification, embodied carbon, and renovating the buildings we already have.',
     UNDERGRADUATE:
-      'An introduction to sustainable building design and performance. The book covers passive design principles, material selection and embodied carbon, energy systems, efficiency and net-zero strategies, water and landscape design, and indoor environmental quality. Its final parts examine certification frameworks, life-cycle carbon, renovation, resilience and building operations.',
+      'An introduction to sustainable building design and performance. The book covers passive design principles, material selection and embodied carbon, energy systems, efficiency and net zero strategies, water and landscape design, and indoor environmental quality. Its final parts examine certification frameworks, life cycle carbon, renovation, resilience and building operations.',
     GRADUATE:
-      'This volume treats the building as a system across its whole life. It covers climate-responsive passive design, materials and embodied carbon, building energy systems and net-zero design, water and landscape integration, and indoor environmental quality. It closes with rating systems, whole-life carbon assessment, deep retrofit, resilience, preservation and performance in operation.',
+      'This volume treats the building as a system across its whole life. It covers climate responsive passive design, materials and embodied carbon, building energy systems and net zero design, water and landscape integration, and indoor environmental quality. It closes with rating systems, whole life carbon assessment, deep retrofit, resilience, preservation and performance in operation.',
     PHD:
-      'An advanced survey of building science and sustainable design research. It examines passive and climate-responsive design, material life-cycle impacts, energy systems and net-zero performance, water and landscape systems, and indoor environmental quality. The closing parts address open questions in performance gaps, whole-life carbon methods, retrofit at scale, resilience and the evaluation of certification frameworks.',
+      'An advanced survey of building science and sustainable design research. It examines passive and climate responsive design, material life cycle impacts, energy systems and net zero performance, water and landscape systems, and indoor environmental quality. The closing parts address open questions in performance gaps, whole life carbon methods, retrofit at scale, resilience and the evaluation of certification frameworks.',
   },
   'food-sovereignty': {
     ELEMENTARY:
       'Where does your food come from? In this book you will learn how people grow food in cities, save seeds to plant again, and share food at local markets. You will also hear how families and communities have grown and cooked food together for a very long time.',
     MIDDLE_SCHOOL:
-      'Who decides what food grows near you and what ends up on your plate? This book explores how communities take charge of their own food: growing it in cities, saving seeds, running markets and co-ops, and preserving harvests. You will also learn about the food traditions of Indigenous peoples and the rules that shape what we eat.',
+      'Who decides what food grows near you and what ends up on your plate? This book explores how communities take charge of their own food: growing it in cities, saving seeds, running markets and cooperatives, and preserving harvests. You will also learn about the food traditions of Indigenous peoples and the rules that shape what we eat.',
     HIGH_SCHOOL:
       'Food sovereignty is the right of communities to shape their own food systems. This book starts with its ideas about justice and equity, then covers urban agriculture, seed saving and agroecology, local markets and cooperatives, and preserving and processing food. It ends with Indigenous and cultural knowledge and the policies, education and plans that help a place feed itself.',
     UNDERGRADUATE:
@@ -89,7 +89,7 @@ export const BOOK_PITCHES: Record<CoreTopic, Record<LearningLevel, string>> = {
     GRADUATE:
       'This volume examines food sovereignty as a political, ecological and economic project. It covers its theoretical foundations and equity claims, urban and agroecological production, seed systems, cooperative and local market structures, and food preservation and processing. Its final parts address Indigenous food systems, policy and governance, education, and climate, biodiversity and finance in food system planning.',
     PHD:
-      'An advanced treatment of food sovereignty scholarship and practice. It examines the concept\'s theoretical lineage and justice claims, agroecological and urban production, seed governance, cooperative economics and local markets, and food processing systems. The closing parts take up open questions in Indigenous food sovereignty, policy design, food system resilience and the financing of community-controlled food systems.',
+      'An advanced treatment of food sovereignty scholarship and practice. It examines the concept\'s theoretical lineage and justice claims, agroecological and urban production, seed governance, cooperative economics and local markets, and food processing systems. The closing parts take up open questions in Indigenous food sovereignty, policy design, food system resilience and the financing of community controlled food systems.',
   },
 }
 
@@ -101,14 +101,14 @@ export const BOOK_OUTCOMES: Record<CoreTopic, Record<LearningLevel, string[]>> =
     HIGH_SCHOOL: ['How each renewable source works and where it fits best', 'How storage and smart grids keep power steady', 'How policy, money and communities shape a fair energy transition'],
     UNDERGRADUATE: ['The physics and engineering of solar, wind, hydro, marine, geothermal, bio and hydrogen energy', 'Storage options, grid integration and microgrids', 'Energy policy, project finance and equity in the transition'],
     GRADUATE: ['Resource assessment and conversion across renewable technologies', 'Storage economics, grid stability and distributed system design', 'Policy design, financing and distributional effects of decarbonisation'],
-    PHD: ['Conversion limits and variability across renewable pathways', 'Flexibility and reliability in high-renewable power systems', 'Open questions in market design, energy justice and transition modelling'],
+    PHD: ['Conversion limits and variability across renewable pathways', 'Flexibility and reliability in high renewable power systems', 'Open questions in market design, energy justice and transition modelling'],
   },
   'water-systems': {
     ELEMENTARY: ['Where rain goes after it falls', 'How people clean water and save it', 'Why rivers and wetlands matter to animals and to us'],
     MIDDLE_SCHOOL: ['How rain can be caught and stored', 'How dirty water is cleaned and used again', 'How towns share water and keep it safe'],
     HIGH_SCHOOL: ['How to harvest rain and manage storm water', 'How water is treated, reused and used to grow food', 'How ecosystems, technology and policy protect water as the climate changes'],
     UNDERGRADUATE: ['Harvesting, storm water and green infrastructure', 'Treatment, reuse, groundwater and irrigation efficiency', 'Water governance, economics and climate adaptation'],
-    GRADUATE: ['Decentralised supply and advanced treatment and reuse', 'Ecosystem services, monitoring and data systems', 'Allocation, pricing, governance and the water–energy–food nexus'],
+    GRADUATE: ['Decentralised supply and advanced treatment and reuse', 'Ecosystem services, monitoring and data systems', 'Allocation, pricing, governance and the water to energy to food nexus'],
     PHD: ['Hydrological processes and potable reuse technologies', 'Aquifer management and ecosystem service valuation', 'Open questions in water institutions, nexus modelling and climate resilience'],
   },
   'regenerative-agriculture': {
@@ -116,7 +116,7 @@ export const BOOK_OUTCOMES: Record<CoreTopic, Record<LearningLevel, string[]>> =
     MIDDLE_SCHOOL: ['Why soil health matters for food', 'How cover crops, rotation and compost rebuild soil', 'How farms control pests naturally and still earn a living'],
     HIGH_SCHOOL: ['How to build and measure soil health', 'How cover crops, compost, trees and grazing work together', 'How regenerative farms manage pests, water, money and carbon'],
     UNDERGRADUATE: ['Soil biology, structure and organic matter', 'Cover cropping, rotation, tillage, agroforestry and managed grazing', 'Integrated pest management, farm economics and carbon accounting'],
-    GRADUATE: ['Soil biogeochemistry and cropping-system design', 'Agroforestry, perennial polycultures and adaptive grazing', 'Enterprise economics, seed systems and soil carbon measurement'],
+    GRADUATE: ['Soil biogeochemistry and cropping system design', 'Agroforestry, perennial polycultures and adaptive grazing', 'Enterprise economics, seed systems and soil carbon measurement'],
     PHD: ['Soil microbial ecology and carbon dynamics', 'Evidence on cropping, tillage, agroforestry and grazing outcomes', 'Open questions in verification, biodiversity and scaling regenerative practice'],
   },
   'zero-waste': {
@@ -131,14 +131,14 @@ export const BOOK_OUTCOMES: Record<CoreTopic, Record<LearningLevel, string[]>> =
     ELEMENTARY: ['How sunshine and fresh air can heat and cool a building', 'Which building materials are kind to the Earth', 'What makes a building healthy and happy to be in'],
     MIDDLE_SCHOOL: ['How windows, walls and sunlight keep buildings comfortable', 'How buildings save water and electricity', 'Why fresh air and daylight matter for health'],
     HIGH_SCHOOL: ['How passive design heats, cools and lights a building', 'How materials, energy systems and water design cut a building\'s footprint', 'How certification and renovation turn ideas into real buildings'],
-    UNDERGRADUATE: ['Passive design and material selection, including embodied carbon', 'Energy systems, efficiency and net-zero strategies', 'Indoor environmental quality, certification and renovation'],
-    GRADUATE: ['Climate-responsive design and whole-life carbon assessment', 'Building energy systems and net-zero performance', 'Rating systems, deep retrofit, resilience and operations'],
-    PHD: ['Building physics and life-cycle impact methods', 'Performance gaps between design and operation', 'Open questions in retrofit at scale, resilience and certification'],
+    UNDERGRADUATE: ['Passive design and material selection, including embodied carbon', 'Energy systems, efficiency and net zero strategies', 'Indoor environmental quality, certification and renovation'],
+    GRADUATE: ['Climate responsive design and whole life carbon assessment', 'Building energy systems and net zero performance', 'Rating systems, deep retrofit, resilience and operations'],
+    PHD: ['Building physics and life cycle impact methods', 'Performance gaps between design and operation', 'Open questions in retrofit at scale, resilience and certification'],
   },
   'food-sovereignty': {
     ELEMENTARY: ['Where our food comes from', 'How people grow food in cities and save seeds', 'How communities share food and food traditions'],
-    MIDDLE_SCHOOL: ['What food sovereignty means and why it matters', 'How city farms, seed saving and co-ops work', 'How Indigenous food traditions and local rules shape what we eat'],
-    HIGH_SCHOOL: ['The ideas of food justice and community control', 'How urban farms, seeds, markets and co-ops build local food systems', 'How culture, policy and planning help a place feed itself'],
+    MIDDLE_SCHOOL: ['What food sovereignty means and why it matters', 'How city farms, seed saving and cooperatives work', 'How Indigenous food traditions and local rules shape what we eat'],
+    HIGH_SCHOOL: ['The ideas of food justice and community control', 'How urban farms, seeds, markets and cooperatives build local food systems', 'How culture, policy and planning help a place feed itself'],
     UNDERGRADUATE: ['Foundations of food sovereignty, justice and equity', 'Urban agriculture, seed systems, agroecology and cooperatives', 'Indigenous food knowledge and food system policy'],
     GRADUATE: ['Theory and politics of food sovereignty', 'Agroecological production, seed governance and cooperative economics', 'Indigenous food systems, governance and food system planning'],
     PHD: ['The theoretical lineage and justice claims of food sovereignty', 'Evidence on agroecology, seed governance and local market structures', 'Open questions in Indigenous food sovereignty, resilience and finance'],

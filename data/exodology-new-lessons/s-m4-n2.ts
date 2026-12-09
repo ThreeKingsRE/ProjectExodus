@@ -117,7 +117,7 @@ Two failures should be avoided. One is **capitulation**, abandoning a justified 
     'Evaluate when a transition should be adjusted in response to resistance'
   ],
   keyTerms: [
-    { term: 'Backlash', definition: 'Resistance provoked by a transition, ranging from protest and lobbying to non-compliance and electoral reversal.' },
+    { term: 'Backlash', definition: 'Resistance provoked by a transition, ranging from protest and lobbying to noncompliance and electoral reversal.' },
     { term: 'Concentrated Losses', definition: 'Transition costs that fall heavily on a small group, region or industry while benefits are widely spread.' },
     { term: 'Loss Aversion', definition: 'The tendency, documented in behavioural economics, to weigh losses more heavily than equivalent gains.' },
     { term: 'Regime', definition: 'The dominant, stable configuration of a sociotechnical system.' },

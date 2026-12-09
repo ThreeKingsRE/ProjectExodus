@@ -125,8 +125,8 @@ export interface TopicDefinition {
 // Default classrooms - small static config, safe for client bundle
 export const DEFAULT_CLASSROOMS: Classroom[] = [
   { id: 'fundamentals', name: 'Fundamentals', description: 'Core concepts and basic principles', icon: 'BookOpen', order: 1 },
-  { id: 'practical-skills', name: 'Practical Skills', description: 'Hands-on techniques and how-to guides', icon: 'Wrench', order: 2 },
+  { id: 'practical-skills', name: 'Practical Skills', description: 'Hands on techniques and how to guides', icon: 'Wrench', order: 2 },
   { id: 'deep-dive', name: 'Deep Dive', description: 'Advanced theory and scientific understanding', icon: 'Microscope', order: 3 },
-  { id: 'real-world', name: 'Real World', description: 'Case studies and real-world applications', icon: 'Globe', order: 4 },
-  { id: 'projects', name: 'Projects', description: 'Hands-on projects and activities', icon: 'Hammer', order: 5 },
+  { id: 'real-world', name: 'Real World', description: 'Case studies and real world applications', icon: 'Globe', order: 4 },
+  { id: 'projects', name: 'Projects', description: 'Hands on projects and activities', icon: 'Hammer', order: 5 },
 ]

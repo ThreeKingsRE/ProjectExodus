@@ -103,7 +103,7 @@ Several practices help:
         title: 'Building Communities from the Inside Out: A Path Toward Finding and Mobilizing a Community\'s Assets',
         year: 1993,
         publisher: 'ACTA Publications',
-        relevance: 'The founding text of asset-based community development, which informs the asset-mapping approach in this lesson.',
+        relevance: 'The founding text of asset based community development, which informs the asset mapping approach in this lesson.',
         url: 'https://openlibrary.org/works/OL11978971W'
       },
       {

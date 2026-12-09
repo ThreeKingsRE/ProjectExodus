@@ -29,13 +29,13 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Healthy Habits Inside</h3>
-<p>Buildings can help us move too. Easy-to-find stairs invite us to climb, and water fountains remind us to drink. Outdoor play areas get us running around.</p>
+<p>Buildings can help us move too. Easy to find stairs invite us to climb, and water fountains remind us to drink. Outdoor play areas get us running around.</p>
 <ol>
-<li>Open a window for a few minutes when a room feels stuffy, if a grown-up says it is okay.</li>
+<li>Open a window for a few minutes when a room feels stuffy, if a grown up says it is okay.</li>
 <li>Use the stairs when you can.</li>
 <li>Drink water from a fountain or bottle during the day.</li>
 <li>Wash your hands with soap and water.</li>
-<li>Tell a grown-up if a room smells strange or feels too hot or cold.</li>
+<li>Tell a grown up if a room smells strange or feels too hot or cold.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -96,7 +96,7 @@ const expansion: ModuleExpansion = {
 <p>Daylight supports the body's internal clock and improves mood and visual comfort. Good lighting design brings in daylight while controlling glare, and uses electric lighting that is bright enough for tasks without flicker.</p>
 
 <h3>Acoustics</h3>
-<p>Noise from traffic, equipment and other people can cause stress and make it hard to concentrate or understand speech. Designers use sound-absorbing ceilings, insulation in walls and careful layout to keep noisy and quiet activities apart.</p>
+<p>Noise from traffic, equipment and other people can cause stress and make it hard to concentrate or understand speech. Designers use sound absorbing ceilings, insulation in walls and careful layout to keep noisy and quiet activities apart.</p>
 
 <h3>Comparing Ventilation Approaches</h3>
 <table>
@@ -109,13 +109,13 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Health-Focused Rating Systems</h3>
-<p>The WELL Building Standard is a rating system focused on human health and wellbeing. Its concepts include air, water, nourishment, light, movement, thermal comfort, sound, materials, mind and community. Fitwel is another health-focused certification. These systems complement energy-focused green building ratings.</p>
+<h3>Health Focused Rating Systems</h3>
+<p>The WELL Building Standard is a rating system focused on human health and wellbeing. Its concepts include air, water, nourishment, light, movement, thermal comfort, sound, materials, mind and community. Fitwel is another health focused certification. These systems complement energy focused green building ratings.</p>
 
-<h3>Real-World Solutions</h3>
+<h3>Real World Solutions</h3>
 <ol>
 <li>Install carbon dioxide monitors in classrooms to guide ventilation.</li>
-<li>Upgrade to higher-efficiency filters where equipment can handle them.</li>
+<li>Upgrade to higher efficiency filters where equipment can handle them.</li>
 <li>Add acoustic panels in noisy cafeterias and gyms.</li>
 <li>Make stairs bright, visible and pleasant to encourage walking.</li>
 <li>Flush and test water systems in buildings that have been closed for long periods.</li>
@@ -129,18 +129,18 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Indoor environmental quality:</strong> the combined conditions of air, thermal environment, lighting and acoustics experienced by occupants</li>
 <li><strong>Exposure pathway:</strong> the route by which a hazard reaches a person, such as inhalation, ingestion or skin contact</li>
-<li><strong>Performance-based requirement:</strong> a criterion based on measured outcomes, such as pollutant concentrations, rather than prescribed equipment</li>
+<li><strong>Performance based requirement:</strong> a criterion based on measured outcomes, such as pollutant concentrations, rather than prescribed equipment</li>
 <li><strong>Prescriptive requirement:</strong> a criterion that specifies particular features, products or design actions</li>
-<li><strong>Source control:</strong> reducing pollutants at their origin, for example by selecting low-emitting materials</li>
-<li><strong>Post-occupancy evaluation:</strong> systematic assessment of a building's performance and occupant experience after it is in use</li>
+<li><strong>Source control:</strong> reducing pollutants at their origin, for example by selecting low emitting materials</li>
+<li><strong>Postoccupancy evaluation:</strong> systematic assessment of a building's performance and occupant experience after it is in use</li>
 </ul>
 
 <h3>The WELL Framework</h3>
-<p>The WELL Building Standard organizes requirements into concepts covering air, water, nourishment, light, movement, thermal comfort, sound, materials, mind and community. Each concept contains preconditions that must be met and optimizations that earn points. A distinctive feature is performance verification: certification includes on-site testing of parameters such as air quality, water quality, light levels and acoustics, rather than relying solely on design documentation.</p>
+<p>The WELL Building Standard organizes requirements into concepts covering air, water, nourishment, light, movement, thermal comfort, sound, materials, mind and community. Each concept contains preconditions that must be met and optimizations that earn points. A distinctive feature is performance verification: certification includes on site testing of parameters such as air quality, water quality, light levels and acoustics, rather than relying solely on design documentation.</p>
 <table>
 <thead><tr><th>Concept</th><th>Example strategies</th><th>Example measurements</th></tr></thead>
 <tbody>
-<tr><td>Air</td><td>Enhanced filtration, ventilation, smoke-free policies</td><td>Particles, carbon dioxide, volatile organic compounds</td></tr>
+<tr><td>Air</td><td>Enhanced filtration, ventilation, smoke free policies</td><td>Particles, carbon dioxide, volatile organic compounds</td></tr>
 <tr><td>Water</td><td>Water quality testing, accessible drinking water</td><td>Contaminants such as lead, microbial indicators</td></tr>
 <tr><td>Light</td><td>Daylight access, circadian lighting design, glare control</td><td>Illuminance and light dose metrics</td></tr>
 <tr><td>Thermal comfort</td><td>Individual controls, appropriate design conditions</td><td>Temperature, humidity, occupant surveys</td></tr>
@@ -156,7 +156,7 @@ const expansion: ModuleExpansion = {
 <h3>Design Strategies by Pathway</h3>
 <ol>
 <li><strong>Inhalation:</strong> source control first, then ventilation, then filtration and air cleaning.</li>
-<li><strong>Ingestion:</strong> safe drinking water, lead-free plumbing and management of stagnant water.</li>
+<li><strong>Ingestion:</strong> safe drinking water, lead free plumbing and management of stagnant water.</li>
 <li><strong>Light exposure:</strong> daylight access and lighting tuned for both vision and the body clock.</li>
 <li><strong>Noise exposure:</strong> site planning, envelope design and interior absorption.</li>
 </ol>
@@ -171,25 +171,25 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Health-Focused Standards and Post-Pandemic Building Design</h2>
-<p>The COVID-19 pandemic made the link between buildings and health visible to the public and to decision-makers in a way few previous events had. Questions about airborne transmission pushed ventilation and filtration from technical detail to boardroom priority. At the same time, health-focused certifications and investor interest in social performance have created new markets. This lesson examines how standards, policy and economics are reshaping building practice, and what tensions remain.</p>
+<h2>Health Focused Standards and Post Pandemic Building Design</h2>
+<p>The COVID 19 pandemic made the link between buildings and health visible to the public and to decision makers in a way few previous events had. Questions about airborne transmission pushed ventilation and filtration from technical detail to boardroom priority. At the same time, health focused certifications and investor interest in social performance have created new markets. This lesson examines how standards, policy and economics are reshaping building practice, and what tensions remain.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Airborne transmission:</strong> spread of infection through small respiratory particles that remain suspended and travel beyond close contact</li>
-<li><strong>Equivalent clean air:</strong> the combined pathogen-free air delivered by outdoor ventilation, filtration and air cleaning, expressed as one flow rate</li>
+<li><strong>Equivalent clean air:</strong> the combined pathogen free air delivered by outdoor ventilation, filtration and air cleaning, expressed as one flow rate</li>
 <li><strong>Epidemic operating mode:</strong> a building operating strategy that increases ventilation and filtration during periods of high infection risk</li>
-<li><strong>Health co-benefit:</strong> a health improvement that arises from a measure adopted mainly for another purpose, such as energy efficiency</li>
+<li><strong>Health cobenefit:</strong> a health improvement that arises from a measure adopted mainly for another purpose, such as energy efficiency</li>
 <li><strong>Social dimension of investment:</strong> the part of environmental, social and governance evaluation that considers effects on people, including health</li>
 <li><strong>Building water management plan:</strong> a plan to control hazards such as Legionella bacteria in a building's water system</li>
 </ul>
 
-<h3>Post-Pandemic Design Shifts</h3>
+<h3>Post Pandemic Design Shifts</h3>
 <table>
 <thead><tr><th>Area</th><th>Shift in practice</th><th>Tension or cost</th></tr></thead>
 <tbody>
 <tr><td>Ventilation</td><td>Higher outdoor air rates and attention to air distribution</td><td>Energy use in extreme climates</td></tr>
-<tr><td>Filtration</td><td>Higher-efficiency filters in central systems</td><td>Fan energy, equipment capacity limits</td></tr>
+<tr><td>Filtration</td><td>Higher efficiency filters in central systems</td><td>Fan energy, equipment capacity limits</td></tr>
 <tr><td>Supplemental air cleaning</td><td>Portable filters and other technologies</td><td>Variable evidence and quality for some technologies</td></tr>
 <tr><td>Monitoring</td><td>Carbon dioxide and particle sensors visible to occupants</td><td>Data interpretation, sensor accuracy, maintenance</td></tr>
 <tr><td>Water systems</td><td>Flushing and management after long closures</td><td>Staff capacity, water use</td></tr>
@@ -198,10 +198,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Standards Landscape</h3>
-<p>Ventilation standards set minimum outdoor air rates mainly for comfort and odor control, not infection control. Health-focused certifications like WELL and Fitwel add requirements across many domains, with WELL emphasizing on-site performance verification. Professional bodies and public health agencies issued guidance during the pandemic, and there is ongoing work to define infection risk mitigation targets for ventilation. A recurring governance question is whether health targets should remain voluntary or be written into building codes, particularly for schools and care facilities.</p>
+<p>Ventilation standards set minimum outdoor air rates mainly for comfort and odor control, not infection control. Health focused certifications like WELL and Fitwel add requirements across many domains, with WELL emphasizing on site performance verification. Professional bodies and public health agencies issued guidance during the pandemic, and there is ongoing work to define infection risk mitigation targets for ventilation. A recurring governance question is whether health targets should remain voluntary or be written into building codes, particularly for schools and care facilities.</p>
 
 <h3>Economics</h3>
-<p>Health interventions in buildings can be justified through avoided illness, improved cognitive performance and reduced absenteeism, but monetizing these benefits is uncertain. Energy costs of higher ventilation can be substantial in hot or cold climates, which is why heat and energy recovery, demand-controlled ventilation and efficient fans are central to reconciling health and climate goals. Certification costs and verification testing add overheads that larger owners can absorb more easily than small ones.</p>
+<p>Health interventions in buildings can be justified through avoided illness, improved cognitive performance and reduced absenteeism, but monetizing these benefits is uncertain. Energy costs of higher ventilation can be substantial in hot or cold climates, which is why heat and energy recovery, demand controlled ventilation and efficient fans are central to reconciling health and climate goals. Certification costs and verification testing add overheads that larger owners can absorb more easily than small ones.</p>
 
 <h3>Equity Considerations</h3>
 <p>The burden of unhealthy buildings is uneven. Overcrowded housing, older schools with inadequate ventilation, and workplaces with few protections expose some groups far more than others. Voluntary certifications are concentrated in premium commercial buildings, so public policy, funding for school upgrades and housing standards are critical to extending benefits.</p>
@@ -216,7 +216,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research on Building-Health Relationships</h2>
+<h2>Research on Building Health Relationships</h2>
 <p>Linking buildings to health outcomes is methodologically difficult. Exposures vary in space and time, people move among many environments, outcomes may appear years later, and building features cluster together with income, neighborhood and occupation. This lesson reviews approaches to measuring exposures and outcomes, evaluating interventions, and the debates that shape current research on healthy buildings.</p>
 
 <h3>Measurement Concepts</h3>
@@ -234,37 +234,37 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Design</th><th>Typical use</th><th>Key limitation</th></tr></thead>
 <tbody>
 <tr><td>Controlled chamber studies</td><td>Effects of ventilation, temperature or pollutants on cognition and comfort</td><td>Short exposures, small samples, limited realism</td></tr>
-<tr><td>Cross-sectional field studies</td><td>Associations between building conditions and symptoms</td><td>Confounding, cannot establish direction of effect</td></tr>
-<tr><td>Cohort studies</td><td>Longer-term outcomes such as asthma development</td><td>Cost, attrition, exposure changes over time</td></tr>
+<tr><td>Cross sectional field studies</td><td>Associations between building conditions and symptoms</td><td>Confounding, cannot establish direction of effect</td></tr>
+<tr><td>Cohort studies</td><td>Longer term outcomes such as asthma development</td><td>Cost, attrition, exposure changes over time</td></tr>
 <tr><td>Intervention trials</td><td>Air cleaners, ventilation upgrades in schools or homes</td><td>Blinding is hard, adherence varies</td></tr>
 <tr><td>Natural experiments</td><td>Policy changes or retrofits affecting some buildings but not others</td><td>Comparability of groups, unmeasured differences</td></tr>
 </tbody>
 </table>
 
 <h3>Biomarkers and Physiological Measures</h3>
-<p>Researchers increasingly combine environmental sensors with physiological measures such as heart rate variability, sleep metrics and cortisol, along with cognitive tests. These offer mechanistic insight but raise problems: daily cycles, individual variability, the cost of repeated sampling and the challenge of interpreting short-term changes in terms of long-term health. Validating which measures predict meaningful outcomes is itself an open research task.</p>
+<p>Researchers increasingly combine environmental sensors with physiological measures such as heart rate variability, sleep metrics and cortisol, along with cognitive tests. These offer mechanistic insight but raise problems: daily cycles, individual variability, the cost of repeated sampling and the challenge of interpreting short term changes in terms of long term health. Validating which measures predict meaningful outcomes is itself an open research task.</p>
 
 <h3>Contested Questions</h3>
 <ol>
-<li><strong>Carbon dioxide effects:</strong> whether moderately elevated carbon dioxide directly affects cognition, or whether observed effects reflect co-varying pollutants, has produced mixed findings.</li>
+<li><strong>Carbon dioxide effects:</strong> whether moderately elevated carbon dioxide directly affects cognition, or whether observed effects reflect covarying pollutants, has produced mixed findings.</li>
 <li><strong>Air cleaning technologies:</strong> evidence for mechanical filtration is relatively strong, while some newer technologies have less independent evaluation and possible byproducts.</li>
 <li><strong>Thermal comfort models:</strong> whether standard comfort models adequately represent diverse populations, including older adults and different cultures, is debated.</li>
 <li><strong>Certification and outcomes:</strong> whether certified buildings deliver measurably better health, beyond better documentation, is not well established.</li>
 </ol>
 
 <h3>Intervention Effectiveness</h3>
-<p>Evaluating interventions requires attention to implementation fidelity. A filter upgrade does little if bypass leakage is high or systems run only part of the day. Sustained effectiveness depends on maintenance and occupant behavior, which suggests that interventions should be studied as socio-technical systems rather than isolated devices. Cost-effectiveness analyses must also account for energy penalties and their own health implications through outdoor emissions.</p>
+<p>Evaluating interventions requires attention to implementation fidelity. A filter upgrade does little if bypass leakage is high or systems run only part of the day. Sustained effectiveness depends on maintenance and occupant behavior, which suggests that interventions should be studied as socio technical systems rather than isolated devices. Cost effectiveness analyses must also account for energy penalties and their own health implications through outdoor emissions.</p>
 
 <h3>Emerging Directions</h3>
-<p>Dense, low-cost sensor networks and building management data enable large observational datasets, but sensor accuracy, calibration drift and data governance are significant concerns. Linking building data with health records raises privacy questions and requires careful ethics review. Indoor microbiome research explores how building design shapes microbial communities, with uncertain implications for health.</p>
+<p>Dense, low cost sensor networks and building management data enable large observational datasets, but sensor accuracy, calibration drift and data governance are significant concerns. Linking building data with health records raises privacy questions and requires careful ethics review. Indoor microbiome research explores how building design shapes microbial communities, with uncertain implications for health.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Large intervention trials in schools and housing with objective health endpoints.</li>
-<li>Validated exposure models combining sensor data with time-activity patterns.</li>
-<li>Assessment of health outcomes in certified versus non-certified buildings.</li>
+<li>Validated exposure models combining sensor data with time activity patterns.</li>
+<li>Assessment of health outcomes in certified versus noncertified buildings.</li>
 <li>Methods to jointly optimize health, energy and climate outcomes.</li>
-<li>Equity-focused research on populations with the highest indoor exposures.</li>
+<li>Equity focused research on populations with the highest indoor exposures.</li>
 </ol>
 `,
       },
@@ -278,14 +278,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "Roughly how much of their time do people in many countries spend indoors?",
         HIGH_SCHOOL: "What is the WELL Building Standard?",
         UNDERGRADUATE: "What is a distinctive feature of WELL certification?",
-        GRADUATE: "Why did ventilation become a boardroom priority after COVID-19?",
+        GRADUATE: "Why did ventilation become a boardroom priority after COVID 19?",
         PHD: "What is confounding in building-health research?",
       },
       options: {
         ELEMENTARY: ["Fresh air and natural light", "Loud noises all day", "No windows at all", "Dark, stuffy rooms"],
         MIDDLE_SCHOOL: ["About nine out of every ten hours", "About one out of ten hours", "About half the time", "Almost never"],
-        HIGH_SCHOOL: ["A health-focused building rating system", "A water company", "A lighting brand", "A paint color"],
-        UNDERGRADUATE: ["On-site performance testing of air, water, light and sound", "It only reviews drawings", "It rates only energy use", "It has no requirements"],
+        HIGH_SCHOOL: ["A health focused building rating system", "A water company", "A lighting brand", "A paint color"],
+        UNDERGRADUATE: ["On site performance testing of air, water, light and sound", "It only reviews drawings", "It rates only energy use", "It has no requirements"],
         GRADUATE: ["Concern about airborne transmission of infection", "Fans became cheaper overnight", "Ventilation was banned before", "Windows stopped working"],
         PHD: ["Distortion of a relationship by a third factor linked to both exposure and outcome", "A type of air filter", "Measuring exposures with wearables", "Randomizing classrooms"],
       },
@@ -310,16 +310,16 @@ const expansion: ModuleExpansion = {
         PHD: "What is a cluster randomized trial?",
       },
       options: {
-        ELEMENTARY: ["Close all doors tightly", "Open a window for a few minutes if a grown-up agrees", "Turn on more lamps", "Hide under the desk"],
+        ELEMENTARY: ["Close all doors tightly", "Open a window for a few minutes if a grown up agrees", "Turn on more lamps", "Hide under the desk"],
         MIDDLE_SCHOOL: ["How loud the room is", "When a room needs more fresh air", "How bright the lights are", "How much water is used"],
         HIGH_SCHOOL: ["It heats water for showers", "It transfers heat between outgoing and incoming air", "It removes all noise", "It makes air stuffier"],
         UNDERGRADUATE: ["It doubles", "It roughly halves", "It stays exactly the same", "It drops to zero"],
-        GRADUATE: ["Air from one brand of filter", "Combined pathogen-free air from ventilation, filtration and air cleaning as one flow rate", "Air that smells clean", "Outdoor air only"],
+        GRADUATE: ["Air from one brand of filter", "Combined pathogen free air from ventilation, filtration and air cleaning as one flow rate", "Air that smells clean", "Outdoor air only"],
         PHD: ["A trial testing one person at a time", "A trial that randomizes groups such as classrooms or buildings", "A survey with no comparison", "A chamber study of one pollutant"],
       },
       correctIndex: 1,
       explanation: {
-        ELEMENTARY: "Fresh air from outside helps clear stuffy air, as long as a grown-up says it is safe.",
+        ELEMENTARY: "Fresh air from outside helps clear stuffy air, as long as a grown up says it is safe.",
         MIDDLE_SCHOOL: "We breathe out carbon dioxide, so rising levels show a room needs more ventilation.",
         HIGH_SCHOOL: "Heat recovery lets buildings ventilate well while losing less heating or cooling energy.",
         UNDERGRADUATE: "The excess is roughly proportional to people divided by outdoor air flow, so it about halves.",
@@ -334,20 +334,20 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "What is sick building syndrome?",
         HIGH_SCHOOL: "What is a disadvantage of natural ventilation?",
         UNDERGRADUATE: "What does source control mean?",
-        GRADUATE: "Why are heat recovery and demand-controlled ventilation central after the pandemic?",
+        GRADUATE: "Why are heat recovery and demand controlled ventilation central after the pandemic?",
         PHD: "Why is the effect of moderate carbon dioxide on cognition contested?",
       },
       options: {
-        ELEMENTARY: ["By hiding the stairs", "By locking the playground", "By having easy-to-find stairs and play areas", "By making hallways dark"],
+        ELEMENTARY: ["By hiding the stairs", "By locking the playground", "By having easy to find stairs and play areas", "By making hallways dark"],
         MIDDLE_SCHOOL: ["A disease only buildings catch", "A broken elevator", "When many people feel unwell in a building and better after leaving", "A crack in the wall"],
         HIGH_SCHOOL: ["It always uses the most energy", "It needs no windows", "It depends on weather and can let in noise and outdoor pollution", "It cannot move any air"],
-        UNDERGRADUATE: ["Controlling the building's power source", "Choosing where water comes from", "Reducing pollutants at their origin, such as using low-emitting materials", "Hiding pollution sources from view"],
+        UNDERGRADUATE: ["Controlling the building's power source", "Choosing where water comes from", "Reducing pollutants at their origin, such as using low emitting materials", "Hiding pollution sources from view"],
         GRADUATE: ["They are required in every country", "They make buildings louder", "They reconcile higher ventilation with energy and climate goals", "They remove the need for filters"],
-        PHD: ["It has never been studied", "Carbon dioxide cannot be measured", "Findings are mixed and effects may reflect co-varying pollutants", "All studies agree on a large effect"],
+        PHD: ["It has never been studied", "Carbon dioxide cannot be measured", "Findings are mixed and effects may reflect covarying pollutants", "All studies agree on a large effect"],
       },
       correctIndex: 2,
       explanation: {
-        ELEMENTARY: "Bright, easy-to-find stairs and outdoor play spaces invite us to move.",
+        ELEMENTARY: "Bright, easy to find stairs and outdoor play spaces invite us to move.",
         MIDDLE_SCHOOL: "Sick building syndrome describes symptoms linked to time in a building, often from poor air.",
         HIGH_SCHOOL: "Natural ventilation is low energy but relies on weather and can admit noise and outdoor pollution.",
         UNDERGRADUATE: "Source control removes or reduces pollutants before ventilation has to dilute them.",
@@ -361,7 +361,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Why is daylight good for us?",
         MIDDLE_SCHOOL: "Which problem can old pipes cause?",
         HIGH_SCHOOL: "What is particulate matter?",
-        UNDERGRADUATE: "What is a post-occupancy evaluation?",
+        UNDERGRADUATE: "What is a postoccupancy evaluation?",
         GRADUATE: "What does a building water management plan help control?",
         PHD: "Why does implementation fidelity matter for filter upgrades?",
       },
@@ -378,7 +378,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Sunlight helps our body clock, so we feel awake in the day and sleepy at night.",
         MIDDLE_SCHOOL: "Old plumbing can contain lead, which can get into drinking water.",
         HIGH_SCHOOL: "Particulate matter is tiny particles that can reach deep into our lungs.",
-        UNDERGRADUATE: "Post-occupancy evaluation checks how a building actually performs for its users.",
+        UNDERGRADUATE: "Postoccupancy evaluation checks how a building actually performs for its users.",
         GRADUATE: "Water management plans control risks like Legionella, especially after long closures.",
         PHD: "An intervention only works as installed and maintained, so fidelity shapes real effectiveness.",
       },
@@ -405,7 +405,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: "Fans move air around a room or push air in and out.",
         MIDDLE_SCHOOL: "Thermal comfort means the temperature feels just right.",
-        HIGH_SCHOOL: "Sound-absorbing panels reduce echo and noise so people can hear and focus.",
+        HIGH_SCHOOL: "Sound absorbing panels reduce echo and noise so people can hear and focus.",
         UNDERGRADUATE: "Removing pollutants at the source comes first, then dilution and removal.",
         GRADUATE: "Certifications reach mostly premium buildings, so policy and funding are needed elsewhere.",
         PHD: "Misclassifying exposure can hide or distort true relationships between buildings and health.",

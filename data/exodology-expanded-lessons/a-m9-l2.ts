@@ -44,8 +44,8 @@ Plan on about three hours, spread over two or three sittings. Your answers are s
       {
         instruction: 'Create financial plan',
         prompt: 'How will you fund transition? What economic restructuring is needed?',
-        guidance: 'Estimate the up-front cost, the ongoing cost and any savings, with a realistic timeline for each. Keep an emergency buffer and do not plan an exit you cannot afford to reverse. Note any shared funding, such as pooled purchases, grants or cooperative ownership, and what it commits you to.',
-        example: 'Up-front: seeds, soil and tools, shared three ways. Ongoing: water and the CSA share. Expected saving: a modest cut in summer grocery spending after the first season.',
+        guidance: 'Estimate the up front cost, the ongoing cost and any savings, with a realistic timeline for each. Keep an emergency buffer and do not plan an exit you cannot afford to reverse. Note any shared funding, such as pooled purchases, grants or cooperative ownership, and what it commits you to.',
+        example: 'Up front: seeds, soil and tools, shared three ways. Ongoing: water and the CSA share. Expected saving: a modest cut in summer grocery spending after the first season.',
         tip: 'Use ranges, not single numbers, and write down where each estimate came from.'
       },
       {
@@ -53,7 +53,7 @@ Plan on about three hours, spread over two or three sittings. Your answers are s
         prompt: 'What skills must you develop? How and when?',
         guidance: 'Name each skill the plan needs, how you will learn it (a course, a mentor, practice), and by when. Mark which skills someone on your team already has, so you can learn from them rather than starting alone.',
         example: 'Soil preparation and succession planting: learn from a neighbor this spring; one local workshop before planting.',
-        tip: 'Pair each new skill with a low-stakes chance to practice it.'
+        tip: 'Pair each new skill with a low stakes chance to practice it.'
       },
       {
         instruction: 'Plan documentation',
@@ -117,7 +117,7 @@ Plan on about three hours, spread over two or three sittings. Your answers are s
         title: "Building Communities from the Inside Out: A Path Toward Finding and Mobilizing a Community's Assets",
         year: 1993,
         publisher: 'ACTA Publications',
-        relevance: 'The asset-based approach behind the team and community step: start from the skills, spaces and relationships a community already has.',
+        relevance: 'The asset based approach behind the team and community step: start from the skills, spaces and relationships a community already has.',
         url: 'https://openlibrary.org/works/OL11978971W'
       },
       {
@@ -140,7 +140,7 @@ Plan on about three hours, spread over two or three sittings. Your answers are s
     { term: 'Parallel System', definition: 'An alternative built and run alongside the existing system so that dependence can be reduced gradually rather than all at once.' },
     { term: 'Fallback', definition: 'A planned response if a phase of the transition fails, so that a setback does not become a crisis.' },
     { term: 'Reversibility', definition: 'The ability to return to the earlier arrangement at an acceptable cost if the exit does not work.' },
-    { term: 'Asset-Based Planning', definition: 'Planning that starts from the skills, spaces and relationships a person or community already has, rather than from what it lacks.' }
+    { term: 'Asset Based Planning', definition: 'Planning that starts from the skills, spaces and relationships a person or community already has, rather than from what it lacks.' }
   ]
 }
 

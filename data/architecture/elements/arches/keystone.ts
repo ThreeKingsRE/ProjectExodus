@@ -26,25 +26,25 @@ export const KEYSTONE: ArchitecturalElement = {
   },
 
   description: {
-    ELEMENTARY: 'The keystone is the special wedge-shaped stone at the very top of an arch! It\'s like the last piece of a puzzle that holds everything together. Without the keystone, the whole arch would fall down.',
-    MIDDLE_SCHOOL: 'The keystone is the central, wedge-shaped stone at the crown of an arch. It\'s the last stone placed during construction, and it locks all the other stones in position. Architects often made keystones larger and decorated them with faces or designs.',
-    HIGH_SCHOOL: 'The keystone is the central voussoir at an arch\'s apex, completing the structural system and locking the arch into compression. Positioned last during construction after the supporting centering is in place, the keystone\'s insertion transforms a collection of wedge-shaped stones into a self-supporting structure.',
-    UNDERGRADUATE: 'The keystone occupies the critical position at an arch\'s crown, where its insertion completes the compression ring. While all voussoirs contribute equally to structural action, the keystone\'s position at the apex makes it conceptually central-the "key" that locks the system. Decorative elaboration of keystones reflects their perceived importance.',
+    ELEMENTARY: 'The keystone is the special wedge shaped stone at the very top of an arch! It\'s like the last piece of a puzzle that holds everything together. Without the keystone, the whole arch would fall down.',
+    MIDDLE_SCHOOL: 'The keystone is the central, wedge shaped stone at the crown of an arch. It\'s the last stone placed during construction, and it locks all the other stones in position. Architects often made keystones larger and decorated them with faces or designs.',
+    HIGH_SCHOOL: 'The keystone is the central voussoir at an arch\'s apex, completing the structural system and locking the arch into compression. Positioned last during construction after the supporting centering is in place, the keystone\'s insertion transforms a collection of wedge shaped stones into a self supporting structure.',
+    UNDERGRADUATE: 'The keystone occupies the critical position at an arch\'s crown, where its insertion completes the compression ring. While all voussoirs contribute equally to structural action, the keystone\'s position at the apex makes it conceptually central the "key" that locks the system. Decorative elaboration of keystones reflects their perceived importance.',
     GRADUATE: 'Keystone analysis addresses both structural mechanics and symbolic significance. While engineering analysis reveals that keystones bear no special loads (all voussoirs function similarly in compression), cultural understanding consistently emphasizes the keystone\'s importance. This gap between technical reality and popular perception illuminates architecture\'s symbolic dimensions.',
     PHD: 'Advanced keystone studies examine the gap between structural behavior and cultural meaning. The keystone metaphor extends into political and social discourse, with implications for understanding how architectural forms acquire meanings beyond their technical functions. Historical investigation traces how keystone symbolism evolved across periods.',
   },
 
   history: {
-    ELEMENTARY: 'Romans perfected the art of building arches with keystones over 2,000 years ago. They put sculptures of gods or important people on their keystones. Today, "keystone" has come to mean anything really important-like the "keystone" of an organization!',
-    MIDDLE_SCHOOL: 'Ancient Romans understood that the keystone completed and locked the arch structure. They often decorated keystones with carved heads-gods, emperors, or symbolic figures. The word "keystone" has become a metaphor for anything essential or fundamental, like Pennsylvania being called the "Keystone State."',
+    ELEMENTARY: 'Romans perfected the art of building arches with keystones over 2,000 years ago. They put sculptures of gods or important people on their keystones. Today, "keystone" has come to mean anything really important like the "keystone" of an organization!',
+    MIDDLE_SCHOOL: 'Ancient Romans understood that the keystone completed and locked the arch structure. They often decorated keystones with carved heads gods, emperors, or symbolic figures. The word "keystone" has become a metaphor for anything essential or fundamental, like Pennsylvania being called the "Keystone State."',
     HIGH_SCHOOL: 'The keystone has been understood as structurally critical since ancient times, though modern engineering reveals that all voussoirs share loads equally. Roman and later architects elaborated keystones as decorative elements, often featuring projecting blocks or carved heads. The keystone\'s symbolic association with essential importance transcends its technical function.',
-    UNDERGRADUATE: 'Keystone development reflects the tension between technical function and symbolic meaning. While structurally equivalent to other voussoirs, keystones receive disproportionate decorative attention-from Roman mascarons through Baroque cartouches. This treatment reveals cultural investment in making visible the conceptual "key" to arch structure.',
+    UNDERGRADUATE: 'Keystone development reflects the tension between technical function and symbolic meaning. While structurally equivalent to other voussoirs, keystones receive disproportionate decorative attention from Roman mascarons through Baroque cartouches. This treatment reveals cultural investment in making visible the conceptual "key" to arch structure.',
     GRADUATE: 'Critical keystone analysis addresses the construction of architectural meaning. The keystone\'s elevation to special status, despite equivalent structural contribution to other voussoirs, demonstrates how cultural narratives shape building understanding. Investigation extends to keystone metaphors in political and philosophical discourse.',
     PHD: 'Keystone scholarship engages structural analysis, cultural history, and the semiotics of architecture. The gap between technical reality (equal voussoir contribution) and cultural perception (keystone as essential) illuminates broader questions about how buildings acquire meanings. Investigation traces keystone symbolism from ancient construction to modern political metaphor.',
   },
 
   characteristics: [
-    'Wedge-shaped stone at arch crown',
+    'Wedge shaped stone at arch crown',
     'Last stone placed in construction',
     'Locks arch into compression',
     'Often larger or decorated',

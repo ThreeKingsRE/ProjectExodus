@@ -17,7 +17,7 @@ Plan on about four hours across several sittings, and expect to revise. Your ans
         instruction: 'Select project type',
         prompt: 'Choose: Regional transition plan, Domain exit guide, Teaching curriculum, or Stewardship portfolio',
         guidance: 'A regional transition plan covers one place and one or more systems (for example, a town moving off a single employer). A domain exit guide explains how people can leave a particular system, such as a type of debt or a food supply chain. A teaching curriculum teaches Exodology to a specific group. A stewardship portfolio documents transitions you have supported, with evidence and lessons. State the scope, the audience and what a finished product looks like.',
-        tip: 'Choose a scope you can finish. A tight project done well beats a sweeping one left half-built.'
+        tip: 'Choose a scope you can finish. A tight project done well beats a sweeping one left half built.'
       },
       {
         instruction: 'Conduct situational analysis',
@@ -72,19 +72,19 @@ Plan on about four hours across several sittings, and expect to revise. Your ans
       {
         criterion: 'Stakeholders and voice',
         developing: 'Stakeholders are listed without interests or influence; affected people are spoken for.',
-        proficient: 'Interests and influence are mapped, low-power groups are named, and the plan says how each will be heard directly.',
+        proficient: 'Interests and influence are mapped, low power groups are named, and the plan says how each will be heard directly.',
         exemplary: 'Includes evidence of real input from affected people and shows how it changed the plan.'
       },
       {
         criterion: 'Theory of change',
         developing: 'Lists actions without explaining how they lead to the goal.',
-        proficient: 'Gives a clear if-then-because chain with interventions at more than one scale and a reasoned sequence.',
+        proficient: 'Gives a clear if then because chain with interventions at more than one scale and a reasoned sequence.',
         exemplary: 'Names the conditions under which the theory would fail and how the plan would adapt.'
       },
       {
         criterion: 'Implementation',
         developing: 'Steps have no owners, dates or resources.',
-        proficient: 'Steps have owners, dates and resources, with first-month actions, main risks and responses.',
+        proficient: 'Steps have owners, dates and resources, with first month actions, main risks and responses.',
         exemplary: 'Builds in small tests before scaling and realistic slack for delays and cost overruns.'
       },
       {
@@ -104,10 +104,10 @@ Plan on about four hours across several sittings, and expect to revise. Your ans
     references: [
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
-        relevance: 'The multi-level view of transitions, from small niches to wider regimes and landscape pressures, behind planning interventions at more than one scale.',
+        relevance: 'The multilevel view of transitions, from small niches to wider regimes and landscape pressures, behind planning interventions at more than one scale.',
         url: 'https://openlibrary.org/works/OL9793139W'
       },
       {
@@ -138,9 +138,9 @@ Plan on about four hours across several sittings, and expect to revise. Your ans
   },
   learningObjectives: [
     'Analyze a community, organizational or regional system with sources, separating facts from assumptions',
-    'Design a multi-scale theory of change and turn it into an implementation plan with owners, dates and resources',
+    'Design a multiscale theory of change and turn it into an implementation plan with owners, dates and resources',
     'Assess who gains and who bears the costs of a transition and design measures for fairness and voice',
-    'Plan for the long-term ownership, funding and adaptation of a new arrangement'
+    'Plan for the long term ownership, funding and adaptation of a new arrangement'
   ],
   keyTerms: [
     { term: 'Theory of Change', definition: 'An explicit chain of reasoning showing how planned actions are expected to lead to the intended result, and why.' },

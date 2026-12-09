@@ -86,7 +86,7 @@ None of these is free, and each raises its own questions about who pays for the 
     ],
 
     keyTakeaways: [
-      'Transition costs include financial, livelihood, asset, place-based, health, time and cultural costs, many of which never appear in budgets',
+      'Transition costs include financial, livelihood, asset, place based, health, time and cultural costs, many of which never appear in budgets',
       'Tracing who bears each cost, and when, reveals concentrated losses that averages hide',
       'Documented cases from environmental justice research, coal regions and fuel price disputes show the harm of unexamined distribution',
       'Hidden and delayed costs require responsibility to be assigned at the start of a transition',
@@ -113,7 +113,7 @@ None of these is free, and each raises its own questions about who pays for the 
     ]
   },
   learningObjectives: [
-    'Classify the financial, livelihood, asset, place-based, health, time and cultural costs of a transition',
+    'Classify the financial, livelihood, asset, place based, health, time and cultural costs of a transition',
     'Construct a table showing how costs and benefits are distributed across groups and over time',
     'Analyze documented cases in which transition costs fell on people with little power',
     'Propose measures that make the distribution of transition costs fair and explicit'

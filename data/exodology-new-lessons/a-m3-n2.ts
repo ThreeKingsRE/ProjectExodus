@@ -75,7 +75,7 @@ A hypothetical example: a 100 m² metal roof in a place with 600 mm of rain per 
 The practical lesson is to decide which tiers of need the system will cover, size for the dry season rather than the yearly average, and reduce demand before adding storage.`
       },
       {
-        title: 'Community-Scale Harvesting',
+        title: 'Community Scale Harvesting',
         content: `Household tanks are not the only model. Rainwater can be harvested from community buildings, schools, clinics and shared roofs, and stored in larger cisterns serving several households.
 
 **Advantages of community scale**:
@@ -109,8 +109,8 @@ From an Exodological perspective, community systems also address the lifeboat pr
 
     keyTakeaways: [
       'A rainwater system is a parallel water system built from catchment, conveyance, storage and treatment',
-      'Clean catchments, first-flush diversion and protected storage prevent most contamination',
-      'Treatment must match use: simple screening for irrigation, multi-barrier treatment and testing for drinking',
+      'Clean catchments, first flush diversion and protected storage prevent most contamination',
+      'Treatment must match use: simple screening for irrigation, multibarrier treatment and testing for drinking',
       'Size for the dry season using area times rainfall times runoff coefficient, and reduce demand first',
       'Community-scale systems lower costs and widen access but require clear maintenance and allocation rules'
     ],
@@ -121,7 +121,7 @@ From an Exodological perspective, community systems also address the lifeboat pr
         title: 'Rainwater Harvesting for Drylands and Beyond, Volume 1: Guiding Principles to Welcome Rain into Your Life and Landscape',
         year: 2006,
         publisher: 'Rainsource Press',
-        relevance: 'A widely used practical guide to observing a site and designing rainwater capture, emphasising low-cost, place-based approaches.',
+        relevance: 'A widely used practical guide to observing a site and designing rainwater capture, emphasising low cost, place based approaches.',
         url: 'https://openlibrary.org/works/OL8846715W'
       },
       {
@@ -129,7 +129,7 @@ From an Exodological perspective, community systems also address the lifeboat pr
         title: 'Water Storage: Tanks, Cisterns, Aquifers, and Ponds for Domestic Supply, Fire and Emergency Use',
         year: 2005,
         publisher: 'Oasis Design',
-        relevance: 'Covers the design, materials and maintenance of water storage, the most expensive and safety-critical part of a rainwater system.',
+        relevance: 'Covers the design, materials and maintenance of water storage, the most expensive and safety critical part of a rainwater system.',
         url: 'https://openlibrary.org/works/OL8801867W'
       },
       {
@@ -151,9 +151,9 @@ From an Exodological perspective, community systems also address the lifeboat pr
   ],
   keyTerms: [
     { term: 'Catchment', definition: 'The surface, usually a roof, that collects rainfall for a harvesting system.' },
-    { term: 'First-Flush Diverter', definition: 'A device that sends the first, most contaminated portion of each rainfall away from the storage tank.' },
+    { term: 'First Flush Diverter', definition: 'A device that sends the first, most contaminated portion of each rainfall away from the storage tank.' },
     { term: 'Runoff Coefficient', definition: 'The fraction of rain falling on a catchment that actually reaches storage, used in estimating yield.' },
-    { term: 'Multi-Barrier Treatment', definition: 'A sequence of independent protection and treatment steps so that drinking water stays safe if one step fails.' },
+    { term: 'Multi Barrier Treatment', definition: 'A sequence of independent protection and treatment steps so that drinking water stays safe if one step fails.' },
     { term: 'Backflow Prevention', definition: 'Plumbing measures that stop water from a private system flowing into the public supply.' },
     { term: 'Parallel Systems', definition: 'Systems built alongside existing ones that can eventually replace them.' }
   ]

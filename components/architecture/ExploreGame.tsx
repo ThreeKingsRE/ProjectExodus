@@ -15,13 +15,13 @@ import { ElementDrawing, hasTechnicalDrawing } from './ElementDrawing'
 
 // Historical periods for timeline view
 const HISTORICAL_PERIODS = [
-  { id: 'ancient', name: 'Ancient', years: '3000 BCE - 500 CE', color: 'from-amber-600 to-orange-700' },
-  { id: 'medieval', name: 'Medieval', years: '500 - 1400 CE', color: 'from-stone-600 to-stone-700' },
-  { id: 'renaissance', name: 'Renaissance', years: '1400 - 1600 CE', color: 'from-emerald-600 to-teal-700' },
-  { id: 'baroque', name: 'Baroque', years: '1600 - 1750 CE', color: 'from-purple-600 to-violet-700' },
-  { id: 'neoclassical', name: 'Neoclassical', years: '1750 - 1850 CE', color: 'from-blue-600 to-indigo-700' },
-  { id: 'modern', name: 'Modern', years: '1850 - 1970 CE', color: 'from-gray-600 to-slate-700' },
-  { id: 'contemporary', name: 'Contemporary', years: '1970 - Present', color: 'from-cyan-600 to-teal-700' },
+  { id: 'ancient', name: 'Ancient', years: '3000 BCE, 500 CE', color: 'from-amber-600 to-orange-700' },
+  { id: 'medieval', name: 'Medieval', years: '500, 1400 CE', color: 'from-stone-600 to-stone-700' },
+  { id: 'renaissance', name: 'Renaissance', years: '1400, 1600 CE', color: 'from-emerald-600 to-teal-700' },
+  { id: 'baroque', name: 'Baroque', years: '1600, 1750 CE', color: 'from-purple-600 to-violet-700' },
+  { id: 'neoclassical', name: 'Neoclassical', years: '1750, 1850 CE', color: 'from-blue-600 to-indigo-700' },
+  { id: 'modern', name: 'Modern', years: '1850, 1970 CE', color: 'from-gray-600 to-slate-700' },
+  { id: 'contemporary', name: 'Contemporary', years: '1970, Present', color: 'from-cyan-600 to-teal-700' },
 ]
 
 // Categories with icons

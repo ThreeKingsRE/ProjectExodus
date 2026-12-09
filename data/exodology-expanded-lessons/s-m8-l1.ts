@@ -110,7 +110,7 @@ The Principle of Humility applies with special force: no generation can see far 
         title: 'The Good Ancestor: How to Think Long Term in a Short-Term World',
         year: 2020,
         publisher: 'WH Allen',
-        relevance: 'An accessible survey of long-term thinking and of practices for taking future generations into account.',
+        relevance: 'An accessible survey of long term thinking and of practices for taking future generations into account.',
         url: 'https://openlibrary.org/works/OL21663854W'
       },
       {
@@ -132,7 +132,7 @@ The Principle of Humility applies with special force: no generation can see far 
   keyTerms: [
     { term: 'Generational Time', definition: 'A planning horizon of roughly 25 to 30 years per generation, used for changes that outlast a single career or lifetime.' },
     { term: 'Transmission', definition: 'The passing of exit knowledge, values and practices from one generation to the next through education, culture and institutions.' },
-    { term: 'Tacit Knowledge', definition: 'Practical know-how that experienced people use but find hard to put into words, and which is most easily lost in transmission.' },
+    { term: 'Tacit Knowledge', definition: 'Practical know how that experienced people use but find hard to put into words, and which is most easily lost in transmission.' },
     { term: 'Exit Capability', definition: 'The structural capacity of individuals or communities to leave a system when needed without catastrophic loss.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]

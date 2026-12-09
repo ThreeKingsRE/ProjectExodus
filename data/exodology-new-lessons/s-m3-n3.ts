@@ -88,7 +88,7 @@ There are genuine tensions here. Respecting someone's choice to stay in a declin
     keyTakeaways: [
       'Vulnerability is a condition produced by circumstances, shaped by exposure, sensitivity and capacity to cope, and it can change during a transition',
       'Harm often concentrates on particular groups even when aggregate measures look healthy, as studies of famines and the 1995 Chicago heat wave show',
-      'Safeguards include continuity of essential services, minimum guarantees, knowing who is at risk, proactive support, opt-outs and redress',
+      'Safeguards include continuity of essential services, minimum guarantees, knowing who is at risk, proactive support, opt outs and redress',
       'Precaution means designing for the most exposed, piloting, agreeing pause conditions and monitoring outcomes by group, without becoming a reason never to act',
       'Protection must respect agency and keep the door to exit open rather than creating a new form of lock-in'
     ],
@@ -124,8 +124,8 @@ There are genuine tensions here. Respecting someone's choice to stay in a declin
     'Explain vulnerability in terms of exposure, sensitivity and capacity to cope',
     'Analyze how handover gaps, collapsing entitlements and invisible dependence concentrate transition harm',
     'Select safeguards appropriate to the groups most exposed in a given transition',
-    'Apply the Principle of Precaution through piloting, pause conditions and group-level monitoring',
-    'Evaluate protective measures for the risk of paternalism and new lock-in'
+    'Apply the Principle of Precaution through piloting, pause conditions and group level monitoring',
+    'Evaluate protective measures for the risk of paternalism and new lock in'
   ],
   keyTerms: [
     { term: 'Vulnerability', definition: 'A condition, produced by social, economic and political circumstances, in which people are exposed to harm and have limited capacity to cope or recover.' },

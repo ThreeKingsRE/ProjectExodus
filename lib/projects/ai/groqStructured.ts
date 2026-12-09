@@ -70,9 +70,9 @@ export async function callGroqStructured<T = unknown>(
   if (!GROQ_API_KEY) throw new Error('GROQ_API_KEY is not configured')
 
   const schemaInstruction =
-    `\n\nYou MUST respond with a single JSON object that conforms to this JSON schema (OpenAPI-3 dialect):\n` +
+    `\n\nYou MUST respond with a single JSON object that conforms to this JSON schema (OpenAPI 3 dialect):\n` +
     `\`\`\`json\n${JSON.stringify(opts.responseSchema, null, 2)}\n\`\`\`\n` +
-    `Return ONLY the JSON object — no Markdown fences, no commentary.`
+    `Return ONLY the JSON object, no Markdown fences, no commentary.`
 
   const body = {
     model: GROQ_MODEL,

@@ -115,7 +115,7 @@ Cooperatives also face known risks. The scholar Jessica Gordon Nembhard has docu
       },
       {
         author: 'Birchall, Johnston',
-        title: 'The International Co-operative Movement',
+        title: 'The International Cooperative Movement',
         year: 1997,
         publisher: 'Manchester University Press',
         relevance: 'An overview of the history, types and principles of cooperatives worldwide, from Rochdale onward.',
@@ -134,8 +134,8 @@ Cooperatives also face known risks. The scholar Jessica Gordon Nembhard has docu
     { term: 'Cooperative', definition: 'An enterprise owned and governed by its members, who may be its customers, workers, producers or residents.' },
     { term: 'Democratic Control', definition: 'The cooperative principle that members govern, typically on the basis of one member, one vote.' },
     { term: 'Patronage', definition: 'A member\'s use of the cooperative; surplus is often returned to members in proportion to it.' },
-    { term: 'Multi-Stakeholder Cooperative', definition: 'A cooperative in which more than one group, such as workers and consumers, has a formal role in governance.' },
-    { term: 'Exit-Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' }
+    { term: 'Multi Stakeholder Cooperative', definition: 'A cooperative in which more than one group, such as workers and consumers, has a formal role in governance.' },
+    { term: 'Exit Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' }
   ]
 }
 

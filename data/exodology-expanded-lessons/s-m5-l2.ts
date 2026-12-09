@@ -62,7 +62,7 @@ Each challenge has a recognizable form and some tested responses.
 **Burnout.** Burnout affects both stewards and the people they guide. Psychologist Christina Maslach's research described burnout as involving exhaustion, cynicism and a reduced sense of effectiveness. Long transitions are especially at risk, which is why pacing, celebrating progress and sharing responsibility matter.`
       },
       {
-        title: 'Self-Care for Stewards',
+        title: 'Self Care for Stewards',
         content: `Boundaries on time and emotional investment. Supervision and peer support. Personal practice and renewal. Knowing when to step back.
 
 Self-care is not a luxury added to stewardship; it is a condition for doing the work well and ethically over the long periods that transitions require.
@@ -93,7 +93,7 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
       'Coaching elicits client wisdom',
       'Facilitation guides groups',
       'Common challenges require preparation',
-      'Self-care enables sustainable service',
+      'Self care enables sustainable service',
       'The steward structures the process; the people affected make the decisions'
     ],
 
@@ -111,7 +111,7 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
         title: 'Coaching for Performance',
         year: 1992,
         publisher: 'Nicholas Brealey Publishing',
-        relevance: 'Influential introduction to non-directive coaching and the GROW model.',
+        relevance: 'Influential introduction to nondirective coaching and the GROW model.',
         url: 'https://openlibrary.org/works/OL3284831W'
       },
       {
@@ -131,7 +131,7 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
     'Practice self-care'
   ],
   keyTerms: [
-    { term: 'Coaching', definition: 'A non-directive method of helping an individual clarify their own goals and plans through questions and structured reflection.' },
+    { term: 'Coaching', definition: 'A nondirective method of helping an individual clarify their own goals and plans through questions and structured reflection.' },
     { term: 'Facilitation', definition: 'Designing and guiding group processes so that everyone affected can contribute and the group can decide and act fairly.' },
     { term: 'Analysis Paralysis', definition: 'A pattern in which a person or group keeps researching and discussing without ever reaching a decision.' },
     { term: 'Burnout', definition: 'A state of exhaustion, cynicism and reduced sense of effectiveness that can result from prolonged demanding work.' },

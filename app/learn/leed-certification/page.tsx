@@ -107,17 +107,17 @@ export default function LEEDCertificationPage() {
   const leedV5Updates = [
     {
       title: 'Decarbonization Focus',
-      description: 'Worth 50% of certification points - emphasis on embodied and operational carbon reduction',
+      description: 'Worth 50% of certification points, emphasis on embodied and operational carbon reduction',
       icon: Zap
     },
     {
       title: 'Quality of Life',
-      description: 'Worth 25% of points - inclusive design and air quality standards for underserved communities',
+      description: 'Worth 25% of points, inclusive design and air quality standards for underserved communities',
       icon: Heart
     },
     {
       title: 'Conservation & Restoration',
-      description: 'Worth 25% of points - ecosystem preservation and ecological restoration',
+      description: 'Worth 25% of points, ecosystem preservation and ecological restoration',
       icon: Leaf
     },
     {
@@ -305,7 +305,7 @@ export default function LEEDCertificationPage() {
                 {
                   step: '5',
                   title: 'Submit for Review',
-                  description: 'Submit documentation for certification review (typically 20-25 business days)'
+                  description: 'Submit documentation for certification review (typically 20 to 25 business days)'
                 },
                 {
                   step: '6',

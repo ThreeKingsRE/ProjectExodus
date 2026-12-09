@@ -56,7 +56,7 @@ The three alternatives in the original outline each draw on a different value:
 A documented example of exit reframed as responsibility is the divestment campaign against apartheid South Africa in the 1970s and 1980s. Universities, churches, cities and pension funds that withdrew investment from companies operating there presented the decision not as abandonment of shareholders' duties but as a moral obligation. Counter-narratives remain bound by honesty: exit is sometimes a mistake, and a narrative that hides real costs and failures will eventually lose credibility.`
       },
       {
-        title: 'Story-Based Strategy',
+        title: 'Story Based Strategy',
         content: `Battles of the story: who is telling what story to whom? Story of self, us, and now. Using stories strategically while maintaining authenticity.
 
 **Battle of the story** is a phrase used by Patrick Reinsborough and Doyle Canning of the Center for Story-based Strategy in their book Re:Imagining Change. They argue that public debates are contests between competing stories, and that movements need to understand which stories are already circulating, who is telling them and to which audiences, before deciding how to intervene. They analyze stories through elements such as conflict, characters, imagery, foreshadowing and the underlying assumptions a story asks listeners to accept.
@@ -88,18 +88,18 @@ For exit, a story of self might describe the moment a person realized their fami
     keyTakeaways: [
       'Framing shapes perception and response',
       'Narrative structure makes stories compelling',
-      'Counter-narratives challenge dominant frames',
-      'Story-based strategy uses narrative intentionally',
+      'Counter narratives challenge dominant frames',
+      'Story based strategy uses narrative intentionally',
       'Exit narratives must stay truthful about costs and respectful toward those who stay'
     ],
 
     references: [
       {
         author: 'Reinsborough, Patrick; Canning, Doyle',
-        title: 'Re:Imagining Change: How to Use Story-Based Strategy to Win Campaigns, Build Movements, and Change the World',
+        title: 'Re:Imagining Change: How to Use Story Based Strategy to Win Campaigns, Build Movements, and Change the World',
         year: 2010,
         publisher: 'PM Press',
-        relevance: 'Source of the "battle of the story" idea and a practical guide to story-based strategy for movements.',
+        relevance: 'Source of the "battle of the story" idea and a practical guide to story based strategy for movements.',
         url: 'https://openlibrary.org/works/OL15882805W'
       },
       {
@@ -131,8 +131,8 @@ For exit, a story of self might describe the moment a person realized their fami
   learningObjectives: [
     'Analyze framing effects',
     'Construct compelling narratives',
-    'Develop counter-narratives',
-    'Apply story-based strategy'
+    'Develop counter narratives',
+    'Apply story based strategy'
   ],
   keyTerms: [
     { term: 'Frame', definition: 'An interpretive structure that highlights some features of a situation and tells people what kind of situation they are in.' },

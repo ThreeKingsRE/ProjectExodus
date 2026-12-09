@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Food Rules Help Everyone Eat</h2>
-<p>Have you ever wondered who makes sure the milk at the store is safe to drink, or why many schools serve lunch? The answer is food rules. Grown-ups who lead towns, cities and countries make rules and plans about food. These rules help keep food safe and help more people get enough to eat.</p>
+<p>Have you ever wondered who makes sure the milk at the store is safe to drink, or why many schools serve lunch? The answer is food rules. Grown ups who lead towns, cities and countries make rules and plans about food. These rules help keep food safe and help more people get enough to eat.</p>
 
 <h3>Who Makes Food Rules?</h3>
 <p>Many people help make food rules. Leaders in government, like mayors and lawmakers, write rules for a whole town or country. Schools make rules about lunch. Farmers, cooks, parents and even kids can share ideas with leaders. When lots of people speak up, the rules can be fairer for everyone.</p>
@@ -111,7 +111,7 @@ const expansion: ModuleExpansion = {
 <h3>Food Policy Councils</h3>
 <p>Food policy councils emerged because no single government department was responsible for the whole food system. They bring together farmers, public health workers, businesses, community organizations and residents. Councils may map local food resources, recommend changes to zoning, push for local food purchasing in schools, or highlight neighborhoods with poor access to fresh food. Some are official government bodies; others are independent groups.</p>
 
-<h3>Trade-offs and Tensions</h3>
+<h3>Trade offs and Tensions</h3>
 <ul>
 <li><strong>Cheap food versus fair income:</strong> policies that keep prices low can squeeze farmers and food workers.</li>
 <li><strong>Production versus environment:</strong> boosting output can increase pollution or habitat loss unless carefully designed.</li>
@@ -157,7 +157,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Governance Structures</h3>
-<p>Traditional food governance is organized by sector: agriculture ministries focus on production, health ministries on nutrition and safety, environment ministries on pollution. This produces silos and sometimes contradictory policies, such as subsidizing crops while public health campaigns discourage foods made from them. Alternative structures include cross-departmental food strategies, municipal food offices, food policy councils and multi-stakeholder platforms.</p>
+<p>Traditional food governance is organized by sector: agriculture ministries focus on production, health ministries on nutrition and safety, environment ministries on pollution. This produces silos and sometimes contradictory policies, such as subsidizing crops while public health campaigns discourage foods made from them. Alternative structures include cross departmental food strategies, municipal food offices, food policy councils and multistakeholder platforms.</p>
 
 <h3>Quantitative Reasoning in Words</h3>
 <p>Instrument choice depends on how responsive behavior is to price. If demand for a product is fairly price-sensitive, a tax or subsidy changes consumption more strongly; if demand is insensitive, the same tax raises revenue but changes little. Who bears a tax depends on how sensitive both buyers and sellers are. Similarly, a subsidy may be partly absorbed by landowners as higher land prices rather than benefiting farmers who rent. Analysts therefore look beyond the stated target to where benefits and costs actually land.</p>
@@ -184,20 +184,20 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Food System Governance, Policy Integration and Democratic Food Systems</h2>
-<p>Food systems connect production, processing, distribution, consumption and waste, and they generate outcomes for health, environment, livelihoods and culture. Governing them well requires integration across sectors and scales, legitimate participation and attention to who benefits. This lesson examines integrated food policy, multi-level governance and the democratic dimension of food governance.</p>
+<p>Food systems connect production, processing, distribution, consumption and waste, and they generate outcomes for health, environment, livelihoods and culture. Governing them well requires integration across sectors and scales, legitimate participation and attention to who benefits. This lesson examines integrated food policy, multilevel governance and the democratic dimension of food governance.</p>
 
 <h3>From Agricultural Policy to Food Systems Policy</h3>
-<p>Historically, many countries governed food mainly through agricultural policy aimed at raising output and stabilizing farm incomes. Over time, concerns about diet-related disease, environmental damage, food insecurity amid abundance, and fair work have pushed toward a broader food systems approach. Integrated food policy aims to align goals across ministries and levels rather than leaving each to optimize its own narrow target.</p>
+<p>Historically, many countries governed food mainly through agricultural policy aimed at raising output and stabilizing farm incomes. Over time, concerns about diet related disease, environmental damage, food insecurity amid abundance, and fair work have pushed toward a broader food systems approach. Integrated food policy aims to align goals across ministries and levels rather than leaving each to optimize its own narrow target.</p>
 <ul>
 <li><strong>Integrated food policy:</strong> a coordinated approach aligning agriculture, health, environment, social and economic goals for food</li>
-<li><strong>Multi-level governance:</strong> coordination of decisions among local, regional, national and international authorities</li>
+<li><strong>Multilevel governance:</strong> coordination of decisions among local, regional, national and international authorities</li>
 <li><strong>Policy coherence:</strong> the extent to which policies across sectors support rather than undermine each other</li>
 <li><strong>Food democracy:</strong> the idea that citizens should actively shape food systems rather than act only as consumers</li>
-<li><strong>Urban food strategy:</strong> a city-level plan setting goals and actions across the local food system</li>
+<li><strong>Urban food strategy:</strong> a city level plan setting goals and actions across the local food system</li>
 <li><strong>Legitimacy:</strong> the degree to which decisions are accepted as fair and rightful by those affected</li>
 </ul>
 
-<h3>Multi-Level Governance</h3>
+<h3>Multi Level Governance</h3>
 <table>
 <thead><tr><th>Level</th><th>Distinctive levers</th><th>Common constraints</th></tr></thead>
 <tbody>
@@ -207,10 +207,10 @@ const expansion: ModuleExpansion = {
 <tr><td>International</td><td>Trade rules, food standards, humanitarian response, rights frameworks</td><td>Weak enforcement, unequal bargaining power between countries</td></tr>
 </tbody>
 </table>
-<p>Cities increasingly act on food despite limited formal powers, through networks and pledges that let them share strategies. A recurring challenge is that local innovation can be constrained by higher-level rules, such as procurement laws that favor the lowest bid over local or sustainable sourcing.</p>
+<p>Cities increasingly act on food despite limited formal powers, through networks and pledges that let them share strategies. A recurring challenge is that local innovation can be constrained by higher level rules, such as procurement laws that favor the lowest bid over local or sustainable sourcing.</p>
 
 <h3>Democratic Food Systems</h3>
-<p>Food democracy and food sovereignty frameworks argue that people most affected by food systems, including small farmers, food workers, low-income communities and Indigenous peoples, should hold real decision-making power. Mechanisms include food policy councils with genuine authority, participatory budgeting, community land trusts, cooperative ownership and rights-based approaches that allow people to claim entitlements. Critics note risks: councils can be dominated by well-resourced participants, and participation without power can become tokenism.</p>
+<p>Food democracy and food sovereignty frameworks argue that people most affected by food systems, including small farmers, food workers, low income communities and Indigenous peoples, should hold real decision making power. Mechanisms include food policy councils with genuine authority, participatory budgeting, community land trusts, cooperative ownership and rights based approaches that allow people to claim entitlements. Critics note risks: councils can be dominated by well resourced participants, and participation without power can become tokenism.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -223,10 +223,10 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Economics and Institutional Barriers</h3>
-<p>Existing programs create constituencies that defend them, making reform difficult even when evidence supports change. Budget processes are organized by department, so cross-cutting food initiatives lack a home. Short electoral cycles discourage investments with long payoffs, such as soil health or nutrition in early childhood. Overcoming these barriers often requires a dedicated coordinating body, sustained civil society coalitions and framing food as connected to widely shared goals like health, jobs and resilience.</p>
+<p>Existing programs create constituencies that defend them, making reform difficult even when evidence supports change. Budget processes are organized by department, so cross cutting food initiatives lack a home. Short electoral cycles discourage investments with long payoffs, such as soil health or nutrition in early childhood. Overcoming these barriers often requires a dedicated coordinating body, sustained civil society coalitions and framing food as connected to widely shared goals like health, jobs and resilience.</p>
 
 <h3>Equity Considerations</h3>
-<p>Policy design should examine how race, gender, income, disability and geography shape food access and voice. For example, application processes for food assistance can exclude eligible people through complexity, and land use rules may disadvantage informal vendors. Equity-focused governance tests policies with affected communities before adoption.</p>
+<p>Policy design should examine how race, gender, income, disability and geography shape food access and voice. For example, application processes for food assistance can exclude eligible people through complexity, and land use rules may disadvantage informal vendors. Equity focused governance tests policies with affected communities before adoption.</p>
 `,
         PHD: `
 <h2>Food Policy Processes, Power Dynamics and Transformative Governance</h2>
@@ -261,20 +261,20 @@ const expansion: ModuleExpansion = {
 <li><strong>Comparative case studies:</strong> comparing jurisdictions that adopted different policies to identify conditions for change.</li>
 <li><strong>Policy network analysis:</strong> mapping relationships among actors to reveal coalitions and brokers.</li>
 <li><strong>Discourse analysis:</strong> examining how language in hearings, media and reports constructs problems and solutions.</li>
-<li><strong>Quasi-experimental evaluation:</strong> estimating policy effects using natural variation, such as differences in timing across regions.</li>
-<li><strong>Participatory action research:</strong> co-producing knowledge with communities seeking change.</li>
+<li><strong>Quasi experimental evaluation:</strong> estimating policy effects using natural variation, such as differences in timing across regions.</li>
+<li><strong>Participatory action research:</strong> coproducing knowledge with communities seeking change.</li>
 </ol>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Can multi-stakeholder platforms that include powerful firms deliver transformation, or do they legitimize existing arrangements?</li>
+<li>Can multistakeholder platforms that include powerful firms deliver transformation, or do they legitimize existing arrangements?</li>
 <li>Is the most effective lever national policy, global governance or networks of cities and social movements?</li>
-<li>How should rights-based approaches, market-based instruments and food sovereignty claims be reconciled when they imply different authorities?</li>
+<li>How should rights based approaches, market based instruments and food sovereignty claims be reconciled when they imply different authorities?</li>
 <li>To what extent should food governance prioritize efficiency versus redundancy, diversity and local autonomy?</li>
 </ul>
 
 <h3>Transformative Governance</h3>
-<p>Transformation research draws on transitions theory, which describes change as interactions among niches of innovation, established regimes and broad landscape pressures. Governance approaches proposed for transformation include reflexive governance that builds in learning, experimentation with protected niches, deliberate phase-out of harmful practices alongside support for alternatives, and redistribution of decision-making power. A recurring critique is that transitions frameworks can underplay conflict and power, prompting work that integrates political economy and justice into transition analysis.</p>
+<p>Transformation research draws on transitions theory, which describes change as interactions among niches of innovation, established regimes and broad landscape pressures. Governance approaches proposed for transformation include reflexive governance that builds in learning, experimentation with protected niches, deliberate phase out of harmful practices alongside support for alternatives, and redistribution of decision making power. A recurring critique is that transitions frameworks can underplay conflict and power, prompting work that integrates political economy and justice into transition analysis.</p>
 
 <h3>Methodological Debates and Open Directions</h3>
 <p>Researchers debate how to attribute outcomes to governance in complex systems where many factors change at once, and how to measure policy coherence quantitatively. Open directions include studying the governance of digital food platforms and data, how climate policy and food policy interact, the effectiveness of city networks, and how marginalized groups can secure durable influence rather than temporary consultation. Reflexivity about researchers' own positions and the uses of their findings is increasingly seen as part of rigorous food governance scholarship.</p>
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a food policy?',
         HIGH_SCHOOL: 'What is a food policy council?',
         UNDERGRADUATE: 'What are policy instruments?',
-        GRADUATE: 'What is multi-level governance?',
+        GRADUATE: 'What is multilevel governance?',
         PHD: 'Which is an example of discursive power in food policy?',
       },
       options: {
@@ -298,8 +298,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Government rules and programs about growing, selling and accessing food', 'A recipe book for families', 'A restaurant menu', 'A list of favorite snacks'],
         HIGH_SCHOOL: ['A group of stakeholders that advises government on food issues', 'A food court in a shopping mall', 'A cooking competition panel', 'A court that judges restaurants'],
         UNDERGRADUATE: ['Tools such as regulations, taxes, subsidies and programs used to achieve policy goals', 'Musical instruments used at public events', 'Kitchen tools approved by inspectors', 'Surveys that only measure public opinion'],
-        GRADUATE: ['Coordination of decisions among local, regional, national and international authorities', 'Decision-making at a single level only', 'Rule by one international body over all others', 'Random assignment of tasks to agencies'],
-        PHD: ['Framing diet-related illness mainly as a matter of personal responsibility', 'Publishing a lobbying disclosure report', 'Counting the number of firms in a market', 'Holding an election for city council'],
+        GRADUATE: ['Coordination of decisions among local, regional, national and international authorities', 'Decision making at a single level only', 'Rule by one international body over all others', 'Random assignment of tasks to agencies'],
+        PHD: ['Framing diet related illness mainly as a matter of personal responsibility', 'Publishing a lobbying disclosure report', 'Counting the number of firms in a market', 'Holding an election for city council'],
       },
       correctIndex: 0,
       explanation: {
@@ -307,7 +307,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Food policies are rules and programs about how food is grown, sold and shared.',
         HIGH_SCHOOL: 'Food policy councils bring together stakeholders to advise on local food issues.',
         UNDERGRADUATE: 'Instruments are regulatory, economic, informational and direct provision tools.',
-        GRADUATE: 'Multi-level governance coordinates food decisions across scales from local to international.',
+        GRADUATE: 'Multilevel governance coordinates food decisions across scales from local to international.',
         PHD: 'Discursive power shapes how problems are defined, which shapes what solutions seem reasonable.',
       },
     },
@@ -335,7 +335,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'A subsidy is government money that supports something, such as growing a crop.',
         HIGH_SCHOOL: 'Public procurement is government buying, which can support local farms.',
         UNDERGRADUATE: 'Direct provision means government delivers goods or services directly.',
-        GRADUATE: 'Municipal powers are limited and higher-level rules can constrain local innovation.',
+        GRADUATE: 'Municipal powers are limited and higher level rules can constrain local innovation.',
         PHD: 'Past decisions create institutions and constituencies that resist change.',
       },
     },
@@ -344,7 +344,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How can kids help make food rules better?',
         MIDDLE_SCHOOL: 'Who is a stakeholder in a food decision?',
-        HIGH_SCHOOL: 'Which is a trade-off in food policy?',
+        HIGH_SCHOOL: 'Which is a trade off in food policy?',
         UNDERGRADUATE: 'What is regulatory capture?',
         GRADUATE: 'What is policy coherence?',
         PHD: 'What does a multiple streams approach describe?',

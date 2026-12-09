@@ -89,7 +89,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
     keyTakeaways: [
       'Unintended consequences arise from systems complexity, missing knowledge, behavioral responses, time lags and interactions',
       'Rebound, displacement, gaming, unravelling of the remaining system and distributional surprises are recurring patterns',
-      'Extended dependency mapping, stakeholder walk-throughs, pre-mortems and red teams widen foresight',
+      'Extended dependency mapping, stakeholder walk throughs, premortems and red teams widen foresight',
       'Transitions should be designed for correction, with pilots, reversibility, triggers and feedback channels',
       'When harm occurs, practitioners acknowledge it, repair what they can, adjust the design and document the lesson'
     ],
@@ -108,7 +108,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
         title: 'Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed',
         year: 1998,
         publisher: 'Yale University Press',
-        relevance: 'Shows how simplified, top-down schemes fail when they override local practical knowledge.',
+        relevance: 'Shows how simplified, top down schemes fail when they override local practical knowledge.',
         url: 'https://en.wikipedia.org/wiki/Seeing_Like_a_State'
       },
       {
@@ -133,7 +133,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
     { term: 'Rebound Effect', definition: 'The increase in use of a resource that follows an efficiency gain, offsetting part of the expected savings.' },
     { term: 'Displacement', definition: 'The movement of a harm from one place, group or sector to another rather than its reduction.' },
     { term: 'Pre-Mortem', definition: 'An exercise, described by Gary Klein, in which a team imagines a plan has failed and identifies the likely reasons.' },
-    { term: 'Monitoring Trigger', definition: 'A pre-agreed indicator and threshold that, when crossed, prompts a specific corrective action.' }
+    { term: 'Monitoring Trigger', definition: 'A preagreed indicator and threshold that, when crossed, prompts a specific corrective action.' }
   ]
 }
 

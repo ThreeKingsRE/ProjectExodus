@@ -38,7 +38,7 @@ The second comes from behavioral economics. In their book on scarcity, Sendhil M
 Both ideas point to the same practical conclusion. Exit involves risk and a period of uncertainty, and people with no margin cannot absorb that risk. A pathway that requires people to take a leap, giving up something secure for something uncertain, will be used mostly by those who can afford to fall. Designing for access means reducing the size of the leap.`
       },
       {
-        title: 'Designing On-Ramps',
+        title: 'Designing On Ramps',
         content: `The Foundations lessons on residual duty describe **creating on-ramps** for others as one of the obligations of those who exit. In practice, an on-ramp is any feature that lets people with limited resources begin an exit safely and in stages. Useful design approaches include:
 
 **Remove up-front costs.** Spread membership shares over time, offer sliding-scale fees, or let savings from the new system repay the cost of joining. Shared ownership models can allow people to participate without individual capital.
@@ -82,7 +82,7 @@ A pathway that only the already advantaged can use may still be valuable as an e
     keyTakeaways: [
       'Exit capability is unequally distributed, and financial, time, information, legal, physical, language and network barriers filter who can use an exit pathway',
       'Scarcity of money and time makes risky first steps hardest for those with the fewest options, so access depends on reducing the size of the leap',
-      'On-ramps such as staged exit, removed up-front costs, fallbacks and outreach turn residual duty into concrete design',
+      'On ramps such as staged exit, removed up front costs, fallbacks and outreach turn residual duty into concrete design',
       'Alternatives can exclude people internally as well as externally, so inclusion must be built into their structure',
       'Whether a pathway is a ladder or a lifeboat can be tested by comparing who participates with who is affected'
     ],

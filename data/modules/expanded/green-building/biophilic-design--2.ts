@@ -8,11 +8,11 @@ const expansion: ModuleExpansion = {
   moduleKey: 'biophilic-design~2',
   title: 'Designing Biophilic Spaces: Projects and Evidence',
   description: {
-    ELEMENTARY: 'Plan a nature-filled classroom, and see how real schools, hospitals and offices bring nature inside.',
+    ELEMENTARY: 'Plan a nature filled classroom, and see how real schools, hospitals and offices bring nature inside.',
     MIDDLE_SCHOOL: 'Step by step through designing a biophilic space, with real examples and how we know it works.',
     HIGH_SCHOOL: 'Taking biophilic design from idea to building: site, brief, design choices, upkeep and measuring results.',
     UNDERGRADUATE: 'Applying biophilic design on projects: integration with building systems, costs, maintenance and evaluation.',
-    GRADUATE: 'Delivering biophilic projects: briefs, specifications, post-occupancy evaluation and judging the evidence.',
+    GRADUATE: 'Delivering biophilic projects: briefs, specifications, postoccupancy evaluation and judging the evidence.',
     PHD: 'Evaluating biophilic interventions in the field: study design, measurement, confounding and scaling evidence.',
   },
   lessons: [
@@ -22,7 +22,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Let's Design a Nature Classroom!</h2>
-<p>People feel calmer, happier and more focused when they are near nature. Designers can use this idea to make buildings that feel a bit like being outdoors. Let's imagine we are designing a brand-new classroom that brings nature inside. What would you add?</p>
+<p>People feel calmer, happier and more focused when they are near nature. Designers can use this idea to make buildings that feel a bit like being outdoors. Let's imagine we are designing a brand new classroom that brings nature inside. What would you add?</p>
 
 <h3>Step 1: Look Outside</h3>
 <p>Good designers start by looking at the place. Where does the sun shine in the morning? Is there a tree, a hill or a pond nearby? Big windows that face a tree or garden let everyone see nature while they learn.</p>
@@ -81,7 +81,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Sun path:</strong> the track the sun follows across the sky through the day and year</li>
 <li><strong>Glare:</strong> uncomfortable brightness that makes it hard to see</li>
 <li><strong>Restorative environment:</strong> a setting that helps people recover from stress and mental fatigue</li>
-<li><strong>Post-occupancy evaluation:</strong> assessing how a building performs once people use it</li>
+<li><strong>Postoccupancy evaluation:</strong> assessing how a building performs once people use it</li>
 <li><strong>Operable window:</strong> a window occupants can open and close</li>
 </ul>
 
@@ -89,7 +89,7 @@ const expansion: ModuleExpansion = {
 <p>Hospitals have added healing gardens and patient room views; offices have used indoor trees, atriums and terraces; schools have created outdoor classrooms and daylit learning spaces. Housing projects increasingly provide balconies, shared gardens and nature-facing windows.</p>
 
 <h3>Measuring Results</h3>
-<p>Post-occupancy evaluation combines occupant surveys, environmental measurements and, sometimes, health or performance data. Evidence from multiple studies links nature views and indoor plants with lower stress and improved wellbeing, though effects vary by setting and many studies are small. Good evaluations compare results with similar spaces or with conditions before the change.</p>
+<p>Postoccupancy evaluation combines occupant surveys, environmental measurements and, sometimes, health or performance data. Evidence from multiple studies links nature views and indoor plants with lower stress and improved wellbeing, though effects vary by setting and many studies are small. Good evaluations compare results with similar spaces or with conditions before the change.</p>
 `,
         UNDERGRADUATE: `
 <h2>Applying Biophilic Design on Projects</h2>
@@ -112,11 +112,11 @@ const expansion: ModuleExpansion = {
 <h3>Cost and Maintenance</h3>
 <p>Some biophilic strategies, such as orienting windows toward views and using daylight, add little cost if planned early. Others, such as large living walls, have significant capital and ongoing costs. Life cycle cost analysis weighs these against potential benefits in productivity, absenteeism, patient outcomes or property value, though such benefits are uncertain and hard to attribute.</p>
 
-<h3>Building-Type Applications</h3>
+<h3>Building Type Applications</h3>
 <p>Healthcare projects emphasise views, gardens and daylight for patient recovery and staff wellbeing. Workplaces focus on views, plants, varied spaces and outdoor access. Schools combine daylight, outdoor learning and natural materials. Housing emphasises balconies, gardens and green streetscapes.</p>
 
 <h3>Evaluation</h3>
-<p>Post-occupancy evaluation should establish baselines, use validated survey instruments, measure environmental conditions and, where possible, compare with control spaces. Publishing results, including failures, builds the evidence base and helps future teams avoid repeating costly mistakes.</p>
+<p>Postoccupancy evaluation should establish baselines, use validated survey instruments, measure environmental conditions and, where possible, compare with control spaces. Publishing results, including failures, builds the evidence base and helps future teams avoid repeating costly mistakes.</p>
 `,
         GRADUATE: `
 <h2>Delivering and Evaluating Biophilic Projects</h2>
@@ -140,27 +140,27 @@ const expansion: ModuleExpansion = {
 <p>The evidence base includes laboratory studies of stress recovery, observational studies in hospitals and offices, and a smaller number of controlled field interventions. Laboratory studies show physiological stress reduction with nature exposure, but effect sizes in real buildings are often smaller and context dependent. Many workplace productivity claims rely on surveys, small samples or industry reports without controls. Confounding is common: biophilic buildings are often newer, better lit and better ventilated overall. Publication bias may inflate apparent benefits.</p>
 
 <h3>Building the Business Case Responsibly</h3>
-<p>Business cases should use conservative estimates, cite peer-reviewed evidence, acknowledge uncertainty and plan for evaluation. Combining biophilic goals with other benefits, such as energy savings from daylighting or stormwater management from green roofs, strengthens the case without overstating wellbeing gains.</p>
+<p>Business cases should use conservative estimates, cite peer reviewed evidence, acknowledge uncertainty and plan for evaluation. Combining biophilic goals with other benefits, such as energy savings from daylighting or stormwater management from green roofs, strengthens the case without overstating wellbeing gains.</p>
 
 <h3>Climate and Context</h3>
 <p>Biophilic strategies must respond to climate and culture. In hot climates, shaded courtyards, vegetation for evaporative cooling and filtered light may be more appropriate than large glazed views; in cold climates, sheltered sunny spaces and winter gardens extend contact with nature. Plant species should suit local light and humidity, and native species can support urban biodiversity on roofs and terraces.</p>
 
 <h3>Evaluation Practice</h3>
-<p>Robust post-occupancy evaluation uses baseline measurement, validated instruments, comparison groups and follow-up over time. Sharing results across projects accelerates learning and improves the evidence base.</p>
+<p>Robust postoccupancy evaluation uses baseline measurement, validated instruments, comparison groups and follow up over time. Sharing results across projects accelerates learning and improves the evidence base.</p>
 `,
         PHD: `
 <h2>Evaluating Biophilic Interventions in the Field</h2>
-<p>Laboratory and short-term exposure studies have established that contact with nature can reduce physiological stress and improve mood and attention. Translating these findings into robust evidence for building-scale biophilic interventions is methodologically difficult. Research challenges include study design in real buildings, measurement of exposure and outcomes, confounding, heterogeneity across populations, and synthesising evidence for policy. This chapter examines these challenges.</p>
+<p>Laboratory and short term exposure studies have established that contact with nature can reduce physiological stress and improve mood and attention. Translating these findings into robust evidence for building scale biophilic interventions is methodologically difficult. Research challenges include study design in real buildings, measurement of exposure and outcomes, confounding, heterogeneity across populations, and synthesising evidence for policy. This chapter examines these challenges.</p>
 
 <h3>Study Design in Real Buildings</h3>
-<p>Randomised controlled trials are rarely feasible for whole buildings, so researchers use quasi-experimental designs: before-after studies with control sites, stepped-wedge designs where features are introduced in phases, natural experiments created by relocations, and within-building comparisons of rooms with different views. Each design has strengths and threats to validity, such as novelty effects, seasonal changes and selection of occupants.</p>
+<p>Randomised controlled trials are rarely feasible for whole buildings, so researchers use quasi experimental designs: before after studies with control sites, stepped wedge designs where features are introduced in phases, natural experiments created by relocations, and within building comparisons of rooms with different views. Each design has strengths and threats to validity, such as novelty effects, seasonal changes and selection of occupants.</p>
 
 <h3>Measuring Exposure and Outcomes</h3>
-<p>Defining "dose" is a key challenge: view content, view size, time spent, plant density and attention all vary. Researchers use view quality metrics, wearable sensors, eye tracking and ecological momentary assessment to measure exposure. Outcomes include cortisol, heart rate variability, cognitive tests, self-reported wellbeing, sick leave and clinical outcomes, each with different sensitivity and burden.</p>
+<p>Defining "dose" is a key challenge: view content, view size, time spent, plant density and attention all vary. Researchers use view quality metrics, wearable sensors, eye tracking and ecological momentary assessment to measure exposure. Outcomes include cortisol, heart rate variability, cognitive tests, self reported wellbeing, sick leave and clinical outcomes, each with different sensitivity and burden.</p>
 <ul>
-<li><strong>Quasi-experimental design:</strong> a study comparing groups without random assignment</li>
-<li><strong>Stepped-wedge design:</strong> a design where an intervention is rolled out to groups in sequence</li>
-<li><strong>Ecological momentary assessment:</strong> repeated real-time sampling of experiences in daily life</li>
+<li><strong>Quasi experimental design:</strong> a study comparing groups without random assignment</li>
+<li><strong>Stepped wedge design:</strong> a design where an intervention is rolled out to groups in sequence</li>
+<li><strong>Ecological momentary assessment:</strong> repeated real time sampling of experiences in daily life</li>
 <li><strong>Heart rate variability:</strong> variation in time between heartbeats, a marker of stress regulation</li>
 <li><strong>Heterogeneity:</strong> variation in effects across studies, populations or settings</li>
 <li><strong>Novelty effect:</strong> a temporary change caused by something being new rather than by its lasting qualities</li>
@@ -170,16 +170,16 @@ const expansion: ModuleExpansion = {
 <p>Biophilic features often coincide with better daylight, ventilation, acoustics and newer buildings, making it hard to isolate effects. Research seeks to separate mechanisms such as stress reduction, attention restoration, thermal and visual comfort, and social interaction, using factorial designs and mediation analysis.</p>
 
 <h3>Heterogeneity and Equity</h3>
-<p>Responses vary with culture, age, health status and prior nature experience. Access to biophilic environments is unequal, with lower-income communities and workers often having less access to green views and outdoor space. Research on equity examines distribution of benefits and how design can reduce rather than widen disparities.</p>
+<p>Responses vary with culture, age, health status and prior nature experience. Access to biophilic environments is unequal, with lower income communities and workers often having less access to green views and outdoor space. Research on equity examines distribution of benefits and how design can reduce rather than widen disparities.</p>
 
 <h3>Evidence Synthesis</h3>
-<p>Systematic reviews and meta-analyses are complicated by diverse interventions, outcomes and study quality. Developing standard exposure metrics, outcome sets and reporting guidelines would make synthesis more reliable and inform building standards.</p>
+<p>Systematic reviews and meta analyses are complicated by diverse interventions, outcomes and study quality. Developing standard exposure metrics, outcome sets and reporting guidelines would make synthesis more reliable and inform building standards.</p>
 
 <h3>From Research to Standards</h3>
 <p>Wellness certifications and building codes increasingly reference biophilic criteria, often ahead of the evidence. Research examines how standards translate findings into requirements, whether certified buildings deliver measured benefits, and how to update criteria as evidence accumulates. Partnerships between researchers, designers and building owners can embed evaluation into projects from the start, turning ordinary buildings into sources of data.</p>
 
 <h3>Open Questions</h3>
-<p>Key questions include dose-response relationships, long-term effects beyond novelty, cost-effectiveness compared to other interventions, and how to design for diverse populations and climates.</p>
+<p>Key questions include dose response relationships, long term effects beyond novelty, cost effectiveness compared to other interventions, and how to design for diverse populations and climates.</p>
 `,
       },
     },
@@ -246,7 +246,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What does a nature design need so plants stay healthy?',
         MIDDLE_SCHOOL: 'What happens without a maintenance plan?',
-        HIGH_SCHOOL: 'What is post-occupancy evaluation?',
+        HIGH_SCHOOL: 'What is postoccupancy evaluation?',
         UNDERGRADUATE: 'Which biophilic strategies add little cost if planned early?',
         GRADUATE: 'Why does confounding affect biophilic evidence?',
         PHD: 'What is a novelty effect?',
@@ -257,14 +257,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Inspecting before construction', 'Assessing how a building performs once people use it', 'Choosing a building name', 'Paying the builders'],
         UNDERGRADUATE: ['Large living walls', 'Orienting windows toward views and using daylight', 'Indoor waterfalls', 'Imported rare trees'],
         GRADUATE: ['Nature always has no effect', 'Biophilic buildings are often newer, better lit and ventilated', 'Surveys are perfect', 'All buildings are identical'],
-        PHD: ['A brand-new building code', 'A temporary change caused by something being new', 'A type of plant', 'A lasting benefit'],
+        PHD: ['A brand new building code', 'A temporary change caused by something being new', 'A type of plant', 'A lasting benefit'],
       },
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'Someone must care for the plants.',
         MIDDLE_SCHOOL: 'Without care, features decline.',
         HIGH_SCHOOL: 'POE checks how buildings work in use.',
-        UNDERGRADUATE: 'Orientation and daylight are low-cost if planned early.',
+        UNDERGRADUATE: 'Orientation and daylight are low cost if planned early.',
         GRADUATE: 'Other improvements can explain apparent biophilic effects.',
         PHD: 'Novelty can create short-lived effects that fade.',
       },
@@ -280,12 +280,12 @@ const expansion: ModuleExpansion = {
         PHD: 'What is ecological momentary assessment?',
       },
       options: {
-        ELEMENTARY: ['Gardens where patients can sit', 'Inside the X-ray machine', 'In the parking lot paint', 'Nowhere at all'],
+        ELEMENTARY: ['Gardens where patients can sit', 'Inside the X ray machine', 'In the parking lot paint', 'Nowhere at all'],
         MIDDLE_SCHOOL: ['Surveys and measurements after people move in', 'Guessing', 'Asking only the builder', 'Counting the bricks'],
         HIGH_SCHOOL: ['With similar spaces or conditions before the change', 'With nothing at all', 'With a different country\'s weather', 'With a movie'],
         UNDERGRADUATE: ['Share of occupied hours with enough daylight without electric light', 'Hours of darkness', 'Lamp brightness', 'Time of sunset'],
         GRADUATE: ['Positive results are published more than null results', 'Books costing too much', 'Only printing in colour', 'Ignoring positive results'],
-        PHD: ['Repeated real-time sampling of experiences in daily life', 'Measuring soil chemistry', 'A one-time survey', 'Counting animals in a forest'],
+        PHD: ['Repeated real time sampling of experiences in daily life', 'Measuring soil chemistry', 'A one time survey', 'Counting animals in a forest'],
       },
       correctIndex: 0,
       explanation: {
@@ -312,7 +312,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Higher electricity bills only', 'More noise', 'Less stress, better mood and faster recovery', 'Worse sleep'],
         HIGH_SCHOOL: ['Other goals do not matter', 'Integration always costs more', 'Features like daylight can also save energy and support comfort', 'It makes design slower'],
         UNDERGRADUATE: ['Only the purchase price', 'Only shipping', 'Installation, operation and maintenance over the feature\'s life', 'Only design fees'],
-        GRADUATE: ['The largest claims available', 'Ignoring uncertainty', 'Conservative estimates, peer-reviewed evidence and planned evaluation', 'Industry adverts only'],
+        GRADUATE: ['The largest claims available', 'Ignoring uncertainty', 'Conservative estimates, peer reviewed evidence and planned evaluation', 'Industry adverts only'],
         PHD: ['Fewer studies', 'Hiding study quality', 'Standard exposure metrics, outcome sets and reporting guidelines', 'Using only laboratory data'],
       },
       correctIndex: 2,

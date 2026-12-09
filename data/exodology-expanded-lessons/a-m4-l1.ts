@@ -105,7 +105,7 @@ Commitment also has to be renewable. Leaders burn out, and an effort that depend
         title: 'Why David Sometimes Wins: Leadership, Organization, and Strategy in the California Farm Worker Movement',
         year: 2009,
         publisher: 'Oxford University Press',
-        relevance: 'A study of how relationships, leadership development and strategy allowed a resource-poor movement to succeed.',
+        relevance: 'A study of how relationships, leadership development and strategy allowed a resource poor movement to succeed.',
         url: 'https://openlibrary.org/works/OL8328670W'
       },
       {
@@ -113,7 +113,7 @@ Commitment also has to be renewable. Leaders burn out, and an effort that depend
         title: 'Emergent Strategy: Shaping Change, Changing Worlds',
         year: 2017,
         publisher: 'AK Press',
-        relevance: 'A reflection on relationship-centered organizing that popularized the idea of moving at the speed of trust.',
+        relevance: 'A reflection on relationship centered organizing that popularized the idea of moving at the speed of trust.',
         url: 'https://openlibrary.org/works/OL20055808W'
       }
     ]
@@ -130,7 +130,7 @@ Commitment also has to be renewable. Leaders burn out, and an effort that depend
     { term: 'Exit Capability', definition: 'The structural capacity of individuals or communities to leave a system when needed.' },
     { term: 'Entry Point', definition: 'A concrete, widely felt problem that a collective alternative can begin to address and that connects to a larger exit.' },
     { term: 'Graduated Engagement', definition: 'A path of increasing involvement, from attending to participating, contributing and leading, that people climb at their own pace.' },
-    { term: 'Free-Rider Problem', definition: 'A concept from economics: the temptation for individuals to benefit from collective action without contributing to it.' }
+    { term: 'Free Rider Problem', definition: 'A concept from economics: the temptation for individuals to benefit from collective action without contributing to it.' }
   ]
 }
 

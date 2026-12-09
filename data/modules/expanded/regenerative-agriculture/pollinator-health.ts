@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 <li>Plant many kinds of flowers that bloom from spring to fall.</li>
 <li>Leave some clover and dandelions in the grass for bees to visit.</li>
 <li>Put out a shallow dish of water with pebbles so bees can land and drink.</li>
-<li>Ask a grown-up to avoid spraying bug killers on flowers.</li>
+<li>Ask a grown up to avoid spraying bug killers on flowers.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -85,7 +85,7 @@ const expansion: ModuleExpansion = {
 <p>Reports of honey bee colony losses and declines in many wild bee and butterfly populations have made pollinator health a major agricultural and conservation issue. Researchers broadly agree that no single cause explains these declines. Instead, several stressors act together: poor nutrition, parasites and pathogens, pesticide exposure, habitat loss and climate change. Understanding how each works helps farmers choose practices that keep pollinators healthy.</p>
 
 <h3>How a Bee Stays Healthy</h3>
-<p>Bees get carbohydrates from nectar and protein, fats, vitamins and minerals from pollen. Pollen quality varies widely between plant species, so a diverse diet tends to support better development and immune function. Social bees also have colony-level defenses: workers groom each other, remove sick larvae and collect plant resins that have antimicrobial properties.</p>
+<p>Bees get carbohydrates from nectar and protein, fats, vitamins and minerals from pollen. Pollen quality varies widely between plant species, so a diverse diet tends to support better development and immune function. Social bees also have colony level defenses: workers groom each other, remove sick larvae and collect plant resins that have antimicrobial properties.</p>
 <ul>
 <li><strong>Social immunity:</strong> group behaviors in a colony, such as grooming and hygiene, that limit disease spread</li>
 <li><strong>Pathogen:</strong> a virus, bacterium, fungus or other microbe that causes disease</li>
@@ -99,7 +99,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Stressor</th><th>Mechanism</th><th>Who is most affected</th></tr></thead>
 <tbody>
 <tr><td>Varroa mites and viruses</td><td>Mites feed on bees and spread viruses such as deformed wing virus</td><td>Honey bees, with some viruses found in wild bees too</td></tr>
-<tr><td>Nutritional stress</td><td>Large single-crop fields bloom briefly, then leave little food</td><td>All pollinators, especially during gaps between blooms</td></tr>
+<tr><td>Nutritional stress</td><td>Large single crop fields bloom briefly, then leave little food</td><td>All pollinators, especially during gaps between blooms</td></tr>
 <tr><td>Insecticides</td><td>Direct toxicity plus sublethal effects on navigation and foraging</td><td>Bees foraging in or near treated crops</td></tr>
 <tr><td>Fungicide mixtures</td><td>Some combinations can increase insecticide toxicity</td><td>Bees exposed to tank mixes or residues</td></tr>
 <tr><td>Climate shifts</td><td>Timing mismatches between flowers and insects; heat stress</td><td>Species with narrow ranges or short flight seasons</td></tr>
@@ -109,7 +109,7 @@ const expansion: ModuleExpansion = {
 <h3>Interacting Stressors</h3>
 <p>Stressors rarely act alone. A colony carrying many mites may collapse after a pesticide exposure that a healthy colony would survive. Hungry bees may have weaker immune responses. This is why single fixes, like changing one pesticide, help but rarely solve the whole problem.</p>
 
-<h3>Farm-Level Solutions</h3>
+<h3>Farm Level Solutions</h3>
 <ol>
 <li><strong>Diverse forage:</strong> flowering cover crops, hedgerows and wildflower strips fill gaps between crop blooms.</li>
 <li><strong>Integrated pest management:</strong> scout first, spray only above thresholds, and avoid applications during bloom or when bees are flying.</li>
@@ -121,7 +121,7 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Pollinator Health: Ecology, Stressors and Ecosystem Service Value</h2>
-<p>Pollination is an ecosystem service that links wild biodiversity to agricultural yields. Most leading crop types benefit to some degree from animal pollination, although staple grains such as wheat, rice and maize are wind-pollinated. The health of pollinator populations therefore affects the yield, quality and stability of many nutritionally important foods. This lesson analyzes the determinants of pollinator health, how pollination services are valued and how habitat management can be designed to support healthy populations rather than merely attracting insects.</p>
+<p>Pollination is an ecosystem service that links wild biodiversity to agricultural yields. Most leading crop types benefit to some degree from animal pollination, although staple grains such as wheat, rice and maize are wind pollinated. The health of pollinator populations therefore affects the yield, quality and stability of many nutritionally important foods. This lesson analyzes the determinants of pollinator health, how pollination services are valued and how habitat management can be designed to support healthy populations rather than merely attracting insects.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -141,7 +141,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Approach</th><th>What it measures</th><th>Limitations</th></tr></thead>
 <tbody>
 <tr><td>Dependence ratio method</td><td>Crop value multiplied by its pollination dependence</td><td>Overstates value if wild pollinators would not all disappear</td></tr>
-<tr><td>Production function</td><td>Yield response to measured pollinator visitation</td><td>Data-intensive and site-specific</td></tr>
+<tr><td>Production function</td><td>Yield response to measured pollinator visitation</td><td>Data intensive and site specific</td></tr>
 <tr><td>Replacement cost</td><td>Cost of renting hives or hand pollination</td><td>Assumes substitutes are feasible and equivalent</td></tr>
 <tr><td>Yield gap studies</td><td>Difference between open and supplemented pollination</td><td>Captures only current deficits, not resilience</td></tr>
 </tbody>
@@ -155,24 +155,24 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Identify which crops depend on pollinators and when they bloom.</li>
 <li>Map forage gaps across the season, including the period after crop bloom.</li>
-<li>Review pesticide use for timing, toxicity, drift and tank-mix interactions.</li>
+<li>Review pesticide use for timing, toxicity, drift and tank mix interactions.</li>
 <li>Locate nesting habitat and water away from spray zones.</li>
 <li>Coordinate with beekeepers on hive placement and mite monitoring.</li>
 <li>Monitor visitation or fruit set over several years to detect change.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Pollinator Health Policy and Landscape-Scale Conservation Planning</h2>
-<p>Pollinator health is shaped by decisions far beyond any single farm: pesticide regulation, agricultural subsidies, land-use planning, trade in managed bees and climate policy. Because many pollinators forage and disperse across hundreds of meters to several kilometers, the habitat and exposure conditions of an entire landscape determine whether local populations persist. This lesson examines the policy instruments, landscape approaches and planning frameworks used to protect pollinator health, along with the governance and equity issues they raise.</p>
+<h2>Pollinator Health Policy and Landscape Scale Conservation Planning</h2>
+<p>Pollinator health is shaped by decisions far beyond any single farm: pesticide regulation, agricultural subsidies, land use planning, trade in managed bees and climate policy. Because many pollinators forage and disperse across hundreds of meters to several kilometers, the habitat and exposure conditions of an entire landscape determine whether local populations persist. This lesson examines the policy instruments, landscape approaches and planning frameworks used to protect pollinator health, along with the governance and equity issues they raise.</p>
 
 <h3>Policy Instruments</h3>
 <ul>
 <li><strong>Pesticide risk assessment:</strong> regulatory evaluation of a product's hazard and likely exposure to pollinators before approval</li>
-<li><strong>Agri-environment scheme:</strong> a program that pays farmers to adopt practices such as flower strips or reduced spraying</li>
+<li><strong>Agri environment scheme:</strong> a program that pays farmers to adopt practices such as flower strips or reduced spraying</li>
 <li><strong>Precautionary restriction:</strong> limiting a product's use when evidence of harm is strong but not complete</li>
 <li><strong>Movement controls:</strong> rules on transporting managed bees to limit the spread of pests and pathogens</li>
 <li><strong>Pollinator strategy:</strong> a coordinated government plan setting habitat, research and monitoring goals for pollinators</li>
-<li><strong>Bee-safe labeling:</strong> product instructions that restrict application timing or methods to reduce exposure</li>
+<li><strong>Bee safe labeling:</strong> product instructions that restrict application timing or methods to reduce exposure</li>
 </ul>
 
 <h3>Why Landscape Approaches Matter</h3>
@@ -183,12 +183,12 @@ const expansion: ModuleExpansion = {
 <tr><td>Field</td><td>Spray timing, bloom avoidance</td><td>Lower acute exposure</td><td>Pest pressure and timing constraints</td></tr>
 <tr><td>Farm</td><td>Flower strips, hedgerows, nesting areas</td><td>Better nutrition and nesting</td><td>Land taken from production</td></tr>
 <tr><td>Landscape</td><td>Coordinated corridors and refuges</td><td>Population persistence and connectivity</td><td>Coordination across many owners</td></tr>
-<tr><td>National</td><td>Regulation, monitoring, subsidies</td><td>System-wide exposure reduction</td><td>Political trade-offs and evidence disputes</td></tr>
+<tr><td>National</td><td>Regulation, monitoring, subsidies</td><td>System wide exposure reduction</td><td>Political trade offs and evidence disputes</td></tr>
 </tbody>
 </table>
 
 <h3>Economics and Incentives</h3>
-<p>Pollination is a classic positive externality: a farmer who maintains habitat benefits neighbors whose crops are also pollinated, but bears the full cost. Payments for ecosystem services, cost-share programs and collective agri-environment contracts attempt to correct this. Results-based payments, which reward measured outcomes such as flower abundance rather than actions, are being tested as a way to improve effectiveness. Meanwhile, high demand for rented hives in some crops concentrates colonies in large numbers, increasing pathogen transmission and stress.</p>
+<p>Pollination is a classic positive externality: a farmer who maintains habitat benefits neighbors whose crops are also pollinated, but bears the full cost. Payments for ecosystem services, cost share programs and collective agri environment contracts attempt to correct this. Results based payments, which reward measured outcomes such as flower abundance rather than actions, are being tested as a way to improve effectiveness. Meanwhile, high demand for rented hives in some crops concentrates colonies in large numbers, increasing pathogen transmission and stress.</p>
 
 <h3>Equity and Knowledge</h3>
 <p>Smallholders and beekeepers often bear losses from decisions made by others, such as neighbors' spraying. Indigenous and local communities may hold detailed knowledge of native pollinators and flowering plants, and inclusive planning recognizes this knowledge with consent and fair benefit sharing. Monitoring capacity is also unequal globally, leaving large data gaps for tropical and dryland pollinators.</p>
@@ -205,7 +205,7 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Pollinator Health and Population Dynamics</h2>
-<p>Pollinator health research has moved from documenting declines toward explaining them mechanistically and predicting responses to management. The central challenge is causal inference in a multi-stressor system: nutrition, pathogens, pesticides, habitat and climate interact across individuals, colonies, populations and communities, while long-term data for most species remain sparse. This lesson surveys the models, methods and debates at the frontier, with an emphasis on population dynamics, community ecology and restoration outcomes.</p>
+<p>Pollinator health research has moved from documenting declines toward explaining them mechanistically and predicting responses to management. The central challenge is causal inference in a multistressor system: nutrition, pathogens, pesticides, habitat and climate interact across individuals, colonies, populations and communities, while long term data for most species remain sparse. This lesson surveys the models, methods and debates at the frontier, with an emphasis on population dynamics, community ecology and restoration outcomes.</p>
 
 <h3>Key Concepts and Methods</h3>
 <ul>
@@ -214,14 +214,14 @@ const expansion: ModuleExpansion = {
 <li><strong>Occupancy modeling:</strong> a statistical approach estimating where species occur while accounting for imperfect detection</li>
 <li><strong>Disease ecology:</strong> the study of how pathogens spread among hosts and how host communities shape transmission</li>
 <li><strong>Effective population size:</strong> the size of an idealized population that would show the same genetic drift as the real one</li>
-<li><strong>Dose-response relationship:</strong> how the magnitude of an effect changes with the amount of exposure</li>
+<li><strong>Dose response relationship:</strong> how the magnitude of an effect changes with the amount of exposure</li>
 </ul>
 
 <h3>Population Dynamics and Detection</h3>
-<p>Estimating trends for wild pollinators is hard because many species are patchily distributed, fluctuate strongly between years and are difficult to identify. Occupancy models applied to museum records and citizen-science data have expanded coverage but raise questions about sampling bias and changes in recording effort. For social bees, the relevant demographic unit is the colony, so the number of reproductive colonies, rather than the number of workers seen, determines population size. This distinction complicates interpretation of field counts after management interventions.</p>
+<p>Estimating trends for wild pollinators is hard because many species are patchily distributed, fluctuate strongly between years and are difficult to identify. Occupancy models applied to museum records and citizen science data have expanded coverage but raise questions about sampling bias and changes in recording effort. For social bees, the relevant demographic unit is the colony, so the number of reproductive colonies, rather than the number of workers seen, determines population size. This distinction complicates interpretation of field counts after management interventions.</p>
 
-<h3>Multi-Stressor Interactions</h3>
-<p>Laboratory studies have reported synergistic interactions, for example between certain fungicides and insecticides, and between nutritional stress and pathogen infection. However, extrapolating from controlled exposures to field outcomes is contested. Field studies face realistic but variable exposure, confounding landscape effects and limited replication. Factorial designs, semi-field experiments and mechanistic models that link individual physiology to colony and population outcomes are being combined to bridge this gap.</p>
+<h3>Multi Stressor Interactions</h3>
+<p>Laboratory studies have reported synergistic interactions, for example between certain fungicides and insecticides, and between nutritional stress and pathogen infection. However, extrapolating from controlled exposures to field outcomes is contested. Field studies face realistic but variable exposure, confounding landscape effects and limited replication. Factorial designs, semifield experiments and mechanistic models that link individual physiology to colony and population outcomes are being combined to bridge this gap.</p>
 <table>
 <thead><tr><th>Debate</th><th>Why it is contested</th></tr></thead>
 <tbody>
@@ -233,15 +233,15 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Community Ecology and Disease</h3>
-<p>Plant-pollinator networks are also transmission networks: flowers serve as shared surfaces where pathogens can pass between species. Floral community composition may therefore alter disease dynamics, with some studies suggesting that flower diversity can dilute transmission while others find amplification. Host range, viral adaptation and the role of managed colonies as reservoirs are active research areas, aided by molecular tools that detect pathogens in pollen, nectar and environmental samples.</p>
+<p>Plant pollinator networks are also transmission networks: flowers serve as shared surfaces where pathogens can pass between species. Floral community composition may therefore alter disease dynamics, with some studies suggesting that flower diversity can dilute transmission while others find amplification. Host range, viral adaptation and the role of managed colonies as reservoirs are active research areas, aided by molecular tools that detect pathogens in pollen, nectar and environmental samples.</p>
 
 <h3>Restoration Outcomes</h3>
-<p>Restoration studies increasingly ask whether interventions improve demographic rates, such as nesting success and offspring production, rather than only visitation. Before-after-control-impact designs and long-term monitoring are needed because pollinator populations fluctuate naturally and responses may lag by several years.</p>
+<p>Restoration studies increasingly ask whether interventions improve demographic rates, such as nesting success and offspring production, rather than only visitation. Before after control impact designs and long term monitoring are needed because pollinator populations fluctuate naturally and responses may lag by several years.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Mechanistic models linking individual physiology, colony performance and landscape population dynamics.</li>
-<li>Risk assessment frameworks covering non-Apis bees, chronic exposure and chemical mixtures.</li>
+<li>Risk assessment frameworks covering non Apis bees, chronic exposure and chemical mixtures.</li>
 <li>Pathogen surveillance across managed and wild communities to quantify spillover direction.</li>
 <li>Robust trend estimation from heterogeneous data, including citizen science.</li>
 <li>Demographic evaluation of restoration and its interaction with climate change.</li>
@@ -263,7 +263,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['Carry pollen so plants can make fruits and seeds', 'Eat all the leaves', 'Make flowers smaller', 'Dig holes for roots'],
-        MIDDLE_SCHOOL: ['About one-third', 'Almost none', 'All of it', 'Only honey'],
+        MIDDLE_SCHOOL: ['About one third', 'Almost none', 'All of it', 'Only honey'],
         HIGH_SCHOOL: ['Several stressors like nutrition, parasites, pesticides and climate act together', 'Only cold winters cause declines', 'Pollinators are not declining anywhere', 'Only bears raid hives'],
         UNDERGRADUATE: ['The share of a crop yield that would be lost without animal pollinators', 'The number of hives a farm owns', 'How much honey a colony makes', 'The distance a bee can fly'],
         GRADUATE: ['Many pollinators forage and disperse beyond single farms, so the whole landscape matters', 'Single farms always provide everything bees need', 'Landscapes have no effect on exposure', 'Only home gardens matter'],
@@ -314,7 +314,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Where do many wild bees build their nests?',
         HIGH_SCHOOL: 'What is social immunity in a bee colony?',
         UNDERGRADUATE: 'What is a pollination deficit?',
-        GRADUATE: 'What do results-based payments reward?',
+        GRADUATE: 'What do results based payments reward?',
         PHD: 'Why can counting worker bees mislead population estimates for social bees?',
       },
       options: {
@@ -331,7 +331,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Many wild bees are solitary and dig their nests in the ground.',
         HIGH_SCHOOL: 'Workers groom each other, remove sick larvae and collect antimicrobial resins.',
         UNDERGRADUATE: 'A pollination deficit is yield lost because pollination was not adequate.',
-        GRADUATE: 'Results-based schemes pay for measured outcomes rather than for actions alone.',
+        GRADUATE: 'Results based schemes pay for measured outcomes rather than for actions alone.',
         PHD: 'Many workers can come from few colonies, so worker counts can overstate population size.',
       },
     },
@@ -357,7 +357,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Pebbles give bees a safe place to land while they sip water.',
         MIDDLE_SCHOOL: 'Systemic pesticides move inside the plant and can end up in pollen and nectar.',
-        HIGH_SCHOOL: 'Integrated pest management and avoiding bloom-time sprays cut exposure the most.',
+        HIGH_SCHOOL: 'Integrated pest management and avoiding bloom time sprays cut exposure the most.',
         UNDERGRADUATE: 'It assumes all pollination would be lost, which can exaggerate the service value.',
         GRADUATE: 'Concentrating many colonies helps pests and diseases spread and adds stress from transport.',
         PHD: 'Occupancy models separate true absence from simply failing to detect a species.',
@@ -370,14 +370,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why do threats to pollinators often make each other worse?',
         HIGH_SCHOOL: 'What is pathogen spillover?',
         UNDERGRADUATE: 'Which kind of crop does NOT need animal pollinators?',
-        GRADUATE: 'What is an agri-environment scheme?',
+        GRADUATE: 'What is an agri environment scheme?',
         PHD: 'Why do restoration studies need long-term before-after-control-impact designs?',
       },
       options: {
         ELEMENTARY: ['A sweet juice in flowers that gives pollinators energy', 'A type of mite', 'A bee house', 'A kind of leaf'],
         MIDDLE_SCHOOL: ['A hungry or sick bee is less able to cope with other stresses', 'Threats always cancel each other out', 'Only one threat exists at a time', 'Threats only affect butterflies'],
         HIGH_SCHOOL: ['Disease spreading from one population, such as managed bees, to another such as wild bees', 'Honey spilling from a hive', 'Pollen falling on the ground', 'Water overflowing a dish'],
-        UNDERGRADUATE: ['Wind-pollinated grains such as wheat and maize', 'Almonds', 'Apples', 'Pumpkins'],
+        UNDERGRADUATE: ['Wind pollinated grains such as wheat and maize', 'Almonds', 'Apples', 'Pumpkins'],
         GRADUATE: ['A program that pays farmers to adopt practices such as flower strips', 'A ban on all farming', 'A tax on honey', 'A weather forecast service'],
         PHD: ['Populations fluctuate naturally and responses may lag for years', 'Pollinators never change', 'Short studies are always more accurate', 'Control sites are unnecessary'],
       },
@@ -386,8 +386,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Nectar is the sweet energy drink pollinators sip from flowers.',
         MIDDLE_SCHOOL: 'Hunger weakens a bee, so diseases or pesticides can hurt it more.',
         HIGH_SCHOOL: 'Spillover moves pathogens between populations, often from dense managed colonies to wild bees.',
-        UNDERGRADUATE: 'Wheat, rice and maize are wind-pollinated, unlike many fruits and nuts.',
-        GRADUATE: 'Agri-environment schemes pay farmers for environmental practices on their land.',
+        UNDERGRADUATE: 'Wheat, rice and maize are wind pollinated, unlike many fruits and nuts.',
+        GRADUATE: 'Agri environment schemes pay farmers for environmental practices on their land.',
         PHD: 'Natural variability and lagged responses mean short or uncontrolled studies can mislead.',
       },
     },

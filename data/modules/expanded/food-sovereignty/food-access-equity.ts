@@ -82,7 +82,7 @@ const expansion: ModuleExpansion = {
 <p>Where you live can shape what you eat, how healthy you are and even how long you live. Researchers and activists have long noticed that access to fresh, affordable food is unequal, and that the inequality often follows lines of income and race. Understanding why requires looking past individual choices to the history and systems that shaped neighborhoods.</p>
 
 <h3>From Food Deserts to Food Apartheid</h3>
-<p>The term <em>food desert</em> became popular for describing low-income areas far from supermarkets. Many community organizers, however, prefer the term <em>food apartheid</em>. Their point is that a desert is natural, while unequal food access is the result of human decisions: zoning, lending practices, business choices and public investment. The newer term puts the focus on fairness and on who has power to change the situation.</p>
+<p>The term <em>food desert</em> became popular for describing low income areas far from supermarkets. Many community organizers, however, prefer the term <em>food apartheid</em>. Their point is that a desert is natural, while unequal food access is the result of human decisions: zoning, lending practices, business choices and public investment. The newer term puts the focus on fairness and on who has power to change the situation.</p>
 <ul>
 <li><strong>Food apartheid:</strong> a term describing unequal food access as the result of policies and decisions that disadvantage certain racial and income groups</li>
 <li><strong>Redlining:</strong> a historic practice of denying loans and services to neighborhoods, often based on the race of residents</li>
@@ -109,12 +109,12 @@ const expansion: ModuleExpansion = {
 <p>Simply opening a new supermarket does not always change what people eat, because cost, time, habits and preferences also matter. Successful approaches tend to combine several strategies:</p>
 <ol>
 <li><strong>Increasing purchasing power:</strong> nutrition assistance and incentives that make fruits and vegetables cheaper at markets.</li>
-<li><strong>Community-owned retail:</strong> cooperative grocery stores owned by residents keep money and decisions local.</li>
+<li><strong>Community owned retail:</strong> cooperative grocery stores owned by residents keep money and decisions local.</li>
 <li><strong>Local production:</strong> urban farms and gardens supply produce and jobs.</li>
 <li><strong>Better transit:</strong> safe, frequent public transportation connects people to stores.</li>
 <li><strong>Healthy corner stores:</strong> support for small shops to stock and keep fresh produce.</li>
 </ol>
-<p>The most effective solutions usually involve residents in decision-making from the start, so changes fit what the community actually wants.</p>
+<p>The most effective solutions usually involve residents in decision making from the start, so changes fit what the community actually wants.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Food Access Disparities and Interventions</h2>
@@ -160,7 +160,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Food Justice, Structural Racism and Transformative Solutions</h2>
-<p>The food justice framework argues that unequal food access cannot be understood or solved as a technical problem of store placement. It situates food inside broader patterns of racial, economic and political inequality, and it asks not only who has food but who controls land, labor, capital and decision-making in the food system. For planners and policymakers, this shifts attention from delivering food to building community power.</p>
+<p>The food justice framework argues that unequal food access cannot be understood or solved as a technical problem of store placement. It situates food inside broader patterns of racial, economic and political inequality, and it asks not only who has food but who controls land, labor, capital and decision making in the food system. For planners and policymakers, this shifts attention from delivering food to building community power.</p>
 
 <h3>Key Concepts</h3>
 <ul>
@@ -169,19 +169,19 @@ const expansion: ModuleExpansion = {
 <li><strong>Charitable model:</strong> an approach that distributes food to people in need without changing the conditions that cause need</li>
 <li><strong>Community wealth building:</strong> strategies that keep ownership and income circulating within local communities</li>
 <li><strong>Procedural justice:</strong> fairness in who participates in and influences decisions</li>
-<li><strong>Green gentrification:</strong> displacement of lower-income residents after environmental or food amenities raise property values</li>
+<li><strong>Green gentrification:</strong> displacement of lower income residents after environmental or food amenities raise property values</li>
 </ul>
 
 <h3>Beyond Access: Ownership and Labor</h3>
-<p>Food justice scholarship highlights that the people most likely to live in low-access neighborhoods are also heavily represented among low-wage food workers in fields, processing plants, warehouses and restaurants. A food system that pays poverty wages to its own workers produces food insecurity among them. Land ownership is another dimension: historic dispossession of Indigenous peoples and the loss of land by Black farmers in the United States over the twentieth century mean that the benefits of agricultural wealth are unevenly shared. Transformative solutions therefore address wages, land tenure and ownership, not only retail placement.</p>
+<p>Food justice scholarship highlights that the people most likely to live in low access neighborhoods are also heavily represented among low wage food workers in fields, processing plants, warehouses and restaurants. A food system that pays poverty wages to its own workers produces food insecurity among them. Land ownership is another dimension: historic dispossession of Indigenous peoples and the loss of land by Black farmers in the United States over the twentieth century mean that the benefits of agricultural wealth are unevenly shared. Transformative solutions therefore address wages, land tenure and ownership, not only retail placement.</p>
 
 <h3>Ameliorative Versus Transformative Strategies</h3>
 <table>
 <thead><tr><th>Dimension</th><th>Ameliorative approach</th><th>Transformative approach</th></tr></thead>
 <tbody>
 <tr><td>Goal</td><td>Reduce immediate hunger</td><td>Change who holds power in the food system</td></tr>
-<tr><td>Typical tools</td><td>Food pantries, donated food, new chain stores</td><td>Co-ops, land trusts, worker ownership, policy change</td></tr>
-<tr><td>Role of residents</td><td>Recipients or customers</td><td>Owners, leaders and decision-makers</td></tr>
+<tr><td>Typical tools</td><td>Food pantries, donated food, new chain stores</td><td>Cooperatives, land trusts, worker ownership, policy change</td></tr>
+<tr><td>Role of residents</td><td>Recipients or customers</td><td>Owners, leaders and decision makers</td></tr>
 <tr><td>Time horizon</td><td>Short term</td><td>Long term</td></tr>
 <tr><td>Risk</td><td>Dependency and stigma</td><td>Slow results, need for patient capital</td></tr>
 </tbody>
@@ -190,7 +190,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Institutional Barriers</h3>
 <ul>
-<li>Grant cycles that are short and project-based, while community enterprises need multiyear operating support.</li>
+<li>Grant cycles that are short and project based, while community enterprises need multiyear operating support.</li>
 <li>Lending standards that treat cooperative or community ownership as unusual and risky.</li>
 <li>Zoning and permitting that make small food businesses and urban farms costly to start.</li>
 <li>Decision processes that consult residents late, after key choices are made.</li>
@@ -198,24 +198,24 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Evaluation Framework</h3>
-<p>Evaluating food justice initiatives requires indicators beyond pounds of food distributed or store square footage. A balanced framework considers: <em>distributive outcomes</em> (diet, food security, affordability); <em>economic outcomes</em> (local ownership, jobs, wages); <em>procedural outcomes</em> (resident leadership, influence over budgets and policy); and <em>displacement risk</em> (whether long-term residents can stay as amenities improve). Participatory evaluation, in which residents help define success, strengthens both validity and legitimacy. Planners should also track who benefits within a neighborhood, since averages can hide widening gaps.</p>
+<p>Evaluating food justice initiatives requires indicators beyond pounds of food distributed or store square footage. A balanced framework considers: <em>distributive outcomes</em> (diet, food security, affordability); <em>economic outcomes</em> (local ownership, jobs, wages); <em>procedural outcomes</em> (resident leadership, influence over budgets and policy); and <em>displacement risk</em> (whether long term residents can stay as amenities improve). Participatory evaluation, in which residents help define success, strengthens both validity and legitimacy. Planners should also track who benefits within a neighborhood, since averages can hide widening gaps.</p>
 `,
         PHD: `
 <h2>Research Frontiers in Food Equity Measurement and Policy Evaluation</h2>
-<p>Research on food access has matured from early mapping studies that identified low-access areas to a broader field concerned with measurement validity, causal inference and systems change. Scholars now debate what exactly should be measured, whether proximity-based interventions change diets, and how to evaluate efforts aimed at shifting power rather than delivering food. This lesson surveys methodological debates and open questions.</p>
+<p>Research on food access has matured from early mapping studies that identified low access areas to a broader field concerned with measurement validity, causal inference and systems change. Scholars now debate what exactly should be measured, whether proximity based interventions change diets, and how to evaluate efforts aimed at shifting power rather than delivering food. This lesson surveys methodological debates and open questions.</p>
 
 <h3>Measurement Concepts</h3>
 <ul>
 <li><strong>Activity space:</strong> the set of places a person actually moves through in daily life, rather than only their home neighborhood</li>
 <li><strong>Modifiable areal unit problem:</strong> the way results change depending on how geographic boundaries are drawn and aggregated</li>
 <li><strong>Selection bias:</strong> systematic differences between groups that can be mistaken for an effect of an intervention</li>
-<li><strong>Difference-in-differences:</strong> a design comparing changes over time between a treated group and a comparison group</li>
+<li><strong>Difference in differences:</strong> a design comparing changes over time between a treated group and a comparison group</li>
 <li><strong>Construct validity:</strong> the degree to which a measure actually captures the concept it is meant to represent</li>
 <li><strong>Systems thinking:</strong> an approach that studies feedback loops and interactions rather than isolated causes</li>
 </ul>
 
 <h3>The Measurement Problem</h3>
-<p>Early research classified areas by distance to the nearest supermarket within administrative units such as census tracts. This approach has several weaknesses. Residential location is a poor proxy for exposure, because people shop near work, school or along commuting routes. Store categories mask variation: some small grocers stock extensive produce, while some supermarkets serve mostly packaged food. Prices, quality and cultural appropriateness are rarely captured. GPS tracking, purchase data and ecological momentary assessment allow activity-space measures, but they raise privacy concerns and can be costly, which limits sample sizes and representativeness.</p>
+<p>Early research classified areas by distance to the nearest supermarket within administrative units such as census tracts. This approach has several weaknesses. Residential location is a poor proxy for exposure, because people shop near work, school or along commuting routes. Store categories mask variation: some small grocers stock extensive produce, while some supermarkets serve mostly packaged food. Prices, quality and cultural appropriateness are rarely captured. GPS tracking, purchase data and ecological momentary assessment allow activity space measures, but they raise privacy concerns and can be costly, which limits sample sizes and representativeness.</p>
 
 <h3>Causal Inference and the Supermarket Question</h3>
 <p>Cross-sectional studies often find associations between poor access and diet-related disease, but these associations are confounded by income, education and other neighborhood conditions. Natural experiments, such as the opening of a new supermarket in an underserved area, have been studied using difference-in-differences and matched comparison designs. A recurring finding is that such openings improve perceptions of access but produce small or no detectable changes in average diet quality. Interpretations differ: some conclude that proximity is less important than price and preference; others argue that follow-up periods are too short, that effects concentrate in subgroups, or that store quality and community engagement matter more than presence.</p>
@@ -224,10 +224,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Design</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
-<tr><td>Cross-sectional mapping</td><td>Broad coverage, inexpensive</td><td>Cannot establish causality</td></tr>
+<tr><td>Cross sectional mapping</td><td>Broad coverage, inexpensive</td><td>Cannot establish causality</td></tr>
 <tr><td>Natural experiment</td><td>Stronger causal leverage</td><td>Few cases, local context limits generalization</td></tr>
 <tr><td>Randomized incentive trials</td><td>Clean estimates of price effects</td><td>Short duration, artificial settings</td></tr>
-<tr><td>Agent-based and system dynamics models</td><td>Explore feedbacks and scenarios</td><td>Depend on assumptions that are hard to validate</td></tr>
+<tr><td>Agent based and system dynamics models</td><td>Explore feedbacks and scenarios</td><td>Depend on assumptions that are hard to validate</td></tr>
 <tr><td>Participatory action research</td><td>Community relevance and legitimacy</td><td>Harder to standardize or compare</td></tr>
 </tbody>
 </table>
@@ -237,18 +237,18 @@ const expansion: ModuleExpansion = {
 <li>Is access best conceptualized spatially, economically or relationally, and how should these be weighted?</li>
 <li>Do labels such as food desert or food apartheid change policy responses, and how should researchers choose language?</li>
 <li>Can evaluation frameworks capture power, ownership and dignity as rigorously as dietary intake?</li>
-<li>How should studies account for green gentrification, where improvements may benefit newcomers more than long-term residents?</li>
+<li>How should studies account for green gentrification, where improvements may benefit newcomers more than long term residents?</li>
 </ul>
 
 <h3>Systems Change Evaluation</h3>
-<p>Food justice initiatives often aim at long-term shifts in institutions, which fit poorly with designs built for discrete interventions with short-term outcomes. Researchers are experimenting with theory-based evaluation, contribution analysis and developmental evaluation, which track how initiatives influence policy, networks and resource flows over time. Integrating quantitative outcome tracking with qualitative accounts of power and participation remains a methodological frontier.</p>
+<p>Food justice initiatives often aim at long term shifts in institutions, which fit poorly with designs built for discrete interventions with short term outcomes. Researchers are experimenting with theory based evaluation, contribution analysis and developmental evaluation, which track how initiatives influence policy, networks and resource flows over time. Integrating quantitative outcome tracking with qualitative accounts of power and participation remains a methodological frontier.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Linking purchase and mobility data ethically to measure real food environments.</li>
-<li>Longitudinal studies of community-owned food enterprises and their local economic effects.</li>
+<li>Longitudinal studies of community owned food enterprises and their local economic effects.</li>
 <li>Comparative research on food access across countries with different welfare and retail systems.</li>
-<li>Methods for co-producing indicators with communities, including Indigenous food sovereignty perspectives.</li>
+<li>Methods for coproducing indicators with communities, including Indigenous food sovereignty perspectives.</li>
 <li>Modeling interactions among wages, housing costs, transit and food prices as a coupled system.</li>
 </ol>
 `,
@@ -279,7 +279,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Every child and family deserves healthy, fresh food, no matter where they live.',
         MIDDLE_SCHOOL: 'A food desert is a place where fresh, healthy and affordable food is hard to reach.',
         HIGH_SCHOOL: 'A desert is natural, but unequal food access comes from choices about lending, zoning and investment.',
-        UNDERGRADUATE: 'Redlining denied loans and services to certain neighborhoods, contributing to long-term disinvestment.',
+        UNDERGRADUATE: 'Redlining denied loans and services to certain neighborhoods, contributing to long term disinvestment.',
         GRADUATE: 'Food justice connects access to wider struggles over land, labor, ownership and power.',
         PHD: 'Activity-space research shows people move through many places, so home-based distance can misstate access.',
       },
@@ -325,18 +325,18 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Throw away extra food', 'Bring food to a food drive', 'Eat only candy', 'Hide snacks from friends'],
         MIDDLE_SCHOOL: ['A phone app for games', 'A store in a shopping mall', 'A factory that makes trucks', 'A truck or bus that brings fresh food into neighborhoods'],
-        HIGH_SCHOOL: ['A large chain store owned far away', 'A fast food restaurant', 'A community-owned cooperative grocery store', 'A highway to the suburbs'],
+        HIGH_SCHOOL: ['A large chain store owned far away', 'A fast food restaurant', 'A community owned cooperative grocery store', 'A highway to the suburbs'],
         UNDERGRADUATE: ['Bans all packaged food', 'Increases the value of benefits when they are spent on fruits and vegetables', 'Closes corner stores', 'Raises the price of produce'],
-        GRADUATE: ['Painting buildings green', 'Planting trees only in suburbs', 'Displacement of lower-income residents after new amenities raise property values', 'A tax on vegetables'],
+        GRADUATE: ['Painting buildings green', 'Planting trees only in suburbs', 'Displacement of lower income residents after new amenities raise property values', 'A tax on vegetables'],
         PHD: ['Results change depending on how geographic boundaries are drawn and aggregated', 'Maps cannot show food stores', 'All areas are the same size', 'Survey responses are always accurate'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Food drives collect food and share it with families who need it.',
         MIDDLE_SCHOOL: 'Mobile markets drive fresh produce to places without nearby stores.',
-        HIGH_SCHOOL: 'Resident-owned co-ops keep profits and decisions in the community.',
+        HIGH_SCHOOL: 'Resident owned cooperatives keep profits and decisions in the community.',
         UNDERGRADUATE: 'Incentives lower the effective price of produce, which tends to increase purchases.',
-        GRADUATE: 'Improvements like gardens or markets can raise rents and push out long-term residents.',
+        GRADUATE: 'Improvements like gardens or markets can raise rents and push out long term residents.',
         PHD: 'Aggregating data into different units can produce different patterns, a key measurement concern.',
       },
     },
@@ -355,7 +355,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['They pick names out of a hat', 'They must open in every neighborhood', 'They are told to by schools', 'They open where they expect to make the most money'],
         HIGH_SCHOOL: ['Building new parks', 'Lowering food prices', 'Planting community gardens', 'The long-term withdrawal of money and services from a neighborhood'],
         UNDERGRADUATE: ['Opening a new store right away', 'Raising prices', 'Closing all corner stores', 'Mapping food outlets and classifying the healthy foods they sell'],
-        GRADUATE: ['Unlimited long-term operating grants', 'Simple zoning everywhere', 'Residents leading every decision', 'Short, project-based grant cycles that do not cover multiyear operations'],
+        GRADUATE: ['Unlimited long term operating grants', 'Simple zoning everywhere', 'Residents leading every decision', 'Short, project based grant cycles that do not cover multiyear operations'],
         PHD: ['Large, immediate improvements in all diets', 'That stores always close within a week', 'Higher rates of food insecurity everywhere', 'Better perceived access but small or no detectable changes in average diet quality'],
       },
       correctIndex: 3,
@@ -384,7 +384,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Economic access', 'Physical distance', 'Store mix', 'Cultural fit'],
         UNDERGRADUATE: ['Policies, institutions and historical practices that create patterned inequality', 'Individual taste preferences only', 'The weather', 'Random chance'],
         GRADUATE: ['Fairness in who participates in and influences decisions', 'Fast court cases', 'Equal food portions', 'Following a recipe exactly'],
-        PHD: ['They suit long-term institutional change better than designs built for short, discrete interventions', 'They are always randomized', 'They ignore community input', 'They only measure calories'],
+        PHD: ['They suit long term institutional change better than designs built for short, discrete interventions', 'They are always randomized', 'They ignore community input', 'They only measure calories'],
       },
       correctIndex: 0,
       explanation: {
@@ -392,7 +392,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Food insecurity means a family cannot always count on enough food.',
         HIGH_SCHOOL: 'Economic access looks at whether people can afford healthy food, not just how close it is.',
         UNDERGRADUATE: 'Structural causes explain why barriers cluster in particular places and groups.',
-        GRADUATE: 'Procedural justice is about fair participation and influence in decision-making.',
+        GRADUATE: 'Procedural justice is about fair participation and influence in decision making.',
         PHD: 'Systems change unfolds slowly through institutions, which these evaluation approaches are designed to track.',
       },
     },

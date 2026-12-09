@@ -6,7 +6,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 34,
-      "summary": "Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026-27 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
+      "summary": "Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
       "current": true
     },
     {
@@ -15,7 +15,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 33,
-      "summary": "Matches model v24.4: about $172M for 744 beds with Town, state and county approvals included, $231k a bed, $292 a sq ft for a two-story row. New approvals slide: $1.5M in 2026 dollars, one site plan for every phase, 15 steps to the fall 2029 pilot. Replaced by v30.",
+      "summary": "Matches model v24.4: about $172M for 744 beds with Town, state and county approvals included, $231k a bed, $292 a sq ft for a two story row. New approvals slide: $1.5M in 2026 dollars, one site plan for every phase, 15 steps to the fall 2029 pilot. Replaced by v30.",
       "current": false
     },
     {
@@ -24,7 +24,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 32,
-      "summary": "Matches model v24.3: about $170M for 744 beds, $228k a bed, $292 a sq ft for a two-story row, timber upper floors; System 3E about $1.7M more than a code-compliant wood-frame building. Replaced by v29.",
+      "summary": "Matches model v24.3: about $170M for 744 beds, $228k a bed, $292 a sq ft for a two story row, timber upper floors; System 3E about $1.7M more than a code compliant wood frame building. Replaced by v29.",
       "current": false
     },
     {
@@ -33,7 +33,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 32,
-      "summary": "Matches model v24.2: about $174M for 744 beds, $233k a bed, $299 a sq ft for a two-story row. Replaced by v28.",
+      "summary": "Matches model v24.2: about $174M for 744 beds, $233k a bed, $299 a sq ft for a two story row. Replaced by v28.",
       "current": false
     },
     {
@@ -69,7 +69,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 29,
-      "summary": "Value engineering, year-by-year spending, RIT clears the old buildings ($167.6M).",
+      "summary": "Value engineering, year by year spending, RIT clears the old buildings ($167.6M).",
       "current": false
     },
     {
@@ -96,7 +96,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 22,
-      "summary": "v16 and v17 numbers, long-run payback, wider value and neighbors.",
+      "summary": "v16 and v17 numbers, long run payback, wider value and neighbors.",
       "current": false
     },
     {
@@ -105,7 +105,7 @@
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 19,
-      "summary": "The earlier 513-bed concept.",
+      "summary": "The earlier 513 bed concept.",
       "current": false
     },
     {
@@ -114,7 +114,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.5.json",
-      "summary": "Dec 7 2026. Accepts all seven demands of the Riverknoll tenants (their petition, credited in the new Tenant_Demands tab) as requirements of the plan: current tenants stay in their own buildings through 2027-28, keep the 2026-27 rate until they graduate, get first pick in RIT housing and first right to the new homes, and FoodShare West gets a permanent room in the pilot. Meeting every demand costs about $2.0M ($3.2M high). $172.8M, $232,204 a bed, $288 a sq ft for the buildings and $572 all in; 744 beds and the fall 2029 pilot unchanged.",
+      "summary": "Dec 7 2026. Accepts all seven demands of the Riverknoll tenants (their petition, credited in the new Tenant_Demands tab) as requirements of the plan: current tenants stay in their own buildings through 2027 to 2028, keep the 2026 to 2027 rate until they graduate, get first pick in RIT housing and first right to the new homes, and FoodShare West gets a permanent room in the pilot. Meeting every demand costs about $2.0M ($3.2M high). $172.8M, $232,204 a bed, $288 a sq ft for the buildings and $572 all in; 744 beds and the fall 2029 pilot unchanged.",
       "current": true
     },
     {
@@ -123,7 +123,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.4.json",
-      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.1M all in) and a 15-step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page. Fix Dec 1 2026: the 444, 513 and 871-bed cases now carry the same approvals cost ($94.3M, $111.1M and $191.3M). Replaced by v24.5.",
+      "summary": "Nov 27 2026. Adds Town, state and county approval costs ($1.48M in 2026 dollars, about $2.1M all in) and a 15 step approvals timeline to the fall 2029 pilot, phase by phase. $172.0M, $231,125 a bed, $288 a sq ft for the buildings and $570 all in. Every comparison plan now carries the same approvals cost (wood frame $170.2M, $228,808 a bed). New Page_Tables tab feeds the live tables on the public page. Fix Dec 1 2026: the 444, 513 and 871 bed cases now carry the same approvals cost ($94.3M, $111.1M and $191.3M). Replaced by v24.5.",
       "current": false
     },
     {
@@ -132,7 +132,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.3.json",
-      "summary": "Nov 26 2026. Concrete slab with vinyl plank and timber upper floors in the System 3E plan: $169.8M, $228,266 a bed, about $288 a sq ft for the buildings and $562 all in. Adds System 3E shipped from Poland and prefab wood wall panels as comparisons. The wood-frame plan is this file with Assumptions B94 and B111 set to 0.",
+      "summary": "Nov 26 2026. Concrete slab with vinyl plank and timber upper floors in the System 3E plan: $169.8M, $228,266 a bed, about $288 a sq ft for the buildings and $562 all in. Adds System 3E shipped from Poland and prefab wood wall panels as comparisons. The wood frame plan is this file with Assumptions B94 and B111 set to 0.",
       "current": false
     },
     {
@@ -141,16 +141,16 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.2.json",
-      "summary": "Same System 3E plan as v24.1: $173,680,817, $233,442 a bed, $294 a sq ft to build, $575 all in. Fixes: 4 closets per home to match the material list, and the wood-frame comparison now has R-5 outside insulation for NY's code.",
+      "summary": "Same System 3E plan as v24.1: $173,680,817, $233,442 a bed, $294 a sq ft to build, $575 all in. Fixes: 4 closets per home to match the material list, and the wood frame comparison now has R5 outside insulation for NY's code.",
       "current": false
     },
     {
-      "id": "feasibility-v24.2-wood-frame",
-      "title": "Feasibility model v24.2, wood-frame plan (for comparison)",
+      "id": "feasibility-v24.2-wood frame",
+      "title": "Feasibility model v24.2, wood frame plan (for comparison)",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.2-wood-frame.json",
-      "summary": "The same model with 2x6 wood-frame walls plus R-5 outside insulation (needed for NY's energy code) and wood floor joists: $168,105,079, $225,948 a bed, $285 a sq ft to build, $557 all in.",
+      "source": "models/feasibility-v24.2-wood frame.json",
+      "summary": "The same model with 2x6 wood frame walls plus R5 outside insulation (needed for NY's energy code) and wood floor joists: $168,105,079, $225,948 a bed, $285 a sq ft to build, $557 all in.",
       "current": false
     },
     {
@@ -159,16 +159,16 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.1.json",
-      "summary": "System 3E stacked at the maker's speed: $173,680,817, $233,442 a bed. Its wood-frame comparison lacked the outside insulation NY's code needs; replaced by v24.2.",
+      "summary": "System 3E stacked at the maker's speed: $173,680,817, $233,442 a bed. Its wood frame comparison lacked the outside insulation NY's code needs; replaced by v24.2.",
       "current": false
     },
     {
-      "id": "feasibility-v24.1-wood-frame",
-      "title": "Feasibility model v24.1, wood-frame plan",
+      "id": "feasibility-v24.1-wood frame",
+      "title": "Feasibility model v24.1, wood frame plan",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.1-wood-frame.json",
-      "summary": "Wood-frame comparison without outside wall insulation: $167,578,545, $225,240 a bed. Replaced by the v24.2 wood-frame plan, which meets NY's energy code.",
+      "source": "models/feasibility-v24.1-wood frame.json",
+      "summary": "Wood frame comparison without outside wall insulation: $167,578,545, $225,240 a bed. Replaced by the v24.2 wood frame plan, which meets NY's energy code.",
       "current": false
     },
     {
@@ -177,7 +177,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.json",
-      "summary": "Whole building in System 3E at ordinary block-laying speed: $176,963,659, $237,854 a bed, $305 a sq ft to build, $595 all in. Replaced by v24.1.",
+      "summary": "Whole building in System 3E at ordinary block laying speed: $176,963,659, $237,854 a bed, $305 a sq ft to build, $595 all in. Replaced by v24.1.",
       "current": false
     },
     {
@@ -258,7 +258,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v17.json",
-      "summary": "Long-run payback, wider value and the effect on Henrietta rents.",
+      "summary": "Long run payback, wider value and the effect on Henrietta rents.",
       "current": false
     },
     {
@@ -303,7 +303,7 @@
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v12.json",
-      "summary": "Adds RIT's 2026–27 rents: 513 beds, $158.9M.",
+      "summary": "Adds RIT's 2026 to 2027 rents: 513 beds, $158.9M.",
       "current": false
     },
     {
@@ -321,7 +321,7 @@
       "group": "2031 feasibility alternative",
       "kind": "sheets",
       "source": "models/riverknoll-2031-444-744-keep-open.json",
-      "summary": "Compares 444 and 744 beds in two-story townhouses with inflation-only rent. Includes the costs and rent offset of keeping existing units open during construction in the 444-bed case.",
+      "summary": "Compares 444 and 744 beds in two story townhouses with rent that rises only with inflation. Includes the costs and rent offset of keeping existing units open during construction in the 444 bed case.",
       "publicDownload": true
     },
     {
@@ -330,7 +330,7 @@
       "group": "Material lists",
       "kind": "sheets",
       "source": "models/material-list-v2.json",
-      "summary": "Every material the design needs, nothing more: 2- and 3-story townhomes, end units and whole rows. About $162 a sq ft to build and $320 all in from list prices, against model v24's $300 and $586 (v24.2: $294 and $575).",
+      "summary": "Every material the design needs, nothing more: two and three story townhomes, end units and whole rows. About $162 a sq ft to build and $320 all in from list prices, against model v24's $300 and $586 (v24.2: $294 and $575).",
       "current": true
     },
     {
@@ -339,7 +339,7 @@
       "group": "Material lists",
       "kind": "sheets",
       "source": "models/material-list-v1.json",
-      "summary": "First list: one 4-bed townhome, an accessible end unit and a row of 10. Missed the 3-story homes. Replaced by v2.",
+      "summary": "First list: one four bed townhome, an accessible end unit and a row of 10. Missed the three story homes. Replaced by v2.",
       "current": false
     },
     {
@@ -366,7 +366,7 @@
       "group": "Study and notes",
       "kind": "pages",
       "pages": 8,
-      "summary": "The written v16 audit, extended with long-run payback, wider value and neighbors (v17). Replaced by the study for model v24.4.",
+      "summary": "The written v16 audit, extended with long run payback, wider value and neighbors (v17). Replaced by the study for model v24.4.",
       "current": false
     },
     {
@@ -375,7 +375,7 @@
       "group": "System 3E vs wood frame",
       "kind": "sheets",
       "source": "models/wall-comparison-v1.json",
-      "summary": "Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50-year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
+      "summary": "Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50 year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
       "current": true
     },
     {
@@ -393,7 +393,7 @@
       "group": "System 3E vs wood frame",
       "kind": "sheets",
       "source": "models/wall-lifecycle-v1.json",
-      "summary": "First run, at ordinary block-laying speed and without advanced framing on the wood side. Replaced by v2.",
+      "summary": "First run, at ordinary block laying speed and without advanced framing on the wood side. Replaced by v2.",
       "current": false
     },
     {
@@ -402,7 +402,7 @@
       "group": "Study and notes",
       "kind": "text",
       "source": "text/options-compared.md",
-      "summary": "Every option with what it is, its cost, RIT's share and its main trade-off."
+      "summary": "Every option with what it is, its cost, RIT's share and its main tradeoff."
     },
     {
       "id": "version-history",
@@ -422,7 +422,7 @@
     },
     {
       "id": "architecture-v10",
-      "title": "Architecture pin-up v10",
+      "title": "Architecture pinup v10",
       "group": "Earlier design",
       "kind": "pages",
       "pages": 12,

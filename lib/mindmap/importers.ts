@@ -335,7 +335,7 @@ export function autoImport(content: string, filename?: string): { nodes: CanvasN
     // Default to JSON
     return importFromJSON(content)
   } catch (error) {
-    console.error('Auto-import failed:', error)
+    console.error('Auto import failed:', error)
     throw new Error('Could not detect file format. Please specify the format.')
   }
 }

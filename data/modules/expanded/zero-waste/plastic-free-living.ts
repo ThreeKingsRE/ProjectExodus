@@ -19,7 +19,7 @@ const expansion: ModuleExpansion = {
 <h3>Words to Know</h3>
 <ul>
 <li><strong>Plastic:</strong> a material made by people, often from oil, that can be shaped into almost anything</li>
-<li><strong>Single-use:</strong> something we use one time and then throw away, like a straw or a snack wrapper</li>
+<li><strong>Single use:</strong> something we use one time and then throw away, like a straw or a snack wrapper</li>
 <li><strong>Reusable:</strong> something we can wash and use again and again, like a lunch box</li>
 <li><strong>Litter:</strong> trash that is left on the ground instead of being put in a bin</li>
 <li><strong>Microplastics:</strong> tiny pieces of plastic, smaller than a grain of rice, that come from bigger plastic breaking apart</li>
@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Be a Plastic Detective</h3>
-<p>Walk around your kitchen with a grown-up and count how many plastic things you can find. Which ones get thrown away quickly? Which ones could you swap for something reusable? Pick one swap to try this week.</p>
+<p>Walk around your kitchen with a grown up and count how many plastic things you can find. Which ones get thrown away quickly? Which ones could you swap for something reusable? Pick one swap to try this week.</p>
 
 <h3>Think About It</h3>
 <p>You do not have to stop using all plastic at once. Every time you say no to one piece of throwaway plastic, that is one less piece that might end up in the ocean. Little choices add up when lots of people make them together!</p>
@@ -60,8 +60,8 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Words</h3>
 <ul>
-<li><strong>Single-use plastic:</strong> plastic designed to be used one time before being thrown away</li>
-<li><strong>Microplastics:</strong> plastic pieces smaller than five millimeters, from broken-down items or tiny beads and fibers</li>
+<li><strong>Single use plastic:</strong> plastic designed to be used one time before being thrown away</li>
+<li><strong>Microplastics:</strong> plastic pieces smaller than five millimeters, from broken down items or tiny beads and fibers</li>
 <li><strong>Refill:</strong> filling your own container again from a larger supply instead of buying a new package</li>
 <li><strong>Waste hierarchy:</strong> a ranking that puts refuse and reduce first, reuse next, and recycling after that</li>
 <li><strong>Fossil fuels:</strong> oil, coal and natural gas, formed from ancient living things and used to make most plastic</li>
@@ -69,7 +69,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Common Swaps</h3>
 <table>
-<thead><tr><th>Single-use item</th><th>Reusable alternative</th><th>Why it helps</th></tr></thead>
+<thead><tr><th>Single use item</th><th>Reusable alternative</th><th>Why it helps</th></tr></thead>
 <tbody>
 <tr><td>Plastic water bottle</td><td>Refillable steel or glass bottle</td><td>One bottle can replace hundreds</td></tr>
 <tr><td>Plastic shopping bag</td><td>Cloth or sturdy reusable bag</td><td>Lasts for years if used often</td></tr>
@@ -80,11 +80,11 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Make It Stick</h3>
-<p>The most important thing about a reusable item is that you actually reuse it. A cloth bag left at home does not help. Try keeping a bag in your backpack, a bottle by the door, and a container in your lunch kit. Many students also run classroom challenges, like a plastic-free lunch day, to make the change fun and social.</p>
+<p>The most important thing about a reusable item is that you actually reuse it. A cloth bag left at home does not help. Try keeping a bag in your backpack, a bottle by the door, and a container in your lunch kit. Many students also run classroom challenges, like a plastic free lunch day, to make the change fun and social.</p>
 `,
         HIGH_SCHOOL: `
 <h2>The Plastic Pollution Problem and How to Solve It</h2>
-<p>Global plastic production has grown enormously since the mid-twentieth century and continues to rise. Plastics bring real benefits, such as keeping food fresh and making medical equipment sterile, but the dominant pattern of make, use briefly and discard has created a pollution problem that reaches from city streets to remote oceans. This lesson looks at how plastic pollution happens, why it is hard to clean up, and what individuals, businesses and governments can do.</p>
+<p>Global plastic production has grown enormously since the mid twentieth century and continues to rise. Plastics bring real benefits, such as keeping food fresh and making medical equipment sterile, but the dominant pattern of make, use briefly and discard has created a pollution problem that reaches from city streets to remote oceans. This lesson looks at how plastic pollution happens, why it is hard to clean up, and what individuals, businesses and governments can do.</p>
 
 <h3>How Plastic Becomes Pollution</h3>
 <ul>
@@ -97,7 +97,7 @@ const expansion: ModuleExpansion = {
 <p>Plastic does not biodegrade in the way food or paper does. Instead it fragments. A bottle can become thousands of small pieces, which are much harder to collect than the original bottle. Microplastics have been found in seawater, sediments, drinking water, soils and the bodies of many animals.</p>
 
 <h3>Why Recycling Alone Cannot Fix It</h3>
-<p>Some plastics, such as clear drink bottles, recycle fairly well. Others, such as thin films, multilayer snack pouches and small items, are rarely recycled. Mechanical recycling usually lowers quality, so recycled plastic often becomes a lower-grade product rather than the same item again. Meanwhile, production keeps growing faster than recycling capacity.</p>
+<p>Some plastics, such as clear drink bottles, recycle fairly well. Others, such as thin films, multilayer snack pouches and small items, are rarely recycled. Mechanical recycling usually lowers quality, so recycled plastic often becomes a lower grade product rather than the same item again. Meanwhile, production keeps growing faster than recycling capacity.</p>
 
 <h3>Comparing Responses</h3>
 <table>
@@ -105,14 +105,14 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Beach and river cleanups</td><td>Removes visible litter and raises awareness</td><td>Cannot keep up with ongoing leakage</td></tr>
 <tr><td>Better recycling</td><td>Recovers some material value</td><td>Many plastics are hard to recycle</td></tr>
-<tr><td>Bans on certain items</td><td>Stops specific single-use products</td><td>Substitutes may have their own impacts</td></tr>
+<tr><td>Bans on certain items</td><td>Stops specific single use products</td><td>Substitutes may have their own impacts</td></tr>
 <tr><td>Reuse and refill systems</td><td>Cuts the need for new packaging</td><td>Needs return logistics and habits</td></tr>
 <tr><td>Reducing production</td><td>Addresses the source of the problem</td><td>Requires changes across whole industries</td></tr>
 </tbody>
 </table>
 
 <h3>Upstream Versus Downstream</h3>
-<p>Experts often describe solutions as upstream or downstream. Downstream actions deal with plastic after it becomes waste, like cleanups and recycling. Upstream actions prevent plastic waste from being created, like redesigning products, switching to reusable packaging and cutting unnecessary plastic. Downstream work is still needed, but most experts agree that upstream change has the bigger long-term effect.</p>
+<p>Experts often describe solutions as upstream or downstream. Downstream actions deal with plastic after it becomes waste, like cleanups and recycling. Upstream actions prevent plastic waste from being created, like redesigning products, switching to reusable packaging and cutting unnecessary plastic. Downstream work is still needed, but most experts agree that upstream change has the bigger long term effect.</p>
 
 <h3>What You Can Do</h3>
 <ol>
@@ -122,11 +122,11 @@ const expansion: ModuleExpansion = {
 <li><strong>Choose wisely:</strong> prefer products sold loose, in bulk or in refillable packaging.</li>
 <li><strong>Speak up:</strong> ask your school, cafeteria or local businesses to offer reusable options.</li>
 </ol>
-<p>Plastic-free living is not about perfection. It is about steadily cutting the plastic you do not need and supporting systems that make reuse easy for everyone.</p>
+<p>Plastic free living is not about perfection. It is about steadily cutting the plastic you do not need and supporting systems that make reuse easy for everyone.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing the Plastic Lifecycle and Alternatives</h2>
-<p>Plastic pollution is a lifecycle problem. Impacts arise at extraction and polymer production, during use, and at end of life, and they are shaped by product design, waste infrastructure and consumer behavior. Effective strategies for plastic-free living therefore need analytical tools that compare options across the whole lifecycle, rather than judging materials by a single attribute such as recyclability or biodegradability.</p>
+<p>Plastic pollution is a lifecycle problem. Impacts arise at extraction and polymer production, during use, and at end of life, and they are shaped by product design, waste infrastructure and consumer behavior. Effective strategies for plastic free living therefore need analytical tools that compare options across the whole lifecycle, rather than judging materials by a single attribute such as recyclability or biodegradability.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -135,7 +135,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Downcycling:</strong> recycling that produces material of lower quality or value than the original</li>
 <li><strong>Life cycle assessment:</strong> a method for estimating environmental impacts across all stages of a product, from raw materials to disposal</li>
 <li><strong>Functional unit:</strong> the defined service a product provides, used so that different options are compared fairly</li>
-<li><strong>Break-even point:</strong> the number of uses after which a reusable item has lower impact than the disposables it replaces</li>
+<li><strong>Break even point:</strong> the number of uses after which a reusable item has lower impact than the disposables it replaces</li>
 </ul>
 
 <h3>The Plastic Lifecycle</h3>
@@ -147,21 +147,21 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Why Paper Is Not Automatically Better</h3>
-<p>Lifecycle studies often find that a single paper bag can carry higher impacts than a single thin plastic bag in categories such as climate change and water use, because paper is heavier and its production is energy and water intensive. However, paper is far less persistent if it leaks into the environment. A cotton tote may need to be used many times before it outperforms disposable bags on climate impact, because cotton farming uses substantial land, water and inputs. The lesson is not that plastic is good or bad, but that the comparison depends on the number of uses, the impact categories considered, and the end-of-life pathway.</p>
+<p>Lifecycle studies often find that a single paper bag can carry higher impacts than a single thin plastic bag in categories such as climate change and water use, because paper is heavier and its production is energy and water intensive. However, paper is far less persistent if it leaks into the environment. A cotton tote may need to be used many times before it outperforms disposable bags on climate impact, because cotton farming uses substantial land, water and inputs. The lesson is not that plastic is good or bad, but that the comparison depends on the number of uses, the impact categories considered, and the end of life pathway.</p>
 
 <table>
 <thead><tr><th>Option</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
 <tr><td>Thin plastic bag</td><td>Low material and energy per bag</td><td>High leakage risk, persistent, rarely recycled</td></tr>
 <tr><td>Paper bag</td><td>Renewable fiber, degrades if littered</td><td>Heavier, higher energy and water per bag</td></tr>
-<tr><td>Durable reusable bag</td><td>Low impact per use when reused often</td><td>High up-front impact, needs many uses to break even</td></tr>
+<tr><td>Durable reusable bag</td><td>Low impact per use when reused often</td><td>High up front impact, needs many uses to break even</td></tr>
 </tbody>
 </table>
 
 <h3>Policy Options</h3>
 <p>Governments use several instruments: bans on specific items, fees or taxes on bags and containers, deposit-return systems for beverage containers, recycled-content mandates, extended producer responsibility, and standards for reuse systems. Fees tend to change behavior while still allowing use where necessary; bans are simple to communicate but may push consumers toward substitutes that are heavier or harder to manage.</p>
 
-<h3>Applied Method: Evaluating a Plastic-Free Swap</h3>
+<h3>Applied Method: Evaluating a Plastic Free Swap</h3>
 <ol>
 <li>Define the function the item serves and a fair functional unit.</li>
 <li>Estimate realistic number of uses for any reusable option.</li>
@@ -172,7 +172,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Global Plastics Governance, Corporate Responsibility and System Change</h2>
-<p>Plastic pollution crosses borders through rivers, ocean currents, atmospheric transport and international waste trade. It also crosses institutional boundaries, involving petrochemical producers, brand owners, retailers, waste managers and informal workers. At the graduate level, plastic-free living is a question of how to reshape a global production and consumption system, not only individual habits. This lesson examines international agreements, corporate commitments and the conditions for systemic change.</p>
+<p>Plastic pollution crosses borders through rivers, ocean currents, atmospheric transport and international waste trade. It also crosses institutional boundaries, involving petrochemical producers, brand owners, retailers, waste managers and informal workers. At the graduate level, plastic free living is a question of how to reshape a global production and consumption system, not only individual habits. This lesson examines international agreements, corporate commitments and the conditions for systemic change.</p>
 
 <h3>Key Governance Concepts</h3>
 <ul>
@@ -194,7 +194,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Lever</th><th>Who acts</th><th>Strength</th><th>Risk</th></tr></thead>
 <tbody>
 <tr><td>Production caps or targets</td><td>National governments, treaty parties</td><td>Addresses source</td><td>Political resistance, trade effects</td></tr>
-<tr><td>EPR with eco-modulated fees</td><td>Governments and producers</td><td>Funds collection, rewards better design</td><td>Fees too low to change design</td></tr>
+<tr><td>EPR with eco modulated fees</td><td>Governments and producers</td><td>Funds collection, rewards better design</td><td>Fees too low to change design</td></tr>
 <tr><td>Reuse targets and standards</td><td>Governments, retailers</td><td>Creates market for reusable packaging</td><td>Requires shared infrastructure</td></tr>
 <tr><td>Voluntary pledges</td><td>Companies</td><td>Fast, flexible</td><td>Weak accountability</td></tr>
 </tbody>
@@ -222,8 +222,8 @@ const expansion: ModuleExpansion = {
 <li><strong>Missing plastic problem:</strong> the gap between estimated plastic inputs to the ocean and the much smaller amounts observed floating at the surface</li>
 <li><strong>Nanoplastics:</strong> particles smaller than microplastics, generally below one micrometer, which are especially hard to detect and characterize</li>
 <li><strong>Vector effect:</strong> the hypothesis that plastic particles carry adsorbed pollutants or microorganisms into organisms</li>
-<li><strong>Sociotechnical regime:</strong> the stable combination of technologies, infrastructures, rules, markets and practices that sustains a system such as single-use packaging</li>
-<li><strong>Lock-in:</strong> the tendency of existing infrastructure, investment and habits to resist change even when alternatives exist</li>
+<li><strong>Sociotechnical regime:</strong> the stable combination of technologies, infrastructures, rules, markets and practices that sustains a system such as single use packaging</li>
+<li><strong>Lock in:</strong> the tendency of existing infrastructure, investment and habits to resist change even when alternatives exist</li>
 </ul>
 
 <h3>Environmental Fate</h3>
@@ -242,10 +242,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Health Effects: A Key Open Question</h3>
-<p>Microplastics and nanoplastics have been detected in a range of human tissues and fluids, but the health significance of these findings remains uncertain. Researchers debate whether particles themselves, associated additives, or adsorbed contaminants pose the main risk, and how to move from detection to dose-response evidence. Robust epidemiology is difficult because exposure is nearly universal and hard to measure.</p>
+<p>Microplastics and nanoplastics have been detected in a range of human tissues and fluids, but the health significance of these findings remains uncertain. Researchers debate whether particles themselves, associated additives, or adsorbed contaminants pose the main risk, and how to move from detection to dose response evidence. Robust epidemiology is difficult because exposure is nearly universal and hard to measure.</p>
 
 <h3>Sociotechnical Transitions</h3>
-<p>Transition studies frame plastic reduction as a shift away from an entrenched regime. Multi-level perspectives describe niche innovations, such as refill networks and reusable packaging pools, that may scale if supported by changes in regulation, infrastructure and cultural norms. Research asks why some reuse experiments remain small, which policy mixes destabilize single-use regimes, and how petrochemical investment decisions create lock-in that shapes plastic supply for decades.</p>
+<p>Transition studies frame plastic reduction as a shift away from an entrenched regime. Multilevel perspectives describe niche innovations, such as refill networks and reusable packaging pools, that may scale if supported by changes in regulation, infrastructure and cultural norms. Research asks why some reuse experiments remain small, which policy mixes destabilize single use regimes, and how petrochemical investment decisions create lock in that shapes plastic supply for decades.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -257,7 +257,7 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Harmonized methods for measuring microplastics and nanoplastics across environmental media and tissues.</li>
-<li>Field-validated fragmentation and transport models linked to global mass balances.</li>
+<li>Field validated fragmentation and transport models linked to global mass balances.</li>
 <li>Toxicological studies using environmentally realistic particle mixtures and doses.</li>
 <li>Integration of leakage and persistence into lifecycle impact assessment.</li>
 <li>Empirical evaluation of reuse system scaling and the policy mixes that enable it.</li>
@@ -298,7 +298,7 @@ const expansion: ModuleExpansion = {
     {
       id: 'zwpfq2',
       question: {
-        ELEMENTARY: 'What does single-use mean?',
+        ELEMENTARY: 'What does single use mean?',
         MIDDLE_SCHOOL: 'What are most plastics made from?',
         HIGH_SCHOOL: 'What is an upstream solution to plastic pollution?',
         UNDERGRADUATE: 'What is downcycling?',
@@ -315,10 +315,10 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 1,
       explanation: {
-        ELEMENTARY: 'Single-use things, like straws and snack wrappers, are used once and then thrown away.',
+        ELEMENTARY: 'Single use things, like straws and snack wrappers, are used once and then thrown away.',
         MIDDLE_SCHOOL: 'Most plastic is made from oil and natural gas, which are fossil fuels.',
-        HIGH_SCHOOL: 'Upstream solutions prevent waste from being created, which tends to have a larger long-term effect than cleanup.',
-        UNDERGRADUATE: 'Mechanical recycling usually lowers quality, so recycled plastic often becomes a lower-grade product.',
+        HIGH_SCHOOL: 'Upstream solutions prevent waste from being created, which tends to have a larger long term effect than cleanup.',
+        UNDERGRADUATE: 'Mechanical recycling usually lowers quality, so recycled plastic often becomes a lower grade product.',
         GRADUATE: 'A package is only truly recyclable where there is infrastructure to collect, sort and reprocess it.',
         PHD: 'Much plastic likely sinks, washes ashore or fragments below detection, so surface counts underestimate inputs.',
       },
@@ -329,7 +329,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why can plastic in the ocean hurt animals?',
         MIDDLE_SCHOOL: 'Which swap could replace plastic wrap?',
         HIGH_SCHOOL: 'Why does plastic fragmenting make pollution harder to clean up?',
-        UNDERGRADUATE: 'What is a break-even point for a reusable item?',
+        UNDERGRADUATE: 'What is a break even point for a reusable item?',
         GRADUATE: 'What is a weakness of voluntary corporate plastic pledges?',
         PHD: 'What is a sociotechnical regime in transition studies?',
       },
@@ -346,7 +346,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Turtles, birds and fish can mistake plastic for food, which can make them very sick.',
         MIDDLE_SCHOOL: 'Beeswax wraps and lidded containers are washable and can be reused many times.',
         HIGH_SCHOOL: 'A single bottle can become thousands of tiny pieces that are almost impossible to gather.',
-        UNDERGRADUATE: 'A reusable item has higher up-front impact, so it must be used enough times to come out ahead.',
+        UNDERGRADUATE: 'A reusable item has higher up front impact, so it must be used enough times to come out ahead.',
         GRADUATE: 'Without legal obligation or independent monitoring, voluntary pledges are hard to enforce.',
         PHD: 'Regimes are stable configurations that resist change, which is why niche innovations struggle to scale.',
       },
@@ -373,8 +373,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A washable lunch box can be used every day instead of plastic baggies.',
         MIDDLE_SCHOOL: 'The waste hierarchy puts refusing and reducing first, then reuse, then recycling.',
-        HIGH_SCHOOL: 'If a ban pushes people to heavier or harder-to-manage substitutes, it can shift rather than solve problems.',
-        UNDERGRADUATE: 'The large up-front footprint of cotton must be spread over many uses before it outperforms disposables.',
+        HIGH_SCHOOL: 'If a ban pushes people to heavier or harder to manage substitutes, it can shift rather than solve problems.',
+        UNDERGRADUATE: 'The large up front footprint of cotton must be spread over many uses before it outperforms disposables.',
         GRADUATE: 'Informal workers perform essential recovery, so ignoring them can shift harm rather than reduce it.',
         PHD: 'Without harmonized methods, studies report incompatible results, limiting synthesis and comparison.',
       },
@@ -400,7 +400,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Litter is trash dropped on the ground, which wind and rain can carry to rivers and the sea.',
-        MIDDLE_SCHOOL: 'Different plastic types, food contamination and multi-material items all make recycling difficult.',
+        MIDDLE_SCHOOL: 'Different plastic types, food contamination and multimaterial items all make recycling difficult.',
         HIGH_SCHOOL: 'Reducing production prevents waste at its source, though it requires change across whole industries.',
         UNDERGRADUATE: 'A functional unit, such as carrying a set amount of groceries, lets you compare options on the same basis.',
         GRADUATE: 'A full lifecycle approach looks beyond waste to production, design and use.',

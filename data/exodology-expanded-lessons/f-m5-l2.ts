@@ -101,7 +101,7 @@ Throughout, the core principle of justice orientation asks who is most exposed. 
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains how tight coupling and complexity allow small failures to cascade, a pattern visible in food system crises.',

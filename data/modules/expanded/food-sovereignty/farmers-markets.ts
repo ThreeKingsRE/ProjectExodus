@@ -27,7 +27,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Your Market Adventure</h3>
 <ol>
-<li>Bring a reusable bag and go with a grown-up.</li>
+<li>Bring a reusable bag and go with a grown up.</li>
 <li>Walk around the whole market first to see everything.</li>
 <li>Pick one fruit or vegetable you have never tried before.</li>
 <li>Ask the farmer a question, like "How do you grow this?"</li>
@@ -70,7 +70,7 @@ const expansion: ModuleExpansion = {
 <p>Markets are not perfect. They may be open only a few hours a week, prices can be higher for some items, and not every neighborhood has one. Many markets now accept food assistance benefits, and some offer programs that match those dollars so families can buy more fruits and vegetables. Some cities run mobile markets that bring farm food to neighborhoods with few grocery stores.</p>
 `,
         HIGH_SCHOOL: `
-<h2>The Economics of Direct-to-Consumer Food</h2>
+<h2>The Economics of Direct to Consumer Food</h2>
 <p>Farmers markets are one of the most visible forms of direct-to-consumer (DTC) agriculture, alongside farm stands, community supported agriculture and online farm sales. They promise better prices for farmers, fresher food for customers and stronger communities. But they also face real economic and social challenges. This lesson weighs both sides.</p>
 
 <h3>Why Farmers Choose Direct Sales</h3>
@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Farm share:</strong> the portion of the final retail price that ends up with the farmer</li>
 <li><strong>Price premium:</strong> a higher price customers willingly pay for qualities like freshness or local origin</li>
 <li><strong>Transaction cost:</strong> the time and money spent making a sale, such as travel and staffing a stand</li>
-<li><strong>Producer-only rule:</strong> a market policy that vendors may sell only what they grew or made</li>
+<li><strong>Producer only rule:</strong> a market policy that vendors may sell only what they grew or made</li>
 <li><strong>Nutrition incentive:</strong> a program that adds extra dollars when shoppers use food benefits for produce</li>
 <li><strong>Multiplier effect:</strong> money spent locally that keeps circulating through other local businesses</li>
 </ul>
@@ -95,7 +95,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Are Markets More Expensive?</h3>
-<p>Price comparisons are mixed. Some studies find market prices competitive with supermarkets for seasonal produce at peak harvest, while specialty items and organic goods often cost more. Shoppers also weigh qualities that price tags miss, such as freshness and supporting local farms. For low-income families, though, cost and limited hours remain real barriers.</p>
+<p>Price comparisons are mixed. Some studies find market prices competitive with supermarkets for seasonal produce at peak harvest, while specialty items and organic goods often cost more. Shoppers also weigh qualities that price tags miss, such as freshness and supporting local farms. For low income families, though, cost and limited hours remain real barriers.</p>
 
 <h3>Expanding Access</h3>
 <ol>
@@ -131,12 +131,12 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Barrier</th><th>Mechanism</th><th>Common intervention</th></tr></thead>
 <tbody>
 <tr><td>Price</td><td>Produce costs compete with tight food budgets</td><td>Benefit acceptance and matching incentives</td></tr>
-<tr><td>Location</td><td>Markets cluster in higher-income areas</td><td>Siting in underserved areas, mobile markets</td></tr>
+<tr><td>Location</td><td>Markets cluster in higher income areas</td><td>Siting in underserved areas, mobile markets</td></tr>
 <tr><td>Time</td><td>Limited hours conflict with work schedules</td><td>Evening or weekend markets, longer seasons</td></tr>
-<tr><td>Culture and belonging</td><td>Products and atmosphere may not reflect all residents</td><td>Diverse vendors, community-led programming</td></tr>
+<tr><td>Culture and belonging</td><td>Products and atmosphere may not reflect all residents</td><td>Diverse vendors, community led programming</td></tr>
 </tbody>
 </table>
-<p>Evaluations of nutrition incentive programs have generally found increased fruit and vegetable purchases among participants, though effect sizes and long-term diet changes vary.</p>
+<p>Evaluations of nutrition incentive programs have generally found increased fruit and vegetable purchases among participants, though effect sizes and long term diet changes vary.</p>
 
 <h3>Applied Method: Evaluating a Market</h3>
 <ol>
@@ -150,7 +150,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Farmers Markets as Alternative Food Networks</h2>
-<p>Scholars group farmers markets with community supported agriculture, food hubs and other short supply chains under the label <em>alternative food networks</em>. These networks aim to re-connect producers and consumers, re-embed food in social and ecological relationships, and challenge the concentrated structure of conventional distribution. This lesson examines that ambition critically, including what markets can and cannot change.</p>
+<p>Scholars group farmers markets with community supported agriculture, food hubs and other short supply chains under the label <em>alternative food networks</em>. These networks aim to reconnect producers and consumers, reembed food in social and ecological relationships, and challenge the concentrated structure of conventional distribution. This lesson examines that ambition critically, including what markets can and cannot change.</p>
 
 <h3>Theoretical Lenses</h3>
 <ul>
@@ -164,16 +164,16 @@ const expansion: ModuleExpansion = {
 <p>Embeddedness scholarship notes that markets combine relational exchange with ordinary price competition: shoppers value relationships, but they still compare prices, and vendors still compete. The local trap critique warns that local is a scale, not an outcome; a local system can still be exploitative or exclusionary.</p>
 
 <h3>Equity Critiques</h3>
-<p>Research has documented that many markets primarily serve higher-income and, in some regions, predominantly white shoppers, and that the cultural codes of markets can make other residents feel unwelcome. Farmworker labor conditions are rarely visible in market narratives. Organizers respond with benefit acceptance, community-designed markets, and support for farmers of color and immigrant growers, who often face barriers to land and credit.</p>
+<p>Research has documented that many markets primarily serve higher income and, in some regions, predominantly white shoppers, and that the cultural codes of markets can make other residents feel unwelcome. Farmworker labor conditions are rarely visible in market narratives. Organizers respond with benefit acceptance, community designed markets, and support for farmers of color and immigrant growers, who often face barriers to land and credit.</p>
 
 <h3>Policy and Governance</h3>
 <table>
 <thead><tr><th>Policy lever</th><th>Intended effect</th><th>Governance consideration</th></tr></thead>
 <tbody>
-<tr><td>Benefit acceptance infrastructure</td><td>Lower payment barriers for low-income shoppers</td><td>Who pays for equipment and transaction processing</td></tr>
+<tr><td>Benefit acceptance infrastructure</td><td>Lower payment barriers for low income shoppers</td><td>Who pays for equipment and transaction processing</td></tr>
 <tr><td>Nutrition incentive funding</td><td>Raise produce purchases, boost farm sales</td><td>Funding stability across budget cycles</td></tr>
 <tr><td>Public space and permitting</td><td>Secure sites and simplify operation</td><td>Zoning, health codes, fees for small vendors</td></tr>
-<tr><td>Market development grants</td><td>Start-up and capacity building</td><td>Risk of dependency on short-term grants</td></tr>
+<tr><td>Market development grants</td><td>Start up and capacity building</td><td>Risk of dependency on short term grants</td></tr>
 </tbody>
 </table>
 
@@ -188,18 +188,18 @@ const expansion: ModuleExpansion = {
 <li><strong>Environmental:</strong> farm practices of vendors, not just distance traveled.</li>
 <li><strong>Procedural:</strong> who participates in market decisions.</li>
 </ol>
-<p>Food miles alone are a weak sustainability indicator, since transport is often a small share of food's life-cycle emissions compared with production. Markets' environmental value lies mainly in supporting diverse, smaller farms and their practices.</p>
+<p>Food miles alone are a weak sustainability indicator, since transport is often a small share of food's life cycle emissions compared with production. Markets' environmental value lies mainly in supporting diverse, smaller farms and their practices.</p>
 `,
         PHD: `
 <h2>Research Frontiers: Effectiveness, Scale and Institutional Embeddedness</h2>
 <p>After decades of growth, research on farmers markets has shifted from documenting their spread to asking harder questions: under what conditions do markets deliver their claimed outcomes, why do many plateau or close, and how are they embedded in broader institutional arrangements? This lesson reviews methods, debates and open questions for advanced researchers.</p>
 
 <h3>Identification Problems in Impact Research</h3>
-<p>Most market evaluations rely on cross-sectional surveys and vendor self-reports. These suffer from selection bias, since health-conscious or higher-income people are more likely to shop at markets, and from the lack of credible counterfactuals. Stronger designs include difference-in-differences comparisons around market openings, natural experiments from policy changes such as benefit acceptance rollouts, randomized incentive trials, and transaction-level data from payment systems.</p>
+<p>Most market evaluations rely on cross sectional surveys and vendor self reports. These suffer from selection bias, since health conscious or higher income people are more likely to shop at markets, and from the lack of credible counterfactuals. Stronger designs include difference in differences comparisons around market openings, natural experiments from policy changes such as benefit acceptance rollouts, randomized incentive trials, and transaction level data from payment systems.</p>
 <ul>
 <li><strong>Selection bias:</strong> distortion arising when the people studied differ systematically from the comparison group</li>
 <li><strong>Counterfactual:</strong> what would have happened in the absence of the intervention being studied</li>
-<li><strong>Difference-in-differences:</strong> comparing changes over time between treated and untreated groups to estimate effects</li>
+<li><strong>Difference in differences:</strong> comparing changes over time between treated and untreated groups to estimate effects</li>
 <li><strong>Market saturation:</strong> the point where additional markets divide existing demand rather than expand it</li>
 <li><strong>Institutional embeddedness:</strong> how organizations are shaped by surrounding rules, funding and partner networks</li>
 <li><strong>Scaling up:</strong> increasing volume through aggregation and larger buyers rather than replicating small outlets</li>
@@ -212,7 +212,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
-<tr><td>Regional input-output modeling</td><td>Estimates economy-wide multipliers</td><td>Sensitive to substitution assumptions</td></tr>
+<tr><td>Regional input output modeling</td><td>Estimates economy wide multipliers</td><td>Sensitive to substitution assumptions</td></tr>
 <tr><td>Spatial accessibility analysis</td><td>Maps who can physically reach markets</td><td>Ignores time, culture and price barriers</td></tr>
 <tr><td>Ethnography</td><td>Reveals belonging, exclusion and meaning</td><td>Limited generalizability</td></tr>
 <tr><td>Panel data on vendors</td><td>Tracks farm survival and channel shifts</td><td>Attrition and small samples</td></tr>
@@ -228,8 +228,8 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Linked transaction and health data to assess long-run diet effects of incentives.</li>
-<li>Vendor-level panel studies explaining farm entry, exit and channel transitions.</li>
+<li>Linked transaction and health data to assess long run diet effects of incentives.</li>
+<li>Vendor level panel studies explaining farm entry, exit and channel transitions.</li>
 <li>Comparative studies of public market traditions across regions and regulatory systems.</li>
 <li>Analysis of digital platforms that blend market relationships with online ordering.</li>
 <li>Participatory research with excluded communities on market design and governance.</li>
@@ -255,7 +255,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["They sell directly, so no intermediaries take a margin", "Markets pay farmers a government salary", "Farmers pay no costs at markets", "Shoppers must buy everything"],
         UNDERGRADUATE: ["They may ignore substitution away from other local businesses", "They always count too few shoppers", "They exclude farm sales", "They assume no money stays local"],
         GRADUATE: ["Local scale is not automatically more just or sustainable", "Local food is always better", "Markets should never be local", "Only global supply chains are fair"],
-        PHD: ["Market shoppers differ systematically from non-shoppers, and counterfactuals are missing", "Surveys are always too large", "Markets have no shoppers to survey", "Cross-sectional data measure change over time perfectly"],
+        PHD: ["Market shoppers differ systematically from nonshoppers, and counterfactuals are missing", "Surveys are always too large", "Markets have no shoppers to survey", "Cross sectional data measure change over time perfectly"],
       },
       correctIndex: 0,
       explanation: {
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Market food usually comes from nearby farms, so it can be picked when it is ripe.",
         MIDDLE_SCHOOL: "The market manager organizes everything: vendors, rules, fees and promotion.",
         HIGH_SCHOOL: "Incentives match benefit dollars spent on fruits and vegetables, helping families and farmers.",
-        UNDERGRADUATE: "Selling at markets is labor-intensive, so restaurants, CSA or food hubs help farms reach volume.",
+        UNDERGRADUATE: "Selling at markets is labor intensive, so restaurants, CSA or food hubs help farms reach volume.",
         GRADUATE: "As alternative networks grow, they often adopt practices of the mainstream system they set out to change.",
         PHD: "Scaling up aggregates supply through food hubs and institutional procurement rather than more small outlets.",
       },
@@ -300,7 +300,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: "Which food might you find at a farmers market in the fall?",
         MIDDLE_SCHOOL: "In a supermarket, how much of what you pay usually goes to the farmer?",
-        HIGH_SCHOOL: "What is a producer-only rule?",
+        HIGH_SCHOOL: "What is a producer only rule?",
         UNDERGRADUATE: "Which intervention addresses the time barrier to market access?",
         GRADUATE: "Why are food miles a weak sustainability indicator for markets?",
         PHD: "Why might grocery chains contribute to farmers market saturation?",
@@ -310,14 +310,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["All of it", "Exactly half", "None ever", "Usually only a small part"],
         HIGH_SCHOOL: ["Only producers may shop at the market", "Farmers can produce only one crop", "Shoppers must make their own food", "Vendors may sell only what they grew or made"],
         UNDERGRADUATE: ["Higher stall fees", "Fewer vendors", "Closing in summer", "Evening or weekend market hours"],
-        GRADUATE: ["Food miles cannot be measured", "Markets always use airplanes", "Distance has no relationship to freshness", "Transport is often a small share of food's life-cycle emissions compared with production"],
+        GRADUATE: ["Food miles cannot be measured", "Markets always use airplanes", "Distance has no relationship to freshness", "Transport is often a small share of food's life cycle emissions compared with production"],
         PHD: ["They banned all farmers markets", "They stopped selling produce", "They pay farmers market vendors directly", "They adopted local branding, competing for the same shoppers"],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: "Apples, pumpkins and squash are fall harvest foods.",
         MIDDLE_SCHOOL: "Most of the supermarket price pays for processing, shipping, packaging and the store.",
-        HIGH_SCHOOL: "Producer-only rules keep resellers out so vendors sell what they produced themselves.",
+        HIGH_SCHOOL: "Producer only rules keep resellers out so vendors sell what they produced themselves.",
         UNDERGRADUATE: "Working families often cannot shop during weekday daytime hours, so timing matters.",
         GRADUATE: "Production practices usually matter more for emissions than how far food traveled.",
         PHD: "Local branding in supermarkets captures some of the demand that markets once had to themselves.",
@@ -330,7 +330,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "What is one way markets help more families buy fresh food?",
         HIGH_SCHOOL: "Which is a common challenge for farmers selling at markets?",
         UNDERGRADUATE: "What do evaluations of nutrition incentive programs generally find?",
-        GRADUATE: "What tension do producer-only rules create?",
+        GRADUATE: "What tension do producer only rules create?",
         PHD: "What weakness does spatial accessibility analysis have?",
       },
       options: {
@@ -346,8 +346,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "A reusable bag carries your food home and saves plastic.",
         MIDDLE_SCHOOL: "Accepting benefits and matching programs help families afford fresh produce.",
         HIGH_SCHOOL: "Selling at markets takes many hours, and weather and sales can be unpredictable.",
-        UNDERGRADUATE: "Incentives generally raise produce purchases, though long-term diet effects vary.",
-        GRADUATE: "Producer-only rules keep markets farmer-centered but can shut out small processors and food makers.",
+        UNDERGRADUATE: "Incentives generally raise produce purchases, though long term diet effects vary.",
+        GRADUATE: "Producer only rules keep markets farmer centered but can shut out small processors and food makers.",
         PHD: "Being physically close does not mean a market is affordable, open at usable times or welcoming.",
       },
     },

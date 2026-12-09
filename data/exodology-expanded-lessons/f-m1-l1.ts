@@ -164,7 +164,7 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
         title: 'Becoming an Ex: The Process of Role Exit',
         year: 1988,
         publisher: 'University of Chicago Press',
-        relevance: 'A sociological study of how individuals leave significant roles, offering an individual-scale model of exit.',
+        relevance: 'A sociological study of how individuals leave significant roles, offering an individual scale model of exit.',
         url: 'https://openlibrary.org/works/OL4280330W'
       }
     ]

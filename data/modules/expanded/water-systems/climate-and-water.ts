@@ -67,7 +67,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Change</th><th>What happens</th><th>Who is affected</th></tr></thead>
 <tbody>
-<tr><td>Heavier downpours</td><td>Flash floods and overflowing drains</td><td>Cities, low-lying neighborhoods</td></tr>
+<tr><td>Heavier downpours</td><td>Flash floods and overflowing drains</td><td>Cities, low lying neighborhoods</td></tr>
 <tr><td>Longer, hotter droughts</td><td>Dry soils, low rivers, water restrictions</td><td>Farmers, cities, wildlife</td></tr>
 <tr><td>Earlier snowmelt</td><td>Less water in rivers in late summer</td><td>Mountain regions and places downstream</td></tr>
 <tr><td>Rising seas</td><td>Coastal flooding and salty groundwater</td><td>Coastal towns and islands</td></tr>
@@ -113,8 +113,8 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs</h3>
-<p>Some responses create new problems. Building more dams can harm river ecosystems. Desalination provides drought-proof water but uses a lot of energy. Sea walls may protect one neighborhood while pushing floodwater elsewhere. Nature-based solutions such as wetlands and floodplains often provide several benefits but need space. Good adaptation weighs these trade-offs and involves the communities affected, including Indigenous communities whose long observation of local water patterns can inform planning.</p>
+<h3>Trade offs</h3>
+<p>Some responses create new problems. Building more dams can harm river ecosystems. Desalination provides drought proof water but uses a lot of energy. Sea walls may protect one neighborhood while pushing floodwater elsewhere. Nature based solutions such as wetlands and floodplains often provide several benefits but need space. Good adaptation weighs these trade offs and involves the communities affected, including Indigenous communities whose long observation of local water patterns can inform planning.</p>
 
 <h3>Mitigation and Adaptation Together</h3>
 <p>Adaptation helps us cope with change already happening; mitigation, meaning reducing greenhouse gas emissions, limits how much more change occurs. Water and energy are linked, so saving water often saves energy and emissions too.</p>
@@ -143,8 +143,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Source of uncertainty</th><th>Dominates when</th><th>How analysts handle it</th></tr></thead>
 <tbody>
-<tr><td>Natural variability</td><td>Near-term horizons, small regions</td><td>Large ensembles, stochastic weather generation</td></tr>
-<tr><td>Model structure</td><td>Mid-century, regional precipitation</td><td>Multi-model ensembles</td></tr>
+<tr><td>Natural variability</td><td>Near term horizons, small regions</td><td>Large ensembles, stochastic weather generation</td></tr>
+<tr><td>Model structure</td><td>Mid century, regional precipitation</td><td>Multimodel ensembles</td></tr>
 <tr><td>Emissions pathway</td><td>Late century</td><td>Multiple scenarios</td></tr>
 <tr><td>Downscaling and hydrology</td><td>Local impacts, extremes</td><td>Comparing methods, sensitivity testing</td></tr>
 </tbody>
@@ -162,13 +162,13 @@ const expansion: ModuleExpansion = {
 <li>Select relevant hazards and climate scenarios spanning plausible futures.</li>
 <li>Assess exposure, sensitivity and adaptive capacity for each asset.</li>
 <li>Rank risks by likelihood and consequence.</li>
-<li>Identify adaptation options, considering cost, co-benefits and flexibility.</li>
+<li>Identify adaptation options, considering cost, cobenefits and flexibility.</li>
 <li>Monitor conditions and update plans as observations and science evolve.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Adaptation Planning Under Uncertainty</h2>
-<p>For water managers, climate change is a problem of making long-lived, expensive decisions when the future cannot be predicted precisely. Reservoirs, treatment plants and levees last for decades. Planning approaches have shifted from predicting the future and optimizing for it toward designing strategies that remain acceptable across many futures and can be adjusted over time. This lesson examines those approaches, along with infrastructure resilience, finance and equity.</p>
+<p>For water managers, climate change is a problem of making long lived, expensive decisions when the future cannot be predicted precisely. Reservoirs, treatment plants and levees last for decades. Planning approaches have shifted from predicting the future and optimizing for it toward designing strategies that remain acceptable across many futures and can be adjusted over time. This lesson examines those approaches, along with infrastructure resilience, finance and equity.</p>
 
 <h3>Types of Uncertainty</h3>
 <ul>
@@ -184,16 +184,16 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>Core idea</th><th>Best suited for</th></tr></thead>
 <tbody>
-<tr><td>Predict-then-act</td><td>Choose the best plan for a forecast future</td><td>Well-understood, low-stakes decisions</td></tr>
+<tr><td>Predict then act</td><td>Choose the best plan for a forecast future</td><td>Well understood, low stakes decisions</td></tr>
 <tr><td>Robust decision making</td><td>Stress-test options across many futures; identify vulnerabilities</td><td>Major investments with contested projections</td></tr>
 <tr><td>Dynamic adaptive pathways</td><td>Sequence actions with monitoring and triggers</td><td>Long horizons where learning is possible</td></tr>
 <tr><td>Decision scaling</td><td>Find which climate changes cause system failure, then assess their plausibility</td><td>Linking vulnerability to climate information bottom-up</td></tr>
 </tbody>
 </table>
-<p>Bottom-up approaches start with the system and its performance thresholds rather than with climate model outputs. This makes the analysis more relevant to decision-makers and less dependent on any single projection.</p>
+<p>Bottom up approaches start with the system and its performance thresholds rather than with climate model outputs. This makes the analysis more relevant to decision makers and less dependent on any single projection.</p>
 
 <h3>Infrastructure Resilience</h3>
-<p>Resilient design includes redundancy, modularity and flexibility. Examples include building treatment plants with space for later expansion, raising critical equipment above projected flood levels, diversifying supply sources, and pairing gray infrastructure with nature-based solutions such as floodplain reconnection. Updating design standards to reflect changing extremes is a central but slow institutional task, because engineering codes are built on historical statistics.</p>
+<p>Resilient design includes redundancy, modularity and flexibility. Examples include building treatment plants with space for later expansion, raising critical equipment above projected flood levels, diversifying supply sources, and pairing gray infrastructure with nature based solutions such as floodplain reconnection. Updating design standards to reflect changing extremes is a central but slow institutional task, because engineering codes are built on historical statistics.</p>
 
 <h3>Finance and Institutions</h3>
 <p>Adaptation competes with renewal and other priorities. Benefits are often avoided losses, which are hard to monetize and politically less visible than new assets. Funding mechanisms include utility rates, bonds, resilience funds, insurance and intergovernmental grants. Institutions must coordinate across jurisdictions that share basins and coasts, where actions by one can shift risk to another.</p>
@@ -206,29 +206,29 @@ const expansion: ModuleExpansion = {
 <li>Define objectives, performance thresholds and decision horizon.</li>
 <li>Identify vulnerabilities through stress testing across plausible futures.</li>
 <li>Design robust, flexible strategies and adaptation pathways with triggers.</li>
-<li>Check for maladaptation and cross-jurisdiction risk shifting.</li>
+<li>Check for maladaptation and cross jurisdiction risk shifting.</li>
 <li>Assess distributional effects and set up monitoring and review.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Climate-Water Science and Decisions</h2>
+<h2>Research Frontiers in Climate Water Science and Decisions</h2>
 <p>Research on climate and water spans physical science, hydrologic modeling, decision science and governance. Key questions include how the hydrologic cycle responds to warming at regional scales, how to represent extremes and compound events, how to support decisions under deep uncertainty, and when incremental adaptation must give way to transformation. This lesson surveys methods, debates and open directions.</p>
 
 <h3>Physical Understanding and Modeling</h3>
-<p>Thermodynamic arguments explain much of the intensification of heavy precipitation, but regional changes also depend on atmospheric circulation, which models simulate less consistently. Separating thermodynamic and dynamic contributions is an active area. Convection-permitting regional models improve the representation of short-duration extremes but are computationally expensive. Event attribution methods estimate how warming changed the likelihood or intensity of specific floods and droughts.</p>
+<p>Thermodynamic arguments explain much of the intensification of heavy precipitation, but regional changes also depend on atmospheric circulation, which models simulate less consistently. Separating thermodynamic and dynamic contributions is an active area. Convection permitting regional models improve the representation of short duration extremes but are computationally expensive. Event attribution methods estimate how warming changed the likelihood or intensity of specific floods and droughts.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Compound event:</strong> a combination of multiple drivers or hazards, such as drought with heat or storm surge with heavy rain, whose joint impact exceeds the sum of parts</li>
-<li><strong>Non-stationarity:</strong> change over time in the statistical properties of hydroclimatic variables, invalidating fixed-distribution methods</li>
+<li><strong>Nonstationarity:</strong> change over time in the statistical properties of hydroclimatic variables, invalidating fixed distribution methods</li>
 <li><strong>Large ensemble:</strong> many runs of one climate model with slightly different starting conditions, used to separate forced change from internal variability</li>
-<li><strong>Event attribution:</strong> analysis estimating how human-caused climate change altered the probability or magnitude of a specific extreme event</li>
+<li><strong>Event attribution:</strong> analysis estimating how human caused climate change altered the probability or magnitude of a specific extreme event</li>
 <li><strong>Transformational adaptation:</strong> fundamental changes in systems, locations or institutions when incremental adjustments are insufficient</li>
 <li><strong>Exploratory modeling:</strong> running models across many assumptions to map outcomes rather than to predict a single future</li>
 </ul>
 
 <h3>Representing Extremes and Compound Events</h3>
-<p>Non-stationary extreme value analysis lets distribution parameters vary with time or covariates, but short records make trends hard to detect and extrapolation risky. Multivariate methods, such as copulas, model dependence among drivers like rainfall and surge. Compound events challenge sector-specific risk analysis because dependence is often underestimated when hazards are assessed separately.</p>
+<p>Nonstationary extreme value analysis lets distribution parameters vary with time or covariates, but short records make trends hard to detect and extrapolation risky. Multivariate methods, such as copulas, model dependence among drivers like rainfall and surge. Compound events challenge sector specific risk analysis because dependence is often underestimated when hazards are assessed separately.</p>
 
 <h3>Decision Making Under Deep Uncertainty</h3>
 <table>
@@ -236,22 +236,22 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Robust decision making and scenario discovery</td><td>Identifies conditions under which strategies fail</td><td>Results depend on chosen uncertainty ranges</td></tr>
 <tr><td>Dynamic adaptive policy pathways</td><td>Structures timing and flexibility</td><td>Trigger detection may lag real change</td></tr>
-<tr><td>Many-objective optimization</td><td>Reveals trade-offs among cost, reliability, ecology and equity</td><td>Complex to communicate; objectives contested</td></tr>
-<tr><td>Info-gap and decision scaling</td><td>Links failure thresholds to climate plausibility</td><td>Plausibility judgments remain subjective</td></tr>
+<tr><td>Many objective optimization</td><td>Reveals trade offs among cost, reliability, ecology and equity</td><td>Complex to communicate; objectives contested</td></tr>
+<tr><td>Info gap and decision scaling</td><td>Links failure thresholds to climate plausibility</td><td>Plausibility judgments remain subjective</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
-<p>Scholars debate how much weight to give individual model projections versus multi-model statistics, whether some models should be weighted by performance, and how to treat low-likelihood, high-impact outcomes such as rapid ice sheet loss. Another debate concerns whether decision support has focused too heavily on technical robustness while neglecting politics, power and values that shape which futures count.</p>
+<p>Scholars debate how much weight to give individual model projections versus multimodel statistics, whether some models should be weighted by performance, and how to treat low likelihood, high impact outcomes such as rapid ice sheet loss. Another debate concerns whether decision support has focused too heavily on technical robustness while neglecting politics, power and values that shape which futures count.</p>
 
-<h3>Transformation and Socio-Hydrology</h3>
-<p>Socio-hydrology studies two-way feedbacks between human and water systems, such as the levee effect, where flood protection encourages floodplain development that increases exposure. Transformation research examines when and how societies shift water allocation, settlement patterns and institutions, for example through managed retreat or reallocating agricultural water, and how justice can be built into such transitions.</p>
+<h3>Transformation and Socio Hydrology</h3>
+<p>Socio hydrology studies two way feedbacks between human and water systems, such as the levee effect, where flood protection encourages floodplain development that increases exposure. Transformation research examines when and how societies shift water allocation, settlement patterns and institutions, for example through managed retreat or reallocating agricultural water, and how justice can be built into such transitions.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Regional precipitation change driven by circulation shifts, and its uncertainty.</li>
-<li>Robust statistical methods for compound and non-stationary extremes from short records.</li>
-<li>Integrating social dynamics and feedbacks into climate-water decision models.</li>
+<li>Robust statistical methods for compound and nonstationary extremes from short records.</li>
+<li>Integrating social dynamics and feedbacks into climate water decision models.</li>
 <li>Evaluating adaptation outcomes empirically, including maladaptation.</li>
 <li>Methods to include equity, Indigenous knowledge and plural values in planning under deep uncertainty.</li>
 </ol>
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Why is mountain snow like a frozen water bank?',
         MIDDLE_SCHOOL: 'What is saltwater intrusion?',
-        HIGH_SCHOOL: 'What is one trade-off of building sea walls?',
+        HIGH_SCHOOL: 'What is one trade off of building sea walls?',
         UNDERGRADUATE: 'What does downscaling do?',
         GRADUATE: 'What is maladaptation?',
         PHD: 'What does socio-hydrology call the levee effect?',
@@ -351,7 +351,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is adaptation?',
         HIGH_SCHOOL: 'What is a flash drought?',
         UNDERGRADUATE: 'Why are precipitation projections generally less certain than temperature projections?',
-        GRADUATE: 'What do bottom-up approaches like decision scaling start with?',
+        GRADUATE: 'What do bottom up approaches like decision scaling start with?',
         PHD: 'What is event attribution?',
       },
       options: {
@@ -360,7 +360,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A drought that lasts for a century', 'A sudden flood', 'A drought caused by camera flashes', 'A drought that develops rapidly over weeks from heat and low rainfall'],
         UNDERGRADUATE: ['Rain cannot be measured', 'Temperature never changes', 'Models do not include rain', 'Models can disagree on regional precipitation change, even in direction'],
         GRADUATE: ['Global emissions totals only', 'A single climate model run', 'Historical averages alone', 'The system and its performance thresholds'],
-        PHD: ['Naming storms after scientists', 'Predicting weather next week', 'Assigning blame to individuals', 'Estimating how human-caused warming changed the likelihood or intensity of a specific event'],
+        PHD: ['Naming storms after scientists', 'Predicting weather next week', 'Assigning blame to individuals', 'Estimating how human caused warming changed the likelihood or intensity of a specific event'],
       },
       correctIndex: 3,
       explanation: {
@@ -386,7 +386,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['The trip water takes from sea to sky to land and back', 'A bicycle for water', 'A water park ride', 'A way to make water'],
         MIDDLE_SCHOOL: ['Snow melts earlier, so less water is left for late summer', 'Mountains get taller', 'Rivers flow uphill', 'Snow turns into sand'],
         HIGH_SCHOOL: ['Adaptation copes with change; mitigation reduces emissions to limit change', 'They mean exactly the same thing', 'Mitigation means building sea walls only', 'Adaptation means burning more fuel'],
-        UNDERGRADUATE: ['The tail of the distribution shifts, making once-rare events more common', 'Averages never matter', 'Extremes cannot be measured', 'Rain only falls on average days'],
+        UNDERGRADUATE: ['The tail of the distribution shifts, making once rare events more common', 'Averages never matter', 'Extremes cannot be measured', 'Rain only falls on average days'],
         GRADUATE: ['Impacts and protection often fall unequally across communities', 'Everyone is affected identically', 'Equity has nothing to do with water', 'Only engineers are affected'],
         PHD: ['Fundamental change in systems, locations or institutions when incremental steps are insufficient', 'Small adjustments to existing operations', 'Doing nothing', 'Only upgrading pumps'],
       },

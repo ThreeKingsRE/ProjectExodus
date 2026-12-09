@@ -305,7 +305,7 @@ export default function DiscussionsPage() {
                       <MessageCircle className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
                       <h3 className="font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">
-                        {searchQuery ? 'Nothing matches that search.' : 'Nothing has been posted here yet. Signed-in members can start a topic in the Community Forum.'}
+                        {searchQuery ? 'Nothing matches that search.' : 'Nothing has been posted here yet. Members who sign in can start a topic in the Community Forum.'}
                       </p>
                     </CardContent>
                   </Card>

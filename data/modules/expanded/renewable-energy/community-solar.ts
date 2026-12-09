@@ -40,7 +40,7 @@ const expansion: ModuleExpansion = {
 <p>Maya lives in an apartment on the fifth floor. She cannot put solar panels on her window. But her family joined a solar garden just outside town. Now, every sunny day, the garden's panels make electricity, and Maya's family gets a little credit on their bill. Maya likes to say that the sun is helping her family even when she is at school!</p>
 
 <h3>What You Can Do</h3>
-<p>Look around your town for big fields or roofs covered in panels. Ask a grown-up if there is a solar garden nearby that families can join. And remember, turning off lights you are not using is a great way to help too!</p>
+<p>Look around your town for big fields or roofs covered in panels. Ask a grown up if there is a solar garden nearby that families can join. And remember, turning off lights you are not using is a great way to help too!</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Solar Power for People Without Sunny Roofs</h2>
@@ -83,16 +83,16 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Community Solar Models and Virtual Net Metering</h2>
-<p>Roughly half of households in many countries cannot host rooftop solar because they rent, live in multi-unit buildings, have unsuitable roofs or lack access to financing. Community solar addresses this access gap by separating where solar is generated from who benefits. Making that separation work requires specific program designs and billing rules. This lesson explores the main models, how virtual net metering works and what trade-offs program designers face.</p>
+<p>Roughly half of households in many countries cannot host rooftop solar because they rent, live in multiunit buildings, have unsuitable roofs or lack access to financing. Community solar addresses this access gap by separating where solar is generated from who benefits. Making that separation work requires specific program designs and billing rules. This lesson explores the main models, how virtual net metering works and what trade offs program designers face.</p>
 
 <h3>Ownership and Participation Models</h3>
 <table>
-<thead><tr><th>Model</th><th>How participants join</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Model</th><th>How participants join</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Subscription</td><td>Pay a monthly fee or a share of credits for a portion of output</td><td>Low upfront cost, but savings depend on the contract terms</td></tr>
-<tr><td>Ownership (purchase)</td><td>Buy panels or shares in the project upfront</td><td>Larger long-term savings, but needs capital</td></tr>
-<tr><td>Utility-sponsored</td><td>Sign up through the utility's own program</td><td>Simple and trusted, but options may be limited</td></tr>
-<tr><td>Cooperative or nonprofit</td><td>Become a member of a community-owned project</td><td>Local control and benefits, but harder to finance</td></tr>
+<tr><td>Ownership (purchase)</td><td>Buy panels or shares in the project upfront</td><td>Larger long term savings, but needs capital</td></tr>
+<tr><td>Utility sponsored</td><td>Sign up through the utility's own program</td><td>Simple and trusted, but options may be limited</td></tr>
+<tr><td>Cooperative or nonprofit</td><td>Become a member of a community owned project</td><td>Local control and benefits, but harder to finance</td></tr>
 </tbody>
 </table>
 
@@ -107,28 +107,28 @@ const expansion: ModuleExpansion = {
 <li><strong>Interconnection:</strong> the approval and equipment needed to connect a project safely to the grid</li>
 </ul>
 
-<h3>Real-World Applications</h3>
-<p>Community solar arrays may be built on farmland, closed landfills, brownfield sites, parking canopies and warehouse roofs. Some projects pair solar with grazing or pollinator-friendly plants underneath. Schools and local governments often join as anchor subscribers, while households fill smaller shares.</p>
+<h3>Real World Applications</h3>
+<p>Community solar arrays may be built on farmland, closed landfills, brownfield sites, parking canopies and warehouse roofs. Some projects pair solar with grazing or pollinator friendly plants underneath. Schools and local governments often join as anchor subscribers, while households fill smaller shares.</p>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <ol>
 <li><strong>Credit value:</strong> if the credit rate is low, subscribers may see little savings and developers may struggle to finance projects.</li>
 <li><strong>Customer protection:</strong> long contracts, cancellation fees or confusing terms can hurt subscribers, so clear disclosure matters.</li>
-<li><strong>Land use:</strong> large ground-mounted arrays can compete with farming or habitat unless sited carefully.</li>
+<li><strong>Land use:</strong> large ground mounted arrays can compete with farming or habitat unless sited carefully.</li>
 <li><strong>Grid capacity:</strong> local power lines may need upgrades to accept new projects.</li>
 <li><strong>Who benefits:</strong> without targeted rules, subscriptions may go mainly to households that already had other options.</li>
 </ol>
 
 <h3>Solutions</h3>
-<p>Well-designed programs set fair credit rates, require plain-language contracts, encourage siting on rooftops and disturbed lands, and reserve a portion of capacity for lower-income households with guaranteed savings.</p>
+<p>Well designed programs set fair credit rates, require plain language contracts, encourage siting on rooftops and disturbed lands, and reserve a portion of capacity for lower income households with guaranteed savings.</p>
 `,
         UNDERGRADUATE: `
 <h2>Community Solar Economics, Policy and Project Development</h2>
-<p>Community solar sits between utility-scale and rooftop solar in size, cost and complexity. Its economics depend less on panel prices, which are broadly similar across segments, and more on the policy rules that convert generation into subscriber value. Understanding those rules, the developer's financial model and the project development pipeline is essential for evaluating any program.</p>
+<p>Community solar sits between utility scale and rooftop solar in size, cost and complexity. Its economics depend less on panel prices, which are broadly similar across segments, and more on the policy rules that convert generation into subscriber value. Understanding those rules, the developer's financial model and the project development pipeline is essential for evaluating any program.</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Bill credit value:</strong> the monetary value assigned per kilowatt-hour of subscribed generation, set by policy or tariff</li>
+<li><strong>Bill credit value:</strong> the monetary value assigned per kilowatt hour of subscribed generation, set by policy or tariff</li>
 <li><strong>Subscriber discount:</strong> the percentage by which a subscriber's payment is lower than the credit they receive</li>
 <li><strong>Customer acquisition cost:</strong> the cost of marketing, enrolling and verifying subscribers for a project</li>
 <li><strong>Churn:</strong> the rate at which subscribers leave and must be replaced to keep a project fully subscribed</li>
@@ -137,7 +137,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>The Value Chain</h3>
-<p>In a typical subscription model, the project generates credits worth a set amount per kilowatt-hour. The subscriber pays the developer slightly less than the credit, for example a fixed percentage discount, so the subscriber's net savings equal the credit minus the payment. The developer's revenue equals subscriber payments plus any incentives or renewable energy certificate sales, minus costs for capital, land lease, operation, billing administration and customer acquisition. Because the subscriber discount comes out of the credit value, a lower credit rate squeezes either developer margins or subscriber savings.</p>
+<p>In a typical subscription model, the project generates credits worth a set amount per kilowatt hour. The subscriber pays the developer slightly less than the credit, for example a fixed percentage discount, so the subscriber's net savings equal the credit minus the payment. The developer's revenue equals subscriber payments plus any incentives or renewable energy certificate sales, minus costs for capital, land lease, operation, billing administration and customer acquisition. Because the subscriber discount comes out of the credit value, a lower credit rate squeezes either developer margins or subscriber savings.</p>
 
 <h3>Cost Drivers Compared</h3>
 <table>
@@ -146,7 +146,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Hardware per watt</td><td>Higher, small volume</td><td>Moderate</td><td>Lowest</td></tr>
 <tr><td>Installation labor per watt</td><td>Highest</td><td>Moderate</td><td>Lowest</td></tr>
 <tr><td>Customer acquisition</td><td>High per customer</td><td>Significant, many small subscribers</td><td>Minimal, one buyer</td></tr>
-<tr><td>Interconnection</td><td>Usually simple</td><td>Can be costly at distribution level</td><td>Transmission-level studies</td></tr>
+<tr><td>Interconnection</td><td>Usually simple</td><td>Can be costly at distribution level</td><td>Transmission level studies</td></tr>
 <tr><td>Billing and administration</td><td>Minimal</td><td>Ongoing, per subscriber</td><td>Minimal</td></tr>
 </tbody>
 </table>
@@ -169,14 +169,14 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Equitable Access and Innovative Finance in Community Solar</h2>
-<p>Community solar is often promoted as the equity solution for clean energy, but access does not automatically mean benefit. Lower-income households face credit screening, distrust of energy contracts, language barriers and high energy burdens. Graduate analysis focuses on how program design, finance and governance determine who actually participates and who captures value.</p>
+<p>Community solar is often promoted as the equity solution for clean energy, but access does not automatically mean benefit. Lower income households face credit screening, distrust of energy contracts, language barriers and high energy burdens. Graduate analysis focuses on how program design, finance and governance determine who actually participates and who captures value.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Energy burden:</strong> the share of household income spent on energy bills, which is typically highest for low-income households</li>
-<li><strong>Low-income carve-out:</strong> a requirement that a portion of program capacity serves income-qualified subscribers</li>
+<li><strong>Energy burden:</strong> the share of household income spent on energy bills, which is typically highest for low income households</li>
+<li><strong>Low income carve out:</strong> a requirement that a portion of program capacity serves income qualified subscribers</li>
 <li><strong>Consolidated billing:</strong> a system where the utility bills both the credit and the subscription fee on one statement</li>
-<li><strong>Credit screening:</strong> checking a customer's credit history before enrollment, which can exclude low-income households</li>
+<li><strong>Credit screening:</strong> checking a customer's credit history before enrollment, which can exclude low income households</li>
 <li><strong>Community ownership:</strong> a structure where residents or local organizations hold equity and share in returns</li>
 <li><strong>Guaranteed savings:</strong> a contract term ensuring subscribers always pay less than the credit they receive</li>
 </ul>
@@ -185,11 +185,11 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Barrier</th><th>Effect</th><th>Design response</th></tr></thead>
 <tbody>
-<tr><td>Credit score requirements</td><td>Excludes many lower-income and younger households</td><td>Use utility payment history or remove screening</td></tr>
-<tr><td>Separate bills from developer and utility</td><td>Confusion and risk of missed payments</td><td>Consolidated or net-crediting billing</td></tr>
-<tr><td>Long contracts and exit fees</td><td>Risk for households that move frequently</td><td>Portable subscriptions, no-penalty exit</td></tr>
-<tr><td>High customer acquisition cost</td><td>Developers avoid harder-to-reach communities</td><td>Automatic enrollment through assistance programs, trusted local partners</td></tr>
-<tr><td>Small or uncertain savings</td><td>Weak value for households with high energy burden</td><td>Minimum guaranteed discount for income-qualified subscribers</td></tr>
+<tr><td>Credit score requirements</td><td>Excludes many lower income and younger households</td><td>Use utility payment history or remove screening</td></tr>
+<tr><td>Separate bills from developer and utility</td><td>Confusion and risk of missed payments</td><td>Consolidated or net crediting billing</td></tr>
+<tr><td>Long contracts and exit fees</td><td>Risk for households that move frequently</td><td>Portable subscriptions, no penalty exit</td></tr>
+<tr><td>High customer acquisition cost</td><td>Developers avoid harder to reach communities</td><td>Automatic enrollment through assistance programs, trusted local partners</td></tr>
+<tr><td>Small or uncertain savings</td><td>Weak value for households with high energy burden</td><td>Minimum guaranteed discount for income qualified subscribers</td></tr>
 </tbody>
 </table>
 
@@ -197,16 +197,16 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Public or green bank financing</strong> can lower capital costs and accept credit risks private lenders avoid.</li>
 <li><strong>Anchor tenant structures</strong> use public buildings or institutions to stabilize revenue, letting the rest of the project serve households without screening.</li>
-<li><strong>Utility-administered programs</strong> can enroll customers already receiving bill assistance, reducing acquisition costs.</li>
+<li><strong>Utility administered programs</strong> can enroll customers already receiving bill assistance, reducing acquisition costs.</li>
 <li><strong>Cooperative ownership</strong> lets members capture returns locally rather than only receiving a discount.</li>
-<li><strong>Philanthropic or public grants</strong> can buy down costs to deepen savings for low-income participants.</li>
+<li><strong>Philanthropic or public grants</strong> can buy down costs to deepen savings for low income participants.</li>
 </ol>
 
 <h3>Governance and Community Benefit</h3>
 <p>Beyond bill savings, community solar can provide local jobs, workforce training, lease income for landowners and revenue for local governments. Projects on Tribal lands can support energy sovereignty when Tribal nations own and govern them on their own terms. Meaningful engagement means involving communities in siting, ownership and benefit decisions, not only marketing subscriptions to them.</p>
 
 <h3>Utility and Ratepayer Impacts</h3>
-<p>Critics argue that generous credits may shift some fixed grid costs to non-participants, while supporters note that distributed generation can reduce line losses and defer upgrades. The answer depends on the credit rate relative to the value the project actually provides, and on whether low-income customers are participants or merely non-participating ratepayers. Equity analysis must therefore examine both sides of the ledger.</p>
+<p>Critics argue that generous credits may shift some fixed grid costs to nonparticipants, while supporters note that distributed generation can reduce line losses and defer upgrades. The answer depends on the credit rate relative to the value the project actually provides, and on whether low income customers are participants or merely nonparticipating ratepayers. Equity analysis must therefore examine both sides of the ledger.</p>
 
 <h3>Evaluation Framework</h3>
 <p>Assess programs on access (who enrolls compared with the eligible population), benefit (net savings relative to energy burden), protection (contract terms and complaint rates), ownership (who holds equity), and system effects (cost shifts and grid value). Tracking these consistently over time is what distinguishes genuine equity programs from those that only label themselves as such.</p>
@@ -216,18 +216,18 @@ const expansion: ModuleExpansion = {
 <p>Community solar research draws on power systems engineering, spatial analysis, behavioral economics and policy evaluation. The key questions are where projects should go to maximize grid and social value, how subscriber portfolios can be managed efficiently and fairly, and whether programs actually deliver their stated goals. Each area involves methodological challenges that doctoral work can address.</p>
 
 <h3>Optimal Siting</h3>
-<p>Siting decisions can be framed as multi-criteria or optimization problems that balance hosting capacity on distribution feeders, land cost and suitability, ecological and agricultural constraints, proximity to subscribers or disadvantaged communities, and interconnection cost. Techniques include geospatial suitability analysis, power flow modeling of feeder impacts, and mixed-integer optimization of project portfolios.</p>
+<p>Siting decisions can be framed as multicriteria or optimization problems that balance hosting capacity on distribution feeders, land cost and suitability, ecological and agricultural constraints, proximity to subscribers or disadvantaged communities, and interconnection cost. Techniques include geospatial suitability analysis, power flow modeling of feeder impacts, and mixed integer optimization of project portfolios.</p>
 <ul>
 <li><strong>Hosting capacity:</strong> the amount of generation a distribution feeder can accept without violating voltage, thermal or protection limits</li>
 <li><strong>Geospatial suitability analysis:</strong> layering spatial data such as slope, land cover and grid proximity to rank candidate sites</li>
 <li><strong>Locational value:</strong> the grid benefit of generation at a specific location, such as deferring upgrades or reducing losses</li>
 <li><strong>Agrivoltaics:</strong> combining solar arrays with crops or grazing on the same land</li>
-<li><strong>Difference-in-differences:</strong> a causal method comparing changes over time between affected and unaffected groups</li>
+<li><strong>Difference in differences:</strong> a causal method comparing changes over time between affected and unaffected groups</li>
 <li><strong>Selection bias:</strong> distortion that arises when participants differ systematically from non-participants</li>
 </ul>
 
 <h3>Subscriber Management</h3>
-<p>Developers manage portfolios of many subscribers with differing loads, credit profiles and churn probabilities. Allocating shares so credits do not exceed each subscriber's bill, while minimizing unsubscribed capacity, is an assignment problem that becomes harder with variable production and seasonal loads. Research applies stochastic optimization and churn prediction, but raises ethical concerns if predictive models systematically screen out lower-income or minority households. Fairness-constrained allocation is an open area.</p>
+<p>Developers manage portfolios of many subscribers with differing loads, credit profiles and churn probabilities. Allocating shares so credits do not exceed each subscriber's bill, while minimizing unsubscribed capacity, is an assignment problem that becomes harder with variable production and seasonal loads. Research applies stochastic optimization and churn prediction, but raises ethical concerns if predictive models systematically screen out lower income or minority households. Fairness constrained allocation is an open area.</p>
 
 <h3>Evaluating Policy Effectiveness</h3>
 <table>
@@ -235,18 +235,18 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Do programs expand access to new populations?</td><td>Requires subscriber demographics, which are often private or incomplete</td></tr>
 <tr><td>Do credit rates drive deployment or just raise profits?</td><td>Separating policy effects from cost declines and other incentives</td></tr>
-<tr><td>Do low-income carve-outs deliver real savings?</td><td>Linking billing data with income data while protecting privacy</td></tr>
-<tr><td>What are the cost shifts to non-participants?</td><td>Depends on contested assumptions about avoided grid costs</td></tr>
+<tr><td>Do low income carve outs deliver real savings?</td><td>Linking billing data with income data while protecting privacy</td></tr>
+<tr><td>What are the cost shifts to nonparticipants?</td><td>Depends on contested assumptions about avoided grid costs</td></tr>
 <tr><td>Does participation change energy behavior?</td><td>Self-selection makes participants differ from non-participants</td></tr>
 </tbody>
 </table>
-<p>Quasi-experimental designs such as difference-in-differences across jurisdictions with different program rules, regression discontinuity around eligibility thresholds and synthetic control methods offer ways to estimate causal effects, but each relies on assumptions that must be defended.</p>
+<p>Quasi experimental designs such as difference in differences across jurisdictions with different program rules, regression discontinuity around eligibility thresholds and synthetic control methods offer ways to estimate causal effects, but each relies on assumptions that must be defended.</p>
 
 <h3>Contested Questions</h3>
 <ol>
-<li>Is community solar the most cost-effective route to equitable clean energy access, compared with direct bill assistance funded by utility-scale procurement?</li>
+<li>Is community solar the most cost effective route to equitable clean energy access, compared with direct bill assistance funded by utility scale procurement?</li>
 <li>Should credits reflect full retail value, avoided cost or locational value, and how should uncertainty in those values be treated?</li>
-<li>How should land-use trade-offs between ground-mounted solar, agriculture and habitat be weighed?</li>
+<li>How should land use trade offs between ground mounted solar, agriculture and habitat be weighed?</li>
 <li>What counts as community benefit, and who decides?</li>
 </ol>
 
@@ -255,11 +255,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ul>
-<li>Open, privacy-preserving datasets on subscriber demographics and savings.</li>
-<li>Co-optimization of siting for grid value and equity in a single framework.</li>
-<li>Fairness-aware subscriber allocation algorithms.</li>
+<li>Open, privacy preserving datasets on subscriber demographics and savings.</li>
+<li>Cooptimization of siting for grid value and equity in a single framework.</li>
+<li>Fairness aware subscriber allocation algorithms.</li>
 <li>Comparative causal evaluation of program designs across jurisdictions.</li>
-<li>Long-term studies of community ownership outcomes.</li>
+<li>Long term studies of community ownership outcomes.</li>
 </ul>
 `,
       },
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'The power mixes into the grid, and subscribers get a credit on their bill for their share.',
         HIGH_SCHOOL: 'Virtual net metering divides the project production credits among subscribers according to their shares.',
         UNDERGRADUATE: 'Subscribers receive a credit and pay the developer somewhat less, so the difference is their savings.',
-        GRADUATE: 'Energy burden is typically highest for low-income households, which is why savings matter most for them.',
+        GRADUATE: 'Energy burden is typically highest for low income households, which is why savings matter most for them.',
         PHD: 'Hosting capacity limits where projects can connect without costly feeder upgrades.',
       },
     },
@@ -309,8 +309,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Renters must buy their building first', 'Renters can often join without owning a roof', 'Renters get panels for free on their windows', 'Renters are not allowed to join'],
         HIGH_SCHOOL: ['A metal post holding panels', 'A large customer like a school that takes a big share and steadies the project', 'The first panel installed', 'A person who anchors boats near solar farms'],
         UNDERGRADUATE: ['It increases panel efficiency', 'It squeezes developer margins or subscriber savings because the discount comes from the credit', 'It makes interconnection free', 'It guarantees full subscription'],
-        GRADUATE: ['They speed up enrollment for everyone', 'They exclude many lower-income and younger households', 'They lower energy burden automatically', 'They are required by physics'],
-        PHD: ['Participants are randomly assigned', 'Participants may differ systematically from non-participants, confounding comparisons', 'Selection bias only affects panel quality', 'There is no data on participants'],
+        GRADUATE: ['They speed up enrollment for everyone', 'They exclude many lower income and younger households', 'They lower energy burden automatically', 'They are required by physics'],
+        PHD: ['Participants are randomly assigned', 'Participants may differ systematically from nonparticipants, confounding comparisons', 'Selection bias only affects panel quality', 'There is no data on participants'],
       },
       correctIndex: 1,
       explanation: {
@@ -346,7 +346,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Larger projects can lower the cost per panel compared with many small rooftop systems.',
         HIGH_SCHOOL: 'Closed landfills, brownfields, rooftops and parking canopies are good places that avoid using farmland.',
         UNDERGRADUATE: 'High churn raises acquisition costs and risk, which lenders watch closely.',
-        GRADUATE: 'One bill reduces confusion and missed payments, especially for lower-income households.',
+        GRADUATE: 'One bill reduces confusion and missed payments, especially for lower income households.',
         PHD: 'Agrivoltaics lets land produce food and electricity together, easing land-use trade-offs.',
       },
     },
@@ -355,7 +355,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Why can some homes not have solar panels on the roof?',
         MIDDLE_SCHOOL: 'Does electricity from a community solar array travel directly into a subscriber home?',
-        HIGH_SCHOOL: 'Which protects subscribers in well-designed programs?',
+        HIGH_SCHOOL: 'Which protects subscribers in well designed programs?',
         UNDERGRADUATE: 'Which step usually comes first in community solar project development?',
         GRADUATE: 'How can community ownership differ from a simple subscription?',
         PHD: 'Which method compares changes over time between affected and unaffected groups?',
@@ -372,7 +372,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Shady roofs, apartments and rented homes make rooftop panels hard, so solar gardens help.',
         MIDDLE_SCHOOL: 'The power joins the grid like water poured into a lake, and the benefit arrives as a bill credit.',
-        HIGH_SCHOOL: 'Clear, plain-language terms protect subscribers from confusing or unfair contracts.',
+        HIGH_SCHOOL: 'Clear, plain language terms protect subscribers from confusing or unfair contracts.',
         UNDERGRADUATE: 'Developers first secure land or roof rights, then apply for interconnection and program capacity.',
         GRADUATE: 'Community ownership keeps returns in the community rather than only giving a discount.',
         PHD: 'Difference-in-differences compares before-and-after changes across groups to estimate causal effects.',
@@ -384,25 +384,25 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Where does the solar garden send its electricity?',
         MIDDLE_SCHOOL: 'What is a subscriber?',
         HIGH_SCHOOL: 'What is enabling legislation for community solar?',
-        UNDERGRADUATE: 'Which cost is notably higher for community solar than for utility-scale solar?',
-        GRADUATE: 'What is a low-income carve-out?',
+        UNDERGRADUATE: 'Which cost is notably higher for community solar than for utility scale solar?',
+        GRADUATE: 'What is a low income carve out?',
         PHD: 'What ethical concern arises with predictive churn models in subscriber management?',
       },
       options: {
         ELEMENTARY: ['Into the power lines that carry electricity all over town', 'Into the sky', 'Into a big jar', 'Into the river'],
         MIDDLE_SCHOOL: ['A person or business that signs up for part of a shared solar project output', 'A worker who cleans panels', 'A type of solar panel', 'A power line'],
         HIGH_SCHOOL: ['A law that permits shared solar projects and sets their rules', 'A rule that bans solar panels', 'A tax on sunlight', 'A building permit for houses'],
-        UNDERGRADUATE: ['Customer acquisition and per-subscriber billing administration', 'Sunlight', 'Panel color', 'Land in the desert'],
-        GRADUATE: ['A requirement that part of program capacity serves income-qualified subscribers', 'A discount on solar panels for developers', 'A type of power line', 'A tax break for large companies only'],
-        PHD: ['Models may systematically screen out lower-income or minority households', 'Models always improve fairness', 'Models remove the need for subscribers', 'Models cannot be used for allocation'],
+        UNDERGRADUATE: ['Customer acquisition and per subscriber billing administration', 'Sunlight', 'Panel color', 'Land in the desert'],
+        GRADUATE: ['A requirement that part of program capacity serves income qualified subscribers', 'A discount on solar panels for developers', 'A type of power line', 'A tax break for large companies only'],
+        PHD: ['Models may systematically screen out lower income or minority households', 'Models always improve fairness', 'Models remove the need for subscribers', 'Models cannot be used for allocation'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'The garden sends electricity into the power lines, and families get credit for their share.',
         MIDDLE_SCHOOL: 'Subscribers sign up to receive part of a shared project benefits.',
         HIGH_SCHOOL: 'Community solar usually depends on laws that allow shared projects and bill credits.',
-        UNDERGRADUATE: 'Enrolling and billing many small subscribers adds costs utility-scale projects avoid.',
-        GRADUATE: 'Carve-outs reserve capacity so income-qualified households can participate.',
+        UNDERGRADUATE: 'Enrolling and billing many small subscribers adds costs utility scale projects avoid.',
+        GRADUATE: 'Carve outs reserve capacity so income qualified households can participate.',
         PHD: 'Predicting churn from personal data can reproduce exclusion, so fairness constraints are an open research area.',
       },
     },

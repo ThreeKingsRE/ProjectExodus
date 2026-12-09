@@ -33,7 +33,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Things You Can Do</h3>
 <ol>
-<li>Ask a grown-up if your family could join a farm share or visit a farm stand.</li>
+<li>Ask a grown up if your family could join a farm share or visit a farm stand.</li>
 <li>Look for labels on food packages and talk about what they mean.</li>
 <li>Draw your own dream farm and list all the ways it could earn money while helping nature.</li>
 </ol>
@@ -55,7 +55,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Community supported agriculture:</strong> a system where members pay ahead for a share of a farm's harvest</li>
 <li><strong>Cooperative:</strong> a business owned and run by its members, such as a group of farmers</li>
 <li><strong>Certification:</strong> an independent check that a farm follows a set of rules</li>
-<li><strong>Value-added product:</strong> a raw crop turned into something worth more, like apples into cider</li>
+<li><strong>Value added product:</strong> a raw crop turned into something worth more, like apples into cider</li>
 </ul>
 
 <h3>Different Models Compared</h3>
@@ -88,13 +88,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Value chain:</strong> all the steps and businesses that a product passes through on its way to the customer</li>
 <li><strong>Commodity:</strong> a product like corn or wheat sold in bulk at a market price, with little difference between sellers</li>
 <li><strong>Differentiation:</strong> making a product stand out so customers will choose it or pay more for it</li>
-<li><strong>Third-party certification:</strong> verification by an independent organization that a farm meets published standards</li>
+<li><strong>Third party certification:</strong> verification by an independent organization that a farm meets published standards</li>
 <li><strong>Offtake agreement:</strong> a contract in which a buyer agrees in advance to purchase a farm's harvest</li>
 <li><strong>Diversified enterprise:</strong> a farm with several income sources so one bad year does not ruin it</li>
 </ul>
 
 <h3>Certification: Pros and Cons</h3>
-<p>Organic certification is the best-known example of a third-party standard. Newer regenerative certifications and labels add requirements or outcome measures on soil health, biodiversity, animal welfare and fair treatment of workers. Certification can open premium markets and build trust, but it costs money and paperwork. Small farms selling directly to people who know them may decide trust and relationships are enough. Because the word "regenerative" has no single legal definition, shoppers face many labels with different rules, and some critics worry about greenwashing.</p>
+<p>Organic certification is the best known example of a third party standard. Newer regenerative certifications and labels add requirements or outcome measures on soil health, biodiversity, animal welfare and fair treatment of workers. Certification can open premium markets and build trust, but it costs money and paperwork. Small farms selling directly to people who know them may decide trust and relationships are enough. Because the word "regenerative" has no single legal definition, shoppers face many labels with different rules, and some critics worry about greenwashing.</p>
 
 <h3>Comparing Market Channels</h3>
 <table>
@@ -111,18 +111,18 @@ const expansion: ModuleExpansion = {
 <h3>Stacking Enterprises</h3>
 <p>Many regenerative farms stack enterprises that use the same land in complementary ways. Chickens can follow cattle on pasture, eating fly larvae and spreading manure while producing eggs. Trees in a silvopasture provide shade and, later, fruit or timber. Each enterprise has its own income, and the combination can make the whole system more productive and resilient.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Food companies sourcing grains or dairy from farms that adopt cover crops and reduced tillage.</li>
-<li>Grass-fed meat brands built around planned grazing.</li>
+<li>Grass fed meat brands built around planned grazing.</li>
 <li>Food hubs that collect produce from many small farms and sell to schools and hospitals.</li>
-<li>Farms earning extra income from education, events and on-farm stays.</li>
+<li>Farms earning extra income from education, events and on farm stays.</li>
 </ol>
 <p>The best model depends on location, land, skills and markets. A farm near a city may thrive on direct sales, while a large grain farm may need a contract with a processor.</p>
 `,
         UNDERGRADUATE: `
 <h2>Business Planning, Market Access and Financial Tools for Regenerative Farms</h2>
-<p>Regenerative transitions change a farm's cost structure, revenue mix, risk profile and labor needs. Some changes pay off quickly, such as lower purchased input costs, while others, such as improved soil function or new enterprises, take years. Sound business planning makes these trade-offs explicit, matches enterprises to markets, and secures financing that fits the timeline of ecological change.</p>
+<p>Regenerative transitions change a farm's cost structure, revenue mix, risk profile and labor needs. Some changes pay off quickly, such as lower purchased input costs, while others, such as improved soil function or new enterprises, take years. Sound business planning makes these trade offs explicit, matches enterprises to markets, and secures financing that fits the timeline of ecological change.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -143,17 +143,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Input cost reduction</td><td>Neutral revenue, higher margin</td><td>Management skill and monitoring</td></tr>
 <tr><td>Premium or certified markets</td><td>Higher price per unit</td><td>Certification fees, records, marketing</td></tr>
-<tr><td>Value-added processing</td><td>Captures more of the value chain</td><td>Capital, licenses, food safety compliance</td></tr>
+<tr><td>Value added processing</td><td>Captures more of the value chain</td><td>Capital, licenses, food safety compliance</td></tr>
 <tr><td>Enterprise stacking</td><td>Multiple revenue streams per acre</td><td>Labor, infrastructure, complexity</td></tr>
 <tr><td>Ecosystem service payments</td><td>Additional income for environmental outcomes</td><td>Contracts, verification, long commitments</td></tr>
 </tbody>
 </table>
 
 <h3>Financial Tools</h3>
-<p>Conventional farm lending is usually built around collateral and predictable commodity revenue, which can disadvantage diversified or transitioning farms. Options include government cost-share programs for conservation practices, farm credit institutions, community development lenders, revenue-based financing, customer prepayment through CSA, and cooperative capital. Crop insurance rules can influence practice choices, so farmers should check how a change affects coverage.</p>
+<p>Conventional farm lending is usually built around collateral and predictable commodity revenue, which can disadvantage diversified or transitioning farms. Options include government cost share programs for conservation practices, farm credit institutions, community development lenders, revenue based financing, customer prepayment through CSA, and cooperative capital. Crop insurance rules can influence practice choices, so farmers should check how a change affects coverage.</p>
 
 <h3>Market Access Barriers</h3>
-<p>Many regions lack mid-sized processing, such as small slaughterhouses, grain cleaning or cold storage, which limits farms to raw commodity sales. Aggregation through food hubs and cooperatives can overcome scale barriers. Relationships with chefs, retailers and processors take years to build and are a real business asset.</p>
+<p>Many regions lack mid sized processing, such as small slaughterhouses, grain cleaning or cold storage, which limits farms to raw commodity sales. Aggregation through food hubs and cooperatives can overcome scale barriers. Relationships with chefs, retailers and processors take years to build and are a real business asset.</p>
 
 <h3>Applied Planning Checklist</h3>
 <ol>
@@ -161,7 +161,7 @@ const expansion: ModuleExpansion = {
 <li>Build enterprise budgets for current and proposed activities, including transition years.</li>
 <li>Map market channels, buyers and required certifications or processing.</li>
 <li>Estimate cash flow month by month to find working capital gaps.</li>
-<li>Identify financing and cost-share sources that match the timeline.</li>
+<li>Identify financing and cost share sources that match the timeline.</li>
 <li>Monitor soil, financial and labor indicators and adjust annually.</li>
 </ol>
 `,
@@ -180,26 +180,26 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Investment Strategies</h3>
-<p>Investment vehicles include farmland funds that convert acquired land to regenerative management, lending products with interest-rate incentives tied to practice adoption, equity in regenerative food brands, and infrastructure investments in processing and aggregation. Land ownership models raise distinct questions: farmland funds may improve land but can bid up prices and concentrate ownership, while long-term leases, shared equity or community land trusts can improve farmer security. Return expectations matter because conventional fund timelines may be shorter than soil transitions.</p>
+<p>Investment vehicles include farmland funds that convert acquired land to regenerative management, lending products with interest rate incentives tied to practice adoption, equity in regenerative food brands, and infrastructure investments in processing and aggregation. Land ownership models raise distinct questions: farmland funds may improve land but can bid up prices and concentrate ownership, while long term leases, shared equity or community land trusts can improve farmer security. Return expectations matter because conventional fund timelines may be shorter than soil transitions.</p>
 
 <h3>Corporate Procurement</h3>
 <p>Many large food companies have announced regenerative sourcing goals, often motivated by Scope 3 targets, supply security and brand value. Program design varies widely:</p>
 <table>
 <thead><tr><th>Design element</th><th>Stronger approach</th><th>Weaker approach</th></tr></thead>
 <tbody>
-<tr><td>Definition of regenerative</td><td>Outcome-based with measurable indicators</td><td>Vague or practice lists without verification</td></tr>
-<tr><td>Farmer support</td><td>Technical assistance, multi-year contracts, transition payments</td><td>Requirements pushed onto farmers without payment</td></tr>
+<tr><td>Definition of regenerative</td><td>Outcome based with measurable indicators</td><td>Vague or practice lists without verification</td></tr>
+<tr><td>Farmer support</td><td>Technical assistance, multiyear contracts, transition payments</td><td>Requirements pushed onto farmers without payment</td></tr>
 <tr><td>Cost sharing</td><td>Buyer bears part of transition risk</td><td>All risk remains with the farmer</td></tr>
 <tr><td>Transparency</td><td>Public reporting of acres, outcomes and methods</td><td>Marketing claims without data</td></tr>
 </tbody>
 </table>
-<p>Because commodities are typically pooled and traded through intermediaries, linking a specific product to specific farms requires traceability systems or mass-balance accounting, which shapes the claims a company can credibly make.</p>
+<p>Because commodities are typically pooled and traded through intermediaries, linking a specific product to specific farms requires traceability systems or mass balance accounting, which shapes the claims a company can credibly make.</p>
 
 <h3>Institutional Barriers</h3>
-<p>Barriers include short-term quarterly reporting, commodity procurement focused on lowest cost, lending based on single-crop collateral, insurance and subsidy structures that favor established practices, and loss of mid-scale processing. Fragmented standards raise compliance costs for farmers supplying multiple buyers.</p>
+<p>Barriers include short term quarterly reporting, commodity procurement focused on lowest cost, lending based on single crop collateral, insurance and subsidy structures that favor established practices, and loss of mid scale processing. Fragmented standards raise compliance costs for farmers supplying multiple buyers.</p>
 
 <h3>Equity and Power</h3>
-<p>Supply chain transformation can reproduce existing inequities if large farms with capital capture premiums while smallholders and farmers of color face barriers to land, credit and certification. Farmer-owned cooperatives, transparent pricing and inclusive program eligibility help distribute value fairly. Indigenous and community land stewardship should be recognized on its own terms, not only as a source of corporate claims.</p>
+<p>Supply chain transformation can reproduce existing inequities if large farms with capital capture premiums while smallholders and farmers of color face barriers to land, credit and certification. Farmer owned cooperatives, transparent pricing and inclusive program eligibility help distribute value fairly. Indigenous and community land stewardship should be recognized on its own terms, not only as a source of corporate claims.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -212,23 +212,23 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Incentives, Market Structure and Business Model Innovation</h2>
-<p>Why do practices that often improve long-run farm resilience spread slowly, and which economic and institutional arrangements accelerate adoption? Research on regenerative business models combines agricultural economics, industrial organization, behavioral economics, institutional analysis and sustainability transitions theory. This lesson surveys theoretical framings, empirical methods and open debates.</p>
+<p>Why do practices that often improve long run farm resilience spread slowly, and which economic and institutional arrangements accelerate adoption? Research on regenerative business models combines agricultural economics, industrial organization, behavioral economics, institutional analysis and sustainability transitions theory. This lesson surveys theoretical framings, empirical methods and open debates.</p>
 
 <h3>Theoretical Lenses</h3>
 <ul>
 <li><strong>Incentive design:</strong> structuring payments, contracts and rules so that individual choices align with desired social outcomes</li>
-<li><strong>Principal-agent problem:</strong> a buyer or payer cannot fully observe a farmer's actions, creating moral hazard and the need for monitoring</li>
-<li><strong>Public goods problem:</strong> benefits such as cleaner water or climate stability accrue to society, so markets under-reward their provision</li>
+<li><strong>Principal agent problem:</strong> a buyer or payer cannot fully observe a farmer's actions, creating moral hazard and the need for monitoring</li>
+<li><strong>Public goods problem:</strong> benefits such as cleaner water or climate stability accrue to society, so markets under reward their provision</li>
 <li><strong>Market power:</strong> the ability of concentrated buyers or input suppliers to influence prices and capture value from farmers</li>
-<li><strong>Socio-technical transitions:</strong> a framework examining how niche innovations break through entrenched regimes of technology, policy and culture</li>
+<li><strong>Socio technical transitions:</strong> a framework examining how niche innovations break through entrenched regimes of technology, policy and culture</li>
 <li><strong>Real options:</strong> valuing the flexibility to delay, expand or abandon investments under uncertainty</li>
 </ul>
 
 <h3>Why Adoption Is Slow</h3>
-<p>Explanations include uncertain and delayed private returns, transition-period yield risk, learning costs, tenure insecurity when renters do not capture long-term soil benefits, path dependence in machinery and supply chains, and social norms. Real-options theory suggests that irreversible investments under uncertainty are rationally delayed. Behavioral research examines loss aversion, peer effects and the role of farmer identity.</p>
+<p>Explanations include uncertain and delayed private returns, transition period yield risk, learning costs, tenure insecurity when renters do not capture long term soil benefits, path dependence in machinery and supply chains, and social norms. Real options theory suggests that irreversible investments under uncertainty are rationally delayed. Behavioral research examines loss aversion, peer effects and the role of farmer identity.</p>
 
 <h3>Market Structure</h3>
-<p>Concentration in processing, input supply and retail affects how premiums are distributed. If buyers hold market power, the value of differentiated regenerative products may be captured downstream. Thin markets for differentiated goods create hold-up risk for farmers who make specific investments. Research examines cooperatives as countervailing power, platform-based direct marketing, and whether certification or labels create durable price premiums or erode as supply expands.</p>
+<p>Concentration in processing, input supply and retail affects how premiums are distributed. If buyers hold market power, the value of differentiated regenerative products may be captured downstream. Thin markets for differentiated goods create hold up risk for farmers who make specific investments. Research examines cooperatives as countervailing power, platform based direct marketing, and whether certification or labels create durable price premiums or erode as supply expands.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -242,10 +242,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Methodological Approaches</h3>
-<p>Empirical work uses farm financial panels, difference-in-differences and matching designs, field experiments with contract offers, discrete choice experiments for willingness to pay and willingness to accept, and agent-based models of adoption diffusion through networks. Measurement challenges include valuing non-market co-benefits, accounting for family labor and capturing multi-enterprise systems in standard farm accounts. Life-cycle and true cost accounting frameworks aim to make hidden costs and benefits visible but involve contested valuation choices.</p>
+<p>Empirical work uses farm financial panels, difference in differences and matching designs, field experiments with contract offers, discrete choice experiments for willingness to pay and willingness to accept, and agent based models of adoption diffusion through networks. Measurement challenges include valuing nonmarket cobenefits, accounting for family labor and capturing multienterprise systems in standard farm accounts. Life cycle and true cost accounting frameworks aim to make hidden costs and benefits visible but involve contested valuation choices.</p>
 
 <h3>Business Model Innovation</h3>
-<p>Emerging models include outcome-based contracts, multi-buyer landscape partnerships, farmer-owned brands, shared-equity land arrangements and bundled payments for multiple ecosystem services. Each raises research questions about transaction costs, stacking and double counting, and governance.</p>
+<p>Emerging models include outcome based contracts, multibuyer landscape partnerships, farmer owned brands, shared equity land arrangements and bundled payments for multiple ecosystem services. Each raises research questions about transaction costs, stacking and double counting, and governance.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -253,7 +253,7 @@ const expansion: ModuleExpansion = {
 <li>Contract designs that share transition risk efficiently and fairly.</li>
 <li>Distributional analysis of premiums along concentrated value chains.</li>
 <li>The interaction of public policy, private standards and finance in transitions.</li>
-<li>Land tenure arrangements that align incentives for long-term soil investment.</li>
+<li>Land tenure arrangements that align incentives for long term soil investment.</li>
 <li>Participatory research that integrates farmer knowledge into model design.</li>
 </ol>
 `,
@@ -266,7 +266,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: "Why do many regenerative farms have more than one way to earn money?",
         MIDDLE_SCHOOL: "What is a premium price?",
-        HIGH_SCHOOL: "What is third-party certification?",
+        HIGH_SCHOOL: "What is third party certification?",
         UNDERGRADUATE: "What is an enterprise budget?",
         GRADUATE: "What is impact investing?",
         PHD: "What is incentive design?",
@@ -276,14 +276,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["A higher price for products grown in a special or better way", "A lower price for damaged food", "The same price everywhere", "A price set by the weather"],
         HIGH_SCHOOL: ["Verification by an independent organization that standards are met", "A label a farmer writes on their own", "A government tax on farms", "A list of a farm's customers"],
         UNDERGRADUATE: ["An analysis of expected costs and returns for one farm activity", "The total household budget of the farm family", "A list of only the farm's debts", "A government spending plan"],
-        GRADUATE: ["Investing for measurable positive impact alongside financial return", "Investing only for the highest short-term profit", "Giving donations with no return expected", "Lending only to large farms"],
+        GRADUATE: ["Investing for measurable positive impact alongside financial return", "Investing only for the highest short term profit", "Giving donations with no return expected", "Lending only to large farms"],
         PHD: ["Structuring payments and rules so private choices align with social goals", "Choosing incentives at random", "Removing all payments to farmers", "Designing logos for farm brands"],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: "Having several ways to earn means one bad year for one thing does not hurt the whole farm.",
         MIDDLE_SCHOOL: "A premium price is extra money customers pay for products grown in a better way.",
-        HIGH_SCHOOL: "Third-party certification means an independent organization checks that a farm meets published standards.",
+        HIGH_SCHOOL: "Third party certification means an independent organization checks that a farm meets published standards.",
         UNDERGRADUATE: "Enterprise budgets project costs and returns for a specific activity such as one crop or livestock line.",
         GRADUATE: "Impact investing seeks measurable positive social or environmental impact as well as financial return.",
         PHD: "Incentive design structures payments, contracts and rules so individual choices align with desired outcomes.",
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
       id: 'rbusq3',
       question: {
         ELEMENTARY: "Why do checkers visit farms that have special labels?",
-        MIDDLE_SCHOOL: "What is a value-added product?",
+        MIDDLE_SCHOOL: "What is a value added product?",
         HIGH_SCHOOL: "What is an offtake agreement?",
         UNDERGRADUATE: "Why might yields dip during the transition period?",
         GRADUATE: "What is blended finance?",
@@ -360,8 +360,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["It never needs any work", "Members do all the farming", "It is illegal in most places", "The farm must keep members happy every week"],
         HIGH_SCHOOL: ["Piling hay bales high", "Building taller barns", "Selling to only one buyer", "Using the same land for several complementary income sources"],
         UNDERGRADUATE: ["Lenders refuse all farm loans", "Diversified farms have no costs", "Interest rates are always zero", "Lending relies on collateral and predictable commodity revenue"],
-        GRADUATE: ["Multi-year contracts with technical support", "Public reporting of outcomes", "Buyer sharing transition risk", "Requirements pushed onto farmers without payment"],
-        PHD: ["Profits cannot be measured", "No farms are regenerative", "Economists never study farms", "Selection bias and survivorship complicate case-study evidence"],
+        GRADUATE: ["Multiyear contracts with technical support", "Public reporting of outcomes", "Buyer sharing transition risk", "Requirements pushed onto farmers without payment"],
+        PHD: ["Profits cannot be measured", "No farms are regenerative", "Economists never study farms", "Selection bias and survivorship complicate case study evidence"],
       },
       correctIndex: 3,
       explanation: {
@@ -387,7 +387,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ["A way of making something people want and earning money for it", "A kind of tractor", "A type of soil", "A farm animal"],
         MIDDLE_SCHOOL: ["The plan for how a business creates value and earns money", "A toy model of a farm", "A picture of the farmer", "A weather forecast"],
         HIGH_SCHOOL: ["The word has no single legal definition, so labels vary", "Labels are always illegal", "Labels make food taste worse", "Nobody reads labels"],
-        UNDERGRADUATE: ["A lack of mid-sized processing and aggregation", "Too many slaughterhouses", "Customers dislike fresh food", "Crops cannot be stored"],
+        UNDERGRADUATE: ["A lack of mid sized processing and aggregation", "Too many slaughterhouses", "Customers dislike fresh food", "Crops cannot be stored"],
         GRADUATE: ["They may bid up land prices and concentrate ownership", "They always lose money", "They cannot buy land", "They only invest in cities"],
         PHD: ["Many benefits are public goods enjoyed by society", "Farmers refuse payments", "Benefits are always private", "Markets overpay for everything"],
       },

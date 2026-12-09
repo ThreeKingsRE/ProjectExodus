@@ -17,21 +17,21 @@ export default function ShippingPage() {
     {
       icon: Package,
       name: 'Standard Shipping',
-      time: '5-7 Business Days',
+      time: '5 to 7 Business Days',
       cost: 'FREE on orders over $50',
-      description: 'Affordable eco-friendly shipping for most products'
+      description: 'Affordable eco friendly shipping for most products'
     },
     {
       icon: Truck,
       name: 'Express Shipping',
-      time: '2-3 Business Days',
+      time: '2 to 3 Business Days',
       cost: '$15 flat rate',
       description: 'Faster delivery with carbon offset included'
     },
     {
       icon: Globe,
       name: 'International Shipping',
-      time: '10-21 Business Days',
+      time: '10 to 21 Business Days',
       cost: 'Calculated at checkout',
       description: 'We ship sustainable products worldwide'
     }
@@ -42,32 +42,32 @@ export default function ShippingPage() {
       name: 'United States',
       freeThreshold: '$50',
       standardCost: '$6.99',
-      timeframe: '5-7 business days'
+      timeframe: '5 to 7 business days'
     },
     {
       name: 'Canada',
       freeThreshold: '$75',
       standardCost: '$12.99',
-      timeframe: '7-10 business days'
+      timeframe: '7 to 10 business days'
     },
     {
       name: 'Europe',
       freeThreshold: '$100',
       standardCost: '$18.99',
-      timeframe: '10-14 business days'
+      timeframe: '10 to 14 business days'
     },
     {
       name: 'Rest of World',
       freeThreshold: '$125',
       standardCost: '$24.99',
-      timeframe: '14-21 business days'
+      timeframe: '14 to 21 business days'
     }
   ]
 
   const ecoFeatures = [
     {
       icon: Leaf,
-      title: 'Carbon-Neutral Shipping',
+      title: 'Carbon Neutral Shipping',
       description: 'All shipments are carbon offset through verified environmental projects'
     },
     {
@@ -77,7 +77,7 @@ export default function ShippingPage() {
     },
     {
       icon: Truck,
-      title: 'Eco-Friendly Carriers',
+      title: 'Eco Friendly Carriers',
       description: 'We partner with carriers committed to reducing environmental impact'
     }
   ]

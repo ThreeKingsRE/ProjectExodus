@@ -20,7 +20,7 @@ export default function SupportPage() {
       questions: [
         {
           q: 'What is Project Exodus?',
-          a: 'A small student-run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public meeting listings.'
+          a: 'A small student run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public meeting listings.'
         },
         {
           q: 'How do I create an account?',

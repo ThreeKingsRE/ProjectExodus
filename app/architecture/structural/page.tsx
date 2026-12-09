@@ -406,7 +406,7 @@ function ComparisonGame({ onBack }: { onBack: () => void }) {
     return (
       <div className="py-8">
         <h3 className="text-xl font-bold text-center mb-2">Confusion Buster</h3>
-        <p className="text-center text-muted-foreground mb-6">Compare similar structural elements side-by-side</p>
+        <p className="text-center text-muted-foreground mb-6">Compare similar structural elements side by side</p>
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
           {getAllStructuralComparisonSets().map((set) => (
             <button
@@ -710,7 +710,7 @@ export default function StructuralEngineeringPage() {
     {
       id: 'comparison' as GameMode,
       name: 'Confusion Buster',
-      description: 'Compare similar elements side-by-side',
+      description: 'Compare similar elements side by side',
       icon: Brain,
       color: 'from-purple-500 to-indigo-600',
     },

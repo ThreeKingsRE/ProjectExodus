@@ -44,7 +44,7 @@ The strengths of this arrangement are redundancy, experimentation and local fit:
 Some transitions, however, cannot be gradual. When Sweden switched from driving on the left to driving on the right in 1967, the change had to happen for everyone at the same moment, so a single date, extensive public preparation and temporary restrictions on traffic were essential. The lesson for Exodology is to ask which parts of an exit require **synchronized cutover** and which can proceed through **voluntary, staggered adoption**. Most mass exits contain both, and treating one as the other is a common source of failure.`
       },
       {
-        title: 'Collective Action and the First-Mover Problem',
+        title: 'Collective Action and the First Mover Problem',
         content: `Coordination is not only a matter of information. Even when everyone knows what to do, each actor may wait for others to move first. Mancur Olson's classic analysis of collective action argued that in large groups individuals often have weak incentives to contribute to shared goals, because the benefits are spread widely while the costs fall on whoever acts. Ostrom's later work showed that communities can overcome this problem under the right conditions, which is one reason her findings matter so much to Exodology.
 
 In a mass exit the problem often appears as a **first-mover penalty**. The first households to leave a system pay the highest costs for immature alternatives; the first municipality to change suppliers carries the risk alone; the first cooperative to build a parallel system finds no network to join. If everyone waits, the exit window may close and the response spectrum shifts toward collapse.
@@ -83,10 +83,10 @@ There is also an honest tension here. Centralized coordination can sometimes pro
 
     keyTakeaways: [
       'No single actor has the knowledge or legitimacy to direct a mass exit in detail, but central institutions remain essential for rules, funding and protection',
-      'Polycentric coordination combines local decision-making, intermediate networks and overarching rules, trading speed for redundancy and local fit',
+      'Polycentric coordination combines local decision making, intermediate networks and overarching rules, trading speed for redundancy and local fit',
       'Focal points and shared standards let many actors align without constant negotiation; some parts of an exit still require synchronized cutover',
       'First-mover penalties and bottlenecks can stall mass exits; conditional commitments, anchor actors and shared information help overcome them',
-      'Distributed coordination must be designed for justice, or it will favor the best-resourced and leave others in a weakening system'
+      'Distributed coordination must be designed for justice, or it will favor the best resourced and leave others in a weakening system'
     ],
 
     references: [
@@ -111,7 +111,7 @@ There is also an honest tension here. Centralized coordination can sometimes pro
         title: 'The Logic of Collective Action: Public Goods and the Theory of Groups',
         year: 1965,
         publisher: 'Harvard University Press',
-        relevance: 'Classic analysis of why large groups struggle to act together, underpinning the first-mover and free-riding problems in mass exits.',
+        relevance: 'Classic analysis of why large groups struggle to act together, underpinning the first mover and free riding problems in mass exits.',
         url: 'https://openlibrary.org/works/OL108561W'
       }
     ]
@@ -124,10 +124,10 @@ There is also an honest tension here. Centralized coordination can sometimes pro
     'Evaluate a coordination arrangement for who it includes, who carries its costs and who it leaves behind'
   ],
   keyTerms: [
-    { term: 'Polycentric Governance', definition: 'An arrangement, described by Elinor Ostrom and colleagues, in which many semi-independent decision centers operate within shared overarching rules and adjust to one another.' },
+    { term: 'Polycentric Governance', definition: 'An arrangement, described by Elinor Ostrom and colleagues, in which many semiindependent decision centers operate within shared overarching rules and adjust to one another.' },
     { term: 'Focal Point', definition: 'An option that many people expect others to choose, allowing coordination without direct communication; a concept introduced by Thomas Schelling.' },
     { term: 'Collective Action Problem', definition: 'A situation in which individuals have weak incentives to contribute to a shared goal because benefits are widely spread while costs fall on those who act.' },
-    { term: 'First-Mover Penalty', definition: 'The extra cost and risk carried by those who exit a system before alternatives and support networks have matured.' },
+    { term: 'First Mover Penalty', definition: 'The extra cost and risk carried by those who exit a system before alternatives and support networks have matured.' },
     { term: 'Synchronized Cutover', definition: 'A change that must happen for all participants at the same moment, as opposed to staggered, voluntary adoption.' }
   ]
 }

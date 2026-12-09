@@ -54,21 +54,21 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Hazard</th><th>What it does to buildings</th><th>Design responses</th></tr></thead>
 <tbody>
-<tr><td>High wind</td><td>Lifts roofs, breaks windows</td><td>Roof straps, impact-resistant windows, strong connections</td></tr>
-<tr><td>Flooding</td><td>Damages floors, walls and equipment</td><td>Raise the building, move equipment up, use water-resistant materials</td></tr>
-<tr><td>Extreme heat</td><td>Makes rooms dangerously hot</td><td>Insulation, shading, light-colored roofs, cross ventilation</td></tr>
-<tr><td>Wildfire</td><td>Embers ignite roofs and vents</td><td>Non-combustible roofing, ember-resistant vents, cleared space around the home</td></tr>
-<tr><td>Earthquake</td><td>Shakes and cracks the structure</td><td>Flexible, well-connected frames and bracing</td></tr>
+<tr><td>High wind</td><td>Lifts roofs, breaks windows</td><td>Roof straps, impact resistant windows, strong connections</td></tr>
+<tr><td>Flooding</td><td>Damages floors, walls and equipment</td><td>Raise the building, move equipment up, use water resistant materials</td></tr>
+<tr><td>Extreme heat</td><td>Makes rooms dangerously hot</td><td>Insulation, shading, light colored roofs, cross ventilation</td></tr>
+<tr><td>Wildfire</td><td>Embers ignite roofs and vents</td><td>Noncombustible roofing, ember resistant vents, cleared space around the home</td></tr>
+<tr><td>Earthquake</td><td>Shakes and cracks the structure</td><td>Flexible, well connected frames and bracing</td></tr>
 </tbody>
 </table>
 
 <h3>Staying Safe When the Power Goes Out</h3>
-<p>During big storms, electricity often fails. A well-designed building can stay livable anyway. Thick insulation and airtight walls hold in warmth or keep out heat. Windows placed on opposite sides let breezes flow through. Daylight lets people see without lamps. This idea is called <em>passive survivability</em>: the building keeps people safe using its design, not machines.</p>
+<p>During big storms, electricity often fails. A well designed building can stay livable anyway. Thick insulation and airtight walls hold in warmth or keep out heat. Windows placed on opposite sides let breezes flow through. Daylight lets people see without lamps. This idea is called <em>passive survivability</em>: the building keeps people safe using its design, not machines.</p>
 
 <h3>Key Words</h3>
 <ul>
 <li><strong>Resilience:</strong> the ability to prepare for, withstand and recover from a hard event</li>
-<li><strong>Hazard:</strong> a natural or human-made event that could cause harm, like a flood or fire</li>
+<li><strong>Hazard:</strong> a natural or human made event that could cause harm, like a flood or fire</li>
 <li><strong>Passive survivability:</strong> a building staying safe and livable without power or fuel</li>
 <li><strong>Storm surge:</strong> seawater pushed onto land by the strong winds of a big storm</li>
 <li><strong>Backup power:</strong> a separate energy source, such as batteries, used when the grid fails</li>
@@ -83,7 +83,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Resilient Design: Climate Adaptation and Hazard Resistance</h2>
-<p>Buildings typically last fifty to a hundred years or more, which means a building designed today will face the climate of the late twenty-first century. Codes based only on historical weather may underestimate future risk. Resilient design asks how a building can resist hazards, keep occupants safe when infrastructure fails, and recover quickly. It complements sustainability: one reduces our impact on the climate, the other reduces the climate's impact on us.</p>
+<p>Buildings typically last fifty to a hundred years or more, which means a building designed today will face the climate of the late twenty first century. Codes based only on historical weather may underestimate future risk. Resilient design asks how a building can resist hazards, keep occupants safe when infrastructure fails, and recover quickly. It complements sustainability: one reduces our impact on the climate, the other reduces the climate's impact on us.</p>
 
 <h3>Three Layers of Resilience</h3>
 <ul>
@@ -98,31 +98,31 @@ const expansion: ModuleExpansion = {
 <h3>Passive Survivability in Practice</h3>
 <p>When a heat wave knocks out the grid, an ordinary sealed office building can overheat within hours. A passively survivable building relies on features that work without power:</p>
 <ol>
-<li><strong>A high-performance envelope:</strong> insulation and airtightness slow heat flow in both directions.</li>
+<li><strong>A high performance envelope:</strong> insulation and airtightness slow heat flow in both directions.</li>
 <li><strong>Shading:</strong> overhangs, fins and trees block summer sun before it enters windows.</li>
 <li><strong>Natural ventilation:</strong> operable windows and stack effect pull cooler air through the building.</li>
 <li><strong>Thermal mass:</strong> heavy materials like concrete absorb heat during the day and release it at night.</li>
 <li><strong>Daylighting:</strong> windows and skylights allow safe movement without electric lighting.</li>
-<li><strong>Water access:</strong> gravity-fed taps or stored rainwater keep some water available.</li>
+<li><strong>Water access:</strong> gravity fed taps or stored rainwater keep some water available.</li>
 </ol>
 
 <h3>Comparing Hazard Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Elevating a building above flood level</td><td>Avoids most flood damage</td><td>Higher cost; ramps or lifts needed for accessibility</td></tr>
-<tr><td>Wet floodproofing (letting water pass through lower levels)</td><td>Reduces structural pressure</td><td>Lower floors must use durable, water-tolerant materials</td></tr>
+<tr><td>Wet floodproofing (letting water pass through lower levels)</td><td>Reduces structural pressure</td><td>Lower floors must use durable, water tolerant materials</td></tr>
 <tr><td>Solar plus battery storage</td><td>Power during outages and lower bills</td><td>Upfront cost; limited capacity for large loads</td></tr>
 <tr><td>Backup diesel generator</td><td>High output on demand</td><td>Fuel supply can run out; pollution and noise</td></tr>
 <tr><td>Superinsulated envelope</td><td>Long survivability in heat and cold</td><td>Requires careful ventilation and moisture design</td></tr>
 </tbody>
 </table>
 
-<h3>Real-World Applications</h3>
-<p>After major hurricanes and floods, many communities rebuilt with stronger codes: elevated homes, mechanical equipment moved to upper floors or roofs, and hospitals designed to keep running when the grid fails. Wildfire-prone regions increasingly require ember-resistant vents and non-combustible exterior materials. Cities facing extreme heat are adding cool roofs, street trees and cooling centers.</p>
+<h3>Real World Applications</h3>
+<p>After major hurricanes and floods, many communities rebuilt with stronger codes: elevated homes, mechanical equipment moved to upper floors or roofs, and hospitals designed to keep running when the grid fails. Wildfire prone regions increasingly require ember resistant vents and noncombustible exterior materials. Cities facing extreme heat are adding cool roofs, street trees and cooling centers.</p>
 
 <h3>Equity Matters</h3>
-<p>Disasters do not affect everyone equally. Older housing, renters and low-income households often live in the most exposed places with the least ability to rebuild. Resilient design at the community scale, such as neighborhood centers with backup power and cooling, helps protect people who cannot easily evacuate or retrofit their own homes.</p>
+<p>Disasters do not affect everyone equally. Older housing, renters and low income households often live in the most exposed places with the least ability to rebuild. Resilient design at the community scale, such as neighborhood centers with backup power and cooling, helps protect people who cannot easily evacuate or retrofit their own homes.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Resilience in the Built Environment</h2>
@@ -147,15 +147,15 @@ const expansion: ModuleExpansion = {
 <li>Evaluate exposure: site elevation, proximity to coast or forest, and the location of critical equipment.</li>
 <li>Assess vulnerability of structure, envelope, systems and occupants, including people with medical or mobility needs.</li>
 <li>Define performance targets, such as remaining habitable for several days without grid power.</li>
-<li>Screen strategies by cost, co-benefits and the hazards they address.</li>
-<li>Simulate scenarios such as a multi-day heat wave with a grid outage to test thermal autonomy.</li>
+<li>Screen strategies by cost, cobenefits and the hazards they address.</li>
+<li>Simulate scenarios such as a multiday heat wave with a grid outage to test thermal autonomy.</li>
 </ol>
 
 <h3>Strategy Matrix</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Hazards addressed</th><th>Everyday co-benefit</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Hazards addressed</th><th>Everyday cobenefit</th></tr></thead>
 <tbody>
-<tr><td>High-performance envelope</td><td>Heat, cold, outages</td><td>Lower energy bills and better comfort</td></tr>
+<tr><td>High performance envelope</td><td>Heat, cold, outages</td><td>Lower energy bills and better comfort</td></tr>
 <tr><td>Solar with islanding battery</td><td>Outages</td><td>Lower electricity cost and emissions</td></tr>
 <tr><td>Elevated mechanical and electrical equipment</td><td>Flooding</td><td>Easier maintenance access in some designs</td></tr>
 <tr><td>Green infrastructure on site</td><td>Stormwater flooding, heat</td><td>Habitat, cooling and amenity</td></tr>
@@ -166,8 +166,8 @@ const expansion: ModuleExpansion = {
 <h3>Rating Systems and Standards</h3>
 <p>Several frameworks structure resilience decisions. RELi is a rating system that addresses resilience for buildings and communities, covering hazard preparedness, adaptation and social cohesion. Major green building rating systems have also added credits for hazard assessment and passive survivability. Building codes are moving toward recognizing functional recovery rather than only life safety, which historically focused on preventing collapse rather than keeping buildings usable.</p>
 
-<h3>Community-Level Approaches</h3>
-<p>A single resilient building cannot function if surrounding water, power and transport systems fail. Community approaches include designating resilience hubs, building microgrids that can island from the main grid, and coordinating land use so critical facilities avoid high-risk zones. These approaches shift the unit of analysis from the building to the network it depends on.</p>
+<h3>Community Level Approaches</h3>
+<p>A single resilient building cannot function if surrounding water, power and transport systems fail. Community approaches include designating resilience hubs, building microgrids that can island from the main grid, and coordinating land use so critical facilities avoid high risk zones. These approaches shift the unit of analysis from the building to the network it depends on.</p>
 `,
         GRADUATE: `
 <h2>Resilience Metrics, Finance and Policy Integration</h2>
@@ -176,40 +176,40 @@ const expansion: ModuleExpansion = {
 <h3>Measuring Resilience</h3>
 <ul>
 <li><strong>Expected annual loss:</strong> the average yearly cost of damage from all hazards, combining probabilities and consequences</li>
-<li><strong>Benefit-cost ratio:</strong> the present value of avoided losses and co-benefits divided by the cost of a resilience measure</li>
+<li><strong>Benefit cost ratio:</strong> the present value of avoided losses and cobenefits divided by the cost of a resilience measure</li>
 <li><strong>Recovery time objective:</strong> a target duration within which a facility must regain defined functions after an event</li>
 <li><strong>Habitability hours:</strong> the hours a building remains within safe temperature and humidity bounds during an outage</li>
 <li><strong>Resilience hub:</strong> a community facility equipped to support residents during emergencies with power, cooling, water and information</li>
 <li><strong>Social vulnerability index:</strong> a composite indicator of population characteristics that affect capacity to prepare for and recover from hazards</li>
 </ul>
-<p>No single metric captures resilience. Asset-focused metrics such as expected annual loss emphasize property damage, while service-focused metrics such as recovery time or habitability capture what occupants experience. Robust evaluations use both, and are explicit about which hazards and time horizons are included.</p>
+<p>No single metric captures resilience. Asset focused metrics such as expected annual loss emphasize property damage, while service focused metrics such as recovery time or habitability capture what occupants experience. Robust evaluations use both, and are explicit about which hazards and time horizons are included.</p>
 
 <h3>The Economics of Avoided Loss</h3>
-<p>Resilience investments are hard to finance because their returns are probabilistic. Studies of hazard mitigation generally find that well-targeted measures return more in avoided losses than they cost, but the benefits accrue unevenly over time and often to parties other than the investor. Discount rates matter greatly: high discount rates shrink the present value of avoiding a rare future disaster. Including everyday co-benefits, such as energy savings from a better envelope, often makes the case far stronger than avoided loss alone.</p>
+<p>Resilience investments are hard to finance because their returns are probabilistic. Studies of hazard mitigation generally find that well targeted measures return more in avoided losses than they cost, but the benefits accrue unevenly over time and often to parties other than the investor. Discount rates matter greatly: high discount rates shrink the present value of avoiding a rare future disaster. Including everyday cobenefits, such as energy savings from a better envelope, often makes the case far stronger than avoided loss alone.</p>
 
 <h3>Financial Tools</h3>
 <table>
 <thead><tr><th>Tool</th><th>How it works</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Insurance premium reductions</td><td>Lower premiums for verified mitigation measures</td><td>Discounts may be too small to motivate investment</td></tr>
-<tr><td>Hazard mitigation grants</td><td>Public funding for buyouts, elevation or retrofits</td><td>Often slow, competitive and favoring well-resourced applicants</td></tr>
+<tr><td>Hazard mitigation grants</td><td>Public funding for buyouts, elevation or retrofits</td><td>Often slow, competitive and favoring well resourced applicants</td></tr>
 <tr><td>Resilience bonds and catastrophe bonds</td><td>Capital markets transfer or price disaster risk</td><td>Complex; mostly used by large public entities</td></tr>
-<tr><td>Property-assessed financing</td><td>Upgrades repaid through property tax assessments</td><td>Consumer protection concerns in some programs</td></tr>
+<tr><td>Property assessed financing</td><td>Upgrades repaid through property tax assessments</td><td>Consumer protection concerns in some programs</td></tr>
 <tr><td>Building performance requirements</td><td>Codes mandate minimum resilience features</td><td>Applies mainly to new construction or major renovation</td></tr>
 </tbody>
 </table>
 
 <h3>Policy Integration</h3>
-<p>Resilience policy spans building codes, land use, emergency management, utility regulation and housing. Integration means aligning these: zoning that limits development in high-risk zones, codes that adopt forward-looking climate data, utility rules that allow building-level microgrids to island, and emergency plans that designate resilience hubs. Fragmentation across agencies is a common barrier, as is the political difficulty of restricting development in desirable but exposed locations.</p>
+<p>Resilience policy spans building codes, land use, emergency management, utility regulation and housing. Integration means aligning these: zoning that limits development in high risk zones, codes that adopt forward looking climate data, utility rules that allow building level microgrids to island, and emergency plans that designate resilience hubs. Fragmentation across agencies is a common barrier, as is the political difficulty of restricting development in desirable but exposed locations.</p>
 
 <h3>Equity and Maladaptation</h3>
-<p>Poorly designed policy can deepen inequality. Rebuilding requirements may raise housing costs and displace lower-income residents, and buyout programs can disrupt communities if not designed with residents. Maladaptation occurs when an adaptation increases vulnerability elsewhere, such as a seawall that redirects flooding to neighboring areas or air conditioning that raises emissions and urban heat. Participatory planning and attention to social vulnerability help avoid these outcomes.</p>
+<p>Poorly designed policy can deepen inequality. Rebuilding requirements may raise housing costs and displace lower income residents, and buyout programs can disrupt communities if not designed with residents. Maladaptation occurs when an adaptation increases vulnerability elsewhere, such as a seawall that redirects flooding to neighboring areas or air conditioning that raises emissions and urban heat. Participatory planning and attention to social vulnerability help avoid these outcomes.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Define the hazards, scenarios and planning horizon using forward-looking climate information.</li>
+<li>Define the hazards, scenarios and planning horizon using forward looking climate information.</li>
 <li>Select asset and service metrics, including habitability and recovery time.</li>
-<li>Estimate costs, avoided losses and everyday co-benefits under multiple discount rates.</li>
+<li>Estimate costs, avoided losses and everyday cobenefits under multiple discount rates.</li>
 <li>Map who benefits and who bears costs, using social vulnerability information.</li>
 <li>Check for maladaptation and dependencies on external infrastructure.</li>
 <li>Specify monitoring so that performance in real events informs future policy.</li>
@@ -221,17 +221,17 @@ const expansion: ModuleExpansion = {
 
 <h3>Quantifying Resilience</h3>
 <ul>
-<li><strong>Performance-based engineering:</strong> a probabilistic framework linking hazard intensity, structural response, damage and consequences such as cost, casualties and downtime</li>
+<li><strong>Performance based engineering:</strong> a probabilistic framework linking hazard intensity, structural response, damage and consequences such as cost, casualties and downtime</li>
 <li><strong>Fragility function:</strong> a curve giving the probability of reaching or exceeding a damage state as a function of hazard intensity</li>
 <li><strong>Cascading failure:</strong> a process in which the failure of one component triggers failures in dependent components or systems</li>
 <li><strong>Interdependency modeling:</strong> representing physical, cyber, geographic and logical dependencies among infrastructure networks</li>
 <li><strong>Transformative adaptation:</strong> fundamental changes to systems, locations or institutions rather than incremental protection of the status quo</li>
 <li><strong>Deep uncertainty:</strong> a condition where experts cannot agree on probabilities, models or the value of outcomes</li>
 </ul>
-<p>Performance-based approaches, developed largely for seismic engineering, are being extended to wind, flood and fire, and to downtime and functional recovery. A key challenge is that recovery depends heavily on non-structural factors such as permitting, contractor availability, financing and utility restoration, which are difficult to represent with engineering models alone.</p>
+<p>Performance based approaches, developed largely for seismic engineering, are being extended to wind, flood and fire, and to downtime and functional recovery. A key challenge is that recovery depends heavily on nonstructural factors such as permitting, contractor availability, financing and utility restoration, which are difficult to represent with engineering models alone.</p>
 
 <h3>Cascading Failures and Interdependence</h3>
-<p>Buildings depend on electricity, water, communications, fuel and transport, which in turn depend on one another. A power outage can disable water pumping, which affects firefighting and sanitation, which affects hospital operation. Modeling approaches include network-based methods that represent topology, input-output models that track economic dependencies, system dynamics and agent-based simulation. Each captures different aspects: network models reveal structural vulnerabilities, while agent-based models capture decisions by households, utilities and responders. Coupling these approaches across scales remains a research frontier.</p>
+<p>Buildings depend on electricity, water, communications, fuel and transport, which in turn depend on one another. A power outage can disable water pumping, which affects firefighting and sanitation, which affects hospital operation. Modeling approaches include network based methods that represent topology, input output models that track economic dependencies, system dynamics and agent based simulation. Each captures different aspects: network models reveal structural vulnerabilities, while agent based models capture decisions by households, utilities and responders. Coupling these approaches across scales remains a research frontier.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -239,29 +239,29 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Bounce back or bounce forward</td><td>Restoring prior conditions can reproduce existing vulnerabilities and inequities</td></tr>
 <tr><td>Resilience of what, to what, for whom</td><td>Framing choices determine which assets, hazards and populations are prioritized</td></tr>
-<tr><td>Single-hazard versus multi-hazard design</td><td>Measures for one hazard can increase vulnerability to another, such as airtight envelopes and overheating</td></tr>
-<tr><td>Probabilistic versus scenario-based planning</td><td>Probabilities for compound and non-stationary hazards are poorly constrained</td></tr>
+<tr><td>Single hazard versus multihazard design</td><td>Measures for one hazard can increase vulnerability to another, such as airtight envelopes and overheating</td></tr>
+<tr><td>Probabilistic versus scenario based planning</td><td>Probabilities for compound and nonstationary hazards are poorly constrained</td></tr>
 <tr><td>Engineering versus social resilience</td><td>Physical robustness may matter less than social networks and institutional capacity for recovery</td></tr>
 </tbody>
 </table>
 
 <h3>Thermal Resilience Under Climate Change</h3>
-<p>Overheating during heat waves with power outages has emerged as a major research area. Studies combine building energy simulation with future weather files and outage scenarios to estimate habitability. Methodological questions include which heat stress metrics best reflect health risk, how to represent occupant behavior such as opening windows, and how to generate future weather that preserves the intensity and duration of extremes rather than only shifting averages. Trade-offs between airtight, well-insulated envelopes and summer overheating require careful multi-season analysis.</p>
+<p>Overheating during heat waves with power outages has emerged as a major research area. Studies combine building energy simulation with future weather files and outage scenarios to estimate habitability. Methodological questions include which heat stress metrics best reflect health risk, how to represent occupant behavior such as opening windows, and how to generate future weather that preserves the intensity and duration of extremes rather than only shifting averages. Trade offs between airtight, well insulated envelopes and summer overheating require careful multiseason analysis.</p>
 
 <h3>Transformative Adaptation</h3>
-<p>Some scholars argue that incremental hardening of buildings in highly exposed places is ultimately insufficient, and that transformative options such as managed retreat, changes to land tenure and new governance arrangements must be considered. These options raise questions of justice, cultural attachment to place and who decides. Research on managed retreat increasingly emphasizes community-led processes and the recognition of Indigenous and local knowledge about place, risk and long-term change.</p>
+<p>Some scholars argue that incremental hardening of buildings in highly exposed places is ultimately insufficient, and that transformative options such as managed retreat, changes to land tenure and new governance arrangements must be considered. These options raise questions of justice, cultural attachment to place and who decides. Research on managed retreat increasingly emphasizes community led processes and the recognition of Indigenous and local knowledge about place, risk and long term change.</p>
 
 <h3>Decision Making Under Deep Uncertainty</h3>
-<p>Because future hazards are non-stationary, methods such as robust decision making, adaptation pathways and real options analysis are being applied to building and infrastructure design. Adaptation pathways identify tipping points at which a strategy stops meeting objectives and plan switches to alternatives in advance. Real options value the flexibility to upgrade later, such as structural capacity reserved for future elevation or rooftop equipment.</p>
+<p>Because future hazards are nonstationary, methods such as robust decision making, adaptation pathways and real options analysis are being applied to building and infrastructure design. Adaptation pathways identify tipping points at which a strategy stops meeting objectives and plan switches to alternatives in advance. Real options value the flexibility to upgrade later, such as structural capacity reserved for future elevation or rooftop equipment.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Integrated models linking building fragility, infrastructure interdependency and social recovery processes.</li>
-<li>Empirical validation of resilience metrics using post-event data on downtime and recovery.</li>
-<li>Multi-hazard optimization that captures conflicts between hazard-specific measures.</li>
+<li>Empirical validation of resilience metrics using postevent data on downtime and recovery.</li>
+<li>Multihazard optimization that captures conflicts between hazard specific measures.</li>
 <li>Future weather generation methods that preserve compound extremes for thermal resilience studies.</li>
-<li>Justice-centered frameworks for transformative adaptation and managed retreat.</li>
-<li>Methods for valuing resilience co-benefits in investment and policy decisions.</li>
+<li>Justice centered frameworks for transformative adaptation and managed retreat.</li>
+<li>Methods for valuing resilience cobenefits in investment and policy decisions.</li>
 </ol>
 `,
       },
@@ -301,7 +301,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What helps keep a roof on in very strong wind?',
         MIDDLE_SCHOOL: 'Which design response helps a building in a flood?',
-        HIGH_SCHOOL: 'What is a trade-off of relying on a diesel generator for backup power?',
+        HIGH_SCHOOL: 'What is a trade off of relying on a diesel generator for backup power?',
         UNDERGRADUATE: 'On a resilience curve, what does the depth of the drop in function mainly reflect?',
         GRADUATE: 'Why do high discount rates weaken the case for resilience investment?',
         PHD: 'What does a fragility function describe?',
@@ -311,7 +311,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Putting the electric equipment in the basement', 'Raising the building and moving equipment up', 'Using more carpet on the ground floor', 'Adding more windows near the ground'],
         HIGH_SCHOOL: ['It produces no power at all', 'Fuel can run out and it creates pollution and noise', 'It works only on sunny days', 'It makes the envelope less airtight'],
         UNDERGRADUATE: ['Rapidity of recovery', 'Robustness, or how well the system withstood the shock', 'The cost of construction', 'The age of the building'],
-        GRADUATE: ['They make construction cheaper', 'They shrink the present value of avoiding rare future disasters', 'They increase insurance payouts', 'They remove the need for co-benefits'],
+        GRADUATE: ['They make construction cheaper', 'They shrink the present value of avoiding rare future disasters', 'They increase insurance payouts', 'They remove the need for cobenefits'],
         PHD: ['The cost of a building per square meter', 'The probability of reaching a damage state as hazard intensity increases', 'The speed of wind at the roof', 'The number of occupants evacuated'],
       },
       correctIndex: 1,
@@ -336,7 +336,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['Toys only', 'Ice cream', 'Water, a flashlight and snacks', 'A television'],
-        MIDDLE_SCHOOL: ['Wooden shingles', 'Dry bushes against the walls', 'Ember-resistant vents and non-combustible roofing', 'Open vents in the attic'],
+        MIDDLE_SCHOOL: ['Wooden shingles', 'Dry bushes against the walls', 'Ember resistant vents and noncombustible roofing', 'Open vents in the attic'],
         HIGH_SCHOOL: ['It makes walls lighter', 'It reflects all sunlight away', 'It absorbs heat during the day and releases it at night', 'It produces electricity'],
         UNDERGRADUATE: ['The number of solar panels on the roof', 'The weight of the structure', 'The share of time a building stays in safe temperatures without active heating or cooling', 'How fast the elevator moves'],
         GRADUATE: ['An adaptation that lowers costs for everyone', 'A type of insurance product', 'An adaptation that increases vulnerability elsewhere', 'A building code requirement'],
@@ -345,7 +345,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Water, a flashlight and snacks help your family stay safe if the power goes out.',
-        MIDDLE_SCHOOL: 'Embers start many house fires, so ember-resistant vents and non-combustible roofs protect homes.',
+        MIDDLE_SCHOOL: 'Embers start many house fires, so ember resistant vents and noncombustible roofs protect homes.',
         HIGH_SCHOOL: 'Heavy materials store daytime heat and release it at night, keeping indoor temperatures steadier.',
         UNDERGRADUATE: 'Thermal autonomy is the fraction of time indoor conditions stay safe passively.',
         GRADUATE: 'A seawall that sends floodwater to neighbors is an example of maladaptation.',
@@ -365,7 +365,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Turn on the oven', 'Open the curtains on sunny windows', 'Wear a heavy coat', 'Close curtains on sunny windows'],
         MIDDLE_SCHOOL: ['Resilient buildings always use more energy', 'They are not related at all', 'Green buildings cannot be resilient', 'Features like insulation and solar with batteries save energy every day too'],
-        HIGH_SCHOOL: ['Sealing every opening so no water enters', 'Moving the building to a new town', 'Painting walls with waterproof paint only', 'Letting water pass through lower levels built with water-tolerant materials'],
+        HIGH_SCHOOL: ['Sealing every opening so no water enters', 'Moving the building to a new town', 'Painting walls with waterproof paint only', 'Letting water pass through lower levels built with water tolerant materials'],
         UNDERGRADUATE: ['Buildings never depend on outside systems', 'Codes forbid microgrids', 'Community planning is only about parks', 'A building cannot function if the water, power and transport around it fail'],
         GRADUATE: ['Asset metrics are always wrong', 'Service metrics are only for hospitals', 'Only cost matters to owners', 'Property damage and what occupants experience are different kinds of loss'],
         PHD: ['The cheapest building material', 'The fastest evacuation route', 'The exact date of the next storm', 'Tipping points where a strategy stops working and when to switch to alternatives'],
@@ -393,7 +393,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Able to stay strong and bounce back', 'Very tall', 'Always brand new', 'Painted in bright colors'],
         MIDDLE_SCHOOL: ['Seawater pushed onto land by strong storm winds', 'A burst of sunshine after rain', 'A sudden snowfall', 'A wave of hot air from the desert'],
-        HIGH_SCHOOL: ['Disasters often hit renters and low-income households hardest', 'Everyone is affected equally by disasters', 'Equity only matters for new buildings', 'Equity is not related to buildings'],
+        HIGH_SCHOOL: ['Disasters often hit renters and low income households hardest', 'Everyone is affected equally by disasters', 'Equity only matters for new buildings', 'Equity is not related to buildings'],
         UNDERGRADUATE: ['A building regaining its intended use within a target time after an event', 'A building that never gets damaged', 'Rebuilding exactly as before', 'Only preventing collapse'],
         GRADUATE: ['Identifying populations with less capacity to prepare for and recover from hazards', 'Measuring wind speed', 'Pricing construction materials', 'Counting buildings in a city'],
         PHD: ['Shifting only averages can miss the intensity and duration of compound extremes', 'Weather files are always perfect', 'Future weather is identical to the past', 'Buildings are not affected by weather'],

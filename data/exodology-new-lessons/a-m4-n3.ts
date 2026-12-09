@@ -28,7 +28,7 @@ A store with large capacity but low power can run a refrigerator for days but ca
 For exit planning, the most meaningful figure is often **days of autonomy**: how long critical loads can be carried from storage alone if local generation drops. This connects directly to the dependency map. A clinic whose medicine refrigerator must never fail needs more days of autonomy than a workshop whose tools can wait for sunshine.`
       },
       {
-        title: 'Storage Technologies and Their Trade-offs',
+        title: 'Storage Technologies and Their Trade offs',
         content: `No storage technology is best in every situation. Each trades cost, lifespan, safety, maintenance and supply chain exposure differently.
 
 **Lead-acid batteries**: a mature, widely understood technology with low upfront cost and established recycling in many countries. They are heavy, have shorter cycle life, and degrade quickly if regularly discharged deeply. Some types need periodic maintenance. They remain common in small off-grid systems where budgets are tight.
@@ -96,7 +96,7 @@ Two further questions usually change the answer:
 **Crossing boundaries**: Once a line crosses a street or property boundary, many jurisdictions treat it as utility distribution, subject to licensing and regulation. Checking these rules early prevents expensive redesigns later.`
       },
       {
-        title: 'The Exodology Lens: Avoiding New Lock-in',
+        title: 'The Exodology Lens: Avoiding New Lock in',
         content: `Storage and distribution are where an energy alternative becomes physical infrastructure, and infrastructure is where **path dependence** takes hold. Choices made now will shape what the community can do for decades. Four questions help keep the alternative exit-capable:
 
 **Is there a new critical node?** A single proprietary controller, a battery from a supplier that may not exist in ten years, or one volunteer who understands the system are all critical nodes in the strict sense. Prefer open standards, documented designs, more than one trained person, and components that can be sourced from more than one supplier.
@@ -116,13 +116,13 @@ These questions return the discussion to the purpose of Exodology. The goal is n
       'Every storage technology trades cost, lifespan, safety and supply chain exposure, and each creates new dependencies to be mapped',
       'Load management sorts uses into tiers; deciding which loads are critical is a social decision that should be made openly and in advance',
       'Honest sizing accounts for usable capacity, losses, seasonal gaps and battery degradation',
-      'Distribution design shapes reliability, safety and inclusion, and should avoid creating new critical nodes or new lock-in'
+      'Distribution design shapes reliability, safety and inclusion, and should avoid creating new critical nodes or new lock in'
     ],
 
     references: [
       {
         author: 'MacKay, David J. C.',
-        title: 'Sustainable Energy – Without the Hot Air',
+        title: 'Sustainable Energy, Without the Hot Air',
         year: 2008,
         publisher: 'UIT Cambridge',
         relevance: 'Models the plain, quantitative reasoning about energy supply, demand and storage that honest microgrid sizing requires.',
@@ -148,7 +148,7 @@ These questions return the discussion to the purpose of Exodology. The goal is n
   },
   learningObjectives: [
     'Distinguish energy capacity, power rating, usable capacity and days of autonomy when specifying storage',
-    'Compare lead-acid, lithium-ion, flow and thermal storage in terms of cost, lifespan, safety and new dependencies',
+    'Compare lead acid, lithium ion, flow and thermal storage in terms of cost, lifespan, safety and new dependencies',
     'Design a tiered load management plan that protects critical loads during island operation',
     'Calculate an approximate storage requirement for a set of critical loads, including allowances for losses and degradation',
     'Evaluate a local distribution design for reliability, safety, regulatory fit and fair inclusion'
@@ -157,7 +157,7 @@ These questions return the discussion to the purpose of Exodology. The goal is n
     { term: 'Energy Capacity', definition: 'The total amount of energy a storage system can hold, measured in kilowatt-hours; it determines how long a load can be carried.' },
     { term: 'Power Rating', definition: 'The rate at which a storage system can deliver or absorb energy, measured in kilowatts; it determines how much load can be carried at once.' },
     { term: 'Days of Autonomy', definition: 'The length of time storage alone can carry a defined set of loads without new generation.' },
-    { term: 'Load Shedding', definition: 'Deliberately disconnecting lower-priority loads when supply or stored energy is insufficient, in order to protect critical loads.' },
+    { term: 'Load Shedding', definition: 'Deliberately disconnecting lower priority loads when supply or stored energy is insufficient, in order to protect critical loads.' },
     { term: 'Radial Network', definition: 'A distribution layout in which lines branch outward from a single source, simple and inexpensive but vulnerable to single faults.' }
   ]
 }

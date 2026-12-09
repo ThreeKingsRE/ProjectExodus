@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>What You Can Do</h3>
-<p>Next time you visit a park or a farm, look closely at the grass. Is it short and bare in some spots and tall in others? Ask a grown-up why that might be. You can also help by learning where your food comes from and by thanking the farmers and ranchers who care for the land.</p>
+<p>Next time you visit a park or a farm, look closely at the grass. Is it short and bare in some spots and tall in others? Ask a grown up why that might be. You can also help by learning where your food comes from and by thanking the farmers and ranchers who care for the land.</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>How Regenerative Ranching Heals Grasslands</h2>
@@ -74,11 +74,11 @@ const expansion: ModuleExpansion = {
 <p>Healthy grasslands store carbon in their roots and soil, filter water, prevent erosion and give homes to birds, insects and small mammals. Ranchers benefit too: healthier pastures can grow more grass, which means less need to buy hay. Regenerative ranching shows that raising food and caring for nature can go hand in hand.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Adaptive Multi-Paddock Grazing and Grassland Health</h2>
-<p>Grazing lands, often called rangelands, are among the largest land uses on the planet. How they are managed affects soil, water, wildlife and the livelihoods of millions of people. Regenerative ranching is a management approach that treats livestock as a tool for improving grassland function. Its best-known method is adaptive multi-paddock grazing, sometimes shortened to AMP grazing.</p>
+<h2>Adaptive Multi Paddock Grazing and Grassland Health</h2>
+<p>Grazing lands, often called rangelands, are among the largest land uses on the planet. How they are managed affects soil, water, wildlife and the livelihoods of millions of people. Regenerative ranching is a management approach that treats livestock as a tool for improving grassland function. Its best known method is adaptive multipaddock grazing, sometimes shortened to AMP grazing.</p>
 
 <h3>The Core Idea</h3>
-<p>In adaptive multi-paddock grazing, a ranch is divided into many paddocks, often with low-cost electric fencing. A herd grazes one paddock for a short period, from less than a day to a few days, and then moves on. Each paddock then rests long enough for plants to recover fully. The word adaptive is important: the rancher does not follow a fixed calendar but changes the timing, herd size and rest periods based on how fast plants are actually growing.</p>
+<p>In adaptive multipaddock grazing, a ranch is divided into many paddocks, often with low cost electric fencing. A herd grazes one paddock for a short period, from less than a day to a few days, and then moves on. Each paddock then rests long enough for plants to recover fully. The word adaptive is important: the rancher does not follow a fixed calendar but changes the timing, herd size and rest periods based on how fast plants are actually growing.</p>
 <ul>
 <li><strong>Rangeland:</strong> land dominated by grasses, shrubs and other native plants that is grazed by livestock or wildlife</li>
 <li><strong>Adaptive grazing:</strong> adjusting grazing timing and intensity based on plant recovery, weather and goals</li>
@@ -97,17 +97,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Continuous grazing</td><td>Animals stay in one pasture all season</td><td>Simple, low labor</td><td>Uneven grazing, overused patches</td></tr>
 <tr><td>Simple rotation</td><td>A few pastures rotated on a schedule</td><td>Some rest for plants</td><td>Fixed schedule ignores growth rates</td></tr>
-<tr><td>Adaptive multi-paddock</td><td>Many paddocks, short grazing, long flexible rest</td><td>Planned recovery, more even use</td><td>More fencing, water points and daily attention</td></tr>
+<tr><td>Adaptive multipaddock</td><td>Many paddocks, short grazing, long flexible rest</td><td>Planned recovery, more even use</td><td>More fencing, water points and daily attention</td></tr>
 </tbody>
 </table>
 
 <h3>Beyond Grass</h3>
-<p>Regenerative ranchers also think about water and wildlife. Fencing livestock out of streams and providing water troughs protects stream banks. Leaving some areas ungrazed during bird nesting season supports ground-nesting birds. Many ranchers reduce or stop using dewormers that harm dung beetles, which bury manure and recycle nutrients.</p>
+<p>Regenerative ranchers also think about water and wildlife. Fencing livestock out of streams and providing water troughs protects stream banks. Leaving some areas ungrazed during bird nesting season supports ground nesting birds. Many ranchers reduce or stop using dewormers that harm dung beetles, which bury manure and recycle nutrients.</p>
 
-<h3>Trade-Offs and Debates</h3>
+<h3>Trade Offs and Debates</h3>
 <p>Not every study finds large benefits, and some early claims about grazing reversing desertification or offsetting all livestock emissions have been strongly challenged by scientists. Cattle still produce methane through digestion. A balanced view is that good grazing management can clearly improve ground cover and land condition on many ranches, while the size of the climate benefit is still being researched.</p>
 
-<h3>Real-World Steps</h3>
+<h3>Real World Steps</h3>
 <ol>
 <li>Set goals for the land, the animals and the family business.</li>
 <li>Map the ranch and plan paddocks, fences and water points.</li>
@@ -134,7 +134,7 @@ const expansion: ModuleExpansion = {
 <p>Responses vary strongly with rainfall. In humid and subhumid grasslands with reliable growth, managed grazing often shows measurable soil and forage improvements. In arid systems with erratic rainfall, stocking rate relative to forage supply tends to matter more than rotation design.</p>
 
 <h3>Economic Logic</h3>
-<p>Ranch profitability is often limited by input costs, particularly purchased hay, supplements and fertilizer. Regenerative ranching aims to reduce these by extending the grazing season, improving forage production and lowering fertilizer needs as nutrient cycling improves. Typical trade-offs are shown below.</p>
+<p>Ranch profitability is often limited by input costs, particularly purchased hay, supplements and fertilizer. Regenerative ranching aims to reduce these by extending the grazing season, improving forage production and lowering fertilizer needs as nutrient cycling improves. Typical trade offs are shown below.</p>
 <table>
 <thead><tr><th>Cost or revenue item</th><th>Typical direction</th><th>Reason</th></tr></thead>
 <tbody>
@@ -142,7 +142,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Fertilizer</td><td>Lower</td><td>Manure distribution and better nutrient cycling</td></tr>
 <tr><td>Fencing and water infrastructure</td><td>Higher up front</td><td>More paddocks and water points</td></tr>
 <tr><td>Labor and management time</td><td>Higher</td><td>Frequent moves and monitoring</td></tr>
-<tr><td>Sale price</td><td>Sometimes higher</td><td>Grass-fed or regenerative labels where markets exist</td></tr>
+<tr><td>Sale price</td><td>Sometimes higher</td><td>Grass fed or regenerative labels where markets exist</td></tr>
 </tbody>
 </table>
 <p>The financial case therefore rests on margin per animal and per hectare rather than on maximum output. A ranch selling fewer animals but spending much less on inputs can be more profitable and more resilient in drought.</p>
@@ -152,17 +152,17 @@ const expansion: ModuleExpansion = {
 <li>Define a holistic goal covering finances, family quality of life and land condition.</li>
 <li>Inventory forage, water sources, soils and ecological sites.</li>
 <li>Estimate carrying capacity conservatively and set an initial stocking rate.</li>
-<li>Design paddocks and water access, starting with low-cost temporary fencing.</li>
+<li>Design paddocks and water access, starting with low cost temporary fencing.</li>
 <li>Write a grazing plan with drought triggers for destocking.</li>
 <li>Establish monitoring points for ground cover, species composition and soil.</li>
 <li>Review results annually and adjust the plan.</li>
 </ol>
 
 <h3>Monitoring What Matters</h3>
-<p>Fixed photo points, ground-cover transects, forage clipping and periodic soil sampling provide evidence of change. Monitoring protects against wishful thinking and supports participation in markets that pay for verified outcomes.</p>
+<p>Fixed photo points, ground cover transects, forage clipping and periodic soil sampling provide evidence of change. Monitoring protects against wishful thinking and supports participation in markets that pay for verified outcomes.</p>
 `,
         GRADUATE: `
-<h2>Policy, Tenure and Large-Scale Ranching Transition</h2>
+<h2>Policy, Tenure and Large Scale Ranching Transition</h2>
 <p>Scaling regenerative ranching is constrained less by agronomic knowledge than by institutions: who owns or leases the land, how public grazing permits are written, how credit and insurance treat new practices, and how markets value outcomes. This lesson examines these institutional dimensions and offers a framework for evaluating transition pathways.</p>
 
 <h3>Institutional Concepts</h3>
@@ -172,18 +172,18 @@ const expansion: ModuleExpansion = {
 <li><strong>Ecosystem services:</strong> benefits people receive from ecosystems, such as carbon storage, water infiltration and wildlife habitat</li>
 <li><strong>Conservation easement:</strong> a legal agreement that limits future development of land to protect its conservation values</li>
 <li><strong>Payment for ecosystem services:</strong> a scheme that pays land managers for actions or outcomes that benefit the public</li>
-<li><strong>Common-pool resource:</strong> a resource such as shared pasture where use by one person reduces what is available to others</li>
+<li><strong>Common pool resource:</strong> a resource such as shared pasture where use by one person reduces what is available to others</li>
 </ul>
 
 <h3>Tenure and Incentives</h3>
-<p>Regenerative investments such as fencing, water development and multi-year rest pay off over long periods. Short-term leases discourage these investments because tenants may not capture the benefits. Longer leases, lease clauses that share improvement costs, and transition support for new entrants can align incentives. On public lands, rigid permits that fix animal numbers and dates can conflict with adaptive management, while more flexible permits require trust and monitoring capacity in agencies. In many pastoral regions worldwide, customary and communal tenure systems govern grazing, and outside programs that ignore these systems can undermine mobility and traditional knowledge that sustained rangelands for generations.</p>
+<p>Regenerative investments such as fencing, water development and multiyear rest pay off over long periods. Short term leases discourage these investments because tenants may not capture the benefits. Longer leases, lease clauses that share improvement costs, and transition support for new entrants can align incentives. On public lands, rigid permits that fix animal numbers and dates can conflict with adaptive management, while more flexible permits require trust and monitoring capacity in agencies. In many pastoral regions worldwide, customary and communal tenure systems govern grazing, and outside programs that ignore these systems can undermine mobility and traditional knowledge that sustained rangelands for generations.</p>
 
 <h3>Policy Levers</h3>
 <table>
 <thead><tr><th>Lever</th><th>Mechanism</th><th>Risks or limits</th></tr></thead>
 <tbody>
-<tr><td>Cost-share programs</td><td>Public funding for fencing, water and planning</td><td>May fund infrastructure without management change</td></tr>
-<tr><td>Outcome-based payments</td><td>Pay for verified improvements in cover or biodiversity</td><td>Monitoring costs and weather-driven variability</td></tr>
+<tr><td>Cost share programs</td><td>Public funding for fencing, water and planning</td><td>May fund infrastructure without management change</td></tr>
+<tr><td>Outcome based payments</td><td>Pay for verified improvements in cover or biodiversity</td><td>Monitoring costs and weather driven variability</td></tr>
 <tr><td>Flexible public grazing permits</td><td>Allow adaptive timing and herd size</td><td>Agency capacity and accountability concerns</td></tr>
 <tr><td>Drought insurance and risk tools</td><td>Reduce the financial penalty of destocking early</td><td>Design can reward or penalize conservative stocking</td></tr>
 <tr><td>Grassland conversion safeguards</td><td>Discourage plowing native grassland</td><td>Political resistance and enforcement gaps</td></tr>
@@ -194,11 +194,11 @@ const expansion: ModuleExpansion = {
 <p>Ranchers produce public goods such as habitat for grassland birds, groundwater recharge and avoided conversion of native grassland. Without payment, these are undersupplied. Carbon markets have drawn attention, but soil carbon gains on rangelands are often small per hectare, slow and hard to measure, so transaction costs can consume much of the value. Bundling several services or paying for practices rather than tons may be more practical in some settings.</p>
 
 <h3>Equity Considerations</h3>
-<p>Transition costs fall hardest on small and new ranchers with limited capital. Programs that require large up-front spending or complex verification can favor large operations. Indigenous nations, many of whom manage substantial rangelands and bison restoration efforts, should be partners and leaders in program design rather than recipients of external models.</p>
+<p>Transition costs fall hardest on small and new ranchers with limited capital. Programs that require large up front spending or complex verification can favor large operations. Indigenous nations, many of whom manage substantial rangelands and bison restoration efforts, should be partners and leaders in program design rather than recipients of external models.</p>
 
 <h3>Evaluating a Transition Pathway</h3>
 <ol>
-<li>Map tenure arrangements and who captures long-term benefits.</li>
+<li>Map tenure arrangements and who captures long term benefits.</li>
 <li>Identify binding constraints: capital, knowledge, labor, permits or markets.</li>
 <li>Match instruments to constraints rather than defaulting to a single tool.</li>
 <li>Specify monitoring that is credible yet affordable.</li>
@@ -210,41 +210,41 @@ const expansion: ModuleExpansion = {
 <p>Regenerative ranching sits at the center of one of agriculture's most contested scientific debates. Proponents report improved soils, forage and profitability; critics point to mixed experimental evidence and overstated climate claims. Advancing the field requires better study designs, process-based understanding and attention to the social systems in which grazing decisions are made. This lesson surveys those frontiers.</p>
 
 <h3>The Evidence Debate</h3>
-<p>Many controlled grazing experiments, particularly in semi-arid rangelands, have found that rotational systems produce plant and animal outcomes similar to continuous grazing at the same stocking rate. Proponents respond that small-plot experiments with fixed schedules do not represent adaptive management, which depends on manager decisions, scale and goals. Farm-scale comparative studies often show benefits, but they face selection bias, since skilled managers may self-select into new practices. Reconciling these bodies of evidence is an active methodological problem.</p>
+<p>Many controlled grazing experiments, particularly in semiarid rangelands, have found that rotational systems produce plant and animal outcomes similar to continuous grazing at the same stocking rate. Proponents respond that small plot experiments with fixed schedules do not represent adaptive management, which depends on manager decisions, scale and goals. Farm scale comparative studies often show benefits, but they face selection bias, since skilled managers may self select into new practices. Reconciling these bodies of evidence is an active methodological problem.</p>
 <ul>
-<li><strong>Selection bias:</strong> systematic differences between adopters and non-adopters that confound comparisons of outcomes</li>
-<li><strong>Management-by-scale interaction:</strong> the idea that grazing effects depend on decisions and spatial scales absent from small plots</li>
-<li><strong>State-and-transition model:</strong> a framework describing alternative vegetation states and the thresholds and drivers that shift land between them</li>
+<li><strong>Selection bias:</strong> systematic differences between adopters and nonadopters that confound comparisons of outcomes</li>
+<li><strong>Management by scale interaction:</strong> the idea that grazing effects depend on decisions and spatial scales absent from small plots</li>
+<li><strong>State and transition model:</strong> a framework describing alternative vegetation states and the thresholds and drivers that shift land between them</li>
 <li><strong>Soil organic carbon saturation:</strong> the hypothesis that soils approach an upper limit of stable carbon set by mineral surfaces and climate</li>
-<li><strong>Mineral-associated organic matter:</strong> carbon bound to clay and silt particles that tends to persist longer than particulate fractions</li>
+<li><strong>Mineral associated organic matter:</strong> carbon bound to clay and silt particles that tends to persist longer than particulate fractions</li>
 <li><strong>Net greenhouse gas balance:</strong> the combined effect of soil carbon change, enteric methane, nitrous oxide and other fluxes</li>
 </ul>
 
 <h3>Carbon and Climate Accounting</h3>
-<p>Soil carbon gains from improved grazing appear possible in some systems, but rates vary widely and may decline as soils approach a new equilibrium. Spatial heterogeneity is high, so detecting change requires dense sampling, equivalent soil mass corrections and long time horizons. A full climate assessment must include enteric methane, which in many systems is comparable to or larger than plausible soil carbon gains. Whether well-managed grazing systems can be net carbon sinks over decades, and under what conditions, remains contested. Permanence is also uncertain, since drought, fire or a later management change can reverse gains.</p>
+<p>Soil carbon gains from improved grazing appear possible in some systems, but rates vary widely and may decline as soils approach a new equilibrium. Spatial heterogeneity is high, so detecting change requires dense sampling, equivalent soil mass corrections and long time horizons. A full climate assessment must include enteric methane, which in many systems is comparable to or larger than plausible soil carbon gains. Whether well managed grazing systems can be net carbon sinks over decades, and under what conditions, remains contested. Permanence is also uncertain, since drought, fire or a later management change can reverse gains.</p>
 
 <h3>Modeling Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Process-based ecosystem models</td><td>Represent plant growth, grazing and soil carbon dynamics</td><td>Parameter uncertainty and limited validation in rangelands</td></tr>
+<tr><td>Process based ecosystem models</td><td>Represent plant growth, grazing and soil carbon dynamics</td><td>Parameter uncertainty and limited validation in rangelands</td></tr>
 <tr><td>Remote sensing of cover and productivity</td><td>Large spatial coverage and long time series</td><td>Weak link to below-ground carbon</td></tr>
 <tr><td>Bioeconomic optimization</td><td>Links forage dynamics to ranch financial outcomes</td><td>Simplifies manager behavior and risk preferences</td></tr>
-<tr><td>Agent-based models</td><td>Capture heterogeneous ranchers, learning and social networks</td><td>Difficult to calibrate and validate</td></tr>
+<tr><td>Agent based models</td><td>Capture heterogeneous ranchers, learning and social networks</td><td>Difficult to calibrate and validate</td></tr>
 </tbody>
 </table>
 
 <h3>Grazing Optimization Under Uncertainty</h3>
-<p>Rainfall variability makes forage supply stochastic. Optimization studies explore flexible stocking strategies, such as maintaining a core herd with a flexible component of yearlings that can be sold during drought. Questions include how to value information from forecasts and monitoring, how to balance short-term income against long-term land condition, and how threshold dynamics in state-and-transition models change optimal policy.</p>
+<p>Rainfall variability makes forage supply stochastic. Optimization studies explore flexible stocking strategies, such as maintaining a core herd with a flexible component of yearlings that can be sold during drought. Questions include how to value information from forecasts and monitoring, how to balance short term income against long term land condition, and how threshold dynamics in state and transition models change optimal policy.</p>
 
-<h3>Social-Ecological Transformation</h3>
-<p>Adoption depends on identity, peer networks, learning communities and trust. Research on ranching transitions draws on diffusion theory, social learning and institutional analysis. Pastoral systems in many regions also offer lessons about mobility, flexible tenure and collective governance that are underrepresented in literature dominated by private-ranch settings.</p>
+<h3>Social Ecological Transformation</h3>
+<p>Adoption depends on identity, peer networks, learning communities and trust. Research on ranching transitions draws on diffusion theory, social learning and institutional analysis. Pastoral systems in many regions also offer lessons about mobility, flexible tenure and collective governance that are underrepresented in literature dominated by private ranch settings.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Designs that test adaptive management at realistic scales with credible counterfactuals.</li>
-<li>Long-term paired measurement of soil carbon fractions and full greenhouse gas budgets.</li>
-<li>Integration of remote sensing with ground truth for low-cost outcome verification.</li>
+<li>Long term paired measurement of soil carbon fractions and full greenhouse gas budgets.</li>
+<li>Integration of remote sensing with ground truth for low cost outcome verification.</li>
 <li>Biodiversity responses across taxa, including grassland birds, pollinators and dung fauna.</li>
 <li>Equitable governance models for transition on public, private and communal lands.</li>
 </ol>
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is overgrazing?',
         HIGH_SCHOOL: 'What does stock density describe?',
         UNDERGRADUATE: 'What is carrying capacity?',
-        GRADUATE: 'Why do short-term leases discourage regenerative investments?',
+        GRADUATE: 'Why do short term leases discourage regenerative investments?',
         PHD: 'What does a state-and-transition model describe?',
       },
       options: {
@@ -316,7 +316,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does ground cover do for soil?',
         HIGH_SCHOOL: 'Why do some regenerative ranchers avoid certain dewormers?',
         UNDERGRADUATE: 'In arid rangelands with erratic rain, what often matters most?',
-        GRADUATE: 'What is a limit of outcome-based payments for ranchers?',
+        GRADUATE: 'What is a limit of outcome based payments for ranchers?',
         PHD: 'Why must enteric methane be included in a climate assessment of grazing?',
       },
       options: {
@@ -324,7 +324,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['It makes the soil hotter and drier', 'It causes more water to run off', 'It protects soil from sun and rain', 'It removes nutrients from the soil'],
         HIGH_SCHOOL: ['They make cows grow too fast', 'They make grass grow slower', 'They can harm dung beetles that recycle manure', 'They are required by law to be avoided'],
         UNDERGRADUATE: ['The color of the fencing', 'The number of paddock gates', 'Stocking rate relative to forage supply', 'The breed of the herding dog'],
-        GRADUATE: ['Payments never reach ranchers', 'Outcomes cannot be measured at all', 'Monitoring costs and weather-driven variability', 'They only apply to cropland'],
+        GRADUATE: ['Payments never reach ranchers', 'Outcomes cannot be measured at all', 'Monitoring costs and weather driven variability', 'They only apply to cropland'],
         PHD: ['Methane has no warming effect', 'Methane is always far smaller than soil gains', 'It can be comparable to or larger than plausible soil carbon gains', 'Only nitrous oxide matters for cattle'],
       },
       correctIndex: 2,
@@ -342,7 +342,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What happens when rain falls on grass with deep roots?',
         MIDDLE_SCHOOL: 'Which wild animals grazed grasslands in large herds long ago?',
-        HIGH_SCHOOL: 'What is one challenge of adaptive multi-paddock grazing?',
+        HIGH_SCHOOL: 'What is one challenge of adaptive multipaddock grazing?',
         UNDERGRADUATE: 'What is an animal unit day?',
         GRADUATE: 'Why should Indigenous nations be partners in rangeland program design?',
         PHD: 'What is a main criticism of farm-scale studies that compare adopters and non-adopters?',
@@ -353,7 +353,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It needs no planning at all', 'It requires more fencing, water points and daily attention', 'It removes all animals from the ranch', 'It only works in the ocean'],
         UNDERGRADUATE: ['The number of days a cow spends at market', 'A standard measure of forage demand, roughly what one mature cow eats in a day', 'A holiday for ranch workers', 'The time it takes to build a fence'],
         GRADUATE: ['They manage substantial rangelands and hold relevant knowledge and rights', 'They have no connection to grasslands', 'Partnership makes programs illegal', 'Programs work best when designed only by outsiders'],
-        PHD: ['They use too many soil samples', 'Skilled managers may self-select into new practices, confounding results', 'They never include any ranches', 'They always use small plots'],
+        PHD: ['They use too many soil samples', 'Skilled managers may self select into new practices, confounding results', 'They never include any ranches', 'They always use small plots'],
       },
       correctIndex: 1,
       explanation: {
@@ -389,7 +389,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'The rest period is the time without grazing that lets plants rebuild leaves and roots.',
         HIGH_SCHOOL: 'Good grazing can improve cover and land condition, while climate claims remain debated.',
         UNDERGRADUATE: 'Drought triggers set in advance when to destock, protecting both land and finances.',
-        GRADUATE: 'Well-designed risk tools make it less costly for ranchers to reduce herds early in drought.',
+        GRADUATE: 'Well designed risk tools make it less costly for ranchers to reduce herds early in drought.',
         PHD: 'Saturation suggests carbon gains slow as soils near a limit set by mineral surfaces and climate.',
       },
     },

@@ -100,7 +100,7 @@ Elinor Ostrom supplies the constructive side. Her research on long-lived arrange
 **Apply it.** Pick one parallel system you know, such as a community garden, a tool library or a credit union. List three things that would stay the same if it were copied in a hundred places, and three things that would have to change if it were instead grown into one large organization. The difference between **replication** (many small copies) and **enlargement** (one big version) is one of the most important strategic choices in this path.`
       },
       {
-        title: 'Multi-Scale Strategy',
+        title: 'Multi Scale Strategy',
         content: `Effective strategic Exodology often works across multiple scales simultaneously:
 
 **Bottom-Up**: Individual and community exits create models that larger scales can adopt. The first solar homes enabled the solar industry.
@@ -129,16 +129,16 @@ Middle-out examples include the Transition Towns movement, which grew from a 200
       'Core principles apply fractally but require scale-appropriate adaptation',
       'Effective strategy often works across multiple scales simultaneously',
       'Principles transfer across scales, but specific solutions often do not; replication and enlargement are different choices',
-      'Large-scale exits are rarely pure exits: they combine niche-building, policy change and reform of the existing regime'
+      'Large scale exits are rarely pure exits: they combine niche building, policy change and reform of the existing regime'
     ],
 
     references: [
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
-        relevance: 'Develops the multi-level perspective on how niches, regimes and landscape pressures interact in sociotechnical transitions.',
+        relevance: 'Develops the multilevel perspective on how niches, regimes and landscape pressures interact in sociotechnical transitions.',
         url: 'https://openlibrary.org/works/OL9793139W'
       },
       {
@@ -162,7 +162,7 @@ Middle-out examples include the Transition Towns movement, which grew from a 200
         title: 'Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed',
         year: 1998,
         publisher: 'Yale University Press',
-        relevance: 'Documents how large-scale schemes that ignore local knowledge fail, a warning for exits designed from the top.',
+        relevance: 'Documents how large scale schemes that ignore local knowledge fail, a warning for exits designed from the top.',
         url: 'https://openlibrary.org/works/OL26241985W'
       },
       {
@@ -183,9 +183,9 @@ Middle-out examples include the Transition Towns movement, which grew from a 200
     'Distinguish replicating an alternative from enlarging it, and explain the risks of each'
   ],
   keyTerms: [
-    { term: 'Multi-Level Perspective', definition: 'A framework from transition studies that explains large system change as interaction between niches, the established regime and the wider landscape.' },
-    { term: 'Polycentric Governance', definition: 'An arrangement with many overlapping centers of decision-making at different scales, rather than a single central authority.' },
-    { term: 'Free-Rider Problem', definition: 'The tendency, strongest in large groups, for individuals to benefit from a shared effort without contributing to it.' },
+    { term: 'Multi Level Perspective', definition: 'A framework from transition studies that explains large system change as interaction between niches, the established regime and the wider landscape.' },
+    { term: 'Polycentric Governance', definition: 'An arrangement with many overlapping centers of decision making at different scales, rather than a single central authority.' },
+    { term: 'Free Rider Problem', definition: 'The tendency, strongest in large groups, for individuals to benefit from a shared effort without contributing to it.' },
     { term: 'Fallacy of Composition', definition: 'The mistaken assumption that what is true or sensible for one part of a system will hold when every part does the same thing.' }
   ]
 }

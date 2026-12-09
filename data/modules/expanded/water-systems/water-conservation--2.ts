@@ -9,8 +9,8 @@ const expansion: ModuleExpansion = {
   description: {
     ELEMENTARY: 'How whole towns and farms save water by fixing leaks, watering smartly and sharing what they have.',
     MIDDLE_SCHOOL: 'How cities cut water waste and farms grow more food with less water.',
-    HIGH_SCHOOL: 'Large-scale water conservation: leak control, pricing and outdoor rules in cities, and efficient irrigation on farms.',
-    UNDERGRADUATE: 'Urban and agricultural water conservation: non-revenue water, demand management and irrigation efficiency.',
+    HIGH_SCHOOL: 'Large scale water conservation: leak control, pricing and outdoor rules in cities, and efficient irrigation on farms.',
+    UNDERGRADUATE: 'Urban and agricultural water conservation: nonrevenue water, demand management and irrigation efficiency.',
     GRADUATE: 'Designing conservation programmes for utilities and irrigation districts: evaluation, rebound and allocation.',
     PHD: 'Research on water conservation at scale: paradoxes of efficiency, behavioural response and governance.',
   },
@@ -64,9 +64,9 @@ const expansion: ModuleExpansion = {
 <p>When people hear "water conservation," they often picture turning off the tap. Household habits help, but most opportunities lie in systems: the pipes that carry water across a city, the way water is priced, the landscapes we choose and, above all, irrigation, which accounts for roughly 70 percent of global freshwater withdrawals. This chapter looks at conservation strategies used by utilities, cities and farmers.</p>
 
 <h3>Cities: Losses, Meters and Landscapes</h3>
-<p>Utilities track non-revenue water: water treated and pumped but never billed because it leaks, is stolen or is measured wrongly. In many systems this is 20 to 30 percent of supply. Acoustic leak detection, pressure management (lowering pressure at night reduces leaks) and pipe replacement cut losses. Smart meters give hourly data so households can spot leaks quickly. In dry cities, outdoor irrigation can be half of summer demand, so turf-replacement rebates, watering-day schedules and drought-tolerant landscaping deliver big savings.</p>
+<p>Utilities track nonrevenue water: water treated and pumped but never billed because it leaks, is stolen or is measured wrongly. In many systems this is 20 to 30 percent of supply. Acoustic leak detection, pressure management (lowering pressure at night reduces leaks) and pipe replacement cut losses. Smart meters give hourly data so households can spot leaks quickly. In dry cities, outdoor irrigation can be half of summer demand, so turf replacement rebates, watering day schedules and drought tolerant landscaping deliver big savings.</p>
 <ul>
-<li><strong>Non-revenue water:</strong> water a utility produces but does not bill, mainly due to leaks and metering errors</li>
+<li><strong>Nonrevenue water:</strong> water a utility produces but does not bill, mainly due to leaks and metering errors</li>
 <li><strong>Pressure management:</strong> lowering water pressure in pipes to reduce leaks and bursts</li>
 <li><strong>Conservation pricing:</strong> water rates designed to encourage efficient use, such as increasing block rates</li>
 <li><strong>Irrigation efficiency:</strong> the share of applied water that crops actually use</li>
@@ -74,7 +74,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Farms: More Crop Per Drop</h3>
-<p>Flood irrigation can lose much of its water to evaporation and runoff. Drip and micro-sprinkler systems apply water directly to roots, often achieving efficiencies of 85 to 95 percent. Scheduling with soil moisture sensors, weather stations or satellite estimates of crop water use avoids over-watering. Deficit irrigation, used at growth stages when crops tolerate stress, can save water with little yield loss for crops like grapes and almonds.</p>
+<p>Flood irrigation can lose much of its water to evaporation and runoff. Drip and microsprinkler systems apply water directly to roots, often achieving efficiencies of 85 to 95 percent. Scheduling with soil moisture sensors, weather stations or satellite estimates of crop water use avoids over watering. Deficit irrigation, used at growth stages when crops tolerate stress, can save water with little yield loss for crops like grapes and almonds.</p>
 
 <h3>A Surprising Catch</h3>
 <p>Efficiency does not always mean less water used overall. If a farmer saves water with drip irrigation and then plants more acres, total consumption can rise. That is why basins that want real savings pair efficiency upgrades with limits on total water use.</p>
@@ -84,7 +84,7 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Water Conservation at Utility and Basin Scale</h2>
-<p>Water conservation is most effective when treated as a resource strategy rather than a set of household tips. Utilities increasingly compare conservation with new supply options on a cost-per-acre-foot basis, and basin managers recognise that agricultural efficiency, which dominates consumptive use in many regions, determines how much water remains for cities and ecosystems. This chapter covers urban demand management, water loss control and agricultural efficiency, along with the hydrological subtleties that complicate them.</p>
+<p>Water conservation is most effective when treated as a resource strategy rather than a set of household tips. Utilities increasingly compare conservation with new supply options on a cost per acre foot basis, and basin managers recognise that agricultural efficiency, which dominates consumptive use in many regions, determines how much water remains for cities and ecosystems. This chapter covers urban demand management, water loss control and agricultural efficiency, along with the hydrological subtleties that complicate them.</p>
 
 <h3>Urban Demand Management</h3>
 <p>Demand management combines price signals, regulations, incentives and information. Increasing block rates raise marginal prices for high users; price elasticity of residential demand is typically low (around −0.1 to −0.4) but higher for outdoor use. Codes requiring efficient fixtures lock in savings in new buildings, while rebates accelerate replacement in existing ones. Programmes are evaluated by comparing participants with matched non-participants, accounting for weather and economic conditions.</p>
@@ -102,60 +102,60 @@ const expansion: ModuleExpansion = {
 <h3>Agricultural Efficiency and the Paradox</h3>
 <p>Field application efficiency rises from roughly 40 to 60 percent for surface irrigation to 85 to 95 percent for drip. However, much of the "lost" water in inefficient systems returns to rivers and aquifers as return flow and is reused downstream. Efficiency upgrades often increase consumptive use by enabling crops to use more water or expanding irrigated area. Real savings therefore require caps on consumptive use or water rights adjustments alongside technology.</p>
 
-<h3>Urban-Agricultural Partnerships</h3>
-<p>Arrangements such as conservation-for-transfer agreements and rotational fallowing programmes let cities compensate farmers for conserved or forgone water. Their success depends on measuring consumptive use reductions (often by satellite evapotranspiration estimates) and on protecting third parties and rural economies.</p>
+<h3>Urban Agricultural Partnerships</h3>
+<p>Arrangements such as conservation for transfer agreements and rotational fallowing programmes let cities compensate farmers for conserved or forgone water. Their success depends on measuring consumptive use reductions (often by satellite evapotranspiration estimates) and on protecting third parties and rural economies.</p>
 `,
         GRADUATE: `
 <h2>Designing Conservation Programmes for Utilities and Irrigation Districts</h2>
 <p>As climate change intensifies droughts and new supply becomes costlier and more contested, conservation has become a core resource for water utilities and irrigation districts. Yet programmes are frequently evaluated poorly, and agricultural efficiency investments can fail to deliver basin-level savings. This chapter examines programme design, evaluation methods, rebound and paradox effects, and the allocation frameworks that determine whether conservation translates into real water left in rivers and aquifers.</p>
 
 <h3>Programme Portfolios and Evaluation</h3>
-<p>Utilities assemble portfolios of measures (fixture rebates, landscape transformation, leak alerts, pricing, outreach) and compare their cost-effectiveness against supply alternatives using levelised cost per volume saved. Credible evaluation requires counterfactuals: difference-in-differences designs with matched comparison groups, randomised trials for behavioural interventions such as social-comparison reports, and correction for free riders who would have acted anyway. Persistence of savings matters, since behavioural effects can decay while hardware savings persist.</p>
+<p>Utilities assemble portfolios of measures (fixture rebates, landscape transformation, leak alerts, pricing, outreach) and compare their cost effectiveness against supply alternatives using levelised cost per volume saved. Credible evaluation requires counterfactuals: difference in differences designs with matched comparison groups, randomised trials for behavioural interventions such as social comparison reports, and correction for free riders who would have acted anyway. Persistence of savings matters, since behavioural effects can decay while hardware savings persist.</p>
 <ul>
 <li><strong>Levelised cost of conserved water:</strong> lifetime programme cost divided by lifetime volume saved</li>
 <li><strong>Free rider:</strong> a participant who receives an incentive for an action they would have taken anyway</li>
-<li><strong>Difference-in-differences:</strong> an evaluation method comparing changes over time in treated and comparison groups</li>
+<li><strong>Difference in differences:</strong> an evaluation method comparing changes over time in treated and comparison groups</li>
 <li><strong>Paradox of irrigation efficiency:</strong> efficiency gains that increase rather than decrease total consumptive use</li>
 <li><strong>Prior appropriation:</strong> a water rights system in which earlier rights holders have priority in shortages</li>
 </ul>
 
 <h3>Revenue and Equity Impacts</h3>
-<p>Because utility costs are largely fixed, successful conservation can reduce revenue and force rate increases, which may frustrate customers who saved. Rate designs that separate fixed and variable cost recovery, and drought surcharges designed in advance, stabilise finances. Equity analysis checks that conservation pricing does not burden large low-income households, for example through water budgets based on household size.</p>
+<p>Because utility costs are largely fixed, successful conservation can reduce revenue and force rate increases, which may frustrate customers who saved. Rate designs that separate fixed and variable cost recovery, and drought surcharges designed in advance, stabilise finances. Equity analysis checks that conservation pricing does not burden large low income households, for example through water budgets based on household size.</p>
 
 <h3>Agriculture: Accounting for Consumptive Use</h3>
 <p>Evidence from many basins shows that subsidised drip irrigation often increased consumptive use through expanded area or intensified cropping. Policy responses include tying subsidies to reductions in water rights or consumptive use, basin-level caps and remote-sensing-based accounting of evapotranspiration. Within prior-appropriation systems, "use it or lose it" rules can discourage conservation; reforms allow conserved water to be leased or banked without forfeiting rights.</p>
 
 <h3>Drought Response</h3>
-<p>Drought contingency plans define staged restrictions, communication strategies and triggers based on storage or streamflow. Combining long-term efficiency with short-term curtailment, and planning them together, avoids "demand hardening," where efficient customers have little left to cut in emergencies.</p>
+<p>Drought contingency plans define staged restrictions, communication strategies and triggers based on storage or streamflow. Combining long term efficiency with short term curtailment, and planning them together, avoids "demand hardening," where efficient customers have little left to cut in emergencies.</p>
 
 <h3>Data and Digital Tools</h3>
-<p>Advanced metering infrastructure, customer portals and leak alerts have changed what utilities can do. Hourly data allow targeted outreach to the highest outdoor users, early detection of customer-side leaks and better demand forecasting. Irrigation districts use telemetry on canals and satellite crop-water estimates to manage deliveries more precisely. Realising these benefits requires investment in data systems, staff skills and privacy safeguards.</p>
+<p>Advanced metering infrastructure, customer portals and leak alerts have changed what utilities can do. Hourly data allow targeted outreach to the highest outdoor users, early detection of customer side leaks and better demand forecasting. Irrigation districts use telemetry on canals and satellite crop water estimates to manage deliveries more precisely. Realising these benefits requires investment in data systems, staff skills and privacy safeguards.</p>
 `,
         PHD: `
 <h2>Research Frontiers in Water Conservation at Scale</h2>
-<p>Water conservation research has moved from engineering estimates of potential savings toward questions about realised outcomes in coupled human-water systems. Central puzzles include why efficiency gains often fail to reduce basin-level consumption, how behaviour responds to prices and information over time, and which institutions convert conservation into reallocated water for cities and ecosystems. This chapter surveys those frontiers.</p>
+<p>Water conservation research has moved from engineering estimates of potential savings toward questions about realised outcomes in coupled human water systems. Central puzzles include why efficiency gains often fail to reduce basin level consumption, how behaviour responds to prices and information over time, and which institutions convert conservation into reallocated water for cities and ecosystems. This chapter surveys those frontiers.</p>
 
 <h3>Efficiency Paradoxes and Hydrological Accounting</h3>
 <p>The paradox of irrigation efficiency, documented across basins in South Asia, the Middle East, Spain and the western United States, arises because field-scale "losses" are often recoverable return flows. Rigorous assessment requires basin-scale water accounting that tracks consumptive and non-consumptive fractions, return flow pathways and timing. Remote sensing of evapotranspiration has advanced accounting, but uncertainties in energy-balance models, especially in heterogeneous landscapes, remain significant. Socio-hydrological models that represent farmer decisions about cropping and expansion help explain when efficiency translates into savings.</p>
 <ul>
-<li><strong>Socio-hydrology:</strong> the study of co-evolving interactions between human and water systems</li>
+<li><strong>Socio hydrology:</strong> the study of coevolving interactions between human and water systems</li>
 <li><strong>Evapotranspiration:</strong> water evaporated from soil and transpired by plants, the main consumptive use in agriculture</li>
 <li><strong>Rebound effect:</strong> an increase in use that offsets part of the savings from an efficiency improvement</li>
 <li><strong>Demand hardening:</strong> reduced capacity to cut use in emergencies after routine efficiency gains</li>
-<li><strong>Polycentric governance:</strong> governance by multiple, overlapping decision-making centres</li>
+<li><strong>Polycentric governance:</strong> governance by multiple, overlapping decision making centres</li>
 </ul>
 
 <h3>Behaviour, Prices and Information</h3>
-<p>Field experiments with social-comparison reports show modest, often persistent reductions, with heterogeneous effects across households. Studies of drought pricing and restrictions find that mandates and moral suasion can produce rapid reductions but that rebound follows when restrictions lift. Open questions concern long-run elasticity, interactions between pricing and non-price measures, and how smart metering data, combined with machine learning, can personalise interventions without compromising privacy or equity.</p>
+<p>Field experiments with social comparison reports show modest, often persistent reductions, with heterogeneous effects across households. Studies of drought pricing and restrictions find that mandates and moral suasion can produce rapid reductions but that rebound follows when restrictions lift. Open questions concern long run elasticity, interactions between pricing and nonprice measures, and how smart metering data, combined with machine learning, can personalise interventions without compromising privacy or equity.</p>
 
 <h3>Institutions and Reallocation</h3>
-<p>Whether conserved water benefits other users depends on property rights and governance. Research compares water markets, administrative reallocation and polycentric arrangements, evaluating transaction costs, third-party effects and outcomes for rural communities. Environmental water acquisition programmes test whether conservation can be directed to restoring flows. Comparative institutional analysis across basins suggests that secure, well-defined rights to consumptive use, combined with monitoring, are prerequisites for effective reallocation.</p>
+<p>Whether conserved water benefits other users depends on property rights and governance. Research compares water markets, administrative reallocation and polycentric arrangements, evaluating transaction costs, third party effects and outcomes for rural communities. Environmental water acquisition programmes test whether conservation can be directed to restoring flows. Comparative institutional analysis across basins suggests that secure, well defined rights to consumptive use, combined with monitoring, are prerequisites for effective reallocation.</p>
 
 <h3>Climate and Equity</h3>
 <p>Climate change raises crop water demand and intensifies droughts, raising the stakes of conservation policy. Distributional analysis examines who bears the costs of conservation (through prices, fallowing or restrictions) and who benefits. Integrated assessment that links hydrology, agronomy, behaviour and institutions, with explicit attention to equity, is a key research need.</p>
 
 <h3>Methodological Directions</h3>
-<p>Advances will come from combining high-resolution metering and satellite data with causal inference methods, coupling hydrological and agent-based models, and long-term monitoring of conservation programmes beyond their initial evaluation periods, so that persistence and rebound can be measured directly.</p>
+<p>Advances will come from combining high resolution metering and satellite data with causal inference methods, coupling hydrological and agent based models, and long term monitoring of conservation programmes beyond their initial evaluation periods, so that persistence and rebound can be measured directly.</p>
 `,
       },
     },
@@ -166,7 +166,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What uses more water than anything else?',
         MIDDLE_SCHOOL: 'About what share of the fresh water people take worldwide do farms use?',
-        HIGH_SCHOOL: 'What is non-revenue water?',
+        HIGH_SCHOOL: 'What is nonrevenue water?',
         UNDERGRADUATE: 'What is consumptive use?',
         GRADUATE: 'What is a free rider in conservation programme evaluation?',
         PHD: 'What is socio-hydrology?',
@@ -177,13 +177,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Bottled water', 'Water a utility produces but does not bill', 'Free drinking fountains', 'Rainwater'],
         UNDERGRADUATE: ['Water sold to customers', 'Water evaporated, transpired or incorporated, no longer available downstream', 'Water returned to rivers', 'Water stored in tanks'],
         GRADUATE: ['Someone who rides bikes for free', 'A participant rewarded for an action they would have taken anyway', 'A utility worker', 'A customer who never pays'],
-        PHD: ['Water in social media', 'The study of co-evolving human and water systems', 'Hydropower economics', 'Ocean chemistry'],
+        PHD: ['Water in social media', 'The study of coevolving human and water systems', 'Hydropower economics', 'Ocean chemistry'],
       },
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'Farms use the most water, to grow our food.',
         MIDDLE_SCHOOL: 'Farms use about 70 percent of the fresh water people withdraw.',
-        HIGH_SCHOOL: 'Non-revenue water is produced but not billed, mostly due to leaks and meter errors.',
+        HIGH_SCHOOL: 'Nonrevenue water is produced but not billed, mostly due to leaks and meter errors.',
         UNDERGRADUATE: 'Consumptive use leaves the local system through evaporation, transpiration or products.',
         GRADUATE: 'Free riders would have acted without the incentive, so they inflate apparent savings.',
         PHD: 'Socio-hydrology studies how human and water systems shape each other over time.',
@@ -222,7 +222,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is drip irrigation?',
         MIDDLE_SCHOOL: 'What does a soil moisture sensor do?',
-        HIGH_SCHOOL: 'About how efficient are drip and micro-sprinkler systems?',
+        HIGH_SCHOOL: 'About how efficient are drip and microsprinkler systems?',
         UNDERGRADUATE: 'What is return flow?',
         GRADUATE: 'What does "demand hardening" mean?',
         PHD: 'What happens after drought restrictions are lifted, according to studies?',
@@ -239,7 +239,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Drip irrigation gives water drop by drop right at the roots.',
         MIDDLE_SCHOOL: 'Soil moisture sensors tell farmers when the soil is dry.',
-        HIGH_SCHOOL: 'Drip and micro-sprinklers deliver about 85 to 95 percent of water to crops.',
+        HIGH_SCHOOL: 'Drip and microsprinklers deliver about 85 to 95 percent of water to crops.',
         UNDERGRADUATE: 'Return flow is water that goes back to rivers or aquifers and can be reused.',
         GRADUATE: 'Once everyone is efficient, there is less easy water to cut in a crisis.',
         PHD: 'Studies find use rebounds after restrictions end.',
@@ -257,11 +257,11 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['A big flood', 'A snowstorm', 'A sunny afternoon', 'A long time with very little rain'],
-        MIDDLE_SCHOOL: ['Painting grass green', 'Planting more lawns', 'Mowing more often', 'Swapping grass lawns for low-water plants'],
+        MIDDLE_SCHOOL: ['Painting grass green', 'Planting more lawns', 'Mowing more often', 'Swapping grass lawns for low water plants'],
         HIGH_SCHOOL: ['Drip lines leak more', 'Farmers stop farming', 'Rain stops', 'Farmers may plant more acres with the saved water'],
         UNDERGRADUATE: ['−5 to −10', 'Exactly zero', '+1 to +2', '−0.1 to −0.4'],
         GRADUATE: ['They make water free', 'They require meters', 'They ban irrigation', 'Saving water can forfeit rights to it'],
-        PHD: ['No monitoring', 'Unclear rights', 'Open access with no rules', 'Secure, well-defined rights to consumptive use plus monitoring'],
+        PHD: ['No monitoring', 'Unclear rights', 'Open access with no rules', 'Secure, well defined rights to consumptive use plus monitoring'],
       },
       correctIndex: 3,
       explanation: {
@@ -279,7 +279,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does a water meter do?',
         MIDDLE_SCHOOL: 'How can cities and farmers work together in dry regions?',
         HIGH_SCHOOL: 'What do basins that want real savings pair with efficiency upgrades?',
-        UNDERGRADUATE: 'How are reductions in consumptive use often measured for urban-agricultural deals?',
+        UNDERGRADUATE: 'How are reductions in consumptive use often measured for urban agricultural deals?',
         GRADUATE: 'Which method compares changes over time in treated and comparison groups?',
         PHD: 'Which environmental policy tests whether conservation can restore river flows?',
       },
@@ -297,7 +297,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Cities can fund farm efficiency and share the water saved.',
         HIGH_SCHOOL: 'Caps on total use stop saved water from being used elsewhere.',
         UNDERGRADUATE: 'Satellites estimate evapotranspiration to measure consumptive use.',
-        GRADUATE: 'Difference-in-differences compares before-and-after changes against a comparison group.',
+        GRADUATE: 'Difference in differences compares before and after changes against a comparison group.',
         PHD: 'Environmental water acquisition directs conserved water to river flows.',
       },
     },

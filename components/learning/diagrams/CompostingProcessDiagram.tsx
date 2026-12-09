@@ -34,7 +34,7 @@ export function CompostingProcessDiagram({
     {
       id: 'thermophilic',
       name: 'Thermophilic Phase',
-      description: 'Hot composting! Temperature reaches 55-65°C (130-150°F). Pathogens destroyed.',
+      description: 'Hot composting! Temperature reaches 55 to 65°C (130 to 150°F). Pathogens destroyed.',
       icon: '🔥'
     },
     {
@@ -315,7 +315,7 @@ export function CompostingProcessDiagram({
 
         {/* Process Timeline */}
         <g transform="translate(220, 430)">
-          <text x="90" y="0" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#374151">Timeline: 2-6 months</text>
+          <text x="90" y="0" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#374151">Timeline: 2 to 6 months</text>
           <rect x="0" y="10" width="180" height="8" rx="4" fill="#E5E7EB"/>
           <motion.rect
             x="0"

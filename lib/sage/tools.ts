@@ -28,7 +28,7 @@ const ALL_SAGE_TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'search_products',
     description:
-      'Search the Project Exodus sustainable product directory. Returns matching published products with price, category, Exodus sustainability score (0-100, null if unscored), certifications and a link. Use whenever the user asks about buying, comparing or recommending products.',
+      'Search the Project Exodus sustainable product directory. Returns matching published products with price, category, Exodus sustainability score (0 to 100, null if unscored), certifications and a link. Use whenever the user asks about buying, comparing or recommending products.',
     input_schema: {
       type: 'object',
       properties: {
@@ -45,7 +45,7 @@ const ALL_SAGE_TOOLS: Anthropic.Beta.BetaTool[] = [
   {
     name: 'search_articles',
     description:
-      'Search published community articles on Project Exodus. Returns titles, excerpts and links. Use for questions where an in-depth article would help.',
+      'Search published community articles on Project Exodus. Returns titles, excerpts and links. Use for questions where an in depth article would help.',
     input_schema: {
       type: 'object',
       properties: {

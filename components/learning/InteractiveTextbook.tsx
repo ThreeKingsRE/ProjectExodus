@@ -416,7 +416,7 @@ function ImagePlaceholder({ caption }: { caption: string }) {
     <div className="my-8 p-8 rounded-2xl border-2 border-dashed border-[var(--border)] bg-[var(--muted)] text-center">
       <ImageIcon className="w-16 h-16 mx-auto text-theme-muted mb-4" />
       <p className="text-sm font-bold text-theme-muted">{caption}</p>
-      <p className="text-xs text-theme-muted mt-1">Image placeholder - Add your visual here</p>
+      <p className="text-xs text-theme-muted mt-1">Image placeholder, Add your visual here</p>
     </div>
   )
 }

@@ -16,7 +16,7 @@ The lesson follows three transitions and then draws out common patterns, includi
 
     sections: [
       {
-        title: 'The Wood-to-Coal Transition',
+        title: 'The Wood to Coal Transition',
         content: `Britain's shift from wood to coal (16th-18th centuries) was the first fossil fuel transition:
 
 **The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass-making). Timber for construction and ships.
@@ -40,7 +40,7 @@ At the global scale the transition was much slower. In Smil's account, coal and 
 One small clarification on the outcomes: the Royal Navy was coal-powered for most of the nineteenth century and relied on a worldwide network of coaling stations, but it began converting its warships to oil in the years just before the First World War. That switch is itself part of the next transition.`
       },
       {
-        title: 'The Coal-to-Oil Transition',
+        title: 'The Coal to Oil Transition',
         content: `The 20th century shift from coal to oil transformed modernity:
 
 **The Coal System**: Coal powered factories, trains, ships, and home heating. Coal mining employed millions. Coal regions held political power.
@@ -117,7 +117,7 @@ A worked example ties the patterns together. A town depends on a coal mine and a
     ],
 
     keyTakeaways: [
-      'Energy transitions are societal-scale system exits',
+      'Energy transitions are societal scale system exits',
       'Each transition has been faster than the previous',
       'Transitions create winners, losers, and unplanned consequences',
       'The current transition requires managed Exodology at unprecedented speed',
@@ -139,7 +139,7 @@ A worked example ties the patterns together. A town depends on a coal mine and a
         title: 'Energy and Civilization: A History',
         year: 2017,
         publisher: 'MIT Press',
-        relevance: 'A long history of how energy sources and converters have shaped human societies from foraging to the fossil-fuel age.',
+        relevance: 'A long history of how energy sources and converters have shaped human societies from foraging to the fossil fuel age.',
         url: 'https://openlibrary.org/works/OL20186754W'
       },
       {
@@ -160,10 +160,10 @@ A worked example ties the patterns together. A town depends on a coal mine and a
       },
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
-        relevance: 'Develops the multi-level perspective on socio-technical transitions used in the patterns section.',
+        relevance: 'Develops the multilevel perspective on socio technical transitions used in the patterns section.',
         url: 'https://openlibrary.org/works/OL9793139W'
       }
     ]
@@ -176,10 +176,10 @@ A worked example ties the patterns together. A town depends on a coal mine and a
     'Explain why global energy transitions have historically taken decades and what could speed the current one'
   ],
   keyTerms: [
-    { term: 'Energy Transition', definition: 'A long-term shift in the main sources and uses of energy in a society, together with the technologies, infrastructure and institutions built around them.' },
+    { term: 'Energy Transition', definition: 'A long term shift in the main sources and uses of energy in a society, together with the technologies, infrastructure and institutions built around them.' },
     { term: 'Primary Energy', definition: 'Energy in the form first taken from nature, such as coal, crude oil, natural gas, wood, sunlight or wind, before conversion into fuels or electricity.' },
     { term: 'Path Dependence', definition: 'A situation in which earlier choices make later options more limited or reversal more costly.' },
-    { term: 'Multi-Level Perspective', definition: 'A framework from transition studies that explains change through interactions between niches, established regimes and the wider landscape.' },
+    { term: 'Multi Level Perspective', definition: 'A framework from transition studies that explains change through interactions between niches, established regimes and the wider landscape.' },
     { term: 'Just Transition', definition: 'The principle that workers and communities dependent on a declining industry should be supported rather than left to bear the costs of change.' }
   ]
 }

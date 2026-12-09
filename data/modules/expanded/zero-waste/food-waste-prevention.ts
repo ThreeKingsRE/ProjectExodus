@@ -28,7 +28,7 @@ const expansion: ModuleExpansion = {
 <li>Help make a shopping list so your family buys only what you need.</li>
 <li>Put older food at the front of the fridge so it gets eaten first.</li>
 <li>Turn leftovers into something new, like veggie soup or banana pancakes.</li>
-<li>Use your senses: look and smell before deciding food is bad, and ask a grown-up.</li>
+<li>Use your senses: look and smell before deciding food is bad, and ask a grown up.</li>
 </ol>
 
 <h3>Hero Moves at School</h3>
@@ -39,7 +39,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Preventing Food Waste at Home, School and Beyond</h2>
-<p>A widely cited estimate from the United Nations is that roughly one-third of the food produced in the world is lost or wasted. That food used farmland, water, fuel and labor, and when it rots in landfills it releases methane. Preventing food waste is one of the most powerful everyday climate actions, because it saves all the resources that went into growing the food in the first place.</p>
+<p>A widely cited estimate from the United Nations is that roughly one third of the food produced in the world is lost or wasted. That food used farmland, water, fuel and labor, and when it rots in landfills it releases methane. Preventing food waste is one of the most powerful everyday climate actions, because it saves all the resources that went into growing the food in the first place.</p>
 
 <h3>Where Does Food Get Wasted?</h3>
 <p>Food can be lost at every step of its journey. On farms, some crops are left unharvested or rejected for looking odd. During storage and transport, food can spoil without good cooling. Stores may throw out food that is near its date. At home and in restaurants, people buy or cook too much and throw away the extra. In many wealthy countries, homes are one of the biggest sources of food waste.</p>
@@ -82,7 +82,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Portion distortion:</strong> serving sizes larger than people want to eat, leaving plate waste</li>
 <li><strong>Source reduction:</strong> preventing surplus food from being created in the first place</li>
 </ul>
-<p>In lower-income countries, losses tend to concentrate early in the chain, where storage and refrigeration are limited. In higher-income countries, more waste tends to happen at retail and in homes, where food is relatively cheap and abundant.</p>
+<p>In lower income countries, losses tend to concentrate early in the chain, where storage and refrigeration are limited. In higher income countries, more waste tends to happen at retail and in homes, where food is relatively cheap and abundant.</p>
 
 <h3>The Food Recovery Hierarchy</h3>
 <p>Environmental agencies use a hierarchy to rank options for dealing with surplus food, from most to least preferred:</p>
@@ -97,17 +97,17 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Interventions</h3>
 <table>
-<thead><tr><th>Intervention</th><th>Stage targeted</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Intervention</th><th>Stage targeted</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Selling imperfect produce</td><td>Farm and retail</td><td>Needs consumer acceptance and lower prices</td></tr>
 <tr><td>Standardized date labels</td><td>Retail and home</td><td>Requires industry and government coordination</td></tr>
 <tr><td>Smaller plates or trayless dining</td><td>Food service</td><td>Some diners may take more trips</td></tr>
 <tr><td>Donation programs</td><td>Retail and food service</td><td>Need transport, cold storage and liability protections</td></tr>
-<tr><td>Better storage and cooling</td><td>Post-harvest</td><td>Up-front cost and energy use</td></tr>
+<tr><td>Better storage and cooling</td><td>Postharvest</td><td>Up front cost and energy use</td></tr>
 </tbody>
 </table>
 
-<h3>Real-World Solutions</h3>
+<h3>Real World Solutions</h3>
 <p>Apps now connect restaurants and shops with customers who can buy surplus meals at a discount. Some countries have encouraged or required supermarkets to donate unsold edible food. Schools have cut plate waste by letting students serve themselves and by scheduling recess before lunch. At home, simple habits like a weekly fridge check and a designated "eat first" shelf can make a real difference.</p>
 `,
         UNDERGRADUATE: `
@@ -148,8 +148,8 @@ const expansion: ModuleExpansion = {
 <li>Define the boundary: kitchen preparation, plate waste, unsold stock or all three.</li>
 <li>Separate edible from inedible fractions and record food type.</li>
 <li>Weigh waste over a representative period, noting the cause of each discard.</li>
-<li>Estimate embodied impacts using food-specific factors.</li>
-<li>Rank causes by weight and impact, then pilot targeted fixes and re-measure.</li>
+<li>Estimate embodied impacts using food specific factors.</li>
+<li>Rank causes by weight and impact, then pilot targeted fixes and remeasure.</li>
 </ol>
 `,
         GRADUATE: `
@@ -174,14 +174,14 @@ const expansion: ModuleExpansion = {
 <tr><td>Donation mandates for retailers</td><td>Require surplus edible food to be donated</td><td>Needs recipient capacity and logistics</td></tr>
 <tr><td>Organics disposal bans</td><td>Make landfilling food more costly or illegal</td><td>Can push toward compost rather than prevention</td></tr>
 <tr><td>Tax incentives for donation</td><td>Lower the net cost of giving food</td><td>May favor large firms; cost to public budgets</td></tr>
-<tr><td>Date label standardization</td><td>Reduce confusion between safety and quality dates</td><td>Requires cross-sector agreement</td></tr>
+<tr><td>Date label standardization</td><td>Reduce confusion between safety and quality dates</td><td>Requires cross sector agreement</td></tr>
 <tr><td>Mandatory measurement and reporting</td><td>Makes waste visible to managers and the public</td><td>Reporting burden; risk of gaming</td></tr>
 <tr><td>Unfair trading practice rules</td><td>Limit last-minute order cancellations that push waste onto suppliers</td><td>Complex to enforce</td></tr>
 </tbody>
 </table>
 
 <h3>The Problem of Shifting Waste</h3>
-<p>Retailers can appear to reduce waste by pushing it upstream, for example by rejecting deliveries or imposing strict specifications that leave produce unharvested. Whole-chain measurement and supply contract reform help ensure that reported improvements are real rather than relocated.</p>
+<p>Retailers can appear to reduce waste by pushing it upstream, for example by rejecting deliveries or imposing strict specifications that leave produce unharvested. Whole chain measurement and supply contract reform help ensure that reported improvements are real rather than relocated.</p>
 
 <h3>Systemic Approaches</h3>
 <p>Systemic strategies coordinate actors around shared targets. Voluntary agreements bring retailers, manufacturers and hospitality firms together to measure and act, while a "target, measure, act" approach structures progress. Public procurement can require waste tracking in school and hospital catering. Redistribution, while valuable, should not be framed as a solution to food insecurity, which stems from poverty; relying on surplus can entrench charity in place of social policy.</p>
@@ -191,50 +191,50 @@ const expansion: ModuleExpansion = {
 <li>Establish a measured baseline using consistent definitions across the chain.</li>
 <li>Check for displacement of waste between stages or actors.</li>
 <li>Separate prevention outcomes from redistribution and recycling outcomes.</li>
-<li>Estimate environmental benefits using food-type-specific impact factors.</li>
-<li>Assess distributional effects on farmers, low-income consumers and food assistance systems.</li>
+<li>Estimate environmental benefits using food type specific impact factors.</li>
+<li>Assess distributional effects on farmers, low income consumers and food assistance systems.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Food Waste Quantification and Governance</h2>
-<p>Food waste research has expanded rapidly, yet basic questions remain unsettled: how much is wasted, where, why, and which interventions produce durable change. Doctoral work in this field engages measurement science, multi-level governance, and theories of transformation that go beyond incremental efficiency. This lesson surveys methods, contested questions and promising research directions.</p>
+<p>Food waste research has expanded rapidly, yet basic questions remain unsettled: how much is wasted, where, why, and which interventions produce durable change. Doctoral work in this field engages measurement science, multilevel governance, and theories of transformation that go beyond incremental efficiency. This lesson surveys methods, contested questions and promising research directions.</p>
 
 <h3>Quantification Challenges</h3>
 <ul>
 <li><strong>Definitional boundary:</strong> the choice of what counts as food waste, including whether inedible parts or redirected animal feed are included</li>
 <li><strong>Loss factor:</strong> an assumed percentage of food lost at a given stage, used in models when direct data are lacking</li>
-<li><strong>Measurement bias:</strong> systematic error such as under-reporting in diaries and surveys compared with direct weighing</li>
-<li><strong>Multi-level governance:</strong> coordination of policy across international, national, regional and local authorities and private actors</li>
+<li><strong>Measurement bias:</strong> systematic error such as under reporting in diaries and surveys compared with direct weighing</li>
+<li><strong>Multilevel governance:</strong> coordination of policy across international, national, regional and local authorities and private actors</li>
 <li><strong>Transformative intervention:</strong> a change that reshapes underlying system structures rather than improving efficiency within them</li>
 <li><strong>Rebound effect:</strong> savings from reduced waste being spent on additional consumption that offsets part of the environmental gain</li>
 </ul>
 <p>Global estimates rely heavily on loss factors and extrapolation from limited studies, so uncertainty ranges are wide. International indices for food loss and for food waste use different methodologies, making it hard to compare stages directly. Researchers increasingly argue for harmonized direct measurement and transparent uncertainty reporting.</p>
 
-<h3>Multi-Level Governance</h3>
+<h3>Multi Level Governance</h3>
 <p>Food waste governance spans global targets, national strategies, municipal collection systems and private supply chain standards. Coordination is difficult because responsibility is diffuse: no single actor controls the outcome, and actors at one stage can externalize waste onto others. Governance research examines how voluntary agreements, regulation and civil society interact, and whether private standards can be aligned with public goals.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Should surplus redistribution count as prevention?</td><td>It feeds people but may entrench overproduction and charity-based food systems</td></tr>
+<tr><td>Should surplus redistribution count as prevention?</td><td>It feeds people but may entrench overproduction and charity based food systems</td></tr>
 <tr><td>How large are rebound effects?</td><td>Estimates depend on spending patterns and what money saved is used for</td></tr>
-<tr><td>Is household behavior or system design the main driver?</td><td>Behavioral and practice-based explanations imply different interventions</td></tr>
+<tr><td>Is household behavior or system design the main driver?</td><td>Behavioral and practice based explanations imply different interventions</td></tr>
 <tr><td>Does packaging prevent more impact than it adds?</td><td>Net results vary by product, packaging type and use context</td></tr>
 </tbody>
 </table>
 
 <h3>Theories of Transformation</h3>
-<p>Incremental approaches improve efficiency within the current food system. Transformative perspectives ask whether abundance-oriented retail, low food prices that do not reflect environmental costs, and long supply chains structurally produce surplus. Practice theory studies household waste as an outcome of shopping, provisioning, cooking and caring routines shaped by work schedules and norms of hospitality. Sustainability transitions research examines how niche innovations, such as surplus food platforms, interact with incumbent regimes.</p>
+<p>Incremental approaches improve efficiency within the current food system. Transformative perspectives ask whether abundance oriented retail, low food prices that do not reflect environmental costs, and long supply chains structurally produce surplus. Practice theory studies household waste as an outcome of shopping, provisioning, cooking and caring routines shaped by work schedules and norms of hospitality. Sustainability transitions research examines how niche innovations, such as surplus food platforms, interact with incumbent regimes.</p>
 
 <h3>Methodological Directions</h3>
-<p>Promising methods include randomized and quasi-experimental field trials of interventions, smart bin and sensor data in food service, hybrid life cycle and input-output models linking waste to embodied impacts, and mixed methods designs combining measurement with ethnography. Each faces challenges in external validity, data access and the persistence of effects over time.</p>
+<p>Promising methods include randomized and quasi experimental field trials of interventions, smart bin and sensor data in food service, hybrid life cycle and input output models linking waste to embodied impacts, and mixed methods designs combining measurement with ethnography. Each faces challenges in external validity, data access and the persistence of effects over time.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Harmonized, direct measurement protocols with transparent uncertainty for national reporting.</li>
-<li>Long-term studies of whether intervention effects persist after initial novelty fades.</li>
-<li>Whole-chain analysis that detects displacement of waste between actors.</li>
+<li>Long term studies of whether intervention effects persist after initial novelty fades.</li>
+<li>Whole chain analysis that detects displacement of waste between actors.</li>
 <li>Integration of rebound effects into environmental assessments of waste prevention.</li>
 <li>Governance research on aligning private supply chain standards with public food waste targets.</li>
 </ol>
@@ -255,7 +255,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['Eat leftovers and plan meals', 'Throw away food with brown spots', 'Buy lots of extra food', 'Take a huge serving every time'],
-        MIDDLE_SCHOOL: ['Roughly one-third', 'Almost none', 'All of it', 'Only spoiled food'],
+        MIDDLE_SCHOOL: ['Roughly one third', 'Almost none', 'All of it', 'Only spoiled food'],
         HIGH_SCHOOL: ['Source reduction, preventing surplus in the first place', 'Composting', 'Landfilling', 'Incineration'],
         UNDERGRADUATE: ['At every stage, from harvest to households', 'Only in homes', 'Only in supermarkets', 'Only on farms'],
         GRADUATE: ['A change in how choices are presented that makes a behavior easier without restricting options', 'A legal ban with fines', 'A tax on all food', 'A rule forcing people to eat everything'],
@@ -264,7 +264,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Planning meals and eating leftovers means less good food ends up in the trash.',
-        MIDDLE_SCHOOL: 'A widely cited UN estimate is that roughly one-third of food produced is lost or wasted.',
+        MIDDLE_SCHOOL: 'A widely cited UN estimate is that roughly one third of food produced is lost or wasted.',
         HIGH_SCHOOL: 'The hierarchy puts prevention first, then feeding people, with landfill as the last resort.',
         UNDERGRADUATE: 'Losses happen in fields, storage and transport, and waste happens in retail, food service and homes.',
         GRADUATE: 'Nudges reshape choice architecture, such as plate size, to make less waste the easy option.',
@@ -276,7 +276,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What does a best before date tell you?',
         MIDDLE_SCHOOL: 'What is the difference between food loss and food waste?',
-        HIGH_SCHOOL: 'In higher-income countries, where does more food waste tend to happen?',
+        HIGH_SCHOOL: 'In higher income countries, where does more food waste tend to happen?',
         UNDERGRADUATE: 'Why does a kilogram of food wasted at home generally have a bigger footprint than one lost in the field?',
         GRADUATE: 'Why can donation mandates fall short on their own?',
         PHD: 'Why are global food waste estimates uncertain?',
@@ -291,7 +291,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 1,
       explanation: {
-        ELEMENTARY: 'Best before is about taste and quality. Food is often still fine after it, so look, smell and ask a grown-up.',
+        ELEMENTARY: 'Best before is about taste and quality. Food is often still fine after it, so look, smell and ask a grown up.',
         MIDDLE_SCHOOL: 'Food loss happens on farms and in transport; food waste happens later, in shops, restaurants and homes.',
         HIGH_SCHOOL: 'Where food is cheap and abundant, more waste tends to occur at retail and household stages.',
         UNDERGRADUATE: 'Embodied impacts accumulate along the chain, so later waste usually carries more.',
@@ -315,14 +315,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Rules about how clean kitchens must be', 'Rules about packaging colors', 'Retailer rules on produce size, shape and color that cause edible food to be rejected', 'Rules about food safety temperatures'],
         UNDERGRADUATE: ['They are too expensive', 'They measure waste too precisely', 'People tend to under-report how much they waste', 'They only count inedible parts'],
         GRADUATE: ['Selling more food to customers', 'Building bigger stores', 'Pushing waste onto suppliers through rejected deliveries or strict specifications', 'Donating all surplus'],
-        PHD: ['Redistribution never feeds anyone', 'Redistribution is always illegal', 'It feeds people but may entrench overproduction and charity-based food systems', 'It has no environmental effect'],
+        PHD: ['Redistribution never feeds anyone', 'Redistribution is always illegal', 'It feeds people but may entrench overproduction and charity based food systems', 'It has no environmental effect'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Brown spots mean the banana is extra sweet, great for smoothies and baking!',
         MIDDLE_SCHOOL: 'Share tables let unwanted but good food find someone who will eat it.',
-        HIGH_SCHOOL: 'Cosmetic standards reject odd-looking but edible produce, causing waste early in the chain.',
-        UNDERGRADUATE: 'Self-reported surveys consistently show less waste than direct weighing.',
+        HIGH_SCHOOL: 'Cosmetic standards reject odd looking but edible produce, causing waste early in the chain.',
+        UNDERGRADUATE: 'Self reported surveys consistently show less waste than direct weighing.',
         GRADUATE: 'Waste can be moved to suppliers, making retail figures look better without real reduction.',
         PHD: 'Redistribution helps but may treat symptoms rather than the causes of surplus and food insecurity.',
       },
@@ -371,12 +371,12 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Landfill or incineration', 'Source reduction', 'Feeding hungry people', 'Composting'],
         UNDERGRADUATE: ['Define the boundary of what will be measured', 'Buy new trash cans', 'Publish the results', 'Stop serving food'],
         GRADUATE: ['Food insecurity stems from poverty, which requires social policy', 'Donated food is always unsafe', 'Food banks waste all donations', 'Food insecurity does not exist'],
-        PHD: ['A change that reshapes underlying system structures, not just efficiency', 'A small tweak to bin labels', 'A one-day campaign', 'Ignoring the food system'],
+        PHD: ['A change that reshapes underlying system structures, not just efficiency', 'A small tweak to bin labels', 'A one day campaign', 'Ignoring the food system'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Food banks collect extra food and share it with families who need it.',
-        MIDDLE_SCHOOL: 'Odd-shaped or marked produce tastes just as good and should not be wasted.',
+        MIDDLE_SCHOOL: 'Odd shaped or marked produce tastes just as good and should not be wasted.',
         HIGH_SCHOOL: 'Landfill and incineration are last resorts after prevention, donation and other uses.',
         UNDERGRADUATE: 'Defining the boundary decides whether you measure preparation, plate or unsold food.',
         GRADUATE: 'Surplus food helps, but hunger is driven by poverty and needs structural responses.',

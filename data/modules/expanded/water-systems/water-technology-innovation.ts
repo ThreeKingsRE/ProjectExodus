@@ -38,7 +38,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>You Can Be a Water Inventor</h3>
-<p>You do not need a big lab to start. Try making a simple filter with a grown-up using sand, small stones and a cloth, and watch muddy water get clearer (but never drink it!). Draw a machine that could save water at home. Every great invention starts with someone asking, "How could this be better?"</p>
+<p>You do not need a big lab to start. Try making a simple filter with a grown up using sand, small stones and a cloth, and watch muddy water get clearer (but never drink it!). Draw a machine that could save water at home. Every great invention starts with someone asking, "How could this be better?"</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Smarter Water: New Technology at Work</h2>
@@ -79,25 +79,25 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Water Tech Innovation: Sensors, AI and Advanced Treatment</h2>
-<p>Water systems face aging pipes, growing cities, droughts, new pollutants and tight budgets. A wave of innovation is changing how water is measured, managed and cleaned. This lesson looks at three areas, digital monitoring, artificial intelligence and advanced treatment, and at the trade-offs that decide whether a new technology actually improves people's lives.</p>
+<p>Water systems face aging pipes, growing cities, droughts, new pollutants and tight budgets. A wave of innovation is changing how water is measured, managed and cleaned. This lesson looks at three areas, digital monitoring, artificial intelligence and advanced treatment, and at the trade offs that decide whether a new technology actually improves people's lives.</p>
 
 <h3>Smart Sensors and the Digital Network</h3>
-<p>Low-cost sensors and wireless communication allow utilities to see what happens across a network in near real time, instead of relying on occasional manual checks.</p>
+<p>Low cost sensors and wireless communication allow utilities to see what happens across a network in near real time, instead of relying on occasional manual checks.</p>
 <ul>
 <li><strong>Internet of Things:</strong> networks of connected devices that collect and share data automatically</li>
 <li><strong>Acoustic leak detection:</strong> using sensors that pick up the sound of water escaping from pressurized pipes</li>
-<li><strong>Non-revenue water:</strong> water that is treated and pumped but lost to leaks, theft or metering errors before billing</li>
+<li><strong>Nonrevenue water:</strong> water that is treated and pumped but lost to leaks, theft or metering errors before billing</li>
 <li><strong>Digital twin:</strong> a computer model of a real water system that is updated with live data</li>
 <li><strong>Atmospheric water generation:</strong> extracting water from humid air by cooling it or using moisture-absorbing materials</li>
 </ul>
-<p>Many utilities lose a significant share of their treated water as non-revenue water, so finding leaks faster saves water, energy and money at once.</p>
+<p>Many utilities lose a significant share of their treated water as nonrevenue water, so finding leaks faster saves water, energy and money at once.</p>
 
 <h3>Artificial Intelligence</h3>
-<p>Machine-learning programs look for patterns in large datasets. In water systems, they can forecast demand to schedule pumping, flag sensor readings that suggest a pipe burst or contamination event, and predict which old pipes are most likely to fail so repairs are prioritized. AI is only as good as its data: missing, biased or poor-quality data can lead to wrong predictions, so human operators still need to check and interpret results.</p>
+<p>Machine learning programs look for patterns in large datasets. In water systems, they can forecast demand to schedule pumping, flag sensor readings that suggest a pipe burst or contamination event, and predict which old pipes are most likely to fail so repairs are prioritized. AI is only as good as its data: missing, biased or poor quality data can lead to wrong predictions, so human operators still need to check and interpret results.</p>
 
 <h3>Advanced Treatment</h3>
 <table>
-<thead><tr><th>Technology</th><th>What it does</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Technology</th><th>What it does</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Membrane filtration</td><td>Physically removes particles, microbes and, with reverse osmosis, dissolved salts</td><td>Membranes foul and need cleaning; reverse osmosis uses energy and produces concentrate</td></tr>
 <tr><td>Ultraviolet disinfection</td><td>Uses UV light to inactivate microbes without adding chemicals</td><td>Needs clear water and electricity; leaves no lasting residual in pipes</td></tr>
@@ -108,13 +108,13 @@ const expansion: ModuleExpansion = {
 <p>Researchers are especially focused on contaminants that conventional plants were not designed for, such as certain persistent industrial chemicals and pharmaceuticals.</p>
 
 <h3>Why Good Ideas Can Fail</h3>
-<p>Water utilities are often public, risk-averse and focused on safety, with tight budgets and infrastructure designed to last decades. A new technology must prove it is reliable, affordable to run, compatible with existing systems and acceptable to regulators. Data privacy and cybersecurity are also real concerns once systems become connected.</p>
+<p>Water utilities are often public, risk averse and focused on safety, with tight budgets and infrastructure designed to last decades. A new technology must prove it is reliable, affordable to run, compatible with existing systems and acceptable to regulators. Data privacy and cybersecurity are also real concerns once systems become connected.</p>
 
 <h3>Innovation That Helps Everyone</h3>
 <ol>
-<li><strong>Match the context:</strong> a solar-powered treatment unit may suit a remote village better than a high-tech plant.</li>
+<li><strong>Match the context:</strong> a solar powered treatment unit may suit a remote village better than a high tech plant.</li>
 <li><strong>Plan for maintenance:</strong> devices need spare parts, power and trained local technicians.</li>
-<li><strong>Combine high and low tech:</strong> sensors work best alongside nature-based solutions and good management.</li>
+<li><strong>Combine high and low tech:</strong> sensors work best alongside nature based solutions and good management.</li>
 <li><strong>Include users:</strong> communities, including Indigenous and rural communities, should help shape tools meant for them.</li>
 </ol>
 `,
@@ -137,23 +137,23 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Trend</th><th>Examples</th><th>Value driver</th></tr></thead>
 <tbody>
 <tr><td>Digitalization</td><td>Smart metering, network sensors, analytics platforms, digital twins</td><td>Lower losses, better asset management, faster response</td></tr>
-<tr><td>Decentralization</td><td>Building-scale reuse, point-of-use treatment, modular plants</td><td>Flexibility and service where central networks do not reach</td></tr>
+<tr><td>Decentralization</td><td>Building scale reuse, point of use treatment, modular plants</td><td>Flexibility and service where central networks do not reach</td></tr>
 <tr><td>Resource recovery</td><td>Biogas, nutrient recovery from wastewater, water reuse</td><td>Turning waste streams into revenue or offsets</td></tr>
 <tr><td>Advanced separation</td><td>Improved membranes, electrochemical treatment</td><td>Treating difficult contaminants and alternative sources</td></tr>
-<tr><td>Energy efficiency</td><td>Variable-speed pumps, optimized aeration</td><td>Lower operating costs and emissions</td></tr>
+<tr><td>Energy efficiency</td><td>Variable speed pumps, optimized aeration</td><td>Lower operating costs and emissions</td></tr>
 </tbody>
 </table>
 
 <h3>Why Water Is Hard for Startups</h3>
-<p>Several structural features slow adoption. Water is typically underpriced relative to its full cost, which weakens the financial case for savings. Most customers are public or regulated utilities that are fragmented into many small units, each with its own procurement rules and limited staff to evaluate new products. Failure has public-health consequences, so utilities value proven references, yet a new technology cannot gain references without first being adopted. Infrastructure has long lifetimes, so replacement windows are infrequent. Sales cycles are therefore long, which strains startups that depend on venture funding expecting fast growth.</p>
+<p>Several structural features slow adoption. Water is typically underpriced relative to its full cost, which weakens the financial case for savings. Most customers are public or regulated utilities that are fragmented into many small units, each with its own procurement rules and limited staff to evaluate new products. Failure has public health consequences, so utilities value proven references, yet a new technology cannot gain references without first being adopted. Infrastructure has long lifetimes, so replacement windows are infrequent. Sales cycles are therefore long, which strains startups that depend on venture funding expecting fast growth.</p>
 
 <h3>Quantitative Reasoning in Words</h3>
-<p>Consider a leak-detection service. Its value depends on the volume of water saved multiplied by the marginal cost of producing that water, plus avoided energy, damage and repair costs. In a utility with cheap, abundant water, saved volumes are worth little, so the business case rests on avoiding bursts and road damage. In a water-scarce city facing costly new supply, the same saved volume may be worth many times more. The same technology can thus be uneconomic in one place and compelling in another.</p>
+<p>Consider a leak detection service. Its value depends on the volume of water saved multiplied by the marginal cost of producing that water, plus avoided energy, damage and repair costs. In a utility with cheap, abundant water, saved volumes are worth little, so the business case rests on avoiding bursts and road damage. In a water scarce city facing costly new supply, the same saved volume may be worth many times more. The same technology can thus be uneconomic in one place and compelling in another.</p>
 
 <h3>Pathways to Market</h3>
 <ol>
 <li>Validate the technology at increasing readiness levels, from lab to pilot to full scale.</li>
-<li>Find an early-adopter utility or industrial customer willing to host a pilot.</li>
+<li>Find an early adopter utility or industrial customer willing to host a pilot.</li>
 <li>Use independent verification and shared testbeds to build credible performance data.</li>
 <li>Consider business models such as service contracts or shared savings that reduce upfront cost for customers.</li>
 <li>Partner with established engineering firms or equipment suppliers for scale and distribution.</li>
@@ -185,44 +185,44 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Lever</th><th>Mechanism</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Research grants</td><td>Fund early-stage science and engineering</td><td>Can stall at the prototype stage without demand</td></tr>
+<tr><td>Research grants</td><td>Fund early stage science and engineering</td><td>Can stall at the prototype stage without demand</td></tr>
 <tr><td>Performance standards</td><td>Require outcomes such as contaminant limits or loss reduction</td><td>Strong driver, but can lock in incumbent technologies if written too prescriptively</td></tr>
-<tr><td>Full-cost pricing</td><td>Makes efficiency and reuse financially attractive</td><td>Affordability concerns require targeted support for low-income users</td></tr>
+<tr><td>Full cost pricing</td><td>Makes efficiency and reuse financially attractive</td><td>Affordability concerns require targeted support for low income users</td></tr>
 <tr><td>Shared testbeds and verification</td><td>Provide independent performance data</td><td>Need sustained funding and recognition by regulators</td></tr>
 <tr><td>Innovation procurement</td><td>Lets utilities buy outcomes and share risk</td><td>Requires procurement skills and legal flexibility</td></tr>
 </tbody>
 </table>
 
 <h3>Technology Transfer in Practice</h3>
-<p>Transfer from universities typically runs through patents, licensing, spin-out companies and collaborative research with utilities. Barriers include misaligned timelines between academic and utility priorities, ownership disputes over intellectual property, and research designed without operator input. Co-design, where utilities help frame problems from the start, improves the odds that results are usable. International transfer raises further issues: technologies designed for well-funded, centralized systems may not suit places with intermittent power, limited spare parts or informal settlements, and licensing terms can affect affordability.</p>
+<p>Transfer from universities typically runs through patents, licensing, spin out companies and collaborative research with utilities. Barriers include misaligned timelines between academic and utility priorities, ownership disputes over intellectual property, and research designed without operator input. Codesign, where utilities help frame problems from the start, improves the odds that results are usable. International transfer raises further issues: technologies designed for well funded, centralized systems may not suit places with intermittent power, limited spare parts or informal settlements, and licensing terms can affect affordability.</p>
 
 <h3>Scaling Strategies</h3>
-<p>Scaling is not simply copying a pilot many times. It involves institutional change, workforce training, supply chains and financing. Common approaches include utility consortia that pool demand and share evaluation costs, standardized data formats that let digital tools work across systems, and output-based financing that pays for verified results. Utilities with low absorptive capacity, often small and rural systems, risk being left behind, widening service gaps unless programs target them specifically.</p>
+<p>Scaling is not simply copying a pilot many times. It involves institutional change, workforce training, supply chains and financing. Common approaches include utility consortia that pool demand and share evaluation costs, standardized data formats that let digital tools work across systems, and output based financing that pays for verified results. Utilities with low absorptive capacity, often small and rural systems, risk being left behind, widening service gaps unless programs target them specifically.</p>
 
 <h3>Governance Risks of Digital Water</h3>
-<p>Connected systems raise questions of cybersecurity, data ownership, vendor lock-in and privacy of household consumption data. Governance frameworks should address who owns operational data, how interoperability is ensured, and how critical systems remain safe if digital tools fail.</p>
+<p>Connected systems raise questions of cybersecurity, data ownership, vendor lock in and privacy of household consumption data. Governance frameworks should address who owns operational data, how interoperability is ensured, and how critical systems remain safe if digital tools fail.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Is the policy mix balanced between technology push and demand pull?</li>
 <li>Do regulations specify outcomes rather than particular technologies where possible?</li>
 <li>Are risks of early adoption shared between vendors, utilities and public funders?</li>
-<li>Do programs build capacity in small and under-resourced utilities?</li>
-<li>Are equity, data governance and long-term maintenance built into scaling plans?</li>
+<li>Do programs build capacity in small and under resourced utilities?</li>
+<li>Are equity, data governance and long term maintenance built into scaling plans?</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers: Emerging Technologies, Adoption Barriers and Innovation Systems</h2>
-<p>Doctoral-level inquiry into water innovation spans materials science, process engineering, data science and the social science of technological change. The core research problem is twofold: developing technologies that perform better across energy, cost and contaminant removal, and understanding why the sector adopts them slowly and unevenly. This lesson surveys emerging technologies, theoretical lenses on adoption and open methodological questions.</p>
+<p>Doctoral level inquiry into water innovation spans materials science, process engineering, data science and the social science of technological change. The core research problem is twofold: developing technologies that perform better across energy, cost and contaminant removal, and understanding why the sector adopts them slowly and unevenly. This lesson surveys emerging technologies, theoretical lenses on adoption and open methodological questions.</p>
 
 <h3>Emerging Technology Areas</h3>
 <ul>
-<li><strong>Bio-inspired materials:</strong> materials designed by imitating natural structures, such as water-repellent leaf surfaces or fog-collecting textures</li>
-<li><strong>Sorbent-based water harvesting:</strong> extracting water from air using porous materials such as metal-organic frameworks that absorb and release moisture</li>
+<li><strong>Bio inspired materials:</strong> materials designed by imitating natural structures, such as water repellent leaf surfaces or fog collecting textures</li>
+<li><strong>Sorbent based water harvesting:</strong> extracting water from air using porous materials such as metal-organic frameworks that absorb and release moisture</li>
 <li><strong>Electrochemical treatment:</strong> using electrical potential to remove ions or degrade pollutants without large chemical inputs</li>
 <li><strong>Selective separation:</strong> membranes or processes engineered to remove or recover specific solutes rather than all dissolved substances</li>
 <li><strong>Persistent contaminant destruction:</strong> processes aiming to break down highly stable chemicals rather than only transferring them to another waste stream</li>
-<li><strong>Physics-informed machine learning:</strong> data-driven models constrained by physical laws to improve prediction where data are sparse</li>
+<li><strong>Physics informed machine learning:</strong> data-driven models constrained by physical laws to improve prediction where data are sparse</li>
 </ul>
 <p>Laboratory performance does not guarantee field success. Fouling, scaling, material stability, manufacturing cost and the fate of concentrated residuals are recurring issues when emerging technologies are tested on real water.</p>
 
@@ -232,17 +232,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Diffusion of innovations</td><td>Attributes of innovations and adopters</td><td>Trialability and observability matter where failure is risky</td></tr>
 <tr><td>Technological innovation systems</td><td>Functions such as knowledge creation, legitimacy and market formation</td><td>Identifies which system function is blocking progress</td></tr>
-<tr><td>Multi-level perspective</td><td>Interaction of niches, regimes and wider landscape pressures</td><td>Centralized infrastructure regimes resist decentralized niches until pressures such as drought open windows</td></tr>
-<tr><td>Path dependence and lock-in</td><td>How past investments constrain future options</td><td>Long-lived networks and standards favor incremental change</td></tr>
+<tr><td>Multilevel perspective</td><td>Interaction of niches, regimes and wider landscape pressures</td><td>Centralized infrastructure regimes resist decentralized niches until pressures such as drought open windows</td></tr>
+<tr><td>Path dependence and lock in</td><td>How past investments constrain future options</td><td>Long lived networks and standards favor incremental change</td></tr>
 </tbody>
 </table>
 
 <h3>Methodological Challenges</h3>
-<p>Evaluating innovations rigorously is difficult. Pilots are small, context-specific and often evaluated by their proponents, limiting generalizability. Techno-economic analysis and life-cycle assessment depend on assumptions about scale, energy mix and lifetime that can reverse conclusions. Comparing a mature incumbent with an immature alternative raises the problem of learning curves: costs may fall with deployment, but projecting how much is uncertain. Causal evaluation of digital tools is complicated by simultaneous organizational changes. Mixed methods, including case comparisons, field experiments where ethical and feasible, and longitudinal studies, are increasingly used.</p>
+<p>Evaluating innovations rigorously is difficult. Pilots are small, context specific and often evaluated by their proponents, limiting generalizability. Techno economic analysis and life cycle assessment depend on assumptions about scale, energy mix and lifetime that can reverse conclusions. Comparing a mature incumbent with an immature alternative raises the problem of learning curves: costs may fall with deployment, but projecting how much is uncertain. Causal evaluation of digital tools is complicated by simultaneous organizational changes. Mixed methods, including case comparisons, field experiments where ethical and feasible, and longitudinal studies, are increasingly used.</p>
 
 <h3>Contested Questions</h3>
 <ol>
-<li>Should innovation priority go to high-tech advances or to diffusing proven, simple technologies to unserved populations?</li>
+<li>Should innovation priority go to high tech advances or to diffusing proven, simple technologies to unserved populations?</li>
 <li>Does decentralization improve resilience and equity, or fragment responsibility and quality oversight?</li>
 <li>How should the environmental burden of residuals, such as brine or contaminant concentrates, be counted in technology comparisons?</li>
 <li>Does digitalization empower utilities or create new dependencies on proprietary platforms?</li>
@@ -252,7 +252,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Durable, scalable materials that maintain performance in complex real waters.</li>
 <li>Treatment trains that destroy persistent contaminants with acceptable energy demand.</li>
-<li>Standardized protocols for reporting field performance and costs to enable meta-analysis.</li>
+<li>Standardized protocols for reporting field performance and costs to enable meta analysis.</li>
 <li>Innovation system studies comparing countries and utility structures.</li>
 <li>Participatory design methods that integrate local and Indigenous knowledge with consent and shared benefit.</li>
 </ol>
@@ -275,7 +275,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Measure things about water, like how much is flowing or how clean it is', 'Make rain fall from the sky', 'Catch fish in rivers', 'Paint the pipes blue'],
         MIDDLE_SCHOOL: ['A meter that tracks water use frequently and sends the data automatically', 'A meter that must be read by hand once a year', 'A ruler for measuring pipes', 'A meter that measures electricity only'],
         HIGH_SCHOOL: ['Extracting water from humid air by cooling it or using absorbing materials', 'Predicting tomorrow\'s weather', 'Studying the layers of the atmosphere', 'Pumping water into clouds'],
-        UNDERGRADUATE: ['A program that mentors and funds early-stage water companies', 'A pump that makes water flow faster', 'A chemical that speeds up treatment', 'A tax on water startups'],
+        UNDERGRADUATE: ['A program that mentors and funds early stage water companies', 'A pump that makes water flow faster', 'A chemical that speeds up treatment', 'A tax on water startups'],
         GRADUATE: ['Moving knowledge and inventions from research into products and practical use', 'Moving water between two river basins', 'Transferring ownership of a utility', 'Sending data between two computers'],
         PHD: ['Materials designed by imitating natural structures', 'Only materials made from living organisms', 'Materials that cannot be manufactured', 'Any material found in a laboratory'],
       },
@@ -284,8 +284,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Sensors measure water, like how much is flowing and how clean it is, so people can look after it.',
         MIDDLE_SCHOOL: 'Smart meters record use often and send the data automatically, helping spot leaks and bill accurately.',
         HIGH_SCHOOL: 'Atmospheric water generators pull water out of humid air, though they use a lot of energy.',
-        UNDERGRADUATE: 'Accelerators mentor and fund early-stage companies and connect them with customers.',
-        GRADUATE: 'Technology transfer moves research results into products and real-world use through licensing, spin-outs and collaboration.',
+        UNDERGRADUATE: 'Accelerators mentor and fund early stage companies and connect them with customers.',
+        GRADUATE: 'Technology transfer moves research results into products and real world use through licensing, spin outs and collaboration.',
         PHD: 'Bio-inspired materials copy natural structures such as water-repellent leaves or fog-collecting surfaces.',
       },
     },
@@ -294,9 +294,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How do some desert beetles inspire inventors?',
         MIDDLE_SCHOOL: 'What is a prototype?',
-        HIGH_SCHOOL: 'What is non-revenue water?',
+        HIGH_SCHOOL: 'What is nonrevenue water?',
         UNDERGRADUATE: 'What is the "valley of death" in technology development?',
-        GRADUATE: 'What is a demand-pull policy?',
+        GRADUATE: 'What is a demand pull policy?',
         PHD: 'What does the multi-level perspective suggest about decentralized water technologies?',
       },
       options: {
@@ -311,7 +311,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Some desert beetles collect fog drops on their backs, and scientists copy this idea.',
         MIDDLE_SCHOOL: 'A prototype is an early model used to test and improve an idea before it is used widely.',
-        HIGH_SCHOOL: 'Non-revenue water is water that was treated and pumped but lost before customers were billed.',
+        HIGH_SCHOOL: 'Nonrevenue water is water that was treated and pumped but lost before customers were billed.',
         UNDERGRADUATE: 'Many startups struggle to find money between a working prototype and their first real sales.',
         GRADUATE: 'Demand pull creates markets for innovation through standards, pricing and public purchasing.',
         PHD: 'Established centralized systems resist change until outside pressures create openings for niche innovations.',
@@ -351,7 +351,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'How can air give us water?',
         MIDDLE_SCHOOL: 'When does an invention become an innovation?',
         HIGH_SCHOOL: 'What is a digital twin?',
-        UNDERGRADUATE: 'Why can the same leak-detection technology be worth more in one city than another?',
+        UNDERGRADUATE: 'Why can the same leak detection technology be worth more in one city than another?',
         GRADUATE: 'Why can prescriptive standards slow innovation?',
         PHD: 'Why do learning curves complicate comparing new and mature technologies?',
       },
@@ -368,7 +368,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Air holds invisible water that turns into drops when it cools, like on a cold glass.',
         MIDDLE_SCHOOL: 'An invention becomes an innovation once people actually put it to use.',
         HIGH_SCHOOL: 'A digital twin is a live computer model that mirrors what is happening in the real system.',
-        UNDERGRADUATE: 'In a water-scarce city with costly new supply, each saved cubic meter is worth much more.',
+        UNDERGRADUATE: 'In a water scarce city with costly new supply, each saved cubic meter is worth much more.',
         GRADUATE: 'Rules that name a specific technology make it hard for better alternatives to compete.',
         PHD: 'An immature option may become cheaper with experience, but projecting that decline is uncertain.',
       },
@@ -387,7 +387,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Catches dirt and lets cleaner water pass through', 'Makes water hotter', 'Turns water into juice', 'Makes water disappear'],
         MIDDLE_SCHOOL: ['Because safe drinking water is very important, so tools must be proven first', 'Because pilots are just for fun', 'Because tests make water taste better', 'Because new tools are always free'],
         HIGH_SCHOOL: ['Uses UV light to inactivate microbes without adding chemicals', 'Adds salt to the water', 'Heats water until it boils away', 'Turns water into ice'],
-        UNDERGRADUATE: ['Utilities are fragmented, risk-averse and use formal procurement with long-lived assets', 'Startups refuse to sell', 'Water has no customers', 'Laws ban all purchases'],
+        UNDERGRADUATE: ['Utilities are fragmented, risk averse and use formal procurement with long lived assets', 'Startups refuse to sell', 'Water has no customers', 'Laws ban all purchases'],
         GRADUATE: ['They often have low absorptive capacity, with limited staff and funds to evaluate and adopt new tools', 'They have too much money', 'They do not need water services', 'They are always first to adopt'],
         PHD: ['Which system function, such as legitimacy or market formation, is blocking progress', 'The exact price of every product', 'Only the chemistry of a membrane', 'The weather in a given year'],
       },

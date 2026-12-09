@@ -774,7 +774,7 @@ We support MLA, APA, and Chicago citation formats."
                   <span className="flex-1">
                     <span className="text-theme-primary">Tip:</span>{' '}
                     <span className="text-[var(--foreground)]">.docx</span>
-                    <span className="text-theme-muted"> preserves footnotes, headers, lists, and links best — </span>
+                    <span className="text-theme-muted"> preserves footnotes, headers, lists, and links best, </span>
                     <span className="text-theme-primary underline">how to convert →</span>
                   </span>
                 </summary>
@@ -876,7 +876,7 @@ We support MLA, APA, and Chicago citation formats."
                     Add images in the editor after parsing via upload or URL. JPEG, PNG, and WebP supported.
                   </p>
                 </div>
-                <h4 className="font-semibold text-[var(--foreground)] mb-3 text-sm">Citation Formats (auto-detected)</h4>
+                <h4 className="font-semibold text-[var(--foreground)] mb-3 text-sm">Citation Formats (auto detected)</h4>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div className="p-4 bg-[var(--background)] rounded-lg">
                     <h4 className="font-bold text-[var(--foreground)] mb-2">MLA</h4>
@@ -1118,7 +1118,7 @@ We support MLA, APA, and Chicago citation formats."
                               <Textarea
                                 value={articleData.correctionsNote}
                                 onChange={(e) => setArticleData(prev => ({ ...prev, correctionsNote: e.target.value.slice(0, 1500) }))}
-                                placeholder="e.g. Corrected the figure cited in para 3 (was 47%, should be 74%) — 2024-03-15"
+                                placeholder="e.g. Corrected the figure cited in para 3 (was 47%, should be 74%), 2024-03-15"
                                 rows={4}
                                 className="text-sm"
                               />
@@ -1213,7 +1213,7 @@ const PUBLISH_LAYOUT_ANNOTATIONS: GuideAnnotation[] = [
   {
     id: 'tags',
     label: 'Tags',
-    description: 'Comma-separated. Helps readers find the article via search and topic pages.',
+    description: 'Comma separated. Helps readers find the article via search and topic pages.',
     side: 'left',
   },
 ]

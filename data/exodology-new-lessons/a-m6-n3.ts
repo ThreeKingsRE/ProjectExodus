@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 'a-m6-n3',
-  title: 'Re-entry Planning',
+  title: 'Reentry Planning',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -14,7 +14,7 @@ This lesson builds on Transition Path Design, which advised designing fallback p
 
     sections: [
       {
-        title: 'Why Re-entry Belongs in Exit Planning',
+        title: 'Why Reentry Belongs in Exit Planning',
         content: `Planning a way back can look like a lack of commitment. In practice, it does the opposite. People who know they can return if things go wrong are often able to take larger, more thoughtful steps, because a single failure will not be catastrophic.
 
 Several principles from earlier in the curriculum point in the same direction:
@@ -79,7 +79,7 @@ Exodology's commitment to ethical exit implies a commitment to dignified return.
 William Bridges, writing about personal transitions, emphasized that every transition begins with an ending that has to be acknowledged. Re-entry is a transition too. Taking time to recognize what was attempted, what was learned and what was lost helps people move forward rather than carry the experience as a private failure.`
       },
       {
-        title: 'Collective Re-entry: Winding Down an Alternative Well',
+        title: 'Collective Reentry: Winding Down an Alternative Well',
         content: `When an alternative serving many people cannot continue, re-entry becomes a collective process, and the ethical stakes rise. An energy cooperative closing, a food network dissolving or a mutual aid group ending all leave people who had come to depend on them.
 
 The principle is the one at the heart of Exodology: a managed exit is better than collapse. Here, it is the alternative itself that needs a managed exit. Elements of an orderly wind-down include:
@@ -113,11 +113,11 @@ Finally, re-entry may be a stage rather than an end point. Many people who retur
     ],
 
     keyTakeaways: [
-      'Re-entry planning supports exit capability by keeping exits reversible, in line with the Principle of Precaution',
+      'Reentry planning supports exit capability by keeping exits reversible, in line with the Principle of Precaution',
       'Identify the costs of returning before leaving, and choose deliberately which bridges to keep',
       'Set re-entry triggers in advance to guard against both premature return and escalation of commitment',
       'Dignified return requires normalizing re-entry and separating the person from the failed alternative',
-      'When a collective alternative ends, a managed wind-down that protects essential needs and the vulnerable is the ethical standard'
+      'When a collective alternative ends, a managed wind down that protects essential needs and the vulnerable is the ethical standard'
     ],
 
     references: [
@@ -148,18 +148,18 @@ Finally, re-entry may be a stage rather than an end point. Many people who retur
     ]
   },
   learningObjectives: [
-    'Explain why re-entry planning strengthens rather than undermines exit capability',
+    'Explain why reentry planning strengthens rather than undermines exit capability',
     'Identify the costs and conditions of returning to a system before leaving it',
-    'Design re-entry triggers that distinguish partial, temporary and full re-entry',
+    'Design reentry triggers that distinguish partial, temporary and full reentry',
     'Apply principles of dignity and residual duty to individual and collective return',
-    'Plan an orderly wind-down of a collective alternative that protects essential needs and vulnerable members'
+    'Plan an orderly wind down of a collective alternative that protects essential needs and vulnerable members'
   ],
   keyTerms: [
     { term: 'Re-entry', definition: 'A planned return to a system, in whole or in part, after an exit has not worked or circumstances have changed.' },
-    { term: 'Re-entry Trigger', definition: 'A condition, agreed in advance, that prompts a decision about returning to a system.' },
-    { term: 'Re-entry Cost', definition: 'The fees, waiting periods, lost status, documentation and relationships required to rejoin a system after leaving it.' },
+    { term: 'Reentry Trigger', definition: 'A condition, agreed in advance, that prompts a decision about returning to a system.' },
+    { term: 'Reentry Cost', definition: 'The fees, waiting periods, lost status, documentation and relationships required to rejoin a system after leaving it.' },
     { term: 'Escalation of Commitment', definition: 'A pattern documented in organizational research in which people keep investing in a failing course of action because of past investment.' },
-    { term: 'Orderly Wind-down', definition: 'The managed closure of a collective alternative that protects essential needs, settles obligations fairly and helps members re-enter.' }
+    { term: 'Orderly Wind down', definition: 'The managed closure of a collective alternative that protects essential needs, settles obligations fairly and helps members reenter.' }
   ]
 }
 

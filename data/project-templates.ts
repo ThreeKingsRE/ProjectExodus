@@ -136,7 +136,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       },
       {
         title: 'Refill Stations',
-        content: 'Map and create locations for package-free shopping.'
+        content: 'Map and create locations for package free shopping.'
       }
     ],
     popularity: 92,
@@ -145,8 +145,8 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     id: 'forest-restoration',
     name: 'Forest Restoration Project',
     tagline: 'Rewilding our landscapes, one tree at a time',
-    description: 'A large-scale reforestation effort to restore degraded ecosystems, enhance biodiversity, and sequester carbon through native tree planting and ecosystem management.',
-    mission: 'To restore 1,000 acres of native forest habitat, creating wildlife corridors and demonstrating the power of nature-based climate solutions.',
+    description: 'A large scale reforestation effort to restore degraded ecosystems, enhance biodiversity, and sequester carbon through native tree planting and ecosystem management.',
+    mission: 'To restore 1,000 acres of native forest habitat, creating wildlife corridors and demonstrating the power of nature based climate solutions.',
     category: 'environment',
     tags: ['reforestation', 'biodiversity', 'carbon-sequestration', 'wildlife'],
     theme: 'forest',
@@ -167,7 +167,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       },
       {
         title: 'Planting Events',
-        content: 'Organize community tree-planting days and volunteer coordination.'
+        content: 'Organize community tree planting days and volunteer coordination.'
       },
       {
         title: 'Monitoring',
@@ -241,7 +241,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       },
       {
         title: 'Resource Library',
-        content: 'Access guides, videos, and tools for self-directed learning.'
+        content: 'Access guides, videos, and tools for self directed learning.'
       }
     ],
     popularity: 90,
@@ -251,7 +251,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     name: 'Climate Advocacy Campaign',
     tagline: 'Amplifying voices for climate justice',
     description: 'A grassroots advocacy movement mobilizing citizens to demand bold climate action through policy engagement, public awareness campaigns, and direct action.',
-    mission: 'To drive systemic change by organizing community voices, influencing policy, and holding decision-makers accountable for climate action.',
+    mission: 'To drive systemic change by organizing community voices, influencing policy, and holding decision makers accountable for climate action.',
     category: 'advocacy',
     tags: ['climate-justice', 'policy', 'activism', 'organizing'],
     theme: 'fire',
@@ -307,7 +307,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       },
       {
         title: 'Material Selection',
-        content: 'Choose low-carbon, non-toxic, and locally-sourced building materials.'
+        content: 'Choose low carbon, nontoxic, and locally sourced building materials.'
       },
       {
         title: 'Case Studies',
@@ -320,8 +320,8 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     id: 'food-forest',
     name: 'Urban Food Forest',
     tagline: 'Abundant, edible ecosystems in our cities',
-    description: 'A permaculture-designed public food forest creating multi-layered edible landscapes that provide free food while demonstrating regenerative agriculture principles.',
-    mission: 'To establish self-sustaining food forests that feed communities, restore urban ecology, and reconnect people with nature and food production.',
+    description: 'A permaculture designed public food forest creating multilayered edible landscapes that provide free food while demonstrating regenerative agriculture principles.',
+    mission: 'To establish self sustaining food forests that feed communities, restore urban ecology, and reconnect people with nature and food production.',
     category: 'agriculture',
     tags: ['permaculture', 'food-forest', 'edible-landscaping', 'food-security'],
     theme: 'forest',

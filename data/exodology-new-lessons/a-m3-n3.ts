@@ -41,7 +41,7 @@ Mixing all streams into one pipe, as conventional plumbing does, is convenient b
 Common configurations include laundry-to-landscape systems that use the washing machine pump, branched drains that split flow by gravity between several mulch basins, and constructed wetlands or filters where treatment beyond direct irrigation is needed.`
       },
       {
-        title: 'Blackwater: Composting and Container-Based Sanitation',
+        title: 'Blackwater: Composting and Container Based Sanitation',
         content: `Blackwater can be handled in several ways outside a central sewer. Each has trade-offs that should be assessed honestly.
 
 **Septic systems** are the most familiar decentralized option in many rural areas. A tank settles solids and the liquid passes to a soil drainage field. They are proven and widely regulated, but they discard nutrients, require periodic pumping, and can contaminate groundwater if poorly sited or maintained.
@@ -93,7 +93,7 @@ At each step, keep the connection to the public system until the alternative has
     keyTakeaways: [
       'Separating greywater, kitchen water, urine and faeces is the foundation of safe reuse',
       'Greywater is best used promptly in subsurface irrigation with compatible products and a diversion valve',
-      'Composting, urine-diverting and container-based sanitation can work, but only with proper retention, handling and maintenance',
+      'Composting, urine diverting and container based sanitation can work, but only with proper retention, handling and maintenance',
       'Nutrient recovery links water autonomy to food autonomy, but must be approached cautiously and at suitable scale',
       'Public health guidance, regulation and residual duty to neighbors and the shared system shape every design'
     ],
@@ -112,7 +112,7 @@ At each step, keep the connection to the public system until the alternative has
         title: 'The Humanure Handbook: A Guide to Composting Human Manure',
         year: 1994,
         publisher: 'Jenkins Publishing',
-        relevance: 'A well-known guide to composting toilets and the case for treating human waste as a resource, useful alongside public health guidance.',
+        relevance: 'A well known guide to composting toilets and the case for treating human waste as a resource, useful alongside public health guidance.',
         url: 'https://openlibrary.org/works/OL12078342W'
       },
       {
@@ -128,7 +128,7 @@ At each step, keep the connection to the public system until the alternative has
   learningObjectives: [
     'Distinguish greywater, kitchen wastewater and blackwater, and explain the risks of each stream',
     'Apply core design principles for safe subsurface greywater irrigation',
-    'Compare septic, composting, urine-diverting and container-based sanitation options',
+    'Compare septic, composting, urine diverting and container based sanitation options',
     'Explain how nutrient recovery links water and food dependencies',
     'Evaluate a wastewater plan against public health guidance, regulation and residual duty'
   ],

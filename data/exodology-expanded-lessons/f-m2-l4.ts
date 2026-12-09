@@ -138,7 +138,7 @@ These claims describe what managed exit **aims** to do. Whether it succeeds depe
       },
       {
         author: "Perrow, Charles",
-        title: "Normal Accidents: Living with High-Risk Technologies",
+        title: "Normal Accidents: Living with High Risk Technologies",
         year: 1984,
         publisher: "Basic Books",
         relevance: "Explains how tight coupling and interactive complexity make serious failures in technological systems hard to prevent.",
@@ -149,7 +149,7 @@ These claims describe what managed exit **aims** to do. Whether it succeeds depe
         title: "Resilience Thinking: Sustaining Ecosystems and People in a Changing World",
         year: 2006,
         publisher: "Island Press",
-        relevance: "Shows how efficiency-driven systems lose resilience and can cross thresholds into states that are hard to reverse.",
+        relevance: "Shows how efficiency driven systems lose resilience and can cross thresholds into states that are hard to reverse.",
         url: "https://openlibrary.org/works/OL21006148W"
       },
       {
@@ -167,13 +167,13 @@ These claims describe what managed exit **aims** to do. Whether it succeeds depe
     "Identify factors that lead to collapse",
     "Analyze historical examples of system collapse",
     "Explain how exit prevents collapse",
-    "Explain Tainter's diminishing-returns account of collapse and its limits"
+    "Explain Tainter's diminishing returns account of collapse and its limits"
   ],
   keyTerms: [
     { term: "System Collapse", definition: "A rapid, significant loss of an established level of organization, in which a system can no longer perform its main functions and no managed transition takes place." },
     { term: "Diminishing Marginal Returns", definition: "The tendency for each additional investment, such as more administration or infrastructure, to yield a smaller benefit than the one before." },
     { term: "Tight Coupling", definition: "A property of systems in which a failure in one part spreads quickly to others, leaving little time or slack to intervene." },
-    { term: "Overshoot", definition: "Growth beyond the long-term capacity of a resource base, which can lead to decline once the reserves are used up." },
+    { term: "Overshoot", definition: "Growth beyond the long term capacity of a resource base, which can lead to decline once the reserves are used up." },
     { term: "Managed Exit", definition: "A planned, gradual departure from a failing system that keeps critical functions running and transfers value to alternatives." }
   ]
 }

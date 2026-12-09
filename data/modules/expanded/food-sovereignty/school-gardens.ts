@@ -80,14 +80,14 @@ const expansion: ModuleExpansion = {
 <p>Gardens need care all year, including summer break when school is out. Successful programs plan ahead: they find volunteers, choose crops that fit the school calendar and make a schedule for watering. A garden that has a team behind it can last for many years.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Garden-Based Learning and Curriculum Integration</h2>
-<p>Garden-based learning is an approach that uses a garden as a living laboratory for teaching across the curriculum. Instead of treating the garden as an extracurricular club, teachers design lessons where students ask questions, collect data and solve real problems outdoors. This lesson explores how gardens fit into school subjects, what makes programs work, and the trade-offs schools face.</p>
+<h2>Garden Based Learning and Curriculum Integration</h2>
+<p>Garden based learning is an approach that uses a garden as a living laboratory for teaching across the curriculum. Instead of treating the garden as an extracurricular club, teachers design lessons where students ask questions, collect data and solve real problems outdoors. This lesson explores how gardens fit into school subjects, what makes programs work, and the trade offs schools face.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Garden-based learning:</strong> an instructional strategy that uses a garden as a setting and tool for teaching academic subjects</li>
+<li><strong>Garden based learning:</strong> an instructional strategy that uses a garden as a setting and tool for teaching academic subjects</li>
 <li><strong>Experiential learning:</strong> learning through direct experience followed by reflection on what happened</li>
-<li><strong>Inquiry-based learning:</strong> learning driven by student questions, investigations and evidence</li>
+<li><strong>Inquiry based learning:</strong> learning driven by student questions, investigations and evidence</li>
 <li><strong>Curriculum integration:</strong> connecting garden activities to required standards in multiple subjects</li>
 <li><strong>Food literacy:</strong> the knowledge and skills needed to understand where food comes from and make informed choices</li>
 <li><strong>Service learning:</strong> combining classroom study with projects that meet real community needs</li>
@@ -99,7 +99,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Biology:</strong> design experiments comparing growth under different light, water or soil conditions.</li>
 <li><strong>Chemistry:</strong> test soil pH and nutrients and relate results to plant health.</li>
 <li><strong>Environmental science:</strong> monitor biodiversity, measure compost temperature and track water use.</li>
-<li><strong>Economics:</strong> plan a student-run market stand, estimate costs and set prices.</li>
+<li><strong>Economics:</strong> plan a student run market stand, estimate costs and set prices.</li>
 <li><strong>Culinary and health classes:</strong> cook with the harvest and analyze nutrition.</li>
 </ol>
 
@@ -115,15 +115,15 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <p>Garden time can compete with test preparation and other priorities. Gardens started by one enthusiastic teacher often decline when that teacher leaves. Food safety rules may limit whether garden produce can be served in the cafeteria. Urban schools may need to test soil for contaminants such as lead and use raised beds with clean soil. Recognizing these challenges early helps programs plan for the long term.</p>
 
-<h3>Real-World Connections</h3>
-<p>Gardens can connect to wider food systems work: donating produce to food banks, partnering with farm-to-school programs, or growing culturally meaningful crops with families. Students who build and run a garden gain practical skills in planning, teamwork and problem solving that apply well beyond the garden gate.</p>
+<h3>Real World Connections</h3>
+<p>Gardens can connect to wider food systems work: donating produce to food banks, partnering with farm to school programs, or growing culturally meaningful crops with families. Students who build and run a garden gain practical skills in planning, teamwork and problem solving that apply well beyond the garden gate.</p>
 `,
         UNDERGRADUATE: `
 <h2>School Garden Outcomes, Best Practices and Sustainability</h2>
-<p>School gardens have expanded in many countries as part of efforts to improve nutrition, environmental education and engagement with food systems. As programs multiplied, researchers and practitioners began asking harder questions: what outcomes do gardens actually produce, under what conditions, and how can programs survive beyond their founding enthusiasm? This lesson reviews the evidence base, best practices and the factors that determine long-term sustainability.</p>
+<p>School gardens have expanded in many countries as part of efforts to improve nutrition, environmental education and engagement with food systems. As programs multiplied, researchers and practitioners began asking harder questions: what outcomes do gardens actually produce, under what conditions, and how can programs survive beyond their founding enthusiasm? This lesson reviews the evidence base, best practices and the factors that determine long term sustainability.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -131,7 +131,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Program fidelity:</strong> the degree to which a program is delivered as it was designed</li>
 <li><strong>Dosage:</strong> the amount and frequency of garden exposure students actually receive</li>
 <li><strong>Institutionalization:</strong> embedding a program in school policies, budgets and staff roles so it does not depend on individuals</li>
-<li><strong>Self-efficacy:</strong> a person's belief in their ability to perform a behavior, such as preparing vegetables</li>
+<li><strong>Self efficacy:</strong> a person's belief in their ability to perform a behavior, such as preparing vegetables</li>
 <li><strong>Mixed methods:</strong> research that combines quantitative measures with qualitative data such as interviews</li>
 </ul>
 
@@ -149,11 +149,11 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Interpreting the Evidence</h3>
-<p>Many studies are small, short and lack comparison groups, so results may reflect who chooses to participate rather than the garden itself. Dosage varies widely: a garden visited a few times a year is unlikely to produce the same effects as weekly integrated lessons. When reading a study, ask how much exposure students had, what the comparison was and whether outcomes were self-reported.</p>
+<p>Many studies are small, short and lack comparison groups, so results may reflect who chooses to participate rather than the garden itself. Dosage varies widely: a garden visited a few times a year is unlikely to produce the same effects as weekly integrated lessons. When reading a study, ask how much exposure students had, what the comparison was and whether outcomes were self reported.</p>
 
 <h3>Best Practices</h3>
 <ol>
-<li>Integrate garden lessons into standards-based curriculum rather than treating them as extras.</li>
+<li>Integrate garden lessons into standards based curriculum rather than treating them as extras.</li>
 <li>Pair gardening with tasting, cooking and nutrition education.</li>
 <li>Designate a coordinator and form a garden committee of teachers, families and partners.</li>
 <li>Plan crops around the school calendar and arrange summer care.</li>
@@ -166,20 +166,20 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>School Garden Policy, Scaling and Evaluation</h2>
-<p>Moving from individual school gardens to district-wide or national programs raises questions of policy design, resource allocation and accountability. Gardens intersect with education policy, public health, school food procurement and urban planning, and each sector brings different goals and metrics. This lesson examines the policy landscape, strategies for scaling and frameworks for rigorous evaluation.</p>
+<p>Moving from individual school gardens to district wide or national programs raises questions of policy design, resource allocation and accountability. Gardens intersect with education policy, public health, school food procurement and urban planning, and each sector brings different goals and metrics. This lesson examines the policy landscape, strategies for scaling and frameworks for rigorous evaluation.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Policy window:</strong> a period when problems, solutions and political will align to make policy change possible</li>
 <li><strong>Scaling up:</strong> expanding a program's reach through policy, institutional adoption or replication across sites</li>
 <li><strong>Implementation science:</strong> the study of methods that promote the adoption and sustained use of effective practices</li>
-<li><strong>Cost-effectiveness analysis:</strong> comparing program costs to outcomes achieved, often against alternative interventions</li>
+<li><strong>Cost effectiveness analysis:</strong> comparing program costs to outcomes achieved, often against alternative interventions</li>
 <li><strong>Theory of change:</strong> an explicit account of how and why a set of activities is expected to produce desired outcomes</li>
 <li><strong>Equity lens:</strong> examining whether a program's benefits and burdens are fairly distributed across groups</li>
 </ul>
 
 <h3>The Policy Landscape</h3>
-<p>Policies that support school gardens include school wellness policies, farm-to-school legislation, environmental and outdoor education standards, facilities guidelines and grant programs. Gardens also depend on less visible rules: liability and insurance, food safety guidance for serving garden produce, water access and maintenance responsibilities in facilities contracts. Clarifying these rules at the district level removes barriers that otherwise stop individual schools.</p>
+<p>Policies that support school gardens include school wellness policies, farm to school legislation, environmental and outdoor education standards, facilities guidelines and grant programs. Gardens also depend on less visible rules: liability and insurance, food safety guidance for serving garden produce, water access and maintenance responsibilities in facilities contracts. Clarifying these rules at the district level removes barriers that otherwise stop individual schools.</p>
 
 <h3>Scaling Strategies</h3>
 <table>
@@ -192,25 +192,25 @@ const expansion: ModuleExpansion = {
 <tr><td>Networks and peer learning</td><td>Schools share practices and resources</td><td>Uneven participation</td></tr>
 </tbody>
 </table>
-<p>Scaling should preserve the core components that drive outcomes, such as regular hands-on exposure and links to cooking or nutrition, while allowing local adaptation in crops, design and cultural content.</p>
+<p>Scaling should preserve the core components that drive outcomes, such as regular hands on exposure and links to cooking or nutrition, while allowing local adaptation in crops, design and cultural content.</p>
 
 <h3>Equity Considerations</h3>
-<p>Gardens often appear first in schools with active parent groups and fundraising capacity, which can widen gaps between well-resourced and under-resourced schools. Equitable scaling prioritizes schools serving low-income communities, provides staff time rather than relying on volunteers, and invites families to shape the garden, including crops and practices meaningful to their cultures. Where land or soil contamination is an issue, investments in raised beds and soil testing are part of equitable implementation.</p>
+<p>Gardens often appear first in schools with active parent groups and fundraising capacity, which can widen gaps between well resourced and under resourced schools. Equitable scaling prioritizes schools serving low income communities, provides staff time rather than relying on volunteers, and invites families to shape the garden, including crops and practices meaningful to their cultures. Where land or soil contamination is an issue, investments in raised beds and soil testing are part of equitable implementation.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>State a theory of change linking garden activities to specific outcomes.</li>
 <li>Measure implementation: dosage, fidelity, reach and who participates.</li>
 <li>Choose outcome measures appropriate to the program's goals and time frame.</li>
-<li>Use comparison groups or quasi-experimental designs where feasible.</li>
-<li>Collect cost data to support cost-effectiveness comparisons.</li>
+<li>Use comparison groups or quasi experimental designs where feasible.</li>
+<li>Collect cost data to support cost effectiveness comparisons.</li>
 <li>Disaggregate results to assess equity across student groups and schools.</li>
 </ol>
-<p>Evaluation should be proportionate: small programs may focus on implementation and short-term outcomes, while large public investments justify more rigorous designs.</p>
+<p>Evaluation should be proportionate: small programs may focus on implementation and short term outcomes, while large public investments justify more rigorous designs.</p>
 `,
         PHD: `
 <h2>Researching School Garden Impacts on Health, Learning and Food Systems</h2>
-<p>School gardens sit at the intersection of education research, nutrition science, environmental psychology and food systems studies. Despite widespread enthusiasm, the research base faces persistent methodological challenges, and important questions remain about mechanisms, long-term effects and the role of gardens in broader food system change. This lesson surveys research designs, contested questions and promising directions for advanced study.</p>
+<p>School gardens sit at the intersection of education research, nutrition science, environmental psychology and food systems studies. Despite widespread enthusiasm, the research base faces persistent methodological challenges, and important questions remain about mechanisms, long term effects and the role of gardens in broader food system change. This lesson surveys research designs, contested questions and promising directions for advanced study.</p>
 
 <h3>Methodological Concepts</h3>
 <ul>
@@ -219,11 +219,11 @@ const expansion: ModuleExpansion = {
 <li><strong>Mediation analysis:</strong> statistical methods that test whether an intermediate variable explains how an intervention produces an effect</li>
 <li><strong>Measurement validity:</strong> the extent to which an instrument captures the construct it claims to measure</li>
 <li><strong>Realist evaluation:</strong> an approach asking what works, for whom, in what contexts and through which mechanisms</li>
-<li><strong>Multi-component intervention:</strong> a program combining several elements, such as gardening, cooking and cafeteria changes</li>
+<li><strong>Multicomponent intervention:</strong> a program combining several elements, such as gardening, cooking and cafeteria changes</li>
 </ul>
 
 <h3>Design Challenges</h3>
-<p>Randomizing schools is costly and politically difficult, so much of the literature relies on pre-post designs or non-equivalent comparison groups. Clustering means that studies with many students but few schools may be underpowered. Gardens are usually multi-component, making it hard to isolate the garden's specific contribution. Contamination occurs when comparison schools adopt similar activities, and implementation varies so much that "school garden" can describe very different interventions.</p>
+<p>Randomizing schools is costly and politically difficult, so much of the literature relies on prepost designs or nonequivalent comparison groups. Clustering means that studies with many students but few schools may be underpowered. Gardens are usually multicomponent, making it hard to isolate the garden's specific contribution. Contamination occurs when comparison schools adopt similar activities, and implementation varies so much that "school garden" can describe very different interventions.</p>
 
 <h3>Measurement Problems</h3>
 <table>
@@ -231,14 +231,14 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Vegetable intake</td><td>Food records, recalls, plate waste</td><td>Self-report bias in children; plate waste captures only school meals</td></tr>
 <tr><td>Preferences</td><td>Taste tests, rating scales</td><td>Preferences may not translate into behavior</td></tr>
-<tr><td>Academic achievement</td><td>Test scores, grades</td><td>Weak link to garden-specific content, confounding</td></tr>
-<tr><td>Well-being</td><td>Psychometric scales</td><td>Validity across ages and cultures varies</td></tr>
+<tr><td>Academic achievement</td><td>Test scores, grades</td><td>Weak link to garden specific content, confounding</td></tr>
+<tr><td>Well being</td><td>Psychometric scales</td><td>Validity across ages and cultures varies</td></tr>
 <tr><td>Food system outcomes</td><td>Rarely measured</td><td>Long causal chains, unclear indicators</td></tr>
 </tbody>
 </table>
 
 <h3>Mechanisms and Theory</h3>
-<p>Researchers propose several mechanisms: repeated exposure increasing acceptance of vegetables, ownership and self-efficacy, experiential learning improving conceptual understanding, and contact with nature supporting attention and well-being. Testing these requires designs that measure intermediate variables and use mediation or process evaluation. Realist approaches suggest effects depend strongly on context, including school culture, teacher capacity and household food environments.</p>
+<p>Researchers propose several mechanisms: repeated exposure increasing acceptance of vegetables, ownership and self efficacy, experiential learning improving conceptual understanding, and contact with nature supporting attention and well being. Testing these requires designs that measure intermediate variables and use mediation or process evaluation. Realist approaches suggest effects depend strongly on context, including school culture, teacher capacity and household food environments.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -248,12 +248,12 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Gardens and Food Systems Change</h3>
-<p>Some scholars situate school gardens within food sovereignty and food justice frameworks, viewing them as sites where young people gain skills and political awareness about food. Others caution that gardens can become symbolic gestures that leave cafeteria procurement, marketing and food access unchanged. Linking garden research with farm-to-school and procurement studies could clarify whether gardens act as entry points for broader institutional change.</p>
+<p>Some scholars situate school gardens within food sovereignty and food justice frameworks, viewing them as sites where young people gain skills and political awareness about food. Others caution that gardens can become symbolic gestures that leave cafeteria procurement, marketing and food access unchanged. Linking garden research with farm to school and procurement studies could clarify whether gardens act as entry points for broader institutional change.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Adequately powered cluster trials with long-term follow-up into adolescence.</li>
-<li>Validated, low-burden measures of children's dietary intake and food literacy.</li>
+<li>Adequately powered cluster trials with long term follow up into adolescence.</li>
+<li>Validated, low burden measures of children's dietary intake and food literacy.</li>
 <li>Mechanism studies using mediation and process evaluation.</li>
 <li>Comparative research across cultural and national contexts.</li>
 <li>Studies linking gardens to institutional food system change and youth civic engagement.</li>
@@ -268,7 +268,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can you learn in a school garden?',
         MIDDLE_SCHOOL: 'Which school subjects can a garden help teach?',
-        HIGH_SCHOOL: 'What is garden-based learning?',
+        HIGH_SCHOOL: 'What is garden based learning?',
         UNDERGRADUATE: 'What is the most common reason school gardens fail?',
         GRADUATE: 'What does scaling up mean for a school garden program?',
         PHD: 'Why do school garden studies often use cluster randomized designs?',
@@ -285,7 +285,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'In a garden you learn how seeds sprout, what plants need, and where your food comes from.',
         MIDDLE_SCHOOL: 'Gardens connect to many subjects, from measuring beds in math to journals in language arts.',
-        HIGH_SCHOOL: 'Garden-based learning uses the garden as a living laboratory for the whole curriculum.',
+        HIGH_SCHOOL: 'Garden based learning uses the garden as a living laboratory for the whole curriculum.',
         UNDERGRADUATE: 'Programs that depend on one person often fade when that person leaves.',
         GRADUATE: 'Scaling expands a program across many sites while keeping its core components.',
         PHD: 'Because the intervention operates at school level, randomizing schools avoids contamination within them.',
@@ -315,7 +315,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Pollinators like bees and butterflies move pollen so plants can make fruits and seeds.',
         HIGH_SCHOOL: 'Testing soil and using raised beds with clean soil keeps students and food safe.',
         UNDERGRADUATE: 'Knowledge and willingness to try vegetables improve most consistently; intake effects are more mixed.',
-        GRADUATE: 'Without deliberate equity planning, well-resourced schools gain gardens first.',
+        GRADUATE: 'Without deliberate equity planning, well resourced schools gain gardens first.',
         PHD: 'Students in the same school are similar, so each extra student adds less independent information.',
       },
     },
@@ -390,7 +390,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Planting different crops in a bed each season to keep soil healthy', 'Spinning plants around in their pots', 'Planting the same crop forever', 'Turning off the garden hose'],
         HIGH_SCHOOL: ['Knowledge and skills to understand where food comes from and make informed choices', 'The ability to read food labels in other languages only', 'Writing poems about food', 'Knowing the price of every food'],
         UNDERGRADUATE: ['Embedding it in school plans, budgets and staff roles', 'Moving it inside a building', 'Making it depend on one volunteer', 'Closing it in winter forever'],
-        GRADUATE: ['Prioritizing under-resourced schools and providing paid staff time', 'Funding only schools that already have gardens', 'Relying only on parent volunteers', 'Ignoring family input on crops'],
+        GRADUATE: ['Prioritizing under resourced schools and providing paid staff time', 'Funding only schools that already have gardens', 'Relying only on parent volunteers', 'Ignoring family input on crops'],
         PHD: ['Gardens may become symbolic while procurement and food access stay unchanged', 'Gardens always transform entire food systems', 'Gardens make food systems research unnecessary', 'Gardens have no connection to food'],
       },
       correctIndex: 0,

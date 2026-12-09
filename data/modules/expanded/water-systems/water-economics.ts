@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Water Has Value</h2>
-<p>Rain falls from the sky for free, so why do grown-ups get a water bill? The water itself is a gift from nature, but getting clean water to your tap takes a lot of work. People, machines and pipes all help, and that work costs money. Let's follow the water and see where the money goes!</p>
+<p>Rain falls from the sky for free, so why do grown ups get a water bill? The water itself is a gift from nature, but getting clean water to your tap takes a lot of work. People, machines and pipes all help, and that work costs money. Let's follow the water and see where the money goes!</p>
 
 <h3>The Journey of Your Water</h3>
 <p>Before you can fill a glass, water has to be collected from a river, lake or well. Then it is cleaned at a treatment plant, pumped through long pipes under the streets and checked to make sure it is safe. After you use it, the dirty water has to be cleaned again before it goes back to nature.</p>
@@ -29,7 +29,7 @@ const expansion: ModuleExpansion = {
 <p>The more water a family uses, the bigger the water bill usually is. Using water wisely saves money and also leaves more water in rivers and lakes for fish, plants and other people. That is a win for everyone!</p>
 <ol>
 <li>Turn off the tap while you brush your teeth.</li>
-<li>Tell a grown-up if you hear a toilet running or see a drippy tap.</li>
+<li>Tell a grown up if you hear a toilet running or see a drippy tap.</li>
 <li>Use a bucket, not a running hose, to wash a bike.</li>
 <li>Water plants in the cool morning so less water dries up in the sun.</li>
 </ol>
@@ -101,7 +101,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Flat fee (unmetered)</td><td>Simple and predictable</td><td>No incentive to conserve; unfair to light users</td></tr>
 <tr><td>Uniform volumetric</td><td>Easy to understand, links bill to use</td><td>Moderate conservation signal</td></tr>
-<tr><td>Increasing block</td><td>Strong conservation signal for heavy use</td><td>Can penalize large low-income households</td></tr>
+<tr><td>Increasing block</td><td>Strong conservation signal for heavy use</td><td>Can penalize large low income households</td></tr>
 <tr><td>Seasonal or drought surcharge</td><td>Targets use when water is scarcest</td><td>Revenue swings with weather</td></tr>
 <tr><td>High fixed charge</td><td>Stable revenue for the utility</td><td>Weak conservation signal, burdens small users</td></tr>
 </tbody>
@@ -114,15 +114,15 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Lifeline blocks:</strong> keeping the first essential tier inexpensive.</li>
 <li><strong>Customer assistance programs:</strong> discounts or credits for eligible households.</li>
-<li><strong>Household-size adjustments:</strong> widening tiers for larger families so they are not unfairly charged.</li>
-<li><strong>Leak repair help:</strong> fixing leaks in low-income homes saves both water and money.</li>
+<li><strong>Household size adjustments:</strong> widening tiers for larger families so they are not unfairly charged.</li>
+<li><strong>Leak repair help:</strong> fixing leaks in low income homes saves both water and money.</li>
 <li><strong>Payment plans:</strong> preventing shutoffs by spreading overdue bills over time.</li>
 </ol>
 <p>Fair, transparent pricing helps people see water as valuable without making essential use a burden.</p>
 `,
         UNDERGRADUATE: `
 <h2>Water Utility Finance, Rate Design and Economic Efficiency</h2>
-<p>Water utilities are capital-intensive natural monopolies. A single network of mains and treatment plants serves a community, so competition is impractical, and prices are set administratively by public boards or regulators rather than by markets. Rate design therefore has to do deliberately what competitive markets do automatically: recover costs, signal scarcity and allocate resources efficiently, while respecting legal and social constraints. This lesson introduces the main analytical steps and the economic principles behind them.</p>
+<p>Water utilities are capital intensive natural monopolies. A single network of mains and treatment plants serves a community, so competition is impractical, and prices are set administratively by public boards or regulators rather than by markets. Rate design therefore has to do deliberately what competitive markets do automatically: recover costs, signal scarcity and allocate resources efficiently, while respecting legal and social constraints. This lesson introduces the main analytical steps and the economic principles behind them.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -131,19 +131,19 @@ const expansion: ModuleExpansion = {
 <li><strong>Peaking factor:</strong> the ratio of maximum day or hour demand to average demand, which drives the size and cost of infrastructure</li>
 <li><strong>Marginal cost:</strong> the cost of supplying one additional unit of water, which often exceeds average cost when new sources are expensive</li>
 <li><strong>Natural monopoly:</strong> an industry where one provider can serve the market at lower cost than several competing networks</li>
-<li><strong>Non-revenue water:</strong> water produced but not billed, due to leaks, theft, metering errors or unbilled uses</li>
+<li><strong>Nonrevenue water:</strong> water produced but not billed, due to leaks, theft, metering errors or unbilled uses</li>
 </ul>
 
-<h3>The Rate-Setting Process</h3>
+<h3>The Rate Setting Process</h3>
 <ol>
-<li><strong>Determine the revenue requirement</strong> for a test year, using either a cash-needs approach (common for public utilities) or a utility approach that includes depreciation and a return on investment (common for investor-owned utilities).</li>
+<li><strong>Determine the revenue requirement</strong> for a test year, using either a cash needs approach (common for public utilities) or a utility approach that includes depreciation and a return on investment (common for investor owned utilities).</li>
 <li><strong>Allocate costs to functions</strong> such as source of supply, treatment, transmission, storage, customer service and fire protection.</li>
 <li><strong>Allocate functional costs to customer classes</strong> such as residential, commercial, industrial and irrigation, based on their average and peak demands.</li>
 <li><strong>Design rates</strong> that recover each class's costs while meeting policy goals such as conservation and affordability.</li>
 </ol>
 
 <h3>Efficiency Principles</h3>
-<p>Economic theory suggests that efficient prices reflect marginal cost: customers should pay, at the margin, what it costs society to supply the next unit, including the scarcity value of raw water and environmental impacts. Water utilities often price closer to historical average cost, which can be well below the marginal cost of new supply such as desalination or long-distance transfers. Underpricing leads to overuse and premature expansion. However, because utilities have high fixed costs and falling average costs over some ranges, pure marginal cost pricing may not recover total costs, so a two-part tariff with a fixed charge and a volumetric charge is common.</p>
+<p>Economic theory suggests that efficient prices reflect marginal cost: customers should pay, at the margin, what it costs society to supply the next unit, including the scarcity value of raw water and environmental impacts. Water utilities often price closer to historical average cost, which can be well below the marginal cost of new supply such as desalination or long distance transfers. Underpricing leads to overuse and premature expansion. However, because utilities have high fixed costs and falling average costs over some ranges, pure marginal cost pricing may not recover total costs, so a two part tariff with a fixed charge and a volumetric charge is common.</p>
 
 <table>
 <thead><tr><th>Cost type</th><th>Behavior</th><th>Typical recovery</th></tr></thead>
@@ -163,34 +163,34 @@ const expansion: ModuleExpansion = {
 <li>Does projected revenue cover the full revenue requirement, including asset renewal?</li>
 <li>Are costs allocated to classes in proportion to their demands, including peaks?</li>
 <li>Does the marginal price send a meaningful conservation signal?</li>
-<li>Is an essential quantity affordable for low-income households?</li>
+<li>Is an essential quantity affordable for low income households?</li>
 <li>How sensitive is revenue to wet years, droughts and conservation success?</li>
 <li>Is the structure legally defensible and understandable to customers?</li>
 </ul>
 `,
         GRADUATE: `
 <h2>Water Markets, Pricing Theory and Equity</h2>
-<p>Most water is allocated not by price but by administrative rules: legal rights, permits and utility service obligations. Economists have long argued that such allocations can be inefficient, leaving water in low-value uses while high-value users go short. Two broad reforms address this: better pricing of water services and tradable water rights that let water move between users. Both raise difficult questions about equity, environmental protection and the social meaning of water. This lesson examines these instruments and the conditions under which they work.</p>
+<p>Most water is allocated not by price but by administrative rules: legal rights, permits and utility service obligations. Economists have long argued that such allocations can be inefficient, leaving water in low value uses while high value users go short. Two broad reforms address this: better pricing of water services and tradable water rights that let water move between users. Both raise difficult questions about equity, environmental protection and the social meaning of water. This lesson examines these instruments and the conditions under which they work.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Water market:</strong> a system in which water rights or allocations can be bought, sold or leased between users</li>
 <li><strong>Scarcity rent:</strong> the value water holds because supply is limited, beyond the cost of delivering it</li>
 <li><strong>Opportunity cost:</strong> the value of the best alternative use of water that is given up when it is used one way</li>
-<li><strong>Third-party effects:</strong> impacts of a water transfer on people not part of the trade, such as downstream users or rural economies</li>
+<li><strong>Third party effects:</strong> impacts of a water transfer on people not part of the trade, such as downstream users or rural economies</li>
 <li><strong>Return flow:</strong> the portion of diverted water that returns to a river or aquifer and is relied on by other users</li>
 <li><strong>Human right to water:</strong> the principle that everyone is entitled to sufficient, safe, acceptable, accessible and affordable water for personal and domestic uses</li>
 </ul>
 
 <h3>How Water Markets Work</h3>
-<p>Markets require clearly defined, secure and transferable rights, along with infrastructure to physically move water and institutions to approve trades. Well-known examples include temporary allocation trading and permanent entitlement trading in parts of Australia, rights transfers and leases in the western United States, and the tradable rights system in Chile. Trades can move water from low-value crops to higher-value crops, cities or environmental flows, and temporary leases offer flexibility during droughts.</p>
+<p>Markets require clearly defined, secure and transferable rights, along with infrastructure to physically move water and institutions to approve trades. Well known examples include temporary allocation trading and permanent entitlement trading in parts of Australia, rights transfers and leases in the western United States, and the tradable rights system in Chile. Trades can move water from low value crops to higher value crops, cities or environmental flows, and temporary leases offer flexibility during droughts.</p>
 
 <table>
 <thead><tr><th>Design feature</th><th>Why it matters</th></tr></thead>
 <tbody>
 <tr><td>Definition by consumptive use</td><td>Prevents trades from transferring return flows other users rely on</td></tr>
 <tr><td>Environmental cap</td><td>Limits total extraction so trading reallocates rather than expands use</td></tr>
-<tr><td>Third-party review</td><td>Protects downstream users and communities from harm</td></tr>
+<tr><td>Third party review</td><td>Protects downstream users and communities from harm</td></tr>
 <tr><td>Transparent registers and prices</td><td>Reduces transaction costs and speculation concerns</td></tr>
 <tr><td>Environmental water holders</td><td>Allows public agencies to buy water back for ecosystems</td></tr>
 </tbody>
@@ -200,7 +200,7 @@ const expansion: ModuleExpansion = {
 <p>Markets can concentrate rights among wealthy buyers, and rural communities may decline when water moves to cities, a concern sometimes called "buy and dry." Physical constraints mean water cannot always move where buyers are. Where rights were issued in excess of sustainable supply, trading can activate previously unused "sleeper" rights and increase total extraction. Indigenous communities whose claims were excluded from historical allocations may be further disadvantaged unless reforms recognize their rights. Markets are therefore most defensible within a framework of caps, environmental protection and strong regulation.</p>
 
 <h3>Pricing Theory and Equity</h3>
-<p>For urban services, efficient pricing implies marginal cost or scarcity pricing, possibly varying with drought conditions. The equity-efficiency trade-off arises because higher marginal prices place a larger burden on low-income households, for whom water is a bigger share of income. Policy responses aim to separate the two goals: keep marginal prices high enough to signal scarcity while protecting essential use through lifeline blocks, income-based discounts or direct assistance. Recognition of water as a human right reinforces the need for such protections.</p>
+<p>For urban services, efficient pricing implies marginal cost or scarcity pricing, possibly varying with drought conditions. The equity efficiency trade off arises because higher marginal prices place a larger burden on low income households, for whom water is a bigger share of income. Policy responses aim to separate the two goals: keep marginal prices high enough to signal scarcity while protecting essential use through lifeline blocks, income based discounts or direct assistance. Recognition of water as a human right reinforces the need for such protections.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -221,7 +221,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Price elasticity of demand:</strong> the percentage change in water use associated with a one percent change in price</li>
 <li><strong>Salience:</strong> how noticeable a price or cost is to consumers when they make decisions</li>
 <li><strong>Social norm intervention:</strong> giving households feedback comparing their use with similar neighbors to encourage conservation</li>
-<li><strong>Smart market:</strong> a computer-assisted auction that clears trades while respecting physical and hydrological constraints</li>
+<li><strong>Smart market:</strong> a computer assisted auction that clears trades while respecting physical and hydrological constraints</li>
 <li><strong>Welfare analysis:</strong> evaluating policies by their effects on the total wellbeing of consumers, producers and society</li>
 </ul>
 
@@ -229,7 +229,7 @@ const expansion: ModuleExpansion = {
 <p>The marginal cost of water depends on hydrology. In a wet year, the opportunity cost of raw water may be near zero; in a deep drought, it can be very high. Theoretical work frames optimal pricing as a dynamic problem in which the price reflects the shadow value of stored water. In practice, most utilities rely on quantity restrictions during droughts rather than price, which economists argue imposes hidden costs by ignoring differences in how much users value water. Research compares the welfare costs of rationing and pricing, while also noting the political and equity reasons utilities prefer restrictions.</p>
 
 <h3>Behavioral Economics of Water Use</h3>
-<p>Classical models assume consumers respond to marginal price, yet many respond to average price or total bill, partly because complex tiered structures are hard to understand and bills arrive long after use. Research explores whether more frequent billing, real-time feedback from smart meters, clearer bill design and social comparison reports change behavior. Social norm interventions have produced measurable reductions in many trials, though effects can fade and vary across groups.</p>
+<p>Classical models assume consumers respond to marginal price, yet many respond to average price or total bill, partly because complex tiered structures are hard to understand and bills arrive long after use. Research explores whether more frequent billing, real time feedback from smart meters, clearer bill design and social comparison reports change behavior. Social norm interventions have produced measurable reductions in many trials, though effects can fade and vary across groups.</p>
 
 <table>
 <thead><tr><th>Research method</th><th>Strength</th><th>Limitation</th></tr></thead>
@@ -242,7 +242,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Market Design Challenges</h3>
-<p>Water markets face thin trading, high transaction costs and complex hydrological interdependence. Return flows, groundwater-surface water connections and timing constraints mean that a trade's effects depend on location. Market design research explores smart markets, exchange rates between zones, and rules defining rights by consumptive use. Debates continue over speculation, the role of non-water-user investors and how markets interact with environmental flow targets and Indigenous rights.</p>
+<p>Water markets face thin trading, high transaction costs and complex hydrological interdependence. Return flows, groundwater surface water connections and timing constraints mean that a trade's effects depend on location. Market design research explores smart markets, exchange rates between zones, and rules defining rights by consumptive use. Debates continue over speculation, the role of nonwater user investors and how markets interact with environmental flow targets and Indigenous rights.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -254,10 +254,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Using high-frequency smart meter data to identify short-run behavioral responses.</li>
+<li>Using high frequency smart meter data to identify short run behavioral responses.</li>
 <li>Integrating distributional analysis into optimal pricing models.</li>
 <li>Designing water markets that incorporate hydrological models directly.</li>
-<li>Evaluating the long-term persistence of behavioral interventions.</li>
+<li>Evaluating the long term persistence of behavioral interventions.</li>
 <li>Analyzing how climate change alters the value and timing of scarcity rents.</li>
 </ol>
 `,
@@ -289,7 +289,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Higher prices encourage people to cut back, especially on things like lawn watering.',
         HIGH_SCHOOL: 'Each higher tier costs more per unit, which encourages households to avoid heavy use.',
         UNDERGRADUATE: 'Cost of service analysis assigns costs to classes such as residential and industrial based on average and peak demand.',
-        GRADUATE: 'Markets let water move between users, for example from low-value crops to cities or environmental flows.',
+        GRADUATE: 'Markets let water move between users, for example from low value crops to cities or environmental flows.',
         PHD: 'Scarcity pricing raises prices during drought to reflect the shadow value of stored water.',
       },
     },
@@ -327,7 +327,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Which is a good way to save water and money?',
         MIDDLE_SCHOOL: 'Why do unmetered homes often use more water?',
         HIGH_SCHOOL: 'What is a lifeline rate?',
-        UNDERGRADUATE: 'Why do many utilities use a two-part tariff?',
+        UNDERGRADUATE: 'Why do many utilities use a two part tariff?',
         GRADUATE: 'What does the term "buy and dry" describe?',
         PHD: 'Why do economists say drought rationing can carry hidden costs?',
       },
@@ -343,7 +343,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Turning off the tap saves water, and saving water can make the bill smaller too.',
         MIDDLE_SCHOOL: 'With a flat fee, families pay the same whether they save or waste, so there is little reason to save.',
-        HIGH_SCHOOL: 'Lifeline rates keep the first essential block cheap so low-income households can afford basic needs.',
+        HIGH_SCHOOL: 'Lifeline rates keep the first essential block cheap so low income households can afford basic needs.',
         UNDERGRADUATE: 'A fixed charge recovers fixed costs while a volumetric charge keeps a price signal on each unit used.',
         GRADUATE: 'When farm water rights are sold to cities, local farm economies and communities may decline.',
         PHD: 'Uniform restrictions cut use equally regardless of value, so water may not go where it is valued most.',
@@ -355,8 +355,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Who does the money from water bills help pay?',
         MIDDLE_SCHOOL: 'What is infrastructure?',
         HIGH_SCHOOL: 'What is a weakness of a high fixed charge?',
-        UNDERGRADUATE: 'What is non-revenue water?',
-        GRADUATE: 'What is the equity-efficiency trade-off in water pricing?',
+        UNDERGRADUATE: 'What is nonrevenue water?',
+        GRADUATE: 'What is the equity efficiency trade off in water pricing?',
         PHD: 'What is a smart market in water trading?',
       },
       options: {
@@ -364,15 +364,15 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A type of fish', 'A water flavor', 'A cloud shape', 'The pipes, plants and structures needed to deliver a service'],
         HIGH_SCHOOL: ['It makes bills unpredictable', 'It sends a strong conservation signal', 'It reduces utility revenue', 'It weakens the conservation signal and burdens small users'],
         UNDERGRADUATE: ['Bottled water sold in stores', 'Water used in fountains only', 'Rainwater on rooftops', 'Water produced but not billed, due to leaks, theft or metering errors'],
-        GRADUATE: ['Efficient prices and equity never conflict', 'Only equity matters in pricing', 'Only efficiency matters in pricing', 'Higher marginal prices that signal scarcity burden low-income households more'],
-        PHD: ['A grocery store selling water', 'A phone app for paying bills', 'A market with no rules', 'A computer-assisted auction that clears trades within hydrological constraints'],
+        GRADUATE: ['Efficient prices and equity never conflict', 'Only equity matters in pricing', 'Only efficiency matters in pricing', 'Higher marginal prices that signal scarcity burden low income households more'],
+        PHD: ['A grocery store selling water', 'A phone app for paying bills', 'A market with no rules', 'A computer assisted auction that clears trades within hydrological constraints'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Bills pay the workers, scientists and engineers who keep water clean and flowing.',
         MIDDLE_SCHOOL: 'Infrastructure includes dams, treatment plants, tanks and pipes.',
         HIGH_SCHOOL: 'If most of the bill is fixed, using less saves little, and light users pay a large share.',
-        UNDERGRADUATE: 'Non-revenue water is a cost without income, so reducing it improves both finances and conservation.',
+        UNDERGRADUATE: 'Nonrevenue water is a cost without income, so reducing it improves both finances and conservation.',
         GRADUATE: 'Policies like lifeline blocks and assistance aim to keep efficient price signals while protecting essential use.',
         PHD: 'Smart markets use optimization so that trades respect physical limits such as flows and connections.',
       },

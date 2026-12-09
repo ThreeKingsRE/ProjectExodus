@@ -108,7 +108,7 @@ Finally, documentation is how a community's exit becomes part of the discipline.
       },
       {
         author: 'Nonaka, Ikujiro and Takeuchi, Hirotaka',
-        title: 'The Knowledge-Creating Company',
+        title: 'The Knowledge Creating Company',
         year: 1995,
         publisher: 'Oxford University Press',
         relevance: 'Distinguishes tacit from explicit knowledge and shows how organizations convert experience into shareable knowledge.',
@@ -134,7 +134,7 @@ Finally, documentation is how a community's exit becomes part of the discipline.
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' },
     { term: 'Institutional Memory', definition: 'The knowledge a group keeps about its past decisions, methods and lessons, so that it does not depend on any one person remembering.' },
     { term: 'Case Study', definition: 'A structured account of a real transition covering its context, stakeholders, implementation, outcomes and lessons.' },
-    { term: 'Tacit Knowledge', definition: 'Know-how held in skill and experience that is hard to write down (a term from knowledge management research).' },
+    { term: 'Tacit Knowledge', definition: 'Know how held in skill and experience that is hard to write down (a term from knowledge management research).' },
     { term: 'Community of Practice', definition: 'A group of people who share a concern or practice and learn together through regular interaction (a term from Etienne Wenger\'s work in education).' }
   ]
 }

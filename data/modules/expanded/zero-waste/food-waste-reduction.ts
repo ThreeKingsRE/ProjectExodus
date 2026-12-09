@@ -28,7 +28,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Take a small portion first. You can always go back for more!</li>
 <li>Eat the foods that will spoil soonest first, like bananas and berries.</li>
-<li>Help a grown-up put leftovers in a box in the fridge.</li>
+<li>Help a grown up put leftovers in a box in the fridge.</li>
 <li>Try a new way to eat old food, like turning soft bananas into a smoothie.</li>
 <li>Put peels and cores in the compost instead of the trash.</li>
 </ol>
@@ -37,11 +37,11 @@ const expansion: ModuleExpansion = {
 <p>At lunch, try to finish your food, or take home what you could not eat. If your school has a share table, you can put an unopened snack there for someone else. Some schools weigh their lunch waste each week to see if it is getting smaller. That is a fun science project!</p>
 
 <h3>Think About It</h3>
-<p>Look in your fridge with a grown-up. Is there something that needs to be eaten soon? What yummy meal could you make with it?</p>
+<p>Look in your fridge with a grown up. Is there something that needs to be eaten soon? What yummy meal could you make with it?</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>The Hidden Cost of Wasted Food</h2>
-<p>Around the world, roughly one-third of all food produced is lost or wasted somewhere between the farm and the fork. That is a huge amount of food, and the problem is bigger than just the food itself. Every wasted meal also wastes the land, water, energy and work used to produce it, and it adds to climate change.</p>
+<p>Around the world, roughly one third of all food produced is lost or wasted somewhere between the farm and the fork. That is a huge amount of food, and the problem is bigger than just the food itself. Every wasted meal also wastes the land, water, energy and work used to produce it, and it adds to climate change.</p>
 
 <h3>Impacts of Food Waste</h3>
 <table>
@@ -89,7 +89,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Food Waste Across the Supply Chain</h2>
-<p>Food can be lost or wasted at every step between the field and the plate. Where it happens, and why, differs between regions. In many lower-income countries, more food is lost early in the chain because of limited storage, cooling and transport. In many higher-income countries, more is wasted at the retail and household end. Effective solutions depend on knowing where the biggest losses occur.</p>
+<p>Food can be lost or wasted at every step between the field and the plate. Where it happens, and why, differs between regions. In many lower income countries, more food is lost early in the chain because of limited storage, cooling and transport. In many higher income countries, more is wasted at the retail and household end. Effective solutions depend on knowing where the biggest losses occur.</p>
 
 <h3>The Chain Step by Step</h3>
 <table>
@@ -98,9 +98,9 @@ const expansion: ModuleExpansion = {
 <tr><td>Farm and harvest</td><td>Pests, weather, crops left unharvested when prices are low, cosmetic standards</td><td>Better pest management, markets for imperfect produce, gleaning</td></tr>
 <tr><td>Storage and transport</td><td>Lack of cooling, poor packaging, delays</td><td>Cold chains, improved storage bags and silos, better roads</td></tr>
 <tr><td>Processing</td><td>Trimming, spills, overproduction</td><td>Using byproducts, process improvements</td></tr>
-<tr><td>Retail</td><td>Overstocking, damaged items, strict appearance standards, date expiry</td><td>Better forecasting, discounts on near-date food, donation</td></tr>
+<tr><td>Retail</td><td>Overstocking, damaged items, strict appearance standards, date expiry</td><td>Better forecasting, discounts on near date food, donation</td></tr>
 <tr><td>Restaurants and cafeterias</td><td>Large portions, overproduction, plate waste</td><td>Smaller plates, tracking waste, flexible menus</td></tr>
-<tr><td>Households</td><td>Over-buying, poor storage, date label confusion, uneaten leftovers</td><td>Meal planning, storage knowledge, clear labels</td></tr>
+<tr><td>Households</td><td>Over buying, poor storage, date label confusion, uneaten leftovers</td><td>Meal planning, storage knowledge, clear labels</td></tr>
 </tbody>
 </table>
 
@@ -117,16 +117,16 @@ const expansion: ModuleExpansion = {
 </ul>
 <p>Because food waste carries all the emissions from production plus methane from disposal, reducing it is considered one of the most effective climate solutions available.</p>
 
-<h3>Strategies and Trade-offs</h3>
+<h3>Strategies and Trade offs</h3>
 <ol>
 <li><strong>Prevention first:</strong> not producing surplus saves the most resources.</li>
 <li><strong>Redistribution:</strong> donating edible surplus feeds people but needs transport, storage and food safety rules.</li>
 <li><strong>Animal feed:</strong> some scraps can feed animals, following safety regulations.</li>
 <li><strong>Composting and digestion:</strong> turning scraps into soil or biogas recovers some value.</li>
-<li><strong>Packaging trade-off:</strong> some packaging extends shelf life and prevents waste, so removing it is not always better.</li>
+<li><strong>Packaging trade off:</strong> some packaging extends shelf life and prevents waste, so removing it is not always better.</li>
 </ol>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Supermarkets sell "ugly" produce at lower prices. Apps connect stores and restaurants with customers who buy surplus meals at a discount. Food banks rescue surplus from farms and shops. Some cities collect food scraps separately for composting. Schools run share tables and measure plate waste. Each of these targets a different stage of the chain.</p>
 `,
         UNDERGRADUATE: `
@@ -149,15 +149,15 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Direct weighing</td><td>Accurate and objective</td><td>Labor-intensive and hard to scale</td></tr>
 <tr><td>Waste composition analysis</td><td>Shows types of food and edible share</td><td>Snapshots may miss seasonal variation</td></tr>
-<tr><td>Food waste diaries</td><td>Captures reasons and context</td><td>Self-reporting often underestimates waste</td></tr>
+<tr><td>Food waste diaries</td><td>Captures reasons and context</td><td>Self reporting often underestimates waste</td></tr>
 <tr><td>Surveys</td><td>Cheap, captures attitudes</td><td>Weak link to actual behavior</td></tr>
 <tr><td>Mass balance modeling</td><td>Covers whole supply chains</td><td>Relies on assumptions and coefficients</td></tr>
 </tbody>
 </table>
-<p>A key insight is that self-reported household waste tends to be lower than measured waste. Studies that compare diaries with physical bin audits often find substantial under-reporting, so survey-based claims of success should be treated cautiously.</p>
+<p>A key insight is that self reported household waste tends to be lower than measured waste. Studies that compare diaries with physical bin audits often find substantial under reporting, so survey based claims of success should be treated cautiously.</p>
 
 <h3>Analyzing Causes</h3>
-<p>Causes operate at several levels. Immediate causes include over-purchasing, poor storage or overproduction. Underlying causes include price promotions encouraging bulk buying, rigid cosmetic standards, large default portion sizes and confusing date labels. Systemic drivers include cheap food relative to income, long supply chains and business contracts that shift risk onto suppliers. Interventions targeting only immediate causes may have short-lived effects if underlying drivers remain.</p>
+<p>Causes operate at several levels. Immediate causes include over purchasing, poor storage or overproduction. Underlying causes include price promotions encouraging bulk buying, rigid cosmetic standards, large default portion sizes and confusing date labels. Systemic drivers include cheap food relative to income, long supply chains and business contracts that shift risk onto suppliers. Interventions targeting only immediate causes may have short lived effects if underlying drivers remain.</p>
 
 <h3>Designing Interventions</h3>
 <ol>
@@ -165,7 +165,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Diagnose causes:</strong> combine bin audits with interviews or observation to understand why food is wasted.</li>
 <li><strong>Select levers:</strong> information campaigns, changes to defaults such as plate size, technology such as inventory systems, or pricing changes.</li>
 <li><strong>Set a baseline:</strong> measure before the intervention using the same method you will use afterward.</li>
-<li><strong>Evaluate with a comparison:</strong> use control groups or before-and-after comparisons with matched sites to estimate the counterfactual.</li>
+<li><strong>Evaluate with a comparison:</strong> use control groups or before and after comparisons with matched sites to estimate the counterfactual.</li>
 <li><strong>Check for displacement:</strong> make sure waste is not simply moved to another stage or another bin.</li>
 </ol>
 
@@ -174,7 +174,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Food Waste Policy, the Recovery Hierarchy and System Change</h2>
-<p>Food waste reduction has become an explicit policy goal. The Sustainable Development Goals include a target to halve per-capita global food waste at retail and consumer levels and reduce losses along production and supply chains by 2030. Achieving such targets requires a combination of regulation, economic instruments, voluntary agreements and infrastructure. This lesson examines the food recovery hierarchy, the main policy instruments and the institutional barriers to system change.</p>
+<p>Food waste reduction has become an explicit policy goal. The Sustainable Development Goals include a target to halve per capita global food waste at retail and consumer levels and reduce losses along production and supply chains by 2030. Achieving such targets requires a combination of regulation, economic instruments, voluntary agreements and infrastructure. This lesson examines the food recovery hierarchy, the main policy instruments and the institutional barriers to system change.</p>
 
 <h3>The Food Recovery Hierarchy</h3>
 <p>Food recovery hierarchies rank options by the value they preserve. A common version, from most to least preferred, is:</p>
@@ -193,7 +193,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Date label standardization:</strong> policies that simplify labels to distinguish quality dates from safety dates</li>
 <li><strong>Organics disposal ban:</strong> a rule prohibiting large generators from sending food waste to landfill</li>
 <li><strong>Voluntary agreement:</strong> a commitment by businesses and governments to measure and reduce waste together</li>
-<li><strong>Target-measure-act:</strong> a management approach of setting targets, measuring waste and acting on hotspots</li>
+<li><strong>Target measure act:</strong> a management approach of setting targets, measuring waste and acting on hotspots</li>
 <li><strong>Tax incentive for donation:</strong> deductions or credits that offset the cost of donating rather than discarding food</li>
 </ul>
 
@@ -210,10 +210,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Institutional Barriers</h3>
-<p>Many barriers are structural. Retailers may profit from over-purchasing by consumers. Contracts may penalize suppliers for under-delivery, encouraging overproduction. Food safety rules can be interpreted conservatively, discouraging redistribution. Responsibility is spread across agriculture, health, environment and waste agencies, so no single ministry owns the problem. Charitable redistribution, while valuable, can become a way to manage surplus without addressing why it exists, and it does not address the root causes of food insecurity.</p>
+<p>Many barriers are structural. Retailers may profit from over purchasing by consumers. Contracts may penalize suppliers for under delivery, encouraging overproduction. Food safety rules can be interpreted conservatively, discouraging redistribution. Responsibility is spread across agriculture, health, environment and waste agencies, so no single ministry owns the problem. Charitable redistribution, while valuable, can become a way to manage surplus without addressing why it exists, and it does not address the root causes of food insecurity.</p>
 
 <h3>Equity and System Change</h3>
-<p>Policy should avoid treating food banks as a permanent outlet for corporate surplus while food insecurity persists due to low incomes. Smallholder farmers in lower-income countries face losses linked to lack of storage, credit and market access, so solutions there involve infrastructure and fair market access rather than consumer campaigns. System change means aligning incentives so that preventing surplus is more profitable than managing it.</p>
+<p>Policy should avoid treating food banks as a permanent outlet for corporate surplus while food insecurity persists due to low incomes. Smallholder farmers in lower income countries face losses linked to lack of storage, credit and market access, so solutions there involve infrastructure and fair market access rather than consumer campaigns. System change means aligning incentives so that preventing surplus is more profitable than managing it.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -226,23 +226,23 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Food System Modeling, Behavior and Climate</h2>
-<p>Food waste research spans agronomy, supply chain science, behavioral economics, sociology and climate modeling. The field is moving from estimating how much food is wasted toward explaining why, modeling system-wide effects of interventions and quantifying contributions to climate mitigation. This lesson surveys modeling approaches, behavioral research, climate accounting and contested methodological questions.</p>
+<p>Food waste research spans agronomy, supply chain science, behavioral economics, sociology and climate modeling. The field is moving from estimating how much food is wasted toward explaining why, modeling system wide effects of interventions and quantifying contributions to climate mitigation. This lesson surveys modeling approaches, behavioral research, climate accounting and contested methodological questions.</p>
 
 <h3>Modeling Approaches</h3>
 <ul>
-<li><strong>Multi-regional input-output analysis:</strong> economic models tracing resource use and emissions embedded in food through global supply chains</li>
-<li><strong>Integrated assessment models:</strong> models linking food demand, land use, emissions and climate to explore long-term scenarios</li>
-<li><strong>Agent-based models:</strong> simulations of households, retailers and farmers whose interactions produce system-level waste patterns</li>
+<li><strong>Multiregional input output analysis:</strong> economic models tracing resource use and emissions embedded in food through global supply chains</li>
+<li><strong>Integrated assessment models:</strong> models linking food demand, land use, emissions and climate to explore long term scenarios</li>
+<li><strong>Agent based models:</strong> simulations of households, retailers and farmers whose interactions produce system level waste patterns</li>
 <li><strong>Partial equilibrium models:</strong> market models estimating how waste reduction affects prices, production and consumption</li>
 <li><strong>Social practice theory:</strong> an approach that studies routines like shopping and cooking as practices shaped by materials, skills and meanings</li>
 <li><strong>Rebound effect:</strong> a response in which savings from waste reduction lead to extra spending or consumption elsewhere</li>
 </ul>
 
 <h3>Climate Implications</h3>
-<p>Food loss and waste are widely estimated to account for a meaningful share of global greenhouse gas emissions, combining production emissions with landfill methane. Integrated assessment models suggest that waste reduction could lower agricultural land demand and emissions, but results depend strongly on assumptions. Market feedbacks matter: if waste reduction lowers food prices, consumption may rise in some regions, partially offsetting savings. Income saved by households may be spent on other emission-intensive goods. Net mitigation therefore depends on market responses, the food types affected and how freed land is used.</p>
+<p>Food loss and waste are widely estimated to account for a meaningful share of global greenhouse gas emissions, combining production emissions with landfill methane. Integrated assessment models suggest that waste reduction could lower agricultural land demand and emissions, but results depend strongly on assumptions. Market feedbacks matter: if waste reduction lowers food prices, consumption may rise in some regions, partially offsetting savings. Income saved by households may be spent on other emission intensive goods. Net mitigation therefore depends on market responses, the food types affected and how freed land is used.</p>
 
 <h3>Behavior Change Research</h3>
-<p>Early interventions relied on information campaigns, which often show modest or short-lived effects. Research increasingly draws on behavioral economics, using defaults, portion sizes, plate sizes and feedback, and on social practice theory, which argues that waste emerges from routines and household dynamics, such as caring for family members, uncertainty about schedules and desire for abundance. These perspectives suggest that interventions should change the conditions of practices, not just individual knowledge.</p>
+<p>Early interventions relied on information campaigns, which often show modest or short lived effects. Research increasingly draws on behavioral economics, using defaults, portion sizes, plate sizes and feedback, and on social practice theory, which argues that waste emerges from routines and household dynamics, such as caring for family members, uncertainty about schedules and desire for abundance. These perspectives suggest that interventions should change the conditions of practices, not just individual knowledge.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -250,18 +250,18 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Should inedible parts count as waste?</td><td>Definitions change estimates and the apparent potential for prevention</td></tr>
 <tr><td>How large are rebound effects?</td><td>Estimates vary with model structure, region and how savings are spent</td></tr>
-<tr><td>Is redistribution a solution or a symptom?</td><td>It feeds people but may institutionalize surplus and charity-based food security</td></tr>
+<tr><td>Is redistribution a solution or a symptom?</td><td>It feeds people but may institutionalize surplus and charity based food security</td></tr>
 <tr><td>Do information campaigns work?</td><td>Evaluations often rely on self-reporting with limited follow-up</td></tr>
 <tr><td>How to compare across countries?</td><td>Methods, definitions and data quality vary widely</td></tr>
 </tbody>
 </table>
 
 <h3>Methodological Directions</h3>
-<p>Researchers are improving measurement with smart bins, image recognition in food service and repeated physical audits, reducing reliance on self-reports. Randomized and quasi-experimental designs are being used to evaluate interventions more rigorously. Linking micro-level behavioral data with macro-level economic and climate models remains a major challenge, as does capturing heterogeneity across households and cultures.</p>
+<p>Researchers are improving measurement with smart bins, image recognition in food service and repeated physical audits, reducing reliance on self reports. Randomized and quasi experimental designs are being used to evaluate interventions more rigorously. Linking microlevel behavioral data with macro level economic and climate models remains a major challenge, as does capturing heterogeneity across households and cultures.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Robust, scalable measurement of household waste that does not rely on self-reporting.</li>
+<li>Robust, scalable measurement of household waste that does not rely on self reporting.</li>
 <li>Empirical estimates of rebound effects from food waste reduction.</li>
 <li>Coupling behavioral models with supply chain and climate models.</li>
 <li>Longitudinal studies of whether behavior changes persist.</li>
@@ -278,13 +278,13 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why is wasting food bad?',
         MIDDLE_SCHOOL: 'Roughly how much of the world\'s food is lost or wasted?',
         HIGH_SCHOOL: 'Where does most household food waste happen?',
-        UNDERGRADUATE: 'Why should self-reported household food waste be treated cautiously?',
+        UNDERGRADUATE: 'Why should self reported household food waste be treated cautiously?',
         GRADUATE: 'Which option sits at the top of the food recovery hierarchy?',
         PHD: 'What is a rebound effect in food waste reduction?',
       },
       options: {
         ELEMENTARY: ['It wastes the water, energy and work used to grow it', 'It does not matter', 'Food grows instantly', 'There is always more'],
-        MIDDLE_SCHOOL: ['About one-third', 'Almost none', 'About one-hundredth', 'Nearly all of it'],
+        MIDDLE_SCHOOL: ['About one third', 'Almost none', 'About one hundredth', 'Nearly all of it'],
         HIGH_SCHOOL: ['In the kitchen, through spoiled food, preparation and uneaten leftovers', 'At the car wash', 'At the post office', 'In the garden shed'],
         UNDERGRADUATE: ['It is often lower than measured waste', 'It is always perfectly accurate', 'It always overestimates waste greatly', 'It is illegal to collect'],
         GRADUATE: ['Source reduction', 'Landfill', 'Incineration', 'Composting'],
@@ -293,9 +293,9 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Throwing food away wastes all the water, energy and hard work that went into it.',
-        MIDDLE_SCHOOL: 'Roughly one-third of food produced is lost or wasted between farm and fork.',
+        MIDDLE_SCHOOL: 'Roughly one third of food produced is lost or wasted between farm and fork.',
         HIGH_SCHOOL: 'Household waste happens mostly in the kitchen through spoilage, preparation and leftovers.',
-        UNDERGRADUATE: 'Comparisons with physical audits show that diaries and surveys often under-report waste.',
+        UNDERGRADUATE: 'Comparisons with physical audits show that diaries and surveys often under report waste.',
         GRADUATE: 'Preventing surplus in the first place preserves the most value, so it ranks highest.',
         PHD: 'Lower prices or household savings can increase consumption elsewhere, partly offsetting environmental gains.',
       },
@@ -305,7 +305,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a good way to avoid wasting food on your plate?',
         MIDDLE_SCHOOL: 'What does a "best before" date mean?',
-        HIGH_SCHOOL: 'Why is more food often lost early in the supply chain in many lower-income countries?',
+        HIGH_SCHOOL: 'Why is more food often lost early in the supply chain in many lower income countries?',
         UNDERGRADUATE: 'What is the edible fraction of food waste?',
         GRADUATE: 'What is a risk of mandatory donation rules for retailers?',
         PHD: 'What does social practice theory focus on in food waste research?',

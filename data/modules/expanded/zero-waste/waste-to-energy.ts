@@ -13,9 +13,9 @@ const expansion: ModuleExpansion = {
 <p>Every day, people throw away lots of things. Some of it can be reused, some can be recycled, and food scraps can be composted. But some trash is left over. What happens to it? In some places, that leftover trash is turned into energy that lights up homes and warms buildings. Let's see how!</p>
 
 <h3>Burning Trash for Power</h3>
-<p>Some towns have special buildings called waste-to-energy plants. Trucks bring leftover trash there. The trash is burned in a very hot, carefully controlled fire. The heat boils water into steam, and the steam spins a big wheel called a turbine. The spinning turbine makes electricity!</p>
+<p>Some towns have special buildings called waste to energy plants. Trucks bring leftover trash there. The trash is burned in a very hot, carefully controlled fire. The heat boils water into steam, and the steam spins a big wheel called a turbine. The spinning turbine makes electricity!</p>
 <ul>
-<li><strong>Waste-to-energy plant:</strong> a building where leftover trash is turned into electricity or heat</li>
+<li><strong>Waste to energy plant:</strong> a building where leftover trash is turned into electricity or heat</li>
 <li><strong>Steam:</strong> the hot cloud that comes from boiling water and can push machines</li>
 <li><strong>Turbine:</strong> a giant spinning wheel that helps make electricity</li>
 </ul>
@@ -78,18 +78,18 @@ const expansion: ModuleExpansion = {
 <p>Supporters say WTE shrinks the amount of trash going to landfills and produces useful energy. Critics worry about air pollution, the cost of building plants, and the risk that cities stop trying to reduce waste because the plant needs trash to keep running. Modern plants use filters and scrubbers to clean their smoke, but communities nearby often want strong proof that the air is safe.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Waste-to-Energy: Technologies and Trade-Offs</h2>
+<h2>Waste to Energy: Technologies and Trade Offs</h2>
 <p>Waste-to-energy (WTE) covers several technologies that recover energy from waste that would otherwise be landfilled. Each technology suits different waste streams, produces different outputs and raises different environmental questions. Understanding them helps explain why some countries rely heavily on WTE while zero waste advocates often oppose it.</p>
 
 <h3>Thermal Technologies</h3>
 <ul>
-<li><strong>Mass-burn incineration:</strong> mixed municipal waste is burned on moving grates; heat raises steam for electricity and sometimes district heating</li>
+<li><strong>Mass burn incineration:</strong> mixed municipal waste is burned on moving grates; heat raises steam for electricity and sometimes district heating</li>
 <li><strong>Gasification:</strong> waste is heated with a limited amount of oxygen so it does not fully burn, producing a fuel gas called syngas</li>
 <li><strong>Pyrolysis:</strong> waste is heated with almost no oxygen, breaking it into oils, gases and a solid char</li>
-<li><strong>Refuse-derived fuel:</strong> waste that has been shredded and sorted into a more uniform fuel for kilns or boilers</li>
+<li><strong>Refuse derived fuel:</strong> waste that has been shredded and sorted into a more uniform fuel for kilns or boilers</li>
 <li><strong>Syngas:</strong> a mixture mainly of carbon monoxide and hydrogen that can be burned or turned into chemicals</li>
 </ul>
-<p>Mass-burn incineration is by far the most common and proven. Gasification and pyrolysis promise cleaner, more flexible outputs, but many projects have struggled with mixed, wet and variable waste, and commercial track records are more limited.</p>
+<p>Mass burn incineration is by far the most common and proven. Gasification and pyrolysis promise cleaner, more flexible outputs, but many projects have struggled with mixed, wet and variable waste, and commercial track records are more limited.</p>
 
 <h3>Biological Technologies</h3>
 <p>Anaerobic digestion uses microbes in sealed tanks to convert food waste, manure and sewage sludge into biogas. Biogas can generate electricity, be burned for heat, or be cleaned into biomethane for vehicles or gas grids. Unlike incineration, digestion keeps nutrients in the digestate so they can return to soil. It only works for organic material, so good source separation of food scraps is essential.</p>
@@ -98,8 +98,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Technology</th><th>Feedstock</th><th>Outputs</th><th>Main concerns</th></tr></thead>
 <tbody>
-<tr><td>Mass-burn incineration</td><td>Mixed residual waste</td><td>Electricity, heat, ash</td><td>Air emissions, ash disposal, high capital cost</td></tr>
-<tr><td>Gasification</td><td>Pre-sorted waste</td><td>Syngas, slag</td><td>Reliability with variable waste, cost</td></tr>
+<tr><td>Mass burn incineration</td><td>Mixed residual waste</td><td>Electricity, heat, ash</td><td>Air emissions, ash disposal, high capital cost</td></tr>
+<tr><td>Gasification</td><td>Presorted waste</td><td>Syngas, slag</td><td>Reliability with variable waste, cost</td></tr>
 <tr><td>Pyrolysis</td><td>Plastics, biomass</td><td>Oils, gas, char</td><td>Scale, product quality, fossil carbon in oils</td></tr>
 <tr><td>Anaerobic digestion</td><td>Food, manure, sludge</td><td>Biogas, digestate</td><td>Contamination, methane leaks, odor</td></tr>
 <tr><td>Landfill gas capture</td><td>Buried waste</td><td>Methane for power</td><td>Only part of the gas is captured</td></tr>
@@ -112,7 +112,7 @@ const expansion: ModuleExpansion = {
 <h3>The Hierarchy Conflict</h3>
 <p>The waste hierarchy places energy recovery below prevention, reuse and recycling. A large incinerator needs a steady supply of waste for decades to pay back its cost. If a city later succeeds at reducing waste, the plant may run short, which can create pressure to keep waste levels high. This is why zero waste plans usually treat WTE as a limited last resort for truly residual waste, if they use it at all.</p>
 
-<h3>Real-World Choices</h3>
+<h3>Real World Choices</h3>
 <ol>
 <li>Separate food scraps for anaerobic digestion before considering thermal treatment.</li>
 <li>Size any thermal plant for the waste expected after reduction targets, not today's volume.</li>
@@ -121,8 +121,8 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         UNDERGRADUATE: `
-<h2>Analyzing Waste-to-Energy Systems</h2>
-<p>Evaluating waste-to-energy requires more than asking whether a plant produces electricity. Analysts compare energy efficiency, net greenhouse gas effects, pollutant control, residue management and how the plant interacts with the wider waste and energy systems. This lesson builds the core vocabulary and reasoning for those comparisons.</p>
+<h2>Analyzing Waste to Energy Systems</h2>
+<p>Evaluating waste to energy requires more than asking whether a plant produces electricity. Analysts compare energy efficiency, net greenhouse gas effects, pollutant control, residue management and how the plant interacts with the wider waste and energy systems. This lesson builds the core vocabulary and reasoning for those comparisons.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -135,26 +135,26 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Energy Efficiency</h3>
-<p>Municipal waste is a low-grade fuel. It is wet, mixed and corrosive, so steam conditions in WTE boilers are kept milder than in fossil power plants to limit corrosion. As a result, electricity-only plants typically convert only a modest fraction of the waste's energy into electricity, often in the range of roughly one fifth to one quarter. Plants that also supply district heat or industrial steam can recover a much larger share of the energy overall. Location therefore matters: a plant beside a heat network performs very differently from an isolated one.</p>
+<p>Municipal waste is a low grade fuel. It is wet, mixed and corrosive, so steam conditions in WTE boilers are kept milder than in fossil power plants to limit corrosion. As a result, electricity only plants typically convert only a modest fraction of the waste's energy into electricity, often in the range of roughly one fifth to one quarter. Plants that also supply district heat or industrial steam can recover a much larger share of the energy overall. Location therefore matters: a plant beside a heat network performs very differently from an isolated one.</p>
 
 <h3>Carbon Accounting Logic</h3>
-<p>The climate effect of WTE depends on what it replaces and what is in the waste. Combustion of biogenic carbon is often treated as climate-neutral in inventories, while fossil carbon from plastics is counted as an emission. As recycling and composting remove paper and food, the remaining residual waste becomes richer in plastics, so emissions per tonne burned can rise. At the same time, the credit for displacing grid electricity shrinks as grids decarbonize. Comparisons with landfill hinge on how well the landfill captures methane.</p>
+<p>The climate effect of WTE depends on what it replaces and what is in the waste. Combustion of biogenic carbon is often treated as climate neutral in inventories, while fossil carbon from plastics is counted as an emission. As recycling and composting remove paper and food, the remaining residual waste becomes richer in plastics, so emissions per tonne burned can rise. At the same time, the credit for displacing grid electricity shrinks as grids decarbonize. Comparisons with landfill hinge on how well the landfill captures methane.</p>
 <table>
 <thead><tr><th>Factor</th><th>Makes WTE look better</th><th>Makes WTE look worse</th></tr></thead>
 <tbody>
 <tr><td>Grid mix displaced</td><td>Coal-heavy grid</td><td>Low-carbon grid</td></tr>
 <tr><td>Waste composition</td><td>High biogenic share</td><td>High plastic share</td></tr>
 <tr><td>Heat use</td><td>Connected to district heating</td><td>Electricity only, heat wasted</td></tr>
-<tr><td>Landfill comparison</td><td>Poor methane capture at landfill</td><td>Well-controlled landfill</td></tr>
+<tr><td>Landfill comparison</td><td>Poor methane capture at landfill</td><td>Well controlled landfill</td></tr>
 <tr><td>Recycling comparison</td><td>Material truly unrecyclable</td><td>Recyclable material burned</td></tr>
 </tbody>
 </table>
 
 <h3>Emissions Control</h3>
-<p>Flue gas cleaning typically combines combustion control (sustained high temperature and good mixing to destroy organic compounds), reagents to neutralize acid gases, activated carbon to capture mercury and dioxins, fabric filters for particles, and systems to reduce nitrogen oxides. Performance depends on design, maintenance and monitoring, and communities often focus on start-up, shutdown and upset conditions when controls are less effective.</p>
+<p>Flue gas cleaning typically combines combustion control (sustained high temperature and good mixing to destroy organic compounds), reagents to neutralize acid gases, activated carbon to capture mercury and dioxins, fabric filters for particles, and systems to reduce nitrogen oxides. Performance depends on design, maintenance and monitoring, and communities often focus on start up, shutdown and upset conditions when controls are less effective.</p>
 
 <h3>System Integration</h3>
-<p>WTE interacts with collection contracts, recycling programs and energy markets. Long-term supply agreements can guarantee a minimum tonnage to the operator, which shifts risk to municipalities if waste generation falls. Anaerobic digestion integrates differently, depending on separate food waste collection and offering both renewable gas and nutrient recovery.</p>
+<p>WTE interacts with collection contracts, recycling programs and energy markets. Long term supply agreements can guarantee a minimum tonnage to the operator, which shifts risk to municipalities if waste generation falls. Anaerobic digestion integrates differently, depending on separate food waste collection and offering both renewable gas and nutrient recovery.</p>
 
 <h3>An Evaluation Checklist</h3>
 <ol>
@@ -163,44 +163,44 @@ const expansion: ModuleExpansion = {
 <li>Account fossil and biogenic carbon separately and test several grid scenarios.</li>
 <li>Specify flue gas cleaning and the disposal route for fly ash and bottom ash.</li>
 <li>Review contract terms for minimum tonnage commitments and exit options.</li>
-<li>Compare against the alternatives: prevention, recycling, digestion and well-managed landfill.</li>
+<li>Compare against the alternatives: prevention, recycling, digestion and well managed landfill.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Waste-to-Energy Policy, Carbon Accounting and the Hierarchy Debate</h2>
-<p>At the policy level, waste-to-energy sits at the intersection of waste management, energy policy and climate policy, three domains with different goals. A technology that looks attractive as an energy source or a landfill alternative may conflict with zero waste and circular economy objectives. This lesson examines how those conflicts arise, how carbon accounting choices shape conclusions, and how governments can design policy that limits unintended consequences.</p>
+<h2>Waste to Energy Policy, Carbon Accounting and the Hierarchy Debate</h2>
+<p>At the policy level, waste to energy sits at the intersection of waste management, energy policy and climate policy, three domains with different goals. A technology that looks attractive as an energy source or a landfill alternative may conflict with zero waste and circular economy objectives. This lesson examines how those conflicts arise, how carbon accounting choices shape conclusions, and how governments can design policy that limits unintended consequences.</p>
 
 <h3>Key Policy Concepts</h3>
 <ul>
 <li><strong>Waste hierarchy:</strong> the policy principle ranking prevention, reuse, recycling, recovery and disposal in descending order of preference</li>
-<li><strong>Infrastructure lock-in:</strong> the tendency of long-lived, capital-intensive assets to shape future choices because they must be fed and paid off</li>
-<li><strong>Put-or-pay contract:</strong> an agreement requiring a municipality to supply a minimum tonnage or pay for the shortfall</li>
+<li><strong>Infrastructure lock in:</strong> the tendency of long lived, capital intensive assets to shape future choices because they must be fed and paid off</li>
+<li><strong>Put or pay contract:</strong> an agreement requiring a municipality to supply a minimum tonnage or pay for the shortfall</li>
 <li><strong>Incineration tax:</strong> a levy per tonne burned intended to keep recovery more expensive than recycling</li>
 <li><strong>Renewable energy eligibility:</strong> rules deciding whether energy from waste qualifies for renewable subsidies or targets</li>
 <li><strong>Overcapacity:</strong> a situation where installed treatment capacity exceeds the residual waste available, encouraging imports or weaker recycling</li>
 </ul>
 
 <h3>Hierarchy Conflicts</h3>
-<p>Several European countries that built extensive incineration capacity have faced periods of overcapacity, importing waste from neighbors to keep plants running. Their experience is widely cited as evidence that thermal capacity, once built, can compete with recycling. Conversely, countries with little landfill space and strong district heating argue that WTE is the realistic home for residual waste. Policy design should treat capacity as a sizing problem tied to forward-looking reduction targets, not current volumes.</p>
+<p>Several European countries that built extensive incineration capacity have faced periods of overcapacity, importing waste from neighbors to keep plants running. Their experience is widely cited as evidence that thermal capacity, once built, can compete with recycling. Conversely, countries with little landfill space and strong district heating argue that WTE is the realistic home for residual waste. Policy design should treat capacity as a sizing problem tied to forward looking reduction targets, not current volumes.</p>
 
 <h3>Carbon Accounting Choices</h3>
-<p>National inventories usually report fossil carbon from waste combustion in the waste or energy sector and treat biogenic carbon as neutral. Life-cycle studies add avoided emissions from displaced electricity and heat, and from avoided landfill methane. Each choice embeds assumptions. As grids decarbonize, avoided-emission credits fall, and as plastics dominate residual waste, direct fossil emissions rise. Including WTE in emissions trading schemes, or requiring carbon capture, would change its economics substantially.</p>
+<p>National inventories usually report fossil carbon from waste combustion in the waste or energy sector and treat biogenic carbon as neutral. Life cycle studies add avoided emissions from displaced electricity and heat, and from avoided landfill methane. Each choice embeds assumptions. As grids decarbonize, avoided emission credits fall, and as plastics dominate residual waste, direct fossil emissions rise. Including WTE in emissions trading schemes, or requiring carbon capture, would change its economics substantially.</p>
 <table>
 <thead><tr><th>Policy instrument</th><th>Intended effect</th><th>Risk if poorly designed</th></tr></thead>
 <tbody>
 <tr><td>Landfill tax</td><td>Push waste up the hierarchy</td><td>Diverts waste to incineration rather than recycling</td></tr>
 <tr><td>Incineration tax</td><td>Protect recycling's price advantage</td><td>Encourages illegal dumping if set without enforcement</td></tr>
-<tr><td>Capacity caps</td><td>Prevent overbuilding</td><td>May strand landfill-dependent regions</td></tr>
-<tr><td>Renewable subsidies for WTE</td><td>Support low-carbon energy</td><td>Subsidizes burning of fossil plastics</td></tr>
+<tr><td>Capacity caps</td><td>Prevent overbuilding</td><td>May strand landfill dependent regions</td></tr>
+<tr><td>Renewable subsidies for WTE</td><td>Support low carbon energy</td><td>Subsidizes burning of fossil plastics</td></tr>
 <tr><td>Separate food waste mandates</td><td>Feed digestion, raise compost quality</td><td>Low participation without convenient collection</td></tr>
 </tbody>
 </table>
 
 <h3>Economics and Contracts</h3>
-<p>WTE plants are capital-intensive and financed over decades. Revenue comes from gate fees and energy sales. Investors seek guaranteed tonnage, so put-or-pay clauses are common. These shift the risk of successful waste reduction onto the public. Flexible contracts, modular capacity, and explicit review points tied to recycling performance reduce that exposure.</p>
+<p>WTE plants are capital intensive and financed over decades. Revenue comes from gate fees and energy sales. Investors seek guaranteed tonnage, so put or pay clauses are common. These shift the risk of successful waste reduction onto the public. Flexible contracts, modular capacity, and explicit review points tied to recycling performance reduce that exposure.</p>
 
 <h3>Equity and Siting</h3>
-<p>Waste facilities have historically been sited disproportionately in low-income communities and communities of color, a central concern of the environmental justice movement. Even with modern controls, residents bear truck traffic, perceived risk and stigma. Meaningful participation, transparent monitoring data, cumulative impact assessment and community benefit agreements are increasingly expected in siting decisions.</p>
+<p>Waste facilities have historically been sited disproportionately in low income communities and communities of color, a central concern of the environmental justice movement. Even with modern controls, residents bear truck traffic, perceived risk and stigma. Meaningful participation, transparent monitoring data, cumulative impact assessment and community benefit agreements are increasingly expected in siting decisions.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -212,8 +212,8 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Advanced Conversion, Lock-In and Circularity</h2>
-<p>Research on waste-to-energy has moved beyond plant engineering toward questions of system dynamics: how conversion technologies interact with material cycles, how infrastructure shapes long-term pathways, and whether any form of energy recovery is compatible with a circular economy. This lesson surveys methods, contested claims and open directions.</p>
+<h2>Research Frontiers: Advanced Conversion, Lock In and Circularity</h2>
+<p>Research on waste to energy has moved beyond plant engineering toward questions of system dynamics: how conversion technologies interact with material cycles, how infrastructure shapes long term pathways, and whether any form of energy recovery is compatible with a circular economy. This lesson surveys methods, contested claims and open directions.</p>
 
 <h3>Advanced Conversion Technologies</h3>
 <ul>
@@ -221,32 +221,32 @@ const expansion: ModuleExpansion = {
 <li><strong>Hydrothermal processing:</strong> treating wet waste in hot pressurized water to produce bio-crude or char without first drying it</li>
 <li><strong>Chemical recycling:</strong> breaking polymers into monomers or feedstocks, which overlaps with pyrolysis and blurs the line between recycling and recovery</li>
 <li><strong>Carbon capture at WTE plants:</strong> capturing flue gas carbon dioxide, which could yield net removals where biogenic carbon dominates</li>
-<li><strong>Waste-to-fuels:</strong> converting syngas or biogas into liquid fuels, hydrogen or chemicals rather than electricity</li>
-<li><strong>Techno-economic analysis:</strong> modeling the cost, performance and scale-up risk of a technology before commercial deployment</li>
+<li><strong>Waste to fuels:</strong> converting syngas or biogas into liquid fuels, hydrogen or chemicals rather than electricity</li>
+<li><strong>Techno economic analysis:</strong> modeling the cost, performance and scale up risk of a technology before commercial deployment</li>
 </ul>
-<p>A recurring finding is that heterogeneous, contaminated feedstock is the binding constraint for advanced processes. Pre-treatment, tar formation, catalyst poisoning and energy balances often prove harder at scale than at pilot stage. Whether outputs count as recycling, fuel or neither is also a regulatory question with large consequences for incentives.</p>
+<p>A recurring finding is that heterogeneous, contaminated feedstock is the binding constraint for advanced processes. Pretreatment, tar formation, catalyst poisoning and energy balances often prove harder at scale than at pilot stage. Whether outputs count as recycling, fuel or neither is also a regulatory question with large consequences for incentives.</p>
 
-<h3>Lock-In as a Research Object</h3>
-<p>Lock-in can be analyzed through path dependence theory, which explains how early investments create increasing returns, sunk costs and institutional routines that resist change. Empirical studies examine contract structures, municipal finance, workforce interests and regional heat networks that depend on incineration. A key methodological question is how to separate genuine lock-in, where capacity actively suppresses prevention and recycling, from simple correlation between high incineration and high recycling in wealthy countries.</p>
+<h3>Lock In as a Research Object</h3>
+<p>Lock in can be analyzed through path dependence theory, which explains how early investments create increasing returns, sunk costs and institutional routines that resist change. Empirical studies examine contract structures, municipal finance, workforce interests and regional heat networks that depend on incineration. A key methodological question is how to separate genuine lock in, where capacity actively suppresses prevention and recycling, from simple correlation between high incineration and high recycling in wealthy countries.</p>
 
 <h3>Modeling Approaches</h3>
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Attributional life-cycle assessment</td><td>Transparent accounting of a defined system</td><td>Ignores market responses and marginal effects</td></tr>
-<tr><td>Consequential life-cycle assessment</td><td>Captures displaced products and marginal technologies</td><td>Sensitive to assumed market responses</td></tr>
+<tr><td>Attributional life cycle assessment</td><td>Transparent accounting of a defined system</td><td>Ignores market responses and marginal effects</td></tr>
+<tr><td>Consequential life cycle assessment</td><td>Captures displaced products and marginal technologies</td><td>Sensitive to assumed market responses</td></tr>
 <tr><td>Dynamic material flow analysis</td><td>Tracks stocks and flows over time</td><td>Limited behavioral and economic detail</td></tr>
-<tr><td>System dynamics and agent-based models</td><td>Represent feedbacks and lock-in mechanisms</td><td>Hard to parameterize and validate</td></tr>
-<tr><td>Optimization of waste systems</td><td>Identifies cost-effective configurations</td><td>Assumes rational, centralized planners</td></tr>
+<tr><td>System dynamics and agent based models</td><td>Represent feedbacks and lock in mechanisms</td><td>Hard to parameterize and validate</td></tr>
+<tr><td>Optimization of waste systems</td><td>Identifies cost effective configurations</td><td>Assumes rational, centralized planners</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
 <ol>
 <li><strong>Circular economy compatibility:</strong> some frameworks treat energy recovery as leakage from the material loop, others as a necessary sink for contaminated and degraded materials, including substances of concern that should leave circulation.</li>
-<li><strong>Biogenic neutrality:</strong> treating biogenic combustion as neutral ignores timing and the counterfactual fate of the carbon, such as long-term storage in landfills.</li>
+<li><strong>Biogenic neutrality:</strong> treating biogenic combustion as neutral ignores timing and the counterfactual fate of the carbon, such as long term storage in landfills.</li>
 <li><strong>Baselines:</strong> results reverse depending on whether the comparison is a poorly managed dump, a modern landfill or an ambitious recycling scenario.</li>
-<li><strong>Chemical recycling claims:</strong> mass-balance accounting and the share of output that becomes fuel rather than new polymer are actively debated.</li>
+<li><strong>Chemical recycling claims:</strong> mass balance accounting and the share of output that becomes fuel rather than new polymer are actively debated.</li>
 </ol>
 
 <h3>Methodological Debates</h3>
@@ -257,7 +257,7 @@ const expansion: ModuleExpansion = {
 <li>Empirical tests of whether thermal capacity causally suppresses prevention and recycling.</li>
 <li>Dynamic assessments linking waste composition scenarios to grid decarbonization pathways.</li>
 <li>The role of energy recovery as a controlled sink for hazardous substances in a circular system.</li>
-<li>Scale-up performance and honest accounting for chemical recycling and advanced conversion.</li>
+<li>Scale up performance and honest accounting for chemical recycling and advanced conversion.</li>
 <li>Governance designs that allow capacity to shrink as waste falls without stranding public finances.</li>
 </ol>
 `,
@@ -268,11 +268,11 @@ const expansion: ModuleExpansion = {
     {
       id: 'zwwteq1',
       question: {
-        ELEMENTARY: 'What can a waste-to-energy plant make from leftover trash?',
+        ELEMENTARY: 'What can a waste to energy plant make from leftover trash?',
         MIDDLE_SCHOOL: 'What is anaerobic digestion?',
         HIGH_SCHOOL: 'What is gasification?',
         UNDERGRADUATE: 'What is fly ash from a WTE plant and why does it need special handling?',
-        GRADUATE: 'What is infrastructure lock-in in the context of waste-to-energy?',
+        GRADUATE: 'What is infrastructure lock in in the context of waste to energy?',
         PHD: 'Why is the compatibility of WTE with a circular economy contested?',
       },
       options: {
@@ -280,7 +280,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Bacteria breaking down organic waste without oxygen to make biogas', 'Burning trash in a furnace', 'Burying waste in a landfill', 'Washing waste with water'],
         HIGH_SCHOOL: ['Heating waste with limited oxygen to make syngas', 'Open burning in a pile', 'Composting waste outdoors', 'Freezing waste to shrink it'],
         UNDERGRADUATE: ['Residue captured by flue gas cleaning that concentrates heavy metals and is hazardous', 'Clean sand that can go straight into playgrounds', 'Steam that escapes from the turbine', 'Food scraps removed before burning'],
-        GRADUATE: ['Long-lived assets that must be fed with waste and paid off, shaping future choices', 'A way to make plants easier to close early', 'A rule banning waste imports', 'A recycling bin lock that stops scavenging'],
+        GRADUATE: ['Long lived assets that must be fed with waste and paid off, shaping future choices', 'A way to make plants easier to close early', 'A rule banning waste imports', 'A recycling bin lock that stops scavenging'],
         PHD: ['It can be seen as leakage from material loops or as a necessary sink for contaminated materials', 'Every framework agrees it is perfectly circular', 'It has no relationship to material flows', 'It always increases recycling rates'],
       },
       correctIndex: 0,
@@ -289,7 +289,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'In sealed tanks without oxygen, bacteria break down food scraps and manure and give off biogas.',
         HIGH_SCHOOL: 'Gasification heats waste with only limited oxygen, so it makes a fuel gas called syngas instead of fully burning.',
         UNDERGRADUATE: 'Air pollution control residue traps metals and pollutants, so it must be managed as hazardous waste.',
-        GRADUATE: 'Large, capital-intensive plants need steady waste supplies for decades, which can work against reduction goals.',
+        GRADUATE: 'Large, capital intensive plants need steady waste supplies for decades, which can work against reduction goals.',
         PHD: 'Researchers disagree on whether energy recovery is a loss from the loop or a needed exit for degraded and hazardous materials.',
       },
     },
@@ -300,13 +300,13 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Where does energy recovery sit in the waste hierarchy?',
         HIGH_SCHOOL: 'Which technology keeps nutrients so they can return to the soil?',
         UNDERGRADUATE: 'Why can emissions per tonne burned rise as recycling and composting improve?',
-        GRADUATE: 'What is a put-or-pay contract?',
+        GRADUATE: 'What is a put or pay contract?',
         PHD: 'What is usually the binding constraint for advanced conversion technologies at scale?',
       },
       options: {
         ELEMENTARY: ['Throw more things away', 'Make less trash and reuse things', 'Bury everything', 'Burn everything right away'],
         MIDDLE_SCHOOL: ['At the very top, above prevention', 'Near the bottom, above landfill but below recycling', 'It is not part of the hierarchy', 'Exactly equal to reuse'],
-        HIGH_SCHOOL: ['Mass-burn incineration', 'Anaerobic digestion', 'Plasma torches', 'Refuse-derived fuel kilns'],
+        HIGH_SCHOOL: ['Mass burn incineration', 'Anaerobic digestion', 'Plasma torches', 'Refuse derived fuel kilns'],
         UNDERGRADUATE: ['Plants burn hotter every year', 'Residual waste becomes richer in fossil plastics after paper and food are removed', 'Recycling adds carbon to waste', 'Composting makes plastic heavier'],
         GRADUATE: ['A rule that waste must be sorted at home', 'An agreement requiring a minimum tonnage or payment for the shortfall', 'A tax on putting waste in landfills', 'A grant for building recycling centers'],
         PHD: ['Lack of interest from researchers', 'Heterogeneous, contaminated feedstock', 'Too much uniform clean waste', 'Excess oxygen in all reactors'],
@@ -317,7 +317,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'The hierarchy ranks prevent, reuse, recycle and compost, recover energy, then landfill last.',
         HIGH_SCHOOL: 'Anaerobic digestion leaves digestate, which keeps nutrients that can go back to farmland.',
         UNDERGRADUATE: 'Removing paper and food leaves more plastic, whose fossil carbon is counted as an emission when burned.',
-        GRADUATE: 'Put-or-pay clauses guarantee the operator tonnage, shifting the risk of successful waste reduction to the public.',
+        GRADUATE: 'Put or pay clauses guarantee the operator tonnage, shifting the risk of successful waste reduction to the public.',
         PHD: 'Mixed, wet and contaminated waste causes pre-treatment, tar and catalyst problems that often appear only at scale.',
       },
     },
@@ -352,7 +352,7 @@ const expansion: ModuleExpansion = {
     {
       id: 'zwwteq4',
       question: {
-        ELEMENTARY: 'What spins inside a waste-to-energy plant to make electricity?',
+        ELEMENTARY: 'What spins inside a waste to energy plant to make electricity?',
         MIDDLE_SCHOOL: 'What is the main gas in biogas?',
         HIGH_SCHOOL: 'Why must batteries be removed before waste is burned?',
         UNDERGRADUATE: 'Why are steam conditions in WTE boilers kept milder than in fossil power plants?',
@@ -360,7 +360,7 @@ const expansion: ModuleExpansion = {
         PHD: 'What does path dependence theory help explain about WTE?',
       },
       options: {
-        ELEMENTARY: ['A bicycle wheel', 'A merry-go-round', 'A spinning top', 'A turbine'],
+        ELEMENTARY: ['A bicycle wheel', 'A merry go round', 'A spinning top', 'A turbine'],
         MIDDLE_SCHOOL: ['Oxygen', 'Helium', 'Water vapor', 'Methane'],
         HIGH_SCHOOL: ['They make the fire too cold', 'They are too light to burn', 'They are worth more as fuel', 'They can release metals such as mercury into the emissions'],
         UNDERGRADUATE: ['To save water', 'Because waste burns too cleanly', 'To make the plant quieter', 'To limit corrosion from wet, mixed and corrosive waste'],
@@ -383,7 +383,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a landfill?',
         MIDDLE_SCHOOL: 'What does landfill gas capture do?',
         HIGH_SCHOOL: 'What is syngas mainly made of?',
-        UNDERGRADUATE: 'How does a low-carbon electricity grid affect the climate case for WTE?',
+        UNDERGRADUATE: 'How does a low carbon electricity grid affect the climate case for WTE?',
         GRADUATE: 'Why do environmental justice concerns arise in WTE siting?',
         PHD: 'Why can static assessments overstate the benefits of WTE plants?',
       },
@@ -400,8 +400,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A landfill is a huge place where trash is buried. Making energy from trash keeps some of it out.',
         MIDDLE_SCHOOL: 'Pipes in the landfill collect some of the methane from rotting waste so it can make power instead of escaping.',
         HIGH_SCHOOL: 'Syngas is mainly carbon monoxide and hydrogen and can be burned or used to make chemicals.',
-        UNDERGRADUATE: 'When the grid is already clean, the electricity WTE replaces has little carbon, so its avoided-emission credit falls.',
-        GRADUATE: 'Waste facilities have often been placed near low-income communities and communities of color, who bear the burdens.',
+        UNDERGRADUATE: 'When the grid is already clean, the electricity WTE replaces has little carbon, so its avoided emission credit falls.',
+        GRADUATE: 'Waste facilities have often been placed near low income communities and communities of color, who bear the burdens.',
         PHD: 'Grids decarbonize and waste composition shifts over plant lifetimes, so snapshots using today\'s conditions can mislead.',
       },
     },

@@ -82,13 +82,13 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Food System Finance: Loans, Investment and Risk</h2>
-<p>Money shapes what food gets grown, who grows it and how. Finance decides whether a young farmer can buy land, whether a neighborhood grocery store can open, and whether a new food technology reaches the market. This lesson explores the main tools used to fund farms and food enterprises, the trade-offs between them, and how communities are creating new funding models.</p>
+<p>Money shapes what food gets grown, who grows it and how. Finance decides whether a young farmer can buy land, whether a neighborhood grocery store can open, and whether a new food technology reaches the market. This lesson explores the main tools used to fund farms and food enterprises, the trade offs between them, and how communities are creating new funding models.</p>
 
 <h3>The Farm Finance Challenge</h3>
 <p>Farming has an unusual financial pattern. Costs come early in the season, income arrives at harvest, and both depend on weather and prices that no one controls. Land and equipment are expensive, so farming requires a lot of capital compared to the income it earns each year. Many farmers are described as "land rich, cash poor": their wealth is tied up in land they cannot easily spend.</p>
 <ul>
 <li><strong>Farm loan:</strong> money borrowed to operate, buy equipment or expand a farm, repaid with interest over time</li>
-<li><strong>Operating loan:</strong> a short-term loan that covers seasonal costs like seed and fuel, repaid after harvest</li>
+<li><strong>Operating loan:</strong> a short term loan that covers seasonal costs like seed and fuel, repaid after harvest</li>
 <li><strong>Collateral:</strong> property such as land or equipment that a lender can claim if a loan is not repaid</li>
 <li><strong>Debt:</strong> money owed to a lender that must be repaid regardless of how the business performs</li>
 <li><strong>Equity:</strong> ownership in a business, given to investors in exchange for money</li>
@@ -102,7 +102,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Repayment</td><td>Fixed payments on a schedule</td><td>No fixed payments; investors share profits</td></tr>
 <tr><td>Control</td><td>Owner keeps full ownership</td><td>Owner gives up part of ownership and sometimes decisions</td></tr>
 <tr><td>Risk to owner</td><td>Payments due even in a bad year</td><td>Risk shared with investors</td></tr>
-<tr><td>Typical users</td><td>Farms buying land or equipment</td><td>Fast-growing food brands and technology startups</td></tr>
+<tr><td>Typical users</td><td>Farms buying land or equipment</td><td>Fast growing food brands and technology startups</td></tr>
 </tbody>
 </table>
 
@@ -110,13 +110,13 @@ const expansion: ModuleExpansion = {
 <p>Farms borrow from commercial banks, credit unions and specialized agricultural lenders. In the United States, the Farm Credit System is a nationwide network of cooperative lenders created with government sponsorship to serve agriculture, and the U.S. Department of Agriculture offers direct and guaranteed loans aimed especially at beginning and underserved farmers. Many other countries have similar public or cooperative agricultural banks.</p>
 
 <h3>Investment in Food Enterprises</h3>
-<p>Beyond farms, the food system includes processors, distributors, restaurants and grocery stores. Startups making new food products often seek <em>venture capital</em>, which is equity investment in young companies that might grow fast. Venture investors expect a few big successes to make up for many failures, so they favor businesses that can scale quickly. This can leave slower-growing, community-focused businesses without suitable funding.</p>
+<p>Beyond farms, the food system includes processors, distributors, restaurants and grocery stores. Startups making new food products often seek <em>venture capital</em>, which is equity investment in young companies that might grow fast. Venture investors expect a few big successes to make up for many failures, so they favor businesses that can scale quickly. This can leave slower growing, community focused businesses without suitable funding.</p>
 
 <h3>Community and Alternative Finance</h3>
 <ol>
 <li><strong>Community Supported Agriculture:</strong> customers prepay for a season of produce.</li>
 <li><strong>Cooperatives:</strong> members pool money to own a grocery store or processing facility together.</li>
-<li><strong>Community development lenders:</strong> mission-driven lenders that serve people and places banks overlook.</li>
+<li><strong>Community development lenders:</strong> mission driven lenders that serve people and places banks overlook.</li>
 <li><strong>Crowdfunding:</strong> many people each contribute small amounts, often online.</li>
 <li><strong>Grants:</strong> public or philanthropic money for goals such as new farmers or healthy food access.</li>
 </ol>
@@ -131,10 +131,10 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Agricultural credit:</strong> lending to farms and agribusinesses for operating costs, equipment, livestock and land</li>
-<li><strong>Farm Credit System:</strong> a government-sponsored network of borrower-owned cooperative lenders in the United States that serves agriculture and rural areas</li>
-<li><strong>Venture capital:</strong> equity investment in early-stage firms with high growth potential, typically expecting a sale or public listing to realize returns</li>
+<li><strong>Farm Credit System:</strong> a government sponsored network of borrower owned cooperative lenders in the United States that serves agriculture and rural areas</li>
+<li><strong>Venture capital:</strong> equity investment in early stage firms with high growth potential, typically expecting a sale or public listing to realize returns</li>
 <li><strong>Impact investing:</strong> investment made with the intention of generating measurable social or environmental impact alongside a financial return</li>
-<li><strong>Risk-return trade-off:</strong> the principle that investors demand higher expected returns to accept higher uncertainty</li>
+<li><strong>Risk return trade off:</strong> the principle that investors demand higher expected returns to accept higher uncertainty</li>
 <li><strong>Capital stack:</strong> the combination of debt, equity and grant funding that finances a single enterprise, ordered by repayment priority</li>
 </ul>
 
@@ -145,17 +145,17 @@ const expansion: ModuleExpansion = {
 <tr><td>Operating credit</td><td>Interest, low to moderate</td><td>Under a year</td><td>Seasonal farm costs</td></tr>
 <tr><td>Real estate loans</td><td>Interest, secured by land</td><td>Many years to decades</td><td>Farmland purchase</td></tr>
 <tr><td>Venture capital</td><td>Very high, from a few successes</td><td>Several years to exit</td><td>Scalable food technology</td></tr>
-<tr><td>Impact investment</td><td>Market rate to below market</td><td>Varies</td><td>Mission-driven enterprises with revenue</td></tr>
-<tr><td>Grants</td><td>None financially</td><td>Project-based</td><td>Public goods, research, early pilots</td></tr>
+<tr><td>Impact investment</td><td>Market rate to below market</td><td>Varies</td><td>Mission driven enterprises with revenue</td></tr>
+<tr><td>Grants</td><td>None financially</td><td>Project based</td><td>Public goods, research, early pilots</td></tr>
 </tbody>
 </table>
 
 <h3>Quantitative Reasoning in Words</h3>
-<p>Consider why farmland is hard to finance from farm income alone. Land prices in many regions reflect expectations of long-term appreciation and non-farm demand, not just what crops earn. If annual net income from a field is a small percentage of its purchase price, a loan with interest rates higher than that percentage cannot be repaid from farm income alone. The buyer must bring substantial equity, rely on off-farm income or accept that cash flow will not cover the debt. This is a major barrier for beginning farmers.</p>
+<p>Consider why farmland is hard to finance from farm income alone. Land prices in many regions reflect expectations of long term appreciation and nonfarm demand, not just what crops earn. If annual net income from a field is a small percentage of its purchase price, a loan with interest rates higher than that percentage cannot be repaid from farm income alone. The buyer must bring substantial equity, rely on off farm income or accept that cash flow will not cover the debt. This is a major barrier for beginning farmers.</p>
 <p>Similarly, venture capital economics depend on a skewed distribution of outcomes: most investments return little, and a small number must return many times their cost. A business with steady but modest growth, such as a regional food hub, rarely fits this model regardless of its social value.</p>
 
 <h3>The "Missing Middle"</h3>
-<p>Food system analysts often describe a missing middle: mid-sized farms and enterprises such as processors, aggregators and distributors that are too large for microloans or grants but too small or slow-growing for venture capital and large commercial lending. These businesses are crucial for regional food systems because they connect small farms to larger markets.</p>
+<p>Food system analysts often describe a missing middle: mid sized farms and enterprises such as processors, aggregators and distributors that are too large for microloans or grants but too small or slow growing for venture capital and large commercial lending. These businesses are crucial for regional food systems because they connect small farms to larger markets.</p>
 
 <h3>Impact Investing and Its Limits</h3>
 <p>Impact investing promises to align capital with sustainability goals. Its effectiveness depends on <em>additionality</em>, whether the investment enables outcomes that would not otherwise occur, and on credible impact measurement. Critics note risks of "impact washing," where investments are labeled as impactful without clear evidence.</p>
@@ -176,22 +176,22 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Blended finance:</strong> the strategic use of public or philanthropic capital to attract private investment into projects that would otherwise be too risky or low-return</li>
-<li><strong>First-loss capital:</strong> funding that agrees to absorb initial losses, lowering risk for other investors in the same deal</li>
+<li><strong>First loss capital:</strong> funding that agrees to absorb initial losses, lowering risk for other investors in the same deal</li>
 <li><strong>Loan guarantee:</strong> a promise by a third party, often a government or foundation, to repay part of a loan if the borrower defaults</li>
-<li><strong>Program-related investment:</strong> a below-market investment by a foundation made primarily to advance its charitable mission</li>
-<li><strong>Community development financial institution:</strong> a mission-driven lender that serves low-income communities and borrowers underserved by mainstream finance</li>
+<li><strong>Program related investment:</strong> a below-market investment by a foundation made primarily to advance its charitable mission</li>
+<li><strong>Community development financial institution:</strong> a mission driven lender that serves low income communities and borrowers underserved by mainstream finance</li>
 <li><strong>Public subsidy:</strong> government payments or tax benefits that change the costs and returns of different food system activities</li>
 </ul>
 
 <h3>Mapping Finance Flows</h3>
-<p>Public money flows into food systems through farm support programs, crop insurance subsidies, research funding, nutrition assistance and infrastructure. Private money flows through bank lending, commodity markets, private equity in processing and retail, and venture capital in food technology. These flows are uneven: support programs in many countries have historically favored large commodity producers, while diversified, regional and community-owned enterprises receive a smaller share. Evaluating these flows reveals which food system the money is actually building.</p>
+<p>Public money flows into food systems through farm support programs, crop insurance subsidies, research funding, nutrition assistance and infrastructure. Private money flows through bank lending, commodity markets, private equity in processing and retail, and venture capital in food technology. These flows are uneven: support programs in many countries have historically favored large commodity producers, while diversified, regional and community owned enterprises receive a smaller share. Evaluating these flows reveals which food system the money is actually building.</p>
 
 <h3>Structuring Blended Capital</h3>
 <table>
 <thead><tr><th>Layer</th><th>Typical provider</th><th>Role</th></tr></thead>
 <tbody>
 <tr><td>Grant or technical assistance</td><td>Government, foundation</td><td>Builds capacity and covers costs that will not generate returns</td></tr>
-<tr><td>First-loss or subordinated capital</td><td>Foundation, public fund</td><td>Absorbs early losses so senior investors face lower risk</td></tr>
+<tr><td>First loss or subordinated capital</td><td>Foundation, public fund</td><td>Absorbs early losses so senior investors face lower risk</td></tr>
 <tr><td>Guarantees</td><td>Public agency, development bank</td><td>Reduces default risk to lenders</td></tr>
 <tr><td>Senior debt</td><td>Banks, CDFIs, cooperative lenders</td><td>Provides larger volumes at lower cost once risk is reduced</td></tr>
 <tr><td>Equity</td><td>Impact investors, community members</td><td>Funds growth and absorbs residual risk</td></tr>
@@ -200,7 +200,7 @@ const expansion: ModuleExpansion = {
 <p>A food hub serving small farms might combine a grant for planning, a foundation loan in a subordinated position, a community lender's senior loan and member equity. Each layer makes the next one possible.</p>
 
 <h3>Ownership and Governance</h3>
-<p>Finance structures determine who owns food system assets. Investor-owned models concentrate control and profits with capital providers. Cooperative, community-owned and land trust models keep control with farmers, workers or residents. Equity-oriented strategies examine whether financing builds wealth for producers and communities or extracts it. Rising institutional investment in farmland, for example, raises debates about land concentration and access for new farmers.</p>
+<p>Finance structures determine who owns food system assets. Investor owned models concentrate control and profits with capital providers. Cooperative, community owned and land trust models keep control with farmers, workers or residents. Equity oriented strategies examine whether financing builds wealth for producers and communities or extracts it. Rising institutional investment in farmland, for example, raises debates about land concentration and access for new farmers.</p>
 
 <h3>Equity and Institutional Barriers</h3>
 <p>Barriers to fair finance include collateral requirements that exclude farmers without land, credit histories shaped by past discrimination, unclear land title such as heirs' property, application processes that assume English proficiency and formal records, and lender unfamiliarity with diversified or cooperative enterprises. Policy responses include targeted loan programs, guarantees, technical assistance and changes to underwriting criteria.</p>
@@ -222,7 +222,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Financialization:</strong> the increasing role of financial markets, actors and motives in the operation of economies, including farmland, commodities and food companies</li>
 <li><strong>Patient capital:</strong> long-term investment that accepts longer time horizons and lower or delayed returns in order to support durable change</li>
-<li><strong>Short-termism:</strong> the tendency of investors and managers to prioritize near-term returns over long-term value and resilience</li>
+<li><strong>Short termism:</strong> the tendency of investors and managers to prioritize near-term returns over long-term value and resilience</li>
 <li><strong>Stranded asset:</strong> an investment that loses value prematurely because of environmental, regulatory or market change</li>
 <li><strong>Agrarian political economy:</strong> analysis of how land, labor, capital and power shape agricultural change</li>
 <li><strong>Solidarity economy:</strong> economic arrangements based on cooperation, mutual aid and democratic control rather than profit maximization</li>
@@ -232,31 +232,31 @@ const expansion: ModuleExpansion = {
 <p>Scholars have documented the entry of pension funds, asset managers and investment vehicles into farmland, commodity index investment and food retail. Debates center on effects: proponents argue financial investment brings capital and efficiency; critics argue it can raise land prices, concentrate ownership, prioritize shareholder returns over farm communities and increase price volatility. Empirical evidence is mixed and context-dependent, and causal identification is difficult because land and commodity markets have many drivers.</p>
 
 <h3>Patient Capital and Mismatched Time Horizons</h3>
-<p>Ecological transitions in agriculture, such as building soil health, establishing agroforestry or converting to diversified systems, may reduce returns for several years before benefits appear. Conventional capital with short horizons and fixed repayment schedules penalizes these transitions. Research explores instruments that better match ecological time, including long-term leases, revenue-based financing, transition loans with deferred repayment, and evergreen funds without forced exit dates. A key theoretical question is whether such instruments can scale without public support or whether they inherently depend on concessional capital.</p>
+<p>Ecological transitions in agriculture, such as building soil health, establishing agroforestry or converting to diversified systems, may reduce returns for several years before benefits appear. Conventional capital with short horizons and fixed repayment schedules penalizes these transitions. Research explores instruments that better match ecological time, including long term leases, revenue based financing, transition loans with deferred repayment, and evergreen funds without forced exit dates. A key theoretical question is whether such instruments can scale without public support or whether they inherently depend on concessional capital.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Can private finance deliver food system transformation?</td><td>Some see aligned incentives; others argue profit requirements conflict with sovereignty and redistribution</td></tr>
-<tr><td>How should natural capital be valued?</td><td>Monetization may enable investment but also commodify relationships and ignore non-market values</td></tr>
-<tr><td>Is impact measurement reliable?</td><td>Metrics vary widely, are often self-reported and may reward measurable over meaningful outcomes</td></tr>
-<tr><td>Does climate-related agricultural finance help smallholders?</td><td>Benefits can be captured by larger operators with capacity to meet reporting requirements</td></tr>
+<tr><td>How should natural capital be valued?</td><td>Monetization may enable investment but also commodify relationships and ignore nonmarket values</td></tr>
+<tr><td>Is impact measurement reliable?</td><td>Metrics vary widely, are often self reported and may reward measurable over meaningful outcomes</td></tr>
+<tr><td>Does climate related agricultural finance help smallholders?</td><td>Benefits can be captured by larger operators with capacity to meet reporting requirements</td></tr>
 </tbody>
 </table>
 
 <h3>Methods in Food Finance Research</h3>
-<p>Researchers use flow-of-funds analysis to trace capital through supply chains, network analysis of ownership and investment links, case studies of alternative finance institutions, and econometric analysis of credit access and farm outcomes. Natural experiments, such as changes in lending programs or guarantee eligibility, offer opportunities for causal inference. Qualitative and participatory methods are important for understanding how farmers and communities experience debt, ownership and financial risk.</p>
+<p>Researchers use flow of funds analysis to trace capital through supply chains, network analysis of ownership and investment links, case studies of alternative finance institutions, and econometric analysis of credit access and farm outcomes. Natural experiments, such as changes in lending programs or guarantee eligibility, offer opportunities for causal inference. Qualitative and participatory methods are important for understanding how farmers and communities experience debt, ownership and financial risk.</p>
 
 <h3>Toward a Theory of Food System Investment</h3>
-<p>An emerging theoretical agenda asks how finance can be aligned with food system goals that markets do not price well: biodiversity, cultural continuity, community control and resilience. Proposals range from reforming mainstream finance through disclosure and risk regulation, to expanding public and cooperative banking, to building commons-based and solidarity economy institutions. Each implies a different view of the state, markets and community.</p>
+<p>An emerging theoretical agenda asks how finance can be aligned with food system goals that markets do not price well: biodiversity, cultural continuity, community control and resilience. Proposals range from reforming mainstream finance through disclosure and risk regulation, to expanding public and cooperative banking, to building commons based and solidarity economy institutions. Each implies a different view of the state, markets and community.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Rigorous evaluation of blended finance additionality in food and agriculture.</li>
 <li>Effects of institutional farmland ownership on land access, tenure security and farming practices.</li>
 <li>Design and performance of finance instruments matched to ecological transition timelines.</li>
-<li>Integration of climate and nature-related financial risk into agricultural lending.</li>
+<li>Integration of climate and nature related financial risk into agricultural lending.</li>
 <li>Comparative study of cooperative, public and community finance institutions supporting food sovereignty.</li>
 </ol>
 `,
@@ -278,16 +278,16 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['To buy seeds, tools and supplies', 'For no reason at all', 'Because money grows on trees', 'Because farms are always free'],
         MIDDLE_SCHOOL: ['Land, equipment, inventory, workers and expansion', 'Nothing, because food businesses need no money', 'Only for decorations', 'Only for advertising on television'],
         HIGH_SCHOOL: ['Money borrowed to operate or expand a farm, repaid with interest', 'A gift that never has to be repaid', 'A government ban on farming', 'A type of tractor'],
-        UNDERGRADUATE: ['A government-sponsored network of borrower-owned cooperative lenders serving agriculture', 'Any bank that has a branch in a farming town', 'A national system of farm subsidies paid as grants', 'A farmers\' lobbying association'],
+        UNDERGRADUATE: ['A government sponsored network of borrower owned cooperative lenders serving agriculture', 'Any bank that has a branch in a farming town', 'A national system of farm subsidies paid as grants', 'A farmers\' lobbying association'],
         GRADUATE: ['Using public or philanthropic capital to attract private investment into riskier projects', 'Mixing several crops in one field', 'Combining two banks into one', 'Investment that seeks only maximum profit'],
-        PHD: ['Long-term capital that accepts lower or delayed returns to support durable change', 'Capital that must be repaid within weeks', 'Investment that avoids risk entirely', 'Standard short-term investing'],
+        PHD: ['Long-term capital that accepts lower or delayed returns to support durable change', 'Capital that must be repaid within weeks', 'Investment that avoids risk entirely', 'Standard short term investing'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Farmers spend money on seeds and supplies in spring and get paid later when they sell the harvest.',
         MIDDLE_SCHOOL: 'Food businesses need money for land, equipment, inventory, workers and growth.',
         HIGH_SCHOOL: 'A farm loan is borrowed money for land, equipment or operating costs, repaid with interest.',
-        UNDERGRADUATE: 'The Farm Credit System is a government-sponsored network of cooperative lenders owned by their borrowers.',
+        UNDERGRADUATE: 'The Farm Credit System is a government sponsored network of cooperative lenders owned by their borrowers.',
         GRADUATE: 'Blended finance uses public or philanthropic money to lower risk so private capital will invest.',
         PHD: 'Patient capital accepts longer time horizons and lower near-term returns to support systemic change.',
       },
@@ -299,14 +299,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'How does Community Supported Agriculture help a farm?',
         HIGH_SCHOOL: 'What is collateral?',
         UNDERGRADUATE: 'What is the "missing middle" in food system finance?',
-        GRADUATE: 'What does first-loss capital do?',
+        GRADUATE: 'What does first loss capital do?',
         PHD: 'What does financialization of food and farmland refer to?',
       },
       options: {
         ELEMENTARY: ['Money you find on the ground', 'Money you borrow and promise to pay back later', 'A kind of vegetable', 'A present for your birthday'],
         MIDDLE_SCHOOL: ['Customers pay only after the farm closes', 'Families pay before the season so the farmer can buy seeds and supplies', 'The government buys all the food', 'The farmer pays customers to eat'],
         HIGH_SCHOOL: ['A crop grown next to another crop', 'Property a lender can claim if a loan is not repaid', 'The interest rate on a loan', 'A kind of farm insurance'],
-        UNDERGRADUATE: ['Mid-sized farms and enterprises too big for microloans but too small or slow for venture capital', 'The middle row of a field left unplanted', 'Food sold in the center aisles of stores', 'Customers with middle incomes'],
+        UNDERGRADUATE: ['Mid sized farms and enterprises too big for microloans but too small or slow for venture capital', 'The middle row of a field left unplanted', 'Food sold in the center aisles of stores', 'Customers with middle incomes'],
         GRADUATE: ['It guarantees the highest returns to every investor', 'It absorbs initial losses, lowering risk for other investors', 'It is always repaid first', 'It replaces all other capital in a deal'],
         PHD: ['Paying farmers in cash instead of crops', 'The growing role of financial markets, actors and motives in food and farmland', 'Printing money for food aid', 'The end of all farm lending'],
       },
@@ -315,8 +315,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A loan is borrowed money that you pay back later, often with a little extra.',
         MIDDLE_SCHOOL: 'CSA members pay ahead, giving the farmer money early and sharing the season\'s harvest and risk.',
         HIGH_SCHOOL: 'Collateral, such as land or equipment, secures a loan because the lender can claim it after a default.',
-        UNDERGRADUATE: 'The missing middle includes processors, aggregators and mid-sized farms that fall between funding types.',
-        GRADUATE: 'First-loss capital takes the earliest losses, making a deal safer for senior lenders and investors.',
+        UNDERGRADUATE: 'The missing middle includes processors, aggregators and mid sized farms that fall between funding types.',
+        GRADUATE: 'First loss capital takes the earliest losses, making a deal safer for senior lenders and investors.',
         PHD: 'Financialization describes financial actors and motives playing a growing role in food, farmland and commodities.',
       },
     },
@@ -334,9 +334,9 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['It makes it rain on time', 'It plants the seeds for the farmer', 'It gives money back if bad weather ruins crops', 'It drives the tractor'],
         MIDDLE_SCHOOL: ['A gift from the government', 'A type of farm animal', 'Extra money a borrower pays a lender for using the lender\'s money', 'Money a farmer finds in a field'],
         HIGH_SCHOOL: ['Debt gives investors ownership, equity does not', 'Both must always be repaid on a fixed schedule', 'Debt must be repaid on schedule, while equity gives investors ownership and a share of profits', 'There is no difference'],
-        UNDERGRADUATE: ['Investing only for the highest short-term profit', 'Donations that seek no financial return', 'Investment intended to generate measurable social or environmental impact alongside a financial return', 'Investing only in insurance companies'],
-        GRADUATE: ['A large commercial bank serving only wealthy clients', 'A government tax office', 'A mission-driven lender serving low-income and underserved borrowers', 'A stock exchange for food companies'],
-        PHD: ['Ecological transitions always pay off within a month', 'Fixed repayment schedules and short horizons clash with transitions whose benefits take years to appear', 'Short-horizon capital prefers long payback periods', 'Ecological transitions need no money'],
+        UNDERGRADUATE: ['Investing only for the highest short term profit', 'Donations that seek no financial return', 'Investment intended to generate measurable social or environmental impact alongside a financial return', 'Investing only in insurance companies'],
+        GRADUATE: ['A large commercial bank serving only wealthy clients', 'A government tax office', 'A mission driven lender serving low income and underserved borrowers', 'A stock exchange for food companies'],
+        PHD: ['Ecological transitions always pay off within a month', 'Fixed repayment schedules and short horizons clash with transitions whose benefits take years to appear', 'Short horizon capital prefers long payback periods', 'Ecological transitions need no money'],
       },
       correctIndex: 2,
       explanation: {
@@ -344,7 +344,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Interest is the extra amount a borrower pays for using someone else\'s money.',
         HIGH_SCHOOL: 'Loans require scheduled repayment; equity investors instead own part of the business and share profits.',
         UNDERGRADUATE: 'Impact investing aims for measurable social or environmental results along with financial returns.',
-        GRADUATE: 'CDFIs are mission-driven lenders that serve communities mainstream finance overlooks.',
+        GRADUATE: 'CDFIs are mission driven lenders that serve communities mainstream finance overlooks.',
         PHD: 'Soil building and diversification can lower returns for years, which fixed short-term repayment cannot accommodate.',
       },
     },
@@ -353,7 +353,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which of these helps local farmers?',
         MIDDLE_SCHOOL: 'What is a grant?',
-        HIGH_SCHOOL: 'Why does venture capital often skip slower-growing community food businesses?',
+        HIGH_SCHOOL: 'Why does venture capital often skip slower growing community food businesses?',
         UNDERGRADUATE: 'Why is farmland hard to finance from farm income alone?',
         GRADUATE: 'Which is an institutional barrier to fair farm credit?',
         PHD: 'Why is impact measurement in food finance contested?',
@@ -364,7 +364,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Venture capital is only for farms', 'Community businesses never need money', 'Venture capital is illegal for food', 'Venture investors need a few fast-growing successes to make up for many failures'],
         UNDERGRADUATE: ['Farmland is always free in most regions', 'Farm income is usually much higher than land prices', 'Lenders never accept land as collateral', 'Annual farm income is often a small share of land price, below typical interest costs'],
         GRADUATE: ['Too many lenders competing for farmers', 'Loans that require no paperwork', 'Interest rates that are always zero', 'Collateral requirements that exclude farmers without land'],
-        PHD: ['Impact is always easy to verify', 'Every investor uses identical metrics', 'Impact measurement is required by all laws', 'Metrics vary, are often self-reported and may reward measurable over meaningful outcomes'],
+        PHD: ['Impact is always easy to verify', 'Every investor uses identical metrics', 'Impact measurement is required by all laws', 'Metrics vary, are often self reported and may reward measurable over meaningful outcomes'],
       },
       correctIndex: 3,
       explanation: {
@@ -389,7 +389,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Because storms or dry summers can hurt crops while bills still need paying', 'Because saving is not allowed', 'Because crops never fail', 'Because money disappears in winter'],
         MIDDLE_SCHOOL: ['The timing of money coming into and going out of a business', 'Water flowing through a farm', 'A river of coins', 'The number of customers in a store'],
-        HIGH_SCHOOL: ['Short-term seasonal costs like seed and fuel, repaid after harvest', 'Buying a farm to keep for fifty years', 'Paying for a vacation', 'Building a new highway'],
+        HIGH_SCHOOL: ['Short term seasonal costs like seed and fuel, repaid after harvest', 'Buying a farm to keep for fifty years', 'Paying for a vacation', 'Building a new highway'],
         UNDERGRADUATE: ['The combination of debt, equity and grants financing one enterprise, ordered by repayment priority', 'A pile of coins in a bank vault', 'A list of crops on a farm', 'The tallest building in a city'],
         GRADUATE: ['A third party\'s promise to repay part of a loan if the borrower defaults', 'A promise that crops will grow', 'A guarantee of profit to investors', 'A ban on borrowing'],
         PHD: ['An investment that loses value prematurely because of environmental, regulatory or market change', 'A boat left on a beach', 'An asset that always gains value', 'Money kept in a savings account'],

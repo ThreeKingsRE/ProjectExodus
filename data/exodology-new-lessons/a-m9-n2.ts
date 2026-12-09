@@ -28,7 +28,7 @@ This reflection asks you to take stock honestly: what you can now design, where 
       },
       {
         question: 'How will your practice honor your responsibilities to those who stay?',
-        guidance: 'Think about the people in your chosen setting who will not or cannot take part in the alternative you are building. How could your exit affect them, for better or worse? What could you offer: shared knowledge, on-ramps, advocacy, continued participation in the existing system? Apply the tests for harmful exit to your own plans as honestly as you applied them to your peer\'s.'
+        guidance: 'Think about the people in your chosen setting who will not or cannot take part in the alternative you are building. How could your exit affect them, for better or worse? What could you offer: shared knowledge, on ramps, advocacy, continued participation in the existing system? Apply the tests for harmful exit to your own plans as honestly as you applied them to your peer\'s.'
       },
       {
         question: 'As you approach the end of the Applied path, which role in Exodology calls to you next?',

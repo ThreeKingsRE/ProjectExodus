@@ -29,14 +29,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Ideas From Around the Neighborhood</h3>
-<p>Communities have lots of clever ideas. Some have a little free library box on a post. Some have toy swaps where kids trade toys they have outgrown. Some schools collect lost-and-found clothes and give them to families who need them. Some gardens share one big compost pile for the whole street.</p>
+<p>Communities have lots of clever ideas. Some have a little free library box on a post. Some have toy swaps where kids trade toys they have outgrown. Some schools collect lost and found clothes and give them to families who need them. Some gardens share one big compost pile for the whole street.</p>
 
 <h3>What You Can Do</h3>
 <ol>
 <li>Pass on clothes and toys you have outgrown to a friend or younger cousin.</li>
 <li>Ask your class to hold a book or toy swap.</li>
 <li>Before buying something new, ask: could we borrow it instead?</li>
-<li>Help a grown-up fix something, like sewing on a button.</li>
+<li>Help a grown up fix something, like sewing on a button.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -84,13 +84,13 @@ const expansion: ModuleExpansion = {
 <p>Community programs work because they make the sustainable choice the easy choice. When there is a tool library down the street, borrowing is simpler than buying. Students can help by starting a swap at school, volunteering at a repair event or helping a local garden collect compost.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Community-Based Waste Reduction and Social Enterprise</h2>
-<p>Municipal waste systems mostly handle trash after it has been thrown away. Community-based models work further upstream: they reduce how much stuff people need to buy and extend the life of what already exists. These models range from all-volunteer repair events to social enterprises that run reuse stores as businesses with a social mission. Understanding how they work, and why some thrive while others fade, is a useful lens on how change actually happens.</p>
+<h2>Community Based Waste Reduction and Social Enterprise</h2>
+<p>Municipal waste systems mostly handle trash after it has been thrown away. Community based models work further upstream: they reduce how much stuff people need to buy and extend the life of what already exists. These models range from all volunteer repair events to social enterprises that run reuse stores as businesses with a social mission. Understanding how they work, and why some thrive while others fade, is a useful lens on how change actually happens.</p>
 
 <h3>The Main Models</h3>
 <ul>
 <li><strong>Sharing systems:</strong> tool libraries, toy libraries and "libraries of things" that lend rarely used items to members</li>
-<li><strong>Repair networks:</strong> repair cafes, bike kitchens and fix-it clinics where volunteers and visitors fix items together</li>
+<li><strong>Repair networks:</strong> repair cafes, bike kitchens and fix it clinics where volunteers and visitors fix items together</li>
 <li><strong>Reuse operations:</strong> thrift stores, furniture banks and building material reuse centers that redistribute used goods</li>
 <li><strong>Gifting networks:</strong> online and offline groups where people give away items for free to neighbors</li>
 <li><strong>Social enterprise:</strong> a business that earns revenue but exists mainly to achieve social or environmental goals, often reinvesting profits locally</li>
@@ -112,7 +112,7 @@ const expansion: ModuleExpansion = {
 <h3>Why People Participate</h3>
 <p>Convenience matters most. People join when a program is nearby, easy to use and reliable. But motivation is also social: people enjoy meeting neighbors, learning skills and feeling useful. Programs that build these social rewards tend to keep members longer than programs that only appeal to environmental duty.</p>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <ul>
 <li>Some items are cheap to buy new and hard to repair, so repair can feel not worth the effort.</li>
 <li>Products glued shut or lacking spare parts limit what volunteers can fix.</li>
@@ -124,7 +124,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Map what already exists in your area: repair events, thrift stores, compost sites.</li>
 <li>Identify a gap, such as no place to borrow sports gear.</li>
-<li>Start small with a one-off event at school and measure how many items are swapped or fixed.</li>
+<li>Start small with a one off event at school and measure how many items are swapped or fixed.</li>
 <li>Partner with a library, school or local business for space and publicity.</li>
 </ol>
 `,
@@ -155,7 +155,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Library of things</td><td>Raises utilization of rarely used goods</td><td>Inventory management and maintenance</td></tr>
 <tr><td>Repair cafe</td><td>Extends product lifetime and builds skills</td><td>Design barriers and parts availability</td></tr>
 <tr><td>Reuse store</td><td>Redistributes goods to new owners</td><td>Quality of donations and disposal costs</td></tr>
-<tr><td>Peer gifting network</td><td>Low-cost matching of surplus and need</td><td>Reliability and coordination effort</td></tr>
+<tr><td>Peer gifting network</td><td>Low cost matching of surplus and need</td><td>Reliability and coordination effort</td></tr>
 <tr><td>Community composting</td><td>Local organics processing</td><td>Site access, contamination and odor management</td></tr>
 </tbody>
 </table>
@@ -173,12 +173,12 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Community-Based Social Marketing, Collective Action and Scaling</h2>
-<p>For planners and policymakers, community initiatives raise a strategic question: how can local, often volunteer-driven efforts be supported, replicated and scaled without losing the qualities that make them work? This lesson examines community-based social marketing as a behavior change method, theories of collective action that explain participation, and the institutional choices involved in scaling.</p>
+<h2>Community Based Social Marketing, Collective Action and Scaling</h2>
+<p>For planners and policymakers, community initiatives raise a strategic question: how can local, often volunteer driven efforts be supported, replicated and scaled without losing the qualities that make them work? This lesson examines community based social marketing as a behavior change method, theories of collective action that explain participation, and the institutional choices involved in scaling.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Community-based social marketing:</strong> an approach that uses behavioral research to identify barriers and benefits, then designs and pilots local interventions before broad rollout</li>
+<li><strong>Community based social marketing:</strong> an approach that uses behavioral research to identify barriers and benefits, then designs and pilots local interventions before broad rollout</li>
 <li><strong>Barrier analysis:</strong> systematic research, through literature, interviews and surveys, into what prevents a target behavior</li>
 <li><strong>Social norms:</strong> shared expectations about what others do and approve of, which strongly shape participation</li>
 <li><strong>Commitment strategy:</strong> asking people to make a small, often public pledge, which tends to increase follow-through</li>
@@ -186,9 +186,9 @@ const expansion: ModuleExpansion = {
 <li><strong>Scaling out and scaling up:</strong> replicating an initiative in new places versus changing the policies and institutions that shape all initiatives</li>
 </ul>
 
-<h3>The Community-Based Social Marketing Process</h3>
+<h3>The Community Based Social Marketing Process</h3>
 <ol>
-<li>Select behaviors that are non-divisible and end-state, such as using a tool library, rather than vague goals like being sustainable.</li>
+<li>Select behaviors that are nondivisible and end state, such as using a tool library, rather than vague goals like being sustainable.</li>
 <li>Identify barriers and benefits for the specific audience.</li>
 <li>Design a strategy combining tools such as prompts, norms, commitments, convenience and feedback.</li>
 <li>Pilot with a comparison group to test whether it works.</li>
@@ -206,7 +206,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Replication through networks</td><td>A shared toolkit and brand for local repair events</td><td>Variable quality across sites</td></tr>
 <tr><td>Municipal partnership</td><td>City funds space or staff for a reuse hub</td><td>Loss of independence; vulnerable to budget cycles</td></tr>
 <tr><td>Social enterprise growth</td><td>Reuse store expands to multiple locations</td><td>Mission drift under commercial pressure</td></tr>
-<tr><td>Policy change (scaling up)</td><td>Right-to-repair rules or reuse targets</td><td>Slow, contested and politically dependent</td></tr>
+<tr><td>Policy change (scaling up)</td><td>Right to repair rules or reuse targets</td><td>Slow, contested and politically dependent</td></tr>
 </tbody>
 </table>
 
@@ -214,7 +214,7 @@ const expansion: ModuleExpansion = {
 <p>Community initiatives produce public benefits, such as avoided disposal costs and social cohesion, that they cannot fully capture in revenue. This justifies public support, but funding structures matter. Short project grants encourage launches but not maintenance; multi-year operating support or payments linked to avoided disposal tend to support durability.</p>
 
 <h3>Equity Considerations</h3>
-<p>Volunteer-led initiatives often reflect the demographics of their founders. Without deliberate outreach, they can serve already advantaged groups while overlooking communities with long traditions of repair, mending and informal sharing. Partnering with existing community organizations, and recognizing rather than replacing local practices, improves both reach and legitimacy.</p>
+<p>Volunteer led initiatives often reflect the demographics of their founders. Without deliberate outreach, they can serve already advantaged groups while overlooking communities with long traditions of repair, mending and informal sharing. Partnering with existing community organizations, and recognizing rather than replacing local practices, improves both reach and legitimacy.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -231,7 +231,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Theoretical Lenses</h3>
 <ul>
-<li><strong>Grassroots innovation:</strong> bottom-up solutions developed by community actors, often driven by social values rather than profit</li>
+<li><strong>Grassroots innovation:</strong> bottom up solutions developed by community actors, often driven by social values rather than profit</li>
 <li><strong>Strategic niche management:</strong> a framework analyzing how protected niches build learning, networks and shared expectations that may later influence mainstream regimes</li>
 <li><strong>Social practice theory:</strong> an approach that treats routines such as repairing or discarding as configurations of materials, competences and meanings rather than individual choices</li>
 <li><strong>Diffusion of innovations:</strong> theory describing how new practices spread through social systems over time</li>
@@ -242,7 +242,7 @@ const expansion: ModuleExpansion = {
 <h3>Niches, Regimes and Their Limits</h3>
 <p>Transition frameworks treat repair cafes and libraries of things as niche experiments. A recurring finding is that many niches remain small not because they fail locally but because they conflict with regime features: low prices for new goods, designs that resist repair and norms of individual ownership. Researchers debate whether these initiatives are best understood as seeds of system change, as complements that coexist with mainstream consumption, or as spaces of meaning and community whose value is not captured by scaling metrics at all.</p>
 
-<h3>The Fidelity-Adaptation Tension</h3>
+<h3>The Fidelity Adaptation Tension</h3>
 <p>When initiatives replicate, they face a core design question. High fidelity to a model preserves elements that make it effective; adaptation fits local culture, infrastructure and needs. Implementation science distinguishes core components, which should be preserved, from adaptable periphery. Identifying core components empirically for community waste programs is an open problem, since most evaluations lack the comparative designs needed to test which elements matter.</p>
 
 <h3>Methodological Challenges</h3>
@@ -253,7 +253,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Rebound effects</td><td>Money saved may be spent on other consumption</td><td>Household expenditure analysis linked to environmental input-output data</td></tr>
 <tr><td>Social outcomes</td><td>Cohesion, skills and wellbeing resist standard metrics</td><td>Mixed methods, network analysis, longitudinal case studies</td></tr>
 <tr><td>Spillovers</td><td>Behavior in one domain may spread to, or license, others</td><td>Panel studies tracking multiple behaviors over time</td></tr>
-<tr><td>Small-n heterogeneity</td><td>Each initiative differs in context and design</td><td>Qualitative comparative analysis across many cases</td></tr>
+<tr><td>Small n heterogeneity</td><td>Each initiative differs in context and design</td><td>Qualitative comparative analysis across many cases</td></tr>
 </tbody>
 </table>
 
@@ -262,19 +262,19 @@ const expansion: ModuleExpansion = {
 <li>Do community initiatives meaningfully reduce aggregate material throughput, or mainly change the experience and meaning of consumption?</li>
 <li>Does institutional support strengthen initiatives or erode the autonomy and voluntarism that sustain them?</li>
 <li>Can digital platforms extend sharing at scale without the commercialization that turned some sharing services into conventional rental markets?</li>
-<li>How should research account for long-standing informal repair and sharing economies, especially in lower-income and non-Western contexts, rather than framing community reuse as novel?</li>
+<li>How should research account for long standing informal repair and sharing economies, especially in lower income and non Western contexts, rather than framing community reuse as novel?</li>
 </ul>
 
 <h3>Intervention Design Research</h3>
-<p>Experimental and quasi-experimental studies can test specific design elements, such as reminders, default enrollment, opening hours or location, against comparison conditions. Agent-based models can explore how participation spreads through networks under different seeding strategies. Combining such designs with ethnographic work helps explain why interventions behave differently across communities.</p>
+<p>Experimental and quasi experimental studies can test specific design elements, such as reminders, default enrollment, opening hours or location, against comparison conditions. Agent based models can explore how participation spreads through networks under different seeding strategies. Combining such designs with ethnographic work helps explain why interventions behave differently across communities.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Identifying core components of repair and sharing programs through multi-site comparative evaluation.</li>
+<li>Identifying core components of repair and sharing programs through multisite comparative evaluation.</li>
 <li>Estimating net material and emissions effects including rebound and transport.</li>
-<li>Theorizing relationships between grassroots initiatives and policy changes such as right-to-repair rules.</li>
+<li>Theorizing relationships between grassroots initiatives and policy changes such as right to repair rules.</li>
 <li>Studying governance arrangements that keep shared resources durable over many years.</li>
-<li>Centering participatory and justice-oriented methods that involve communities as co-researchers.</li>
+<li>Centering participatory and justice oriented methods that involve communities as coresearchers.</li>
 </ol>
 `,
       },
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a repair cafe?',
         HIGH_SCHOOL: 'What is a social enterprise?',
         UNDERGRADUATE: 'What is the key enabling condition for community sharing programs?',
-        GRADUATE: 'What is community-based social marketing?',
+        GRADUATE: 'What is community based social marketing?',
         PHD: 'What is the fidelity-adaptation tension in scaling community programs?',
       },
       options: {
@@ -305,7 +305,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'At a repair cafe, volunteers help visitors fix clothes, lamps, bikes and more, and teach them how.',
         HIGH_SCHOOL: 'Social enterprises, like many reuse stores, sell goods or services but put their social or environmental mission first.',
         UNDERGRADUATE: 'Trust and networks lower the transaction costs of lending, borrowing and repairing together.',
-        GRADUATE: 'Community-based social marketing researches barriers and benefits, then pilots interventions with comparison groups.',
+        GRADUATE: 'Community based social marketing researches barriers and benefits, then pilots interventions with comparison groups.',
         PHD: 'Replicating programs requires keeping the elements that make them work while fitting each new context.',
       },
     },
@@ -314,7 +314,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What happens at a repair cafe?',
         MIDDLE_SCHOOL: 'What is a tool library?',
-        HIGH_SCHOOL: 'What is a common weakness of all-volunteer initiatives?',
+        HIGH_SCHOOL: 'What is a common weakness of all volunteer initiatives?',
         UNDERGRADUATE: 'What does "utilization rate" describe?',
         GRADUATE: 'Why do information campaigns alone rarely change behavior?',
         PHD: 'What does strategic niche management analyze?',
@@ -409,7 +409,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A program that lends rarely used items to members', 'A library that only holds books about waste', 'A warehouse for landfill trash', 'A store that sells new gadgets'],
         UNDERGRADUATE: ['They do not reveal displaced purchases, and mass favors heavy items', 'They are always too precise', 'They count only food waste', 'They cannot be counted at all'],
         GRADUATE: ['Scaling out replicates initiatives in new places; scaling up changes policies and institutions', 'They mean exactly the same thing', 'Scaling up means building taller buildings', 'Scaling out means closing programs'],
-        PHD: ['Long-standing informal repair and sharing economies already exist in many communities', 'Reuse was invented recently by researchers', 'Repair has never happened before', 'Only wealthy countries share goods'],
+        PHD: ['Long standing informal repair and sharing economies already exist in many communities', 'Reuse was invented recently by researchers', 'Repair has never happened before', 'Only wealthy countries share goods'],
       },
       correctIndex: 0,
       explanation: {

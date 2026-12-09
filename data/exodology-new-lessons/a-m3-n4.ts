@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 'a-m3-n4',
-  title: 'Commons-Based Water Governance',
+  title: 'Commons Based Water Governance',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -22,7 +22,7 @@ Garrett Hardin's 1968 essay on the "tragedy of the commons" argued that such res
 For exit planning this matters in two ways. Shared water is unavoidable, since even a household rain tank changes runoff that others use. And the most robust forms of water autonomy are often collective: a neighborhood cistern, a cooperative well, a shared treatment system. The governance question therefore cannot be skipped. A shared system without agreed rules is not a commons; it is an unmanaged resource waiting for a dispute.`
       },
       {
-        title: 'Learning From Long-Lived Water Commons',
+        title: 'Learning From Long Lived Water Commons',
         content: `Following the methodological principle of historical grounding, practitioners can learn a great deal from water commons that have lasted for centuries. A few widely documented examples:
 
 **The Water Tribunal of Valencia, Spain.** Farmers on the irrigation canals of the Valencia plain elect representatives who sit as a tribunal and settle water disputes in weekly public sessions held outside the city's cathedral. Proceedings are oral and quick. The tribunal is many centuries old and was inscribed on UNESCO's list of the Intangible Cultural Heritage of Humanity in 2009. Ostrom discusses the Spanish irrigation communities (huertas) as examples of durable self-governance.
@@ -89,8 +89,8 @@ Residual duty applies in both directions. Members of a water commons retain obli
     ],
 
     keyTakeaways: [
-      'Many water sources are common-pool resources, so shared water systems need agreed rules to avoid overuse, neglect and conflict',
-      'Long-lived water commons such as the Valencia tribunal, New Mexico acequias and Balinese subak show that user communities can govern water durably',
+      'Many water sources are common pool resources, so shared water systems need agreed rules to avoid overuse, neglect and conflict',
+      'Long lived water commons such as the Valencia tribunal, New Mexico acequias and Balinese subak show that user communities can govern water durably',
       'Ostrom\'s design principles, applied to water, give a practical checklist for boundaries, allocation, monitoring, sanctions, conflict resolution and legal recognition',
       'Shortage rules decided in advance, inclusive participation and safeguards against elite capture are central to water justice',
       'A commons should coordinate with public systems, set clear terms for leaving, and be wound down deliberately rather than allowed to collapse'
@@ -99,10 +99,10 @@ Residual duty applies in both directions. Members of a water commons retain obli
     references: [
       {
         author: 'Ostrom, Elinor; Gardner, Roy; Walker, James',
-        title: 'Rules, Games, and Common-Pool Resources',
+        title: 'Rules, Games, and Common Pool Resources',
         year: 1994,
         publisher: 'University of Michigan Press',
-        relevance: 'Builds on Ostrom\'s earlier Governing the Commons with experimental and field studies, including irrigation systems, of how user-made rules shape the use of common-pool resources.',
+        relevance: 'Builds on Ostrom\'s earlier Governing the Commons with experimental and field studies, including irrigation systems, of how user made rules shape the use of common pool resources.',
         url: 'https://openlibrary.org/works/OL3956151W'
       },
       {
@@ -124,17 +124,17 @@ Residual duty applies in both directions. Members of a water commons retain obli
     ]
   },
   learningObjectives: [
-    'Explain why many water sources are common-pool resources and why shared water systems require governance',
+    'Explain why many water sources are common pool resources and why shared water systems require governance',
     'Compare documented water commons and identify the governance features they share',
     'Apply Ostrom\'s commons design principles to evaluate a community water arrangement',
     'Design shortage allocation rules that address distributive and procedural justice',
     'Describe how members can leave, and communities can wind down, a water commons without harming those who stay'
   ],
   keyTerms: [
-    { term: 'Common-Pool Resource', definition: 'A term from economics and political science for a resource, such as an aquifer or river, from which it is hard to exclude users and where one person\'s use reduces what is available to others.' },
+    { term: 'Common Pool Resource', definition: 'A term from economics and political science for a resource, such as an aquifer or river, from which it is hard to exclude users and where one person\'s use reduces what is available to others.' },
     { term: 'Water Commons', definition: 'Water resources managed collectively by the communities that use them, rather than solely by states or markets.' },
     { term: 'Water User Association', definition: 'A formal or informal organization of water users that sets rules, allocates water and maintains a shared system.' },
-    { term: 'Graduated Sanctions', definition: 'In commons governance, responses to rule-breaking that begin mildly and escalate only for repeated or serious violations.' },
+    { term: 'Graduated Sanctions', definition: 'In commons governance, responses to rule breaking that begin mildly and escalate only for repeated or serious violations.' },
     { term: 'Elite Capture', definition: 'A situation, described in development studies, where the most powerful members of a group take control of shared resources or decisions for their own benefit.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]

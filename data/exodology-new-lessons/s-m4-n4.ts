@@ -67,7 +67,7 @@ Several practices help:
 4. **Accessible formats.** Plain language, translation, printed and in-person options, and timing that suits shift workers and caregivers are part of the Ethics Guidelines' call for information appropriate to diverse audiences.`
       },
       {
-        title: 'Two-Way Communication and Voice',
+        title: 'Two Way Communication and Voice',
         content: `Communication that only flows outward is announcement, not engagement. Albert Hirschman's analysis of exit and voice, which underpins much of this curriculum, suggests that organizations learn about their own failings through the complaints and protests of those affected. A transition that offers no real channel for voice tends to learn about its problems only through backlash.
 
 Planners and community advocates have long warned against **tokenistic consultation**, in which people are invited to comment after decisions are effectively made. Sherry Arnstein's widely cited 1969 article on a "ladder of citizen participation" distinguished such forms of consultation from arrangements in which citizens share real decision-making power. Exodology's Principle of Procedural Justice asks for the latter wherever possible: meaningful opportunities to participate and processes that allow ongoing input and course correction.
@@ -102,7 +102,7 @@ Structured forums can help. Germany's commission on growth, structural change an
       'Stakeholder identification should extend dependency mapping and ask, above all, who is missing',
       'Honest communication separates what is known, what is uncertain and what is undecided, and names who bears the losses',
       'Messages may be tailored in form but must be consistent in substance across audiences and over time',
-      'Two-way communication that closes the loop gives affected people voice and reveals problems before they become backlash'
+      'Two way communication that closes the loop gives affected people voice and reveals problems before they become backlash'
     ],
 
     references: [
@@ -111,7 +111,7 @@ Structured forums can help. Germany's commission on growth, structural change an
         title: 'Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States',
         year: 1970,
         publisher: 'Harvard University Press',
-        relevance: 'Shows how voice gives organizations information about their failings, which grounds the case for two-way communication in transitions.',
+        relevance: 'Shows how voice gives organizations information about their failings, which grounds the case for two way communication in transitions.',
         url: 'https://en.wikipedia.org/wiki/Exit,_Voice,_and_Loyalty'
       },
       {
@@ -119,7 +119,7 @@ Structured forums can help. Germany's commission on growth, structural change an
         title: 'Strategic Management: A Stakeholder Approach',
         year: 1984,
         publisher: 'Pitman',
-        relevance: 'Popularized the idea that decision-makers must attend to everyone who affects or is affected by their choices.',
+        relevance: 'Popularized the idea that decision makers must attend to everyone who affects or is affected by their choices.',
         url: 'https://openlibrary.org/works/OL4980191W'
       },
       {
@@ -136,7 +136,7 @@ Structured forums can help. Germany's commission on growth, structural change an
     'Explain why honest communication is an ethical obligation in transitions, with reference to the Ethics Guidelines',
     'Identify the stakeholders of a transition, including groups likely to be overlooked, by extending dependency mapping',
     'Distinguish known facts, uncertainties and undecided matters when preparing transition messages',
-    'Design two-way communication channels that close the loop with affected people',
+    'Design two way communication channels that close the loop with affected people',
     'Evaluate communication practices in a contested transition for consistency, honesty and respect'
   ],
   keyTerms: [

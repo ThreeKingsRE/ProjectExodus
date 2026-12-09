@@ -80,7 +80,7 @@ export function SageInsightsPanel({
           type: 'activity',
           icon: MessageSquare,
           title: 'New Discussions',
-          description: 'Activity is up - review recent posts',
+          description: 'Activity is up, review recent posts',
           action: {
             label: 'View Discussions',
             href: `/community/projects/${projectId}/discussions`

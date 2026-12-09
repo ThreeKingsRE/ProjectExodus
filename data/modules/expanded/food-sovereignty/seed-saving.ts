@@ -23,7 +23,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>How to Save Seeds</h3>
-<p>Beans and peas are great seeds to start with. Here is how you can save them with a grown-up:</p>
+<p>Beans and peas are great seeds to start with. Here is how you can save them with a grown up:</p>
 <ol>
 <li>Leave a few bean pods on the plant until they turn dry, brown and crunchy.</li>
 <li>Pick the dry pods and open them like a little zipper.</li>
@@ -47,11 +47,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Words</h3>
 <ul>
-<li><strong>Open-pollinated:</strong> a variety whose saved seeds grow into plants very much like the parent plant</li>
+<li><strong>Open pollinated:</strong> a variety whose saved seeds grow into plants very much like the parent plant</li>
 <li><strong>Hybrid seed:</strong> seed made by crossing two different parent lines, whose own seeds usually do not grow true</li>
-<li><strong>Heirloom variety:</strong> an older open-pollinated variety passed down through families or communities</li>
-<li><strong>Self-pollinating:</strong> a plant whose flowers usually pollinate themselves, such as beans, peas and most tomatoes</li>
-<li><strong>Cross-pollinating:</strong> a plant that usually receives pollen from other plants, such as squash and corn</li>
+<li><strong>Heirloom variety:</strong> an older open pollinated variety passed down through families or communities</li>
+<li><strong>Self pollinating:</strong> a plant whose flowers usually pollinate themselves, such as beans, peas and most tomatoes</li>
+<li><strong>Cross pollinating:</strong> a plant that usually receives pollen from other plants, such as squash and corn</li>
 <li><strong>Genetic diversity:</strong> the variety of different genes within a crop that helps it survive changes</li>
 </ul>
 
@@ -62,8 +62,8 @@ const expansion: ModuleExpansion = {
 <tr><td>Beans and peas</td><td>Mostly self-pollinating</td><td>Easy: let pods dry on the plant</td></tr>
 <tr><td>Lettuce</td><td>Mostly self-pollinating</td><td>Easy, but plants must bolt and flower first</td></tr>
 <tr><td>Tomatoes</td><td>Mostly self-pollinating</td><td>Medium: seeds need cleaning from the wet pulp</td></tr>
-<tr><td>Squash and pumpkins</td><td>Cross-pollinated by insects</td><td>Tricky: different squash of the same species can mix</td></tr>
-<tr><td>Corn</td><td>Cross-pollinated by wind</td><td>Tricky: needs distance and many plants</td></tr>
+<tr><td>Squash and pumpkins</td><td>Cross pollinated by insects</td><td>Tricky: different squash of the same species can mix</td></tr>
+<tr><td>Corn</td><td>Cross pollinated by wind</td><td>Tricky: needs distance and many plants</td></tr>
 </tbody>
 </table>
 
@@ -78,7 +78,7 @@ const expansion: ModuleExpansion = {
 <p>Seed saving looks simple, but doing it well requires an understanding of plant reproduction, genetics and storage science. It is also political: who controls seeds influences who controls food. This lesson connects practical techniques to the global movement for seed sovereignty, the right of farmers and communities to save, use, exchange and sell their own seeds.</p>
 
 <h3>Pollination and Purity</h3>
-<p>To save seed that grows true to type, you must know how a crop reproduces. Self-pollinating crops, such as beans, peas, lettuce and most tomatoes, rarely cross, so short distances between varieties are usually enough. Cross-pollinating crops, such as squash, corn, cucumbers and brassicas like kale and cabbage, readily mix with other varieties of the same species. Seed savers manage this with <em>isolation</em>: separating varieties by distance, planting at different times, or covering flowers and pollinating them by hand.</p>
+<p>To save seed that grows true to type, you must know how a crop reproduces. Self pollinating crops, such as beans, peas, lettuce and most tomatoes, rarely cross, so short distances between varieties are usually enough. Cross pollinating crops, such as squash, corn, cucumbers and brassicas like kale and cabbage, readily mix with other varieties of the same species. Seed savers manage this with <em>isolation</em>: separating varieties by distance, planting at different times, or covering flowers and pollinating them by hand.</p>
 <ul>
 <li><strong>Isolation distance:</strong> the space needed between varieties to prevent unwanted cross-pollination</li>
 <li><strong>Hand pollination:</strong> moving pollen yourself and bagging flowers to control which plants mate</li>
@@ -100,30 +100,30 @@ const expansion: ModuleExpansion = {
 <p>Moisture and heat are the main enemies of stored seed. A common rule of thumb is that cool, dry, dark and stable conditions greatly extend seed life. Many savers use airtight jars with a desiccant and run a simple germination test, sprouting ten seeds on a damp paper towel, before planting.</p>
 
 <h3>Why Genetic Diversity Matters</h3>
-<p>Modern commercial agriculture relies on a relatively small number of high-yielding varieties. Uniformity makes harvesting and marketing easier, but it raises vulnerability to pests, diseases and climate shocks. Traditional varieties often carry traits like drought tolerance or disease resistance that breeders later rely on. Losing them, a process called <em>genetic erosion</em>, shrinks future options.</p>
+<p>Modern commercial agriculture relies on a relatively small number of high yielding varieties. Uniformity makes harvesting and marketing easier, but it raises vulnerability to pests, diseases and climate shocks. Traditional varieties often carry traits like drought tolerance or disease resistance that breeders later rely on. Losing them, a process called <em>genetic erosion</em>, shrinks future options.</p>
 
 <h3>The Seed Sovereignty Movement</h3>
-<p>Over recent decades, the commercial seed industry has consolidated so that a handful of large companies sell a large share of the world's commercial seed. Many commercial varieties are hybrids or are protected by intellectual property rules that limit saving and replanting. In response, farmer organizations, Indigenous communities and gardeners have built community seed banks, seed swaps, open-source seed pledges and regional seed companies that keep seed in public and community hands.</p>
+<p>Over recent decades, the commercial seed industry has consolidated so that a handful of large companies sell a large share of the world's commercial seed. Many commercial varieties are hybrids or are protected by intellectual property rules that limit saving and replanting. In response, farmer organizations, Indigenous communities and gardeners have built community seed banks, seed swaps, open source seed pledges and regional seed companies that keep seed in public and community hands.</p>
 
 <h3>What You Can Do</h3>
 <ol>
-<li>Start with easy self-pollinating crops and keep good records of variety, source and date.</li>
+<li>Start with easy self pollinating crops and keep good records of variety, source and date.</li>
 <li>Join or start a seed library at a school or public library.</li>
 <li>Grow a locally adapted or culturally important variety and share its seed and story.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Seed Systems: Formal, Informal and Contested</h2>
-<p>A seed system is the full set of actors, institutions and practices through which seed is produced, selected, multiplied, distributed and used. Analyzing seed systems reveals how genetics, markets and law interact. This lesson examines the structure of formal and farmer-managed seed systems, the intellectual property regimes that shape them, and the networks that sustain crop diversity.</p>
+<p>A seed system is the full set of actors, institutions and practices through which seed is produced, selected, multiplied, distributed and used. Analyzing seed systems reveals how genetics, markets and law interact. This lesson examines the structure of formal and farmer managed seed systems, the intellectual property regimes that shape them, and the networks that sustain crop diversity.</p>
 
 <h3>Two Interlocking Systems</h3>
-<p>Scholars commonly distinguish a <em>formal</em> seed system, made up of public and private breeders, certified multiplication and commercial sales, from an <em>informal</em> or farmer-managed system based on saving, exchange, gifts and local markets. In many low- and middle-income countries, farmer-managed systems supply the majority of seed for smallholder crops, especially for staples that are not commercially attractive. In industrialized agriculture, formal systems dominate, particularly for hybrid crops like maize.</p>
+<p>Scholars commonly distinguish a <em>formal</em> seed system, made up of public and private breeders, certified multiplication and commercial sales, from an <em>informal</em> or farmer managed system based on saving, exchange, gifts and local markets. In many low- and middle income countries, farmer managed systems supply the majority of seed for smallholder crops, especially for staples that are not commercially attractive. In industrialized agriculture, formal systems dominate, particularly for hybrid crops like maize.</p>
 <table>
-<thead><tr><th>Feature</th><th>Formal seed system</th><th>Farmer-managed seed system</th></tr></thead>
+<thead><tr><th>Feature</th><th>Formal seed system</th><th>Farmer managed seed system</th></tr></thead>
 <tbody>
 <tr><td>Varieties</td><td>Registered, uniform, stable cultivars</td><td>Landraces, farmer selections, mixtures</td></tr>
 <tr><td>Quality control</td><td>Certification and testing standards</td><td>Social trust and local knowledge</td></tr>
-<tr><td>Distribution</td><td>Retailers and agro-dealers</td><td>Saving, exchange, gifts, local markets</td></tr>
+<tr><td>Distribution</td><td>Retailers and agro dealers</td><td>Saving, exchange, gifts, local markets</td></tr>
 <tr><td>Strengths</td><td>Yield gains, verified quality, scale</td><td>Adaptation, diversity, low cost, resilience</td></tr>
 <tr><td>Weaknesses</td><td>Narrow genetic base, cost, fit for marginal areas</td><td>Variable quality, limited reach of new traits</td></tr>
 </tbody>
@@ -135,15 +135,15 @@ const expansion: ModuleExpansion = {
 <li><strong>Plant variety protection:</strong> a form of intellectual property granting breeders exclusive rights over a registered variety</li>
 <li><strong>Utility patent:</strong> a patent covering an invention such as a genetic trait or process, often stricter than variety protection</li>
 <li><strong>Farmers' privilege:</strong> an exception allowing farmers to replant protected seed on their own farm, limited in many jurisdictions</li>
-<li><strong>Ex-situ conservation:</strong> storing genetic resources away from where they evolved, such as in gene banks</li>
+<li><strong>Ex situ conservation:</strong> storing genetic resources away from where they evolved, such as in gene banks</li>
 <li><strong>Seed network:</strong> the web of exchange relationships through which seed and knowledge move among farmers</li>
 </ul>
 
 <h3>Intellectual Property and Its Effects</h3>
-<p>Plant variety protection systems, many modeled on the UPOV conventions, give breeders exclusive rights to commercialize new varieties. Later versions narrowed the room for farmers to save and exchange protected seed. In some countries, utility patents also cover genetically engineered traits, and courts have upheld restrictions on replanting patented seed. Supporters argue that protection rewards investment in breeding. Critics argue it concentrates market power, raises costs and criminalizes long-standing farmer practices. Both positions point to real trade-offs that differ by crop and country.</p>
+<p>Plant variety protection systems, many modeled on the UPOV conventions, give breeders exclusive rights to commercialize new varieties. Later versions narrowed the room for farmers to save and exchange protected seed. In some countries, utility patents also cover genetically engineered traits, and courts have upheld restrictions on replanting patented seed. Supporters argue that protection rewards investment in breeding. Critics argue it concentrates market power, raises costs and criminalizes long standing farmer practices. Both positions point to real trade offs that differ by crop and country.</p>
 
 <h3>Why Hybrids Matter Economically</h3>
-<p>F1 hybrids combine two inbred parent lines and often show hybrid vigor. Because their offspring segregate, saved seed loses uniformity and yield, so farmers typically repurchase seed each season. This creates a built-in market for seed companies, even without legal protection, and helps explain why private investment concentrates in hybrid crops.</p>
+<p>F1 hybrids combine two inbred parent lines and often show hybrid vigor. Because their offspring segregate, saved seed loses uniformity and yield, so farmers typically repurchase seed each season. This creates a built in market for seed companies, even without legal protection, and helps explain why private investment concentrates in hybrid crops.</p>
 
 <h3>Applied Method: Mapping a Seed System</h3>
 <ol>
@@ -157,7 +157,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Seed Sovereignty as a Response to Corporate Seed Control</h2>
-<p>Seed sovereignty movements frame seed not as a commodity input but as a commons and a living heritage tied to cultural identity, livelihoods and self-determination. This lesson examines the political economy of seed, the legal architecture of control, the governance alternatives advanced by movements, and the frameworks used to evaluate competing policy choices.</p>
+<p>Seed sovereignty movements frame seed not as a commodity input but as a commons and a living heritage tied to cultural identity, livelihoods and self determination. This lesson examines the political economy of seed, the legal architecture of control, the governance alternatives advanced by movements, and the frameworks used to evaluate competing policy choices.</p>
 
 <h3>The Political Economy of Seed</h3>
 <p>Successive mergers have concentrated the global commercial seed and agrochemical industries into a small number of firms that control a large share of proprietary seed sales. Vertical integration links seed, traits and agrochemicals into bundled products. Analysts debate the consequences: concentration may fund costly research, but it may also reduce competition, raise seed prices, narrow breeding priorities toward large commercial markets and weaken public breeding programs that historically served smallholders and minor crops.</p>
@@ -166,7 +166,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Seed commons:</strong> seed governed collectively by a community under shared rules for use and exchange</li>
 <li><strong>Biopiracy:</strong> claiming intellectual property over genetic resources or knowledge without consent or benefit sharing</li>
 <li><strong>Benefit sharing:</strong> returning a fair portion of benefits from using genetic resources to their providers</li>
-<li><strong>Farmers' rights:</strong> recognized rights of farmers to save, use, exchange and sell farm-saved seed and to participate in decisions</li>
+<li><strong>Farmers' rights:</strong> recognized rights of farmers to save, use, exchange and sell farm saved seed and to participate in decisions</li>
 <li><strong>Seed marketing law:</strong> regulations on variety registration and certification that determine which seed can legally be sold</li>
 </ul>
 
@@ -188,23 +188,23 @@ const expansion: ModuleExpansion = {
 <h3>Governance Alternatives</h3>
 <ol>
 <li><strong>Community seed banks</strong> that conserve and lend locally adapted varieties under community rules.</li>
-<li><strong>Open-source seed licenses and pledges</strong> that keep varieties and their derivatives freely usable.</li>
+<li><strong>Open source seed licenses and pledges</strong> that keep varieties and their derivatives freely usable.</li>
 <li><strong>Participatory and public breeding</strong> that sets priorities with farmers.</li>
 <li><strong>Legal recognition</strong> of farmer seed systems, including exemptions for exchange and local sale.</li>
 <li><strong>Procurement and extension</strong> programs that buy and promote farmer varieties.</li>
 </ol>
 
 <h3>Evaluating Policy Options</h3>
-<p>A useful evaluation framework compares options across several dimensions: availability of suitable varieties, affordability, quality assurance, conservation of diversity, innovation incentives, equity across gender and wealth groups, and procedural justice in decision-making. Women often play central roles in seed selection and storage, so policies that bypass them can erode both diversity and knowledge. Institutional barriers include underfunded public breeding, certification systems designed for uniform varieties, and limited farmer representation in regulatory bodies.</p>
+<p>A useful evaluation framework compares options across several dimensions: availability of suitable varieties, affordability, quality assurance, conservation of diversity, innovation incentives, equity across gender and wealth groups, and procedural justice in decision making. Women often play central roles in seed selection and storage, so policies that bypass them can erode both diversity and knowledge. Institutional barriers include underfunded public breeding, certification systems designed for uniform varieties, and limited farmer representation in regulatory bodies.</p>
 `,
         PHD: `
-<h2>Research Frontiers: In-Situ Conservation, Participatory Breeding and Seed System Resilience</h2>
+<h2>Research Frontiers: In Situ Conservation, Participatory Breeding and Seed System Resilience</h2>
 <p>Research on seed systems sits at the intersection of population genetics, plant breeding, ecology, economics and political science. Its central puzzle is how crop diversity can be conserved and continuously adapted while meeting productivity and livelihood goals. This lesson reviews conservation strategies, participatory breeding designs, resilience analysis and the methodological debates that shape current research.</p>
 
-<h3>Ex-Situ and In-Situ Conservation</h3>
-<p>Gene banks store seed under cold, dry conditions and provide a vital backup, but stored accessions are frozen in evolutionary time and may lose viability or associated knowledge. In-situ, on-farm conservation keeps crops evolving under local selection pressures and climate change. Researchers increasingly treat the two as complementary components of an integrated strategy rather than rivals.</p>
+<h3>Ex Situ and In Situ Conservation</h3>
+<p>Gene banks store seed under cold, dry conditions and provide a vital backup, but stored accessions are frozen in evolutionary time and may lose viability or associated knowledge. In situ, on farm conservation keeps crops evolving under local selection pressures and climate change. Researchers increasingly treat the two as complementary components of an integrated strategy rather than rivals.</p>
 <ul>
-<li><strong>On-farm conservation:</strong> maintenance of crop diversity by farmers within the agroecosystems where it evolved</li>
+<li><strong>On farm conservation:</strong> maintenance of crop diversity by farmers within the agroecosystems where it evolved</li>
 <li><strong>Participatory plant breeding:</strong> breeding in which farmers share decisions on goals, selection and evaluation with researchers</li>
 <li><strong>Evolutionary population:</strong> a genetically diverse crop mixture grown and allowed to adapt over generations</li>
 <li><strong>Genotype by environment interaction:</strong> variation in how genotypes rank across different environments</li>
@@ -213,7 +213,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Participatory Plant Breeding</h3>
-<p>Centralized breeding selects under favorable research-station conditions, which can underperform in marginal environments with strong genotype by environment interaction. Decentralized and participatory designs move selection to target environments and incorporate farmer criteria such as taste, cooking quality, fodder value and stability. Methodological questions remain: how to design multi-location trials with farmer-managed plots, how to model heterogeneous management, and how to balance farmer control with statistical rigor. Approaches such as on-farm trial networks and crowdsourced variety evaluation are being studied for their ability to scale participatory testing.</p>
+<p>Centralized breeding selects under favorable research station conditions, which can underperform in marginal environments with strong genotype by environment interaction. Decentralized and participatory designs move selection to target environments and incorporate farmer criteria such as taste, cooking quality, fodder value and stability. Methodological questions remain: how to design multilocation trials with farmer managed plots, how to model heterogeneous management, and how to balance farmer control with statistical rigor. Approaches such as on farm trial networks and crowdsourced variety evaluation are being studied for their ability to scale participatory testing.</p>
 
 <h3>Modeling Seed System Resilience</h3>
 <table>
@@ -221,17 +221,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Social network analysis</td><td>Structure of exchange, central nodes, fragility</td><td>Static snapshots, sampling of hidden ties</td></tr>
 <tr><td>Population genetic models</td><td>Drift, gene flow, selection in farmer populations</td><td>Simplified social processes</td></tr>
-<tr><td>Agent-based models</td><td>Farmer decisions, exchange rules, shocks</td><td>Parameter uncertainty, validation difficulty</td></tr>
+<tr><td>Agent based models</td><td>Farmer decisions, exchange rules, shocks</td><td>Parameter uncertainty, validation difficulty</td></tr>
 <tr><td>Seed security assessments</td><td>Availability, access, quality after shocks</td><td>Rapid and often qualitative</td></tr>
 <tr><td>Landscape genomics</td><td>Spatial patterns of adaptive variation</td><td>Cost, linking genotype to farmer practice</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
-<p>Several debates remain open. Does commercialization of farmer varieties support conservation by creating demand, or erode it through uniformity pressure? Can open-source licenses sustain breeding finance? How should benefit sharing work for digital sequence information, which can be used without physical access to seed? And how should researchers value landraces whose worth lies partly in cultural meaning rather than measurable traits? These questions resist purely technical answers and require interdisciplinary methods.</p>
+<p>Several debates remain open. Does commercialization of farmer varieties support conservation by creating demand, or erode it through uniformity pressure? Can open source licenses sustain breeding finance? How should benefit sharing work for digital sequence information, which can be used without physical access to seed? And how should researchers value landraces whose worth lies partly in cultural meaning rather than measurable traits? These questions resist purely technical answers and require interdisciplinary methods.</p>
 
 <h3>Methodological Debates</h3>
-<p>Measuring diversity itself is contested. Counting variety names can overstate or understate genetic diversity, since the same name may cover different populations and different names may cover the same one. Combining farmer naming, morphological traits and molecular markers produces richer but harder-to-compare data. Researchers also debate whether to evaluate seed systems by yield outcomes, diversity indices, farmer autonomy or resilience under shocks, since each metric favors different interventions.</p>
+<p>Measuring diversity itself is contested. Counting variety names can overstate or understate genetic diversity, since the same name may cover different populations and different names may cover the same one. Combining farmer naming, morphological traits and molecular markers produces richer but harder to compare data. Researchers also debate whether to evaluate seed systems by yield outcomes, diversity indices, farmer autonomy or resilience under shocks, since each metric favors different interventions.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -259,16 +259,16 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ["In a cool, dry, dark place", "In a puddle", "In a hot sunny window", "In the fish tank"],
         MIDDLE_SCHOOL: ["The seeds usually do not grow true to the parent plant", "The new plants are always identical to the parent", "The seeds turn into a different crop", "The seeds can never sprout"],
-        HIGH_SCHOOL: ["To prevent unwanted cross-pollination between varieties", "To make the plants grow faster", "To keep insects away completely", "To save water"],
+        HIGH_SCHOOL: ["To prevent unwanted cross pollination between varieties", "To make the plants grow faster", "To keep insects away completely", "To save water"],
         UNDERGRADUATE: ["Saved seed segregates and loses uniformity and yield", "Hybrid seed cannot be stored", "Saving any seed is illegal everywhere", "Hybrids never produce seed"],
         GRADUATE: ["Registration rules on uniformity can make selling unowned landraces illegal", "Marketing laws ban all genetically engineered crops", "Marketing laws only cover fertilizer", "Seed marketing laws fund community seed banks"],
-        PHD: ["Stored accessions stop evolving with local conditions and knowledge", "Gene banks cannot store any seeds", "Gene banks increase genetic drift on farms", "Seeds in gene banks always cross-pollinate"],
+        PHD: ["Stored accessions stop evolving with local conditions and knowledge", "Gene banks cannot store any seeds", "Gene banks increase genetic drift on farms", "Seeds in gene banks always cross pollinate"],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: "Seeds last longest when they are kept cool, dry and dark, like in a paper envelope in a cupboard.",
         MIDDLE_SCHOOL: "Hybrid seeds come from two different parents, so their own seeds usually grow into mixed, different plants.",
-        HIGH_SCHOOL: "Cross-pollinating crops mix easily, so distance, timing or bagging keeps each variety pure.",
+        HIGH_SCHOOL: "Cross pollinating crops mix easily, so distance, timing or bagging keeps each variety pure.",
         UNDERGRADUATE: "Offspring of hybrids segregate, so saved seed is uneven and lower yielding, creating repeat seed purchases.",
         GRADUATE: "Distinctness, uniformity and stability criteria can exclude diverse farmer varieties from legal markets.",
         PHD: "Ex-situ samples are frozen in evolutionary time, so in-situ conservation keeps adaptation going.",
@@ -280,7 +280,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Why is it good to have lots of different kinds of seeds?",
         MIDDLE_SCHOOL: "Which crop is one of the easiest for beginners to save seeds from?",
         HIGH_SCHOOL: "Which processing method is used to clean tomato seeds?",
-        UNDERGRADUATE: "In many low- and middle-income countries, where does most seed for smallholder staple crops come from?",
+        UNDERGRADUATE: "In many low- and middle income countries, where does most seed for smallholder staple crops come from?",
         GRADUATE: "What is biopiracy?",
         PHD: "Why can centralized breeding underperform in marginal environments?",
       },
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ["Because seeds are pretty", "Because if one kind gets sick, another kind may stay strong", "Because it makes plants grow purple", "Because different seeds are heavier"],
         MIDDLE_SCHOOL: ["Corn", "Beans", "Squash", "Pumpkins"],
         HIGH_SCHOOL: ["Freezing", "Fermentation", "Boiling", "Threshing on a tarp"],
-        UNDERGRADUATE: ["Certified seed companies only", "Farmer-managed systems of saving and exchange", "Government gene banks", "Imports from other continents"],
+        UNDERGRADUATE: ["Certified seed companies only", "Farmer managed systems of saving and exchange", "Government gene banks", "Imports from other continents"],
         GRADUATE: ["Saving seed from your own harvest", "Claiming intellectual property over genetic resources or knowledge without consent or benefit sharing", "Sharing seed at a community swap", "Storing seed in a gene bank with permission"],
         PHD: ["Marginal environments have no genetic variation", "Research stations select under favorable conditions, and genotype rankings change across environments", "Farmers refuse all new varieties", "Centralized breeding never uses statistics"],
       },
@@ -297,7 +297,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Many kinds of plants are like a big team: if one gets sick, the others can keep growing food.",
         MIDDLE_SCHOOL: "Beans mostly pollinate themselves, so you just let the pods dry and save the beans.",
         HIGH_SCHOOL: "Fermenting the pulp for a few days removes the gel coat around tomato seeds before rinsing and drying.",
-        UNDERGRADUATE: "Farmer-managed systems often supply most smallholder seed, especially for crops companies do not target.",
+        UNDERGRADUATE: "Farmer managed systems often supply most smallholder seed, especially for crops companies do not target.",
         GRADUATE: "Biopiracy takes genetic resources or knowledge without consent and without sharing benefits.",
         PHD: "Strong genotype by environment interaction means station winners may not be best in farmers' fields.",
       },
@@ -314,7 +314,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ["When they are tiny and green", "Before the flowers open", "When they are dry, brown and crunchy", "Right after planting"],
-        MIDDLE_SCHOOL: ["A brand-new variety made in a lab", "A seed that cannot sprout", "An older open-pollinated variety passed down through families", "A type of fertilizer"],
+        MIDDLE_SCHOOL: ["A brand new variety made in a lab", "A seed that cannot sprout", "An older open pollinated variety passed down through families", "A type of fertilizer"],
         HIGH_SCHOOL: ["The plants get stronger every year", "The corn turns into wheat", "Inbreeding depression and loss of genetic diversity", "Nothing at all changes"],
         UNDERGRADUATE: ["A tax break for seed companies", "A patent owned by farmers", "An exception letting farmers replant protected seed on their own farm", "A rule requiring certified seed"],
         GRADUATE: ["Banning all seed exchange", "Ending public breeding", "Community seed banks governed by local rules", "Requiring all seed to be hybrid"],
@@ -323,9 +323,9 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: "Seeds are ready when the pods are dry and crunchy on the plant.",
-        MIDDLE_SCHOOL: "Heirlooms are older open-pollinated varieties kept alive by families and communities.",
-        HIGH_SCHOOL: "Corn is cross-pollinating, so saving from too few plants causes inbreeding depression and lost diversity.",
-        UNDERGRADUATE: "The farmers' privilege allows on-farm replanting of protected seed, though many places limit it.",
+        MIDDLE_SCHOOL: "Heirlooms are older open pollinated varieties kept alive by families and communities.",
+        HIGH_SCHOOL: "Corn is cross pollinating, so saving from too few plants causes inbreeding depression and lost diversity.",
+        UNDERGRADUATE: "The farmers' privilege allows on farm replanting of protected seed, though many places limit it.",
         GRADUATE: "Community seed banks conserve and lend locally adapted varieties under shared community rules.",
         PHD: "Evolutionary populations keep diversity in the field so natural and farmer selection can adapt them.",
       },
@@ -364,7 +364,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "What is a seed library?",
         MIDDLE_SCHOOL: "Why can planting the same few varieties everywhere be risky?",
         HIGH_SCHOOL: "What does seed sovereignty mean?",
-        UNDERGRADUATE: "Which pair correctly describes ex-situ conservation?",
+        UNDERGRADUATE: "Which pair correctly describes ex situ conservation?",
         GRADUATE: "Why can policies that bypass women weaken seed systems?",
         PHD: "Why does digital sequence information complicate benefit sharing?",
       },
@@ -374,14 +374,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["Only governments may own seed", "Seeds must be bought every year", "A ban on growing heirloom crops", "The right of farmers and communities to save, share, sell and breed their own seed"],
         UNDERGRADUATE: ["Growing crops only in their place of origin", "Selling seed at farmers markets", "Patenting a new trait", "Storing genetic resources away from where they evolved, such as gene banks"],
         GRADUATE: ["Women rarely handle seed", "Policies cannot affect seed", "Only men can register varieties", "Women often play central roles in seed selection and storage knowledge"],
-        PHD: ["Digital data cannot describe genes", "Sequences are always owned by farmers", "Benefit sharing only applies to animals", "Sequences can be used without physical access to seed, escaping material-based rules"],
+        PHD: ["Digital data cannot describe genes", "Sequences are always owned by farmers", "Benefit sharing only applies to animals", "Sequences can be used without physical access to seed, escaping material based rules"],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: "At a seed library you borrow seeds, grow them, and return new seeds for others to use.",
         MIDDLE_SCHOOL: "Uniform crops share the same weaknesses, so one disease can spread through all of them.",
         HIGH_SCHOOL: "Seed sovereignty is about farmers and communities controlling their own seeds.",
-        UNDERGRADUATE: "Ex-situ means off-site, such as seed stored cold and dry in a gene bank.",
+        UNDERGRADUATE: "Ex situ means off site, such as seed stored cold and dry in a gene bank.",
         GRADUATE: "Ignoring women's roles can erode both crop diversity and the knowledge that maintains it.",
         PHD: "Access-and-benefit rules built around physical samples struggle when only sequence data is used.",
       },

@@ -146,7 +146,7 @@ One more outcome is worth knowing. Since about the 1970s the direction has partl
         title: 'Collective Courage: A History of African American Cooperative Economic Thought and Practice',
         year: 2014,
         publisher: 'Pennsylvania State University Press',
-        relevance: 'Traces how African American communities built cooperative and mutual aid institutions as collective economic self-help, including during the migration era.',
+        relevance: 'Traces how African American communities built cooperative and mutual aid institutions as collective economic self help, including during the migration era.',
         url: 'https://openlibrary.org/works/OL19979951W'
       },
       {
@@ -154,7 +154,7 @@ One more outcome is worth knowing. Since about the 1970s the direction has partl
         title: 'Exodus: How Migration Is Changing Our World',
         year: 2013,
         publisher: 'Oxford University Press',
-        relevance: 'Discusses the economics of migration for movers, origin places and destinations, offering a contemporary frame for the push-pull analysis.',
+        relevance: 'Discusses the economics of migration for movers, origin places and destinations, offering a contemporary frame for the push pull analysis.',
         url: 'https://en.wikipedia.org/wiki/Exodus:_How_Migration_Is_Changing_Our_World'
       }
     ]

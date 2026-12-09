@@ -50,19 +50,19 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Innovations Shaping the Future of Food</h2>
-<p>The world's food system will face big challenges in the coming decades: a growing population, a changing climate, stressed soils and water, and the need to make healthy food fair and affordable for everyone. Inventors, farmers, scientists and communities are all working on answers. Some answers are high-tech, others are very old. In this lesson you will explore several of them and think about their strengths and weaknesses.</p>
+<p>The world's food system will face big challenges in the coming decades: a growing population, a changing climate, stressed soils and water, and the need to make healthy food fair and affordable for everyone. Inventors, farmers, scientists and communities are all working on answers. Some answers are high tech, others are very old. In this lesson you will explore several of them and think about their strengths and weaknesses.</p>
 
-<h3>High-Tech Ideas</h3>
+<h3>High Tech Ideas</h3>
 <p>A <em>vertical farm</em> grows crops indoors in stacked layers under LED lights. Plants are often grown without soil, with their roots in water mixed with nutrients. Vertical farms can use much less water and land than field farms and grow food all year near cities. However, they need a lot of electricity, and so far they mainly grow leafy greens and herbs rather than staple crops like wheat and rice.</p>
 <p>Other ideas include drones and sensors that check crop health, robots that pick fruit or pull weeds, and new kinds of protein made from plants, fungi or even animal cells grown in tanks.</p>
 
-<h3>Nature-Based Ideas</h3>
+<h3>Nature Based Ideas</h3>
 <p>Many solutions work with nature instead. <em>Agroecology</em> uses ecological ideas on farms, like mixing crops, building healthy soil and inviting helpful insects. <em>Agroforestry</em> grows trees together with crops or animals. Saving and sharing local seeds keeps crops diverse so that some survive droughts, floods or pests.</p>
 
 <h3>Key Words</h3>
 <ul>
 <li><strong>Vertical farm:</strong> an indoor farm where crops grow in stacked layers under artificial light</li>
-<li><strong>Hydroponics:</strong> growing plants with their roots in nutrient-rich water instead of soil</li>
+<li><strong>Hydroponics:</strong> growing plants with their roots in nutrient rich water instead of soil</li>
 <li><strong>Alternative protein:</strong> protein foods made from plants, fungi, insects or cultured cells instead of traditional livestock</li>
 <li><strong>Precision agriculture:</strong> using sensors, maps and data to give each part of a field exactly what it needs</li>
 <li><strong>Agroecology:</strong> farming that uses ecological science and local knowledge to work with nature</li>
@@ -74,7 +74,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Idea</th><th>Possible benefit</th><th>Possible challenge</th></tr></thead>
 <tbody>
 <tr><td>Vertical farms</td><td>Less water and land, food near cities</td><td>High energy use, mostly greens</td></tr>
-<tr><td>Plant-based proteins</td><td>Lower environmental impact than much meat</td><td>Some are highly processed</td></tr>
+<tr><td>Plant based proteins</td><td>Lower environmental impact than much meat</td><td>Some are highly processed</td></tr>
 <tr><td>Agroecology</td><td>Healthy soil and more biodiversity</td><td>Needs knowledge, time and support</td></tr>
 <tr><td>Farm robots</td><td>Less hard labor</td><td>Expensive; may replace jobs</td></tr>
 <tr><td>Local seed saving</td><td>Crops adapted to local climate</td><td>Needs careful work and community sharing</td></tr>
@@ -89,7 +89,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Emerging Technologies, Trends and Visions for Future Food Systems</h2>
-<p>Food systems connect farms, fisheries, factories, stores, kitchens and waste streams, and they are responsible for a large share of global greenhouse gas emissions, freshwater use and biodiversity loss. At the same time, hunger persists and diet-related diseases are rising. Thinking about the future of food means weighing competing visions and technologies against these intertwined problems. This lesson introduces key trends, compares major innovations and examines the values behind different visions.</p>
+<p>Food systems connect farms, fisheries, factories, stores, kitchens and waste streams, and they are responsible for a large share of global greenhouse gas emissions, freshwater use and biodiversity loss. At the same time, hunger persists and diet related diseases are rising. Thinking about the future of food means weighing competing visions and technologies against these intertwined problems. This lesson introduces key trends, compares major innovations and examines the values behind different visions.</p>
 
 <h3>Forces Driving Change</h3>
 <ul>
@@ -102,15 +102,15 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Alternative Proteins</h3>
-<p>Livestock, especially cattle, have large land and emissions footprints compared with most plant foods. Alternative proteins aim to provide similar nutrition with less impact. Plant-based meats use ingredients such as soy, peas or wheat. Fungi-based proteins use mycelium grown by fermentation. <em>Precision fermentation</em> uses microbes to produce specific proteins such as milk or egg proteins. Cultivated (cell-cultured) meat grows animal cells in bioreactors, though producing it at large scale and low cost remains a major challenge. Insects are another protein source already eaten in many cultures.</p>
+<p>Livestock, especially cattle, have large land and emissions footprints compared with most plant foods. Alternative proteins aim to provide similar nutrition with less impact. Plant based meats use ingredients such as soy, peas or wheat. Fungi based proteins use mycelium grown by fermentation. <em>Precision fermentation</em> uses microbes to produce specific proteins such as milk or egg proteins. Cultivated (cell cultured) meat grows animal cells in bioreactors, though producing it at large scale and low cost remains a major challenge. Insects are another protein source already eaten in many cultures.</p>
 
 <h3>Comparing Pathways</h3>
 <table>
 <thead><tr><th>Pathway</th><th>Promise</th><th>Concerns</th><th>Who benefits?</th></tr></thead>
 <tbody>
-<tr><td>Controlled environment agriculture</td><td>Year-round local greens, low water use</td><td>Energy demand, limited crop range</td><td>Urban consumers, investors</td></tr>
+<tr><td>Controlled environment agriculture</td><td>Year round local greens, low water use</td><td>Energy demand, limited crop range</td><td>Urban consumers, investors</td></tr>
 <tr><td>Gene editing of crops</td><td>Faster breeding for drought or disease tolerance</td><td>Regulation, patents, public trust</td><td>Depends on who owns the traits</td></tr>
-<tr><td>Cultivated meat</td><td>Meat with far fewer animals</td><td>Cost, energy use, scale-up uncertainty</td><td>Uncertain; capital-intensive firms</td></tr>
+<tr><td>Cultivated meat</td><td>Meat with far fewer animals</td><td>Cost, energy use, scale up uncertainty</td><td>Uncertain; capital-intensive firms</td></tr>
 <tr><td>Agroecology and diversified farming</td><td>Soil health, biodiversity, resilience</td><td>Knowledge and transition support needed</td><td>Farmers and rural communities</td></tr>
 <tr><td>Reducing food loss and waste</td><td>More food with no new land</td><td>Requires change across the whole chain</td><td>Broadly shared</td></tr>
 </tbody>
@@ -119,10 +119,10 @@ const expansion: ModuleExpansion = {
 <h3>Competing Visions</h3>
 <p>Some visions emphasize <em>sustainable intensification</em>: producing more food on existing land through technology and efficiency. Others emphasize <em>transformation</em>: changing diets, cutting waste, redistributing power and rebuilding local, diverse food systems. Many experts argue that no single technology will be enough, and that a mix of dietary change, waste reduction, better farming practices and fairer governance is needed. Indigenous and traditional food systems, which often combine high diversity with deep ecological knowledge, offer lessons that should be respected and led by those communities.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>City governments supporting urban farms, rooftop gardens and community food hubs.</li>
-<li>School and hospital cafeterias shifting menus toward more plant-rich meals.</li>
+<li>School and hospital cafeterias shifting menus toward more plant rich meals.</li>
 <li>Farmer networks sharing seeds and practices adapted to changing climates.</li>
 <li>Apps and programs that redistribute surplus food from stores to communities.</li>
 <li>Public research on crops that are underused but well adapted, such as millets and many legumes.</li>
@@ -140,31 +140,31 @@ const expansion: ModuleExpansion = {
 <li><strong>Scenario planning:</strong> developing several plausible, internally consistent stories of the future to test strategies against uncertainty rather than predicting one outcome</li>
 <li><strong>Driver:</strong> a force such as climate change, income growth or technology that shapes how a system evolves</li>
 <li><strong>Critical uncertainty:</strong> a driver that is both highly important and highly unpredictable, often used as a scenario axis</li>
-<li><strong>Lock-in:</strong> the way existing infrastructure, investments, rules and habits make some pathways much easier to follow than others</li>
+<li><strong>Lock in:</strong> the way existing infrastructure, investments, rules and habits make some pathways much easier to follow than others</li>
 <li><strong>Rebound effect:</strong> when efficiency gains lower costs and increase consumption, offsetting some of the expected savings</li>
 <li><strong>Planetary boundaries:</strong> a framework describing Earth system limits, such as for nitrogen, phosphorus, land and freshwater, within which humanity can operate more safely</li>
 </ul>
 
 <h3>Building Scenarios</h3>
-<p>A common approach selects two critical uncertainties and crosses them to form four scenarios. For example, one axis might run from globalized to regionalized trade and another from technology-centered to ecology-centered production. Each quadrant yields a different future: a globally integrated high-tech system, a regionalized agroecological system, and so on. The value lies not in choosing the most likely scenario but in identifying strategies that perform reasonably across all of them, and in noticing early signals of which future is emerging.</p>
+<p>A common approach selects two critical uncertainties and crosses them to form four scenarios. For example, one axis might run from globalized to regionalized trade and another from technology centered to ecology centered production. Each quadrant yields a different future: a globally integrated high tech system, a regionalized agroecological system, and so on. The value lies not in choosing the most likely scenario but in identifying strategies that perform reasonably across all of them, and in noticing early signals of which future is emerging.</p>
 
 <h3>Quantitative Reasoning</h3>
-<p>Food futures models generally find that supply-side and demand-side measures are complementary. Yield improvements reduce land pressure, but if they make food cheaper and raise consumption of resource-intensive products, the rebound can erode gains. Shifting diets toward more plant-rich foods in high-consuming populations and halving food loss and waste tend to appear in modeling studies as some of the largest levers for reducing land use and emissions. Conversely, simply producing more without addressing distribution leaves hunger largely untouched, because access is mainly limited by income and conflict rather than total supply.</p>
+<p>Food futures models generally find that supply side and demand side measures are complementary. Yield improvements reduce land pressure, but if they make food cheaper and raise consumption of resource intensive products, the rebound can erode gains. Shifting diets toward more plant rich foods in high consuming populations and halving food loss and waste tend to appear in modeling studies as some of the largest levers for reducing land use and emissions. Conversely, simply producing more without addressing distribution leaves hunger largely untouched, because access is mainly limited by income and conflict rather than total supply.</p>
 
 <h3>Comparing Transformation Pathways</h3>
 <table>
 <thead><tr><th>Pathway</th><th>Main lever</th><th>Key assumptions</th><th>Main risks</th></tr></thead>
 <tbody>
 <tr><td>Sustainable intensification</td><td>Higher yields on existing land</td><td>Efficiency spares land for nature</td><td>Rebound, input dependence, little change in power</td></tr>
-<tr><td>Bioeconomy and alternative proteins</td><td>New production technologies</td><td>Costs fall and consumers adopt</td><td>Energy demand, concentration, uncertain scale-up</td></tr>
+<tr><td>Bioeconomy and alternative proteins</td><td>New production technologies</td><td>Costs fall and consumers adopt</td><td>Energy demand, concentration, uncertain scale up</td></tr>
 <tr><td>Agroecological transition</td><td>Diversification and ecological processes</td><td>Knowledge networks and fair markets support farmers</td><td>Yield gaps in some systems during transition</td></tr>
-<tr><td>Demand-side transformation</td><td>Diet change and waste reduction</td><td>Policy and culture shift consumption</td><td>Social acceptance, equity of diet policies</td></tr>
+<tr><td>Demand side transformation</td><td>Diet change and waste reduction</td><td>Policy and culture shift consumption</td><td>Social acceptance, equity of diet policies</td></tr>
 <tr><td>Food sovereignty and relocalization</td><td>Democratic control and regional systems</td><td>Communities gain land, seeds and market access</td><td>Vulnerability to local shocks without trade links</td></tr>
 </tbody>
 </table>
 
 <h3>Technology Assessment</h3>
-<p>Emerging technologies should be assessed on more than technical performance. Life-cycle assessment compares environmental impacts, but results for early-stage technologies like cultivated meat depend heavily on assumptions about energy sources and production efficiency at scale. Social assessment asks who owns intellectual property, how labor is affected and whether technologies fit the needs of smallholders, who produce a significant share of the world's food.</p>
+<p>Emerging technologies should be assessed on more than technical performance. Life cycle assessment compares environmental impacts, but results for early stage technologies like cultivated meat depend heavily on assumptions about energy sources and production efficiency at scale. Social assessment asks who owns intellectual property, how labor is affected and whether technologies fit the needs of smallholders, who produce a significant share of the world's food.</p>
 
 <h3>Applied Method: Evaluating a Food Future Claim</h3>
 <ol>
@@ -172,13 +172,13 @@ const expansion: ModuleExpansion = {
 <li>Identify the system boundary: inputs, energy, waste and displaced activities.</li>
 <li>Check assumptions about cost, scale and adoption against current evidence.</li>
 <li>Test the claim across several scenarios, not just the most favorable one.</li>
-<li>Look for rebound effects, lock-in and distributional impacts.</li>
+<li>Look for rebound effects, lock in and distributional impacts.</li>
 <li>Compare against alternative pathways that address the same problem.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Food Futures Research, Foresight Methods and Visioning for Change</h2>
-<p>Foresight does not aim to predict the future. It aims to widen the range of futures decision-makers consider, surface assumptions and support choices that are robust and just. In food systems, foresight is used by governments, international agencies, companies and civil society to explore long-term challenges and to build shared visions. This lesson examines the major foresight methods, their governance uses and the power dynamics that shape whose future gets imagined.</p>
+<p>Foresight does not aim to predict the future. It aims to widen the range of futures decision makers consider, surface assumptions and support choices that are robust and just. In food systems, foresight is used by governments, international agencies, companies and civil society to explore long term challenges and to build shared visions. This lesson examines the major foresight methods, their governance uses and the power dynamics that shape whose future gets imagined.</p>
 
 <h3>Foresight Methods</h3>
 <ul>
@@ -203,11 +203,11 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Power and Participation</h3>
-<p>Foresight exercises are not neutral. The choice of drivers, the experts invited and the framing of the question shape which futures appear plausible or desirable. Futures dominated by technology firms or high-income perspectives may underrepresent smallholders, food workers, women, Indigenous peoples and urban low-income communities. Participatory and deliberative methods attempt to address this, but meaningful participation requires resources, translation, trust and genuine influence on decisions. Indigenous food futures, for example, are often grounded in relationships with land and long time horizons, and should be articulated by Indigenous communities themselves rather than incorporated as add-ons.</p>
+<p>Foresight exercises are not neutral. The choice of drivers, the experts invited and the framing of the question shape which futures appear plausible or desirable. Futures dominated by technology firms or high income perspectives may underrepresent smallholders, food workers, women, Indigenous peoples and urban low income communities. Participatory and deliberative methods attempt to address this, but meaningful participation requires resources, translation, trust and genuine influence on decisions. Indigenous food futures, for example, are often grounded in relationships with land and long time horizons, and should be articulated by Indigenous communities themselves rather than incorporated as add ons.</p>
 
 <h3>Institutional Barriers to Transformation</h3>
 <ul>
-<li>Short political and investment cycles that discount long-term risks.</li>
+<li>Short political and investment cycles that discount long term risks.</li>
 <li>Sectoral silos separating agriculture, health, environment, trade and urban planning.</li>
 <li>Subsidies and infrastructure that lock in existing production patterns.</li>
 <li>Concentrated market power that can shape research agendas and regulation.</li>
@@ -227,17 +227,17 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Anticipatory Governance and Long-Term Food System Transformation</h2>
-<p>Doctoral research on food futures sits at the intersection of sustainability transitions, science and technology studies, political economy, Earth system science and futures studies. The central puzzles concern how deep, long-term change happens in complex socio-technical systems, how societies can govern emerging technologies before their effects are locked in, and how normative commitments such as justice and sovereignty are integrated into models and governance. This lesson surveys frameworks, methods, debates and open research directions.</p>
+<h2>Anticipatory Governance and Long Term Food System Transformation</h2>
+<p>Doctoral research on food futures sits at the intersection of sustainability transitions, science and technology studies, political economy, Earth system science and futures studies. The central puzzles concern how deep, long term change happens in complex socio technical systems, how societies can govern emerging technologies before their effects are locked in, and how normative commitments such as justice and sovereignty are integrated into models and governance. This lesson surveys frameworks, methods, debates and open research directions.</p>
 
 <h3>Theoretical Frameworks</h3>
 <ul>
 <li><strong>Anticipatory governance:</strong> building foresight, public engagement and integration capacities so societies can shape emerging technologies and issues proactively rather than reacting after the fact</li>
-<li><strong>Multi-level perspective:</strong> a transitions framework describing change as interactions among niche innovations, dominant regimes and broader landscape pressures</li>
+<li><strong>Multilevel perspective:</strong> a transitions framework describing change as interactions among niche innovations, dominant regimes and broader landscape pressures</li>
 <li><strong>Responsible research and innovation:</strong> an approach that aligns research and innovation with societal values through anticipation, inclusion, reflexivity and responsiveness</li>
 <li><strong>Path dependence:</strong> the tendency of systems to follow trajectories set by earlier decisions, infrastructure and institutions</li>
 <li><strong>Leverage points:</strong> places in a system, from parameters to goals and paradigms, where interventions can produce larger changes</li>
-<li><strong>Social-ecological resilience:</strong> the capacity of a coupled human and natural system to absorb disturbance, adapt and transform while sustaining core functions</li>
+<li><strong>Social ecological resilience:</strong> the capacity of a coupled human and natural system to absorb disturbance, adapt and transform while sustaining core functions</li>
 </ul>
 
 <h3>Modeling Methods and Their Limits</h3>
@@ -247,7 +247,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Land sparing versus land sharing</td><td>Whether to concentrate high-yield farming and protect nature elsewhere, or integrate biodiversity within farmed landscapes, depends on species, context and governance</td></tr>
+<tr><td>Land sparing versus land sharing</td><td>Whether to concentrate high yield farming and protect nature elsewhere, or integrate biodiversity within farmed landscapes, depends on species, context and governance</td></tr>
 <tr><td>Can technology decouple food from environmental harm?</td><td>Optimists emphasize innovation; critics point to rebound effects, energy needs and unchanged power relations</td></tr>
 <tr><td>Who governs emerging food technologies?</td><td>Intellectual property, regulatory capacity and public trust vary widely across countries</td></tr>
 <tr><td>Incremental versus transformative change</td><td>Debate continues over whether reforms within the current regime can deliver deep change</td></tr>
@@ -259,14 +259,14 @@ const expansion: ModuleExpansion = {
 <p>Anticipatory governance faces the classic control dilemma: early in a technology's development, it is easy to shape but its impacts are uncertain; once impacts are clear, it is entrenched and hard to change. Gene editing, cultivated meat, digital agriculture platforms and agricultural data ownership all illustrate this tension. Research examines tools such as adaptive regulation, regulatory sandboxes, technology assessment, public deliberation and benefit-sharing arrangements, and asks how these function in contexts with uneven institutional capacity.</p>
 
 <h3>Justice, Sovereignty and Epistemic Plurality</h3>
-<p>A growing body of work argues that food futures must address distributive justice (who gets what), procedural justice (who decides) and recognition (whose identities and knowledge are respected). Food sovereignty movements frame the future not as a technical optimization but as a struggle over control of land, seeds, water and markets. Decolonial and Indigenous scholarship challenges the assumption that a single future can be planned from above, emphasizing relational and place-based visions. Methodologically, this raises questions about how to integrate diverse knowledge systems without extracting or flattening them.</p>
+<p>A growing body of work argues that food futures must address distributive justice (who gets what), procedural justice (who decides) and recognition (whose identities and knowledge are respected). Food sovereignty movements frame the future not as a technical optimization but as a struggle over control of land, seeds, water and markets. Decolonial and Indigenous scholarship challenges the assumption that a single future can be planned from above, emphasizing relational and place based visions. Methodologically, this raises questions about how to integrate diverse knowledge systems without extracting or flattening them.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Coupling quantitative food system models with narrative scenarios that represent power, institutions and social movements.</li>
 <li>Empirical study of which anticipatory governance tools actually change technology trajectories.</li>
 <li>Identifying leverage points and tipping dynamics, both social and ecological, in food system transitions.</li>
-<li>Methods for participatory and Indigenous-led futures work that preserve data sovereignty and consent.</li>
+<li>Methods for participatory and Indigenous led futures work that preserve data sovereignty and consent.</li>
 <li>Evaluating the distributional effects of emerging technologies on smallholders, workers and consumers.</li>
 <li>Understanding how food systems can transform under compound shocks such as climate extremes, conflict and pandemics.</li>
 </ol>
@@ -297,7 +297,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Food could grow in vertical farms, rooftop gardens, seaweed farms and even space gardens!',
         MIDDLE_SCHOOL: 'Vertical farms stack crops indoors under LED lights, often using hydroponics.',
-        HIGH_SCHOOL: 'Alternative proteins include plant-based meats, fungi, insects, precision fermentation and cultivated meat.',
+        HIGH_SCHOOL: 'Alternative proteins include plant based meats, fungi, insects, precision fermentation and cultivated meat.',
         UNDERGRADUATE: 'Scenario planning explores several futures so strategies can be tested across uncertainty.',
         GRADUATE: 'Backcasting begins with a desired vision and traces the steps needed to reach it.',
         PHD: 'Anticipatory governance combines foresight, engagement and integration to act before effects are locked in.',
@@ -319,7 +319,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Fermenting cabbage at home', 'Using microbes to produce specific proteins such as milk or egg proteins', 'Growing crops in stacked layers', 'Raising insects on farms'],
         UNDERGRADUATE: ['When efficiency gains lower costs and raise consumption, offsetting savings', 'When crops grow back after harvest', 'When prices never change', 'When a model is run twice'],
         GRADUATE: ['Only next year budgets', 'The declining dominant system, the emerging system and transitional innovations', 'Three types of soil', 'Three rounds of expert voting'],
-        PHD: ['Only farm-level yields', 'Change through interactions among niches, regimes and landscape pressures', 'A single company supply chain', 'Weather patterns at three altitudes'],
+        PHD: ['Only farm level yields', 'Change through interactions among niches, regimes and landscape pressures', 'A single company supply chain', 'Weather patterns at three altitudes'],
       },
       correctIndex: 1,
       explanation: {
@@ -365,13 +365,13 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is something you can do to help the future of food?',
         MIDDLE_SCHOOL: 'What is hydroponics?',
         HIGH_SCHOOL: 'Which question helps you think critically about a bold food technology claim?',
-        UNDERGRADUATE: 'What is lock-in?',
+        UNDERGRADUATE: 'What is lock in?',
         GRADUATE: 'Which of these is an institutional barrier to food system transformation?',
         PHD: 'What is a key limitation of integrated assessment models for food futures?',
       },
       options: {
         ELEMENTARY: ['Throw away food you do not finish', 'Never try new foods', 'Stop eating vegetables', 'Plant a seed and help waste less food at home'],
-        MIDDLE_SCHOOL: ['Growing plants in dry sand only', 'Spraying plants with paint', 'Growing plants in the ocean', 'Growing plants with roots in nutrient-rich water instead of soil'],
+        MIDDLE_SCHOOL: ['Growing plants in dry sand only', 'Spraying plants with paint', 'Growing plants in the ocean', 'Growing plants with roots in nutrient rich water instead of soil'],
         HIGH_SCHOOL: ['What color is the logo?', 'How famous is the inventor?', 'Is it the newest invention?', 'Who pays, who profits and does it give communities more control?'],
         UNDERGRADUATE: ['Locking a storage room', 'A type of seed bank', 'A food safety rule', 'When existing infrastructure, investments and habits make some pathways much easier to follow'],
         GRADUATE: ['Long political time horizons', 'Integrated food policies', 'Strong foresight capacity in agencies', 'Subsidies and infrastructure that lock in existing production patterns'],
@@ -382,7 +382,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Growing a plant and wasting less food are real ways to help build a better food future.',
         MIDDLE_SCHOOL: 'Hydroponics grows plants with their roots in water mixed with nutrients, often used in vertical farms.',
         HIGH_SCHOOL: 'Asking who benefits and who controls the technology helps separate hype from real progress.',
-        UNDERGRADUATE: 'Lock-in makes some futures easier because of earlier investments, rules and habits.',
+        UNDERGRADUATE: 'Lock in makes some futures easier because of earlier investments, rules and habits.',
         GRADUATE: 'Subsidies and infrastructure built for current systems make change harder.',
         PHD: 'These models represent change mainly through prices and technology parameters, missing social dynamics.',
       },
@@ -401,9 +401,9 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Everyone has healthy food, farmers are treated fairly and the Earth stays healthy', 'Only a few people get food', 'All food comes from robots', 'Nobody grows food anymore'],
         MIDDLE_SCHOOL: ['Farming that uses ecological science and local knowledge to work with nature', 'Farming with only chemicals', 'Growing food in space', 'A kind of fast food'],
         HIGH_SCHOOL: ['Reducing food loss and waste', 'Clearing forests for farms', 'Draining wetlands', 'Plowing grasslands'],
-        UNDERGRADUATE: ['Dietary shifts in high-consuming populations and cutting food loss and waste', 'Building more highways', 'Increasing meat consumption everywhere', 'Doubling packaging'],
+        UNDERGRADUATE: ['Dietary shifts in high consuming populations and cutting food loss and waste', 'Building more highways', 'Increasing meat consumption everywhere', 'Doubling packaging'],
         GRADUATE: ['Exploratory asks what could happen; normative asks what should happen and how to get there', 'They are identical', 'Exploratory uses only numbers', 'Normative ignores goals'],
-        PHD: ['Whether to concentrate high-yield farming and protect nature elsewhere, or integrate biodiversity into farmed landscapes', 'Whether to share farm machinery', 'Whether to rent or buy land', 'Whether to plant one or two crops'],
+        PHD: ['Whether to concentrate high yield farming and protect nature elsewhere, or integrate biodiversity into farmed landscapes', 'Whether to share farm machinery', 'Whether to rent or buy land', 'Whether to plant one or two crops'],
       },
       correctIndex: 0,
       explanation: {

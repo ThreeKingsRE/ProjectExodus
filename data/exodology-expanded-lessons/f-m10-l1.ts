@@ -130,12 +130,12 @@ The opposite error is also real. Premature exit is one risk; delayed exit is ano
   learningObjectives: [
     'Recognize when reform remains viable',
     'Assess alternative readiness',
-    'Calculate exit cost-benefit',
+    'Calculate exit cost benefit',
     'Distinguish strategic patience from inertia when timing an exit'
   ],
   keyTerms: [
     { term: 'Exit Window', definition: 'The period when exit is possible before collapse becomes inevitable.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
     { term: 'Parallel Systems', definition: 'Alternative infrastructure built alongside existing systems to enable future exit.' },
     { term: 'Lock-in', definition: 'A condition where systems resist change due to accumulated advantages and interdependencies.' },
     { term: 'Premature Exit', definition: 'Leaving a system while reform is still viable, the alternative is not ready, costs exceed benefits, or the timing is wrong.' }

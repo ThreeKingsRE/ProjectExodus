@@ -31,7 +31,7 @@ export function SoilLayersDiagram({
     {
       id: 'topsoil',
       name: 'A Horizon - Topsoil',
-      description: 'Dark, nutrient-rich layer where most roots grow. Contains humus and microorganisms.',
+      description: 'Dark, nutrient rich layer where most roots grow. Contains humus and microorganisms.',
       color: '#4A3728',
       y: 40,
       height: 80,

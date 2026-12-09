@@ -107,9 +107,9 @@ Fair distribution is ultimately what distinguishes a managed, ethical food trans
     keyTakeaways: [
       'Following Amartya Sen, availability of food is not the same as access; success should be measured by whether every household can obtain enough suitable food',
       'Access has economic, physical, temporal, social and cultural, and informational dimensions, each needing deliberate design',
-      'Decentralized systems must rebuild aggregation, storage, transport and last-mile functions, applying redundancy to shared facilities',
+      'Decentralized systems must rebuild aggregation, storage, transport and last mile functions, applying redundancy to shared facilities',
       'Affordability measures should not shift the transition burden onto producers; every approach involves trade-offs that should be made transparent',
-      'Inclusive governance, dignity, pre-agreed allocation rules and open on-ramps keep a food alternative from becoming a lifeboat'
+      'Inclusive governance, dignity, preagreed allocation rules and open on ramps keep a food alternative from becoming a lifeboat'
     ],
 
     references: [
@@ -142,7 +142,7 @@ Fair distribution is ultimately what distinguishes a managed, ethical food trans
   learningObjectives: [
     'Explain the difference between food availability and food access using the entitlement approach',
     'Assess a community food system against economic, physical, temporal, social and cultural, and informational dimensions of access',
-    'Design a multi-channel distribution layer that avoids single points of failure in aggregation, storage and the last mile',
+    'Design a multichannel distribution layer that avoids single points of failure in aggregation, storage and the last mile',
     'Compare affordability strategies and identify who bears their costs',
     'Formulate allocation rules and inclusion practices that fulfil distributive justice and residual duty'
   ],

@@ -19,7 +19,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['Toilet water', 'Shower water', 'Sink water', 'Laundry water'],
-        MIDDLE_SCHOOL: ['Plant-safe soaps', 'Any soap', 'Bleach', 'Nothing special'],
+        MIDDLE_SCHOOL: ['Plant safe soaps', 'Any soap', 'Bleach', 'Nothing special'],
         HIGH_SCHOOL: ['Laundry to landscape', 'Full treatment plant', 'Bottling system', 'Reverse osmosis'],
         UNDERGRADUATE: ['Temporary storage of variable flows', 'Heating water', 'Adding chemicals', 'Filtration'],
         GRADUATE: ['Perception of used water', 'Cost only', 'Availability only', 'No social factors exist'],
@@ -27,9 +27,9 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 0,
       explanation: {
-        ELEMENTARY: 'Toilet water is called blackwater, not greywater - it needs special treatment!',
-        MIDDLE_SCHOOL: 'Plant-safe soaps without harsh chemicals are needed for greywater irrigation.',
-        HIGH_SCHOOL: 'Laundry to landscape is the simplest - direct from washer to mulch basins.',
+        ELEMENTARY: 'Toilet water is called blackwater, not greywater, it needs special treatment!',
+        MIDDLE_SCHOOL: 'Plant safe soaps without harsh chemicals are needed for greywater irrigation.',
+        HIGH_SCHOOL: 'Laundry to landscape is the simplest, direct from washer to mulch basins.',
         UNDERGRADUATE: 'Surge tanks handle variable greywater generation throughout the day.',
         GRADUATE: 'Public perception of "used" water significantly affects adoption rates.',
         PHD: 'QMRA (Quantitative Microbial Risk Assessment) evaluates pathogen exposure risks.',
@@ -75,7 +75,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['Drink it when thirsty', 'Never drink greywater or play in it', 'Splash in it for fun', 'Pour it on lunch'],
-        MIDDLE_SCHOOL: ['Plant-friendly soaps', 'Bleach, borax and chlorine products', 'Biodegradable soaps', 'Low-sodium soaps'],
+        MIDDLE_SCHOOL: ['Plant friendly soaps', 'Bleach, borax and chlorine products', 'Biodegradable soaps', 'Low sodium soaps'],
         HIGH_SCHOOL: ['It makes water warmer', 'It prevents human contact', 'It adds nutrients', 'It speeds up evaporation'],
         UNDERGRADUATE: ['No filter at all', '100 to 200 mesh', 'A window screen', '1 mesh'],
         GRADUATE: ['About 1 in 2', 'About 10⁻⁴ to 10⁻⁶', 'About 1 in 10', 'Exactly zero'],
@@ -103,7 +103,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['To make more puddles', 'To fill the sewer faster', 'To save clean drinking water', 'To make soap'],
-        MIDDLE_SCHOOL: ['Banned all greywater', 'Required greywater for drinking', 'Made laundry-to-landscape legal without a permit', 'Closed all sewers'],
+        MIDDLE_SCHOOL: ['Banned all greywater', 'Required greywater for drinking', 'Made laundry to landscape legal without a permit', 'Closed all sewers'],
         HIGH_SCHOOL: ['It makes water purple', 'It freezes pipes', 'It can harm soil and plants', 'It is always safe'],
         UNDERGRADUATE: ['It leaves no residual', 'It cannot kill pathogens', 'Potential disinfection byproduct formation', 'It adds sodium only'],
         GRADUATE: ['Prohibition', 'No rules at all', 'Tiered permits', 'Random enforcement'],
@@ -112,7 +112,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Reusing water saves clean water for drinking.',
-        MIDDLE_SCHOOL: 'California made laundry-to-landscape permit-free in 2009.',
+        MIDDLE_SCHOOL: 'California made laundry to landscape permit free in 2009.',
         HIGH_SCHOOL: 'High sodium damages soil structure and plants.',
         UNDERGRADUATE: 'Chlorine can form disinfection byproducts (DBPs).',
         GRADUATE: 'Tiered permits match oversight to system complexity.',
@@ -125,7 +125,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Where does greywater go in a greywater system?',
         MIDDLE_SCHOOL: 'How much can greywater reuse cut household water use?',
         HIGH_SCHOOL: 'Which crops should greywater never touch?',
-        UNDERGRADUATE: 'What does cross-connection control use?',
+        UNDERGRADUATE: 'What does cross connection control use?',
         GRADUATE: 'What builds public confidence in greywater systems?',
         PHD: 'Which method is used to study greywater adoption barriers?',
       },

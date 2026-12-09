@@ -5,21 +5,21 @@ const renderDirectory = '/images/riverknoll-renewal'
 const renders = {
   street: {
     file: 'townhouse-street-rit-orange.webp',
-    alt: 'Street-level view of two-story orange townhouses with black trim, shaded benches, and a bike rack',
+    alt: 'Street level view of two story orange townhouses with black trim, shaded benches, and a bike rack',
     title: 'Riverknoll from the sidewalk',
-    caption: 'RIT-orange siding and matte-black flashing, gutters, and downspouts on the proposed two-story homes.',
+    caption: 'RIT orange siding and matte black flashing, gutters, and downspouts on the proposed two story homes.',
   },
   foodshare: {
     file: 'foodshare-west-rit-orange.webp',
     alt: 'Level walkway to the glazed FoodShare West entrance, with pantry shelves visible inside',
-    title: 'A step-free route to FoodShare West',
+    title: 'A step free route to FoodShare West',
     caption: 'The entrance concept shows how students could reach the proposed pantry and community room from the shared path.',
   },
   townhouse: {
     file: 'townhouse-cutaway-rit-orange.webp',
     alt: 'Townhouse cutaway with two separate bedrooms upstairs and a furnished kitchen, dining, and living room downstairs',
-    title: 'Inside a two-private-bedroom townhouse',
-    caption: 'The two-story 2031 study puts bedrooms upstairs and gives roommates a shared, open kitchen and living area downstairs.',
+    title: 'Inside a two private bedroom townhouse',
+    caption: 'The two story 2031 study puts bedrooms upstairs and gives roommates a shared, open kitchen and living area downstairs.',
   },
   single: {
     file: 'option-one-bedroom-rit-orange.webp',
@@ -62,7 +62,7 @@ function ConceptFigure({ render, wide = false, paired = false }: {
           sizes={sizes}
           className={wide ? 'aspect-[3/2] w-full object-cover sm:aspect-[16/9]' : 'h-auto w-full'}
         />
-        <span className="sr-only">Open full-size rendering</span>
+        <span className="sr-only">Open full size rendering</span>
       </a>
       <figcaption className="px-4 py-3 leading-6 sm:px-5 sm:py-4">
         <strong className="block text-sm font-bold sm:text-base">{render.title}</strong>
@@ -104,7 +104,7 @@ export function RiverknollConceptRenders({ id }: { id: (typeof placements)[numbe
   return (
     <div className="my-6 space-y-2 sm:my-8">
       <ConceptFigure render={renders[id]} wide={id !== 'foodshare'} />
-      {id === 'street' && <p className="text-xs text-[var(--muted-foreground)]">AI-generated concept illustrations for the independent student proposal.</p>}
+      {id === 'street' && <p className="text-xs text-[var(--muted-foreground)]">AI generated concept illustrations for the independent student proposal.</p>}
     </div>
   )
 }

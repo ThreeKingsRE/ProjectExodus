@@ -14,7 +14,7 @@ This lesson opens the policy and governance module. It surveys policies that ten
 
     sections: [
       {
-        title: 'Exit-Enabling Policies',
+        title: 'Exit Enabling Policies',
         content: `Right-to-repair laws enable technology exit. Net metering enables energy exit. Land use policy affects food system exit. Cooperative formation laws affect economic exit.
 
 Each of these works by reducing exit friction, the costs and barriers that make leaving a system difficult.
@@ -30,7 +30,7 @@ Each of these works by reducing exit friction, the costs and barriers that make 
 Enabling policies matter for justice as well as possibility. When exit depends on wealth, skill or legal expertise, only some can use it; good enabling policy lowers barriers for those with the fewest options.`
       },
       {
-        title: 'Exit-Blocking Policies',
+        title: 'Exit Blocking Policies',
         content: `Utility monopolies block energy alternatives. Zoning blocks food production. Licensing blocks economic alternatives. Debt policy creates lock-in.
 
 Blocking policies are rarely designed to block exit. Most were adopted for other reasons, such as safety, reliability, public health or consumer protection, and some of those reasons remain valid. The strategic task is to distinguish rules that protect people from rules that mainly protect incumbent systems.
@@ -105,20 +105,20 @@ Prefigurative approaches carry tensions. Internal rules can exclude as well as i
         title: 'The End of Ownership: Personal Property in the Digital Economy',
         year: 2016,
         publisher: 'MIT Press',
-        relevance: 'Examines how law and licensing limit what owners may do with the things they buy, background to right-to-repair policy.',
+        relevance: 'Examines how law and licensing limit what owners may do with the things they buy, background to right to repair policy.',
         url: 'https://openlibrary.org/works/OL20186705W'
       }
     ]
   },
   learningObjectives: [
-    'Identify exit-enabling and blocking policies',
+    'Identify exit enabling and blocking policies',
     'Develop policy advocacy strategies',
     'Apply prefigurative policy approaches',
     'Distinguish rules that protect the public from rules that mainly entrench existing systems'
   ],
   keyTerms: [
     { term: 'Exit Friction', definition: 'The resistance, costs, and barriers that make leaving a system difficult or costly.' },
-    { term: 'Exit-Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' },
+    { term: 'Exit Compatible Governance', definition: 'Institutional structures designed to enable rather than prevent system departure.' },
     { term: 'Structural Dependence', definition: 'A condition where survival or basic functioning requires continued participation in a specific system.' },
     { term: 'Policy Window', definition: 'A period when a problem, a solution and favorable politics come together, making policy change possible (a term from political science).' },
     { term: 'Prefigurative Policy', definition: 'Rules a community adopts for itself now that model the wider policy environment it hopes to create.' }

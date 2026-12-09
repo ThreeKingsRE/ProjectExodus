@@ -29,12 +29,12 @@ export function generateFallbackResponse(userMessage: string): string {
 
   // Passive House related
   if (lowerMessage.includes('passive house') || lowerMessage.includes('passivhaus')) {
-    return "Passive House is an ultra-efficient building standard that can reduce heating and cooling energy use by up to 90%! It's based on 5 core principles: superinsulation, airtightness, high-performance windows, thermal-bridge-free construction, and heat recovery ventilation. Buildings must meet strict performance standards including ≤15 kWh/m²/year heating demand. Check out our detailed Passive House guide in the Learn section!"
+    return "Passive House is an ultra efficient building standard that can reduce heating and cooling energy use by up to 90%! It's based on 5 core principles: superinsulation, airtightness, high performance windows, thermal bridge free construction, and heat recovery ventilation. Buildings must meet strict performance standards including ≤15 kWh/m²/year heating demand. Check out our detailed Passive House guide in the Learn section!"
   }
 
   // Acorn Land Labs related
   if (lowerMessage.includes('acorn') || lowerMessage.includes('off-grid') || lowerMessage.includes('land lab')) {
-    return "Acorn Land Labs is an educational platform focused on off-grid systems and sustainable living. They teach the 5 essential infrastructure areas: Food, Water, Shelter, Sanitation, and Energy. Project Exodus isn't affiliated with them. See their own site for what they currently offer, or read our page about them in the Learn section."
+    return "Acorn Land Labs is an educational platform focused on off grid systems and sustainable living. They teach the 5 essential infrastructure areas: Food, Water, Shelter, Sanitation, and Energy. Project Exodus isn't affiliated with them. See their own site for what they currently offer, or read our page about them in the Learn section."
   }
 
   // Products/shopping related
@@ -42,17 +42,17 @@ export function generateFallbackResponse(userMessage: string): string {
     if (!SHOP) {
       return "Project Exodus doesn't sell products yet, so there's no shop, shipping or returns for now. In the meantime, our Learn section and Community are open to everyone, free."
     }
-    return "You can browse our curated marketplace of sustainable products from verified vendors. When you find something you like, you'll be directed to the vendor's secure checkout to complete your purchase. We carefully vet every vendor for authentic sustainability practices. Most vendors offer free shipping on orders over $50-75, and standard shipping typically takes 5-7 business days in the US."
+    return "You can browse our curated marketplace of sustainable products from verified vendors. When you find something you like, you'll be directed to the vendor's secure checkout to complete your purchase. We carefully vet every vendor for authentic sustainability practices. Most vendors offer free shipping on orders over $50 to 75, and standard shipping typically takes 5 to 7 business days in the US."
   }
 
   // Community related
   if (lowerMessage.includes('community') || lowerMessage.includes('forum') || lowerMessage.includes('project')) {
-    return "Our community is a space where sustainability enthusiasts can connect, collaborate, and share knowledge! You can join forums, participate in discussions, create sustainability projects, and invite others to collaborate. We also have badges you can earn for active participation. It's completely free to join - just create an account and head to the Community section!"
+    return "Our community is a space where sustainability enthusiasts can connect, collaborate, and share knowledge! You can join forums, participate in discussions, create sustainability projects, and invite others to collaborate. We also have badges you can earn for active participation. It's completely free to join, just create an account and head to the Community section!"
   }
 
   // Sustainability/environmental questions
   if (lowerMessage.includes('sustain') || lowerMessage.includes('eco') || lowerMessage.includes('green') || lowerMessage.includes('environment')) {
-    return "Project Exodus is a small student-run volunteer project focused on Food, Water, and Energy. We follow 10 Commandments of Sustainable Agriculture including Stewardship, Biodiversity, Integrity, and more. Our Learn section has reading on green building certifications, passive house design, off-grid systems, and regenerative practices. What specific aspect of sustainability interests you most?"
+    return "Project Exodus is a small student run volunteer project focused on Food, Water, and Energy. We follow 10 Commandments of Sustainable Agriculture including Stewardship, Biodiversity, Integrity, and more. Our Learn section has reading on green building certifications, passive house design, off grid systems, and regenerative practices. What specific aspect of sustainability interests you most?"
   }
 
   // Account/signup related
@@ -70,7 +70,7 @@ export function generateFallbackResponse(userMessage: string): string {
     if (!SHOP) {
       return "Using Project Exodus is completely free! Creating an account, reading educational content, and joining the community doesn't cost anything."
     }
-    return "Using Project Exodus is completely free! Creating an account, browsing products, reading educational content, and joining the community doesn't cost anything. We earn a small commission when you purchase products through our verified vendor partners. Product prices vary by vendor, but many offer free shipping on orders over $50-75."
+    return "Using Project Exodus is completely free! Creating an account, browsing products, reading educational content, and joining the community doesn't cost anything. We earn a small commission when you purchase products through our verified vendor partners. Product prices vary by vendor, but many offer free shipping on orders over $50 to 75."
   }
 
   // Default response

@@ -43,7 +43,7 @@ export const exodologyCourses: ExodologyCourse[] = [
     credential: 'Exodological Literacy',
     outcomes: [
       'Define Exodology and distinguish it from reform, collapse studies, sustainability and migration studies',
-      'Analyze a system’s dependencies, failure modes and lock-in using the ideas of structural dependence and exit friction',
+      'Analyze a system’s dependencies, failure modes and lock in using the ideas of structural dependence and exit friction',
       'Explain the economic, social, cultural and environmental drivers of exit, using historical cases such as the Great Migration and past energy transitions',
       'Judge whether exit, reform or staying to fight is the right response for a given food, water or energy system, and justify the choice',
       'Apply ethical frameworks to an exit decision, including duties to the people who stay',
@@ -63,7 +63,7 @@ export const exodologyCourses: ExodologyCourse[] = [
       'Build a dependency map for a household or community and decide which dependencies to address first',
       'Design decentralized food, water and energy alternatives at household and community scale',
       'Plan partial and hybrid exits that manage two systems at once without creating new fragility',
-      'Anticipate how alternative systems fail and write a dignified re-entry plan',
+      'Anticipate how alternative systems fail and write a dignified reentry plan',
       'Measure autonomy and resilience with simple, honest metrics tracked over time',
       'Prepare a phased community exit plan built with residents and stakeholders'
     ]

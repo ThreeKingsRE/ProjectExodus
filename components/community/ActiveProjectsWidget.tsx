@@ -154,7 +154,7 @@ export function ActiveProjectsWidget({ initialProjects }: Props) {
                       <div className="flex items-center gap-4">
                         <div className="flex items-center gap-1.5 text-theme-muted">
                           <Users className="w-3.5 h-3.5" />
-                          <span className="text-xs font-bold">{project._count.members} members</span>
+                          <span className="text-xs font-bold">{project._count.members} {project._count.members === 1 ? 'member' : 'members'}</span>
                         </div>
                         <div className="flex items-center gap-1.5 text-theme-muted">
                           <Clock className="w-3.5 h-3.5" />

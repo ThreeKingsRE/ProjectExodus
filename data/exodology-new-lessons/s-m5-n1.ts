@@ -88,7 +88,7 @@ The next lessons in this module address how to keep essential services stable wh
     keyTakeaways: [
       'Mass transitions are non-linear because each decision to leave depends on what others do and feeds back on both the old and new systems',
       'Thresholds and tipping can accelerate movement suddenly, and tipping is only beneficial if alternatives are ready to absorb newcomers',
-      'Diffusion often follows an S-shaped curve, but late adopters usually have real reasons that the transition must address rather than dismiss',
+      'Diffusion often follows an S shaped curve, but late adopters usually have real reasons that the transition must address rather than dismiss',
       'The gap between the rate of departure and the capacity of alternatives is where managed exit can slide toward collapse',
       'Stewards shape the conditions of movement, pay attention to who moves first, and keep responsibilities to those who stay in view'
     ],
@@ -107,7 +107,7 @@ The next lessons in this module address how to keep essential services stable wh
         title: 'Diffusion of Innovations',
         year: 1962,
         publisher: 'Free Press',
-        relevance: 'Classic synthesis of how new practices spread through populations over time, including adopter groups and the S-shaped adoption curve.',
+        relevance: 'Classic synthesis of how new practices spread through populations over time, including adopter groups and the S shaped adoption curve.',
         url: 'https://openlibrary.org/works/OL718011W'
       },
       {
@@ -130,14 +130,14 @@ The next lessons in this module address how to keep essential services stable wh
   },
   learningObjectives: [
     'Explain why mass transitions behave differently from the sum of individual exits',
-    'Describe how thresholds, tipping and diffusion shape the pace of large-scale movement',
+    'Describe how thresholds, tipping and diffusion shape the pace of large scale movement',
     'Identify common bottlenecks that limit the absorptive capacity of alternatives',
     'Analyze a historical mass transition using push and pull factors, networks and bottlenecks',
     'Assess whether a period of rapid movement reflects a managed exit or a slide toward flight and collapse'
   ],
   keyTerms: [
     { term: 'Mass Transition', definition: 'A transition in which large numbers of people leave a system over a similar period, so that their decisions interact and reshape both the old and new systems.' },
-    { term: 'Tipping', definition: 'A self-reinforcing shift, described by Thomas Schelling, in which movement by some people prompts others to follow once a certain share has acted.' },
+    { term: 'Tipping', definition: 'A self reinforcing shift, described by Thomas Schelling, in which movement by some people prompts others to follow once a certain share has acted.' },
     { term: 'Individual Threshold', definition: 'In sociology, the share of others who must act before a given person will act; the distribution of thresholds shapes whether movement spreads or stalls.' },
     { term: 'Diffusion', definition: 'The process, studied by Everett Rogers, by which a new practice spreads through a population over time.' },
     { term: 'Absorptive Capacity', definition: 'In this lesson, the ability of an alternative system to take in and serve newcomers at the pace they arrive.' },

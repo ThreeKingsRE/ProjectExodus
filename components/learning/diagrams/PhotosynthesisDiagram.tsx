@@ -22,7 +22,7 @@ export function PhotosynthesisDiagram({
     { id: 'co2', label: 'Carbon Dioxide (CO₂)', description: 'Taken in through tiny holes in leaves (stomata)' },
     { id: 'chlorophyll', label: 'Chlorophyll', description: 'Green pigment that captures light energy' },
     { id: 'glucose', label: 'Glucose (C₆H₁₂O₆)', description: 'Sugar made as food for the plant' },
-    { id: 'oxygen', label: 'Oxygen (O₂)', description: 'Released into the air - what we breathe!' },
+    { id: 'oxygen', label: 'Oxygen (O₂)', description: 'Released into the air, what we breathe!' },
   ]
 
   return (

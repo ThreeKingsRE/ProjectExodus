@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Old Buildings, New Green Superpowers</h2>
-<p>Lots of the buildings around you are older than your grown-ups! Schools, libraries and houses can be very old. Old buildings are not bad. They just need some new tricks so they stay warm, cool and comfy without wasting energy. Giving an old building those tricks is called a <em>retrofit</em>.</p>
+<p>Lots of the buildings around you are older than your grown ups! Schools, libraries and houses can be very old. Old buildings are not bad. They just need some new tricks so they stay warm, cool and comfy without wasting energy. Giving an old building those tricks is called a <em>retrofit</em>.</p>
 
 <h3>Start With a Cozy Coat</h3>
 <p>Think about going outside on a cold day. First you put on a warm coat and a hat, right? Buildings need a coat too. The walls, roof, windows and doors are the building's coat. If the coat has holes, warm air leaks out in winter and hot air sneaks in during summer.</p>
@@ -28,11 +28,11 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Why Not Knock It Down?</h3>
-<p>Building a brand-new building uses lots of bricks, steel and concrete. Making all those things uses energy and makes pollution. Fixing up an old building keeps all that material in use. It is a bit like fixing your bike instead of buying a new one!</p>
+<p>Building a brand new building uses lots of bricks, steel and concrete. Making all those things uses energy and makes pollution. Fixing up an old building keeps all that material in use. It is a bit like fixing your bike instead of buying a new one!</p>
 
 <h3>Be a Retrofit Helper</h3>
 <ol>
-<li>Feel for cold air near windows and doors on a chilly day, and tell a grown-up.</li>
+<li>Feel for cold air near windows and doors on a chilly day, and tell a grown up.</li>
 <li>Close curtains on hot sunny afternoons and cold nights.</li>
 <li>Switch off lights when you leave a room.</li>
 <li>Keep doors closed when the heating or cooling is on.</li>
@@ -50,7 +50,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Air leakage</strong> through cracks, gaps and holes in the building</li>
 <li><strong>Radiation</strong> from sunshine pouring through windows</li>
 </ol>
-<p>Old buildings often have thin walls, single-pane windows and lots of gaps, so they lose heat quickly. Then old, inefficient heaters and air conditioners work extra hard to keep up.</p>
+<p>Old buildings often have thin walls, single pane windows and lots of gaps, so they lose heat quickly. Then old, inefficient heaters and air conditioners work extra hard to keep up.</p>
 
 <h3>Key Words</h3>
 <ul>
@@ -62,7 +62,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Payback period:</strong> how long it takes for energy savings to cover the cost of an upgrade</li>
 </ul>
 
-<h3>The Envelope-First Rule</h3>
+<h3>The Envelope First Rule</h3>
 <p>Retrofit experts like to fix the envelope first. If you seal leaks and add insulation before buying a new heating system, the building needs less heating and cooling. Then you can buy a smaller, cheaper heat pump. If you do it the other way around, you might buy a machine that is far too big.</p>
 
 <h3>Common Upgrades Compared</h3>
@@ -78,7 +78,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>More Than Saving Money</h3>
-<p>Retrofits make buildings quieter, less drafty and more comfortable. They can also improve air quality when good ventilation is added. And because the building uses less energy, it causes less pollution from power plants and furnaces. A well-planned retrofit helps the people inside and the planet outside.</p>
+<p>Retrofits make buildings quieter, less drafty and more comfortable. They can also improve air quality when good ventilation is added. And because the building uses less energy, it causes less pollution from power plants and furnaces. A well planned retrofit helps the people inside and the planet outside.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Deep Energy Retrofits: Envelope and Systems Together</h2>
@@ -91,7 +91,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Thermal bridge:</strong> a part of the envelope, such as a steel beam or concrete balcony, that conducts heat much faster than the surrounding insulation</li>
 <li><strong>Airtightness:</strong> how well the building envelope resists unwanted air leaking through it</li>
 <li><strong>Mechanical ventilation with heat recovery:</strong> a fan system that brings in fresh air while transferring heat between outgoing and incoming air streams</li>
-<li><strong>Right-sizing:</strong> choosing equipment matched to the reduced load after envelope improvements</li>
+<li><strong>Right sizing:</strong> choosing equipment matched to the reduced load after envelope improvements</li>
 </ul>
 
 <h3>Envelope Improvements</h3>
@@ -101,7 +101,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>System</th><th>Old approach</th><th>Retrofit upgrade</th></tr></thead>
 <tbody>
-<tr><td>Space heating</td><td>Fuel-burning furnace or boiler</td><td>Air-source or ground-source heat pump</td></tr>
+<tr><td>Space heating</td><td>Fuel burning furnace or boiler</td><td>Air source or ground source heat pump</td></tr>
 <tr><td>Water heating</td><td>Gas or resistance tank</td><td>Heat pump water heater</td></tr>
 <tr><td>Ventilation</td><td>Leaky envelope, no control</td><td>Heat or energy recovery ventilator</td></tr>
 <tr><td>Lighting</td><td>Fluorescent or incandescent</td><td>LED with occupancy and daylight controls</td></tr>
@@ -109,13 +109,13 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <p>Deep retrofits have high upfront costs, and savings arrive slowly over many years. Construction can disrupt people living or working inside. Tightening a building without adding ventilation can trap moisture and pollutants, so ventilation is part of the package. Owners who rent out buildings may not benefit from lower bills paid by tenants, which reduces their motivation to invest.</p>
 
-<h3>Real-World Solutions</h3>
+<h3>Real World Solutions</h3>
 <ol>
 <li><strong>Prefabricated facade panels:</strong> insulated wall and window panels built in a factory and attached outside, shortening disruption.</li>
-<li><strong>Staged retrofits:</strong> doing measures at natural moments, such as re-roofing or replacing a broken boiler.</li>
+<li><strong>Staged retrofits:</strong> doing measures at natural moments, such as reroofing or replacing a broken boiler.</li>
 <li><strong>Bundled programs:</strong> combining audits, contractors and financing so owners face fewer barriers.</li>
 <li><strong>Measurement:</strong> tracking energy use after the retrofit to confirm that savings are real.</li>
 </ol>
@@ -139,31 +139,31 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Level</th><th>Activities</th><th>Typical use</th></tr></thead>
 <tbody>
 <tr><td>Benchmarking</td><td>Compare utility bills and energy use intensity with similar buildings</td><td>Screening a portfolio for poor performers</td></tr>
-<tr><td>Walk-through audit</td><td>Site visit, visual inspection, low-cost measure list</td><td>Quick wins and scoping</td></tr>
-<tr><td>Detailed audit</td><td>Equipment inventory, blower door testing, end-use breakdown</td><td>Capital planning for a measure package</td></tr>
-<tr><td>Investment-grade audit</td><td>Calibrated modeling, detailed cost estimates, risk analysis</td><td>Financing and performance contracts</td></tr>
+<tr><td>Walk through audit</td><td>Site visit, visual inspection, low cost measure list</td><td>Quick wins and scoping</td></tr>
+<tr><td>Detailed audit</td><td>Equipment inventory, blower door testing, end use breakdown</td><td>Capital planning for a measure package</td></tr>
+<tr><td>Investment grade audit</td><td>Calibrated modeling, detailed cost estimates, risk analysis</td><td>Financing and performance contracts</td></tr>
 </tbody>
 </table>
 
 <h3>Thinking Quantitatively</h3>
-<p>Savings estimates must account for interactions. Suppose insulation cuts the heating load substantially, and a heat pump is several times more efficient than a gas boiler. The heat pump's savings are then calculated on the smaller post-insulation load, not the original load, so the combined savings are less than the two separate estimates added together. Simple payback (cost divided by annual savings) is easy to communicate but ignores measure lifetime and the time value of money. Net present value and life-cycle cost analysis compare options fairly, especially when long-lived envelope measures are paired with shorter-lived equipment.</p>
+<p>Savings estimates must account for interactions. Suppose insulation cuts the heating load substantially, and a heat pump is several times more efficient than a gas boiler. The heat pump's savings are then calculated on the smaller postinsulation load, not the original load, so the combined savings are less than the two separate estimates added together. Simple payback (cost divided by annual savings) is easy to communicate but ignores measure lifetime and the time value of money. Net present value and life cycle cost analysis compare options fairly, especially when long lived envelope measures are paired with shorter lived equipment.</p>
 
 <h3>Financing Options</h3>
 <ul>
 <li>Owner capital or internal budgets, often limited by competing priorities.</li>
-<li>Loans, including low-interest public or green bank loans.</li>
-<li>On-bill financing, where repayment is added to the utility bill.</li>
-<li>Property-assessed financing, where repayment is attached to the property tax bill.</li>
+<li>Loans, including low interest public or green bank loans.</li>
+<li>On bill financing, where repayment is added to the utility bill.</li>
+<li>Property assessed financing, where repayment is attached to the property tax bill.</li>
 <li>Energy performance contracts, where savings repay the investment.</li>
 <li>Utility rebates and public incentives that reduce upfront cost.</li>
 </ul>
 
 <h3>Implementation Checklist</h3>
 <ol>
-<li>Establish a baseline with at least a full year of weather-normalized energy data.</li>
+<li>Establish a baseline with at least a full year of weather normalized energy data.</li>
 <li>Audit at the depth the decision requires.</li>
-<li>Model the package with interactive effects and right-sized equipment.</li>
-<li>Evaluate life-cycle cost, carbon and non-energy benefits such as comfort.</li>
+<li>Model the package with interactive effects and right sized equipment.</li>
+<li>Evaluate life cycle cost, carbon and nonenergy benefits such as comfort.</li>
 <li>Plan for ventilation, moisture control and occupant disruption.</li>
 <li>Commission systems after installation so they work as designed.</li>
 <li>Verify savings and adjust operations.</li>
@@ -185,14 +185,14 @@ const expansion: ModuleExpansion = {
 <li><strong>Split incentive:</strong> a situation where the party paying for a retrofit is not the party receiving the savings</li>
 <li><strong>Additionality:</strong> the extent to which savings would not have occurred without the program or incentive</li>
 </ul>
-<p>A portfolio view lets owners pair quick-payback measures with deeper, slower-payback ones so the package as a whole meets financial thresholds. It also reveals where equipment is near end of life, which is when switching to electric heat pumps costs least relative to like-for-like replacement.</p>
+<p>A portfolio view lets owners pair quick payback measures with deeper, slower payback ones so the package as a whole meets financial thresholds. It also reveals where equipment is near end of life, which is when switching to electric heat pumps costs least relative to like for like replacement.</p>
 
 <h3>Energy Performance Contracting</h3>
 <p>An Energy Service Company (ESCO) designs, installs and often maintains a retrofit package, typically guaranteeing a level of savings. In a common structure, the owner finances the project and the ESCO guarantees that savings will cover repayments; if savings fall short, the ESCO pays the difference. Performance contracts are widely used in public buildings because they shift performance risk away from the owner.</p>
 <table>
 <thead><tr><th>Feature</th><th>Advantage</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Guaranteed savings</td><td>Owner protected against underperformance</td><td>ESCO may favor low-risk, shallow measures</td></tr>
+<tr><td>Guaranteed savings</td><td>Owner protected against underperformance</td><td>ESCO may favor low risk, shallow measures</td></tr>
 <tr><td>Bundled design and delivery</td><td>One accountable party</td><td>Less competitive pricing on individual measures</td></tr>
 <tr><td>Measurement and verification</td><td>Savings are documented</td><td>Transaction and monitoring costs are significant</td></tr>
 <tr><td>Long contract terms</td><td>Allows deeper packages to pay back</td><td>Reduced flexibility if building use changes</td></tr>
@@ -200,10 +200,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Policy Incentives and Mandates</h3>
-<p>Policy instruments span information (benchmarking and disclosure), incentives (rebates, tax credits, grants), finance (green banks, on-bill and property-assessed schemes) and mandates (building performance standards, minimum rental efficiency rules, appliance standards). Evidence suggests information alone moves only part of the market, and that mandates paired with finance and technical support are more effective at driving deep retrofits.</p>
+<p>Policy instruments span information (benchmarking and disclosure), incentives (rebates, tax credits, grants), finance (green banks, on bill and property assessed schemes) and mandates (building performance standards, minimum rental efficiency rules, appliance standards). Evidence suggests information alone moves only part of the market, and that mandates paired with finance and technical support are more effective at driving deep retrofits.</p>
 
 <h3>Equity and Institutional Barriers</h3>
-<p>Low-income households often live in the least efficient buildings and spend a larger share of income on energy, yet face the greatest barriers to financing. Retrofit programs can also raise rents or trigger displacement if not paired with tenant protections. Institutional barriers include fragmented ownership, limited contractor workforce, procurement rules that favor lowest first cost, and separate budgets for capital and operations.</p>
+<p>Low income households often live in the least efficient buildings and spend a larger share of income on energy, yet face the greatest barriers to financing. Retrofit programs can also raise rents or trigger displacement if not paired with tenant protections. Institutional barriers include fragmented ownership, limited contractor workforce, procurement rules that favor lowest first cost, and separate budgets for capital and operations.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -216,28 +216,28 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Retrofit Optimization and Decarbonization Pathways</h2>
-<p>Retrofit research now asks not only which measures save energy, but in what sequence, at what pace and under what uncertainty a building stock can reach deep decarbonization. Because each building is touched only a few times per century, sequencing decisions create lock-in, and optimization must reflect changing grid carbon intensity, climate, prices and technology. This lesson surveys modeling methods, contested questions and open directions.</p>
+<p>Retrofit research now asks not only which measures save energy, but in what sequence, at what pace and under what uncertainty a building stock can reach deep decarbonization. Because each building is touched only a few times per century, sequencing decisions create lock in, and optimization must reflect changing grid carbon intensity, climate, prices and technology. This lesson surveys modeling methods, contested questions and open directions.</p>
 
 <h3>Retrofit Sequencing and Staged Approaches</h3>
 <ul>
 <li><strong>Retrofit sequencing:</strong> choosing the order of measures over time so that each step enables, rather than undermines, later steps</li>
 <li><strong>Staged deep retrofit:</strong> reaching deep performance through planned steps tied to natural intervention points instead of a single project</li>
-<li><strong>Lock-in:</strong> a decision that makes later improvement more costly, such as installing an oversized fossil boiler just before envelope upgrades</li>
-<li><strong>Building renovation passport:</strong> a long-term, building-specific roadmap that records planned measures and their order</li>
+<li><strong>Lock in:</strong> a decision that makes later improvement more costly, such as installing an oversized fossil boiler just before envelope upgrades</li>
+<li><strong>Building renovation passport:</strong> a long term, building specific roadmap that records planned measures and their order</li>
 <li><strong>Performance gap:</strong> the difference between predicted and measured energy use after a retrofit</li>
 <li><strong>Prebound effect:</strong> the tendency of inefficient homes to use less energy than models predict because occupants already ration heating</li>
 </ul>
-<p>A recurring question is whether envelope-first sequencing is always optimal. Envelope-first reduces loads and allows smaller heat pumps, but where grids are decarbonizing quickly, earlier electrification can capture carbon benefits sooner, provided equipment remains adequate after later envelope work. The answer depends on climate, equipment lifetimes and grid trajectories.</p>
+<p>A recurring question is whether envelope first sequencing is always optimal. Envelope first reduces loads and allows smaller heat pumps, but where grids are decarbonizing quickly, earlier electrification can capture carbon benefits sooner, provided equipment remains adequate after later envelope work. The answer depends on climate, equipment lifetimes and grid trajectories.</p>
 
 <h3>Modeling Methods</h3>
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Archetype-based stock models</td><td>Scale to national building stocks</td><td>Hide heterogeneity within archetypes</td></tr>
-<tr><td>Calibrated physics-based simulation</td><td>Detailed interactions within one building</td><td>Data-hungry and sensitive to calibration choices</td></tr>
-<tr><td>Multi-objective optimization</td><td>Reveals cost, carbon and comfort trade-off frontiers</td><td>Computationally heavy; results depend on objective weighting</td></tr>
-<tr><td>Dynamic programming over time</td><td>Represents sequencing and timing explicitly</td><td>State-space growth limits measure detail</td></tr>
-<tr><td>Data-driven and surrogate models</td><td>Fast prediction using smart meter data</td><td>Limited physical interpretability and extrapolation</td></tr>
+<tr><td>Archetype based stock models</td><td>Scale to national building stocks</td><td>Hide heterogeneity within archetypes</td></tr>
+<tr><td>Calibrated physics based simulation</td><td>Detailed interactions within one building</td><td>Data-hungry and sensitive to calibration choices</td></tr>
+<tr><td>Multiobjective optimization</td><td>Reveals cost, carbon and comfort trade off frontiers</td><td>Computationally heavy; results depend on objective weighting</td></tr>
+<tr><td>Dynamic programming over time</td><td>Represents sequencing and timing explicitly</td><td>State space growth limits measure detail</td></tr>
+<tr><td>Data driven and surrogate models</td><td>Fast prediction using smart meter data</td><td>Limited physical interpretability and extrapolation</td></tr>
 </tbody>
 </table>
 
@@ -247,21 +247,21 @@ const expansion: ModuleExpansion = {
 <h3>Contested Questions</h3>
 <ul>
 <li>How large is the performance gap after retrofits, and how much is due to modeling, workmanship or occupant behavior?</li>
-<li>Should policy target energy use, operational carbon or whole-life carbon including embodied emissions of retrofit materials?</li>
-<li>Are deep single-step retrofits or staged approaches more effective at scale, given workforce and financing constraints?</li>
+<li>Should policy target energy use, operational carbon or whole life carbon including embodied emissions of retrofit materials?</li>
+<li>Are deep single step retrofits or staged approaches more effective at scale, given workforce and financing constraints?</li>
 <li>How should rebound and prebound effects be treated when estimating program benefits?</li>
 </ul>
 
 <h3>Decarbonization Pathways</h3>
-<p>Stock-level pathways combine envelope improvements, electrification, distributed generation and flexible demand. Research increasingly couples building stock models with power system models, because mass heat pump adoption reshapes winter peak demand, and envelope improvements can reduce that peak and the grid investment required. Embodied carbon of insulation and equipment also matters as operational emissions fall.</p>
+<p>Stock level pathways combine envelope improvements, electrification, distributed generation and flexible demand. Research increasingly couples building stock models with power system models, because mass heat pump adoption reshapes winter peak demand, and envelope improvements can reduce that peak and the grid investment required. Embodied carbon of insulation and equipment also matters as operational emissions fall.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Sequencing models that integrate grid decarbonization, equipment lifetimes and whole-life carbon.</li>
-<li>Large-sample empirical studies of measured retrofit outcomes using smart meter data.</li>
+<li>Sequencing models that integrate grid decarbonization, equipment lifetimes and whole life carbon.</li>
+<li>Large sample empirical studies of measured retrofit outcomes using smart meter data.</li>
 <li>Methods to quantify and reduce the performance gap through better workmanship and commissioning.</li>
-<li>Coupled building-grid models of electrification and envelope trade-offs at peak.</li>
-<li>Equity-aware optimization that weights health, affordability and displacement risk.</li>
+<li>Coupled building grid models of electrification and envelope trade offs at peak.</li>
+<li>Equity aware optimization that weights health, affordability and displacement risk.</li>
 </ol>
 `,
       },
@@ -273,7 +273,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How can we make old buildings greener?',
         MIDDLE_SCHOOL: 'What does a green retrofit do?',
-        HIGH_SCHOOL: 'What is the envelope-first approach?',
+        HIGH_SCHOOL: 'What is the envelope first approach?',
         UNDERGRADUATE: 'What is an energy audit?',
         GRADUATE: 'What is an ESCO?',
         PHD: 'What is retrofit sequencing?',
@@ -312,7 +312,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A bridge built over a hot spring', 'A heater that connects two rooms', 'A part of the envelope that conducts heat much faster than the insulation around it', 'A thick layer of insulation in the attic'],
         UNDERGRADUATE: ['Because of interactive effects, where one measure changes the savings of another', 'Because savings are always zero', 'Because audits are not allowed to add numbers', 'Because every measure saves exactly the same amount'],
         GRADUATE: ['When the party paying for a retrofit is not the party receiving the savings', 'When a building is split into two apartments', 'When savings are shared equally by everyone', 'When an incentive is paid in two installments'],
-        PHD: ['Energy savings that occur before a retrofit is announced', 'Pre-installation testing of equipment', 'Inefficient homes using less energy than models predict because occupants already ration heating', 'A discount offered before construction begins'],
+        PHD: ['Energy savings that occur before a retrofit is announced', 'Preinstallation testing of equipment', 'Inefficient homes using less energy than models predict because occupants already ration heating', 'A discount offered before construction begins'],
       },
       correctIndex: 2,
       explanation: {
@@ -331,7 +331,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why do experts fix the envelope before buying a new heat pump?',
         HIGH_SCHOOL: 'Why must ventilation be part of a deep retrofit?',
         UNDERGRADUATE: 'What is a weakness of simple payback as a decision tool?',
-        GRADUATE: 'What is a known limitation of guaranteed-savings performance contracts?',
+        GRADUATE: 'What is a known limitation of guaranteed savings performance contracts?',
         PHD: 'What is lock-in in the context of retrofits?',
       },
       options: {
@@ -339,7 +339,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Because heat pumps only work in summer', 'Because a smaller heat pump is enough once leaks are sealed and insulation is added', 'Because envelopes are cheaper to paint', 'Because heat pumps cannot be installed in old buildings'],
         HIGH_SCHOOL: ['Ventilation makes buildings leakier on purpose', 'A tighter building without ventilation can trap moisture and pollutants', 'Ventilation replaces the need for insulation', 'Ventilation is only needed in new buildings'],
         UNDERGRADUATE: ['It is too hard to explain', 'It ignores measure lifetime and the time value of money', 'It always overstates costs', 'It requires calibrated simulation'],
-        GRADUATE: ['ESCOs may favor low-risk, shallow measures', 'Owners carry all of the performance risk', 'Savings are never measured', 'Contracts cannot include lighting'],
+        GRADUATE: ['ESCOs may favor low risk, shallow measures', 'Owners carry all of the performance risk', 'Savings are never measured', 'Contracts cannot include lighting'],
         PHD: ['Locking doors during construction', 'A decision that makes later improvement more costly, such as an oversized boiler before envelope work', 'Securing financing at a fixed interest rate', 'Sealing all air leaks in one visit'],
       },
       correctIndex: 1,
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Making new building materials uses energy and causes pollution, so reusing a building helps the planet.',
         MIDDLE_SCHOOL: 'A tighter, better insulated building needs less heating and cooling, so the machine can be smaller.',
         HIGH_SCHOOL: 'Air sealing reduces natural air leakage, so controlled ventilation keeps indoor air healthy.',
-        UNDERGRADUATE: 'Net present value and life-cycle cost compare long-lived and short-lived measures more fairly.',
+        UNDERGRADUATE: 'Net present value and life cycle cost compare long lived and short lived measures more fairly.',
         GRADUATE: 'Because the ESCO carries the risk, it may avoid deeper measures with uncertain savings.',
         PHD: 'Lock-in commits a building to a path that raises the cost of later deep improvements.',
       },
@@ -374,8 +374,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Curtains help keep heat in, and switching off lights saves electricity.',
         MIDDLE_SCHOOL: 'Air sealing is one of the cheapest ways to stop drafts and heat loss.',
-        HIGH_SCHOOL: 'Factory-built panels speed installation and reduce disruption for the people inside.',
-        UNDERGRADUATE: 'Savings can only be judged against a well-established, weather-normalized baseline.',
+        HIGH_SCHOOL: 'Factory built panels speed installation and reduce disruption for the people inside.',
+        UNDERGRADUATE: 'Savings can only be judged against a well established, weather normalized baseline.',
         GRADUATE: 'Performance standards push existing buildings toward deeper improvements over time.',
         PHD: 'Coupled models show how envelope and electrification choices affect grid peaks and investment.',
       },
@@ -385,7 +385,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a draft?',
         MIDDLE_SCHOOL: 'What is electrification?',
-        HIGH_SCHOOL: 'What does right-sizing mean?',
+        HIGH_SCHOOL: 'What does right sizing mean?',
         UNDERGRADUATE: 'What is measurement and verification?',
         GRADUATE: 'Why do retrofit programs need tenant protections?',
         PHD: 'What is the performance gap?',
@@ -395,7 +395,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Switching fuel-burning equipment to equipment that runs on electricity', 'Adding more power lines to a city', 'Turning off all electricity', 'Painting wires a bright color'],
         HIGH_SCHOOL: ['Choosing equipment matched to the reduced load after envelope work', 'Buying the largest equipment available', 'Making rooms all the same size', 'Measuring windows before ordering curtains'],
         UNDERGRADUATE: ['Methods used to estimate savings actually achieved after installation', 'Checking the size of new equipment boxes', 'Measuring the length of pipes', 'Verifying contractor licenses only'],
-        GRADUATE: ['Upgrades can raise rents or cause displacement of low-income residents', 'Tenants always pay for all retrofits', 'Retrofits never affect rents', 'Tenants are not allowed in retrofitted buildings'],
+        GRADUATE: ['Upgrades can raise rents or cause displacement of low income residents', 'Tenants always pay for all retrofits', 'Retrofits never affect rents', 'Tenants are not allowed in retrofitted buildings'],
         PHD: ['The difference between predicted and measured energy use after a retrofit', 'A gap in the wall left for ventilation', 'The time between audit and construction', 'The cost difference between two contractors'],
       },
       correctIndex: 0,

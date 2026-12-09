@@ -1163,7 +1163,7 @@ export function EnhancedInfiniteCanvasWorkspace({
               <div className="grid grid-cols-2 gap-2 text-xs text-left pt-2">
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Double Click</kbd> Create node</div>
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Drag</kbd> Move node</div>
-                <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Shift+Drag</kbd> Multi-select</div>
+                <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Shift+Drag</kbd> Multiselect</div>
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Ctrl+A</kbd> Select all</div>
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Ctrl+Z</kbd> Undo</div>
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded text-[10px]">Ctrl+Y</kbd> Redo</div>

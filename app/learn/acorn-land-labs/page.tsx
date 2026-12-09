@@ -77,18 +77,18 @@ export default function AcornLandLabsPage() {
         'Humanure composting systems',
         'Greywater wetland systems',
         'Waste stream analysis',
-        'Closed-loop sanitation design'
+        'Closed loop sanitation design'
       ]
     },
     {
       title: 'ENERGY',
-      description: 'Solar, wind, and renewable energy systems for off-grid living',
+      description: 'Solar, wind, and renewable energy systems for off grid living',
       icon: Zap,
       color: 'accent',
       techniques: [
         'Solar PV system design and sizing',
         'Battery bank configuration',
-        'Micro-hydro power assessment',
+        'Microhydro power assessment',
         'Wind energy site evaluation',
         'Energy efficiency optimization'
       ]
@@ -98,7 +98,7 @@ export default function AcornLandLabsPage() {
   const educationalPrograms = [
     {
       title: 'Outdoor Lab',
-      description: 'A working test site in Georgia, USA, where they try out off-grid systems',
+      description: 'A working test site in Georgia, USA, where they try out off grid systems',
       icon: BookOpen,
       features: [
         'Food growing and composting',
@@ -111,7 +111,7 @@ export default function AcornLandLabsPage() {
     },
     {
       title: 'Land Lab SIM',
-      description: 'A planning tool they made for sketching out off-grid homestead systems',
+      description: 'A planning tool they made for sketching out off grid homestead systems',
       icon: Laptop,
       features: [
         'Lay out a site and its systems',
@@ -217,7 +217,7 @@ export default function AcornLandLabsPage() {
       category: 'ECONOMIC',
       benefits: [
         'Lower or no utility bills once systems are paid off',
-        'Lower long-term operating costs',
+        'Lower long term operating costs',
         'Revenue from surplus production'
       ],
       icon: Target
@@ -228,7 +228,7 @@ export default function AcornLandLabsPage() {
         'Connection to natural cycles',
         'Enhanced self-sufficiency skills',
         'Community building opportunities',
-        'Hands-on work with your own systems'
+        'Hands on work with your own systems'
       ],
       icon: Heart
     }

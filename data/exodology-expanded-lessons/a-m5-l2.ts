@@ -57,7 +57,7 @@ Anthropologists have long studied economies in which goods circulate as gifts. T
 For exit, gift economies reduce the amount of money a household needs and strengthen the relationship capital described in the previous lesson. Their limits are real: they handle surplus goods well but rarely provide essentials reliably, and they can place more demands on generous members than on others. They complement, rather than replace, more structured arrangements.`
       },
       {
-        title: 'Commons-Based Production',
+        title: 'Commons Based Production',
         content: `Open source, creative commons, community-owned infrastructure. Produce collectively, share freely. Wikipedia and Linux as examples.
 
 The legal scholar Yochai Benkler used the phrase commons-based peer production for large-scale collaboration in which many contributors create a shared resource without either market prices or managerial command directing their work.
@@ -85,7 +85,7 @@ The honest picture is that alternative economies have improved many people's liv
       'Solidarity economy prioritizes people and planet',
       'Local currencies keep wealth circulating locally',
       'Gift economy builds community',
-      'Commons-based production shares freely',
+      'Commons based production shares freely',
       'Alternative economies work best combined, and inclusion must be designed in'
     ],
 
@@ -100,7 +100,7 @@ The honest picture is that alternative economies have improved many people's liv
       },
       {
         author: 'Cahn, Edgar S.',
-        title: 'No More Throw-Away People: The Co-Production Imperative',
+        title: 'No More Throw Away People: The Co Production Imperative',
         year: 2000,
         publisher: 'Essential Books',
         relevance: 'The founder of modern time banking explains how time credits value work that markets ignore.',
@@ -119,7 +119,7 @@ The honest picture is that alternative economies have improved many people's liv
         title: 'The Wealth of Networks: How Social Production Transforms Markets and Freedom',
         year: 2006,
         publisher: 'Yale University Press',
-        relevance: 'Develops the concept of commons-based peer production with examples such as Wikipedia and free software.',
+        relevance: 'Develops the concept of commons based peer production with examples such as Wikipedia and free software.',
         url: 'https://openlibrary.org/works/OL5836132W'
       }
     ]
@@ -128,7 +128,7 @@ The honest picture is that alternative economies have improved many people's liv
     'Identify solidarity economy practices',
     'Understand complementary currency systems',
     'Apply gift economy principles',
-    'Participate in commons-based production',
+    'Participate in commons based production',
     'Evaluate which needs a combination of alternative economies can meet and who it includes'
   ],
   keyTerms: [
@@ -136,7 +136,7 @@ The honest picture is that alternative economies have improved many people's liv
     { term: 'Complementary Currency', definition: 'A currency, such as a local currency, time credit or LETS credit, used alongside national money rather than replacing it.' },
     { term: 'Time Bank', definition: 'A system in which members earn and spend credits based on hours of service, with every hour valued equally.' },
     { term: 'Gift Economy', definition: 'Exchange in which goods and services are given without expectation of direct return, building relationships and trust.' },
-    { term: 'Commons-Based Peer Production', definition: 'Collaborative creation of shared resources, such as open source software, coordinated without market prices or managerial command (a term from Yochai Benkler).' },
+    { term: 'Commons Based Peer Production', definition: 'Collaborative creation of shared resources, such as open source software, coordinated without market prices or managerial command (a term from Yochai Benkler).' },
     { term: 'Parallel Systems', definition: 'Alternative infrastructure built alongside existing systems to enable future exit.' }
   ]
 }

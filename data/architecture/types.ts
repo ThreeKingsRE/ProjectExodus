@@ -216,7 +216,7 @@ export interface ArchitecturalElement {
   famousExamples: {
     name: string;
     location: string;
-    year: string;               // e.g., "447-432 BCE"
+    year: string;               // e.g., "447 to 432 BCE"
     description: string;
   }[];
 

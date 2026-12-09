@@ -114,7 +114,7 @@ The common lesson is that microgrids prove their worth during failures of the la
         title: 'Soft Energy Paths: Toward a Durable Peace',
         year: 1977,
         publisher: 'Ballinger / Friends of the Earth',
-        relevance: 'Influential early argument for diverse, distributed, human-scale energy systems as an alternative to centralized supply.',
+        relevance: 'Influential early argument for diverse, distributed, human scale energy systems as an alternative to centralized supply.',
         url: 'https://openlibrary.org/works/OL5898369W'
       },
       {
@@ -138,7 +138,7 @@ The common lesson is that microgrids prove their worth during failures of the la
   learningObjectives: [
     'Define a microgrid and identify its main components, including the point of common coupling and controller',
     'Explain the sequence of islanding and why grid-tied solar alone does not provide outage resilience',
-    'Classify energy projects on the response spectrum using the reform-versus-exit test',
+    'Classify energy projects on the response spectrum using the reform versus exit test',
     'Analyze the responsibilities of microgrid builders to customers who remain on the main grid',
     'Evaluate the cost, regulatory and skills barriers that limit microgrid projects'
   ],
@@ -146,7 +146,7 @@ The common lesson is that microgrids prove their worth during failures of the la
     { term: 'Microgrid', definition: 'A group of interconnected loads and local energy resources within defined boundaries that is controlled as one system and can operate connected to the grid or in island mode.' },
     { term: 'Islanding', definition: 'Intentionally disconnecting a microgrid from the wider grid and continuing to supply its loads from local resources.' },
     { term: 'Point of Common Coupling', definition: 'The point, usually a switch, where a microgrid connects to and separates from the wider grid.' },
-    { term: 'Grid-Forming Source', definition: 'A generator or inverter able to set frequency and voltage for an islanded system, rather than only following a signal from the grid.' },
+    { term: 'Grid Forming Source', definition: 'A generator or inverter able to set frequency and voltage for an islanded system, rather than only following a signal from the grid.' },
     { term: 'Critical Load', definition: 'An electrical use that must continue during an outage, such as medical equipment, water pumping or refrigeration of medicines.' }
   ]
 }

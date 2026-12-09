@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 's-m7-n1',
-  title: 'Measuring Long-term Success',
+  title: 'Measuring Long term Success',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -14,7 +14,7 @@ The Charter commits Exodology to a **longitudinal orientation**, studying transi
 
     sections: [
       {
-        title: 'Why Short-term Measures Mislead',
+        title: 'Why Short term Measures Mislead',
         content: `Short-term measures answer the question "is the transition happening?" Long-term evaluation asks "did the transition do what it was for, and at what cost?" These are different questions, and the first can give a misleading answer to the second in several ways.
 
 **Early success can hide fragility.** A new cooperative or community energy scheme often runs on the energy of its founders. The lesson on resilience across time named the internal threats that tend to appear later: conflict, burnout and succession failure. An alternative that thrives in its first five years has shown that it can start, not that it can last.
@@ -28,7 +28,7 @@ The Charter commits Exodology to a **longitudinal orientation**, studying transi
 For these reasons, long-term evaluation should never rest on a single moment of judgment. It is a series of judgments at different horizons, each asking slightly different questions.`
       },
       {
-        title: 'What Long-term Success Means in Exodology',
+        title: 'What Long term Success Means in Exodology',
         content: `Exodology does not measure success by whether people left. The response spectrum lesson made clear that exit is one possible response among several, appropriate only when a system cannot be reformed to serve its purpose. Long-term success is therefore judged against the purpose of the exit, not the act of leaving. Drawing on concepts already in the curriculum, a transition can be considered successful in the long term to the extent that:
 
 1. **Needs are met outside the old system.** The structural dependence that motivated the exit has genuinely been reduced. Applying the test from the response spectrum lesson: if the original system disappeared tomorrow, would those who left be fine?
@@ -100,7 +100,7 @@ Finally, hold evaluation with humility. Complex systems rarely allow a clean ans
 
     keyTakeaways: [
       'Short-term measures show whether a transition is happening; long-term evaluation asks whether it achieved its purpose and at what cost',
-      'Long-term success includes reduced structural dependence, preserved exit capability, managed rather than collapsed transition, fair distribution, honored residual duty and an alternative that endures and adapts',
+      'Long term success includes reduced structural dependence, preserved exit capability, managed rather than collapsed transition, fair distribution, honored residual duty and an alternative that endures and adapts',
       'Plan evaluation at several horizons, from viability within a few years to transmission and legacy across a generation',
       'Equity effects and harms to those who stay often appear late, so report results by group and include the voices of those most affected',
       'Build evaluation into governance and documentation so that it outlives the original stewards, and state uncertainty honestly'
@@ -112,7 +112,7 @@ Finally, hold evaluation with humility. Complex systems rarely allow a clean ans
         title: 'The Clock of the Long Now: Time and Responsibility',
         year: 1999,
         publisher: 'Basic Books',
-        relevance: 'Argues for institutions and habits of thought that take responsibility across very long timescales, the stance long-term evaluation requires.',
+        relevance: 'Argues for institutions and habits of thought that take responsibility across very long timescales, the stance long term evaluation requires.',
         url: 'https://openlibrary.org/works/OL823145W'
       },
       {
@@ -135,7 +135,7 @@ Finally, hold evaluation with humility. Complex systems rarely allow a clean ans
   },
   learningObjectives: [
     'Explain why short-term measures can mislead judgements about the success of a transition',
-    'Apply the curriculum\'s concepts of exit capability, managed exit, residual duty and transition burden as criteria for long-term success',
+    'Apply the curriculum\'s concepts of exit capability, managed exit, residual duty and transition burden as criteria for long term success',
     'Design an evaluation plan with distinct questions for viability, durability and generational horizons',
     'Assess equity effects over time by disaggregating results and including the perspectives of those most affected',
     'Propose measures that allow evaluation to continue beyond the involvement of the original stewards'
@@ -144,8 +144,8 @@ Finally, hold evaluation with humility. Complex systems rarely allow a clean ans
     { term: 'Longitudinal Orientation', definition: 'The Charter\'s methodological commitment to studying transitions over their full temporal arc rather than as isolated snapshots.' },
     { term: 'Evaluation Horizon', definition: 'A point in time, such as a few years, a decade or a generation, at which a transition is assessed against questions suited to that timescale.' },
     { term: 'Durability', definition: 'The capacity of an alternative system to survive leadership changes and real disruptions while continuing to meet needs.' },
-    { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left, which long-term evaluation must examine.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system; in a successful transition it is temporary.' }
+    { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left, which long term evaluation must examine.' },
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system; in a successful transition it is temporary.' }
   ]
 }
 

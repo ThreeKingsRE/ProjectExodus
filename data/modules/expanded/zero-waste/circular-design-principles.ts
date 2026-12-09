@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Designing Things That Never Become Trash</h2>
-<p>Have you ever built something with blocks? When you are finished, you can take the blocks apart and build something new. Nothing gets thrown away! Some grown-ups called <em>designers</em> are trying to make all kinds of things work like blocks. This is called <em>circular design</em>.</p>
+<p>Have you ever built something with blocks? When you are finished, you can take the blocks apart and build something new. Nothing gets thrown away! Some grown ups called <em>designers</em> are trying to make all kinds of things work like blocks. This is called <em>circular design</em>.</p>
 
 <h3>What Does a Designer Do?</h3>
 <p>A designer is a person who decides how a thing will look, what it will be made of and how it will work. Designers make chairs, shoes, toys, phones and even cereal boxes. The choices they make at the very beginning decide whether a thing will last a long time or end up in the trash quickly.</p>
@@ -19,7 +19,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Strong:</strong> made tough so it lasts a long, long time without breaking</li>
 <li><strong>Fixable:</strong> easy to repair when a part breaks, so you do not need a new one</li>
-<li><strong>Snap-apart:</strong> held together with screws or clips instead of glue, so it can come apart</li>
+<li><strong>Snap apart:</strong> held together with screws or clips instead of glue, so it can come apart</li>
 <li><strong>Simple materials:</strong> made of just one or two materials, which makes recycling much easier</li>
 <li><strong>Safe for nature:</strong> made of things that will not hurt soil, water or animals</li>
 </ul>
@@ -48,9 +48,9 @@ const expansion: ModuleExpansion = {
 <li><strong>Design for disassembly:</strong> making products that can be taken apart easily for repair, upgrade or recycling</li>
 <li><strong>Modular design:</strong> building a product from separate parts, or modules, that can be swapped out</li>
 <li><strong>Durability:</strong> how well a product holds up to use and time without breaking</li>
-<li><strong>Mono-material:</strong> a product made mostly of one material, which is easier to recycle</li>
+<li><strong>Mono material:</strong> a product made mostly of one material, which is easier to recycle</li>
 <li><strong>Planned obsolescence:</strong> designing products so they wear out or go out of date sooner than they need to</li>
-<li><strong>Non-toxic materials:</strong> materials that do not contain harmful chemicals that could leak into the environment</li>
+<li><strong>Nontoxic materials:</strong> materials that do not contain harmful chemicals that could leak into the environment</li>
 </ul>
 
 <h3>Glue versus Screws</h3>
@@ -81,7 +81,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         HIGH_SCHOOL: `
-<h2>Circular Design: Disassembly, Materials and Product-Service Systems</h2>
+<h2>Circular Design: Disassembly, Materials and Product Service Systems</h2>
 <p>Circular design applies the logic of the circular economy to the drawing board. Its goal is to make products, packaging and services that keep materials in use at their highest value and that avoid waste and pollution entirely. Three pillars stand out: designing products that come apart, selecting materials that can cycle safely, and designing systems where the business model rewards longevity.</p>
 
 <h3>Design for Disassembly</h3>
@@ -98,25 +98,25 @@ const expansion: ModuleExpansion = {
 </ul>
 <p>A key rule is to avoid mixing biological and technical nutrients in ways that cannot be separated. A shoe with a natural sole glued to a synthetic upper may end up neither compostable nor recyclable.</p>
 
-<h3>Product-Service Systems</h3>
-<p>A product-service system combines a product with services, or replaces ownership with access. Examples include leasing, pay-per-use and subscription models. When the producer keeps ownership, it has a reason to design for durability and easy maintenance, because it pays for failures and recovers value at the end.</p>
+<h3>Product Service Systems</h3>
+<p>A product service system combines a product with services, or replaces ownership with access. Examples include leasing, pay per use and subscription models. When the producer keeps ownership, it has a reason to design for durability and easy maintenance, because it pays for failures and recovers value at the end.</p>
 <table>
 <thead><tr><th>Type</th><th>How it works</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td>Product-oriented</td><td>Customer owns the product; services like repair are added</td><td>Warranty and maintenance contracts</td></tr>
-<tr><td>Use-oriented</td><td>Customer pays to use a product owned by the provider</td><td>Leasing, rental, sharing</td></tr>
-<tr><td>Result-oriented</td><td>Customer pays for an outcome, not a product</td><td>Paying for clean laundry or lighting levels</td></tr>
+<tr><td>Product oriented</td><td>Customer owns the product; services like repair are added</td><td>Warranty and maintenance contracts</td></tr>
+<tr><td>Use oriented</td><td>Customer pays to use a product owned by the provider</td><td>Leasing, rental, sharing</td></tr>
+<tr><td>Result oriented</td><td>Customer pays for an outcome, not a product</td><td>Paying for clean laundry or lighting levels</td></tr>
 </tbody>
 </table>
 
-<h3>Trade-offs Designers Face</h3>
-<p>Circular design is not always straightforward. Making a product more durable may add weight or material. A glued phone can be thinner and more water-resistant than a screwed one. Recycled plastics may vary in quality and color. Designers must balance these trade-offs and test whether the circular version actually reduces impacts over its full life.</p>
+<h3>Trade offs Designers Face</h3>
+<p>Circular design is not always straightforward. Making a product more durable may add weight or material. A glued phone can be thinner and more water resistant than a screwed one. Recycled plastics may vary in quality and color. Designers must balance these trade offs and test whether the circular version actually reduces impacts over its full life.</p>
 
 <h3>Applying Circular Design</h3>
 <ol>
 <li>Start with the need: could a service or shared product meet it better?</li>
 <li>Design for long life, repair and upgrade.</li>
-<li>Choose fewer, safer, well-labeled materials.</li>
+<li>Choose fewer, safer, well labeled materials.</li>
 <li>Plan how the product will come back at end of life.</li>
 </ol>
 `,
@@ -140,14 +140,14 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Strategy family</th><th>Design principles</th><th>Aligned business model</th></tr></thead>
 <tbody>
 <tr><td>Slowing</td><td>Durability, modularity, repairability, upgradeability, timeless aesthetics</td><td>Leasing, repair services, resale platforms</td></tr>
-<tr><td>Closing</td><td>Mono-materials, disassembly, material passports, avoiding contaminants</td><td>Take-back programs, remanufacturing, material recovery</td></tr>
+<tr><td>Closing</td><td>Mono materials, disassembly, material passports, avoiding contaminants</td><td>Take back programs, remanufacturing, material recovery</td></tr>
 <tr><td>Narrowing</td><td>Lightweighting, efficiency, dematerialization</td><td>Conventional sales with lower input costs</td></tr>
-<tr><td>Regenerating</td><td>Bio-based, non-toxic, compostable inputs</td><td>Agricultural partnerships, compost recovery</td></tr>
+<tr><td>Regenerating</td><td>Bio based, nontoxic, compostable inputs</td><td>Agricultural partnerships, compost recovery</td></tr>
 </tbody>
 </table>
 
 <h3>Business Model Integration</h3>
-<p>Design choices only deliver circular outcomes if a business model captures the value they create. A modular laptop has value only if spare parts are sold and repair is supported. Remanufacturing works best when products return in predictable volumes and condition, which favors leasing and take-back contracts. Analysts therefore treat product design and business model as a single design problem, using tools such as business model canvases adapted to include reverse flows and end-of-life value.</p>
+<p>Design choices only deliver circular outcomes if a business model captures the value they create. A modular laptop has value only if spare parts are sold and repair is supported. Remanufacturing works best when products return in predictable volumes and condition, which favors leasing and take back contracts. Analysts therefore treat product design and business model as a single design problem, using tools such as business model canvases adapted to include reverse flows and end of life value.</p>
 
 <h3>Innovation Methods</h3>
 <p>Circular design teams draw on several structured methods. Design thinking starts with user needs and rapid prototyping. Lifecycle thinking identifies where impacts concentrate. System mapping reveals the actors needed to close loops. Circular design guides and toolkits offer prompts for each phase. Teardown analysis, where products are taken apart and timed, gives quantitative evidence of disassembly difficulty.</p>
@@ -155,7 +155,7 @@ const expansion: ModuleExpansion = {
 <h3>An Applied Design Review</h3>
 <ol>
 <li>Define the user need and ask whether a service could meet it with fewer products.</li>
-<li>Identify the life-cycle hotspot to choose between slowing, closing and narrowing.</li>
+<li>Identify the life cycle hotspot to choose between slowing, closing and narrowing.</li>
 <li>Check joints, fasteners and access to wear parts through a teardown exercise.</li>
 <li>Audit materials for mixing, contaminants and substances of concern.</li>
 <li>Specify the business model and reverse logistics that will return the product.</li>
@@ -163,7 +163,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Design Policy, Corporate Circular Strategy and System-Level Design</h2>
+<h2>Design Policy, Corporate Circular Strategy and System Level Design</h2>
 <p>For circular design to move beyond showcase products, it must be embedded in regulation, corporate strategy and the wider systems products depend on. At the graduate level, the focus shifts from what a good product looks like to how institutions can make circular design the norm, and how designers can intervene in systems rather than individual objects.</p>
 
 <h3>Key Concepts</h3>
@@ -177,7 +177,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Design Policy</h3>
-<p>Ecodesign rules historically focused on energy efficiency during use. Policy in several jurisdictions, notably the European Union, has been widening to cover durability, repairability, recycled content, presence of substances of concern and information requirements. Some countries have introduced repairability scores on certain products, and right-to-repair measures in various places aim to make spare parts, tools and repair information available. These instruments target design directly by changing what products are legally allowed or commercially attractive to sell.</p>
+<p>Ecodesign rules historically focused on energy efficiency during use. Policy in several jurisdictions, notably the European Union, has been widening to cover durability, repairability, recycled content, presence of substances of concern and information requirements. Some countries have introduced repairability scores on certain products, and right to repair measures in various places aim to make spare parts, tools and repair information available. These instruments target design directly by changing what products are legally allowed or commercially attractive to sell.</p>
 <table>
 <thead><tr><th>Instrument</th><th>Design lever</th><th>Challenge</th></tr></thead>
 <tbody>
@@ -191,18 +191,18 @@ const expansion: ModuleExpansion = {
 <h3>Corporate Circular Strategy</h3>
 <p>Inside companies, circular design competes with cost, speed to market and sales targets. Firms that make progress typically set circular criteria in design briefs, give designers access to lifecycle data, align incentives with lifetime value rather than unit sales, and build reverse logistics capabilities. Cannibalization is a recurring concern: durable or refurbished products may reduce sales of new ones, so strategies need revenue models that capture value from service, repair and resale.</p>
 
-<h3>System-Level Design</h3>
-<p>Some waste problems cannot be solved by better products alone. A perfectly recyclable package still becomes litter if collection systems are missing. Reusable packaging requires standardized containers, washing infrastructure and return networks shared among many brands. System-level design addresses these shared infrastructures and the rules governing them, often through collaborations between companies, municipalities and communities.</p>
+<h3>System Level Design</h3>
+<p>Some waste problems cannot be solved by better products alone. A perfectly recyclable package still becomes litter if collection systems are missing. Reusable packaging requires standardized containers, washing infrastructure and return networks shared among many brands. System level design addresses these shared infrastructures and the rules governing them, often through collaborations between companies, municipalities and communities.</p>
 
 <h3>Equity Considerations</h3>
-<p>Circular designs can raise upfront prices, putting durable products out of reach for low-income households unless rental, financing or secondhand markets exist. Repair access differs between urban and rural areas. Designers and policymakers should consider affordability and local repair ecosystems, including informal repairers whose skills are often overlooked.</p>
+<p>Circular designs can raise upfront prices, putting durable products out of reach for low income households unless rental, financing or secondhand markets exist. Repair access differs between urban and rural areas. Designers and policymakers should consider affordability and local repair ecosystems, including informal repairers whose skills are often overlooked.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Are circular criteria written into briefs, standards or regulations?</li>
 <li>Does the business model reward lifetime value rather than volume?</li>
 <li>Are the infrastructures needed to close loops in place or being built?</li>
-<li>Do policies measure real-world repair and recovery outcomes?</li>
+<li>Do policies measure real world repair and recovery outcomes?</li>
 <li>Who can afford and access the resulting products and services?</li>
 </ol>
 `,
@@ -212,10 +212,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Design for sustainable behavior:</strong> design that steers user practices toward lower-impact patterns through feedback, defaults, affordances or constraints</li>
+<li><strong>Design for sustainable behavior:</strong> design that steers user practices toward lower impact patterns through feedback, defaults, affordances or constraints</li>
 <li><strong>Script:</strong> the pattern of use that a product's design invites or enforces, a concept from science and technology studies</li>
 <li><strong>Practice theory:</strong> an approach that treats routines such as laundry or cooking as the unit of analysis rather than individual choices</li>
-<li><strong>Transition design:</strong> an approach that frames design as a long-term intervention in socio-technical systems toward desirable futures</li>
+<li><strong>Transition design:</strong> an approach that frames design as a long term intervention in socio technical systems toward desirable futures</li>
 <li><strong>Research through design:</strong> generating knowledge by making and testing prototypes as part of inquiry</li>
 <li><strong>Speculative design:</strong> creating provocative scenarios or artifacts to open debate about possible futures</li>
 </ul>
@@ -225,7 +225,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Strategy</th><th>Degree of control</th><th>Research concern</th></tr></thead>
 <tbody>
-<tr><td>Information and feedback</td><td>Low</td><td>Effects often small or short-lived</td></tr>
+<tr><td>Information and feedback</td><td>Low</td><td>Effects often small or short lived</td></tr>
 <tr><td>Defaults and nudges</td><td>Medium</td><td>Transparency and autonomy</td></tr>
 <tr><td>Affordances and scripts</td><td>Medium to high</td><td>Unintended workarounds</td></tr>
 <tr><td>Constraint and force</td><td>High</td><td>Acceptability and legitimacy</td></tr>
@@ -233,14 +233,14 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Methodological Debates</h3>
-<p>Circular design guidance is often normative and heuristic, while rigorous evidence of outcomes is limited. Researchers debate how to evaluate design methods: through controlled studies, longitudinal case studies, or lifecycle and market modeling of resulting products. A further question is whether design for circularity should be optimized at product level, where tools are mature, or at system level, where impacts are decided but evaluation is harder. Tension also exists between universal design principles and context-specific solutions shaped by local materials, repair cultures and Indigenous and local knowledge.</p>
+<p>Circular design guidance is often normative and heuristic, while rigorous evidence of outcomes is limited. Researchers debate how to evaluate design methods: through controlled studies, longitudinal case studies, or lifecycle and market modeling of resulting products. A further question is whether design for circularity should be optimized at product level, where tools are mature, or at system level, where impacts are decided but evaluation is harder. Tension also exists between universal design principles and context specific solutions shaped by local materials, repair cultures and Indigenous and local knowledge.</p>
 
 <h3>Transformative Design</h3>
-<p>Transition design and related approaches argue that incremental product improvements cannot achieve circularity on their own, and that designers must work on visions, institutions and long time horizons. Critics question whether designers have the authority or legitimacy to steer systems, and whether such approaches can be evaluated. Participatory and co-design methods respond by sharing design power with communities affected by change.</p>
+<p>Transition design and related approaches argue that incremental product improvements cannot achieve circularity on their own, and that designers must work on visions, institutions and long time horizons. Critics question whether designers have the authority or legitimacy to steer systems, and whether such approaches can be evaluated. Participatory and codesign methods respond by sharing design power with communities affected by change.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Whether behavior-steering design respects user autonomy, and who decides which behaviors are desirable.</li>
+<li>Whether behavior steering design respects user autonomy, and who decides which behaviors are desirable.</li>
 <li>How much of circular performance is determined by design versus by markets, infrastructure and policy.</li>
 <li>Whether product longevity conflicts with innovation and efficiency improvements over time.</li>
 <li>How to integrate local and traditional repair and material knowledge without appropriation.</li>
@@ -249,10 +249,10 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal studies of how circular designs perform in real use, including care and return behavior.</li>
-<li>Methods linking design decisions to system-level and rebound effects.</li>
+<li>Methods linking design decisions to system level and rebound effects.</li>
 <li>Evaluation frameworks for transition and participatory design interventions.</li>
 <li>Design approaches for reuse systems shared across many companies.</li>
-<li>Ethical frameworks for behavior-shaping design in circular contexts.</li>
+<li>Ethical frameworks for behavior shaping design in circular contexts.</li>
 </ol>
 `,
       },
@@ -275,7 +275,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A record of the materials in a product so they can be recovered', 'A travel document for designers', 'A brand logo', 'A receipt from a store'],
         UNDERGRADUATE: ['Extending product life through durability, repair and attachment', 'Making factories run more slowly', 'Delaying recycling for years', 'Shipping products by slower boats'],
         GRADUATE: ['Systems that move used products back for reuse, repair or recycling', 'Shipping new products to stores', 'Sending waste to landfills', 'Delivering mail backwards'],
-        PHD: ['Design that steers user practices toward lower-impact patterns', 'Design that ignores users', 'Design that only changes colors', 'Design that removes all choices without reason'],
+        PHD: ['Design that steers user practices toward lower impact patterns', 'Design that ignores users', 'Design that only changes colors', 'Design that removes all choices without reason'],
       },
       correctIndex: 0,
       explanation: {
@@ -310,7 +310,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Screws and clips can be undone, so the thing can be repaired or taken apart for recycling.',
         MIDDLE_SCHOOL: 'Planned obsolescence makes products wear out or go out of date early, which creates more waste.',
         HIGH_SCHOOL: 'Inseparable mixes, like a natural sole glued to a synthetic upper, block both composting and recycling.',
-        UNDERGRADUATE: 'Remanufacturing restores products to like-new condition, usually with a warranty comparable to new.',
+        UNDERGRADUATE: 'Remanufacturing restores products to like new condition, usually with a warranty comparable to new.',
         GRADUATE: 'Repairability indexes inform buyers using criteria such as ease of disassembly and spare part availability.',
         PHD: 'A script is the pattern of use that a product\'s design encourages or forces on its users.',
       },
@@ -320,7 +320,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which of these is made to be fixed?',
         MIDDLE_SCHOOL: 'What is modular design?',
-        HIGH_SCHOOL: 'What is a result-oriented product-service system?',
+        HIGH_SCHOOL: 'What is a result oriented product service system?',
         UNDERGRADUATE: 'Why can lightweighting conflict with slowing loops?',
         GRADUATE: 'Why is cannibalization a concern in corporate circular strategy?',
         PHD: 'How does practice theory critique individual-focused behavior design?',
@@ -337,9 +337,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A replaceable zipper means the backpack can be fixed instead of thrown away.',
         MIDDLE_SCHOOL: 'Modular products have separate parts that can be replaced or upgraded on their own.',
-        HIGH_SCHOOL: 'In result-oriented systems, the customer pays for a result, so the provider is motivated to use durable, efficient products.',
+        HIGH_SCHOOL: 'In result oriented systems, the customer pays for a result, so the provider is motivated to use durable, efficient products.',
         UNDERGRADUATE: 'Using less material can make products more fragile or harder to repair, working against longevity.',
-        GRADUATE: 'Firms worry longer-lasting or refurbished products will reduce new sales, so they need service and resale revenue.',
+        GRADUATE: 'Firms worry longer lasting or refurbished products will reduce new sales, so they need service and resale revenue.',
         PHD: 'Practice theory treats routines as shaped by infrastructure and social meaning, not just individual choice.',
       },
     },
@@ -359,13 +359,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It never has to repair anything', 'Customers pay for every new product', 'It wants products to fail quickly', 'It pays for failures and recovers value at the end'],
         UNDERGRADUATE: ['The product\'s color options', 'The product\'s sales history', 'The store where it was sold', 'Quantitative evidence of how hard a product is to take apart'],
         GRADUATE: ['Recycling is always banned', 'Packages cannot be recycled', 'Recyclable packages are always heavier', 'Collection systems may be missing'],
-        PHD: ['Designing product transitions between colors', 'Making only small product updates', 'Designing only websites', 'Framing design as long-term intervention in socio-technical systems'],
+        PHD: ['Designing product transitions between colors', 'Making only small product updates', 'Designing only websites', 'Framing design as long term intervention in socio technical systems'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Things made of just one or two materials are much easier to recycle.',
         MIDDLE_SCHOOL: 'Sharing tools through a library means fewer drills are made but everyone can still use one.',
-        HIGH_SCHOOL: 'Because the producer pays for breakdowns and keeps the end-of-life value, durability pays off for it.',
+        HIGH_SCHOOL: 'Because the producer pays for breakdowns and keeps the end of life value, durability pays off for it.',
         UNDERGRADUATE: 'Teardowns time and record the disassembly steps, giving hard evidence about repair and recovery difficulty.',
         GRADUATE: 'Without collection and sorting infrastructure, even a recyclable package can end up as litter or landfill.',
         PHD: 'Transition design works on visions, institutions and long time horizons, not just individual products.',
@@ -387,14 +387,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A mix of materials bonded together that is hard to separate', 'A single pure metal', 'A material that composts in a day', 'A type of paint'],
         UNDERGRADUATE: ['Circular design choices only deliver value if a business model captures it', 'Business models never affect design', 'Designers decide all prices', 'Products sell themselves'],
         GRADUATE: ['Data standards, confidentiality and cost to small firms', 'They make products heavier', 'They are printed on paper only', 'They ban recycling'],
-        PHD: ['Effects are often small or short-lived', 'They always force behavior', 'They are illegal', 'They always work forever'],
+        PHD: ['Effects are often small or short lived', 'They always force behavior', 'They are illegal', 'They always work forever'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'If something was designed well, it could be fixed, shared or made into something new, so trash points to a design mistake.',
         MIDDLE_SCHOOL: 'Designers choose materials, joints and lifespan, so much of the impact is decided before anything is made.',
         HIGH_SCHOOL: 'Composites combine materials for strength but are often hard to separate and recycle.',
-        UNDERGRADUATE: 'A modular product needs spare parts and repair services, and remanufacturing needs take-back contracts.',
+        UNDERGRADUATE: 'A modular product needs spare parts and repair services, and remanufacturing needs take back contracts.',
         GRADUATE: 'Passports need common data standards, protection of confidential information and affordable access for small firms.',
         PHD: 'Information and feedback offer low control, and studies often find their effects are modest or fade over time.',
       },

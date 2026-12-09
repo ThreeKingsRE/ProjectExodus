@@ -98,7 +98,7 @@ Watch for these patterns:
 
 **Workers in the old system.** If the transition reduces jobs, include retraining, priority hiring in the new system or other support in the plan, in keeping with the commitment to a just transition.
 
-Practical safeguards include equity checkpoints in each phase's conditions ("expansion proceeds only if participation by lower-income households has reached an agreed level"), reserved places or reduced fees for those with least exit capability, and continued advocacy for those who remain on the existing system. Residual duty is not something to consider after an exit; it should be written into the plan itself.`
+Practical safeguards include equity checkpoints in each phase's conditions ("expansion proceeds only if participation by lower income households has reached an agreed level"), reserved places or reduced fees for those with least exit capability, and continued advocacy for those who remain on the existing system. Residual duty is not something to consider after an exit; it should be written into the plan itself.`
       }
     ],
 
@@ -116,7 +116,7 @@ Practical safeguards include equity checkpoints in each phase's conditions ("exp
         title: 'Implementation: How Great Expectations in Washington Are Dashed in Oakland',
         year: 1973,
         publisher: 'University of California Press',
-        relevance: 'A founding study of policy implementation showing how long chains of decisions and approvals undermine well-supported programs.',
+        relevance: 'A founding study of policy implementation showing how long chains of decisions and approvals undermine well supported programs.',
         url: 'https://openlibrary.org/works/OL5600899W'
       },
       {

@@ -56,17 +56,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🏕️',
     description: {
       ELEMENTARY: 'The Natufian people were some of the first humans to stop wandering and build permanent homes! They dug round pits and lined them with stones to make cozy shelters.',
-      MIDDLE_SCHOOL: 'The Natufians were among the first people to settle in one place year-round, building circular pit-houses with stone walls in the Levant region around 12,000 BCE.',
-      HIGH_SCHOOL: 'Natufian culture represents the transition from nomadic hunter-gatherer life to sedentary settlement, with semi-subterranean circular dwellings featuring dry-stone foundations and wooden superstructures.',
-      UNDERGRADUATE: 'Natufian architecture marks the earliest known permanent settlements by pre-agricultural communities, with circular pit-houses of 3-6m diameter featuring stone foundations, plaster floors, and evidence of communal food storage.',
+      MIDDLE_SCHOOL: 'The Natufians were among the first people to settle in one place year round, building circular pit houses with stone walls in the Levant region around 12,000 BCE.',
+      HIGH_SCHOOL: 'Natufian culture represents the transition from nomadic hunter gatherer life to sedentary settlement, with semisubterranean circular dwellings featuring dry stone foundations and wooden superstructures.',
+      UNDERGRADUATE: 'Natufian architecture marks the earliest known permanent settlements by preagricultural communities, with circular pit houses of 3 to 6m diameter featuring stone foundations, plaster floors, and evidence of communal food storage.',
       GRADUATE: 'The Natufian architectural transition challenges the assumed link between agriculture and sedentism, demonstrating that complex settlement patterns emerged among affluent foragers exploiting abundant wild cereals in the Levantine corridor.',
       PHD: 'Current research examines Natufian spatial organization through micro-archaeological analysis, questioning settlement permanence through seasonality studies and re-evaluating the relationship between architectural investment and subsistence strategy.',
     },
     keyCharacteristics: [
-      'Circular pit-houses',
-      'Semi-subterranean construction',
-      'Dry-stone foundations',
-      'Stone-lined hearths',
+      'Circular pit houses',
+      'Semisubterranean construction',
+      'Dry stone foundations',
+      'Stone lined hearths',
       'Communal storage areas',
       'Plaster floors',
     ],
@@ -77,7 +77,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: [],
     influenced: ['ppna'],
-    funFact: 'At Eynan, archaeologists found a burial of a human with a puppy, one of the earliest evidence of the human-dog bond — right inside one of these ancient homes!',
+    funFact: 'At Eynan, archaeologists found a burial of a human with a puppy, one of the earliest evidence of the human dog bond, right inside one of these ancient homes!',
   },
   {
     id: 'ppna',
@@ -89,19 +89,19 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#8B6914',
     icon: '🗿',
     description: {
-      ELEMENTARY: 'Over 11,000 years ago, people built Gobekli Tepe — huge stone circles with carved pillars taller than a grown-up! Nobody knows exactly why, but it may be the worlds first temple.',
-      MIDDLE_SCHOOL: 'The PPNA era gave us Gobekli Tepe in Turkey, massive stone circles with T-shaped pillars carved with animal reliefs. It was built by hunter-gatherers before farming was invented!',
-      HIGH_SCHOOL: 'Pre-Pottery Neolithic A architecture includes the first monumental structures in human history, notably Gobekli Tepe with its T-shaped limestone pillars up to 5.5 meters tall and weighing up to 50 tons.',
-      UNDERGRADUATE: 'PPNA architecture challenges the assumption that monumental construction required agricultural surplus. Gobekli Tepe demonstrates complex labor organization among pre-agricultural communities for ritual purposes.',
-      GRADUATE: 'The PPNA architectural record forces reconsideration of social complexity models, as Gobekli Tepe implies organized labor, symbolic communication, and possibly feasting rituals among non-sedentary populations.',
+      ELEMENTARY: 'Over 11,000 years ago, people built Gobekli Tepe, huge stone circles with carved pillars taller than a grown up! Nobody knows exactly why, but it may be the worlds first temple.',
+      MIDDLE_SCHOOL: 'The PPNA era gave us Gobekli Tepe in Turkey, massive stone circles with T shaped pillars carved with animal reliefs. It was built by hunter gatherers before farming was invented!',
+      HIGH_SCHOOL: 'Pre Pottery Neolithic A architecture includes the first monumental structures in human history, notably Gobekli Tepe with its T shaped limestone pillars up to 5.5 meters tall and weighing up to 50 tons.',
+      UNDERGRADUATE: 'PPNA architecture challenges the assumption that monumental construction required agricultural surplus. Gobekli Tepe demonstrates complex labor organization among preagricultural communities for ritual purposes.',
+      GRADUATE: 'The PPNA architectural record forces reconsideration of social complexity models, as Gobekli Tepe implies organized labor, symbolic communication, and possibly feasting rituals among nonsedentary populations.',
       PHD: 'Current PPNA research employs ground-penetrating radar, archaeoastronomical analysis, and isotopic studies to understand construction logistics, possible astronomical alignments, and the relationship between monumental architecture and the origins of agriculture.',
     },
     keyCharacteristics: [
       'Monumental stone circles',
-      'T-shaped carved pillars',
+      'T shaped carved pillars',
       'Animal relief carvings',
       'Ritual/ceremonial spaces',
-      'Dry-stone construction',
+      'Dry stone construction',
       'Geometric planning',
     ],
     iconicBuildings: [
@@ -111,7 +111,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['natufian'],
     influenced: ['ppnb'],
-    funFact: 'Gobekli Tepe was deliberately buried by its builders around 8000 BCE — they filled the entire complex with rubble on purpose, preserving it for 10,000 years!',
+    funFact: 'Gobekli Tepe was deliberately buried by its builders around 8000 BCE, they filled the entire complex with rubble on purpose, preserving it for 10,000 years!',
   },
   {
     id: 'ppnb',
@@ -125,14 +125,14 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'People started building rectangular houses instead of round ones, and invented mud bricks! Towns like Jericho grew to have hundreds of people living together.',
       MIDDLE_SCHOOL: 'During the PPNB, architecture shifted from circular to rectangular buildings, and people invented mud bricks. Settlements grew larger, with Jericho having massive defensive walls.',
-      HIGH_SCHOOL: 'The PPNB transition from circular to rectangular architecture marks a fundamental shift in spatial organization, enabling modular expansion and multi-room dwellings. Lime plaster technology and mud-brick construction emerged.',
-      UNDERGRADUATE: 'PPNB architecture demonstrates the co-evolution of building technology and social organization, with rectangular multi-room structures enabling household-based economies and the emergence of private vs. public space.',
-      GRADUATE: 'The circular-to-rectangular transition in PPNB architecture reflects transformations in kinship organization, property concepts, and labor specialization that accompanied the consolidation of agricultural economies.',
+      HIGH_SCHOOL: 'The PPNB transition from circular to rectangular architecture marks a fundamental shift in spatial organization, enabling modular expansion and multiroom dwellings. Lime plaster technology and mud brick construction emerged.',
+      UNDERGRADUATE: 'PPNB architecture demonstrates the coevolution of building technology and social organization, with rectangular multiroom structures enabling household based economies and the emergence of private vs. public space.',
+      GRADUATE: 'The circular to rectangular transition in PPNB architecture reflects transformations in kinship organization, property concepts, and labor specialization that accompanied the consolidation of agricultural economies.',
       PHD: 'PPNB architectural analysis employs space syntax and access analysis to model changing social structures, while experimental archaeology investigates the thermal and structural properties of early lime plaster and mud-brick technologies.',
     },
     keyCharacteristics: [
-      'Rectangular mud-brick houses',
-      'Multi-room dwellings',
+      'Rectangular mud brick houses',
+      'Multiroom dwellings',
       'Lime plaster technology',
       'Defensive walls',
       'Skull plastering ritual spaces',
@@ -145,7 +145,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['ppna'],
     influenced: ['catalhoyuk', 'early-indus', 'mesopotamian'],
-    funFact: 'At Jericho, the defensive wall was 3.6 meters tall with a massive stone tower — the oldest known fortification in the world, built nearly 10,000 years ago!',
+    funFact: 'At Jericho, the defensive wall was 3.6 meters tall with a massive stone tower, the oldest known fortification in the world, built nearly 10,000 years ago!',
   },
   {
     id: 'catalhoyuk',
@@ -158,10 +158,10 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🏘️',
     description: {
       ELEMENTARY: 'Catalhoyuk was an ancient city where houses were built right next to each other with no streets! People entered their homes through holes in the roof using ladders.',
-      MIDDLE_SCHOOL: 'Catalhoyuk in Turkey was one of the first city-like settlements, with up to 8,000 people. Houses were packed together like a honeycomb with no streets — you walked on the rooftops!',
-      HIGH_SCHOOL: 'Catalhoyuk represents one of the earliest proto-urban settlements, with dense agglutinated architecture, rooftop access, rich wall paintings, and evidence of egalitarian social organization.',
+      MIDDLE_SCHOOL: 'Catalhoyuk in Turkey was one of the first city like settlements, with up to 8,000 people. Houses were packed together like a honeycomb with no streets, you walked on the rooftops!',
+      HIGH_SCHOOL: 'Catalhoyuk represents one of the earliest proto urban settlements, with dense agglutinated architecture, rooftop access, rich wall paintings, and evidence of egalitarian social organization.',
       UNDERGRADUATE: 'Catalhoyuk challenges conventional urbanization models through its lack of public buildings, streets, or hierarchical spatial organization, suggesting alternative pathways to dense settlement independent of centralized authority.',
-      GRADUATE: 'The architectural homogeneity and symbolic elaboration at Catalhoyuk suggest a community organized around household-based ritual practices, with the built environment functioning as a medium for social memory and identity.',
+      GRADUATE: 'The architectural homogeneity and symbolic elaboration at Catalhoyuk suggest a community organized around household based ritual practices, with the built environment functioning as a medium for social memory and identity.',
       PHD: 'Post-processual analysis of Catalhoyuk architecture examines the entanglement of humans and things, the role of architectural sequence in social reproduction, and the implications for understanding emergent urbanism.',
     },
     keyCharacteristics: [
@@ -173,12 +173,12 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Standardized house plans',
     ],
     iconicBuildings: [
-      { name: 'Catalhoyuk East Mound', location: 'Konya, Turkey', year: 'c. 7500-5700 BCE', lat: 37.67, lng: 32.83 },
+      { name: 'Catalhoyuk East Mound', location: 'Konya, Turkey', year: 'c. 7500 to 5700 BCE', lat: 37.67, lng: 32.83 },
       { name: 'Building 77 (Shrine)', location: 'Catalhoyuk, Turkey', year: 'c. 6500 BCE', lat: 37.67, lng: 32.83 },
     ],
     influencedBy: ['ppnb'],
     influenced: ['megalithic'],
-    funFact: 'When Catalhoyuk houses got old, people demolished the top, filled the room with rubble, and built a new house right on top — creating artificial hills called tells!',
+    funFact: 'When Catalhoyuk houses got old, people demolished the top, filled the room with rubble, and built a new house right on top, creating artificial hills called tells!',
   },
   {
     id: 'early-indus',
@@ -190,28 +190,28 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#B8860B',
     icon: '🏗️',
     description: {
-      ELEMENTARY: 'In ancient Pakistan, people at Mehrgarh built some of the first mud-brick houses in South Asia. They also invented dentistry — they drilled teeth over 9,000 years ago!',
-      MIDDLE_SCHOOL: 'Mehrgarh in Pakistan shows the earliest architecture in South Asia, evolving from simple mud-brick structures to planned towns with craft workshops and granaries over nearly 4,000 years.',
-      HIGH_SCHOOL: 'The Mehrgarh sequence documents the independent development of Neolithic architecture in South Asia, from simple rectangular structures to complex multi-room compounds with specialized craft areas and communal storage.',
+      ELEMENTARY: 'In ancient Pakistan, people at Mehrgarh built some of the first mud brick houses in South Asia. They also invented dentistry, they drilled teeth over 9,000 years ago!',
+      MIDDLE_SCHOOL: 'Mehrgarh in Pakistan shows the earliest architecture in South Asia, evolving from simple mud brick structures to planned towns with craft workshops and granaries over nearly 4,000 years.',
+      HIGH_SCHOOL: 'The Mehrgarh sequence documents the independent development of Neolithic architecture in South Asia, from simple rectangular structures to complex multiroom compounds with specialized craft areas and communal storage.',
       UNDERGRADUATE: 'Mehrgarh provides crucial evidence for the indigenous development of urbanization in South Asia, with its architectural sequence demonstrating gradual increases in settlement planning, craft specialization, and social stratification.',
-      GRADUATE: 'The Mehrgarh-to-Indus trajectory challenges diffusionist models of civilization, demonstrating independent architectural and urban development through multi-period stratigraphic analysis of building technologies and settlement patterns.',
+      GRADUATE: 'The Mehrgarh to Indus trajectory challenges diffusionist models of civilization, demonstrating independent architectural and urban development through multiperiod stratigraphic analysis of building technologies and settlement patterns.',
       PHD: 'Current research at Mehrgarh employs micromorphological analysis of construction materials and GIS-based spatial analysis to model the long-term co-evolution of architectural technology, agricultural intensification, and social complexity.',
     },
     keyCharacteristics: [
-      'Mud-brick rectangular structures',
+      'Mud brick rectangular structures',
       'Granaries and storage facilities',
       'Craft workshop areas',
-      'Multi-room compounds',
+      'Multiroom compounds',
       'Planned settlement layout',
-      'Proto-urban organization',
+      'Proto urban organization',
     ],
     iconicBuildings: [
-      { name: 'Mehrgarh', location: 'Balochistan, Pakistan', year: 'c. 7000-2500 BCE', lat: 29.37, lng: 67.61 },
+      { name: 'Mehrgarh', location: 'Balochistan, Pakistan', year: 'c. 7000 to 2500 BCE', lat: 29.37, lng: 67.61 },
       { name: 'Rehman Dheri', location: 'Khyber Pakhtunkhwa, Pakistan', year: 'c. 3300 BCE', lat: 31.86, lng: 70.79 },
     ],
     influencedBy: ['ppnb'],
     influenced: ['indian-medieval'],
-    funFact: 'Mehrgarh residents were performing dental surgery with flint-tipped drills nearly 9,000 years ago — the earliest known dentistry in the world!',
+    funFact: 'Mehrgarh residents were performing dental surgery with flint tipped drills nearly 9,000 years ago, the earliest known dentistry in the world!',
   },
   {
     id: 'megalithic',
@@ -223,11 +223,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#708090',
     icon: '⛰️',
     description: {
-      ELEMENTARY: 'Ancient people moved giant stones — some weighing more than elephants — to build amazing circles and tombs like Stonehenge. Nobody used machines, just teamwork and clever engineering!',
+      ELEMENTARY: 'Ancient people moved giant stones, some weighing more than elephants, to build amazing circles and tombs like Stonehenge. Nobody used machines, just teamwork and clever engineering!',
       MIDDLE_SCHOOL: 'The Megalithic era saw the construction of massive stone monuments across Europe and North Africa, including Stonehenge, Newgrange, and thousands of dolmens and stone circles.',
-      HIGH_SCHOOL: 'Megalithic architecture demonstrates sophisticated engineering knowledge including stone quarrying, long-distance transport, astronomical alignment, and corbelled vault construction, predating the Egyptian pyramids by centuries.',
+      HIGH_SCHOOL: 'Megalithic architecture demonstrates sophisticated engineering knowledge including stone quarrying, long distance transport, astronomical alignment, and corbelled vault construction, predating the Egyptian pyramids by centuries.',
       UNDERGRADUATE: 'Megalithic construction across Atlantic Europe reveals interconnected maritime communities sharing architectural knowledge. Monument types include passage graves, standing stones, stone circles, and alignments with complex astronomical orientations.',
-      GRADUATE: 'Megalithic architecture provides evidence of supra-regional networks, shared cosmological frameworks, and competitive monumentality among Neolithic communities, challenging models of isolated development.',
+      GRADUATE: 'Megalithic architecture provides evidence of supra regional networks, shared cosmological frameworks, and competitive monumentality among Neolithic communities, challenging models of isolated development.',
       PHD: 'Current megalithic studies employ Bayesian chronological modeling, landscape phenomenology, and acoustic archaeology to reassess construction sequences, experiential dimensions of monuments, and the social dynamics of collaborative construction.',
     },
     keyCharacteristics: [
@@ -236,16 +236,16 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Passage graves and dolmens',
       'Astronomical alignments',
       'Corbelled vault technology',
-      'Long-distance stone transport',
+      'Long distance stone transport',
     ],
     iconicBuildings: [
-      { name: 'Stonehenge', location: 'Wiltshire, England', year: 'c. 3000-2000 BCE', lat: 51.18, lng: -1.83 },
+      { name: 'Stonehenge', location: 'Wiltshire, England', year: 'c. 3000 to 2000 BCE', lat: 51.18, lng: -1.83 },
       { name: 'Newgrange', location: 'County Meath, Ireland', year: 'c. 3200 BCE', lat: 53.69, lng: -6.48 },
-      { name: 'Carnac Stones', location: 'Brittany, France', year: 'c. 4500-3300 BCE', lat: 47.59, lng: -3.07 },
+      { name: 'Carnac Stones', location: 'Brittany, France', year: 'c. 4500 to 3300 BCE', lat: 47.59, lng: -3.07 },
     ],
     influencedBy: ['catalhoyuk'],
     influenced: ['classical-greek'],
-    funFact: 'Newgrange in Ireland is perfectly aligned so that sunlight floods the inner chamber on the winter solstice — and it was built 500 years before the Great Pyramid!',
+    funFact: 'Newgrange in Ireland is perfectly aligned so that sunlight floods the inner chamber on the winter solstice, and it was built 500 years before the Great Pyramid!',
   },
 
   // ==========================================================================
@@ -263,29 +263,29 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Ancient Chinese builders made huge palaces and cities with walls made of pounded earth! They invented building with wood frames and beautiful curved roofs thousands of years ago.',
       MIDDLE_SCHOOL: 'Ancient Chinese architecture developed rammed earth walls, timber frame construction, and elaborate tile roofs during the Shang, Zhou, and Warring States periods. The Great Wall began during this era.',
-      HIGH_SCHOOL: 'Ancient Chinese architecture established foundational building principles including south-facing orientation, axial symmetry, modular timber framing, and rammed earth construction that would define East Asian building for millennia.',
-      UNDERGRADUATE: 'The Shang through Warring States architectural sequence reveals the development of palatial complexes, ritual bronze-age cities, and defensive wall systems. Cosmological orientation principles (feng shui precursors) governed site planning from the earliest periods.',
-      GRADUATE: 'Ancient Chinese architecture demonstrates the co-evolution of political authority and monumental construction, with palatial and ritual architecture serving as material expressions of cosmological order and dynastic legitimacy.',
+      HIGH_SCHOOL: 'Ancient Chinese architecture established foundational building principles including south facing orientation, axial symmetry, modular timber framing, and rammed earth construction that would define East Asian building for millennia.',
+      UNDERGRADUATE: 'The Shang through Warring States architectural sequence reveals the development of palatial complexes, ritual bronze age cities, and defensive wall systems. Cosmological orientation principles (feng shui precursors) governed site planning from the earliest periods.',
+      GRADUATE: 'Ancient Chinese architecture demonstrates the coevolution of political authority and monumental construction, with palatial and ritual architecture serving as material expressions of cosmological order and dynastic legitimacy.',
       PHD: 'Archaeological research at Erlitou, Yinxu, and Warring States capitals employs GIS modeling and stratigraphic analysis to reconstruct urban morphology and construction techniques, challenging assumptions about the chronology of Chinese architectural innovation.',
     },
     keyCharacteristics: [
       'Rammed earth construction (hangtu)',
-      'Timber frame with mortise-and-tenon joints',
-      'South-facing axial orientation',
+      'Timber frame with mortise and tenon joints',
+      'South facing axial orientation',
       'Courtyard compound planning',
       'Tile roofing systems',
       'Platform foundations (tai)',
       'Defensive walls and moats',
-      'Ritual bronze-age architecture',
+      'Ritual bronze age architecture',
     ],
     iconicBuildings: [
-      { name: 'Erlitou Palace Complex', location: 'Henan, China', year: 'c. 1900-1500 BCE', lat: 34.70, lng: 112.68 },
+      { name: 'Erlitou Palace Complex', location: 'Henan, China', year: 'c. 1900 to 1500 BCE', lat: 34.70, lng: 112.68 },
       { name: 'Yinxu (Shang Capital)', location: 'Anyang, Henan, China', year: 'c. 1300 BCE', lat: 36.12, lng: 114.30 },
       { name: 'Yan Xiadu (Yan Capital)', location: 'Hebei, China', year: 'c. 300 BCE', lat: 39.30, lng: 116.00 },
     ],
     influencedBy: [],
     influenced: ['east-asian-classical', 'korean-classical', 'japanese-classical'],
-    funFact: 'The Shang dynasty capital Yinxu had underground drainage systems and oracle bone inscriptions describing construction rituals — including burying sacrificial offerings under building foundations!',
+    funFact: 'The Shang dynasty capital Yinxu had underground drainage systems and oracle bone inscriptions describing construction rituals, including burying sacrificial offerings under building foundations!',
   },
 
   {
@@ -300,29 +300,29 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Nubians in Sudan built more pyramids than Egypt! Their pyramids are smaller and steeper, and they decorated them with beautiful carvings of kings and queens.',
       MIDDLE_SCHOOL: 'Nubian civilizations built over 200 pyramids at Meroe, more than in all of Egypt! They also created massive temples and developed their own unique building style blending Egyptian and African traditions.',
-      HIGH_SCHOOL: 'Nubian architecture evolved from Egyptian-influenced temples at Jebel Barkal to distinctive Meroitic pyramid forms. The Kingdom of Kush maintained architectural traditions for over 2,000 years along the Upper Nile.',
+      HIGH_SCHOOL: 'Nubian architecture evolved from Egyptian influenced temples at Jebel Barkal to distinctive Meroitic pyramid forms. The Kingdom of Kush maintained architectural traditions for over 2,000 years along the Upper Nile.',
       UNDERGRADUATE: 'Kushite architecture demonstrates creative adaptation of Egyptian building traditions, developing steeper pyramid forms, unique temple layouts, and distinctive decorative programs that merged pharaonic iconography with indigenous African elements.',
-      GRADUATE: 'Nubian architectural development reveals complex cultural exchange between Egypt and sub-Saharan Africa, with Meroitic period innovations in iron-smelting technology influencing construction capabilities and decorative metalwork.',
+      GRADUATE: 'Nubian architectural development reveals complex cultural exchange between Egypt and sub Saharan Africa, with Meroitic period innovations in iron smelting technology influencing construction capabilities and decorative metalwork.',
       PHD: 'Current research employs remote sensing and photogrammetry to document endangered Nubian heritage sites threatened by dam construction, while re-evaluating the independent development of Kushite architectural traditions beyond Egyptian influence.',
     },
     keyCharacteristics: [
-      'Steep-sided pyramids (Meroitic)',
+      'Steep sided pyramids (Meroitic)',
       'Temple complexes (Amun worship)',
       'Sandstone construction',
       'Pylon gateways',
       'Offering chapels attached to pyramids',
       'Royal bath complexes',
-      'Iron-smelting furnace architecture',
-      'Rock-cut tombs',
+      'Iron smelting furnace architecture',
+      'Rock cut tombs',
     ],
     iconicBuildings: [
-      { name: 'Pyramids of Meroe', location: 'Meroe, Sudan', year: 'c. 700-300 BCE', lat: 16.94, lng: 33.75 },
+      { name: 'Pyramids of Meroe', location: 'Meroe, Sudan', year: 'c. 700 to 300 BCE', lat: 16.94, lng: 33.75 },
       { name: 'Temple of Amun at Jebel Barkal', location: 'Karima, Sudan', year: 'c. 1450 BCE', lat: 18.53, lng: 31.83 },
       { name: 'Royal Baths at Meroe', location: 'Meroe, Sudan', year: 'c. 300 BCE', lat: 16.94, lng: 33.75 },
     ],
     influencedBy: ['ancient-egyptian'],
     influenced: ['medieval-ethiopian'],
-    funFact: 'Sudan has more pyramids than Egypt — over 200 at Meroe alone! They were built nearly 1,000 years after Egypt stopped building pyramids, keeping the tradition alive.',
+    funFact: 'Sudan has more pyramids than Egypt, over 200 at Meroe alone! They were built nearly 1,000 years after Egypt stopped building pyramids, keeping the tradition alive.',
   },
 
   {
@@ -336,16 +336,16 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🏯',
     description: {
       ELEMENTARY: 'Ancient peoples in Mexico and Central America built enormous pyramids with steps leading to temples at the top, all without metal tools or wheels!',
-      MIDDLE_SCHOOL: 'Mesoamerican civilizations — Maya, Aztec, Zapotec — built stepped pyramids, ball courts, and planned cities. Teotihuacan had over 100,000 residents by 450 CE.',
+      MIDDLE_SCHOOL: 'Mesoamerican civilizations, Maya, Aztec, Zapotec, built stepped pyramids, ball courts, and planned cities. Teotihuacan had over 100,000 residents by 450 CE.',
       HIGH_SCHOOL: 'Mesoamerican architecture demonstrates independent development of monumental construction, urban planning, and astronomical alignment without Old World technologies like the wheel or iron tools.',
-      UNDERGRADUATE: 'Mesoamerican architectural traditions developed corbel vaults, talud-tablero profiles, astronomical observatories, and sacred cenote complexes. Urban planning at Teotihuacan reveals grid systems comparable to Roman planning.',
-      GRADUATE: 'Mesoamerican architecture embodies cosmological models through orientation, proportion, and spatial sequence. The relationship between architecture and political authority is evident in competitive monument-building programs.',
+      UNDERGRADUATE: 'Mesoamerican architectural traditions developed corbel vaults, talud tablero profiles, astronomical observatories, and sacred cenote complexes. Urban planning at Teotihuacan reveals grid systems comparable to Roman planning.',
+      GRADUATE: 'Mesoamerican architecture embodies cosmological models through orientation, proportion, and spatial sequence. The relationship between architecture and political authority is evident in competitive monument building programs.',
       PHD: 'Current LiDAR surveys have revealed previously unknown Mesoamerican urban networks, fundamentally reshaping understanding of population density, hydraulic engineering, and landscape modification across lowland regions.',
     },
     keyCharacteristics: [
       'Stepped pyramids with temple summits',
       'Ball courts',
-      'Talud-tablero profiles',
+      'Talud tablero profiles',
       'Corbel vault (Maya arch)',
       'Astronomical alignments',
       'Stucco and painted facades',
@@ -359,7 +359,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: [],
     influenced: ['colonial-spanish'],
-    funFact: 'At the spring equinox, shadows on the steps of the Kukulcan pyramid create the illusion of a serpent slithering down — the builders planned this over 1,000 years ago!',
+    funFact: 'At the spring equinox, shadows on the steps of the Kukulcan pyramid create the illusion of a serpent slithering down, the builders planned this over 1,000 years ago!',
   },
 
   {
@@ -372,22 +372,22 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#CD853F',
     icon: '🏔️',
     description: {
-      ELEMENTARY: 'The Inca built incredible stone walls so perfectly fitted that you cannot fit a piece of paper between the blocks — and they used no mortar at all!',
-      MIDDLE_SCHOOL: 'Andean civilizations from Caral to the Inca developed dry-stone masonry, terraced agriculture, and rope bridges across the Andes. Machu Picchu sits at 2,430 meters above sea level.',
-      HIGH_SCHOOL: 'Andean architecture demonstrates remarkable seismic engineering through trapezoidal openings, inward-leaning walls, and precisely fitted polygonal masonry that flexes during earthquakes without mortar.',
-      UNDERGRADUATE: 'Andean architectural development from Chavin to Inca reveals continuous innovation in high-altitude construction, hydraulic engineering, and landscape integration without written language or wheel-based technology.',
+      ELEMENTARY: 'The Inca built incredible stone walls so perfectly fitted that you cannot fit a piece of paper between the blocks, and they used no mortar at all!',
+      MIDDLE_SCHOOL: 'Andean civilizations from Caral to the Inca developed dry stone masonry, terraced agriculture, and rope bridges across the Andes. Machu Picchu sits at 2,430 meters above sea level.',
+      HIGH_SCHOOL: 'Andean architecture demonstrates remarkable seismic engineering through trapezoidal openings, inward leaning walls, and precisely fitted polygonal masonry that flexes during earthquakes without mortar.',
+      UNDERGRADUATE: 'Andean architectural development from Chavin to Inca reveals continuous innovation in high altitude construction, hydraulic engineering, and landscape integration without written language or wheel based technology.',
       GRADUATE: 'Inca architectural standardization through the kancha compound system enabled rapid territorial expansion, while local adaptations reveal negotiations between imperial and regional building traditions.',
       PHD: 'Current research employs 3D scanning and finite element analysis to understand the seismic performance of Inca masonry, revealing sophisticated empirical engineering knowledge encoded in construction practice.',
     },
     keyCharacteristics: [
-      'Dry-fitted polygonal masonry',
+      'Dry fitted polygonal masonry',
       'Trapezoidal doors and windows',
       'Agricultural terracing (andenes)',
-      'Inward-leaning walls (seismic design)',
+      'Inward leaning walls (seismic design)',
       'Kancha compound system',
       'Rope suspension bridges',
       'Hydraulic engineering',
-      'Mountain-integrated siting',
+      'Mountain integrated siting',
     ],
     iconicBuildings: [
       { name: 'Machu Picchu', location: 'Cusco Region, Peru', year: 'c. 1450', lat: -13.16, lng: -72.55 },
@@ -396,7 +396,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: [],
     influenced: [],
-    funFact: 'Sacsayhuaman\'s largest stones weigh over 300 tons and were transported without wheels — the joints are so precise that a razor blade cannot be inserted between them!',
+    funFact: 'Sacsayhuaman\'s largest stones weigh over 300 tons and were transported without wheels, the joints are so precise that a razor blade cannot be inserted between them!',
   },
 
   {
@@ -411,17 +411,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Ancestral Puebloans built amazing cliff dwellings tucked into canyon walls! Mesa Verde has homes built into cliffs hundreds of feet above the ground.',
       MIDDLE_SCHOOL: 'The Ancestral Puebloans (sometimes called Anasazi) built incredible cliff dwellings, pit houses, and great houses. Chaco Canyon had buildings up to 5 stories tall with over 700 rooms!',
-      HIGH_SCHOOL: 'Ancestral Puebloan architecture evolved from pit houses to multi-story stone masonry great houses aligned to astronomical events. The Chaco road system connected communities across hundreds of kilometers.',
+      HIGH_SCHOOL: 'Ancestral Puebloan architecture evolved from pit houses to multistory stone masonry great houses aligned to astronomical events. The Chaco road system connected communities across hundreds of kilometers.',
       UNDERGRADUATE: 'Ancestral Puebloan architecture demonstrates sophisticated understanding of solar geometry, with buildings at Chaco Canyon aligned to solstice and equinox events. Great kivas served as ceremonial and community gathering spaces.',
       GRADUATE: 'Chaco Canyon\'s architectural program reveals complex regional political organization, with great houses functioning as redistribution centers, astronomical observatories, and ritual spaces connected by an engineered road network.',
       PHD: 'Current research employs dendrochronology, archaeoastronomy, and LiDAR to understand construction chronology, timber sourcing networks (some beams transported over 75km), and the relationship between architectural investment and climatic variability.',
     },
     keyCharacteristics: [
       'Cliff dwellings',
-      'Multi-story stone masonry',
+      'Multistory stone masonry',
       'Great houses (pueblos grandes)',
       'Kivas (ceremonial rooms)',
-      'T-shaped doorways',
+      'T shaped doorways',
       'Astronomical alignments',
       'Pit house foundations',
       'Sandstone and adobe construction',
@@ -433,7 +433,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: [],
     influenced: ['colonial-american'],
-    funFact: 'Pueblo Bonito at Chaco Canyon had over 600 rooms, 40 kivas, and its rear wall was perfectly aligned to true north — all built without metal tools or wheels!',
+    funFact: 'Pueblo Bonito at Chaco Canyon had over 600 rooms, 40 kivas, and its rear wall was perfectly aligned to true north, all built without metal tools or wheels!',
   },
 
   {
@@ -447,7 +447,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🏺',
     description: {
       ELEMENTARY: 'The ancient Egyptians built incredible pyramids and temples that still stand after thousands of years! They built for their pharaohs and gods using huge stone blocks.',
-      MIDDLE_SCHOOL: 'Egyptian architecture spans over 3,000 years, from the early pyramids to the great temples of Luxor and Karnak. They developed post-and-lintel construction, obelisks, and massive stone pylons.',
+      MIDDLE_SCHOOL: 'Egyptian architecture spans over 3,000 years, from the early pyramids to the great temples of Luxor and Karnak. They developed postand lintel construction, obelisks, and massive stone pylons.',
       HIGH_SCHOOL: 'Egyptian architecture demonstrates remarkable engineering achievements including pyramid construction, hypostyle halls with papyriform and lotiform columns, and sophisticated understanding of stone masonry and monumental scale.',
       UNDERGRADUATE: 'Ancient Egyptian architecture evolved from mastaba tombs to true pyramids, developed distinctive column orders based on papyrus and lotus plants, and established principles of axial temple planning that influenced Mediterranean architecture.',
       GRADUATE: 'Egyptian architectural development reveals sophisticated understanding of structural engineering, solar orientation, and symbolic geometry. The shift from stepped to true pyramids demonstrates iterative engineering refinement.',
@@ -465,12 +465,12 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     iconicBuildings: [
       { name: 'Great Pyramid of Giza', location: 'Giza, Egypt', year: 'c. 2560 BCE', lat: 29.98, lng: 31.13 },
-      { name: 'Temple of Karnak', location: 'Luxor, Egypt', year: 'c. 2055-100 BCE', lat: 25.72, lng: 32.66 },
+      { name: 'Temple of Karnak', location: 'Luxor, Egypt', year: 'c. 2055 to 100 BCE', lat: 25.72, lng: 32.66 },
       { name: 'Abu Simbel', location: 'Aswan, Egypt', year: 'c. 1264 BCE', lat: 22.34, lng: 31.63 },
     ],
     influencedBy: [],
     influenced: ['classical-greek', 'roman', 'minoan-mycenaean', 'nubian', 'phoenician'],
-    funFact: 'The Great Pyramid was the tallest human-made structure for over 3,800 years!',
+    funFact: 'The Great Pyramid was the tallest human made structure for over 3,800 years!',
   },
 
   {
@@ -484,15 +484,15 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🏛️',
     description: {
       ELEMENTARY: 'In ancient Mesopotamia (modern Iraq), people built huge stepped temples called ziggurats to reach toward the heavens. They also invented the arch!',
-      MIDDLE_SCHOOL: 'Mesopotamian civilizations including Sumerians, Babylonians, and Assyrians developed mud-brick architecture, ziggurats, and early vaulting techniques. The famous Ishtar Gate featured glazed blue bricks.',
+      MIDDLE_SCHOOL: 'Mesopotamian civilizations including Sumerians, Babylonians, and Assyrians developed mud brick architecture, ziggurats, and early vaulting techniques. The famous Ishtar Gate featured glazed blue bricks.',
       HIGH_SCHOOL: 'Mesopotamian architecture pioneered fired brick construction, true arches, and barrel vaults. Palace complexes featured elaborate decorative programs with glazed tiles and carved reliefs depicting royal power.',
-      UNDERGRADUATE: 'Mesopotamian architectural innovation includes the development of mud-brick standardization, bitumen waterproofing, and early structural vaulting. Ziggurat forms influenced religious architecture throughout the ancient Near East.',
+      UNDERGRADUATE: 'Mesopotamian architectural innovation includes the development of mud brick standardization, bitumen waterproofing, and early structural vaulting. Ziggurat forms influenced religious architecture throughout the ancient Near East.',
       GRADUATE: 'Archaeological analysis reveals sophisticated Mesopotamian urban planning including grid systems, drainage infrastructure, and defensive architecture. Decorative programs functioned as political propaganda and religious symbolism.',
       PHD: 'Current research employs remote sensing and digital reconstruction to understand Mesopotamian building techniques and urban morphology. Studies examine the relationship between temple economics and architectural production.',
     },
     keyCharacteristics: [
       'Ziggurats (stepped temple platforms)',
-      'Mud-brick construction',
+      'Mud brick construction',
       'Glazed decorative tiles',
       'Early true arches',
       'Barrel vaults',
@@ -507,7 +507,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['ppnb'],
     influenced: ['ancient-persian', 'roman', 'phoenician'],
-    funFact: 'The Babylonians invented the 360-degree circle, which influenced how we measure arches today!',
+    funFact: 'The Babylonians invented the 360 degree circle, which influenced how we measure arches today!',
   },
 
   {
@@ -521,17 +521,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{26F5}',
     description: {
       ELEMENTARY: 'The Phoenicians were the greatest sailors of the ancient world! They built amazing port cities and King Solomon hired Phoenician builders from Tyre to help build his famous Temple in Jerusalem.',
-      MIDDLE_SCHOOL: 'Phoenician builders from the cities of Tyre and Sidon were famous across the ancient world. King Solomon hired Phoenician craftsmen and Lebanese cedar wood to build the First Temple in Jerusalem (1 Kings 5-7).',
+      MIDDLE_SCHOOL: 'Phoenician builders from the cities of Tyre and Sidon were famous across the ancient world. King Solomon hired Phoenician craftsmen and Lebanese cedar wood to build the First Temple in Jerusalem (1 Kings 5 to 7).',
       HIGH_SCHOOL: 'Phoenician architecture combined Near Eastern and Egyptian traditions with innovations in harbor engineering and maritime infrastructure. Their cedar wood and skilled masons were exported throughout the Mediterranean, most famously to Solomon\'s Temple.',
-      UNDERGRADUATE: 'Phoenician architectural production served commercial and colonial networks, establishing trading posts from Lebanon to Spain. The biblical account of Solomon\'s Temple reflects Phoenician-Israelite architectural exchange, with Tyrian builders providing technical expertise and materials.',
+      UNDERGRADUATE: 'Phoenician architectural production served commercial and colonial networks, establishing trading posts from Lebanon to Spain. The biblical account of Solomon\'s Temple reflects Phoenician Israelite architectural exchange, with Tyrian builders providing technical expertise and materials.',
       GRADUATE: 'Phoenician architecture mediated between Near Eastern and Mediterranean building traditions, transmitting construction technologies through colonial networks. Archaeological evidence at Kition, Motya, and Carthage reveals distinctive harbor, temple, and domestic typologies.',
       PHD: 'Current research examines Phoenician architecture through the lens of colonial encounter and cultural hybridity, analyzing how building traditions transformed through Mediterranean expansion. Underwater archaeology reveals sophisticated harbor engineering previously known only from textual sources.',
     },
     keyCharacteristics: [
-      'Ashlar masonry with header-stretcher technique',
+      'Ashlar masonry with header stretcher technique',
       'Cothon (artificial harbor) engineering',
       'Cedar timber construction',
-      'Proto-Aeolic (palmette) capitals',
+      'Proto Aeolic (palmette) capitals',
       'Tophet sacred precincts',
       'Tripartite temple plans',
       'Maritime infrastructure (quays, breakwaters)',
@@ -544,7 +544,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['mesopotamian', 'ancient-egyptian'],
     influenced: ['classical-greek', 'roman'],
-    funFact: 'The Bible says Solomon\'s Temple was built with Phoenician cedar from Lebanon and Phoenician craftsmen from Tyre \u2014 King Hiram sent his best builders, and the cedar beams were floated down the coast on rafts (1 Kings 5:8-9)!',
+    funFact: 'The Bible says Solomon\'s Temple was built with Phoenician cedar from Lebanon and Phoenician craftsmen from Tyre \u2014 King Hiram sent his best builders, and the cedar beams were floated down the coast on rafts (1 Kings 5:8 to 9)!',
   },
 
   {
@@ -557,15 +557,15 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#4169E1',
     icon: '🐂',
     description: {
-      ELEMENTARY: 'The Minoans built the Palace of Knossos on Crete — a maze-like building so complex it may have inspired the legend of the Minotaur\'s labyrinth!',
-      MIDDLE_SCHOOL: 'Minoan palaces featured light wells, indoor plumbing, and colorful frescoes. Mycenaean citadels like Mycenae had massive stone walls and beehive-shaped tombs.',
-      HIGH_SCHOOL: 'Minoan architecture at Knossos pioneered multi-story palatial complexes with sophisticated drainage systems, light wells, and flexible space planning that anticipated later Mediterranean traditions.',
-      UNDERGRADUATE: 'Minoan and Mycenaean architecture represent distinct but interrelated traditions — open, unfortified Minoan palaces versus massive Mycenaean citadels — reflecting different political and social structures in Aegean Bronze Age.',
-      GRADUATE: 'The Minoan-Mycenaean architectural sequence reveals cultural transmission, adaptation, and hybridization, with Mycenaean adoption and transformation of Minoan spatial concepts informing our understanding of Aegean cultural dynamics.',
+      ELEMENTARY: 'The Minoans built the Palace of Knossos on Crete, a maze like building so complex it may have inspired the legend of the Minotaur\'s labyrinth!',
+      MIDDLE_SCHOOL: 'Minoan palaces featured light wells, indoor plumbing, and colorful frescoes. Mycenaean citadels like Mycenae had massive stone walls and beehive shaped tombs.',
+      HIGH_SCHOOL: 'Minoan architecture at Knossos pioneered multistory palatial complexes with sophisticated drainage systems, light wells, and flexible space planning that anticipated later Mediterranean traditions.',
+      UNDERGRADUATE: 'Minoan and Mycenaean architecture represent distinct but interrelated traditions, open, unfortified Minoan palaces versus massive Mycenaean citadels, reflecting different political and social structures in Aegean Bronze Age.',
+      GRADUATE: 'The Minoan Mycenaean architectural sequence reveals cultural transmission, adaptation, and hybridization, with Mycenaean adoption and transformation of Minoan spatial concepts informing our understanding of Aegean cultural dynamics.',
       PHD: 'Current research employs micro-archaeological methods to reconstruct Minoan palace function, challenging the "palace" designation and examining the relationship between architecture, ritual, and economic administration.',
     },
     keyCharacteristics: [
-      'Multi-story palatial complexes',
+      'Multistory palatial complexes',
       'Light wells and courtyards',
       'Indoor plumbing and drainage',
       'Colorful wall frescoes',
@@ -581,7 +581,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['ancient-egyptian'],
     influenced: ['classical-greek'],
-    funFact: 'The Minoans had flush toilets and running water over 3,500 years ago — luxuries that wouldn\'t return to Europe until the modern era!',
+    funFact: 'The Minoans had flush toilets and running water over 3,500 years ago, luxuries that wouldn\'t return to Europe until the modern era!',
   },
 
   {
@@ -596,8 +596,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Persian Empire built Persepolis, a magnificent palace with giant columns and staircases decorated with carvings of people from all over their empire!',
       MIDDLE_SCHOOL: 'The Achaemenid Persians built Persepolis with 72 enormous columns and stairways carved with representatives of 23 nations. They also invented the qanat underground water system.',
-      HIGH_SCHOOL: 'Achaemenid architecture synthesized elements from across the empire — Egyptian, Mesopotamian, Greek, and Lydian — creating a cosmopolitan imperial style at Persepolis and Susa.',
-      UNDERGRADUATE: 'Persian architectural eclecticism was deliberate political strategy, incorporating conquered peoples\' building traditions to project imperial unity-in-diversity. The Apadana audience hall demonstrates this synthetic approach.',
+      HIGH_SCHOOL: 'Achaemenid architecture synthesized elements from across the empire, Egyptian, Mesopotamian, Greek, and Lydian, creating a cosmopolitan imperial style at Persepolis and Susa.',
+      UNDERGRADUATE: 'Persian architectural eclecticism was deliberate political strategy, incorporating conquered peoples\' building traditions to project imperial unity in diversity. The Apadana audience hall demonstrates this synthetic approach.',
       GRADUATE: 'Achaemenid architecture reveals sophisticated propaganda through architectural quotation, using familiar building elements to communicate imperial power to diverse audiences across the empire.',
       PHD: 'Current research examines Achaemenid construction logistics through analysis of treasury tablets, revealing worker compensation, material sourcing, and the multinational labor force that built Persepolis.',
     },
@@ -612,13 +612,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Glazed brick decoration',
     ],
     iconicBuildings: [
-      { name: 'Persepolis', location: 'Fars Province, Iran', year: 'c. 515-330 BCE', lat: 29.93, lng: 52.89 },
+      { name: 'Persepolis', location: 'Fars Province, Iran', year: 'c. 515 to 330 BCE', lat: 29.93, lng: 52.89 },
       { name: 'Palace of Susa', location: 'Khuzestan, Iran', year: 'c. 521 BCE', lat: 32.19, lng: 48.26 },
       { name: 'Tomb of Cyrus', location: 'Pasargadae, Iran', year: 'c. 530 BCE', lat: 30.20, lng: 53.17 },
     ],
     influencedBy: ['mesopotamian', 'ancient-egyptian'],
     influenced: ['early-islamic', 'ottoman-classical', 'timurid', 'sassanid'],
-    funFact: 'Persepolis was so cosmopolitan that workers from Egypt, Babylon, Greece, and India all contributed their techniques — it was architecture\'s first truly international project!',
+    funFact: 'Persepolis was so cosmopolitan that workers from Egypt, Babylon, Greece, and India all contributed their techniques, it was architecture\'s first truly international project!',
   },
 
   {
@@ -641,7 +641,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     keyCharacteristics: [
       'The three orders: Doric, Ionic, Corinthian',
       'Temples with peristyle colonnades',
-      'Post-and-lintel construction',
+      'Postand lintel construction',
       'Entasis (column curvature)',
       'Optical refinements',
       'Marble construction',
@@ -649,13 +649,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Polychrome decoration',
     ],
     iconicBuildings: [
-      { name: 'Parthenon', location: 'Athens, Greece', year: '447-432 BCE', lat: 37.97, lng: 23.73 },
+      { name: 'Parthenon', location: 'Athens, Greece', year: '447 to 432 BCE', lat: 37.97, lng: 23.73 },
       { name: 'Temple of Hephaestus', location: 'Athens, Greece', year: 'c. 450 BCE', lat: 37.98, lng: 23.72 },
-      { name: 'Erechtheion', location: 'Athens, Greece', year: '421-406 BCE', lat: 37.97, lng: 23.73 },
+      { name: 'Erechtheion', location: 'Athens, Greece', year: '421 to 406 BCE', lat: 37.97, lng: 23.73 },
     ],
     influencedBy: ['ancient-egyptian', 'minoan-mycenaean', 'megalithic'],
     influenced: ['hellenistic', 'roman', 'renaissance', 'neoclassical'],
-    funFact: 'The columns of the Parthenon lean slightly inward - if extended, they would meet about a mile above the building!',
+    funFact: 'The columns of the Parthenon lean slightly inward, if extended, they would meet about a mile above the building!',
   },
 
   {
@@ -671,7 +671,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       ELEMENTARY: 'After Alexander the Great, Greek architecture spread across the world! Buildings got bigger, more dramatic, and mixed Greek ideas with local traditions.',
       MIDDLE_SCHOOL: 'Hellenistic architecture expanded Greek forms to monumental scale across Alexander\'s empire. Libraries, theaters, and planned cities spread from Egypt to Afghanistan.',
       HIGH_SCHOOL: 'Hellenistic architecture broke classical restraint, embracing theatrical effects, colossal scale, and emotional expression. Planned cities like Alexandria established grid systems and civic architecture.',
-      UNDERGRADUATE: 'Hellenistic architecture\'s expansion across diverse regions produced hybrid forms, from Greco-Buddhist architecture in Gandhara to the Library of Alexandria, demonstrating cultural exchange through building.',
+      UNDERGRADUATE: 'Hellenistic architecture\'s expansion across diverse regions produced hybrid forms, from Greco Buddhist architecture in Gandhara to the Library of Alexandria, demonstrating cultural exchange through building.',
       GRADUATE: 'Hellenistic urbanism reveals sophisticated approaches to city planning, public space, and architectural spectacle that directly informed Roman practice and, through it, Western urban tradition.',
       PHD: 'Current research examines Hellenistic architecture\'s role in cultural negotiation across diverse populations, using spatial analysis to understand how architectural form mediated Greek and non-Greek identities.',
     },
@@ -687,12 +687,12 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     iconicBuildings: [
       { name: 'Library of Alexandria', location: 'Alexandria, Egypt', year: 'c. 283 BCE', lat: 31.20, lng: 29.92 },
-      { name: 'Great Altar of Pergamon', location: 'Bergama, Turkey', year: 'c. 180-160 BCE', lat: 39.13, lng: 27.18 },
+      { name: 'Great Altar of Pergamon', location: 'Bergama, Turkey', year: 'c. 180 to 160 BCE', lat: 39.13, lng: 27.18 },
       { name: 'Temple of Apollo at Didyma', location: 'Miletus, Turkey', year: 'c. 300 BCE', lat: 37.39, lng: 27.26 },
     ],
     influencedBy: ['classical-greek', 'ancient-persian'],
     influenced: ['roman', 'renaissance', 'nabataean', 'herodian'],
-    funFact: 'The Pharos Lighthouse of Alexandria was over 100 meters tall — one of the Seven Wonders of the Ancient World and a prototype for all lighthouses!',
+    funFact: 'The Pharos Lighthouse of Alexandria was over 100 meters tall, one of the Seven Wonders of the Ancient World and a prototype for all lighthouses!',
   },
 
   {
@@ -705,19 +705,19 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#E8967A',
     icon: '\u{1F3DB}\uFE0F',
     description: {
-      ELEMENTARY: 'The Nabataeans carved an entire city out of pink rock cliffs! Petra in Jordan has temples, tombs, and a treasury with a facade as tall as a 13-story building.',
+      ELEMENTARY: 'The Nabataeans carved an entire city out of pink rock cliffs! Petra in Jordan has temples, tombs, and a treasury with a facade as tall as a 13 story building.',
       MIDDLE_SCHOOL: 'The Nabataeans carved the spectacular city of Petra from sandstone cliffs in the Jordanian desert. They were water engineering geniuses, channeling flash floods through an elaborate system of dams, cisterns, and aqueducts.',
-      HIGH_SCHOOL: 'Nabataean architecture uniquely combines rock-cut construction with Hellenistic, Egyptian, and Mesopotamian decorative elements. Their hydraulic engineering enabled a thriving desert civilization at the crossroads of incense trade routes.',
-      UNDERGRADUATE: 'Nabataean architecture represents a distinctive synthesis of rock-cut and freestanding construction traditions, with Petra\'s facades demonstrating creative appropriation of Hellenistic and Near Eastern architectural vocabularies for funerary and religious purposes.',
-      GRADUATE: 'Nabataean architectural production reveals a sophisticated trade-based civilization negotiating between Hellenistic, Roman, and Arabian cultural spheres. Recent excavation challenges the assumption that Petra\'s facades are purely funerary, suggesting civic and religious functions.',
+      HIGH_SCHOOL: 'Nabataean architecture uniquely combines rock cut construction with Hellenistic, Egyptian, and Mesopotamian decorative elements. Their hydraulic engineering enabled a thriving desert civilization at the crossroads of incense trade routes.',
+      UNDERGRADUATE: 'Nabataean architecture represents a distinctive synthesis of rock cut and freestanding construction traditions, with Petra\'s facades demonstrating creative appropriation of Hellenistic and Near Eastern architectural vocabularies for funerary and religious purposes.',
+      GRADUATE: 'Nabataean architectural production reveals a sophisticated trade based civilization negotiating between Hellenistic, Roman, and Arabian cultural spheres. Recent excavation challenges the assumption that Petra\'s facades are purely funerary, suggesting civic and religious functions.',
       PHD: 'Current research employs photogrammetry, geological analysis, and hydrological modeling to understand Nabataean construction techniques, water management systems, and the relationship between rock-cut architecture and the geological properties of Nubian sandstone.',
     },
     keyCharacteristics: [
-      'Rock-cut facades and chambers',
+      'Rock cut facades and chambers',
       'Hellenistic-influenced carved decoration',
       'Sophisticated hydraulic engineering',
       'Siq (narrow canyon) processional approach',
-      'Crow-step architectural motifs',
+      'Crow step architectural motifs',
       'Dam and cistern water systems',
       'High Place sacrificial platforms',
       'Polychrome sandstone exploitation',
@@ -725,7 +725,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     iconicBuildings: [
       { name: 'Al-Khazneh (The Treasury)', location: 'Petra, Jordan', year: 'c. 100 BCE', lat: 30.32, lng: 35.45 },
       { name: 'Ad-Deir (The Monastery)', location: 'Petra, Jordan', year: 'c. 50 BCE', lat: 30.33, lng: 35.43 },
-      { name: 'Mada\'in Saleh (Hegra)', location: 'Al-Ula, Saudi Arabia', year: 'c. 1st century CE', lat: 26.79, lng: 37.95 },
+      { name: 'Mada\'in Saleh (Hegra)', location: 'Al Ula, Saudi Arabia', year: 'c. 1st century CE', lat: 26.79, lng: 37.95 },
     ],
     influencedBy: ['hellenistic', 'ancient-persian', 'ancient-egyptian'],
     influenced: ['roman', 'early-christian'],
@@ -746,7 +746,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       MIDDLE_SCHOOL: 'Herod the Great rebuilt the Second Temple in Jerusalem with massive stone walls (including today\'s Western Wall), built Masada fortress atop a desert cliff, and created the artificial harbor at Caesarea Maritima.',
       HIGH_SCHOOL: 'Herodian architecture represents the most ambitious building program in the Roman client kingdom era, fusing Roman engineering with local Judean traditions. The Temple Mount platform remains the largest ancient religious precinct ever built.',
       UNDERGRADUATE: 'Herodian architecture demonstrates the creative synthesis of Roman concrete technology, Hellenistic decorative vocabulary, and Jewish religious requirements. The Temple Mount\'s retaining walls used stones weighing up to 600 tons \u2014 among the largest in antiquity.',
-      GRADUATE: 'Herod\'s building program served political legitimation in a complex client-king relationship with Rome, using architecture to navigate between Hellenistic cultural expectations, Roman imperial power, and Jewish religious sensibilities.',
+      GRADUATE: 'Herod\'s building program served political legitimation in a complex client king relationship with Rome, using architecture to navigate between Hellenistic cultural expectations, Roman imperial power, and Jewish religious sensibilities.',
       PHD: 'Current research employs geophysical survey, archaeometric analysis, and digital reconstruction to understand Herodian construction logistics. Recent tunnel excavations beneath the Temple Mount reveal unprecedented construction techniques for the massive foundation walls.',
     },
     keyCharacteristics: [
@@ -754,15 +754,15 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Artificial harbor engineering (Caesarea)',
       'Roman concrete innovation in Jewish context',
       'Monumental platform construction',
-      'Fortress-palace combinations (Masada, Herodium)',
+      'Fortress palace combinations (Masada, Herodium)',
       'Elaborate water systems in desert settings',
       'Colonnaded streets and porticoes',
       'Jewish ritual bath (mikveh) integration',
     ],
     iconicBuildings: [
       { name: 'Temple Mount / Western Wall', location: 'Jerusalem, Israel', year: 'c. 19 BCE', lat: 31.78, lng: 35.23 },
-      { name: 'Masada Fortress', location: 'Dead Sea, Israel', year: 'c. 37-31 BCE', lat: 31.32, lng: 35.35 },
-      { name: 'Caesarea Maritima Harbor', location: 'Caesarea, Israel', year: 'c. 22-10 BCE', lat: 32.50, lng: 34.89 },
+      { name: 'Masada Fortress', location: 'Dead Sea, Israel', year: 'c. 37 to 31 BCE', lat: 31.32, lng: 35.35 },
+      { name: 'Caesarea Maritima Harbor', location: 'Caesarea, Israel', year: 'c. 22 to 10 BCE', lat: 32.50, lng: 34.89 },
     ],
     influencedBy: ['roman', 'hellenistic'],
     influenced: ['early-christian'],
@@ -781,8 +781,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Romans were master builders who invented concrete! They built huge domes, arches, and aqueducts that brought water to cities. The Colosseum could hold 50,000 people!',
       MIDDLE_SCHOOL: 'Roman architecture combined Greek orders with revolutionary innovations: concrete, true arches, barrel vaults, groin vaults, and domes. This enabled unprecedented spans and interior spaces.',
-      HIGH_SCHOOL: 'Roman architectural innovation centered on opus caementicium (concrete) which enabled vaulted spaces impossible with post-and-lintel construction. The orders became decorative rather than structural, applied to arches and walls.',
-      UNDERGRADUATE: 'Roman architecture developed sophisticated building typologies for civic, religious, and entertainment functions. Engineering innovations in concrete, vaulting, and infrastructure enabled an empire-wide building program.',
+      HIGH_SCHOOL: 'Roman architectural innovation centered on opus caementicium (concrete) which enabled vaulted spaces impossible with postand lintel construction. The orders became decorative rather than structural, applied to arches and walls.',
+      UNDERGRADUATE: 'Roman architecture developed sophisticated building typologies for civic, religious, and entertainment functions. Engineering innovations in concrete, vaulting, and infrastructure enabled an empire wide building program.',
       GRADUATE: 'Roman concrete construction enabled new spatial configurations including the revolutionary interior space of the Pantheon. The integration of Greek aesthetic vocabulary with indigenous structural innovation created a distinctive architectural synthesis.',
       PHD: 'Current research examines Roman concrete composition and durability, construction logistics across the empire, and the social organization of building production. Digital modeling reveals sophisticated understanding of structural behavior.',
     },
@@ -816,21 +816,21 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#B8860B',
     icon: '\u{1F451}',
     description: {
-      ELEMENTARY: 'The Sassanid Persians built enormous palaces with giant arched halls called iwans — some so big you could fit a five-story building inside them!',
-      MIDDLE_SCHOOL: 'Sassanid architecture created massive barrel-vaulted iwans, elaborate stucco decoration, and the first large-scale domes over square rooms using squinches — a technology that influenced both Islamic and Byzantine building.',
+      ELEMENTARY: 'The Sassanid Persians built enormous palaces with giant arched halls called iwans, some so big you could fit a five story building inside them!',
+      MIDDLE_SCHOOL: 'Sassanid architecture created massive barrel vaulted iwans, elaborate stucco decoration, and the first large scale domes over square rooms using squinches, a technology that influenced both Islamic and Byzantine building.',
       HIGH_SCHOOL: 'Sassanid architecture developed the iwan as a monumental architectural form, perfected the squinch transition from square to dome, and created palatial programs that expressed Zoroastrian cosmology and imperial power.',
-      UNDERGRADUATE: 'Sassanid architectural innovation — particularly the squinch dome, the four-iwan plan, and monumental vaulting without centering — provided the structural foundation for Islamic architecture across the Middle East and Central Asia.',
+      UNDERGRADUATE: 'Sassanid architectural innovation, particularly the squinch dome, the four iwan plan, and monumental vaulting without centering, provided the structural foundation for Islamic architecture across the Middle East and Central Asia.',
       GRADUATE: 'Sassanid architecture represents the critical bridge between ancient Near Eastern and Islamic building traditions, with its structural and ornamental systems transmitted through both conquest and cultural continuity.',
       PHD: 'Current research employs structural analysis and archaeometric methods to understand Sassanid vaulting techniques, while reassessing the dynasty\'s architectural legacy as the primary conduit between ancient and Islamic building traditions.',
     },
     keyCharacteristics: [
-      'Monumental barrel-vaulted iwans',
+      'Monumental barrel vaulted iwans',
       'Squinch dome construction',
-      'Four-iwan courtyard plan',
+      'Four iwan courtyard plan',
       'Elaborate stucco decoration',
       'Parabolic arch forms',
       'Rubble and gypsum mortar construction',
-      'Chahar taq (four-arch) fire temple',
+      'Chahar taq (four arch) fire temple',
       'Paradise garden layouts',
     ],
     iconicBuildings: [
@@ -840,7 +840,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['ancient-persian', 'roman'],
     influenced: ['early-islamic', 'byzantine'],
-    funFact: 'The Taq Kasra at Ctesiphon has the largest unreinforced brick arch in the world — 37 meters tall and 26 meters wide — and it\'s been standing for nearly 1,500 years!',
+    funFact: 'The Taq Kasra at Ctesiphon has the largest unreinforced brick arch in the world, 37 meters tall and 26 meters wide, and it\'s been standing for nearly 1,500 years!',
   },
 
   // ==========================================================================
@@ -870,13 +870,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Mosaic decorative programs',
       'Atrium and narthex entry sequences',
       'Spolia (reuse of pagan architectural elements)',
-      'East-facing orientation',
+      'East facing orientation',
       'Catacomb and underground worship spaces',
     ],
     iconicBuildings: [
-      { name: 'Church of the Holy Sepulchre', location: 'Jerusalem, Israel', year: 'c. 326-335 CE', lat: 31.78, lng: 35.23 },
-      { name: 'Church of the Nativity', location: 'Bethlehem, Palestine', year: 'c. 326-339 CE', lat: 31.70, lng: 35.21 },
-      { name: 'Santa Sabina', location: 'Rome, Italy', year: 'c. 422-432 CE', lat: 41.88, lng: 12.48 },
+      { name: 'Church of the Holy Sepulchre', location: 'Jerusalem, Israel', year: 'c. 326 to 335 CE', lat: 31.78, lng: 35.23 },
+      { name: 'Church of the Nativity', location: 'Bethlehem, Palestine', year: 'c. 326 to 339 CE', lat: 31.70, lng: 35.21 },
+      { name: 'Santa Sabina', location: 'Rome, Italy', year: 'c. 422 to 432 CE', lat: 41.88, lng: 12.48 },
     ],
     influencedBy: ['roman', 'herodian', 'nabataean'],
     influenced: ['byzantine', 'romanesque', 'medieval-ethiopian', 'crusader'],
@@ -897,15 +897,15 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '☦️',
     description: {
       ELEMENTARY: 'Byzantine builders created churches with beautiful golden domes and glittering mosaics inside. The Hagia Sophia has a dome so big it looks like it\'s floating!',
-      MIDDLE_SCHOOL: 'Byzantine architecture developed the pendentive dome, enabling circular domes over square bases. Churches featured central-plan layouts, extensive mosaic decoration, and iconostasis screens.',
-      HIGH_SCHOOL: 'Byzantine architectural innovation centered on the pendentive - triangular sections that transition from square walls to circular domes. This structural solution enabled vast domed interiors filled with mosaic imagery.',
+      MIDDLE_SCHOOL: 'Byzantine architecture developed the pendentive dome, enabling circular domes over square bases. Churches featured central plan layouts, extensive mosaic decoration, and iconostasis screens.',
+      HIGH_SCHOOL: 'Byzantine architectural innovation centered on the pendentive, triangular sections that transition from square walls to circular domes. This structural solution enabled vast domed interiors filled with mosaic imagery.',
       UNDERGRADUATE: 'Byzantine architecture synthesized Roman structural technology with Eastern mysticism, creating spaces designed for liturgical function and theological symbolism. The centralized plan reflected cosmic and hierarchical meanings.',
       GRADUATE: 'Byzantine architectural development reveals sophisticated understanding of structural forces, light manipulation, and symbolic geometry. The relationship between architectural form and liturgical practice shaped Eastern Orthodox church design.',
       PHD: 'Current scholarship examines Byzantine construction techniques through structural analysis and material science, the transmission of architectural knowledge through workshop traditions, and the political dimensions of imperial building programs.',
     },
     keyCharacteristics: [
       'Pendentive domes',
-      'Central-plan churches',
+      'Central plan churches',
       'Mosaic decoration',
       'Iconostasis screens',
       'Multiple domes',
@@ -936,7 +936,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       ELEMENTARY: 'Chinese, Japanese, and Korean builders created beautiful wooden temples and palaces with curved roofs that sweep up at the corners like birds taking flight!',
       MIDDLE_SCHOOL: 'East Asian architecture developed sophisticated timber frame systems, curved tile roofs, and modular bracket sets (dougong). The Great Wall of China stretches over 21,000 km!',
       HIGH_SCHOOL: 'East Asian classical architecture is based on standardized timber frame construction with complex bracket sets that transfer roof loads without nails. Feng shui principles governed site planning.',
-      UNDERGRADUATE: 'The Chinese timber frame tradition, codified in the Yingzao Fashi (1103), represents one of the most systematic pre-industrial building technologies, with standardized modules enabling rapid construction across the empire.',
+      UNDERGRADUATE: 'The Chinese timber frame tradition, codified in the Yingzao Fashi (1103), represents one of the most systematic preindustrial building technologies, with standardized modules enabling rapid construction across the empire.',
       GRADUATE: 'East Asian architectural transmission from China to Korea and Japan involved selective adoption and transformation, with each culture developing distinctive interpretations of shared structural principles.',
       PHD: 'Current research employs dendrochronology and structural analysis to date and understand surviving timber structures, while digital reconstruction reveals buildings documented in historical treatises.',
     },
@@ -971,17 +971,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F549}\uFE0F',
     description: {
       ELEMENTARY: 'Indian temple builders carved entire temples from single rocks and covered them with hundreds of sculptures of gods, dancers, and mythical creatures!',
-      MIDDLE_SCHOOL: 'Medieval Indian architecture produced magnificent Hindu, Buddhist, and Jain temples with intricate carvings, towering spires (shikharas), and rock-cut cave temples like Ajanta and Ellora.',
+      MIDDLE_SCHOOL: 'Medieval Indian architecture produced magnificent Hindu, Buddhist, and Jain temples with intricate carvings, towering spires (shikharas), and rock cut cave temples like Ajanta and Ellora.',
       HIGH_SCHOOL: 'Indian temple architecture developed two major traditions \u2014 the northern Nagara style with curvilinear towers and the southern Dravida style with stepped pyramidal towers, both expressing cosmic symbolism.',
       UNDERGRADUATE: 'Indian medieval architecture reflects the intersection of religious philosophy and building practice, with temple forms conceived as cosmic diagrams (mandalas) and sculptures serving as theological narratives.',
       GRADUATE: 'Regional temple architecture reveals sophisticated understanding of structural engineering, as demonstrated by the cantilever and corbel systems at Khajuraho and the monolithic Kailasa temple at Ellora.',
       PHD: 'Current research examines Silpa Shastra treatises alongside built remains, investigating the relationship between theoretical prescriptions and construction practice in Indian temple architecture.',
     },
     keyCharacteristics: [
-      'Rock-cut cave temples',
+      'Rock cut cave temples',
       'Shikhara tower (northern)',
       'Vimana tower (southern)',
-      'Mandala-based planning',
+      'Mandala based planning',
       'Dense sculptural programs',
       'Corbelled construction',
       'Gopuram gateway towers',
@@ -990,11 +990,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     iconicBuildings: [
       { name: 'Kailasa Temple, Ellora', location: 'Maharashtra, India', year: 'c. 760 CE', lat: 20.03, lng: 75.18 },
       { name: 'Kandariya Mahadeva', location: 'Khajuraho, India', year: 'c. 1030 CE', lat: 24.85, lng: 79.92 },
-      { name: 'Ajanta Caves', location: 'Maharashtra, India', year: 'c. 200 BCE-600 CE', lat: 20.55, lng: 75.70 },
+      { name: 'Ajanta Caves', location: 'Maharashtra, India', year: 'c. 200 BCE 600 CE', lat: 20.55, lng: 75.70 },
     ],
     influencedBy: ['early-indus'],
     influenced: ['southeast-asian-classical', 'mughal'],
-    funFact: 'The Kailasa Temple at Ellora was carved top-down from a single basalt cliff \u2014 removing an estimated 200,000 tons of rock by hand!',
+    funFact: 'The Kailasa Temple at Ellora was carved top down from a single basalt cliff \u2014 removing an estimated 200,000 tons of rock by hand!',
   },
 
   {
@@ -1017,9 +1017,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     keyCharacteristics: [
       'Temple mountains (prasat)',
       'Massive hydraulic infrastructure',
-      'Hindu-Buddhist cosmological planning',
+      'Hindu Buddhist cosmological planning',
       'Laterite and sandstone construction',
-      'Bas-relief narrative programs',
+      'Bas relief narrative programs',
       'Stupa and prang forms',
       'Concentric gallery plans',
       'Tropical climate adaptation',
@@ -1048,7 +1048,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       MIDDLE_SCHOOL: 'Korean architecture from the Three Kingdoms through the Joseon Dynasty developed distinctive timber frame buildings with elegant curved roofs, ondol underfloor heating, and harmonious integration with mountain landscapes.',
       HIGH_SCHOOL: 'Korean classical architecture adapted Chinese timber frame principles while developing distinctive characteristics: gentler roof curves, ondol radiant heating, and naturalistic site planning that emphasized harmony with terrain rather than imposing geometric order.',
       UNDERGRADUATE: 'Korean architecture reveals selective adoption of Chinese building systems, developing unique expressions in bracket set design (jusimpo vs. dapo), naturalistic garden aesthetics, and the integration of Confucian spatial hierarchy with indigenous landscape traditions.',
-      GRADUATE: 'Korean architectural development demonstrates the creative tension between Chinese canonical forms and indigenous sensibilities, with Joseon-era Neo-Confucian spatial programs producing distinctive typologies for education (seowon) and governance.',
+      GRADUATE: 'Korean architectural development demonstrates the creative tension between Chinese canonical forms and indigenous sensibilities, with Joseon era Neo Confucian spatial programs producing distinctive typologies for education (seowon) and governance.',
       PHD: 'Current research examines Korean architectural identity through the lens of cross-cultural transmission, investigating how Korean builders transformed Chinese structural systems and spatial concepts while developing unique solutions to peninsula-specific environmental and cultural conditions.',
     },
     keyCharacteristics: [
@@ -1059,7 +1059,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Bracket sets (jusimpo, dapo)',
       'Stone foundations with timber frames',
       'Hanok courtyard houses',
-      'Mountain-harmonized siting (pungsu)',
+      'Mountain harmonized siting (pungsu)',
     ],
     iconicBuildings: [
       { name: 'Gyeongbokgung Palace', location: 'Seoul, South Korea', year: '1395 (rebuilt 1867)', lat: 37.58, lng: 126.98 },
@@ -1068,7 +1068,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['east-asian-classical', 'ancient-chinese'],
     influenced: ['japanese-classical'],
-    funFact: 'Changdeokgung Palace\'s Secret Garden has 300-year-old trees and follows the natural terrain so perfectly that almost no earth was moved during construction!',
+    funFact: 'Changdeokgung Palace\'s Secret Garden has 300 year old trees and follows the natural terrain so perfectly that almost no earth was moved during construction!',
   },
 
   {
@@ -1082,9 +1082,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u26E9\uFE0F',
     description: {
       ELEMENTARY: 'Japanese builders created beautiful wooden temples and tea houses! They used paper walls that slide open, tatami mat floors, and surrounded buildings with peaceful gardens.',
-      MIDDLE_SCHOOL: 'Japanese architecture evolved from Chinese-inspired temple complexes to uniquely Japanese forms: the spare elegance of tea houses, the dramatic castles of feudal lords, and serene Zen rock gardens.',
+      MIDDLE_SCHOOL: 'Japanese architecture evolved from Chinese inspired temple complexes to uniquely Japanese forms: the spare elegance of tea houses, the dramatic castles of feudal lords, and serene Zen rock gardens.',
       HIGH_SCHOOL: 'Japanese classical architecture developed distinctive spatial concepts including ma (negative space), wabi-sabi (beauty in imperfection), and shakkei (borrowed scenery), creating buildings that dissolve boundaries between interior and landscape.',
-      UNDERGRADUATE: 'Japanese architecture demonstrates progressive refinement from Nara-period Chinese temple emulation through Heian aristocratic shinden-zukuri to Muromachi tea house aesthetics, revealing a trajectory toward spatial economy and material honesty that anticipates modernism.',
+      UNDERGRADUATE: 'Japanese architecture demonstrates progressive refinement from Nara period Chinese temple emulation through Heian aristocratic shinden zukuri to Muromachi tea house aesthetics, revealing a trajectory toward spatial economy and material honesty that anticipates modernism.',
       GRADUATE: 'Japanese architectural development reveals the productive tension between continental imports and indigenous aesthetics, with the tea house tradition\'s emphasis on natural materials, asymmetry, and experiential simplicity achieving theoretical significance for modern architecture.',
       PHD: 'Current scholarship examines Japanese architectural concepts through cross-cultural frameworks, analyzing how Western modernists\' selective appropriation of Japanese spatial ideas shaped international discourse while often decontextualizing their Buddhist and Shinto origins.',
     },
@@ -1096,7 +1096,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Castle architecture (tenshu)',
       'Zen rock gardens (karesansui)',
       'Engawa transitional spaces',
-      'Post-and-beam with minimal walls',
+      'Postand beam with minimal walls',
     ],
     iconicBuildings: [
       { name: 'Kinkaku-ji (Golden Pavilion)', location: 'Kyoto, Japan', year: '1397 (rebuilt 1955)', lat: 35.04, lng: 135.73 },
@@ -1105,7 +1105,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['east-asian-classical', 'korean-classical'],
     influenced: ['arts-and-crafts', 'international-style', 'metabolism', 'meiji-western', 'scandinavian-modernism'],
-    funFact: 'Bruno Taut called Katsura Imperial Villa "the most Japanese of all Japanese buildings" — its modular grid, clean lines, and flowing spaces inspired the entire modern architecture movement!',
+    funFact: 'Bruno Taut called Katsura Imperial Villa "the most Japanese of all Japanese buildings", its modular grid, clean lines, and flowing spaces inspired the entire modern architecture movement!',
   },
 
   {
@@ -1118,22 +1118,22 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#4A3728',
     icon: '\u26EA',
     description: {
-      ELEMENTARY: 'Viking builders created magical-looking wooden churches with dragon heads on the roofs! These stave churches look like they belong in a fairy tale.',
-      MIDDLE_SCHOOL: 'Norse stave churches are entirely wooden structures with vertical posts (staves), dragon-head carvings, and tiered roofs. Only 28 survive in Norway, though hundreds once existed across Scandinavia.',
+      ELEMENTARY: 'Viking builders created magical looking wooden churches with dragon heads on the roofs! These stave churches look like they belong in a fairy tale.',
+      MIDDLE_SCHOOL: 'Norse stave churches are entirely wooden structures with vertical posts (staves), dragon head carvings, and tiered roofs. Only 28 survive in Norway, though hundreds once existed across Scandinavia.',
       HIGH_SCHOOL: 'Stave church architecture represents the fusion of Viking woodworking traditions with Christian church planning, producing uniquely Scandinavian structures featuring mast construction, carved portals, and tiered silhouettes.',
-      UNDERGRADUATE: 'Norse stave churches demonstrate the adaptation of pre-Christian timber construction techniques to ecclesiastical function, with raised sill construction, free-standing internal posts, and dragon-carved portals revealing the synthesis of pagan and Christian symbolism.',
+      UNDERGRADUATE: 'Norse stave churches demonstrate the adaptation of pre Christian timber construction techniques to ecclesiastical function, with raised sill construction, free standing internal posts, and dragon carved portals revealing the synthesis of pagan and Christian symbolism.',
       GRADUATE: 'Stave church architecture reveals the negotiation between indigenous Norse building traditions and imported Romanesque forms, with structural solutions for tall timber construction anticipating later frame engineering principles.',
       PHD: 'Dendrochronological dating and structural analysis of surviving stave churches challenge earlier evolutionary typologies, revealing more complex development patterns and sophisticated understanding of timber preservation through tar treatment and ventilation.',
     },
     keyCharacteristics: [
       'Vertical post (stave) construction',
-      'Multi-tiered roofs',
-      'Dragon-head and serpent carvings',
+      'Multitiered roofs',
+      'Dragon head and serpent carvings',
       'Carved portal doorways',
       'Viking/Norse decorative motifs',
       'Raised sill foundations',
-      'Tar-preserved timber',
-      'Free-standing interior mast system',
+      'Tar preserved timber',
+      'Free standing interior mast system',
     ],
     iconicBuildings: [
       { name: 'Borgund Stave Church', location: 'Laerdal, Norway', year: 'c. 1180', lat: 61.05, lng: 7.81 },
@@ -1142,7 +1142,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['romanesque'],
     influenced: ['gothic', 'scandinavian-modernism'],
-    funFact: 'Of the estimated 1,000+ stave churches once built across Scandinavia, only 28 survive — all in Norway. The wood was preserved by coating it with tar made from pine trees!',
+    funFact: 'Of the estimated 1,000+ stave churches once built across Scandinavia, only 28 survive, all in Norway. The wood was preserved by coating it with tar made from pine trees!',
   },
 
   {
@@ -1156,14 +1156,14 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3F0}',
     description: {
       ELEMENTARY: 'West African kingdoms built enormous mosques from mud and great cities with walls longer than the Great Wall of China! The city of Benin amazed European visitors.',
-      MIDDLE_SCHOOL: 'West African kingdoms created distinctive Sudano-Sahelian architecture using mud brick and timber scaffolding (toron). Timbuktu\'s mosques, Benin City\'s walls, and Ashanti palace architecture showcased African engineering brilliance.',
-      HIGH_SCHOOL: 'West African architectural traditions developed the Sudano-Sahelian style with its distinctive timber-reinforced mud-brick construction, producing monumental mosques, palaces, and city walls adapted to savanna and Sahel climates.',
-      UNDERGRADUATE: 'West African kingdom architecture reveals sophisticated urban planning and environmental adaptation, with Benin City\'s moat-and-wall system, Timbuktu\'s scholarly quarter organization, and Ashanti courtyard palaces demonstrating diverse approaches to political and social space.',
+      MIDDLE_SCHOOL: 'West African kingdoms created distinctive Sudano Sahelian architecture using mud brick and timber scaffolding (toron). Timbuktu\'s mosques, Benin City\'s walls, and Ashanti palace architecture showcased African engineering brilliance.',
+      HIGH_SCHOOL: 'West African architectural traditions developed the Sudano Sahelian style with its distinctive timber reinforced mud brick construction, producing monumental mosques, palaces, and city walls adapted to savanna and Sahel climates.',
+      UNDERGRADUATE: 'West African kingdom architecture reveals sophisticated urban planning and environmental adaptation, with Benin City\'s moat and wall system, Timbuktu\'s scholarly quarter organization, and Ashanti courtyard palaces demonstrating diverse approaches to political and social space.',
       GRADUATE: 'The architectural production of West African kingdoms challenges diffusionist narratives, demonstrating independent development of monumental construction, urban infrastructure, and environmental engineering adapted to specific ecological and political conditions.',
       PHD: 'Current research employs archaeometric analysis and oral historical traditions to reconstruct West African building techniques, while community-based conservation programs address the preservation of endangered earthen architecture heritage.',
     },
     keyCharacteristics: [
-      'Sudano-Sahelian mud-brick mosques',
+      'Sudano Sahelian mud brick mosques',
       'Timber scaffolding (toron) system',
       'Banco (mud plaster) construction',
       'Massive earthen city walls',
@@ -1179,7 +1179,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['early-islamic'],
     influenced: ['african-kingdoms'],
-    funFact: 'Benin City\'s walls and moats extended over 16,000 km in total — four times the length of the Great Wall of China — making it the largest earthwork in the world!',
+    funFact: 'Benin City\'s walls and moats extended over 16,000 km in total, four times the length of the Great Wall of China, making it the largest earthwork in the world!',
   },
 
   {
@@ -1192,7 +1192,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#008B8B',
     icon: '\u{1F3DD}\uFE0F',
     description: {
-      ELEMENTARY: 'Polynesian people built amazing meeting houses, stone temples called marae, and navigated the Pacific Ocean using star knowledge — even their boats were engineering marvels!',
+      ELEMENTARY: 'Polynesian people built amazing meeting houses, stone temples called marae, and navigated the Pacific Ocean using star knowledge, even their boats were engineering marvels!',
       MIDDLE_SCHOOL: 'Polynesian architecture includes carved meeting houses (wharenui) in New Zealand, stone temple platforms (marae/heiau) across the Pacific, and ceremonial centers aligned to astronomical events.',
       HIGH_SCHOOL: 'Polynesian architectural traditions developed across the Pacific, producing distinctive forms including Maori wharenui with carved ancestral imagery, Rapa Nui moai platforms, and Hawaiian heiau temple complexes.',
       UNDERGRADUATE: 'Polynesian architecture demonstrates sophisticated environmental adaptation and cosmological expression across thousands of Pacific islands, with building traditions encoding genealogical, astronomical, and navigational knowledge through spatial organization and carved decoration.',
@@ -1206,7 +1206,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Moai and ahu platforms (Rapa Nui)',
       'Astronomical orientation',
       'Carved ancestral imagery',
-      'Post-and-beam tropical construction',
+      'Postand beam tropical construction',
       'Navigational architecture (canoe houses)',
     ],
     iconicBuildings: [
@@ -1216,7 +1216,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: [],
     influenced: [],
-    funFact: 'The Maori wharenui (meeting house) is considered a living ancestor — the ridgepole is the spine, the rafters are ribs, and entering the doorway is like entering the body of a forebear!',
+    funFact: 'The Maori wharenui (meeting house) is considered a living ancestor, the ridgepole is the spine, the rafters are ribs, and entering the doorway is like entering the body of a forebear!',
   },
 
   {
@@ -1230,14 +1230,14 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3F0}',
     description: {
       ELEMENTARY: 'Great Zimbabwe was a massive stone city built without any mortar or cement! The walls are 11 meters tall and the stones fit together so perfectly they\'ve stood for 800 years.',
-      MIDDLE_SCHOOL: 'Great Zimbabwe was the capital of a powerful kingdom in southern Africa. Its dry-stone walls, conical towers, and intricate chevron patterns were built by skilled African masons without mortar.',
-      HIGH_SCHOOL: 'Great Zimbabwe\'s architectural achievement includes free-standing dry-stone walls up to 11 meters tall, sophisticated drainage systems, and decorative stone courses, demonstrating advanced indigenous African engineering.',
+      MIDDLE_SCHOOL: 'Great Zimbabwe was the capital of a powerful kingdom in southern Africa. Its dry stone walls, conical towers, and intricate chevron patterns were built by skilled African masons without mortar.',
+      HIGH_SCHOOL: 'Great Zimbabwe\'s architectural achievement includes free standing dry stone walls up to 11 meters tall, sophisticated drainage systems, and decorative stone courses, demonstrating advanced indigenous African engineering.',
       UNDERGRADUATE: 'Great Zimbabwe\'s architecture reveals a wealthy Shona civilization controlling gold and ivory trade routes between the interior and the Indian Ocean coast. Its building techniques represent independent African engineering innovation.',
       GRADUATE: 'Great Zimbabwe\'s architectural program reflects political organization through spatial hierarchy, with the Hill Complex (royal/ritual), Great Enclosure (elite residential), and Valley Ruins (general population) demonstrating stratified urban planning.',
       PHD: 'Post-colonial reassessment of Great Zimbabwe challenges colonial-era attributions to non-African builders, employing archaeometric analysis to demonstrate indigenous Shona authorship and examining the site\'s role in contemporary national identity.',
     },
     keyCharacteristics: [
-      'Dry-stone masonry (no mortar)',
+      'Dry stone masonry (no mortar)',
       'Freestanding curved walls',
       'Conical towers',
       'Chevron and herringbone decoration',
@@ -1266,22 +1266,22 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#4682B4',
     icon: '\u{1F54C}',
     description: {
-      ELEMENTARY: 'The Seljuk Turks built beautiful mosques and inns along trade routes called caravanserais — like hotels for travelers crossing the desert with their camels!',
-      MIDDLE_SCHOOL: 'Seljuk architecture introduced the four-iwan mosque plan, elaborate brick decoration, and caravanserais (roadside inns) along the Silk Road. Their carved stone portals are masterpieces of Islamic art.',
-      HIGH_SCHOOL: 'Seljuk architecture established distinctive forms including the four-iwan courtyard mosque, monumental carved stone portals, and geometric brick patterning that bridged Central Asian and Anatolian building traditions.',
-      UNDERGRADUATE: 'Seljuk architectural innovation systematized the four-iwan plan, developed the muqarnas portal, and established the caravanserai as an architectural type, creating infrastructure that physically connected the Islamic world along trade routes.',
+      ELEMENTARY: 'The Seljuk Turks built beautiful mosques and inns along trade routes called caravanserais, like hotels for travelers crossing the desert with their camels!',
+      MIDDLE_SCHOOL: 'Seljuk architecture introduced the four iwan mosque plan, elaborate brick decoration, and caravanserais (roadside inns) along the Silk Road. Their carved stone portals are masterpieces of Islamic art.',
+      HIGH_SCHOOL: 'Seljuk architecture established distinctive forms including the four iwan courtyard mosque, monumental carved stone portals, and geometric brick patterning that bridged Central Asian and Anatolian building traditions.',
+      UNDERGRADUATE: 'Seljuk architectural innovation systematized the four iwan plan, developed the muqarnas portal, and established the caravanserai as an architectural type, creating infrastructure that physically connected the Islamic world along trade routes.',
       GRADUATE: 'Seljuk architecture represents the critical conduit between Central Asian Turkish and Anatolian building traditions, synthesizing Persian, Arabic, and Turkish elements into forms that directly informed both Ottoman and Timurid architecture.',
       PHD: 'Current research examines Seljuk architecture through analysis of workshop traditions, stone-carving techniques, and patronage networks, revealing how architectural production facilitated cultural integration across newly conquered territories.',
     },
     keyCharacteristics: [
-      'Four-iwan courtyard mosques',
+      'Four iwan courtyard mosques',
       'Monumental carved stone portals',
       'Geometric brick decoration',
       'Caravanserais (hans)',
       'Cylindrical minarets',
       'Muqarnas hood portals',
       'Medrese (theological school) architecture',
-      'Turquoise-glazed tilework',
+      'Turquoise glazed tilework',
     ],
     iconicBuildings: [
       { name: 'Divri\u011Fi Great Mosque', location: 'Sivas, Turkey', year: '1228-1229', lat: 39.37, lng: 38.12 },
@@ -1304,20 +1304,20 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3F0}',
     description: {
       ELEMENTARY: 'Great Zimbabwe was a massive stone city in Africa with walls 11 meters tall, built without any mortar \u2014 the stones just fit together perfectly!',
-      MIDDLE_SCHOOL: 'African kingdoms built impressive structures: Great Zimbabwe\'s stone enclosures, Timbuktu\'s mud-brick mosques, and Benin City\'s enormous walls.',
-      HIGH_SCHOOL: 'Pre-colonial African architecture demonstrates diverse building traditions adapted to local materials and climates, from the dry-stone masonry of Great Zimbabwe to the Sudano-Sahelian mud-brick mosques of Mali.',
+      MIDDLE_SCHOOL: 'African kingdoms built impressive structures: Great Zimbabwe\'s stone enclosures, Timbuktu\'s mud brick mosques, and Benin City\'s enormous walls.',
+      HIGH_SCHOOL: 'Precolonial African architecture demonstrates diverse building traditions adapted to local materials and climates, from the dry stone masonry of Great Zimbabwe to the Sudano Sahelian mud brick mosques of Mali.',
       UNDERGRADUATE: 'African architectural traditions challenge Eurocentric narratives of building history, demonstrating sophisticated engineering, urban planning, and symbolic expression in diverse materials.',
-      GRADUATE: 'Great Zimbabwe, Kilwa, and Timbuktu reveal transcontinental trade networks through architectural evidence \u2014 imported materials, shared building techniques, and hybrid forms reflecting Indian Ocean and trans-Saharan connections.',
+      GRADUATE: 'Great Zimbabwe, Kilwa, and Timbuktu reveal transcontinental trade networks through architectural evidence \u2014 imported materials, shared building techniques, and hybrid forms reflecting Indian Ocean and trans Saharan connections.',
       PHD: 'Current research employs archaeometric analysis to challenge colonial-era dating and attribution of African monumental architecture, while digital documentation preserves endangered earthen heritage structures.',
     },
     keyCharacteristics: [
-      'Dry-stone masonry (Great Zimbabwe)',
-      'Sudano-Sahelian mud-brick mosques',
+      'Dry stone masonry (Great Zimbabwe)',
+      'Sudano Sahelian mud brick mosques',
       'Earthen construction (banco/adobe)',
       'Coral stone construction (Swahili coast)',
       'Conical towers and chevron decoration',
       'Organic urban planning',
-      'Climate-adapted ventilation',
+      'Climate adapted ventilation',
       'Symbolic geometric decoration',
     ],
     iconicBuildings: [
@@ -1342,20 +1342,20 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Ethiopian builders carved entire churches from solid rock! They dug down from the top, creating buildings without ever stacking stones - like sculpting giant sculptures.',
       MIDDLE_SCHOOL: 'During the Zagwe Dynasty, Ethiopian masons carved 11 monolithic churches at Lalibela from living rock. Using only hand tools, they created complete buildings by removing stone from top to bottom.',
-      HIGH_SCHOOL: 'Medieval Ethiopian architecture pioneered subtractive construction - creating buildings by carving away material rather than adding it. The rock-cut churches demonstrate sophisticated structural understanding and spiritual symbolism.',
-      UNDERGRADUATE: 'Zagwe Dynasty architecture at Lalibela represents a unique architectural paradigm where structure and ornament are inseparable from the parent rock. The top-down carving method required precise geometric planning and structural foresight.',
-      GRADUATE: 'Ethiopian rock-cut architecture reveals sophisticated engineering adapted to volcanic basalt, with excavation trenches serving structural, ceremonial, and drainage functions. Axumite architectural influences merged with Byzantine Christian symbolism.',
+      HIGH_SCHOOL: 'Medieval Ethiopian architecture pioneered subtractive construction, creating buildings by carving away material rather than adding it. The rock cut churches demonstrate sophisticated structural understanding and spiritual symbolism.',
+      UNDERGRADUATE: 'Zagwe Dynasty architecture at Lalibela represents a unique architectural paradigm where structure and ornament are inseparable from the parent rock. The top down carving method required precise geometric planning and structural foresight.',
+      GRADUATE: 'Ethiopian rock cut architecture reveals sophisticated engineering adapted to volcanic basalt, with excavation trenches serving structural, ceremonial, and drainage functions. Axumite architectural influences merged with Byzantine Christian symbolism.',
       PHD: 'Current scholarship examines Lalibela\'s construction through structural geology, questions dating methodologies, and analyzes the churches as embodiments of New Jerusalem theology. Recent photogrammetry reveals construction sequence and planning systems.',
     },
     keyCharacteristics: [
-      'Monolithic rock-cut churches',
-      'Top-down carving method',
+      'Monolithic rock cut churches',
+      'Top down carving method',
       'Subtractive architecture',
       'Excavation trenches and courtyards',
       'Greek cross and cruciform plans',
       'Axumite architectural influence',
       'Ethiopian Christian symbolism',
-      'Seismic-resistant construction',
+      'Seismic resistant construction',
     ],
     iconicBuildings: [
       { name: 'Biete Ghiorgis (Church of St. George)', location: 'Lalibela, Ethiopia', year: 'c. 1200', lat: 12.03, lng: 39.04 },
@@ -1364,7 +1364,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['byzantine'],
     influenced: [],
-    funFact: 'Biete Ghiorgis is carved 12 meters deep into the ground - over 3,400 cubic meters of rock was excavated around it without using explosives!',
+    funFact: 'Biete Ghiorgis is carved 12 meters deep into the ground, over 3,400 cubic meters of rock was excavated around it without using explosives!',
   },
 
   {
@@ -1378,9 +1378,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '⛪',
     description: {
       ELEMENTARY: 'Romanesque churches look like castles with their thick stone walls and round arches. They were built to last forever and protect holy treasures inside!',
-      MIDDLE_SCHOOL: 'Romanesque architecture is characterized by massive stone construction, round arches, barrel and groin vaults, and fortress-like appearance. Churches featured thick walls, small windows, and towers.',
+      MIDDLE_SCHOOL: 'Romanesque architecture is characterized by massive stone construction, round arches, barrel and groin vaults, and fortress like appearance. Churches featured thick walls, small windows, and towers.',
       HIGH_SCHOOL: 'Romanesque architecture developed systematic approaches to stone vaulting, enabling fireproof church construction. The pilgrimage church typology emerged with ambulatories, radiating chapels, and elaborate sculptural programs.',
-      UNDERGRADUATE: 'Romanesque architecture marks the first pan-European architectural movement since Rome, developing regional variations while sharing structural vocabulary. Sculptural programs at portals functioned as theological instruction.',
+      UNDERGRADUATE: 'Romanesque architecture marks the first pan European architectural movement since Rome, developing regional variations while sharing structural vocabulary. Sculptural programs at portals functioned as theological instruction.',
       GRADUATE: 'Romanesque architectural development reflects the intersection of monastic reform movements, pilgrimage culture, and feudal political organization. Regional schools demonstrate technological experimentation with vaulting systems.',
       PHD: 'Current research examines Romanesque building campaigns through archaeological analysis, construction chronology, and the organization of stone quarrying and transport. Studies reveal sophisticated structural understanding despite apparent massiveness.',
     },
@@ -1401,7 +1401,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['roman', 'byzantine'],
     influenced: ['gothic', 'norse-stave', 'crusader'],
-    funFact: 'Romanesque churches were so dark inside that monks sometimes couldn\'t read their prayer books - this helped inspire the Gothic style with its bigger windows!',
+    funFact: 'Romanesque churches were so dark inside that monks sometimes couldn\'t read their prayer books, this helped inspire the Gothic style with its bigger windows!',
   },
 
   {
@@ -1414,8 +1414,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#B22222',
     icon: '\u2694\uFE0F',
     description: {
-      ELEMENTARY: 'Crusader knights built massive castles in the Holy Land! Krak des Chevaliers is so well-built that T.E. Lawrence called it "the finest castle in the world."',
-      MIDDLE_SCHOOL: 'Crusaders built powerful fortified castles, churches, and cities throughout the Holy Land. They rebuilt the Church of the Holy Sepulchre and constructed massive concentric castles like Krak des Chevaliers that could withstand years-long sieges.',
+      ELEMENTARY: 'Crusader knights built massive castles in the Holy Land! Krak des Chevaliers is so well built that T.E. Lawrence called it "the finest castle in the world."',
+      MIDDLE_SCHOOL: 'Crusaders built powerful fortified castles, churches, and cities throughout the Holy Land. They rebuilt the Church of the Holy Sepulchre and constructed massive concentric castles like Krak des Chevaliers that could withstand years long sieges.',
       HIGH_SCHOOL: 'Crusader architecture fused Romanesque European building traditions with Islamic and Byzantine construction techniques, producing distinctive fortification systems and ecclesiastical buildings adapted to the military and religious realities of the Latin East.',
       UNDERGRADUATE: 'Crusader architectural production reveals complex processes of cultural exchange, with European builders adopting Islamic pointed arches, machicolations, and concentric fortification principles while importing Romanesque church planning and sculptural decoration.',
       GRADUATE: 'The architecture of the Crusader states demonstrates bidirectional cultural transmission, with European military and ecclesiastical architecture absorbing Islamic innovations that would subsequently transform castle design and Gothic architecture in Western Europe.',
@@ -1429,7 +1429,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Fortified church architecture',
       'Keep (donjon) fortifications',
       'Glacis (sloped base) walls',
-      'Hybrid European-Islamic construction',
+      'Hybrid European Islamic construction',
     ],
     iconicBuildings: [
       { name: 'Krak des Chevaliers', location: 'Homs, Syria', year: '1142-1271', lat: 34.76, lng: 36.30 },
@@ -1438,7 +1438,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['romanesque', 'early-islamic', 'byzantine', 'early-christian'],
     influenced: ['gothic'],
-    funFact: 'Krak des Chevaliers had a 60-meter-long aqueduct, a windmill, and enough provisions stored to feed a garrison of 2,000 knights for five years \u2014 the Crusaders learned siege survival engineering from the very cultures they fought!',
+    funFact: 'Krak des Chevaliers had a 60 meter long aqueduct, a windmill, and enough provisions stored to feed a garrison of 2,000 knights for five years \u2014 the Crusaders learned siege survival engineering from the very cultures they fought!',
   },
 
   {
@@ -1475,7 +1475,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['romanesque', 'crusader'],
     influenced: ['gothic-revival', 'isabelline-gothic'],
-    funFact: 'Gothic cathedrals were originally painted in bright colors inside - the stone gray we see today is just centuries of wear!',
+    funFact: 'Gothic cathedrals were originally painted in bright colors inside, the stone gray we see today is just centuries of wear!',
   },
 
   {
@@ -1490,7 +1490,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Isabelline buildings in Spain are covered with incredible decorations! Stone carves look like lace, with plants, animals, and royal symbols covering every inch.',
       MIDDLE_SCHOOL: 'Named after Queen Isabel I of Castile, Isabelline Gothic combines Gothic structure with extreme ornamental elaboration. Stone facades feature dense vegetal carving, heraldic devices, and sculptural programs.',
-      HIGH_SCHOOL: 'Isabelline architecture represents "intentional excess" - Gothic structural systems overlaid with tapestry-like decoration mixing biblical, heraldic, and naturalistic elements. The style served royal propaganda during the Reconquista.',
+      HIGH_SCHOOL: 'Isabelline architecture represents "intentional excess", Gothic structural systems overlaid with tapestry like decoration mixing biblical, heraldic, and naturalistic elements. The style served royal propaganda during the Reconquista.',
       UNDERGRADUATE: 'Isabelline Gothic synthesized Gothic structure, Mudéjar craftsmanship, Flemish artistic influence, and Italian Renaissance motifs. The style\'s political dimensions expressed Catholic Monarchs\' consolidation of power and religious identity.',
       GRADUATE: 'Isabelline architecture\'s dense ornamental programs encoded complex political messages during Castilian consolidation. The transition from Gothic to Plateresque reveals shifting patronage patterns and cultural exchange with Italy.',
       PHD: 'Current scholarship examines Isabelline architecture through frameworks of royal propaganda, workshop organization, and the fusion of Islamic and Christian artistic traditions. Material analysis reveals pigment and gilding programs.',
@@ -1498,7 +1498,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     keyCharacteristics: [
       'Extreme decorative elaboration',
       'Gothic structure with Renaissance ornament',
-      'Plateresque stone carving (silversmith-like)',
+      'Plateresque stone carving (silversmith like)',
       'Heraldic altarpiece facades',
       'Astwerk (vegetal branch work)',
       'Wild men and grotesque figures',
@@ -1512,7 +1512,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['gothic', 'early-islamic'],
     influenced: ['plateresque', 'spanish-renaissance'],
-    funFact: 'The facade of Colegio de San Gregorio features 16 carved "wild men" - hairy primitive figures symbolizing nature tamed by learning!',
+    funFact: 'The facade of Colegio de San Gregorio features 16 carved "wild men", hairy primitive figures symbolizing nature tamed by learning!',
   },
 
   {
@@ -1545,11 +1545,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     iconicBuildings: [
       { name: 'Dome of the Rock', location: 'Jerusalem', year: '691 CE', lat: 31.78, lng: 35.24 },
       { name: 'Great Mosque of Damascus', location: 'Damascus, Syria', year: '715 CE', lat: 33.51, lng: 36.31 },
-      { name: 'Great Mosque of Córdoba', location: 'Córdoba, Spain', year: '784-987 CE', lat: 37.88, lng: -4.78 },
+      { name: 'Great Mosque of Córdoba', location: 'Córdoba, Spain', year: '784 to 987 CE', lat: 37.88, lng: -4.78 },
     ],
     influencedBy: ['byzantine', 'ancient-persian', 'roman', 'sassanid'],
     influenced: ['moorish', 'ottoman-classical', 'mughal', 'timurid', 'west-african-kingdoms', 'seljuk', 'african-kingdoms', 'crusader'],
-    funFact: 'The Great Mosque of Córdoba has over 850 columns - many recycled from Roman and Visigothic buildings!',
+    funFact: 'The Great Mosque of Córdoba has over 850 columns, many recycled from Roman and Visigothic buildings!',
   },
 
   {
@@ -1564,13 +1564,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Timurids built dazzling mosques and madrasas covered in brilliant blue and turquoise tiles! Samarkand became one of the most beautiful cities in the world.',
       MIDDLE_SCHOOL: 'Timurid architecture in Central Asia produced stunning buildings covered in colorful tilework. Samarkand\'s Registan square has three madrasas facing each other, creating one of the most spectacular plazas ever built.',
-      HIGH_SCHOOL: 'Timurid architecture perfected the double-shell dome, polychrome tilework (haft rangi), and monumental urban ensembles. Tamerlane\'s building campaigns transformed Samarkand into a showcase of Islamic architectural achievement.',
+      HIGH_SCHOOL: 'Timurid architecture perfected the double shell dome, polychrome tilework (haft rangi), and monumental urban ensembles. Tamerlane\'s building campaigns transformed Samarkand into a showcase of Islamic architectural achievement.',
       UNDERGRADUATE: 'Timurid architecture represents the apogee of Central Asian Islamic building, synthesizing Persian, Seljuk, and Chinese influences into a distinctive style characterized by structural innovation in dome construction and extraordinary decorative tilework.',
-      GRADUATE: 'Timurid architectural patronage functioned as imperial legitimation, with building programs deliberately referencing Persian, Mongol, and Islamic architectural traditions to construct a synthetic imperial identity. The double-shell dome enabled unprecedented spans.',
+      GRADUATE: 'Timurid architectural patronage functioned as imperial legitimation, with building programs deliberately referencing Persian, Mongol, and Islamic architectural traditions to construct a synthetic imperial identity. The double shell dome enabled unprecedented spans.',
       PHD: 'Current research examines Timurid tile production through archaeometric analysis, the logistics of imperial building campaigns, and the transmission of Timurid architectural innovations to Mughal India and Safavid Persia.',
     },
     keyCharacteristics: [
-      'Double-shell ribbed domes',
+      'Double shell ribbed domes',
       'Polychrome glazed tilework (haft rangi)',
       'Monumental portal iwans',
       'Fluted and bulbous domes',
@@ -1586,7 +1586,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['early-islamic', 'seljuk', 'ancient-persian'],
     influenced: ['mughal', 'safavid', 'ottoman-classical'],
-    funFact: 'Tamerlane brought architects, artisans, and craftspeople from every conquered territory back to Samarkand — the city became a melting pot of the world\'s greatest building traditions!',
+    funFact: 'Tamerlane brought architects, artisans, and craftspeople from every conquered territory back to Samarkand, the city became a melting pot of the world\'s greatest building traditions!',
   },
 
   {
@@ -1601,9 +1601,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'The Alhambra in Spain is a palace covered in incredible geometric patterns, with fountains, gardens, and rooms so beautiful they look like they\'re made of lace!',
       MIDDLE_SCHOOL: 'Moorish architecture in Spain and North Africa combined Islamic art with local traditions. The Alhambra features muqarnas (honeycomb vaults), intricate tile work, and water gardens.',
-      HIGH_SCHOOL: 'Moorish architecture represents the Islamicate building traditions of Al-Andalus, developing distinctive horseshoe arches, muqarnas vaulting, and geometric tile patterns (zellij) that influenced European Gothic and Mudejar styles.',
+      HIGH_SCHOOL: 'Moorish architecture represents the Islamicate building traditions of Al Andalus, developing distinctive horseshoe arches, muqarnas vaulting, and geometric tile patterns (zellij) that influenced European Gothic and Mudejar styles.',
       UNDERGRADUATE: 'Moorish architecture demonstrates sophisticated understanding of geometry, light, and water as architectural elements. The Alhambra\'s Court of the Lions exemplifies the integration of structure, ornament, and symbolism.',
-      GRADUATE: 'Moorish architectural development reveals cross-cultural exchange between Islamic and Christian traditions, with Mudejar architecture representing the continued use of Islamic forms under Christian patronage.',
+      GRADUATE: 'Moorish architectural development reveals cross cultural exchange between Islamic and Christian traditions, with Mudejar architecture representing the continued use of Islamic forms under Christian patronage.',
       PHD: 'Current research examines the mathematical systems underlying Moorish geometric patterns, the hydraulic engineering of palace gardens, and the political dimensions of architectural patronage during the Reconquista.',
     },
     keyCharacteristics: [
@@ -1612,7 +1612,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Zellij geometric tilework',
       'Arabesques and calligraphy',
       'Water gardens and fountains',
-      'Courtyard-centered planning',
+      'Courtyard centered planning',
       'Stucco carved decoration',
       'Light and shadow play',
     ],
@@ -1636,8 +1636,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#8B0000',
     icon: '🕌',
     description: {
-      ELEMENTARY: 'Ottoman architects built palaces with beautiful pavilions and blue-tiled rooms! Instead of one big building, they created gardens filled with elegant kiosks with golden domes.',
-      MIDDLE_SCHOOL: 'Ottoman architecture developed distinctive palace organization through layered courtyards and freestanding pavilions (kiosks). Iznik tiles, muqarnas vaulting, and conical tent-inspired ceilings characterized the style.',
+      ELEMENTARY: 'Ottoman architects built palaces with beautiful pavilions and blue tiled rooms! Instead of one big building, they created gardens filled with elegant kiosks with golden domes.',
+      MIDDLE_SCHOOL: 'Ottoman architecture developed distinctive palace organization through layered courtyards and freestanding pavilions (kiosks). Iznik tiles, muqarnas vaulting, and conical tent inspired ceilings characterized the style.',
       HIGH_SCHOOL: 'Classical Ottoman architecture synthesized Byzantine structural systems, Islamic geometric decoration, and Central Asian nomadic traditions. The organic courtyard palace model contrasted with European monolithic palace design.',
       UNDERGRADUATE: 'Ottoman architectural development reveals progressive spatial organization through sequential courtyards establishing hierarchical access. Kiosk architecture maintained cultural connections to nomadic tent traditions while employing permanent materials.',
       GRADUATE: 'Ottoman palace architecture\'s flexible courtyard aggregation enabled organic growth over centuries, reflecting patronage patterns and functional evolution. Decorative programs integrated Iznik ceramic innovation, nacre inlay, and imperial calligraphy.',
@@ -1650,7 +1650,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Iznik tile decoration (blue, red, green)',
       'Muqarnas honeycomb vaulting',
       'Tented ceilings (nomadic heritage)',
-      'Four-iwan plan with sofas',
+      'Four iwan plan with sofas',
       'Ottoman imperial calligraphy',
     ],
     iconicBuildings: [
@@ -1660,7 +1660,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['byzantine', 'early-islamic', 'ancient-persian', 'seljuk', 'timurid'],
     influenced: ['ottoman-baroque'],
-    funFact: 'The Baghdad Kiosk at Topkapi Palace has a ceiling painted ultramarine blue and studded with golden stars to evoke the heavens - and traditional Ottoman tents!',
+    funFact: 'The Baghdad Kiosk at Topkapi Palace has a ceiling painted ultramarine blue and studded with golden stars to evoke the heavens, and traditional Ottoman tents!',
   },
 
   {
@@ -1682,13 +1682,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     },
     keyCharacteristics: [
       'White marble construction',
-      'Pietra dura (semi-precious stone inlay)',
-      'Char bagh (four-part) gardens',
+      'Pietra dura (semiprecious stone inlay)',
+      'Char bagh (four part) gardens',
       'Bulbous onion domes',
       'Minarets at corners',
       'Jali (perforated stone screens)',
       'Red sandstone and marble combination',
-      'Persian-Indian stylistic synthesis',
+      'Persian Indian stylistic synthesis',
     ],
     iconicBuildings: [
       { name: 'Taj Mahal', location: 'Agra, India', year: '1632-1653', lat: 27.17, lng: 78.04 },
@@ -1711,21 +1711,21 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F54C}',
     description: {
       ELEMENTARY: 'The Safavid rulers of Persia built Isfahan, a city so beautiful people said "Isfahan is half the world!" Its central square is one of the largest in the world.',
-      MIDDLE_SCHOOL: 'Safavid architecture transformed Isfahan into one of the most beautiful cities ever planned. The enormous Naqsh-e Jahan square is surrounded by a mosque, a palace, and a bazaar — all masterpieces.',
+      MIDDLE_SCHOOL: 'Safavid architecture transformed Isfahan into one of the most beautiful cities ever planned. The enormous Naqsh e Jahan square is surrounded by a mosque, a palace, and a bazaar, all masterpieces.',
       HIGH_SCHOOL: 'Safavid architecture perfected the integration of urban planning, garden design, and building arts. Shah Abbas I\'s redesign of Isfahan created a unified urban composition connecting bazaar, mosque, palace, and garden.',
-      UNDERGRADUATE: 'Safavid architecture represents the pinnacle of Persian building tradition, with Isfahan\'s Chahar Bagh boulevard and Naqsh-e Jahan complex demonstrating sophisticated approaches to urban planning, hydraulic engineering, and architectural orchestration.',
-      GRADUATE: 'Safavid architecture\'s urban ensemble approach — integrating commercial, religious, political, and garden spaces — represents a comprehensive vision of the Islamic city rarely achieved elsewhere, with significant implications for urban design theory.',
+      UNDERGRADUATE: 'Safavid architecture represents the pinnacle of Persian building tradition, with Isfahan\'s Chahar Bagh boulevard and Naqsh e Jahan complex demonstrating sophisticated approaches to urban planning, hydraulic engineering, and architectural orchestration.',
+      GRADUATE: 'Safavid architecture\'s urban ensemble approach, integrating commercial, religious, political, and garden spaces, represents a comprehensive vision of the Islamic city rarely achieved elsewhere, with significant implications for urban design theory.',
       PHD: 'Current research employs digital documentation and archaeometric analysis to understand Safavid construction techniques, tile production systems, and the relationship between architectural patronage, Shi\'a theology, and imperial legitimation.',
     },
     keyCharacteristics: [
       'Grand urban squares (maidans)',
       'Polychrome tilework (haft rangi)',
       'Soaring pointed domes',
-      'Four-iwan mosque plans',
+      'Four iwan mosque plans',
       'Chahar bagh garden boulevards',
       'Muqarnas vaulting',
       'Bazaar architecture',
-      'Bridge-dam structures (Si-o-se-pol)',
+      'Bridge dam structures (Si o se pol)',
     ],
     iconicBuildings: [
       { name: 'Shah Mosque (Imam Mosque)', location: 'Isfahan, Iran', year: '1611-1638', lat: 32.65, lng: 51.68 },
@@ -1734,7 +1734,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['timurid', 'early-islamic', 'ottoman-classical'],
     influenced: ['mughal'],
-    funFact: 'Isfahan\'s Si-o-se-pol bridge has 33 arches and doubles as a dam — the lower level creates a series of pools where residents still gather on summer evenings!',
+    funFact: 'Isfahan\'s Si o se pol bridge has 33 arches and doubles as a dam, the lower level creates a series of pools where residents still gather on summer evenings!',
   },
 
   // ==========================================================================
@@ -1752,7 +1752,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Renaissance architects looked back at ancient Greek and Roman buildings and made them new again! They used domes, columns, and perfect geometric shapes.',
       MIDDLE_SCHOOL: 'Renaissance architecture revived classical forms including the orders, domes, and symmetry. Architects like Brunelleschi, Alberti, and Palladio established principles still used today.',
-      HIGH_SCHOOL: 'Renaissance architecture marked a self-conscious return to classical antiquity, interpreting Vitruvius and Roman ruins. Theoretical treatises established architecture as a liberal art based on mathematical proportion.',
+      HIGH_SCHOOL: 'Renaissance architecture marked a self conscious return to classical antiquity, interpreting Vitruvius and Roman ruins. Theoretical treatises established architecture as a liberal art based on mathematical proportion.',
       UNDERGRADUATE: 'Renaissance architectural theory developed systematic approaches to proportion, the orders, and building typology. Brunelleschi\'s dome and Alberti\'s treatises established new relationships between practice and theory.',
       GRADUATE: 'Renaissance architecture reveals the intersection of humanist scholarship, patronage, and professional practice. The development of architectural drawing and publication transformed knowledge transmission.',
       PHD: 'Current research examines Renaissance architecture through the lens of material culture, construction practice, and social history, moving beyond the traditional focus on great architects and their theoretical writings.',
@@ -1774,7 +1774,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['roman', 'classical-greek', 'hellenistic'],
     influenced: ['mannerism', 'baroque', 'neoclassical'],
-    funFact: 'Brunelleschi built the dome of Florence Cathedral without scaffolding from the ground - no one knew exactly how he did it during his lifetime!',
+    funFact: 'Brunelleschi built the dome of Florence Cathedral without scaffolding from the ground, no one knew exactly how he did it during his lifetime!',
   },
 
   {
@@ -1789,16 +1789,16 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Mannerist architects broke the Renaissance rules on purpose! They made buildings with surprises \u2014 columns that don\'t hold anything up and windows in unexpected places.',
       MIDDLE_SCHOOL: 'Mannerism deliberately distorted Renaissance rules \u2014 using exaggerated proportions, unexpected elements, and visual tricks. Michelangelo\'s Laurentian Library staircase fills most of its room!',
-      HIGH_SCHOOL: 'Mannerism represents the self-conscious manipulation of Renaissance classical vocabulary, using deliberate rule-breaking, spatial compression, and visual tension to create intellectual and emotional effects.',
+      HIGH_SCHOOL: 'Mannerism represents the self conscious manipulation of Renaissance classical vocabulary, using deliberate rule breaking, spatial compression, and visual tension to create intellectual and emotional effects.',
       UNDERGRADUATE: 'Mannerist architecture challenged Renaissance ideals of harmony through deliberate ambiguity, compression, and quotation. The style reveals the exhaustion of classical certainty and anticipates Baroque experimentation.',
-      GRADUATE: 'Mannerism\'s theoretical significance lies in its questioning of classical norms from within \u2014 architecture becomes self-referential, playing with convention rather than following it, anticipating postmodern strategies.',
+      GRADUATE: 'Mannerism\'s theoretical significance lies in its questioning of classical norms from within \u2014 architecture becomes self referential, playing with convention rather than following it, anticipating postmodern strategies.',
       PHD: 'Current research examines Mannerism as a critical discourse on architectural language, analyzing how architects like Giulio Romano and Michelangelo deconstructed classical grammar before Baroque synthesis.',
     },
     keyCharacteristics: [
-      'Deliberate rule-breaking',
+      'Deliberate rule breaking',
       'Exaggerated proportions',
       'Spatial compression and tension',
-      'Non-functional decorative elements',
+      'Nonfunctional decorative elements',
       'Visual paradoxes',
       'Elongated forms',
       'Rusticated surfaces in unexpected places',
@@ -1833,7 +1833,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     },
     keyCharacteristics: [
       'Dense surface decoration',
-      'Silversmith-like stone carving',
+      'Silversmith like stone carving',
       'Medallion portraits',
       'Candelabra columns',
       'Shell and scroll motifs',
@@ -1848,7 +1848,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['isabelline-gothic', 'renaissance'],
     influenced: ['spanish-renaissance', 'colonial-spanish'],
-    funFact: 'Hidden in the University of Salamanca\'s facade is a tiny carved frog sitting on a skull — legend says students who find it will have good luck on their exams!',
+    funFact: 'Hidden in the University of Salamanca\'s facade is a tiny carved frog sitting on a skull, legend says students who find it will have good luck on their exams!',
   },
 
   {
@@ -1862,9 +1862,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3F0}',
     description: {
       ELEMENTARY: 'King Philip II of Spain built El Escorial, a massive building that\'s a palace, monastery, church, library, and school all in one! It\'s like a whole city under one roof.',
-      MIDDLE_SCHOOL: 'Spanish Renaissance architecture, especially the Herreriano style named after architect Juan de Herrera, is severe and geometric — the opposite of the ornate Plateresque. El Escorial is its greatest example.',
-      HIGH_SCHOOL: 'The Herreriano style represents Spain\'s severe interpretation of Renaissance classicism, rejecting ornament in favor of geometric purity and massive scale. El Escorial embodies Counter-Reformation austerity and imperial power.',
-      UNDERGRADUATE: 'Spanish Renaissance architecture\'s progression from ornate Plateresque to austere Herreriano reflects both Counter-Reformation theology and Philip II\'s personal aesthetic, producing a distinctive architectural language of power through restraint.',
+      MIDDLE_SCHOOL: 'Spanish Renaissance architecture, especially the Herreriano style named after architect Juan de Herrera, is severe and geometric, the opposite of the ornate Plateresque. El Escorial is its greatest example.',
+      HIGH_SCHOOL: 'The Herreriano style represents Spain\'s severe interpretation of Renaissance classicism, rejecting ornament in favor of geometric purity and massive scale. El Escorial embodies Counter Reformation austerity and imperial power.',
+      UNDERGRADUATE: 'Spanish Renaissance architecture\'s progression from ornate Plateresque to austere Herreriano reflects both Counter Reformation theology and Philip II\'s personal aesthetic, producing a distinctive architectural language of power through restraint.',
       GRADUATE: 'El Escorial\'s architectural program synthesizes palatial, monastic, and funerary functions within a rigorous geometric framework, establishing a model of architectural severity that influenced Spanish colonial architecture globally.',
       PHD: 'Current research examines the Herreriano style\'s relationship to Vitruvian theory, Neoplatonic geometry, and Counter-Reformation theology, analyzing how architectural austerity served ideological purposes across the Spanish Empire.',
     },
@@ -1872,10 +1872,10 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Severe geometric forms',
       'Minimal ornamentation',
       'Granite construction',
-      'Slate-roofed towers',
-      'Grid-based planning',
+      'Slate roofed towers',
+      'Grid based planning',
       'Massive scale',
-      'Counter-Reformation austerity',
+      'Counter Reformation austerity',
       'Classical order restraint',
     ],
     iconicBuildings: [
@@ -1885,7 +1885,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['plateresque', 'renaissance'],
     influenced: ['colonial-spanish', 'baroque'],
-    funFact: 'El Escorial has 2,673 windows, 1,200 doors, 86 staircases, and 16 courtyards — Philip II could watch Mass from his bedroom through a specially placed window!',
+    funFact: 'El Escorial has 2,673 windows, 1,200 doors, 86 staircases, and 16 courtyards, Philip II could watch Mass from his bedroom through a specially placed window!',
   },
 
   {
@@ -1900,7 +1900,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Baroque buildings are full of drama and excitement! They have curvy walls, lots of gold decoration, and make you feel small and amazed when you walk inside.',
       MIDDLE_SCHOOL: 'Baroque architecture features dramatic curved forms, theatrical lighting, and lavish decoration. It was designed to impress visitors and show the power of kings and the Catholic Church.',
-      HIGH_SCHOOL: 'Baroque architecture employed dynamic spatial effects including curved walls, dramatic lighting, and illusionistic ceiling paintings. The style served Counter-Reformation religious programs and absolutist political expression.',
+      HIGH_SCHOOL: 'Baroque architecture employed dynamic spatial effects including curved walls, dramatic lighting, and illusionistic ceiling paintings. The style served Counter Reformation religious programs and absolutist political expression.',
       UNDERGRADUATE: 'Baroque architecture manipulated space, light, and ornament to create theatrical effects supporting religious and political meanings. Regional variations from Roman to Austrian to Latin American demonstrate adaptive transformation.',
       GRADUATE: 'Baroque architectural space reveals sophisticated understanding of human perception, employing perspective, lighting, and material effects to create specific experiential and emotional responses in viewers.',
       PHD: 'Current research examines Baroque architecture through phenomenological, semiotic, and social-historical frameworks, analyzing the relationship between architectural space and embodied experience.',
@@ -1922,7 +1922,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['renaissance', 'mannerism'],
     influenced: ['rococo', 'neoclassical', 'colonial-american', 'colonial-spanish', 'colonial-portuguese'],
-    funFact: 'The Palace of Versailles has 2,300 rooms, 67 staircases, and 2,153 windows - it took 36,000 workers to build!',
+    funFact: 'The Palace of Versailles has 2,300 rooms, 67 staircases, and 2,153 windows, it took 36,000 workers to build!',
   },
 
   {
@@ -1973,7 +1973,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3E0}',
     description: {
       ELEMENTARY: 'Colonial houses were simple and practical, built with wood and brick. Many had symmetrical windows, central chimneys, and front porches!',
-      MIDDLE_SCHOOL: 'Colonial American architecture adapted European styles to the New World. Different regions developed distinctive styles: New England clapboard, Mid-Atlantic brick, and Southern plantations.',
+      MIDDLE_SCHOOL: 'Colonial American architecture adapted European styles to the New World. Different regions developed distinctive styles: New England clapboard, Mid Atlantic brick, and Southern plantations.',
       HIGH_SCHOOL: 'Colonial architecture reflects the transplantation and adaptation of European building traditions, with regional variations responding to climate, available materials, and cultural background of settlers.',
       UNDERGRADUATE: 'Colonial American architecture demonstrates selective adaptation of English, Dutch, Spanish, and French building traditions, producing regional vernaculars that would evolve into distinctly American architectural identities.',
       GRADUATE: 'Colonial architecture reveals the negotiation between metropolitan ideals and frontier conditions, with building practices encoding social hierarchies, religious values, and cultural aspirations of settler communities.',
@@ -1983,8 +1983,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Symmetrical facades',
       'Central chimney plan',
       'Clapboard and brick construction',
-      'Multi-pane sash windows',
-      'Steep-pitched roofs',
+      'Multipane sash windows',
+      'Steep pitched roofs',
       'Regional variations',
       'Practical simplicity',
       'European adaptation to local materials',
@@ -2009,17 +2009,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#DAA520',
     icon: '\u{1F54C}',
     description: {
-      ELEMENTARY: 'During the Tulip Period, Ottoman architects started adding European-style curves and decorations to their mosques and fountains, creating a beautiful mix of East and West!',
+      ELEMENTARY: 'During the Tulip Period, Ottoman architects started adding European style curves and decorations to their mosques and fountains, creating a beautiful mix of East and West!',
       MIDDLE_SCHOOL: 'Ottoman Baroque blended traditional Turkish architecture with European Baroque curves, creating ornate mosques, fountains, and palaces. The style began during the "Tulip Period" when the Ottomans embraced Western art.',
       HIGH_SCHOOL: 'Ottoman Baroque architecture represents the synthesis of traditional Ottoman spatial concepts with European Baroque decorative vocabulary, producing distinctive hybrids that maintained Islamic planning while adopting curvilinear ornament.',
-      UNDERGRADUATE: 'Ottoman Baroque architecture reflects the complex cultural negotiations of the Tanzimat reform era, with Western-trained architects adapting European architectural vocabularies to Ottoman building types and social practices.',
+      UNDERGRADUATE: 'Ottoman Baroque architecture reflects the complex cultural negotiations of the Tanzimat reform era, with Western trained architects adapting European architectural vocabularies to Ottoman building types and social practices.',
       GRADUATE: 'The adoption of Baroque forms in Ottoman architecture reveals the politics of modernization, with architectural style serving as a medium for negotiating relationships between Islamic tradition and Western modernity.',
       PHD: 'Current research examines Ottoman Baroque through frameworks of cultural transfer and architectural diplomacy, analyzing how building style mediated political relations between the Ottoman Empire and European powers.',
     },
     keyCharacteristics: [
       'Curvilinear Baroque ornament on Ottoman forms',
       'Elaborate fountain architecture (sebil)',
-      'S-curve facades',
+      'S curve facades',
       'Acanthus leaf and shell decoration',
       'Eclectic palatial architecture',
       'Tulip motifs (Tulip Period)',
@@ -2033,7 +2033,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['ottoman-classical', 'baroque', 'rococo'],
     influenced: ['neoclassical'],
-    funFact: 'Dolmabah\u00E7e Palace has the world\'s largest Bohemian crystal chandelier, weighing 4.5 tons with 750 lamps — a gift from Queen Victoria of England!',
+    funFact: 'Dolmabah\u00E7e Palace has the world\'s largest Bohemian crystal chandelier, weighing 4.5 tons with 750 lamps, a gift from Queen Victoria of England!',
   },
 
   {
@@ -2047,21 +2047,21 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u26EA',
     description: {
       ELEMENTARY: 'Spanish colonizers built colorful churches and plazas all across Latin America! Local artists added their own decorations, creating a beautiful mix of Spanish and indigenous art.',
-      MIDDLE_SCHOOL: 'Spanish Colonial architecture brought European church designs to the Americas, but indigenous craftspeople added their own motifs — suns, local plants, and native faces — creating unique hybrid styles.',
+      MIDDLE_SCHOOL: 'Spanish Colonial architecture brought European church designs to the Americas, but indigenous craftspeople added their own motifs, suns, local plants, and native faces, creating unique hybrid styles.',
       HIGH_SCHOOL: 'Spanish Colonial architecture transplanted Iberian building traditions to the Americas, where interaction with indigenous craftsmanship produced distinctive regional variants from Mexican Churrigueresque to Andean mestizo baroque.',
       UNDERGRADUATE: 'Spanish Colonial architecture reveals complex processes of transculturation, with European ecclesiastical and civic typologies transformed through indigenous labor, local materials, and hybrid decorative programs that encoded competing cultural narratives.',
       GRADUATE: 'The architecture of Spanish America demonstrates how building practices mediated colonial power relations, with architectural form serving as both instrument of cultural domination and medium for indigenous artistic expression.',
       PHD: 'Current research examines colonial architecture through postcolonial frameworks, analyzing the agency of indigenous builders, the survival of pre-Columbian spatial concepts within colonial forms, and the construction of mestizo architectural identities.',
     },
     keyCharacteristics: [
-      'Plaza-centered urban planning (Laws of the Indies)',
+      'Plaza centered urban planning (Laws of the Indies)',
       'Baroque and Churrigueresque church facades',
       'Indigenous-hybrid decoration (tequitqui)',
-      'Thick-walled earthquake-resistant construction',
+      'Thick walled earthquake resistant construction',
       'Courtyard houses with portales',
-      'Open-air chapel (capilla abierta)',
+      'Open air chapel (capilla abierta)',
       'Retablo altarpiece facades',
-      'Tile-decorated domes (Puebla style)',
+      'Tile decorated domes (Puebla style)',
     ],
     iconicBuildings: [
       { name: 'Metropolitan Cathedral', location: 'Mexico City, Mexico', year: '1573-1813', lat: 19.43, lng: -99.13 },
@@ -2070,7 +2070,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['baroque', 'plateresque', 'spanish-renaissance'],
     influenced: ['colonial-american'],
-    funFact: 'The interior of the Church of Santo Domingo in Oaxaca is covered in 60,000 sheets of 23.5 karat gold leaf — indigenous Zapotec artisans applied every piece by hand!',
+    funFact: 'The interior of the Church of Santo Domingo in Oaxaca is covered in 60,000 sheets of 23.5 karat gold leaf, indigenous Zapotec artisans applied every piece by hand!',
   },
 
   {
@@ -2083,7 +2083,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#006400',
     icon: '\u26EA',
     description: {
-      ELEMENTARY: 'Portuguese colonizers built colorful churches and forts all around the world — from Brazil to India to Africa! Their buildings often have blue-and-white tile decorations.',
+      ELEMENTARY: 'Portuguese colonizers built colorful churches and forts all around the world, from Brazil to India to Africa! Their buildings often have blue and white tile decorations.',
       MIDDLE_SCHOOL: 'Portuguese Colonial architecture spread from Brazil to Goa to Macau, featuring ornate Baroque churches, azulejo tile decoration, and fortress architecture adapted to tropical climates across four continents.',
       HIGH_SCHOOL: 'Portuguese Colonial architecture created a global building tradition spanning four continents, characterized by azulejo tilework, Baroque ecclesiastical forms, and fortress architecture adapted to tropical climates and maritime defense.',
       UNDERGRADUATE: 'Portuguese Colonial architecture reveals the global reach of Iberian building traditions, with regional adaptations in Brazil, Goa, Macau, and East Africa demonstrating diverse responses to local conditions, materials, and cultural interactions.',
@@ -2107,7 +2107,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['baroque', 'renaissance'],
     influenced: [],
-    funFact: 'Ouro Preto\'s Baroque churches contain over 400 kilograms of gold — Aleijadinho, the greatest colonial sculptor, carved his masterpieces despite losing the use of his hands to disease, strapping tools to his wrists!',
+    funFact: 'Ouro Preto\'s Baroque churches contain over 400 kilograms of gold, Aleijadinho, the greatest colonial sculptor, carved his masterpieces despite losing the use of his hands to disease, strapping tools to his wrists!',
   },
 
   // ==========================================================================
@@ -2127,7 +2127,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       MIDDLE_SCHOOL: 'Neoclassical architecture returned to pure Greek and Roman forms after the elaborate Baroque and Rococo periods. It expressed Enlightenment ideals of reason, democracy, and civic virtue.',
       HIGH_SCHOOL: 'Neoclassicism arose from archaeological discoveries at Pompeii and Herculaneum, theoretical writings, and Enlightenment philosophy. The style was adopted for civic buildings as an expression of democratic ideals.',
       UNDERGRADUATE: 'Neoclassical architecture reflects Enlightenment discourse on origins, beauty, and civic virtue. The Greek Revival and Roman Revival strands expressed different political associations and aesthetic theories.',
-      GRADUATE: 'Neoclassical architecture\'s relationship to political ideology varied by context - revolutionary in France, conservative in Britain, democratic in America. Theoretical debates about origins and character shaped design approaches.',
+      GRADUATE: 'Neoclassical architecture\'s relationship to political ideology varied by context, revolutionary in France, conservative in Britain, democratic in America. Theoretical debates about origins and character shaped design approaches.',
       PHD: 'Current research examines Neoclassicism through postcolonial frameworks, analyzing its global transmission and local adaptations, the politics of archaeological interpretation, and the construction of national identities through classical reference.',
     },
     keyCharacteristics: [
@@ -2147,7 +2147,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['classical-greek', 'roman', 'renaissance', 'rococo'],
     influenced: ['beaux-arts', 'gothic-revival'],
-    funFact: 'Thomas Jefferson designed the Virginia State Capitol based on a Roman temple he\'d never seen in person - only from drawings!',
+    funFact: 'Thomas Jefferson designed the Virginia State Capitol based on a Roman temple he\'d never seen in person, only from drawings!',
   },
 
   {
@@ -2161,7 +2161,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u26EA',
     description: {
       ELEMENTARY: 'Gothic Revival buildings look like medieval castles and cathedrals! The Houses of Parliament in London were built to look old even though they were brand new.',
-      MIDDLE_SCHOOL: 'Gothic Revival brought back pointed arches, flying buttresses, and stained glass. The Houses of Parliament and many universities were built in this romantic, medieval-inspired style.',
+      MIDDLE_SCHOOL: 'Gothic Revival brought back pointed arches, flying buttresses, and stained glass. The Houses of Parliament and many universities were built in this romantic, medieval inspired style.',
       HIGH_SCHOOL: 'Gothic Revival architecture combined Romantic nostalgia for the medieval past with modern construction techniques, serving nationalist, religious, and moral reform agendas across Europe and America.',
       UNDERGRADUATE: 'The Gothic Revival intersected with debates about national identity, religious propriety, and structural honesty, with Pugin and Ruskin arguing that Gothic represented both moral and aesthetic truth.',
       GRADUATE: 'Gothic Revival\'s theoretical framework \u2014 connecting architectural form to moral and social values \u2014 fundamentally shaped subsequent architectural discourse, from Arts and Crafts through early Modernism.',
@@ -2174,7 +2174,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Polychrome brickwork',
       'Structural polychromy',
       'Asymmetrical compositions',
-      'Medieval-inspired ornament',
+      'Medieval inspired ornament',
       'Cast iron with Gothic motifs',
     ],
     iconicBuildings: [
@@ -2197,11 +2197,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#DCDCDC',
     icon: '\u{1F3DB}\uFE0F',
     description: {
-      ELEMENTARY: 'Beaux-Arts buildings are the grandest, most decorated buildings you can imagine! Grand Central Terminal and many museums were built in this fancy, classical style.',
-      MIDDLE_SCHOOL: 'Beaux-Arts architecture combined classical Greek and Roman forms with Renaissance planning. Grand public buildings like Grand Central Terminal and the New York Public Library showcase this monumental style.',
-      HIGH_SCHOOL: 'Beaux-Arts architecture, trained at the \u00C9cole des Beaux-Arts in Paris, emphasized classical composition, monumental planning, and rich sculptural decoration for civic and institutional buildings.',
-      UNDERGRADUATE: 'The Beaux-Arts system of architectural education \u2014 esquisse, plan composition, and section \u2014 dominated professional training for a century, establishing conventions of civic monumentality that persist in public architecture.',
-      GRADUATE: 'Beaux-Arts methodology\'s emphasis on parti, march\u00E9, and hierarchical spatial organization established a systematic design approach later critiqued but never fully replaced by Modernist pedagogy.',
+      ELEMENTARY: 'Beaux Arts buildings are the grandest, most decorated buildings you can imagine! Grand Central Terminal and many museums were built in this fancy, classical style.',
+      MIDDLE_SCHOOL: 'Beaux Arts architecture combined classical Greek and Roman forms with Renaissance planning. Grand public buildings like Grand Central Terminal and the New York Public Library showcase this monumental style.',
+      HIGH_SCHOOL: 'Beaux Arts architecture, trained at the \u00C9cole des Beaux Arts in Paris, emphasized classical composition, monumental planning, and rich sculptural decoration for civic and institutional buildings.',
+      UNDERGRADUATE: 'The Beaux Arts system of architectural education \u2014 esquisse, plan composition, and section \u2014 dominated professional training for a century, establishing conventions of civic monumentality that persist in public architecture.',
+      GRADUATE: 'Beaux Arts methodology\'s emphasis on parti, march\u00E9, and hierarchical spatial organization established a systematic design approach later critiqued but never fully replaced by Modernist pedagogy.',
       PHD: 'Current research re-evaluates Beaux-Arts methodology as a sophisticated design system, examining its influence on urban planning (City Beautiful movement) and its continuing relevance in civic architecture.',
     },
     keyCharacteristics: [
@@ -2221,7 +2221,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['neoclassical', 'renaissance', 'baroque'],
     influenced: ['art-deco', 'chicago-school'],
-    funFact: 'The Paris Op\u00E9ra has a 7-ton chandelier and an underground lake \u2014 the inspiration for Gaston Leroux\'s Phantom of the Opera!',
+    funFact: 'The Paris Op\u00E9ra has a 7 ton chandelier and an underground lake \u2014 the inspiration for Gaston Leroux\'s Phantom of the Opera!',
   },
 
   {
@@ -2235,7 +2235,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F528}',
     description: {
       ELEMENTARY: 'Arts and Crafts buildings celebrate handmade beauty! They use natural materials like wood and stone, with every detail lovingly crafted by skilled workers.',
-      MIDDLE_SCHOOL: 'The Arts and Crafts movement rejected factory-made buildings in favor of handcraft, honest materials, and harmony with nature. Red House by William Morris started it all.',
+      MIDDLE_SCHOOL: 'The Arts and Crafts movement rejected factory made buildings in favor of handcraft, honest materials, and harmony with nature. Red House by William Morris started it all.',
       HIGH_SCHOOL: 'Arts and Crafts architecture emerged as a reaction against industrialization, advocating material honesty, traditional craftsmanship, and integration with landscape and gardens.',
       UNDERGRADUATE: 'The Arts and Crafts movement established principles of truth to materials, integration of arts, and social purpose in architecture that would fundamentally influence Modernist theory despite stylistic differences.',
       GRADUATE: 'Arts and Crafts architecture\'s dual legacy \u2014 inspiring both regionalist vernacular revival and rational Modern movement \u2014 reveals tensions between craft ideology and modern production that remain unresolved.',
@@ -2272,17 +2272,17 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{1F3D7}\uFE0F',
     description: {
       ELEMENTARY: 'After the Great Fire of 1871, Chicago architects invented the skyscraper! They used steel frames to build taller than ever before, changing city skylines forever.',
-      MIDDLE_SCHOOL: 'The Chicago School pioneered steel-frame construction and the modern skyscraper. Architects like Louis Sullivan created buildings where "form follows function" with decorative terracotta facades.',
-      HIGH_SCHOOL: 'The Chicago School developed the steel-frame skyscraper, solving the technical challenges of tall building construction and establishing principles of commercial architecture that defined modern cities.',
+      MIDDLE_SCHOOL: 'The Chicago School pioneered steel frame construction and the modern skyscraper. Architects like Louis Sullivan created buildings where "form follows function" with decorative terracotta facades.',
+      HIGH_SCHOOL: 'The Chicago School developed the steel frame skyscraper, solving the technical challenges of tall building construction and establishing principles of commercial architecture that defined modern cities.',
       UNDERGRADUATE: 'Chicago School architecture represents the synthesis of engineering innovation, commercial pragmatism, and architectural ambition, establishing the tall building as a new building type with its own aesthetic logic.',
       GRADUATE: 'The Chicago School\'s significance extends beyond technology to questions of architectural expression \u2014 Sullivan\'s organic ornament and Burnham\'s City Beautiful planning represent different responses to commercial architecture.',
       PHD: 'Current research challenges the mythologized narrative of Chicago School innovation, examining the broader context of tall building development, the role of real estate economics, and the erasure of non-canonical practitioners.',
     },
     keyCharacteristics: [
-      'Steel-frame construction',
+      'Steel frame construction',
       'Large plate glass windows',
       'Terracotta cladding',
-      'Tripartite facade (base-shaft-capital)',
+      'Tripartite facade (base shaft capital)',
       'Chicago windows',
       'Fireproof construction',
       'Sullivan\'s organic ornament',
@@ -2311,13 +2311,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       ELEMENTARY: 'Art Nouveau buildings look like plants came alive! Doorways curve like vines, windows look like flowers, and iron railings twist like branches.',
       MIDDLE_SCHOOL: 'Art Nouveau rejected historical styles, using organic forms inspired by plants and nature. Iron, glass, and ceramics enabled flowing curves and colorful decoration.',
       HIGH_SCHOOL: 'Art Nouveau emerged as a reaction against academic historicism, seeking a new style for the modern age. The movement embraced new materials and celebrated craftsmanship with organic, flowing forms.',
-      UNDERGRADUATE: 'Art Nouveau\'s organic vocabulary reflected influences from Japanese art, Arts and Crafts philosophy, and Symbolist aesthetics. Regional variations - Jugendstil, Stile Liberty, Modernisme - developed distinctive characteristics.',
-      GRADUATE: 'Art Nouveau architecture demonstrates the intersection of Arts and Crafts ideology, new construction technologies, and avant-garde aesthetics. The total work of art (Gesamtkunstwerk) concept integrated all design elements.',
+      UNDERGRADUATE: 'Art Nouveau\'s organic vocabulary reflected influences from Japanese art, Arts and Crafts philosophy, and Symbolist aesthetics. Regional variations, Jugendstil, Stile Liberty, Modernisme, developed distinctive characteristics.',
+      GRADUATE: 'Art Nouveau architecture demonstrates the intersection of Arts and Crafts ideology, new construction technologies, and avant garde aesthetics. The total work of art (Gesamtkunstwerk) concept integrated all design elements.',
       PHD: 'Current research examines Art Nouveau through the lens of material culture, examining craft production, commercial networks, and the construction of modern identities through designed environments.',
     },
     keyCharacteristics: [
       'Organic, flowing curves',
-      'Nature-inspired forms (plants, flowers)',
+      'Nature inspired forms (plants, flowers)',
       'Whiplash lines',
       'Iron and glass',
       'Colorful ceramics and mosaics',
@@ -2345,20 +2345,20 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#8B0000',
     icon: '\u{1F3E2}',
     description: {
-      ELEMENTARY: 'When Japan opened to the world in 1868, they invited foreign architects to build Western-style buildings! Japanese architects then learned the new techniques and made them their own.',
+      ELEMENTARY: 'When Japan opened to the world in 1868, they invited foreign architects to build Western style buildings! Japanese architects then learned the new techniques and made them their own.',
       MIDDLE_SCHOOL: 'During the Meiji era, Japan rapidly adopted Western architecture. Foreign architects like Josiah Conder trained Japanese students who then created buildings blending Western techniques with Japanese sensibility.',
-      HIGH_SCHOOL: 'Meiji-era architecture represents Japan\'s rapid modernization, with foreign architects introducing Western building technologies and Japanese architects developing hybrid approaches. Tokyo Station blends Queen Anne style with Japanese construction.',
+      HIGH_SCHOOL: 'Meiji era architecture represents Japan\'s rapid modernization, with foreign architects introducing Western building technologies and Japanese architects developing hybrid approaches. Tokyo Station blends Queen Anne style with Japanese construction.',
       UNDERGRADUATE: 'Meiji architectural modernization demonstrates selective cultural adoption, with Japanese architects trained by Western mentors developing distinctive syntheses that addressed both modernization goals and cultural identity concerns.',
       GRADUATE: 'The Meiji architectural transformation reveals complex negotiations between technological modernization and cultural preservation, with the Imperial Crown Style representing a nationalistic synthesis of Western structure and Japanese ornament.',
       PHD: 'Current research examines Meiji architecture through postcolonial frameworks, analyzing how architectural modernization served state-building agendas and questioning the historiography of "Western influence" versus creative Japanese agency.',
     },
     keyCharacteristics: [
-      'Western-style institutional buildings',
+      'Western style institutional buildings',
       'Brick and stone construction (new to Japan)',
       'Queen Anne and Victorian influences',
-      'Hybrid Japanese-Western forms',
+      'Hybrid Japanese Western forms',
       'Imperial Crown Style (teikan yoshiki)',
-      'Earthquake-resistant adaptations',
+      'Earthquake resistant adaptations',
       'Western urban planning adoption',
       'Railway station architecture',
     ],
@@ -2369,7 +2369,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['japanese-classical', 'beaux-arts', 'art-nouveau'],
     influenced: ['metabolism', 'international-style'],
-    funFact: 'Japan\'s first Western-trained architect Tatsuno Kingo designed Tokyo Station to look like Amsterdam Central Station — both red brick masterpieces that are still major railway hubs today!',
+    funFact: 'Japan\'s first Western trained architect Tatsuno Kingo designed Tokyo Station to look like Amsterdam Central Station, both red brick masterpieces that are still major railway hubs today!',
   },
 
   // ==========================================================================
@@ -2388,7 +2388,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       ELEMENTARY: 'Expressionist buildings look like they came from dreams! The Einstein Tower looks like melted clay, and some buildings have walls that curve and twist in wild shapes.',
       MIDDLE_SCHOOL: 'Expressionist architecture rejected straight lines and right angles, using dramatic curves, sharp angles, and unusual materials to express emotion. Buildings resembled crystals, caves, and organic forms.',
       HIGH_SCHOOL: 'Architectural Expressionism emerged from German Expressionist art, producing visionary designs emphasizing subjective emotional experience over functional rationality. Buildings by Mendelsohn, Poelzig, and Taut pushed material possibilities.',
-      UNDERGRADUATE: 'Expressionist architecture represents a utopian avant-garde response to World War I, with architects like Bruno Taut envisioning crystalline glass architecture as a vehicle for social transformation and spiritual renewal.',
+      UNDERGRADUATE: 'Expressionist architecture represents a utopian avant garde response to World War I, with architects like Bruno Taut envisioning crystalline glass architecture as a vehicle for social transformation and spiritual renewal.',
       GRADUATE: 'The relationship between Expressionist and Rationalist tendencies in early modernism remains a key historiographical question, with Expressionism challenging narratives that position functionalism as the inevitable trajectory of modern architecture.',
       PHD: 'Current research re-evaluates Expressionism\'s influence on later developments, from Scharoun\'s organic modernism to contemporary parametric design, questioning the canonical separation of Expressionist and Rationalist modernisms.',
     },
@@ -2409,7 +2409,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['art-nouveau'],
     influenced: ['international-style', 'brutalism', 'deconstructivism'],
-    funFact: 'Mendelsohn\'s Einstein Tower was designed to look like it was sculpted from a single piece of clay — but it was actually built with brick and covered in cement to create the organic shape!',
+    funFact: 'Mendelsohn\'s Einstein Tower was designed to look like it was sculpted from a single piece of clay, but it was actually built with brick and covered in cement to create the organic shape!',
   },
 
   {
@@ -2423,10 +2423,10 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '\u{2B50}',
     description: {
       ELEMENTARY: 'After the Russian Revolution, architects designed bold buildings that looked like machines! They used geometric shapes and wanted buildings that would help create a new society.',
-      MIDDLE_SCHOOL: 'Russian Constructivism created radical buildings with dramatic geometric forms — workers\' clubs, communal housing, and factories designed to embody the ideals of the Russian Revolution.',
-      HIGH_SCHOOL: 'Constructivist architecture merged avant-garde aesthetics with revolutionary social programs, developing new building types for collective living, labor, and culture. Many visionary designs remained unbuilt.',
-      UNDERGRADUATE: 'Russian Constructivism represents the most ambitious attempt to align architecture with revolutionary social transformation, producing innovative typologies — workers\' clubs, communal houses, factory-kitchens — that challenged bourgeois spatial norms.',
-      GRADUATE: 'Constructivist architecture\'s theoretical framework — linking formal innovation to social transformation — established a model for socially engaged practice. Its suppression under Stalin raises questions about architecture\'s political autonomy.',
+      MIDDLE_SCHOOL: 'Russian Constructivism created radical buildings with dramatic geometric forms, workers\' clubs, communal housing, and factories designed to embody the ideals of the Russian Revolution.',
+      HIGH_SCHOOL: 'Constructivist architecture merged avant garde aesthetics with revolutionary social programs, developing new building types for collective living, labor, and culture. Many visionary designs remained unbuilt.',
+      UNDERGRADUATE: 'Russian Constructivism represents the most ambitious attempt to align architecture with revolutionary social transformation, producing innovative typologies, workers\' clubs, communal houses, factory kitchens, that challenged bourgeois spatial norms.',
+      GRADUATE: 'Constructivist architecture\'s theoretical framework, linking formal innovation to social transformation, established a model for socially engaged practice. Its suppression under Stalin raises questions about architecture\'s political autonomy.',
       PHD: 'Current research re-evaluates Constructivism through archival discoveries, examining the gap between theoretical ambition and built reality, the movement\'s international connections, and its legacy in contemporary socially engaged practice.',
     },
     keyCharacteristics: [
@@ -2446,7 +2446,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['art-nouveau', 'international-style'],
     influenced: ['brutalism', 'metabolism', 'deconstructivism', 'high-tech'],
-    funFact: 'Tatlin\'s Monument to the Third International was designed as a 400-meter-tall rotating tower — taller than the Eiffel Tower — but it was never built because post-revolutionary Russia couldn\'t afford it!',
+    funFact: 'Tatlin\'s Monument to the Third International was designed as a 400 meter tall rotating tower, taller than the Eiffel Tower, but it was never built because postrevolutionary Russia couldn\'t afford it!',
   },
 
   {
@@ -2496,7 +2496,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#FFFFFF',
     icon: '🏢',
     description: {
-      ELEMENTARY: 'Modernist buildings are like clean, simple boxes. They use lots of glass and steel, have flat roofs, and don\'t have any fancy decoration - the shape IS the beauty!',
+      ELEMENTARY: 'Modernist buildings are like clean, simple boxes. They use lots of glass and steel, have flat roofs, and don\'t have any fancy decoration, the shape IS the beauty!',
       MIDDLE_SCHOOL: 'The International Style eliminated ornament, using glass, steel, and concrete to create simple geometric forms. Architects like Le Corbusier and Mies van der Rohe believed form should follow function.',
       HIGH_SCHOOL: 'Modernist architecture rejected historical styles, embracing industrial materials and technologies. The machine aesthetic, expressed through standardization, transparency, and flowing space, embodied progressive social ideals.',
       UNDERGRADUATE: 'Modernist architectural theory developed from multiple sources: Bauhaus pedagogy, CIAM doctrine, and individual architects\' writings. The movement\'s utopian social agenda intersected with corporate and governmental patronage.',
@@ -2520,7 +2520,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['art-nouveau', 'chicago-school', 'arts-and-crafts', 'constructivism', 'expressionism-arch'],
     influenced: ['brutalism', 'high-tech', 'postmodernism', 'metabolism', 'sustainable', 'scandinavian-modernism'],
-    funFact: 'Le Corbusier\'s Villa Savoye was nearly demolished for a school - it was saved and is now a French national monument!',
+    funFact: 'Le Corbusier\'s Villa Savoye was nearly demolished for a school, it was saved and is now a French national monument!',
   },
 
   {
@@ -2536,7 +2536,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       ELEMENTARY: 'Brutalist buildings look like giant concrete sculptures! They\'re massive and powerful, with rough textures that show exactly what they\'re made of.',
       MIDDLE_SCHOOL: 'Brutalism uses raw concrete (béton brut in French) left exposed, showing construction marks and textures. These massive buildings express their structure honestly and powerfully.',
       HIGH_SCHOOL: 'Brutalism emerged from Le Corbusier\'s late work, embracing raw concrete, massive forms, and exposed structure. The style served public and institutional buildings with expressive monumentality.',
-      UNDERGRADUATE: 'Brutalist architecture\'s ethical dimension emphasized material honesty and social purpose. The style\'s association with public housing and institutional buildings reflects post-war social democratic ambitions.',
+      UNDERGRADUATE: 'Brutalist architecture\'s ethical dimension emphasized material honesty and social purpose. The style\'s association with public housing and institutional buildings reflects postwar social democratic ambitions.',
       GRADUATE: 'Brutalism\'s critical rehabilitation reveals shifting frameworks for evaluating architectural value. Recent preservation debates address material deterioration, changing social associations, and adaptive reuse challenges.',
       PHD: 'Current research examines Brutalism through perspectives of heritage conservation, concrete technology and deterioration, and the politics of public memory, challenging earlier dismissals of the movement.',
     },
@@ -2557,7 +2557,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['international-style', 'constructivism'],
     influenced: ['postmodernism', 'deconstructivism', 'metabolism', 'contemporary', 'critical-regionalism'],
-    funFact: 'Brutalism comes from the French "béton brut" meaning "raw concrete" - not from "brutal" as many people think!',
+    funFact: 'Brutalism comes from the French "béton brut" meaning "raw concrete", not from "brutal" as many people think!',
   },
 
   {
@@ -2572,7 +2572,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Japanese Metabolist architects imagined cities that could grow and change like living things! They designed buildings with capsules that could be plugged in and swapped out.',
       MIDDLE_SCHOOL: 'Metabolism was a Japanese movement that designed buildings and cities as living organisms that could grow, adapt, and be replaced. The Nakagin Capsule Tower has 140 removable pods!',
-      HIGH_SCHOOL: 'Metabolism merged avant-garde architecture with Japanese cultural concepts of impermanence, envisioning megastructural frameworks supporting replaceable living units that could be updated as technology advanced.',
+      HIGH_SCHOOL: 'Metabolism merged avant garde architecture with Japanese cultural concepts of impermanence, envisioning megastructural frameworks supporting replaceable living units that could be updated as technology advanced.',
       UNDERGRADUATE: 'Metabolism represented Japan\'s entry into international architectural discourse, proposing organic growth models for cities as an alternative to both Western Modernist planning and traditional Japanese spatial concepts.',
       GRADUATE: 'Metabolist theory engaged with cybernetics, biological metaphor, and postwar Japanese identity, producing both visionary unbuilt projects and realized structures that tested the limits of modular construction.',
       PHD: 'Current research examines Metabolism in the context of postwar Japanese reconstruction, technological optimism, and Cold War geopolitics, while preservation debates around surviving Metabolist structures raise questions about the movement\'s legacy.',
@@ -2583,7 +2583,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Biological growth metaphors',
       'Modular construction',
       'Elevated infrastructure',
-      'Plug-in city concepts',
+      'Plug in city concepts',
       'Integration of technology and nature',
       'Futuristic urban visions',
     ],
@@ -2617,12 +2617,12 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     keyCharacteristics: [
       'Natural materials (wood, brick, copper)',
       'Organic curves and forms',
-      'Human-scale design',
+      'Human scale design',
       'Integration with landscape',
       'Warm modernist interiors',
       'Welfare state architecture',
       'Democratic access to design',
-      'Light-responsive spaces (Nordic light)',
+      'Light responsive spaces (Nordic light)',
     ],
     iconicBuildings: [
       { name: 'Paimio Sanatorium', location: 'Paimio, Finland', year: '1929-1933', lat: 60.46, lng: 22.69 },
@@ -2631,7 +2631,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['international-style', 'arts-and-crafts', 'japanese-classical', 'norse-stave'],
     influenced: ['sustainable', 'critical-regionalism', 'contemporary'],
-    funFact: 'Alvar Aalto designed not just the Paimio Sanatorium building but also its furniture — the iconic bent plywood Paimio Chair was designed to help tuberculosis patients breathe more easily!',
+    funFact: 'Alvar Aalto designed not just the Paimio Sanatorium building but also its furniture, the iconic bent plywood Paimio Chair was designed to help tuberculosis patients breathe more easily!',
   },
 
   {
@@ -2644,11 +2644,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#C0C0C0',
     icon: '\u{1F527}',
     description: {
-      ELEMENTARY: 'High-Tech buildings show off their insides! Pipes, ducts, and escalators are on the outside, painted in bright colors, making buildings look like friendly machines.',
-      MIDDLE_SCHOOL: 'High-Tech architecture celebrates technology by exposing structure, services, and mechanical systems. The Centre Pompidou turns the building inside-out with color-coded pipes and escalators on the exterior.',
-      HIGH_SCHOOL: 'High-Tech architecture extended Modernist rationalism through the expressive celebration of structural and mechanical systems, using industrial materials and components in innovative ways.',
-      UNDERGRADUATE: 'High-Tech architecture\'s exposition of building systems represents both a logical extension of Modernist structural expression and a pragmatic approach to building performance, prefabrication, and flexibility.',
-      GRADUATE: 'High-Tech architecture\'s evolution from expressive structuralism to environmental engineering reveals shifting priorities from technological celebration to sustainable performance, with architects like Foster and Rogers leading both phases.',
+      ELEMENTARY: 'High Tech buildings show off their insides! Pipes, ducts, and escalators are on the outside, painted in bright colors, making buildings look like friendly machines.',
+      MIDDLE_SCHOOL: 'High Tech architecture celebrates technology by exposing structure, services, and mechanical systems. The Centre Pompidou turns the building inside out with color coded pipes and escalators on the exterior.',
+      HIGH_SCHOOL: 'High Tech architecture extended Modernist rationalism through the expressive celebration of structural and mechanical systems, using industrial materials and components in innovative ways.',
+      UNDERGRADUATE: 'High Tech architecture\'s exposition of building systems represents both a logical extension of Modernist structural expression and a pragmatic approach to building performance, prefabrication, and flexibility.',
+      GRADUATE: 'High Tech architecture\'s evolution from expressive structuralism to environmental engineering reveals shifting priorities from technological celebration to sustainable performance, with architects like Foster and Rogers leading both phases.',
       PHD: 'Current research examines High-Tech\'s legacy in contemporary sustainable design, the tension between technological expression and environmental performance, and the movement\'s influence on digital fabrication.',
     },
     keyCharacteristics: [
@@ -2656,9 +2656,9 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Visible mechanical services',
       'Steel and glass construction',
       'Industrial aesthetics',
-      'Color-coded building systems',
+      'Color coded building systems',
       'Prefabricated components',
-      'Flexible open-plan interiors',
+      'Flexible open plan interiors',
       'Tensile and cable structures',
     ],
     iconicBuildings: [
@@ -2682,10 +2682,10 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     icon: '🎭',
     description: {
       ELEMENTARY: 'Postmodern buildings are playful and colorful! They might have classical columns but use them in funny ways, or have unusual shapes and bright colors.',
-      MIDDLE_SCHOOL: 'Postmodern architecture rejected Modernism\'s rules, bringing back historical elements, color, and decoration - often with humor and irony. Architects quoted from many styles and eras.',
+      MIDDLE_SCHOOL: 'Postmodern architecture rejected Modernism\'s rules, bringing back historical elements, color, and decoration, often with humor and irony. Architects quoted from many styles and eras.',
       HIGH_SCHOOL: 'Postmodernism challenged Modernist orthodoxy through historical reference, decoration, and symbolic meaning. Architects like Venturi, Graves, and Johnson embraced complexity and contradiction.',
       UNDERGRADUATE: 'Postmodern architectural theory drew on linguistics, semiotics, and philosophy to critique Modernist assumptions about meaning, function, and progress. Historicism served varied ideological purposes.',
-      GRADUATE: 'Postmodern architecture\'s diverse tendencies - populist, historicist, deconstructivist - resist unified characterization. The movement\'s critique of Modernist universalism anticipated broader postmodern theory.',
+      GRADUATE: 'Postmodern architecture\'s diverse tendencies, populist, historicist, deconstructivist, resist unified characterization. The movement\'s critique of Modernist universalism anticipated broader postmodern theory.',
       PHD: 'Current research examines Postmodernism\'s legacy, its relationship to neoliberalism and consumer culture, and its ongoing influence on contemporary practice. Revisionist accounts complicate earlier dismissals.',
     },
     keyCharacteristics: [
@@ -2705,7 +2705,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['brutalism', 'international-style', 'art-deco'],
     influenced: ['deconstructivism', 'parametricism', 'contemporary'],
-    funFact: 'Philip Johnson\'s AT&T Building (now 550 Madison) has a top shaped like a Chippendale dresser - a piece of furniture!',
+    funFact: 'Philip Johnson\'s AT&T Building (now 550 Madison) has a top shaped like a Chippendale dresser, a piece of furniture!',
   },
 
   {
@@ -2723,7 +2723,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       MIDDLE_SCHOOL: 'Deconstructivist architecture fragments and distorts familiar forms. Buildings by architects like Gehry, Hadid, and Libeskind challenge our expectations with unusual angles and shapes.',
       HIGH_SCHOOL: 'Deconstructivism drew on Russian Constructivism and French philosophy to challenge architectural conventions. Buildings fragment, tilt, and distort, questioning stability and order.',
       UNDERGRADUATE: 'Deconstructivist architecture manifests philosophical concepts of instability, displacement, and difference in built form. The style\'s challenging geometries were enabled by new digital design tools.',
-      GRADUATE: 'Deconstructivism\'s relationship to Derrida\'s philosophy remains debated - was it genuine intellectual engagement or stylistic appropriation? The movement\'s institutional consolidation through the 1988 MoMA exhibition is critically examined.',
+      GRADUATE: 'Deconstructivism\'s relationship to Derrida\'s philosophy remains debated, was it genuine intellectual engagement or stylistic appropriation? The movement\'s institutional consolidation through the 1988 MoMA exhibition is critically examined.',
       PHD: 'Current research examines Deconstructivism\'s legacy in contemporary digital practice, the gap between theoretical claims and lived experience, and the movement\'s relationship to late capitalism and spectacle architecture.',
     },
     keyCharacteristics: [
@@ -2743,7 +2743,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['postmodernism', 'brutalism', 'international-style'],
     influenced: ['parametricism'],
-    funFact: 'Gehry\'s Guggenheim Bilbao is covered in over 33,000 titanium tiles - each one slightly different to create its shimmering effect!',
+    funFact: 'Gehry\'s Guggenheim Bilbao is covered in over 33,000 titanium tiles, each one slightly different to create its shimmering effect!',
   },
 
   // ==========================================================================
@@ -2764,7 +2764,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       MIDDLE_SCHOOL: 'Sustainable architecture minimizes environmental impact through energy efficiency, renewable materials, and integration with nature. Living walls, green roofs, and passive design are common features.',
       HIGH_SCHOOL: 'Sustainable architecture addresses climate change through carbon reduction, renewable energy, and resilient design. Certification systems like LEED provide frameworks for evaluating environmental performance.',
       UNDERGRADUATE: 'Sustainable architecture spans technological (photovoltaics, building management systems) and ecological (biomimicry, regenerative design) approaches. Life cycle assessment enables comprehensive environmental evaluation.',
-      GRADUATE: 'Sustainable architecture\'s diverse frameworks - efficiency, sufficiency, regeneration - imply different design strategies and political orientations. The relationship between certification systems and genuine sustainability is debated.',
+      GRADUATE: 'Sustainable architecture\'s diverse frameworks, efficiency, sufficiency, regeneration, imply different design strategies and political orientations. The relationship between certification systems and genuine sustainability is debated.',
       PHD: 'Current research examines the performance gap between predicted and actual building performance, the social dimensions of sustainability, and the potential for buildings to serve as carbon sinks through mass timber construction.',
     },
     keyCharacteristics: [
@@ -2774,7 +2774,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Natural ventilation',
       'Rainwater harvesting',
       'Recycled and local materials',
-      'Net-zero energy',
+      'Net zero energy',
       'Biophilic design',
     ],
     iconicBuildings: [
@@ -2784,7 +2784,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['international-style', 'high-tech'],
     influenced: ['contemporary'],
-    funFact: 'The Bosco Verticale (Vertical Forest) in Milan has over 900 trees - the equivalent of 3 acres of forest growing on the building!',
+    funFact: 'The Bosco Verticale (Vertical Forest) in Milan has over 900 trees, the equivalent of 3 acres of forest growing on the building!',
   },
 
   {
@@ -2798,7 +2798,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#00CED1',
     icon: '🌊',
     description: {
-      ELEMENTARY: 'Parametric buildings look like they were made by computers - because they were! Flowing curves and complex shapes that would be impossible to design by hand.',
+      ELEMENTARY: 'Parametric buildings look like they were made by computers, because they were! Flowing curves and complex shapes that would be impossible to design by hand.',
       MIDDLE_SCHOOL: 'Parametric architecture uses computer algorithms to create complex, flowing forms. Buildings by Zaha Hadid and others feature curves and shapes that would be impossible without digital tools.',
       HIGH_SCHOOL: 'Parametric design uses algorithmic processes to generate complex geometries responsive to multiple parameters. Digital fabrication enables construction of forms previously impossible or prohibitively expensive.',
       UNDERGRADUATE: 'Parametric architecture emerged from digital design research, enabling responsive, differentiated forms. Theoretical claims about the style\'s epochal significance remain contested.',
@@ -2822,7 +2822,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['deconstructivism', 'high-tech'],
     influenced: ['contemporary'],
-    funFact: 'The Beijing National Stadium (Bird\'s Nest) uses 110,000 tons of steel - enough to make 16 Eiffel Towers!',
+    funFact: 'The Beijing National Stadium (Bird\'s Nest) uses 110,000 tons of steel, enough to make 16 Eiffel Towers!',
   },
 
   {
@@ -2836,11 +2836,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#00BFFF',
     icon: '\u{1F680}',
     description: {
-      ELEMENTARY: 'Neo-Futurist buildings look like they\'re from a science fiction movie! Supertall skyscrapers, buildings that twist, and structures that seem impossible are popping up all over the world.',
-      MIDDLE_SCHOOL: 'Neo-Futurism creates buildings that look like they\'re from the future — twisting skyscrapers, bubble-shaped museums, and towers that seem to defy gravity. Dubai and Asia are full of them.',
-      HIGH_SCHOOL: 'Neo-Futurism revives early 20th-century Futurist ideals with contemporary technologies, producing supertall skyscrapers, aerodynamic forms, and technologically advanced structures that celebrate speed, movement, and innovation.',
-      UNDERGRADUATE: 'Neo-Futurism synthesizes computational design, advanced engineering, and cultural aspirations for technological progress, producing iconic structures that serve city-branding and national identity objectives across rapidly developing regions.',
-      GRADUATE: 'Neo-Futurist architecture raises critical questions about spectacle, sustainability, and the relationship between technological ambition and social purpose, particularly in contexts of rapid urban development and nation-branding.',
+      ELEMENTARY: 'Neo Futurist buildings look like they\'re from a science fiction movie! Supertall skyscrapers, buildings that twist, and structures that seem impossible are popping up all over the world.',
+      MIDDLE_SCHOOL: 'Neo Futurism creates buildings that look like they\'re from the future, twisting skyscrapers, bubble shaped museums, and towers that seem to defy gravity. Dubai and Asia are full of them.',
+      HIGH_SCHOOL: 'Neo Futurism revives early 20th century Futurist ideals with contemporary technologies, producing supertall skyscrapers, aerodynamic forms, and technologically advanced structures that celebrate speed, movement, and innovation.',
+      UNDERGRADUATE: 'Neo Futurism synthesizes computational design, advanced engineering, and cultural aspirations for technological progress, producing iconic structures that serve city branding and national identity objectives across rapidly developing regions.',
+      GRADUATE: 'Neo Futurist architecture raises critical questions about spectacle, sustainability, and the relationship between technological ambition and social purpose, particularly in contexts of rapid urban development and nation branding.',
       PHD: 'Current research examines Neo-Futurism through frameworks of late capitalism, examining how technologically spectacular architecture serves real estate markets, political legitimation, and global city competition.',
     },
     keyCharacteristics: [
@@ -2851,7 +2851,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Smart building technologies',
       'LED and media facades',
       'Futuristic material expression',
-      'Iconic city-branding architecture',
+      'Iconic city branding architecture',
     ],
     iconicBuildings: [
       { name: 'Burj Khalifa', location: 'Dubai, UAE', year: '2004-2010', lat: 25.20, lng: 55.27 },
@@ -2874,8 +2874,8 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#8B4513',
     icon: '\u{1F30D}',
     description: {
-      ELEMENTARY: 'Critical Regionalist architects design modern buildings that feel like they belong in their place — using local materials, traditions, and responding to the local climate and culture.',
-      MIDDLE_SCHOOL: 'Critical Regionalism combines modern architecture with local traditions, materials, and climate response. Buildings feel both contemporary and rooted in their place — the opposite of generic glass boxes.',
+      ELEMENTARY: 'Critical Regionalist architects design modern buildings that feel like they belong in their place, using local materials, traditions, and responding to the local climate and culture.',
+      MIDDLE_SCHOOL: 'Critical Regionalism combines modern architecture with local traditions, materials, and climate response. Buildings feel both contemporary and rooted in their place, the opposite of generic glass boxes.',
       HIGH_SCHOOL: 'Critical Regionalism, theorized by Kenneth Frampton, advocates architecture that resists generic internationalism while avoiding nostalgic historicism. It emphasizes topography, climate, light, and tactile material experience.',
       UNDERGRADUATE: 'Critical Regionalism represents a theoretical position mediating between universal modernization and local identity, advocating for architecture that engages with place, material culture, and tectonic expression.',
       GRADUATE: 'Frampton\'s Critical Regionalism draws on Ricoeur\'s concept of "universal civilization vs. national cultures," proposing an architecture that maintains critical engagement with modernity while resisting its homogenizing tendencies.',
@@ -2883,13 +2883,13 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     },
     keyCharacteristics: [
       'Local material expression',
-      'Climate-responsive design',
+      'Climate responsive design',
       'Topographic engagement',
       'Tectonic articulation',
       'Cultural specificity within modern framework',
       'Resistance to generic internationalism',
       'Craft and material honesty',
-      'Place-based identity',
+      'Place based identity',
     ],
     iconicBuildings: [
       { name: 'Bagsvaerd Church', location: 'Copenhagen, Denmark', year: '1976', lat: 55.76, lng: 12.45 },
@@ -2898,7 +2898,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['scandinavian-modernism', 'brutalism', 'japanese-classical'],
     influenced: ['sustainable', 'contemporary'],
-    funFact: 'Francis K\u00E9r\u00E9 designed the Gando School using local clay bricks and community labor, then added a floating metal roof that creates shade and ventilation — cooling the classrooms without any air conditioning!',
+    funFact: 'Francis K\u00E9r\u00E9 designed the Gando School using local clay bricks and community labor, then added a floating metal roof that creates shade and ventilation, cooling the classrooms without any air conditioning!',
   },
 
   // ==========================================================================
@@ -2915,21 +2915,21 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#20B2AA',
     icon: '🌿',
     description: {
-      ELEMENTARY: 'Today\'s architects combine green design with computer-generated shapes to make buildings that are beautiful AND good for the planet!',
-      MIDDLE_SCHOOL: 'Contemporary architecture merges sustainable design — green roofs, solar power, recycled materials — with parametric computer-designed forms to create buildings that are both environmentally responsible and visually stunning.',
-      HIGH_SCHOOL: 'Contemporary architecture synthesizes sustainable design principles with computational form-finding, producing buildings that address climate change while pushing the boundaries of structural and aesthetic possibility.',
+      ELEMENTARY: 'Today\'s architects combine green design with computer generated shapes to make buildings that are beautiful AND good for the planet!',
+      MIDDLE_SCHOOL: 'Contemporary architecture merges sustainable design, green roofs, solar power, recycled materials, with parametric computer designed forms to create buildings that are both environmentally responsible and visually stunning.',
+      HIGH_SCHOOL: 'Contemporary architecture synthesizes sustainable design principles with computational form finding, producing buildings that address climate change while pushing the boundaries of structural and aesthetic possibility.',
       UNDERGRADUATE: 'The contemporary period represents a convergence of environmental ethics, digital design tools, and new material technologies, producing architectures that are simultaneously responsive to ecological imperatives and formal ambition.',
       GRADUATE: 'Contemporary practice navigates tensions between sustainability metrics and design ambition, with emerging frameworks questioning whether green certification systems adequately address embodied carbon, social equity, and adaptive reuse.',
       PHD: 'Current discourse examines the political ecology of contemporary architecture, questioning the green growth paradigm, interrogating the material footprint of parametric construction, and exploring degrowth-compatible architectural practices.',
     },
     keyCharacteristics: [
       'Sustainable/green design integration',
-      'Computational form-finding',
-      'Net-zero energy buildings',
+      'Computational form finding',
+      'Net zero energy buildings',
       'Biomimetic and biophilic design',
       'Mass timber construction',
       'Adaptive reuse focus',
-      'Climate-responsive design',
+      'Climate responsive design',
       'Digital fabrication at scale',
     ],
     iconicBuildings: [
@@ -2939,7 +2939,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     influencedBy: ['sustainable', 'parametricism', 'deconstructivism', 'high-tech', 'brutalism', 'postmodernism', 'metabolism'],
     influenced: [],
-    funFact: 'CopenHill in Copenhagen is a waste-to-energy plant with a ski slope on its roof and a climbing wall on its facade — turning infrastructure into public recreation!',
+    funFact: 'CopenHill in Copenhagen is a waste to energy plant with a ski slope on its roof and a climbing wall on its facade, turning infrastructure into public recreation!',
   },
 ];
 

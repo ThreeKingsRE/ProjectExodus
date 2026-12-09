@@ -79,7 +79,7 @@ Each of these patterns appears in at least two of the three cases.
       'Water failures combine infrastructure, governance, and environmental factors',
       'Environmental justice shapes who experiences water crises',
       'Climate change acts as threat multiplier',
-      'Acute water crises are usually preceded by slow-motion warning signs that open an exit window',
+      'Acute water crises are usually preceded by slow motion warning signs that open an exit window',
       'Exit by those with resources can weaken shared systems, creating residual duties to those who remain'
     ],
     references: [
@@ -88,7 +88,7 @@ Each of these patterns appears in at least two of the three cases.
         title: "What the Eyes Don't See: A Story of Crisis, Resistance, and Hope in an American City",
         year: 2018,
         publisher: 'One World',
-        relevance: 'First-hand account by the pediatrician whose research exposed rising lead levels in Flint children.',
+        relevance: 'First hand account by the pediatrician whose research exposed rising lead levels in Flint children.',
         url: 'https://openlibrary.org/works/OL19742800W'
       },
       {
@@ -104,7 +104,7 @@ Each of these patterns appears in at least two of the three cases.
         title: 'Dumping in Dixie: Race, Class, and Environmental Quality',
         year: 1990,
         publisher: 'Westview Press',
-        relevance: 'Foundational environmental justice study showing how environmental harms concentrate in Black and low-income communities.',
+        relevance: 'Foundational environmental justice study showing how environmental harms concentrate in Black and low income communities.',
         url: 'https://openlibrary.org/works/OL3953150W'
       }
     ]

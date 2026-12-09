@@ -23,7 +23,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Try It at Home</h3>
-<p>You can be a storage inventor with simple things. Ask a grown-up to help.</p>
+<p>You can be a storage inventor with simple things. Ask a grown up to help.</p>
 <ol>
 <li><strong>Height:</strong> roll a ball down a ramp. The higher you start it, the farther it rolls. Height stores energy!</li>
 <li><strong>Spring:</strong> stretch a rubber band and let it go (pointed away from people). The stretch stored energy.</li>
@@ -38,7 +38,7 @@ const expansion: ModuleExpansion = {
 <p>The sun goes down at night, and the wind sometimes stops. Storage keeps the clean energy waiting until we need it, like saving some of your lunch for an afternoon snack.</p>
 
 <h3>Be a Storage Helper</h3>
-<p>Batteries contain materials that can be used again. Never throw old batteries in the trash. Ask a grown-up to take them to a special recycling place so the materials can become new batteries!</p>
+<p>Batteries contain materials that can be used again. Never throw old batteries in the trash. Ask a grown up to take them to a special recycling place so the materials can become new batteries!</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Batteries and Beyond: Ways to Store Renewable Energy</h2>
@@ -52,7 +52,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Chemical energy:</strong> energy stored in the bonds between atoms, which batteries release as electricity</li>
 <li><strong>Potential energy:</strong> stored energy an object has because of its height or position</li>
 <li><strong>Thermal energy:</strong> energy stored as heat in a material such as molten salt, rock or water</li>
-<li><strong>Lithium-ion battery:</strong> a rechargeable battery where lithium ions move between two electrodes</li>
+<li><strong>Lithium ion battery:</strong> a rechargeable battery where lithium ions move between two electrodes</li>
 <li><strong>Efficiency:</strong> the share of stored energy you get back compared with what you put in</li>
 <li><strong>Recycling:</strong> recovering useful materials from old products to make new ones</li>
 </ul>
@@ -61,7 +61,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Family</th><th>Example</th><th>How it stores energy</th><th>Good at</th></tr></thead>
 <tbody>
-<tr><td>Electrochemical</td><td>Lithium-ion battery</td><td>Chemical reactions move ions back and forth</td><td>Fast response, a few hours of power</td></tr>
+<tr><td>Electrochemical</td><td>Lithium ion battery</td><td>Chemical reactions move ions back and forth</td><td>Fast response, a few hours of power</td></tr>
 <tr><td>Mechanical</td><td>Pumped hydro</td><td>Water pumped uphill, released through turbines</td><td>Large amounts for many hours</td></tr>
 <tr><td>Mechanical</td><td>Flywheel</td><td>A heavy wheel spinning very fast</td><td>Very short bursts of power</td></tr>
 <tr><td>Thermal</td><td>Molten salt tank</td><td>Hot liquid salt kept in insulated tanks</td><td>Storing heat from solar collectors</td></tr>
@@ -80,11 +80,11 @@ const expansion: ModuleExpansion = {
 <p>As wind and solar supply more electricity, grids need ways to shift energy from times of plenty to times of need. No single storage technology does every job well. Some respond in milliseconds; others hold energy for days. This lesson explains the physics behind the main technologies and how engineers match them to different tasks.</p>
 
 <h3>Two Numbers That Matter</h3>
-<p>Every storage system has a <em>power rating</em>, how fast it can deliver energy, and an <em>energy capacity</em>, how much it holds in total. Dividing capacity by power gives the <em>duration</em>: a battery rated at 100 megawatts with 400 megawatt-hours can run at full output for about four hours.</p>
+<p>Every storage system has a <em>power rating</em>, how fast it can deliver energy, and an <em>energy capacity</em>, how much it holds in total. Dividing capacity by power gives the <em>duration</em>: a battery rated at 100 megawatts with 400 megawatt hours can run at full output for about four hours.</p>
 
 <h3>Key Terms</h3>
 <ul>
-<li><strong>Round-trip efficiency:</strong> the percentage of energy recovered after storing and releasing it</li>
+<li><strong>Round trip efficiency:</strong> the percentage of energy recovered after storing and releasing it</li>
 <li><strong>Energy density:</strong> how much energy a technology stores per unit of mass or volume</li>
 <li><strong>Cycle life:</strong> the number of charge and discharge cycles before performance drops significantly</li>
 <li><strong>Flow battery:</strong> a battery that stores energy in liquid electrolytes kept in external tanks</li>
@@ -94,10 +94,10 @@ const expansion: ModuleExpansion = {
 
 <h3>How the Main Technologies Compare</h3>
 <table>
-<thead><tr><th>Technology</th><th>Typical duration</th><th>Round-trip efficiency</th><th>Key trade-off</th></tr></thead>
+<thead><tr><th>Technology</th><th>Typical duration</th><th>Round trip efficiency</th><th>Key trade off</th></tr></thead>
 <tbody>
-<tr><td>Lithium-ion batteries</td><td>About 1 to 4 hours</td><td>High</td><td>Fast and compact, but materials and fire safety are concerns</td></tr>
-<tr><td>Pumped hydro</td><td>Many hours</td><td>Moderately high</td><td>Mature and long-lived, but needs suitable hills and water</td></tr>
+<tr><td>Lithium ion batteries</td><td>About 1 to 4 hours</td><td>High</td><td>Fast and compact, but materials and fire safety are concerns</td></tr>
+<tr><td>Pumped hydro</td><td>Many hours</td><td>Moderately high</td><td>Mature and long lived, but needs suitable hills and water</td></tr>
 <tr><td>Flow batteries</td><td>Several hours or more</td><td>Moderate</td><td>Long life and easy to scale, but bulky</td></tr>
 <tr><td>Compressed air</td><td>Many hours</td><td>Moderate to low</td><td>Large scale, but needs suitable geology</td></tr>
 <tr><td>Thermal storage</td><td>Hours to days</td><td>Varies widely</td><td>Cheap materials, best when heat itself is needed</td></tr>
@@ -105,10 +105,10 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Lithium-Ion Chemistries</h3>
-<p>Not all lithium-ion batteries are alike. Chemistries using nickel, manganese and cobalt pack more energy into less space, which suits electric cars. Lithium iron phosphate batteries store somewhat less energy per kilogram but avoid cobalt and nickel, last many cycles and are less prone to overheating, which is why they are widely used for stationary grid storage. Sodium-ion batteries, using abundant sodium, are an emerging option.</p>
+<h3>Lithium Ion Chemistries</h3>
+<p>Not all lithium ion batteries are alike. Chemistries using nickel, manganese and cobalt pack more energy into less space, which suits electric cars. Lithium iron phosphate batteries store somewhat less energy per kilogram but avoid cobalt and nickel, last many cycles and are less prone to overheating, which is why they are widely used for stationary grid storage. Sodium ion batteries, using abundant sodium, are an emerging option.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ul>
 <li>Batteries next to solar farms shift midday power into the evening peak.</li>
 <li>Pumped hydro has long provided most of the world's installed storage capacity.</li>
@@ -117,19 +117,19 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Sustainability Questions</h3>
-<p>Mining for battery materials raises concerns about water use, pollution and labor conditions. Solutions include responsible sourcing standards, chemistries that use abundant materials, longer-lasting designs, reusing car batteries in second-life stationary systems and recycling at end of life.</p>
+<p>Mining for battery materials raises concerns about water use, pollution and labor conditions. Solutions include responsible sourcing standards, chemistries that use abundant materials, longer lasting designs, reusing car batteries in second life stationary systems and recycling at end of life.</p>
 `,
         UNDERGRADUATE: `
 <h2>Storage Technologies: Physics, Performance and Applications</h2>
-<p>Energy storage technologies differ in the physical principle they exploit, and that principle sets their performance envelope: energy density, efficiency, response time, lifetime and cost structure. Selecting a technology means matching that envelope to an application's requirements. This lesson takes a technology-by-technology view, linking underlying physics to the economics and grid services each can provide.</p>
+<p>Energy storage technologies differ in the physical principle they exploit, and that principle sets their performance envelope: energy density, efficiency, response time, lifetime and cost structure. Selecting a technology means matching that envelope to an application's requirements. This lesson takes a technology by technology view, linking underlying physics to the economics and grid services each can provide.</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Specific energy:</strong> energy stored per unit mass, usually in watt-hours per kilogram, critical for vehicles</li>
-<li><strong>Power-to-energy ratio:</strong> the relationship between maximum power and total stored energy, which defines the use case</li>
+<li><strong>Specific energy:</strong> energy stored per unit mass, usually in watt hours per kilogram, critical for vehicles</li>
+<li><strong>Power to energy ratio:</strong> the relationship between maximum power and total stored energy, which defines the use case</li>
 <li><strong>Depth of discharge:</strong> the fraction of a battery's capacity used in a cycle, which strongly affects degradation</li>
 <li><strong>Calendar aging:</strong> capacity loss that occurs over time even when a battery is not being cycled</li>
-<li><strong>Self-discharge:</strong> the gradual loss of stored energy while a system sits idle</li>
+<li><strong>Self discharge:</strong> the gradual loss of stored energy while a system sits idle</li>
 <li><strong>Levelized cost of storage:</strong> lifetime costs divided by lifetime energy discharged, allowing comparison across technologies</li>
 </ul>
 
@@ -137,23 +137,23 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Principle</th><th>Technologies</th><th>What sets capacity</th><th>What sets power</th></tr></thead>
 <tbody>
-<tr><td>Electrochemical</td><td>Lithium-ion, sodium-ion, flow, lead-acid</td><td>Active material quantity (or tank volume for flow)</td><td>Electrode area, kinetics (or cell stack size for flow)</td></tr>
+<tr><td>Electrochemical</td><td>Lithium ion, sodium ion, flow, lead acid</td><td>Active material quantity (or tank volume for flow)</td><td>Electrode area, kinetics (or cell stack size for flow)</td></tr>
 <tr><td>Gravitational</td><td>Pumped hydro, solid-mass gravity systems</td><td>Mass times height difference</td><td>Turbine and pump size</td></tr>
 <tr><td>Pressure</td><td>Compressed and liquid air storage</td><td>Storage volume and pressure</td><td>Compressor and expander size</td></tr>
-<tr><td>Kinetic</td><td>Flywheels</td><td>Rotor mass and rotational speed squared</td><td>Motor-generator rating</td></tr>
-<tr><td>Thermal</td><td>Molten salt, packed rock or sand, phase-change materials</td><td>Mass, heat capacity and temperature range</td><td>Heat exchanger capacity</td></tr>
+<tr><td>Kinetic</td><td>Flywheels</td><td>Rotor mass and rotational speed squared</td><td>Motor generator rating</td></tr>
+<tr><td>Thermal</td><td>Molten salt, packed rock or sand, phase change materials</td><td>Mass, heat capacity and temperature range</td><td>Heat exchanger capacity</td></tr>
 </tbody>
 </table>
-<p>A key insight is whether power and energy can be scaled independently. In a flow battery or pumped hydro plant, adding storage hours means a bigger tank or reservoir, without enlarging the power equipment. In a lithium-ion pack, energy and power are coupled in the same cells, so long durations scale cost roughly linearly with hours. This is why decoupled technologies are candidates for longer-duration storage.</p>
+<p>A key insight is whether power and energy can be scaled independently. In a flow battery or pumped hydro plant, adding storage hours means a bigger tank or reservoir, without enlarging the power equipment. In a lithium ion pack, energy and power are coupled in the same cells, so long durations scale cost roughly linearly with hours. This is why decoupled technologies are candidates for longer duration storage.</p>
 
 <h3>Efficiency and Degradation</h3>
-<p>Round-trip efficiency determines how much of the purchased energy is wasted. A lithium-ion system with high efficiency loses a small fraction, while hydrogen pathways through electrolysis and reconversion lose a majority. Degradation also matters: lithium-ion capacity fades through side reactions at electrodes, accelerated by high temperature, high state of charge and deep cycling. Operators manage this through thermal control and operating limits, trading revenue today against lifetime.</p>
+<p>Round trip efficiency determines how much of the purchased energy is wasted. A lithium ion system with high efficiency loses a small fraction, while hydrogen pathways through electrolysis and reconversion lose a majority. Degradation also matters: lithium ion capacity fades through side reactions at electrodes, accelerated by high temperature, high state of charge and deep cycling. Operators manage this through thermal control and operating limits, trading revenue today against lifetime.</p>
 
 <h3>Matching Technology to Service</h3>
 <ul>
 <li>Frequency regulation needs fast response and many shallow cycles: batteries and flywheels.</li>
-<li>Daily energy shifting needs several hours of moderate-cost energy: batteries, pumped hydro.</li>
-<li>Multi-day backup needs cheap energy capacity: flow, thermal, compressed air or chemical storage.</li>
+<li>Daily energy shifting needs several hours of moderate cost energy: batteries, pumped hydro.</li>
+<li>Multiday backup needs cheap energy capacity: flow, thermal, compressed air or chemical storage.</li>
 <li>Seasonal balancing needs very low cost per unit of energy stored: hydrogen and other fuels.</li>
 </ul>
 
@@ -162,21 +162,21 @@ const expansion: ModuleExpansion = {
 <li>Specify required power, duration, cycling frequency and response time.</li>
 <li>Eliminate technologies limited by geography, scale or safety constraints.</li>
 <li>Compare levelized cost of storage, including degradation and replacement.</li>
-<li>Assess material supply, end-of-life options and siting impacts.</li>
+<li>Assess material supply, end of life options and siting impacts.</li>
 <li>Check revenue stacking possibilities across multiple services.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Storage Technology Policy, Market Design and System Integration</h2>
-<p>At the system level, storage is unusual: it is neither purely generation nor purely load, and its value depends on how markets and regulations recognize the services it provides. Different technologies face different barriers. Lithium-ion batteries scale rapidly through manufacturing learning, while pumped hydro and novel long-duration technologies struggle with financing, permitting and revenue certainty. This lesson examines policy, market design and integration strategy through a technology lens.</p>
+<p>At the system level, storage is unusual: it is neither purely generation nor purely load, and its value depends on how markets and regulations recognize the services it provides. Different technologies face different barriers. Lithium ion batteries scale rapidly through manufacturing learning, while pumped hydro and novel long duration technologies struggle with financing, permitting and revenue certainty. This lesson examines policy, market design and integration strategy through a technology lens.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Learning rate:</strong> the percentage cost decline associated with each doubling of cumulative production</li>
 <li><strong>Revenue stacking:</strong> earning income from several services, such as arbitrage, reserves and capacity, from one asset</li>
 <li><strong>Capacity accreditation:</strong> the method a system operator uses to credit a resource's contribution to reliability</li>
-<li><strong>Long-duration energy storage:</strong> storage able to discharge at rated power for many hours to days</li>
-<li><strong>Technology-neutral procurement:</strong> buying services based on performance requirements rather than specific technologies</li>
+<li><strong>Long duration energy storage:</strong> storage able to discharge at rated power for many hours to days</li>
+<li><strong>Technology neutral procurement:</strong> buying services based on performance requirements rather than specific technologies</li>
 <li><strong>Critical minerals:</strong> materials essential to clean technologies whose supply chains face concentration or disruption risk</li>
 </ul>
 
@@ -184,22 +184,22 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Technology</th><th>Main barrier</th><th>Policy lever</th></tr></thead>
 <tbody>
-<tr><td>Lithium-ion batteries</td><td>Supply chain concentration, fire safety, siting opposition</td><td>Supply diversification, safety codes, community engagement</td></tr>
-<tr><td>Pumped hydro</td><td>Long lead times, high upfront cost, environmental permitting</td><td>Revenue certainty mechanisms, streamlined review, closed-loop siting</td></tr>
-<tr><td>Emerging long-duration technologies</td><td>Unproven at scale, financing risk</td><td>Demonstration funding, targeted procurement, public finance</td></tr>
+<tr><td>Lithium ion batteries</td><td>Supply chain concentration, fire safety, siting opposition</td><td>Supply diversification, safety codes, community engagement</td></tr>
+<tr><td>Pumped hydro</td><td>Long lead times, high upfront cost, environmental permitting</td><td>Revenue certainty mechanisms, streamlined review, closed loop siting</td></tr>
+<tr><td>Emerging long duration technologies</td><td>Unproven at scale, financing risk</td><td>Demonstration funding, targeted procurement, public finance</td></tr>
 <tr><td>Thermal storage</td><td>Value split between heat and power sectors</td><td>Recognition in industrial and heating policy</td></tr>
-<tr><td>Hydrogen storage</td><td>Low efficiency, high cost, infrastructure gaps</td><td>Focus on hard-to-electrify uses, coordinated infrastructure planning</td></tr>
+<tr><td>Hydrogen storage</td><td>Low efficiency, high cost, infrastructure gaps</td><td>Focus on hard to electrify uses, coordinated infrastructure planning</td></tr>
 </tbody>
 </table>
 
 <h3>Market Design Issues</h3>
-<p>Wholesale markets designed for generators may not accommodate a resource that both buys and sells. Important reforms include participation rules that allow storage to bid as both supplier and consumer, state-of-charge management, fair treatment of charging energy in transmission tariffs and accreditation methods that reflect declining capacity value as storage penetration rises. Short-duration batteries can capture early high-value services, but their marginal reliability contribution falls as evening peaks flatten and peaks shift to longer periods of low wind.</p>
+<p>Wholesale markets designed for generators may not accommodate a resource that both buys and sells. Important reforms include participation rules that allow storage to bid as both supplier and consumer, state of charge management, fair treatment of charging energy in transmission tariffs and accreditation methods that reflect declining capacity value as storage penetration rises. Short duration batteries can capture early high value services, but their marginal reliability contribution falls as evening peaks flatten and peaks shift to longer periods of low wind.</p>
 
-<h3>The Long-Duration Challenge</h3>
-<p>Systems with very high renewable shares face multi-day lulls in wind and solar. Energy-arbitrage revenues for long-duration assets are uncertain because they depend on rare events. Policy approaches include procurement targets, capacity mechanisms that value duration, and public co-investment in first-of-a-kind projects. The risk is picking winners prematurely, which technology-neutral requirements try to avoid.</p>
+<h3>The Long Duration Challenge</h3>
+<p>Systems with very high renewable shares face multiday lulls in wind and solar. Energy arbitrage revenues for long duration assets are uncertain because they depend on rare events. Policy approaches include procurement targets, capacity mechanisms that value duration, and public coinvestment in first of a kind projects. The risk is picking winners prematurely, which technology neutral requirements try to avoid.</p>
 
 <h3>Equity, Safety and Siting</h3>
-<p>Battery facilities near homes raise safety concerns after high-profile fires, while pumped hydro can affect land and waterways, including sites of cultural importance to Indigenous peoples. Mining for battery materials concentrates harms in producing regions. Integration strategies should weigh these impacts, ensure community consent processes and support recycling and responsible sourcing.</p>
+<p>Battery facilities near homes raise safety concerns after high profile fires, while pumped hydro can affect land and waterways, including sites of cultural importance to Indigenous peoples. Mining for battery materials concentrates harms in producing regions. Integration strategies should weigh these impacts, ensure community consent processes and support recycling and responsible sourcing.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -211,48 +211,48 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Advanced Materials, Optimal Deployment and Long-Duration Storage</h2>
+<h2>Research Frontiers: Advanced Materials, Optimal Deployment and Long Duration Storage</h2>
 <p>Storage research spans scales from atoms to continents. At the materials level, the challenge is to store more energy, more cheaply and safely, using abundant elements. At the system level, the question is what portfolio of storage, at which durations and locations, minimizes the cost of a reliable, decarbonized grid. This lesson surveys both frontiers and the methods connecting them.</p>
 
 <h3>Materials and Chemistry Frontiers</h3>
 <ul>
-<li><strong>Solid-state electrolyte:</strong> a solid ion conductor replacing flammable liquid electrolytes, potentially enabling lithium metal anodes</li>
+<li><strong>Solid state electrolyte:</strong> a solid ion conductor replacing flammable liquid electrolytes, potentially enabling lithium metal anodes</li>
 <li><strong>Solid electrolyte interphase:</strong> a passivating layer formed on electrodes whose growth and stability govern battery lifetime</li>
 <li><strong>Dendrite formation:</strong> branching metal growth during charging that can pierce separators and cause short circuits</li>
-<li><strong>Metal-air battery:</strong> a chemistry using oxygen from air as a reactant, offering high theoretical energy at low material cost</li>
-<li><strong>Redox-active organic molecule:</strong> a carbon-based compound that can store charge in flow batteries without scarce metals</li>
-<li><strong>Phase-change material:</strong> a substance that stores and releases large amounts of heat as it melts and solidifies</li>
+<li><strong>Metal air battery:</strong> a chemistry using oxygen from air as a reactant, offering high theoretical energy at low material cost</li>
+<li><strong>Redox active organic molecule:</strong> a carbon based compound that can store charge in flow batteries without scarce metals</li>
+<li><strong>Phase change material:</strong> a substance that stores and releases large amounts of heat as it melts and solidifies</li>
 </ul>
 
 <h3>Key Research Challenges by Chemistry</h3>
 <table>
 <thead><tr><th>Approach</th><th>Promise</th><th>Open problem</th></tr></thead>
 <tbody>
-<tr><td>Solid-state lithium</td><td>Higher energy density and improved safety</td><td>Interfacial resistance, dendrites, manufacturability</td></tr>
-<tr><td>Sodium-ion</td><td>Abundant materials, reduced supply risk</td><td>Lower energy density, cathode stability</td></tr>
-<tr><td>Iron-air and other metal-air</td><td>Very low cost per unit energy for multi-day duration</td><td>Low efficiency, electrode passivation, rechargeability</td></tr>
+<tr><td>Solid state lithium</td><td>Higher energy density and improved safety</td><td>Interfacial resistance, dendrites, manufacturability</td></tr>
+<tr><td>Sodium ion</td><td>Abundant materials, reduced supply risk</td><td>Lower energy density, cathode stability</td></tr>
+<tr><td>Iron air and other metal air</td><td>Very low cost per unit energy for multi-day duration</td><td>Low efficiency, electrode passivation, rechargeability</td></tr>
 <tr><td>Aqueous and organic flow</td><td>Decoupled scaling, long life</td><td>Molecular degradation, crossover, low energy density</td></tr>
-<tr><td>High-temperature thermal</td><td>Cheap media, integration with industry</td><td>Heat-to-power efficiency, material durability at temperature</td></tr>
+<tr><td>High temperature thermal</td><td>Cheap media, integration with industry</td><td>Heat to power efficiency, material durability at temperature</td></tr>
 </tbody>
 </table>
-<p>Accelerated discovery uses high-throughput computation, machine learning screening and automated experimentation to explore chemical spaces. A methodological debate concerns how well computed properties predict performance in real cells, where interfaces and manufacturing dominate.</p>
+<p>Accelerated discovery uses high throughput computation, machine learning screening and automated experimentation to explore chemical spaces. A methodological debate concerns how well computed properties predict performance in real cells, where interfaces and manufacturing dominate.</p>
 
 <h3>Degradation Modeling</h3>
 <p>Lifetime prediction blends physics-based electrochemical models with data-driven approaches trained on cycling data. Physics models offer interpretability but require many parameters; data models can be accurate within their training range but extrapolate poorly to new chemistries or operating conditions. Hybrid approaches embedding physical constraints in learning models are an active area.</p>
 
 <h3>Optimal Deployment Modeling</h3>
-<p>Capacity expansion models determine least-cost storage portfolios but face a temporal problem: many reduce a year to a set of representative days, which can lose the inter-day and seasonal patterns that determine long-duration value. Methods that link representative periods, chronological full-year runs and multi-weather-year analysis show that the value of long-duration storage depends strongly on extreme events and weather-year selection. Studies broadly suggest that the cost per unit of energy capacity, rather than power capacity or efficiency, is the dominant driver of whether long-duration storage plays a large role.</p>
+<p>Capacity expansion models determine least cost storage portfolios but face a temporal problem: many reduce a year to a set of representative days, which can lose the inter day and seasonal patterns that determine long duration value. Methods that link representative periods, chronological full year runs and multiweather year analysis show that the value of long duration storage depends strongly on extreme events and weather year selection. Studies broadly suggest that the cost per unit of energy capacity, rather than power capacity or efficiency, is the dominant driver of whether long duration storage plays a large role.</p>
 
 <h3>Contested Questions</h3>
-<p>How much long-duration storage will deep decarbonization need, versus alternatives such as transmission expansion, firm clean generation and demand flexibility? Should cost targets be framed per unit energy or per delivered service? How should lifecycle impacts, including mining and recycling, be weighed against operational benefits? Can recycling supply a meaningful share of future materials given growth rates and product lifetimes?</p>
+<p>How much long duration storage will deep decarbonization need, versus alternatives such as transmission expansion, firm clean generation and demand flexibility? Should cost targets be framed per unit energy or per delivered service? How should lifecycle impacts, including mining and recycling, be weighed against operational benefits? Can recycling supply a meaningful share of future materials given growth rates and product lifetimes?</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Abundant-element chemistries that meet cost targets for multi-day storage.</li>
+<li>Abundant element chemistries that meet cost targets for multiday storage.</li>
 <li>Interface engineering and in situ characterization of degradation mechanisms.</li>
-<li>Planning models that capture multi-year weather variability and compound events.</li>
-<li>Co-optimization of storage with transmission and flexible demand.</li>
-<li>Design for recyclability and closed-loop material flows from the start.</li>
+<li>Planning models that capture multiyear weather variability and compound events.</li>
+<li>Cooptimization of storage with transmission and flexible demand.</li>
+<li>Design for recyclability and closed loop material flows from the start.</li>
 </ol>
 `,
       },
@@ -262,7 +262,7 @@ const expansion: ModuleExpansion = {
     {
       id: 'rstorq1',
       question: {
-        ELEMENTARY: "Where does a wind-up toy car store its energy?",
+        ELEMENTARY: "Where does a wind up toy car store its energy?",
         MIDDLE_SCHOOL: "What kind of energy does pumped hydro store?",
         HIGH_SCHOOL: "What is a flow battery?",
         UNDERGRADUATE: "Why can flow batteries and pumped hydro scale energy and power independently?",
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "What is thermal energy storage?",
         HIGH_SCHOOL: "Why is lithium iron phosphate popular for grid storage?",
         UNDERGRADUATE: "What does a flywheel's stored energy depend on?",
-        GRADUATE: "Why does the capacity value of short-duration batteries fall as more are added?",
+        GRADUATE: "Why does the capacity value of short duration batteries fall as more are added?",
         PHD: "Why can representative-day modeling undervalue long-duration storage?",
       },
       options: {
@@ -303,7 +303,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["It stores the most energy per kilogram of any battery", "It avoids cobalt and nickel, lasts many cycles and is less prone to overheating", "It works only in cold climates", "It needs no electronics"],
         UNDERGRADUATE: ["The color of the rotor", "Rotor mass and the square of its rotational speed", "The height of the building", "The volume of air around it"],
         GRADUATE: ["Batteries wear out instantly", "As peaks flatten, remaining shortfalls last longer than short batteries can cover", "Regulators ban additional batteries", "Their efficiency drops to zero"],
-        PHD: ["It runs too slowly on computers", "It can lose inter-day and seasonal patterns that determine long-duration value", "It always overestimates storage value", "It ignores solar power"],
+        PHD: ["It runs too slowly on computers", "It can lose inter day and seasonal patterns that determine long duration value", "It always overestimates storage value", "It ignores solar power"],
       },
       correctIndex: 1,
       explanation: {
@@ -320,9 +320,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: "In the ramp experiment, what makes the ball roll farther?",
         MIDDLE_SCHOOL: "Why does no storage system give back all the energy you put in?",
-        HIGH_SCHOOL: "A battery is rated 100 megawatts and 400 megawatt-hours. How long can it run at full power?",
+        HIGH_SCHOOL: "A battery is rated 100 megawatts and 400 megawatt hours. How long can it run at full power?",
         UNDERGRADUATE: "What is the levelized cost of storage?",
-        GRADUATE: "What does technology-neutral procurement mean?",
+        GRADUATE: "What does technology neutral procurement mean?",
         PHD: "What is dendrite formation?",
       },
       options: {
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
       id: 'rstorq4',
       question: {
         ELEMENTARY: "Why do we need to store clean energy?",
-        MIDDLE_SCHOOL: "What moves between the electrodes of a lithium-ion battery?",
+        MIDDLE_SCHOOL: "What moves between the electrodes of a lithium ion battery?",
         HIGH_SCHOOL: "What is thermal runaway?",
         UNDERGRADUATE: "Which technologies best suit frequency regulation?",
         GRADUATE: "What is a main barrier for new pumped hydro projects?",
@@ -359,7 +359,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["A battery that charges very quickly", "A turbine spinning out of control", "Heat stored in molten salt", "A chain reaction where a cell overheats and can catch fire"],
         UNDERGRADUATE: ["Hydrogen caverns", "Seasonal thermal pits", "Compressed air in deep mines", "Batteries and flywheels"],
         GRADUATE: ["It cannot store any energy", "It needs no water", "It responds too quickly", "Long lead times, high upfront cost and environmental permitting"],
-        PHD: ["Round-trip efficiency alone", "The color of the storage medium", "The number of manufacturers", "Cost per unit of energy capacity"],
+        PHD: ["Round trip efficiency alone", "The color of the storage medium", "The number of manufacturers", "Cost per unit of energy capacity"],
       },
       correctIndex: 3,
       explanation: {
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: "What is a battery?",
         MIDDLE_SCHOOL: "Which storage type is good for storing energy for weeks or seasons?",
-        HIGH_SCHOOL: "What is round-trip efficiency?",
+        HIGH_SCHOOL: "What is round trip efficiency?",
         UNDERGRADUATE: "What is depth of discharge?",
         GRADUATE: "What is revenue stacking?",
         PHD: "What is a limitation of data-driven battery degradation models?",
@@ -393,7 +393,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: "Batteries hold energy using special materials and release it as electricity when needed.",
         MIDDLE_SCHOOL: "Hydrogen can be stored for long periods and turned back into electricity later.",
-        HIGH_SCHOOL: "Round-trip efficiency shows how much energy is lost through storing and releasing it.",
+        HIGH_SCHOOL: "Round trip efficiency shows how much energy is lost through storing and releasing it.",
         UNDERGRADUATE: "Deeper discharge in each cycle generally speeds up battery degradation.",
         GRADUATE: "Combining services like arbitrage, reserves and capacity improves storage economics.",
         PHD: "Data models can be accurate within their training range but struggle with new chemistries or conditions.",

@@ -161,7 +161,7 @@ export function CompactLiveImpactStats() {
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
           <Loader2 className="w-12 h-12 animate-spin text-theme-primary mx-auto mb-4" />
-          <p className="text-theme-muted font-bold">Loading real-time environmental data...</p>
+          <p className="text-theme-muted font-bold">Loading real time environmental data...</p>
         </div>
       </div>
     )

@@ -90,7 +90,7 @@ At each stage, record the boundary between what the alternative carries and what
     keyTakeaways: [
       'Water autonomy is exit capability for water: the capacity to meet essential needs if the existing system fails, not disconnection for its own sake',
       'Separating drinking, hygiene, sanitation and productive water clarifies risk, exit friction and priorities',
-      'Water quality failures are invisible and fast, so precaution and multi-barrier treatment are central',
+      'Water quality failures are invisible and fast, so precaution and multibarrier treatment are central',
       'Water is physically shared: capture, abstraction and discharge always affect other users',
       'A staged, partial approach that widens access and honors residual duty is usually the ethical path'
     ],
@@ -101,7 +101,7 @@ At each stage, record the boundary between what the alternative carries and what
         title: 'Cadillac Desert: The American West and Its Disappearing Water',
         year: 1986,
         publisher: 'Viking',
-        relevance: 'A widely read history of large-scale water development in the western United States, showing how deep and politically entangled centralised water dependence can become.',
+        relevance: 'A widely read history of large scale water development in the western United States, showing how deep and politically entangled centralised water dependence can become.',
         url: 'https://en.wikipedia.org/wiki/Cadillac_Desert'
       },
       {
@@ -132,7 +132,7 @@ At each stage, record the boundary between what the alternative carries and what
   keyTerms: [
     { term: 'Water Autonomy', definition: 'The capacity of a household or community to secure enough safe water for essential needs, and to manage wastewater safely, without total reliance on a single external system.' },
     { term: 'Water Need Tiers', definition: 'A way of separating drinking, hygiene, sanitation and productive water so that each can be planned according to its volume and quality requirements.' },
-    { term: 'Multi-Barrier Approach', definition: 'A water safety practice, from public health engineering, of using several independent treatment and protection steps so that one failure does not make water unsafe.' },
+    { term: 'Multi Barrier Approach', definition: 'A water safety practice, from public health engineering, of using several independent treatment and protection steps so that one failure does not make water unsafe.' },
     { term: 'Structural Dependence', definition: 'A condition where survival requires continued participation in a specific system.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]

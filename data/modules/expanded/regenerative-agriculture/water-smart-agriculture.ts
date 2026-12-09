@@ -45,7 +45,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Farming That Uses Water Wisely</h2>
-<p>Agriculture is the biggest user of fresh water in the world. In many countries, irrigation for crops takes the largest share of all the water people pull from rivers, lakes and underground aquifers. As populations grow and droughts become more common, farmers need ways to grow more food with less water. This is called water-smart agriculture.</p>
+<p>Agriculture is the biggest user of fresh water in the world. In many countries, irrigation for crops takes the largest share of all the water people pull from rivers, lakes and underground aquifers. As populations grow and droughts become more common, farmers need ways to grow more food with less water. This is called water smart agriculture.</p>
 
 <h3>Where Does Farm Water Go?</h3>
 <p>Not all the water a farmer applies reaches the plant's roots. Some is lost along the way:</p>
@@ -55,7 +55,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Deep drainage</strong> that sinks below the roots where plants cannot reach it</li>
 <li><strong>Leaks</strong> from canals and pipes before the water even reaches the field</li>
 </ol>
-<p>Water-smart farming tries to shrink each of these losses.</p>
+<p>Water smart farming tries to shrink each of these losses.</p>
 
 <h3>Comparing Irrigation Methods</h3>
 <table>
@@ -73,7 +73,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Aquifer:</strong> a layer of underground rock or sand that holds water people can pump up through wells</li>
 <li><strong>Evaporation:</strong> water turning into vapor and rising into the air, which is faster when it is hot and windy</li>
 <li><strong>Soil organic matter:</strong> decayed plant and animal material in soil that helps it hold more water</li>
-<li><strong>Drought-tolerant crop:</strong> a plant variety that can survive and still produce food with less water</li>
+<li><strong>Drought tolerant crop:</strong> a plant variety that can survive and still produce food with less water</li>
 <li><strong>Water harvesting:</strong> collecting and storing rainwater so it can be used during dry times</li>
 </ul>
 
@@ -84,8 +84,8 @@ const expansion: ModuleExpansion = {
 <p>When farms pump more groundwater than rain can refill, wells must go deeper and some even run dry. Saving water on farms keeps rivers flowing for fish and leaves water for towns and future generations.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Water-Smart Agriculture: More Crop per Drop</h2>
-<p>Feeding a growing population in a warming climate means farmers face a double squeeze: more demand for food and less reliable water. Water-smart agriculture combines efficient irrigation, drought-resistant practices and water harvesting to keep yields stable while protecting rivers and aquifers. The goal is often summarized as "more crop per drop."</p>
+<h2>Water Smart Agriculture: More Crop per Drop</h2>
+<p>Feeding a growing population in a warming climate means farmers face a double squeeze: more demand for food and less reliable water. Water smart agriculture combines efficient irrigation, drought resistant practices and water harvesting to keep yields stable while protecting rivers and aquifers. The goal is often summarized as "more crop per drop."</p>
 
 <h3>Where Water Is Lost</h3>
 <p>The water a crop actually uses is mostly <em>transpiration</em>, water that moves through the plant and exits its leaves. Everything else is, from the crop's perspective, a loss or a transfer. Soil evaporation, surface runoff and drainage below the roots all reduce how much applied water becomes harvest. Conveyance losses from unlined canals can be large before water even reaches the field.</p>
@@ -94,19 +94,19 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>System</th><th>Typical efficiency</th><th>Advantages</th><th>Drawbacks</th></tr></thead>
 <tbody>
-<tr><td>Surface (flood, furrow)</td><td>Lowest</td><td>Cheap, simple, low energy</td><td>Uneven watering, runoff, waterlogging and salt build-up</td></tr>
+<tr><td>Surface (flood, furrow)</td><td>Lowest</td><td>Cheap, simple, low energy</td><td>Uneven watering, runoff, waterlogging and salt build up</td></tr>
 <tr><td>Sprinkler and center pivot</td><td>Moderate to high</td><td>Covers large areas evenly</td><td>Wind drift and evaporation, needs pumping energy</td></tr>
-<tr><td>Drip and micro-irrigation</td><td>Highest</td><td>Precise, can deliver fertilizer too</td><td>Higher cost, clogging, needs maintenance and filtering</td></tr>
+<tr><td>Drip and microirrigation</td><td>Highest</td><td>Precise, can deliver fertilizer too</td><td>Higher cost, clogging, needs maintenance and filtering</td></tr>
 </tbody>
 </table>
-<p>Efficiency is not only about hardware. <em>Irrigation scheduling</em>, deciding when and how much to water using soil moisture sensors or weather-based estimates, can save as much water as a new system.</p>
+<p>Efficiency is not only about hardware. <em>Irrigation scheduling</em>, deciding when and how much to water using soil moisture sensors or weather based estimates, can save as much water as a new system.</p>
 
-<h3>Drought-Resistant Practices</h3>
+<h3>Drought Resistant Practices</h3>
 <ul>
 <li><strong>Mulching:</strong> covering soil with residue or other material to cut evaporation and keep the surface cool</li>
 <li><strong>Conservation tillage:</strong> reducing soil disturbance so structure and pores that store water stay intact</li>
 <li><strong>Cover cropping:</strong> growing plants between main crops to build organic matter and improve infiltration</li>
-<li><strong>Drought-tolerant varieties:</strong> crop types bred or selected to keep producing under water stress</li>
+<li><strong>Drought tolerant varieties:</strong> crop types bred or selected to keep producing under water stress</li>
 <li><strong>Deficit irrigation:</strong> deliberately supplying less water than the crop's full demand at less sensitive growth stages</li>
 <li><strong>Infiltration:</strong> the process of water soaking into the soil instead of running off the surface</li>
 </ul>
@@ -127,13 +127,13 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         UNDERGRADUATE: `
-<h2>Analyzing Water-Use Efficiency in Agriculture</h2>
-<p>Agricultural water management sits at the intersection of plant physiology, soil physics, hydrology and economics. To evaluate whether a practice is truly "water-smart," analysts must be clear about which water they are counting, where it goes and at what scale. This lesson builds the core concepts for analyzing water-use efficiency, deficit irrigation and drought adaptation.</p>
+<h2>Analyzing Water Use Efficiency in Agriculture</h2>
+<p>Agricultural water management sits at the intersection of plant physiology, soil physics, hydrology and economics. To evaluate whether a practice is truly "water smart," analysts must be clear about which water they are counting, where it goes and at what scale. This lesson builds the core concepts for analyzing water use efficiency, deficit irrigation and drought adaptation.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Evapotranspiration:</strong> the combined water loss from soil evaporation and plant transpiration, the main consumptive use of a crop field</li>
-<li><strong>Water-use efficiency:</strong> the amount of biomass or yield produced per unit of water used, defined differently by agronomists and physiologists</li>
+<li><strong>Water use efficiency:</strong> the amount of biomass or yield produced per unit of water used, defined differently by agronomists and physiologists</li>
 <li><strong>Crop water productivity:</strong> yield or economic value produced per unit of water consumed, usually per unit of evapotranspiration</li>
 <li><strong>Irrigation efficiency:</strong> the share of applied water that is beneficially used by the crop rather than lost to runoff, drainage or evaporation</li>
 <li><strong>Regulated deficit irrigation:</strong> supplying below full crop demand during growth stages that tolerate stress, while protecting sensitive stages</li>
@@ -141,16 +141,16 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Efficiency Versus Productivity</h3>
-<p>Irrigation efficiency is an engineering ratio: how much of the water applied reaches the root zone and is used. Crop water productivity is an agronomic ratio: how much harvest you get per unit of water consumed. A drip system can raise irrigation efficiency without changing productivity, if the crop transpires the same amount. Productivity improves mainly by reducing non-beneficial evaporation, improving fertility and pest control so plants convert water into yield, and choosing varieties with a better harvest index.</p>
+<p>Irrigation efficiency is an engineering ratio: how much of the water applied reaches the root zone and is used. Crop water productivity is an agronomic ratio: how much harvest you get per unit of water consumed. A drip system can raise irrigation efficiency without changing productivity, if the crop transpires the same amount. Productivity improves mainly by reducing nonbeneficial evaporation, improving fertility and pest control so plants convert water into yield, and choosing varieties with a better harvest index.</p>
 
 <h3>Water Accounting at Different Scales</h3>
 <table>
 <thead><tr><th>Scale</th><th>Question asked</th><th>Common pitfall</th></tr></thead>
 <tbody>
-<tr><td>Plant or leaf</td><td>How much carbon is fixed per unit water transpired?</td><td>Ignoring field-level losses</td></tr>
+<tr><td>Plant or leaf</td><td>How much carbon is fixed per unit water transpired?</td><td>Ignoring field level losses</td></tr>
 <tr><td>Field</td><td>How much applied water becomes yield?</td><td>Treating drainage as lost when it recharges aquifers</td></tr>
 <tr><td>Irrigation district</td><td>How well is water delivered and shared?</td><td>Ignoring return flows reused downstream</td></tr>
-<tr><td>River basin</td><td>How much water is consumed versus returned?</td><td>Counting field savings that are actually re-used elsewhere</td></tr>
+<tr><td>River basin</td><td>How much water is consumed versus returned?</td><td>Counting field savings that are actually reused elsewhere</td></tr>
 </tbody>
 </table>
 <p>The key distinction is between <em>consumptive</em> use (evapotranspiration, which leaves the basin as vapor) and <em>non-consumptive</em> losses that return to rivers or aquifers. Only reducing consumptive use frees water at basin scale.</p>
@@ -169,27 +169,27 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Applying the Analysis</h3>
-<p>When evaluating a proposed practice, ask: does it reduce consumptive use or merely move water around? Does it raise yield per unit evapotranspiration? Who downstream depended on the previous return flows? Clear answers prevent well-intended investments from deepening scarcity.</p>
+<p>When evaluating a proposed practice, ask: does it reduce consumptive use or merely move water around? Does it raise yield per unit evapotranspiration? Who downstream depended on the previous return flows? Clear answers prevent well intended investments from deepening scarcity.</p>
 `,
         GRADUATE: `
-<h2>Water Productivity, Virtual Water and Climate-Smart Water Management</h2>
-<p>At the graduate level, water-smart agriculture becomes a question of allocation and governance across sectors, regions and generations. Farm-level efficiency gains matter, but outcomes depend on water rights, pricing, trade and the institutions that manage shared basins under climate change. This lesson connects water productivity metrics with policy and planning tools.</p>
+<h2>Water Productivity, Virtual Water and Climate Smart Water Management</h2>
+<p>At the graduate level, water smart agriculture becomes a question of allocation and governance across sectors, regions and generations. Farm level efficiency gains matter, but outcomes depend on water rights, pricing, trade and the institutions that manage shared basins under climate change. This lesson connects water productivity metrics with policy and planning tools.</p>
 
 <h3>Key Frameworks</h3>
 <ul>
 <li><strong>Virtual water:</strong> the water used to produce a good, which is implicitly traded when that good moves between regions</li>
 <li><strong>Water footprint:</strong> an accounting of the total fresh water used to make a product, often split into green, blue and grey components</li>
-<li><strong>Green water:</strong> rainwater stored in soil and used directly by plants, the basis of rain-fed farming</li>
+<li><strong>Green water:</strong> rainwater stored in soil and used directly by plants, the basis of rain fed farming</li>
 <li><strong>Blue water:</strong> surface and groundwater withdrawn from rivers, lakes and aquifers, mainly for irrigation</li>
-<li><strong>Climate-smart agriculture:</strong> an approach that aims to raise productivity, strengthen adaptation and reduce emissions together</li>
+<li><strong>Climate smart agriculture:</strong> an approach that aims to raise productivity, strengthen adaptation and reduce emissions together</li>
 <li><strong>Managed aquifer recharge:</strong> intentionally refilling aquifers with surplus surface water or treated water for later use</li>
 </ul>
 
 <h3>Virtual Water and Trade</h3>
-<p>Water-scarce regions can in principle import water-intensive goods rather than grow them, conserving local water. In practice, trade patterns are driven by land, labor, subsidies and policy far more than by water. Some dry regions export thirsty crops while depleting aquifers. Virtual water analysis is useful for revealing these hidden flows, but it says little by itself about whether the water used had a high opportunity cost or whether its use was sustainable.</p>
+<p>Water scarce regions can in principle import water intensive goods rather than grow them, conserving local water. In practice, trade patterns are driven by land, labor, subsidies and policy far more than by water. Some dry regions export thirsty crops while depleting aquifers. Virtual water analysis is useful for revealing these hidden flows, but it says little by itself about whether the water used had a high opportunity cost or whether its use was sustainable.</p>
 
 <h3>Green Water Matters</h3>
-<p>Most of the world's cropland is rain-fed, so improving green water productivity has enormous reach. Practices that increase infiltration, reduce soil evaporation and extend the period plants can draw on stored soil water, including residue retention, cover crops and supplemental irrigation at critical stages, are often among the most cost-effective adaptation options for smallholders.</p>
+<p>Most of the world's cropland is rain fed, so improving green water productivity has enormous reach. Practices that increase infiltration, reduce soil evaporation and extend the period plants can draw on stored soil water, including residue retention, cover crops and supplemental irrigation at critical stages, are often among the most cost effective adaptation options for smallholders.</p>
 
 <h3>Policy Instruments Compared</h3>
 <table>
@@ -197,21 +197,21 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Volumetric pricing</td><td>Charging per unit of water delivered</td><td>Metering costs and political resistance</td></tr>
 <tr><td>Caps and tradable allocations</td><td>Limiting total use and letting users trade shares</td><td>Defining rights fairly, protecting third parties and the environment</td></tr>
-<tr><td>Efficiency subsidies</td><td>Co-funding drip or sprinkler systems</td><td>Rebound effects that increase consumption</td></tr>
+<tr><td>Efficiency subsidies</td><td>Cofunding drip or sprinkler systems</td><td>Rebound effects that increase consumption</td></tr>
 <tr><td>Groundwater regulation</td><td>Well permits, metering, pumping limits</td><td>Enforcement across many dispersed users</td></tr>
 <tr><td>Energy pricing for pumps</td><td>Indirectly signaling water cost</td><td>Equity impacts on small farmers</td></tr>
 </tbody>
 </table>
 
-<h3>Climate-Smart Water Management</h3>
+<h3>Climate Smart Water Management</h3>
 <p>Climate change shifts the timing and reliability of water supply: more intense rainfall, longer dry spells, earlier snowmelt and higher evaporative demand. Adaptive management relies on storage in many forms (soils, small reservoirs, aquifers), flexible allocation rules that respond to drought conditions, and early warning systems. Infrastructure built for historical averages may be poorly suited to new extremes.</p>
 
 <h3>Equity and Institutions</h3>
-<p>Water reforms create winners and losers. Smallholders, women farmers and Indigenous communities may hold informal or customary rights that formal allocation systems overlook. Participatory basin governance, recognition of customary rights and attention to who can afford new technologies shape whether water-smart agriculture reduces or deepens inequality.</p>
+<p>Water reforms create winners and losers. Smallholders, women farmers and Indigenous communities may hold informal or customary rights that formal allocation systems overlook. Participatory basin governance, recognition of customary rights and attention to who can afford new technologies shape whether water smart agriculture reduces or deepens inequality.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Define the hydrological boundary and separate consumptive from non-consumptive use.</li>
+<li>Define the hydrological boundary and separate consumptive from nonconsumptive use.</li>
 <li>Distinguish green and blue water contributions.</li>
 <li>Assess rebound risks and whether total consumption is capped.</li>
 <li>Test interventions against drought and climate scenarios.</li>
@@ -220,7 +220,7 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Agricultural Water Management</h2>
-<p>Research on agricultural water now spans molecular plant physiology, sensing and control engineering, and coupled human-natural systems modeling. Central open questions include how to predict crop water stress accurately enough to automate irrigation, how to scale field findings to basins, and how to manage the water-food-energy nexus under deep climate uncertainty. This lesson surveys methods and debates for advanced study.</p>
+<p>Research on agricultural water now spans molecular plant physiology, sensing and control engineering, and coupled human natural systems modeling. Central open questions include how to predict crop water stress accurately enough to automate irrigation, how to scale field findings to basins, and how to manage the water food energy nexus under deep climate uncertainty. This lesson surveys methods and debates for advanced study.</p>
 
 <h3>Crop Water Stress Physiology</h3>
 <p>Plants respond to drying soil through hydraulic and chemical signals. Stomatal closure, often mediated by abscisic acid, limits transpiration but also carbon uptake. Species differ in how tightly they regulate leaf water potential, a spectrum often described as more isohydric or more anisohydric behavior. Root architecture, osmotic adjustment and hydraulic conductance all shape drought responses. Translating these traits into breeding targets is difficult because a trait that helps under terminal drought may cost yield in wetter years.</p>
@@ -229,38 +229,38 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Crop water stress index:</strong> a measure derived from canopy temperature relative to well-watered and non-transpiring baselines</li>
 <li><strong>Thermal remote sensing:</strong> using infrared imagery of canopy temperature to map transpiration and stress across fields</li>
-<li><strong>Crop simulation models:</strong> process-based models that simulate growth, water uptake and yield from weather, soil and management inputs</li>
+<li><strong>Crop simulation models:</strong> process based models that simulate growth, water uptake and yield from weather, soil and management inputs</li>
 <li><strong>Surface energy balance models:</strong> methods that estimate evapotranspiration as the residual of radiation, sensible and soil heat fluxes</li>
 <li><strong>Model predictive control:</strong> an automation approach that uses forecasts and models to choose optimal irrigation actions over a moving horizon</li>
-<li><strong>Socio-hydrology:</strong> the study of two-way feedbacks between human water use decisions and hydrological systems over time</li>
+<li><strong>Socio hydrology:</strong> the study of two way feedbacks between human water use decisions and hydrological systems over time</li>
 </ul>
 
 <h3>Precision Irrigation</h3>
-<p>Variable-rate irrigation adjusts water within fields according to soil and crop variability. The promise depends on reliable spatial data, robust stress sensing and models that capture soil-plant-atmosphere dynamics. Research questions include optimal sensor density, fusion of satellite, drone and in-field data, and how much spatial heterogeneity justifies variable-rate investment. Closed-loop control that combines sensing with weather forecasts is an active area, though field validation across diverse conditions remains limited.</p>
+<p>Variable rate irrigation adjusts water within fields according to soil and crop variability. The promise depends on reliable spatial data, robust stress sensing and models that capture soil plant atmosphere dynamics. Research questions include optimal sensor density, fusion of satellite, drone and in field data, and how much spatial heterogeneity justifies variable rate investment. Closed loop control that combines sensing with weather forecasts is an active area, though field validation across diverse conditions remains limited.</p>
 
-<h3>The Water-Food-Energy Nexus</h3>
-<p>Groundwater irrigation links water and energy directly: pumping energy rises as water tables fall, and subsidized electricity can accelerate depletion. Solar-powered pumping reduces emissions and costs for farmers but, with near-zero marginal cost, may increase extraction unless paired with limits. Biofuel crops, hydropower operations and fertilizer production add further couplings. Nexus models attempt to capture these interactions but often struggle with scale mismatches and behavioral responses.</p>
+<h3>The Water Food Energy Nexus</h3>
+<p>Groundwater irrigation links water and energy directly: pumping energy rises as water tables fall, and subsidized electricity can accelerate depletion. Solar powered pumping reduces emissions and costs for farmers but, with near zero marginal cost, may increase extraction unless paired with limits. Biofuel crops, hydropower operations and fertilizer production add further couplings. Nexus models attempt to capture these interactions but often struggle with scale mismatches and behavioral responses.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Does efficient irrigation save water?</td><td>Basin-scale studies often find rebound increases consumptive use</td></tr>
+<tr><td>Does efficient irrigation save water?</td><td>Basin scale studies often find rebound increases consumptive use</td></tr>
 <tr><td>Value of water footprint metrics</td><td>Volumetric footprints may ignore local scarcity and opportunity cost</td></tr>
-<tr><td>Breeding for drought tolerance</td><td>Trade-offs between survival traits and yield potential vary by environment</td></tr>
+<tr><td>Breeding for drought tolerance</td><td>Trade offs between survival traits and yield potential vary by environment</td></tr>
 <tr><td>Solar pumping and groundwater</td><td>Low marginal costs can accelerate depletion without governance</td></tr>
 <tr><td>Scaling soil health effects on water</td><td>Effects of organic matter on water holding vary with texture and are debated in magnitude</td></tr>
 </tbody>
 </table>
 
 <h3>Modeling Under Uncertainty</h3>
-<p>Coupling crop models with hydrological and economic models introduces compounding uncertainty from climate projections, parameterization and human behavior. Ensemble approaches, sensitivity analysis and robust decision frameworks help identify strategies that perform acceptably across many futures. Agent-based models represent heterogeneous farmers responding to prices, rules and neighbors, revealing emergent outcomes such as aquifer tragedies of the commons.</p>
+<p>Coupling crop models with hydrological and economic models introduces compounding uncertainty from climate projections, parameterization and human behavior. Ensemble approaches, sensitivity analysis and robust decision frameworks help identify strategies that perform acceptably across many futures. Agent based models represent heterogeneous farmers responding to prices, rules and neighbors, revealing emergent outcomes such as aquifer tragedies of the commons.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Field-validated closed-loop irrigation control across diverse crops and climates.</li>
+<li>Field validated closed loop irrigation control across diverse crops and climates.</li>
 <li>Better representation of root water uptake and deep soil water in crop models.</li>
-<li>Empirical basin-scale evaluation of efficiency programs and rebound.</li>
+<li>Empirical basin scale evaluation of efficiency programs and rebound.</li>
 <li>Integration of local and Indigenous water knowledge into participatory models.</li>
 <li>Governance designs that pair solar pumping with sustainable extraction limits.</li>
 </ol>
@@ -313,7 +313,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It makes the soil hotter', 'It covers the soil, cutting evaporation and keeping it cool', 'It pulls water out of the roots', 'It stops rain from reaching the soil'],
         UNDERGRADUATE: ['Water lost to leaks in canals', 'Soil evaporation plus plant transpiration combined', 'Water flowing into a river', 'Rain that falls on a roof'],
         GRADUATE: ['Water dyed green for tracking', 'Rainwater stored in soil and used directly by plants', 'Polluted water from farms', 'Water pumped from deep wells'],
-        PHD: ['Solar panels heat the aquifer', 'Near-zero marginal pumping cost can encourage more extraction without limits', 'Solar pumps only work at night', 'Solar power makes wells shallower'],
+        PHD: ['Solar panels heat the aquifer', 'Near zero marginal pumping cost can encourage more extraction without limits', 'Solar pumps only work at night', 'Solar power makes wells shallower'],
       },
       correctIndex: 1,
       explanation: {
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Aquifers are underground layers that hold water, which people reach with wells.',
         HIGH_SCHOOL: 'A mulch cover shades the soil, slowing evaporation so more water stays for the crop.',
         UNDERGRADUATE: 'Evapotranspiration combines evaporation from soil and transpiration through plants.',
-        GRADUATE: 'Green water is soil moisture from rain, the basis of rain-fed farming.',
+        GRADUATE: 'Green water is soil moisture from rain, the basis of rain fed farming.',
         PHD: 'Once installed, solar pumping costs little to run, so extraction can rise unless governed.',
       },
     },
@@ -341,7 +341,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Efficient systems always save water at every scale', 'Drip systems use more water than flooding', '"Saved" water may be used to expand irrigation, so total use does not fall', 'Farmers stop irrigating entirely'],
         UNDERGRADUATE: ['Flowers need no water', 'Plants stop growing roots', 'Flowering and grain fill are sensitive stages that determine harvest', 'Leaves fall off during flowering'],
         GRADUATE: ['They always reduce basin water use', 'They make irrigation impossible', 'Rebound effects can increase total consumption', 'They are only for cities'],
-        PHD: ['The chemistry of salt water', 'Ocean currents', 'Two-way feedbacks between human water decisions and hydrology', 'The history of dams only'],
+        PHD: ['The chemistry of salt water', 'Ocean currents', 'Two way feedbacks between human water decisions and hydrology', 'The history of dams only'],
       },
       correctIndex: 2,
       explanation: {
@@ -385,7 +385,7 @@ const expansion: ModuleExpansion = {
       id: 'rwsq5',
       question: {
         ELEMENTARY: 'What does a drip line do?',
-        MIDDLE_SCHOOL: 'What is a drought-tolerant crop?',
+        MIDDLE_SCHOOL: 'What is a drought tolerant crop?',
         HIGH_SCHOOL: 'What is irrigation scheduling?',
         UNDERGRADUATE: 'What is available water capacity of a soil?',
         GRADUATE: 'Why can water reforms deepen inequality?',
@@ -402,9 +402,9 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'A drip line has tiny holes that slowly give water right where roots can drink it.',
-        MIDDLE_SCHOOL: 'Drought-tolerant crops are chosen or bred to keep producing when water is short.',
+        MIDDLE_SCHOOL: 'Drought tolerant crops are chosen or bred to keep producing when water is short.',
         HIGH_SCHOOL: 'Good scheduling matches water to crop needs and can save as much as new equipment.',
-        UNDERGRADUATE: 'Available water capacity is the plant-usable water a soil stores between those two limits.',
+        UNDERGRADUATE: 'Available water capacity is the plant usable water a soil stores between those two limits.',
         GRADUATE: 'Formal systems can miss customary rights, and new technology may favor those who can afford it.',
         PHD: 'Drought traits involve trade-offs whose value depends on the environment the crop faces.',
       },

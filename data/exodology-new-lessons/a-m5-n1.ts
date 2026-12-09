@@ -113,7 +113,7 @@ It also carries a temptation. Partial exiters can use their alternatives as a pr
         title: 'The End of Capitalism (As We Knew It): A Feminist Critique of Political Economy',
         year: 1996,
         publisher: 'Blackwell Publishers',
-        relevance: 'Argues that economies already contain many non-capitalist practices alongside capitalist ones, a basis for seeing partial exit as widespread and ordinary.',
+        relevance: 'Argues that economies already contain many noncapitalist practices alongside capitalist ones, a basis for seeing partial exit as widespread and ordinary.',
         url: 'https://openlibrary.org/works/OL2987624W'
       },
       {

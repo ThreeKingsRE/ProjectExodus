@@ -193,7 +193,7 @@ export function NetworkActivityFeed() {
             </div>
             <div>
               <h2 className="text-sm font-black">NETWORK ACTIVITY</h2>
-              <p className="text-[10px] font-medium opacity-80">Real-time updates</p>
+              <p className="text-[10px] font-medium opacity-80">Real time updates</p>
             </div>
           </div>
           <button

@@ -71,7 +71,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Type</th><th>How it stays put</th><th>Where it works</th></tr></thead>
 <tbody>
-<tr><td>Fixed-bottom</td><td>Attached directly to the seabed with steel piles or heavy bases</td><td>Shallower water near the coast</td></tr>
+<tr><td>Fixed bottom</td><td>Attached directly to the seabed with steel piles or heavy bases</td><td>Shallower water near the coast</td></tr>
 <tr><td>Floating</td><td>Floats on a platform tied to the seabed with mooring lines and anchors</td><td>Deep water, where fixed foundations are too costly</td></tr>
 </tbody>
 </table>
@@ -81,7 +81,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Offshore Wind: Technology, Resources and Challenges</h2>
-<p>Offshore wind has grown from a few small demonstration projects into a major industry. Turbines have become dramatically larger, foundations have diversified, and floating designs are opening deep waters. This lesson explains how offshore wind works, why it can be so productive, and the trade-offs involved in building it.</p>
+<p>Offshore wind has grown from a few small demonstration projects into a major industry. Turbines have become dramatically larger, foundations have diversified, and floating designs are opening deep waters. This lesson explains how offshore wind works, why it can be so productive, and the trade offs involved in building it.</p>
 
 <h3>The Resource</h3>
 <p>Power in the wind depends on air density, the area swept by the blades, and the cube of wind speed. That cube relationship means a site with modestly higher average wind speed produces much more energy. Offshore sites benefit from smooth surfaces and fewer obstacles, giving higher and steadier winds. Many offshore sites also show helpful timing, with strong winds during evenings or winter when demand can be high.</p>
@@ -102,14 +102,14 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Terms</h3>
 <ul>
-<li><strong>Fixed-bottom foundation:</strong> a structure attached directly to the seabed, used in relatively shallow water</li>
+<li><strong>Fixed bottom foundation:</strong> a structure attached directly to the seabed, used in relatively shallow water</li>
 <li><strong>Capacity factor:</strong> the actual energy produced compared with the maximum possible if the turbine ran at full power all the time</li>
 <li><strong>Export cable:</strong> the high-voltage cable that carries power from the wind farm to the shore</li>
 <li><strong>Wake effect:</strong> slower, more turbulent wind behind a turbine that reduces output of turbines downstream</li>
 <li><strong>Installation vessel:</strong> a specialized ship that lifts and places foundations, towers and blades at sea</li>
 </ul>
 
-<h3>Environmental and Social Trade-offs</h3>
+<h3>Environmental and Social Trade offs</h3>
 <ul>
 <li><strong>Construction noise:</strong> pile driving can disturb marine mammals; mitigation includes seasonal timing, bubble curtains and monitoring.</li>
 <li><strong>Birds and bats:</strong> careful siting avoids major migration routes and feeding areas.</li>
@@ -118,7 +118,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Visual impact:</strong> farms far from shore are less visible but cost more to connect.</li>
 </ul>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Coastal regions with crowded land and strong sea winds have led offshore development. Offshore wind can supply large amounts of power near load centers, reduce reliance on imported fuels, and create port and manufacturing jobs. Its output still varies with the weather, so it works best alongside transmission, storage and other clean resources.</p>
 `,
         UNDERGRADUATE: `
@@ -129,10 +129,10 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Levelized cost of energy:</strong> the average lifetime cost of producing each unit of electricity, including capital, operations and financing</li>
 <li><strong>Capacity factor:</strong> actual annual generation divided by the generation possible at full rated output all year</li>
-<li><strong>Capital expenditure:</strong> the up-front spending on turbines, foundations, cables, substations and installation</li>
+<li><strong>Capital expenditure:</strong> the up front spending on turbines, foundations, cables, substations and installation</li>
 <li><strong>Weather window:</strong> a period of calm enough conditions for vessels to safely install or maintain equipment</li>
 <li><strong>Wake loss:</strong> energy lost because upstream turbines slow the wind reaching downstream turbines</li>
-<li><strong>Offtake agreement:</strong> a long-term contract that sets the price paid for the project's electricity</li>
+<li><strong>Offtake agreement:</strong> a long term contract that sets the price paid for the project's electricity</li>
 </ul>
 
 <h3>What Drives Cost</h3>
@@ -141,13 +141,13 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Turbines</td><td>Size, materials, manufacturing capacity</td><td>Larger rotors, standardization, serial production</td></tr>
 <tr><td>Foundations</td><td>Water depth, seabed conditions, steel prices</td><td>Design optimization, site selection, floating designs for deep water</td></tr>
-<tr><td>Electrical system</td><td>Distance to shore, voltage, substations</td><td>Shared transmission, high-voltage direct current for long distances</td></tr>
-<tr><td>Installation</td><td>Vessel availability, weather, port capacity</td><td>Purpose-built vessels, port upgrades, better scheduling</td></tr>
+<tr><td>Electrical system</td><td>Distance to shore, voltage, substations</td><td>Shared transmission, high voltage direct current for long distances</td></tr>
+<tr><td>Installation</td><td>Vessel availability, weather, port capacity</td><td>Purpose built vessels, port upgrades, better scheduling</td></tr>
 <tr><td>Operations and maintenance</td><td>Access difficulty, failure rates</td><td>Condition monitoring, predictive maintenance, service vessels</td></tr>
-<tr><td>Financing</td><td>Interest rates, risk perception</td><td>Revenue certainty, de-risked sites, mature contracts</td></tr>
+<tr><td>Financing</td><td>Interest rates, risk perception</td><td>Revenue certainty, de risked sites, mature contracts</td></tr>
 </tbody>
 </table>
-<p>Because offshore wind is capital-intensive with no fuel cost, the cost of capital strongly affects the levelized cost. A rise in interest rates raises the annual payment on the large up-front investment, which can squeeze projects that agreed fixed prices before rates increased.</p>
+<p>Because offshore wind is capital intensive with no fuel cost, the cost of capital strongly affects the levelized cost. A rise in interest rates raises the annual payment on the large up front investment, which can squeeze projects that agreed fixed prices before rates increased.</p>
 
 <h3>Capacity Factor Reasoning</h3>
 <p>Offshore capacity factors are commonly well above typical onshore values, and at strong sites can approach or exceed one half. A higher capacity factor spreads fixed costs over more energy. However, losses from wakes, electrical transmission and downtime must be subtracted from the theoretical output, so developers model them carefully when estimating revenue.</p>
@@ -163,7 +163,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Supply Chain Constraints</h3>
-<p>Specialized items such as large monopiles, high-voltage cables, installation vessels and suitable ports are produced by relatively few suppliers. When many projects are planned at once, these bottlenecks can cause delays and cost increases. Governments seeking local jobs often invest in ports and factories, though local content requirements can raise costs if they limit competition.</p>
+<p>Specialized items such as large monopiles, high voltage cables, installation vessels and suitable ports are produced by relatively few suppliers. When many projects are planned at once, these bottlenecks can cause delays and cost increases. Governments seeking local jobs often invest in ports and factories, though local content requirements can raise costs if they limit competition.</p>
 
 <h3>Applied Checklist</h3>
 <ol>
@@ -183,29 +183,29 @@ const expansion: ModuleExpansion = {
 <li><strong>Marine spatial planning:</strong> a public process that allocates ocean areas among uses such as energy, fishing, shipping and conservation</li>
 <li><strong>Contract for difference:</strong> a revenue mechanism that pays generators the gap between a strike price and the market price, in both directions</li>
 <li><strong>Spar buoy:</strong> a floating platform stabilized by a deep, heavily ballasted cylinder below the waterline</li>
-<li><strong>Semi-submersible:</strong> a floating platform that gains stability from several connected columns spread apart</li>
+<li><strong>Semisubmersible:</strong> a floating platform that gains stability from several connected columns spread apart</li>
 <li><strong>Tension leg platform:</strong> a floating platform held down by taut vertical tethers anchored to the seabed</li>
 <li><strong>Meshed offshore grid:</strong> an interconnected network linking multiple wind farms and countries rather than separate radial cables</li>
 </ul>
 
 <h3>Procurement and Revenue Design</h3>
 <table>
-<thead><tr><th>Approach</th><th>How it works</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Approach</th><th>How it works</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Centralized site model</td><td>Government surveys sites and offers them with grid access</td><td>Lower developer risk, but heavier public workload</td></tr>
 <tr><td>Decentralized model</td><td>Developers choose sites and handle surveys</td><td>More flexibility, but duplicated effort and higher risk</td></tr>
-<tr><td>Two-sided contracts for difference</td><td>Stabilizes revenue around a strike price</td><td>Cuts financing costs; exposes consumers if market prices fall</td></tr>
+<tr><td>Two sided contracts for difference</td><td>Stabilizes revenue around a strike price</td><td>Cuts financing costs; exposes consumers if market prices fall</td></tr>
 <tr><td>Seabed auctions on price</td><td>Developers bid for lease rights</td><td>Raises public revenue, but high bids can strain project viability</td></tr>
 <tr><td>Indexation clauses</td><td>Adjusts prices for inflation or commodity costs</td><td>Reduces cancellations, shifts some risk to buyers</td></tr>
 </tbody>
 </table>
-<p>Recent experience has shown that fixed-price contracts signed in low-interest periods can become unviable when costs rise, leading to renegotiations or cancellations. Policymakers increasingly balance competitive pressure against the need for deliverable projects.</p>
+<p>Recent experience has shown that fixed price contracts signed in low interest periods can become unviable when costs rise, leading to renegotiations or cancellations. Policymakers increasingly balance competitive pressure against the need for deliverable projects.</p>
 
 <h3>Floating Wind</h3>
 <p>Much of the world's offshore wind resource lies over water too deep for fixed foundations. Floating platforms can unlock coastlines with steep continental shelves. Each platform type balances stability, steel use, draft and port requirements; spar designs need deep water even at the quayside, while semi-submersibles can be assembled in shallower ports and towed out. Floating wind remains more expensive than fixed-bottom today, and cost reduction depends on standardized designs, serial manufacturing, mooring innovation and port investment.</p>
 
 <h3>Grid Integration</h3>
-<p>Large offshore build-outs require major transmission planning. Connecting each wind farm with its own radial cable is simple but can multiply landfalls and onshore disruption. Coordinated or meshed offshore grids can reduce total cable length, connect multiple countries and allow power trading, but they raise questions about ownership, cost allocation and regulatory jurisdiction. Onshore, reinforcements are often needed where cables land, and delays in onshore grid upgrades can strand offshore capacity.</p>
+<p>Large offshore build outs require major transmission planning. Connecting each wind farm with its own radial cable is simple but can multiply landfalls and onshore disruption. Coordinated or meshed offshore grids can reduce total cable length, connect multiple countries and allow power trading, but they raise questions about ownership, cost allocation and regulatory jurisdiction. Onshore, reinforcements are often needed where cables land, and delays in onshore grid upgrades can strand offshore capacity.</p>
 
 <h3>Governance and Equity</h3>
 <p>Ocean space is shared, and some groups depend on it more than others. Fishing communities may lose access to grounds; coastal and Indigenous communities may hold cultural ties to waters and seabeds. Meaningful consultation, compensation or co-use arrangements, and benefit-sharing through local jobs or community funds affect legitimacy. Port investments can bring economic revival to coastal towns, but whether local residents gain skilled employment depends on training programs.</p>
@@ -215,7 +215,7 @@ const expansion: ModuleExpansion = {
 <li>Assess the leasing and procurement model for risk allocation and deliverability.</li>
 <li>Match platform type to water depth, seabed and port capability.</li>
 <li>Plan offshore and onshore transmission together, including coordinated designs.</li>
-<li>Evaluate ecological impacts and co-use opportunities with ocean users.</li>
+<li>Evaluate ecological impacts and couse opportunities with ocean users.</li>
 <li>Track who receives jobs, revenues and costs across communities.</li>
 </ol>
 `,
@@ -225,8 +225,8 @@ const expansion: ModuleExpansion = {
 
 <h3>Methods and Concepts</h3>
 <ul>
-<li><strong>Coupled aero-hydro-servo-elastic simulation:</strong> modeling that links aerodynamics, wave and current loads, control systems and structural flexibility together</li>
-<li><strong>Large-eddy simulation:</strong> a fluid dynamics method that resolves large turbulent structures to study wakes and atmospheric flow</li>
+<li><strong>Coupled aero hydro servo elastic simulation:</strong> modeling that links aerodynamics, wave and current loads, control systems and structural flexibility together</li>
+<li><strong>Large eddy simulation:</strong> a fluid dynamics method that resolves large turbulent structures to study wakes and atmospheric flow</li>
 <li><strong>Engineering wake model:</strong> a simplified analytical model of wake expansion and recovery used for layout optimization</li>
 <li><strong>Cluster wake:</strong> the reduction in wind speed downstream of an entire wind farm, which can affect neighboring farms</li>
 <li><strong>Wake steering:</strong> deliberately yawing upstream turbines to deflect wakes away from downstream machines</li>
@@ -234,14 +234,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Wake and Atmospheric Modeling</h3>
-<p>Wakes behave differently offshore because low surface roughness means turbulence is often weak, so wakes recover slowly and can persist for long distances, particularly in stable atmospheric conditions. Engineering wake models are fast enough for layout optimization but can misestimate losses in large arrays. Large-eddy simulation captures turbulent detail but is computationally expensive. Mesoscale weather models with wind farm parameterizations can study cluster wakes between neighboring farms, an increasingly important issue where many projects share a region.</p>
+<p>Wakes behave differently offshore because low surface roughness means turbulence is often weak, so wakes recover slowly and can persist for long distances, particularly in stable atmospheric conditions. Engineering wake models are fast enough for layout optimization but can misestimate losses in large arrays. Large eddy simulation captures turbulent detail but is computationally expensive. Mesoscale weather models with wind farm parameterizations can study cluster wakes between neighboring farms, an increasingly important issue where many projects share a region.</p>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Engineering wake models</td><td>Fast, suitable for optimization</td><td>Simplified physics, calibration dependent</td></tr>
-<tr><td>Large-eddy simulation</td><td>Resolves turbulence and wake interaction</td><td>High computational cost</td></tr>
-<tr><td>Mesoscale models with parameterization</td><td>Captures farm-to-farm and regional effects</td><td>Coarse resolution of individual turbines</td></tr>
-<tr><td>Data-driven surrogates</td><td>Very fast once trained</td><td>Uncertain outside training conditions</td></tr>
+<tr><td>Large eddy simulation</td><td>Resolves turbulence and wake interaction</td><td>High computational cost</td></tr>
+<tr><td>Mesoscale models with parameterization</td><td>Captures farm to farm and regional effects</td><td>Coarse resolution of individual turbines</td></tr>
+<tr><td>Data driven surrogates</td><td>Very fast once trained</td><td>Uncertain outside training conditions</td></tr>
 </tbody>
 </table>
 
@@ -249,21 +249,21 @@ const expansion: ModuleExpansion = {
 <p>Floating turbines move in response to wind and waves, and these motions feed back on rotor aerodynamics and control. Conventional pitch controllers designed for fixed turbines can create instability when the platform pitches, so controllers must be redesigned for floating systems. Certification requires simulating many combinations of wind, waves, currents and fault conditions over the design life, making computational cost a binding constraint. Mooring fatigue, dynamic power cables and shared anchors are active topics.</p>
 
 <h3>Environmental Research</h3>
-<p>Open questions include how pile-driving noise affects marine mammal behavior and populations, how operational noise and electromagnetic fields from cables influence fish and invertebrates, how foundations change habitats and species distributions, and whether large farms alter local mixing and stratification in the ocean. Cumulative effects across many farms are harder to study than individual project impacts, and long-term baseline data are often missing.</p>
+<p>Open questions include how pile driving noise affects marine mammal behavior and populations, how operational noise and electromagnetic fields from cables influence fish and invertebrates, how foundations change habitats and species distributions, and whether large farms alter local mixing and stratification in the ocean. Cumulative effects across many farms are harder to study than individual project impacts, and long term baseline data are often missing.</p>
 
 <h3>Contested Questions</h3>
 <ul>
 <li>How large turbine rotors can grow before structural, logistic and reliability limits outweigh scale benefits.</li>
 <li>How to allocate wake losses between neighboring farms and whether this requires regulation.</li>
-<li>Whether floating wind can follow a cost-decline path similar to fixed-bottom offshore.</li>
-<li>How to design ecological monitoring that detects population-level rather than local effects.</li>
+<li>Whether floating wind can follow a cost decline path similar to fixed bottom offshore.</li>
+<li>How to design ecological monitoring that detects population level rather than local effects.</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Validated wake models for very large rotors and multi-farm clusters in stable conditions.</li>
-<li>Control co-design methods integrating platform, rotor and controller optimization.</li>
-<li>Reduced-order models that make probabilistic certification computationally feasible.</li>
+<li>Validated wake models for very large rotors and multifarm clusters in stable conditions.</li>
+<li>Control codesign methods integrating platform, rotor and controller optimization.</li>
+<li>Reduced order models that make probabilistic certification computationally feasible.</li>
 <li>Cumulative impact frameworks combining ecological, fishing and social data.</li>
 <li>Circular design and recycling methods for composite blades at end of life.</li>
 </ol>
@@ -277,7 +277,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Why put wind turbines in the ocean?',
         MIDDLE_SCHOOL: 'Why is ocean wind usually stronger than wind over land?',
-        HIGH_SCHOOL: 'What is a fixed-bottom foundation?',
+        HIGH_SCHOOL: 'What is a fixed bottom foundation?',
         UNDERGRADUATE: 'What is capacity factor?',
         GRADUATE: 'What is a spar buoy?',
         PHD: 'What is the wake effect?',
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Wind over the ocean blows stronger and more steadily because nothing gets in its way.',
         MIDDLE_SCHOOL: 'Rough surfaces slow the wind; the smooth sea lets it blow stronger and more consistently.',
-        HIGH_SCHOOL: 'Fixed-bottom foundations such as monopiles and jackets are attached to the seabed in shallower water.',
+        HIGH_SCHOOL: 'Fixed bottom foundations such as monopiles and jackets are attached to the seabed in shallower water.',
         UNDERGRADUATE: 'Capacity factor compares real output with the maximum possible; strong offshore sites score high.',
         GRADUATE: 'Spar buoys gain stability from heavy ballast deep below the waterline.',
         PHD: 'Upstream turbines extract energy and add turbulence, leaving slower wind for machines behind them.',
@@ -307,14 +307,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'If the wind blows twice as fast, about how much more power does it carry?',
         HIGH_SCHOOL: 'Which foundation is the most common choice in shallow water?',
         UNDERGRADUATE: 'Why do rising interest rates hurt offshore wind projects so much?',
-        GRADUATE: 'What does a two-sided contract for difference do?',
+        GRADUATE: 'What does a two sided contract for difference do?',
         PHD: 'Why do offshore wakes often persist for long distances?',
       },
       options: {
         ELEMENTARY: ['By boat in buckets', 'Through cables laid on the sea floor', 'Through the air like radio', 'By birds carrying it'],
         MIDDLE_SCHOOL: ['The same amount', 'About eight times as much', 'Half as much', 'Exactly twice as much'],
         HIGH_SCHOOL: ['Gravity base', 'Monopile', 'Floating platform', 'Tension leg platform'],
-        UNDERGRADUATE: ['They raise fuel costs', 'Capital-intensive projects pay more each year on their large up-front investment', 'They slow down the wind', 'They make turbines heavier'],
+        UNDERGRADUATE: ['They raise fuel costs', 'Capital intensive projects pay more each year on their large up front investment', 'They slow down the wind', 'They make turbines heavier'],
         GRADUATE: ['Sets electricity demand for the project', 'Pays or collects the gap between a strike price and the market price', 'Bans other generators from the market', 'Fixes the price of steel'],
         PHD: ['Strong turbulence over the sea mixes wakes away quickly', 'Low surface roughness means weak turbulence, so wakes recover slowly', 'Waves push the wake back upstream', 'Salt in the air thickens the wake'],
       },
@@ -322,9 +322,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Big cables on the bottom of the sea carry electricity to the shore and onto power lines.',
         MIDDLE_SCHOOL: 'Wind power rises with the cube of wind speed, so doubling speed gives about eight times the power.',
-        HIGH_SCHOOL: 'A monopile, a single large steel tube driven into the seabed, is the most common shallow-water foundation.',
+        HIGH_SCHOOL: 'A monopile, a single large steel tube driven into the seabed, is the most common shallow water foundation.',
         UNDERGRADUATE: 'With no fuel costs, financing is a big share of cost, so higher rates raise the levelized cost.',
-        GRADUATE: 'Two-sided contracts pay the generator when prices are low and claw back when prices are high.',
+        GRADUATE: 'Two sided contracts pay the generator when prices are low and claw back when prices are high.',
         PHD: 'Smooth sea surfaces produce little turbulence, especially in stable air, so wakes linger downstream.',
       },
     },
@@ -350,9 +350,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'The wind pushes the long blades, and the spinning blades turn the generator.',
         MIDDLE_SCHOOL: 'Higher voltage means less electricity is lost while traveling through the export cable.',
-        HIGH_SCHOOL: 'Bubble curtains dampen pile-driving noise, and timing avoids sensitive seasons.',
+        HIGH_SCHOOL: 'Bubble curtains dampen pile driving noise, and timing avoids sensitive seasons.',
         UNDERGRADUATE: 'Offshore work can only proceed when waves and wind are calm enough for safe operations.',
-        GRADUATE: 'Coordinated grids share infrastructure, reduce landfalls and allow cross-border power trading.',
+        GRADUATE: 'Coordinated grids share infrastructure, reduce landfalls and allow cross border power trading.',
         PHD: 'Wake steering sacrifices a little upstream output to raise total farm production.',
       },
     },
@@ -363,7 +363,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Where are floating wind turbines most useful?',
         HIGH_SCHOOL: 'Why do bigger turbines lower costs per unit of energy?',
         UNDERGRADUATE: 'Why can supply chains slow offshore wind growth?',
-        GRADUATE: 'Why can semi-submersible platforms be easier to deploy than spar designs?',
+        GRADUATE: 'Why can semisubmersible platforms be easier to deploy than spar designs?',
         PHD: 'Why must controllers be redesigned for floating turbines?',
       },
       options: {
@@ -372,7 +372,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['They spin more slowly', 'They are cheaper to paint', 'They need no cables', 'They reach stronger winds and need fewer foundations and cables per unit of energy'],
         UNDERGRADUATE: ['There are too many suppliers', 'Wind is in short supply', 'Turbines never need parts', 'Few suppliers make large monopiles, cables, vessels and ports'],
         GRADUATE: ['They need no mooring lines', 'They only work in shallow water', 'They are always cheaper than fixed foundations', 'They can be assembled in shallower ports and towed out'],
-        PHD: ['Floating turbines have no blades', 'Waves stop the rotor', 'Controllers are not used offshore', 'Fixed-turbine pitch control can cause instability when the platform pitches'],
+        PHD: ['Floating turbines have no blades', 'Waves stop the rotor', 'Controllers are not used offshore', 'Fixed turbine pitch control can cause instability when the platform pitches'],
       },
       correctIndex: 3,
       explanation: {
@@ -380,7 +380,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Floating platforms are anchored with lines, so they work in deep water.',
         HIGH_SCHOOL: 'Larger rotors capture more wind, and fewer machines mean less infrastructure per unit of energy.',
         UNDERGRADUATE: 'When many projects compete for scarce specialized items, delays and cost increases follow.',
-        GRADUATE: 'Spars need deep water even at the quayside, while semi-submersibles have a shallower draft.',
+        GRADUATE: 'Spars need deep water even at the quayside, while semisubmersibles have a shallower draft.',
         PHD: 'Platform motion couples with rotor aerodynamics, so conventional control can amplify oscillations.',
       },
     },
@@ -391,7 +391,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why is building wind turbines at sea difficult?',
         HIGH_SCHOOL: 'Why must offshore wind planning involve fishing and shipping?',
         UNDERGRADUATE: 'Which loss must be subtracted from theoretical output when estimating revenue?',
-        GRADUATE: 'Why can fixed-price contracts signed in low-interest periods become a problem?',
+        GRADUATE: 'Why can fixed price contracts signed in low interest periods become a problem?',
         PHD: 'Why are cumulative environmental effects hard to study?',
       },
       options: {

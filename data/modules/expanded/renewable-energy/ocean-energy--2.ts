@@ -44,7 +44,7 @@ const expansion: ModuleExpansion = {
 <p>Marine energy, which includes power from tides, waves and ocean currents, is still young compared with wind and solar. A handful of projects around the world now send electricity to the grid, and many more are being tested. Building in the ocean is hard: saltwater rusts metal, storms batter equipment and the sea is shared with fishing boats, ships and wildlife. This chapter looks at how projects choose their sites and how scientists check their effects on ocean life.</p>
 
 <h3>Choosing a Site</h3>
-<p>Tidal turbines need fast-flowing water, usually in straits and channels. Wave devices need strong, steady waves, often on coasts facing the open ocean. Developers also look at water depth, the seabed, distance to the shore for the power cable, and whether there is a port nearby to build and repair equipment. Many countries have ocean test centres where companies can try out new machines before building full projects.</p>
+<p>Tidal turbines need fast flowing water, usually in straits and channels. Wave devices need strong, steady waves, often on coasts facing the open ocean. Developers also look at water depth, the seabed, distance to the shore for the power cable, and whether there is a port nearby to build and repair equipment. Many countries have ocean test centres where companies can try out new machines before building full projects.</p>
 <ul>
 <li><strong>Test centre:</strong> a place at sea with cables and monitoring where new marine devices are tested</li>
 <li><strong>Strait:</strong> a narrow channel of water connecting two larger bodies of water</li>
@@ -64,9 +64,9 @@ const expansion: ModuleExpansion = {
 <p>Tidal stream turbines, wave energy converters and ocean current devices have moved from laboratory tanks to the open sea, but only a few projects deliver power commercially. Their progress depends not only on engineering but on where they are built, how they share busy coastal waters and what they mean for marine ecosystems. This chapter focuses on those practical questions.</p>
 
 <h3>Siting Marine Energy</h3>
-<p>Resource maps show where tidal currents exceed about two metres per second or where wave energy flux is high. But a good resource is only the start. Developers must consider seabed geology for foundations, water depth for installation vessels, grid connection distance, access to ports for maintenance and exposure to extreme storms. Many promising sites are in remote areas where island and coastal communities pay high prices for diesel-generated electricity, making marine energy especially valuable there.</p>
+<p>Resource maps show where tidal currents exceed about two metres per second or where wave energy flux is high. But a good resource is only the start. Developers must consider seabed geology for foundations, water depth for installation vessels, grid connection distance, access to ports for maintenance and exposure to extreme storms. Many promising sites are in remote areas where island and coastal communities pay high prices for diesel generated electricity, making marine energy especially valuable there.</p>
 <ul>
-<li><strong>Tidal stream:</strong> fast-flowing water created by tides, used to turn underwater turbines</li>
+<li><strong>Tidal stream:</strong> fast flowing water created by tides, used to turn underwater turbines</li>
 <li><strong>Wave energy flux:</strong> the amount of power carried by waves per metre of wave front</li>
 <li><strong>Array:</strong> a group of many marine energy devices installed together</li>
 <li><strong>Environmental monitoring:</strong> measuring how a project affects wildlife and habitats over time</li>
@@ -84,13 +84,13 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Marine Energy Project Development and Environmental Effects</h2>
-<p>Marine renewable energy (MRE) encompasses tidal stream, tidal range, wave, ocean current and ocean thermal technologies. After decades of prototypes, tidal stream technology has demonstrated multi-megawatt arrays, while wave energy remains largely pre-commercial. For both, project development is constrained as much by consenting, environmental uncertainty and costs of marine operations as by device performance. This chapter covers project siting, environmental effects and monitoring.</p>
+<p>Marine renewable energy (MRE) encompasses tidal stream, tidal range, wave, ocean current and ocean thermal technologies. After decades of prototypes, tidal stream technology has demonstrated multimegawatt arrays, while wave energy remains largely precommercial. For both, project development is constrained as much by consenting, environmental uncertainty and costs of marine operations as by device performance. This chapter covers project siting, environmental effects and monitoring.</p>
 
 <h3>Resource Assessment and Siting</h3>
 <p>Tidal stream sites are characterised by peak current speed, turbulence and bathymetry using acoustic Doppler current profilers and hydrodynamic models. Wave resources are assessed from buoy data and spectral wave models. Siting integrates resource, geotechnical conditions, grid connection, port infrastructure and constraints from shipping lanes, fisheries and protected areas. Array layout must account for wake effects, since upstream turbines reduce flow for downstream ones, and for extraction limits, since removing energy can alter the tidal flow itself.</p>
 <ul>
 <li><strong>Acoustic Doppler current profiler:</strong> an instrument that measures water velocity at many depths using sound</li>
-<li><strong>Stressor-receptor framework:</strong> an approach that pairs project stressors (noise, moving parts) with affected receptors (species, habitats)</li>
+<li><strong>Stressor receptor framework:</strong> an approach that pairs project stressors (noise, moving parts) with affected receptors (species, habitats)</li>
 <li><strong>Risk retirement:</strong> concluding, based on evidence, that a specific effect poses low risk for small deployments</li>
 <li><strong>Passive acoustic monitoring:</strong> listening for animal vocalisations with underwater microphones</li>
 <li><strong>Levelised cost of energy:</strong> lifetime cost per unit of electricity, a key barrier for marine energy</li>
@@ -100,19 +100,19 @@ const expansion: ModuleExpansion = {
 <p>Assessments use a stressor-receptor framework. Collision risk is evaluated with encounter models and observations from multibeam sonar and cameras; evidence to date shows few collisions and frequent avoidance by marine mammals and fish. Operational noise is generally below thresholds for injury, though construction noise (especially pile driving) needs mitigation. Electromagnetic fields from cables are detectable by sensitive species such as sharks and rays, but effects appear localised. International collaborations have compiled evidence enabling regulators to "retire" some risks for small numbers of devices.</p>
 
 <h3>Consenting and Costs</h3>
-<p>Uncertainty about effects historically led regulators to require extensive pre-construction surveys and monitoring, adding cost and delay. Proportionate, adaptive approaches, where monitoring is scaled to risk and adjusted as evidence accumulates, are increasingly used. Reducing marine operations costs, improving device survivability and deploying larger arrays are key to lowering the levelised cost of energy toward that of offshore wind. Standardised device testing and certification also help investors compare technologies.</p>
+<p>Uncertainty about effects historically led regulators to require extensive preconstruction surveys and monitoring, adding cost and delay. Proportionate, adaptive approaches, where monitoring is scaled to risk and adjusted as evidence accumulates, are increasingly used. Reducing marine operations costs, improving device survivability and deploying larger arrays are key to lowering the levelised cost of energy toward that of offshore wind. Standardised device testing and certification also help investors compare technologies.</p>
 `,
         GRADUATE: `
 <h2>Deploying Marine Renewable Energy Responsibly</h2>
 <p>Marine renewable energy offers predictable, seasonally complementary generation, but deployment has lagged forecasts for two decades. Beyond technology costs, the sector faces regulatory uncertainty, environmental evidence gaps and competition for ocean space. This chapter examines marine spatial planning, environmental risk retirement and adaptive management as tools for scaling deployment responsibly.</p>
 
 <h3>Marine Spatial Planning</h3>
-<p>Marine spatial planning (MSP) is a public process of analysing and allocating the spatial and temporal distribution of human activities in marine areas to achieve ecological, economic and social objectives. For MRE, MSP identifies zones where resource quality overlaps least with high-value fishing grounds, shipping routes, cultural uses and sensitive habitats. Co-location, for example combining wave devices with offshore wind or aquaculture, can share infrastructure and reduce spatial conflict. Effective MSP depends on good data, transparent trade-off analysis and meaningful participation by fishers and Indigenous rights holders.</p>
+<p>Marine spatial planning (MSP) is a public process of analysing and allocating the spatial and temporal distribution of human activities in marine areas to achieve ecological, economic and social objectives. For MRE, MSP identifies zones where resource quality overlaps least with high value fishing grounds, shipping routes, cultural uses and sensitive habitats. Colocation, for example combining wave devices with offshore wind or aquaculture, can share infrastructure and reduce spatial conflict. Effective MSP depends on good data, transparent trade off analysis and meaningful participation by fishers and Indigenous rights holders.</p>
 <ul>
 <li><strong>Marine spatial planning:</strong> a public process for allocating ocean space among uses to meet ecological, economic and social goals</li>
-<li><strong>Co-location:</strong> placing multiple activities, such as energy and aquaculture, in the same marine area</li>
+<li><strong>Colocation:</strong> placing multiple activities, such as energy and aquaculture, in the same marine area</li>
 <li><strong>Adaptive management:</strong> adjusting operations and monitoring as new evidence about effects emerges</li>
-<li><strong>Before-after control-impact design:</strong> a monitoring design comparing sites before and after development with control sites</li>
+<li><strong>Before after control impact design:</strong> a monitoring design comparing sites before and after development with control sites</li>
 <li><strong>Cumulative effects:</strong> the combined impact of many projects and stressors over space and time</li>
 </ul>
 
@@ -120,38 +120,38 @@ const expansion: ModuleExpansion = {
 <p>International evidence syntheses have evaluated stressors such as collision, noise, electromagnetic fields, habitat change and changes in oceanographic systems. For small numbers of devices, many of these risks have been assessed as low, allowing regulators to reduce monitoring requirements in comparable settings. Risk retirement is not permanent: it is specific to scale and context, and evidence for large arrays remains thin.</p>
 
 <h3>Adaptive Management and Monitoring Design</h3>
-<p>Adaptive management licenses projects to proceed while monitoring triggers changes, such as turbine shutdowns when marine mammals approach, if effects exceed thresholds. Monitoring designs like before-after control-impact studies, coupled with sonar, cameras, passive acoustics and animal tagging, generate the evidence needed to refine thresholds. Costs of monitoring can be shared through test centres and data-sharing agreements.</p>
+<p>Adaptive management licenses projects to proceed while monitoring triggers changes, such as turbine shutdowns when marine mammals approach, if effects exceed thresholds. Monitoring designs like before after control impact studies, coupled with sonar, cameras, passive acoustics and animal tagging, generate the evidence needed to refine thresholds. Costs of monitoring can be shared through test centres and data sharing agreements.</p>
 
 <h3>Policy Pathways</h3>
-<p>Revenue support schemes, ring-fenced auctions for marine energy and public funding for test infrastructure have driven deployment in leading countries. Coupling these with streamlined, proportionate consenting and coordinated environmental research could move the sector toward commercial scale.</p>
+<p>Revenue support schemes, ring fenced auctions for marine energy and public funding for test infrastructure have driven deployment in leading countries. Coupling these with streamlined, proportionate consenting and coordinated environmental research could move the sector toward commercial scale.</p>
 
 <h3>Community Benefits and Acceptance</h3>
 <p>Projects in remote coastal and island communities can bring local jobs in fabrication, port services and maintenance, as well as lower electricity costs. Acceptance improves when communities share in ownership or revenue and when fishers help shape layouts and exclusion zones. Early, honest communication about uncertainties and monitoring results builds the trust needed for later, larger phases.</p>
 `,
         PHD: `
 <h2>Research Frontiers in Marine Energy Deployment</h2>
-<p>As marine renewable energy approaches array scale, research priorities are shifting from device-level effects toward cumulative and ecosystem-level questions, monitoring technologies capable of detecting rare events, and governance of increasingly crowded ocean space. This chapter surveys those frontiers and the methodological challenges they pose.</p>
+<p>As marine renewable energy approaches array scale, research priorities are shifting from device level effects toward cumulative and ecosystem level questions, monitoring technologies capable of detecting rare events, and governance of increasingly crowded ocean space. This chapter surveys those frontiers and the methodological challenges they pose.</p>
 
-<h3>Cumulative and Ecosystem-Level Effects</h3>
-<p>Single-device studies cannot reveal how arrays of many devices interact with ecosystems. Energy extraction at scale can modify tidal flows, mixing, sediment transport and stratification, with potential knock-on effects for primary productivity and foraging habitat. Coupled hydrodynamic-ecological models are being developed to explore these effects, but validation is limited by the absence of large arrays. Cumulative effects assessment must also consider interactions with other stressors, including offshore wind, shipping, fishing and climate change, which alters species distributions and baseline conditions.</p>
+<h3>Cumulative and Ecosystem Level Effects</h3>
+<p>Single device studies cannot reveal how arrays of many devices interact with ecosystems. Energy extraction at scale can modify tidal flows, mixing, sediment transport and stratification, with potential knock on effects for primary productivity and foraging habitat. Coupled hydrodynamic ecological models are being developed to explore these effects, but validation is limited by the absence of large arrays. Cumulative effects assessment must also consider interactions with other stressors, including offshore wind, shipping, fishing and climate change, which alters species distributions and baseline conditions.</p>
 <ul>
-<li><strong>Far-field effects:</strong> changes to oceanographic processes at distances well beyond the project site</li>
-<li><strong>Population-level consequences:</strong> whether individual-level effects change the size or viability of a population</li>
+<li><strong>Far field effects:</strong> changes to oceanographic processes at distances well beyond the project site</li>
+<li><strong>Population level consequences:</strong> whether individual-level effects change the size or viability of a population</li>
 <li><strong>Detection probability:</strong> the likelihood that a monitoring method observes an event that actually occurs</li>
 <li><strong>Data portal:</strong> a shared repository of environmental monitoring data and evidence for regulators and researchers</li>
 <li><strong>Blue economy:</strong> sustainable use of ocean resources for economic growth while preserving ecosystem health</li>
 </ul>
 
 <h3>Monitoring Rare Events</h3>
-<p>Collisions are rare, so detecting them requires continuous, high-resolution monitoring that is costly and generates vast data volumes. Research on integrated instrumentation packages, automated classification of sonar and video using machine learning, and low-power autonomous platforms aims to raise detection probability while lowering cost. Linking individual-level observations to population-level consequences requires demographic models and long-term tagging studies.</p>
+<p>Collisions are rare, so detecting them requires continuous, high resolution monitoring that is costly and generates vast data volumes. Research on integrated instrumentation packages, automated classification of sonar and video using machine learning, and low power autonomous platforms aims to raise detection probability while lowering cost. Linking individual level observations to population level consequences requires demographic models and long term tagging studies.</p>
 
 <h3>Governance of Ocean Space</h3>
-<p>Marine energy competes with other blue economy uses and with conservation goals such as protecting a large share of ocean area. Research examines how marine spatial planning can integrate energy targets with biodiversity commitments, how Indigenous sovereignty and customary marine tenure should shape decisions, and how benefit-sharing arrangements affect community acceptance. Comparative studies of consenting regimes suggest that proportionate, evidence-based approaches can accelerate deployment without increasing ecological risk, but empirical evaluation is limited.</p>
+<p>Marine energy competes with other blue economy uses and with conservation goals such as protecting a large share of ocean area. Research examines how marine spatial planning can integrate energy targets with biodiversity commitments, how Indigenous sovereignty and customary marine tenure should shape decisions, and how benefit sharing arrangements affect community acceptance. Comparative studies of consenting regimes suggest that proportionate, evidence based approaches can accelerate deployment without increasing ecological risk, but empirical evaluation is limited.</p>
 
 <h3>System Value and Integration</h3>
-<p>The predictability of tidal power and seasonal pattern of wave power may reduce balancing and storage costs in high-renewable systems, especially for islands. Quantifying this system value, and comparing it with marine energy's higher costs, requires power system models that resolve tidal phasing across sites and wave-wind correlations.</p>
+<p>The predictability of tidal power and seasonal pattern of wave power may reduce balancing and storage costs in high renewable systems, especially for islands. Quantifying this system value, and comparing it with marine energy's higher costs, requires power system models that resolve tidal phasing across sites and wave wind correlations.</p>
 
-<h3>Toward Evidence-Based Scaling</h3>
+<h3>Toward Evidence Based Scaling</h3>
 <p>Phased deployment, in which arrays grow stepwise as monitoring evidence accumulates, offers a way to learn about cumulative effects without precluding commercial progress. Designing these phases so that each produces statistically meaningful evidence, and sharing data openly across projects and countries, remains an open methodological challenge. Statistical power analysis at the design stage, so that monitoring can actually detect effects of concern, is still rare in practice.</p>
 `,
       },
@@ -171,7 +171,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['In narrow places where water rushes fast', 'In a bathtub', 'On a mountain top', 'In a quiet pond'],
         MIDDLE_SCHOOL: ['To let companies test new machines before full projects', 'To store fish', 'To build cruise ships', 'To make salt'],
-        HIGH_SCHOOL: ['They often pay high prices for diesel-generated electricity', 'Islands have no electricity needs', 'Marine energy is free to build', 'Islands cannot use solar'],
+        HIGH_SCHOOL: ['They often pay high prices for diesel generated electricity', 'Islands have no electricity needs', 'Marine energy is free to build', 'Islands cannot use solar'],
         UNDERGRADUATE: ['Concluding from evidence that a specific effect is low risk for small deployments', 'Retiring old turbines', 'Removing all monitoring forever', 'Closing test centres'],
         GRADUATE: ['A public process for allocating ocean space among uses', 'Drawing pictures of the sea', 'A shipping timetable', 'A type of turbine'],
         PHD: ['Large arrays that could cause them have not yet been built', 'They are too easy to measure', 'Tides do not move water', 'Models cannot represent water'],
@@ -180,7 +180,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Tidal machines need water that rushes fast, like in narrow channels.',
         MIDDLE_SCHOOL: 'Test centres let companies try new devices safely before building full projects.',
-        HIGH_SCHOOL: 'Remote communities often rely on expensive shipped-in diesel, so local marine power can save a lot.',
+        HIGH_SCHOOL: 'Remote communities often rely on expensive shipped in diesel, so local marine power can save a lot.',
         UNDERGRADUATE: 'Risk retirement means evidence shows an effect is low risk for small numbers of devices.',
         GRADUATE: 'MSP is a public process that allocates ocean space among competing uses.',
         PHD: 'Without large arrays, models of far-field effects cannot be checked against reality.',
@@ -193,7 +193,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is collision risk?',
         HIGH_SCHOOL: 'What is a marine energy "array"?',
         UNDERGRADUATE: 'Why must tidal array layout account for wake effects?',
-        GRADUATE: 'What is co-location in marine planning?',
+        GRADUATE: 'What is colocation in marine planning?',
         PHD: 'What do machine-learning methods aim to improve in marine monitoring?',
       },
       options: {
@@ -210,7 +210,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Collision risk is the chance an animal hits moving parts like turbine blades.',
         HIGH_SCHOOL: 'An array is a group of many devices installed together.',
         UNDERGRADUATE: 'Turbines slow the water behind them, so downstream turbines get less flow.',
-        GRADUATE: 'Co-location combines uses, such as energy and aquaculture, in the same space.',
+        GRADUATE: 'Colocation combines uses, such as energy and aquaculture, in the same space.',
         PHD: 'Automated classification of sonar and video helps detect rare collisions affordably.',
       },
     },
@@ -285,7 +285,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Deciding together how different uses of the sea are shared', 'Planning beach parties', 'Mapping stars', 'Building houses'],
         HIGH_SCHOOL: ['Tides are predictable and waves peak in winter when solar is weak', 'It only works at noon', 'It replaces batteries completely', 'It has no variation'],
         UNDERGRADUATE: ['Its higher levelised cost of energy', 'Lack of water', 'Too much sunshine', 'No electricity demand'],
-        GRADUATE: ['Before-after control-impact design', 'Random guessing', 'Single photographs', 'Opinion surveys only'],
+        GRADUATE: ['Before after control impact design', 'Random guessing', 'Single photographs', 'Opinion surveys only'],
         PHD: ['Learning about cumulative effects as arrays grow stepwise', 'Building everything at once', 'Avoiding all monitoring', 'Stopping all projects'],
       },
       correctIndex: 0,

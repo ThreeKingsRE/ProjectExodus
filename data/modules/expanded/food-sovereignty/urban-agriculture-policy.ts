@@ -32,7 +32,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>When Rules Get in the Way</h3>
-<p>Sometimes old rules were made before anyone thought about city gardens. A rule might say you cannot keep chickens, or that a lot can only be used for buildings. When that happens, neighbors can talk to their city council and ask for a change. Grown-ups and kids can both share their ideas!</p>
+<p>Sometimes old rules were made before anyone thought about city gardens. A rule might say you cannot keep chickens, or that a lot can only be used for buildings. When that happens, neighbors can talk to their city council and ask for a change. Grown ups and kids can both share their ideas!</p>
 
 <h3>You Can Help</h3>
 <ul>
@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Zoning, Land Access and Urban Agriculture Regulations</h2>
-<p>Urban agriculture ranges from a single backyard plot to commercial farms operating on several acres of city land. As interest has grown, many cities have discovered that their codes, written for a strictly urban landscape, did not anticipate food production. This lesson explores the main regulatory areas that shape urban agriculture, the trade-offs city governments weigh, and approaches that have helped urban growers.</p>
+<p>Urban agriculture ranges from a single backyard plot to commercial farms operating on several acres of city land. As interest has grown, many cities have discovered that their codes, written for a strictly urban landscape, did not anticipate food production. This lesson explores the main regulatory areas that shape urban agriculture, the trade offs city governments weigh, and approaches that have helped urban growers.</p>
 
 <h3>Key Concepts</h3>
 <ul>
@@ -108,18 +108,18 @@ const expansion: ModuleExpansion = {
 <tr><td>Neighbors</td><td>Noise, odors, pests, traffic</td><td>Setbacks, animal limits, hours of operation</td></tr>
 <tr><td>Public health</td><td>Soil contamination, food safety</td><td>Soil testing, raised beds, handling guidance</td></tr>
 <tr><td>Housing and development</td><td>Competition for scarce land</td><td>Interim use agreements, designated farm zones</td></tr>
-<tr><td>Growers</td><td>Insecure tenure, high costs</td><td>Long-term leases, fee waivers, land trusts</td></tr>
+<tr><td>Growers</td><td>Insecure tenure, high costs</td><td>Long term leases, fee waivers, land trusts</td></tr>
 </tbody>
 </table>
 
 <h3>Land Access and Displacement</h3>
-<p>Urban gardens often begin on vacant land in neighborhoods that have experienced disinvestment. Ironically, a successful garden can make a neighborhood more attractive to developers, raising land values and threatening both the garden and long-term residents. This is one reason community groups push for permanent protections such as land trusts or designation of gardens as parkland.</p>
+<p>Urban gardens often begin on vacant land in neighborhoods that have experienced disinvestment. Ironically, a successful garden can make a neighborhood more attractive to developers, raising land values and threatening both the garden and long term residents. This is one reason community groups push for permanent protections such as land trusts or designation of gardens as parkland.</p>
 
 <h3>Solutions Cities Use</h3>
 <ul>
 <li>Updating codes to name urban agriculture as a permitted use in many districts.</li>
-<li>Leasing city-owned vacant land to growers with longer, renewable terms.</li>
-<li>Creating simple, low-cost permit paths for small structures and sales.</li>
+<li>Leasing city owned vacant land to growers with longer, renewable terms.</li>
+<li>Creating simple, low cost permit paths for small structures and sales.</li>
 <li>Providing technical support for soil testing and water access.</li>
 <li>Including urban agriculture in comprehensive and climate plans.</li>
 </ul>
@@ -132,7 +132,7 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Policy instrument:</strong> a tool government uses to achieve goals, such as regulation, incentives, public provision or information</li>
-<li><strong>Comprehensive plan:</strong> a long-range document guiding a city's land use, infrastructure and development decisions</li>
+<li><strong>Comprehensive plan:</strong> a long range document guiding a city's land use, infrastructure and development decisions</li>
 <li><strong>Interim use:</strong> a temporary use of vacant land pending future development, often granted to gardens</li>
 <li><strong>Tax incentive zone:</strong> an area where landowners receive reduced property taxes for allowing agricultural use</li>
 <li><strong>Brownfield:</strong> a previously developed site where contamination may complicate reuse</li>
@@ -144,7 +144,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument type</th><th>Examples</th><th>Main purpose</th></tr></thead>
 <tbody>
 <tr><td>Regulatory</td><td>Zoning amendments, animal ordinances, building code exemptions</td><td>Remove legal barriers, manage conflicts</td></tr>
-<tr><td>Land-based</td><td>Leasing public land, land banks, land trusts, garden preservation</td><td>Secure access and tenure</td></tr>
+<tr><td>Land based</td><td>Leasing public land, land banks, land trusts, garden preservation</td><td>Secure access and tenure</td></tr>
 <tr><td>Fiscal</td><td>Grants, tax incentives, water fee reductions</td><td>Lower costs, encourage use</td></tr>
 <tr><td>Programmatic</td><td>Training, technical assistance, soil testing programs</td><td>Build capacity</td></tr>
 <tr><td>Planning and coordination</td><td>Food system plans, food policy councils, interdepartmental staff</td><td>Integrate goals across agencies</td></tr>
@@ -160,7 +160,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Fragmented authority:</strong> rules spread across planning, health, water and parks departments create confusion.</li>
 </ol>
 
-<h3>Thinking About Trade-offs</h3>
+<h3>Thinking About Trade offs</h3>
 <p>Land in cities has many competing uses. A policy that permanently protects gardens may conflict with affordable housing goals on the same parcels. Interim use preserves flexibility for development but leaves growers vulnerable. Tax incentives for agricultural use can be captured by landowners holding land for speculation while offering little public benefit. Good analysis asks who gains, who bears costs and whether a tool matches the stated goal.</p>
 
 <h3>Practices Associated with Effective Programs</h3>
@@ -181,9 +181,9 @@ const expansion: ModuleExpansion = {
 <li><strong>Urban food strategy:</strong> a municipal plan setting goals and actions across the local food system</li>
 <li><strong>Food policy council:</strong> a body of stakeholders that studies food system issues and advises or advocates for policy change</li>
 <li><strong>Policy integration:</strong> aligning goals and instruments across sectors so they reinforce rather than undermine one another</li>
-<li><strong>Multi-level governance:</strong> decision making distributed across local, regional and national authorities and non-state actors</li>
+<li><strong>Multilevel governance:</strong> decision making distributed across local, regional and national authorities and nonstate actors</li>
 <li><strong>Policy capacity:</strong> the skills, resources and authority a government needs to design and implement policy</li>
-<li><strong>Co-production:</strong> the joint delivery of public services by government and community actors</li>
+<li><strong>Coproduction:</strong> the joint delivery of public services by government and community actors</li>
 </ul>
 
 <h3>Governance Structures</h3>
@@ -191,7 +191,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Structure</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
 <tr><td>Food policy council (independent)</td><td>Diverse voices, advocacy freedom</td><td>Limited authority and funding</td></tr>
-<tr><td>Food policy council (government-embedded)</td><td>Access to decision makers, staff support</td><td>Constrained by political priorities</td></tr>
+<tr><td>Food policy council (government embedded)</td><td>Access to decision makers, staff support</td><td>Constrained by political priorities</td></tr>
 <tr><td>Dedicated food system office or staff</td><td>Accountability and continuity</td><td>Vulnerable to budget cuts</td></tr>
 <tr><td>Interdepartmental working group</td><td>Coordinates planning, health, parks and water</td><td>Depends on leadership commitment</td></tr>
 <tr><td>Regional collaboration</td><td>Matches the scale of foodsheds</td><td>Complex jurisdictional politics</td></tr>
@@ -202,7 +202,7 @@ const expansion: ModuleExpansion = {
 <p>Urban agriculture can serve several policy domains at once: green infrastructure for stormwater, heat mitigation, public health, workforce development and climate adaptation. Integration means writing urban agriculture into the plans of each domain and using the funding streams available to them. The risk is that urban agriculture becomes everyone's secondary priority and no one's responsibility. Explicit mandates, budget lines and shared indicators help prevent this.</p>
 
 <h3>Politics and Equity</h3>
-<p>Urban food governance is political. Land values, development pressure and competing public priorities shape what is possible. Community organizations, particularly in communities of color and low-income neighborhoods, have often led urban agriculture efforts as responses to disinvestment and food apartheid. Governance arrangements that invite participation but leave decisions elsewhere can produce consultation fatigue. Equitable governance shares decision-making power, funds community organizations for their work and addresses land security for groups that have historically been dispossessed.</p>
+<p>Urban food governance is political. Land values, development pressure and competing public priorities shape what is possible. Community organizations, particularly in communities of color and low income neighborhoods, have often led urban agriculture efforts as responses to disinvestment and food apartheid. Governance arrangements that invite participation but leave decisions elsewhere can produce consultation fatigue. Equitable governance shares decision making power, funds community organizations for their work and addresses land security for groups that have historically been dispossessed.</p>
 
 <h3>Implementation Challenges</h3>
 <ul>
@@ -229,31 +229,31 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Policy diffusion:</strong> the spread of policies across jurisdictions through learning, imitation, competition or networks</li>
 <li><strong>Policy mobilities:</strong> an approach that studies how policies are transformed as they travel between places</li>
-<li><strong>Green gentrification:</strong> displacement of lower-income residents following environmental amenities that raise property values</li>
+<li><strong>Green gentrification:</strong> displacement of lower income residents following environmental amenities that raise property values</li>
 <li><strong>Neoliberal urbanism:</strong> governance that shifts public responsibilities to markets, volunteers and nonprofits</li>
 <li><strong>Comparative case study:</strong> a design that systematically compares a small number of cases to explain variation in outcomes</li>
 <li><strong>Policy feedback:</strong> the process by which policies, once adopted, reshape the interests and capacities of political actors</li>
 </ul>
 
 <h3>Measuring Policy Effectiveness</h3>
-<p>Evaluating whether policies matter is difficult. Outcomes of interest, such as the number of active growing sites, food production, participation and community well-being, are rarely tracked consistently. Code changes may legalize existing practices rather than create new ones. Researchers combine code analysis, spatial data on garden locations, surveys and interviews. Quasi-experimental approaches comparing cities before and after adoption are possible but face confounding, small samples and inconsistent data.</p>
+<p>Evaluating whether policies matter is difficult. Outcomes of interest, such as the number of active growing sites, food production, participation and community well being, are rarely tracked consistently. Code changes may legalize existing practices rather than create new ones. Researchers combine code analysis, spatial data on garden locations, surveys and interviews. Quasi experimental approaches comparing cities before and after adoption are possible but face confounding, small samples and inconsistent data.</p>
 <table>
 <thead><tr><th>Research question</th><th>Method</th><th>Key limitation</th></tr></thead>
 <tbody>
 <tr><td>Why do cities adopt urban agriculture policy?</td><td>Event history analysis, diffusion models</td><td>Coding policy content consistently across cities</td></tr>
-<tr><td>Do policies increase growing activity?</td><td>Spatial analysis, before-after comparisons</td><td>Incomplete inventories of informal gardens</td></tr>
-<tr><td>Who benefits from urban agriculture policy?</td><td>Mixed methods, participatory research</td><td>Self-selection, power dynamics in research</td></tr>
+<tr><td>Do policies increase growing activity?</td><td>Spatial analysis, before after comparisons</td><td>Incomplete inventories of informal gardens</td></tr>
+<tr><td>Who benefits from urban agriculture policy?</td><td>Mixed methods, participatory research</td><td>Self selection, power dynamics in research</td></tr>
 <tr><td>How do policies change as they move?</td><td>Policy mobilities, ethnography</td><td>Limited generalizability</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
-<p><strong>Radical or neoliberal?</strong> One line of scholarship sees urban agriculture as a site of resistance, self-determination and food sovereignty. Another argues it can fill gaps left by state retreat, relying on unpaid labor while leaving structural causes of food insecurity untouched. Many researchers argue it can be both, depending on who controls it and how it is governed.</p>
-<p><strong>Green gentrification:</strong> Studies have examined whether gardens and urban farms contribute to rising property values and displacement. The relationship is debated, and research designs that separate cause from correlation are scarce. The question is policy-relevant because it shapes whether land protection should be paired with anti-displacement measures.</p>
+<p><strong>Radical or neoliberal?</strong> One line of scholarship sees urban agriculture as a site of resistance, self determination and food sovereignty. Another argues it can fill gaps left by state retreat, relying on unpaid labor while leaving structural causes of food insecurity untouched. Many researchers argue it can be both, depending on who controls it and how it is governed.</p>
+<p><strong>Green gentrification:</strong> Studies have examined whether gardens and urban farms contribute to rising property values and displacement. The relationship is debated, and research designs that separate cause from correlation are scarce. The question is policy relevant because it shapes whether land protection should be paired with antidisplacement measures.</p>
 <p><strong>Productivist versus multifunctional framing:</strong> Should urban agriculture be judged by food output, or by multiple functions such as education, health, social cohesion and ecology? Framing shapes which policies are adopted and how success is measured.</p>
 
 <h3>Governance Innovation</h3>
-<p>Cities experiment with participatory budgeting for food projects, transnational networks for sharing urban food policy, community land trusts and public-community partnerships for land stewardship. Research can assess whether these innovations redistribute decision-making power or merely add consultative layers. Attention to Indigenous land claims and historical dispossession is increasingly recognized as relevant to urban land governance.</p>
+<p>Cities experiment with participatory budgeting for food projects, transnational networks for sharing urban food policy, community land trusts and public community partnerships for land stewardship. Research can assess whether these innovations redistribute decision making power or merely add consultative layers. Attention to Indigenous land claims and historical dispossession is increasingly recognized as relevant to urban land governance.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -310,9 +310,9 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A garden where many neighbors share land and grow food together', 'A garden only for one person', 'A garden made of plastic plants', 'A garden on the moon'],
         MIDDLE_SCHOOL: ['Farming is not listed as an allowed use in zoning rules', 'Too many free water taps', 'Cities paying people to garden', 'Gardens that are too small'],
         HIGH_SCHOOL: ['Gardens grow too many vegetables', 'Rising land values can attract developers', 'Plants stop growing after two years', 'Neighbors always dislike gardens'],
-        UNDERGRADUATE: ['A brown-colored vegetable', 'A previously developed site where contamination may complicate reuse', 'A type of compost', 'A protected forest'],
+        UNDERGRADUATE: ['A brown colored vegetable', 'A previously developed site where contamination may complicate reuse', 'A type of compost', 'A protected forest'],
         GRADUATE: ['It becomes everyone secondary priority and no one responsibility', 'It becomes too well funded', 'It removes all community groups', 'It makes food cheaper overnight'],
-        PHD: ['Displacement of lower-income residents after environmental amenities raise property values', 'Painting buildings green', 'Planting grass on rooftops', 'Expanding forests into cities'],
+        PHD: ['Displacement of lower income residents after environmental amenities raise property values', 'Painting buildings green', 'Planting grass on rooftops', 'Expanding forests into cities'],
       },
       correctIndex: 0,
       explanation: {
@@ -337,7 +337,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['The weather', 'A cartoon character', 'The city council chosen by voters', 'The tallest tree'],
         MIDDLE_SCHOOL: ['A type of garden hose', 'A recipe for soup', 'A law passed by a city or town government', 'A map of the stars'],
-        HIGH_SCHOOL: ['Sells land to the highest bidder each year', 'Builds parking garages', 'Holds land for long-term community benefit outside the speculative market', 'Collects taxes for the state'],
+        HIGH_SCHOOL: ['Sells land to the highest bidder each year', 'Builds parking garages', 'Holds land for long term community benefit outside the speculative market', 'Collects taxes for the state'],
         UNDERGRADUATE: ['An animal ordinance', 'A training workshop', 'Reduced water fees or grants', 'A food system plan'],
         GRADUATE: ['Too much legal authority', 'Too many staff', 'Limited authority and funding', 'It is not allowed to speak publicly'],
         PHD: ['Urban agriculture always ends hunger', 'Cities should ban gardens', 'It can rely on unpaid labor to fill gaps left by state retreat', 'Markets play no role in cities'],
@@ -359,7 +359,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why can short land agreements be a problem for community gardens?',
         HIGH_SCHOOL: 'Which policy helps protect neighbors from problems with urban animals?',
         UNDERGRADUATE: 'How can tax incentives for agricultural use go wrong?',
-        GRADUATE: 'What does co-production mean in urban food governance?',
+        GRADUATE: 'What does coproduction mean in urban food governance?',
         PHD: 'Why is it hard to show that urban agriculture policy causes more growing?',
       },
       options: {
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Temporary agreements mean years of work can disappear if the land is sold or built on.',
         HIGH_SCHOOL: 'Setbacks and animal limits reduce noise, odors and conflicts with neighbors.',
         UNDERGRADUATE: 'Poorly designed incentives can reward owners while delivering little food or community benefit.',
-        GRADUATE: 'Co-production recognizes that community groups often deliver urban food programs alongside government.',
+        GRADUATE: 'Coproduction recognizes that community groups often deliver urban food programs alongside government.',
         PHD: 'Confounding, incomplete inventories and legalization of existing practice make attribution hard.',
       },
     },

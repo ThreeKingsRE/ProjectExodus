@@ -105,7 +105,7 @@ The interactive lesson that follows, on transition timeline development, asks yo
         title: 'The Transition Handbook: From Oil Dependency to Local Resilience',
         year: 2008,
         publisher: 'Green Books',
-        relevance: 'Describes how community groups plan staged transitions away from dependence on oil, including the practice of drafting step-by-step plans for reducing that dependence.',
+        relevance: 'Describes how community groups plan staged transitions away from dependence on oil, including the practice of drafting step by step plans for reducing that dependence.',
         url: 'https://openlibrary.org/works/OL12011785W'
       },
       {
@@ -124,7 +124,7 @@ The interactive lesson that follows, on transition timeline development, asks yo
     'Sequence transition steps',
     'Stage resources appropriately',
     'Design fallback positions',
-    'Identify stable intermediate states and off-ramps for a specific exit'
+    'Identify stable intermediate states and off ramps for a specific exit'
   ],
 
   keyTerms: [

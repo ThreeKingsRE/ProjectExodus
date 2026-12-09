@@ -89,7 +89,7 @@ export function PublishLayoutGuide({ annotations, isOpen, onClose }: PublishLayo
           <Sparkles className="w-5 h-5 text-theme-primary" />
           <div className="text-sm">
             <span className="font-black">Preview mode</span>
-            <span className="text-theme-muted"> — this is exactly how readers will see it.</span>
+            <span className="text-theme-muted">, this is exactly how readers will see it.</span>
           </div>
           <button
             onClick={onClose}

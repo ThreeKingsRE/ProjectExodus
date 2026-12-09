@@ -31,10 +31,10 @@ const expansion: ModuleExpansion = {
 <h3>You Can Be an Energy Detective Too</h3>
 <ol>
 <li>Walk around your home or classroom and count how many lights are on in empty rooms.</li>
-<li>Ask a grown-up to show you the electricity meter and read the numbers together.</li>
+<li>Ask a grown up to show you the electricity meter and read the numbers together.</li>
 <li>Check the meter in the morning and again at night to see how much was used.</li>
 <li>Make a poster reminding everyone to switch things off.</li>
-<li>Feel if any windows or doors let cold air in, and tell a grown-up.</li>
+<li>Feel if any windows or doors let cold air in, and tell a grown up.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -42,7 +42,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Monitoring Buildings to Save Energy</h2>
-<p>You cannot improve what you do not measure. Building owners use meters, sensors and computer dashboards to see how much energy and water their buildings use, when they use it and where it goes. This information helps them find waste, fix broken equipment and check whether energy-saving upgrades really work.</p>
+<p>You cannot improve what you do not measure. Building owners use meters, sensors and computer dashboards to see how much energy and water their buildings use, when they use it and where it goes. This information helps them find waste, fix broken equipment and check whether energy saving upgrades really work.</p>
 
 <h3>What Gets Measured</h3>
 <ul>
@@ -67,7 +67,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>What the data shows</th><th>Possible cause</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>High use at night</td><td>Lights, computers or fans left on</td><td>Set schedules and switch-off routines</td></tr>
+<tr><td>High use at night</td><td>Lights, computers or fans left on</td><td>Set schedules and switch off routines</td></tr>
 <tr><td>Same use on weekends as weekdays</td><td>Heating or cooling schedule not set</td><td>Adjust the automation schedule</td></tr>
 <tr><td>Sudden jump that never goes down</td><td>Equipment stuck on or broken</td><td>Call maintenance to inspect it</td></tr>
 <tr><td>Heating and cooling at the same time</td><td>Controls fighting each other</td><td>Fix the settings</td></tr>
@@ -78,11 +78,11 @@ const expansion: ModuleExpansion = {
 <p>To know whether a building is efficient, people compare it with similar buildings. A common way is to divide yearly energy use by floor area. This number, called energy use intensity, lets you compare a small school with a big one fairly.</p>
 
 <h3>Why It Matters</h3>
-<p>Monitoring often finds savings that cost little or nothing, like changing a schedule. Many schools let students use energy dashboards for science projects and energy-saving competitions between classrooms. When people can see their energy use, they tend to use less.</p>
+<p>Monitoring often finds savings that cost little or nothing, like changing a schedule. Many schools let students use energy dashboards for science projects and energy saving competitions between classrooms. When people can see their energy use, they tend to use less.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Energy Monitoring, Benchmarking and Building Automation</h2>
-<p>Buildings are complex machines with hundreds of fans, pumps, valves and lights controlled by software. Even well-designed buildings drift away from their intended performance as settings change and equipment wears out. Performance monitoring uses data to keep buildings running efficiently, compare them fairly and prove that upgrades deliver results.</p>
+<p>Buildings are complex machines with hundreds of fans, pumps, valves and lights controlled by software. Even well designed buildings drift away from their intended performance as settings change and equipment wears out. Performance monitoring uses data to keep buildings running efficiently, compare them fairly and prove that upgrades deliver results.</p>
 
 <h3>The Monitoring Toolkit</h3>
 <ul>
@@ -99,10 +99,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>Question it answers</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Year-over-year comparison</td><td>Are we improving?</td><td>Weather and occupancy changes can hide trends</td></tr>
+<tr><td>Year over year comparison</td><td>Are we improving?</td><td>Weather and occupancy changes can hide trends</td></tr>
 <tr><td>Peer comparison</td><td>How do we rank against similar buildings?</td><td>Peers may differ in hidden ways</td></tr>
 <tr><td>Comparison with design model</td><td>Is the building performing as designed?</td><td>Design models often use idealized assumptions</td></tr>
-<tr><td>Real-time interval analysis</td><td>What is wasting energy right now?</td><td>Needs good meters and someone to act on findings</td></tr>
+<tr><td>Real time interval analysis</td><td>What is wasting energy right now?</td><td>Needs good meters and someone to act on findings</td></tr>
 </tbody>
 </table>
 
@@ -112,7 +112,7 @@ const expansion: ModuleExpansion = {
 <h3>The Performance Gap</h3>
 <p>Many buildings use noticeably more energy in operation than their designers predicted. This difference is called the performance gap. Causes include construction quality, equipment that was never set up correctly, different occupancy than expected and poor operation. Monitoring is the main tool for finding and closing this gap.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Schools and offices use dashboards to engage occupants and run savings competitions.</li>
 <li>Facility managers receive alerts when energy use exceeds expected levels.</li>
@@ -122,15 +122,15 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Building Analytics, Fault Detection and Continuous Commissioning</h2>
-<p>Modern buildings generate large volumes of time-series data from meters, sensors and control points. Turning that data into savings requires analytics that model expected behavior, detect deviations, diagnose causes and prioritize fixes. This lesson introduces the core analytical methods behind fault detection and continuous commissioning.</p>
+<p>Modern buildings generate large volumes of time series data from meters, sensors and control points. Turning that data into savings requires analytics that model expected behavior, detect deviations, diagnose causes and prioritize fixes. This lesson introduces the core analytical methods behind fault detection and continuous commissioning.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Baseline model:</strong> a statistical model that predicts energy use from drivers such as outdoor temperature and occupancy, used to measure savings</li>
 <li><strong>Fault detection and diagnostics:</strong> automated analysis that flags abnormal equipment behavior and suggests likely causes</li>
-<li><strong>Continuous commissioning:</strong> ongoing monitoring and adjustment to keep systems operating as intended, rather than a one-time check at handover</li>
+<li><strong>Continuous commissioning:</strong> ongoing monitoring and adjustment to keep systems operating as intended, rather than a one time check at handover</li>
 <li><strong>Measurement and verification:</strong> a structured process for quantifying savings by comparing measured use with an adjusted baseline</li>
-<li><strong>Change-point model:</strong> a regression in which energy use changes slope above or below a balance temperature</li>
+<li><strong>Change point model:</strong> a regression in which energy use changes slope above or below a balance temperature</li>
 <li><strong>Trend log:</strong> a record of a control point, such as a valve position or temperature, sampled over time</li>
 </ul>
 
@@ -141,20 +141,20 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Method</th><th>How it works</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Rule-based</td><td>Engineering rules, such as heating and cooling valves both open</td><td>Transparent and easy to act on</td><td>Many rules needed; false alarms if poorly tuned</td></tr>
-<tr><td>Physical model-based</td><td>Compares measurements with equipment models</td><td>Diagnoses causes well</td><td>Costly to build and calibrate</td></tr>
-<tr><td>Data-driven</td><td>Statistical or machine learning models of normal behavior</td><td>Scales across many buildings</td><td>Less interpretable; needs clean training data</td></tr>
+<tr><td>Rule based</td><td>Engineering rules, such as heating and cooling valves both open</td><td>Transparent and easy to act on</td><td>Many rules needed; false alarms if poorly tuned</td></tr>
+<tr><td>Physical model based</td><td>Compares measurements with equipment models</td><td>Diagnoses causes well</td><td>Costly to build and calibrate</td></tr>
+<tr><td>Data driven</td><td>Statistical or machine learning models of normal behavior</td><td>Scales across many buildings</td><td>Less interpretable; needs clean training data</td></tr>
 </tbody>
 </table>
-<p>Common faults include simultaneous heating and cooling, economizers that fail to use cool outdoor air, stuck dampers, short-cycling equipment, sensors out of calibration and schedules that run equipment during unoccupied hours.</p>
+<p>Common faults include simultaneous heating and cooling, economizers that fail to use cool outdoor air, stuck dampers, short cycling equipment, sensors out of calibration and schedules that run equipment during unoccupied hours.</p>
 
 <h3>From Alerts to Savings</h3>
-<p>Analytics only save energy when someone acts. Many programs struggle with alarm fatigue, where operators ignore frequent low-value alerts. Prioritization by estimated cost of the fault, energy impact and comfort risk focuses attention. Data quality also matters: missing values, mislabeled points and inconsistent naming can consume much of an analytics project's effort, which is why standardized naming schemes for building data have become important.</p>
+<p>Analytics only save energy when someone acts. Many programs struggle with alarm fatigue, where operators ignore frequent low value alerts. Prioritization by estimated cost of the fault, energy impact and comfort risk focuses attention. Data quality also matters: missing values, mislabeled points and inconsistent naming can consume much of an analytics project's effort, which is why standardized naming schemes for building data have become important.</p>
 
-<h3>Applied Method: A Monitoring-Based Commissioning Cycle</h3>
+<h3>Applied Method: A Monitoring Based Commissioning Cycle</h3>
 <ol>
 <li>Inventory meters and control points and fix data gaps and naming.</li>
-<li>Build a weather-normalized baseline of energy use.</li>
+<li>Build a weather normalized baseline of energy use.</li>
 <li>Deploy fault rules and anomaly detection on key systems.</li>
 <li>Rank issues by estimated energy cost and comfort impact.</li>
 <li>Fix issues, then verify the change in measured data.</li>
@@ -171,7 +171,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Energy disclosure:</strong> making building energy performance visible to regulators, buyers, tenants or the public</li>
 <li><strong>Building performance standard:</strong> a regulation requiring existing buildings to meet energy or emissions targets that tighten over time</li>
 <li><strong>Operational rating:</strong> a label based on measured energy use, as opposed to an asset rating based on design characteristics</li>
-<li><strong>Data access:</strong> arrangements that let owners obtain whole-building utility data even when tenants hold the accounts</li>
+<li><strong>Data access:</strong> arrangements that let owners obtain whole building utility data even when tenants hold the accounts</li>
 <li><strong>Split incentive:</strong> a situation in which the party paying for upgrades is not the party who receives the savings</li>
 </ul>
 
@@ -180,10 +180,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Data needs</th><th>Key design questions</th></tr></thead>
 <tbody>
-<tr><td>Benchmarking and disclosure</td><td>Information and market pressure</td><td>Annual whole-building energy</td><td>Thresholds, publication, data quality checks</td></tr>
+<tr><td>Benchmarking and disclosure</td><td>Information and market pressure</td><td>Annual whole building energy</td><td>Thresholds, publication, data quality checks</td></tr>
 <tr><td>Operational ratings and labels</td><td>Comparable signals to buyers and tenants</td><td>Measured energy, normalized</td><td>Normalization method, label format</td></tr>
 <tr><td>Building performance standards</td><td>Mandatory targets with penalties</td><td>Verified annual data</td><td>Target metric, trajectory, flexibility, support</td></tr>
-<tr><td>Audit and retro-commissioning mandates</td><td>Required periodic assessment</td><td>Audit reports and system data</td><td>Whether findings must be implemented</td></tr>
+<tr><td>Audit and retro commissioning mandates</td><td>Required periodic assessment</td><td>Audit reports and system data</td><td>Whether findings must be implemented</td></tr>
 </tbody>
 </table>
 
@@ -194,7 +194,7 @@ const expansion: ModuleExpansion = {
 <p>Owners with many buildings use performance data to rank properties, plan capital investment and report to investors. A typical approach screens the portfolio with benchmarking, targets the worst performers for audits, and aligns upgrades with equipment replacement cycles. Measured data also supports green leases, which share costs and benefits between landlords and tenants and help overcome split incentives.</p>
 
 <h3>Institutional Barriers and Equity</h3>
-<p>Barriers include limited access to tenant utility data, inconsistent data quality, small owners lacking technical capacity, and compliance costs that weigh on affordable housing. Equitable programs pair requirements with technical assistance, financing and longer timelines for under-resourced owners, and protect tenants from cost pass-through or displacement after upgrades.</p>
+<p>Barriers include limited access to tenant utility data, inconsistent data quality, small owners lacking technical capacity, and compliance costs that weigh on affordable housing. Equitable programs pair requirements with technical assistance, financing and longer timelines for under resourced owners, and protect tenants from cost pass through or displacement after upgrades.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -212,27 +212,27 @@ const expansion: ModuleExpansion = {
 <h3>Machine Learning Applications</h3>
 <ul>
 <li><strong>Load forecasting:</strong> predicting future energy demand from weather, calendar and operational data for control and grid interaction</li>
-<li><strong>Anomaly detection:</strong> identifying unusual patterns in time-series data without predefined rules</li>
+<li><strong>Anomaly detection:</strong> identifying unusual patterns in time series data without predefined rules</li>
 <li><strong>Transfer learning:</strong> reusing a model trained on data-rich buildings to improve performance on buildings with little data</li>
 <li><strong>Digital twin:</strong> a virtual model of a building continuously updated with measured data to support simulation and optimization</li>
 <li><strong>Model predictive control:</strong> a control strategy that uses a model to plan actions over a future horizon while respecting constraints</li>
-<li><strong>Semantic metadata:</strong> machine-readable descriptions of sensors, equipment and their relationships that let analytics run across different buildings</li>
+<li><strong>Semantic metadata:</strong> machine readable descriptions of sensors, equipment and their relationships that let analytics run across different buildings</li>
 </ul>
-<p>Data-driven models perform well on forecasting tasks with sufficient history, but buildings are heterogeneous, and models trained in one building often fail in another. Transfer learning, physics-informed machine learning and semantic metadata standards aim to make analytics portable. A persistent bottleneck is labeled fault data, since real faults are rarely documented systematically.</p>
+<p>Data driven models perform well on forecasting tasks with sufficient history, but buildings are heterogeneous, and models trained in one building often fail in another. Transfer learning, physics informed machine learning and semantic metadata standards aim to make analytics portable. A persistent bottleneck is labeled fault data, since real faults are rarely documented systematically.</p>
 
 <h3>Modeling Approaches Compared</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>White-box physics simulation</td><td>Interpretable, supports design questions</td><td>Calibration is laborious and often underdetermined</td></tr>
-<tr><td>Grey-box resistance-capacitance models</td><td>Compact, physically meaningful, suited to control</td><td>Simplified dynamics, parameter identifiability issues</td></tr>
-<tr><td>Black-box machine learning</td><td>Flexible, accurate with abundant data</td><td>Poor extrapolation, limited interpretability</td></tr>
-<tr><td>Physics-informed learning</td><td>Combines constraints with data flexibility</td><td>Methods still maturing; implementation complexity</td></tr>
+<tr><td>White box physics simulation</td><td>Interpretable, supports design questions</td><td>Calibration is laborious and often underdetermined</td></tr>
+<tr><td>Grey box resistance capacitance models</td><td>Compact, physically meaningful, suited to control</td><td>Simplified dynamics, parameter identifiability issues</td></tr>
+<tr><td>Black box machine learning</td><td>Flexible, accurate with abundant data</td><td>Poor extrapolation, limited interpretability</td></tr>
+<tr><td>Physics informed learning</td><td>Combines constraints with data flexibility</td><td>Methods still maturing; implementation complexity</td></tr>
 </tbody>
 </table>
 
 <h3>Occupant Feedback and Human Factors</h3>
-<p>Measured energy data says little about whether occupants are comfortable or productive. Research integrates comfort surveys, feedback apps and personal comfort models with sensor data. Questions include how to weight subjective votes against sensor readings, how feedback interfaces change behavior, whether eco-feedback effects persist over time, and how to protect privacy when occupancy and personal data are collected.</p>
+<p>Measured energy data says little about whether occupants are comfortable or productive. Research integrates comfort surveys, feedback apps and personal comfort models with sensor data. Questions include how to weight subjective votes against sensor readings, how feedback interfaces change behavior, whether eco feedback effects persist over time, and how to protect privacy when occupancy and personal data are collected.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -249,9 +249,9 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Robust, portable fault detection that works with sparse labels and heterogeneous metadata.</li>
 <li>Uncertainty quantification for savings estimates used in policy compliance and markets.</li>
-<li>Grid-interactive buildings that balance comfort, cost and emissions under real-time signals.</li>
-<li>Privacy-preserving analytics for occupancy and personal comfort data.</li>
-<li>Long-term field evaluation of whether analytics recommendations are implemented and sustained.</li>
+<li>Grid interactive buildings that balance comfort, cost and emissions under real time signals.</li>
+<li>Privacy preserving analytics for occupancy and personal comfort data.</li>
+<li>Long term field evaluation of whether analytics recommendations are implemented and sustained.</li>
 </ol>
 `,
       },
@@ -292,7 +292,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a meter?',
         MIDDLE_SCHOOL: 'What might high electricity use at night in a school mean?',
         HIGH_SCHOOL: 'What is energy use intensity?',
-        UNDERGRADUATE: 'In a change-point model, what happens below the heating balance point?',
+        UNDERGRADUATE: 'In a change point model, what happens below the heating balance point?',
         GRADUATE: 'How does a building performance standard differ from benchmarking alone?',
         PHD: 'Why is transfer learning useful for building analytics?',
       },
@@ -302,7 +302,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['The cost of energy per person', 'Annual energy use divided by floor area', 'The number of light bulbs in a building', 'The temperature setpoint'],
         UNDERGRADUATE: ['Energy use stays exactly flat', 'Energy use rises as it gets colder', 'Energy use falls as it gets colder', 'The building turns off completely'],
         GRADUATE: ['It removes the need for data', 'It attaches consequences to missing energy or emissions targets', 'It applies only to new buildings', 'It is purely voluntary'],
-        PHD: ['It removes the need for any data', 'It lets models trained on data-rich buildings help buildings with little data', 'It guarantees perfect accuracy', 'It only works for one building'],
+        PHD: ['It removes the need for any data', 'It lets models trained on data rich buildings help buildings with little data', 'It guarantees perfect accuracy', 'It only works for one building'],
       },
       correctIndex: 1,
       explanation: {
@@ -328,14 +328,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Make the room smell nice', 'Grow plants', 'Notice the room is empty and switch off the lights', 'Write homework'],
         MIDDLE_SCHOOL: ['The energy used only at lunchtime', 'The highest energy use of the year', 'Energy a building uses all the time, even when empty', 'The energy used by buses'],
         HIGH_SCHOOL: ['The space between two buildings', 'A gap in the roof', 'The difference between predicted and actual energy use', 'The time between meter readings'],
-        UNDERGRADUATE: ['Equipment that overheats', 'A fire alarm test', 'Operators ignoring frequent low-value alerts', 'A broken alarm clock'],
+        UNDERGRADUATE: ['Equipment that overheats', 'A fire alarm test', 'Operators ignoring frequent low value alerts', 'A broken alarm clock'],
         GRADUATE: ['When energy is split between two meters', 'When two buildings share a roof', 'When the party paying for upgrades is not the one receiving the savings', 'When incentives are paid in two parts'],
         PHD: ['They cannot use data', 'They are always slower than simulation', 'They extrapolate poorly and are hard to interpret', 'They require no training'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Occupancy sensors notice when nobody is in a room and turn off the lights.',
-        MIDDLE_SCHOOL: 'Baseload is the always-on energy use, which you can see at night or on weekends.',
+        MIDDLE_SCHOOL: 'Baseload is the always on energy use, which you can see at night or on weekends.',
         HIGH_SCHOOL: 'Many buildings use more energy than designers predicted; that difference is the performance gap.',
         UNDERGRADUATE: 'Too many unimportant alerts cause operators to tune out, so prioritization is essential.',
         GRADUATE: 'For example, a landlord pays for upgrades while tenants who pay the bills get the savings.',
@@ -358,7 +358,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['To make data look better', 'To count the number of rainy days', 'Because weather has no effect on energy', 'To remove the effect of an unusually hot or cold year'],
         UNDERGRADUATE: ['Building a new building every year', 'Checking systems only once at handover', 'Turning equipment on and off constantly', 'Ongoing monitoring and adjustment to keep systems working as intended'],
         GRADUATE: ['It does not matter at all', 'All three are always identical', 'Only emissions can be measured', 'Each metric shifts incentives, for example toward or away from electrification'],
-        PHD: ['Decorating dashboards', 'Encrypting meter readings', 'Replacing all sensors', 'Describing sensors and equipment in machine-readable form so analytics can run across buildings'],
+        PHD: ['Decorating dashboards', 'Encrypting meter readings', 'Replacing all sensors', 'Describing sensors and equipment in machine readable form so analytics can run across buildings'],
       },
       correctIndex: 3,
       explanation: {
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a smart meter?',
         MIDDLE_SCHOOL: 'What might it mean if heating and cooling run at the same time?',
         HIGH_SCHOOL: 'What is a setpoint?',
-        UNDERGRADUATE: 'What is a strength of rule-based fault detection?',
+        UNDERGRADUATE: 'What is a strength of rule based fault detection?',
         GRADUATE: 'What is a common barrier for benchmarking in buildings with many tenants?',
         PHD: 'Why is measurement and verification methodologically debated?',
       },
@@ -394,7 +394,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Heating and cooling together is a classic sign of controls working against each other.',
         HIGH_SCHOOL: 'Control systems compare measurements with setpoints and adjust equipment to meet them.',
         UNDERGRADUATE: 'Engineering rules are easy to understand, which helps operators trust and act on them.',
-        GRADUATE: 'Data access arrangements help owners collect whole-building data from tenant accounts.',
+        GRADUATE: 'Data access arrangements help owners collect whole building data from tenant accounts.',
         PHD: 'You cannot meter energy that was not used, so savings rely on modeled baselines with uncertainty.',
       },
     },

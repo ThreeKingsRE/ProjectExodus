@@ -84,7 +84,7 @@ export default function WaterConservationPage() {
                 <h3 className="text-3xl font-black text-theme-accent mb-6">Water: The Defining Crisis of Our Century</h3>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  By 2025, <span className="font-black text-2xl text-theme-accent">1.8 billion people</span> will live in regions with absolute water scarcity, and <span className="font-bold text-theme-accent">two-thirds of the world's population</span> could be living under water-stressed conditions. Yet global water demand is projected to increase <span className="font-black">20-30% above current levels by 2050</span>, driven by population growth, economic development, and changing consumption patterns.
+                  By 2025, <span className="font-black text-2xl text-theme-accent">1.8 billion people</span> will live in regions with absolute water scarcity, and <span className="font-bold text-theme-accent">two thirds of the world's population</span> could be living under water stressed conditions. Yet global water demand is projected to increase <span className="font-black">20 to 30% above current levels by 2050</span>, driven by population growth, economic development, and changing consumption patterns.
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6">
@@ -162,10 +162,10 @@ export default function WaterConservationPage() {
 
             <Card className="border-4 border-theme-primary mb-8">
               <CardContent className="p-10">
-                <h3 className="text-3xl font-black text-theme-primary mb-6">High-Efficiency Fixtures & Appliances</h3>
+                <h3 className="text-3xl font-black text-theme-primary mb-6">High Efficiency Fixtures & Appliances</h3>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  The average American household uses <span className="font-black text-2xl text-theme-primary">300 gallons of water daily</span>. By upgrading to WaterSense labeled fixtures and ENERGY STAR appliances, families can reduce consumption by <span className="font-bold text-theme-primary">20-60%</span>—saving <span className="font-black">13,000+ gallons annually</span> while cutting water bills by <span className="font-bold">$380/year</span>.
+                  The average American household uses <span className="font-black text-2xl text-theme-primary">300 gallons of water daily</span>. By upgrading to WaterSense labeled fixtures and ENERGY STAR appliances, families can reduce consumption by <span className="font-bold text-theme-primary">20-60%</span>, saving <span className="font-black">13,000+ gallons annually</span> while cutting water bills by <span className="font-bold">$380/year</span>.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-8">
@@ -175,9 +175,9 @@ export default function WaterConservationPage() {
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-primary">
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Toilets (24% of indoor use)</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
-                          <li>• Old toilets: <span className="font-bold">3.5-7 gallons/flush</span></li>
+                          <li>• Old toilets: <span className="font-bold">3.5 to 7 gallons/flush</span></li>
                           <li>• WaterSense: <span className="font-bold">≤1.28 gallons/flush</span></li>
-                          <li>• Dual-flush: <span className="font-bold">0.8/1.6 gallons</span> (liquid/solid)</li>
+                          <li>• Dual flush: <span className="font-bold">0.8/1.6 gallons</span> (liquid/solid)</li>
                           <li>• Savings: <span className="font-bold">13,000 gallons/year</span> per household</li>
                         </ul>
                       </div>
@@ -186,8 +186,8 @@ export default function WaterConservationPage() {
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Showers (20% of indoor use)</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
                           <li>• Standard: <span className="font-bold">2.5 gallons/minute</span></li>
-                          <li>• Low-flow: <span className="font-bold">1.5-2.0 gpm</span></li>
-                          <li>• Ultra-efficient: <span className="font-bold">≤1.0 gpm</span> (hotel/gym)</li>
+                          <li>• Low flow: <span className="font-bold">1.5 to 2.0 gpm</span></li>
+                          <li>• Ultra efficient: <span className="font-bold">≤1.0 gpm</span> (hotel/gym)</li>
                           <li>• Savings: <span className="font-bold">2,900 gallons/year</span> per person</li>
                         </ul>
                       </div>
@@ -221,7 +221,7 @@ export default function WaterConservationPage() {
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Dishwashers (1% of indoor use)</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
                           <li>• Old models: <span className="font-bold">10 gallons/load</span></li>
-                          <li>• ENERGY STAR: <span className="font-bold">3-5 gallons/load</span></li>
+                          <li>• ENERGY STAR: <span className="font-bold">3 to 5 gallons/load</span></li>
                           <li>• More efficient than hand washing</li>
                           <li>• Savings: <span className="font-bold">3,870 gallons/year</span></li>
                         </ul>
@@ -291,7 +291,7 @@ export default function WaterConservationPage() {
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
                         <div>
-                          <p className="font-bold text-[var(--foreground)]">Weather-Based Controllers</p>
+                          <p className="font-bold text-[var(--foreground)]">Weather Based Controllers</p>
                           <p className="text-theme-muted">Adjust for rainfall, temperature, humidity</p>
                         </div>
                       </li>
@@ -325,7 +325,7 @@ export default function WaterConservationPage() {
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
                         <div>
-                          <p className="font-bold text-[var(--foreground)]">Drought-Tolerant Species</p>
+                          <p className="font-bold text-[var(--foreground)]">Drought Tolerant Species</p>
                           <p className="text-theme-muted">Reduce irrigation <span className="font-bold">50-75%</span></p>
                         </div>
                       </li>
@@ -360,7 +360,7 @@ export default function WaterConservationPage() {
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Cisterns</p>
-                          <p className="text-theme-muted">1,000-10,000 gallon storage</p>
+                          <p className="text-theme-muted">1,000 to 10,000 gallon storage</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-2">
@@ -427,7 +427,7 @@ export default function WaterConservationPage() {
                 <h3 className="text-3xl font-black text-theme-secondary mb-6">Transforming the Biggest Water User</h3>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  Agriculture consumes <span className="font-black text-2xl text-theme-secondary">70% of global freshwater withdrawals</span>, yet <span className="font-bold text-theme-secondary">40-60% is lost</span> to inefficient irrigation. Modernizing agricultural water use could save enough water to meet the needs of <span className="font-black">1 billion people</span> while increasing crop yields by <span className="font-bold text-theme-secondary">20-40%</span>.
+                  Agriculture consumes <span className="font-black text-2xl text-theme-secondary">70% of global freshwater withdrawals</span>, yet <span className="font-bold text-theme-secondary">40 to 60% is lost</span> to inefficient irrigation. Modernizing agricultural water use could save enough water to meet the needs of <span className="font-black">1 billion people</span> while increasing crop yields by <span className="font-bold text-theme-secondary">20-40%</span>.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-8 mb-8">
@@ -437,7 +437,7 @@ export default function WaterConservationPage() {
                       <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-secondary">
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Drip/Micro-Irrigation</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
-                          <li>• <span className="font-bold">90-95% water efficiency</span> (vs. 50-70% flood irrigation)</li>
+                          <li>• <span className="font-bold">90-95% water efficiency</span> (vs. 50 to 70% flood irrigation)</li>
                           <li>• Delivers water directly to root zone</li>
                           <li>• Reduces evaporation by <span className="font-bold">30-70%</span></li>
                           <li>• Increases yields <span className="font-bold">20-90%</span> depending on crop</li>
@@ -447,7 +447,7 @@ export default function WaterConservationPage() {
                       <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-primary">
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Variable Rate Irrigation (VRI)</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
-                          <li>• GPS-guided precision application</li>
+                          <li>• GPS guided precision application</li>
                           <li>• Adjusts for soil types, topography</li>
                           <li>• Reduces water use <span className="font-bold">10-30%</span></li>
                           <li>• Eliminates over/under-watering</li>
@@ -457,10 +457,10 @@ export default function WaterConservationPage() {
                       <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-accent">
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Soil Moisture Monitoring</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
-                          <li>• Real-time sensors guide irrigation timing</li>
+                          <li>• Real time sensors guide irrigation timing</li>
                           <li>• Prevents runoff and deep percolation</li>
                           <li>• Water savings: <span className="font-bold">25-40%</span></li>
-                          <li>• ROI: <span className="font-bold">1-3 years</span></li>
+                          <li>• ROI: <span className="font-bold">1 to 3 years</span></li>
                         </ul>
                       </div>
                     </div>
@@ -492,7 +492,7 @@ export default function WaterConservationPage() {
                       <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-secondary">
                         <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Crop Selection</h5>
                         <ul className="text-sm text-theme-muted space-y-1">
-                          <li>• Drought-tolerant varieties</li>
+                          <li>• Drought tolerant varieties</li>
                           <li>• Perennial crops (deeper roots, less irrigation)</li>
                           <li>• Strategic crop rotation</li>
                           <li>• Regional adaptation to water availability</li>
@@ -505,7 +505,7 @@ export default function WaterConservationPage() {
                 <div className="bg-[color-mix(in_srgb,var(--secondary)_10%,var(--background))] p-8 rounded-xl border-2 border-theme-secondary">
                   <h4 className="text-2xl font-black text-theme-secondary mb-4">Economic Impact</h4>
                   <p className="text-[var(--foreground)] leading-relaxed mb-4">
-                    A comprehensive study by the Pacific Institute found that improving agricultural water efficiency in California alone could save <span className="font-black">5.6-6.6 million acre-feet annually</span>—enough to supply <span className="font-bold">11-13 million households</span>. Investment in precision irrigation pays back in <span className="font-bold">3-7 years</span> through water savings, increased yields, reduced energy costs, and improved crop quality.
+                    A comprehensive study by the Pacific Institute found that improving agricultural water efficiency in California alone could save <span className="font-black">5.6 to 6.6 million acre feet annually</span>—enough to supply <span className="font-bold">11 to 13 million households</span>. Investment in precision irrigation pays back in <span className="font-bold">3 to 7 years</span> through water savings, increased yields, reduced energy costs, and improved crop quality.
                   </p>
                   <div className="grid md:grid-cols-3 gap-6 mt-6">
                     <div className="text-center">
@@ -517,7 +517,7 @@ export default function WaterConservationPage() {
                       <p className="text-sm font-bold text-[var(--foreground)]">Water Savings</p>
                     </div>
                     <div className="text-center">
-                      <div className="text-4xl font-black text-theme-primary mb-2">3-7 yrs</div>
+                      <div className="text-4xl font-black text-theme-primary mb-2">3 to 7 yrs</div>
                       <p className="text-sm font-bold text-[var(--foreground)]">ROI Period</p>
                     </div>
                   </div>
@@ -574,7 +574,7 @@ export default function WaterConservationPage() {
                   <Zap className="w-12 h-12 text-theme-accent mb-4" />
                   <h3 className="text-2xl font-black text-theme-accent mb-4">Atmospheric Water Generation</h3>
                   <p className="text-[var(--foreground)] mb-4">
-                    Extract water from air humidity—even in arid climates. Commercial units produce <span className="font-bold">20-10,000 liters/day</span> using renewable energy.
+                    Extract water from air humidity—even in arid climates. Commercial units produce <span className="font-bold">20 to 10,000 liters/day</span> using renewable energy.
                   </p>
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
@@ -587,7 +587,7 @@ export default function WaterConservationPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                      <span className="text-[var(--foreground)]">Cost: <span className="font-bold">$0.10-0.30/liter</span> (improving rapidly)</span>
+                      <span className="text-[var(--foreground)]">Cost: <span className="font-bold">$0.10 to 0.30/liter</span> (improving rapidly)</span>
                     </li>
                   </ul>
                 </CardContent>
@@ -607,7 +607,7 @@ export default function WaterConservationPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                      <span className="text-[var(--foreground)]">Solar-powered desalination scaling rapidly</span>
+                      <span className="text-[var(--foreground)]">Solar powered desalination scaling rapidly</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -651,7 +651,7 @@ export default function WaterConservationPage() {
                   <ul className="space-y-2 text-sm">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                      <span className="text-[var(--foreground)]">Real-time leak detection saves <span className="font-bold">50% repair costs</span></span>
+                      <span className="text-[var(--foreground)]">Real time leak detection saves <span className="font-bold">50% repair costs</span></span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
