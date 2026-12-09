@@ -371,50 +371,6 @@ The sun is the most abundant energy source we have. Let's use it wisely.
     },
   })
 
-  // Create Projects
-  const project1 = await prisma.project.create({
-    data: {
-      name: 'Seattle Community Solar Initiative',
-      slug: 'seattle-community-solar',
-      description: 'Bringing affordable solar power to low-income neighborhoods through community-owned installations.',
-      status: 'ACTIVE',
-      goal: 'Install 50 community solar panels by end of year',
-      creatorId: adminUser.id,
-    },
-  })
-
-  const project2 = await prisma.project.create({
-    data: {
-      name: 'Zero-Waste Restaurant Network',
-      slug: 'zero-waste-restaurant-network',
-      description: 'Connecting local restaurants committed to zero-waste practices and helping new establishments transition.',
-      status: 'ACTIVE',
-      goal: 'Partner with 20 restaurants by Q2 2025',
-      creatorId: adminUser.id,
-    },
-  })
-
-  console.log('✓ Created projects')
-
-  // Add project members
-  await prisma.projectMember.create({
-    data: {
-      projectId: project1.id,
-      userId: adminUser.id,
-      role: 'ADMIN',
-    },
-  })
-
-  await prisma.projectMember.create({
-    data: {
-      projectId: project2.id,
-      userId: adminUser.id,
-      role: 'ADMIN',
-    },
-  })
-
-  console.log('✓ Created project memberships')
-
   // Seed affiliate products and vendors
   await seedAffiliateProducts()
 
@@ -424,7 +380,6 @@ The sun is the most abundant energy source we have. Let's use it wisely.
   console.log(`   - ${await prisma.product.count()} products`)
   console.log(`   - ${await prisma.article.count()} articles`)
   console.log(`   - ${await prisma.tag.count()} tags`)
-  console.log(`   - ${await prisma.project.count()} projects`)
   console.log(`   - ${await prisma.badge.count()} badges`)
 }
 
