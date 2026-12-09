@@ -2,30 +2,75 @@ import Image from 'next/image'
 
 const renderDirectory = '/images/riverknoll-renewal'
 
+export function initiativeCoverImage(slug: string, savedCover: string | null | undefined) {
+  // Replace the existing Riverknoll cover while honoring later organizer uploads.
+  const previousCourtyard = 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij'
+  return slug === 'riverknoll-renewal' && savedCover?.startsWith(previousCourtyard)
+    ? `${renderDirectory}/courtyard-patio-cover.webp`
+    : savedCover
+}
+
+const homeViews = [
+  {
+    file: 'townhouse-cutaway',
+    title: 'Attached townhouse cutaway',
+    unfurnished: 'Section through attached unfurnished townhouses with separate stairs beside their shared walls and two private bedrooms in the central unit',
+    furnished: 'Section through an attached townhouse row showing the shared walls, separate stairs, and furnished central two-bedroom home',
+  },
+  {
+    file: 'townhouse-kitchen-living',
+    title: 'Shared kitchen and living room',
+    unfurnished: 'Eye-level view of the empty living room and fixed dark walnut kitchen cabinets beneath a light ceiling',
+    furnished: 'Eye-level view of the townhouse living room with a sofa, dining table, and dark walnut kitchen cabinets',
+  },
+  {
+    file: 'option-one-bedroom',
+    title: 'Option · one bedroom',
+    unfurnished: 'Empty one-bedroom apartment beside its open kitchen and living area',
+    furnished: 'One-student layout with a furnished private bedroom and open kitchen and living area',
+  },
+  {
+    file: 'option-single-and-double',
+    title: 'Option · single and double',
+    unfurnished: 'Empty two-bedroom layout with a smaller private single and a larger shared double',
+    furnished: 'Two-bedroom layout with one bed in the private single and two beds in the shared double',
+  },
+]
+
+function homeRenders(style: 'unfurnished' | 'furnished') {
+  return homeViews.map(view => ({
+    file: `${view.file}-${style}`,
+    title: view.title,
+    alt: view[style],
+  }))
+}
+
 const stops = [
   {
     id: 'arrival',
     before: /^## Latest version\b/i,
     heading: 'From the street to FoodShare West',
-    note: 'Follow the sidewalk past the townhouses, through the courtyard, and into the proposed campus pantry.',
+    note: 'Follow the sidewalk past the townhouses, through the courtyard, and into the campus pantry and community kitchen.',
     renders: [
       { file: 'townhouse-street', title: 'Townhouses from the street', alt: 'Two-story orange townhouses with black metal roofs, benches, and a bike rack along the sidewalk' },
-      { file: 'townhouse-courtyard', title: 'The shared courtyard', alt: 'Planted courtyard facing orange townhouses with white gutters and black standing-seam roofs' },
+      { file: 'townhouse-courtyard', title: 'Backyard patios and courtyard', alt: 'Townhouse patios beside a winding path, raised vegetable beds, a planted pond, and a shared outdoor table' },
       { file: 'foodshare-west', title: 'FoodShare West entrance', alt: 'Step-free paved approach to the glazed FoodShare West entry' },
-      { file: 'foodshare-pantry', title: 'Inside the pantry', alt: 'FoodShare West concept with grocery shelving and a shared table reached by a wide aisle' },
+      { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, stove, and prep counter' },
     ],
   },
   {
-    id: 'homes',
+    id: 'homes-unfurnished',
     before: /^## Timeline\b/i,
-    heading: 'Inside the homes',
-    note: 'The 2031 townhouse study pairs two private upstairs bedrooms with an open kitchen and living room. The last two views explore other room layouts.',
-    renders: [
-      { file: 'townhouse-cutaway', title: 'Two private bedrooms', alt: 'Two-story townhouse cutaway with two private single bedrooms above a shared kitchen and living room' },
-      { file: 'townhouse-kitchen-living', title: 'Shared kitchen and living room', alt: 'Eye-level view of the open townhouse ground floor with a sofa, dining table, and full kitchen' },
-      { file: 'option-one-bedroom', title: 'Option · one bedroom', alt: 'One-student layout with a private bedroom and open kitchen and living area' },
-      { file: 'option-single-and-double', title: 'Option · single and double', alt: 'Two-bedroom cutaway with one bed in a private single and two beds in a shared double' },
-    ],
+    heading: 'Inside the homes · unfurnished',
+    note: 'Explore the two-private-bedroom townhouse and two alternative layouts with the rooms empty. The built-in kitchens show the darker wood finishes and light ceilings.',
+    renders: homeRenders('unfurnished'),
+  },
+  {
+    id: 'homes-furnished',
+    before: /^## Timeline\b/i,
+    heading: 'Inside the homes · furnished',
+    note: 'See the same rooms with example furniture for sleeping, studying, cooking, and spending time together.',
+    renders: homeRenders('furnished'),
   },
 ] as const
 

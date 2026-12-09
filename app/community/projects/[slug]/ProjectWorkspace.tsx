@@ -55,6 +55,7 @@ import {
 import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
 import { FilePreviews, InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
+import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -699,6 +700,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
 
   const completedModules = learningModules.filter((m: LearningModule) => m.userProgress?.completedAt).length
   const totalModules = learningModules.length
+  const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -710,9 +712,9 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
           </div>
           <div className="max-w-6xl mx-auto">
             {/* Cover image first: it's what people recognize the initiative by */}
-            {project.coverImage && (
+            {coverImage && (
               <figure className="mb-3 sm:mb-6 overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--muted)]">
-                <img src={project.coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] max-h-[460px] w-full object-cover" />
+                <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] max-h-[460px] w-full object-cover" />
               </figure>
             )}
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] gap-3 sm:gap-6">
