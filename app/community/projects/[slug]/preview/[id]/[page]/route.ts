@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getPreviewItem, isPublicSlug, readPreviewPage } from '@/lib/projects/public-previews'
+import { getPreviewItem, isPublicSlug, readPreviewPage, readPublicPreviewWorkbook } from '@/lib/projects/public-previews'
 
-// Page images of a public initiative's file previews (decks, the study). Served
-// only while the initiative's overview is public; anything else gets 404.
+// Preview images and explicitly published workbooks require a public initiative.
 
 export const runtime = 'nodejs'
 
@@ -11,9 +10,22 @@ const notFound = () => new NextResponse('Not found', { status: 404, headers: { '
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ slug: string; id: string; page: string }> }) {
   const { slug, id, page } = await params
   const match = /^(\d{1,3})\.jpg$/.exec(page)
-  if (!match || !(await isPublicSlug(slug))) return notFound()
+  if ((!match && page !== 'download') || !(await isPublicSlug(slug))) return notFound()
   const item = await getPreviewItem(slug, id)
   if (!item) return notFound()
+  if (page === 'download') {
+    const workbook = await readPublicPreviewWorkbook(slug, item)
+    if (!workbook) return notFound()
+    return new NextResponse(new Uint8Array(workbook), {
+      headers: {
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'Content-Disposition': `attachment; filename="${item.id}.xlsx"`,
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    })
+  }
+  if (!match) return notFound()
   const body = await readPreviewPage(slug, item, Number(match[1]))
   if (!body) return notFound()
   return new NextResponse(new Uint8Array(body), {

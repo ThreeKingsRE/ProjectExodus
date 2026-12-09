@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Eye, Lock } from 'lucide-react'
+import { Download, Eye, Lock } from 'lucide-react'
 import { getPublicProject } from '@/lib/projects/get-public-project'
 import { getPreviewItem, getPreviewItems, readPreviewSheets, readPreviewText } from '@/lib/projects/public-previews'
 import { InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
 
 // A read-only preview of one initiative file, open to everyone while the
-// initiative's overview is public. No download links: team members download the
-// originals from the Workspace.
+// initiative's overview is public. Downloads require opt-in for that file.
 
 type Props = { params: Promise<{ slug: string; id: string }>; searchParams: Promise<{ tab?: string }> }
 
@@ -57,7 +56,9 @@ export default async function FilePreviewPage({ params, searchParams }: Props) {
         <h1 className="mt-2 text-2xl leading-tight font-black break-words sm:text-4xl">{item.title}</h1>
         {item.summary && <p className="mt-2 max-w-4xl text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">{item.summary}</p>}
         {latest && <p className="mt-3 rounded-lg border-2 border-[var(--primary)] px-3 py-2 text-sm font-semibold">This is an earlier version, kept to show progress. <Link href={`${back}/preview/${encodeURIComponent(latest.id)}`} className="underline">See the latest: {latest.title}</Link></p>}
-        <p className="mt-3 flex items-center gap-2 text-xs sm:text-sm text-[var(--muted-foreground)]"><Lock size={14} /> Preview only. Signed-in team members can download the original from the initiative's Workspace.</p>
+        {item.publicDownload
+          ? <a href={`${base}/download`} className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-bold hover:border-[var(--primary)]"><Download size={16} /> Download Excel workbook</a>
+          : <p className="mt-3 flex items-center gap-2 text-xs sm:text-sm text-[var(--muted-foreground)]"><Lock size={14} /> Preview only. Signed-in team members can download the original from the initiative's Workspace.</p>}
         {siblings.length > 1 && <nav aria-label={`Other ${item.group.toLowerCase()}`} className="mt-4 flex flex-wrap gap-2">
           {siblings.map((other) => <Link key={other.id} href={`${back}/preview/${encodeURIComponent(other.id)}`} aria-current={other.id === item.id ? 'page' : undefined} className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${other.id === item.id ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)]'}`}>{other.title.replace(/^(Pitch deck|Feasibility model) /, '')}</Link>)}
         </nav>}
@@ -87,7 +88,7 @@ export default async function FilePreviewPage({ params, searchParams }: Props) {
             </tbody>
           </table>
         </div>
-        {sheet.truncated && <p className="mt-3 text-xs text-[var(--muted-foreground)]">This sheet is longer than the preview shows. Team members can open the full file.</p>}
+        {sheet.truncated && <p className="mt-3 text-xs text-[var(--muted-foreground)]">This sheet is longer than the preview shows. {item.publicDownload ? 'Download the Excel workbook for the full sheet.' : 'Team members can open the full file.'}</p>}
         <p className="mt-3 text-xs text-[var(--muted-foreground)]">Values as saved in the model. Formulas and formatting are in the original file.</p>
       </> : <p>This preview isn't available right now.</p>)}
 

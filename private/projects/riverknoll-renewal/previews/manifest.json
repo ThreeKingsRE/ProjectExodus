@@ -316,6 +316,15 @@
       "current": false
     },
     {
+      "id": "riverknoll-2031-444-744-keep-open",
+      "title": "2031 alternative · 444 vs. 744 beds",
+      "group": "2031 feasibility alternative",
+      "kind": "sheets",
+      "source": "models/riverknoll-2031-444-744-keep-open.json",
+      "summary": "Compares 444 and 744 beds in two-story townhouses with inflation-only rent. Includes the costs and rent offset of keeping existing units open during construction in the 444-bed case.",
+      "publicDownload": true
+    },
+    {
       "id": "material-list-v2",
       "title": "Material list v2 (current): matched to the design",
       "group": "Material lists",
