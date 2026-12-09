@@ -1,12 +1,22 @@
 import Image from 'next/image'
 
 const renderDirectory = '/images/riverknoll-renewal'
+const refinedRenders = new Set([
+  'townhouse-street',
+  'townhouse-courtyard',
+  'foodshare-west',
+  'foodshare-community-kitchen',
+  'option-one-bedroom-furnished',
+  'option-one-bedroom-unfurnished',
+  'option-single-and-double-furnished',
+  'option-single-and-double-unfurnished',
+])
 
 export function initiativeCoverImage(slug: string, savedCover: string | null | undefined) {
   // Replace the existing Riverknoll cover while honoring later organizer uploads.
   const previousCourtyard = 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij'
   return slug === 'riverknoll-renewal' && savedCover?.startsWith(previousCourtyard)
-    ? `${renderDirectory}/courtyard-patio-cover.webp`
+    ? `${renderDirectory}/courtyard-patio-cover-detail.webp`
     : savedCover
 }
 
@@ -90,22 +100,25 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
       <h3 id={`riverknoll-tour-${id}`} className="text-base font-bold leading-tight sm:text-xl">{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">{stop.note}</p>
       <div className="mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 lg:grid-cols-4">
-        {stop.renders.map(({ file, title, alt }) => (
-          <figure key={file} className="min-w-0 overflow-hidden rounded-md border border-[var(--border)]">
-            <a href={`${renderDirectory}/${file}-tour.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
-              <Image
-                src={`${renderDirectory}/${file}-tour-small.webp`}
-                unoptimized
-                alt={alt}
-                width={768}
-                height={512}
-                className="aspect-[3/2] h-auto w-full"
-              />
-              <span className="sr-only">Open full-size rendering</span>
-            </a>
-            <figcaption className="px-2 py-1.5 text-xs font-semibold leading-4 sm:text-sm sm:leading-5">{title}</figcaption>
-          </figure>
-        ))}
+        {stop.renders.map(({ file, title, alt }) => {
+          const imagePath = `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+          return (
+            <figure key={file} className="min-w-0 overflow-hidden rounded-md border border-[var(--border)]">
+              <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+                <Image
+                  src={`${imagePath}-small.webp`}
+                  unoptimized
+                  alt={alt}
+                  width={768}
+                  height={512}
+                  className="aspect-[3/2] h-auto w-full"
+                />
+                <span className="sr-only">Open full-size rendering</span>
+              </a>
+              <figcaption className="px-2 py-1.5 text-xs font-semibold leading-4 sm:text-sm sm:leading-5">{title}</figcaption>
+            </figure>
+          )
+        })}
       </div>
       {id === 'arrival' && <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">AI-generated concept illustrations. Select any image to see it full size.</p>}
     </section>
