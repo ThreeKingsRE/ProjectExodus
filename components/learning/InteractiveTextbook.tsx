@@ -361,7 +361,7 @@ function QuoteHighlight({
           <p className="text-lg font-medium italic text-[var(--foreground)] leading-relaxed">
             "{quote}"
           </p>
-          <p className="mt-2 text-sm font-bold text-theme-primary">— {author}</p>
+          <p className="mt-2 text-sm font-bold text-theme-primary">{author}</p>
         </div>
       </div>
       {!isFound && (

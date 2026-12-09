@@ -285,7 +285,7 @@ export default function ArchitecturePage() {
               </h2>
               <SectionDivider variant="ornate" />
               <p className="text-base text-[var(--muted-foreground)] max-w-lg mx-auto mt-3 font-light leading-relaxed">
-                We would like to host live talks on the history behind well-known buildings.
+                We would like to host live talks on the history behind well known buildings.
                 Nothing is scheduled yet. These are topics we have in mind.
               </p>
             </motion.div>
@@ -626,7 +626,7 @@ export default function ArchitecturePage() {
               transition={{ delay: 0.1 }}
               className="text-base text-[var(--muted-foreground)] max-w-lg mx-auto mt-3 font-light"
             >
-              Content adapts to your knowledge level — from elementary school to PhD
+              Content adapts to your knowledge level, from elementary school to PhD
             </motion.p>
           </div>
 

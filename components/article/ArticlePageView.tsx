@@ -202,7 +202,7 @@ export function ArticlePageView({ article, slug, bodyHtml, countView = false }: 
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-black">CONTINUE LEARNING</h2>
             <p className="text-lg sm:text-xl md:text-2xl font-semibold">
-              Explore more articles on sustainability and eco-friendly living
+              Explore more articles on sustainability and eco friendly living
             </p>
             <Link href="/learn">
               <Button size="lg" className="text-lg sm:text-xl px-8 sm:px-12 py-6 sm:py-8 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-2xl rounded-2xl">

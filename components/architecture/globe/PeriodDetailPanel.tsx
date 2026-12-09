@@ -53,7 +53,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
                 className="text-[10px] font-medium tracking-wider uppercase mt-0.5"
                 style={{ color: 'rgba(255,255,255,0.5)' }}
               >
-                {formatYear(period.startYear)} – {period.ongoing ? 'Present' : formatYear(period.endYear)}
+                {formatYear(period.startYear)} to {period.ongoing ? 'Present' : formatYear(period.endYear)}
               </p>
             </div>
           </div>

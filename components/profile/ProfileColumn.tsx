@@ -792,7 +792,7 @@ export function ProfileColumn({ initialProfile, viewOnly = false, userId }: Prop
             {/* Modal content will vary based on editingSection */}
             <div className="space-y-3">
               <p className="text-xs font-medium text-theme-muted">
-                Edit modal for {editingSection} section - Full implementation coming soon
+                Edit modal for {editingSection} section. Full implementation coming soon
               </p>
               <button
                 onClick={closeEditModal}

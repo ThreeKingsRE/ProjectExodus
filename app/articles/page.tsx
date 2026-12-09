@@ -4849,15 +4849,15 @@ export default function ArticlesPage() {
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 text-emerald-600 font-medium">
                       <Lightbulb className="w-3 h-3" />
-                      Quick Insight — 3 min or less
+                      Quick Insight (3 min or less)
                     </span>
                     <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/10 text-amber-600 font-medium">
                       <Compass className="w-3 h-3" />
-                      Guided Path — 4-8 min
+                      Guided Path (4 to 8 min)
                     </span>
                     <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-violet-500/10 text-violet-600 font-medium">
                       <GraduationCap className="w-3 h-3" />
-                      Deep Study — 9+ min
+                      Deep Study (9+ min)
                     </span>
                   </div>
                 </div>

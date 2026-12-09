@@ -1246,7 +1246,7 @@ function ProjectsPhilosophy() {
             </p>
 
             <p className="text-xs sm:text-sm text-[var(--foreground)]/80 mt-3 leading-relaxed max-w-md mx-auto font-medium">
-              Project Exodus initiatives are collaborative think tanks where visionaries, builders, and changemakers unite to launch sustainable ventures. Every project here is an initiative driven by the community — developed through shared research, open discussion, and collective ambition.
+              Project Exodus initiatives are collaborative think tanks where visionaries, builders, and changemakers unite to launch sustainable ventures. Every project here is an initiative driven by the community, developed through shared research, open discussion, and collective ambition.
             </p>
 
             <p className="text-[11px] sm:text-xs text-[var(--foreground)]/60 mt-2 leading-relaxed max-w-sm mx-auto">

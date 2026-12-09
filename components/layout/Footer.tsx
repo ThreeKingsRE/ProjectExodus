@@ -169,7 +169,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-theme-muted font-medium leading-relaxed">
-              A student-run volunteer project on food, water and energy.
+              A student run volunteer project on food, water and energy.
             </p>
           </div>
 

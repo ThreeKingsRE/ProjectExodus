@@ -95,7 +95,7 @@ export default function ShippingPage() {
               SHIPPING INFORMATION
             </h1>
             <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              Fast, affordable, and eco-friendly shipping on all sustainable products
+              Fast, affordable, and eco friendly shipping on all sustainable products
             </p>
           </div>
         </div>
@@ -244,7 +244,7 @@ export default function ShippingPage() {
                     <div>
                       <h4 className="font-black text-[var(--foreground)] mb-2">PROCESSING TIME</h4>
                       <p className="font-medium text-theme-muted">
-                        Orders are processed within 1-2 business days. You'll receive a tracking number once your order ships.
+                        Orders are processed within 1 to 2 business days. You'll receive a tracking number once your order ships.
                       </p>
                     </div>
                   </div>
@@ -254,7 +254,7 @@ export default function ShippingPage() {
                     <div>
                       <h4 className="font-black text-[var(--foreground)] mb-2">TRACKING YOUR ORDER</h4>
                       <p className="font-medium text-theme-muted">
-                        Track your shipment in real-time using the tracking number provided via email. Updates typically appear within 24 hours of shipping.
+                        Track your shipment in real time using the tracking number provided via email. Updates typically appear within 24 hours of shipping.
                       </p>
                     </div>
                   </div>

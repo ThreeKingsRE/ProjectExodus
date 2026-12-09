@@ -253,7 +253,7 @@ export default function ProfileOnboardingPage() {
               placeholder="solar, regenerative-ag, urban-planning"
               className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:border-theme-primary focus:outline-none"
             />
-            <p className="text-[11px] text-theme-muted mt-1">Comma-separated. Up to {MAX_INTERESTS}.</p>
+            <p className="text-[11px] text-theme-muted mt-1">Comma separated. Up to {MAX_INTERESTS}.</p>
           </div>
 
           {error && (

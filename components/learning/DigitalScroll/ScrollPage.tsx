@@ -418,7 +418,7 @@ function QuoteBlock({ quote, featured }: QuoteBlockProps) {
         "{quote.text}"
       </p>
       <footer className="mt-2 text-xs text-[var(--muted-foreground)]">
-        — <span className="font-medium">{quote.author}</span>
+        <span className="font-medium">{quote.author}</span>
         {quote.source && <span>, {quote.source}</span>}
       </footer>
     </blockquote>

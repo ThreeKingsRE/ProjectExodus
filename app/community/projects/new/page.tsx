@@ -1495,10 +1495,10 @@ export default function NewProjectPage() {
                             <CardContent className="p-6 text-center">
                               <Network className="w-12 h-12 mx-auto mb-3 text-theme-muted opacity-50" />
                               <p className="text-sm font-bold text-[var(--foreground)] mb-1">
-                                No nodes yet - start mapping!
+                                No nodes yet, start mapping!
                               </p>
                               <p className="text-xs text-theme-muted leading-relaxed">
-                                Add your first node to begin visualizing your project. This is optional - you can skip this step and create your mind map after launch.
+                                Add your first node to begin visualizing your project. This is optional. You can skip this step and create your mind map after launch.
                               </p>
                             </CardContent>
                           </Card>
@@ -1670,7 +1670,7 @@ export default function NewProjectPage() {
                                 <span className="font-bold text-emerald-600 dark:text-emerald-400">
                                   {mindMapNodes.length} node{mindMapNodes.length !== 1 ? 's' : ''}
                                   {mindMapConnections.length > 0 && ` and ${mindMapConnections.length} connection${mindMapConnections.length !== 1 ? 's' : ''}`} added.
-                                </span> After launching your project, you can expand this mind map with your team, add more connections, and collaborate in real-time!
+                                </span> After launching your project, you can expand this mind map with your team, add more connections, and collaborate in real time!
                               </p>
                             </div>
                           </div>
@@ -1708,7 +1708,7 @@ export default function NewProjectPage() {
                             <div className="min-w-0">
                               <p className="font-bold text-sm">Enable Discussions</p>
                               <p className="text-[10px] text-theme-muted mt-0.5">
-                                Chat and collaborate in real-time
+                                Chat and collaborate in real time
                               </p>
                             </div>
                           </label>

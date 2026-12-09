@@ -49,7 +49,7 @@ export function MindMapTemplateSelector({
             Choose a Mind Map Template
           </h2>
           <p className="text-sm text-theme-muted mt-1">
-            Start with a pre-built structure or create from scratch
+            Start with a prebuilt structure or create from scratch
           </p>
         </div>
         {onClose && (
@@ -278,7 +278,7 @@ export function MindMapTemplateCompactSelector({
       </div>
 
       <p className="text-[10px] text-theme-muted text-center">
-        Select a template to pre-populate your mind map, or start with a blank canvas
+        Select a template to prepopulate your mind map, or start with a blank canvas
       </p>
     </div>
   )

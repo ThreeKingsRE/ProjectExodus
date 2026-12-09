@@ -128,7 +128,7 @@ export default function SustainableFashionPage() {
                 </div>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  Fast fashion has created a culture of disposable clothing, where garments are worn an average of only <span className="font-black text-2xl text-theme-secondary">7 to 10 times</span> before being discarded. The industry produces <span className="font-bold text-theme-secondary">100 billion garments annually</span>—14 items for every person on Earth—with most ending up in landfills within a year.
+                  Fast fashion has created a culture of disposable clothing, where garments are worn an average of only <span className="font-black text-2xl text-theme-secondary">7 to 10 times</span> before being discarded. The industry produces <span className="font-bold text-theme-secondary">100 billion garments annually</span>, 14 items for every person on Earth, with most ending up in landfills within a year.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -139,14 +139,14 @@ export default function SustainableFashionPage() {
                         <Droplet className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Water Consumption</p>
-                          <p className="text-sm text-theme-muted">2,700 liters for one cotton t-shirt (drinking water for 2.5 years)</p>
+                          <p className="text-sm text-theme-muted">2,700 liters for one cotton T shirt (drinking water for 2.5 years)</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
                         <Factory className="w-5 h-5 text-theme-secondary mt-1 flex-shrink-0" />
                         <div>
                           <p className="font-bold text-[var(--foreground)]">Carbon Footprint</p>
-                          <p className="text-sm text-theme-muted">1.2 billion tons CO₂ annually—more than aviation + shipping combined</p>
+                          <p className="text-sm text-theme-muted">1.2 billion tons CO₂ annually, more than aviation + shipping combined</p>
                         </div>
                       </li>
                       <li className="flex items-start gap-3">
@@ -233,7 +233,7 @@ export default function SustainableFashionPage() {
                 <h3 className="text-3xl font-black text-theme-primary mb-6">The Circular Economy Model</h3>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-8">
-                  Circular fashion reimagines the entire lifecycle of clothing—from design to disposal—eliminating waste and pollution. The Ellen MacArthur Foundation estimates that adopting circular principles could create <span className="font-black text-2xl text-theme-primary">$560 billion</span> in economic opportunities while reducing carbon emissions by <span className="font-bold text-theme-primary">143 million tons annually</span> by 2030.
+                  Circular fashion reimagines the entire lifecycle of clothing, from design to disposal, eliminating waste and pollution. The Ellen MacArthur Foundation estimates that adopting circular principles could create <span className="font-black text-2xl text-theme-primary">$560 billion</span> in economic opportunities while reducing carbon emissions by <span className="font-bold text-theme-primary">143 million tons annually</span> by 2030.
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6 mb-8">

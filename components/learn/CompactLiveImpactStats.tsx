@@ -273,7 +273,7 @@ export function CompactLiveImpactStats() {
           <span className="font-black text-orange-500">Based on Latest Annual Reports</span> from Global Carbon Project, World Bank, FAO, IEA, and OECD.
         </p>
         <p className="text-xs text-theme-muted mb-3">
-          Per-second rates calculated from verified annual totals. Click any card to view the source data.
+          Per second rates calculated from verified annual totals. Click any card to view the source data.
         </p>
         <button
           onClick={fetchEnvironmentalData}

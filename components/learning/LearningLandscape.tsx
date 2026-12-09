@@ -234,7 +234,7 @@ export function JournalPage({
             {/* Page number */}
             {pageNumber && (
               <span className={`${handwritten} text-lg`}>
-                — {pageNumber} —
+                Page {pageNumber}
               </span>
             )}
 

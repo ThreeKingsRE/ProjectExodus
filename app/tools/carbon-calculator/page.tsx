@@ -575,7 +575,7 @@ export default function CarbonCalculatorPage() {
                           className="w-5 h-5"
                         />
                         <label htmlFor="secondhand" className="font-bold text-[var(--foreground)] cursor-pointer">
-                          I frequently buy second-hand/used items
+                          I frequently buy second hand/used items
                         </label>
                       </div>
 
@@ -608,7 +608,7 @@ export default function CarbonCalculatorPage() {
 
                       <div>
                         <label className="block font-bold text-[var(--foreground)] mb-2">
-                          How many round-trip flights do you take per year?
+                          How many round trip flights do you take per year?
                         </label>
                         <input
                           type="range"
@@ -631,7 +631,7 @@ export default function CarbonCalculatorPage() {
                       <div className="bg-[color-mix(in_srgb,var(--accent)_10%,var(--background))] p-6 rounded-lg border-2 border-theme-accent">
                         <p className="font-bold text-[var(--foreground)] mb-2">💡 Did you know?</p>
                         <p className="text-theme-muted">
-                          For people who drive little, one long round-trip flight can emit more CO₂ than a year of driving. Per hour, flying is one of the most carbon-intensive things most people do.
+                          For people who drive little, one long round trip flight can emit more CO₂ than a year of driving. Per hour, flying is one of the most carbon intensive things most people do.
                         </p>
                       </div>
 

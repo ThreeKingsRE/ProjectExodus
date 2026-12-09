@@ -330,7 +330,7 @@ export function SmartSuggestions({
             </div>
             <div>
               <h3 className="text-sm font-bold text-[var(--foreground)]">
-                AI-Powered Suggestions
+                AI Powered Suggestions
               </h3>
               <p className="text-[10px] text-theme-muted">
                 Let AI help you craft an amazing project
@@ -417,7 +417,7 @@ export function SmartSuggestions({
             <div className="text-center py-8">
               <Lightbulb className="w-12 h-12 mx-auto mb-3 text-theme-muted opacity-30"/>
               <p className="text-sm text-theme-muted">
-                Select a suggestion type above to get AI-powered ideas
+                Select a suggestion type above to get AI powered ideas
               </p>
             </div>
           )}

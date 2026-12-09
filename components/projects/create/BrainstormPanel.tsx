@@ -296,8 +296,7 @@ function FieldsPreview({ fields, hasAnyFields }: { fields: ExtractedFields; hasA
     return (
       <div className="text-theme-muted">
         <p className="leading-relaxed">
-          As you and Sage talk, the pieces of your initiative will collect here —
-          name, mission, goals, sub-projects, the works.
+          As you and Sage talk, the pieces of your initiative will collect here: name, mission, goals, subprojects, the works.
         </p>
       </div>
     )

@@ -496,7 +496,7 @@ export default function LearnPage() {
             <div key={i} className="flex items-center gap-4 whitespace-nowrap">
               <Lightbulb className="w-6 h-6 text-[var(--primary-foreground)] opacity-70" />
               <span className="text-lg font-bold text-[var(--primary-foreground)]">{item.fact}</span>
-              <span className="text-sm font-medium text-[var(--primary-foreground)] opacity-70">— {item.source}</span>
+              <span className="text-sm font-medium text-[var(--primary-foreground)] opacity-70">{item.source}</span>
               <span className="text-[var(--primary-foreground)] opacity-50 mx-4">•</span>
             </div>
           ))}

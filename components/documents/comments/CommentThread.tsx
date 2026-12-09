@@ -355,7 +355,7 @@ export function CommentThread({
                             {comment.isResolved ? (
                               <>
                                 <XCircle className="w-3 h-3" />
-                                Re-open
+                                Reopen
                               </>
                             ) : (
                               <>

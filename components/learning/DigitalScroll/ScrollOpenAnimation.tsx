@@ -150,7 +150,7 @@ export function ScrollOpenAnimation({
                       </div>
 
                       <p className="hidden text-xs text-amber-100/40 sm:block">
-                        Press <kbd className="rounded border border-amber-700/30 px-1.5 font-mono">1</kbd>–<kbd className="rounded border border-amber-700/30 px-1.5 font-mono">6</kbd> to choose, <kbd className="rounded border border-amber-700/30 px-1.5 font-mono">Enter</kbd> to continue
+                        Press <kbd className="rounded border border-amber-700/30 px-1.5 font-mono">1</kbd> to <kbd className="rounded border border-amber-700/30 px-1.5 font-mono">6</kbd> to choose, <kbd className="rounded border border-amber-700/30 px-1.5 font-mono">Enter</kbd> to continue
                       </p>
 
                       <button

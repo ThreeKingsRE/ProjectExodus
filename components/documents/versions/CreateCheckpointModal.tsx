@@ -147,7 +147,7 @@ export function CreateCheckpointModal({
                 <Star className="w-4 h-4 text-yellow-500" />
               </div>
               <p className="text-xs text-[var(--muted)]">
-                Major versions are highlighted in version history and won't be auto-deleted.
+                Major versions are highlighted in version history and won't be deleted automatically.
               </p>
             </div>
           </label>

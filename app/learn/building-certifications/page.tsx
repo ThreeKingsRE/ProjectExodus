@@ -269,7 +269,7 @@ export default function BuildingCertificationsPage() {
               <Building2 className="w-20 h-20 text-theme-primary mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">BREEAM</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The world's first sustainability assessment method - evaluating management, water, energy, transport, health, resources, and ecology
+                The world's first sustainability assessment method, evaluating management, water, energy, transport, health, resources, and ecology
               </p>
             </div>
 
@@ -329,7 +329,7 @@ export default function BuildingCertificationsPage() {
               <Heart className="w-20 h-20 text-theme-accent mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">WELL BUILDING STANDARD</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The first building standard focused exclusively on human health and wellness - addressing user behavior, operations, and design
+                The first building standard focused exclusively on human health and wellness, addressing user behavior, operations, and design
               </p>
             </div>
 
@@ -376,7 +376,7 @@ export default function BuildingCertificationsPage() {
               <Leaf className="w-20 h-20 text-theme-secondary mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">LIVING BUILDING CHALLENGE</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The most rigorous green building certification - philosophy, advocacy tool, and standard for net zero energy, water, and waste
+                The most rigorous green building certification: philosophy, advocacy tool, and standard for net zero energy, water, and waste
               </p>
             </div>
 

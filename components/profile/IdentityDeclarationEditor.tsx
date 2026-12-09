@@ -505,7 +505,7 @@ export function IdentityDeclarationEditor({ initialProfile }: Props) {
                   <p className="text-[10px] sm:text-xs font-bold text-white/80 uppercase tracking-wider truncate">Edit Your Identity Declaration</p>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-white tracking-wide truncate">{profile.name || session?.user?.name || 'Your Username'}</h2>
-                <p className="text-xs sm:text-sm font-medium text-white/90 truncate">{commandment.name} — {commandment.title}</p>
+                <p className="text-xs sm:text-sm font-medium text-white/90 truncate">{commandment.name}: {commandment.title}</p>
               </div>
             </div>
 

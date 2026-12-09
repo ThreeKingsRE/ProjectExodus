@@ -225,7 +225,7 @@ export default function PassiveHousePage() {
 
             <div className="text-center space-y-6">
               <div className="inline-block px-6 py-3 rounded-full bg-theme-primary text-[var(--primary-foreground)] font-black text-sm uppercase mb-4">
-                ULTRA-EFFICIENT BUILDING STANDARD
+                ULTRA EFFICIENT BUILDING STANDARD
               </div>
               <h1 className="text-6xl md:text-7xl font-black text-[var(--foreground)]">
                 PASSIVE HOUSE
@@ -246,7 +246,7 @@ export default function PassiveHousePage() {
               <CardContent className="p-12">
                 <div className="space-y-6 text-lg font-semibold text-[var(--foreground)]">
                   <p>
-                    <span className="font-black text-theme-primary">Passive House (Passivhaus)</span> is a performance-based building standard that creates ultra-comfortable, energy-efficient buildings requiring minimal heating and cooling.
+                    <span className="font-black text-theme-primary">Passive House (Passivhaus)</span> is a performance based building standard that creates ultra comfortable, energy efficient buildings requiring minimal heating and cooling.
                   </p>
                   <p>
                     Originating in Germany, Passive House has become the <span className="font-black">gold standard for energy efficiency</span> worldwide, with buildings that use up to <span className="font-black text-theme-accent">90% less energy</span> than conventional construction.
@@ -257,7 +257,7 @@ export default function PassiveHousePage() {
                       <h3 className="text-2xl font-black text-theme-primary">THE RESULT</h3>
                     </div>
                     <p className="text-xl font-black text-theme-accent">
-                      Buildings so efficient they can be heated by body heat, sunlight, and everyday activities - with minimal active heating systems.
+                      Buildings so efficient they can be heated by body heat, sunlight, and everyday activities, with minimal active heating systems.
                     </p>
                   </div>
                 </div>
@@ -347,7 +347,7 @@ export default function PassiveHousePage() {
               MODERN CONSTRUCTION TECHNIQUES
             </h2>
             <p className="text-xl font-bold text-center text-theme-muted mb-12 max-w-3xl mx-auto">
-              Factory-made systems reduce errors and offer greater precision in achieving airtightness and thermal performance
+              Factory made systems reduce errors and offer greater precision in achieving airtightness and thermal performance
             </p>
 
             <div className="grid md:grid-cols-2 gap-8">
@@ -376,7 +376,7 @@ export default function PassiveHousePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-5xl font-black mb-12 text-center text-[var(--foreground)]">
-              HIGH-PERFORMANCE WINDOWS
+              HIGH PERFORMANCE WINDOWS
             </h2>
 
             <div className="grid md:grid-cols-2 gap-6 mb-12">
@@ -402,7 +402,7 @@ export default function PassiveHousePage() {
                     <h4 className="text-xl font-black mb-3 text-theme-secondary">CRITICAL: Window Position</h4>
                     <p className="text-base font-semibold text-[var(--foreground)]">
                       Windows must be positioned to line up with the insulation layer and minimize thermal bridging at the frame.
-                      The gasket forms a tight seal when compressed in the locked position - testing in unlocked position can compromise results.
+                      The gasket forms a tight seal when compressed in the locked position. Testing in unlocked position can compromise results.
                     </p>
                   </div>
                 </div>
@@ -585,7 +585,7 @@ export default function PassiveHousePage() {
                       PHIUS (US)
                     </h3>
                     <p className="text-base font-semibold text-theme-muted">
-                      Passive House Institute US - North American standards
+                      Passive House Institute US: North American standards
                     </p>
                   </CardContent>
                 </Card>
@@ -613,7 +613,7 @@ export default function PassiveHousePage() {
                       CERTIFICATION PROCESS
                     </h3>
                     <p className="text-base font-semibold text-theme-muted">
-                      Step-by-step guide to Passive House certification
+                      Step by step guide to Passive House certification
                     </p>
                   </CardContent>
                 </Card>

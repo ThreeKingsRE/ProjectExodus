@@ -174,7 +174,7 @@ export default function AdminProductsPage() {
                   PRODUCT REVIEW CENTER
                 </h1>
                 <p className="text-sm font-semibold opacity-90">
-                  Review and approve user-submitted products for the marketplace
+                  Review and approve user submitted products for the marketplace
                 </p>
               </div>
               <div className="flex gap-3">

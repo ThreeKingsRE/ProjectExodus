@@ -219,7 +219,7 @@ export default function ZeroWastePage() {
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Choose multi-purpose items over specialized gadgets</span>
+                        <span className="text-[var(--foreground)]">Choose multipurpose items over specialized gadgets</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -227,7 +227,7 @@ export default function ZeroWastePage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Borrow or rent instead of buying rarely-used items</span>
+                        <span className="text-[var(--foreground)]">Borrow or rent instead of buying rarely used items</span>
                       </li>
                     </ul>
                   </div>
@@ -253,7 +253,7 @@ export default function ZeroWastePage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Buy second-hand (saves <span className="font-bold">70% embodied energy</span>)</span>
+                        <span className="text-[var(--foreground)]">Buy second hand (saves <span className="font-bold">70% embodied energy</span>)</span>
                       </li>
                     </ul>
                     <ul className="space-y-2">
@@ -312,7 +312,7 @@ export default function ZeroWastePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <AlertCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Plastic bags (return to store drop-off)</span>
+                          <span className="text-[var(--foreground)]">Plastic bags (return to store drop off)</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <AlertCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />

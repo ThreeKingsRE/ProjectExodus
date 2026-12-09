@@ -278,7 +278,7 @@ export default function CertificateViewPage() {
                   {/* Footer */}
                   <div className="pt-12 text-center">
                     <p className="text-sm text-gray-500">
-                      Projxodus (Project Exodus) • Non-credit online course
+                      Projxodus (Project Exodus) • Noncredit online course
                     </p>
                     <p className="text-xs text-gray-400 mt-1">
                       Certificate number: {certData.certificateNumber}

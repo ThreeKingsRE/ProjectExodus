@@ -287,7 +287,7 @@ export function FishCustomizer({ stockScore, currentCustomization, onSave, onClo
                 return (
                   <div key={tierLevel}>
                     <p className={`text-[9px] font-bold uppercase tracking-wider mb-1.5 ${tierUnlocked ? 'text-cyan-400' : 'text-cyan-700'}`}>
-                      Tier {tierLevel + 1} — {getTierName(tierLevel)} skins{tierSkins[0].unlockScore > 0 ? ` · ${tierSkins[0].unlockScore}+ STOCK` : ''}
+                      Tier {tierLevel + 1}: {getTierName(tierLevel)} skins{tierSkins[0].unlockScore > 0 ? ` · ${tierSkins[0].unlockScore}+ STOCK` : ''}
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {tierSkins.map(sp => {
@@ -343,7 +343,7 @@ export function FishCustomizer({ stockScore, currentCustomization, onSave, onClo
               {/* Standalone Deluxe Species */}
               <div>
                 <p className={`text-[9px] font-bold uppercase tracking-wider mb-1.5 text-amber-400`}>
-                  Deluxe Collection — Unique Creatures
+                  Deluxe Collection: Unique Creatures
                 </p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {DELUXE_SKINS.map(sp => {

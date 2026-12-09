@@ -157,7 +157,7 @@ export function CookieConsentBanner() {
               Accept all
             </Button>
             <Button variant="ghost" onClick={rejectNonEssential} className="font-semibold">
-              Reject non-essential
+              Reject nonessential
             </Button>
             <Button
               variant="outline"

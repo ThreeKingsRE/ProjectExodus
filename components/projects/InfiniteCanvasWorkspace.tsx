@@ -492,7 +492,7 @@ export function InfiniteCanvasWorkspace({
               <div className="text-4xl mb-2">🎨</div>
               <h3 className="text-lg font-bold">Welcome to Infinite Canvas</h3>
               <p className="text-sm text-theme-muted">
-                Double-click anywhere to create a new node, or select a node type from the toolbar first.
+                Double click anywhere to create a new node, or select a node type from the toolbar first.
               </p>
               <div className="grid grid-cols-2 gap-2 text-xs text-left pt-2">
                 <div><kbd className="px-1 py-0.5 bg-[var(--muted)] rounded">Double Click</kbd> - Create node</div>
