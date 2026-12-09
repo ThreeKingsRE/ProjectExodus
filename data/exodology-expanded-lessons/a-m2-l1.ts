@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '22 min',
   type: 'instruction',
   content: {
-    introduction: `Exit without an alternative is just chaos. The practical work of Exodology is building parallel systems—alternatives that can meet needs currently served by systems you're exiting.
+    introduction: `Exit without an alternative is just chaos. The practical work of Exodology is building parallel systems, alternatives that can meet needs currently served by systems you're exiting.
 
 The previous lesson set out principles for decentralizing food systems. This lesson steps back to the general method that the rest of the Applied path uses again and again: how to design an alternative that works now, alongside the system it may one day replace. Food is the first application, and the same method returns in the water and energy modules. The glossary defines **parallel systems** as alternative infrastructure built alongside existing systems to enable future exit. The emphasis on "alongside" matters. A parallel system is not a protest or a plan on paper; it is something that already meets real needs for real people.
 
@@ -29,7 +29,7 @@ The alternative to gradual transition is a **hard exodus**: a complete, rapid de
       },
       {
         title: 'Design Principles',
-        content: `Start with function, not form. Community-owned solar isn't interesting because it's solar—it's interesting because it provides energy without fossil fuels. Design for resilience over optimization. Optimize for maintainability by the community that will use it.
+        content: `Start with function, not form. Community owned solar isn't interesting because it's solar, it's interesting because it provides energy without fossil fuels. Design for resilience over optimization. Optimize for maintainability by the community that will use it.
 
 Each of these three principles guards against a common failure.
 
@@ -47,11 +47,11 @@ The term comes from product development. Entrepreneur Eric Ries popularized the 
 
 Starting small has several advantages:
 
-- **Low cost of failure.** If a ten-member CSA struggles, the losses are modest and the lessons are cheap. If a large system fails, people who depended on it may be harmed.
+- **Low cost of failure.** If a ten member CSA struggles, the losses are modest and the lessons are cheap. If a large system fails, people who depended on it may be harmed.
 - **Fast learning.** Small systems reveal practical problems (pests, scheduling, maintenance, conflict) quickly, while they can still be fixed.
 - **Earned trust.** People join systems they have seen working. A visible, functioning small system is often the most persuasive argument for expansion.
 
-Systems writer John Gall made a related observation that is often quoted: a complex system that works is usually found to have grown from a simple system that worked, while a complex system designed from scratch rarely works. Community supported agriculture itself followed this path. It grew from small consumer-farmer partnerships in Japan in the 1970s, often called teikei, and in the United States from a few farms in the mid-1980s, into a widely used model.
+Systems writer John Gall made a related observation that is often quoted: a complex system that works is usually found to have grown from a simple system that worked, while a complex system designed from scratch rarely works. Community supported agriculture itself followed this path. It grew from small consumer farmer partnerships in Japan in the 1970s, often called teikei, and in the United States from a few farms in the mid 1980s, into a widely used model.
 
 "Start small, learn, expand" also implies a discipline: expand only after the small system works, and expand by a step the community can absorb.`
       },
@@ -63,9 +63,9 @@ Integration points are the places where old and new systems meet. They deserve d
 
 **Physical connections.** A home solar system may be connected to the grid so that it can export surplus and import shortfall; a rainwater system may be plumbed so that mains water tops up the tank in a dry month. Connections like these let a parallel system be smaller and cheaper than a fully independent one, at the cost of continuing some dependence.
 
-**Economic and administrative connections.** A CSA may accept public food assistance benefits so that lower-income households can join; a cooperative may keep accounts in a form that banks and regulators accept. These connections often decide who can actually use the parallel system.
+**Economic and administrative connections.** A CSA may accept public food assistance benefits so that lower income households can join; a cooperative may keep accounts in a form that banks and regulators accept. These connections often decide who can actually use the parallel system.
 
-**Movement between systems.** People should be able to join the new system without losing access to the old one, and return if the new system fails them. A design that forces an all-or-nothing choice raises **exit friction** for exactly the people with the least margin for risk.
+**Movement between systems.** People should be able to join the new system without losing access to the old one, and return if the new system fails them. A design that forces an all or nothing choice raises **exit friction** for exactly the people with the least margin for risk.
 
 **Graceful interoperability** means that the two systems can work together without either one breaking the other, and that failure in the new system degrades service rather than ending it. In practice, the existing system is often the backup for the parallel system during its early years. Integration points therefore deserve the same care as the parallel system itself.`
       },
@@ -77,7 +77,7 @@ Three implications follow for practice.
 
 **When to shift reliance.** Move essential needs onto a parallel system only after it has proven itself through ordinary use and through at least some stress, such as a bad season, an equipment failure or a key volunteer leaving. Until then, keep the old system available.
 
-**How to leave well.** Many parallel systems are built by people who have more time, money and skills than their neighbors. Designing for inclusion from the start (affordable entry, flexible participation, plain-language information) keeps a parallel system from becoming a private exit for the few.
+**How to leave well.** Many parallel systems are built by people who have more time, money and skills than their neighbors. Designing for inclusion from the start (affordable entry, flexible participation, plain language information) keeps a parallel system from becoming a private exit for the few.
 
 **Duties to those who stay.** Shifting demand away from a shared system can weaken it for those who remain, for example when fewer customers share the fixed costs of a utility. The glossary calls the continuing obligation to them **residual duty**. Practitioners should notice these effects and, where possible, design parallel systems that also strengthen the wider community rather than drain it.`
       }

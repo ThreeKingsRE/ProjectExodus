@@ -74,7 +74,7 @@ export const TENSION_CABLE: ArchitecturalElement = {
       name: 'Stansted Airport Terminal',
       location: 'London, UK',
       year: '1991',
-      description: 'Foster\'s terminal with cable-stayed roof supported by tree columns'
+      description: 'Foster\'s terminal with cable stayed roof supported by tree columns'
     },
     {
       name: 'Dulles Airport Terminal',

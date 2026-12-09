@@ -131,7 +131,7 @@ const featuredCategories = [
 // Structural Engineering learning sets (for the dedicated mode)
 const structuralEngineeringSets = [
   { id: 'bracing-types', name: 'Bracing Systems', description: 'Diagonal, X bracing, chevron, BRB, and more', count: 10 },
-  { id: 'truss-types', name: 'Truss Types', description: 'King post to lattice - all major trusses', count: 12 },
+  { id: 'truss-types', name: 'Truss Types', description: 'King post to lattice, all major trusses', count: 12 },
   { id: 'foundation-types', name: 'Foundation Types', description: 'Spread footings to micropiles', count: 11 },
   { id: 'load-types', name: 'Load Types', description: 'Dead, live, wind, seismic, and environmental loads', count: 11 },
 ]

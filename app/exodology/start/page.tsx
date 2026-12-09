@@ -30,7 +30,7 @@ const quizQuestions = [
     options: [
       { id: 'understand', label: 'Understand why systems fail and how change happens', icon: BookOpen, points: { foundations: 3, applied: 1, strategic: 1 } },
       { id: 'build', label: 'Build or contribute to alternative systems', icon: Wrench, points: { foundations: 1, applied: 3, strategic: 1 } },
-      { id: 'lead', label: 'Lead large-scale transition initiatives', icon: Target, points: { foundations: 1, applied: 2, strategic: 3 } },
+      { id: 'lead', label: 'Lead large scale transition initiatives', icon: Target, points: { foundations: 1, applied: 2, strategic: 3 } },
       { id: 'all', label: 'A bit of everything', icon: Crown, points: { foundations: 2, applied: 2, strategic: 2 } }
     ]
   },

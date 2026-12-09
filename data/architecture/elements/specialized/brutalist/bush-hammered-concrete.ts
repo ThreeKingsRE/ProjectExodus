@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../../types';
 export const BUSH_HAMMERED_CONCRETE: ArchitecturalElement = {
   id: 'bush-hammered-concrete',
   slug: 'bush-hammered-concrete',
-  name: 'Bush-Hammered Concrete',
+  name: 'Bush Hammered Concrete',
   alternativeNames: ['Hammered Concrete', 'Tooled Concrete', 'Textured Concrete Finish'],
   pronunciation: {
     phonetic: 'BUSH ham erd kon KREET',

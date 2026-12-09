@@ -35,12 +35,12 @@ Each option demonstrates mastery in a different way:
 
 Every option includes these seven components, adapted to its form. The Capstone Project Workbook that follows guides you through each one.
 
-- **Situational analysis**: the current state of the system, its dependencies, vulnerabilities and opportunities. Here the Exodology terms regime, niche, landscape and lock-in help organize the evidence.
+- **Situational analysis**: the current state of the system, its dependencies, vulnerabilities and opportunities. Here the Exodology terms regime, niche, landscape and lock in help organize the evidence.
 - **Stakeholder mapping**: who is affected, who has power, and who could ally or oppose. Include people who are often left out, such as future residents and those outside the region who bear costs.
 - **Strategic framework**: your theory of change and the sequence of interventions, explaining why you expect them to work.
-- **Implementation plan**: concrete steps, timeline and resources, distinguishing near-term actions from longer goals.
+- **Implementation plan**: concrete steps, timeline and resources, distinguishing near term actions from longer goals.
 - **Justice assessment**: who gains and who loses, and how distribution and participation are addressed, following the Principles of Distributive and Procedural Justice.
-- **Sustainability plan**: how the work persists, drawing on resilience, institutional memory and succession planning from the lessons on long-term thinking.
+- **Sustainability plan**: how the work persists, drawing on resilience, institutional memory and succession planning from the lessons on long term thinking.
 - **Reflection on learning**: what you learned and how your understanding changed.
 
 For a curriculum or portfolio, some components take a different shape; a curriculum's "implementation plan," for example, is a teaching plan, and a portfolio's "situational analysis" describes the contexts in which you practiced. The components ensure that every project, whatever its form, shows the full range of strategic competence.`

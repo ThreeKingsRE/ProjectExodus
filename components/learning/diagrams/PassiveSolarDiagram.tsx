@@ -30,7 +30,7 @@ export function PassiveSolarDiagram({
     },
     {
       id: 'glazing',
-      name: 'South-Facing Windows',
+      name: 'South Facing Windows',
       description: 'Large windows on the south side let in warming sunlight during winter.',
       icon: '🪟'
     },

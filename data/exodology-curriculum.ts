@@ -88,7 +88,7 @@ export const foundationsLessons = {
     duration: '20 min',
     type: 'instruction' as const,
     content: {
-      introduction: `Exodology is the systematic study of exit—how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
+      introduction: `Exodology is the systematic study of exit, how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
 
 The term derives from "exodus" (departure) and "logos" (study/reason). It is a new field, proposed on Projxodus, built on the idea that some systems cannot be reformed from within and have to be left. This is not about abandonment or collapse, but about intentional, ethical transition.`,
 
@@ -99,9 +99,9 @@ The term derives from "exodus" (departure) and "logos" (study/reason). It is a n
 
 1. **When is exit appropriate?** Not all systems should be exited. Some can be reformed. Exodology provides frameworks for distinguishing between systems worth saving and systems worth leaving.
 
-2. **How do we exit ethically?** Departure has consequences—for those who leave, those who stay, and the system itself. Ethical exit minimizes harm while maximizing the potential for better alternatives.
+2. **How do we exit ethically?** Departure has consequences, for those who leave, those who stay, and the system itself. Ethical exit minimizes harm while maximizing the potential for better alternatives.
 
-3. **What comes after exit?** Building viable alternatives is as important as the act of leaving. Exodology studies how post-exit systems can thrive.`
+3. **What comes after exit?** Building viable alternatives is as important as the act of leaving. Exodology studies how postexit systems can thrive.`
         },
         {
           title: 'What Exodology Is Not',
@@ -111,7 +111,7 @@ The term derives from "exodus" (departure) and "logos" (study/reason). It is a n
 
 **Not Survivalism**: Exodology is not about individual escape or hoarding resources. It's about collective, ethical transition.
 
-**Not Anti-System Ideology**: Exodology doesn't oppose all systems. It provides tools for evaluating when specific systems have failed their purpose.
+**Not Anti System Ideology**: Exodology doesn't oppose all systems. It provides tools for evaluating when specific systems have failed their purpose.
 
 **Not Migration Studies**: While both involve movement, migration typically means changing location within systems. Exodology addresses changing the systems themselves.`
         },
@@ -131,9 +131,9 @@ Exodology tries to learn from these patterns.`
 
 **1. Literacy (Foundations)**: Understanding why systems fail, recognizing when exit is appropriate, and developing ethical frameworks for departure.
 
-**2. Application (Applied)**: Designing and building exit-capable systems—decentralized alternatives in food, water, energy, and other domains.
+**2. Application (Applied)**: Designing and building exit capable systems, decentralized alternatives in food, water, energy, and other domains.
 
-**3. Stewardship (Strategic)**: Guiding large-scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
+**3. Stewardship (Strategic)**: Guiding large scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
 
 Each pillar is taught in one of the three courses.`
         }
@@ -187,7 +187,7 @@ Each pillar is taught in one of the three courses.`
       sections: [
         {
           title: 'Pillar One: Literacy',
-          content: `**Exodological Literacy** is the foundational competency—the ability to understand, analyze, and evaluate systems through an exit lens.
+          content: `**Exodological Literacy** is the foundational competency, the ability to understand, analyze, and evaluate systems through an exit lens.
 
 A literate exodologist can:
 - Recognize when systems are failing their stated purposes
@@ -200,7 +200,7 @@ Without literacy, exit becomes reactive rather than strategic. People flee colla
         },
         {
           title: 'Pillar Two: Application',
-          content: `**Exodological Application** is the practical competency—the ability to design, build, and support exit-capable systems.
+          content: `**Exodological Application** is the practical competency, the ability to design, build, and support exit capable systems.
 
 An applied exodologist can:
 - Map dependencies and identify exit friction points
@@ -213,13 +213,13 @@ Without application, literacy remains theoretical. Understanding why exit is nee
         },
         {
           title: 'Pillar Three: Stewardship',
-          content: `**Exodological Stewardship** is the leadership competency—the ability to guide large-scale transitions ethically and effectively.
+          content: `**Exodological Stewardship** is the leadership competency, the ability to guide large scale transitions ethically and effectively.
 
 A stewarding exodologist can:
 - Navigate policy and governance considerations
 - Address equity, justice, and access in transitions
 - Manage risk, backlash, and unintended consequences
-- Design exit-compatible institutions
+- Design exit compatible institutions
 - Maintain stability during mass transitions
 
 Without stewardship, individual exits remain isolated successes. Stewardship transforms personal transitions into systemic change.`
@@ -287,11 +287,11 @@ A truly competent exodologist moves fluidly between all three modes of practice.
       sections: [
         {
           title: 'The Polycrisis Context',
-          content: `We live in an era of interconnected, cascading crises—what scholars call a "polycrisis." Unlike isolated problems that can be solved independently, polycrisis involves multiple systems failing simultaneously and amplifying each other's effects.
+          content: `We live in an era of interconnected, cascading crises, what scholars call a "polycrisis." Unlike isolated problems that can be solved independently, polycrisis involves multiple systems failing simultaneously and amplifying each other's effects.
 
 **Climate Crisis**: Rising temperatures, extreme weather, and ecosystem collapse threaten the stability of food, water, and energy systems simultaneously.
 
-**Resource Depletion**: Peak oil, aquifer depletion, soil degradation, and mineral scarcity constrain the growth-based economic models most societies depend upon.
+**Resource Depletion**: Peak oil, aquifer depletion, soil degradation, and mineral scarcity constrain the growth based economic models most societies depend upon.
 
 **Institutional Erosion**: Trust in governments, corporations, and international bodies has declined globally, reducing the capacity for coordinated reform.
 
@@ -301,7 +301,7 @@ In this context, the question is not whether systems will change, but whether th
         },
         {
           title: 'Limits of Reform',
-          content: `For decades, the dominant response to systemic problems has been reform—improving systems from within. Reform has achieved real successes: cleaner air in developed countries, improved workplace safety, expanded civil rights.
+          content: `For decades, the dominant response to systemic problems has been reform, improving systems from within. Reform has achieved real successes: cleaner air in developed countries, improved workplace safety, expanded civil rights.
 
 But reform faces structural limits:
 
@@ -311,9 +311,9 @@ But reform faces structural limits:
 
 **Growth Imperatives**: Economic systems that require perpetual growth cannot be reformed into sustainability.
 
-**Time Horizons**: Democratic systems optimize for short-term results while ecological systems operate on multi-generational timescales.
+**Time Horizons**: Democratic systems optimize for short term results while ecological systems operate on multigenerational timescales.
 
-When reform is insufficient, exit becomes necessary—not as abandonment, but as the creation of viable alternatives.`
+When reform is insufficient, exit becomes necessary, not as abandonment, but as the creation of viable alternatives.`
         },
         {
           title: 'The Affordability of Exit',
@@ -321,9 +321,9 @@ When reform is insufficient, exit becomes necessary—not as abandonment, but as
 
 **Distributed Technology**: Solar panels, water filtration, and communication tools are cheaper and more accessible than ever.
 
-**Knowledge Networks**: Open-source information enables communities to learn exit strategies from each other.
+**Knowledge Networks**: Open source information enables communities to learn exit strategies from each other.
 
-**Precedent Examples**: Successful exits—from community land trusts to energy cooperatives—provide models to replicate.
+**Precedent Examples**: Successful exits, from community land trusts to energy cooperatives, provide models to replicate.
 
 **Crisis Pressure**: As mainstream systems become less reliable, the risk calculation for exit changes.
 
@@ -391,7 +391,7 @@ Exodology offers one way to study, compare and improve these movements.`
           guidance: 'Think about what would happen if each system suddenly became unavailable. Which would cause the most disruption?'
         },
         {
-          question: 'For each system, estimate your exit capability on a scale of 1-5 (1 = completely dependent, 5 = could exit immediately).',
+          question: 'For each system, estimate your exit capability on a scale of 1 to 5 (1 = completely dependent, 5 = could exit immediately).',
           guidance: 'Consider: Do you have alternatives? Skills to create alternatives? Resources to transition? Community support?'
         },
         {
@@ -441,7 +441,7 @@ Changing structures, rules, or incentives while maintaining the system's core id
 *Appropriate when*: The system's core purpose is valid but its mechanisms are flawed.
 
 **3. Exit**
-Deliberate departure from a system to build or join alternatives. Examples: community-supported agriculture, energy cooperatives, alternative currencies.
+Deliberate departure from a system to build or join alternatives. Examples: community supported agriculture, energy cooperatives, alternative currencies.
 *Appropriate when*: The system's fundamental structure cannot be reformed to serve its stated purpose.
 
 **4. Collapse** (Most Disruptive)
@@ -456,13 +456,13 @@ Unplanned, chaotic disintegration of a system. Not chosen but endured.
 
 **Exit creates alternatives**: Successful exit means viable alternatives exist. Participants can meet their needs outside the original system.
 
-**The hybrid zone**: In practice, many transitions involve elements of both—reforming systems while simultaneously building alternatives (parallel systems).
+**The hybrid zone**: In practice, many transitions involve elements of both, reforming systems while simultaneously building alternatives (parallel systems).
 
 A useful test: If the original system disappeared tomorrow, would those who've "reformed" it be fine, or would they be in crisis? If crisis, it's reform. If fine, it's exit.`
         },
         {
           title: 'The Collapse Trap',
-          content: `Collapse is not a chosen response—it's what happens when other responses fail or are blocked. Understanding collapse helps us avoid it:
+          content: `Collapse is not a chosen response, it's what happens when other responses fail or are blocked. Understanding collapse helps us avoid it:
 
 **Characteristics of collapse**:
 - Rapid, not gradual
@@ -473,7 +473,7 @@ A useful test: If the original system disappeared tomorrow, would those who've "
 
 **Why systems collapse**:
 - Exit barriers prevent departure until breakdown
-- Reform is captured or co-opted
+- Reform is captured or coopted
 - Leaders deny problems until crisis
 - Interdependencies cause cascading failures
 
@@ -519,7 +519,7 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
         },
         {
           author: 'Meadows, Donella et al.',
-          title: 'Limits to Growth: The 30-Year Update',
+          title: 'Limits to Growth: The 30 Year Update',
           year: 2004,
           relevance: 'Systems analysis of overshoot and collapse dynamics'
         }
@@ -553,13 +553,13 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
           content: `Reform can be blocked by different types of structural limits:
 
 **Architectural Limits**
-The system's basic design prevents the change you need. Example: You cannot reform a coal plant into a solar farm—the fundamental technology must change.
+The system's basic design prevents the change you need. Example: You cannot reform a coal plant into a solar farm, the fundamental technology must change.
 
 **Governance Limits**
-Decision-making structures prevent reform. Example: Corporations legally obligated to maximize shareholder value cannot prioritize long-term sustainability when it conflicts with short-term profits.
+Decision making structures prevent reform. Example: Corporations legally obligated to maximize shareholder value cannot prioritize long term sustainability when it conflicts with short term profits.
 
 **Economic Limits**
-Financial structures make reform economically impossible. Example: Systems dependent on perpetual growth cannot be reformed into steady-state sustainability without changing their economic foundations.
+Financial structures make reform economically impossible. Example: Systems dependent on perpetual growth cannot be reformed into steady state sustainability without changing their economic foundations.
 
 **Cultural Limits**
 Deeply held beliefs and identities resist change. Example: Communities whose identity is tied to a particular industry may resist transitioning away from it regardless of economic or environmental pressures.`
@@ -595,7 +595,7 @@ Reformers burn out, lose funding, or give up. The window for exit opens.`
 
 **Reform theater**: "Sustainable agriculture" initiatives were announced without changing fundamental practices.
 
-**Current state**: Despite decades of reform, industrial agriculture continues depleting soil, contaminating water, and concentrating ownership. Many advocates now pursue exit—building alternative food systems—rather than further reform.`
+**Current state**: Despite decades of reform, industrial agriculture continues depleting soil, contaminating water, and concentrating ownership. Many advocates now pursue exit, building alternative food systems, rather than further reform.`
         },
         {
           title: 'Testing for Reform Limits',
@@ -705,7 +705,7 @@ Is it easier to build an alternative than to fix the existing system? If yes, ex
 
 **Chaos**: Unlike planned transitions, collapse lacks coordination. People flee rather than transition.
 
-**Value Destruction**: Collapse destroys the value that managed exit would preserve—infrastructure, knowledge, relationships, institutions.
+**Value Destruction**: Collapse destroys the value that managed exit would preserve, infrastructure, knowledge, relationships, institutions.
 
 **Trauma**: Collapse is experienced as crisis, not opportunity. It creates refugees, not pioneers.
 
@@ -910,20 +910,20 @@ Strong pull factors make exit destinations viable. Without pull, exit becomes fl
 
 **Inertia**: The tendency to stay with the familiar, even when it's not optimal. Includes habit, comfort with known difficulties, and fear of unknown challenges.
 
-**Barriers**: Structural obstacles to exit—financial costs, legal restrictions, social ties, lack of alternatives, knowledge gaps.
+**Barriers**: Structural obstacles to exit, financial costs, legal restrictions, social ties, lack of alternatives, knowledge gaps.
 
 **Threshold Calculation**: Exit occurs when:
 (Push Factors) + (Pull Factors) > (Inertia) + (Barriers)
 
-This explains why people stay in clearly failing systems—not because they're unaware, but because the threshold hasn't been crossed.`
+This explains why people stay in clearly failing systems, not because they're unaware, but because the threshold hasn't been crossed.`
         },
         {
           title: 'Implications for Exodology Practice',
-          content: `Understanding push-pull dynamics informs practice:
+          content: `Understanding push pull dynamics informs practice:
 
 **For those experiencing push**: Recognize that discomfort is valid data. Begin exploring alternatives before desperation forces hasty exits.
 
-**For those building alternatives**: Create genuine pull—not just escape hatches but destinations worth reaching.
+**For those building alternatives**: Create genuine pull, not just escape hatches but destinations worth reaching.
 
 **For advisors and stewards**: Assess both forces. Help people exit before push becomes overwhelming, and ensure pull factors are real, not illusory.
 
@@ -975,11 +975,11 @@ This explains why people stay in clearly failing systems—not because they're u
 
 **Wage Stagnation and Decline**: When wages fail to keep pace with costs, the implicit bargain of the economic system breaks down. Workers who followed the rules find themselves falling behind.
 
-**Job Insecurity**: Automation, offshoring, and gig-ification erode stable employment. Without job security, the case for loyalty to the system weakens.
+**Job Insecurity**: Automation, offshoring, and gig ification erode stable employment. Without job security, the case for loyalty to the system weakens.
 
 **Debt Traps**: Student loans, medical debt, credit card debt, and mortgages can create inescapable obligations that make working within the system feel like servitude.
 
-**Concentration of Opportunity**: When economic opportunity concentrates in a few locations or industries, those outside face exit pressure—either geographic migration or system departure.
+**Concentration of Opportunity**: When economic opportunity concentrates in a few locations or industries, those outside face exit pressure, either geographic migration or system departure.
 
 **Cost of Basics**: When housing, healthcare, education, and childcare consume most income, the economic system fails its basic function of enabling life.`
         },
@@ -991,9 +991,9 @@ This explains why people stay in clearly failing systems—not because they're u
 
 **Local Economies**: Local production, local currency, and local investment keep wealth circulating in communities rather than extracting it.
 
-**Reduced Costs**: Lower cost of living through shared resources, self-provisioning, and simpler lifestyles makes smaller incomes viable.
+**Reduced Costs**: Lower cost of living through shared resources, self provisioning, and simpler lifestyles makes smaller incomes viable.
 
-**Meaningful Work**: Economic alternatives often offer work aligned with values—something mainstream employment increasingly lacks.
+**Meaningful Work**: Economic alternatives often offer work aligned with values, something mainstream employment increasingly lacks.
 
 **Resilience**: Diversified local economies prove more resilient to global shocks than dependent integration into global supply chains.`
         },
@@ -1007,11 +1007,11 @@ This explains why people stay in clearly failing systems—not because they're u
 
 **Reality Gap**: The gap between promised flexibility and experienced precarity creates exit pressure.
 
-**Exit Destinations**: Traditional employment (return), cooperative platforms (reform), self-employment (partial exit), or complete withdrawal from the labor market where possible.
+**Exit Destinations**: Traditional employment (return), cooperative platforms (reform), self employment (partial exit), or complete withdrawal from the labor market where possible.
 
 **Barriers**: Debt obligations, lack of savings, skill gaps, and need for immediate income keep many trapped despite dissatisfaction.
 
-This pattern—initial attraction, reality gap, exit pressure, barriers—recurs across economic systems.`
+This pattern, initial attraction, reality gap, exit pressure, barriers, recurs across economic systems.`
         },
         {
           title: 'Evaluating Economic Exit Opportunities',
@@ -1025,7 +1025,7 @@ This pattern—initial attraction, reality gap, exit pressure, barriers—recurs
 
 **Scalability**: Can this work for many people, or only for a privileged few with resources to exit?
 
-**Sustainability**: Will this alternative remain viable long-term, or is it dependent on conditions that may change?
+**Sustainability**: Will this alternative remain viable long term, or is it dependent on conditions that may change?
 
 Responsible economic exit requires honest assessment, not just hope.`
         }
@@ -1059,7 +1059,7 @@ Responsible economic exit requires honest assessment, not just hope.`
           title: 'Social Push Factors',
           content: `Social dysfunction drives exit:
 
-**Exclusion and Discrimination**: When systems exclude people based on identity—race, gender, sexuality, disability, religion—those excluded seek systems where they belong.
+**Exclusion and Discrimination**: When systems exclude people based on identity, race, gender, sexuality, disability, religion, those excluded seek systems where they belong.
 
 **Community Breakdown**: Atomization, isolation, and the erosion of social bonds push people toward communities that offer genuine connection.
 
@@ -1073,11 +1073,11 @@ Responsible economic exit requires honest assessment, not just hope.`
           title: 'Cultural Push Factors',
           content: `Cultural factors also drive exit:
 
-**Values Misalignment**: When system values conflict with personal values, continued participation feels like self-betrayal.
+**Values Misalignment**: When system values conflict with personal values, continued participation feels like self betrayal.
 
 **Meaning Deficit**: Systems that offer material sufficiency but no meaning leave people hungry for purpose.
 
-**Identity Suppression**: Pressure to hide or suppress authentic identity—whether cultural, spiritual, or personal—creates exit pressure.
+**Identity Suppression**: Pressure to hide or suppress authentic identity, whether cultural, spiritual, or personal, creates exit pressure.
 
 **Cultural Homogenization**: The flattening of cultural diversity pushes those who value their heritage toward spaces that honor it.
 
@@ -1153,7 +1153,7 @@ Understanding these costs helps plan transitions that maintain social support th
 
 **Ecosystem Collapse**: The loss of pollinators, forests, wetlands, and biodiversity destroys the ecological foundation of communities.
 
-**Health Impacts**: Environmental degradation manifests in bodies—cancer clusters, respiratory disease, reproductive harm—making the personal political.`
+**Health Impacts**: Environmental degradation manifests in bodies, cancer clusters, respiratory disease, reproductive harm, making the personal political.`
         },
         {
           title: 'Environmental Pull Factors',
@@ -1161,11 +1161,11 @@ Understanding these costs helps plan transitions that maintain social support th
 
 **Clean Essentials**: Clean air, clean water, and uncontaminated soil are increasingly valuable as they become rare.
 
-**Functioning Ecosystems**: Places where ecosystems still function—pollinators pollinate, water cycles work, soil lives—attract those fleeing degraded environments.
+**Functioning Ecosystems**: Places where ecosystems still function, pollinators pollinate, water cycles work, soil lives, attract those fleeing degraded environments.
 
-**Sustainable Systems**: Communities practicing regenerative agriculture, renewable energy, and closed-loop resource management offer environmental security.
+**Sustainable Systems**: Communities practicing regenerative agriculture, renewable energy, and closed loop resource management offer environmental security.
 
-**Climate Refugia**: Regions less affected by climate change—temperate, water-rich, stable—become destinations.
+**Climate Refugia**: Regions less affected by climate change, temperate, water rich, stable, become destinations.
 
 **Connection to Nature**: Beyond physical health, many seek the psychological and spiritual benefits of nature connection lost in degraded environments.`
         },
@@ -1175,27 +1175,27 @@ Understanding these costs helps plan transitions that maintain social support th
 
 **Gradual Degradation**: Slow environmental decline allows planned exit for those paying attention, but often triggers mass exit only when thresholds are crossed.
 
-**Acute Events**: Disasters—hurricanes, floods, fires, droughts—trigger immediate displacement. Some displaced return; many become permanent exiters.
+**Acute Events**: Disasters, hurricanes, floods, fires, droughts, trigger immediate displacement. Some displaced return; many become permanent exiters.
 
 **Health Triggers**: Personal health impacts often catalyze exit that abstract environmental knowledge didn't.
 
 **Anticipatory Exit**: Those with resources and foresight exit before conditions force it, leading to environmental gentrification of refugia.
 
-**Trapped Populations**: Those without resources to exit remain in degrading environments, bearing disproportionate harm—an environmental justice crisis.`
+**Trapped Populations**: Those without resources to exit remain in degrading environments, bearing disproportionate harm, an environmental justice crisis.`
         },
         {
           title: 'Exodology and Environmental Transition',
           content: `Environmental exit has special characteristics:
 
-**Non-negotiable**: Unlike economic or social factors, environmental limits are physical. Collapse cannot be reformed away.
+**Nonnegotiable**: Unlike economic or social factors, environmental limits are physical. Collapse cannot be reformed away.
 
-**Slow and Fast**: Environmental change operates on timescales from decades (climate) to hours (disasters), requiring both long-term planning and rapid response.
+**Slow and Fast**: Environmental change operates on timescales from decades (climate) to hours (disasters), requiring both long term planning and rapid response.
 
-**Collective**: Individual exit doesn't solve collective environmental problems. Environmental Exodology must address system-level change.
+**Collective**: Individual exit doesn't solve collective environmental problems. Environmental Exodology must address system level change.
 
 **Irreversible**: Unlike social systems, degraded ecosystems may not recover on human timescales. Exit windows can close permanently.
 
-**Just Transition**: Environmental exit is morally complex—those least responsible for degradation often bear the greatest exit burdens.`
+**Just Transition**: Environmental exit is morally complex, those least responsible for degradation often bear the greatest exit burdens.`
         }
       ],
 
@@ -1260,7 +1260,7 @@ Understanding these costs helps plan transitions that maintain social support th
           title: 'The System Being Exited',
           content: `The Jim Crow South was a comprehensive system of oppression:
 
-**Economic Dimension**: Sharecropping and tenant farming trapped Black farmers in cycles of debt. Wages for non-agricultural work were a fraction of white wages. Economic advancement was legally and violently suppressed.
+**Economic Dimension**: Sharecropping and tenant farming trapped Black farmers in cycles of debt. Wages for nonagricultural work were a fraction of white wages. Economic advancement was legally and violently suppressed.
 
 **Political Dimension**: Disenfranchisement through poll taxes, literacy tests, and violence denied political voice. The law provided no protection and often enabled oppression.
 
@@ -1268,11 +1268,11 @@ Understanding these costs helps plan transitions that maintain social support th
 
 **Cultural Dimension**: Black culture was simultaneously appropriated and denigrated. Education was deliberately inferior.
 
-This was not merely a flawed system needing reform—it was designed to exploit. Exit, not reform, was the appropriate response.`
+This was not merely a flawed system needing reform, it was designed to exploit. Exit, not reform, was the appropriate response.`
         },
         {
           title: 'Push and Pull Dynamics',
-          content: `The Great Migration exemplifies push-pull dynamics:
+          content: `The Great Migration exemplifies push pull dynamics:
 
 **Push Factors**:
 - Racial violence and terror
@@ -1302,9 +1302,9 @@ The combination created the Great Migration, not either force alone.`
 
 **Institutional Support**: Black newspapers, churches, and organizations provided information, resources, and community support for exiters.
 
-**Destination Choice**: Migrants chose destinations based on railroad routes, existing connections, and industry needs—not randomly.
+**Destination Choice**: Migrants chose destinations based on railroad routes, existing connections, and industry needs, not randomly.
 
-**Staged Exit**: Many moved in stages—rural South to southern cities, then to the North—building resources and experience.
+**Staged Exit**: Many moved in stages, rural South to southern cities, then to the North, building resources and experience.
 
 These patterns recur in contemporary exit movements.`
         },
@@ -1322,7 +1322,7 @@ These patterns recur in contemporary exit movements.`
 
 **Cultural Flowering**: The Harlem Renaissance, Chicago blues, and Black political power emerged from exit communities.
 
-The Great Migration shows that exit can transform societies—but also that destination systems have their own challenges.`
+The Great Migration shows that exit can transform societies, but also that destination systems have their own challenges.`
         }
       ],
 
@@ -1373,11 +1373,11 @@ The Great Migration shows that exit can transform societies—but also that dest
 
 **Outcomes**: Higher population, more disease, more hierarchy, more labor, but also cities, writing, and civilization as we know it.
 
-This transition shows that system exit can be civilizationally transformative—for better and worse.`
+This transition shows that system exit can be civilizationally transformative, for better and worse.`
         },
         {
           title: 'The Enclosure Movement',
-          content: `The enclosure of common lands in England (15th-19th centuries) forced agricultural exit:
+          content: `The enclosure of common lands in England (15th to 19th centuries) forced agricultural exit:
 
 **The Commons System**: Peasants held customary rights to common lands for grazing, foraging, and cultivation. Land was not purely private property.
 
@@ -1399,9 +1399,9 @@ This transition shows that system exit can be civilizationally transformative—
 
 **Pull Factors**: Technology promises of easier work. Access to consumer goods. Educational opportunities for children.
 
-**Transition Dynamics**: Rapid in developed countries (1940s-1970s). Ongoing globally. Millions of farmers exit agriculture each decade.
+**Transition Dynamics**: Rapid in developed countries (1940s 1970s). Ongoing globally. Millions of farmers exit agriculture each decade.
 
-**Outcomes**: Cheap calories but diet-related disease. Environmental degradation. Rural depopulation. Loss of agricultural knowledge.`
+**Outcomes**: Cheap calories but diet related disease. Environmental degradation. Rural depopulation. Loss of agricultural knowledge.`
         },
         {
           title: 'Contemporary Agricultural Exit',
@@ -1413,7 +1413,7 @@ This transition shows that system exit can be civilizationally transformative—
 
 **Current Patterns**:
 - Farmers exiting industrial to organic/regenerative
-- Urban dwellers re-entering food production
+- Urban dwellers reentering food production
 - Communities building local food systems
 - Indigenous food sovereignty reclaiming traditional practices
 
@@ -1453,19 +1453,19 @@ Agricultural Exodology applies lessons from historical transitions to contempora
       sections: [
         {
           title: 'The Wood to Coal Transition',
-          content: `Britain's shift from wood to coal (16th-18th centuries) was the first fossil fuel transition:
+          content: `Britain's shift from wood to coal (16th to 18th centuries) was the first fossil fuel transition:
 
-**The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass-making). Timber for construction and ships.
+**The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass making). Timber for construction and ships.
 
 **Push Factors**: Deforestation created wood scarcity. Growing population and industry demanded more energy than forests could provide.
 
-**Pull Factors**: Coal was abundant, energy-dense, and located near industrial centers. New technologies (steam engine) enabled its use.
+**Pull Factors**: Coal was abundant, energy dense, and located near industrial centers. New technologies (steam engine) enabled its use.
 
 **Transition Dynamics**: Gradual, spanning centuries. Wood and coal coexisted for generations. Not centrally planned but emergent.
 
-**Outcomes**: Industrial Revolution. Urbanization. Air pollution. Climate change (begun). Global British Empire built on coal-powered navy.
+**Outcomes**: Industrial Revolution. Urbanization. Air pollution. Climate change (begun). Global British Empire built on coal powered navy.
 
-**Key Lesson**: Energy transitions reshape everything—economy, geography, politics, daily life.`
+**Key Lesson**: Energy transitions reshape everything, economy, geography, politics, daily life.`
         },
         {
           title: 'The Coal to Oil Transition',
@@ -1473,19 +1473,19 @@ Agricultural Exodology applies lessons from historical transitions to contempora
 
 **The Coal System**: Coal powered factories, trains, ships, and home heating. Coal mining employed millions. Coal regions held political power.
 
-**Push Factors**: Coal's limitations—weight, pollution, solid form—constrained transportation and created urban health crises.
+**Push Factors**: Coal's limitations, weight, pollution, solid form, constrained transportation and created urban health crises.
 
-**Pull Factors**: Oil's advantages—liquid, energy-dense, versatile—enabled automobiles, aviation, plastics, and modern warfare.
+**Pull Factors**: Oil's advantages, liquid, energy dense, versatile, enabled automobiles, aviation, plastics, and modern warfare.
 
-**Transition Dynamics**: Rapid in transportation (1910s-1960s). Electricity generation remained coal-heavy longer. Geographically uneven.
+**Transition Dynamics**: Rapid in transportation (1910s 1960s). Electricity generation remained coal heavy longer. Geographically uneven.
 
-**Outcomes**: Automobile society. Suburban sprawl. Oil-driven geopolitics. Petrochemical revolution. Accelerated climate change.
+**Outcomes**: Automobile society. Suburban sprawl. Oil driven geopolitics. Petrochemical revolution. Accelerated climate change.
 
-**Key Lesson**: New energy systems don't just replace old ones—they create entirely new forms of life.`
+**Key Lesson**: New energy systems don't just replace old ones, they create entirely new forms of life.`
         },
         {
           title: 'The Current Transition',
-          content: `We are now in a fossil fuel-to-renewable transition:
+          content: `We are now in a fossil fuel to renewable transition:
 
 **The Fossil System**: Oil, gas, and coal power nearly everything. Economies, infrastructure, and politics built around fossil extraction and use.
 
@@ -1496,7 +1496,7 @@ Agricultural Exodology applies lessons from historical transitions to contempora
 **Transition Challenges**:
 - Speed needed (decades, not centuries)
 - Incumbent resistance (fossil fuel industry)
-- Infrastructure lock-in
+- Infrastructure lock in
 - Uneven distribution of costs and benefits
 - Scale of transformation required
 
@@ -1556,7 +1556,7 @@ Understanding these patterns helps navigate the transition we're in.`
 
 **Urban Agriculture**: City dwellers grow food, reclaiming production capability lost to industrialization.
 
-**Permaculture and Regenerative Agriculture**: Farmers exit chemical-industrial methods for ecosystem-integrated approaches.
+**Permaculture and Regenerative Agriculture**: Farmers exit chemical industrial methods for ecosystem integrated approaches.
 
 **Seed Saving and Heirloom Varieties**: Gardeners and farmers exit corporate seed dependence.
 
@@ -1566,19 +1566,19 @@ These movements are interconnected, sharing knowledge and practitioners.`
         },
         {
           title: 'Energy System Exit Movements',
-          content: `Exit from fossil-fuel dependence takes multiple forms:
+          content: `Exit from fossil fuel dependence takes multiple forms:
 
 **Community Solar and Microgrids**: Neighborhoods and communities building shared renewable infrastructure.
 
-**Energy Cooperatives**: Member-owned utilities replacing investor-owned extractive models.
+**Energy Cooperatives**: Member owned utilities replacing investor owned extractive models.
 
-**Off-Grid Living**: Individuals and communities achieving energy independence.
+**Off Grid Living**: Individuals and communities achieving energy independence.
 
 **Energy Descent**: Voluntary reduction of energy use rather than just changing sources.
 
-**Appropriate Technology**: Emphasis on human-scale, maintainable energy systems rather than complex grids.
+**Appropriate Technology**: Emphasis on human scale, maintainable energy systems rather than complex grids.
 
-**Anti-Pipeline and Divestment Movements**: Blocking new fossil infrastructure while exiting fossil investments.
+**Anti Pipeline and Divestment Movements**: Blocking new fossil infrastructure while exiting fossil investments.
 
 Energy exit ranges from technical solutions to lifestyle redesign.`
         },
@@ -1590,13 +1590,13 @@ Energy exit ranges from technical solutions to lifestyle redesign.`
 
 **Local and Complementary Currencies**: Communities creating their own exchange media to keep wealth local.
 
-**Solidarity Economy**: Networks of mutual aid, time banks, gift economy, and non-monetary exchange.
+**Solidarity Economy**: Networks of mutual aid, time banks, gift economy, and nonmonetary exchange.
 
-**Degrowth Movement**: Questioning the growth imperative and designing steady-state alternatives.
+**Degrowth Movement**: Questioning the growth imperative and designing steady state alternatives.
 
-**Commons-Based Approaches**: Land trusts, open source, and shared resource governance exiting privatization.
+**Commons Based Approaches**: Land trusts, open source, and shared resource governance exiting privatization.
 
-**Buy Nothing and Free Economy**: Neighborhood-level sharing that exits consumer capitalism.
+**Buy Nothing and Free Economy**: Neighborhood level sharing that exits consumer capitalism.
 
 Economic exit movements often operate below the radar of mainstream attention.`
         },
@@ -1608,13 +1608,13 @@ Economic exit movements often operate below the radar of mainstream attention.`
 
 **Autonomous Zones**: From Zapatistas to Rojava, communities exiting state governance to build alternatives.
 
-**Platform Cooperativism**: Exiting platform capitalism (Uber, Amazon) for cooperatively-owned alternatives.
+**Platform Cooperativism**: Exiting platform capitalism (Uber, Amazon) for cooperatively owned alternatives.
 
-**Mutual Aid Networks**: Exiting social service dependence for community self-help.
+**Mutual Aid Networks**: Exiting social service dependence for community self help.
 
-**Alternative Dispute Resolution**: Exiting state legal systems for community-based justice.
+**Alternative Dispute Resolution**: Exiting state legal systems for community based justice.
 
-**Homeschooling and Unschooling**: Exiting institutional education for family and community-based learning.
+**Homeschooling and Unschooling**: Exiting institutional education for family and community based learning.
 
 These movements create spaces where different social rules apply.`
         }
@@ -1670,7 +1670,7 @@ These movements create spaces where different social rules apply.`
       sections: [
         {
           title: 'The Fossil Fuel Dependency',
-          content: `Modern agriculture runs on oil: Nitrogen fertilizer is synthesized from natural gas. Pesticides are petroleum-derived. Machinery burns diesel. Food often travels long distances; a widely cited but contested estimate puts the average at about 1,500 miles. When oil becomes scarce or expensive, the entire system is stressed.`
+          content: `Modern agriculture runs on oil: Nitrogen fertilizer is synthesized from natural gas. Pesticides are petroleum derived. Machinery burns diesel. Food often travels long distances; a widely cited but contested estimate puts the average at about 1,500 miles. When oil becomes scarce or expensive, the entire system is stressed.`
         },
         {
           title: 'The Seed and Genetic Dependency',
@@ -2481,8 +2481,8 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Energy independence provides resilience against both grid failures and fossil fuel transitions.`,
       sections: [
-        { title: 'Generation Alternatives', content: `Solar PV, small wind, micro-hydro, biomass. Each has different resource requirements and applicability. Solar is most broadly applicable; hydro needs water flow; biomass needs sustainable fuel supply.` },
-        { title: 'Storage Solutions', content: `Batteries for short-term storage. Thermal mass and ice storage for daily heating and cooling; hydrogen for longer durations. Pumped hydro where terrain allows, though usually at utility rather than community scale. Storage is often more challenging than generation.` },
+        { title: 'Generation Alternatives', content: `Solar PV, small wind, microhydro, biomass. Each has different resource requirements and applicability. Solar is most broadly applicable; hydro needs water flow; biomass needs sustainable fuel supply.` },
+        { title: 'Storage Solutions', content: `Batteries for short term storage. Thermal mass and ice storage for daily heating and cooling; hydrogen for longer durations. Pumped hydro where terrain allows, though usually at utility rather than community scale. Storage is often more challenging than generation.` },
         { title: 'Demand Reduction', content: `The cheapest watt is the one you don't use. Efficiency improvements, passive design, behavior change. Often more cost effective than generation.` },
         { title: 'Grid Relationship', content: `Complete off grid, grid tied with backup, community microgrid. Each has tradeoffs in cost, complexity, and resilience. Most situations benefit from hybrid approaches.` }
       ],
@@ -2499,7 +2499,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Water independence is challenging but essential for true resilience.`,
       sections: [
-        { title: 'Source Alternatives', content: `Rainwater harvesting, well drilling, spring development. Each requires different conditions and has different costs. Rainwater works in most climates but is volume-limited, weak in arid regions and restricted in some jurisdictions; wells require groundwater; springs need specific geography.` },
+        { title: 'Source Alternatives', content: `Rainwater harvesting, well drilling, spring development. Each requires different conditions and has different costs. Rainwater works in most climates but is volume limited, weak in arid regions and restricted in some jurisdictions; wells require groundwater; springs need specific geography.` },
         { title: 'Treatment Options', content: `Filtration (sediment, carbon, ceramic), UV sterilization, ozone, chlorination. Multibarrier approaches provide redundancy. Match treatment to contamination risks.` },
         { title: 'Greywater and Blackwater', content: `Greywater reuse for irrigation. Composting toilets eliminate blackwater, though the compost itself must be managed safely. Constructed wetlands for treatment. Closing loops reduces water demand.` },
         { title: 'Community Scale', content: `Shared wells, community treatment, cooperative maintenance. Community scale reduces per household cost and enables more sophisticated treatment.` }
@@ -2631,7 +2631,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Cooperatives, enterprises owned and governed by their members, provide legal and organizational structures for collective exit.`,
       sections: [
-        { title: 'Types of Cooperatives', content: `Consumer co-ops (members are customers), worker co-ops (members are employees), producer co-ops (members are producers), housing co-ops (members are residents), multi-stakeholder co-ops (multiple types).` },
+        { title: 'Types of Cooperatives', content: `Consumer cooperatives (members are customers), worker cooperatives (members are employees), producer cooperatives (members are producers), housing cooperatives (members are residents), multistakeholder cooperatives (multiple types).` },
         { title: 'Cooperative Principles', content: `Voluntary membership, democratic control, member economic participation, autonomy, education, cooperation among cooperatives, concern for community. These distinguish cooperatives from other business forms.` },
         { title: 'Legal Considerations', content: `State laws vary on cooperative formation. Some states have strong cooperative statutes; others require workarounds. Legal structure affects governance, liability, and taxation.` },
         { title: 'Cooperative Development', content: `Feasibility study, organizing committee, business plan, legal formation, capitalization, launch. Development typically takes 1 to 3 years.` }
@@ -2775,7 +2775,7 @@ Which dependencies should be addressed first based on criticality and feasibilit
     content: {
       introduction: `Exit communities face internal conflicts and external challenges. Building conflict resolution capacity and community resilience is essential.`,
       sections: [
-        { title: 'Sources of Conflict', content: `Resource allocation, decision-making processes, values differences, personality clashes, burnout and stress, external pressures. Conflict is normal; unaddressed conflict is dangerous.` },
+        { title: 'Sources of Conflict', content: `Resource allocation, decision making processes, values differences, personality clashes, burnout and stress, external pressures. Conflict is normal; unaddressed conflict is dangerous.` },
         { title: 'Conflict Resolution Methods', content: `Direct communication, mediation, group processes, restorative circles. Match method to conflict type and severity.` },
         { title: 'Building Resilience', content: `Redundancy in skills and relationships. Reserves of resources. Practices for wellbeing. Rituals and celebrations that build bonds.` },
         { title: 'External Challenges', content: `Resistance from exited systems, skepticism from outsiders, resource constraints, setbacks and failures. Prepare emotionally and practically.` }
@@ -2876,7 +2876,7 @@ An entire country transitioning away from systems. Requires policy, massive coor
 **Civilizational Scale**
 Humanity transitioning from global systems (e.g., fossil fuels). Requires international cooperation and generational timelines.
 
-Each scale requires different tools, timelines, and trade-offs.`
+Each scale requires different tools, timelines, and trade offs.`
         },
         {
           title: 'What Changes at Scale',
@@ -2899,27 +2899,27 @@ Individual exit affects one household. National exit affects millions, including
         },
         {
           title: 'The Fractal Principle',
-          content: `Despite these differences, Exodology principles apply fractally—they work at every scale, with appropriate adaptation:
+          content: `Despite these differences, Exodology principles apply fractally, they work at every scale, with appropriate adaptation:
 
 **Dependency Mapping** works for households and for nations, though national maps are vastly more complex.
 
-**Exit Friction** exists at every scale, from individual habit to institutional lock-in.
+**Exit Friction** exists at every scale, from individual habit to institutional lock in.
 
 **Parallel Systems** can be built by individuals (home gardens) or nations (renewable energy infrastructure).
 
 **Ethical Responsibility** applies whether exiting a company or a civilization.
 
-The strategic exodologist understands how to apply principles across scales and recognizes when scale-specific considerations require different approaches.`
+The strategic exodologist understands how to apply principles across scales and recognizes when scale specific considerations require different approaches.`
         },
         {
           title: 'Multi Scale Strategy',
           content: `Effective strategic Exodology often works across multiple scales simultaneously:
 
-**Bottom-Up**: Individual and community exits create models that larger scales can adopt. The first solar homes enabled the solar industry.
+**Bottom Up**: Individual and community exits create models that larger scales can adopt. The first solar homes enabled the solar industry.
 
-**Top-Down**: Policy changes can enable individual and community exits. Feed-in tariffs made home solar economically viable.
+**Top Down**: Policy changes can enable individual and community exits. Feed in tariffs made home solar economically viable.
 
-**Middle-Out**: Regional transitions can spread horizontally to other regions while influencing both individuals and nations.
+**Middle Out**: Regional transitions can spread horizontally to other regions while influencing both individuals and nations.
 
 A comprehensive exit strategy considers how actions at one scale affect possibilities at other scales.`
         }
@@ -2966,14 +2966,14 @@ A comprehensive exit strategy considers how actions at one scale affect possibil
       sections: [
         {
           title: 'The Justice Problem in Exit',
-          content: `Exit is not equally available to everyone. Those with resources—wealth, skills, social connections, mobility—can exit more easily than those without. Without attention to justice, exits can:
+          content: `Exit is not equally available to everyone. Those with resources, wealth, skills, social connections, mobility, can exit more easily than those without. Without attention to justice, exits can:
 
 - Leave the most vulnerable behind in failing systems
 - Extract resources that would have supported those who remain
 - Create new forms of exclusion in alternative systems
 - Reproduce existing inequalities in new contexts
 
-Just transition is not an add-on to Exodology; it is central to ethical practice.`
+Just transition is not an add on to Exodology; it is central to ethical practice.`
         },
         {
           title: 'Key Justice Concepts',
@@ -3000,7 +3000,7 @@ This critique is valid when exits:
 
 The critique is less valid when exits:
 - Create models that can be scaled and replicated
-- Include provisions for those who cannot self-exit
+- Include provisions for those who cannot self exit
 - Challenge systems of extraction rather than reproducing them
 - Maintain solidarity with those who remain
 

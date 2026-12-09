@@ -135,7 +135,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>Next Steps</h2>
 <ul>
   <li><strong>Next meeting:</strong> [Date, Time, Location]</li>
-  <li><strong>Follow up items:</strong> [List any items requiring follow-up]</li>
+  <li><strong>Follow up items:</strong> [List any items requiring follow up]</li>
 </ul>
 
 <h2>Additional Notes</h2>
@@ -425,7 +425,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
   <li><strong>[Name]:</strong> [Reason for recognition, specific accomplishment or behavior]</li>
 </ul>
 
-<h2>Follow-up from Previous Retrospective</h2>
+<h2>Follow up from Previous Retrospective</h2>
 <p><em>Review action items from the last retrospective.</em></p>
 <table>
   <thead>
@@ -766,7 +766,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Technical Notes</h2>
 <h3>Implementation Approach</h3>
-<p>[High-level description of how this will be implemented]</p>
+<p>[High level description of how this will be implemented]</p>
 
 <h3>Components Affected</h3>
 <ul>

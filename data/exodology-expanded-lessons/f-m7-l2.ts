@@ -8,7 +8,7 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `Energy systems fail in predictable patterns that Exodology can help us anticipate and address.
 
-The previous lesson showed how much depends on the grid and how failures can cascade. This lesson looks more closely at where failures begin. Engineers usually describe a power system in three physical layers: **generation** (the plants that produce electricity), **transmission** (the high-voltage lines that carry it over long distances) and **distribution** (the local lines, poles, transformers and cables that bring it to customers). Each layer fails in characteristic ways.
+The previous lesson showed how much depends on the grid and how failures can cascade. This lesson looks more closely at where failures begin. Engineers usually describe a power system in three physical layers: **generation** (the plants that produce electricity), **transmission** (the high voltage lines that carry it over long distances) and **distribution** (the local lines, poles, transformers and cables that bring it to customers). Each layer fails in characteristic ways.
 
 Beneath all three sits a fourth layer that is not physical at all: the markets, regulations and investment decisions that determine whether the physical system is built and maintained well. Exodology pays particular attention to this layer, because it explains why the same physical weaknesses are left in place year after year, and because it often tells us whether a system can be reformed from within or whether reducing dependence on it is the wiser course.`,
 
@@ -30,11 +30,11 @@ The final sentence of the original is the key structural point. When a large sha
         title: 'Transmission Failures',
         content: `Line damage from weather, equipment age, overload from demand spikes, and physical or cyber attacks on substations.
 
-Transmission lines are the long-distance highways of the grid, and a fault on one of them can affect millions of people:
+Transmission lines are the long distance highways of the grid, and a fault on one of them can affect millions of people:
 
 - **Line damage from weather**: ice storms, high winds, hurricanes and wildfires can bring down towers and lines across large areas.
 - **Equipment age**: many transmission components were installed decades ago. Older lines and substation equipment are more likely to fail, and the 2018 Camp Fire in California was traced to a failure on a transmission line that was roughly a century old.
-- **Overload from demand spikes**: heavily loaded lines heat up and sag. When a sagging line touches a tree, it short-circuits and trips offline. This was the starting point of the 2003 Northeast blackout, and a similar tree contact on a Swiss line carrying power toward Italy began the September 2003 blackout that left almost all of Italy without power.
+- **Overload from demand spikes**: heavily loaded lines heat up and sag. When a sagging line touches a tree, it short circuits and trips offline. This was the starting point of the 2003 Northeast blackout, and a similar tree contact on a Swiss line carrying power toward Italy began the September 2003 blackout that left almost all of Italy without power.
 - **Physical or cyber attacks on substations**: substations, where voltage is changed and lines are switched, concentrate critical equipment in a small, exposed space.
 
 Transmission failures are especially dangerous because of the cascade dynamics covered in the previous lesson. In July 2012, a series of grid failures in northern and eastern India left several hundred million people without power, one of the largest blackouts on record. Transmission links neighboring regions so they can share power; the same links allow trouble to spread.`
@@ -45,7 +45,7 @@ Transmission failures are especially dangerous because of the cascade dynamics c
 
 Distribution failures are the most familiar kind. They usually affect a street, a neighborhood or part of a town rather than a whole region, but they are frequent, and utilities and regulators commonly report that most of the outage time customers experience starts on the distribution system rather than in generation or transmission.
 
-- **Local equipment failure**: pole-top transformers, switches and fuses wear out or are damaged by lightning and animals.
+- **Local equipment failure**: pole top transformers, switches and fuses wear out or are damaged by lightning and animals.
 - **Tree contact**: branches falling onto or growing into overhead lines are a leading cause of local outages, which is why utilities spend heavily on trimming vegetation.
 - **Vehicle collisions with poles**: a single car crash can bring down a pole and cut power to many homes.
 - **Underground cable deterioration**: burying lines protects them from wind and trees, but buried cables age, can be damaged by water and digging, and are slower and more expensive to locate and repair.
@@ -60,7 +60,7 @@ These three failures rarely cut power on their own. Instead, they create the con
 
 **Market failures.** Reliability benefits everyone on the grid, but individual companies may not be paid enough to provide it, for example by keeping spare capacity or protecting plants against rare extremes. During the California electricity crisis of 2000 and 2001, a poorly designed market allowed some traders, including Enron, to manipulate supply and prices, contributing to soaring costs and rolling blackouts.
 
-**Regulatory failures.** After a 2011 cold-weather event in Texas and the Southwest, federal regulators recommended that generators prepare their equipment for winter, but these measures were largely voluntary. Many of the same weaknesses reappeared, on a much larger scale, in February 2021.
+**Regulatory failures.** After a 2011 cold weather event in Texas and the Southwest, federal regulators recommended that generators prepare their equipment for winter, but these measures were largely voluntary. Many of the same weaknesses reappeared, on a much larger scale, in February 2021.
 
 **Investment failures.** When budgets are tight, maintenance is one of the easiest costs to postpone, because its benefits are invisible until something breaks. Investigations after the 2018 Camp Fire focused on the utility's maintenance of aging equipment, and the utility later pleaded guilty to involuntary manslaughter charges. In Puerto Rico, years of financial distress at the public utility left the grid poorly maintained before Hurricane Maria struck.
 

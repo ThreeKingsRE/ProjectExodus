@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '22 min',
   type: 'instruction',
   content: {
-    introduction: `The Great Migration—the movement of six million African Americans from the rural South to northern and western cities between 1916 and 1970—represents one of history's most significant examples of mass system exit. Studying it illuminates patterns relevant to contemporary Exodology.
+    introduction: `The Great Migration, the movement of six million African Americans from the rural South to northern and western cities between 1916 and 1970, represents one of history's most significant examples of mass system exit. Studying it illuminates patterns relevant to contemporary Exodology.
 
 The numbers alone are striking. Historians usually date the Great Migration from the 1910s to 1970, and counts of how many people moved are estimates; about six million is the figure most often cited. When it began, roughly nine in ten Black Americans lived in the South, most of them in rural areas. By the time it ended, close to half lived outside the South, and the great majority lived in cities. Few movements of people within a single country have reshaped a nation so thoroughly.
 
@@ -19,7 +19,7 @@ This lesson treats the Great Migration as a case study in exit, using vocabulary
         title: 'The System Being Exited',
         content: `The Jim Crow South was a comprehensive system of oppression:
 
-**Economic Dimension**: Sharecropping and tenant farming trapped Black farmers in cycles of debt. Wages for non-agricultural work were a fraction of white wages. Economic advancement was legally and violently suppressed.
+**Economic Dimension**: Sharecropping and tenant farming trapped Black farmers in cycles of debt. Wages for nonagricultural work were a fraction of white wages. Economic advancement was legally and violently suppressed.
 
 **Political Dimension**: Disenfranchisement through poll taxes, literacy tests, and violence denied political voice. The law provided no protection and often enabled oppression.
 
@@ -27,17 +27,17 @@ This lesson treats the Great Migration as a case study in exit, using vocabulary
 
 **Cultural Dimension**: Black culture was simultaneously appropriated and denigrated. Education was deliberately inferior.
 
-This was not merely a flawed system needing reform—it was designed to exploit. Exit, not reform, was the appropriate response.
+This was not merely a flawed system needing reform, it was designed to exploit. Exit, not reform, was the appropriate response.
 
 That judgment is strong, and it deserves a careful explanation rather than simple agreement. Each dimension above reinforced the others. A sharecropping family typically received a share of the crop at the end of the season, but bought seed, tools and food on credit during the year, often from the landowner, who also kept the books. When the settlement showed a debt, the family was bound to stay another year. Holding workers through debt, known as peonage, had been outlawed by federal law in 1867, but enforcement in the South was weak. Without the vote, Black citizens could not change the laws or choose the sheriffs and judges who applied them, and violence punished anyone who challenged the order too openly.
 
-In Exodology's terms, this was a system whose **exit friction** was deliberately maintained. Leaving was not only costly; it was actively resisted. As the migration grew, some Southern employers and officials, worried about losing cheap labor, harassed or charged heavy license fees to labor recruiters from the North, and in some places police pulled would-be migrants off trains or arrested them at stations.
+In Exodology's terms, this was a system whose **exit friction** was deliberately maintained. Leaving was not only costly; it was actively resisted. As the migration grew, some Southern employers and officials, worried about losing cheap labor, harassed or charged heavy license fees to labor recruiters from the North, and in some places police pulled would be migrants off trains or arrested them at stations.
 
 It is also important to be accurate about what exit did not replace. Millions of Black Southerners stayed, by choice or necessity, and many organized for change where they were. The civil rights movement of the 1950s and 1960s, rooted in Southern churches, colleges and communities, helped win the Civil Rights Act of 1964 and the Voting Rights Act of 1965. So the statement that exit, not reform, was the appropriate response is best read as describing the realistic choice facing many individual families at the time, not as a verdict that reform was impossible. In practice exit and voice worked together, as the final section shows.`
       },
       {
         title: 'Push and Pull Dynamics',
-        content: `The Great Migration exemplifies push-pull dynamics:
+        content: `The Great Migration exemplifies push pull dynamics:
 
 **Push Factors**:
 - Racial violence and terror
@@ -57,9 +57,9 @@ It is also important to be accurate about what exit did not replace. Millions of
 
 The combination created the Great Migration, not either force alone.
 
-Push-pull thinking has a long history in migration studies. The demographer Everett S. Lee set out a widely used version in a 1966 article, "A Theory of Migration," in the journal Demography. Lee added two ideas that matter for Exodology: **intervening obstacles**, such as distance, cost and legal barriers, that stand between origin and destination; and **personal factors**, such as age, family ties and temperament, that explain why people facing the same conditions make different choices.
+Push pull thinking has a long history in migration studies. The demographer Everett S. Lee set out a widely used version in a 1966 article, "A Theory of Migration," in the journal Demography. Lee added two ideas that matter for Exodology: **intervening obstacles**, such as distance, cost and legal barriers, that stand between origin and destination; and **personal factors**, such as age, family ties and temperament, that explain why people facing the same conditions make different choices.
 
-Applied here, the push factors had been present for decades before mass migration began. What changed in the mid-1910s was the pull and the obstacles. The First World War sharply reduced immigration from Europe just as Northern factories needed workers, and some Northern employers sent recruiters south. Railroads lowered the obstacle of distance. Black newspapers carried job notices and letters from people who had already moved, lowering the obstacle of uncertainty.
+Applied here, the push factors had been present for decades before mass migration began. What changed in the mid 1910s was the pull and the obstacles. The First World War sharply reduced immigration from Europe just as Northern factories needed workers, and some Northern employers sent recruiters south. Railroads lowered the obstacle of distance. Black newspapers carried job notices and letters from people who had already moved, lowering the obstacle of uncertainty.
 
 A few details keep the lists accurate. The massacres in Tulsa (1921) and Rosewood (1923) came after the migration was already under way; they belong to a wider wave of racial violence that also included the "Red Summer" of 1919, when deadly attacks on Black communities took place in Northern as well as Southern cities. The boll weevil spread into the cotton South from Mexico beginning in the 1890s and damaged crops in many areas during the 1910s and 1920s, though its effect varied by region. Mechanization belongs mainly to the second wave: mechanical cotton pickers spread widely only after the Second World War.
 
@@ -75,9 +75,9 @@ A few details keep the lists accurate. The massacres in Tulsa (1921) and Rosewoo
 
 **Institutional Support**: Black newspapers, churches, and organizations provided information, resources, and community support for exiters.
 
-**Destination Choice**: Migrants chose destinations based on railroad routes, existing connections, and industry needs—not randomly.
+**Destination Choice**: Migrants chose destinations based on railroad routes, existing connections, and industry needs, not randomly.
 
-**Staged Exit**: Many moved in stages—rural South to southern cities, then to the North—building resources and experience.
+**Staged Exit**: Many moved in stages, rural South to southern cities, then to the North, building resources and experience.
 
 These patterns recur in contemporary exit movements.
 
@@ -103,7 +103,7 @@ A worked example shows how the patterns stack. Imagine a family in rural Mississ
 
 **Cultural Flowering**: The Harlem Renaissance, Chicago blues, and Black political power emerged from exit communities.
 
-The Great Migration shows that exit can transform societies—but also that destination systems have their own challenges.
+The Great Migration shows that exit can transform societies, but also that destination systems have their own challenges.
 
 These lessons fit closely with Albert O. Hirschman's argument in Exit, Voice, and Loyalty (1970) that exit and voice are not simple opposites. Mass departure from the South weakened the labor base of Jim Crow and raised its costs. At the same time, migrants in the North could vote, and their votes counted in large, closely contested states. In 1928 Chicago voters elected Oscar De Priest, the first Black member of Congress in the twentieth century and the first elected from a Northern state. Over the following decades, Black voters in Northern cities became an important constituency for national civil rights legislation. Exit from one system created voice in another, and that voice helped change the system left behind.
 

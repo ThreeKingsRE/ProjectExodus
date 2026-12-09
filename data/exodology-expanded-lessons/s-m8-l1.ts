@@ -25,7 +25,7 @@ Some changes take longer still. Shifts in land ownership, soil health, forest co
 - **Decades**: infrastructure, regional economies, professional training and most policy regimes.
 - **Generations**: soils and forests, cultural identity, settlement patterns and the institutions that carry values forward.
 
-Thinking beyond our lives is hard because human attention is drawn to the near term, a tendency psychologists describe as discounting the future. Writers on long-term thinking, such as Stewart Brand in The Clock of the Long Now, have argued that institutions and practices can deliberately stretch our sense of time. Medieval cathedral builders, for example, began works that took well over a century to finish; Cologne Cathedral, begun in 1248, was not completed until 1880. For an exit plan, generational time means asking which parts of the work you will see finished, which you will only start, and how to set up those who follow to continue it.`
+Thinking beyond our lives is hard because human attention is drawn to the near term, a tendency psychologists describe as discounting the future. Writers on long term thinking, such as Stewart Brand in The Clock of the Long Now, have argued that institutions and practices can deliberately stretch our sense of time. Medieval cathedral builders, for example, began works that took well over a century to finish; Cologne Cathedral, begun in 1248, was not completed until 1880. For an exit plan, generational time means asking which parts of the work you will see finished, which you will only start, and how to set up those who follow to continue it.`
       },
       {
         title: 'Transmission',
@@ -47,15 +47,15 @@ What persists, therefore, is what is practiced. For generational exits, this mea
         title: 'Legacy',
         content: `What are we building for those who come after? What do we owe future generations? How do we avoid binding them to our solutions?
 
-The first question invites practitioners to describe their legacy concretely: restored land, working institutions, skills, savings, documentation, relationships and the option to choose differently. The second is a long-standing question in moral philosophy. Thinkers such as Hans Jonas argued that the scale of modern technology gives present generations new responsibilities toward the future, and the Brundtland Report's definition of sustainable development, meeting present needs without compromising the ability of future generations to meet their own, is one widely adopted answer.
+The first question invites practitioners to describe their legacy concretely: restored land, working institutions, skills, savings, documentation, relationships and the option to choose differently. The second is a long standing question in moral philosophy. Thinkers such as Hans Jonas argued that the scale of modern technology gives present generations new responsibilities toward the future, and the Brundtland Report's definition of sustainable development, meeting present needs without compromising the ability of future generations to meet their own, is one widely adopted answer.
 
-The third question is distinctive to Exodology. An exit is a departure from a system that no longer serves people. It would be a poor legacy to leave our descendants locked into a new system they cannot leave. The Core Principle of Path Dependence warns that past decisions constrain future possibilities through lock-in, infrastructure and institutional memory. In 1789 Thomas Jefferson wrote to James Madison that "the earth belongs in usufruct to the living," worrying that one generation might bind the next with debts and laws. One need not accept his specific proposals to take the concern seriously.
+The third question is distinctive to Exodology. An exit is a departure from a system that no longer serves people. It would be a poor legacy to leave our descendants locked into a new system they cannot leave. The Core Principle of Path Dependence warns that past decisions constrain future possibilities through lock in, infrastructure and institutional memory. In 1789 Thomas Jefferson wrote to James Madison that "the earth belongs in usufruct to the living," worrying that one generation might bind the next with debts and laws. One need not accept his specific proposals to take the concern seriously.
 
 In practice, avoiding binding future generations means:
 
 - Preferring designs that can be modified, scaled down or taken apart.
 - Building in amendment and review processes rather than fixed rules.
-- Avoiding long-term debts or contracts that remove later choices.
+- Avoiding long term debts or contracts that remove later choices.
 - Leaving a clear record of why choices were made, so successors can judge whether the reasons still apply.
 
 This is the generational form of exit capability: a good legacy keeps the capacity to leave intact for those who come after.`
@@ -68,9 +68,9 @@ The tension here is real. Some problems have time limits set by physical systems
 
 Two failure modes are common. **Paralysis** comes from seeing the scale of the task and concluding that nothing worth doing can be done in the time available. **Despair** comes from expecting rapid cultural change and burning out when it does not arrive. Both lead people to leave the work.
 
-The phrase "strategic patience with tactical urgency" offers a way through. At the strategic level, practitioners accept that a generational exit will take generations and plan accordingly. At the tactical level, they act quickly on what can be done now: the infrastructure decision being made this year, the skill that can be taught this season, the policy window that is open today. Brand's idea of pace layers, in which fast-moving parts of a society such as fashion and commerce sit above slow-moving ones such as governance, culture and nature, is a helpful picture: different layers move at different speeds, and a healthy system needs both.
+The phrase "strategic patience with tactical urgency" offers a way through. At the strategic level, practitioners accept that a generational exit will take generations and plan accordingly. At the tactical level, they act quickly on what can be done now: the infrastructure decision being made this year, the skill that can be taught this season, the policy window that is open today. Brand's idea of pace layers, in which fast moving parts of a society such as fashion and commerce sit above slow moving ones such as governance, culture and nature, is a helpful picture: different layers move at different speeds, and a healthy system needs both.
 
-For exit planning, this means giving every long-term goal a set of near-term actions, and every urgent action a place in the longer story.`
+For exit planning, this means giving every long term goal a set of near term actions, and every urgent action a place in the longer story.`
       },
       {
         title: 'Implications for Exit',
@@ -107,7 +107,7 @@ The Principle of Humility applies with special force: no generation can see far 
       },
       {
         author: 'Krznaric, Roman',
-        title: 'The Good Ancestor: How to Think Long Term in a Short-Term World',
+        title: 'The Good Ancestor: How to Think Long Term in a Short Term World',
         year: 2020,
         publisher: 'WH Allen',
         relevance: 'An accessible survey of long term thinking and of practices for taking future generations into account.',

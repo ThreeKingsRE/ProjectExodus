@@ -68,7 +68,7 @@ A documented historical example is the Great Migration (1916-1970), discussed in
       },
       {
         title: 'When Exit is Obligatory',
-        content: `Sometimes exit is required: when staying makes you complicit in serious harm, when participation enables continued harm, when self-preservation demands it, when exit models possibilities for others.
+        content: `Sometimes exit is required: when staying makes you complicit in serious harm, when participation enables continued harm, when self preservation demands it, when exit models possibilities for others.
 
 So far the lesson has treated exit as something that needs justification. This section reverses the question. There are conditions under which staying needs justification, and may not have one.
 
@@ -76,7 +76,7 @@ So far the lesson has treated exit as something that needs justification. This s
 
 **When participation enables continued harm.** Even without direct wrongdoing, ongoing participation can supply the money, labor or legitimacy that keeps a harmful system running. The political philosopher Iris Marion Young argued that people who participate in structural processes that produce injustice share responsibility for that injustice, and that this responsibility is best discharged by acting with others to change those processes. Exit is one possible response; organized voice is another.
 
-**When self-preservation demands it.** No ethical framework requires people to remain where they are being seriously harmed. Leaving an abusive relationship, a dangerous workplace or a persecuting state is not a failure of duty. The Ethics Guidelines' instruction to prioritize the vulnerable applies here: when the person facing harm is the vulnerable party, their exit deserves support rather than criticism.
+**When self preservation demands it.** No ethical framework requires people to remain where they are being seriously harmed. Leaving an abusive relationship, a dangerous workplace or a persecuting state is not a failure of duty. The Ethics Guidelines' instruction to prioritize the vulnerable applies here: when the person facing harm is the vulnerable party, their exit deserves support rather than criticism.
 
 **When exit models possibilities for others.** Sometimes the most valuable thing a person or group can do is show that an alternative works. A successful cooperative, a functioning community energy system or a viable new practice can change what others believe is possible.
 
@@ -88,10 +88,10 @@ These conditions call for judgment. "Serious harm" must be assessed honestly, an
 
 1. **Weigh staying against leaving.** Ask whether reform from within is genuinely possible, who depends on you staying, and what your participation sustains.
 2. **Apply the lifeboat test.** Ask who can follow you, whether your exit takes value with it, and whether the alternative you are building is open to the vulnerable.
-3. **Plan your residual duty.** Decide in advance what knowledge, on-ramps, restraint and advocacy you will offer after you leave.
+3. **Plan your residual duty.** Decide in advance what knowledge, on ramps, restraint and advocacy you will offer after you leave.
 4. **Check for obligation.** Ask whether staying would make you complicit in serious harm, whether your participation enables it, or whether your own safety requires you to go.
 
-The answers will rarely point cleanly in one direction. The Ethics Guidelines' section on navigating ethical tensions offers a method: identify the stakes, seek creative solutions that honor several principles at once, prioritize the vulnerable when trade-offs are unavoidable, use inclusive processes, and document what you learn. Exits that follow this method may still be contested, but they can be defended with reasons that others can examine.`
+The answers will rarely point cleanly in one direction. The Ethics Guidelines' section on navigating ethical tensions offers a method: identify the stakes, seek creative solutions that honor several principles at once, prioritize the vulnerable when trade offs are unavoidable, use inclusive processes, and document what you learn. Exits that follow this method may still be contested, but they can be defended with reasons that others can examine.`
       }
     ],
 

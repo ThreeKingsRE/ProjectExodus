@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `Earlier in the Applied path you mapped your dependencies, designed parallel systems and planned transitions. Each of those steps rests on a claim that is easy to make and hard to check: that your exit capability is growing. This module asks how you would know. Without some form of measurement, a household or community can mistake activity for progress, buying equipment or holding meetings while its structural dependence on the systems it means to leave stays exactly where it was.
 
-In Exodology, **autonomy** is not isolation or total self-sufficiency. It is the degree to which a household or community can meet an essential need without being forced to remain in a particular system. It is the practical expression of exit capability. A household that grows a fifth of its vegetables, shares a well with neighbors and keeps two weeks of stored food is more autonomous in food and water than one that does none of these things, even though it still shops at a supermarket.
+In Exodology, **autonomy** is not isolation or total self sufficiency. It is the degree to which a household or community can meet an essential need without being forced to remain in a particular system. It is the practical expression of exit capability. A household that grows a fifth of its vegetables, shares a well with neighbors and keeps two weeks of stored food is more autonomous in food and water than one that does none of these things, even though it still shops at a supermarket.
 
 This lesson sets out a simple, transparent way to describe autonomy across essential systems: which systems to measure, which dimensions of autonomy to look at, how to turn observations into scores, and what such scores can and cannot tell you. It is a way of organizing questions you already know from dependency mapping, not a new theory, and it prepares you for the Autonomy Calculator at the end of this module.`,
 
@@ -48,7 +48,7 @@ Notice that several of these systems are social rather than technical. The mappi
 
 **1. Coverage.** What share of the need can be met from sources you control or govern together with others, such as a garden, a shared well, a cooperative or a community energy scheme? Coverage is about everyday supply.
 
-**2. Duration.** If the dominant system stopped providing this need today, how long could you continue? The Foundations food exercise asked you to imagine a two-week supply disruption; duration generalizes that question to every system.
+**2. Duration.** If the dominant system stopped providing this need today, how long could you continue? The Foundations food exercise asked you to imagine a two week supply disruption; duration generalizes that question to every system.
 
 **3. Redundancy.** How many independent ways do you have to meet the need? One source, however reliable, is a critical node. Two sources that both depend on the same grid or the same supplier are not truly independent.
 
@@ -84,7 +84,7 @@ Three habits keep measurement aligned with the discipline's commitments.
 
 **Count shared capacity.** A community well, a tool library or a cooperative counts toward autonomy because it is governed by the people who use it. Interdependence with peers you can hold accountable is different from structural dependence on systems you cannot influence.
 
-**Ask who is being measured.** Averages across a community hide the households with the least exit capability: renters, people with disabilities, low-income families, people who need medical equipment that runs on grid power. The Principle of Distributive Justice asks you to look at the distribution, not only the mean.
+**Ask who is being measured.** Averages across a community hide the households with the least exit capability: renters, people with disabilities, low income families, people who need medical equipment that runs on grid power. The Principle of Distributive Justice asks you to look at the distribution, not only the mean.
 
 **Remember residual duty.** If your autonomy rises because you have left a system, ask what happened to the people who remained. Did your exit raise costs for them or remove resources they relied on? A complete picture of progress includes your obligations to those who stay.`
       }
@@ -109,7 +109,7 @@ Three habits keep measurement aligned with the discipline's commitments.
       },
       {
         author: 'Raworth, Kate',
-        title: 'Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist',
+        title: 'Doughnut Economics: Seven Ways to Think Like a 21st Century Economist',
         year: 2017,
         publisher: 'Chelsea Green Publishing',
         relevance: 'Frames wellbeing around meeting essential needs within limits, a useful counterweight to measuring progress by income or output alone.',

@@ -58,7 +58,7 @@ export const FREE_PLAN: ArchitecturalElement = {
   famousExamples: [
     { name: 'Villa Savoye', location: 'Poissy, France', year: '1929-1931', description: 'Le Corbusier\'s canonical demonstration of the plan libre principle' },
     { name: 'Farnsworth House', location: 'Plano, Illinois, USA', year: '1945-1951', description: 'Mies van der Rohe\'s ultimate free plan with minimal partitions' },
-    { name: 'Barcelona Pavilion', location: 'Barcelona, Spain', year: '1929', description: 'Mies van der Rohe\'s free-flowing space defined by freestanding walls' },
+    { name: 'Barcelona Pavilion', location: 'Barcelona, Spain', year: '1929', description: 'Mies van der Rohe\'s free flowing space defined by freestanding walls' },
     { name: 'Eames House (Case Study House #8)', location: 'Los Angeles, USA', year: '1949', description: 'Charles and Ray Eames\'s flexible domestic space with movable storage units' },
     { name: 'Neue Nationalgalerie', location: 'Berlin, Germany', year: '1962-1968', description: 'Mies van der Rohe\'s universal space supported by eight columns' },
   ],

@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../types';
 export const TRIPLE_STEPPED_PLATFORM: ArchitecturalElement = {
   id: 'triple-stepped-platform',
   slug: 'triple-stepped-platform',
-  name: 'Triple-Stepped Platform',
+  name: 'Triple Stepped Platform',
   alternativeNames: ['Stepped Base', 'Tiered Platform', 'Ceremonial Steps'],
   pronunciation: {
     phonetic: 'TRIP ul STEPT PLAT form',

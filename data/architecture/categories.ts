@@ -591,7 +591,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       },
       {
         id: 'non_western',
-        name: 'Non-Western Columns',
+        name: 'Non Western Columns',
         description: 'Column traditions beyond classical orders',
         exampleElements: ['Egyptian column', 'Persian column', 'Indian pillar', 'Chinese column', 'Buddhist pillar'],
       },
@@ -799,7 +799,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       },
       {
         id: 'built_ins',
-        name: 'Built-in Elements',
+        name: 'Built in Elements',
         description: 'Fixed furniture and storage',
         exampleElements: ['Built in bookcase', 'Window seat', 'Cupboard', 'Closet', 'Niche', 'Alcove bed'],
       },

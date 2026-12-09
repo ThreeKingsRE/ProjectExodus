@@ -333,7 +333,7 @@ const highSchoolContent: LevelContent = {
             <ul class="mt-2 space-y-2 text-sm">
               <li>🚗 Drive less: carpool, bike, or use public transit (-2.5 tons/year potential)</li>
               <li>✈️ Reduce air travel: one transatlantic flight = ~1.6 tons CO₂e</li>
-              <li>🥗 Eat less meat: plant-based diet can save up to 2 tons/year</li>
+              <li>🥗 Eat less meat: plant based diet can save up to 2 tons/year</li>
             </ul>
           </div>
 

@@ -58,7 +58,7 @@ export const GARDEN_WALL: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Walled Garden at Heligan', location: 'Cornwall, UK', year: '1780s-1890s', description: 'Restored Victorian productive walled garden complex' },
-    { name: 'Crinkle-Crankle Wall', location: 'University of Virginia, USA', year: '1825-1826', description: 'Thomas Jefferson\'s serpentine garden wall' },
+    { name: 'Crinkle Crankle Wall', location: 'University of Virginia, USA', year: '1825-1826', description: 'Thomas Jefferson\'s serpentine garden wall' },
     { name: 'Walled Garden at Kylemore Abbey', location: 'Connemara, Ireland', year: '1867', description: 'Victorian Gothic revival walled garden' },
     { name: 'Fruit Walls at Monticello', location: 'Virginia, USA', year: '1806-1809', description: 'Jefferson\'s experimental fruit garden walls' },
     { name: 'Walled Garden at Sissinghurst', location: 'Kent, UK', year: '1930s', description: 'Vita Sackville-West\'s Arts and Crafts garden within Tudor walls' },

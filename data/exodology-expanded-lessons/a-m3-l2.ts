@@ -8,7 +8,7 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `Transitions are inherently risky. Understanding and managing these risks is essential for successful exit.
 
-The previous lesson described how alternative systems fail: through shortfalls of people, money and maintenance, through governance breakdowns, through hidden dependencies and through drift or capture. This lesson asks the forward-looking question. Before and during a transition, how can a household or community see which risks matter most, decide what to do about each, and adjust as its commitment to the new path deepens?
+The previous lesson described how alternative systems fail: through shortfalls of people, money and maintenance, through governance breakdowns, through hidden dependencies and through drift or capture. This lesson asks the forward looking question. Before and during a transition, how can a household or community see which risks matter most, decide what to do about each, and adjust as its commitment to the new path deepens?
 
 Risk management in this sense is not a promise to remove uncertainty. Exodology's principle of humility acknowledges the limits of prediction and control in complex systems. The aim is more modest and more useful: to make risks visible, to weigh them honestly, to prepare responses before they are needed, and to be explicit about the risks that are being accepted. That honesty is also an ethical duty, because the people who join or depend on a transition deserve to know what they are taking on.`,
 
@@ -35,11 +35,11 @@ These risks interact. A technical shortfall often becomes a financial problem, a
 
 **Probability** is the likelihood that a risk occurs within the period being planned. For household and community transitions there is rarely enough data for precise numbers, so simple bands (unlikely, possible, likely) are usually more honest than false precision. The estimate should be grounded in evidence where possible: the experience of similar projects, local records, or a small trial.
 
-**Impact** is how much harm the risk would cause if it occurred, including harm to essential needs, money, relationships and the people who depend on the transition. Impact should be judged from the point of view of the most exposed participants, not the average one: a loss that a well-off member can absorb may be a crisis for someone with no savings.
+**Impact** is how much harm the risk would cause if it occurred, including harm to essential needs, money, relationships and the people who depend on the transition. Impact should be judged from the point of view of the most exposed participants, not the average one: a loss that a well off member can absorb may be a crisis for someone with no savings.
 
 **Detection time** is how long it would take to notice that the risk is happening. A broken pump is noticed in hours; slowly falling membership, a souring relationship with a landowner or a gradual decline in soil fertility may go unnoticed for a season or more. The longer the detection time, the more damage accumulates before anyone responds, which is why the previous lesson's warning signs matter.
 
-**Expected impact** multiplies probability by impact to give a single score for comparing risks. It helps a group spend its limited attention where it matters most. Two cautions apply. First, a risk with low probability but catastrophic impact, such as the total loss of a water supply, deserves attention even if its score looks modest, because some harms cannot be recovered from. Second, detection time is not part of the product; a practical approach is to use it as a tie-breaker, giving extra weight to risks that would be noticed late. A similar idea appears in failure mode and effects analysis, an engineering method that rates failures by severity, likelihood of occurrence and ease of detection.
+**Expected impact** multiplies probability by impact to give a single score for comparing risks. It helps a group spend its limited attention where it matters most. Two cautions apply. First, a risk with low probability but catastrophic impact, such as the total loss of a water supply, deserves attention even if its score looks modest, because some harms cannot be recovered from. Second, detection time is not part of the product; a practical approach is to use it as a tie breaker, giving extra weight to risks that would be noticed late. A similar idea appears in failure mode and effects analysis, an engineering method that rates failures by severity, likelihood of occurrence and ease of detection.
 
 A simple risk register, a table with one row per risk and columns for probability, impact, detection time, expected impact and planned response, is often enough. What matters most is that it is written down, shared with everyone affected and revisited regularly.`
       },
@@ -65,13 +65,13 @@ At the start of a transition, most steps are cheap and reversible: reading, visi
 
 Managing risk differently at each stage means matching behavior to reversibility:
 
-- **Early, low-commitment stages** are the time to explore widely, test the riskiest assumptions and be willing to change direction or stop. Uncertainty is highest here, but so is freedom to learn.
+- **Early, low commitment stages** are the time to explore widely, test the riskiest assumptions and be willing to change direction or stop. Uncertainty is highest here, but so is freedom to learn.
 - **Middle stages** are the time to confirm that the alternative works under realistic conditions, build reserves and fallbacks, and set clear conditions for moving forward.
-- **Later, high-commitment stages** are the time for careful execution, close monitoring and protection of everyone who now depends on the system, because reversal is costly and the consequences of failure are wide.
+- **Later, high commitment stages** are the time for careful execution, close monitoring and protection of everyone who now depends on the system, because reversal is costly and the consequences of failure are wide.
 
 The researcher Bent Flyvbjerg, who has studied large infrastructure projects, makes a related argument: plan slowly while change is still cheap, then deliver quickly once commitment is high, because the risks of the delivery period grow the longer it lasts. The same logic applies to small exits.
 
-The commitment curve also helps guard against a well-documented trap. Organizational research describes escalation of commitment, the tendency to keep investing in a failing course of action because of what has already been invested. Agreeing on stop or re-entry conditions before commitment deepens makes it easier to act on them later, when sunk costs make stepping back feel like failure. The lesson on re-entry planning later in this module develops this point.`
+The commitment curve also helps guard against a well documented trap. Organizational research describes escalation of commitment, the tendency to keep investing in a failing course of action because of what has already been invested. Agreeing on stop or reentry conditions before commitment deepens makes it easier to act on them later, when sunk costs make stepping back feel like failure. The lesson on reentry planning later in this module develops this point.`
       },
       {
         title: 'Risk, Fairness and Those Who Stay',
@@ -79,7 +79,7 @@ The commitment curve also helps guard against a well-documented trap. Organizati
 
 Three practices help. First, share the risk register openly with everyone who would be affected, in plain language. Second, give those who bear a risk a voice in deciding whether to accept it. Third, design protections for the most exposed participants, such as keeping their fallback options open longer or creating a shared reserve that they can draw on first.
 
-Risk also extends beyond the people making the transition. When members leave a shared system, those who remain may face higher costs, weaker services or uncertainty about the future. Considering those effects, and timing the exit to limit them, is part of residual duty. A well-managed transition risk is one that the people affected understood, agreed to and were protected from as far as reasonably possible.`
+Risk also extends beyond the people making the transition. When members leave a shared system, those who remain may face higher costs, weaker services or uncertainty about the future. Considering those effects, and timing the exit to limit them, is part of residual duty. A well managed transition risk is one that the people affected understood, agreed to and were protected from as far as reasonably possible.`
       }
     ],
 

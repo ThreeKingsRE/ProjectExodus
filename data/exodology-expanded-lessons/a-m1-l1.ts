@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '25 min',
   type: 'instruction',
   content: {
-    introduction: `Before you can exit a system, you must understand how you depend on it. Dependency mapping is the foundational skill of Applied Exodology—the ability to visualize, analyze, and prioritize the connections that bind you to systems. This lesson teaches the core methodology.
+    introduction: `Before you can exit a system, you must understand how you depend on it. Dependency mapping is the foundational skill of Applied Exodology, the ability to visualize, analyze, and prioritize the connections that bind you to systems. This lesson teaches the core methodology.
 
 This lesson opens the Applied path, so it assumes you already know the basic vocabulary from Foundations: structural dependence, exit friction, and the difference between a full exit and a partial or soft one. What changes here is the level of rigor. In Foundations you learned to notice dependencies; in Applied work you learn to record them systematically, compare them, and use the result to decide where to spend scarce time, money and attention.
 
@@ -26,10 +26,10 @@ Dependency mapping borrows from several established fields. Systems thinking sup
 
 Unlike organizational charts or process flows, dependency maps focus specifically on what would need to be replaced or provided independently for exit to succeed.
 
-**A worked example: winter heat.** Take a household in a cold-climate town that heats with a natural gas furnace. The core function is keeping the home at a safe temperature through the winter. A first pass might list one dependency, the gas company. A proper map finds more:
+**A worked example: winter heat.** Take a household in a cold climate town that heats with a natural gas furnace. The core function is keeping the home at a safe temperature through the winter. A first pass might list one dependency, the gas company. A proper map finds more:
 
 - **Gas supply.** The local utility's distribution pipes, regional transmission pipelines, processing plants and wells.
-- **Electricity.** Most modern forced-air gas furnaces need electricity for the igniter, the controls and the blower fan. In a power cut the furnace usually stops even though gas is still available. This is exactly the kind of hidden dependency that mapping is designed to surface.
+- **Electricity.** Most modern forced air gas furnaces need electricity for the igniter, the controls and the blower fan. In a power cut the furnace usually stops even though gas is still available. This is exactly the kind of hidden dependency that mapping is designed to surface.
 - **Money.** Monthly bills depend on income, which depends on a job, a pension or benefits.
 - **Maintenance.** A technician, replacement parts, and the knowledge to recognize a fault before it becomes a breakdown.
 - **The building itself.** Insulation and air sealing decide how quickly the house loses heat when the system fails, and so how long the household has before the situation becomes dangerous.
@@ -61,7 +61,7 @@ Find places where intervention could reduce multiple dependencies simultaneously
 Applied to the heating example, the five steps look like this:
 
 1. **Core function**: keep indoor temperature above a safe minimum. Be specific about who lives there, because the safe minimum for infants, older adults and people with some health conditions is higher than for healthy adults.
-2. **Trace upstream**: gas and electricity both trace back to regional networks the household does not control. Electricity may itself depend on gas-fired power plants, so the two chains are not independent.
+2. **Trace upstream**: gas and electricity both trace back to regional networks the household does not control. Electricity may itself depend on gas fired power plants, so the two chains are not independent.
 3. **Critical nodes**: electricity stands out. It feeds the furnace, but also the refrigerator, phone charging, and possibly a well pump. One outage hits several functions at once, which meets two of the three tests for a critical node.
 4. **Exit friction**: replacing the furnace with a heat pump is costly and still depends on electricity; a wood stove needs a safe chimney, a fuel supply, storage space and skill; better insulation is cheaper for the benefit it gives and works whatever the heat source.
 5. **Leverage points**: insulation and air sealing reduce dependence on every heat source at once, which is exactly what this step looks for. A battery or small generator sized to run the furnace's blower and controls is another candidate, because it addresses the electricity node directly.
@@ -99,7 +99,7 @@ This is where concentration risk shows itself. In March 2021 the container ship 
 
 The sociologist Charles Perrow described systems as **tightly coupled** when a failure in one part moves quickly to others with little slack to stop it. When you read your map, look for places where there is no buffer and no time between one link and the next. Those are where cascades start.
 
-**Apply it.** Take your heating map, or any map you have begun, and mark each dependency with two letters: C if it passes the critical-node tests from the previous section, and R if a real, working alternative already exists. Dependencies marked C but not R are your first priorities.`
+**Apply it.** Take your heating map, or any map you have begun, and mark each dependency with two letters: C if it passes the critical node tests from the previous section, and R if a real, working alternative already exists. Dependencies marked C but not R are your first priorities.`
       },
       {
         title: 'Common Mapping Mistakes',

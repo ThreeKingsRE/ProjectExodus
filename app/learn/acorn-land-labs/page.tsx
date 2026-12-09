@@ -158,7 +158,7 @@ export default function AcornLandLabsPage() {
     {
       number: 4,
       principle: 'SELF-REGULATION',
-      description: 'Design systems that discourage inappropriate activity and self-correct',
+      description: 'Design systems that discourage inappropriate activity and self correct',
       icon: Recycle,
       color: '#36763d'
     },

@@ -70,7 +70,7 @@ export const HERALDIC_ALTARPIECE_FACADE: ArchitecturalElement = {
       name: 'San Juan de los Reyes (facade elements)',
       location: 'Toledo, Spain',
       year: '1477-1504',
-      description: 'Franciscan monastery featuring heraldic program and sculptural decoration organized in altarpiece-like composition',
+      description: 'Franciscan monastery featuring heraldic program and sculptural decoration organized in altarpiece like composition',
     },
     {
       name: 'University of Alcalá de Henares',

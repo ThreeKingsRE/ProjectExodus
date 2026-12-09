@@ -58,7 +58,7 @@ export const BRISE_SOLEIL: ArchitecturalElement = {
   famousExamples: [
     { name: 'Ministry of Education and Health', location: 'Rio de Janeiro, Brazil', year: '1936-1943', description: 'Le Corbusier with Niemeyer and Costa first major brise soleil application' },
     { name: 'Secretariat Building', location: 'Chandigarh, India', year: '1952-1958', description: 'Le Corbusier\'s massive concrete brise soleil system' },
-    { name: 'Alvorada Palace', location: 'Brasília, Brazil', year: '1958', description: 'Oscar Niemeyer\'s sculptural curved brise-soleil columns' },
+    { name: 'Alvorada Palace', location: 'Brasília, Brazil', year: '1958', description: 'Oscar Niemeyer\'s sculptural curved brise soleil columns' },
     { name: 'Kuwait National Assembly', location: 'Kuwait City, Kuwait', year: '1972-1982', description: 'Jørn Utzon\'s monumental concrete sunshades' },
     { name: 'Institut du Monde Arabe', location: 'Paris, France', year: '1987', description: 'Jean Nouvel\'s mechanical iris like shutters inspired by Islamic screens' },
   ],

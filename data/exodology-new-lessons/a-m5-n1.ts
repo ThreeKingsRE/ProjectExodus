@@ -6,9 +6,9 @@ const lesson: NewExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `The image most people carry of exit is a clean break: one day you are inside a system, the next day you are outside it. In practice, almost no one exits that way. A household that installs solar panels usually stays connected to the grid. Members of a community-supported agriculture scheme still buy some food from shops. A worker cooperative still pays taxes, uses banks and sells into markets. Most real exits are partial.
+    introduction: `The image most people carry of exit is a clean break: one day you are inside a system, the next day you are outside it. In practice, almost no one exits that way. A household that installs solar panels usually stays connected to the grid. Members of a community supported agriculture scheme still buy some food from shops. A worker cooperative still pays taxes, uses banks and sells into markets. Most real exits are partial.
 
-Foundations introduced the **hybrid zone** of the response spectrum—the space where people reform some systems while building alternatives alongside them—and the idea of a **soft exodus**: a gradual, partial exit that maintains some connections while building alternatives. This module treats that zone not as a compromise to be apologized for, but as the place where most applied Exodology actually happens.
+Foundations introduced the **hybrid zone** of the response spectrum, the space where people reform some systems while building alternatives alongside them, and the idea of a **soft exodus**: a gradual, partial exit that maintains some connections while building alternatives. This module treats that zone not as a compromise to be apologized for, but as the place where most applied Exodology actually happens.
 
 This lesson explains why partial exit is the norm, distinguishes deliberate partial exit from simply drifting between systems, and gives you a way to decide what to leave, what to keep, and on what terms. The next two lessons then turn to designing hybrid arrangements and managing the dual dependencies they create.`,
 
@@ -17,25 +17,25 @@ This lesson explains why partial exit is the norm, distinguishes deliberate part
         title: 'Why Most Exits Are Partial',
         content: `Several forces push almost every exit toward partiality.
 
-**Structural dependence**: Many systems provide functions that cannot yet be met any other way at a reasonable cost—emergency healthcare, long-distance transport, legal recognition, some kinds of energy. Where structural dependence is deep, full exit would mean catastrophic loss, which is exactly what exit capability is meant to avoid.
+**Structural dependence**: Many systems provide functions that cannot yet be met any other way at a reasonable cost, emergency healthcare, long distance transport, legal recognition, some kinds of energy. Where structural dependence is deep, full exit would mean catastrophic loss, which is exactly what exit capability is meant to avoid.
 
 **Interdependence**: Systems are tied to one another. Leaving the food system entirely would also mean leaving parts of the water, energy and money systems. A dependency map almost always shows that a single exit touches many other dependencies.
 
 **Minimum viable systems**: Applied Exodology recommends starting with the smallest alternative that actually functions. By design, a minimum viable system covers some needs, not all of them, so the original system continues to carry the rest.
 
-**Uneven exit friction**: Some dependencies are easy to replace and others are very hard. Rational exit strategies address low-friction, high-leverage dependencies first, which leaves a mixed picture for a long time.
+**Uneven exit friction**: Some dependencies are easy to replace and others are very hard. Rational exit strategies address low friction, high leverage dependencies first, which leaves a mixed picture for a long time.
 
 **Relationships and duty**: People stay connected to systems because of family, work and community ties, and because residual duty may be better served by remaining partly inside.`
       },
       {
         title: 'Partial Exit Is Not Failed Exit',
-        content: `It is easy to treat partial exit as a half-measure: either you have left or you have not. Exodology rejects that framing for three reasons.
+        content: `It is easy to treat partial exit as a half measure: either you have left or you have not. Exodology rejects that framing for three reasons.
 
-First, the goal of Exodology is **exit capability**—the structural capacity to leave when needed without catastrophic loss—not maximal disconnection. A household that can meet its water needs for two weeks without the mains has gained real exit capability even though it still uses the mains every day.
+First, the goal of Exodology is **exit capability**, the structural capacity to leave when needed without catastrophic loss, not maximal disconnection. A household that can meet its water needs for two weeks without the mains has gained real exit capability even though it still uses the mains every day.
 
 Second, the style guide warns against **teleological framing**: the assumption that transitions have one inevitable endpoint. A partial exit may be a stage on the way to a fuller exit, or it may be a stable, deliberate end state in its own right. Both are legitimate outcomes, and which one fits depends on the system and the people involved.
 
-Third, partial exit often reduces harm. Gradual transition preserves function during change, which is one of the main reasons managed exit is preferred to collapse. A partial exit that keeps critical functions running is closer to the Exodological ideal than a rapid, complete departure that leaves people exposed to post-exit precarity.`
+Third, partial exit often reduces harm. Gradual transition preserves function during change, which is one of the main reasons managed exit is preferred to collapse. A partial exit that keeps critical functions running is closer to the Exodological ideal than a rapid, complete departure that leaves people exposed to postexit precarity.`
       },
       {
         title: 'Drift Versus Deliberate Partial Exit',
@@ -59,7 +59,7 @@ Drift is not a moral failure; it is a planning gap. The remedy is to make the bo
 
 1. **How critical is it?** Functions whose failure would cause serious harm need the most careful handling, and are usually the last to move fully to an alternative.
 
-2. **How much exit friction does it carry?** Low-friction dependencies are candidates for early exit; high-friction ones may stay within the existing system for a long time.
+2. **How much exit friction does it carry?** Low friction dependencies are candidates for early exit; high friction ones may stay within the existing system for a long time.
 
 3. **Is it an exit leverage point?** Some changes reduce several dependencies at once and deserve priority even if they are harder.
 
@@ -67,17 +67,17 @@ Drift is not a moral failure; it is a planning gap. The remedy is to make the bo
 
 5. **What does leaving cost, and who bears it?** Consider your own transition burden and effects on others, including those who cannot follow.
 
-The answers rarely point to all-or-nothing. They produce a **map of the boundary**: what moves now, what moves later, what stays deliberately, and what you will keep watching. Writing this down, and revisiting it, is what turns a soft exodus from drift into strategy.`
+The answers rarely point to all or nothing. They produce a **map of the boundary**: what moves now, what moves later, what stays deliberately, and what you will keep watching. Writing this down, and revisiting it, is what turns a soft exodus from drift into strategy.`
       },
       {
         title: 'Partial Exit at Community and Societal Scale',
         content: `Partial exit is not only an individual pattern. Communities and whole societies also move between systems gradually, often for decades.
 
-**Diverse economies**: Economic geographers J. K. Gibson-Graham argued that real economies already contain many non-capitalist practices—household work, gifting, volunteering, cooperatives—operating alongside capitalist markets. From an Exodological perspective, this means partial exit is already woven into everyday economic life; the question is whether it is deliberate and whether it builds exit capability.
+**Diverse economies**: Economic geographers J. K. Gibson-Graham argued that real economies already contain many noncapitalist practices, household work, gifting, volunteering, cooperatives, operating alongside capitalist markets. From an Exodological perspective, this means partial exit is already woven into everyday economic life; the question is whether it is deliberate and whether it builds exit capability.
 
 **Transition initiatives**: The Transition Town movement, which began in Totnes in England in 2006 and is described in Rob Hopkins' handbook, built local food, energy and skills projects alongside existing systems rather than in place of them overnight.
 
-**National energy transitions**: Countries moving toward renewable energy have typically run fossil-fuel and renewable generation side by side for long periods while the balance shifts.
+**National energy transitions**: Countries moving toward renewable energy have typically run fossil fuel and renewable generation side by side for long periods while the balance shifts.
 
 At larger scales, partiality carries an ethical weight: those with resources can exit more quickly and more fully than others. The lifeboat problem applies here. A deliberate partial exit at community scale asks who can participate, and keeps connections that let others follow.`
       },
@@ -85,9 +85,9 @@ At larger scales, partiality carries an ethical weight: those with resources can
         title: 'Voice, Loyalty and the Partial Exiter',
         content: `Albert Hirschman's classic analysis distinguished **exit** (leaving) from **voice** (speaking up to change things from within), and showed how **loyalty** affects the choice between them. One of his insights was that exit and voice interact: the credible possibility of exit can strengthen voice, while easy exit by the most demanding members can weaken pressure for improvement.
 
-Partial exiters occupy an unusual position in this picture. Because they keep a foot in the existing system, they retain standing to use voice—as customers, members, voters or employees—while their alternatives demonstrate that other arrangements are possible. This can make partial exit a powerful complement to reform, consistent with the hybrid zone described in the response spectrum.
+Partial exiters occupy an unusual position in this picture. Because they keep a foot in the existing system, they retain standing to use voice, as customers, members, voters or employees, while their alternatives demonstrate that other arrangements are possible. This can make partial exit a powerful complement to reform, consistent with the hybrid zone described in the response spectrum.
 
-It also carries a temptation. Partial exiters can use their alternatives as a private safety net while ceasing to care about the system others still depend on. Residual duty applies here as much as after full exit: sharing knowledge, creating on-ramps, and continuing to advocate for those who remain fully dependent.`
+It also carries a temptation. Partial exiters can use their alternatives as a private safety net while ceasing to care about the system others still depend on. Residual duty applies here as much as after full exit: sharing knowledge, creating on ramps, and continuing to advocate for those who remain fully dependent.`
       }
     ],
 

@@ -6,7 +6,7 @@ const lesson: NewExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Every exit carries risk. At the individual scale the risks are mostly personal: a household that leaves a job, a utility or a supply chain may face post-exit precarity for a while. At the strategic scale the picture changes. When a region phases out an industry or a country moves away from a dominant energy system, risks fall on people who never chose the transition, travel through interdependencies nobody fully mapped, and can turn a managed exit into the very collapse it was meant to prevent.
+    introduction: `Every exit carries risk. At the individual scale the risks are mostly personal: a household that leaves a job, a utility or a supply chain may face postexit precarity for a while. At the strategic scale the picture changes. When a region phases out an industry or a country moves away from a dominant energy system, risks fall on people who never chose the transition, travel through interdependencies nobody fully mapped, and can turn a managed exit into the very collapse it was meant to prevent.
 
 This lesson offers a working way to classify those risks. It is not a fixed Exodological model and it does not replace the risk methods of engineering, finance or public health. It is a set of distinctions that help a strategic exodologist ask the right questions before acting: what kind of risk is this, who carries it, how fast could it unfold, and can it be undone?
 
@@ -17,7 +17,7 @@ The lesson also insists on a point that is easy to forget: staying is risky too.
         title: 'Why Classify Transition Risk?',
         content: `Large transitions generate many worries at once: job losses, price rises, technical failures, political opposition, ecological side effects. Without some structure, planners tend to focus on the risks that are most visible or most discussed, and to neglect the ones that are quiet, slow or carried by people with little voice.
 
-Classification helps in three ways. First, it **widens attention**, so that a team planning an energy transition asks about social and political risks as well as technical ones. Second, it **matches responses to risks**: a financial risk may be handled with reserves or insurance, while a legitimacy risk needs participation and honest communication. Third, it **makes trade-offs discussable**: once risks are named and sorted, stakeholders can argue about which ones matter most instead of talking past each other.
+Classification helps in three ways. First, it **widens attention**, so that a team planning an energy transition asks about social and political risks as well as technical ones. Second, it **matches responses to risks**: a financial risk may be handled with reserves or insurance, while a legitimacy risk needs participation and honest communication. Third, it **makes trade offs discussable**: once risks are named and sorted, stakeholders can argue about which ones matter most instead of talking past each other.
 
 The Ethics Guidelines ask practitioners to identify potential unintended consequences before acting and to acknowledge the limits of prediction. A typology serves both duties. It is a prompt for systematic thinking, not a guarantee that every risk has been found.`
       },
@@ -38,7 +38,7 @@ Most real risks belong to more than one domain. A plant closure is at once a tec
         title: 'Risks by Who Carries Them',
         content: `The Foundations path distinguishes three parties in any exit: those who leave, those who stay, and the system itself. Sorting risks by who carries them keeps the Principle of Distributive Justice at the center of analysis.
 
-**Risks to exiters** include post-exit precarity: the period after leaving when alternatives are immature, income is uncertain or support networks are thin. At scale, these risks fall on whole communities that have committed to parallel systems.
+**Risks to exiters** include postexit precarity: the period after leaving when alternatives are immature, income is uncertain or support networks are thin. At scale, these risks fall on whole communities that have committed to parallel systems.
 
 **Risks to those who stay** are often the largest and the least visible. As some participants leave, the remaining system may lose revenue, skills and political weight. Hirschman observed that the members most able to leave are often those most able to press for improvement, so their departure can weaken voice for everyone else. This is where residual duty becomes concrete.
 
@@ -58,7 +58,7 @@ A useful discipline is to require that every listed risk names a carrier. Risks 
 
 **Coupling and complexity.** The sociologist Charles Perrow argued that in systems that are both tightly coupled (one part quickly affects another, with little slack) and interactively complex (parts interact in unexpected ways), serious accidents should be expected rather than treated as freak events. Transitions often temporarily increase coupling, because old and new systems must be run side by side under time pressure. That is precisely when unexpected interactions are most likely.
 
-**Known risks and deep uncertainty.** Economists since Frank Knight have distinguished risk, where probabilities can be estimated, from uncertainty, where they cannot. Nassim Nicholas Taleb popularized the term "black swan" for rare, high-impact events that are explained only in hindsight. For transitions, the practical lesson is to build buffers and options rather than relying only on forecasts.`
+**Known risks and deep uncertainty.** Economists since Frank Knight have distinguished risk, where probabilities can be estimated, from uncertainty, where they cannot. Nassim Nicholas Taleb popularized the term "black swan" for rare, high impact events that are explained only in hindsight. For transitions, the practical lesson is to build buffers and options rather than relying only on forecasts.`
       },
       {
         title: 'The Risk of Staying',

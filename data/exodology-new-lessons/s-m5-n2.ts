@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `People need to drink water, keep warm, eat, receive medical care, communicate and be paid on every day of a transition, not only before and after it. When a household changes its energy supply, a brief interruption is an inconvenience. When a region or country changes the systems that deliver essential services, an interruption can harm thousands of people, many of whom never chose the transition. Keeping essential functions running while the systems behind them change is therefore one of the central practical responsibilities of strategic Exodology.
 
-The previous lesson showed that mass transitions are non-linear: departures can outpace the capacity of alternatives, and the system being left can deteriorate as participants go. This lesson turns from diagnosis to practice. It asks how transitions can be sequenced, buffered and monitored so that the overlap between old and new systems is survivable for everyone, especially those with the least capacity to cope with disruption.
+The previous lesson showed that mass transitions are nonlinear: departures can outpace the capacity of alternatives, and the system being left can deteriorate as participants go. This lesson turns from diagnosis to practice. It asks how transitions can be sequenced, buffered and monitored so that the overlap between old and new systems is survivable for everyone, especially those with the least capacity to cope with disruption.
 
 The underlying distinction comes from the response spectrum. A managed exit preserves value, relationships and essential functions while the system changes. Collapse destroys them. Maintaining stability is the work that keeps a transition on the managed side of that line.`,
 
@@ -34,7 +34,7 @@ None of this means transitions should be avoided. Remaining indefinitely in a fa
 Three distinctions help.
 
 1. **Functions versus forms.** What must be protected is the function (safe water, reliable heat, access to care), not necessarily the institution or technology that currently provides it. Keeping this distinction clear prevents stability concerns from becoming an argument for preserving the status quo indefinitely.
-2. **Minimum service levels.** For each essential function, stakeholders can define the level of service below which harm occurs: how long a water outage can last, what temperature homes must reach in winter, how quickly emergency calls must be answered. These levels become the non-negotiable constraints on the transition plan.
+2. **Minimum service levels.** For each essential function, stakeholders can define the level of service below which harm occurs: how long a water outage can last, what temperature homes must reach in winter, how quickly emergency calls must be answered. These levels become the nonnegotiable constraints on the transition plan.
 3. **Differential vulnerability.** The same interruption affects people very differently. Someone who depends on powered medical equipment, an older person living alone, or a family without savings to absorb price spikes has a far lower tolerance for disruption. The Principle of Distributive Justice asks that minimum service levels be set with these groups in mind, not around the average user.
 
 Defining these together with affected communities, rather than for them, also reflects the Principle of Procedural Justice and draws on experiential knowledge of where systems actually fail.`
@@ -49,7 +49,7 @@ Defining these together with affected communities, rather than for them, also re
 
 **Keep the option to pause.** Each stage should end in a configuration that can be sustained for some time if the next stage is delayed.
 
-Two widely documented examples illustrate these ideas. In the United Kingdom's switch from analog to digital television between 2008 and 2012, the change was carried out region by region, and a help scheme assisted older and disabled people with equipment and installation, so that the households most likely to lose service were supported first. In electricity, Britain closed its last coal-fired power station, Ratcliffe-on-Soar, in 2024, after a reduction in coal use phased over roughly a decade, during which other generation and grid capacity were expanded.
+Two widely documented examples illustrate these ideas. In the United Kingdom's switch from analog to digital television between 2008 and 2012, the change was carried out region by region, and a help scheme assisted older and disabled people with equipment and installation, so that the households most likely to lose service were supported first. In electricity, Britain closed its last coal fired power station, Ratcliffe-on-Soar, in 2024, after a reduction in coal use phased over roughly a decade, during which other generation and grid capacity were expanded.
 
 Neither example was free of controversy or cost, and neither is a template. Both show that sequencing is a design choice that can protect essential functions during a large change.`
       },
@@ -71,7 +71,7 @@ Resilience researchers such as Brian Walker and David Salt, in "Resilience Think
         title: 'Protecting Those Who Stay on the Old System',
         content: `In every large transition, some people will remain on the old system longer than others. They may lack the money, information, housing tenure or physical ability to switch, or they may have sound reasons to wait. The previous lesson showed that as others leave, systems with high fixed costs can become more expensive or less reliable for those who remain.
 
-Leaving people stranded on a deteriorating system is one of the clearest ways a transition can worsen inequality. Several responses are available, each with trade-offs:
+Leaving people stranded on a deteriorating system is one of the clearest ways a transition can worsen inequality. Several responses are available, each with trade offs:
 
 - **Service commitments**: in many countries, regulators already require certain providers, such as postal or telephone services, to maintain universal service. Similar commitments can require a declining system to keep minimum service levels until a date when alternatives are genuinely available to everyone.
 - **Fair cost sharing**: spreading the fixed costs of the old system across the wider public, or across those who have left, so that the last remaining users do not carry them alone.

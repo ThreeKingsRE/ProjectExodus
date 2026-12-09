@@ -37,7 +37,7 @@ const ALL_SKINS: { species: FishSpecies; tier: FishTier; name: string; unlockSco
   { species: 'supreme-guppy', tier: 0, name: 'Supreme Guppy', unlockScore: 0, description: 'The crown jewel' },
   { species: 'endler', tier: 0, name: "Endler's Livebearer", unlockScore: 0, description: 'Tiny, brilliant microfish' },
   { species: 'molly', tier: 0, name: 'Molly', unlockScore: 0, description: 'Plump, friendly beginner fish' },
-  { species: 'platy', tier: 0, name: 'Platy', unlockScore: 0, description: 'Compact rounded fan-tail fish' },
+  { species: 'platy', tier: 0, name: 'Platy', unlockScore: 0, description: 'Compact rounded fan tail fish' },
   { species: 'danio', tier: 0, name: 'Danio', unlockScore: 0, description: 'Sleek torpedo with bright stripes' },
   { species: 'minnow', tier: 0, name: 'Minnow', unlockScore: 0, description: 'Slim, simple freshwater classic' },
   { species: 'rasbora', tier: 0, name: 'Rasbora', unlockScore: 0, description: 'Tiny torpedo with bold stripe' },

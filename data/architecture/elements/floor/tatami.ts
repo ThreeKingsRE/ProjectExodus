@@ -58,10 +58,10 @@ export const TATAMI: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Katsura Imperial Villa', location: 'Kyoto, Japan', year: '1615-1662', description: 'Masterpiece of Japanese residential design with exquisite tatami rooms' },
-    { name: 'Ryoan-ji Hojo', location: 'Kyoto, Japan', year: '15th century', description: 'Zen temple with traditional tatami meditation halls' },
-    { name: 'Shugaku-in Imperial Villa', location: 'Kyoto, Japan', year: '1655-1659', description: 'Multiple tea houses with carefully proportioned tatami rooms' },
+    { name: 'Ryoan ji Hojo', location: 'Kyoto, Japan', year: '15th century', description: 'Zen temple with traditional tatami meditation halls' },
+    { name: 'Shugaku in Imperial Villa', location: 'Kyoto, Japan', year: '1655-1659', description: 'Multiple tea houses with carefully proportioned tatami rooms' },
     { name: 'Nijo Castle Ninomaru Palace', location: 'Kyoto, Japan', year: '1603', description: 'Shogunate palace with ornate tatami rooms and "nightingale floors"' },
-    { name: 'Todai-ji Temple Guest Hall', location: 'Nara, Japan', year: '8th century (rebuilt)', description: 'Historic temple complex with traditional tatami spaces' },
+    { name: 'Todai ji Temple Guest Hall', location: 'Nara, Japan', year: '8th century (rebuilt)', description: 'Historic temple complex with traditional tatami spaces' },
   ],
 
   confusionPairs: [

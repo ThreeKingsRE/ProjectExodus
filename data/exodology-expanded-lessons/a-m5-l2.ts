@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 The previous lesson worked at the scale of one household: reducing debt, building reserves and shifting income gradually. This lesson moves to the community scale. Many of the things a household needs to exit, such as affordable land, credit, tools, and a market for what it produces, are hard to secure alone but much easier to secure together. Alternative economies are the arrangements people have built to do exactly that.
 
-The four forms covered here, solidarity economy, local and complementary currencies, gift economy and commons-based production, are not a single system and do not require anyone to leave the mainstream economy entirely. In practice almost everyone who takes part in them also earns and spends ordinary money. That makes them a natural fit for partial exit: each one lets a community meet some needs outside the dominant market while the rest of life continues as before. The lesson describes how each works, gives well-documented examples, and is candid about their limits.`,
+The four forms covered here, solidarity economy, local and complementary currencies, gift economy and commons based production, are not a single system and do not require anyone to leave the mainstream economy entirely. In practice almost everyone who takes part in them also earns and spends ordinary money. That makes them a natural fit for partial exit: each one lets a community meet some needs outside the dominant market while the rest of life continues as before. The lesson describes how each works, gives well documented examples, and is candid about their limits.`,
 
     sections: [
       {
@@ -19,7 +19,7 @@ The four forms covered here, solidarity economy, local and complementary currenc
 
 The term solidarity economy is used by researchers and practitioners, particularly in Latin America and Europe, as an umbrella for economic activity organized around cooperation and shared benefit rather than return to outside investors. The forms listed in the original text differ in structure but share that orientation.
 
-- **Cooperatives** are enterprises owned and governed by their members, covered in detail in the Cooperative Structures lesson. A well-known example is the Mondragon group in the Basque Country of Spain, a federation of worker cooperatives that began in the 1950s and grew into one of the largest cooperative groups in the world.
+- **Cooperatives** are enterprises owned and governed by their members, covered in detail in the Cooperative Structures lesson. A well known example is the Mondragon group in the Basque Country of Spain, a federation of worker cooperatives that began in the 1950s and grew into one of the largest cooperative groups in the world.
 - **Community land trusts** hold land in trust for a community and lease it for housing or farming, keeping it affordable over time by limiting resale prices. New Communities Inc., founded in Georgia in 1969 by civil rights activists, is widely cited as the first in the United States.
 - **Local currencies and time banks** are covered in the next section.
 - **Mutual aid** means members of a community directly supporting one another, for example through shared funds, food distribution or childcare. Mutual aid groups expanded rapidly in many countries during the COVID-19 pandemic.
@@ -34,13 +34,13 @@ For exit, the solidarity economy provides the collective infrastructure that ind
 
 These are called complementary currencies because they usually work alongside national money rather than replacing it.
 
-**Community currencies.** A local currency can only be spent with participating businesses in a region, so money spent in it tends to circulate locally rather than flowing out to distant firms. BerkShares, launched in western Massachusetts in 2006, and the Brixton Pound in London are well-documented examples. Their experience also shows the limits: many local currencies remain small, and the Bristol Pound, one of the best known in Britain, closed in 2021. Uptake depends on businesses having local suppliers to spend the currency with.
+**Community currencies.** A local currency can only be spent with participating businesses in a region, so money spent in it tends to circulate locally rather than flowing out to distant firms. BerkShares, launched in western Massachusetts in 2006, and the Brixton Pound in London are well documented examples. Their experience also shows the limits: many local currencies remain small, and the Bristol Pound, one of the best known in Britain, closed in 2021. Uptake depends on businesses having local suppliers to spend the currency with.
 
 **Time banks.** In a time bank, members earn one credit for each hour of service they provide and spend it on an hour of someone else's service. Every hour counts the same, whether it is legal advice or gardening. The modern model is associated with the American lawyer Edgar Cahn, who promoted time banking from the 1980s. Time banks are particularly good at valuing work that markets undervalue, such as care, companionship and neighborhood help.
 
 **LETS.** In a Local Exchange Trading System, members trade goods and services and record credits and debits in a shared ledger. The first is usually credited to Michael Linton in the Comox Valley, British Columbia, in the early 1980s. Credit is created by members when they trade, so a community does not need national money to start exchanging.
 
-For exit, these systems let a community trade even when national money is scarce, which is exactly the situation of many households mid-transition. They work best as one part of a mix, alongside ordinary income. Practitioners should be clear with participants about tax treatment, which varies by country, and about what happens to unspent credits if a scheme winds down.`
+For exit, these systems let a community trade even when national money is scarce, which is exactly the situation of many households mid transition. They work best as one part of a mix, alongside ordinary income. Practitioners should be clear with participants about tax treatment, which varies by country, and about what happens to unspent credits if a scheme winds down.`
       },
       {
         title: 'Gift Economy',
@@ -50,7 +50,7 @@ Anthropologists have long studied economies in which goods circulate as gifts. T
 
 **Why it builds community.** A purchase usually ends a relationship: once you have paid, you owe nothing. A gift tends to begin one. Receiving creates goodwill and a loose sense of reciprocity, not to the same person necessarily, but to the group. Over time this builds trust, which the Applied path repeatedly identifies as the foundation of collective exit.
 
-**Why it works at neighborhood scale.** Gift economies rely on people knowing or recognizing one another and on short distances for passing things on. As a group grows, those ties weaken and free-riding becomes harder to notice.
+**Why it works at neighborhood scale.** Gift economies rely on people knowing or recognizing one another and on short distances for passing things on. As a group grows, those ties weaken and free riding becomes harder to notice.
 
 **Buy Nothing groups.** The Buy Nothing Project began in 2013 on Bainbridge Island, Washington, as a local online group where neighbors give away and request items. It spread to many countries. Such groups reduce waste and spending, and often lead to new friendships.
 
@@ -58,18 +58,18 @@ For exit, gift economies reduce the amount of money a household needs and streng
       },
       {
         title: 'Commons Based Production',
-        content: `Open source, creative commons, community-owned infrastructure. Produce collectively, share freely. Wikipedia and Linux as examples.
+        content: `Open source, creative commons, community owned infrastructure. Produce collectively, share freely. Wikipedia and Linux as examples.
 
-The legal scholar Yochai Benkler used the phrase commons-based peer production for large-scale collaboration in which many contributors create a shared resource without either market prices or managerial command directing their work.
+The legal scholar Yochai Benkler used the phrase commons based peer production for large scale collaboration in which many contributors create a shared resource without either market prices or managerial command directing their work.
 
 - **Open source software** is published under licenses that let anyone use, study, change and share it. Linux, the operating system kernel started by Linus Torvalds in 1991, is developed by thousands of contributors and runs much of the world's server infrastructure.
 - **Creative Commons** licenses, first released in 2002, let creators share works while keeping some rights, for example requiring attribution.
 - **Wikipedia**, launched in 2001, is written and edited by volunteers under an open license.
-- **Community-owned infrastructure** includes community broadband networks, energy cooperatives and shared tool libraries.
+- **Community owned infrastructure** includes community broadband networks, energy cooperatives and shared tool libraries.
 
 **How it works.** These projects succeed when contributions are easy to make in small pieces, when quality can be checked by peers, and when clear rules govern participation. That last point is developed further in the Commons Governance lesson: Wikipedia and major open source projects have detailed governance, not an absence of rules.
 
-For exit, commons-based production reduces dependence on proprietary products. A community that runs open source software, uses openly licensed designs or shares a tool library is less exposed to price changes or vendor lock-in. The trade-offs include reliance on volunteer time, which is unevenly available, and the fact that many commons projects are also used and funded by large companies. Contributing back, not only using, is part of the residual duty owed to a commons.`
+For exit, commons based production reduces dependence on proprietary products. A community that runs open source software, uses openly licensed designs or shares a tool library is less exposed to price changes or vendor lock in. The trade offs include reliance on volunteer time, which is unevenly available, and the fact that many commons projects are also used and funded by large companies. Contributing back, not only using, is part of the residual duty owed to a commons.`
       },
       {
         title: 'Combining Alternative Economies for Exit',

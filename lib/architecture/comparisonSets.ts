@@ -428,14 +428,14 @@ export const sacredWindowsComparison: ComparisonSet = {
     {
       label: 'Famous Example',
       values: {
-        rose: 'Notre Dame north rose (1250s), 43 ft, 80 panels',
+        rose: 'Notre-Dame north rose (1250s), 43 ft, 80 panels',
         clerestory: 'Chartres Cathedral (1194 to 1220), revolutionary height',
         stained: 'Sainte-Chapelle, Paris (1248) - 15 windows, 1,113 scenes!',
       },
     },
   ],
 
-  culturalContext: 'Medieval cathedral windows served multiple purposes: practical (illumination), theological (divine light symbolism), and educational (teaching Bible stories to illiterate congregations). Abbot Suger of Saint Denis pioneered this "metaphysics of light" in the 1140s, believing colored light brought worshippers closer to God. The technology of stained glass, melting sand with metal oxides for color, cutting shapes, joining with lead, was one of the most sophisticated crafts of the Middle Ages.',
+  culturalContext: 'Medieval cathedral windows served multiple purposes: practical (illumination), theological (divine light symbolism), and educational (teaching Bible stories to illiterate congregations). Abbot Suger of Saint-Denis pioneered this "metaphysics of light" in the 1140s, believing colored light brought worshippers closer to God. The technology of stained glass, melting sand with metal oxides for color, cutting shapes, joining with lead, was one of the most sophisticated crafts of the Middle Ages.',
 
   memoryTip: '**R**ose = **R**ound and radial, **C**lerestory = **C**lear (high) light, **S**tained = **S**tories in glass',
 

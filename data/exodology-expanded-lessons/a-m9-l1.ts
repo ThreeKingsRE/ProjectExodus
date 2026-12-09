@@ -8,7 +8,7 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `This lesson integrates all Applied Exodology concepts into a coherent practice framework.
 
-Across the Applied path you have studied separate tools: mapping dependencies, designing alternatives in food, water and energy, managing partial exits, preparing for failure, measuring autonomy, and organizing communities. Taught one at a time, each tool can look self-contained. In practice they are not. A dependency map is only useful if it shapes a design; a design is only useful if a transition plan and a team carry it out; and none of it lasts without the economic, social and learning work that keeps people involved.
+Across the Applied path you have studied separate tools: mapping dependencies, designing alternatives in food, water and energy, managing partial exits, preparing for failure, measuring autonomy, and organizing communities. Taught one at a time, each tool can look self contained. In practice they are not. A dependency map is only useful if it shapes a design; a design is only useful if a transition plan and a team carry it out; and none of it lasts without the economic, social and learning work that keeps people involved.
 
 This lesson brings the tools together, sets out a sequence for using them, names the most common ways applied practice goes wrong, and points ahead to the capstone exit plan and to Strategic Exodology. It draws on the Core Principles of Systems Thinking ("see wholes, not just parts") and Adaptive Management ("learn while doing").`,
 
@@ -56,7 +56,7 @@ You will apply this sequence directly in the capstone lesson that follows, where
 
 These five pitfalls come in pairs of opposite errors, which is why no single rule avoids them all.
 
-**Moving too fast without foundation.** Leaving a system before the alternative is ready creates post-exit precarity: a household that disconnects from a supply before its own system is reliable may find itself worse off than before. Signs of this pitfall include untested systems, no fallback, and commitments that exceed the group's skills or savings.
+**Moving too fast without foundation.** Leaving a system before the alternative is ready creates postexit precarity: a household that disconnects from a supply before its own system is reliable may find itself worse off than before. Signs of this pitfall include untested systems, no fallback, and commitments that exceed the group's skills or savings.
 
 **Moving too slow and missing windows.** The opposite error is waiting for perfect conditions. Exit windows, the periods when exit is possible before conditions worsen, open and close. Funding becomes available and then ends; land comes up for sale; a group's enthusiasm peaks and fades. Endless planning can turn a feasible exit into a missed one.
 
@@ -72,9 +72,9 @@ A practical safeguard is to schedule both: regular points to act, with something
         title: 'Next Steps',
         content: `You have tools for building alternatives. Strategic Exodology addresses guiding others and shaping larger transitions. Consider which role calls to you.
 
-The Applied path corresponds to the second of Exodology's three pillars, Application: designing and building exit-capable systems. The third pillar, Stewardship, is the focus of Strategic Exodology. It addresses questions that arise as scale grows: how transitions work at regional and national levels, how policy and governance enable or block exit, how to ensure equity when many people move at once, and how to manage risk and maintain stability.
+The Applied path corresponds to the second of Exodology's three pillars, Application: designing and building exit capable systems. The third pillar, Stewardship, is the focus of Strategic Exodology. It addresses questions that arise as scale grows: how transitions work at regional and national levels, how policy and governance enable or block exit, how to ensure equity when many people move at once, and how to manage risk and maintain stability.
 
-"Consider which role calls to you" invites an honest self-assessment rather than an assumption that everyone should move on. Some practitioners find their contribution in building and maintaining alternatives in their own household or community, and that work is essential. Others are drawn to advising, organizing across communities, or working on policy. The Principle of Professional Competence asks practitioners to undertake only work for which they are adequately qualified and to seek collaboration beyond their competence. Choosing a role is partly a matter of interest and partly a matter of preparation.
+"Consider which role calls to you" invites an honest self assessment rather than an assumption that everyone should move on. Some practitioners find their contribution in building and maintaining alternatives in their own household or community, and that work is essential. Others are drawn to advising, organizing across communities, or working on policy. The Principle of Professional Competence asks practitioners to undertake only work for which they are adequately qualified and to seek collaboration beyond their competence. Choosing a role is partly a matter of interest and partly a matter of preparation.
 
 Whatever role you choose, the applied tools remain the foundation. Strategic work that has never been tested against the practical difficulty of building an alternative risks producing plans that look good from a distance and fail on the ground.`
       }

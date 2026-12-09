@@ -58,7 +58,7 @@ export const MIHRAB: ArchitecturalElement = {
   famousExamples: [
     { name: 'Great Mosque of Cordoba', location: 'Córdoba, Spain', year: '785 to 987 CE', description: 'Elaborate horseshoe arch mihrab with mosaics' },
     { name: 'Great Mosque of Kairouan', location: 'Kairouan, Tunisia', year: '9th century', description: 'Tilework and marble mihrab' },
-    { name: 'Masjid-i Jami', location: 'Isfahan, Iran', year: '11th to 17th century', description: 'Stunning tilework mihrabs' },
+    { name: 'Masjid i Jami', location: 'Isfahan, Iran', year: '11th to 17th century', description: 'Stunning tilework mihrabs' },
     { name: 'Sultan Hassan Mosque', location: 'Cairo, Egypt', year: '1356-1363', description: 'Mamluk marble opus sectile mihrab' },
     { name: 'Taj Mahal Mosque', location: 'Agra, India', year: '1632-1653', description: 'White marble inlay mihrab' },
   ],

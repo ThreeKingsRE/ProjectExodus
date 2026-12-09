@@ -82,7 +82,7 @@ export default async function VendorsPage() {
       id: '6',
       name: 'Package Free',
       slug: 'package-free',
-      description: 'Zero-waste lifestyle products from reusable containers to plastic-free alternatives',
+      description: 'Zero waste lifestyle products from reusable containers to plastic free alternatives',
       website: 'https://packagefreeshop.com',
       location: 'New York, USA',
       productCount: 18,

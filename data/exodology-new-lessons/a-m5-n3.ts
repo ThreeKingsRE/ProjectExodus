@@ -17,21 +17,21 @@ This lesson examines the costs of living with two systems, how the existing syst
         title: 'The Hidden Costs of Two Systems',
         content: `Dual dependency carries costs that are easy to underestimate when planning an exit.
 
-**Financial**: Fixed costs often continue in full for the existing system—standing charges, subscriptions, minimum contract terms—while the alternative requires investment and running costs. This cost stacking can consume the transition capital an exit depends on.
+**Financial**: Fixed costs often continue in full for the existing system, standing charges, subscriptions, minimum contract terms, while the alternative requires investment and running costs. This cost stacking can consume the transition capital an exit depends on.
 
 **Time**: Two systems need two sets of maintenance, learning and coordination. Time spent keeping the old system going is time not spent strengthening the new one.
 
-**Attention**: Behavioral economist Sendhil Mullainathan and psychologist Eldar Shafir showed that scarcity—of money or of time—captures attention and narrows focus, reducing the mental capacity available for other decisions. People under the pressure of a demanding transition may make poorer choices not because they lack skill, but because their attention is overloaded.
+**Attention**: Behavioral economist Sendhil Mullainathan and psychologist Eldar Shafir showed that scarcity, of money or of time, captures attention and narrows focus, reducing the mental capacity available for other decisions. People under the pressure of a demanding transition may make poorer choices not because they lack skill, but because their attention is overloaded.
 
 **Skills**: Competence in both systems has to be kept current. Skills in the alternative that are rarely used fade.
 
-**Emotional**: Holding two identities—still inside, partly outside—can be unsettling. Transition scholar William Bridges called the in-between period of personal and organisational change the **neutral zone**: a time when the old is gone but the new is not yet established, and when confusion and anxiety are normal.
+**Emotional**: Holding two identities, still inside, partly outside, can be unsettling. Transition scholar William Bridges called the in between period of personal and organisational change the **neutral zone**: a time when the old is gone but the new is not yet established, and when confusion and anxiety are normal.
 
 Naming these costs in advance makes them manageable rather than surprising.`
       },
       {
         title: 'When the Existing System Holds On',
-        content: `Existing systems rarely stay neutral while people leave them. Path dependence—the way past decisions constrain future possibilities—shows up during dual dependency in concrete forms:
+        content: `Existing systems rarely stay neutral while people leave them. Path dependence, the way past decisions constrain future possibilities, shows up during dual dependency in concrete forms:
 
 **Contractual friction**: Minimum terms, early termination fees, notice periods and bundled services that make partial departure as costly as full departure.
 
@@ -47,17 +47,17 @@ These are forms of exit friction, and recognizing them is the first step to mana
       },
       {
         title: 'Structuring the Transition Period',
-        content: `The greatest risk of dual dependency is that it becomes indefinite by default. A well-managed transition period has a structure.
+        content: `The greatest risk of dual dependency is that it becomes indefinite by default. A well managed transition period has a structure.
 
 **Decision points**: For each dependency in transition, set dates or conditions at which you will review progress and decide what happens next: move more of the function to the alternative, hold steady, or step back.
 
 **Readiness criteria**: Define, in advance, what the alternative must demonstrate before it takes more load. For example: reliable operation through a full season, a second person trained to maintain it, a tested fallback in place. This connects to the milestones set in your financial plan.
 
-**Sunset criteria**: Define what would allow you to reduce or end reliance on the existing system for that function—and what you would need to keep, such as an emergency fallback, even after the main shift.
+**Sunset criteria**: Define what would allow you to reduce or end reliance on the existing system for that function, and what you would need to keep, such as an emergency fallback, even after the main shift.
 
 **Review rhythm**: Hold regular reviews, alone or with your transition team, of costs, workload and progress. Reviews counter drift and surface problems while they are still small.
 
-Structure does not mean rigidity. Adaptive management—learning while doing—is a core principle of Exodology. The aim is that each change of course is a decision, not an accident.`
+Structure does not mean rigidity. Adaptive management, learning while doing, is a core principle of Exodology. The aim is that each change of course is a decision, not an accident.`
       },
       {
         title: 'Reducing the Load',
@@ -65,7 +65,7 @@ Structure does not mean rigidity. Adaptive management—learning while doing—i
 
 **Sequence, do not parallelize everything**: Running several dual dependencies at once multiplies costs and attention load. It is usually wiser to move one or two functions through the transition period at a time, guided by criticality and exit leverage.
 
-**Retire fixed costs first where safe**: Look for parts of the existing system that can be reduced to a low-cost fallback level—a basic tariff, a minimal membership, a pay-as-you-go option—while keeping access for emergencies.
+**Retire fixed costs first where safe**: Look for parts of the existing system that can be reduced to a low cost fallback level, a basic tariff, a minimal membership, a pay as you go option, while keeping access for emergencies.
 
 **Share the alternative**: Collective arrangements spread both the costs and the skills. A shared tool library, a community energy scheme or a group buying club carries less individual burden than a household doing everything alone.
 
@@ -77,9 +77,9 @@ Structure does not mean rigidity. Adaptive management—learning while doing—i
         title: 'Fair Distribution of the Transition Burden',
         content: `The extra work of dual dependency is rarely shared equally, and the Exodologist should make its distribution visible.
 
-**Within households**: Much of the added work—learning new routines, maintaining equipment, preparing food differently, managing two sets of accounts—falls on whoever already carries the most domestic work. Research on unpaid care and household labor has widely documented that this burden often falls unevenly, frequently along gendered lines. An exit that quietly doubles one person's workload is not a just exit.
+**Within households**: Much of the added work, learning new routines, maintaining equipment, preparing food differently, managing two sets of accounts, falls on whoever already carries the most domestic work. Research on unpaid care and household labor has widely documented that this burden often falls unevenly, frequently along gendered lines. An exit that quietly doubles one person's workload is not a just exit.
 
-**Within communities**: Alternatives often depend on volunteers. A small number of committed people can end up carrying dual dependency for everyone, which leads to burnout—one of the internal threats to persistence covered in the Strategic path.
+**Within communities**: Alternatives often depend on volunteers. A small number of committed people can end up carrying dual dependency for everyone, which leads to burnout, one of the internal threats to persistence covered in the Strategic path.
 
 **Across groups**: People with more money, time and security can absorb dual dependency more easily. If an alternative only works for those who can afford two systems, it risks becoming a lifeboat.
 
@@ -91,11 +91,11 @@ Practical responses include making the work visible and discussed, rotating role
 
 **Honesty**: Be clear with employers, suppliers, institutions and communities about what you are doing, where that is safe and appropriate. Exits that rely on concealment tend to damage trust that may be needed later.
 
-**Meeting commitments**: Honor obligations you still hold in the existing system—contracts, roles, responsibilities to colleagues—until they can be properly concluded. Breaking commitments without transition planning is one of the patterns of harmful exit identified in Foundations.
+**Meeting commitments**: Honor obligations you still hold in the existing system, contracts, roles, responsibilities to colleagues, until they can be properly concluded. Breaking commitments without transition planning is one of the patterns of harmful exit identified in Foundations.
 
 **Carrying knowledge across**: People in dual dependency understand both systems. That makes them well placed to help others assess their own options, and to bring lessons from the alternative back into reform efforts within the existing system.
 
-**Keeping the way back open**: Relationships maintained with care during the transition period are what make a dignified return possible if the alternative does not work out—a subject the next module takes up in detail.
+**Keeping the way back open**: Relationships maintained with care during the transition period are what make a dignified return possible if the alternative does not work out, a subject the next module takes up in detail.
 
 Residual duty does not begin only once exit is complete. It applies throughout the time you stand with a foot in each system.`
       }

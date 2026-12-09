@@ -24,7 +24,7 @@ Where reform asks how a system can be improved from within, and collapse studies
 
 The scope of Exodology encompasses:
 • The conditions under which exit, rather than reform, is the appropriate response
-• The dependencies and lock-in that make exit difficult
+• The dependencies and lock in that make exit difficult
 • The design of alternatives that make exit possible
 • The ethical duties owed to those who leave and to those who stay
 • The practical skills required to plan, guide and steward exit at every scale`
@@ -50,7 +50,7 @@ The scope of Exodology encompasses:
       content: `Exodology builds upon insights from:
 • Systems theory and complexity science
 • Transition studies and sociotechnical systems research
-• Resilience thinking and social-ecological systems
+• Resilience thinking and social ecological systems
 • Political economy and institutional analysis
 • Social movement studies and collective action theory
 • Innovation studies and technological change
@@ -297,7 +297,7 @@ export const exodologyEthics = {
 
 2. **Seek Creative Solutions**: Look for approaches that honor multiple principles rather than trading them off.
 
-3. **Prioritize the Vulnerable**: When trade-offs are unavoidable, give priority to protecting those with less power.
+3. **Prioritize the Vulnerable**: When trade offs are unavoidable, give priority to protecting those with less power.
 
 4. **Ensure Process Legitimacy**: Use inclusive processes to navigate difficult choices.
 
@@ -311,7 +311,7 @@ export const exodologyEthics = {
 • **Review**: Asking qualified people to check their work
 • **Community Feedback**: Asking affected communities what they think, and listening
 • **Existing Rules**: Following the professional and legal standards that already apply to their work
-• **Self-Reflection**: Checking their own practice against these guidelines
+• **Self Reflection**: Checking their own practice against these guidelines
 • **Case Notes**: Writing down ethical problems they meet so others can learn from them`
   }
 }
@@ -337,7 +337,7 @@ export const exodologyStyleGuide = {
     },
     {
       title: 'Key Terminology',
-      content: `Most of these terms come from transition studies, especially Frank Geels's multi-level perspective (2002). Use them consistently:
+      content: `Most of these terms come from transition studies, especially Frank Geels's multilevel perspective (2002). Use them consistently:
 
 **Transition**: Fundamental transformation of a system from one stable configuration to another (not merely incremental change)
 
@@ -349,7 +349,7 @@ export const exodologyStyleGuide = {
 
 **Landscape**: Broader contextual factors that influence but are largely outside the control of regime actors
 
-**Lock-in**: Condition where systems resist change due to accumulated advantages and interdependencies
+**Lock in**: Condition where systems resist change due to accumulated advantages and interdependencies
 
 **Catalyst**: Event or condition that triggers or accelerates transition dynamics
 
@@ -362,7 +362,7 @@ export const exodologyStyleGuide = {
 1. **Cite Foundational Works**: Reference the theoretical foundations on which analysis builds
 2. **Ground in Cases**: Support claims with evidence from documented transition cases
 3. **Acknowledge Debates**: Represent contending perspectives fairly
-4. **Credit Appropriately**: Recognize intellectual debts, including to non-academic sources
+4. **Credit Appropriately**: Recognize intellectual debts, including to nonacademic sources
 5. **Follow Standard Formats**: Use consistent citation formatting (APA, Chicago, or publication standard)
 
 When you use an Exodology framework, also cite the older work it comes from.`
@@ -386,11 +386,11 @@ Case studies should be explicit about data sources, analytical methods, and inte
 
 **Figures and Tables**: Include visual representations of system dynamics, timelines, and stakeholder maps where helpful
 
-**Length**: Vary by purpose—brief for teaching cases, comprehensive for research case studies
+**Length**: Vary by purpose, brief for teaching cases, comprehensive for research case studies
 
 **Abstract**: Include structured abstract for longer works (context, methods, findings, implications)
 
-**Keywords**: Identify 5-7 keywords using Exodological terminology for discoverability`
+**Keywords**: Identify 5 to 7 keywords using Exodological terminology for discoverability`
     },
     {
       title: 'Avoiding Common Errors',

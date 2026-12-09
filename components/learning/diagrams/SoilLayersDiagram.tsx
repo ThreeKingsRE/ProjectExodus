@@ -21,7 +21,7 @@ export function SoilLayersDiagram({
   const layers = [
     {
       id: 'organic',
-      name: 'O Horizon - Organic Layer',
+      name: 'O Horizon, Organic Layer',
       description: 'Decomposing leaves, twigs, and organic matter. Home to decomposers!',
       color: '#2D1F0E',
       y: 0,
@@ -30,7 +30,7 @@ export function SoilLayersDiagram({
     },
     {
       id: 'topsoil',
-      name: 'A Horizon - Topsoil',
+      name: 'A Horizon, Topsoil',
       description: 'Dark, nutrient rich layer where most roots grow. Contains humus and microorganisms.',
       color: '#4A3728',
       y: 40,
@@ -39,7 +39,7 @@ export function SoilLayersDiagram({
     },
     {
       id: 'subsoil',
-      name: 'B Horizon - Subsoil',
+      name: 'B Horizon, Subsoil',
       description: 'Clay and minerals accumulate here. Less organic matter but holds nutrients.',
       color: '#8B6914',
       y: 120,
@@ -48,7 +48,7 @@ export function SoilLayersDiagram({
     },
     {
       id: 'parent',
-      name: 'C Horizon - Parent Material',
+      name: 'C Horizon, Parent Material',
       description: 'Broken rock and weathered material. The foundation of soil formation.',
       color: '#A0856C',
       y: 220,
@@ -57,7 +57,7 @@ export function SoilLayersDiagram({
     },
     {
       id: 'bedrock',
-      name: 'R Horizon - Bedrock',
+      name: 'R Horizon, Bedrock',
       description: 'Solid rock beneath all soil layers. Takes millions of years to break down.',
       color: '#6B6B6B',
       y: 300,

@@ -39,7 +39,7 @@ Economic failures are slower and less visible than supply shocks, but they shape
 2. **Farm debt crisis.** Farming often requires borrowing for land, machinery and inputs. In the United States in the early 1980s, high interest rates, falling land values and weak export prices combined into a farm debt crisis in which many family farms were foreclosed.
 3. **Consolidation death spiral.** When margins are thin, farms survive by growing larger to spread costs, which pushes prices down further, which forces the next round of growth or exit. The phrase "get big or get out," associated with US Agriculture Secretary Earl Butz in the 1970s, captures the pressure. Each turn leaves fewer, larger farms and fewer local buyers and suppliers.
 4. **Market access collapse.** A farm can be productive and still fail if there is no one nearby to buy, process or transport its output. When a regional slaughterhouse, creamery or grain elevator closes, small producers may lose their only practical route to market.
-5. **Subsidy dependency.** When farm incomes rely heavily on government payments, the system becomes vulnerable to policy changes. During the US-China trade dispute of 2018 and 2019, the US government made large emergency payments to farmers hit by lost exports, illustrating how political decisions can determine farm survival.
+5. **Subsidy dependency.** When farm incomes rely heavily on government payments, the system becomes vulnerable to policy changes. During the US China trade dispute of 2018 and 2019, the US government made large emergency payments to farmers hit by lost exports, illustrating how political decisions can determine farm survival.
 
 Why do these **often precede physical failure**? Because farms, processors and rural communities usually disappear before food runs out. Each lost farm takes with it land in production, equipment, skills and relationships. The physical capacity to feed a region can erode quietly while supermarkets remain full, supplied from further and further away. This is an example of the core principle of path dependence: once local capacity is gone, rebuilding it is slow and expensive.
 
@@ -52,9 +52,9 @@ For Exodologists, economic warning signs are therefore early warnings. Rising fa
 These failures affect the living base on which every form of agriculture depends:
 
 - **Soil exhaustion.** Loss of organic matter, nutrients and structure reduces a soil's ability to hold water and support crops. It can be masked for years by adding fertilizer.
-- **Water depletion.** Falling aquifers and over-allocated rivers limit irrigation. Unlike a drought, depletion does not end when the rain returns.
-- **Pollinator collapse.** Many fruits, vegetables and nuts depend on insect pollination. Beekeepers in the United States reported unusually heavy colony losses beginning in 2006, described at the time as colony collapse disorder, and researchers have also documented declines in many wild pollinators. Major staple grains such as wheat, rice and maize are wind-pollinated, so the main risk is to dietary diversity and nutrition rather than to total calories, a distinction worth keeping clear.
-- **Pest explosions.** Heavy pesticide use can kill the predators that keep pests in check and select for resistant pests. In Indonesia in the 1980s, outbreaks of the brown planthopper in rice were linked to insecticide use that killed its natural enemies; the government restricted many insecticides and promoted integrated pest management. Herbicide-resistant weeds, such as glyphosate-resistant Palmer amaranth in the United States, are a more recent example.
+- **Water depletion.** Falling aquifers and over allocated rivers limit irrigation. Unlike a drought, depletion does not end when the rain returns.
+- **Pollinator collapse.** Many fruits, vegetables and nuts depend on insect pollination. Beekeepers in the United States reported unusually heavy colony losses beginning in 2006, described at the time as colony collapse disorder, and researchers have also documented declines in many wild pollinators. Major staple grains such as wheat, rice and maize are wind pollinated, so the main risk is to dietary diversity and nutrition rather than to total calories, a distinction worth keeping clear.
+- **Pest explosions.** Heavy pesticide use can kill the predators that keep pests in check and select for resistant pests. In Indonesia in the 1980s, outbreaks of the brown planthopper in rice were linked to insecticide use that killed its natural enemies; the government restricted many insecticides and promoted integrated pest management. Herbicide resistant weeds, such as glyphosate resistant Palmer amaranth in the United States, are a more recent example.
 - **Climate mismatch.** Crop varieties, planting calendars and irrigation systems were designed for past climates. As temperatures and rainfall patterns shift, crops may face heat during flowering, new pests or water shortages in critical weeks.
 
 These failures **operate on longer timescales but are more fundamental** because supply chains can be repaired and debts restructured, but degraded soil, depleted aquifers and lost species recover slowly, if at all. In Exodology's terms, they are the clearest case where the Principle of Precaution applies: when consequences may be irreversible, waiting for certainty means waiting too long.
@@ -63,13 +63,13 @@ The challenge is that slow failures rarely trigger action. They need deliberate 
       },
       {
         title: 'Cascade Failures',
-        content: `Food-energy nexus, financial-physical nexus, ecological-economic nexus, and regional cascades are most dangerous because intervention points are unclear.
+        content: `Food energy nexus, financial physical nexus, ecological economic nexus, and regional cascades are most dangerous because intervention points are unclear.
 
 A cascade is a failure that spreads from one part of a system to another, often across sectors and borders. The sociologist Charles Perrow argued in his study of "normal accidents" that in tightly coupled, complex systems, small failures can interact in ways no one anticipated. Food systems show this pattern through several links:
 
-- **Food-energy nexus.** Food depends on energy, and some energy depends on food crops. During the 2007 to 2008 crisis, high oil prices raised farm costs and also increased demand for crops used to make biofuels, so energy and food prices pushed each other up.
-- **Financial-physical nexus.** Food is traded in financial markets as well as physical ones. Economists continue to debate how much financial speculation contributed to the price spikes of 2007 to 2011; what is clearer is that financial stress, such as the loss of credit to farmers or traders, can interrupt physical flows of food.
-- **Ecological-economic nexus.** A drought reduces a harvest, which reduces income, which increases debt, which forces farmers to sell land or livestock, which reduces future production. An ecological shock becomes an economic one and then a lasting loss of capacity.
+- **Food energy nexus.** Food depends on energy, and some energy depends on food crops. During the 2007 to 2008 crisis, high oil prices raised farm costs and also increased demand for crops used to make biofuels, so energy and food prices pushed each other up.
+- **Financial physical nexus.** Food is traded in financial markets as well as physical ones. Economists continue to debate how much financial speculation contributed to the price spikes of 2007 to 2011; what is clearer is that financial stress, such as the loss of credit to farmers or traders, can interrupt physical flows of food.
+- **Ecological economic nexus.** A drought reduces a harvest, which reduces income, which increases debt, which forces farmers to sell land or livestock, which reduces future production. An ecological shock becomes an economic one and then a lasting loss of capacity.
 - **Regional cascades.** When a major exporter restricts exports, importing countries scramble for supply, and other exporters may restrict in turn. In 2008, rice export restrictions by several producing countries contributed to a sharp rise in world rice prices.
 
 Cascades are **most dangerous because intervention points are unclear**. In a simple failure, it is obvious where to act: repair the road, deliver the fertilizer. In a cascade, causes and effects are spread across many actors, none of whom controls the whole, and an action that helps one part may harm another, as when an export ban protects domestic consumers while raising prices abroad.
@@ -86,7 +86,7 @@ For exit, cascades argue for reducing **coupling**: building local and regional 
 
 **What comes after.** Alternatives should be designed against the failure modes in this lesson: diverse crops and seed against pests and climate mismatch, soil building against exhaustion, local processing against market access collapse, and modest stores against supply shocks.
 
-Throughout, the core principle of justice orientation asks who is most exposed. Food failures fall first and hardest on low-income households, small farmers and farm workers, and on importing regions with little bargaining power. Planning for exit includes planning for them.`
+Throughout, the core principle of justice orientation asks who is most exposed. Food failures fall first and hardest on low income households, small farmers and farm workers, and on importing regions with little bargaining power. Planning for exit includes planning for them.`
       }
     ],
 

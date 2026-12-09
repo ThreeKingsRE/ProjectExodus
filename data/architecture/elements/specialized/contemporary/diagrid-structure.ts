@@ -62,7 +62,7 @@ export const DIAGRID_STRUCTURE: ArchitecturalElement = {
     { name: 'Hearst Tower', location: 'New York City, USA', year: '2006', description: 'Foster + Partners\' diagrid over heritage base, 20% less steel' },
     { name: 'The Gherkin (30 St Mary Axe)', location: 'London, UK', year: '2004', description: 'Iconic tapered diagrid tower by Foster + Partners' },
     { name: 'Guangzhou International Finance Center', location: 'Guangzhou, China', year: '2010', description: '103 story diagrid tower, 438m tall' },
-    { name: 'The Bow', location: 'Calgary, Canada', year: '2012', description: 'Foster + Partners\' crescent-shaped diagrid office building' },
+    { name: 'The Bow', location: 'Calgary, Canada', year: '2012', description: 'Foster + Partners\' crescent shaped diagrid office building' },
     { name: 'Capital Gate', location: 'Abu Dhabi, UAE', year: '2011', description: 'World\'s furthest leaning tower with diagrid structure' },
   ],
 

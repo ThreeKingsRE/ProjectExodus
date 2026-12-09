@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 Economic drivers are often the easiest to see and the hardest to act on. They are easy to see because they show up in pay slips, rent increases and bank statements. They are hard to act on because the same economic pressure that makes people want to leave also takes away the savings, time and attention they would need to leave well. That double bind is a theme of this lesson.
 
-The lesson uses the push-pull framework from the previous lesson. It first looks at the economic conditions that push people away from mainstream arrangements, then at the alternatives that pull them toward something else, then works through a case study of app-based gig work, and finally offers a set of questions for judging whether an economic exit is wise. Throughout, keep in mind that economic exit can mean many things: changing employer, changing industry, joining or starting a cooperative, reducing dependence on wages, or moving somewhere cheaper. Reform of the existing system, through law, bargaining or policy, is a real alternative to all of these.`,
+The lesson uses the push pull framework from the previous lesson. It first looks at the economic conditions that push people away from mainstream arrangements, then at the alternatives that pull them toward something else, then works through a case study of app based gig work, and finally offers a set of questions for judging whether an economic exit is wise. Throughout, keep in mind that economic exit can mean many things: changing employer, changing industry, joining or starting a cooperative, reducing dependence on wages, or moving somewhere cheaper. Reform of the existing system, through law, bargaining or policy, is a real alternative to all of these.`,
 
     sections: [
       {
@@ -19,11 +19,11 @@ The lesson uses the push-pull framework from the previous lesson. It first looks
 
 **Wage Stagnation and Decline**: When wages fail to keep pace with costs, the implicit bargain of the economic system breaks down. Workers who followed the rules find themselves falling behind.
 
-**Job Insecurity**: Automation, offshoring, and gig-ification erode stable employment. Without job security, the case for loyalty to the system weakens.
+**Job Insecurity**: Automation, offshoring, and gig ification erode stable employment. Without job security, the case for loyalty to the system weakens.
 
 **Debt Traps**: Student loans, medical debt, credit card debt, and mortgages can create inescapable obligations that make working within the system feel like servitude.
 
-**Concentration of Opportunity**: When economic opportunity concentrates in a few locations or industries, those outside face exit pressure—either geographic migration or system departure.
+**Concentration of Opportunity**: When economic opportunity concentrates in a few locations or industries, those outside face exit pressure, either geographic migration or system departure.
 
 **Cost of Basics**: When housing, healthcare, education, and childcare consume most income, the economic system fails its basic function of enabling life.
 
@@ -41,15 +41,15 @@ The lesson uses the push-pull framework from the previous lesson. It first looks
 
 **Local Economies**: Local production, local currency, and local investment keep wealth circulating in communities rather than extracting it.
 
-**Reduced Costs**: Lower cost of living through shared resources, self-provisioning, and simpler lifestyles makes smaller incomes viable.
+**Reduced Costs**: Lower cost of living through shared resources, self provisioning, and simpler lifestyles makes smaller incomes viable.
 
-**Meaningful Work**: Economic alternatives often offer work aligned with values—something mainstream employment increasingly lacks.
+**Meaningful Work**: Economic alternatives often offer work aligned with values, something mainstream employment increasingly lacks.
 
 **Resilience**: Diversified local economies prove more resilient to global shocks than dependent integration into global supply chains.
 
 The last claim needs a qualification. Evidence on this is mixed. Diversification helps an economy absorb shocks, but a purely local economy is also exposed to local shocks, such as a regional drought or the closure of its largest employer, and it may lack the trade links that let it buy what it cannot make. Most resilience researchers favor a mix of local capacity and outside connections rather than localism for its own sake.
 
-**Real examples of pull.** The Mondragón cooperatives in the Basque Country of Spain, which began with a small worker-owned factory in 1956, grew into one of the largest groups of worker cooperatives in the world; William Foote Whyte and Kathleen King Whyte's Making Mondragón describes how they built shared banking, education and social insurance. Their history also shows the limits: in 2013 Fagor Electrodomésticos, one of the best-known Mondragón cooperatives, went bankrupt, and the group had to find work for its members elsewhere. Jessica Gordon Nembhard's Collective Courage documents how African American communities used cooperatives over more than a century as a response to exclusion from mainstream economic life, showing that cooperative pull has often grown from push.
+**Real examples of pull.** The Mondragón cooperatives in the Basque Country of Spain, which began with a small worker owned factory in 1956, grew into one of the largest groups of worker cooperatives in the world; William Foote Whyte and Kathleen King Whyte's Making Mondragón describes how they built shared banking, education and social insurance. Their history also shows the limits: in 2013 Fagor Electrodomésticos, one of the best known Mondragón cooperatives, went bankrupt, and the group had to find work for its members elsewhere. Jessica Gordon Nembhard's Collective Courage documents how African American communities used cooperatives over more than a century as a response to exclusion from mainstream economic life, showing that cooperative pull has often grown from push.
 
 **Local currencies** are a useful test case. Schemes such as BerkShares in western Massachusetts have kept spending circulating locally, but many local currencies have stayed small, and some, such as the Bristol Pound in England, closed after years of operation. They can build local identity and awareness, but they rarely replace mainstream money for most transactions.`
       },
@@ -63,15 +63,15 @@ The last claim needs a qualification. Evidence on this is mixed. Diversification
 
 **Reality Gap**: The gap between promised flexibility and experienced precarity creates exit pressure.
 
-**Exit Destinations**: Traditional employment (return), cooperative platforms (reform), self-employment (partial exit), or complete withdrawal from the labor market where possible.
+**Exit Destinations**: Traditional employment (return), cooperative platforms (reform), self employment (partial exit), or complete withdrawal from the labor market where possible.
 
 **Barriers**: Debt obligations, lack of savings, skill gaps, and need for immediate income keep many trapped despite dissatisfaction.
 
-This pattern—initial attraction, reality gap, exit pressure, barriers—recurs across economic systems.
+This pattern, initial attraction, reality gap, exit pressure, barriers, recurs across economic systems.
 
-**A note on the framing.** Talking about a "growing exit" from gig work is a hypothesis, not an established fact. App-based work is widely described as having high turnover, but turnover is hard to measure because many people work on several apps, drift in and out, and use gig work as a side income alongside another job. Experiences also differ: some workers value the flexibility and are satisfied, while others depend on gig income full time and feel trapped. Any analysis should start by asking which group a person belongs to.
+**A note on the framing.** Talking about a "growing exit" from gig work is a hypothesis, not an established fact. App based work is widely described as having high turnover, but turnover is hard to measure because many people work on several apps, drift in and out, and use gig work as a side income alongside another job. Experiences also differ: some workers value the flexibility and are satisfied, while others depend on gig income full time and feel trapped. Any analysis should start by asking which group a person belongs to.
 
-**Reform is a live option here.** Several governments and courts have acted on the reality gap. In 2021 the UK Supreme Court ruled that Uber drivers were "workers" entitled to minimum wage and holiday pay. California passed a law (AB5, 2019) that would have classified many app drivers as employees, and voters then approved Proposition 22 (2020), which exempted app-based drivers while adding some limited benefits. The European Union adopted a Platform Work Directive in 2024 addressing employment status and algorithmic management. These show both that voice can change the terms of gig work and that the outcome is contested.
+**Reform is a live option here.** Several governments and courts have acted on the reality gap. In 2021 the UK Supreme Court ruled that Uber drivers were "workers" entitled to minimum wage and holiday pay. California passed a law (AB5, 2019) that would have classified many app drivers as employees, and voters then approved Proposition 22 (2020), which exempted app based drivers while adding some limited benefits. The European Union adopted a Platform Work Directive in 2024 addressing employment status and algorithmic management. These show both that voice can change the terms of gig work and that the outcome is contested.
 
 **Apply it.** Imagine a delivery rider who has done app work full time for two years. Map their push factors, their remaining pull toward the work (perhaps flexible hours around childcare), the barriers (a car loan, no savings), and three possible destinations. Which destination is reachable within six months? Which requires first lowering a barrier, such as building a small emergency fund? Which would improve if a reform succeeded?`
       },
@@ -87,11 +87,11 @@ This pattern—initial attraction, reality gap, exit pressure, barriers—recurs
 
 **Scalability**: Can this work for many people, or only for a privileged few with resources to exit?
 
-**Sustainability**: Will this alternative remain viable long-term, or is it dependent on conditions that may change?
+**Sustainability**: Will this alternative remain viable long term, or is it dependent on conditions that may change?
 
 Responsible economic exit requires honest assessment, not just hope.
 
-**Scarcity changes the decision itself.** Sendhil Mullainathan and Eldar Shafir, in Scarcity (2013), describe research suggesting that when people are short of money or time, scarcity captures their attention and leaves less mental capacity for long-term planning, a load they call a "bandwidth tax." This does not mean people under pressure decide badly by nature. It means that the people with the strongest economic push often have the least room to plan an exit. Good practice therefore looks for small, low-risk first steps, and for ways to build slack (savings, shared childcare, a trial period) before a major move.
+**Scarcity changes the decision itself.** Sendhil Mullainathan and Eldar Shafir, in Scarcity (2013), describe research suggesting that when people are short of money or time, scarcity captures their attention and leaves less mental capacity for long term planning, a load they call a "bandwidth tax." This does not mean people under pressure decide badly by nature. It means that the people with the strongest economic push often have the least room to plan an exit. Good practice therefore looks for small, low risk first steps, and for ways to build slack (savings, shared childcare, a trial period) before a major move.
 
 **A worked checklist.** Suppose a group of home care workers is considering forming a cooperative. Viability: are there enough paying clients, and at what rates? Transition path: can members keep their current jobs part time while the cooperative builds a client base? Risk distribution: if the cooperative fails, who loses savings, and are any members risking money they cannot afford to lose? Scalability: could the model be copied in other towns? Sustainability: does it depend on one grant or one contract? Answering these honestly may show that the plan is sound, that it needs more preparation, or that reform within existing employers is the better first step.`
       }

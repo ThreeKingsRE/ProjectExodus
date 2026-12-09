@@ -15,14 +15,14 @@ Exit becomes a movement when people who leave, and people who help others leave,
     sections: [
       {
         title: 'Movement Characteristics',
-        content: `Shared identity and framing. Networks of individuals and organizations. Collective action toward change. Cultural production and meaning-making. Movement infrastructure.
+        content: `Shared identity and framing. Networks of individuals and organizations. Collective action toward change. Cultural production and meaning making. Movement infrastructure.
 
 Each of these characteristics distinguishes a movement from a collection of individual choices:
 
 - **Shared identity and framing.** Participants see themselves as part of something larger and share a way of describing the problem and the alternative. The next lesson examines framing in detail.
 - **Networks.** Movements are not single organizations. They are webs of individuals, groups, cooperatives, nonprofits and informal circles, linked by relationships, shared events and communication channels. The sociologist Sidney Tarrow describes how such networks allow collective action to be sustained beyond a single protest or campaign.
 - **Collective action toward change.** Movements aim to change something beyond their members' own situation: a law, a market, a cultural norm or a system.
-- **Cultural production and meaning-making.** Songs, stories, art, rituals and shared language give participants a sense of meaning and help outsiders understand the movement. The songs of the US civil rights movement are a well-known example.
+- **Cultural production and meaning making.** Songs, stories, art, rituals and shared language give participants a sense of meaning and help outsiders understand the movement. The songs of the US civil rights movement are a well known example.
 - **Movement infrastructure.** Meeting spaces, communication channels, legal support, funds, training programs and organizations that coordinate action make it possible to act repeatedly and at scale.
 
 The Montgomery bus boycott of 1955 to 1956 shows these elements working together. It drew on existing church and civic networks, including the Women's Political Council, which helped spread word of the boycott. Organizers built a volunteer carpool system so that tens of thousands of Black residents could keep getting to work without the buses, and sustained the boycott for more than a year until the Supreme Court's ruling against bus segregation took effect. The carpool is a clear case of infrastructure that made a collective exit from a service possible.`
@@ -33,7 +33,7 @@ The Montgomery bus boycott of 1955 to 1956 shows these elements working together
 
 These four questions turn shared concern into strategy.
 
-**Theory of change.** Every movement holds assumptions about how change happens: by building alternatives that outcompete the regime, by changing laws, by shifting public opinion, by withdrawing participation, or by some combination. In Exodology's terms, many exit movements combine niche-building (protected spaces where alternatives develop) with pressure on the regime. Making the theory of change explicit allows it to be tested and revised, in line with adaptive management.
+**Theory of change.** Every movement holds assumptions about how change happens: by building alternatives that outcompete the regime, by changing laws, by shifting public opinion, by withdrawing participation, or by some combination. In Exodology's terms, many exit movements combine niche building (protected spaces where alternatives develop) with pressure on the regime. Making the theory of change explicit allows it to be tested and revised, in line with adaptive management.
 
 **Target analysis.** Change has to be delivered by someone: a utility board, a city council, a regulator, a major buyer or the public. Identifying who has the power to grant what the movement seeks, and what influences them, keeps effort focused.
 
@@ -57,17 +57,17 @@ Finding your role means matching your skills, circumstances and temperament to w
       },
       {
         title: 'Movement Sustainability',
-        content: `Movements burn out. Care for participants. Celebrate victories. Sustainable pace. Long-term thinking.
+        content: `Movements burn out. Care for participants. Celebrate victories. Sustainable pace. Long term thinking.
 
 Burnout is one of the most common reasons participants leave movements. Long hours, emotional strain, conflict within groups and a sense that nothing is changing wear people down. Movement organizations lose experience and relationships when this happens, and the people affected can carry the effects for years.
 
-**Care for participants** includes practical support (shared workloads, childcare at meetings, attention to people's financial limits), emotional support, and an organizational culture that treats rest as legitimate rather than as a lack of commitment. The self-care practices described in the stewardship lessons apply to movements as well.
+**Care for participants** includes practical support (shared workloads, childcare at meetings, attention to people's financial limits), emotional support, and an organizational culture that treats rest as legitimate rather than as a lack of commitment. The self care practices described in the stewardship lessons apply to movements as well.
 
 **Celebrating victories** matters because transitions are long and wins are often partial. Marking a new cooperative's first year or a policy change that eases exit friction sustains morale and helps participants see progress.
 
 **A sustainable pace** recognizes that, as the Core Principles say, transitions take time. Movements that demand maximum effort indefinitely lose people. Planning for periods of high and low intensity is more realistic.
 
-**Long-term thinking** connects movement work to the generational perspective developed elsewhere in the Strategic path. Many of the changes exit movements seek will take longer than any single campaign. Building organizations, leaders and knowledge that can outlast current participants is as important as winning the next decision.`
+**Long term thinking** connects movement work to the generational perspective developed elsewhere in the Strategic path. Many of the changes exit movements seek will take longer than any single campaign. Building organizations, leaders and knowledge that can outlast current participants is as important as winning the next decision.`
       },
       {
         title: 'Implications for Exit',

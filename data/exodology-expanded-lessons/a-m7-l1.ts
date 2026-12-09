@@ -15,18 +15,18 @@ This lesson treats conflict as an ordinary feature of community life that can be
     sections: [
       {
         title: 'Sources of Conflict',
-        content: `Resource allocation, decision-making processes, values differences, personality clashes, burnout and stress, external pressures. Conflict is normal; unaddressed conflict is dangerous.
+        content: `Resource allocation, decision making processes, values differences, personality clashes, burnout and stress, external pressures. Conflict is normal; unaddressed conflict is dangerous.
 
 Each source tends to show up in recognizable ways in exit communities.
 
 - **Resource allocation**: who gets the scarce water in a dry month, how shared income is divided, whether money goes to the garden or the solar array. Because collective exit pools resources, these disputes are frequent.
-- **Decision-making processes**: disputes about how decisions are made, not just what is decided. Who was consulted, whether consensus or voting applies, and whether a small group is making choices for everyone.
+- **Decision making processes**: disputes about how decisions are made, not just what is decided. Who was consulted, whether consensus or voting applies, and whether a small group is making choices for everyone.
 - **Values differences**: members may join for different reasons, such as environmental concern, economic security, faith or political conviction, and these can pull in different directions when choices arise.
 - **Personality clashes**: differences of temperament, communication style or past history between particular people.
 - **Burnout and stress**: overwork, financial strain and uncertainty shorten tempers and make small issues feel large. Burnout often falls hardest on the most committed members.
 - **External pressures**: hostility, legal challenges or economic shocks from outside can divide a group over how to respond.
 
-**Conflict is normal; unaddressed conflict is dangerous.** Disagreement can surface problems, test ideas and lead to better decisions. The danger lies in conflict that is avoided or suppressed. It tends to resurface in other forms, such as gossip, withdrawal or factions, and can drive away valuable members quietly. Ostrom's principles for commons, covered earlier in this module, include accessible conflict-resolution mechanisms for this reason: long-lasting commons expect disputes and plan for them.
+**Conflict is normal; unaddressed conflict is dangerous.** Disagreement can surface problems, test ideas and lead to better decisions. The danger lies in conflict that is avoided or suppressed. It tends to resurface in other forms, such as gossip, withdrawal or factions, and can drive away valuable members quietly. Ostrom's principles for commons, covered earlier in this module, include accessible conflict resolution mechanisms for this reason: long lasting commons expect disputes and plan for them.
 
 A useful diagnostic is to ask what a conflict is really about. An argument that looks like a personality clash is often a resource or process problem underneath.`
       },
@@ -40,7 +40,7 @@ These methods form a rough ladder, from the least formal to the most structured.
 
 **Mediation.** When direct conversation stalls, a neutral third party can help. A mediator does not decide the outcome; they help each side hear the other and look for options both can accept. Communities benefit from training several members in basic mediation, so that a trusted mediator is available who is not a party to the dispute.
 
-**Group processes.** Some conflicts involve the whole group, especially those about values or decision-making. Facilitated meetings, structured rounds in which everyone speaks in turn, and clear agreements about how decisions are made can surface the issue and move it toward resolution. Reviewing the decision process itself is often part of the solution.
+**Group processes.** Some conflicts involve the whole group, especially those about values or decision making. Facilitated meetings, structured rounds in which everyone speaks in turn, and clear agreements about how decisions are made can surface the issue and move it toward resolution. Reviewing the decision process itself is often part of the solution.
 
 **Restorative circles.** Restorative practices, associated in criminal justice with the work of Howard Zehr and drawing on older community and Indigenous traditions, focus on repairing harm rather than assigning punishment. In a circle, those affected by an action describe its impact, the person responsible acknowledges it, and the group agrees how to make things right.
 
@@ -52,11 +52,11 @@ These methods form a rough ladder, from the least formal to the most structured.
 
 Here resilience means a community's ability to absorb conflict, loss and shocks and keep functioning as a community.
 
-**Redundancy in skills and relationships.** If only one person can run the accounts, or only one person holds the trust of a key group, the community is fragile. Cross-training and deliberately building relationships across subgroups mean that losing a member, or a falling-out between two members, does not break the whole. This applies the resilience design principles from an earlier module to the social fabric.
+**Redundancy in skills and relationships.** If only one person can run the accounts, or only one person holds the trust of a key group, the community is fragile. Cross training and deliberately building relationships across subgroups mean that losing a member, or a falling out between two members, does not break the whole. This applies the resilience design principles from an earlier module to the social fabric.
 
 **Reserves of resources.** Shared savings, stored food, spare equipment and slack in people's schedules give a community room to respond to problems without immediate crisis. Many conflicts escalate because there is no margin: every resource is already committed, so any setback forces a painful choice.
 
-**Practices for wellbeing.** Sustainable workloads, rotating demanding roles, check-ins at meetings, and permission to step back for a time all reduce burnout, one of the sources of conflict listed above. Groups should watch for a pattern in which a few members carry most of the work, since that pattern tends to end in exhaustion and resentment.
+**Practices for wellbeing.** Sustainable workloads, rotating demanding roles, check ins at meetings, and permission to step back for a time all reduce burnout, one of the sources of conflict listed above. Groups should watch for a pattern in which a few members carry most of the work, since that pattern tends to end in exhaustion and resentment.
 
 **Rituals and celebrations that build bonds.** Shared meals, harvest festivals, marking a project milestone or welcoming new members strengthen relationships beyond the work itself. The sociologist Emile Durkheim described how collective rituals create a sense of shared belonging. Communities that celebrate together have a store of goodwill to draw on when disagreements arise.
 
@@ -66,7 +66,7 @@ Resilience should be built before it is needed, in calm periods, so that it is t
         title: 'External Challenges',
         content: `Resistance from exited systems, skepticism from outsiders, resource constraints, setbacks and failures. Prepare emotionally and practically.
 
-**Resistance from exited systems.** Systems people leave do not always accept it. Utilities may change rates or connection rules, landlords or lenders may impose terms, and regulators may treat new arrangements, such as off-grid housing or local currencies, with suspicion. Some resistance is legitimate, for example safety and public-health rules; some reflects incumbents protecting their position. Knowing the relevant rules in advance and building relationships with officials reduces surprises.
+**Resistance from exited systems.** Systems people leave do not always accept it. Utilities may change rates or connection rules, landlords or lenders may impose terms, and regulators may treat new arrangements, such as off grid housing or local currencies, with suspicion. Some resistance is legitimate, for example safety and public health rules; some reflects incumbents protecting their position. Knowing the relevant rules in advance and building relationships with officials reduces surprises.
 
 **Skepticism from outsiders.** Neighbors, family and local media may see an exit community as naive or threatening. The earlier lesson on stakeholder engagement addressed working with skeptics. Within the community, the task is to avoid letting outside criticism become a source of internal division or defensiveness.
 

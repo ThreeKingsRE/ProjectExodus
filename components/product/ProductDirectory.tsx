@@ -43,8 +43,8 @@ type AttributeKey = (typeof ATTRIBUTES)[number]['key']
 
 const PRICE_BANDS = [
   { key: 'under-25', label: 'Under $25', min: 0, max: 25 },
-  { key: '25-100', label: '$25 – $100', min: 25, max: 100 },
-  { key: '100-500', label: '$100 – $500', min: 100, max: 500 },
+  { key: '25-100', label: '$25, $100', min: 25, max: 100 },
+  { key: '100-500', label: '$100, $500', min: 100, max: 500 },
   { key: '500-plus', label: '$500+', min: 500, max: Infinity },
 ] as const
 

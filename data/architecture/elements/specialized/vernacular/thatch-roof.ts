@@ -59,7 +59,7 @@ export const THATCH_ROOF: ArchitecturalElement = {
   famousExamples: [
     { name: 'Anne Hathaway\'s Cottage', location: 'Stratford upon Avon, England', year: '1463 (with later additions)', description: 'Iconic English thatched cottage, Shakespeare\'s wife\'s family home' },
     { name: 'Chysauster Ancient Village', location: 'Cornwall, England', year: 'c. 100 BCE 300 CE', description: 'Preserved Romano British village with reconstructed thatched roundhouses' },
-    { name: 'Shirakawa-go Village', location: 'Gifu Prefecture, Japan', year: '17th to 20th centuries', description: 'UNESCO site with traditional gassho zukuri thatched farmhouses' },
+    { name: 'Shirakawa go Village', location: 'Gifu Prefecture, Japan', year: '17th to 20th centuries', description: 'UNESCO site with traditional gassho zukuri thatched farmhouses' },
     { name: 'Adare Thatched Cottages', location: 'County Limerick, Ireland', year: '18th to 19th centuries', description: 'Picturesque Irish thatched cottages' },
     { name: 'Great Zimbabwe (reconstructed)', location: 'Zimbabwe', year: '11th to 15th centuries (reconstructed)', description: 'Traditional daga (clay) huts with grass thatch roofs' },
   ],

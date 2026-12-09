@@ -368,7 +368,7 @@ export const REGION_DEFINITIONS: Record<GeographicRegion, RegionDefinition> = {
     climateInfluences: ['Continental extremes', 'Desert heat', 'Cold winters', 'Arid conditions'],
     keyMaterials: ['Fired brick', 'Glazed tiles', 'Mud brick', 'Timber', 'Felt (yurts)'],
     notableArchitects: [
-      { name: 'Qavam al-Din Shirazi', era: '15th century', contribution: 'Timurid court architect, Gur e Amir' },
+      { name: 'Qavam al-Din Shirazi', era: '15th century', contribution: 'Timurid court architect, Gur-e-Amir' },
       { name: 'Muhammad ibn Mahmud Isfahani', era: '15th century', contribution: 'Timurid tilework master' },
     ],
     funFact: 'The Registan in Samarkand means "Sandy Place", but it became one of the most magnificent public squares in the Islamic world, with three madrasas covered in millions of individual tiles!',

@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `The Applied path set out to move you from understanding exit to designing it. You have mapped dependencies, designed parallel systems, planned transitions, organized with others, worked through the economics and skills of exit, prepared for conflict, advised a community and drafted and reviewed a full exit plan.
 
-This reflection asks you to take stock honestly: what you can now design, where your practice is still thin, and where you will actually put these tools to work. The Charter names self-reflection as an accountability mechanism and asks practitioners to work within the bounds of their competence. There are no right answers here, but vague answers will not help you. Be specific about systems, people, places and timelines wherever you can.`,
+This reflection asks you to take stock honestly: what you can now design, where your practice is still thin, and where you will actually put these tools to work. The Charter names self reflection as an accountability mechanism and asks practitioners to work within the bounds of their competence. There are no right answers here, but vague answers will not help you. Be specific about systems, people, places and timelines wherever you can.`,
     prompts: [
       {
         question: 'What can you now design that you could not design when you began the Applied path?',

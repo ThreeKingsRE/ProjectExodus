@@ -21,7 +21,7 @@ This lesson therefore treats clarity and honesty as a single task. It covers the
 
 **2. Accountability.** It opens your work to scrutiny. Peer review and community feedback are among the accountability mechanisms named in the ethics guidelines. A presentation that makes your reasoning visible lets others find its weaknesses.
 
-**3. Communication.** It makes the plan usable by people who were not involved in writing it, including decision-makers, practitioners and members of the affected community.
+**3. Communication.** It makes the plan usable by people who were not involved in writing it, including decision makers, practitioners and members of the affected community.
 
 Start by naming your audiences. A panel of peers may want to see your use of frameworks and evidence. Community members may want to know what would change for them, when, and what say they would have. Policymakers may want to know what is being asked of them. You may need different versions of the same plan for different audiences, but every version must tell the same truth.`
       },
@@ -30,7 +30,7 @@ Start by naming your audiences. A panel of peers may want to see your use of fra
         content: `A clear structure follows the logic of the plan. One effective order:
 
 1. **Executive summary.** In under a minute: the system, the problem, your recommendation on the response spectrum, and its most important justice commitment.
-2. **The system today.** Context, the key points of your dependency map, critical nodes and sources of exit friction and lock-in.
+2. **The system today.** Context, the key points of your dependency map, critical nodes and sources of exit friction and lock in.
 3. **The diagnosis.** Which signals are present, what has been tried, and why you conclude that optimization, reform, exit or a hybrid is appropriate.
 4. **The strategy.** The parallel systems to be built, the phasing of the transition, the resources needed and the decision points that would change course.
 5. **Justice and risk.** Who gains, who bears the transition burden, who cannot leave, and what the plan does about each. The main risks and how they are mitigated.
@@ -46,7 +46,7 @@ Keep each part proportionate. A common weakness is a long description of the sys
 - **Label claims by strength.** Distinguish what your evidence shows, what you infer from it, and what you are estimating or assuming.
 - **Show ranges, not false precision.** If your estimate of cost or timing is uncertain, present a range and explain what drives it.
 - **Use honest visuals.** Charts and maps can mislead through truncated axes, selective time periods, inconsistent scales or omitted context. Writers on statistical graphics, such as Tufte, and on statistical misuse, such as Huff, catalog these problems. Every figure should help a viewer see the evidence, not steer them past it.
-- **Do not cherry-pick.** If some evidence cuts against your recommendation, present it and explain why you still reach your conclusion, or how you have adjusted it.
+- **Do not cherry pick.** If some evidence cuts against your recommendation, present it and explain why you still reach your conclusion, or how you have adjusted it.
 - **Disclose interests.** If you have a personal or professional stake in the outcome, say so.
 
 Being open about uncertainty does not weaken a plan. It shows readers where monitoring and adaptation are most needed, and it builds the trust without which no transition plan can be carried out.`
@@ -63,9 +63,9 @@ Several habits help keep framing honest:
 
 **Represent opposing views fairly.** Those who favor staying, reform or a different route usually have real reasons. State their strongest arguments, not the weakest versions.
 
-**Name the trade-offs.** Every transition imposes costs on someone. A presentation that lists only benefits is not credible and is not ethical.
+**Name the trade offs.** Every transition imposes costs on someone. A presentation that lists only benefits is not credible and is not ethical.
 
-**Test for lifeboats and ladders.** Ask whether your plan, as you are presenting it, describes an escape for the well-resourced or a path that others can follow. If honest answers are mixed, say so.
+**Test for lifeboats and ladders.** Ask whether your plan, as you are presenting it, describes an escape for the well resourced or a path that others can follow. If honest answers are mixed, say so.
 
 A useful check is to imagine presenting to the person most likely to be harmed by your plan. Would they recognize your description of their situation as fair?`
       },

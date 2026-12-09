@@ -33,7 +33,7 @@ export const BARREL_VAULT: ArchitecturalElement = {
     { name: 'Basilica of Maxentius', location: 'Rome, Italy', year: '308 to 312 CE', description: 'Massive Roman barrel vaults' },
     { name: 'Saint-Sernin', location: 'Toulouse, France', year: '1080-1120', description: 'Romanesque barrel vaulted nave' },
     { name: 'Santiago de Compostela', location: 'Spain', year: '1075-1211', description: 'Pilgrimage church barrel vault' },
-    { name: 'Lalibela Rock-Cut Churches', location: 'Lalibela, Ethiopia', year: '12th to 13th century', description: 'Barrel vaults carved from monolithic volcanic rock through subtractive excavation' },
+    { name: 'Lalibela Rock Cut Churches', location: 'Lalibela, Ethiopia', year: '12th to 13th century', description: 'Barrel vaults carved from monolithic volcanic rock through subtractive excavation' },
   ],
   confusionPairs: [{ elementId: 'groin-vault', reason: 'Both are vault types', distinction: 'Barrel vault is continuous; Groin vault is two barrels intersecting at right angles' }],
   searchTags: ['vault', 'barrel', 'tunnel', 'roman', 'romanesque', 'ceiling', 'structural'],

@@ -60,7 +60,7 @@ export const SHOJI_SCREEN: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Katsura Imperial Villa Shoin', location: 'Kyoto, Japan', year: '1615-1662', description: 'Exemplary traditional shoji in refined sukiya style architecture' },
-    { name: 'Ryoan-ji Temple Hojo', location: 'Kyoto, Japan', year: '1499 (rebuilt 1797)', description: 'Zen temple featuring classic shoji overlooking famous rock garden' },
+    { name: 'Ryoan ji Temple Hojo', location: 'Kyoto, Japan', year: '1499 (rebuilt 1797)', description: 'Zen temple featuring classic shoji overlooking famous rock garden' },
     { name: 'Yoshijima Heritage House', location: 'Takayama, Japan', year: '1907', description: 'Merchant house with intact traditional shoji and architectural elements' },
     { name: 'Benesse House Museum', location: 'Naoshima, Japan', year: '1992', description: 'Tadao Ando\'s contemporary interpretation of shoji principles' },
     { name: 'Portland Japanese Garden Pavilion', location: 'Portland, USA', year: '2017', description: 'Kengo Kuma\'s modern design incorporating traditional shoji elements' },

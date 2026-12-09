@@ -57,7 +57,7 @@ export const DADO: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'House of the Vettii', location: 'Pompeii, Italy', year: '1st century CE', description: 'Roman frescoed walls with clear dado-field-frieze divisions' },
+    { name: 'House of the Vettii', location: 'Pompeii, Italy', year: '1st century CE', description: 'Roman frescoed walls with clear dado field frieze divisions' },
     { name: 'Palazzo Farnese', location: 'Rome, Italy', year: '1534-1589', description: 'Renaissance dado zones with painted grotesques' },
     { name: 'Palace of Versailles Royal Apartments', location: 'Versailles, France', year: '17th century', description: 'Marble dados in state rooms' },
     { name: 'Linley Sambourne House', location: 'London, England', year: '1874-1910', description: 'Victorian aesthetic movement dado with wallpaper and panels' },

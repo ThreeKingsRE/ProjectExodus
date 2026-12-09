@@ -10,7 +10,7 @@ const lesson: NewExodologyLesson = {
 
 The previous lessons in this module showed that transitions create risks, provoke backlash and produce consequences nobody intended. Communication runs through all three. Poor communication creates risk of its own, it is a common trigger of backlash, and it is often the reason unintended harms surface late. The Ethics Guidelines make the point directly: the **Principle of Informed Engagement** asks practitioners to communicate the goals, methods and uncertainties of any intervention and to acknowledge when outcomes cannot be predicted with confidence.
 
-This lesson treats communication not as public relations but as an ethical and practical discipline. It covers how to identify the people a transition affects, how to speak honestly under uncertainty, how to keep messages consistent across audiences and over time, how to make communication two-way, and how to hold to these standards when change is contested.`,
+This lesson treats communication not as public relations but as an ethical and practical discipline. It covers how to identify the people a transition affects, how to speak honestly under uncertainty, how to keep messages consistent across audiences and over time, how to make communication two way, and how to hold to these standards when change is contested.`,
 
     sections: [
       {
@@ -19,7 +19,7 @@ This lesson treats communication not as public relations but as an ethical and p
 
 Three reasons make this especially important in strategic exits:
 
-1. **People cannot plan without information.** Exit capability depends partly on knowledge. A household, worker or local business that learns early what is changing has time to build alternatives; one that learns late may face post-exit precarity or be stranded in a declining system.
+1. **People cannot plan without information.** Exit capability depends partly on knowledge. A household, worker or local business that learns early what is changing has time to build alternatives; one that learns late may face postexit precarity or be stranded in a declining system.
 2. **Consent requires understanding.** The Ethics Guidelines ask for meaningful consent from affected parties where possible. Consent given without a clear account of costs and risks is not meaningful.
 3. **Trust is a resource the transition consumes.** The lesson on backlash showed that past broken promises are a strong predictor of resistance. Every misleading message draws down trust that later stages will need.
 
@@ -35,13 +35,13 @@ A practical approach extends the dependency mapping taught in earlier paths. For
 - **Those who stay**, who may lose services, face higher costs or watch the old system decline around them. Residual duty begins with telling them honestly what to expect.
 - **Those who run the old system**, including workers whose skills and incomes are tied to it.
 - **Those who carry the transition burden without choosing it**, such as neighboring communities, suppliers or local governments whose revenues depend on the regime.
-- **Decision-makers and gatekeepers**, such as regulators, funders and elected officials.
+- **Decision makers and gatekeepers**, such as regulators, funders and elected officials.
 
 The most important question is often **who is missing**. Organized groups are easy to find; renters, people with disabilities, people with limited literacy or internet access, migrant workers and those who speak minority languages are easy to overlook. The Principle of Distributive Justice asks practitioners to prioritize frontline and historically marginalized communities, and communication plans are one of the first places where that priority is either honored or quietly dropped.`
       },
       {
         title: 'Honesty Under Uncertainty',
-        content: `The core principle of Non-Linearity and the Charter's obligation of Humility both remind practitioners that transitions cannot be predicted precisely. This creates a constant temptation: to sound more certain than the evidence allows, because certainty reassures. The Principle of Intellectual Honesty asks for the opposite, distinguishing clearly between established knowledge and speculation.
+        content: `The core principle of Non Linearity and the Charter's obligation of Humility both remind practitioners that transitions cannot be predicted precisely. This creates a constant temptation: to sound more certain than the evidence allows, because certainty reassures. The Principle of Intellectual Honesty asks for the opposite, distinguishing clearly between established knowledge and speculation.
 
 A useful discipline is to sort every important message into three categories before it is shared:
 
@@ -64,15 +64,15 @@ Several practices help:
 1. **A single shared record of commitments.** Keep a public list of what has been promised, to whom and by when, and report progress against it. This makes broken promises visible early, when they can still be addressed.
 2. **Prompt corrections.** When plans change or earlier statements prove wrong, say so openly and explain why. Silent revisions are often discovered later and read as concealment.
 3. **Trusted messengers.** People tend to believe information from those they already trust, such as union representatives, local health workers, faith leaders or community organizations. Working through them can improve understanding, but only if they receive the full picture and remain free to disagree; using them to deliver a script undermines the trust that made them credible.
-4. **Accessible formats.** Plain language, translation, printed and in-person options, and timing that suits shift workers and caregivers are part of the Ethics Guidelines' call for information appropriate to diverse audiences.`
+4. **Accessible formats.** Plain language, translation, printed and in person options, and timing that suits shift workers and caregivers are part of the Ethics Guidelines' call for information appropriate to diverse audiences.`
       },
       {
         title: 'Two Way Communication and Voice',
         content: `Communication that only flows outward is announcement, not engagement. Albert Hirschman's analysis of exit and voice, which underpins much of this curriculum, suggests that organizations learn about their own failings through the complaints and protests of those affected. A transition that offers no real channel for voice tends to learn about its problems only through backlash.
 
-Planners and community advocates have long warned against **tokenistic consultation**, in which people are invited to comment after decisions are effectively made. Sherry Arnstein's widely cited 1969 article on a "ladder of citizen participation" distinguished such forms of consultation from arrangements in which citizens share real decision-making power. Exodology's Principle of Procedural Justice asks for the latter wherever possible: meaningful opportunities to participate and processes that allow ongoing input and course correction.
+Planners and community advocates have long warned against **tokenistic consultation**, in which people are invited to comment after decisions are effectively made. Sherry Arnstein's widely cited 1969 article on a "ladder of citizen participation" distinguished such forms of consultation from arrangements in which citizens share real decision making power. Exodology's Principle of Procedural Justice asks for the latter wherever possible: meaningful opportunities to participate and processes that allow ongoing input and course correction.
 
-In practice, two-way communication means:
+In practice, two way communication means:
 
 - Asking questions early, while answers can still change the design.
 - Creating several channels, from public meetings to confidential routes for people who fear speaking openly, such as employees worried about their jobs.
@@ -93,7 +93,7 @@ Closing the loop is the step most often skipped, and its absence is a common rea
 
 **Distinguish persuasion from manipulation.** The Strategic path's lesson on narrative and framing treats story as a legitimate tool. The ethical line is crossed when framing conceals material facts, exploits fear, or misrepresents who bears costs.
 
-Structured forums can help. Germany's commission on growth, structural change and employment, set up in 2018, brought together representatives of industry, trade unions, environmental groups, affected coal regions and researchers, and in early 2019 recommended ending coal-fired power generation by 2038 along with support for affected regions. Observers continue to debate whether its timeline and compensation were right, but it is often cited as an example of placing contested trade-offs in a shared, visible process rather than settling them behind closed doors.`
+Structured forums can help. Germany's commission on growth, structural change and employment, set up in 2018, brought together representatives of industry, trade unions, environmental groups, affected coal regions and researchers, and in early 2019 recommended ending coal fired power generation by 2038 along with support for affected regions. Observers continue to debate whether its timeline and compensation were right, but it is often cited as an example of placing contested trade offs in a shared, visible process rather than settling them behind closed doors.`
       }
     ],
 

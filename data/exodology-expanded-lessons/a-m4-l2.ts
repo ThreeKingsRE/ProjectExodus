@@ -6,40 +6,40 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Cooperatives—enterprises owned and governed by their members—provide legal and organizational structures for collective exit.
+    introduction: `Cooperatives, enterprises owned and governed by their members, provide legal and organizational structures for collective exit.
 
 Organizing creates a group of people willing to act together. Sooner or later that group needs a form that can hold money, sign contracts, employ people, make decisions and survive changes in membership. The cooperative is one of the oldest and most widely used answers. Its modern history is usually traced to the Rochdale Society of Equitable Pioneers, a consumer cooperative founded in northern England in 1844, and today cooperatives operate in farming, retail, finance, housing, energy and many other sectors around the world.
 
-For Exodology, cooperatives matter because they let a community build a parallel system that its members own and govern, rather than exchanging dependence on one outside provider for dependence on another. This lesson covers the main types of cooperative, the principles that define them, the legal questions involved in forming one, and the stages of cooperative development. It also looks honestly at the trade-offs, since a cooperative is a demanding structure and not the right tool for every exit.`,
+For Exodology, cooperatives matter because they let a community build a parallel system that its members own and govern, rather than exchanging dependence on one outside provider for dependence on another. This lesson covers the main types of cooperative, the principles that define them, the legal questions involved in forming one, and the stages of cooperative development. It also looks honestly at the trade offs, since a cooperative is a demanding structure and not the right tool for every exit.`,
 
     sections: [
       {
         title: 'Types of Cooperatives',
-        content: `Consumer co-ops (members are customers), worker co-ops (members are employees), producer co-ops (members are producers), housing co-ops (members are residents), multi-stakeholder co-ops (multiple types).
+        content: `Consumer cooperatives (members are customers), worker cooperatives (members are employees), producer cooperatives (members are producers), housing cooperatives (members are residents), multistakeholder cooperatives (multiple types).
 
 The type of cooperative follows from a simple question: **whose needs is the enterprise meant to serve, and who should therefore own and control it?**
 
-- **Consumer co-ops** are owned by the people who buy their goods or services. Food co-ops, credit unions and the rural electric cooperatives described in the previous lesson are common examples. They suit exits from retail, finance or utility systems where members want fair prices, quality and accountable service.
-- **Worker co-ops** are owned by the people who work in them. The Mondragon cooperatives in the Basque Country of Spain, which grew from a small cooperative founded in 1956 into a large federation, are the best-known example. They suit exits from employment arrangements where workers want ownership and a voice in decisions.
-- **Producer co-ops** are owned by independent producers, often farmers or artisans, who pool processing, marketing or purchasing. Many agricultural brands are producer cooperatives. They suit exits from supply chains in which individual producers have little bargaining power.
-- **Housing co-ops** are owned by their residents, who hold a share in the cooperative rather than title to an individual unit. Limited-equity housing cooperatives cap resale prices to keep homes affordable for future members.
-- **Multi-stakeholder co-ops** give more than one group, for example workers, consumers and producers, a formal role in governance. They are well suited to community food systems or local energy, where several groups have legitimate stakes, but their governance is more complex.
+- **Consumer cooperatives** are owned by the people who buy their goods or services. Food cooperatives, credit unions and the rural electric cooperatives described in the previous lesson are common examples. They suit exits from retail, finance or utility systems where members want fair prices, quality and accountable service.
+- **Worker cooperatives** are owned by the people who work in them. The Mondragon cooperatives in the Basque Country of Spain, which grew from a small cooperative founded in 1956 into a large federation, are the best known example. They suit exits from employment arrangements where workers want ownership and a voice in decisions.
+- **Producer cooperatives** are owned by independent producers, often farmers or artisans, who pool processing, marketing or purchasing. Many agricultural brands are producer cooperatives. They suit exits from supply chains in which individual producers have little bargaining power.
+- **Housing cooperatives** are owned by their residents, who hold a share in the cooperative rather than title to an individual unit. Limited equity housing cooperatives cap resale prices to keep homes affordable for future members.
+- **Multistakeholder cooperatives** give more than one group, for example workers, consumers and producers, a formal role in governance. They are well suited to community food systems or local energy, where several groups have legitimate stakes, but their governance is more complex.
 
-Choosing the type is a design decision with justice consequences. A consumer co-op may keep prices low while paying staff modestly; a worker co-op may do the reverse. Naming whose interests the structure serves makes these trade-offs visible.`
+Choosing the type is a design decision with justice consequences. A consumer cooperative may keep prices low while paying staff modestly; a worker cooperative may do the reverse. Naming whose interests the structure serves makes these trade offs visible.`
       },
       {
         title: 'Cooperative Principles',
-        content: `Voluntary membership, democratic control, member economic participation, autonomy, education, cooperation among cooperatives, concern for community. These distinguish co-ops from other business forms.
+        content: `Voluntary membership, democratic control, member economic participation, autonomy, education, cooperation among cooperatives, concern for community. These distinguish cooperatives from other business forms.
 
-These seven principles are set out in the International Co-operative Alliance's Statement on the Cooperative Identity, adopted in 1995 and descended from the practices of the Rochdale Pioneers. In practice each one means something specific:
+These seven principles are set out in the International Cooperative Alliance's Statement on the Cooperative Identity, adopted in 1995 and descended from the practices of the Rochdale Pioneers. In practice each one means something specific:
 
 1. **Voluntary membership**: membership is open to those who can use the cooperative's services and accept its responsibilities, without unfair discrimination, and members can leave.
 2. **Democratic control**: members govern, typically on the basis of one member, one vote, rather than votes in proportion to capital invested.
 3. **Member economic participation**: members contribute capital and share in any surplus, often in proportion to how much they use the cooperative (sometimes called patronage) rather than how much they invested.
 4. **Autonomy**: the cooperative remains controlled by its members, even when it borrows from or partners with outside organizations.
 5. **Education**: the cooperative trains members, elected representatives and staff so they can govern well, and informs the public about cooperation.
-6. **Cooperation among cooperatives**: co-ops strengthen one another through federations, shared services and trade.
-7. **Concern for community**: co-ops work for the sustainable development of the communities they belong to.
+6. **Cooperation among cooperatives**: cooperatives strengthen one another through federations, shared services and trade.
+7. **Concern for community**: cooperatives work for the sustainable development of the communities they belong to.
 
 For collective exit these principles do important work. Democratic control and autonomy guard against the alternative quietly recreating the dependence it was meant to replace. Voluntary membership means people can exit the cooperative itself, which keeps it accountable. Education addresses a common failure: members who hold formal power but lack the knowledge to use it, leaving real control with a small group of managers.`
       },
@@ -61,7 +61,7 @@ Legal choices are technical and consequential. The Principle of Professional Com
       },
       {
         title: 'Cooperative Development',
-        content: `Feasibility study, organizing committee, business plan, legal formation, capitalization, launch. Development typically takes 1-3 years.
+        content: `Feasibility study, organizing committee, business plan, legal formation, capitalization, launch. Development typically takes 1 to 3 years.
 
 Each stage answers a different question:
 
@@ -72,7 +72,7 @@ Each stage answers a different question:
 5. **Capitalization**: Where will the money come from? Common sources include member equity, loans from cooperative lenders and credit unions, community investment and grants. Member equity matters because it gives members a real stake.
 6. **Launch**: The cooperative opens, and the work shifts to operations, member education and governance.
 
-The time frame of 1 to 3 years is a reminder of the core principle of temporal awareness: transitions take time. A buying club, a pilot or a small first phase can deliver early wins while the larger cooperative is developed, as the food co-op scenario later in this module illustrates.
+The time frame of 1 to 3 years is a reminder of the core principle of temporal awareness: transitions take time. A buying club, a pilot or a small first phase can deliver early wins while the larger cooperative is developed, as the food cooperative scenario later in this module illustrates.
 
 Cooperatives also face known risks. The scholar Jessica Gordon Nembhard has documented how cooperatives in African American communities have provided economic security and also faced undercapitalization and outside hostility. Over time, some successful cooperatives drift toward conventional business practices, a pattern sometimes called degeneration. Ongoing member education and active governance are the main defenses.`
       },
@@ -82,9 +82,9 @@ Cooperatives also face known risks. The scholar Jessica Gordon Nembhard has docu
 
 **When to use one.** A cooperative fits when an exit needs shared ownership of an enterprise that must operate continuously and handle money. For simpler needs, such as an occasional bulk purchase or a shared tool collection, a lighter structure may serve better, and the next lesson on commons describes some.
 
-**Exit from the cooperative itself.** Voluntary membership means members can leave, and good bylaws say how: how member shares are redeemed, over what period, and how departures are handled without endangering the cooperative's finances. Planning for member exit from the start is part of exit-compatible governance.
+**Exit from the cooperative itself.** Voluntary membership means members can leave, and good bylaws say how: how member shares are redeemed, over what period, and how departures are handled without endangering the cooperative's finances. Planning for member exit from the start is part of exit compatible governance.
 
-**Duties to those who stay.** When a cooperative replaces a service that others still rely on, members have residual duties to non-members: keeping membership open and affordable, sharing what they learn, and avoiding actions that leave others with a weaker system.`
+**Duties to those who stay.** When a cooperative replaces a service that others still rely on, members have residual duties to nonmembers: keeping membership open and affordable, sharing what they learn, and avoiding actions that leave others with a weaker system.`
       }
     ],
 
