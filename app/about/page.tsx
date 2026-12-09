@@ -154,8 +154,8 @@ export default function AboutPage() {
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     fontWeight: 900
-                  }}>duty, destiny, and responsibility</span>, to ensure that those of you who choose to be a part of our family and make it yours, that{' '}
-                  <span className="font-black text-[var(--primary)]">You will love it the same way if not more than me and the team here at Project Exodus.</span>
+                  }}>duty, destiny, and responsibility</span> to ensure that those of you who choose to be a part of our family, and make it yours,{' '}
+                  <span className="font-black text-[var(--primary)]">will love it as much as, if not more than, the team and I here at Project Exodus.</span>
                 </p>
               </CardContent>
             </Card>
