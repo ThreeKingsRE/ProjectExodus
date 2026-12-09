@@ -34,12 +34,12 @@ export default function PressPage() {
                 </h2>
                 <div className="space-y-4 text-base font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Project Exodus (projxodus.com) is a small student-run project with a few volunteer
+                    Project Exodus (projxodus.com) is a small student run project with a few volunteer
                     collaborators. It has no office and no paid staff.
                   </p>
                   <p>
                     The site has free sustainability lessons, the Exodology learning paths,
-                    architecture and structural learning games, a discussion forum, public local-government
+                    architecture and structural learning games, a discussion forum, public local government
                     meeting listings, and community initiatives. Exodology is a field the project is trying to
                     establish, blending architecture, entrepreneurship and philanthropy. It is not accredited.
                   </p>

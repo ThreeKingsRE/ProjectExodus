@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `Justice Frameworks for Exit opened with three questions: who gets to exit, who bears the costs, and how do we protect those who cannot leave? The previous two lessons addressed the first two. This lesson addresses the third. Even the most inclusive transition will leave some people inside the old system for longer, or move them before they are ready, and these are often the people least able to cope if something goes wrong.
 
-The ethics guidelines are direct on this point. When trade-offs cannot be avoided, priority goes to protecting those with less power, and practitioners should identify potential unintended consequences before acting. The Foundations path adds the idea of residual duty: obligations to those who remain in systems we have left. At the scale of Strategic Exodology, residual duty becomes a design responsibility for whole populations.
+The ethics guidelines are direct on this point. When trade offs cannot be avoided, priority goes to protecting those with less power, and practitioners should identify potential unintended consequences before acting. The Foundations path adds the idea of residual duty: obligations to those who remain in systems we have left. At the scale of Strategic Exodology, residual duty becomes a design responsibility for whole populations.
 
 This lesson explains what vulnerability means in a transition, how transitions harm the most exposed, what safeguards can protect them, how precaution applies, and how to protect people without taking away their voice.`,
 
@@ -27,7 +27,7 @@ Groups often at risk include older people living alone, disabled people, people 
       },
       {
         title: 'How Transitions Harm the Most Exposed',
-        content: `Two well-documented studies show how harm concentrates on the vulnerable even when a system as a whole appears to function.
+        content: `Two well documented studies show how harm concentrates on the vulnerable even when a system as a whole appears to function.
 
 In Poverty and Famines, Amartya Sen argued that several major famines occurred without a large fall in overall food supply. People starved because their **entitlements**, their ability to obtain food through wages, production or trade, collapsed while food was still available to others. The lesson for transitions is that aggregate measures can look healthy while particular groups lose the means to meet basic needs, for example when wages in a declining industry fall faster than prices.
 
@@ -52,7 +52,7 @@ Transitions create similar risks in several ways:
 
 **Targeted and proactive support.** Outreach, advice and practical help delivered through trusted local organizations, rather than relying on people to request help when they are already in crisis.
 
-**Retaining an opt-out where possible.** Keeping a simple version of the old option available for people who cannot yet move, for a defined period, reduces the risk of forcing people into arrangements that fail them.
+**Retaining an opt out where possible.** Keeping a simple version of the old option available for people who cannot yet move, for a defined period, reduces the risk of forcing people into arrangements that fail them.
 
 **Grievance and redress.** Clear ways to report harm and obtain a remedy quickly, so that problems are found and fixed while the transition is still under way.`
       },
@@ -77,9 +77,9 @@ Precaution has costs. It can slow a transition, and delay can itself harm vulner
 Several practices help:
 
 - **Ask, do not assume.** People are usually the best judges of their own needs and risks. The Principle of Informed Engagement calls for clear communication and meaningful consent from affected parties where possible.
-- **Let people define their own needs.** Self-identification, as in voluntary registers, respects dignity better than categorizing people without their knowledge, although it can miss those who are unaware or distrustful.
-- **Include vulnerable groups in governance.** The Principle of Procedural Justice calls for meaningful participation and respect for experiential knowledge. Organizations led by disabled people, older people or low-income communities can identify risks that planners would not.
-- **Avoid trapping people in protection.** Safeguards should keep the door to exit open. A protection that only preserves people's position in a failing system can become another form of lock-in.
+- **Let people define their own needs.** Self identification, as in voluntary registers, respects dignity better than categorizing people without their knowledge, although it can miss those who are unaware or distrustful.
+- **Include vulnerable groups in governance.** The Principle of Procedural Justice calls for meaningful participation and respect for experiential knowledge. Organizations led by disabled people, older people or low income communities can identify risks that planners would not.
+- **Avoid trapping people in protection.** Safeguards should keep the door to exit open. A protection that only preserves people's position in a failing system can become another form of lock in.
 
 There are genuine tensions here. Respecting someone's choice to stay in a declining system may expose them to harm; pressing them to move may override their judgment. There is no formula that resolves this. What the ethics guidelines ask is that such choices be made openly, with those affected, and documented so that practice can learn from them.`
       }
@@ -88,7 +88,7 @@ There are genuine tensions here. Respecting someone's choice to stay in a declin
     keyTakeaways: [
       'Vulnerability is a condition produced by circumstances, shaped by exposure, sensitivity and capacity to cope, and it can change during a transition',
       'Harm often concentrates on particular groups even when aggregate measures look healthy, as studies of famines and the 1995 Chicago heat wave show',
-      'Safeguards include continuity of essential services, minimum guarantees, knowing who is at risk, proactive support, opt-outs and redress',
+      'Safeguards include continuity of essential services, minimum guarantees, knowing who is at risk, proactive support, opt outs and redress',
       'Precaution means designing for the most exposed, piloting, agreeing pause conditions and monitoring outcomes by group, without becoming a reason never to act',
       'Protection must respect agency and keep the door to exit open rather than creating a new form of lock-in'
     ],
@@ -124,8 +124,8 @@ There are genuine tensions here. Respecting someone's choice to stay in a declin
     'Explain vulnerability in terms of exposure, sensitivity and capacity to cope',
     'Analyze how handover gaps, collapsing entitlements and invisible dependence concentrate transition harm',
     'Select safeguards appropriate to the groups most exposed in a given transition',
-    'Apply the Principle of Precaution through piloting, pause conditions and group-level monitoring',
-    'Evaluate protective measures for the risk of paternalism and new lock-in'
+    'Apply the Principle of Precaution through piloting, pause conditions and group level monitoring',
+    'Evaluate protective measures for the risk of paternalism and new lock in'
   ],
   keyTerms: [
     { term: 'Vulnerability', definition: 'A condition, produced by social, economic and political circumstances, in which people are exposed to harm and have limited capacity to cope or recover.' },

@@ -205,7 +205,7 @@ export default function PractitionerDirectoryPage() {
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">
                   The directory is empty for now. Anyone can take the free Exodology courses. Listing here will be
-                  opt-in, and only for people who agree to be named.
+                  opt in, and only for people who agree to be named.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link href="/exodology#paths">

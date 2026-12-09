@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 <h3>Things You Can Do</h3>
 <ol>
 <li>Notice where animals rest on a hot day at a farm or park. Do they choose shade?</li>
-<li>Plant a tree with a grown-up at school or at home.</li>
+<li>Plant a tree with a grown up at school or at home.</li>
 <li>Draw a picture of a field with trees, grass and your favorite farm animal.</li>
 </ol>
 
@@ -107,19 +107,19 @@ const expansion: ModuleExpansion = {
 <tr><td>Timber</td><td>Straight trunk, high market value</td><td>Long time to harvest; pruning needed</td></tr>
 <tr><td>Nuts or fruit</td><td>Regular crops, food for people or animals</td><td>Some fruit can be harmful to some livestock</td></tr>
 <tr><td>Fodder trees</td><td>Edible, nutritious leaves</td><td>Must tolerate repeated browsing or cutting</td></tr>
-<tr><td>Nitrogen-fixing trees</td><td>Add nitrogen to soil</td><td>Can be spiny or invasive in some regions</td></tr>
+<tr><td>Nitrogen fixing trees</td><td>Add nitrogen to soil</td><td>Can be spiny or invasive in some regions</td></tr>
 </tbody>
 </table>
 <p>Farmers should check that species are suited to the local climate and not toxic to their animals; for example, large amounts of green acorns can poison cattle, and black walnut material is known to harm horses.</p>
 
 <h3>Managing Competition</h3>
-<p>Trees and forage compete for light, water and nutrients. Managers control this through wide row spacing, pruning lower limbs, thinning as trees grow and choosing shade-tolerant forage species. Rotational grazing keeps animals from lingering under trees, which would compact soil around roots and strip bark.</p>
+<p>Trees and forage compete for light, water and nutrients. Managers control this through wide row spacing, pruning lower limbs, thinning as trees grow and choosing shade tolerant forage species. Rotational grazing keeps animals from lingering under trees, which would compact soil around roots and strip bark.</p>
 
-<h3>Benefits and Trade-offs</h3>
+<h3>Benefits and Trade offs</h3>
 <p>Research and farmer experience suggest shade can reduce heat stress and help animals keep eating in hot weather. Trees diversify income and store carbon. On the other hand, forage yield may drop under dense shade, tree establishment takes years, and managing three components at once requires more knowledge than a simple pasture or plantation.</p>
 
 <h3>Applications</h3>
-<p>Silvopasture is practiced in many forms worldwide, from pine plantations grazed by cattle in the southeastern United States to traditional oak woodland grazing systems in the Mediterranean, and tree-and-cattle systems in parts of Latin America. Each adapts the same principles to local species and conditions.</p>
+<p>Silvopasture is practiced in many forms worldwide, from pine plantations grazed by cattle in the southeastern United States to traditional oak woodland grazing systems in the Mediterranean, and tree and cattle systems in parts of Latin America. Each adapts the same principles to local species and conditions.</p>
 `,
         UNDERGRADUATE: `
 <h2>Silvopasture Economics, Productivity and Carbon</h2>
@@ -131,24 +131,24 @@ const expansion: ModuleExpansion = {
 <li><strong>Complementarity:</strong> when components use resources at different times or places, so combined output exceeds separate production</li>
 <li><strong>Net present value:</strong> the sum of future costs and revenues discounted to today's value</li>
 <li><strong>Carbon sequestration:</strong> the removal of carbon dioxide from the atmosphere and its storage in biomass or soil</li>
-<li><strong>Above-ground biomass:</strong> the mass of living tree trunks, branches and leaves, a major carbon pool</li>
+<li><strong>Above ground biomass:</strong> the mass of living tree trunks, branches and leaves, a major carbon pool</li>
 <li><strong>Stocking rate:</strong> the number of animals grazing a given area over a period of time</li>
 </ul>
 
 <h3>Productivity Interactions</h3>
-<p>A land equivalent ratio above one means the integrated system is more productive than growing trees and pasture separately. This happens when trees use deeper water and nutrients, when shade reduces animal heat stress, or when moderate shade keeps cool-season forage greener in hot summers. It falls below one when canopy closure starves forage of light. In general, forage production declines as canopy cover rises, so managers aim for a canopy that is open enough to support grazing while still providing shade and tree growth.</p>
+<p>A land equivalent ratio above one means the integrated system is more productive than growing trees and pasture separately. This happens when trees use deeper water and nutrients, when shade reduces animal heat stress, or when moderate shade keeps cool season forage greener in hot summers. It falls below one when canopy closure starves forage of light. In general, forage production declines as canopy cover rises, so managers aim for a canopy that is open enough to support grazing while still providing shade and tree growth.</p>
 
-<h3>Cash-Flow Structure</h3>
+<h3>Cash Flow Structure</h3>
 <table>
 <thead><tr><th>Enterprise</th><th>Timing of returns</th><th>Risk profile</th></tr></thead>
 <tbody>
 <tr><td>Livestock</td><td>Annual or more frequent</td><td>Price and weather volatility</td></tr>
 <tr><td>Nut or fruit crops</td><td>Begin after several years</td><td>Yield variability, labor peaks</td></tr>
-<tr><td>Timber</td><td>Decades, with occasional thinning income</td><td>Long-term price uncertainty</td></tr>
+<tr><td>Timber</td><td>Decades, with occasional thinning income</td><td>Long term price uncertainty</td></tr>
 <tr><td>Carbon or ecosystem payments</td><td>Depends on program</td><td>Policy and verification risk</td></tr>
 </tbody>
 </table>
-<p>Because establishment costs come early and timber revenue comes late, net present value is very sensitive to the discount rate. In words: the more a farmer values money now over money later, the less attractive a decades-long timber payoff becomes. Annual livestock income is what keeps the system viable through establishment.</p>
+<p>Because establishment costs come early and timber revenue comes late, net present value is very sensitive to the discount rate. In words: the more a farmer values money now over money later, the less attractive a decades long timber payoff becomes. Annual livestock income is what keeps the system viable through establishment.</p>
 
 <h3>Carbon Accounting</h3>
 <p>Silvopasture generally stores more carbon than open pasture because it adds woody biomass, and may also increase soil carbon, although soil responses vary with climate, soil type and prior land use. Converting forest to silvopasture by heavy thinning, in contrast, can release carbon. Credible estimates therefore need a clear baseline: what would the land be without the project?</p>
@@ -165,14 +165,14 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Silvopasture Policy, Adoption Barriers and Scaling</h2>
-<p>Silvopasture is frequently cited as one of the more promising land-based climate solutions because it adds trees without removing land from food production. Yet adoption remains modest in many regions. At the graduate level, the question is why, and what combination of policy, finance, knowledge systems and markets could change that.</p>
+<p>Silvopasture is frequently cited as one of the more promising land based climate solutions because it adds trees without removing land from food production. Yet adoption remains modest in many regions. At the graduate level, the question is why, and what combination of policy, finance, knowledge systems and markets could change that.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Adoption barrier:</strong> any economic, institutional, social or technical factor that prevents farmers from taking up a practice</li>
 <li><strong>Establishment gap:</strong> the period after planting when costs are high and tree benefits have not yet arrived</li>
 <li><strong>Land tenure security:</strong> the confidence a land user has in their right to keep using the land into the future</li>
-<li><strong>Cost-share program:</strong> a public scheme that pays part of the cost of installing a conservation practice</li>
+<li><strong>Cost share program:</strong> a public scheme that pays part of the cost of installing a conservation practice</li>
 <li><strong>Technical assistance:</strong> expert guidance on design and management provided to land managers</li>
 <li><strong>Policy silo:</strong> a situation where forestry and agriculture rules are separate and do not recognize integrated systems</li>
 </ul>
@@ -183,11 +183,11 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Barrier</th><th>Example</th><th>Possible response</th></tr></thead>
 <tbody>
-<tr><td>Upfront cost</td><td>Tree stock, protection, fencing</td><td>Cost-share and low-interest loans</td></tr>
-<tr><td>Establishment gap</td><td>Years before shade or tree income</td><td>Multi-year payments, bridge finance</td></tr>
+<tr><td>Upfront cost</td><td>Tree stock, protection, fencing</td><td>Cost share and low interest loans</td></tr>
+<tr><td>Establishment gap</td><td>Years before shade or tree income</td><td>Multiyear payments, bridge finance</td></tr>
 <tr><td>Policy silos</td><td>Land classification conflicts</td><td>Explicit recognition of agroforestry in rules</td></tr>
-<tr><td>Tenure</td><td>Short-term leases</td><td>Long-term leases, tree tenure agreements</td></tr>
-<tr><td>Knowledge</td><td>Few cross-trained advisers</td><td>Demonstration farms, peer networks</td></tr>
+<tr><td>Tenure</td><td>Short term leases</td><td>Long term leases, tree tenure agreements</td></tr>
+<tr><td>Knowledge</td><td>Few cross trained advisers</td><td>Demonstration farms, peer networks</td></tr>
 <tr><td>Markets</td><td>Small, scattered timber volumes</td><td>Cooperatives and aggregation</td></tr>
 </tbody>
 </table>
@@ -205,17 +205,17 @@ const expansion: ModuleExpansion = {
 <li>Align forestry and agriculture rules so integrated land is not penalized.</li>
 <li>Build technical assistance capacity and peer networks.</li>
 <li>Monitor carbon, livelihood and biodiversity outcomes against a baseline.</li>
-<li>Check who participates and adjust to reach under-served groups.</li>
+<li>Check who participates and adjust to reach under served groups.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Silvopasture System Dynamics</h2>
-<p>Silvopasture is a coupled system of long-lived trees, fast-responding forage and mobile animals, each operating on different time scales. Research seeks to understand how these components interact, how to optimize designs over decades, and how much climate benefit they provide. Progress is limited by long experimental timelines, site specificity and measurement challenges.</p>
+<p>Silvopasture is a coupled system of long lived trees, fast responding forage and mobile animals, each operating on different time scales. Research seeks to understand how these components interact, how to optimize designs over decades, and how much climate benefit they provide. Progress is limited by long experimental timelines, site specificity and measurement challenges.</p>
 
 <h3>Conceptual and Modeling Foundations</h3>
 <ul>
 <li><strong>Resource partitioning:</strong> the division of light, water and nutrients among trees and forage in space and time</li>
-<li><strong>Process-based model:</strong> a simulation that represents physiological mechanisms such as photosynthesis and water uptake to predict growth</li>
+<li><strong>Process based model:</strong> a simulation that represents physiological mechanisms such as photosynthesis and water uptake to predict growth</li>
 <li><strong>Light interception model:</strong> a method for estimating how much radiation a canopy captures and how much reaches the understory</li>
 <li><strong>Dynamic optimization:</strong> a mathematical approach for choosing decisions over time when today's choices affect future states</li>
 <li><strong>Microclimate:</strong> the local temperature, humidity and wind conditions created beneath and around trees</li>
@@ -226,13 +226,13 @@ const expansion: ModuleExpansion = {
 <p>Tree canopy develops over years, progressively shading forage. Forage responds within weeks to grazing and weather. Animals redistribute nutrients through dung and urine, often concentrating them near shade and water. These feedbacks create spatial heterogeneity: nutrient hotspots under trees, compaction near resting areas, and gradients in forage quality. Models that average across space miss these patterns, motivating spatially explicit approaches.</p>
 
 <h3>Optimization Challenges</h3>
-<p>Choosing tree density, spacing, thinning schedules and stocking rates is a multi-objective, dynamic problem. Early decisions about planting density constrain options for decades, and objectives such as forage yield, timber value, animal welfare and carbon storage peak at different canopy covers. Optimal paths depend strongly on discount rates and price assumptions, so robust rather than optimal strategies may be preferable under uncertainty.</p>
+<p>Choosing tree density, spacing, thinning schedules and stocking rates is a multiobjective, dynamic problem. Early decisions about planting density constrain options for decades, and objectives such as forage yield, timber value, animal welfare and carbon storage peak at different canopy covers. Optimal paths depend strongly on discount rates and price assumptions, so robust rather than optimal strategies may be preferable under uncertainty.</p>
 
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Long-term field trials</td><td>Direct measurement of interactions</td><td>Expensive, site-specific, slow</td></tr>
-<tr><td>Process-based agroforestry models</td><td>Explore designs and climates virtually</td><td>Require extensive calibration data</td></tr>
+<tr><td>Long term field trials</td><td>Direct measurement of interactions</td><td>Expensive, site specific, slow</td></tr>
+<tr><td>Process based agroforestry models</td><td>Explore designs and climates virtually</td><td>Require extensive calibration data</td></tr>
 <tr><td>Bioeconomic optimization</td><td>Integrates biology with cash flows</td><td>Sensitive to discount and price assumptions</td></tr>
 <tr><td>Remote sensing of canopy and forage</td><td>Scalable monitoring</td><td>Difficulty separating understory from canopy signals</td></tr>
 <tr><td>Animal sensor studies</td><td>Reveal behavior and space use</td><td>Linking behavior to productivity is complex</td></tr>
@@ -243,14 +243,14 @@ const expansion: ModuleExpansion = {
 <p>Silvopasture is often promoted for carbon storage, but estimates vary widely. Key debates include soil carbon responses, which differ by soil, climate and history; the baseline problem, since converting forest to silvopasture can be a net loss while converting degraded pasture is a gain; permanence, as timber harvest and fire can reverse gains; and whether livestock methane should be included in system boundaries. Albedo changes from adding dark canopy in snowy or arid regions may partially offset carbon gains, an effect rarely quantified at farm scale.</p>
 
 <h3>Adaptation Dimensions</h3>
-<p>Beyond mitigation, research examines adaptation: whether shade reduces heat stress enough to sustain production under hotter climates, and whether deeper-rooted trees improve drought resilience or instead compete more fiercely for scarce water. Results appear to depend on species pairing and rainfall regime, and generalizable rules are still emerging.</p>
+<p>Beyond mitigation, research examines adaptation: whether shade reduces heat stress enough to sustain production under hotter climates, and whether deeper rooted trees improve drought resilience or instead compete more fiercely for scarce water. Results appear to depend on species pairing and rainfall regime, and generalizable rules are still emerging.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term, multi-site trials with standardized measurement of carbon, yield and welfare.</li>
-<li>Coupled tree-forage-animal models validated across climates.</li>
+<li>Long term, multisite trials with standardized measurement of carbon, yield and welfare.</li>
+<li>Coupled tree forage animal models validated across climates.</li>
 <li>Robust design methods that hold up under climate and market uncertainty.</li>
-<li>Whole-system greenhouse gas accounting including methane, soil carbon and albedo.</li>
+<li>Whole system greenhouse gas accounting including methane, soil carbon and albedo.</li>
 <li>Integration of farmer and Indigenous knowledge into design and evaluation.</li>
 </ol>
 `,
@@ -281,7 +281,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Shade from trees helps animals stay cool and calm on hot days.',
         MIDDLE_SCHOOL: 'Silvopasture combines trees, forage plants and grazing animals and manages them as one system.',
         HIGH_SCHOOL: 'Wide spacing, pruning, thinning and moving animals often all reduce competition and protect trees.',
-        UNDERGRADUATE: 'Trees add a large above-ground carbon pool that open pasture lacks.',
+        UNDERGRADUATE: 'Trees add a large above ground carbon pool that open pasture lacks.',
         GRADUATE: 'During the establishment gap costs are high and shade or timber income has not yet appeared.',
         PHD: 'Because trees grow for decades, today\'s density and spacing decisions shape all later options.',
       },
@@ -337,7 +337,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Trees in a row block the wind and help keep animals warm in cold weather.',
         MIDDLE_SCHOOL: 'Agroforestry combines trees with crops or livestock; silvopasture is one type.',
         HIGH_SCHOOL: 'Browse is the woody plant material, like leaves and twigs, that animals nibble.',
-        UNDERGRADUATE: 'Discounting shrinks the value of far-off timber income relative to early costs.',
+        UNDERGRADUATE: 'Discounting shrinks the value of far off timber income relative to early costs.',
         GRADUATE: 'When land must be classed as either farm or forest, integrated land can lose eligibility or support.',
         PHD: 'Animal behavior creates spatial heterogeneity that averaged models smooth away.',
       },
@@ -366,7 +366,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Rotational grazing moves animals so grazed areas can rest and regrow.',
         HIGH_SCHOOL: 'Silvopasture can start by thinning woodland or by planting trees into pasture.',
         UNDERGRADUATE: 'Livestock produce income every year while trees are still growing.',
-        GRADUATE: 'Seeing a working system nearby builds confidence and practical know-how.',
+        GRADUATE: 'Seeing a working system nearby builds confidence and practical know how.',
         PHD: 'In snowy or arid areas, a dark canopy reflects less sunlight, which can offset some carbon benefits.',
       },
     },
@@ -392,7 +392,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Little trees take years to become big shade trees, but then they help for a long time.',
         MIDDLE_SCHOOL: 'A dense canopy blocks sunlight, so forage underneath grows poorly.',
-        HIGH_SCHOOL: 'Heat-stressed animals eat less and grow more slowly, which shade can help prevent.',
+        HIGH_SCHOOL: 'Heat stressed animals eat less and grow more slowly, which shade can help prevent.',
         UNDERGRADUATE: 'Carbon gains only make sense compared with what would have happened otherwise.',
         GRADUATE: 'Without careful design, tenants, smallholders and customary landholders can be left out.',
         PHD: 'Permanence asks whether stored soil carbon will stay put or be lost through disturbance or change.',

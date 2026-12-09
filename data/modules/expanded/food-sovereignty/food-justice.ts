@@ -32,7 +32,7 @@ const expansion: ModuleExpansion = {
 <li>Help collect cans and boxes of food for a food drive at school.</li>
 <li>Grow a small plant, like beans or herbs, in a pot and share what you grow.</li>
 <li>Never tease anyone about the food in their lunchbox. Every family's food is special.</li>
-<li>Ask a grown-up if there is a community garden near you that you can visit.</li>
+<li>Ask a grown up if there is a community garden near you that you can visit.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -40,11 +40,11 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Why Some Neighborhoods Lack Healthy Food</h2>
-<p>Two neighborhoods in the same city can have very different food. In one, families can walk to a supermarket with aisles of fresh produce. In another, the nearest options are gas stations, corner stores and fast-food restaurants. Food justice is the movement to understand why this happens and to change it, so that everyone has fair access to healthy, affordable and culturally meaningful food.</p>
+<p>Two neighborhoods in the same city can have very different food. In one, families can walk to a supermarket with aisles of fresh produce. In another, the nearest options are gas stations, corner stores and fast food restaurants. Food justice is the movement to understand why this happens and to change it, so that everyone has fair access to healthy, affordable and culturally meaningful food.</p>
 
 <h3>Key Vocabulary</h3>
 <ul>
-<li><strong>Food desert:</strong> an area, often low-income, where it is hard to reach a store that sells affordable healthy food</li>
+<li><strong>Food desert:</strong> an area, often low income, where it is hard to reach a store that sells affordable healthy food</li>
 <li><strong>Food swamp:</strong> an area where fast food and junk food outlets greatly outnumber places selling healthy food</li>
 <li><strong>Food insecurity:</strong> not having reliable access to enough nutritious food for an active, healthy life</li>
 <li><strong>Food access:</strong> how easily people can get food, based on distance, cost, transportation and time</li>
@@ -67,14 +67,14 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Why It Matters</h3>
-<p>When healthy food is hard to get, people are more likely to develop diet-related illnesses such as type 2 diabetes and heart disease. It also means families spend more time and money just to eat well. Food justice says these differences are unfair and can be fixed.</p>
+<p>When healthy food is hard to get, people are more likely to develop diet related illnesses such as type 2 diabetes and heart disease. It also means families spend more time and money just to eat well. Food justice says these differences are unfair and can be fixed.</p>
 
 <h3>Community Solutions</h3>
 <ul>
 <li>Community gardens and urban farms grow fresh food right in the neighborhood.</li>
 <li>Mobile markets bring fruits and vegetables to where people live.</li>
 <li>Programs that double the value of food benefits at farmers markets make produce more affordable.</li>
-<li>Community-owned grocery stores keep money and decisions in the neighborhood.</li>
+<li>Community owned grocery stores keep money and decisions in the neighborhood.</li>
 </ul>
 
 <h3>Try This</h3>
@@ -95,7 +95,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Causes Beyond Personal Choice</h3>
-<p>It is common to hear that people simply need to make healthier choices. But choices depend on options. Consider a parent working two jobs without a car, living where the nearest supermarket is several miles away. The choice is limited by store location, transit routes, time, cooking facilities and income. These conditions were shaped by history: discriminatory housing and lending practices concentrated poverty in certain neighborhoods, and retailers later closed stores or avoided opening them there. Food justice research consistently finds that low-income communities and communities of color are more likely to face limited access.</p>
+<p>It is common to hear that people simply need to make healthier choices. But choices depend on options. Consider a parent working two jobs without a car, living where the nearest supermarket is several miles away. The choice is limited by store location, transit routes, time, cooking facilities and income. These conditions were shaped by history: discriminatory housing and lending practices concentrated poverty in certain neighborhoods, and retailers later closed stores or avoided opening them there. Food justice research consistently finds that low income communities and communities of color are more likely to face limited access.</p>
 
 <h3>Charity, Security, Justice and Sovereignty</h3>
 <table>
@@ -103,7 +103,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Charity</td><td>Who is hungry today?</td><td>Food banks, soup kitchens</td><td>Meets urgent need but does not change root causes</td></tr>
 <tr><td>Food security</td><td>Does everyone have enough food?</td><td>Benefit programs, school meals</td><td>Can ignore who controls the system</td></tr>
-<tr><td>Food justice</td><td>Why are access and harms unequal?</td><td>Community organizing, policy change, local ownership</td><td>Requires long-term power building</td></tr>
+<tr><td>Food justice</td><td>Why are access and harms unequal?</td><td>Community organizing, policy change, local ownership</td><td>Requires long term power building</td></tr>
 <tr><td>Food sovereignty</td><td>Who controls the food system?</td><td>Land access, farmer and Indigenous rights</td><td>Faces strong economic and political resistance</td></tr>
 </tbody>
 </table>
@@ -111,7 +111,7 @@ const expansion: ModuleExpansion = {
 <h3>Justice Across the Whole Food Chain</h3>
 <p>Food justice is not only about shoppers. Farmworkers often face low wages, heat exposure and pesticide risks. Meatpacking and restaurant workers frequently have some of the lowest wages in the economy. Black, Indigenous and other farmers of color have lost large amounts of land over the past century through discrimination and unequal access to credit. A just food system considers everyone, from the field to the table.</p>
 
-<h3>Community-Led Solutions</h3>
+<h3>Community Led Solutions</h3>
 <ol>
 <li><strong>Urban farms and gardens</strong> grow produce, create jobs and build skills locally.</li>
 <li><strong>Cooperative grocery stores</strong> are owned by community members, keeping profits and decisions local.</li>
@@ -125,20 +125,20 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Structural Racism and the Food Justice Movement</h2>
-<p>Food justice emerged as a framework linking environmental justice, civil rights and anti-hunger work. It argues that unequal food outcomes are produced by social structures rather than by individual failings, and that remedies must address ownership, power and history as well as calories and nutrients. This lesson analyzes how those structures formed, how access is measured, and how movements have responded.</p>
+<p>Food justice emerged as a framework linking environmental justice, civil rights and antihunger work. It argues that unequal food outcomes are produced by social structures rather than by individual failings, and that remedies must address ownership, power and history as well as calories and nutrients. This lesson analyzes how those structures formed, how access is measured, and how movements have responded.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Structural racism:</strong> the cumulative effect of laws, policies and institutional practices that disadvantage racialized groups across generations</li>
 <li><strong>Redlining:</strong> the historical practice of rating neighborhoods as hazardous for lending, largely based on race, which restricted investment</li>
 <li><strong>Supermarket redlining:</strong> the tendency of large grocery chains to avoid or exit low-income and minority neighborhoods</li>
-<li><strong>Food apartheid:</strong> a framing that emphasizes deliberate, policy-driven segregation of food resources rather than natural scarcity</li>
+<li><strong>Food apartheid:</strong> a framing that emphasizes deliberate, policy driven segregation of food resources rather than natural scarcity</li>
 <li><strong>Retail food environment:</strong> the mix, location, pricing and quality of food outlets that residents can reach</li>
 <li><strong>Procedural justice:</strong> fairness in who participates in and controls decisions, distinct from fairness in outcomes</li>
 </ul>
 
 <h3>Historical Formation</h3>
-<p>In the United States, federal mapping of mortgage risk in the 1930s graded many Black and immigrant neighborhoods as hazardous. Combined with restrictive covenants, highway construction through urban neighborhoods and suburban subsidies, this concentrated disinvestment in specific areas. When supermarkets consolidated into larger formats after the mid twentieth century, many followed wealthier households to the suburbs. The result was a retail landscape in which neighborhoods with fewer resources also had fewer full-service grocers. Similar patterns of land dispossession affected Black farmers and Indigenous nations, reducing community control over food production itself.</p>
+<p>In the United States, federal mapping of mortgage risk in the 1930s graded many Black and immigrant neighborhoods as hazardous. Combined with restrictive covenants, highway construction through urban neighborhoods and suburban subsidies, this concentrated disinvestment in specific areas. When supermarkets consolidated into larger formats after the mid twentieth century, many followed wealthier households to the suburbs. The result was a retail landscape in which neighborhoods with fewer resources also had fewer full service grocers. Similar patterns of land dispossession affected Black farmers and Indigenous nations, reducing community control over food production itself.</p>
 
 <h3>Measuring Access</h3>
 <p>Researchers combine several types of indicators, each with strengths and blind spots:</p>
@@ -155,7 +155,7 @@ const expansion: ModuleExpansion = {
 <p>A key analytical lesson is that proximity alone is a weak predictor of diet. Studies of new supermarkets opening in underserved areas have often found modest changes in eating patterns, suggesting that price, income, time, habits and cultural fit matter as much as distance.</p>
 
 <h3>Movement Strategies</h3>
-<p>Food justice organizations typically combine direct provision with structural change. Common strategies include community-owned enterprises, land trusts for urban growers, worker organizing among farm and food workers, and campaigns on wages, benefits and school food. Many groups emphasize leadership by those most affected, consistent with the environmental justice principle that communities should speak for themselves.</p>
+<p>Food justice organizations typically combine direct provision with structural change. Common strategies include community owned enterprises, land trusts for urban growers, worker organizing among farm and food workers, and campaigns on wages, benefits and school food. Many groups emphasize leadership by those most affected, consistent with the environmental justice principle that communities should speak for themselves.</p>
 
 <h3>Analytical Checklist</h3>
 <ol>
@@ -168,20 +168,20 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Food Justice Frameworks, Organizing and Policy Change</h2>
-<p>At the graduate level, food justice is examined as a field of practice: a set of frameworks that guide organizations, a repertoire of organizing strategies, and an arena of policy contestation. The central tension is between ameliorative interventions that improve conditions within the existing system and transformative interventions that shift ownership and decision-making power. Effective practitioners learn to evaluate where a given program sits on that spectrum.</p>
+<p>At the graduate level, food justice is examined as a field of practice: a set of frameworks that guide organizations, a repertoire of organizing strategies, and an arena of policy contestation. The central tension is between ameliorative interventions that improve conditions within the existing system and transformative interventions that shift ownership and decision making power. Effective practitioners learn to evaluate where a given program sits on that spectrum.</p>
 
 <h3>Frameworks in Use</h3>
 <ul>
-<li><strong>Distributive justice:</strong> fairness in how benefits such as healthy food and burdens such as diet-related disease are allocated</li>
+<li><strong>Distributive justice:</strong> fairness in how benefits such as healthy food and burdens such as diet related disease are allocated</li>
 <li><strong>Recognition justice:</strong> respect for the identities, cultures and knowledge of affected groups in program design</li>
 <li><strong>Community food security:</strong> a planning approach seeking safe, culturally acceptable, nutritious food for all through a sustainable system that maximizes self-reliance</li>
 <li><strong>Food policy council:</strong> a body of stakeholders that advises governments on food system issues and coordinates local action</li>
-<li><strong>Power mapping:</strong> an organizing tool that identifies decision-makers, their interests and the relationships that influence them</li>
+<li><strong>Power mapping:</strong> an organizing tool that identifies decision makers, their interests and the relationships that influence them</li>
 <li><strong>Community wealth building:</strong> a strategy that retains economic value locally through cooperative and community ownership</li>
 </ul>
 
 <h3>Organizing Strategies</h3>
-<p>Organizing differs from service delivery in that it builds collective capacity to change decisions. Typical approaches include base-building in affected neighborhoods, leadership development, coalition formation across labor, health and environmental groups, and targeted campaigns. A campaign might seek zoning reform to permit urban agriculture, municipal procurement rules favoring local and minority-owned producers, or higher wages for food workers. Organizers often pair an immediate, winnable demand with a longer-term vision so that victories build momentum.</p>
+<p>Organizing differs from service delivery in that it builds collective capacity to change decisions. Typical approaches include base building in affected neighborhoods, leadership development, coalition formation across labor, health and environmental groups, and targeted campaigns. A campaign might seek zoning reform to permit urban agriculture, municipal procurement rules favoring local and minority owned producers, or higher wages for food workers. Organizers often pair an immediate, winnable demand with a longer term vision so that victories build momentum.</p>
 
 <h3>Policy Levers</h3>
 <table>
@@ -194,13 +194,13 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Economics and Equity Trade-offs</h3>
+<h3>Economics and Equity Trade offs</h3>
 <p>Healthy food financing initiatives use grants and loans to attract grocers to underserved areas. They can create jobs and access, but outcomes depend on pricing, hiring and ownership. A chain store may leave if margins disappoint, while a cooperative may struggle with startup capital. Similarly, nutrition incentives increase produce purchases among participants, yet their reach depends on retailer participation and funding stability. Evaluators should ask who captures the economic value of an intervention and whether it builds lasting local capacity.</p>
 
 <h3>Institutional Barriers</h3>
 <ul>
 <li>Fragmented jurisdiction: food crosses agriculture, health, planning, labor and education agencies.</li>
-<li>Short grant cycles that reward measurable outputs over long-term power building.</li>
+<li>Short grant cycles that reward measurable outputs over long term power building.</li>
 <li>Philanthropic and government funders setting agendas that may not match community priorities.</li>
 <li>Limited data on informal food economies, cultural foods and worker conditions.</li>
 </ul>
@@ -225,16 +225,16 @@ const expansion: ModuleExpansion = {
 <li><strong>Racial capitalism:</strong> a framework holding that economic systems have historically developed through racial hierarchy and differential exploitation</li>
 <li><strong>Spatial mismatch:</strong> a gap between where people live and where resources such as jobs or food retail are located</li>
 <li><strong>Transformative change:</strong> shifts in ownership, governance and values that alter the structure of a system rather than its margins</li>
-<li><strong>Community-based participatory research:</strong> research in which affected communities share power over questions, methods, interpretation and use of findings</li>
+<li><strong>Community based participatory research:</strong> research in which affected communities share power over questions, methods, interpretation and use of findings</li>
 </ul>
 
 <h3>Methodological Debates</h3>
-<p>Early food desert research relied on geographic information systems and distance metrics. Critics argued these approaches reduce food access to proximity and implicitly prescribe supermarket siting as the solution. Subsequent work introduced activity-space methods tracking where people actually shop, ethnographic studies of food practices, and quasi-experimental designs evaluating store openings and policy changes. Causal identification remains difficult: neighborhoods that receive interventions differ systematically from those that do not, and diet outcomes are influenced by many factors operating over long time scales.</p>
+<p>Early food desert research relied on geographic information systems and distance metrics. Critics argued these approaches reduce food access to proximity and implicitly prescribe supermarket siting as the solution. Subsequent work introduced activity space methods tracking where people actually shop, ethnographic studies of food practices, and quasi experimental designs evaluating store openings and policy changes. Causal identification remains difficult: neighborhoods that receive interventions differ systematically from those that do not, and diet outcomes are influenced by many factors operating over long time scales.</p>
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Spatial accessibility models</td><td>Scalable, comparable across regions</td><td>Assume nearest-store behavior and ignore cultural fit</td></tr>
-<tr><td>Natural experiments</td><td>Stronger causal claims</td><td>Rare, context-specific, small samples</td></tr>
+<tr><td>Spatial accessibility models</td><td>Scalable, comparable across regions</td><td>Assume nearest store behavior and ignore cultural fit</td></tr>
+<tr><td>Natural experiments</td><td>Stronger causal claims</td><td>Rare, context specific, small samples</td></tr>
 <tr><td>Ethnography</td><td>Rich understanding of meaning and practice</td><td>Limited generalizability</td></tr>
 <tr><td>Participatory action research</td><td>Builds capacity, aligns with justice goals</td><td>Tensions with academic timelines and publication norms</td></tr>
 <tr><td>Mixed methods</td><td>Triangulation across scales</td><td>Demanding integration of different epistemologies</td></tr>
@@ -242,13 +242,13 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Intersectional Analysis in Practice</h3>
-<p>Intersectional research resists treating race or income as single variables to be controlled. Instead, it examines how, for example, single mothers of color in low-wage service jobs face compounded time poverty, transport constraints and stigma in benefit systems. Quantitative researchers increasingly model interaction effects and use multilevel designs, while qualitative scholars foreground lived experience. A methodological challenge is avoiding a proliferation of categories that obscures the structures producing them.</p>
+<p>Intersectional research resists treating race or income as single variables to be controlled. Instead, it examines how, for example, single mothers of color in low wage service jobs face compounded time poverty, transport constraints and stigma in benefit systems. Quantitative researchers increasingly model interaction effects and use multilevel designs, while qualitative scholars foreground lived experience. A methodological challenge is avoiding a proliferation of categories that obscures the structures producing them.</p>
 
 <h3>Contested Questions</h3>
 <ol>
-<li>Do alternative food initiatives such as farmers markets and community-supported agriculture serve the communities food justice centers, or do they reflect the preferences of more privileged groups?</li>
+<li>Do alternative food initiatives such as farmers markets and community supported agriculture serve the communities food justice centers, or do they reflect the preferences of more privileged groups?</li>
 <li>Can food justice be achieved through market mechanisms, or does it require decommodification of food and land?</li>
-<li>How should researchers reconcile food justice, which often centers urban consumers, with food sovereignty, which centers producers and Indigenous self-determination?</li>
+<li>How should researchers reconcile food justice, which often centers urban consumers, with food sovereignty, which centers producers and Indigenous self determination?</li>
 <li>What counts as success: dietary change, health outcomes, wealth building, political power or cultural continuity?</li>
 </ol>
 
@@ -256,7 +256,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li>Longitudinal studies linking land and asset ownership to community food outcomes.</li>
 <li>Comparative research across countries with different welfare regimes and food retail structures.</li>
-<li>Labor-centered analysis integrating farm, processing, retail and gig delivery workers.</li>
+<li>Labor centered analysis integrating farm, processing, retail and gig delivery workers.</li>
 <li>Climate justice and food justice intersections, including heat exposure and disaster recovery.</li>
 <li>Research ethics and data sovereignty when studying marginalized communities.</li>
 </ul>
@@ -289,7 +289,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Food justice means making food fair so everyone can get healthy food they like and can afford.',
-        MIDDLE_SCHOOL: 'Food deserts are areas, often low-income, where reaching affordable healthy food is difficult.',
+        MIDDLE_SCHOOL: 'Food deserts are areas, often low income, where reaching affordable healthy food is difficult.',
         HIGH_SCHOOL: 'Choices depend on options, and options are shaped by stores, transit, income and past discrimination.',
         UNDERGRADUATE: 'Lending discrimination and later supermarket exits concentrated disinvestment in specific neighborhoods.',
         GRADUATE: 'Organizing develops leaders and coalitions to win changes in policy and ownership.',
@@ -301,7 +301,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a community garden?',
         MIDDLE_SCHOOL: 'What is a food swamp?',
-        HIGH_SCHOOL: 'What is the main limitation of a charity-only approach to hunger?',
+        HIGH_SCHOOL: 'What is the main limitation of a charity only approach to hunger?',
         UNDERGRADUATE: 'Why is distance to the nearest supermarket a weak measure on its own?',
         GRADUATE: 'What is a food policy council?',
         PHD: 'What is a common critique of early GIS-based food desert research?',
@@ -392,19 +392,19 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['A place that collects food and shares it with people who need help', 'A bank that stores money in boxes of cereal', 'A place where food is thrown away', 'A store that only sells to adults'],
-        MIDDLE_SCHOOL: ['Diet-related illnesses such as type 2 diabetes and heart disease', 'Broken bones from sports', 'Sunburn', 'Catching a cold from rain'],
+        MIDDLE_SCHOOL: ['Diet related illnesses such as type 2 diabetes and heart disease', 'Broken bones from sports', 'Sunburn', 'Catching a cold from rain'],
         HIGH_SCHOOL: ['Is owned by community members and keeps profits and decisions local', 'Is owned by a distant corporation', 'Only sells imported luxury goods', 'Refuses to sell fresh food'],
         UNDERGRADUATE: ['The tendency of large grocery chains to avoid or leave low-income and minority neighborhoods', 'Painting supermarket floors red', 'A loan program for farmers', 'A law requiring stores in every block'],
         GRADUATE: ['Retaining economic value locally through cooperative and community ownership', 'Selling community land to outside investors', 'Eliminating local businesses', 'Raising taxes only on residents'],
-        PHD: ['Labor-centered analysis across farm, processing, retail and delivery workers', 'Stopping all comparison across countries', 'Ignoring climate impacts on food', 'Studying only supermarket logos'],
+        PHD: ['Labor centered analysis across farm, processing, retail and delivery workers', 'Stopping all comparison across countries', 'Ignoring climate impacts on food', 'Studying only supermarket logos'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Food banks collect donated food and share it with families who need a little help.',
-        MIDDLE_SCHOOL: 'Limited access to healthy food is linked to diet-related diseases like diabetes and heart disease.',
-        HIGH_SCHOOL: 'Co-ops are owned by members, so profits and decisions stay with the community.',
+        MIDDLE_SCHOOL: 'Limited access to healthy food is linked to diet related diseases like diabetes and heart disease.',
+        HIGH_SCHOOL: 'Cooperatives are owned by members, so profits and decisions stay with the community.',
         UNDERGRADUATE: 'Supermarket redlining describes chains avoiding or exiting certain neighborhoods.',
-        GRADUATE: 'Community wealth building keeps ownership and value in the community through co-ops and similar models.',
+        GRADUATE: 'Community wealth building keeps ownership and value in the community through cooperatives and similar models.',
         PHD: 'The lesson lists labor-centered analysis across the whole food chain as an open direction.',
       },
     },

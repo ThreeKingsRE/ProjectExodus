@@ -53,7 +53,7 @@ const STEPS = [
     icon: Eye,
     gradient: 'from-violet-500 via-purple-400 to-fuchsia-500',
     color: 'text-violet-400',
-    description: 'Add sub-projects and a theme'
+    description: 'Add subprojects and a theme'
   },
   {
     id: 4,
@@ -698,9 +698,9 @@ export default function NewProjectPage() {
             <div className="max-w-5xl mx-auto flex items-start gap-3">
               <Sparkles className="w-5 h-5 mt-0.5 shrink-0 text-[var(--primary)]" />
               <div className="flex-1 text-sm">
-                <span className="font-bold">Sage pre-filled this for you. </span>
+                <span className="font-bold">Sage prefilled this for you. </span>
                 <span className="text-theme-muted">{sageNotes}</span>
-                <span className="text-theme-muted"> Review every field — anything you change overrides her draft.</span>
+                <span className="text-theme-muted"> Review every field, anything you change overrides her draft.</span>
               </div>
               {sageDraftId && (
                 <button
@@ -1058,7 +1058,7 @@ export default function NewProjectPage() {
 
                         <label className="flex items-start gap-3 rounded-xl border-2 border-[var(--border)] p-4">
                           <input type="checkbox" checked={allowPublicView && visibility === 'PUBLIC'} disabled={visibility !== 'PUBLIC'} onChange={event => setAllowPublicView(event.target.checked)} className="mt-1 h-4 w-4" />
-                          <span><strong className="block text-sm">Show the overview to everyone</strong><span className="mt-1 block text-xs leading-5 text-theme-muted">Anyone with the link, account or not, can read your overview, story and updates and take your survey. Discussions, research, documents, and team tools stay behind sign-in. Public initiatives only.</span></span>
+                          <span><strong className="block text-sm">Show the overview to everyone</strong><span className="mt-1 block text-xs leading-5 text-theme-muted">Anyone with the link, account or not, can read your overview, story and updates and take your survey. Discussions, research, documents, and team tools stay behind sign in. Public initiatives only.</span></span>
                         </label>
 
                         {/* Category */}
@@ -1097,7 +1097,7 @@ export default function NewProjectPage() {
                             onChange={(e) => setParentProjectId(e.target.value || null)}
                             className="w-full px-3 py-2 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold focus:border-theme-primary focus:outline-none"
                           >
-                            <option value="">None - Top-level project</option>
+                            <option value="">None, Top level project</option>
                             {loadingProjects ? (
                               <option disabled>Loading...</option>
                             ) : (
@@ -1495,10 +1495,10 @@ export default function NewProjectPage() {
                             <CardContent className="p-6 text-center">
                               <Network className="w-12 h-12 mx-auto mb-3 text-theme-muted opacity-50" />
                               <p className="text-sm font-bold text-[var(--foreground)] mb-1">
-                                No nodes yet - start mapping!
+                                No nodes yet, start mapping!
                               </p>
                               <p className="text-xs text-theme-muted leading-relaxed">
-                                Add your first node to begin visualizing your project. This is optional - you can skip this step and create your mind map after launch.
+                                Add your first node to begin visualizing your project. This is optional. You can skip this step and create your mind map after launch.
                               </p>
                             </CardContent>
                           </Card>
@@ -1670,7 +1670,7 @@ export default function NewProjectPage() {
                                 <span className="font-bold text-emerald-600 dark:text-emerald-400">
                                   {mindMapNodes.length} node{mindMapNodes.length !== 1 ? 's' : ''}
                                   {mindMapConnections.length > 0 && ` and ${mindMapConnections.length} connection${mindMapConnections.length !== 1 ? 's' : ''}`} added.
-                                </span> After launching your project, you can expand this mind map with your team, add more connections, and collaborate in real-time!
+                                </span> After launching your project, you can expand this mind map with your team, add more connections, and collaborate in real time!
                               </p>
                             </div>
                           </div>
@@ -1708,7 +1708,7 @@ export default function NewProjectPage() {
                             <div className="min-w-0">
                               <p className="font-bold text-sm">Enable Discussions</p>
                               <p className="text-[10px] text-theme-muted mt-0.5">
-                                Chat and collaborate in real-time
+                                Chat and collaborate in real time
                               </p>
                             </div>
                           </label>
@@ -1790,9 +1790,9 @@ export default function NewProjectPage() {
                             onChange={(e) => setProjectStatus(e.target.value)}
                             className="w-full px-3 py-2 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-sm font-semibold focus:border-theme-primary focus:outline-none"
                           >
-                            <option value="PLANNING">Planning - Still organizing</option>
-                            <option value="ACTIVE">Active - Ready to go!</option>
-                            <option value="COMPLETED">Completed - Already finished</option>
+                            <option value="PLANNING">Planning, Still organizing</option>
+                            <option value="ACTIVE">Active, Ready to go!</option>
+                            <option value="COMPLETED">Completed, Already finished</option>
                           </select>
                         </div>
 

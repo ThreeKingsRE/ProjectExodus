@@ -61,7 +61,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Words</h3>
 <ul>
 <li><strong>Marine energy:</strong> electricity produced from waves, tides, currents or ocean heat</li>
-<li><strong>Wave energy converter:</strong> a device that captures the up-and-down or back-and-forth motion of waves</li>
+<li><strong>Wave energy converter:</strong> a device that captures the up and down or back and forth motion of waves</li>
 <li><strong>Tidal current:</strong> the horizontal flow of seawater as tides rise and fall</li>
 <li><strong>Barrage:</strong> a dam-like wall built across an estuary to capture tidal energy</li>
 <li><strong>OTEC:</strong> a way of making electricity from the temperature difference between warm and cold seawater</li>
@@ -91,10 +91,10 @@ const expansion: ModuleExpansion = {
 <li><strong>Point absorber:</strong> a floating buoy that moves up and down relative to a fixed or slower-moving base</li>
 <li><strong>Oscillating water column:</strong> a partly submerged chamber where rising and falling water pushes air through a turbine</li>
 <li><strong>Attenuator:</strong> a long, jointed floating structure that flexes as waves pass along its length</li>
-<li><strong>Overtopping device:</strong> a structure that lets waves spill into a raised reservoir, then drains the water back through low-head turbines</li>
+<li><strong>Overtopping device:</strong> a structure that lets waves spill into a raised reservoir, then drains the water back through low head turbines</li>
 <li><strong>Oscillating surge converter:</strong> a hinged flap near the seabed that rocks back and forth with wave surge</li>
 </ul>
-<p>Many devices use a power take-off system, such as hydraulics or a direct-drive generator, to convert slow, irregular motion into steady electricity.</p>
+<p>Many devices use a power take off system, such as hydraulics or a direct drive generator, to convert slow, irregular motion into steady electricity.</p>
 
 <h3>Tidal Energy</h3>
 <p>Tides are driven by gravity and are predictable years in advance. Tidal range systems, such as barrages, use the height difference between high and low water. Tidal stream systems use the speed of the current. Because water is far denser than air, a tidal turbine can be much smaller than a wind turbine of similar power. Only a handful of locations worldwide have very strong tidal currents or very large tidal ranges, which limits where tidal energy can be built.</p>
@@ -109,11 +109,11 @@ const expansion: ModuleExpansion = {
 <tr><td>Tidal barrage</td><td>Commercial, few sites</td><td>Highly predictable, long life</td><td>Large ecological change to estuaries</td></tr>
 <tr><td>Tidal stream</td><td>Early commercial</td><td>Predictable, compact turbines</td><td>Limited sites, harsh installation</td></tr>
 <tr><td>Wave energy</td><td>Demonstration</td><td>Large global resource</td><td>Storm survival, no standard design</td></tr>
-<tr><td>OTEC</td><td>Pilot plants</td><td>Steady, round-the-clock output</td><td>Low efficiency, high capital cost</td></tr>
+<tr><td>OTEC</td><td>Pilot plants</td><td>Steady, round the clock output</td><td>Low efficiency, high capital cost</td></tr>
 </tbody>
 </table>
 
-<h3>Trade-offs and Solutions</h3>
+<h3>Trade offs and Solutions</h3>
 <p>Ocean devices face corrosion, biofouling (marine growth on surfaces), extreme storm loads and costly maintenance at sea. Environmental questions include collision risk for marine animals, underwater noise during construction and changes to sediment movement. Developers respond with stronger materials, devices that can be towed to port for repair, careful monitoring and siting away from sensitive habitats. Ocean energy is especially promising for islands and remote coastal communities that currently rely on imported diesel.</p>
 `,
         UNDERGRADUATE: `
@@ -138,7 +138,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Resource</th><th>Variability type</th><th>Forecast horizon</th></tr></thead>
 <tbody>
-<tr><td>Tidal</td><td>Periodic, follows lunar cycles and spring-neap variation</td><td>Years, with high accuracy</td></tr>
+<tr><td>Tidal</td><td>Periodic, follows lunar cycles and spring neap variation</td><td>Years, with high accuracy</td></tr>
 <tr><td>Wave</td><td>Stochastic but smoother than wind, lagging distant storms</td><td>Days, with good skill</td></tr>
 <tr><td>OTEC</td><td>Nearly constant, slight seasonal changes</td><td>Effectively baseload</td></tr>
 </tbody>
@@ -146,11 +146,11 @@ const expansion: ModuleExpansion = {
 <p>This variability profile is a key value argument. Tidal output is predictable, and wave output is often less correlated with solar, so ocean energy can diversify a renewable portfolio and reduce balancing needs.</p>
 
 <h3>Deployment Challenges</h3>
-<p>Cost drivers include structural mass needed for survivability, marine operations requiring specialized vessels and calm weather windows, subsea cables and grid connection, and consenting processes. Wave energy has not converged on a dominant design, which prevents the economies of scale and learning that drove down wind and solar costs. Tidal stream is closer to convergence around horizontal-axis turbines.</p>
+<p>Cost drivers include structural mass needed for survivability, marine operations requiring specialized vessels and calm weather windows, subsea cables and grid connection, and consenting processes. Wave energy has not converged on a dominant design, which prevents the economies of scale and learning that drove down wind and solar costs. Tidal stream is closer to convergence around horizontal axis turbines.</p>
 
 <h3>Applied Method: Screening a Site</h3>
 <ol>
-<li>Characterize the resource with multi-year wave or current data, including extremes.</li>
+<li>Characterize the resource with multiyear wave or current data, including extremes.</li>
 <li>Match device type to the resource, considering water depth and seabed conditions.</li>
 <li>Estimate annual energy from the device power matrix or power curve and resource statistics.</li>
 <li>Assess grid distance, port access and available installation vessels.</li>
@@ -186,17 +186,17 @@ const expansion: ModuleExpansion = {
 <tr><td>Barrage impoundment</td><td>Estuarine habitats, migratory fish</td><td>Well documented and potentially large</td></tr>
 </tbody>
 </table>
-<p>The central governance challenge is that the main uncertainties concern large arrays that do not yet exist. Requiring certainty before consenting creates a catch-22. Staged, adaptive approaches allow learning while limiting risk.</p>
+<p>The central governance challenge is that the main uncertainties concern large arrays that do not yet exist. Requiring certainty before consenting creates a catch 22. Staged, adaptive approaches allow learning while limiting risk.</p>
 
 <h3>Technology Readiness and Policy Design</h3>
-<p>Most wave technologies sit at mid readiness levels, while tidal stream has reached early commercial arrays. Policy instruments must match maturity: grant funding and test centers for early stages, revenue support and ring-fenced auctions for pre-commercial arrays, and competitive procurement only once costs have fallen. Exposing immature technologies directly to competition with mature offshore wind usually means they never win contracts and never learn.</p>
+<p>Most wave technologies sit at mid readiness levels, while tidal stream has reached early commercial arrays. Policy instruments must match maturity: grant funding and test centers for early stages, revenue support and ring fenced auctions for precommercial arrays, and competitive procurement only once costs have fallen. Exposing immature technologies directly to competition with mature offshore wind usually means they never win contracts and never learn.</p>
 
 <h3>Economics and Value</h3>
 <p>Levelized cost comparisons understate system value. Predictable tidal output and wave output that is less correlated with solar can lower balancing costs. For islands, the relevant benchmark is often expensive imported diesel, not mainland wholesale prices, and energy security has value beyond cost per unit.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Locate projects through marine spatial planning with early stakeholder and rights-holder engagement.</li>
+<li>Locate projects through marine spatial planning with early stakeholder and rights holder engagement.</li>
 <li>Match policy support to technology readiness and set clear progression milestones.</li>
 <li>Use staged consenting with monitoring, thresholds and agreed responses.</li>
 <li>Value system benefits such as predictability and portfolio diversity.</li>
@@ -209,17 +209,17 @@ const expansion: ModuleExpansion = {
 
 <h3>Hydrodynamic Modeling Methods</h3>
 <ul>
-<li><strong>Linear potential flow:</strong> frequency-domain models assuming small motions and inviscid flow, computationally cheap and widely used for early design</li>
+<li><strong>Linear potential flow:</strong> frequency domain models assuming small motions and inviscid flow, computationally cheap and widely used for early design</li>
 <li><strong>Boundary element method:</strong> numerical technique that computes added mass, radiation damping and excitation forces on a body surface</li>
-<li><strong>Cummins equation:</strong> time-domain formulation that includes memory effects of radiated waves, enabling nonlinear control and power take-off modeling</li>
+<li><strong>Cummins equation:</strong> time domain formulation that includes memory effects of radiated waves, enabling nonlinear control and power take off modeling</li>
 <li><strong>Computational fluid dynamics:</strong> solving the full fluid equations to capture viscous effects, wave breaking and slamming at high computational cost</li>
-<li><strong>Spectral wave models:</strong> phase-averaged models representing sea states by energy spectra across frequency and direction</li>
+<li><strong>Spectral wave models:</strong> phase averaged models representing sea states by energy spectra across frequency and direction</li>
 <li><strong>Blade element momentum theory:</strong> a standard method for estimating tidal turbine rotor loads and performance</li>
 </ul>
-<p>A recurring methodological issue is validity range. Linear models perform well in moderate seas but break down for large motions that controlled devices are designed to achieve, which is precisely where power capture is greatest. Mid-fidelity approaches that add nonlinear Froude-Krylov forces or viscous drag terms try to bridge the gap.</p>
+<p>A recurring methodological issue is validity range. Linear models perform well in moderate seas but break down for large motions that controlled devices are designed to achieve, which is precisely where power capture is greatest. Mid fidelity approaches that add nonlinear Froude Krylov forces or viscous drag terms try to bridge the gap.</p>
 
 <h3>Control and Resonance</h3>
-<p>A wave energy converter absorbs most power near resonance, yet real seas are broadband. Control strategies such as reactive control and latching attempt to widen the effective bandwidth by adjusting power take-off forces in real time. Optimal control requires short-term wave prediction and must respect motion and force constraints. Model predictive control is an active research area, with debates over robustness to model error and the energy cost of reactive power flow.</p>
+<p>A wave energy converter absorbs most power near resonance, yet real seas are broadband. Control strategies such as reactive control and latching attempt to widen the effective bandwidth by adjusting power take off forces in real time. Optimal control requires short term wave prediction and must respect motion and force constraints. Model predictive control is an active research area, with debates over robustness to model error and the energy cost of reactive power flow.</p>
 
 <h3>Array Interactions</h3>
 <p>In an array, each device radiates and scatters waves that alter the field seen by its neighbors. Interactions can be constructive or destructive depending on spacing, wave direction and frequency, quantified by an interaction factor. For tidal arrays, wake recovery and blockage effects govern layout, and in constrained channels the extractable resource is limited by the back effect of turbines on the flow itself. Upscaling from single devices to arrays is therefore not linear.</p>
@@ -230,8 +230,8 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Submergence or detuning</td><td>Reduce exposure during storms</td><td>Reliability of the transition itself</td></tr>
 <tr><td>Compliant mooring</td><td>Allow motion to limit peak loads</td><td>Fatigue and snap loads in synthetic lines</td></tr>
-<tr><td>Extreme value analysis</td><td>Estimate design loads from limited data</td><td>Tail uncertainty and joint wave-current extremes</td></tr>
-<tr><td>Reliability-based design</td><td>Optimize for target failure probability</td><td>Sparse component failure data</td></tr>
+<tr><td>Extreme value analysis</td><td>Estimate design loads from limited data</td><td>Tail uncertainty and joint wave current extremes</td></tr>
+<tr><td>Reliability based design</td><td>Optimize for target failure probability</td><td>Sparse component failure data</td></tr>
 </tbody>
 </table>
 
@@ -240,8 +240,8 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Coupled hydrodynamic, control and power take-off co-design rather than sequential optimization.</li>
-<li>Validated mid-fidelity models for large-motion and extreme-load regimes.</li>
+<li>Coupled hydrodynamic, control and power take off codesign rather than sequential optimization.</li>
+<li>Validated mid fidelity models for large motion and extreme load regimes.</li>
 <li>Array layout optimization under directional, broadband seas and channel blockage.</li>
 <li>Probabilistic survivability methods with better treatment of tail uncertainty.</li>
 <li>Ecological models that scale individual animal encounter data to population effects.</li>
@@ -291,7 +291,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['A windmill on a hill', 'An underwater spinning machine pushed by moving tide water', 'A boat with sails', 'A floating beach ball'],
-        MIDDLE_SCHOOL: ['A floating buoy', 'A type of fishing net', 'A wall across an estuary that traps tide water and releases it through turbines', 'A deep cold-water pipe'],
+        MIDDLE_SCHOOL: ['A floating buoy', 'A type of fishing net', 'A wall across an estuary that traps tide water and releases it through turbines', 'A deep cold water pipe'],
         HIGH_SCHOOL: ['Water is much denser than air', 'Tides are always slower than wind', 'Tidal turbines have no blades', 'Salt water is lighter than air'],
         UNDERGRADUATE: ['Linearly', 'With the cube of speed', 'It does not depend on speed', 'Inversely'],
         GRADUATE: ['It removes the need for any monitoring', 'It allows staged deployment with monitoring and agreed responses while uncertainties are resolved', 'It guarantees projects have no impacts', 'It avoids engaging communities'],
@@ -351,7 +351,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Electricity flowing through cables', 'Marine growth building up on device surfaces', 'Fish eating plastic', 'Waves breaking on a beach'],
         UNDERGRADUATE: ['It is predictable years in advance', 'It never varies at all', 'It produces most power at noon', 'It is cheaper than all other sources'],
         GRADUATE: ['Changes to estuarine habitats and migratory fish', 'Light pollution', 'Air emissions', 'Soil erosion inland'],
-        PHD: ['Viscous and power take-off behavior do not scale cleanly, causing scaling distortions', 'Tanks cannot make waves', 'Results are always identical to the open sea', 'They are more expensive than open-sea tests'],
+        PHD: ['Viscous and power take off behavior do not scale cleanly, causing scaling distortions', 'Tanks cannot make waves', 'Results are always identical to the open sea', 'They are more expensive than open sea tests'],
       },
       correctIndex: 1,
       explanation: {
@@ -386,7 +386,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Keeping beaches clean helps fish, seals, birds and whales stay healthy.',
         MIDDLE_SCHOOL: 'Ocean energy, especially tides, is predictable, which helps balance wind and solar power.',
         HIGH_SCHOOL: 'Islands and remote coasts often pay a lot for diesel, so local ocean energy can be valuable.',
-        UNDERGRADUATE: 'Without design convergence, wave energy cannot benefit from mass production and learning-by-doing.',
+        UNDERGRADUATE: 'Without design convergence, wave energy cannot benefit from mass production and learning by doing.',
         GRADUATE: 'On islands, ocean energy competes with costly diesel, not mainland wholesale electricity.',
         PHD: 'In channels, turbines alter the flow, so the extractable resource depends on wake and blockage effects.',
       },

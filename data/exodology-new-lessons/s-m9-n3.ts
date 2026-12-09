@@ -10,7 +10,7 @@ const lesson: NewExodologyLesson = {
 
 This lesson covers four elements of a sound scope: boundaries, assumptions, success criteria, and the position your plan takes on the response spectrum. It closes with guidance on writing a scope statement that others can review and challenge.
 
-A well-scoped plan is honest about its limits. It tells readers what has been left out and why, so that no one mistakes a partial plan for a complete one.`,
+A well scoped plan is honest about its limits. It tells readers what has been left out and why, so that no one mistakes a partial plan for a complete one.`,
 
     sections: [
       {
@@ -20,7 +20,7 @@ A well-scoped plan is honest about its limits. It tells readers what has been le
 For an Exodologist this has direct ethical consequences:
 
 - If your boundary covers only those who can exit, you will overlook the people to whom residual duty is owed.
-- If your time horizon ends when the exit is complete, you will miss post-exit precarity and the persistence of the alternatives.
+- If your time horizon ends when the exit is complete, you will miss postexit precarity and the persistence of the alternatives.
 - If you leave out effects beyond your region, you may export transition burdens to places your plan never mentions.
 
 The principle of systemic responsibility asks us to consider effects across scales and over extended time horizons. You cannot analyze everything in a capstone, but you can make your boundary choices deliberately, and you can name the significant effects that fall outside them. A boundary that is stated and justified invites scrutiny; a boundary that is merely assumed hides it.`
@@ -29,7 +29,7 @@ The principle of systemic responsibility asks us to consider effects across scal
         title: 'Setting Boundaries',
         content: `Define your scope along five dimensions:
 
-**1. System.** Which system or subsystem, precisely? "The regional food system" is still vague; "the supply of fresh produce to low-income neighborhoods in one city" is a workable boundary.
+**1. System.** Which system or subsystem, precisely? "The regional food system" is still vague; "the supply of fresh produce to low income neighborhoods in one city" is a workable boundary.
 
 **2. Geography and scale.** Your primary scale and the physical area it covers, plus the adjacent scales your plan will affect.
 
@@ -39,7 +39,7 @@ The principle of systemic responsibility asks us to consider effects across scal
 
 **5. Time horizon.** How far ahead does the plan look? Include at least the phases of a transition you have studied: building parallel systems, any period of soft exodus or hybrid operation, the transition itself and the period after it.
 
-For each dimension, write one sentence on what is **out of scope** and why. Out-of-scope items with major consequences, such as job losses outside your region, should be carried forward as risks in your equity analysis rather than silently dropped.`
+For each dimension, write one sentence on what is **out of scope** and why. Out of scope items with major consequences, such as job losses outside your region, should be carried forward as risks in your equity analysis rather than silently dropped.`
       },
       {
         title: 'Naming Your Assumptions',
@@ -65,13 +65,13 @@ Define criteria in four areas:
 
 **Effectiveness.** Has structural dependence fallen? Has exit capability increased? Are critical functions now met reliably by alternatives?
 
-**Equity.** How are the transition burden and the benefits distributed? Has exit equity improved, or do only the better-resourced participate? Are those who remain in the original system better off, or at least protected?
+**Equity.** How are the transition burden and the benefits distributed? Has exit equity improved, or do only the better resourced participate? Are those who remain in the original system better off, or at least protected?
 
 **Durability.** Do the alternatives persist? Your earlier study of resilience across time points to diversity, redundancy, institutional memory and succession as signs of persistence.
 
 **Process.** Did affected people have a real voice? Were decisions transparent? Could course correction happen?
 
-For each criterion, specify an **indicator** you could observe, and distinguish early indicators (such as participation rates in a pilot) from later ones (such as long-term reductions in dependence). Where a criterion cannot be measured precisely, describe what qualitative evidence would count. Success criteria should be set before you design your strategy, so that the strategy is tested against them rather than the other way round.`
+For each criterion, specify an **indicator** you could observe, and distinguish early indicators (such as participation rates in a pilot) from later ones (such as long term reductions in dependence). Where a criterion cannot be measured precisely, describe what qualitative evidence would count. Success criteria should be set before you design your strategy, so that the strategy is tested against them rather than the other way round.`
       },
       {
         title: 'Placing the Plan on the Response Spectrum',
@@ -134,7 +134,7 @@ Finally, share the scope statement with at least one peer, and if possible with 
         title: 'Megaprojects and Risk: An Anatomy of Ambition',
         year: 2003,
         publisher: 'Cambridge University Press',
-        relevance: 'Documents how large infrastructure projects repeatedly underestimate cost and risk, a caution for scoping any large-scale transition.',
+        relevance: 'Documents how large infrastructure projects repeatedly underestimate cost and risk, a caution for scoping any large scale transition.',
         url: 'https://openlibrary.org/works/OL21373690W'
       }
     ]
@@ -150,7 +150,7 @@ Finally, share the scope statement with at least one peer, and if possible with 
     { term: 'Scope Statement', definition: 'A short document setting out a plan\'s focus, purpose, boundaries, key assumptions, success criteria and position on the response spectrum.' },
     { term: 'System Boundary', definition: 'The line an analyst draws around a system for a given question, determining which people, functions and effects are included.' },
     { term: 'Planning Fallacy', definition: 'A tendency, documented in psychology and planning research, to underestimate the time, cost and risk of planned actions.' },
-    { term: 'Success Criteria', definition: 'Pre-defined standards, with observable indicators, used to judge whether a transition plan has achieved its aims.' },
+    { term: 'Success Criteria', definition: 'Predefined standards, with observable indicators, used to judge whether a transition plan has achieved its aims.' },
     { term: 'Decision Point', definition: 'A stated condition under which a plan would move along the response spectrum, for example from reform toward exit.' }
   ]
 }

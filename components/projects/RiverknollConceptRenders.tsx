@@ -20,8 +20,8 @@ const homeViews = [
   {
     file: 'townhouse-kitchen-living',
     title: 'Shared kitchen and living room',
-    unfurnished: 'Eye-level view of the empty living room and fixed dark walnut kitchen cabinets beneath a light ceiling',
-    furnished: 'Eye-level view of the townhouse living room with a sofa, dining table, and dark walnut kitchen cabinets',
+    unfurnished: 'View from inside the empty living room toward dark walnut kitchen cabinets and a built-in dishwasher',
+    furnished: 'Townhouse living room with a sofa and dining table beside a dark walnut kitchen with a built-in dishwasher',
   },
   {
     file: 'option-one-bedroom',
@@ -55,14 +55,14 @@ const stops = [
       { file: 'townhouse-street', title: 'Townhouses from the street', alt: 'Two-story orange townhouses with black metal roofs, benches, and a bike rack along the sidewalk' },
       { file: 'townhouse-courtyard', title: 'Backyard patios and courtyard', alt: 'Townhouse patios beside a winding path, raised vegetable beds, a planted pond, and a shared outdoor table' },
       { file: 'foodshare-west', title: 'FoodShare West entrance', alt: 'Step-free paved approach to the glazed FoodShare West entry' },
-      { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, stove, and prep counter' },
+      { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter' },
     ],
   },
   {
     id: 'homes-unfurnished',
     before: /^## Timeline\b/i,
     heading: 'Inside the homes · unfurnished',
-    note: 'Explore the two-private-bedroom townhouse and two alternative layouts with the rooms empty. The built-in kitchens show the darker wood finishes and light ceilings.',
+    note: 'Explore the townhouse with two private bedrooms and two alternative layouts with the rooms empty. Each kitchen includes a dishwasher, dark wood cabinets, and a light ceiling.',
     renders: homeRenders('unfurnished'),
   },
   {

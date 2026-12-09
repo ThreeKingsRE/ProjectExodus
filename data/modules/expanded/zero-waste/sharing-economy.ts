@@ -24,7 +24,7 @@ const expansion: ModuleExpansion = {
 <p>You might already use sharing places without knowing it! A library shares books with the whole town. Some towns also have toy libraries, where families borrow toys and bring them back when children grow bored of them. Some neighborhoods have little free book boxes on the street. Parks and playgrounds are shared too, because everyone gets to play on the same swings.</p>
 <ul>
 <li><strong>Toy library:</strong> a place where children borrow toys instead of buying new ones</li>
-<li><strong>Hand-me-down:</strong> clothes or toys passed on to a younger child when you outgrow them</li>
+<li><strong>Hand me down:</strong> clothes or toys passed on to a younger child when you outgrow them</li>
 <li><strong>Swap:</strong> trading something you do not need for something someone else does not need</li>
 </ul>
 
@@ -34,7 +34,7 @@ const expansion: ModuleExpansion = {
 <li>Pass clothes you have outgrown to a friend, cousin or neighbor.</li>
 <li>Have a toy swap with your class or friends.</li>
 <li>Share art supplies at school so fewer get wasted.</li>
-<li>Ask a grown-up if you can borrow a tool from a neighbor instead of buying it.</li>
+<li>Ask a grown up if you can borrow a tool from a neighbor instead of buying it.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -55,7 +55,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Swapping</td><td>Clothing swaps and toy swaps</td><td>Items find new owners instead of the trash</td></tr>
 <tr><td>Renting</td><td>Renting a costume or camping gear</td><td>No need to buy things used once a year</td></tr>
 <tr><td>Shared spaces</td><td>Community gardens and makerspaces</td><td>People share land, tools and skills</td></tr>
-<tr><td>Shared rides</td><td>Carpools and bike-share schemes</td><td>Fewer vehicles needed overall</td></tr>
+<tr><td>Shared rides</td><td>Carpools and bike share schemes</td><td>Fewer vehicles needed overall</td></tr>
 </tbody>
 </table>
 
@@ -70,7 +70,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Is All Sharing Green?</h3>
-<p>Not always. Some sharing apps make it so cheap and easy to rent things that people use them more than they would have otherwise. For example, a ride-hailing trip might replace a bus ride or a walk, which adds traffic rather than reducing it. Sharing helps the planet most when it truly replaces buying new things or replaces more polluting choices.</p>
+<p>Not always. Some sharing apps make it so cheap and easy to rent things that people use them more than they would have otherwise. For example, a ride hailing trip might replace a bus ride or a walk, which adds traffic rather than reducing it. Sharing helps the planet most when it truly replaces buying new things or replaces more polluting choices.</p>
 
 <h3>Start Sharing</h3>
 <ol>
@@ -87,9 +87,9 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Collaborative consumption:</strong> sharing, swapping, lending, renting or gifting goods and services among many users</li>
 <li><strong>Access over ownership:</strong> using goods when needed through borrowing or renting without owning them</li>
-<li><strong>Product-sharing system:</strong> one item, such as a car or tool, used by many people at different times</li>
+<li><strong>Product sharing system:</strong> one item, such as a car or tool, used by many people at different times</li>
 <li><strong>Redistribution market:</strong> passing used goods from someone who does not need them to someone who does</li>
-<li><strong>Peer-to-peer platform:</strong> a website or app that connects individuals directly to share, rent or sell goods</li>
+<li><strong>Peer to peer platform:</strong> a website or app that connects individuals directly to share, rent or sell goods</li>
 <li><strong>Utilization rate:</strong> the share of time a product is actually being used rather than sitting idle</li>
 </ul>
 
@@ -98,10 +98,10 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Model</th><th>Example</th><th>Environmental potential</th><th>Main risk</th></tr></thead>
 <tbody>
 <tr><td>Community lending</td><td>Tool library, library of things</td><td>High: directly replaces purchases</td><td>Depends on volunteers and funding</td></tr>
-<tr><td>Peer-to-peer rental</td><td>Renting a neighbor's camping gear</td><td>Moderate to high</td><td>Trust, insurance and damage disputes</td></tr>
-<tr><td>Business-run sharing</td><td>Car-share or bike-share fleets</td><td>Moderate to high if it replaces private cars</td><td>Fleet rebalancing and short product life</td></tr>
+<tr><td>Peer to peer rental</td><td>Renting a neighbor's camping gear</td><td>Moderate to high</td><td>Trust, insurance and damage disputes</td></tr>
+<tr><td>Business run sharing</td><td>Car share or bike share fleets</td><td>Moderate to high if it replaces private cars</td><td>Fleet rebalancing and short product life</td></tr>
 <tr><td>Resale and swap</td><td>Secondhand clothing apps</td><td>Moderate: extends product life</td><td>Can encourage buying more, more often</td></tr>
-<tr><td>Ride-hailing and short-term home rental</td><td>App-based rides and stays</td><td>Uncertain or negative</td><td>Extra travel, traffic and housing pressure</td></tr>
+<tr><td>Ride hailing and short term home rental</td><td>App based rides and stays</td><td>Uncertain or negative</td><td>Extra travel, traffic and housing pressure</td></tr>
 </tbody>
 </table>
 
@@ -109,28 +109,28 @@ const expansion: ModuleExpansion = {
 <p>Sharing helps the environment only if it changes what people do. A shared car that replaces several private cars reduces the number of vehicles that must be built. But if cheap shared rides pull people off buses and bikes, emissions can go up. This is called a <em>rebound effect</em>: savings in one place lead to extra consumption somewhere else. Delivery and transport of shared items also has a footprint, and shared items can wear out faster if users treat them carelessly.</p>
 
 <h3>Social Questions</h3>
-<p>The sharing economy is not only about the environment. Platforms connect strangers, which requires trust systems like ratings and reviews. Some platforms rely on gig workers who may lack stable pay or benefits. Community sharing, by contrast, can strengthen neighborhoods and give lower-income residents access to things they could not afford to buy. Who owns and benefits from a sharing system matters.</p>
+<p>The sharing economy is not only about the environment. Platforms connect strangers, which requires trust systems like ratings and reviews. Some platforms rely on gig workers who may lack stable pay or benefits. Community sharing, by contrast, can strengthen neighborhoods and give lower income residents access to things they could not afford to buy. Who owns and benefits from a sharing system matters.</p>
 
 <h3>Making Sharing Work Better</h3>
 <ol>
 <li>Prioritize sharing items with low utilization and high production impact, like tools, cars and equipment.</li>
 <li>Design shared products to be durable and easy to repair.</li>
 <li>Pair car and bike sharing with good public transport rather than competing with it.</li>
-<li>Support local, community-run sharing schemes that keep benefits in the neighborhood.</li>
+<li>Support local, community run sharing schemes that keep benefits in the neighborhood.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Sharing Economy Business Models</h2>
-<p>The term "sharing economy" covers a wide range of arrangements, from volunteer-run tool libraries to global digital platforms valued in the billions. Analyzing them requires separating the marketing label from the underlying mechanics: who owns the assets, how transactions are coordinated, how value is captured and whether the model actually reduces material throughput. This lesson builds a framework for assessing business models, platform dynamics and sustainability impacts.</p>
+<p>The term "sharing economy" covers a wide range of arrangements, from volunteer run tool libraries to global digital platforms valued in the billions. Analyzing them requires separating the marketing label from the underlying mechanics: who owns the assets, how transactions are coordinated, how value is captured and whether the model actually reduces material throughput. This lesson builds a framework for assessing business models, platform dynamics and sustainability impacts.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Platform:</strong> a digital intermediary that matches providers and users and sets the rules for their transactions</li>
 <li><strong>Network effects:</strong> the tendency of a platform to become more valuable to each user as more users join</li>
-<li><strong>Two-sided market:</strong> a market where a platform must attract two distinct groups, such as owners and renters, at once</li>
+<li><strong>Two sided market:</strong> a market where a platform must attract two distinct groups, such as owners and renters, at once</li>
 <li><strong>Transaction costs:</strong> the time, effort and risk of finding, negotiating with and trusting a trading partner</li>
 <li><strong>Rebound effect:</strong> extra consumption triggered by savings or convenience that offsets expected environmental gains</li>
-<li><strong>Substitution rate:</strong> the share of shared-use transactions that actually replace a purchase or a more harmful activity</li>
+<li><strong>Substitution rate:</strong> the share of shared use transactions that actually replace a purchase or a more harmful activity</li>
 </ul>
 
 <h3>Why Digital Platforms Changed Sharing</h3>
@@ -140,8 +140,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Model</th><th>Asset ownership</th><th>Coordination</th><th>Revenue logic</th></tr></thead>
 <tbody>
-<tr><td>Business-to-consumer sharing</td><td>Company owns a fleet</td><td>Company app or counter</td><td>Usage fees or subscriptions</td></tr>
-<tr><td>Peer-to-peer platform</td><td>Individuals</td><td>Platform matching and ratings</td><td>Commission on each transaction</td></tr>
+<tr><td>Business to consumer sharing</td><td>Company owns a fleet</td><td>Company app or counter</td><td>Usage fees or subscriptions</td></tr>
+<tr><td>Peer to peer platform</td><td>Individuals</td><td>Platform matching and ratings</td><td>Commission on each transaction</td></tr>
 <tr><td>Community or nonprofit</td><td>Members or the organization</td><td>Membership and volunteers</td><td>Dues, grants, donations</td></tr>
 <tr><td>Platform cooperative</td><td>Members, with shared platform ownership</td><td>Democratic governance</td><td>Fees returned to members</td></tr>
 </tbody>
@@ -156,20 +156,20 @@ const expansion: ModuleExpansion = {
 <li><strong>Income rebound:</strong> what do users do with the money they save by not buying?</li>
 <li><strong>Modal shift:</strong> in mobility, does the service draw people from cars or from walking, cycling and transit?</li>
 </ol>
-<p>Life-cycle assessment is the standard tool for comparing a sharing scenario to an ownership baseline. Results are highly sensitive to assumptions about substitution and user behavior, which is why studies of similar services sometimes reach different conclusions.</p>
+<p>Life cycle assessment is the standard tool for comparing a sharing scenario to an ownership baseline. Results are highly sensitive to assumptions about substitution and user behavior, which is why studies of similar services sometimes reach different conclusions.</p>
 
 <h3>An Applied Checklist</h3>
 <ul>
 <li>Identify the function delivered, such as kilometers traveled or holes drilled, and use it as the unit of comparison.</li>
 <li>Gather evidence on what users would have done without the service.</li>
-<li>Include manufacturing, transport, maintenance and end-of-life in the boundary.</li>
+<li>Include manufacturing, transport, maintenance and end of life in the boundary.</li>
 <li>Test results against high and low rebound assumptions.</li>
-<li>Assess social impacts alongside environmental ones, including worker conditions and access for low-income users.</li>
+<li>Assess social impacts alongside environmental ones, including worker conditions and access for low income users.</li>
 </ul>
 `,
         GRADUATE: `
 <h2>Governing the Sharing Economy</h2>
-<p>At the graduate level, the sharing economy is best understood as a set of institutional innovations whose environmental and social outcomes depend on governance. Platforms reorganize markets for mobility, housing, labor and goods, often entering faster than regulators can respond. Whether those changes support circularity or simply accelerate consumption depends on regulation, ownership structures, data access and how labor is treated. This lesson examines governance tools, labor implications and system-level environmental effects.</p>
+<p>At the graduate level, the sharing economy is best understood as a set of institutional innovations whose environmental and social outcomes depend on governance. Platforms reorganize markets for mobility, housing, labor and goods, often entering faster than regulators can respond. Whether those changes support circularity or simply accelerate consumption depends on regulation, ownership structures, data access and how labor is treated. This lesson examines governance tools, labor implications and system level environmental effects.</p>
 
 <h3>Key Governance Concepts</h3>
 <ul>
@@ -186,11 +186,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Systemic Environmental Effects</h3>
 <table>
-<thead><tr><th>Sector</th><th>Potential benefit</th><th>Potential system-level harm</th></tr></thead>
+<thead><tr><th>Sector</th><th>Potential benefit</th><th>Potential system level harm</th></tr></thead>
 <tbody>
 <tr><td>Car sharing</td><td>Fewer private cars, lower car ownership</td><td>Limited if mainly used by people who already rarely drive</td></tr>
-<tr><td>Ride-hailing</td><td>Fewer parked vehicles</td><td>Empty cruising, more trips, competition with transit</td></tr>
-<tr><td>Short-term home rental</td><td>Better use of existing buildings</td><td>Induced travel and pressure on local housing supply</td></tr>
+<tr><td>Ride hailing</td><td>Fewer parked vehicles</td><td>Empty cruising, more trips, competition with transit</td></tr>
+<tr><td>Short term home rental</td><td>Better use of existing buildings</td><td>Induced travel and pressure on local housing supply</td></tr>
 <tr><td>Goods lending and resale</td><td>Extended product life, avoided production</td><td>Faster turnover if resale encourages more purchasing</td></tr>
 <tr><td>Micromobility</td><td>Short car trips replaced</td><td>Short vehicle lifetimes and rebalancing emissions</td></tr>
 </tbody>
@@ -199,7 +199,7 @@ const expansion: ModuleExpansion = {
 <h3>Policy Tools</h3>
 <ol>
 <li><strong>Licensing and registration:</strong> requiring platforms or hosts to register so rules can be enforced.</li>
-<li><strong>Data-sharing requirements:</strong> obliging platforms to share anonymized data with cities for planning and oversight.</li>
+<li><strong>Data sharing requirements:</strong> obliging platforms to share anonymized data with cities for planning and oversight.</li>
 <li><strong>Integration with transit:</strong> using permits and pricing to steer mobility services toward complementing public transport.</li>
 <li><strong>Public sharing infrastructure:</strong> funding libraries of things, repair cafes and community workshops as civic services.</li>
 <li><strong>Worker protections:</strong> minimum earnings standards, portable benefits or collective bargaining arrangements.</li>
@@ -207,7 +207,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Equity Considerations</h3>
-<p>Sharing can widen access to goods and mobility for households that cannot afford ownership, but digital platforms may exclude people without smartphones, bank accounts or good credit. Rating systems can embed bias. Short-term rentals can raise housing costs in popular neighborhoods. Community and public sharing models often score better on inclusion, but they need stable funding and institutional support to scale.</p>
+<p>Sharing can widen access to goods and mobility for households that cannot afford ownership, but digital platforms may exclude people without smartphones, bank accounts or good credit. Rating systems can embed bias. Short term rentals can raise housing costs in popular neighborhoods. Community and public sharing models often score better on inclusion, but they need stable funding and institutional support to scale.</p>
 
 <h3>Evaluation Framework</h3>
 <ul>
@@ -219,15 +219,15 @@ const expansion: ModuleExpansion = {
 </ul>
 `,
         PHD: `
-<h2>Research Frontiers: Commons, Cooperatives and Post-Ownership Transitions</h2>
-<p>Research on the sharing economy has moved beyond early optimism about collaborative consumption toward critical analysis of ownership, power and system change. Scholars now ask whether sharing practices can underpin a durable shift away from ownership-centered consumption, or whether platform capitalism absorbs sharing into conventional growth dynamics. This lesson surveys theoretical frames, methodological approaches, contested questions and open directions for doctoral research.</p>
+<h2>Research Frontiers: Commons, Cooperatives and Post Ownership Transitions</h2>
+<p>Research on the sharing economy has moved beyond early optimism about collaborative consumption toward critical analysis of ownership, power and system change. Scholars now ask whether sharing practices can underpin a durable shift away from ownership centered consumption, or whether platform capitalism absorbs sharing into conventional growth dynamics. This lesson surveys theoretical frames, methodological approaches, contested questions and open directions for doctoral research.</p>
 
 <h3>Theoretical Frames</h3>
 <ul>
 <li><strong>Platform cooperativism:</strong> a movement and model in which digital platforms are owned and governed by their workers and users</li>
 <li><strong>Commons-based peer production:</strong> collaborative creation of shared resources by distributed contributors outside firm hierarchies and price signals</li>
 <li><strong>Platform capitalism:</strong> an analytical frame viewing platforms as firms that extract value by controlling data and intermediating markets</li>
-<li><strong>Post-ownership:</strong> a hypothesized consumption regime in which access, use rights and collective provision replace private ownership for many goods</li>
+<li><strong>Postownership:</strong> a hypothesized consumption regime in which access, use rights and collective provision replace private ownership for many goods</li>
 <li><strong>Social practice theory:</strong> an approach that studies routines and the materials, skills and meanings that sustain them, rather than individual choices</li>
 <li><strong>Commons governance:</strong> institutional arrangements through which communities manage shared resources by collective rules</li>
 </ul>
@@ -239,9 +239,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Method</th><th>What it reveals</th><th>Key limitation</th></tr></thead>
 <tbody>
-<tr><td>Consequential life-cycle assessment</td><td>Net environmental change relative to a counterfactual</td><td>Highly sensitive to assumed substitution and rebound</td></tr>
-<tr><td>Natural experiments and quasi-experimental designs</td><td>Causal effects of platform entry on travel, housing or ownership</td><td>Requires suitable variation and data access</td></tr>
-<tr><td>Agent-based modeling</td><td>How adoption, trust and network effects produce system outcomes</td><td>Behavioral rules are hard to validate</td></tr>
+<tr><td>Consequential life cycle assessment</td><td>Net environmental change relative to a counterfactual</td><td>Highly sensitive to assumed substitution and rebound</td></tr>
+<tr><td>Natural experiments and quasi experimental designs</td><td>Causal effects of platform entry on travel, housing or ownership</td><td>Requires suitable variation and data access</td></tr>
+<tr><td>Agent based modeling</td><td>How adoption, trust and network effects produce system outcomes</td><td>Behavioral rules are hard to validate</td></tr>
 <tr><td>Ethnography and practice studies</td><td>How sharing reshapes routines, meanings and social ties</td><td>Limited generalizability</td></tr>
 <tr><td>Institutional and comparative analysis</td><td>How ownership and governance shape outcomes across models</td><td>Small numbers of comparable cases</td></tr>
 </tbody>
@@ -249,9 +249,9 @@ const expansion: ModuleExpansion = {
 
 <h3>Contested Questions</h3>
 <ol>
-<li><strong>Does sharing reduce aggregate consumption?</strong> Micro-level savings may be offset by income and time rebound, and empirical evidence varies widely by sector and context.</li>
-<li><strong>Can cooperatives compete with venture-funded platforms?</strong> Network effects and access to capital favor incumbents, raising questions about financing, scale and federation among cooperatives.</li>
-<li><strong>Is post-ownership desirable for everyone?</strong> Access models can shift control and risk to providers, and ownership may provide security that subscription models remove.</li>
+<li><strong>Does sharing reduce aggregate consumption?</strong> Microlevel savings may be offset by income and time rebound, and empirical evidence varies widely by sector and context.</li>
+<li><strong>Can cooperatives compete with venture funded platforms?</strong> Network effects and access to capital favor incumbents, raising questions about financing, scale and federation among cooperatives.</li>
+<li><strong>Is postownership desirable for everyone?</strong> Access models can shift control and risk to providers, and ownership may provide security that subscription models remove.</li>
 <li><strong>What counts as sharing?</strong> Definitional disputes affect which services are studied and how results are generalized.</li>
 </ol>
 
@@ -261,10 +261,10 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal studies of whether sharing participation changes household ownership and purchasing over years.</li>
-<li>Comparative governance research on platform cooperatives, including financing and decision-making at scale.</li>
+<li>Comparative governance research on platform cooperatives, including financing and decision making at scale.</li>
 <li>Integrated models linking platform network effects with material flows and rebound dynamics.</li>
 <li>Research on data commons and how shared data ownership could support public planning.</li>
-<li>Studies of equity, inclusion and digital exclusion in access-based consumption.</li>
+<li>Studies of equity, inclusion and digital exclusion in access based consumption.</li>
 </ol>
 `,
       },
@@ -302,7 +302,7 @@ const expansion: ModuleExpansion = {
     {
       id: 'zwshareq2',
       question: {
-        ELEMENTARY: 'What is a hand-me-down?',
+        ELEMENTARY: 'What is a hand me down?',
         MIDDLE_SCHOOL: 'What does idle capacity mean?',
         HIGH_SCHOOL: 'What is a rebound effect in the sharing economy?',
         UNDERGRADUATE: 'What is the substitution rate of a sharing service?',
@@ -310,7 +310,7 @@ const expansion: ModuleExpansion = {
         PHD: 'What is commons-based peer production?',
       },
       options: {
-        ELEMENTARY: ['A brand-new toy from a shop', 'Clothes or toys passed on to a younger child when you outgrow them', 'A glove for your hand', 'A toy that goes in the trash'],
+        ELEMENTARY: ['A brand new toy from a shop', 'Clothes or toys passed on to a younger child when you outgrow them', 'A glove for your hand', 'A toy that goes in the trash'],
         MIDDLE_SCHOOL: ['How fast a product can be made', 'The time an item spends unused, like a parked car', 'How much a product costs', 'The size of a store'],
         HIGH_SCHOOL: ['When shared items bounce back to the store', 'When savings or convenience lead to extra consumption elsewhere', 'When a product is recycled twice', 'When a platform closes down'],
         UNDERGRADUATE: ['The speed at which users sign up', 'The share of shared uses that actually replace a purchase or a more harmful activity', 'The fee a platform charges', 'The number of items in a fleet'],
@@ -319,7 +319,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 1,
       explanation: {
-        ELEMENTARY: 'A hand-me-down gets used again by someone else instead of being thrown away.',
+        ELEMENTARY: 'A hand me down gets used again by someone else instead of being thrown away.',
         MIDDLE_SCHOOL: 'Many items are idle most of the time, so sharing them lets one item do the job of several.',
         HIGH_SCHOOL: 'If cheap shared rides replace walking or buses, emissions can rise instead of fall.',
         UNDERGRADUATE: 'Sharing only reduces impacts when shared uses substitute for purchases or more harmful activities.',
@@ -340,7 +340,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Throwing old books away', 'Buying a new toy every day', 'Having a toy swap with friends', 'Hiding your toys from others'],
         MIDDLE_SCHOOL: ['Sharing always uses more plastic', 'Shared things are always broken', 'Cheap sharing apps can make people use things more than before', 'Sharing is against the law'],
-        HIGH_SCHOOL: ['Community tool libraries', 'Clothing swaps', 'Ride-hailing and short-term home rental', 'Book libraries'],
+        HIGH_SCHOOL: ['Community tool libraries', 'Clothing swaps', 'Ride hailing and short term home rental', 'Book libraries'],
         UNDERGRADUATE: ['They make products cheaper to manufacture', 'They remove the need for any trust', 'They lower transaction costs with payments, location data and ratings', 'They ban competition'],
         GRADUATE: ['To sell the data to advertisers', 'To stop platforms from operating', 'To support planning and oversight of how services affect the city', 'To replace public transport'],
         PHD: ['Shared resources are always overused', 'Only private ownership prevents overuse', 'Communities can manage shared resources sustainably with locally adapted rules', 'Commons cannot be governed at all'],
@@ -349,7 +349,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A toy swap lets toys find new friends instead of becoming trash.',
         MIDDLE_SCHOOL: 'Sharing helps most when it replaces buying, not when it adds extra trips or use.',
-        HIGH_SCHOOL: 'Ride-hailing and home rentals can add travel, traffic and housing pressure, so their impact is uncertain.',
+        HIGH_SCHOOL: 'Ride hailing and home rentals can add travel, traffic and housing pressure, so their impact is uncertain.',
         UNDERGRADUATE: 'Smartphones, digital payments and reputation systems cut the cost and risk of dealing with strangers.',
         GRADUATE: 'Anonymized data helps cities see effects on traffic, housing and transit and adjust rules.',
         PHD: 'Commons research showed that rules, monitoring and conflict resolution can prevent overuse of shared resources.',
@@ -389,7 +389,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What can you do with clothes you have outgrown?',
         MIDDLE_SCHOOL: 'Which of these is shared space?',
         HIGH_SCHOOL: 'How can car and bike sharing best help the environment?',
-        UNDERGRADUATE: 'Which unit of comparison should a sharing life-cycle assessment use?',
+        UNDERGRADUATE: 'Which unit of comparison should a sharing life cycle assessment use?',
         GRADUATE: 'Why can sharing platforms raise equity concerns?',
         PHD: 'Why is the question of whether sharing reduces aggregate consumption contested?',
       },
@@ -399,7 +399,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['By working alongside good public transport', 'By replacing all buses', 'By adding as many cars as possible', 'By encouraging longer drives'],
         UNDERGRADUATE: ['The function delivered, such as kilometers traveled', 'The number of app downloads', 'The color of the products', 'The age of the company'],
         GRADUATE: ['They may exclude people without smartphones, bank accounts or good credit', 'They always give everyone equal access', 'They only serve rural areas', 'They are free for everyone'],
-        PHD: ['Micro-level savings may be offset by income and time rebound, and evidence varies by context', 'Every study has found the same result', 'Consumption cannot be measured at all', 'Sharing has never been studied'],
+        PHD: ['Microlevel savings may be offset by income and time rebound, and evidence varies by context', 'Every study has found the same result', 'Consumption cannot be measured at all', 'Sharing has never been studied'],
       },
       correctIndex: 0,
       explanation: {

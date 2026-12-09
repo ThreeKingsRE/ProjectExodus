@@ -282,7 +282,7 @@ export default function GlobeTimeline({
                     className="text-[9px] font-medium flex-shrink-0"
                     style={{ color: 'rgba(255,255,255,0.35)' }}
                   >
-                    {formatYear(activePeriod.startYear)} – {activePeriod.ongoing ? 'Present' : formatYear(activePeriod.endYear)}
+                    {formatYear(activePeriod.startYear)} to {activePeriod.ongoing ? 'Present' : formatYear(activePeriod.endYear)}
                   </span>
                 </div>
                 <p
@@ -520,7 +520,7 @@ export default function GlobeTimeline({
                     {ch.period.shortName}
                   </span>
                   <span className="text-[9px] font-medium" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    {formatYear(ch.period.startYear)} – {ch.period.ongoing ? 'Present' : formatYear(ch.period.endYear)}
+                    {formatYear(ch.period.startYear)} to {ch.period.ongoing ? 'Present' : formatYear(ch.period.endYear)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">

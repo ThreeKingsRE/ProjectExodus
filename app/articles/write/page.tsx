@@ -774,7 +774,7 @@ We support MLA, APA, and Chicago citation formats."
                   <span className="flex-1">
                     <span className="text-theme-primary">Tip:</span>{' '}
                     <span className="text-[var(--foreground)]">.docx</span>
-                    <span className="text-theme-muted"> preserves footnotes, headers, lists, and links best — </span>
+                    <span className="text-theme-muted"> preserves footnotes, headers, lists, and links best, </span>
                     <span className="text-theme-primary underline">how to convert →</span>
                   </span>
                 </summary>
@@ -795,7 +795,7 @@ We support MLA, APA, and Chicago citation formats."
                       >
                         Drive
                       </a>
-                      , right-click → <em>Open with → Google Docs</em>, then{' '}
+                      , right click → <em>Open with → Google Docs</em>, then{' '}
                       <em>File → Download → Microsoft Word (.docx)</em>.
                     </li>
                     <li>
@@ -827,7 +827,7 @@ We support MLA, APA, and Chicago citation formats."
                   </ol>
                   <p className="text-xs">
                     Already have a .docx? Just use the <strong className="text-[var(--foreground)]">Upload File</strong>{' '}
-                    button above — footnotes and headers will carry over automatically.
+                    button above, footnotes and headers will carry over automatically.
                   </p>
                 </div>
               </details>
@@ -860,7 +860,7 @@ We support MLA, APA, and Chicago citation formats."
                   <div className="p-4 bg-[var(--background)] rounded-lg">
                     <h4 className="font-bold text-[var(--foreground)] mb-2">Documents (up to 20MB)</h4>
                     <p className="text-sm text-[var(--muted-foreground)]">
-                      PDF, Word (.doc, .docx), OpenDocument (.odt) — full text extraction with formatting preserved.
+                      PDF, Word (.doc, .docx), OpenDocument (.odt), full text extraction with formatting preserved.
                     </p>
                   </div>
                   <div className="p-4 bg-[var(--background)] rounded-lg">
@@ -876,7 +876,7 @@ We support MLA, APA, and Chicago citation formats."
                     Add images in the editor after parsing via upload or URL. JPEG, PNG, and WebP supported.
                   </p>
                 </div>
-                <h4 className="font-semibold text-[var(--foreground)] mb-3 text-sm">Citation Formats (auto-detected)</h4>
+                <h4 className="font-semibold text-[var(--foreground)] mb-3 text-sm">Citation Formats (auto detected)</h4>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div className="p-4 bg-[var(--background)] rounded-lg">
                     <h4 className="font-bold text-[var(--foreground)] mb-2">MLA</h4>
@@ -1118,14 +1118,14 @@ We support MLA, APA, and Chicago citation formats."
                               <Textarea
                                 value={articleData.correctionsNote}
                                 onChange={(e) => setArticleData(prev => ({ ...prev, correctionsNote: e.target.value.slice(0, 1500) }))}
-                                placeholder="e.g. Corrected the figure cited in para 3 (was 47%, should be 74%) — 2024-03-15"
+                                placeholder="e.g. Corrected the figure cited in para 3 (was 47%, should be 74%), 2024-03-15"
                                 rows={4}
                                 className="text-sm"
                               />
                               <p className="text-[11px] text-theme-muted mt-2 leading-relaxed">
                                 When set, this appears as an amber banner above
-                                the article body — used for transparency on
-                                post-publish corrections.
+                                the article body, used for transparency on
+                                corrections after publishing.
                               </p>
                             </CardContent>
                           </Card>
@@ -1149,7 +1149,7 @@ We support MLA, APA, and Chicago citation formats."
                 className="shadow-lg bg-[var(--background)]"
               >
                 <ClipboardPaste className="w-4 h-4 mr-2" />
-                Re-paste Content
+                Repaste Content
               </Button>
             </div>
           </motion.div>
@@ -1213,7 +1213,7 @@ const PUBLISH_LAYOUT_ANNOTATIONS: GuideAnnotation[] = [
   {
     id: 'tags',
     label: 'Tags',
-    description: 'Comma-separated. Helps readers find the article via search and topic pages.',
+    description: 'Comma separated. Helps readers find the article via search and topic pages.',
     side: 'left',
   },
 ]

@@ -19,7 +19,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Label:</strong> the words and pictures on a container that tell you what is inside and how to use it</li>
 <li><strong>Warning symbol:</strong> a small picture, like a flame or skull, that tells you something could be dangerous</li>
 <li><strong>Toxic:</strong> poisonous, which means it can make living things sick</li>
-<li><strong>Drop-off day:</strong> a special day when a town collects dangerous waste so experts can handle it</li>
+<li><strong>Drop off day:</strong> a special day when a town collects dangerous waste so experts can handle it</li>
 </ul>
 
 <h3>Hazardous Things at Home</h3>
@@ -38,10 +38,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Safety Rules for Kids</h3>
 <ul>
-<li>Never touch, open or mix cleaning products or chemicals. Leave that to grown-ups.</li>
-<li>If you find an old battery or a bottle with a warning label, tell a grown-up.</li>
-<li>Help your family keep a box for used batteries so they can be taken to a drop-off.</li>
-<li>Remind grown-ups that gentle cleaners, like soap and water, often work just as well.</li>
+<li>Never touch, open or mix cleaning products or chemicals. Leave that to grown ups.</li>
+<li>If you find an old battery or a bottle with a warning label, tell a grown up.</li>
+<li>Help your family keep a box for used batteries so they can be taken to a drop off.</li>
+<li>Remind grown ups that gentle cleaners, like soap and water, often work just as well.</li>
 </ul>
 
 <h3>Think About It</h3>
@@ -81,7 +81,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Choose safer products:</strong> look for gentler cleaners without strong warning labels.</li>
 <li><strong>Store safely:</strong> keep products in their original containers with labels, out of reach of young children.</li>
 <li><strong>Never mix chemicals:</strong> some combinations create poisonous gases.</li>
-<li><strong>Use collection points:</strong> many towns have drop-off sites or special collection days.</li>
+<li><strong>Use collection points:</strong> many towns have drop off sites or special collection days.</li>
 <li><strong>Share leftovers:</strong> usable paint can sometimes go to community groups or reuse programs.</li>
 </ol>
 
@@ -103,16 +103,16 @@ const expansion: ModuleExpansion = {
 <li><strong>Leachate:</strong> contaminated liquid that forms when water moves through waste</li>
 </ul>
 
-<h3>Cradle-to-Grave Tracking</h3>
+<h3>Cradle to Grave Tracking</h3>
 <p>A core idea is that hazardous waste must be tracked from the moment it is generated until it is finally treated or disposed of. Generators, transporters and treatment facilities each sign documents, so regulators can see where every shipment went. This makes illegal dumping harder and makes responsibility clear if something goes wrong.</p>
 
 <h3>Treatment and Disposal Options</h3>
 <table>
-<thead><tr><th>Method</th><th>How it works</th><th>Trade-offs</th></tr></thead>
+<thead><tr><th>Method</th><th>How it works</th><th>Trade offs</th></tr></thead>
 <tbody>
 <tr><td>Neutralization</td><td>Mixing acids and bases to make them less corrosive</td><td>Simple, but only works for certain wastes</td></tr>
-<tr><td>High-temperature incineration</td><td>Burns organic chemicals at very high temperatures</td><td>Destroys many toxics; needs strict air pollution control</td></tr>
-<tr><td>Stabilization and solidification</td><td>Binds waste into cement-like solids</td><td>Reduces leaching of metals; does not destroy them</td></tr>
+<tr><td>High temperature incineration</td><td>Burns organic chemicals at very high temperatures</td><td>Destroys many toxics; needs strict air pollution control</td></tr>
+<tr><td>Stabilization and solidification</td><td>Binds waste into cement like solids</td><td>Reduces leaching of metals; does not destroy them</td></tr>
 <tr><td>Solvent recovery</td><td>Distills used solvents so they can be reused</td><td>Prevents waste and saves money; not possible for all mixtures</td></tr>
 <tr><td>Secure landfill</td><td>Isolates treated waste behind liners and caps</td><td>Long-term monitoring needed; liners can eventually fail</td></tr>
 </tbody>
@@ -130,7 +130,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Cradle-to-grave management:</strong> regulatory tracking of hazardous waste from generation through transport, treatment, storage and disposal</li>
+<li><strong>Cradle to grave management:</strong> regulatory tracking of hazardous waste from generation through transport, treatment, storage and disposal</li>
 <li><strong>Waste hierarchy for hazardous materials:</strong> preferring source reduction, then reuse and recycling, then treatment, and only then disposal</li>
 <li><strong>Land disposal restrictions:</strong> rules requiring hazardous wastes to be treated to set standards before they can be placed in landfills</li>
 <li><strong>Strict liability:</strong> legal responsibility for harm regardless of whether the party was careless or followed the rules of its time</li>
@@ -153,7 +153,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Soil vapor extraction</td><td>Vacuum removes volatile chemicals from soil</td><td>Volatile solvents and fuels</td><td>Less effective in clay or wet soils</td></tr>
 <tr><td>Bioremediation</td><td>Microbes break down contaminants</td><td>Fuels and some solvents</td><td>Slow; depends on site chemistry</td></tr>
 <tr><td>Capping and containment</td><td>Isolate contamination in place</td><td>Large areas of low mobility waste</td><td>Requires indefinite maintenance and land use controls</td></tr>
-<tr><td>Monitored natural attenuation</td><td>Rely on natural processes, with monitoring</td><td>Low-risk, shrinking plumes</td><td>Needs proof that attenuation is actually occurring</td></tr>
+<tr><td>Monitored natural attenuation</td><td>Rely on natural processes, with monitoring</td><td>Low risk, shrinking plumes</td><td>Needs proof that attenuation is actually occurring</td></tr>
 </tbody>
 </table>
 
@@ -178,7 +178,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Superfund:</strong> the common name for the United States program created to investigate and clean up abandoned or uncontrolled hazardous waste sites</li>
 <li><strong>Polluter pays principle:</strong> the idea that those who create pollution should bear the cost of preventing and cleaning it up</li>
 <li><strong>Brownfield:</strong> previously used land whose reuse is complicated by real or suspected contamination</li>
-<li><strong>Risk-based cleanup standard:</strong> a cleanup goal set according to expected future land use and exposure rather than a single universal level</li>
+<li><strong>Risk based cleanup standard:</strong> a cleanup goal set according to expected future land use and exposure rather than a single universal level</li>
 <li><strong>Institutional controls:</strong> legal or administrative tools, such as deed restrictions, that limit land use to prevent exposure</li>
 <li><strong>Environmental justice:</strong> the fair treatment and meaningful involvement of all people in environmental decisions regardless of race, income or origin</li>
 </ul>
@@ -186,20 +186,20 @@ const expansion: ModuleExpansion = {
 <h3>Cleanup Policy Design</h3>
 <p>The U.S. Superfund program, established in 1980 after high-profile contamination cases, illustrates the design choices involved. It combines enforcement against responsible parties with public funding for sites where no viable payer exists, and it prioritizes the most serious sites on a national list. Other countries take different routes, including state-led cleanup funds, contaminated land registers and planning-led remediation during redevelopment. Each approach must answer three questions: how sites are found and ranked, how clean is clean enough, and who pays.</p>
 <table>
-<thead><tr><th>Design choice</th><th>Option A</th><th>Option B</th><th>Key trade-off</th></tr></thead>
+<thead><tr><th>Design choice</th><th>Option A</th><th>Option B</th><th>Key trade off</th></tr></thead>
 <tbody>
-<tr><td>Cleanup standard</td><td>Uniform, protective of any use</td><td>Risk-based, tied to future use</td><td>Protection and flexibility versus cost</td></tr>
+<tr><td>Cleanup standard</td><td>Uniform, protective of any use</td><td>Risk based, tied to future use</td><td>Protection and flexibility versus cost</td></tr>
 <tr><td>Funding</td><td>Liability on responsible parties</td><td>Industry taxes or general revenue</td><td>Fairness and incentives versus speed</td></tr>
-<tr><td>Remedy type</td><td>Permanent treatment</td><td>Containment with controls</td><td>Long-term certainty versus lower upfront cost</td></tr>
-<tr><td>Decision process</td><td>Agency-led</td><td>Community co-designed</td><td>Speed versus legitimacy and local knowledge</td></tr>
+<tr><td>Remedy type</td><td>Permanent treatment</td><td>Containment with controls</td><td>Long term certainty versus lower upfront cost</td></tr>
+<tr><td>Decision process</td><td>Agency led</td><td>Community codesigned</td><td>Speed versus legitimacy and local knowledge</td></tr>
 </tbody>
 </table>
 
 <h3>Brownfields and Redevelopment</h3>
-<p>Liability fears can leave contaminated urban land idle for decades. Brownfield programs offer liability protection for new owners who did not cause contamination, grants for site assessment and risk-based standards matched to new uses. Redevelopment brings jobs and housing but can also drive green gentrification, where cleanup raises property values and displaces the residents who endured the contamination.</p>
+<p>Liability fears can leave contaminated urban land idle for decades. Brownfield programs offer liability protection for new owners who did not cause contamination, grants for site assessment and risk based standards matched to new uses. Redevelopment brings jobs and housing but can also drive green gentrification, where cleanup raises property values and displaces the residents who endured the contamination.</p>
 
 <h3>Environmental Justice</h3>
-<p>In the 1980s, protests against a hazardous waste landfill in a predominantly Black community in Warren County, North Carolina helped launch the environmental justice movement. Subsequent studies found that hazardous waste facilities and contaminated sites were disproportionately located near communities of color and low-income communities. Policy responses include cumulative impact assessment, meaningful public participation, siting restrictions and directing cleanup investment toward overburdened communities. Debates continue over how to measure disproportionate burden and how to give communities real decision power rather than token consultation.</p>
+<p>In the 1980s, protests against a hazardous waste landfill in a predominantly Black community in Warren County, North Carolina helped launch the environmental justice movement. Subsequent studies found that hazardous waste facilities and contaminated sites were disproportionately located near communities of color and low income communities. Policy responses include cumulative impact assessment, meaningful public participation, siting restrictions and directing cleanup investment toward overburdened communities. Debates continue over how to measure disproportionate burden and how to give communities real decision power rather than token consultation.</p>
 
 <h3>International Dimensions</h3>
 <p>Cost differences between countries create incentives to export hazardous waste. The Basel Convention requires prior informed consent for transboundary shipments, and an amendment prohibits certain exports from wealthier to poorer countries for parties that have ratified it. Enforcement remains challenging, especially where waste is misdeclared as reusable products or recyclable materials.</p>
@@ -210,7 +210,7 @@ const expansion: ModuleExpansion = {
 <li>Compare remedies on permanence, cost, timing and community preference.</li>
 <li>Identify who pays and whether incentives favor prevention.</li>
 <li>Assess participation quality and access to information for affected residents.</li>
-<li>Plan long-term stewardship for any waste left in place.</li>
+<li>Plan long term stewardship for any waste left in place.</li>
 </ol>
 `,
         PHD: `
@@ -220,35 +220,35 @@ const expansion: ModuleExpansion = {
 <h3>Key Research Concepts</h3>
 <ul>
 <li><strong>Emerging contaminants:</strong> chemicals recently recognized as potential risks, such as PFAS, some pharmaceuticals and microplastics, often lacking established standards</li>
-<li><strong>PFAS:</strong> per- and polyfluoroalkyl substances, a large class of synthetic chemicals with strong carbon-fluorine bonds that resist natural breakdown</li>
-<li><strong>Risk assessment paradigm:</strong> the sequence of hazard identification, dose-response assessment, exposure assessment and risk characterization</li>
+<li><strong>PFAS:</strong> per- and polyfluoroalkyl substances, a large class of synthetic chemicals with strong carbon fluorine bonds that resist natural breakdown</li>
+<li><strong>Risk assessment paradigm:</strong> the sequence of hazard identification, dose response assessment, exposure assessment and risk characterization</li>
 <li><strong>Cumulative risk:</strong> the combined risk from exposure to multiple chemicals and stressors over time</li>
-<li><strong>Non-targeted analysis:</strong> analytical chemistry methods that screen samples for unknown compounds instead of a fixed list</li>
+<li><strong>Nontargeted analysis:</strong> analytical chemistry methods that screen samples for unknown compounds instead of a fixed list</li>
 <li><strong>Destruction and removal efficiency:</strong> the fraction of a target chemical eliminated by a treatment process, a key performance metric</li>
 </ul>
 
 <h3>Characterization Challenges</h3>
-<p>Regulatory classification relies on lists and standard tests, but real wastes are heterogeneous mixtures whose composition varies over time. Leaching tests designed to simulate one landfill scenario may poorly predict behavior in other settings. Targeted analysis measures only the chemicals on a list, so unknown transformation products can be missed. High-resolution mass spectrometry enables suspect and non-targeted screening, but identifying and quantifying detected features without reference standards remains difficult, and sampling design strongly affects conclusions.</p>
+<p>Regulatory classification relies on lists and standard tests, but real wastes are heterogeneous mixtures whose composition varies over time. Leaching tests designed to simulate one landfill scenario may poorly predict behavior in other settings. Targeted analysis measures only the chemicals on a list, so unknown transformation products can be missed. High resolution mass spectrometry enables suspect and nontargeted screening, but identifying and quantifying detected features without reference standards remains difficult, and sampling design strongly affects conclusions.</p>
 
 <h3>Treatment Technology Frontiers</h3>
 <table>
 <thead><tr><th>Technology</th><th>Principle</th><th>Research questions</th></tr></thead>
 <tbody>
-<tr><td>High-temperature incineration</td><td>Thermal destruction of organic compounds</td><td>Whether persistent fluorinated compounds fully mineralize or form harmful byproducts</td></tr>
-<tr><td>Supercritical water oxidation</td><td>Oxidation in water above its critical point</td><td>Corrosion, cost and scale-up for concentrated waste streams</td></tr>
+<tr><td>High temperature incineration</td><td>Thermal destruction of organic compounds</td><td>Whether persistent fluorinated compounds fully mineralize or form harmful byproducts</td></tr>
+<tr><td>Supercritical water oxidation</td><td>Oxidation in water above its critical point</td><td>Corrosion, cost and scale up for concentrated waste streams</td></tr>
 <tr><td>Electrochemical oxidation</td><td>Destroys contaminants at electrode surfaces</td><td>Byproduct formation, energy use and electrode durability</td></tr>
 <tr><td>Adsorption and ion exchange</td><td>Concentrates contaminants onto media</td><td>Management of spent media that still holds the contaminant</td></tr>
 <tr><td>Bioremediation and phytoremediation</td><td>Biological degradation or uptake</td><td>Limits for recalcitrant compounds and fate of plant biomass</td></tr>
 </tbody>
 </table>
-<p>A recurring theme is that many technologies transfer contaminants between phases rather than destroying them. Treatment-train designs that concentrate and then destroy are promising, but proving complete destruction requires mass balance approaches that account for all products, including volatile and unidentified ones.</p>
+<p>A recurring theme is that many technologies transfer contaminants between phases rather than destroying them. Treatment train designs that concentrate and then destroy are promising, but proving complete destruction requires mass balance approaches that account for all products, including volatile and unidentified ones.</p>
 
 <h3>Risk Assessment Debates</h3>
-<p>The classic risk assessment framework treats chemicals one at a time and relies on extrapolation from high-dose studies. Researchers debate how to handle mixtures, low-dose and non-monotonic effects, sensitive life stages and cumulative burdens in communities that already face multiple exposures. Some argue for grouping chemicals by class, as proposed for PFAS, rather than evaluating thousands of substances individually. Others caution that class-based regulation must rest on sound evidence about shared mechanisms. Probabilistic methods and uncertainty factors attempt to represent what is unknown, yet the choice of default assumptions remains partly a policy judgment.</p>
+<p>The classic risk assessment framework treats chemicals one at a time and relies on extrapolation from high dose studies. Researchers debate how to handle mixtures, low dose and nonmonotonic effects, sensitive life stages and cumulative burdens in communities that already face multiple exposures. Some argue for grouping chemicals by class, as proposed for PFAS, rather than evaluating thousands of substances individually. Others caution that class based regulation must rest on sound evidence about shared mechanisms. Probabilistic methods and uncertainty factors attempt to represent what is unknown, yet the choice of default assumptions remains partly a policy judgment.</p>
 
 <h3>Contested Questions</h3>
 <ol>
-<li>Should regulation be hazard-based, restricting chemicals by their properties, or risk-based, depending on expected exposure?</li>
+<li>Should regulation be hazard based, restricting chemicals by their properties, or risk based, depending on expected exposure?</li>
 <li>How should precaution apply when evidence of harm is suggestive but incomplete?</li>
 <li>How should cleanup goals handle contaminants that are already widespread at background levels?</li>
 <li>Who should bear the cost of destroying persistent chemicals produced decades ago?</li>
@@ -257,9 +257,9 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Verified destruction methods for persistent compounds with complete mass balance and byproduct analysis.</li>
-<li>Integration of non-targeted analysis into monitoring and regulatory decision making.</li>
+<li>Integration of nontargeted analysis into monitoring and regulatory decision making.</li>
 <li>Mixture and cumulative risk models that incorporate social vulnerability alongside chemical exposure.</li>
-<li>Long-term performance data for containment systems such as liners and caps.</li>
+<li>Long term performance data for containment systems such as liners and caps.</li>
 <li>Upstream design of safer chemicals that preserve function while avoiding persistence and toxicity.</li>
 </ol>
 `,
@@ -273,7 +273,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is hazardous waste?',
         MIDDLE_SCHOOL: 'Which items are common household hazardous waste?',
         HIGH_SCHOOL: 'Which four properties can make a waste characteristic hazardous waste?',
-        UNDERGRADUATE: 'What does cradle-to-grave management mean?',
+        UNDERGRADUATE: 'What does cradle to grave management mean?',
         GRADUATE: 'What is Superfund?',
         PHD: 'What are emerging contaminants?',
       },
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Hazardous waste is dangerous leftover stuff that must go to special places for safe handling.',
         MIDDLE_SCHOOL: 'Batteries, paint, strong cleaners and pesticides are common household hazardous waste.',
         HIGH_SCHOOL: 'Characteristic hazardous waste is ignitable, corrosive, reactive or toxic based on testing.',
-        UNDERGRADUATE: 'Cradle-to-grave systems use manifests so every shipment can be traced to its destination.',
+        UNDERGRADUATE: 'Cradle to grave systems use manifests so every shipment can be traced to its destination.',
         GRADUATE: 'Superfund investigates and cleans up abandoned sites, making responsible parties pay where possible.',
         PHD: 'Emerging contaminants such as PFAS are newly recognized risks with incomplete evidence and standards.',
       },
@@ -306,7 +306,7 @@ const expansion: ModuleExpansion = {
         PHD: 'Why is it a problem that many treatment technologies transfer contaminants between phases?',
       },
       options: {
-        ELEMENTARY: ['Open it to see what is inside', 'Tell a grown-up', 'Throw it in a pond', 'Mix it with water'],
+        ELEMENTARY: ['Open it to see what is inside', 'Tell a grown up', 'Throw it in a pond', 'Mix it with water'],
         MIDDLE_SCHOOL: ['Smells like flowers', 'Strong enough to burn skin or damage metal', 'Safe to drink', 'Able to grow plants'],
         HIGH_SCHOOL: ['A type of incinerator', 'A shipping document that follows waste to where it is treated', 'A landfill liner', 'A chemical test for acids'],
         UNDERGRADUATE: ['Liability only if a party was careless', 'Liability regardless of fault or past legality', 'No liability for past actions', 'Liability only for government agencies'],
@@ -315,7 +315,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 1,
       explanation: {
-        ELEMENTARY: 'Kids should not touch dangerous items. A grown-up can store it safely and take it to a drop-off.',
+        ELEMENTARY: 'Kids should not touch dangerous items. A grown up can store it safely and take it to a drop off.',
         MIDDLE_SCHOOL: 'Corrosive products like drain cleaner can burn skin and eat through metal.',
         HIGH_SCHOOL: 'Manifests are signed by generators, transporters and facilities so each shipment can be tracked.',
         UNDERGRADUATE: 'Strict liability applies regardless of fault, giving generators strong reasons to choose careful disposal.',
@@ -339,11 +339,11 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Burns waste into ash', 'Turns waste into drinking water', 'Binds waste into cement-like solids to reduce leaching', 'Destroys every metal completely'],
         UNDERGRADUATE: ['Capping', 'Excavation', 'Bioremediation', 'Soil vapor extraction'],
         GRADUATE: ['The invention of the plastic bottle', 'A recycling contest', 'Protests against a hazardous waste landfill in Warren County, North Carolina', 'The opening of the first shopping mall'],
-        PHD: ['Collection, sorting, shredding and smelting', 'Planning, building, opening and closing', 'Hazard identification, dose-response, exposure assessment and risk characterization', 'Sampling, shipping, storing and selling'],
+        PHD: ['Collection, sorting, shredding and smelting', 'Planning, building, opening and closing', 'Hazard identification, dose response, exposure assessment and risk characterization', 'Sampling, shipping, storing and selling'],
       },
       correctIndex: 2,
       explanation: {
-        ELEMENTARY: 'Special drop-off places have trained workers who handle dangerous leftovers safely.',
+        ELEMENTARY: 'Special drop off places have trained workers who handle dangerous leftovers safely.',
         MIDDLE_SCHOOL: 'In many places storm drains empty directly into streams, so chemicals harm fish and wildlife.',
         HIGH_SCHOOL: 'Stabilization locks contaminants such as metals into solids so they leach less, though they are not destroyed.',
         UNDERGRADUATE: 'Bioremediation relies on microorganisms to degrade fuels and some solvents, usually slowly.',
@@ -367,7 +367,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Using more chemicals to clean up waste', 'Painting factories green', 'Recycling only paper', 'Designing products and processes that use safer substances'],
         UNDERGRADUATE: ['Waste may never be landfilled under any condition', 'Landfills must be painted', 'Only liquids can be landfilled', 'Hazardous waste must be treated to set standards before landfilling'],
         GRADUATE: ['Universities that study pollution', 'Banks that fund cleanup', 'Hospitals near cleanup sites', 'Legal or administrative tools that limit land use to prevent exposure'],
-        PHD: ['Breaking down quickly in sunlight', 'Being found only in one factory', 'Being completely harmless', 'Strong carbon-fluorine bonds that resist natural breakdown'],
+        PHD: ['Breaking down quickly in sunlight', 'Being found only in one factory', 'Being completely harmless', 'Strong carbon fluorine bonds that resist natural breakdown'],
       },
       correctIndex: 3,
       explanation: {
@@ -384,7 +384,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What gentle cleaner often works just as well as strong chemicals?',
         MIDDLE_SCHOOL: 'Why is mixing bleach with ammonia dangerous?',
-        HIGH_SCHOOL: 'Why do secure landfills need long-term monitoring?',
+        HIGH_SCHOOL: 'Why do secure landfills need long term monitoring?',
         UNDERGRADUATE: 'Why do high disposal costs encourage pollution prevention?',
         GRADUATE: 'What is green gentrification?',
         PHD: 'What does non-targeted analysis allow researchers to do?',

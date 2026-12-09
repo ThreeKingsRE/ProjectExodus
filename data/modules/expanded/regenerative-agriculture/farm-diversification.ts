@@ -25,7 +25,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Farm stand:</strong> a little shop at the farm where people can buy fresh food</li>
 <li><strong>Farmers market:</strong> a place in town where many farmers come to sell their food</li>
-<li><strong>Pick-your-own:</strong> a farm where visitors pick their own berries, apples or pumpkins</li>
+<li><strong>Pick your own:</strong> a farm where visitors pick their own berries, apples or pumpkins</li>
 </ul>
 
 <h3>Good for Nature Too</h3>
@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <li><strong>More crops:</strong> growing several crops, or rotating crops from year to year</li>
 <li><strong>Adding animals:</strong> raising chickens, sheep or cattle alongside crops</li>
 <li><strong>Making products:</strong> turning raw crops into things like cheese, bread or jam</li>
-<li><strong>New services:</strong> farm tours, school visits or pick-your-own fields</li>
+<li><strong>New services:</strong> farm tours, school visits or pick your own fields</li>
 <li><strong>New markets:</strong> selling at farmers markets, to restaurants or through subscriptions</li>
 </ol>
 
@@ -57,13 +57,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Monoculture:</strong> growing a single crop over a large area, often year after year</li>
 <li><strong>Crop rotation:</strong> changing which crop grows in a field from one season to the next</li>
 <li><strong>Risk:</strong> the chance that something bad, like drought or low prices, will cause a loss</li>
-<li><strong>Value-added product:</strong> a raw farm product turned into something worth more, like apples into cider</li>
+<li><strong>Value added product:</strong> a raw farm product turned into something worth more, like apples into cider</li>
 <li><strong>Community supported agriculture:</strong> a system where people pay a farm ahead of time for regular boxes of food</li>
 </ul>
 
 <h3>Single Crop Versus Diverse Farm</h3>
 <table>
-<thead><tr><th>Feature</th><th>Single-crop farm</th><th>Diversified farm</th></tr></thead>
+<thead><tr><th>Feature</th><th>Single crop farm</th><th>Diversified farm</th></tr></thead>
 <tbody>
 <tr><td>Income</td><td>Depends on one crop price</td><td>Spread across several products</td></tr>
 <tr><td>Pests and disease</td><td>Can spread fast through one crop</td><td>Harder for pests to spread</td></tr>
@@ -104,7 +104,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Crop rotation</td><td>Breaks pest cycles, improves soil</td><td>Needs markets for several crops</td></tr>
 <tr><td>Adding livestock</td><td>Recycles nutrients, uses forage and residues</td><td>Daily labor, fencing and water</td></tr>
-<tr><td>Value-added processing</td><td>Higher price per unit of product</td><td>Licensing, kitchen or facility costs</td></tr>
+<tr><td>Value added processing</td><td>Higher price per unit of product</td><td>Licensing, kitchen or facility costs</td></tr>
 <tr><td>Direct marketing</td><td>Captures more of the consumer's dollar</td><td>Time spent selling and building customers</td></tr>
 <tr><td>Agritourism</td><td>New income from visitors</td><td>Liability, hospitality skills</td></tr>
 </tbody>
@@ -127,7 +127,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Risk-return tradeoff:</strong> the principle that strategies with higher expected returns often carry higher variability or risk</li>
+<li><strong>Risk return tradeoff:</strong> the principle that strategies with higher expected returns often carry higher variability or risk</li>
 <li><strong>Portfolio effect:</strong> the reduction in overall income variability when enterprises are not perfectly correlated</li>
 <li><strong>Economies of scale:</strong> lower cost per unit as production of a single product grows larger</li>
 <li><strong>Economies of scope:</strong> cost savings from producing several products together using shared resources</li>
@@ -136,7 +136,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Portfolio Thinking</h3>
-<p>Borrowed from finance, portfolio theory shows that combining assets whose returns do not move together lowers overall variability. On a farm, enterprises with low or negative correlation, for instance a grain crop and a direct-market vegetable business, reduce the chance of a disastrous year. However, diversification can also lower average returns if the farm gives up specialization advantages. The aim is a combination that fits the farm family's risk tolerance.</p>
+<p>Borrowed from finance, portfolio theory shows that combining assets whose returns do not move together lowers overall variability. On a farm, enterprises with low or negative correlation, for instance a grain crop and a direct market vegetable business, reduce the chance of a disastrous year. However, diversification can also lower average returns if the farm gives up specialization advantages. The aim is a combination that fits the farm family's risk tolerance.</p>
 
 <h3>Scale Versus Scope</h3>
 <p>Specialized farms capture economies of scale: large equipment spread over many acres, bulk input purchasing and streamlined management. Diversified farms seek economies of scope: one tractor serving several enterprises, manure from livestock replacing purchased fertilizer, or one market stall selling many products. Diversification pays when scope savings and risk reduction outweigh lost scale efficiency.</p>
@@ -169,26 +169,26 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Agritourism, Value Chains and Alternative Revenue Streams</h2>
-<p>For many farms, especially small and mid-sized ones, diversification increasingly means moving beyond raw commodity production into processing, services and new market relationships. At the graduate level, this raises questions about value chain governance, regulatory environments, rural development policy and who captures the value created. This lesson examines agritourism, value chain strategies and alternative revenue streams.</p>
+<p>For many farms, especially small and mid sized ones, diversification increasingly means moving beyond raw commodity production into processing, services and new market relationships. At the graduate level, this raises questions about value chain governance, regulatory environments, rural development policy and who captures the value created. This lesson examines agritourism, value chain strategies and alternative revenue streams.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Agritourism:</strong> farm-based recreational or educational activities that bring visitors onto working farms for a fee</li>
+<li><strong>Agritourism:</strong> farm based recreational or educational activities that bring visitors onto working farms for a fee</li>
 <li><strong>Value chain:</strong> the full sequence of activities and actors that turn a raw product into something consumers buy</li>
-<li><strong>Value-based supply chain:</strong> a partnership in which farmers, processors and buyers share values and benefits more equitably</li>
+<li><strong>Value based supply chain:</strong> a partnership in which farmers, processors and buyers share values and benefits more equitably</li>
 <li><strong>Food hub:</strong> an organization that aggregates, distributes and markets products from many local producers</li>
 <li><strong>Payment for ecosystem services:</strong> payments to land managers for environmental benefits such as clean water or habitat</li>
 <li><strong>Multifunctionality:</strong> the idea that agriculture produces public goods like landscapes and culture alongside food</li>
 </ul>
 
 <h3>Agritourism</h3>
-<p>Farm stays, tours, pick-your-own operations, seasonal festivals, educational programs and on-farm dining all turn the farm itself into a product. Agritourism can provide counter-seasonal income and build loyal customers for other products. Constraints include zoning and land-use rules, liability and insurance, hospitality skills, traffic and the strain of hosting visitors on family life. Its success depends on proximity to population centers and on the farm's story and setting.</p>
+<p>Farm stays, tours, pick your own operations, seasonal festivals, educational programs and on farm dining all turn the farm itself into a product. Agritourism can provide counter seasonal income and build loyal customers for other products. Constraints include zoning and land use rules, liability and insurance, hospitality skills, traffic and the strain of hosting visitors on family life. Its success depends on proximity to population centers and on the farm's story and setting.</p>
 
 <h3>Value Chain Strategies</h3>
 <table>
 <thead><tr><th>Strategy</th><th>Value captured</th><th>Governance consideration</th></tr></thead>
 <tbody>
-<tr><td>On-farm processing</td><td>Margins from processing retained by the farm</td><td>Food safety regulation and capital costs</td></tr>
+<tr><td>On farm processing</td><td>Margins from processing retained by the farm</td><td>Food safety regulation and capital costs</td></tr>
 <tr><td>Cooperatives</td><td>Shared processing and marketing power</td><td>Member commitment and democratic management</td></tr>
 <tr><td>Food hubs</td><td>Access to institutional buyers</td><td>Financial viability of the hub itself</td></tr>
 <tr><td>Certification and labels</td><td>Price premiums for verified practices</td><td>Certification costs and consumer trust</td></tr>
@@ -200,12 +200,12 @@ const expansion: ModuleExpansion = {
 <p>Public policy shapes diversification incentives. Commodity-focused subsidies and insurance programs have historically favored specialization, while rural development grants, beginning farmer programs and conservation payments can support diversification. Regulations designed for large processors can impose disproportionate costs on small on-farm processors; scale-appropriate rules are a recurring policy debate.</p>
 
 <h3>Equity Questions</h3>
-<p>Who benefits from new value chains? Premium markets may be accessible mainly to farmers near affluent consumers or with capital to invest. Land tenure insecurity limits long-term investment in perennial or infrastructure-heavy enterprises. Historically underserved farmers may face barriers to credit and technical assistance. Cooperative models and public investment in shared infrastructure can widen access.</p>
+<p>Who benefits from new value chains? Premium markets may be accessible mainly to farmers near affluent consumers or with capital to invest. Land tenure insecurity limits long term investment in perennial or infrastructure heavy enterprises. Historically underserved farmers may face barriers to credit and technical assistance. Cooperative models and public investment in shared infrastructure can widen access.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Map the value chain and identify where margins are captured.</li>
-<li>Assess regulatory requirements and scale-appropriateness.</li>
+<li>Assess regulatory requirements and scale appropriateness.</li>
 <li>Evaluate demand, competition and proximity to markets.</li>
 <li>Consider social impacts on labor, family and community.</li>
 <li>Examine distribution of benefits across farm types and groups.</li>
@@ -224,12 +224,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Insurance hypothesis:</strong> the idea that biodiversity buffers ecosystem functions against environmental fluctuations</li>
 <li><strong>Response diversity:</strong> variation in how species or enterprises respond to the same disturbance, which stabilizes systems</li>
 <li><strong>Yield stability:</strong> the consistency of yields across years or environments, often measured by the coefficient of variation</li>
-<li><strong>Income diversification:</strong> earning from both farm and off-farm sources, a common household strategy</li>
-<li><strong>Lock-in:</strong> when infrastructure, markets and policies make it difficult for farmers to leave specialized systems</li>
+<li><strong>Income diversification:</strong> earning from both farm and off farm sources, a common household strategy</li>
+<li><strong>Lock in:</strong> when infrastructure, markets and policies make it difficult for farmers to leave specialized systems</li>
 </ul>
 
 <h3>Ecosystem Services Evidence</h3>
-<p>Meta-analyses have often found that diversification practices such as rotations, intercropping and non-crop habitat tend to enhance services like pest control, pollination, soil fertility and water regulation, frequently with neutral or modest yield effects. However, results vary by practice, crop and context, and publication bias, short study durations and inconsistent metrics complicate synthesis.</p>
+<p>Meta analyses have often found that diversification practices such as rotations, intercropping and noncrop habitat tend to enhance services like pest control, pollination, soil fertility and water regulation, frequently with neutral or modest yield effects. However, results vary by practice, crop and context, and publication bias, short study durations and inconsistent metrics complicate synthesis.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -237,25 +237,25 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Do diversified systems sacrifice yield?</td><td>Results depend on metric, timescale and whether total output across products is counted</td></tr>
 <tr><td>Is diversification a strategy or a symptom?</td><td>Poor households may diversify by necessity, not choice, confounding outcomes</td></tr>
-<tr><td>Farm-level or landscape-level diversity?</td><td>Specialized farms in a diverse landscape may deliver similar benefits</td></tr>
+<tr><td>Farm level or landscape level diversity?</td><td>Specialized farms in a diverse landscape may deliver similar benefits</td></tr>
 <tr><td>Labor implications</td><td>Diversification may raise labor demand, with gendered impacts</td></tr>
 <tr><td>Scaling pathways</td><td>Barriers are institutional as much as agronomic</td></tr>
 </tbody>
 </table>
 
 <h3>Methods and Their Limits</h3>
-<p>Long-term experiments provide causal evidence on yield stability but represent few sites. Observational panel data capture real farms but face selection bias, since farmers who diversify may differ systematically. Quasi-experimental designs, instrumental variables and matching address some bias. Bioeconomic farm models integrate biophysical and economic processes to simulate trade-offs. Participatory and qualitative research reveals motivations and constraints that quantitative approaches miss. Mixed-methods designs are increasingly common.</p>
+<p>Long term experiments provide causal evidence on yield stability but represent few sites. Observational panel data capture real farms but face selection bias, since farmers who diversify may differ systematically. Quasi experimental designs, instrumental variables and matching address some bias. Bioeconomic farm models integrate biophysical and economic processes to simulate trade offs. Participatory and qualitative research reveals motivations and constraints that quantitative approaches miss. Mixed methods designs are increasingly common.</p>
 
-<h3>Socio-Technical Lock-In</h3>
-<p>Transition research examines why specialization persists despite evidence of diversification benefits. Explanations include infrastructure designed for a few commodities, processing concentration, knowledge systems oriented to specialized production, and policy that rewards volume. Understanding these lock-ins is central to designing interventions that operate across value chains rather than only at the farm level.</p>
+<h3>Socio Technical Lock In</h3>
+<p>Transition research examines why specialization persists despite evidence of diversification benefits. Explanations include infrastructure designed for a few commodities, processing concentration, knowledge systems oriented to specialized production, and policy that rewards volume. Understanding these lock ins is central to designing interventions that operate across value chains rather than only at the farm level.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term, multi-site evidence on diversification and resilience to climate extremes.</li>
+<li>Long term, multisite evidence on diversification and resilience to climate extremes.</li>
 <li>Methods that integrate yield, income, nutrition and ecosystem service outcomes.</li>
 <li>Analysis of labor and gender dynamics in diversified systems.</li>
-<li>Landscape-scale coordination of diversity across many farms.</li>
-<li>Policy and value chain designs that overcome specialization lock-in.</li>
+<li>Landscape scale coordination of diversity across many farms.</li>
+<li>Policy and value chain designs that overcome specialization lock in.</li>
 </ol>
 `,
       },
@@ -268,7 +268,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why is it good for a farm to grow many things?',
         MIDDLE_SCHOOL: 'What does diversification mean on a farm?',
         HIGH_SCHOOL: 'What is enterprise stacking?',
-        UNDERGRADUATE: 'What is the risk-return tradeoff?',
+        UNDERGRADUATE: 'What is the risk return tradeoff?',
         GRADUATE: 'What is agritourism?',
         PHD: 'What is livelihood resilience?',
       },
@@ -321,11 +321,11 @@ const expansion: ModuleExpansion = {
     {
       id: 'rdivq3',
       question: {
-        ELEMENTARY: 'What is a pick-your-own farm?',
-        MIDDLE_SCHOOL: 'What is a value-added product?',
+        ELEMENTARY: 'What is a pick your own farm?',
+        MIDDLE_SCHOOL: 'What is a value added product?',
         HIGH_SCHOOL: 'What is intercropping?',
         UNDERGRADUATE: 'What is a gross margin?',
-        GRADUATE: 'Why can regulations be a barrier for small on-farm processors?',
+        GRADUATE: 'Why can regulations be a barrier for small on farm processors?',
         PHD: 'Why is "do diversified systems sacrifice yield?" a contested question?',
       },
       options: {
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'In a CSA, members pay upfront and share in the farm\'s harvest.',
         HIGH_SCHOOL: 'Knowing your resources and markets helps you choose an enterprise that fits.',
         UNDERGRADUATE: 'Direct sales capture the most of the retail price but take the most marketing effort.',
-        GRADUATE: 'Multifunctionality recognizes the non-food benefits agriculture provides.',
+        GRADUATE: 'Multifunctionality recognizes the nonfood benefits agriculture provides.',
         PHD: 'Lock-in explains why specialization persists even when diversification has benefits.',
       },
     },

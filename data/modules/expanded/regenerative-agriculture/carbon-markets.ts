@@ -39,7 +39,7 @@ const expansion: ModuleExpansion = {
 <h3>Things You Can Do</h3>
 <ul>
 <li>Plant a seed in a pot and watch its roots grow.</li>
-<li>Make a small compost pile with a grown-up to feed the soil.</li>
+<li>Make a small compost pile with a grown up to feed the soil.</li>
 <li>Leave fallen leaves in a garden corner so they can turn into soil food.</li>
 </ul>
 
@@ -70,7 +70,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Practice</th><th>How it helps store carbon</th></tr></thead>
 <tbody>
-<tr><td>No-till or reduced tillage</td><td>Less digging means less soil carbon is broken down and lost</td></tr>
+<tr><td>No till or reduced tillage</td><td>Less digging means less soil carbon is broken down and lost</td></tr>
 <tr><td>Cover crops</td><td>Extra roots feed the soil during seasons when fields would be bare</td></tr>
 <tr><td>Planned grazing</td><td>Grass recovers fully, growing deeper roots</td></tr>
 <tr><td>Planting trees and hedgerows</td><td>Wood and roots store carbon above and below ground</td></tr>
@@ -123,10 +123,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Who Buys and Why</h3>
-<p>Buyers include companies with net-zero targets, food and beverage brands that want to reduce emissions from the farms that supply them, and sometimes airlines or technology firms. Critics warn that offsets can let buyers delay cutting their own emissions, so many climate experts say credits should come after, not instead of, direct reductions.</p>
+<p>Buyers include companies with net zero targets, food and beverage brands that want to reduce emissions from the farms that supply them, and sometimes airlines or technology firms. Critics warn that offsets can let buyers delay cutting their own emissions, so many climate experts say credits should come after, not instead of, direct reductions.</p>
 
 <h3>Is It Worth It for Farmers?</h3>
-<p>Payments per acre are often modest compared with crop income, and contracts can last many years. Farmers have to weigh payment against record-keeping, sampling costs and the risk of being locked into practices. Farmers who already adopted good practices may not qualify because of additionality rules, which some see as unfair to early adopters. Still, for many farms carbon payments help cover the costs of switching practices that also improve soil health, water holding and resilience.</p>
+<p>Payments per acre are often modest compared with crop income, and contracts can last many years. Farmers have to weigh payment against record keeping, sampling costs and the risk of being locked into practices. Farmers who already adopted good practices may not qualify because of additionality rules, which some see as unfair to early adopters. Still, for many farms carbon payments help cover the costs of switching practices that also improve soil health, water holding and resilience.</p>
 `,
         UNDERGRADUATE: `
 <h2>Mechanisms, Verification and Farmer Decisions in Agricultural Carbon Markets</h2>
@@ -135,7 +135,7 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>MRV:</strong> measurement, reporting and verification, the combined system for quantifying and auditing claimed climate benefits</li>
-<li><strong>Measure-and-model approach:</strong> combining a limited number of soil samples with process-based models to estimate changes across a project</li>
+<li><strong>Measure and model approach:</strong> combining a limited number of soil samples with process-based models to estimate changes across a project</li>
 <li><strong>Buffer pool:</strong> a share of credits held back from sale as insurance against future reversals across many projects</li>
 <li><strong>Reversal:</strong> the release of previously credited carbon back to the atmosphere through tillage, fire, land conversion or other causes</li>
 <li><strong>Uncertainty deduction:</strong> a reduction in credits issued to account for statistical uncertainty in measured or modeled gains</li>
@@ -147,26 +147,26 @@ const expansion: ModuleExpansion = {
 
 <h3>Verification Approaches Compared</h3>
 <table>
-<thead><tr><th>Approach</th><th>How it works</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Approach</th><th>How it works</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Direct soil sampling</td><td>Repeated stratified samples measure carbon concentration and bulk density</td><td>Most direct but costly; small changes are hard to detect</td></tr>
-<tr><td>Process-based modeling</td><td>Models simulate carbon dynamics from weather, soils and management records</td><td>Scalable but depends on calibration and input data quality</td></tr>
-<tr><td>Hybrid measure-and-model</td><td>Samples anchor and validate model estimates</td><td>Common compromise, with uncertainty from both parts</td></tr>
+<tr><td>Process based modeling</td><td>Models simulate carbon dynamics from weather, soils and management records</td><td>Scalable but depends on calibration and input data quality</td></tr>
+<tr><td>Hybrid measure and model</td><td>Samples anchor and validate model estimates</td><td>Common compromise, with uncertainty from both parts</td></tr>
 <tr><td>Remote sensing support</td><td>Satellites confirm practices such as cover crops or tillage</td><td>Verifies practices, not soil carbon itself</td></tr>
 </tbody>
 </table>
 
 <h3>Quantitative Reasoning</h3>
-<p>Soil carbon stocks are calculated from carbon concentration, bulk density and sampling depth. Because practice changes often add only small amounts of carbon per year compared with the large existing stock, detecting the change requires many samples, consistent depths and accounting for changes in bulk density, often by comparing on an equivalent soil mass basis. Sampling only shallow layers can overstate gains if carbon is merely redistributed from deeper soil, as some studies of no-till suggest.</p>
+<p>Soil carbon stocks are calculated from carbon concentration, bulk density and sampling depth. Because practice changes often add only small amounts of carbon per year compared with the large existing stock, detecting the change requires many samples, consistent depths and accounting for changes in bulk density, often by comparing on an equivalent soil mass basis. Sampling only shallow layers can overstate gains if carbon is merely redistributed from deeper soil, as some studies of no till suggest.</p>
 
-<h3>Farmer Decision-Making</h3>
+<h3>Farmer Decision Making</h3>
 <p>A farmer weighs expected credit revenue against implementation costs, transaction costs, yield risk during transition and contract obligations. Key factors include:</p>
 <ol>
 <li>Payment size and timing, including whether payment depends on verified results or practice adoption.</li>
 <li>Contract length and penalties for reversing practices or selling land.</li>
 <li>Data ownership and how farm records will be shared or used.</li>
 <li>Whether past adoption disqualifies the farm under additionality rules.</li>
-<li>Co-benefits such as reduced fuel use, better water infiltration and lower fertilizer bills.</li>
+<li>Cobenefits such as reduced fuel use, better water infiltration and lower fertilizer bills.</li>
 </ol>
 
 <h3>Applied Checklist for Evaluating a Program</h3>
@@ -185,7 +185,7 @@ const expansion: ModuleExpansion = {
 <h3>Integrity Criteria</h3>
 <ul>
 <li><strong>Additionality:</strong> credited outcomes must exceed what would have occurred without the carbon finance, judged against a credible counterfactual</li>
-<li><strong>Permanence risk:</strong> the chance that stored carbon will be re-emitted, which requires monitoring periods, buffers or liability rules</li>
+<li><strong>Permanence risk:</strong> the chance that stored carbon will be reemitted, which requires monitoring periods, buffers or liability rules</li>
 <li><strong>Leakage:</strong> displacement of emissions beyond the project boundary, such as production shifting to other land</li>
 <li><strong>Double counting:</strong> the same reduction being claimed by more than one party, such as a buyer, a supplier and a national inventory</li>
 <li><strong>Conservative quantification:</strong> choosing estimation methods and deductions that avoid overstating benefits when uncertain</li>
@@ -201,32 +201,32 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Pay for practices versus pay for measured outcomes</td><td>Outcomes link payment to results; practices rely on assumptions</td><td>Practice payments are simpler and less risky for farmers</td></tr>
 <tr><td>Long contracts versus short contracts with buffers</td><td>Long contracts address permanence but are hard to enforce</td><td>Long commitments deter tenants and older farmers</td></tr>
-<tr><td>Project-level versus jurisdictional accounting</td><td>Jurisdictional approaches can capture leakage and baselines better</td><td>May dilute individual farm rewards</td></tr>
+<tr><td>Project level versus jurisdictional accounting</td><td>Jurisdictional approaches can capture leakage and baselines better</td><td>May dilute individual farm rewards</td></tr>
 <tr><td>Offsetting versus contribution claims</td><td>Contribution claims avoid overstating neutrality</td><td>Can lower prices if buyers value offset claims more</td></tr>
 </tbody>
 </table>
 
 <h3>Permanence and Liability</h3>
-<p>Soil carbon can be lost by returning to intensive tillage, by drought reducing inputs or by land conversion. Programs use pooled buffers, monitoring periods spanning many years, discounting by expected duration or ton-year accounting. Each spreads risk differently among farmers, developers, registries and buyers. A further issue is saturation: soils approach a new equilibrium, so annual gains tend to slow over time and credit streams decline.</p>
+<p>Soil carbon can be lost by returning to intensive tillage, by drought reducing inputs or by land conversion. Programs use pooled buffers, monitoring periods spanning many years, discounting by expected duration or ton year accounting. Each spreads risk differently among farmers, developers, registries and buyers. A further issue is saturation: soils approach a new equilibrium, so annual gains tend to slow over time and credit streams decline.</p>
 
 <h3>Governance and Institutions</h3>
-<p>The voluntary market relies on private standards, registries and verifiers, often paid by the projects they assess, which creates potential conflicts of interest. Integrity initiatives have proposed principles for high-quality credits, and some governments have created public protocols or conservation payment programs. Interaction with national greenhouse gas inventories matters for corresponding adjustments and claims.</p>
+<p>The voluntary market relies on private standards, registries and verifiers, often paid by the projects they assess, which creates potential conflicts of interest. Integrity initiatives have proposed principles for high quality credits, and some governments have created public protocols or conservation payment programs. Interaction with national greenhouse gas inventories matters for corresponding adjustments and claims.</p>
 
 <h3>Equity Considerations</h3>
-<p>Transaction costs favor large operations, while smallholders, tenant farmers and historically underserved producers may lack access. Land tenure decides who can sign multi-year contracts. Aggregation through cooperatives can reduce costs, and transparent contract terms protect farmers.</p>
+<p>Transaction costs favor large operations, while smallholders, tenant farmers and historically underserved producers may lack access. Land tenure decides who can sign multiyear contracts. Aggregation through cooperatives can reduce costs, and transparent contract terms protect farmers.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Classify the credit as removal or reduction and state the claim it supports.</li>
 <li>Assess baseline, additionality test and uncertainty deductions.</li>
 <li>Examine reversal coverage, monitoring length and buffer adequacy.</li>
-<li>Check for leakage and double-counting controls.</li>
+<li>Check for leakage and double counting controls.</li>
 <li>Review farmer terms, data rights and benefit sharing.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers: Uncertainty, Permanence and Effectiveness of Soil Carbon Markets</h2>
-<p>Soil carbon crediting sits at the intersection of soil biogeochemistry, statistics, environmental economics and institutional analysis. The research agenda is driven by a mismatch: markets demand precise, annual, farm-scale tonnage, while soil carbon changes are slow, spatially heterogeneous and partly reversible. This lesson surveys measurement uncertainty, permanence modeling, market effectiveness and open methodological debates.</p>
+<p>Soil carbon crediting sits at the intersection of soil biogeochemistry, statistics, environmental economics and institutional analysis. The research agenda is driven by a mismatch: markets demand precise, annual, farm scale tonnage, while soil carbon changes are slow, spatially heterogeneous and partly reversible. This lesson surveys measurement uncertainty, permanence modeling, market effectiveness and open methodological debates.</p>
 
 <h3>Measurement Uncertainty</h3>
 <ul>
@@ -237,33 +237,33 @@ const expansion: ModuleExpansion = {
 <li><strong>Spectroscopic estimation:</strong> using infrared spectra calibrated against laboratory analyses to estimate carbon more cheaply</li>
 <li><strong>Paired and resampling designs:</strong> revisiting fixed locations over time to reduce noise from spatial variation</li>
 </ul>
-<p>Because expected annual changes are small relative to existing stocks and their variability, detecting them at the field scale over short periods is often infeasible. Proposed responses include aggregating across many fields, longer intervals between measurements, stratified and model-assisted sampling, and Bayesian approaches that combine priors from models with sparse measurements. Debates continue about how much model-only quantification should be accepted.</p>
+<p>Because expected annual changes are small relative to existing stocks and their variability, detecting them at the field scale over short periods is often infeasible. Proposed responses include aggregating across many fields, longer intervals between measurements, stratified and model assisted sampling, and Bayesian approaches that combine priors from models with sparse measurements. Debates continue about how much model only quantification should be accepted.</p>
 
 <h3>Permanence and Persistence</h3>
-<p>Research on soil organic matter has moved away from viewing it as inherently stable humus toward a framework emphasizing physical protection and mineral association. Mineral-associated organic matter tends to persist longer than particulate organic matter, which is more vulnerable to disturbance. This suggests that what kind of carbon is gained matters for durability. Climate warming may accelerate decomposition, and saturation limits imply diminishing returns. Ton-year accounting and dynamic discounting attempt to value temporary storage, but their equivalence to permanent emission reductions is contested.</p>
+<p>Research on soil organic matter has moved away from viewing it as inherently stable humus toward a framework emphasizing physical protection and mineral association. Mineral associated organic matter tends to persist longer than particulate organic matter, which is more vulnerable to disturbance. This suggests that what kind of carbon is gained matters for durability. Climate warming may accelerate decomposition, and saturation limits imply diminishing returns. Ton year accounting and dynamic discounting attempt to value temporary storage, but their equivalence to permanent emission reductions is contested.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Does no-till increase whole-profile carbon?</td><td>Surface gains may be offset by deeper losses; results vary by climate and soil</td></tr>
+<tr><td>Does no till increase whole profile carbon?</td><td>Surface gains may be offset by deeper losses; results vary by climate and soil</td></tr>
 <tr><td>Can temporary storage offset permanent fossil emissions?</td><td>Physical climate effects differ; equivalence depends on discounting assumptions</td></tr>
-<tr><td>Are practice-based payments effective?</td><td>Participation may reflect selection of farms that would change anyway</td></tr>
-<tr><td>How should nitrous oxide trade-offs be counted?</td><td>Practices that add carbon can raise nitrous oxide emissions in some conditions</td></tr>
+<tr><td>Are practice based payments effective?</td><td>Participation may reflect selection of farms that would change anyway</td></tr>
+<tr><td>How should nitrous oxide trade offs be counted?</td><td>Practices that add carbon can raise nitrous oxide emissions in some conditions</td></tr>
 </tbody>
 </table>
 
 <h3>Evaluating Market Effectiveness</h3>
-<p>Causal evaluation asks whether payments changed behavior. Methods include randomized enrollment offers, difference-in-differences comparisons using remote-sensed practice data and matching on farm characteristics. Selection bias is a central concern: farmers who enroll often already intended to change. Evidence from earlier conservation payment programs shows that a share of payments typically goes to non-additional adoption, a finding relevant to carbon programs.</p>
+<p>Causal evaluation asks whether payments changed behavior. Methods include randomized enrollment offers, difference in differences comparisons using remote sensed practice data and matching on farm characteristics. Selection bias is a central concern: farmers who enroll often already intended to change. Evidence from earlier conservation payment programs shows that a share of payments typically goes to nonadditional adoption, a finding relevant to carbon programs.</p>
 
 <h3>Market Structure and Incentives</h3>
-<p>Economic research examines buyer demand driven by corporate claims, price formation in thin and opaque markets, adverse selection when sellers know more about their counterfactual than buyers, and how information asymmetry favors standardized, conservative crediting. Alternatives such as results-based conservation payments or supply-chain insetting raise their own accounting questions.</p>
+<p>Economic research examines buyer demand driven by corporate claims, price formation in thin and opaque markets, adverse selection when sellers know more about their counterfactual than buyers, and how information asymmetry favors standardized, conservative crediting. Alternatives such as results based conservation payments or supply chain insetting raise their own accounting questions.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Low-cost, validated sensing that lowers the minimum detectable difference.</li>
+<li>Low cost, validated sensing that lowers the minimum detectable difference.</li>
 <li>Benchmark datasets for testing process models across soils and climates.</li>
-<li>Integrated accounting of carbon, nitrous oxide and yield-driven leakage.</li>
+<li>Integrated accounting of carbon, nitrous oxide and yield driven leakage.</li>
 <li>Durability metrics grounded in soil organic matter fractions.</li>
 <li>Institutional designs that reduce conflicts of interest in verification.</li>
 <li>Distributional analysis of who captures carbon finance value along supply chains.</li>
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["One metric ton of carbon dioxide stored or avoided", "A credit card for farmers", "A coupon for free seeds", "A receipt from a grocery store"],
         HIGH_SCHOOL: ["Tracks each credit so it cannot be sold twice", "Sets the price of corn", "Plants the cover crops", "Lends money to farmers"],
         UNDERGRADUATE: ["Measurement, reporting and verification", "Market, revenue and value", "Methane reduction verification", "Modeling, research and validation"],
-        GRADUATE: ["The chance that stored carbon is re-emitted", "The risk that crop prices fall", "The chance a buyer goes bankrupt", "The risk of weather delaying planting"],
+        GRADUATE: ["The chance that stored carbon is reemitted", "The risk that crop prices fall", "The chance a buyer goes bankrupt", "The risk of weather delaying planting"],
         PHD: ["Small changes against large, highly variable stocks", "Soil carbon cannot be measured in labs", "One sample per farm is always enough", "Soil carbon never changes"],
       },
       correctIndex: 0,
@@ -308,7 +308,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "What is a baseline in a carbon program?",
         HIGH_SCHOOL: "What does additionality mean?",
         UNDERGRADUATE: "What is a buffer pool?",
-        GRADUATE: "What is the early-adopter problem?",
+        GRADUATE: "What is the early adopter problem?",
         PHD: "Which type of soil organic matter tends to persist longer?",
       },
       options: {
@@ -316,8 +316,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["The price of one credit", "The fence around a field", "How much carbon would be stored with no changes", "The first soil sample of the year"],
         HIGH_SCHOOL: ["Adding fertilizer to boost yields", "Adding extra farms to a program", "Storage that happened because of the program", "Adding up credits from many years"],
         UNDERGRADUATE: ["A pond that stores irrigation water", "A list of buyers waiting for credits", "Credits held back as insurance against reversals", "A shared fund for buying fertilizer"],
-        GRADUATE: ["Early buyers pay higher prices", "Farmers who changed early may not qualify for credits", "Early-season crops store less carbon", "New programs adopt rules too quickly"],
-        PHD: ["Particulate organic matter", "Fresh surface crop residue", "Mineral-associated organic matter", "Dissolved organic carbon in runoff"],
+        GRADUATE: ["Early buyers pay higher prices", "Farmers who changed early may not qualify for credits", "Early season crops store less carbon", "New programs adopt rules too quickly"],
+        PHD: ["Particulate organic matter", "Fresh surface crop residue", "Mineral associated organic matter", "Dissolved organic carbon in runoff"],
       },
       correctIndex: 2,
       explanation: {
@@ -353,7 +353,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "Offsetting means paying for a reduction somewhere else to make up for emissions you cannot yet avoid.",
         HIGH_SCHOOL: "Most farm soil carbon credits are bought by choice in voluntary markets, often to meet climate pledges.",
         UNDERGRADUATE: "Removal credits come from capturing and storing carbon; reduction credits come from avoiding emissions.",
-        GRADUATE: "Practice-based payments assume a carbon benefit rather than linking payment to measured results.",
+        GRADUATE: "Practice based payments assume a carbon benefit rather than linking payment to measured results.",
         PHD: "Farmers who enroll are often those already planning to change, so naive comparisons overstate program effects.",
       },
     },
@@ -380,7 +380,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Keeping plants growing all year feeds roots and soil life, which store more carbon.",
         MIDDLE_SCHOOL: "Soil carbon varies a lot between nearby spots and changes slowly, so it takes many samples to measure.",
         HIGH_SCHOOL: "Leakage is when reducing emissions in one place causes them to rise somewhere else.",
-        UNDERGRADUATE: "Practices like no-till can change bulk density, so fixed-depth comparisons can mislead.",
+        UNDERGRADUATE: "Practices like no till can change bulk density, so fixed depth comparisons can mislead.",
         GRADUATE: "Double counting happens when a buyer, supplier or country all claim the same reduction.",
         PHD: "The minimum detectable difference is the smallest change a sampling design can statistically separate from zero.",
       },

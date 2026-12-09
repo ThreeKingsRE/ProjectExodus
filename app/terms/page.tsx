@@ -21,7 +21,7 @@ export default function TermsPage() {
           text: 'We may modify these Terms at any time. Material changes will be communicated via email or prominent notice on the Platform. Your continued use after changes constitutes acceptance of the modified Terms.'
         },
         {
-          text: 'You must be at least 13 years old to use Project Exodus. Users between 13-18 must have parental or guardian consent.'
+          text: 'You must be at least 13 years old to use Project Exodus. Users between 13 to 18 must have parental or guardian consent.'
         }
       ]
     },
@@ -53,7 +53,7 @@ export default function TermsPage() {
             content: [
               {
                 subtitle: 'Platform Role',
-                text: 'Project Exodus is a marketplace platform connecting buyers with independent third-party vendors. We facilitate these connections but are not a party to the transactions between you and vendors.'
+                text: 'Project Exodus is a marketplace platform connecting buyers with independent third party vendors. We facilitate these connections but are not a party to the transactions between you and vendors.'
               },
               {
                 subtitle: 'Vendor Responsibility',
@@ -78,11 +78,11 @@ export default function TermsPage() {
     {
       id: 'user-content',
       icon: MessageSquare,
-      title: 'User-Generated Content',
+      title: 'User Generated Content',
       content: [
         {
           subtitle: 'Your Content',
-          text: 'You may post content on our Platform, including forum posts, project descriptions, comments, and reviews ("User Content"). You retain ownership of your User Content but grant us a worldwide, non-exclusive, royalty-free license to use, display, reproduce, and distribute it on the Platform.'
+          text: 'You may post content on our Platform, including forum posts, project descriptions, comments, and reviews ("User Content"). You retain ownership of your User Content but grant us a worldwide, nonexclusive, royalty free license to use, display, reproduce, and distribute it on the Platform.'
         },
         {
           subtitle: 'Content Standards',
@@ -121,7 +121,7 @@ export default function TermsPage() {
         },
         {
           subtitle: 'Limited License',
-          text: 'We grant you a limited, non-exclusive, non-transferable license to access and use the Platform for personal, non-commercial purposes in accordance with these Terms.'
+          text: 'We grant you a limited, nonexclusive, nontransferable license to access and use the Platform for personal, noncommercial purposes in accordance with these Terms.'
         },
         {
           subtitle: 'Restrictions',
@@ -135,12 +135,12 @@ export default function TermsPage() {
       title: 'Disclaimers',
       content: [
         {
-          subtitle: 'As-Is Basis',
-          text: 'THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.'
+          subtitle: 'As Is Basis',
+          text: 'THE PLATFORM IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON INFRINGEMENT.'
         },
         {
           subtitle: 'No Guarantees',
-          text: 'We do not guarantee that the Platform will be uninterrupted, error-free, secure, or free of viruses or other harmful components. We do not guarantee the accuracy, completeness, or reliability of content on the Platform.'
+          text: 'We do not guarantee that the Platform will be uninterrupted, error free, secure, or free of viruses or other harmful components. We do not guarantee the accuracy, completeness, or reliability of content on the Platform.'
         },
         ...(SHOP
           ? [
@@ -189,7 +189,7 @@ export default function TermsPage() {
         },
         {
           subtitle: 'Arbitration',
-          text: 'Any disputes that cannot be resolved informally shall be resolved through binding arbitration in accordance with the rules of the American Arbitration Association. You waive your right to participate in class action lawsuits or class-wide arbitration.'
+          text: 'Any disputes that cannot be resolved informally shall be resolved through binding arbitration in accordance with the rules of the American Arbitration Association. You waive your right to participate in class action lawsuits or class wide arbitration.'
         },
         {
           subtitle: 'Governing Law',

@@ -37,7 +37,7 @@ const expansion: ModuleExpansion = {
 
 <h3>What You Can Do</h3>
 <ul>
-<li>Visit a wetland with a grown-up and listen quietly for frogs and birds.</li>
+<li>Visit a wetland with a grown up and listen quietly for frogs and birds.</li>
 <li>Never pour paint or oil down a drain, because drains can lead to wetlands.</li>
 <li>Pick up litter near ponds and streams.</li>
 <li>Draw a picture of your favorite wetland animal and share what it needs to live.</li>
@@ -51,10 +51,10 @@ const expansion: ModuleExpansion = {
 <h3>Three Things Every Wetland Has</h3>
 <ol>
 <li><strong>Water</strong> at or near the surface for a long part of the year</li>
-<li><strong>Hydric soils</strong> that formed under wet, low-oxygen conditions and are often dark or grayish</li>
-<li><strong>Wetland plants</strong> such as cattails, sedges, rushes or water-tolerant trees</li>
+<li><strong>Hydric soils</strong> that formed under wet, low oxygen conditions and are often dark or grayish</li>
+<li><strong>Wetland plants</strong> such as cattails, sedges, rushes or water tolerant trees</li>
 </ol>
-<p>If you change one of these, the others change too. Drain the water and the soils dry out, and dry-land plants move in.</p>
+<p>If you change one of these, the others change too. Drain the water and the soils dry out, and dry land plants move in.</p>
 
 <h3>How Wetlands Filter Water</h3>
 <p>When water flows into a wetland it slows down. Slow water drops its sediment, which carries many pollutants with it. Plant roots and the microbes living in the mud take up extra nutrients such as nitrogen and phosphorus, which come from fertilizer and sewage. Some bacteria even turn nitrate into harmless nitrogen gas. The water that leaves is usually cleaner than the water that entered.</p>
@@ -118,14 +118,14 @@ const expansion: ModuleExpansion = {
 <li><strong>Restoring hydrology:</strong> plugging ditches, removing drain tiles, breaching levees or reconnecting floodplains to rivers.</li>
 <li><strong>Reshaping the land:</strong> grading shallow basins and varied depths so different plant communities can establish.</li>
 <li><strong>Revegetation:</strong> seeding or planting native species, or allowing the seed bank stored in old soils to sprout.</li>
-<li><strong>Invasive species control:</strong> removing aggressive species such as some reeds that can form dense single-species stands.</li>
+<li><strong>Invasive species control:</strong> removing aggressive species such as some reeds that can form dense single species stands.</li>
 <li><strong>Monitoring:</strong> tracking water levels, plant cover and wildlife to judge progress and adjust management.</li>
 </ol>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <p>Restoration is not always simple. Land may be valuable for farming, so landowners need incentives. Neighboring properties can worry about higher water tables. Restored sites can take years or decades to resemble natural wetlands, and some functions, such as complex soil structure, recover slowly. A restored wetland can also be colonized by invasive plants if it is not managed early on.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Communities restore floodplain wetlands to reduce flood damage, farmers restore small wetlands at field edges to capture fertilizer runoff, and coastal cities restore salt marshes to buffer storm surge. Restoration that involves local residents, farmers and Indigenous nations tends to be more durable, because people who value a wetland are more likely to protect it over time.</p>
 `,
         UNDERGRADUATE: `
@@ -150,7 +150,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Process</th><th>Conditions</th><th>Design implication</th></tr></thead>
 <tbody>
-<tr><td>Denitrification</td><td>Anaerobic, with available carbon and nitrate</td><td>Alternating wet and dry zones and organic-rich soils boost nitrogen removal</td></tr>
+<tr><td>Denitrification</td><td>Anaerobic, with available carbon and nitrate</td><td>Alternating wet and dry zones and organic rich soils boost nitrogen removal</td></tr>
 <tr><td>Phosphorus retention</td><td>Sorption to soil minerals and sediment burial</td><td>Capacity can saturate; flooding formerly fertilized soils may release phosphorus</td></tr>
 <tr><td>Sulfate reduction</td><td>Strongly reducing, sulfate present</td><td>Common in coastal wetlands; can suppress methane</td></tr>
 <tr><td>Methanogenesis</td><td>Most reducing conditions, low sulfate</td><td>Freshwater sites with long flooding can emit methane</td></tr>
@@ -179,7 +179,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Mitigation hierarchy:</strong> the sequence of avoiding impacts first, then minimizing them, and only then compensating for unavoidable losses</li>
 <li><strong>Compensatory mitigation:</strong> restoring, creating, enhancing or preserving wetlands to offset permitted damage elsewhere</li>
 <li><strong>Mitigation banking:</strong> a system where a restored wetland generates credits that developers buy to offset their impacts</li>
-<li><strong>In-lieu fee program:</strong> an arrangement where developers pay a fee to a public or nonprofit sponsor who later carries out restoration</li>
+<li><strong>In lieu fee program:</strong> an arrangement where developers pay a fee to a public or nonprofit sponsor who later carries out restoration</li>
 <li><strong>No net loss:</strong> a policy goal of balancing wetland losses with equivalent gains in area or function</li>
 <li><strong>Constructed treatment wetland:</strong> an engineered wetland built mainly to treat wastewater, stormwater or agricultural drainage</li>
 </ul>
@@ -189,27 +189,27 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Permittee-responsible mitigation</td><td>Located near the impact</td><td>Small sites, uneven expertise, frequent compliance problems</td></tr>
+<tr><td>Permittee responsible mitigation</td><td>Located near the impact</td><td>Small sites, uneven expertise, frequent compliance problems</td></tr>
 <tr><td>Mitigation banking</td><td>Larger sites, earlier success, clearer accountability</td><td>Spatial displacement of functions, credit valuation disputes</td></tr>
-<tr><td>In-lieu fee programs</td><td>Can pool funds for strategic watershed projects</td><td>Delays between impact and restoration</td></tr>
+<tr><td>In lieu fee programs</td><td>Can pool funds for strategic watershed projects</td><td>Delays between impact and restoration</td></tr>
 </tbody>
 </table>
 
 <h3>Constructed Treatment Wetlands</h3>
-<p>Constructed wetlands are designed for a treatment objective rather than to mimic a natural wetland. Surface-flow systems resemble marshes, while subsurface-flow systems pass water through gravel beds planted with wetland species. They can provide low-energy treatment for small communities, farms and stormwater, and they may offer secondary habitat. Policy debates arise when constructed wetlands are proposed as mitigation credit, because treatment-oriented designs may not replace the habitat and hydrologic functions of the wetlands that were lost.</p>
+<p>Constructed wetlands are designed for a treatment objective rather than to mimic a natural wetland. Surface flow systems resemble marshes, while subsurface flow systems pass water through gravel beds planted with wetland species. They can provide low energy treatment for small communities, farms and stormwater, and they may offer secondary habitat. Policy debates arise when constructed wetlands are proposed as mitigation credit, because treatment oriented designs may not replace the habitat and hydrologic functions of the wetlands that were lost.</p>
 
 <h3>Measuring Equivalence</h3>
 <p>The central difficulty is deciding when a restored wetland is equivalent to a lost one. Area is easy to measure but misses function. Rapid assessment methods score hydrology, vegetation and landscape context, but they simplify complex systems. Mitigation ratios, requiring more than one unit restored per unit lost, attempt to account for uncertainty and time lags.</p>
 
 <h3>Equity and Governance</h3>
-<p>Wetland losses and gains are rarely shared evenly. Urban wetlands that protect neighborhoods from flooding may be replaced by rural bank sites far away. Indigenous nations and local communities may hold rights, harvesting traditions and knowledge tied to particular places that credits cannot transfer. Good governance includes transparent credit accounting, watershed-scale planning, and meaningful consultation with affected communities.</p>
+<p>Wetland losses and gains are rarely shared evenly. Urban wetlands that protect neighborhoods from flooding may be replaced by rural bank sites far away. Indigenous nations and local communities may hold rights, harvesting traditions and knowledge tied to particular places that credits cannot transfer. Good governance includes transparent credit accounting, watershed scale planning, and meaningful consultation with affected communities.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Confirm the mitigation hierarchy was applied before compensation.</li>
 <li>Compare functions lost and gained, not only area.</li>
 <li>Check location: is compensation in the same watershed and serving the same people?</li>
-<li>Require long-term monitoring, financial assurances and site protection.</li>
+<li>Require long term monitoring, financial assurances and site protection.</li>
 <li>Assess who benefits and who bears the losses.</li>
 </ol>
 `,
@@ -230,20 +230,20 @@ const expansion: ModuleExpansion = {
 <h3>The Methane Question</h3>
 <p>Wetlands store large amounts of carbon in soils because decomposition slows under anaerobic conditions. The same conditions favor methanogenesis, and methane is a much stronger greenhouse gas than carbon dioxide over short time horizons. Whether a restored freshwater wetland provides net climate cooling therefore depends on the balance between sequestration and methane emissions, the time horizon chosen, and site factors such as salinity, water table and vegetation. Coastal wetlands with seawater influence often emit less methane because sulfate reduction outcompetes methanogenesis, which is one reason blue carbon ecosystems attract attention. Rewetting drained peatlands can sharply reduce ongoing carbon dioxide losses even if methane rises, which complicates simple accounting.</p>
 
-<h3>Long-Term Trajectories</h3>
+<h3>Long Term Trajectories</h3>
 <p>Studies comparing restored and reference wetlands frequently find that hydrology and plant cover recover relatively quickly while soil carbon, nutrient cycling and biological community composition lag for decades. Researchers debate whether this reflects slow convergence toward reference conditions or whether many restored sites settle into alternative states. Chronosequence studies, which substitute space for time, are widely used but can confound age with site differences.</p>
 <table>
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Chronosequence comparison</td><td>Rapid insight into long timescales</td><td>Assumes sites differ only in age</td></tr>
-<tr><td>Long-term site monitoring</td><td>Direct observation of trajectories</td><td>Expensive, few sites, slow to yield results</td></tr>
-<tr><td>Meta-analysis</td><td>Broad generalization across many projects</td><td>Heterogeneous metrics and reporting bias</td></tr>
-<tr><td>Process-based modeling</td><td>Explores mechanisms and future scenarios</td><td>Parameter uncertainty and limited validation data</td></tr>
+<tr><td>Long term site monitoring</td><td>Direct observation of trajectories</td><td>Expensive, few sites, slow to yield results</td></tr>
+<tr><td>Meta analysis</td><td>Broad generalization across many projects</td><td>Heterogeneous metrics and reporting bias</td></tr>
+<tr><td>Process based modeling</td><td>Explores mechanisms and future scenarios</td><td>Parameter uncertainty and limited validation data</td></tr>
 </tbody>
 </table>
 
 <h3>Climate Adaptation</h3>
-<p>Coastal marshes persist under sea-level rise if accretion keeps pace and if they can migrate inland. Barriers such as roads, sea walls and development can cause coastal squeeze. Inland, altered precipitation and higher evapotranspiration may shift hydroperiods so that historical reference conditions no longer serve as realistic targets. This motivates a shift from restoring to a past state toward designing for resilience and future function.</p>
+<p>Coastal marshes persist under sea level rise if accretion keeps pace and if they can migrate inland. Barriers such as roads, sea walls and development can cause coastal squeeze. Inland, altered precipitation and higher evapotranspiration may shift hydroperiods so that historical reference conditions no longer serve as realistic targets. This motivates a shift from restoring to a past state toward designing for resilience and future function.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -255,11 +255,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term, multi-site flux measurements that capture interannual variability in carbon and methane.</li>
+<li>Long term, multisite flux measurements that capture interannual variability in carbon and methane.</li>
 <li>Models linking hydrology, vegetation and biogeochemistry to predict trajectories under climate scenarios.</li>
-<li>Landscape-scale planning for marsh migration corridors and their social trade-offs.</li>
+<li>Landscape scale planning for marsh migration corridors and their social trade offs.</li>
 <li>Standardized performance metrics that allow comparison across restoration programs.</li>
-<li>Methods to quantify uncertainty in restoration-based carbon claims.</li>
+<li>Methods to quantify uncertainty in restoration based carbon claims.</li>
 </ol>
 `,
       },
@@ -338,13 +338,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Planting reeds along a river', 'Draining a marsh', 'Microbes converting nitrate into nitrogen gas', 'Adding nitrogen fertilizer'],
         UNDERGRADUATE: ['Methane production', 'Photosynthesis', 'Release of phosphorus stored in previously fertilized soils', 'Evaporation of nitrogen'],
         GRADUATE: ['They cost nothing to build', 'They always provide better habitat', 'Treatment-focused designs may not replace the habitat and hydrologic functions lost', 'They are illegal everywhere'],
-        PHD: ['Coastal waters are too cold for microbes', 'Salt kills all plants', 'Sulfate reduction outcompetes methanogenesis in seawater-influenced soils', 'Coastal wetlands store no carbon'],
+        PHD: ['Coastal waters are too cold for microbes', 'Salt kills all plants', 'Sulfate reduction outcompetes methanogenesis in seawater influenced soils', 'Coastal wetlands store no carbon'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Wetlands hold extra rain like a sponge, which helps stop floods in nearby towns.',
         MIDDLE_SCHOOL: 'Slowing water lets sediment settle, while roots and microbes remove extra nitrogen and phosphorus.',
-        HIGH_SCHOOL: 'In denitrification, microbes in low-oxygen soils turn nitrate into nitrogen gas that goes to the air.',
+        HIGH_SCHOOL: 'In denitrification, microbes in low oxygen soils turn nitrate into nitrogen gas that goes to the air.',
         UNDERGRADUATE: 'Soils that received fertilizer can hold phosphorus that is released when they become waterlogged.',
         GRADUATE: 'Constructed wetlands are built for treatment, so they may not provide the same functions as natural wetlands that were lost.',
         PHD: 'Seawater supplies sulfate, and sulfate-reducing microbes outcompete methanogens for resources.',
@@ -399,7 +399,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Many drains carry water to streams and wetlands, so paint and oil can hurt wildlife there.',
-        MIDDLE_SCHOOL: 'Hydric soils form under wet, low-oxygen conditions and often look gray or mottled.',
+        MIDDLE_SCHOOL: 'Hydric soils form under wet, low oxygen conditions and often look gray or mottled.',
         HIGH_SCHOOL: 'Restoring wetlands may take land out of production, so programs often need to compensate landowners.',
         UNDERGRADUATE: 'Passive restoration fixes the cause, such as drainage, and relies on seed banks and natural processes.',
         GRADUATE: 'Restoration may underperform or take years, so ratios restore more than is lost to reduce net loss risk.',

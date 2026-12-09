@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Be a Pollinator Helper</h3>
 <ol>
-<li>Plant flowers that grow naturally where you live. Ask a grown-up or a garden center which ones they are.</li>
+<li>Plant flowers that grow naturally where you live. Ask a grown up or a garden center which ones they are.</li>
 <li>Leave a small patch of the garden a bit wild and messy, with some bare soil and old stems.</li>
 <li>Put out a shallow dish of water with pebbles so insects can land and drink.</li>
 <li>Watch bees calmly from a little distance. They are busy working!</li>
@@ -68,7 +68,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Building Habitat on Farms</h3>
-<p>Big fields of a single crop bloom for only a few weeks. After that, pollinators may have nothing to eat. Farmers can help by planting wildflower strips, keeping hedgerows, leaving some areas unmown and protecting patches of bare ground for ground-nesting bees. Spraying pesticides only when needed, and never on flowers while bees are visiting, also makes a big difference.</p>
+<p>Big fields of a single crop bloom for only a few weeks. After that, pollinators may have nothing to eat. Farmers can help by planting wildflower strips, keeping hedgerows, leaving some areas unmown and protecting patches of bare ground for ground nesting bees. Spraying pesticides only when needed, and never on flowers while bees are visiting, also makes a big difference.</p>
 
 <h3>Why It Matters</h3>
 <p>Pollinators are facing trouble from habitat loss, pesticides, diseases and climate change. Giving them places to eat and nest is one of the most practical ways people can help, from big farms to school gardens.</p>
@@ -84,18 +84,18 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Forage:</strong> the pollen and nectar resources available to pollinators across the whole season</li>
 <li><strong>Bloom succession:</strong> planting species that flower one after another so food never runs out</li>
-<li><strong>Ground-nesting bees:</strong> bees that dig tunnels in bare, undisturbed, well-drained soil to raise their young</li>
-<li><strong>Cavity-nesting bees:</strong> bees that nest in hollow stems, beetle holes in wood or similar tunnels</li>
+<li><strong>Ground nesting bees:</strong> bees that dig tunnels in bare, undisturbed, well drained soil to raise their young</li>
+<li><strong>Cavity nesting bees:</strong> bees that nest in hollow stems, beetle holes in wood or similar tunnels</li>
 <li><strong>Foraging range:</strong> the distance a pollinator will travel from its nest, which is short for many small bees</li>
 <li><strong>Buffer zone:</strong> an untreated strip that separates habitat from areas where pesticides are applied</li>
 </ul>
 
 <h3>Habitat Options Compared</h3>
 <table>
-<thead><tr><th>Habitat feature</th><th>Benefits</th><th>Trade-offs</th></tr></thead>
+<thead><tr><th>Habitat feature</th><th>Benefits</th><th>Trade offs</th></tr></thead>
 <tbody>
 <tr><td>Wildflower strips</td><td>Quick to establish, diverse forage near crops</td><td>Need weed control while establishing, take some land</td></tr>
-<tr><td>Hedgerows</td><td>Long-lasting shelter, early-season blooms, windbreaks</td><td>Slow to mature, need planting and pruning</td></tr>
+<tr><td>Hedgerows</td><td>Long lasting shelter, early season blooms, windbreaks</td><td>Slow to mature, need planting and pruning</td></tr>
 <tr><td>Flowering cover crops</td><td>Feed pollinators while protecting soil</td><td>Must be managed so they do not compete with cash crops</td></tr>
 <tr><td>Untilled field margins</td><td>Nesting sites for ground bees, very low cost</td><td>Can host weeds if not managed</td></tr>
 </tbody>
@@ -104,8 +104,8 @@ const expansion: ModuleExpansion = {
 <h3>Reducing Harm</h3>
 <p>Integrated pest management reduces pesticide use by monitoring pests and acting only when needed. When sprays are necessary, applying them when crops are not in bloom, in the evening when bees are less active, and choosing products less toxic to bees all lower risk. Systemic insecticides, which move into the whole plant including pollen and nectar, deserve particular care.</p>
 
-<h3>Real-World Applications</h3>
-<p>Orchard growers plant flowering ground covers between tree rows. Vegetable farms sow strips of flowers among crops to attract both pollinators and pest-eating insects. Ranches protect native grasslands rich in wildflowers. Even roadsides, power-line corridors and schoolyards can become stepping-stones that connect habitat patches across a landscape.</p>
+<h3>Real World Applications</h3>
+<p>Orchard growers plant flowering ground covers between tree rows. Vegetable farms sow strips of flowers among crops to attract both pollinators and pest eating insects. Ranches protect native grasslands rich in wildflowers. Even roadsides, power line corridors and schoolyards can become stepping stones that connect habitat patches across a landscape.</p>
 
 <h3>Planning Checklist</h3>
 <ol>
@@ -127,7 +127,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Pollen limitation:</strong> a situation where fruit or seed set is lower than possible because flowers receive too little suitable pollen</li>
 <li><strong>Functional diversity:</strong> the variety of traits among pollinators, such as body size, flight season and flower handling, that affects service</li>
 <li><strong>Spillover:</strong> the movement of pollinators from semi-natural habitat into nearby crop fields</li>
-<li><strong>Agri-environment scheme:</strong> a public program that pays farmers for environmental practices such as planting pollinator habitat</li>
+<li><strong>Agri environment scheme:</strong> a public program that pays farmers for environmental practices such as planting pollinator habitat</li>
 </ul>
 
 <h3>Crop Dependence Varies</h3>
@@ -139,30 +139,30 @@ const expansion: ModuleExpansion = {
 <tr><td>Little or none</td><td>Wheat, rice, maize</td><td>Wind- or self-pollinated; habitat still supports biodiversity</td></tr>
 </tbody>
 </table>
-<p>Crop varieties also differ: some cultivars need cross-pollination from a compatible variety, so orchard design and pollinator movement interact.</p>
+<p>Crop varieties also differ: some cultivars need cross pollination from a compatible variety, so orchard design and pollinator movement interact.</p>
 
 <h3>Managed Versus Wild Pollinators</h3>
 <p>Many growers rent honey bee colonies during bloom. Research has repeatedly found that wild pollinators also contribute substantially to yields in many crops, and that adding more honey bees does not fully replace a diverse wild community. Wild bees may visit flowers differently, fly in different weather, or move more between rows. Relying on one managed species concentrates risk if colonies suffer losses.</p>
 
 <h3>Habitat Management Methods</h3>
-<p>Effective habitat balances establishment cost, land taken out of production and the service gained. Key decisions include seed mix composition (native species with overlapping bloom), placement relative to crop fields, size and connectivity of patches, and long-term maintenance such as mowing timing and control of invasive weeds. Habitat must also be protected from insecticide drift.</p>
+<p>Effective habitat balances establishment cost, land taken out of production and the service gained. Key decisions include seed mix composition (native species with overlapping bloom), placement relative to crop fields, size and connectivity of patches, and long term maintenance such as mowing timing and control of invasive weeds. Habitat must also be protected from insecticide drift.</p>
 
 <h3>Evaluating Returns</h3>
-<p>A simple analysis compares the cost of habitat (seed, labor, foregone crop area) with expected gains in yield or quality from better pollination, plus co-benefits such as natural pest control, erosion control and eligibility for conservation payments. Benefits may take several seasons to appear as pollinator populations build. Results depend strongly on crop dependence, the surrounding landscape and how much habitat already exists nearby.</p>
+<p>A simple analysis compares the cost of habitat (seed, labor, foregone crop area) with expected gains in yield or quality from better pollination, plus cobenefits such as natural pest control, erosion control and eligibility for conservation payments. Benefits may take several seasons to appear as pollinator populations build. Results depend strongly on crop dependence, the surrounding landscape and how much habitat already exists nearby.</p>
 
 <h3>Farm Integration Checklist</h3>
 <ol>
 <li>Identify which crops depend on pollinators and when they bloom.</li>
 <li>Assess existing habitat on and around the farm.</li>
 <li>Design plantings to fill gaps before and after crop bloom.</li>
-<li>Secure nesting habitat for ground- and cavity-nesting bees.</li>
+<li>Secure nesting habitat for ground- and cavity nesting bees.</li>
 <li>Align pest management with pollinator protection.</li>
 <li>Monitor pollinator visits and fruit set to evaluate outcomes.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Pollinator Decline, Landscape Ecology and Valuing Ecosystem Services</h2>
-<p>Evidence from many regions points to declines in the abundance and diversity of wild pollinators, along with high losses in managed honey bee colonies. At the graduate level, pollinator habitat becomes a landscape-scale planning challenge involving multiple landowners, policy instruments and methods for valuing services that markets largely ignore. This lesson examines drivers of decline, landscape ecology principles and valuation approaches.</p>
+<p>Evidence from many regions points to declines in the abundance and diversity of wild pollinators, along with high losses in managed honey bee colonies. At the graduate level, pollinator habitat becomes a landscape scale planning challenge involving multiple landowners, policy instruments and methods for valuing services that markets largely ignore. This lesson examines drivers of decline, landscape ecology principles and valuation approaches.</p>
 
 <h3>Drivers of Decline</h3>
 <p>Researchers generally identify several interacting drivers: loss and fragmentation of flower-rich habitat, pesticide exposure, pathogens and parasites (including spread from managed to wild bees), invasive species, and climate change that shifts ranges and disrupts the timing of flowering and insect emergence. These stressors interact; for example, poor nutrition from limited forage can make bees more vulnerable to disease and chemical stress. Attributing decline to a single cause is usually misleading.</p>
@@ -176,7 +176,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Ecosystem services valuation:</strong> methods that estimate the economic value of benefits nature provides to people</li>
 <li><strong>Additionality:</strong> whether a funded conservation action produces benefits that would not have occurred anyway</li>
 </ul>
-<p>Small habitat patches may produce little response in landscapes that are already rich in semi-natural habitat, and also in extremely simplified landscapes where source populations are missing. This context dependence matters for targeting public funds.</p>
+<p>Small habitat patches may produce little response in landscapes that are already rich in seminatural habitat, and also in extremely simplified landscapes where source populations are missing. This context dependence matters for targeting public funds.</p>
 
 <h3>Valuation Approaches</h3>
 <table>
@@ -190,25 +190,25 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Policy and Governance</h3>
-<p>Public programs pay farmers to establish flower strips, hedgerows and field margins. Their effectiveness depends on seed mix quality, management requirements, placement and monitoring. Result-based payments, which reward measured outcomes rather than prescribed actions, are one approach to improving additionality. Pesticide regulation, roadside management, urban green space and landowner cooperatives that plan across farm boundaries all contribute to landscape-scale outcomes.</p>
+<p>Public programs pay farmers to establish flower strips, hedgerows and field margins. Their effectiveness depends on seed mix quality, management requirements, placement and monitoring. Result based payments, which reward measured outcomes rather than prescribed actions, are one approach to improving additionality. Pesticide regulation, roadside management, urban green space and landowner cooperatives that plan across farm boundaries all contribute to landscape scale outcomes.</p>
 
 <h3>Equity and Knowledge</h3>
-<p>Smallholders in many regions depend heavily on pollinator-dependent crops for nutrition and income but may lack access to habitat programs. Local and Indigenous knowledge of flowering plants and insect behavior can strengthen habitat design. Programs that ignore land tenure, labor demands or local priorities risk low uptake.</p>
+<p>Smallholders in many regions depend heavily on pollinator dependent crops for nutrition and income but may lack access to habitat programs. Local and Indigenous knowledge of flowering plants and insect behavior can strengthen habitat design. Programs that ignore land tenure, labor demands or local priorities risk low uptake.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Define the landscape context and existing habitat amount.</li>
 <li>Identify target pollinator groups and their resource gaps.</li>
-<li>Estimate service delivery to dependent crops and non-market values.</li>
-<li>Assess additionality, cost-effectiveness and long-term maintenance.</li>
+<li>Estimate service delivery to dependent crops and nonmarket values.</li>
+<li>Assess additionality, cost effectiveness and long term maintenance.</li>
 <li>Monitor pollinators and crop outcomes to adapt management.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Pollinator Habitat and Restoration</h2>
-<p>Pollinator research has moved from documenting declines toward understanding the structure of plant-pollinator interactions, the mechanisms by which stressors act and interact, and how to restore functional communities in agricultural landscapes. Many questions remain unresolved, partly because long-term data are scarce and pollinator communities vary greatly in space and time. This lesson surveys concepts, methods and debates for advanced research.</p>
+<p>Pollinator research has moved from documenting declines toward understanding the structure of plant pollinator interactions, the mechanisms by which stressors act and interact, and how to restore functional communities in agricultural landscapes. Many questions remain unresolved, partly because long term data are scarce and pollinator communities vary greatly in space and time. This lesson surveys concepts, methods and debates for advanced research.</p>
 
-<h3>Plant-Pollinator Networks</h3>
+<h3>Plant Pollinator Networks</h3>
 <p>Ecologists represent interactions as bipartite networks linking plants and their visitors. Common structural properties include nestedness, where specialists tend to interact with subsets of the partners of generalists, and modularity, where groups of species interact more among themselves. These structures may influence robustness to species loss. However, network metrics are sensitive to sampling effort, and observed visitation does not always equal effective pollination.</p>
 
 <h3>Key Concepts and Methods</h3>
@@ -222,7 +222,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Pesticide Impacts: Methodological Debates</h3>
-<p>Laboratory studies can establish toxicity and sublethal effects, but field realism is debated: exposure doses, routes (nectar, pollen, soil, water) and combinations with other stressors vary. Field studies capture realism but face confounding and low statistical power. Most regulatory testing has historically focused on honey bees, while solitary and ground-nesting bees may differ in exposure pathways and sensitivity. Mixtures, synergies with fungicides and chronic low-dose exposure remain active research areas.</p>
+<p>Laboratory studies can establish toxicity and sublethal effects, but field realism is debated: exposure doses, routes (nectar, pollen, soil, water) and combinations with other stressors vary. Field studies capture realism but face confounding and low statistical power. Most regulatory testing has historically focused on honey bees, while solitary and ground nesting bees may differ in exposure pathways and sensitivity. Mixtures, synergies with fungicides and chronic low dose exposure remain active research areas.</p>
 
 <h3>Restoration Ecology Questions</h3>
 <table>
@@ -242,10 +242,10 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Disentangling attraction from population growth in habitat interventions.</li>
-<li>Field-realistic assessment of pesticide mixtures on diverse wild bees.</li>
+<li>Field realistic assessment of pesticide mixtures on diverse wild bees.</li>
 <li>Linking network structure to pollination function and crop outcomes.</li>
 <li>Predicting phenological mismatch and adaptive capacity under climate change.</li>
-<li>Co-designing restoration with farmers and local knowledge holders.</li>
+<li>Codesigning restoration with farmers and local knowledge holders.</li>
 </ol>
 `,
       },
@@ -273,7 +273,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Pollen sticks to fuzzy bees and rubs off on the next flower, helping it make fruit.',
-        MIDDLE_SCHOOL: 'Scientists often say about one in three bites of food comes from pollinator-helped crops.',
+        MIDDLE_SCHOOL: 'Scientists often say about one in three bites of food comes from pollinator helped crops.',
         HIGH_SCHOOL: 'Bloom succession keeps food available from early spring to late fall.',
         UNDERGRADUATE: 'When pollen delivery is insufficient, flowers set fewer or poorer fruits and seeds.',
         GRADUATE: 'Corridors help pollinators move between patches across a landscape.',
@@ -293,7 +293,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['In ice cubes', 'In tiny tunnels in soil or hollow stems', 'On the moon', 'In car tires only'],
         MIDDLE_SCHOOL: ['They live in big hives', 'Most live alone in the ground or hollow stems', 'They make most of the honey we eat', 'They are not insects'],
-        HIGH_SCHOOL: ['They are always full of pesticides', 'They provide undisturbed nesting sites for ground-nesting bees', 'They grow the most crops', 'They keep pollinators away'],
+        HIGH_SCHOOL: ['They are always full of pesticides', 'They provide undisturbed nesting sites for ground nesting bees', 'They grow the most crops', 'They keep pollinators away'],
         UNDERGRADUATE: ['Wild pollinators never visit crops', 'Wild pollinators add to yields and spread risk beyond one managed species', 'Honey bees pollinate every crop perfectly', 'Wild bees only pollinate wind crops'],
         GRADUATE: ['Habitat always works the same everywhere', 'Local habitat additions have most effect in moderately simplified landscapes', 'Only cities need habitat', 'Landscapes do not affect pollinators'],
         PHD: ['Effects that only happen in labs', 'Impacts on behavior, navigation or reproduction that do not kill directly', 'Effects on plants only', 'Effects that improve bee health'],
@@ -302,7 +302,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Many bees live alone and nest in little tunnels in the ground or inside hollow stems.',
         MIDDLE_SCHOOL: 'Most native bee species are solitary, nesting alone rather than in hives.',
-        HIGH_SCHOOL: 'Undisturbed soil lets ground-nesting bees dig and raise their young safely.',
+        HIGH_SCHOOL: 'Undisturbed soil lets ground nesting bees dig and raise their young safely.',
         UNDERGRADUATE: 'Wild pollinators contribute substantially, and relying on one species concentrates risk.',
         GRADUATE: 'Effects are strongest where some source populations remain but habitat is limited.',
         PHD: 'Sublethal effects reduce fitness without killing directly, and they are hard to measure in the field.',
@@ -323,7 +323,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A type of beehive', 'A pesticide', 'A line of shrubs and trees along a field edge', 'A kind of flower petal'],
         HIGH_SCHOOL: ['At midday while the crop is blooming', 'Directly onto flower strips', 'In the evening when crops are not in bloom', 'Whenever bees are most active'],
         UNDERGRADUATE: ['Almonds', 'Squash', 'Wheat', 'Melons'],
-        GRADUATE: ['Too many wildflowers', 'More hedgerows', 'Loss and fragmentation of flower-rich habitat', 'Cooler summers everywhere'],
+        GRADUATE: ['Too many wildflowers', 'More hedgerows', 'Loss and fragmentation of flower rich habitat', 'Cooler summers everywhere'],
         PHD: ['Pollinators cannot see flowers', 'Plantings always fail to grow', 'They may just attract existing pollinators rather than grow populations', 'Pollinators avoid all native plants'],
       },
       correctIndex: 2,
@@ -331,7 +331,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Caterpillars eat special host plants, then turn into butterflies.',
         MIDDLE_SCHOOL: 'Hedgerows give shelter and flowers along field borders.',
         HIGH_SCHOOL: 'Spraying outside bloom and when bees are less active lowers their exposure.',
-        UNDERGRADUATE: 'Wheat is wind- and self-pollinated, so it does not depend on animals.',
+        UNDERGRADUATE: 'Wheat is wind- and self pollinated, so it does not depend on animals.',
         GRADUATE: 'Habitat loss is a major driver, interacting with pesticides, disease and climate change.',
         PHD: 'Concentration effects may move pollinators into habitat without increasing total numbers.',
       },
@@ -340,7 +340,7 @@ const expansion: ModuleExpansion = {
       id: 'rpollq4',
       question: {
         ELEMENTARY: 'What is a good way to give insects water?',
-        MIDDLE_SCHOOL: 'Why can large single-crop fields be hard on pollinators?',
+        MIDDLE_SCHOOL: 'Why can large single crop fields be hard on pollinators?',
         HIGH_SCHOOL: 'How do hover flies help farms?',
         UNDERGRADUATE: 'What is spillover in pollination ecology?',
         GRADUATE: 'What is additionality in conservation payments?',
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Which plants are best to grow for local pollinators?',
         MIDDLE_SCHOOL: 'What is a wildflower strip?',
         HIGH_SCHOOL: 'What is a buffer zone?',
-        UNDERGRADUATE: 'What is an agri-environment scheme?',
+        UNDERGRADUATE: 'What is an agri environment scheme?',
         GRADUATE: 'What does a production function approach estimate?',
         PHD: 'What is phenological mismatch?',
       },

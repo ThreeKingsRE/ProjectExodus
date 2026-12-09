@@ -6,7 +6,7 @@ const lesson: NewExodologyLesson = {
   duration: '25 min',
   type: 'instruction',
   content: {
-    introduction: `Earlier lessons traced energy transitions across centuries (wood to coal, coal to oil) and examined how scale changes the work of exit. This case study narrows the focus to a handful of well-documented national transitions from the last fifty years. Each one is an attempt, more or less deliberate, by a whole country to reduce its dependence on one energy regime and build another.
+    introduction: `Earlier lessons traced energy transitions across centuries (wood to coal, coal to oil) and examined how scale changes the work of exit. This case study narrows the focus to a handful of well documented national transitions from the last fifty years. Each one is an attempt, more or less deliberate, by a whole country to reduce its dependence on one energy regime and build another.
 
 National energy transitions are useful for Exodology because they show every core question at once. When was exit appropriate, and what catalyst made it thinkable? How was the exit managed, and who paid for it? What alternative was built before the old system was retired? And what was owed to the workers and regions that depended on the regime being left?
 
@@ -15,7 +15,7 @@ The cases below are deliberately brief. They are teaching cases, not complete hi
     sections: [
       {
         title: 'Reading a National Transition as an Exit',
-        content: `A national energy transition is an exit at the largest scale most practitioners will ever study. The dependency being reduced is usually a fuel (imported oil, domestic coal) together with the infrastructure, institutions and jobs built around it. That bundle is what the style guide calls a **regime**, and its resistance to change is **lock-in**.
+        content: `A national energy transition is an exit at the largest scale most practitioners will ever study. The dependency being reduced is usually a fuel (imported oil, domestic coal) together with the infrastructure, institutions and jobs built around it. That bundle is what the style guide calls a **regime**, and its resistance to change is **lock in**.
 
 When reading a case, ask the same questions you would ask of a household or community exit, scaled up:
 
@@ -39,23 +39,23 @@ Exodological reading: a landscape catalyst opened the exit window, but the exit 
       },
       {
         title: 'Germany: Building the Alternative, Then Scheduling the Exits',
-        content: `Germany's Energiewende ("energy transition") is one of the most studied national cases. Its renewable energy law of 2000 guaranteed fixed payments (feed-in tariffs) for electricity from renewable sources. A large share of early solar and wind capacity was owned by individuals, farmers and energy cooperatives, which made the parallel system unusually distributed.
+        content: `Germany's Energiewende ("energy transition") is one of the most studied national cases. Its renewable energy law of 2000 guaranteed fixed payments (feed in tariffs) for electricity from renewable sources. A large share of early solar and wind capacity was owned by individuals, farmers and energy cooperatives, which made the parallel system unusually distributed.
 
-Germany then set dates for leaving two regimes. A nuclear phase-out was agreed in the early 2000s, delayed in 2010, re-accelerated after the Fukushima accident in 2011, and completed when the last reactors closed in April 2023. For coal, a government-appointed commission including industry, unions, environmental groups and affected regions recommended a phase-out, and a 2020 law set an end date of 2038 at the latest, with substantial public funding for structural change in coal regions.
+Germany then set dates for leaving two regimes. A nuclear phase out was agreed in the early 2000s, delayed in 2010, reaccelerated after the Fukushima accident in 2011, and completed when the last reactors closed in April 2023. For coal, a government appointed commission including industry, unions, environmental groups and affected regions recommended a phase out, and a 2020 law set an end date of 2038 at the latest, with substantial public funding for structural change in coal regions.
 
 The case shows both strengths and tensions:
 
 - **Strength**: scheduled, legislated exits gave workers and regions years of notice, a hallmark of managed exit rather than collapse.
 - **Tension**: the order of exits was debated. Critics argue that closing nuclear before coal prolonged fossil use; supporters point to public consent and safety concerns.
-- **Tension**: costs of the feed-in support were largely recovered through a surcharge on electricity bills, raising questions about who bore the transition burden.
+- **Tension**: costs of the feed in support were largely recovered through a surcharge on electricity bills, raising questions about who bore the transition burden.
 
-Exodological reading: the parallel system was built first and the exit dates came later, but sequencing choices carried real trade-offs that remain contested.`
+Exodological reading: the parallel system was built first and the exit dates came later, but sequencing choices carried real trade offs that remain contested.`
       },
       {
         title: 'United Kingdom: Two Coal Exits Compared',
         content: `The United Kingdom offers a rare chance to compare two exits from the same fuel within one country.
 
-**The first exit: coal mining.** After the 1984 to 1985 miners' strike, the number of deep coal mines fell rapidly over the following years. The closures were driven by economic and political decisions, and many mining communities experienced long-lasting unemployment, ill health and population decline. Whatever one's view of the economics, for many communities this was experienced as collapse rather than managed exit: the old system was withdrawn far faster than any alternative was built locally, and residual duty to those who stayed was widely judged inadequate.
+**The first exit: coal mining.** After the 1984 to 1985 miners' strike, the number of deep coal mines fell rapidly over the following years. The closures were driven by economic and political decisions, and many mining communities experienced long lasting unemployment, ill health and population decline. Whatever one's view of the economics, for many communities this was experienced as collapse rather than managed exit: the old system was withdrawn far faster than any alternative was built locally, and residual duty to those who stayed was widely judged inadequate.
 
 **The second exit: coal power.** In the 2010s, coal's share of British electricity fell from a major source to almost nothing. A carbon price for power generation, the growth of gas and offshore wind, and an announced end date all contributed. The last coal power station, Ratcliffe-on-Soar, closed in September 2024. This exit was announced years in advance and affected a much smaller workforce.
 
@@ -77,13 +77,13 @@ The contrast is a powerful teaching tool. The same fuel was exited twice, with v
       },
       {
         title: 'Limits of the Case Method',
-        content: `National cases are seductive because they seem to offer ready-made models. The style guide warns against several errors that apply directly here.
+        content: `National cases are seductive because they seem to offer ready made models. The style guide warns against several errors that apply directly here.
 
 **Hero narratives.** It is tempting to credit a single leader, law or movement. Each case above involved many actors, favorable conditions and luck.
 
 **Teleological framing.** None of these transitions has a guaranteed endpoint. Germany's case shows reversals, and every country still depends on fossil fuels for parts of its energy use.
 
-**Ignoring context.** Denmark is small, windy and close to neighbors it can trade electricity with. France, by contrast, pursued a rapid, centrally planned nuclear build-out after 1973 that reduced oil dependence in power by a very different route. What worked in one geography, political culture and resource base may not transfer.
+**Ignoring context.** Denmark is small, windy and close to neighbors it can trade electricity with. France, by contrast, pursued a rapid, centrally planned nuclear build out after 1973 that reduced oil dependence in power by a very different route. What worked in one geography, political culture and resource base may not transfer.
 
 **Selective criteria.** A transition can look successful on emissions or energy security and poor on equity, or the reverse. Evaluate cases against multiple criteria: effectiveness, equity and sustainability, as the case study standards require.
 

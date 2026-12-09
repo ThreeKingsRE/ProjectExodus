@@ -69,10 +69,10 @@ export type ExtractedFields = z.infer<typeof extractedFieldsSchema>
 export const GEMINI_RESPONSE_SCHEMA = {
   type: 'object',
   properties: {
-    name: { type: 'string', description: 'Short project name (≤150 chars). Title-case.' },
-    tagline: { type: 'string', description: 'One-sentence pitch (≤280 chars).' },
-    description: { type: 'string', description: 'Public-facing description (1-3 paragraphs).' },
-    mission: { type: 'string', description: 'Mission statement — why this exists.' },
+    name: { type: 'string', description: 'Short project name (≤150 chars). Title case.' },
+    tagline: { type: 'string', description: 'One sentence pitch (≤280 chars).' },
+    description: { type: 'string', description: 'Public facing description (1 to 3 paragraphs).' },
+    mission: { type: 'string', description: 'Mission statement, why this exists.' },
     goal: { type: 'string', description: 'Primary measurable goal.' },
     theme: {
       type: 'string',
@@ -82,21 +82,21 @@ export const GEMINI_RESPONSE_SCHEMA = {
       ],
       description: 'Visual theme that best fits the tone of the plan.'
     },
-    category: { type: 'string', description: 'Best-fit category, e.g. "Renewable Energy", "Regenerative Agriculture".' },
+    category: { type: 'string', description: 'Best fit category, e.g. "Renewable Energy", "Regenerative Agriculture".' },
     projectStatus: {
       type: 'string',
       enum: ['PLANNING', 'ACTIVE', 'COMPLETED', 'ARCHIVED'],
-      description: 'Lifecycle stage. Default to PLANNING for brand-new initiatives.'
+      description: 'Lifecycle stage. Default to PLANNING for brand new initiatives.'
     },
     tags: {
       type: 'array',
       items: { type: 'string' },
-      description: '3-8 short topic tags, lowercase, no hashtags.'
+      description: '3 to 8 short topic tags, lowercase, no hashtags.'
     },
     visibility: { type: 'string', enum: ['PUBLIC', 'UNLISTED'] },
     subprojects: {
       type: 'array',
-      description: 'Distinct workstreams or sub-initiatives mentioned in the plan.',
+      description: 'Distinct workstreams or subinitiatives mentioned in the plan.',
       items: {
         type: 'object',
         properties: {
@@ -108,7 +108,7 @@ export const GEMINI_RESPONSE_SCHEMA = {
     },
     mindMapNodes: {
       type: 'array',
-      description: 'Best-effort mindmap nodes derived from the plan. Use sparingly — only if the plan implies clear concepts.',
+      description: 'Best effort mindmap nodes derived from the plan. Use sparingly, only if the plan implies clear concepts.',
       items: {
         type: 'object',
         properties: {
@@ -137,7 +137,7 @@ export const GEMINI_RESPONSE_SCHEMA = {
     requireApproval: { type: 'boolean' },
     sageNotes: {
       type: 'string',
-      description: 'Friendly 1-3 sentence summary of what you extracted and any caveats. Speak as Sage.'
+      description: 'Friendly 1 to 3 sentence summary of what you extracted and any caveats. Speak as Sage.'
     },
   },
 } as const

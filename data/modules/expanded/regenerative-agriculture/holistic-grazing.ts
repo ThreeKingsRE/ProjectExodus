@@ -34,7 +34,7 @@ const expansion: ModuleExpansion = {
 <h3>Things You Can Do</h3>
 <ol>
 <li>Next time you see cows or sheep, check whether the grass looks short or tall.</li>
-<li>Ask a grown-up if there is a farm near you that moves its animals.</li>
+<li>Ask a grown up if there is a farm near you that moves its animals.</li>
 <li>At home, try not to step on the same patch of lawn every day, and see if it grows back.</li>
 </ol>
 
@@ -71,7 +71,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Benefits and Challenges</h3>
-<p>When it is done well, rotational grazing can leave more ground cover, which helps rain soak in instead of running off. Spread-out manure feeds soil life. However, it takes planning, fencing and water for every paddock, and the farmer must watch the grass closely to decide when to move the herd. Weather matters too: in a dry year, plants need longer rests.</p>
+<p>When it is done well, rotational grazing can leave more ground cover, which helps rain soak in instead of running off. Spread out manure feeds soil life. However, it takes planning, fencing and water for every paddock, and the farmer must watch the grass closely to decide when to move the herd. Weather matters too: in a dry year, plants need longer rests.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Rotational Grazing, Animal Impact and Pasture Recovery</h2>
@@ -97,12 +97,12 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Continuous</td><td>One</td><td>None</td><td>Minimal labor</td></tr>
 <tr><td>Simple rotation</td><td>A few</td><td>Every week or two</td><td>Some rest for plants</td></tr>
-<tr><td>Adaptive multi-paddock</td><td>Many</td><td>Daily to every few days</td><td>Long rest, even manure, flexible planning</td></tr>
+<tr><td>Adaptive multipaddock</td><td>Many</td><td>Daily to every few days</td><td>Long rest, even manure, flexible planning</td></tr>
 <tr><td>Mob grazing</td><td>Very many, small</td><td>Several times a day</td><td>High animal impact, trampled residue</td></tr>
 </tbody>
 </table>
 
-<h3>Trade-offs and Debates</h3>
+<h3>Trade offs and Debates</h3>
 <p>Results vary widely. On some ranches, rotational systems have increased ground cover and forage. Yet many scientific comparisons find that carefully managed continuous grazing at a moderate stocking rate can perform similarly, and that the biggest factor is simply not putting too many animals on the land. Claims that grazing alone can reverse desertification or offset all livestock emissions are strongly debated. Cattle also burp methane, a powerful greenhouse gas, so any climate benefit from soil carbon must be weighed against those emissions.</p>
 
 <h3>Making It Work</h3>
@@ -128,7 +128,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Stocking Rate Versus Stock Density</h3>
-<p>These two terms are often confused. Imagine a ranch with the same number of cattle under two systems. Under continuous grazing the herd spreads across the whole ranch, so stock density is low. Under multi-paddock grazing the same herd is concentrated in one small paddock, so stock density is very high, even though the stocking rate for the season is identical. Higher stock density tends to produce more even grazing, more uniform manure distribution and less selective grazing, but it does not add forage to the ranch. Only plant growth does that.</p>
+<p>These two terms are often confused. Imagine a ranch with the same number of cattle under two systems. Under continuous grazing the herd spreads across the whole ranch, so stock density is low. Under multipaddock grazing the same herd is concentrated in one small paddock, so stock density is very high, even though the stocking rate for the season is identical. Higher stock density tends to produce more even grazing, more uniform manure distribution and less selective grazing, but it does not add forage to the ranch. Only plant growth does that.</p>
 
 <h3>The Forage Budget</h3>
 <p>Managers plan with a forage budget: estimate how much forage is standing and how much will grow, subtract what must be left as residual, then divide the remainder by daily animal demand. The result tells how many grazing days the land can provide. Because growth depends heavily on rainfall, budgets are revised through the season. In words, available grazing days equal usable forage divided by the herd's daily intake, and if that number falls, either the herd shrinks or feed must be brought in.</p>
@@ -143,7 +143,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Interpreting the Evidence</h3>
-<p>Controlled experiments, often on small plots with fixed rotations, frequently show little difference between rotational and continuous grazing in plant production or animal gain. Ranch-scale observational studies more often report benefits. The gap may reflect real differences: experiments rarely include the adaptive decision-making that practitioners use, while observational studies can be biased because skilled managers both adopt rotation and do many other things well. Careful analysis treats management skill, scale and adaptiveness as variables rather than noise.</p>
+<p>Controlled experiments, often on small plots with fixed rotations, frequently show little difference between rotational and continuous grazing in plant production or animal gain. Ranch scale observational studies more often report benefits. The gap may reflect real differences: experiments rarely include the adaptive decision making that practitioners use, while observational studies can be biased because skilled managers both adopt rotation and do many other things well. Careful analysis treats management skill, scale and adaptiveness as variables rather than noise.</p>
 
 <h3>An Applied Monitoring Checklist</h3>
 <ol>
@@ -151,16 +151,16 @@ const expansion: ModuleExpansion = {
 <li>Measure ground cover and bare soil at fixed points each season.</li>
 <li>Track rainfall and adjust rest periods to growth rates, not the calendar.</li>
 <li>Monitor animal body condition alongside plant indicators.</li>
-<li>Compare stocking rate to long-term carrying capacity and destock early in drought.</li>
+<li>Compare stocking rate to long term carrying capacity and destock early in drought.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Adaptive Multi-Paddock Grazing, Carbon and Ranch Economics</h2>
+<h2>Adaptive Multi Paddock Grazing, Carbon and Ranch Economics</h2>
 <p>Adaptive multi-paddock (AMP) grazing has become a focal point in debates about regenerative agriculture, climate policy and the future of livestock. Proponents describe it as a way to rebuild soil carbon and biodiversity on working lands; critics argue that its benefits are overstated and that it can distract from reducing livestock numbers. At the graduate level, the task is to evaluate AMP as a management system embedded in ecological, economic and institutional contexts.</p>
 
 <h3>Defining the System</h3>
 <ul>
-<li><strong>Adaptive multi-paddock grazing:</strong> a system using many paddocks, short grazing periods and long, flexible rest periods adjusted to plant growth</li>
+<li><strong>Adaptive multipaddock grazing:</strong> a system using many paddocks, short grazing periods and long, flexible rest periods adjusted to plant growth</li>
 <li><strong>Adaptive management:</strong> a cycle of setting goals, acting, monitoring outcomes and changing decisions based on what is learned</li>
 <li><strong>Grazing plan:</strong> a written schedule that allocates paddocks, herd moves and drought reserves across the season</li>
 <li><strong>Soil organic carbon:</strong> carbon held in soil organic matter, the stock that grazing changes are claimed to increase</li>
@@ -197,46 +197,46 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Grazing-Soil-Plant Interactions</h2>
-<p>Grazing research sits at the intersection of plant physiology, soil biogeochemistry, animal science and social-ecological systems. Long-standing disagreements about holistic and adaptive grazing persist partly because studies differ in scale, duration, baseline and how management is represented. This lesson surveys mechanisms, methodological debates and open questions for doctoral-level inquiry.</p>
+<h2>Research Frontiers in Grazing Soil Plant Interactions</h2>
+<p>Grazing research sits at the intersection of plant physiology, soil biogeochemistry, animal science and social ecological systems. Long standing disagreements about holistic and adaptive grazing persist partly because studies differ in scale, duration, baseline and how management is represented. This lesson surveys mechanisms, methodological debates and open questions for doctoral level inquiry.</p>
 
 <h3>Mechanistic Pathways</h3>
 <ul>
 <li><strong>Compensatory growth:</strong> the hypothesis that moderate defoliation can stimulate plant growth enough to offset tissue lost to grazing</li>
 <li><strong>Root exudation:</strong> the release of carbon compounds from roots that feed soil microbes and may change after defoliation</li>
 <li><strong>Microbial carbon use efficiency:</strong> the share of carbon taken up by microbes that becomes biomass rather than respired carbon dioxide</li>
-<li><strong>Mineral-associated organic matter:</strong> organic carbon bound to clay and silt surfaces, generally more persistent than particulate fractions</li>
+<li><strong>Mineral associated organic matter:</strong> organic carbon bound to clay and silt surfaces, generally more persistent than particulate fractions</li>
 <li><strong>Grazing optimization hypothesis:</strong> the idea that some intermediate grazing intensity maximizes net primary productivity</li>
 <li><strong>Methane intensity:</strong> enteric methane emitted per unit of meat or milk, which depends on diet quality and animal productivity</li>
 </ul>
-<p>Plant responses to defoliation depend on timing, intensity, species and resource availability. Evidence for net overcompensation is mixed and appears context-specific. Belowground, grazing may shift carbon allocation, root turnover and microbial communities, but whether these shifts lead to durable mineral-associated carbon rather than labile pools is a key unresolved question.</p>
+<p>Plant responses to defoliation depend on timing, intensity, species and resource availability. Evidence for net overcompensation is mixed and appears context specific. Belowground, grazing may shift carbon allocation, root turnover and microbial communities, but whether these shifts lead to durable mineral associated carbon rather than labile pools is a key unresolved question.</p>
 
 <h3>Methodological Debates</h3>
 <table>
 <thead><tr><th>Issue</th><th>Why it matters</th></tr></thead>
 <tbody>
-<tr><td>Plot-scale experiments versus whole-ranch studies</td><td>Small fixed rotations omit adaptive decisions and landscape behavior of herds</td></tr>
-<tr><td>Space-for-time substitution</td><td>Comparing neighboring ranches confounds management with soil, history and manager skill</td></tr>
-<tr><td>Fixed-depth versus equivalent soil mass sampling</td><td>Changes in bulk density from trampling can bias carbon stock estimates</td></tr>
+<tr><td>Plot scale experiments versus whole ranch studies</td><td>Small fixed rotations omit adaptive decisions and landscape behavior of herds</td></tr>
+<tr><td>Space for time substitution</td><td>Comparing neighboring ranches confounds management with soil, history and manager skill</td></tr>
+<tr><td>Fixed depth versus equivalent soil mass sampling</td><td>Changes in bulk density from trampling can bias carbon stock estimates</td></tr>
 <tr><td>Methane metrics and time horizon</td><td>Different warming metrics produce different conclusions about net climate effects</td></tr>
 <tr><td>Short study durations</td><td>Soil carbon responds slowly and can saturate or reverse</td></tr>
 </tbody>
 </table>
 
 <h3>Methane Dynamics</h3>
-<p>Enteric methane is a short-lived but potent greenhouse gas. Its warming contribution depends on whether herd size and emissions are rising, stable or falling, which has driven debate over metrics that treat flow gases differently from stock gases. Research also explores diet quality, feed additives and breeding to reduce methane intensity, and the roles of soil methane oxidation in grassland soils. Integrating these fluxes with soil carbon trajectories is essential for credible life-cycle assessments of grazing systems.</p>
+<p>Enteric methane is a short lived but potent greenhouse gas. Its warming contribution depends on whether herd size and emissions are rising, stable or falling, which has driven debate over metrics that treat flow gases differently from stock gases. Research also explores diet quality, feed additives and breeding to reduce methane intensity, and the roles of soil methane oxidation in grassland soils. Integrating these fluxes with soil carbon trajectories is essential for credible life cycle assessments of grazing systems.</p>
 
-<h3>Landscape-Scale Effects</h3>
-<p>Herd movement shapes vegetation patchiness, wildlife habitat, fire regimes and hydrology across landscapes. Remote sensing, animal tracking collars and virtual fencing now allow researchers to observe grazing distribution at fine resolution. Social-ecological approaches examine how tenure, markets and knowledge networks influence adoption and outcomes, including the adaptive mobility long practiced by pastoral peoples.</p>
+<h3>Landscape Scale Effects</h3>
+<p>Herd movement shapes vegetation patchiness, wildlife habitat, fire regimes and hydrology across landscapes. Remote sensing, animal tracking collars and virtual fencing now allow researchers to observe grazing distribution at fine resolution. Social ecological approaches examine how tenure, markets and knowledge networks influence adoption and outcomes, including the adaptive mobility long practiced by pastoral peoples.</p>
 
 <h3>Modeling Approaches</h3>
-<p>Process-based ecosystem models simulate plant growth, soil organic matter pools and grazing removals, but often parameterize grazing crudely as a fixed offtake. Agent-based models represent herder and rancher decisions. Coupling these allows exploration of how adaptive rules interact with climate variability, though validation data at matching scales remain scarce.</p>
+<p>Process based ecosystem models simulate plant growth, soil organic matter pools and grazing removals, but often parameterize grazing crudely as a fixed offtake. Agent based models represent herder and rancher decisions. Coupling these allows exploration of how adaptive rules interact with climate variability, though validation data at matching scales remain scarce.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term, ranch-scale experiments that include adaptive management as a treatment.</li>
+<li>Long term, ranch scale experiments that include adaptive management as a treatment.</li>
 <li>Soil carbon studies using equivalent soil mass and fractionation into persistent and labile pools.</li>
-<li>Whole-system greenhouse gas budgets combining eddy covariance, animal emissions and soil sampling.</li>
+<li>Whole system greenhouse gas budgets combining eddy covariance, animal emissions and soil sampling.</li>
 <li>Integration of virtual fencing and sensor data into adaptive decision support.</li>
 <li>Comparative research on pastoral mobility, tenure and resilience under climate change.</li>
 </ol>
@@ -260,8 +260,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A recovery period to regrow leaves and refill roots', 'To be grazed again the very next day', 'Only more fertilizer', 'Nothing at all'],
         HIGH_SCHOOL: ['Wild herds bunching together, grazing briefly and moving on', 'Animals kept in barns all year', 'Feedlots with grain feeding', 'Animals left in one field all season'],
         UNDERGRADUATE: ['The number of animals per unit area at a single point in time', 'The total number of animals on the ranch over a year', 'The average weight of each animal', 'The amount of hay stored for winter'],
-        GRADUATE: ['Adaptive multi-paddock: many paddocks, short grazing and flexible rest', 'Annual maintenance plan for fences', 'All-morning pasture feeding', 'A program that keeps animals in one field'],
-        PHD: ['Trampling can change bulk density, so a fixed depth samples different soil mass', 'Fixed-depth sampling measures methane instead of carbon', 'Deep soils never contain carbon', 'It always overestimates root biomass'],
+        GRADUATE: ['Adaptive multi-paddock: many paddocks, short grazing and flexible rest', 'Annual maintenance plan for fences', 'All morning pasture feeding', 'A program that keeps animals in one field'],
+        PHD: ['Trampling can change bulk density, so a fixed depth samples different soil mass', 'Fixed depth sampling measures methane instead of carbon', 'Deep soils never contain carbon', 'It always overestimates root biomass'],
       },
       correctIndex: 0,
       explanation: {
@@ -280,7 +280,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is overgrazing?',
         HIGH_SCHOOL: 'What does the rule of thumb "take half, leave half" mean?',
         UNDERGRADUATE: 'In most grazing research, which factor usually matters most for pasture condition?',
-        GRADUATE: 'Why can early soil carbon gains overstate the long-term climate benefit of grazing?',
+        GRADUATE: 'Why can early soil carbon gains overstate the long term climate benefit of grazing?',
         PHD: 'What does the compensatory growth hypothesis propose?',
       },
       options: {
@@ -363,7 +363,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What happens if animals eat the same spot every day?',
         MIDDLE_SCHOOL: 'What is one challenge of rotational grazing for farmers?',
         HIGH_SCHOOL: 'What is a smart way to prepare for drought in a grazing system?',
-        UNDERGRADUATE: 'Why might ranch-scale observational studies show more benefit from rotation than plot experiments?',
+        UNDERGRADUATE: 'Why might ranch scale observational studies show more benefit from rotation than plot experiments?',
         GRADUATE: 'Why should policy respect the mobile grazing of pastoral communities?',
         PHD: 'Which tool now lets researchers observe herd distribution at fine resolution?',
       },

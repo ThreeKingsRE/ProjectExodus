@@ -10,18 +10,18 @@ const lesson: NewExodologyLesson = {
 
 Generation choices are not only technical. Each technology creates its own pattern of dependencies: on weather, on water rights, on fuel supply chains, on manufacturers, on specialist skills. Each also places burdens on particular people and places, from the neighbors who look at a turbine to the downstream users of a river. Choosing a generation mix is therefore an exercise in dependency mapping and in distributive justice as much as in engineering.
 
-The lesson begins with the concepts needed for honest comparison, then examines solar, wind, micro-hydro, and combustion-based and other sources, and closes with the principles for assembling them into a resilient portfolio. The next lesson takes up storage and distribution, which determine how much of this generation can actually be used when it is needed.`,
+The lesson begins with the concepts needed for honest comparison, then examines solar, wind, microhydro, and combustion based and other sources, and closes with the principles for assembling them into a resilient portfolio. The next lesson takes up storage and distribution, which determine how much of this generation can actually be used when it is needed.`,
 
     sections: [
       {
         title: 'Comparing Sources Honestly: Energy, Power and Timing',
         content: `Physicist **David MacKay** argued that public debate about energy is full of claims that sound large but are never put into numbers. His advice applies at community scale: before choosing a technology, estimate how much energy it can really deliver at your site and compare that with what you actually use. Four concepts make the comparison possible.
 
-**Power versus energy**: Power is the rate of supply at a moment (kilowatts); energy is the total over time (kilowatt-hours). A source with a large rated power may deliver little energy if it rarely runs at full output.
+**Power versus energy**: Power is the rate of supply at a moment (kilowatts); energy is the total over time (kilowatt hours). A source with a large rated power may deliver little energy if it rarely runs at full output.
 
 **Capacity factor**: The ratio between the energy a source actually produces over a year and what it would produce running at full rated power all the time. Capacity factors vary greatly by technology and site, which is why nameplate ratings alone mislead.
 
-**Timing and variability**: When does the source produce? Solar follows the sun; wind follows weather systems; hydro follows rainfall and snowmelt; fuel-based generators run on demand. The same annual energy has very different value depending on whether it arrives when loads need it.
+**Timing and variability**: When does the source produce? Solar follows the sun; wind follows weather systems; hydro follows rainfall and snowmelt; fuel based generators run on demand. The same annual energy has very different value depending on whether it arrives when loads need it.
 
 **Power density**: Energy scientist **Vaclav Smil** has shown that renewable sources typically deliver far less power per unit of land area than fossil fuels. For a community, this means generation competes for roofs, fields and riverbanks, and land use becomes a central design and justice question.
 
@@ -33,15 +33,15 @@ Together these concepts replace the question "which technology is best?" with a 
 
 **Strengths**: PV is **modular**: a system can start small and grow panel by panel, which suits a staged soft exodus. It has no moving parts in the panels themselves, needs relatively little routine maintenance, and is quiet. Its output is variable but **predictable** in pattern: it is known when the sun rises, and seasonal variation can be estimated well from local data. Costs have fallen substantially over recent decades, making solar the most accessible option for many communities.
 
-**Weaknesses**: Output is zero at night and lower in winter and cloudy weather, often when heating and lighting loads are highest. In island mode, a solar-heavy microgrid therefore depends heavily on storage. Shading from trees or buildings can sharply reduce output. Rooftop capacity is limited, and ground-mounted arrays use land.
+**Weaknesses**: Output is zero at night and lower in winter and cloudy weather, often when heating and lighting loads are highest. In island mode, a solar heavy microgrid therefore depends heavily on storage. Shading from trees or buildings can sharply reduce output. Rooftop capacity is limited, and ground mounted arrays use land.
 
 **Dependency profile**: Solar replaces a fuel dependency with an equipment dependency. Panels, inverters and batteries are manufactured in a small number of places and travel through long supply chains. A community does not need to manufacture them, but it should map this dependency: keep spare inverters or parts for critical systems, choose equipment that local technicians can service, and avoid designs that only one vendor can maintain.
 
-**Justice considerations**: Rooftop solar has historically been easier for homeowners with capital and suitable roofs to adopt. Shared arrays on community buildings or land can extend access to renters and lower-income households, an example of designing on-ramps rather than lifeboats.`
+**Justice considerations**: Rooftop solar has historically been easier for homeowners with capital and suitable roofs to adopt. Shared arrays on community buildings or land can extend access to renters and lower income households, an example of designing on ramps rather than lifeboats.`
       },
       {
         title: 'Wind: Small Turbines and Community Wind',
-        content: `Wind generation spans a wide range, from small turbines serving a farm or household to multi-megawatt machines owned by communities.
+        content: `Wind generation spans a wide range, from small turbines serving a farm or household to multimegawatt machines owned by communities.
 
 **Strengths**: Where the wind resource is good, wind can produce at night and often more strongly in winter, complementing solar's daily and seasonal pattern in many climates. Larger turbines can generate a great deal of energy from a small land footprint, since land around the base can remain in other uses.
 
@@ -52,16 +52,16 @@ Together these concepts replace the question "which technology is best?" with a 
 For an exit planner, wind is usually best treated as a complement to solar where the resource is proven, rather than as a default choice.`
       },
       {
-        title: 'Micro-Hydro: Reliable but Site-Specific',
-        content: `Where a suitable stream or river exists, micro-hydro can be the most valuable source in a microgrid.
+        title: 'Micro Hydro: Reliable but Site Specific',
+        content: `Where a suitable stream or river exists, microhydro can be the most valuable source in a microgrid.
 
-**Strengths**: A small run-of-river system diverts part of a stream's flow through a pipe to a turbine and returns it downstream. Unlike solar and wind, it can generate continuously, day and night, as long as water flows. That steady output reduces the need for storage dramatically. Well-built systems can operate for decades with simple maintenance, and the technology is mature enough that it can be built and maintained with regional skills.
+**Strengths**: A small run of river system diverts part of a stream's flow through a pipe to a turbine and returns it downstream. Unlike solar and wind, it can generate continuously, day and night, as long as water flows. That steady output reduces the need for storage dramatically. Well built systems can operate for decades with simple maintenance, and the technology is mature enough that it can be built and maintained with regional skills.
 
-**Weaknesses**: Micro-hydro depends on two things few sites have: sufficient flow and sufficient drop (head). Output varies with season and can fall sharply in drought, a risk that climate change may increase in some regions. Intakes clog with debris and require regular attention.
+**Weaknesses**: Microhydro depends on two things few sites have: sufficient flow and sufficient drop (head). Output varies with season and can fall sharply in drought, a risk that climate change may increase in some regions. Intakes clog with debris and require regular attention.
 
-**Shared-resource questions**: Water is a commons. Diverting it, even temporarily, affects fish, ecosystems and downstream users, and in most places requires permits and respect for existing water rights. The governance questions raised in the Commons Governance lesson apply directly: who decides how much water can be diverted, how use is monitored, and how conflicts are resolved.
+**Shared resource questions**: Water is a commons. Diverting it, even temporarily, affects fish, ecosystems and downstream users, and in most places requires permits and respect for existing water rights. The governance questions raised in the Commons Governance lesson apply directly: who decides how much water can be diverted, how use is monitored, and how conflicts are resolved.
 
-**Documented practice**: Community-managed micro-hydro has a long record in mountainous regions. Nepal, for example, has many village micro-hydro schemes that supply local mini-grids in areas the national grid did not reach. These schemes show that small hydro can serve as the backbone of a community grid when local people own, operate and repair it, and that sustained maintenance and fair tariff collection are as important as the original construction.`
+**Documented practice**: Community managed microhydro has a long record in mountainous regions. Nepal, for example, has many village microhydro schemes that supply local mini grids in areas the national grid did not reach. These schemes show that small hydro can serve as the backbone of a community grid when local people own, operate and repair it, and that sustained maintenance and fair tariff collection are as important as the original construction.`
       },
       {
         title: 'Combustion, Biogas and Other Dispatchable Sources',
@@ -71,9 +71,9 @@ For an exit planner, wind is usually best treated as a complement to solar where
 
 **Solid biomass**: Wood and agricultural residues can fuel boilers or, less commonly at small scale, electricity generation, sometimes as combined heat and power. Whether this is sustainable depends entirely on the fuel supply: harvesting rates, transport distances and competing uses. Combustion also affects local air quality, a burden that falls on nearby residents.
 
-**Biogas**: Anaerobic digesters turn manure, food waste or sewage into methane that can run engines or cookers, while producing a fertilizer by-product. Where suitable feedstock exists, biogas can close loops between food, waste and energy systems. Digesters need steady feeding, temperature management and careful operation.
+**Biogas**: Anaerobic digesters turn manure, food waste or sewage into methane that can run engines or cookers, while producing a fertilizer by product. Where suitable feedstock exists, biogas can close loops between food, waste and energy systems. Digesters need steady feeding, temperature management and careful operation.
 
-**Geothermal and others**: Geothermal electricity requires specific geology and is rarely a community-scale option outside favorable regions. Ground-source heat pumps, by contrast, are not generation at all: they are efficient users of electricity for heating and cooling. Placing them correctly in the analysis avoids double-counting.
+**Geothermal and others**: Geothermal electricity requires specific geology and is rarely a community scale option outside favorable regions. Ground source heat pumps, by contrast, are not generation at all: they are efficient users of electricity for heating and cooling. Placing them correctly in the analysis avoids double counting.
 
 The guiding question for every dispatchable source is the same: what does it depend on, and will that dependency hold during the failures the microgrid exists to survive?`
       },
@@ -89,11 +89,11 @@ The guiding question for every dispatchable source is the same: what does it dep
 
 4. **Prefer what can be maintained.** A modest system that local people can repair is more resilient than a sophisticated one that depends on a distant specialist. Maintainability belongs in every comparison.
 
-5. **Account for land and neighbors.** Use rooftops, parking lots and already disturbed land where possible. Ask who bears visual, noise, ecological and air-quality burdens, and whether they share in the benefits. **Procedural justice** requires that affected people have a voice before sites are chosen.
+5. **Account for land and neighbors.** Use rooftops, parking lots and already disturbed land where possible. Ask who bears visual, noise, ecological and air quality burdens, and whether they share in the benefits. **Procedural justice** requires that affected people have a voice before sites are chosen.
 
-6. **Stage the build.** Begin with the most accessible, lowest-risk source and expand as experience and finance grow. Each stage should leave the community better able to carry its critical loads, with fallback points if progress stalls.
+6. **Stage the build.** Begin with the most accessible, lowest risk source and expand as experience and finance grow. Each stage should leave the community better able to carry its critical loads, with fallback points if progress stalls.
 
-A simple comparison table, listing each option against energy delivered, timing, cost, land, maintenance, dependencies and justice impacts, makes these trade-offs visible to everyone involved. The Microgrid Design Tool at the end of this module supports this kind of comparison.`
+A simple comparison table, listing each option against energy delivered, timing, cost, land, maintenance, dependencies and justice impacts, makes these trade offs visible to everyone involved. The Microgrid Design Tool at the end of this module supports this kind of comparison.`
       }
     ],
 
@@ -108,10 +108,10 @@ A simple comparison table, listing each option against energy delivered, timing,
     references: [
       {
         author: 'MacKay, David J. C.',
-        title: 'Sustainable Energy - Without the Hot Air',
+        title: 'Sustainable Energy, Without the Hot Air',
         year: 2008,
         publisher: 'UIT Cambridge',
-        relevance: 'Widely used, numbers-based comparison of renewable sources that models how to estimate what each can actually deliver.',
+        relevance: 'Widely used, numbers based comparison of renewable sources that models how to estimate what each can actually deliver.',
         url: 'https://openlibrary.org/works/OL16797804W'
       },
       {
@@ -134,8 +134,8 @@ A simple comparison table, listing each option against energy delivered, timing,
   },
   learningObjectives: [
     'Distinguish power from energy and apply capacity factor and timing when comparing generation sources',
-    'Compare solar, wind, micro-hydro and dispatchable sources by output pattern, maintenance needs and dependencies',
-    'Identify the commons, land-use and neighbor impacts that each generation option creates',
+    'Compare solar, wind, microhydro and dispatchable sources by output pattern, maintenance needs and dependencies',
+    'Identify the commons, land use and neighbor impacts that each generation option creates',
     'Evaluate whether a backup source will remain available during the failures a microgrid is designed to survive',
     'Design a staged generation portfolio that prioritizes critical loads, complementarity and maintainability'
   ],
@@ -144,7 +144,7 @@ A simple comparison table, listing each option against energy delivered, timing,
     { term: 'Dispatchable Source', definition: 'A generation source that can be turned on, off or adjusted when needed, such as a generator or hydro with storage.' },
     { term: 'Variable Generation', definition: 'Generation whose output depends on weather or daylight, such as solar and wind, and cannot be fully controlled by the operator.' },
     { term: 'Power Density', definition: 'The rate of energy supply per unit of land area, used to compare how much space different energy sources require.' },
-    { term: 'Run-of-River Hydro', definition: 'Hydropower that diverts part of a stream through a turbine and returns it downstream, without a large storage reservoir.' }
+    { term: 'Run of River Hydro', definition: 'Hydropower that diverts part of a stream through a turbine and returns it downstream, without a large storage reservoir.' }
   ]
 }
 

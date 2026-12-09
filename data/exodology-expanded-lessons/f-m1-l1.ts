@@ -6,15 +6,15 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Exodology is the systematic study of exit—how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
+    introduction: `Exodology is the systematic study of exit, how individuals, communities, and societies leave systems that no longer serve them. Unlike migration studies, which focus on movement between places, or sustainability, which focuses on improving existing systems, Exodology asks a different question: When should we leave, and how do we leave well?
 
 The term derives from "exodus" (departure) and "logos" (study/reason). It is a new field, proposed on Projxodus, built on the idea that some systems cannot be reformed from within and have to be left. This is not about abandonment or collapse, but about intentional, ethical transition.
 
-To be clear about what this is: Exodology, as taught in this course, is a **new field that is being established now**, on Projxodus. It has no long scholarly lineage of its own, no founding texts from past centuries and no settled body of research. What it does have is a set of older, well-established fields to draw on, each of which has studied part of the problem of leaving:
+To be clear about what this is: Exodology, as taught in this course, is a **new field that is being established now**, on Projxodus. It has no long scholarly lineage of its own, no founding texts from past centuries and no settled body of research. What it does have is a set of older, well established fields to draw on, each of which has studied part of the problem of leaving:
 
 - **Exit, voice and loyalty.** The economist Albert O. Hirschman's 1970 book of that name asked how people respond when a firm, organization or state declines: they can leave (exit), complain and push for change (voice), or stay out of attachment (loyalty).
 - **Migration studies.** Researchers have long asked why people move. Everett S. Lee's 1966 article "A Theory of Migration," in the journal Demography, set out the familiar idea of push and pull factors and the obstacles that lie between them.
-- **Transition studies.** Scholars of socio-technical change study how whole systems, such as energy or transport, shift from one configuration to another over decades.
+- **Transition studies.** Scholars of socio technical change study how whole systems, such as energy or transport, shift from one configuration to another over decades.
 - **Resilience thinking.** Ecologists and social scientists study how systems absorb shocks, when they cross thresholds, and when transforming into something new becomes the better option.
 - **Collapse studies.** Historians and archaeologists study why complex societies have broken down, and what happened to the people living in them.
 - **Role exit.** Sociologists have studied how individuals leave roles, such as a profession, a marriage or a religious order, and rebuild an identity afterwards.
@@ -28,19 +28,19 @@ Exodology's aim is to bring these strands together around one practical question
 
 1. **When is exit appropriate?** Not all systems should be exited. Some can be reformed. Exodology provides frameworks for distinguishing between systems worth saving and systems worth leaving.
 
-2. **How do we exit ethically?** Departure has consequences—for those who leave, those who stay, and the system itself. Ethical exit minimizes harm while maximizing the potential for better alternatives.
+2. **How do we exit ethically?** Departure has consequences, for those who leave, those who stay, and the system itself. Ethical exit minimizes harm while maximizing the potential for better alternatives.
 
-3. **What comes after exit?** Building viable alternatives is as important as the act of leaving. Exodology studies how post-exit systems can thrive.
+3. **What comes after exit?** Building viable alternatives is as important as the act of leaving. Exodology studies how postexit systems can thrive.
 
 These three questions map onto a simple sequence: **diagnose, depart, build**. They are worth taking one at a time, because each has a common failure mode.
 
 The first question is easy to skip. People often leave because a system is frustrating, not because it has failed, and frustration is a poor guide. Hirschman's framework is useful here. He pointed out that exit and voice can work against each other: when the people who care most about quality are the first to leave, the organization loses exactly the critics who might have pushed it to improve. A good diagnosis therefore asks whether voice has been tried, whether it has any realistic chance, and what is lost if the most engaged people walk away.
 
-The second question is about who bears the cost. Leaving a system rarely affects only the person who leaves. If a group of better-off households in a town switches to private water tanks, the public water utility loses revenue and political support, and the households who cannot afford tanks may end up with a worse service. Ethical exit means looking for those knock-on effects in advance.
+The second question is about who bears the cost. Leaving a system rarely affects only the person who leaves. If a group of better off households in a town switches to private water tanks, the public water utility loses revenue and political support, and the households who cannot afford tanks may end up with a worse service. Ethical exit means looking for those knock on effects in advance.
 
 The third question guards against leaving into nothing. An exit that removes a dependency without replacing what it provided is not a transition; it is a loss.
 
-**Worked example.** Consider a family frustrated with a large supermarket chain. Diagnosis: the problem is price rises and a long drive, not a failure of the food supply itself. Voice is unlikely to change a national chain's pricing. Departure: they gradually move part of their spending to a local farm share and a food co-op, while still using the supermarket for staples. Building: they join the co-op's volunteer rota, which helps it survive. This is a small, partial exit, and that is typical of most real exits.
+**Worked example.** Consider a family frustrated with a large supermarket chain. Diagnosis: the problem is price rises and a long drive, not a failure of the food supply itself. Voice is unlikely to change a national chain's pricing. Departure: they gradually move part of their spending to a local farm share and a food cooperative, while still using the supermarket for staples. Building: they join the coop's volunteer rota, which helps it survive. This is a small, partial exit, and that is typical of most real exits.
 
 **Try it.** Pick one system you depend on (a bank, an employer, an energy supplier, a social media platform). Write one sentence answering each of the three questions. Notice which question you find hardest to answer.`
       },
@@ -52,17 +52,17 @@ The third question guards against leaving into nothing. An exit that removes a d
 
 **Not Survivalism**: Exodology is not about individual escape or hoarding resources. It's about collective, ethical transition.
 
-**Not Anti-System Ideology**: Exodology doesn't oppose all systems. It provides tools for evaluating when specific systems have failed their purpose.
+**Not Anti System Ideology**: Exodology doesn't oppose all systems. It provides tools for evaluating when specific systems have failed their purpose.
 
 **Not Migration Studies**: While both involve movement, migration typically means changing location within systems. Exodology addresses changing the systems themselves.
 
 These distinctions mark differences of focus, not walls. Exodology borrows heavily from each of these fields, and it is worth being fair to them.
 
-**Collapse studies** is a serious field, not a doom-laden one. Joseph Tainter's The Collapse of Complex Societies (1988), for example, argues that societies can reach a point where adding more complexity brings diminishing returns, leaving them less able to absorb shocks. That kind of analysis is directly useful to Exodology, which asks how people can leave a failing arrangement before it breaks down around them.
+**Collapse studies** is a serious field, not a doom laden one. Joseph Tainter's The Collapse of Complex Societies (1988), for example, argues that societies can reach a point where adding more complexity brings diminishing returns, leaving them less able to absorb shocks. That kind of analysis is directly useful to Exodology, which asks how people can leave a failing arrangement before it breaks down around them.
 
 **Survivalism** usually focuses on a single household preparing to ride out disaster alone. Exodology shares the interest in reducing dependence, but it treats individual preparedness as at most a starting point, because most needs (water, health care, safety) are met collectively.
 
-**Anti-system ideology** rejects institutions as such. Exodology starts from the opposite assumption: most systems exist because they solve real problems, and leaving one is only justified when it has stopped doing so, or when a better way of meeting the same need is available.
+**Antisystem ideology** rejects institutions as such. Exodology starts from the opposite assumption: most systems exist because they solve real problems, and leaving one is only justified when it has stopped doing so, or when a better way of meeting the same need is available.
 
 **Migration studies** remains one of Exodology's closest neighbors. Migrants frequently are exiting a system, whether a labor market, a political regime or a place made unlivable, and migration research offers a great deal of evidence about what makes departures succeed or fail.
 
@@ -96,9 +96,9 @@ The common thread is that large exits took a long time, involved many partial st
 
 **1. Literacy (Foundations)**: Understanding why systems fail, recognizing when exit is appropriate, and developing ethical frameworks for departure.
 
-**2. Application (Applied)**: Designing and building exit-capable systems—decentralized alternatives in food, water, energy, and other domains.
+**2. Application (Applied)**: Designing and building exit capable systems, decentralized alternatives in food, water, energy, and other domains.
 
-**3. Stewardship (Strategic)**: Guiding large-scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
+**3. Stewardship (Strategic)**: Guiding large scale transitions, navigating policy, ensuring equity, and maintaining stability during mass exits.
 
 Each pillar is taught in one of the three courses.
 
@@ -164,7 +164,7 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
         title: 'Becoming an Ex: The Process of Role Exit',
         year: 1988,
         publisher: 'University of Chicago Press',
-        relevance: 'A sociological study of how individuals leave significant roles, offering an individual-scale model of exit.',
+        relevance: 'A sociological study of how individuals leave significant roles, offering an individual scale model of exit.',
         url: 'https://openlibrary.org/works/OL4280330W'
       }
     ]

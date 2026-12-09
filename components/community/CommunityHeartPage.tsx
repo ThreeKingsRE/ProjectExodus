@@ -170,10 +170,10 @@ const coreLearnTopics = [
 // Interactive learning tools
 const interactiveTools = [
   { name: 'Simulations', icon: FlaskConical, color: 'text-purple-500', desc: 'Interactive models of ecosystems & energy systems', bgColor: 'bg-purple-500/10' },
-  { name: 'Video Lessons', icon: Play, color: 'text-rose-500', desc: 'Expert-led tutorials & field documentaries', bgColor: 'bg-rose-500/10' },
-  { name: 'Challenges', icon: Puzzle, color: 'text-orange-500', desc: 'Real-world problem solving & case studies', bgColor: 'bg-orange-500/10' },
+  { name: 'Video Lessons', icon: Play, color: 'text-rose-500', desc: 'Expert led tutorials & field documentaries', bgColor: 'bg-rose-500/10' },
+  { name: 'Challenges', icon: Puzzle, color: 'text-orange-500', desc: 'Real world problem solving & case studies', bgColor: 'bg-orange-500/10' },
   { name: 'Calculators', icon: Calculator, color: 'text-blue-500', desc: 'Carbon footprint & sustainability metrics', bgColor: 'bg-blue-500/10' },
-  { name: 'Virtual Tours', icon: Map, color: 'text-teal-500', desc: 'Explore eco-projects around the world', bgColor: 'bg-teal-500/10' },
+  { name: 'Virtual Tours', icon: Map, color: 'text-teal-500', desc: 'Explore eco projects around the world', bgColor: 'bg-teal-500/10' },
   { name: 'Achievements', icon: Trophy, color: 'text-amber-500', desc: 'Earn badges & track your learning journey', bgColor: 'bg-amber-500/10' },
 ]
 
@@ -463,7 +463,7 @@ export function CommunityHeartPage({ isAuthenticated, featuredContributors }: Co
                 className="inline-flex items-center text-sm text-[var(--muted-foreground)]/50 italic mx-20"
                 style={{ fontFamily: 'Georgia, serif' }}
               >
-                "{item.quote}" <span className="ml-2 not-italic text-xs text-[var(--primary)]/40 font-medium">— {item.author}</span>
+                "{item.quote}" <span className="ml-2 not-italic text-xs text-[var(--primary)]/40 font-medium">{item.author}</span>
               </span>
             ))}
           </motion.div>
@@ -1351,7 +1351,7 @@ export function CommunityHeartPage({ isAuthenticated, featuredContributors }: Co
                       </div>
                       <div className="text-left min-w-0 flex-1">
                         <p className="text-[10px] sm:text-xs font-bold text-[var(--foreground)] drop-shadow-sm leading-tight">6 Grade Levels</p>
-                        <p className="text-[9px] sm:text-[10px] text-[var(--muted-foreground)] leading-snug">K-12 to PhD adapted</p>
+                        <p className="text-[9px] sm:text-[10px] text-[var(--muted-foreground)] leading-snug">K 12 to PhD adapted</p>
                       </div>
                     </motion.div>
                     <motion.div
@@ -1594,8 +1594,7 @@ export function CommunityHeartPage({ isAuthenticated, featuredContributors }: Co
 
                       <div className="bg-[var(--muted)]/40 rounded-lg px-2.5 py-2 border border-[var(--border)]/30 mb-2">
                         <p className="text-[10px] text-[var(--muted-foreground)] leading-relaxed">
-                          Every action compounds. Your journey builds <span className="font-semibold text-[var(--primary)]">STOCK</span> —
-                          Sustainable Total Outcome Capital Knowledge.
+                          Every action compounds. Your journey builds <span className="font-semibold text-[var(--primary)]">STOCK</span>: Sustainable Total Outcome Capital Knowledge.
                         </p>
                       </div>
 

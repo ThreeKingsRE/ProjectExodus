@@ -178,7 +178,7 @@ export default function CategoriesManagementPage() {
                     placeholder="e.g., energy-power"
                     value={newCategory.slug}
                     onChange={(e) => setNewCategory({ ...newCategory, slug: e.target.value })}
-                    hint="URL-friendly identifier"
+                    hint="URL friendly identifier"
                   />
                 </div>
                 <Textarea

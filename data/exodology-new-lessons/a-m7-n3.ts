@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `A single autonomy profile or resilience assessment is a snapshot. Exits, however, unfold over months and years. The Charter commits Exodology to a **longitudinal orientation**, studying transitions over their full arc rather than as isolated moments, and the core principle of **adaptive management** asks practitioners to learn while doing. Both require a way of tracking change over time.
 
-Tracking progress sounds simple, but it is where many well-meaning projects go wrong. Measures chosen in enthusiasm become burdensome and are abandoned. Numbers that are easy to collect crowd out the ones that matter. Worse, once people are judged by a number, they can start improving the number rather than the reality it was meant to describe.
+Tracking progress sounds simple, but it is where many well meaning projects go wrong. Measures chosen in enthusiasm become burdensome and are abandoned. Numbers that are easy to collect crowd out the ones that matter. Worse, once people are judged by a number, they can start improving the number rather than the reality it was meant to describe.
 
 This lesson shows how to build simple, honest measures of progress toward autonomy: setting a baseline, choosing a small set of indicators of different kinds, reviewing on a steady rhythm, guarding against the distortions measurement can create, and using what you learn to adjust your transition plan.`,
 
@@ -64,12 +64,12 @@ For community projects, hold reviews openly. The Principle of Procedural Justice
       },
       {
         title: 'When Measures Distort',
-        content: `Measurement changes behavior. The economist Charles Goodhart gave his name to a well-known observation, usually paraphrased as: when a measure becomes a target, it ceases to be a good measure. The historian Jerry Muller, in The Tyranny of Metrics, documents how organizations that reward people for hitting numbers often get the numbers without the underlying improvement.
+        content: `Measurement changes behavior. The economist Charles Goodhart gave his name to a well known observation, usually paraphrased as: when a measure becomes a target, it ceases to be a good measure. The historian Jerry Muller, in The Tyranny of Metrics, documents how organizations that reward people for hitting numbers often get the numbers without the underlying improvement.
 
 Exit work is vulnerable to the same problem. Some common distortions:
 
 - **Counting what is easy.** Panels installed are easy to count; whether anyone can repair them is not. The easy measure quietly becomes the goal.
-- **Gaming the definition.** A buying club reports rising food coverage by redefining "community-sourced" to include anything bought in bulk.
+- **Gaming the definition.** A buying club reports rising food coverage by redefining "community sourced" to include anything bought in bulk.
 - **Hiding setbacks.** A cooperative stops reporting membership after numbers fall, so the problem is noticed only when it is serious.
 - **Displacing judgment.** A community focuses on raising its average autonomy score and loses sight of the households whose exit capability has not changed at all.
 
@@ -79,13 +79,13 @@ Three habits reduce these risks. Pair every number with a short narrative explai
         title: 'Reading the Trajectory',
         content: `Over several reviews, individual numbers form a **trajectory**: the direction and pace of change. Reading it well draws on concepts from across the curriculum.
 
-**Progress is rarely smooth.** The core principle of non-linearity applies. Transitions often show long periods of little visible change followed by rapid movement, and setbacks are normal. A single bad review is information, not failure.
+**Progress is rarely smooth.** The core principle of nonlinearity applies. Transitions often show long periods of little visible change followed by rapid movement, and setbacks are normal. A single bad review is information, not failure.
 
-**Watch the commitment curve.** As a transition moves from low-commitment early stages to high-commitment later ones, the cost of reversal rises. Tracking should become more careful as commitment deepens; this is when you most need to know whether the parallel system really works before you depend on it.
+**Watch the commitment curve.** As a transition moves from low commitment early stages to high commitment later ones, the cost of reversal rises. Tracking should become more careful as commitment deepens; this is when you most need to know whether the parallel system really works before you depend on it.
 
 **Watch the signals.** The response spectrum lesson described signals of reform exhaustion, of an opening exit window and of collapse risk. Add a few of these to your reviews. If repeated efforts to reduce a dependency produce less and less, the strategy may need to change rather than intensify.
 
-**Watch those who stay.** Residual duty does not end when your own numbers improve. Where it can be done respectfully, note how your exit affects others still in the system: whether costs have shifted onto them, whether your experience has created on-ramps they can use.
+**Watch those who stay.** Residual duty does not end when your own numbers improve. Where it can be done respectfully, note how your exit affects others still in the system: whether costs have shifted onto them, whether your experience has created on ramps they can use.
 
 A trajectory read this way tells a story that no single score can: where you are heading, how fast, and at whose expense or to whose benefit.`
       }
@@ -96,7 +96,7 @@ A trajectory read this way tells a story that no single score can: where you are
       'Use a small set of activity, capacity and outcome indicators, weighted toward capacity and outcomes',
       'Review on a steady rhythm and after real disruptions, and let reviews lead to adjustments in the transition plan',
       'Measures distort when they become targets; pair numbers with narrative and review the indicators themselves',
-      'Read the trajectory over time, expecting non-linearity and attending to effects on those who stay'
+      'Read the trajectory over time, expecting nonlinearity and attending to effects on those who stay'
     ],
 
     references: [
@@ -121,7 +121,7 @@ A trajectory read this way tells a story that no single score can: where you are
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Explains delays and non-linear behaviour, which shape how progress in a system appears over time.',
+        relevance: 'Explains delays and nonlinear behaviour, which shape how progress in a system appears over time.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
@@ -131,7 +131,7 @@ A trajectory read this way tells a story that no single score can: where you are
     'Classify indicators as activity, capacity or outcome measures and select a balanced set',
     'Design a review rhythm that connects tracking to adjustments in a transition plan',
     'Identify ways in which measures can distort behaviour and apply safeguards',
-    'Interpret a progress trajectory in light of non-linearity, the commitment curve and residual duty'
+    'Interpret a progress trajectory in light of nonlinearity, the commitment curve and residual duty'
   ],
   keyTerms: [
     { term: 'Baseline', definition: 'A dated record of scores, evidence and context taken before a transition, against which later progress is compared.' },

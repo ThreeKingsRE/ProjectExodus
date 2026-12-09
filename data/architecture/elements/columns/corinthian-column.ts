@@ -32,8 +32,8 @@ export const CORINTHIAN_COLUMN: ArchitecturalElement = {
     ELEMENTARY: 'The Corinthian column is the fanciest of all Greek columns! Its top is decorated with beautiful carved leaves from the acanthus plant, curling and reaching upward. Legend says a sculptor was inspired by seeing an acanthus plant growing around a basket on a young girl\'s grave.',
     MIDDLE_SCHOOL: 'The Corinthian order is the most ornate of the three Greek orders. Its tall capital features two rows of acanthus leaves with small volutes (scrolls) emerging from the top. It\'s even more slender than Ionic, and the Romans absolutely loved it for their grandest buildings.',
     HIGH_SCHOOL: 'The Corinthian order, likely invented in Athens in the 5th century BCE, is characterized by its elaborate capital featuring two tiers of acanthus leaves and corner volutes. Legend attributes its invention to the sculptor Callimachus. The order became the Romans\' favorite, appearing in temples, triumphal arches, and public buildings throughout the Empire.',
-    UNDERGRADUATE: 'The Corinthian order represents the final development of the Greek columnar tradition. Its capital-featuring two rows of acanthus leaves, caulicoli (stems), and volutes at all four corners-solved the "corner problem" that plagued Ionic design. Greek use was primarily interior (Temple of Apollo at Bassae), while Roman adoption made it the dominant order for imperial architecture.',
-    GRADUATE: 'The Corinthian order\'s development from its earliest appearance at the Temple of Apollo at Bassae (c. 429 BCE) through its Roman imperial apogee reveals significant formal evolution. The Vitruvian account of Callimachus\'s invention represents etiological mythology rather than history. Analysis of capital typologies-from the severe "Bassae type" to the elaborate Roman "Normal Corinthian"-illuminates workshop practices and regional variations.',
+    UNDERGRADUATE: 'The Corinthian order represents the final development of the Greek columnar tradition. Its capital featuring two rows of acanthus leaves, caulicoli (stems), and volutes at all four corners solved the "corner problem" that plagued Ionic design. Greek use was primarily interior (Temple of Apollo at Bassae), while Roman adoption made it the dominant order for imperial architecture.',
+    GRADUATE: 'The Corinthian order\'s development from its earliest appearance at the Temple of Apollo at Bassae (c. 429 BCE) through its Roman imperial apogee reveals significant formal evolution. The Vitruvian account of Callimachus\'s invention represents etiological mythology rather than history. Analysis of capital typologies from the severe "Bassae type" to the elaborate Roman "Normal Corinthian"-illuminates workshop practices and regional variations.',
     PHD: 'Corinthian order studies address the order\'s invention, diffusion, and symbolic meanings. The relative paucity of Greek Corinthian examples compared to Roman proliferation raises questions about cultural appropriation and ideological deployment. The capital\'s botanical forms invite iconographical analysis connecting architectural ornament to broader symbolic systems in Mediterranean antiquity.',
   },
 
@@ -47,7 +47,7 @@ export const CORINTHIAN_COLUMN: ArchitecturalElement = {
   },
 
   characteristics: [
-    'Bell-shaped capital with acanthus leaves',
+    'Bell shaped capital with acanthus leaves',
     'Two rows of 8 acanthus leaves each',
     'Small volutes at corners (helices)',
     'Very slender proportions (height 10× diameter)',
@@ -56,9 +56,9 @@ export const CORINTHIAN_COLUMN: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'Pantheon', location: 'Rome, Italy', year: '113-125 CE', description: 'Massive Corinthian portico' },
+    { name: 'Pantheon', location: 'Rome, Italy', year: '113 to 125 CE', description: 'Massive Corinthian portico' },
     { name: 'Temple of Olympian Zeus', location: 'Athens, Greece', year: '131 CE', description: 'Largest Corinthian temple in Athens' },
-    { name: 'Maison Carrée', location: 'Nîmes, France', year: '19 BCE', description: 'Best-preserved Roman Corinthian temple' },
+    { name: 'Maison Carrée', location: 'Nîmes, France', year: '19 BCE', description: 'Best preserved Roman Corinthian temple' },
     { name: 'St. Peter\'s Basilica', location: 'Vatican City', year: '1506-1626', description: 'Giant Corinthian order on façade' },
     { name: 'U.S. Supreme Court', location: 'Washington D.C., USA', year: '1932-1935', description: 'Neoclassical Corinthian entrance' },
   ],

@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 The previous lesson described what Exit Stewards do and the ethics that govern the role, above all respect for autonomy and the commitment never to push exit on those not ready. This lesson is about the methods that make those commitments workable in practice. **Coaching** is used mainly with individuals and households: it helps a person clarify their own goals and plans. **Facilitation** is used mainly with groups: it helps a community or organization think, decide and act together.
 
-Both methods rest on the same idea: the people facing an exit usually know more about their own lives, values and constraints than any outside guide does. The steward's expertise lies in asking good questions, structuring the process and keeping it fair, not in supplying the answers. The lesson closes with the common challenges stewards meet and the self-care that keeps the work sustainable. The practice scenarios that follow in this module let you apply these methods.`,
+Both methods rest on the same idea: the people facing an exit usually know more about their own lives, values and constraints than any outside guide does. The steward's expertise lies in asking good questions, structuring the process and keeping it fair, not in supplying the answers. The lesson closes with the common challenges stewards meet and the self care that keeps the work sustainable. The practice scenarios that follow in this module let you apply these methods.`,
 
     sections: [
       {
@@ -27,17 +27,17 @@ These five tasks follow the natural sequence of an individual exit, from why to 
 
 **Assist transition planning.** Once a client has chosen a direction, the coach helps turn it into concrete steps, timelines and contingency plans. A widely used structure from the coaching field is the GROW model, popularized by John Whitmore, which moves through Goal, Reality, Options and Will (or Way forward). Its sequence fits exit planning well.
 
-**Provide accountability without judgment.** Many people benefit from someone who checks in on progress. Accountability supports follow-through; judgment undermines it. When a client misses a step or changes their mind, the useful question is what they have learned and what they want to do next, not why they failed.`
+**Provide accountability without judgment.** Many people benefit from someone who checks in on progress. Accountability supports follow through; judgment undermines it. When a client misses a step or changes their mind, the useful question is what they have learned and what they want to do next, not why they failed.`
       },
       {
         title: 'Group Facilitation',
-        content: `Guide community exit discussions. Facilitate decision-making processes. Manage conflict. Build consensus or navigate disagreement. Document and track progress.
+        content: `Guide community exit discussions. Facilitate decision making processes. Manage conflict. Build consensus or navigate disagreement. Document and track progress.
 
 Group exits, such as a community leaving a utility, a cooperative leaving a supplier or an organization changing its structure, involve many people with different interests, information and power. Facilitation helps the group work through these differences fairly.
 
-**Guide community exit discussions.** A facilitator designs and runs conversations so that everyone affected can contribute, not only the most confident or powerful. Practical techniques include agreeing on ground rules, using small-group discussion and making sure that quieter voices and people with less exit capability are heard. This applies the Principle of Procedural Justice.
+**Guide community exit discussions.** A facilitator designs and runs conversations so that everyone affected can contribute, not only the most confident or powerful. Practical techniques include agreeing on ground rules, using small group discussion and making sure that quieter voices and people with less exit capability are heard. This applies the Principle of Procedural Justice.
 
-**Facilitate decision-making processes.** Groups need to agree on how they will decide before they decide. Options include consensus, modified consensus with fallbacks, voting and delegating decisions to a smaller group. Sam Kaner and colleagues, in a widely used facilitation guide, describe how groups typically move from open discussion of many options through a difficult middle period of struggle toward a decision; recognizing that this middle period is normal helps groups persist rather than give up.
+**Facilitate decision making processes.** Groups need to agree on how they will decide before they decide. Options include consensus, modified consensus with fallbacks, voting and delegating decisions to a smaller group. Sam Kaner and colleagues, in a widely used facilitation guide, describe how groups typically move from open discussion of many options through a difficult middle period of struggle toward a decision; recognizing that this middle period is normal helps groups persist rather than give up.
 
 **Manage conflict.** Conflict is to be expected when exit is on the table, because exits redistribute costs and benefits. The facilitator's job is not to suppress conflict but to keep it focused on issues rather than people, help participants understand each other's underlying interests and stop dominant voices from silencing others.
 
@@ -51,21 +51,21 @@ Group exits, such as a community leaving a utility, a cooperative leaving a supp
 
 Each challenge has a recognizable form and some tested responses.
 
-**Clients who want to be told what to do.** Exit decisions are often frightening, and handing them to an expert can feel safer. Yielding to this request undermines autonomy and leaves the client without ownership of the decision. A steward can acknowledge the wish, share relevant information and frameworks, and offer options with their trade-offs, while returning the choice to the client. Sometimes a request for direction is a sign that the client needs more information or more time.
+**Clients who want to be told what to do.** Exit decisions are often frightening, and handing them to an expert can feel safer. Yielding to this request undermines autonomy and leaves the client without ownership of the decision. A steward can acknowledge the wish, share relevant information and frameworks, and offer options with their trade offs, while returning the choice to the client. Sometimes a request for direction is a sign that the client needs more information or more time.
 
 **Groups stuck in analysis paralysis.** Groups sometimes research and discuss for months or years without deciding. Causes include fear of making a mistake, unresolved disagreement, unclear decision rules or a lack of anyone authorized to act. Helpful responses include asking what would make the group ready to decide, setting decision deadlines and choosing small, reversible first steps that let the group learn by doing, in keeping with the Principle of Precaution.
 
 **Conflict that threatens to derail process.** When conflict escalates, it can help to pause, meet separately with the parties, restate shared goals or bring in a neutral mediator. Some conflicts reflect real differences in interests that the process must address rather than smooth over.
 
-**Unrealistic expectations.** Clients and groups may expect exits to be faster, cheaper or more complete than is likely. Honest information about timelines, costs and post-exit precarity, drawn from documented cases, helps set realistic expectations without crushing motivation.
+**Unrealistic expectations.** Clients and groups may expect exits to be faster, cheaper or more complete than is likely. Honest information about timelines, costs and postexit precarity, drawn from documented cases, helps set realistic expectations without crushing motivation.
 
 **Burnout.** Burnout affects both stewards and the people they guide. Psychologist Christina Maslach's research described burnout as involving exhaustion, cynicism and a reduced sense of effectiveness. Long transitions are especially at risk, which is why pacing, celebrating progress and sharing responsibility matter.`
       },
       {
-        title: 'Self-Care for Stewards',
+        title: 'Self Care for Stewards',
         content: `Boundaries on time and emotional investment. Supervision and peer support. Personal practice and renewal. Knowing when to step back.
 
-Self-care is not a luxury added to stewardship; it is a condition for doing the work well and ethically over the long periods that transitions require.
+Self care is not a luxury added to stewardship; it is a condition for doing the work well and ethically over the long periods that transitions require.
 
 **Boundaries on time and emotional investment.** Stewards can be tempted to be available at all hours or to take responsibility for outcomes they do not control. Clear limits on availability, and a clear understanding that the client owns their decisions, protect both the steward and the client's autonomy.
 
@@ -93,14 +93,14 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
       'Coaching elicits client wisdom',
       'Facilitation guides groups',
       'Common challenges require preparation',
-      'Self-care enables sustainable service',
+      'Self care enables sustainable service',
       'The steward structures the process; the people affected make the decisions'
     ],
 
     references: [
       {
         author: 'Kaner, Sam, et al.',
-        title: "Facilitator's Guide to Participatory Decision-Making",
+        title: "Facilitator's Guide to Participatory Decision Making",
         year: 1996,
         publisher: 'New Society Publishers',
         relevance: 'Widely used practical guide to facilitating group discussion and decisions, including how groups move through disagreement.',
@@ -111,7 +111,7 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
         title: 'Coaching for Performance',
         year: 1992,
         publisher: 'Nicholas Brealey Publishing',
-        relevance: 'Influential introduction to non-directive coaching and the GROW model.',
+        relevance: 'Influential introduction to nondirective coaching and the GROW model.',
         url: 'https://openlibrary.org/works/OL3284831W'
       },
       {
@@ -131,7 +131,7 @@ Self-care is not a luxury added to stewardship; it is a condition for doing the 
     'Practice self-care'
   ],
   keyTerms: [
-    { term: 'Coaching', definition: 'A non-directive method of helping an individual clarify their own goals and plans through questions and structured reflection.' },
+    { term: 'Coaching', definition: 'A nondirective method of helping an individual clarify their own goals and plans through questions and structured reflection.' },
     { term: 'Facilitation', definition: 'Designing and guiding group processes so that everyone affected can contribute and the group can decide and act fairly.' },
     { term: 'Analysis Paralysis', definition: 'A pattern in which a person or group keeps researching and discussing without ever reaching a decision.' },
     { term: 'Burnout', definition: 'A state of exhaustion, cynicism and reduced sense of effectiveness that can result from prolonged demanding work.' },

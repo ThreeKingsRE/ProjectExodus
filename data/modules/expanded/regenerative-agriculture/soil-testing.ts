@@ -40,7 +40,7 @@ const expansion: ModuleExpansion = {
 <p>When farmers know what their soil needs, they only add what is missing. That saves money and keeps extra fertilizer from washing into rivers where fish live. Testing every year or two shows if the soil is getting healthier.</p>
 
 <h3>Be a Soil Detective</h3>
-<p>With a grown-up, dig a small hole in a garden or park. Look at the color, feel the texture and count the worms. Then dig in a spot where people walk a lot. Which soil looks happier? You just did your first soil test!</p>
+<p>With a grown up, dig a small hole in a garden or park. Look at the color, feel the texture and count the worms. Then dig in a spot where people walk a lot. Which soil looks happier? You just did your first soil test!</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>How Soil Testing Works</h2>
@@ -105,7 +105,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Visual and field tests</td><td>Spade test, infiltration ring, slake test, worm count</td><td>Cheap, fast, done on site</td><td>Less precise, depend on observer</td></tr>
 <tr><td>Standard lab nutrient tests</td><td>pH, phosphorus, potassium, organic matter</td><td>Reliable, widely calibrated</td><td>Mostly chemical, snapshot in time</td></tr>
 <tr><td>Biological lab tests</td><td>Respiration, active carbon, potentially mineralizable nitrogen</td><td>Show soil life and change sooner</td><td>Less calibrated to fertilizer decisions</td></tr>
-<tr><td>In-season tissue or nitrate tests</td><td>Leaf analysis, late-spring soil nitrate</td><td>Adjust nitrogen during the season</td><td>Must be timed carefully</td></tr>
+<tr><td>In season tissue or nitrate tests</td><td>Leaf analysis, late spring soil nitrate</td><td>Adjust nitrogen during the season</td><td>Must be timed carefully</td></tr>
 </tbody>
 </table>
 
@@ -120,7 +120,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Acidic soil:</strong> apply lime to raise pH and improve nutrient availability.</li>
 <li><strong>Low phosphorus or potassium:</strong> add fertilizer, manure or compost in measured amounts.</li>
 <li><strong>Low aggregate stability:</strong> reduce tillage and add cover crops to rebuild structure.</li>
-<li><strong>Poor infiltration:</strong> address compaction with deep-rooted plants and less heavy traffic.</li>
+<li><strong>Poor infiltration:</strong> address compaction with deep rooted plants and less heavy traffic.</li>
 <li><strong>Low biological activity:</strong> increase plant diversity, living roots and organic inputs.</li>
 </ol>
 
@@ -145,24 +145,24 @@ const expansion: ModuleExpansion = {
 <p>Different extractants recover different fractions of a nutrient, and each performs better in some soils than others. A phosphorus number from one method cannot be directly compared to a number from another. Recommendations are valid only when the method used matches the one calibrated for that region's soils and crops. This is why regional guidelines exist and why switching labs can create apparent changes that are not real.</p>
 
 <h3>Biological Assessment</h3>
-<p>Biological indicators respond faster to management than total organic matter, which changes slowly. Common measures include short-term respiration after rewetting, permanganate-oxidizable carbon as an estimate of active carbon, and potentially mineralizable nitrogen. These indicators are useful for tracking change and comparing practices, but they are less firmly linked to specific fertilizer rates. Interpretation relies on comparing results to regional reference values or to the same field over time.</p>
+<p>Biological indicators respond faster to management than total organic matter, which changes slowly. Common measures include short term respiration after rewetting, permanganate oxidizable carbon as an estimate of active carbon, and potentially mineralizable nitrogen. These indicators are useful for tracking change and comparing practices, but they are less firmly linked to specific fertilizer rates. Interpretation relies on comparing results to regional reference values or to the same field over time.</p>
 
 <h3>Sampling Strategies</h3>
 <table>
 <thead><tr><th>Strategy</th><th>Description</th><th>Best use</th></tr></thead>
 <tbody>
-<tr><td>Whole-field composite</td><td>Many cores mixed into one sample</td><td>Uniform fields, low cost</td></tr>
-<tr><td>Grid sampling</td><td>Samples taken on a regular grid</td><td>Mapping variability for variable-rate application</td></tr>
+<tr><td>Whole field composite</td><td>Many cores mixed into one sample</td><td>Uniform fields, low cost</td></tr>
+<tr><td>Grid sampling</td><td>Samples taken on a regular grid</td><td>Mapping variability for variable rate application</td></tr>
 <tr><td>Management zones</td><td>Samples within zones defined by yield, terrain or soil maps</td><td>Balancing cost and detail</td></tr>
-<tr><td>Benchmark sites</td><td>Fixed, georeferenced spots resampled over years</td><td>Tracking long-term trends</td></tr>
+<tr><td>Benchmark sites</td><td>Fixed, georeferenced spots resampled over years</td><td>Tracking long term trends</td></tr>
 </tbody>
 </table>
 
 <h3>Precision Agriculture Links</h3>
-<p>Yield monitors, satellite and drone imagery, electrical conductivity sensors and terrain models help define zones that behave differently. Combining these layers with targeted soil samples allows variable-rate lime and fertilizer. The benefit depends on whether variability is large enough and stable enough to justify the cost of extra sampling and equipment.</p>
+<p>Yield monitors, satellite and drone imagery, electrical conductivity sensors and terrain models help define zones that behave differently. Combining these layers with targeted soil samples allows variable rate lime and fertilizer. The benefit depends on whether variability is large enough and stable enough to justify the cost of extra sampling and equipment.</p>
 
 <h3>Reasoning About Uncertainty</h3>
-<p>Imagine two years of results show organic matter rising slightly. Before concluding that practices are working, ask whether the change exceeds normal sampling and lab variation. Small changes in slow-moving indicators can easily fall within measurement error. Detecting real change usually requires consistent methods, fixed sampling locations, adequate replication and several years of data.</p>
+<p>Imagine two years of results show organic matter rising slightly. Before concluding that practices are working, ask whether the change exceeds normal sampling and lab variation. Small changes in slow moving indicators can easily fall within measurement error. Detecting real change usually requires consistent methods, fixed sampling locations, adequate replication and several years of data.</p>
 
 <h3>Applied Checklist</h3>
 <ol>
@@ -175,7 +175,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Soil Health Metrics, Indicator Selection and Adaptive Management</h2>
-<p>As soil health has moved into policy, markets and supply-chain sustainability programs, the question of what to measure has become consequential. Indicators shape payments, certifications and farmer behavior. This lesson examines how indicator sets are chosen, how they support adaptive management, and the institutional and equity issues that arise when soil health becomes a metric for accountability.</p>
+<p>As soil health has moved into policy, markets and supply chain sustainability programs, the question of what to measure has become consequential. Indicators shape payments, certifications and farmer behavior. This lesson examines how indicator sets are chosen, how they support adaptive management, and the institutional and equity issues that arise when soil health becomes a metric for accountability.</p>
 
 <h3>Key Concepts</h3>
 <ul>
@@ -201,7 +201,7 @@ const expansion: ModuleExpansion = {
 <p>No single indicator meets every criterion. Soil organic carbon is highly relevant but changes slowly and varies spatially. Respiration responds quickly but is sensitive to sample handling. Effective programs pair slow, meaningful indicators with faster diagnostic ones.</p>
 
 <h3>Adaptive Management in Practice</h3>
-<p>Monitoring is valuable only if it changes decisions. An adaptive cycle starts with clear goals, such as better infiltration or reduced fertilizer, then sets thresholds or triggers for action. Farmers implement practices, monitor indicators at benchmark sites, review results with advisors and adjust. Side-by-side strip trials make learning stronger, because they separate the effect of a practice from weather differences between years.</p>
+<p>Monitoring is valuable only if it changes decisions. An adaptive cycle starts with clear goals, such as better infiltration or reduced fertilizer, then sets thresholds or triggers for action. Farmers implement practices, monitor indicators at benchmark sites, review results with advisors and adjust. Side by side strip trials make learning stronger, because they separate the effect of a practice from weather differences between years.</p>
 
 <h3>Institutional Issues</h3>
 <p>When soil metrics underpin payments or carbon credits, measurement burden, verification cost and data ownership become central. Intensive sampling can cost more than the payment it supports, particularly for small farms. Models can reduce cost but introduce their own uncertainty. Who owns farm data, who can access it and whether it can be used against farmers are live governance questions.</p>
@@ -233,7 +233,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Index Development Debates</h3>
-<p>Composite indices typically follow three steps: select indicators, score them, and combine scores. Each step involves choices. Indicators can be selected by expert judgment or statistical methods such as principal component analysis. Scoring functions can follow "more is better", "less is better" or optimum-range shapes, and their thresholds may be derived from regional distributions or from links to outcomes like yield. Combination may be additive or weighted. Critics note that indices conflate inherent and dynamic properties, so a sandy soil can score poorly regardless of management. Context-specific scoring, which compares soils to others with similar texture and climate, addresses this but requires large reference databases.</p>
+<p>Composite indices typically follow three steps: select indicators, score them, and combine scores. Each step involves choices. Indicators can be selected by expert judgment or statistical methods such as principal component analysis. Scoring functions can follow "more is better", "less is better" or optimum range shapes, and their thresholds may be derived from regional distributions or from links to outcomes like yield. Combination may be additive or weighted. Critics note that indices conflate inherent and dynamic properties, so a sandy soil can score poorly regardless of management. Context specific scoring, which compares soils to others with similar texture and climate, addresses this but requires large reference databases.</p>
 
 <h3>Detecting Change</h3>
 <table>
@@ -243,24 +243,24 @@ const expansion: ModuleExpansion = {
 <tr><td>Bulk density changes</td><td>Concentration changes may not equal stock changes</td><td>Equivalent soil mass accounting</td></tr>
 <tr><td>Depth limitations</td><td>Surface gains may mask subsoil losses</td><td>Full-profile sampling to deeper layers</td></tr>
 <tr><td>Temporal noise</td><td>Season and moisture alter biological indicators</td><td>Standardized timing and handling protocols</td></tr>
-<tr><td>Lab-to-lab variation</td><td>Results not comparable across programs</td><td>Method harmonization and reference samples</td></tr>
+<tr><td>Lab to lab variation</td><td>Results not comparable across programs</td><td>Method harmonization and reference samples</td></tr>
 </tbody>
 </table>
 
 <h3>Emerging Technologies</h3>
-<p>Visible and near-infrared and mid-infrared spectroscopy can predict organic carbon and texture cheaply once calibrated against large spectral libraries, though transferring models across regions remains difficult. Molecular methods such as DNA sequencing of soil communities describe microbial diversity, but linking community composition to function is an open problem, since many organisms perform overlapping roles. Remote sensing can track ground cover and some surface properties, feeding model-based monitoring that combines sparse samples with process models and satellite data.</p>
+<p>Visible and near infrared and mid infrared spectroscopy can predict organic carbon and texture cheaply once calibrated against large spectral libraries, though transferring models across regions remains difficult. Molecular methods such as DNA sequencing of soil communities describe microbial diversity, but linking community composition to function is an open problem, since many organisms perform overlapping roles. Remote sensing can track ground cover and some surface properties, feeding model based monitoring that combines sparse samples with process models and satellite data.</p>
 
 <h3>Contested Questions</h3>
 <ul>
 <li>Is soil health a coherent scientific construct or a useful boundary concept that bridges science and practice?</li>
 <li>Should thresholds be tied to agronomic outcomes, environmental outcomes or reference ecosystems?</li>
-<li>How should monitoring programs balance direct measurement with model-based estimates?</li>
+<li>How should monitoring programs balance direct measurement with model based estimates?</li>
 <li>Can microbial community data become actionable indicators, or will functional assays remain more useful?</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Large, harmonized reference datasets that support context-specific scoring.</li>
+<li>Large, harmonized reference datasets that support context specific scoring.</li>
 <li>Transferable spectral models and uncertainty quantification for proximal sensing.</li>
 <li>Linking microbial genes and traits to measurable soil functions.</li>
 <li>Monitoring designs that combine benchmark sites, sensing and models with known error.</li>
@@ -334,14 +334,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'If a soil test shows soil is too acidic, what might a farmer add?',
         HIGH_SCHOOL: 'If a nutrient tests high, what is the best action?',
         UNDERGRADUATE: 'What is grid sampling best used for?',
-        GRADUATE: 'Why can soil carbon be a difficult indicator for short-term programs?',
+        GRADUATE: 'Why can soil carbon be a difficult indicator for short term programs?',
         PHD: 'What is a main challenge for using spectroscopy to predict soil properties?',
       },
       options: {
         ELEMENTARY: ['It should turn into ice', 'It should turn the soil blue', 'It should soak in quickly', 'It should bounce off'],
         MIDDLE_SCHOOL: ['Salt', 'Sugar', 'Lime', 'Sand'],
         HIGH_SCHOOL: ['Add even more of it', 'Test it every day', 'Avoid adding more, since it likely will not help and may pollute', 'Burn the crop'],
-        UNDERGRADUATE: ['Finding lost tools', 'Measuring rainfall', 'Mapping variability for variable-rate application', 'Counting crops'],
+        UNDERGRADUATE: ['Finding lost tools', 'Measuring rainfall', 'Mapping variability for variable rate application', 'Counting crops'],
         GRADUATE: ['It never changes at all', 'It is too cheap to measure', 'It changes slowly and varies a lot across a field', 'It responds within days'],
         PHD: ['Spectra cannot be recorded', 'Spectroscopy only works on water', 'Transferring calibrated models across regions is difficult', 'It always needs DNA sequencing'],
       },
@@ -349,8 +349,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Healthy soil acts like a sponge and soaks water in instead of letting it puddle.',
         MIDDLE_SCHOOL: 'Lime raises the pH of acidic soil.',
-        HIGH_SCHOOL: 'Extra nutrient on high-testing soil wastes money and can run off into water.',
-        UNDERGRADUATE: 'Grid samples reveal patterns that variable-rate equipment can respond to.',
+        HIGH_SCHOOL: 'Extra nutrient on high testing soil wastes money and can run off into water.',
+        UNDERGRADUATE: 'Grid samples reveal patterns that variable rate equipment can respond to.',
         GRADUATE: 'Small, slow changes in carbon can be hidden by spatial variation and measurement error.',
         PHD: 'Spectral models depend on local calibration libraries and often lose accuracy elsewhere.',
       },
@@ -366,7 +366,7 @@ const expansion: ModuleExpansion = {
         PHD: 'Why is linking microbial DNA data to soil function difficult?',
       },
       options: {
-        ELEMENTARY: ['A kind of shovel', 'A soil-colored crayon', 'A tall tree', 'A small amount of soil taken to learn about the whole field'],
+        ELEMENTARY: ['A kind of shovel', 'A soil colored crayon', 'A tall tree', 'A small amount of soil taken to learn about the whole field'],
         MIDDLE_SCHOOL: ['The smell of soil', 'The temperature of soil', 'The number of worms', 'The mix of sand, silt and clay'],
         HIGH_SCHOOL: ['It is taken with a camera', 'It is always wrong', 'It never changes', 'Results vary with season, moisture and depth, so trends matter more'],
         UNDERGRADUATE: ['They never change', 'They replace all other tests', 'They are always cheaper', 'They respond faster to management and help track change'],

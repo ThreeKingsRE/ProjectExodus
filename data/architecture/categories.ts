@@ -31,9 +31,9 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Structural',
     description: {
       ELEMENTARY: 'These are the parts of a building that hold it up, like the bones in your body! Columns, beams, and arches all work together to keep buildings standing.',
-      MIDDLE_SCHOOL: 'Structural elements are the load-bearing components that support a building\'s weight and transfer forces to the ground. They include columns, beams, arches, and foundations.',
+      MIDDLE_SCHOOL: 'Structural elements are the load bearing components that support a building\'s weight and transfer forces to the ground. They include columns, beams, arches, and foundations.',
       HIGH_SCHOOL: 'Structural elements form the skeletal framework of buildings, managing gravitational loads, lateral forces, and other stresses. Key elements include columns (compression), beams (bending), arches (curved compression), and various truss configurations.',
-      UNDERGRADUATE: 'Structural systems represent the primary means by which buildings resist gravitational and lateral loads. Historical development ranges from post-and-lintel systems through arch and vault construction to modern frame structures, each embodying specific structural logics.',
+      UNDERGRADUATE: 'Structural systems represent the primary means by which buildings resist gravitational and lateral loads. Historical development ranges from postand lintel systems through arch and vault construction to modern frame structures, each embodying specific structural logics.',
       GRADUATE: 'Structural elements embody fundamental principles of statics and material behavior, with historical evolution reflecting both technological innovation and aesthetic ambitions. Analysis requires understanding of load paths, moment distribution, and the interplay of compression and tension.',
       PHD: 'The study of structural elements encompasses historical analysis of building technology, theoretical understanding of structural mechanics, and contemporary investigation of novel materials and computational design methods that expand the possibilities of structural expression.',
     },
@@ -86,7 +86,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     commonlyConfusedWith: ['DECORATIVE'],
     studyTips: [
       'Remember: structural elements WORK to hold things up',
-      'Look for load paths—how does weight travel to the ground?',
+      'Look for load paths, how does weight travel to the ground?',
       'Columns push down (compression), beams bend, arches curve',
       'If you remove it and the building falls, it\'s structural!',
     ],
@@ -100,7 +100,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       ELEMENTARY: 'These are the pretty parts that make buildings beautiful! Like jewelry on a building, they add patterns, shapes, and fancy details.',
       MIDDLE_SCHOOL: 'Decorative elements add beauty and visual interest to buildings. They include moldings, carvings, ornamental patterns, and artistic details that aren\'t necessary for structure but make buildings special.',
       HIGH_SCHOOL: 'Decorative or ornamental elements serve aesthetic rather than structural purposes, though they often articulate structural relationships. They range from classical moldings and sculptural programs to abstract patterns and material textures.',
-      UNDERGRADUATE: 'Ornamental elements occupy contested theoretical territory—from Sullivan\'s organic ornament through Loos\'s critique to postmodern reappropriation. Historically, decoration communicated meaning, status, and cultural identity while articulating tectonic expression.',
+      UNDERGRADUATE: 'Ornamental elements occupy contested theoretical territory, from Sullivan\'s organic ornament through Loos\'s critique to postmodern reappropriation. Historically, decoration communicated meaning, status, and cultural identity while articulating tectonic expression.',
       GRADUATE: 'Architectural ornament engages fundamental questions of meaning, craft, and the relationship between structure and surface. Critical analysis examines historical programs of decoration, modernist rejection, and contemporary reconsiderations through digital fabrication.',
       PHD: 'The discourse on architectural ornament encompasses semiotics of building, theories of tectonic expression, socioeconomic analyses of craft production, and contemporary investigations of ornament\'s potential through computational design and advanced manufacturing.',
     },
@@ -116,7 +116,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       {
         id: 'carvings',
         name: 'Sculptural Elements',
-        description: 'Three-dimensional carved or cast decorations',
+        description: 'Three dimensional carved or cast decorations',
         exampleElements: ['Gargoyle', 'Grotesque', 'Finial', 'Acroterion', 'Antefix', 'Boss'],
       },
       {
@@ -147,7 +147,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     commonlyConfusedWith: ['STRUCTURAL', 'FACADE'],
     studyTips: [
       'Decorative elements could be removed without the building falling',
-      'Look for repetition and pattern—decoration often repeats',
+      'Look for repetition and pattern, decoration often repeats',
       'Many decorative elements have symbolic meanings',
       'Classical decoration often imitates natural forms',
     ],
@@ -158,7 +158,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     name: 'Façade Elements',
     shortName: 'Façade',
     description: {
-      ELEMENTARY: 'The façade is the "face" of the building—the front that everyone sees! It includes windows, doors, and all the features that make a building\'s face.',
+      ELEMENTARY: 'The façade is the "face" of the building, the front that everyone sees! It includes windows, doors, and all the features that make a building\'s face.',
       MIDDLE_SCHOOL: 'Façade elements make up the exterior face of a building, especially the main entrance side. This includes how windows and doors are arranged, the materials used, and special entrance features.',
       HIGH_SCHOOL: 'Façade elements compose the exterior enclosure and public presentation of buildings. Key components include fenestration (window arrangements), entrance compositions, and the articulation of wall surfaces through materials, textures, and applied orders.',
       UNDERGRADUATE: 'The façade mediates between interior and exterior, functioning as both environmental envelope and communicative surface. Historical analysis reveals evolving relationships between structure, enclosure, and representation from classical composition through modern curtain walls.',
@@ -210,7 +210,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       'The façade is always about how the building presents itself to the street',
       'Think of windows and doors as organized into a composition',
       'Façade elements often combine structural AND decorative functions',
-      'Modern buildings often have "curtain walls"—facades that don\'t bear weight',
+      'Modern buildings often have "curtain walls", facades that don\'t bear weight',
     ],
   },
 
@@ -219,7 +219,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     name: 'Roof Elements',
     shortName: 'Roof',
     description: {
-      ELEMENTARY: 'Roofs protect buildings from rain and snow! They come in many shapes—some are flat, some pointy, some curved like a hat on a building\'s head.',
+      ELEMENTARY: 'Roofs protect buildings from rain and snow! They come in many shapes, some are flat, some pointy, some curved like a hat on a building\'s head.',
       MIDDLE_SCHOOL: 'Roof elements cover and protect buildings from weather. Different cultures developed different roof shapes, from steep European roofs that shed snow to curved Asian roofs with decorative ridge tiles.',
       HIGH_SCHOOL: 'Roof systems combine structural spanning with weather protection. Typologies range from flat roofs through various pitched forms to curved shells, each with specific structural, drainage, and aesthetic characteristics.',
       UNDERGRADUATE: 'Roofing systems represent the intersection of structure, enclosure, and symbolic expression. Historical analysis reveals how roof forms respond to climate, materials, structural capacity, and cultural meaning from vernacular solutions through monumental compositions.',
@@ -268,7 +268,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     ],
     commonlyConfusedWith: ['STRUCTURAL'],
     studyTips: [
-      'Climate heavily influences roof shape—steep for snow, flat for hot dry areas',
+      'Climate heavily influences roof shape, steep for snow, flat for hot dry areas',
       'The roof silhouette often defines a building\'s character',
       'Asian and Western roofs evolved very differently',
       'Modern architecture often makes a statement by hiding or flattening roofs',
@@ -336,8 +336,8 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Wall',
     description: {
       ELEMENTARY: 'Walls divide spaces and keep the inside separate from outside! Some walls are thick for protection, others are thin and let in light.',
-      MIDDLE_SCHOOL: 'Wall elements include both exterior walls that protect buildings and interior walls that divide spaces. Walls can be structural (load-bearing) or just partitions.',
-      HIGH_SCHOOL: 'Wall systems range from load-bearing masonry through frame-with-infill constructions to modern curtain walls. Wall elements include structural components, openings, and surface treatments.',
+      MIDDLE_SCHOOL: 'Wall elements include both exterior walls that protect buildings and interior walls that divide spaces. Walls can be structural (load bearing) or just partitions.',
+      HIGH_SCHOOL: 'Wall systems range from load bearing masonry through frame with infill constructions to modern curtain walls. Wall elements include structural components, openings, and surface treatments.',
       UNDERGRADUATE: 'Wall systems mediate between structure, enclosure, and spatial division. Historical evolution traces from mass masonry through frame structures to the modern separation of structure and envelope, each embodying distinct spatial and constructional logics.',
       GRADUATE: 'Wall construction represents fundamental building technology, with historical development revealing evolving relationships between structural capacity, environmental performance, and spatial flexibility. Contemporary practice navigates complex performance requirements.',
       PHD: 'Wall studies encompass structural analysis of masonry and frame systems, building physics of thermal and moisture behavior, and historical research on construction practices and their evolution across cultures and periods.',
@@ -349,7 +349,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
         id: 'wall_types',
         name: 'Wall Types',
         description: 'Overall wall systems and constructions',
-        exampleElements: ['Curtain wall', 'Load-bearing wall', 'Cavity wall', 'Partition', 'Retaining wall', 'Shear wall'],
+        exampleElements: ['Curtain wall', 'Load bearing wall', 'Cavity wall', 'Partition', 'Retaining wall', 'Shear wall'],
       },
       {
         id: 'wall_bases',
@@ -361,7 +361,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
         id: 'wall_features',
         name: 'Wall Features',
         description: 'Elements within or on walls',
-        exampleElements: ['Niche', 'Alcove', 'Recess', 'Built-in cupboard', 'Fireplace', 'Inglenook'],
+        exampleElements: ['Niche', 'Alcove', 'Recess', 'Built in cupboard', 'Fireplace', 'Inglenook'],
       },
       {
         id: 'wall_openings',
@@ -433,7 +433,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     ],
     commonlyConfusedWith: ['FACADE', 'WALL'],
     studyTips: [
-      'Doors are about transition—leaving one space, entering another',
+      'Doors are about transition, leaving one space, entering another',
       'The grander the door, the more important what\'s beyond it',
       'Medieval cathedrals tell whole stories in their door carvings',
       'Door hardware evolved from simple to incredibly sophisticated',
@@ -448,8 +448,8 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       ELEMENTARY: 'Windows let light and air into buildings! They can be round, square, or fancy shapes. Stained glass windows tell stories with colored light.',
       MIDDLE_SCHOOL: 'Window elements control light, ventilation, and views. Windows evolved from simple openings to elaborate designs, including stained glass masterpieces that fill churches with colorful light.',
       HIGH_SCHOOL: 'Windows mediate between interior and exterior, managing light, views, ventilation, and thermal comfort. Window typologies range from simple punched openings to elaborate tracery and modern curtain wall systems.',
-      UNDERGRADUATE: 'Window design negotiates competing requirements of light, view, ventilation, thermal comfort, and structural expression. Historical development traces from Roman clerestories through Gothic tracery to modern curtain walls and climate-responsive facades.',
-      GRADUATE: 'Windows represent complex building elements addressing illumination, ventilation, thermal performance, and view. Analysis encompasses historical typologies, structural glazing systems, and contemporary high-performance envelope technologies.',
+      UNDERGRADUATE: 'Window design negotiates competing requirements of light, view, ventilation, thermal comfort, and structural expression. Historical development traces from Roman clerestories through Gothic tracery to modern curtain walls and climate responsive facades.',
+      GRADUATE: 'Windows represent complex building elements addressing illumination, ventilation, thermal performance, and view. Analysis encompasses historical typologies, structural glazing systems, and contemporary high performance envelope technologies.',
       PHD: 'Window studies engage daylighting science, thermal physics, structural glazing, and historical research on fenestration practices, examining windows as key mediators of environmental, visual, and symbolic relationships between interior and exterior.',
     },
     icon: '🪟',
@@ -555,7 +555,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     name: 'Column & Capital Elements',
     shortName: 'Column',
     description: {
-      ELEMENTARY: 'Columns are tall posts that hold up buildings! The top part (capital) often has special decorations—some look like scrolls, some like leaves.',
+      ELEMENTARY: 'Columns are tall posts that hold up buildings! The top part (capital) often has special decorations, some look like scrolls, some like leaves.',
       MIDDLE_SCHOOL: 'The classical orders (Doric, Ionic, Corinthian) define column design with specific proportions, fluting patterns, and decorative capitals. These have been used for over 2,500 years!',
       HIGH_SCHOOL: 'The classical orders constitute a systematic vocabulary of column design, specifying proportions, base profiles, shaft treatment, and capital forms. Understanding the orders is fundamental to reading Western architectural tradition.',
       UNDERGRADUATE: 'The classical orders represent codified systems relating column design to broader architectural composition. Analysis encompasses ancient Greek origins, Roman adaptations, Renaissance theorization, and modern reinterpretations.',
@@ -591,7 +591,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       },
       {
         id: 'non_western',
-        name: 'Non-Western Columns',
+        name: 'Non Western Columns',
         description: 'Column traditions beyond classical orders',
         exampleElements: ['Egyptian column', 'Persian column', 'Indian pillar', 'Chinese column', 'Buddhist pillar'],
       },
@@ -599,9 +599,9 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     commonlyConfusedWith: ['STRUCTURAL'],
     studyTips: [
       'Doric = simple (think "D" for plain), Ionic = scrolls, Corinthian = leafy',
-      'The orders aren\'t just decoration—they\'re complete design systems',
+      'The orders aren\'t just decoration, they\'re complete design systems',
       'Proportion is everything: column height relates to diameter',
-      'Non-Western traditions have their own column languages',
+      'Non Western traditions have their own column languages',
     ],
   },
 
@@ -611,7 +611,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Religious',
     description: {
       ELEMENTARY: 'Religious buildings like churches, mosques, and temples have special parts for worship! Altars, minarets, and prayer spaces help people connect with their beliefs.',
-      MIDDLE_SCHOOL: 'Religious architecture has unique elements specific to each faith—church altars and spires, mosque minarets and mihrabs, temple sanctuaries and pagoda tiers. Each element has deep spiritual meaning.',
+      MIDDLE_SCHOOL: 'Religious architecture has unique elements specific to each faith, church altars and spires, mosque minarets and mihrabs, temple sanctuaries and pagoda tiers. Each element has deep spiritual meaning.',
       HIGH_SCHOOL: 'Sacred architecture employs specialized elements expressing theological programs and facilitating liturgical practices. These include spatial organizations (nave, sanctuary), focal points (altar, qibla), and symbolic elements specific to each tradition.',
       UNDERGRADUATE: 'Religious architectural elements embody theological concepts and serve liturgical functions. Analysis requires understanding religious practice and belief systems that generate specific spatial organizations and symbolic elements.',
       GRADUATE: 'Sacred architecture represents the intersection of theological meaning and spatial practice. Analysis examines how religious elements encode doctrine, guide worship, and create experiences of transcendence across different faith traditions.',
@@ -666,7 +666,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Fortification',
     description: {
       ELEMENTARY: 'Castles and forts were built to protect people! They have thick walls, tall towers, moats, and special openings for defending against attackers.',
-      MIDDLE_SCHOOL: 'Fortification elements helped defend against attack—walls, towers, moats, battlements, and arrow slits all worked together as military architecture. Castles were basically military machines made of stone!',
+      MIDDLE_SCHOOL: 'Fortification elements helped defend against attack, walls, towers, moats, battlements, and arrow slits all worked together as military architecture. Castles were basically military machines made of stone!',
       HIGH_SCHOOL: 'Fortification architecture developed in response to weapons technology, from medieval walls and towers through star forts designed for cannon warfare. Elements include defensive walls, entry controls, and positions for defenders.',
       UNDERGRADUATE: 'Military architecture represents a dialogue between offensive and defensive technologies. Analysis traces evolution from classical and medieval fortification through trace italienne star forts to modern bunkers, examining the relationship between threat and response.',
       GRADUATE: 'Fortification studies engage military history, technology, and architectural typology. Analysis examines the logic of defensive systems, the impact of gunpowder, and the archaeology of conflict as manifested in built form.',
@@ -721,7 +721,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Garden',
     description: {
       ELEMENTARY: 'Gardens have buildings too! Gazebos to sit in, fountains to enjoy, paths to walk on, and walls to make outdoor "rooms."',
-      MIDDLE_SCHOOL: 'Garden architecture includes structures in designed landscapes—gazebos, pergolas, fountains, walls, and follies. Different cultures created unique garden styles, from French formal to Japanese zen.',
+      MIDDLE_SCHOOL: 'Garden architecture includes structures in designed landscapes, gazebos, pergolas, fountains, walls, and follies. Different cultures created unique garden styles, from French formal to Japanese zen.',
       HIGH_SCHOOL: 'Landscape architecture employs a vocabulary of built elements within designed outdoor spaces. These range from functional structures (walls, paths, water features) to ornamental buildings (pavilions, follies, grottoes).',
       UNDERGRADUATE: 'Garden and landscape architecture represents the intersection of building and nature. Analysis examines how architectural elements structure outdoor space, manage water and topography, and create designed experiences in dialogue with natural elements.',
       GRADUATE: 'Landscape architecture engages questions of nature and culture, with built elements mediating between architectural and natural systems. Analysis encompasses historical garden traditions and contemporary sustainable design approaches.',
@@ -763,7 +763,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     ],
     commonlyConfusedWith: ['DECORATIVE'],
     studyTips: [
-      'Gardens are outdoor architecture—same principles apply',
+      'Gardens are outdoor architecture, same principles apply',
       'Water features were the original status symbols',
       'The ha-ha is brilliant: a hidden ditch that\'s an invisible wall',
       'Japanese and Western gardens have very different philosophies',
@@ -775,9 +775,9 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     name: 'Interior Elements',
     shortName: 'Interior',
     description: {
-      ELEMENTARY: 'Inside buildings have special parts too! Fireplaces to keep warm, fancy wall panels, and built-in furniture that\'s part of the building.',
-      MIDDLE_SCHOOL: 'Interior architecture includes built-in features like fireplaces, wall paneling, built-in cabinets, and decorative plasterwork. These elements shape how rooms feel and function.',
-      HIGH_SCHOOL: 'Interior architectural elements define the character and function of indoor spaces. These include fixed features (fireplaces, paneling, built-in furniture) and decorative treatments (plasterwork, wall coverings) that establish spatial quality.',
+      ELEMENTARY: 'Inside buildings have special parts too! Fireplaces to keep warm, fancy wall panels, and built in furniture that\'s part of the building.',
+      MIDDLE_SCHOOL: 'Interior architecture includes built in features like fireplaces, wall paneling, built in cabinets, and decorative plasterwork. These elements shape how rooms feel and function.',
+      HIGH_SCHOOL: 'Interior architectural elements define the character and function of indoor spaces. These include fixed features (fireplaces, paneling, built in furniture) and decorative treatments (plasterwork, wall coverings) that establish spatial quality.',
       UNDERGRADUATE: 'Interior architecture addresses the design of inhabited space through fixed elements that define spatial character, support functions, and express style. Analysis examines the relationship between architectural shell and interior elaboration.',
       GRADUATE: 'Interior architectural elements mediate between building structure and inhabitation. Analysis encompasses historical approaches to interior design, the relationship between architecture and decoration, and contemporary approaches to spatial flexibility.',
       PHD: 'Interior architecture studies examine the social history of domestic space, the material culture of interiors, and theoretical frameworks for understanding the relationship between architectural space and its furnishing and decoration.',
@@ -799,9 +799,9 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       },
       {
         id: 'built_ins',
-        name: 'Built-in Elements',
+        name: 'Built in Elements',
         description: 'Fixed furniture and storage',
-        exampleElements: ['Built-in bookcase', 'Window seat', 'Cupboard', 'Closet', 'Niche', 'Alcove bed'],
+        exampleElements: ['Built in bookcase', 'Window seat', 'Cupboard', 'Closet', 'Niche', 'Alcove bed'],
       },
       {
         id: 'millwork',
@@ -818,9 +818,9 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     ],
     commonlyConfusedWith: ['DECORATIVE', 'WALL'],
     studyTips: [
-      'The fireplace was the heart of the home—literally and socially',
+      'The fireplace was the heart of the home, literally and socially',
       'Wall paneling protects walls AND insulates',
-      'Built-ins make furniture part of the architecture',
+      'Built ins make furniture part of the architecture',
       'Millwork profiles tell you a lot about period and style',
     ],
   },
@@ -831,7 +831,7 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
     shortName: 'Urban',
     description: {
       ELEMENTARY: 'Cities have special architecture too! Town squares for gatherings, monuments to remember heroes, and arcades that let you walk without getting wet.',
-      MIDDLE_SCHOOL: 'Urban architecture shapes public spaces—plazas, arcades, monuments, and street furniture. These elements create the shared spaces where people meet, gather, and move through cities.',
+      MIDDLE_SCHOOL: 'Urban architecture shapes public spaces, plazas, arcades, monuments, and street furniture. These elements create the shared spaces where people meet, gather, and move through cities.',
       HIGH_SCHOOL: 'Urban architectural elements structure public space and collective life. These include spatial types (plaza, square, arcade), monuments and memorials, and infrastructure elements that shape the experience of cities.',
       UNDERGRADUATE: 'Urban architecture addresses the design of public realm through spatial types, built elements, and their relationships to buildings. Analysis examines how urban elements create places for social life and express collective identity.',
       GRADUATE: 'Urban architecture engages questions of public space, collective memory, and urban experience. Analysis examines historical urban typologies, monument traditions, and contemporary challenges of designing inclusive public realms.',
@@ -867,14 +867,14 @@ export const CATEGORY_DEFINITIONS: Record<ElementCategory, CategoryDefinition> =
       {
         id: 'street_furniture',
         name: 'Street Furniture',
-        description: 'Small-scale urban elements',
+        description: 'Small scale urban elements',
         exampleElements: ['Bench', 'Lamp post', 'Drinking fountain', 'Kiosk', 'Bollard', 'Wayfinding'],
       },
     ],
     commonlyConfusedWith: ['FACADE', 'GARDEN'],
     studyTips: [
       'Urban spaces are outdoor rooms defined by building faces',
-      'Scale matters hugely—a plaza can feel intimate or overwhelming',
+      'Scale matters hugely, a plaza can feel intimate or overwhelming',
       'Monuments often mark the center of power in a city',
       'Arcades created the original shopping experience',
     ],

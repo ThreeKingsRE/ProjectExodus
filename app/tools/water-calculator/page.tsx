@@ -290,7 +290,7 @@ export default function WaterCalculatorPage() {
     if (formData.bathsPerWeek > 2) {
       recs.push({
         title: 'Switch Baths to Showers',
-        desc: 'A bath uses 36 gallons vs ~16 for an 8-minute shower',
+        desc: 'A bath uses 36 gallons vs ~16 for an 8 minute shower',
         impact: 'Medium',
         icon: Bath
       })
@@ -437,7 +437,7 @@ export default function WaterCalculatorPage() {
                     />
 
                     <ToggleButton
-                      label="I also hand-wash dishes daily"
+                      label="I also hand wash dishes daily"
                       value={formData.handwashDishes}
                       onChange={(val) => updateField('handwashDishes', val)}
                     />
@@ -777,7 +777,7 @@ export default function WaterCalculatorPage() {
                     {Math.round((footprint.total * 365) / 18000)} swimming pools
                   </p>
                   <p className="text-earth-600 dark:text-sand-400">
-                    (Based on an average 18,000-gallon pool)
+                    (Based on an average 18,000 gallon pool)
                   </p>
                 </CardContent>
               </Card>
@@ -786,7 +786,7 @@ export default function WaterCalculatorPage() {
                 <strong>How this estimate works:</strong> indoor figures use typical fixture flow rates (for example about 2 gallons per minute
                 for a shower and 1.6 gallons per flush for a modern toilet, in line with EPA WaterSense figures). Food and product figures are rough
                 averages based on Water Footprint Network data and vary a lot by where and how things are produced. The US (2,000 gallons a day)
-                and global (1,000 gallons a day) averages are rounded per-person water footprints. Treat the result as a ballpark, not a measurement.
+                and global (1,000 gallons a day) averages are rounded per person water footprints. Treat the result as a ballpark, not a measurement.
               </p>
             </div>
           )}

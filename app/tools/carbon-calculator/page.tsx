@@ -143,7 +143,7 @@ export default function CarbonCalculatorPage() {
         icon: Home,
         category: 'Efficiency',
         title: 'Improve Home Insulation & Efficiency',
-        impact: 'Reduce heating/cooling by 30-50%',
+        impact: 'Reduce heating/cooling by 30 to 50%',
         savings: `${Math.round(results.housing * 0.4 / 2000)} tons CO₂/year`,
         action: '/learn/green-building'
       })
@@ -156,7 +156,7 @@ export default function CarbonCalculatorPage() {
           icon: Car,
           category: 'Transportation',
           title: 'Switch to Electric Vehicle',
-          impact: 'Reduce transport emissions by 50-70%',
+          impact: 'Reduce transport emissions by 50 to 70%',
           savings: `${Math.round(results.transportation * 0.6 / 2000)} tons CO₂/year`,
           action: '/products?category=transportation'
         })
@@ -166,7 +166,7 @@ export default function CarbonCalculatorPage() {
           icon: Car,
           category: 'Transportation',
           title: 'Use Public Transit & Bike More',
-          impact: 'Reduce transport emissions by 20-40%',
+          impact: 'Reduce transport emissions by 20 to 40%',
           savings: `${Math.round(results.transportation * 0.3 / 2000)} tons CO₂/year`,
           action: '/learn'
         })
@@ -179,7 +179,7 @@ export default function CarbonCalculatorPage() {
         icon: Utensils,
         category: 'Food',
         title: 'Reduce Meat Consumption',
-        impact: 'Low-meat or vegetarian diet',
+        impact: 'Low meat or vegetarian diet',
         savings: `${Math.round((5500 - 3900) / 2000)} tons CO₂/year`,
         action: '/learn/agriculture'
       })
@@ -201,7 +201,7 @@ export default function CarbonCalculatorPage() {
       recs.push({
         icon: ShoppingBag,
         category: 'Consumption',
-        title: 'Buy Less, Choose Second-Hand',
+        title: 'Buy Less, Choose Second Hand',
         impact: 'Embrace minimalism & circular economy',
         savings: `${Math.round(results.goods * 0.4 / 2000)} tons CO₂/year`,
         action: '/learn/zero-waste'
@@ -575,7 +575,7 @@ export default function CarbonCalculatorPage() {
                           className="w-5 h-5"
                         />
                         <label htmlFor="secondhand" className="font-bold text-[var(--foreground)] cursor-pointer">
-                          I frequently buy second-hand/used items
+                          I frequently buy second hand/used items
                         </label>
                       </div>
 
@@ -608,7 +608,7 @@ export default function CarbonCalculatorPage() {
 
                       <div>
                         <label className="block font-bold text-[var(--foreground)] mb-2">
-                          How many round-trip flights do you take per year?
+                          How many round trip flights do you take per year?
                         </label>
                         <input
                           type="range"
@@ -631,7 +631,7 @@ export default function CarbonCalculatorPage() {
                       <div className="bg-[color-mix(in_srgb,var(--accent)_10%,var(--background))] p-6 rounded-lg border-2 border-theme-accent">
                         <p className="font-bold text-[var(--foreground)] mb-2">💡 Did you know?</p>
                         <p className="text-theme-muted">
-                          For people who drive little, one long round-trip flight can emit more CO₂ than a year of driving. Per hour, flying is one of the most carbon-intensive things most people do.
+                          For people who drive little, one long round trip flight can emit more CO₂ than a year of driving. Per hour, flying is one of the most carbon intensive things most people do.
                         </p>
                       </div>
 
@@ -819,7 +819,7 @@ export default function CarbonCalculatorPage() {
                     <li>Natural gas: 11.7 lbs CO₂ per therm (EPA).</li>
                     <li>Gasoline: 19.6 lbs CO₂ per gallon burned (EPA). Electric cars are counted at 0.35 lbs per mile, a rough average that includes power generation.</li>
                     <li>Food, shopping, transit and flights use rough estimates made for this calculator, loosely based on published averages (for diet, Poore &amp; Nemecek, 2018). The savings shown under each suggestion come from the same assumptions.</li>
-                    <li>The US average (16 tons) and global average (4 tons) are rounded per-person figures. Recent estimates put the US slightly lower.</li>
+                    <li>The US average (16 tons) and global average (4 tons) are rounded per person figures. Recent estimates put the US slightly lower.</li>
                   </ul>
                 </div>
                 <Citation

@@ -39,7 +39,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li>Grow a small plant in a pot on a sunny windowsill or balcony.</li>
 <li>Plant a tiny "roof garden" in a shoebox lid with soil and seeds, and watch how the soil holds water.</li>
-<li>Look for green roofs or plant-covered walls when you walk around your town.</li>
+<li>Look for green roofs or plant covered walls when you walk around your town.</li>
 <li>Choose flowers that bees like if your family has a garden or a balcony.</li>
 </ul>
 
@@ -92,14 +92,14 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Green Roof and Living Wall Types, Benefits and Design</h2>
-<p>Green roofs and living walls are forms of <em>green infrastructure</em>: built systems that use plants and soil to deliver services that would otherwise require pipes, pumps or air conditioners. Designing one well means balancing weight, water, plant choice, cost and maintenance. This lesson compares the main types and explains the trade-offs designers face.</p>
+<p>Green roofs and living walls are forms of <em>green infrastructure</em>: built systems that use plants and soil to deliver services that would otherwise require pipes, pumps or air conditioners. Designing one well means balancing weight, water, plant choice, cost and maintenance. This lesson compares the main types and explains the trade offs designers face.</p>
 
 <h3>Types of Green Roofs</h3>
 <table>
 <thead><tr><th>Type</th><th>Growing medium depth</th><th>Typical plants</th><th>Weight and cost</th><th>Maintenance</th></tr></thead>
 <tbody>
 <tr><td>Extensive</td><td>Shallow, a few centimeters to around 15 cm</td><td>Sedums, mosses, hardy grasses and wildflowers</td><td>Lightest and cheapest</td><td>Low, a few visits per year</td></tr>
-<tr><td>Semi-intensive</td><td>Medium depth</td><td>Perennials, grasses, small shrubs</td><td>Moderate</td><td>Moderate</td></tr>
+<tr><td>Semiintensive</td><td>Medium depth</td><td>Perennials, grasses, small shrubs</td><td>Moderate</td><td>Moderate</td></tr>
 <tr><td>Intensive</td><td>Deep, often more than 15 cm</td><td>Lawns, shrubs, even small trees and food gardens</td><td>Heaviest and most expensive</td><td>High, similar to a park</td></tr>
 </tbody>
 </table>
@@ -118,16 +118,16 @@ const expansion: ModuleExpansion = {
 <h3>Benefits and How They Work</h3>
 <ol>
 <li><strong>Stormwater:</strong> the growing medium soaks up rain and releases it slowly, reducing peak flows into sewers. Shallow roofs retain much of a light shower but less of a long storm.</li>
-<li><strong>Cooling:</strong> plants shade the roof and evaporate water, keeping the surface far cooler than dark roofing. This reduces heat flowing into top-floor rooms.</li>
+<li><strong>Cooling:</strong> plants shade the roof and evaporate water, keeping the surface far cooler than dark roofing. This reduces heat flowing into top floor rooms.</li>
 <li><strong>Membrane protection:</strong> the layers shield the waterproofing from sun and temperature swings, which can help it last longer.</li>
-<li><strong>Habitat:</strong> flowering plants feed pollinators, and varied roofs can host ground-nesting insects and birds.</li>
+<li><strong>Habitat:</strong> flowering plants feed pollinators, and varied roofs can host ground nesting insects and birds.</li>
 <li><strong>Wellbeing and amenity:</strong> accessible roofs give people green space, and views of plants are linked to lower stress.</li>
 </ol>
 
-<h3>Design Trade-Offs</h3>
+<h3>Design Trade Offs</h3>
 <p>Every green roof is a compromise. Deeper soil holds more water and supports more kinds of plants, but it is heavier and may require a stronger structure. Irrigation keeps plants lush but uses water and energy. Native plant mixes support local wildlife but may look patchy in dry seasons. Designers also must plan safe access for maintenance, fire breaks around roof equipment, and wind resistance at the edges of tall buildings.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Many cities now encourage green roofs through incentives, fee reductions or requirements on new buildings, mainly to manage stormwater and heat. Green roofs are often combined with solar panels, because the cooler surface can help panels run a little more efficiently. Schools, hospitals and offices use accessible roofs for gardens, outdoor learning and quiet rest areas.</p>
 `,
         UNDERGRADUATE: `
@@ -161,7 +161,7 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Structure, Water and Life-Cycle Cost</h3>
+<h3>Structure, Water and Life Cycle Cost</h3>
 <p>Structural engineers design for saturated weight plus snow, people and equipment. Retrofits on existing buildings are often limited by structural capacity, which pushes them toward lightweight extensive systems. Living walls carry an ongoing irrigation and nutrient demand; failures in pumps or controllers can kill plants quickly. Life-cycle cost analysis should include installation, maintenance, plant replacement, irrigation, membrane life extension, avoided stormwater fees, and energy savings, discounted over the system's life.</p>
 
 <h3>Applied Design Checklist</h3>
@@ -169,7 +169,7 @@ const expansion: ModuleExpansion = {
 <li>Confirm structural capacity for saturated load and identify where weight can be placed.</li>
 <li>Define the main goal: stormwater, cooling, habitat, amenity or a combination.</li>
 <li>Choose depth and medium to match the goal and local rainfall pattern.</li>
-<li>Select plants suited to the local climate, exposure and depth, favoring native or well-adapted species.</li>
+<li>Select plants suited to the local climate, exposure and depth, favoring native or well adapted species.</li>
 <li>Plan irrigation only where needed, using harvested rainwater where possible.</li>
 <li>Design leak detection, drainage outlets, access and fire safety from the start.</li>
 <li>Budget a maintenance plan, not only installation.</li>
@@ -177,7 +177,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Urban Ecology, Policy and Stewardship of Green Roofs and Walls</h2>
-<p>At city scale, green roofs and living walls are a distributed network of small habitats and stormwater devices spread across thousands of private buildings. Their value depends less on any single project than on how policy encourages them, where they are placed, and whether they are maintained for decades. This lesson examines the urban ecology, policy instruments and maintenance institutions that determine long-term performance.</p>
+<p>At city scale, green roofs and living walls are a distributed network of small habitats and stormwater devices spread across thousands of private buildings. Their value depends less on any single project than on how policy encourages them, where they are placed, and whether they are maintained for decades. This lesson examines the urban ecology, policy instruments and maintenance institutions that determine long term performance.</p>
 
 <h3>Urban Ecology of Rooftops</h3>
 <p>Rooftops are harsh habitats: shallow substrates, high wind, intense sun and drought. Plant communities on extensive roofs are often dominated by a few succulent species chosen for survival, which limits habitat value. Ecologists argue for more varied designs that mimic local dry grasslands, rocky outcrops or other native analogue habitats, with varied substrate depth, logs, stones and bare patches. Connectivity also matters: a roof close to parks or other green roofs can act as a stepping stone for mobile insects and birds, while an isolated roof may host only generalist species.</p>
@@ -187,7 +187,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Green factor:</strong> a planning tool that scores a site by the area and quality of its green surfaces against a required target</li>
 <li><strong>Stormwater fee credit:</strong> a reduction in utility charges for properties that manage their own runoff on site</li>
 <li><strong>Maintenance covenant:</strong> a legal obligation attached to a property requiring that green infrastructure be kept in working order</li>
-<li><strong>Co-benefit:</strong> an additional benefit beyond the main goal, such as habitat or cooling from a project built for stormwater</li>
+<li><strong>Cobenefit:</strong> an additional benefit beyond the main goal, such as habitat or cooling from a project built for stormwater</li>
 </ul>
 
 <h3>Policy Instruments</h3>
@@ -196,22 +196,22 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Mandates on new buildings</td><td>Require green roofs above a size threshold</td><td>Rapid, predictable uptake</td><td>Can produce minimal, poorly maintained roofs</td></tr>
 <tr><td>Direct subsidies</td><td>Pay part of installation cost</td><td>Supports retrofits</td><td>Budget-limited; rarely funds upkeep</td></tr>
-<tr><td>Stormwater fee credits</td><td>Lower charges for on-site retention</td><td>Rewards ongoing performance</td><td>Requires fair fee structures and verification</td></tr>
-<tr><td>Density or zoning bonuses</td><td>Extra floor area in exchange for green features</td><td>No public spending</td><td>Benefits concentrate in high-value areas</td></tr>
-<tr><td>Green factor scoring</td><td>Flexible point system for site greening</td><td>Allows site-specific choices</td><td>Scores may not reflect actual performance</td></tr>
+<tr><td>Stormwater fee credits</td><td>Lower charges for on site retention</td><td>Rewards ongoing performance</td><td>Requires fair fee structures and verification</td></tr>
+<tr><td>Density or zoning bonuses</td><td>Extra floor area in exchange for green features</td><td>No public spending</td><td>Benefits concentrate in high value areas</td></tr>
+<tr><td>Green factor scoring</td><td>Flexible point system for site greening</td><td>Allows site specific choices</td><td>Scores may not reflect actual performance</td></tr>
 </tbody>
 </table>
 
 <h3>Maintenance as the Weak Link</h3>
-<p>Many programs fund installation but leave maintenance to building owners, who may not budget for it or understand it. Poorly maintained roofs can lose plant cover, clog drains, and in the case of living walls, die within a season of an irrigation failure. Durable programs combine design standards, commissioning at handover, maintenance plans attached to permits, periodic inspection, and training for maintenance contractors. Performance-based incentives, such as ongoing fee credits that require evidence of functioning systems, align owner interests with long-term care.</p>
+<p>Many programs fund installation but leave maintenance to building owners, who may not budget for it or understand it. Poorly maintained roofs can lose plant cover, clog drains, and in the case of living walls, die within a season of an irrigation failure. Durable programs combine design standards, commissioning at handover, maintenance plans attached to permits, periodic inspection, and training for maintenance contractors. Performance based incentives, such as ongoing fee credits that require evidence of functioning systems, align owner interests with long term care.</p>
 
 <h3>Equity and Distribution</h3>
-<p>Green roof incentives tend to flow to new, high-value buildings, while heat and flooding risks are often greatest in older, lower-income neighborhoods with weak roofs and little green space. Planners can target public buildings, schools and affordable housing in those areas, pair programs with structural assessments, and create local jobs in installation and maintenance. Accessible roofs also raise questions about who gets to use them.</p>
+<p>Green roof incentives tend to flow to new, high value buildings, while heat and flooding risks are often greatest in older, lower income neighborhoods with weak roofs and little green space. Planners can target public buildings, schools and affordable housing in those areas, pair programs with structural assessments, and create local jobs in installation and maintenance. Accessible roofs also raise questions about who gets to use them.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>State the program objective and the outcomes to be measured, such as runoff, cooling or habitat.</li>
-<li>Map where projects occur relative to flood, heat and green-space deficits.</li>
+<li>Map where projects occur relative to flood, heat and green space deficits.</li>
 <li>Track survival and condition over time, not just installed area.</li>
 <li>Compare cost per unit of benefit with alternatives such as street trees or detention tanks.</li>
 <li>Assess who benefits and who pays, and adjust incentives accordingly.</li>
@@ -227,7 +227,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Service bundle:</strong> a set of services delivered together by one system, which may reinforce or trade off against each other</li>
 <li><strong>Hydrological model:</strong> a model that simulates water storage, drainage and evapotranspiration over time to estimate runoff</li>
 <li><strong>Surface energy balance:</strong> the accounting of incoming radiation against reflection, evaporation, convection and conduction at a surface</li>
-<li><strong>Novel ecosystem:</strong> a species assemblage with no historical analogue, shaped by human-created conditions</li>
+<li><strong>Novel ecosystem:</strong> a species assemblage with no historical analogue, shaped by human created conditions</li>
 <li><strong>Upscaling:</strong> extrapolating results from individual sites to neighborhoods or cities while accounting for variation</li>
 </ul>
 <p>Regulating services such as runoff reduction and cooling dominate the literature because they are easiest to measure. Supporting and cultural services, such as pollinator habitat and wellbeing, are harder to quantify and are often valued indirectly. Service bundles can conflict: irrigation boosts cooling but reduces stormwater retention capacity, and dense succulent cover survives drought but supports fewer insect species.</p>
@@ -246,26 +246,26 @@ const expansion: ModuleExpansion = {
 
 <h3>Contested Questions</h3>
 <ul>
-<li>How large are air-temperature benefits at pedestrian level from roofs many stories up, compared with street trees?</li>
-<li>Are green roofs a cost-effective stormwater strategy relative to ground-level infiltration and storage?</li>
+<li>How large are air temperature benefits at pedestrian level from roofs many stories up, compared with street trees?</li>
+<li>Are green roofs a cost effective stormwater strategy relative to ground level infiltration and storage?</li>
 <li>Does the embodied carbon of membranes, drainage plastics and growing media offset operational benefits over the system life?</li>
 <li>Can rooftop habitats support specialist or threatened species, or mainly common generalists?</li>
-<li>How should living walls, with high water and maintenance demands, be evaluated against simpler climbing-plant facades?</li>
+<li>How should living walls, with high water and maintenance demands, be evaluated against simpler climbing plant facades?</li>
 </ul>
 
 <h3>Climate Adaptation Under Uncertainty</h3>
 <p>Green roofs are promoted as adaptation tools, yet their performance itself depends on climate. Longer droughts can kill unirrigated vegetation, reducing evaporative cooling exactly when heat waves occur; more intense storms can exceed storage capacity. Robust design research explores plant palettes, substrate blends and water harvesting strategies that maintain function across a range of future climates rather than optimizing for a historical average.</p>
 
 <h3>Methodological Debates</h3>
-<p>Short monitoring periods, small numbers of roofs and inconsistent metrics hamper synthesis across studies. Researchers debate standard reporting protocols, the use of control roofs, and how to separate vegetation effects from substrate effects. Valuation studies face the problem of combining market values, such as avoided energy costs, with non-market values like biodiversity, and of avoiding double counting when one physical process produces several benefits.</p>
+<p>Short monitoring periods, small numbers of roofs and inconsistent metrics hamper synthesis across studies. Researchers debate standard reporting protocols, the use of control roofs, and how to separate vegetation effects from substrate effects. Valuation studies face the problem of combining market values, such as avoided energy costs, with nonmarket values like biodiversity, and of avoiding double counting when one physical process produces several benefits.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term studies of plant succession, substrate aging and performance decline over decades.</li>
-<li>City-scale spatial optimization of where vegetated envelopes deliver the most combined benefit.</li>
-<li>Whole-life carbon assessments of different system types including maintenance and replacement.</li>
+<li>Long term studies of plant succession, substrate aging and performance decline over decades.</li>
+<li>City scale spatial optimization of where vegetated envelopes deliver the most combined benefit.</li>
+<li>Whole life carbon assessments of different system types including maintenance and replacement.</li>
 <li>Integration of rooftop habitats into ecological network and connectivity models.</li>
-<li>Co-design methods that include residents and maintenance workers in system selection.</li>
+<li>Codesign methods that include residents and maintenance workers in system selection.</li>
 </ol>
 `,
       },
@@ -287,7 +287,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['The root barrier', 'The plants', 'The filter fabric', 'The roof deck'],
         HIGH_SCHOOL: ['A lightweight roof with shallow growing medium and hardy plants', 'A roof with deep soil and trees', 'A roof covered only with gravel', 'A roof that must be watered every hour'],
         UNDERGRADUATE: ['The share of rainfall held by the roof and later lost to evapotranspiration', 'The speed at which rain falls on the roof', 'The weight of the roof when dry', 'The amount of sunlight the roof reflects'],
-        GRADUATE: ['Programs often fund installation but not long-term upkeep, so systems decline', 'Green roofs never need any care', 'Maintenance is always paid for by the city', 'Maintenance makes green roofs heavier'],
+        GRADUATE: ['Programs often fund installation but not long term upkeep, so systems decline', 'Green roofs never need any care', 'Maintenance is always paid for by the city', 'Maintenance makes green roofs heavier'],
         PHD: ['Benefits that people obtain from ecosystems, such as cooling, runoff reduction and habitat', 'Repair services for damaged roofs', 'Only the market value of plants', 'Services that remove ecosystems from cities'],
       },
       correctIndex: 0,
@@ -363,7 +363,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is evapotranspiration?',
         HIGH_SCHOOL: 'Why are green roofs often combined with solar panels?',
         UNDERGRADUATE: 'When does a green roof give the largest energy savings for the building below?',
-        GRADUATE: 'Which policy instrument rewards ongoing stormwater performance rather than one-time installation?',
+        GRADUATE: 'Which policy instrument rewards ongoing stormwater performance rather than one time installation?',
         PHD: 'Why might drought undermine green roofs as a heat adaptation tool?',
       },
       options: {
@@ -371,7 +371,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A way of painting walls', 'A type of roof tile', 'A kind of insect', 'Water moving from soil and leaves into the air, which cools things down'],
         HIGH_SCHOOL: ['Panels need soil to work', 'Plants feed on electricity', 'Solar panels water the plants', 'The cooler roof surface can help panels run a little more efficiently'],
         UNDERGRADUATE: ['On highly insulated roofs in cold climates', 'When the roof is never in the sun', 'Only at night', 'On poorly insulated roofs over top-floor rooms in hot climates'],
-        GRADUATE: ['One-time construction grants', 'Height limits', 'Density bonuses only', 'Stormwater fee credits'],
+        GRADUATE: ['One time construction grants', 'Height limits', 'Density bonuses only', 'Stormwater fee credits'],
         PHD: ['Drought makes plants grow faster', 'Drought increases evaporation from dead plants', 'Drought has no effect on vegetation', 'Unirrigated plants may die, reducing evaporative cooling just when heat waves occur'],
       },
       correctIndex: 3,
@@ -380,7 +380,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Evapotranspiration combines evaporation from soil with water released by plant leaves, and it cools the air.',
         HIGH_SCHOOL: 'Solar panels lose some efficiency when hot, so a cooler roof beneath them can help.',
         UNDERGRADUATE: 'Heat gain through a roof matters most when insulation is weak and outdoor heat is strong.',
-        GRADUATE: 'Fee credits continue only while on-site management keeps working, encouraging upkeep.',
+        GRADUATE: 'Fee credits continue only while on site management keeps working, encouraging upkeep.',
         PHD: 'Cooling depends on living, transpiring plants, which drought can kill during the hottest periods.',
       },
     },

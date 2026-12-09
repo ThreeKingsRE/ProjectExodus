@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
-import { ArrowRight, ClipboardList, Eye, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
+import { ArrowRight, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
@@ -63,7 +63,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         <h1 className="mt-2 sm:mt-4 text-2xl leading-tight font-black break-words sm:text-5xl">{project.name}</h1>
         {project.tagline && <p className="mt-2 sm:mt-4 text-sm sm:text-xl font-semibold">{project.tagline}</p>}
         <p className="mt-3 sm:mt-5 max-w-4xl text-sm leading-6 sm:text-lg sm:leading-8 text-[var(--muted-foreground)] break-words"><LinkedText text={project.description} linkClassName="font-semibold text-[var(--foreground)] underline underline-offset-4 break-all" /></p>
-        <p className="mt-3 sm:mt-5 text-xs sm:text-sm">Posted by {project.organizer.name} · {project.participants} {project.participants === 1 ? 'participant' : 'participants'}</p>
+        <p className="mt-3 sm:mt-5 text-xs sm:text-sm">Organized by {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</p>
         <div className="mt-4 sm:mt-7 flex flex-wrap gap-2 sm:gap-3 [&>:not(dialog)]:!px-3 [&>:not(dialog)]:!py-2 [&>:not(dialog)]:!text-xs [&>:not(dialog)]:!rounded-lg sm:[&>:not(dialog)]:!px-5 sm:[&>:not(dialog)]:!py-3 sm:[&>:not(dialog)]:!text-base sm:[&>:not(dialog)]:!rounded-xl [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-[17px] sm:[&_svg]:!h-[17px]">
           {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary-foreground)' }} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold"><ClipboardList size={17} /> Take the survey</a>}
           <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--primary-foreground)' }} className={project.surveyUrl ? 'inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold' : 'inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold'}><Users size={17} /> Follow this initiative <ArrowRight size={17} /></SignInLink>
@@ -73,6 +73,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </div>
     </section>
     <div className="mx-auto max-w-6xl space-y-4 sm:space-y-8 px-4 py-4 sm:px-8 sm:py-10 text-sm sm:text-base">
+      <LatestVersions slug={project.slug} items={previews} />
       {project.mission && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
       {project.goal && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
       {project.story && <section aria-label="Public initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} /></section>}
@@ -106,14 +107,32 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
 }
 
 
-/** Read-only previews of the team's files, grouped as the organizer listed them. */
+/** The current version of each file, at the top of the page so readers start with what is current. */
+function LatestVersions({ slug, items }: { slug: string; items: PreviewItem[] }) {
+  const latest = items.filter((item) => item.current)
+  if (latest.length === 0) return null
+  return <section aria-label="Latest versions" className="rounded-2xl border-2 border-[var(--primary)] bg-[var(--card)] p-4 sm:p-6">
+    <h2 className="flex items-center gap-2 text-base sm:text-xl font-black"><FileText size={20} /> Latest versions</h2>
+    <p className="mt-1 text-xs sm:text-sm text-[var(--muted-foreground)]">The newest pitch deck and financial model, open to read without an account. <a href="#files" className="font-semibold underline underline-offset-4">Earlier versions</a> are further down.</p>
+    <ul className="mt-3 sm:mt-4 grid gap-2 sm:gap-3 sm:grid-cols-2">
+      {latest.map((item) => <li key={item.id}>
+        <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] p-3 sm:p-4 font-bold transition hover:border-[var(--primary)]">
+          <span><span className="block text-[10px] sm:text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">{item.group}</span>{item.title}</span>
+          <ArrowRight size={16} className="shrink-0" />
+        </Link>
+      </li>)}
+    </ul>
+  </section>
+}
+
+/** Read only previews of the team's files, grouped as the organizer listed them. */
 export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem[] }) {
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
   return <section id="files" aria-label="Files you can preview" className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8">
     <h2 className="flex items-center gap-2 text-lg sm:text-2xl font-black"><Eye size={22} /> Files you can preview</h2>
-    <p className="mt-2 text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Signed-in team members can access additional originals in the Workspace.' : 'Signed-in team members can download originals from the Workspace.'}</p>
+    <p className="mt-2 text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
     <div className="mt-4 sm:mt-6 space-y-5 sm:space-y-7">
       {Object.entries(groups).map(([group, list]) => <div key={group}>
         <h3 className="mb-2 sm:mb-3 text-base sm:text-lg font-bold">{group}</h3>

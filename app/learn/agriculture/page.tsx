@@ -15,7 +15,7 @@ export default function RegenerativeAgriculturePage() {
     { number: 5, title: 'LEGACY', icon: TrendingUp, desc: 'Keep traditions that promote Life while innovating to nourish the lives of tomorrow.' },
     { number: 6, title: 'SANCTITY', icon: Shield, desc: 'Protect and Promote human life, economic life, and ecological life. Do not destroy through waste, greed, and neglect. Every seed, every being, matters.' },
     { number: 7, title: 'LOYALTY', icon: Users, desc: 'Stand Loyal with the covenant of community. Do not exploit, betray, or abandon those who labor and live beside you.' },
-    { number: 8, title: 'EQUITY', icon: Scale, desc: 'Everyone gets their fair share in Justice. Avoid over-extraction and prioritize long-term balance over short-term gain. Do not steal from the Soil, the Worker, or Future Generations.' },
+    { number: 8, title: 'EQUITY', icon: Scale, desc: 'Everyone gets their fair share in Justice. Avoid over extraction and prioritize long term balance over short term gain. Do not steal from the Soil, the Worker, or Future Generations.' },
     { number: 9, title: 'TRANSPARENCY', icon: Eye, desc: 'Maintain a Transparent practice in reporting and operations. Be honest and tell the truth, never lie. Integrity is the Harvest of Truth.' },
     { number: 10, title: 'SUSTAINABILITY', icon: Sprout, desc: 'Embrace and focus on sufficiency, resilience, abundance, and shared prosperity. Reject growth for growth\'s sake.' },
   ]
@@ -236,11 +236,11 @@ export default function RegenerativeAgriculturePage() {
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Protects soil year-round</span>
+                          <span className="text-[var(--foreground)]">Protects soil year round</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Adds <span className="font-bold">1-3 tons organic matter/acre/year</span></span>
+                          <span className="text-[var(--foreground)]">Adds <span className="font-bold">1 to 3 tons organic matter/acre/year</span></span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -254,7 +254,7 @@ export default function RegenerativeAgriculturePage() {
                     </div>
 
                     <div className="bg-[var(--muted)] p-6 rounded-xl border-2 border-theme-accent">
-                      <h4 className="text-xl font-black text-theme-accent mb-4">No-Till / Minimal Tillage</h4>
+                      <h4 className="text-xl font-black text-theme-accent mb-4">No Till / Minimal Tillage</h4>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -262,7 +262,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Increases water infiltration <span className="font-bold">2-3x</span></span>
+                          <span className="text-[var(--foreground)]">Increases water infiltration <span className="font-bold">2 to 3x</span></span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -270,7 +270,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Reduces fuel costs by <span className="font-bold">50-70%</span></span>
+                          <span className="text-[var(--foreground)]">Reduces fuel costs by <span className="font-bold">50 to 70%</span></span>
                         </li>
                       </ul>
                     </div>
@@ -284,7 +284,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Increases soil carbon <span className="font-bold">15-25%</span></span>
+                          <span className="text-[var(--foreground)]">Increases soil carbon <span className="font-bold">15 to 25%</span></span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -301,10 +301,10 @@ export default function RegenerativeAgriculturePage() {
                   <div className="bg-[color-mix(in_srgb,var(--primary)_10%,var(--background))] p-8 rounded-xl border-2 border-theme-primary">
                     <h4 className="text-2xl font-black text-theme-primary mb-4">The Soil Carbon Solution</h4>
                     <p className="text-[var(--foreground)] leading-relaxed mb-4">
-                      Global agricultural soils have lost <span className="font-bold">50-70% of their original carbon</span> due to industrial practices. The Rodale Institute's 40-year trial demonstrates that regenerative organic farming can <span className="font-black">sequester 100% of current annual CO₂ emissions</span> if scaled globally—while simultaneously increasing yields by <span className="font-bold">13%</span> and profitability by <span className="font-bold">78%</span>.
+                      Global agricultural soils have lost <span className="font-bold">50 to 70% of their original carbon</span> due to industrial practices. The Rodale Institute's 40 year trial demonstrates that regenerative organic farming can <span className="font-black">sequester 100% of current annual CO₂ emissions</span> if scaled globally, while simultaneously increasing yields by <span className="font-bold">13%</span> and profitability by <span className="font-bold">78%</span>.
                     </p>
                     <p className="text-[var(--foreground)] leading-relaxed">
-                      Soil organic matter increases of just <span className="font-black">1% can increase water-holding capacity by 20,000 gallons per acre</span>, making farms dramatically more resilient to both drought and flooding.
+                      Soil organic matter increases of just <span className="font-black">1% can increase water holding capacity by 20,000 gallons per acre</span>, making farms dramatically more resilient to both drought and flooding.
                     </p>
                   </div>
 
@@ -355,8 +355,8 @@ export default function RegenerativeAgriculturePage() {
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-accent">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Intercropping</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
-                            <li>• Yields increase <span className="font-bold">20-60%</span> vs. monoculture</li>
-                            <li>• Natural pest management (push-pull systems)</li>
+                            <li>• Yields increase <span className="font-bold">20 to 60%</span> vs. monoculture</li>
+                            <li>• Natural pest management (push pull systems)</li>
                             <li>• Complementary root depths maximize nutrient use</li>
                             <li>• Risk diversification for farmers</li>
                           </ul>
@@ -366,9 +366,9 @@ export default function RegenerativeAgriculturePage() {
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Crop Rotation</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Breaks pest and disease cycles</li>
-                            <li>• Legumes fix <span className="font-bold">50-300 lbs nitrogen/acre</span></li>
+                            <li>• Legumes fix <span className="font-bold">50 to 300 lbs nitrogen/acre</span></li>
                             <li>• Improves soil structure diversity</li>
-                            <li>• Yields increase <span className="font-bold">10-20%</span> over time</li>
+                            <li>• Yields increase <span className="font-bold">10 to 20%</span> over time</li>
                           </ul>
                         </div>
                       </div>
@@ -382,7 +382,7 @@ export default function RegenerativeAgriculturePage() {
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Mimics natural herd behavior</li>
                             <li>• Sequesters <span className="font-bold">1.47 tons CO₂/acre/year</span></li>
-                            <li>• Increases plant diversity <span className="font-bold">50-100%</span></li>
+                            <li>• Increases plant diversity <span className="font-bold">50 to 100%</span></li>
                             <li>• Restores degraded grasslands</li>
                           </ul>
                         </div>
@@ -392,7 +392,7 @@ export default function RegenerativeAgriculturePage() {
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Trees + pasture + livestock integration</li>
                             <li>• <span className="font-bold">400% more carbon</span> than treeless pasture</li>
-                            <li>• Livestock gain weight <span className="font-bold">10-20% faster</span> (shade benefit)</li>
+                            <li>• Livestock gain weight <span className="font-bold">10 to 20% faster</span> (shade benefit)</li>
                             <li>• Additional income from timber/fruit</li>
                           </ul>
                         </div>
@@ -454,7 +454,7 @@ export default function RegenerativeAgriculturePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <Droplet className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Reduces runoff by <span className="font-bold">80-95%</span></span>
+                          <span className="text-[var(--foreground)]">Reduces runoff by <span className="font-bold">80 to 95%</span></span>
                         </li>
                       </ul>
                     </div>
@@ -543,7 +543,7 @@ export default function RegenerativeAgriculturePage() {
                   <div className="text-center">
                     <div className="text-6xl font-black text-theme-primary mb-2">Profit</div>
                     <p className="font-bold text-[var(--foreground)]">Can be higher per acre</p>
-                    <p className="text-sm text-theme-muted mt-2">Reported in some long-term trials, such as the Rodale Institute Farming Systems Trial, often helped by organic price premiums</p>
+                    <p className="text-sm text-theme-muted mt-2">Reported in some long term trials, such as the Rodale Institute Farming Systems Trial, often helped by organic price premiums</p>
                   </div>
                   <div className="text-center">
                     <div className="text-6xl font-black text-theme-accent mb-2">Inputs</div>
@@ -580,7 +580,7 @@ export default function RegenerativeAgriculturePage() {
                       <li className="flex items-start gap-3">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
                         <div>
-                          <p className="font-bold text-[var(--foreground)]">Direct-to-Consumer Sales</p>
+                          <p className="font-bold text-[var(--foreground)]">Direct to Consumer Sales</p>
                           <p className="text-sm text-theme-muted">CSAs and farmers markets let farms keep more of the sale price</p>
                         </div>
                       </li>

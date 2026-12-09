@@ -23,7 +23,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>What Does NOT Go in the Bin?</h3>
-<p>Some things cause big trouble at the recycling center. Plastic bags wrap around the sorting machines like spaghetti on a fork! Greasy pizza boxes, food scraps, dirty tissues and diapers spoil the clean paper. Batteries can even start fires inside my truck. These things need to go somewhere else, so always check with a grown-up.</p>
+<p>Some things cause big trouble at the recycling center. Plastic bags wrap around the sorting machines like spaghetti on a fork! Greasy pizza boxes, food scraps, dirty tissues and diapers spoil the clean paper. Batteries can even start fires inside my truck. These things need to go somewhere else, so always check with a grown up.</p>
 
 <h3>Where Do I Take Everything?</h3>
 <p>After I collect your bin, I drive to a big sorting building. There, machines and helpers separate paper, cans, glass and plastic into big piles. Then each pile goes to a factory where it is melted or mashed up and made into something new. An old can might come back as a new can. An old cereal box might come back as a new box!</p>
@@ -33,7 +33,7 @@ const expansion: ModuleExpansion = {
 <li>Rinse bottles, cans and jars before they go in the bin.</li>
 <li>Squash cardboard boxes flat.</li>
 <li>Keep plastic bags, food and batteries out of the bin.</li>
-<li>When you are not sure, ask a grown-up to check your town's list.</li>
+<li>When you are not sure, ask a grown up to check your town's list.</li>
 <li>Remember that using less and reusing come first, and recycling comes next.</li>
 </ol>
 
@@ -92,24 +92,24 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Model</th><th>How it works</th><th>Advantages</th><th>Drawbacks</th></tr></thead>
 <tbody>
-<tr><td>Single-stream</td><td>All recyclables go in one bin</td><td>Easy for residents, often more participation</td><td>More contamination, especially broken glass in paper</td></tr>
-<tr><td>Dual-stream</td><td>Paper in one bin, containers in another</td><td>Cleaner paper with better market value</td><td>Slightly less convenient</td></tr>
-<tr><td>Source-separated</td><td>Each material sorted by the resident or at drop-off sites</td><td>Highest quality material</td><td>Requires more effort and space</td></tr>
-<tr><td>Deposit-return</td><td>A small refundable deposit is paid on drink containers</td><td>Very high return rates and clean material</td><td>Needs return points and system management</td></tr>
+<tr><td>Single stream</td><td>All recyclables go in one bin</td><td>Easy for residents, often more participation</td><td>More contamination, especially broken glass in paper</td></tr>
+<tr><td>Dual stream</td><td>Paper in one bin, containers in another</td><td>Cleaner paper with better market value</td><td>Slightly less convenient</td></tr>
+<tr><td>Source separated</td><td>Each material sorted by the resident or at drop-off sites</td><td>Highest quality material</td><td>Requires more effort and space</td></tr>
+<tr><td>Deposit return</td><td>A small refundable deposit is paid on drink containers</td><td>Very high return rates and clean material</td><td>Needs return points and system management</td></tr>
 </tbody>
 </table>
 
 <h3>How a MRF Works</h3>
 <p>A Material Recovery Facility (MRF, pronounced "murf") sorts mixed recyclables into separate streams using a combination of machines and human workers:</p>
 <ul>
-<li><strong>Pre-sort:</strong> workers pull out large items, plastic bags and dangerous objects that would damage equipment</li>
+<li><strong>Presort:</strong> workers pull out large items, plastic bags and dangerous objects that would damage equipment</li>
 <li><strong>Disc screens:</strong> rotating discs let small and heavy items fall through while flat paper and cardboard ride over the top</li>
 <li><strong>Magnets:</strong> strong magnets lift steel and tin cans out of the stream</li>
 <li><strong>Eddy current separator:</strong> a spinning magnetic field repels aluminum cans so they jump into a separate bin</li>
 <li><strong>Optical sorters:</strong> cameras and sensors identify plastic types and puffs of air push each item into the right chute</li>
 <li><strong>Baler:</strong> a press compacts each sorted material into dense bales for shipping</li>
 </ul>
-<p>Whatever cannot be sorted or sold becomes residue, which is sent to a landfill or incinerator. Contamination raises residue, slows the line and creates safety risks for workers. Lithium-ion batteries hidden in bins are a growing cause of fires at MRFs.</p>
+<p>Whatever cannot be sorted or sold becomes residue, which is sent to a landfill or incinerator. Contamination raises residue, slows the line and creates safety risks for workers. Lithium ion batteries hidden in bins are a growing cause of fires at MRFs.</p>
 
 <h3>Material Markets</h3>
 <p>Sorted bales are commodities. Their prices go up and down with demand from manufacturers and with the price of new (virgin) material. When oil prices fall, new plastic becomes cheap and recycled plastic struggles to compete. For many years a large share of some countries' recyclables was shipped overseas. When China sharply restricted imports of recyclable scrap around 2018 and demanded much cleaner material, many towns suddenly found their bales were hard to sell. This shock pushed the industry to invest in better sorting and domestic processing.</p>
@@ -124,7 +124,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Solutions</h3>
-<p>Clear, consistent labels and local guidelines reduce contamination. Deposit-return systems capture clean bottles and cans. Designers can choose single materials that are easy to recycle. Laws that require recycled content in new products create steady demand. Most importantly, the waste hierarchy reminds us that reducing and reusing avoid the need to recycle in the first place.</p>
+<p>Clear, consistent labels and local guidelines reduce contamination. Deposit return systems capture clean bottles and cans. Designers can choose single materials that are easy to recycle. Laws that require recycled content in new products create steady demand. Most importantly, the waste hierarchy reminds us that reducing and reusing avoid the need to recycle in the first place.</p>
 `,
         UNDERGRADUATE: `
 <h2>Recycling Economics, Contamination and System Design</h2>
@@ -135,7 +135,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Capture rate:</strong> the share of a recyclable material generated by households that actually ends up in the recycling stream</li>
 <li><strong>Yield:</strong> the share of collected material that leaves the sorting facility as saleable product rather than residue</li>
 <li><strong>Avoided disposal cost:</strong> the landfill or incineration fee a community saves for every tonne diverted to recycling</li>
-<li><strong>Virgin-recycled price spread:</strong> the price gap between new and recycled material, which shapes manufacturer demand</li>
+<li><strong>Virgin recycled price spread:</strong> the price gap between new and recycled material, which shapes manufacturer demand</li>
 <li><strong>Contamination rate:</strong> the share of material in the recycling stream that does not belong there</li>
 <li><strong>Recycled content:</strong> the proportion of a product made from recovered rather than virgin material</li>
 </ul>
@@ -143,20 +143,20 @@ const expansion: ModuleExpansion = {
 <h3>The Economics in Words</h3>
 <p>A simple net cost for a recycling program equals the cost of collection plus the cost of sorting, minus the revenue from selling bales, minus the disposal fees avoided. Collection is usually the largest cost, because trucks and labor must visit every household regardless of how much material is set out. Sorting costs rise with contamination, since dirty or mixed loads slow the line and increase residue that must itself be paid for. Revenue depends on volatile commodity prices: aluminum generally carries high value, cardboard and PET bottles moderate value, and mixed plastics and glass often low or even negative value once transport is included. Avoided disposal cost matters most where landfill fees are high, which is one reason recycling economics differ so much between regions.</p>
 
-<h3>Material-Specific Economics</h3>
+<h3>Material Specific Economics</h3>
 <table>
 <thead><tr><th>Material</th><th>Typical bale value</th><th>Key quality issue</th><th>Energy saving versus virgin</th></tr></thead>
 <tbody>
 <tr><td>Aluminum</td><td>High</td><td>Coatings and mixed alloys</td><td>Very large</td></tr>
 <tr><td>Corrugated cardboard</td><td>Moderate</td><td>Moisture and food residue</td><td>Moderate</td></tr>
-<tr><td>PET bottles</td><td>Moderate, oil-price sensitive</td><td>Labels, colors and other resins</td><td>Moderate</td></tr>
+<tr><td>PET bottles</td><td>Moderate, oil price sensitive</td><td>Labels, colors and other resins</td><td>Moderate</td></tr>
 <tr><td>Mixed plastics</td><td>Low or negative</td><td>Many incompatible polymers</td><td>Variable and often small</td></tr>
 <tr><td>Glass</td><td>Low</td><td>Color mixing and breakage into paper</td><td>Modest</td></tr>
 </tbody>
 </table>
 
 <h3>Contamination as a System Problem</h3>
-<p>Contamination is not simply a resident failing. It arises from confusing labels, inconsistent rules between neighboring towns, single-stream collection that invites broken glass into paper, and packaging that looks recyclable but is not. Effective programs combine clear, image-based guidance, feedback such as bin tagging, simple universal lists and packaging design that reduces confusion. Because contamination affects the value of entire bales, small reductions can produce outsized improvements in program economics.</p>
+<p>Contamination is not simply a resident failing. It arises from confusing labels, inconsistent rules between neighboring towns, single stream collection that invites broken glass into paper, and packaging that looks recyclable but is not. Effective programs combine clear, image based guidance, feedback such as bin tagging, simple universal lists and packaging design that reduces confusion. Because contamination affects the value of entire bales, small reductions can produce outsized improvements in program economics.</p>
 
 <h3>System Design Choices</h3>
 <p>Designers trade off participation against quality. Single-stream collection increases convenience and capture rates but lowers material quality; dual-stream or deposit systems capture less volume through curbside bins yet yield cleaner, more valuable material. Deposit-return systems shift the cost of collecting beverage containers toward producers and consumers and typically achieve much higher return rates than curbside collection alone. Pay-as-you-throw pricing, which charges for garbage by volume or weight while recycling is free or cheaper, raises the incentive to divert.</p>
@@ -167,17 +167,17 @@ const expansion: ModuleExpansion = {
 <li>Estimate net cost per tonne, including avoided disposal fees.</li>
 <li>Check end markets: who buys each bale, at what quality, and how stable is demand?</li>
 <li>Assess environmental benefit per tonne, not just tonnage, since materials differ greatly.</li>
-<li>Identify upstream fixes such as packaging redesign, recycled-content rules or deposit systems.</li>
+<li>Identify upstream fixes such as packaging redesign, recycled content rules or deposit systems.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Global Recycling Markets, Policy Tools and the Circular Economy</h2>
-<p>Recycling is a globally traded industry shaped by commodity cycles, trade rules and public policy. For decades many high-income countries relied on exporting low-grade scrap to manufacturing economies. Shifts in trade policy, rising concern about pollution in importing countries and the growth of circular economy strategies are reshaping how governments design recycling systems and who pays for them. This lesson examines markets, policy instruments and the place of recycling within a broader circular strategy.</p>
+<p>Recycling is a globally traded industry shaped by commodity cycles, trade rules and public policy. For decades many high income countries relied on exporting low grade scrap to manufacturing economies. Shifts in trade policy, rising concern about pollution in importing countries and the growth of circular economy strategies are reshaping how governments design recycling systems and who pays for them. This lesson examines markets, policy instruments and the place of recycling within a broader circular strategy.</p>
 
 <h3>Key Policy Concepts</h3>
 <ul>
 <li><strong>Extended producer responsibility:</strong> a policy approach that makes producers financially or physically responsible for their products at end of life</li>
-<li><strong>Eco-modulated fees:</strong> producer fees that vary with how recyclable or reusable a product is, rewarding better design</li>
+<li><strong>Eco modulated fees:</strong> producer fees that vary with how recyclable or reusable a product is, rewarding better design</li>
 <li><strong>Recycled content mandate:</strong> a legal requirement that products or packaging contain a minimum share of recovered material</li>
 <li><strong>Landfill tax:</strong> a charge on each tonne sent to landfill that makes diversion relatively more attractive</li>
 <li><strong>Transboundary waste controls:</strong> international rules that require consent before certain wastes are shipped across borders</li>
@@ -192,18 +192,18 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>Main effect</th><th>Strengths</th><th>Limits</th></tr></thead>
 <tbody>
 <tr><td>Extended producer responsibility</td><td>Shifts end-of-life costs to producers</td><td>Stable funding, incentive for design change if fees are modulated</td><td>Flat fees give weak design signals; governance can be captured by industry</td></tr>
-<tr><td>Deposit-return systems</td><td>High capture of beverage containers</td><td>Clean material streams, reduced litter</td><td>Limited to certain product categories</td></tr>
+<tr><td>Deposit return systems</td><td>High capture of beverage containers</td><td>Clean material streams, reduced litter</td><td>Limited to certain product categories</td></tr>
 <tr><td>Recycled content mandates</td><td>Create stable demand for secondary material</td><td>Directly address the market side</td><td>Require reliable verification and supply</td></tr>
-<tr><td>Landfill and incineration taxes</td><td>Raise the cost of disposal</td><td>Simple, technology-neutral price signal</td><td>Can encourage illegal dumping if enforcement is weak</td></tr>
-<tr><td>Pay-as-you-throw</td><td>Household price signal for residual waste</td><td>Reduces residual waste</td><td>Equity concerns for large or low-income households</td></tr>
+<tr><td>Landfill and incineration taxes</td><td>Raise the cost of disposal</td><td>Simple, technology neutral price signal</td><td>Can encourage illegal dumping if enforcement is weak</td></tr>
+<tr><td>Pay as you throw</td><td>Household price signal for residual waste</td><td>Reduces residual waste</td><td>Equity concerns for large or low income households</td></tr>
 </tbody>
 </table>
 
 <h3>Recycling Within the Circular Economy</h3>
-<p>Circular economy frameworks deliberately place recycling below reduction, reuse, repair and remanufacturing, because recycling destroys the embedded value of a product and recovers only material. Policy that rewards tonnage recycled can perversely discourage prevention. Better metrics measure material quality, closed-loop versus open-loop recycling, and the displacement of virgin material, rather than raw diversion rates. A recycling system is most valuable when it serves as the final loop of a system designed around longer product lives.</p>
+<p>Circular economy frameworks deliberately place recycling below reduction, reuse, repair and remanufacturing, because recycling destroys the embedded value of a product and recovers only material. Policy that rewards tonnage recycled can perversely discourage prevention. Better metrics measure material quality, closed loop versus open loop recycling, and the displacement of virgin material, rather than raw diversion rates. A recycling system is most valuable when it serves as the final loop of a system designed around longer product lives.</p>
 
 <h3>Equity and Governance</h3>
-<p>Recycling systems carry distributional consequences. Exported scrap has at times shifted pollution and low-paid manual sorting to communities with weaker environmental protections. Within countries, MRFs and transfer stations are often sited in lower-income neighborhoods. Informal waste pickers recover large volumes of material in many cities of the Global South and are increasingly recognized as stakeholders whose livelihoods should be protected and integrated into formal systems rather than displaced.</p>
+<p>Recycling systems carry distributional consequences. Exported scrap has at times shifted pollution and low paid manual sorting to communities with weaker environmental protections. Within countries, MRFs and transfer stations are often sited in lower income neighborhoods. Informal waste pickers recover large volumes of material in many cities of the Global South and are increasingly recognized as stakeholders whose livelihoods should be protected and integrated into formal systems rather than displaced.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -216,45 +216,45 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Recycling System Optimization</h2>
-<p>Recycling research has moved from engineering individual sorting processes toward understanding recycling as a coupled socio-technical and economic system embedded in material cycles. Key questions concern how to model material flows and quality, how to optimize networks under market and policy uncertainty, how far recycling can close material loops given thermodynamic and quality limits, and which future scenarios are plausible as technologies like chemical recycling and digital tracing mature.</p>
+<p>Recycling research has moved from engineering individual sorting processes toward understanding recycling as a coupled socio technical and economic system embedded in material cycles. Key questions concern how to model material flows and quality, how to optimize networks under market and policy uncertainty, how far recycling can close material loops given thermodynamic and quality limits, and which future scenarios are plausible as technologies like chemical recycling and digital tracing mature.</p>
 
 <h3>Methods and Concepts</h3>
 <ul>
-<li><strong>Material flow analysis:</strong> mass-balanced accounting of material stocks and flows through an economy across defined system boundaries</li>
+<li><strong>Material flow analysis:</strong> mass balanced accounting of material stocks and flows through an economy across defined system boundaries</li>
 <li><strong>Dynamic stock modeling:</strong> estimating future waste generation from the in-use stock and product lifetime distributions</li>
 <li><strong>Reverse logistics optimization:</strong> mathematical programming of collection routes, facility locations and capacities for returned materials</li>
-<li><strong>Quality-aware accounting:</strong> tracking alloying elements, additives and contaminants rather than treating recycled material as a homogeneous mass</li>
+<li><strong>Quality aware accounting:</strong> tracking alloying elements, additives and contaminants rather than treating recycled material as a homogeneous mass</li>
 <li><strong>Chemical recycling:</strong> processes that break polymers into monomers or other chemical building blocks that can be made into new materials</li>
-<li><strong>Consequential life cycle assessment:</strong> estimating the system-wide environmental change caused by a decision, including market-mediated effects</li>
+<li><strong>Consequential life cycle assessment:</strong> estimating the system wide environmental change caused by a decision, including market mediated effects</li>
 </ul>
 
 <h3>Material Flows and Quality Degradation</h3>
-<p>Mass-based recycling rates hide quality loss. In metals, accumulation of tramp elements such as copper in steel scrap constrains which products recycled steel can serve. In aluminum, mixing cast and wrought alloys pushes recyclate toward lower-grade applications. In plastics, mechanical recycling degrades chain length and additives accumulate. Research increasingly represents materials by composition, using thermodynamic and statistical entropy measures to quantify dilution and mixing, and asks what sorting precision is needed to sustain closed loops.</p>
+<p>Mass based recycling rates hide quality loss. In metals, accumulation of tramp elements such as copper in steel scrap constrains which products recycled steel can serve. In aluminum, mixing cast and wrought alloys pushes recyclate toward lower grade applications. In plastics, mechanical recycling degrades chain length and additives accumulate. Research increasingly represents materials by composition, using thermodynamic and statistical entropy measures to quantify dilution and mixing, and asks what sorting precision is needed to sustain closed loops.</p>
 
 <h3>Network Optimization Under Uncertainty</h3>
-<p>Recycling network design couples facility siting, collection system choice and routing with uncertain commodity prices, waste composition and policy. Stochastic and robust optimization approaches seek networks that remain feasible across price shocks and composition changes. Agent-based models represent households, municipalities, recyclers and manufacturers to explore how incentives and information propagate, for example how contamination feedback or deposit levels change behavior.</p>
+<p>Recycling network design couples facility siting, collection system choice and routing with uncertain commodity prices, waste composition and policy. Stochastic and robust optimization approaches seek networks that remain feasible across price shocks and composition changes. Agent based models represent households, municipalities, recyclers and manufacturers to explore how incentives and information propagate, for example how contamination feedback or deposit levels change behavior.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Role of chemical recycling</td><td>Energy demand, yields and the share of output that becomes fuel rather than new material vary widely between technologies</td></tr>
-<tr><td>Mass-balance attribution</td><td>Allocating recycled content to products in mixed feedstock processes raises credibility and greenwashing concerns</td></tr>
-<tr><td>Closed-loop versus open-loop credit</td><td>LCA allocation choices strongly change the apparent benefit of recycling</td></tr>
+<tr><td>Mass balance attribution</td><td>Allocating recycled content to products in mixed feedstock processes raises credibility and greenwashing concerns</td></tr>
+<tr><td>Closed loop versus open loop credit</td><td>LCA allocation choices strongly change the apparent benefit of recycling</td></tr>
 <tr><td>Recycling versus incineration with energy recovery</td><td>Outcomes depend on grid carbon intensity, material type and the counterfactual</td></tr>
 <tr><td>Does recycling displace primary production?</td><td>Displacement rates depend on market elasticities and are often assumed rather than measured</td></tr>
 </tbody>
 </table>
 
 <h3>Digital and Technological Change</h3>
-<p>Sensor-based sorting, machine vision and robotic picking are improving sorting precision and generating data on waste composition. Digital watermarks and product passports could carry information about materials and additives to the sorting stage. Researchers ask whether these technologies can reduce the trade-off between collection convenience and material quality, and how data governance should be organized across firms.</p>
+<p>Sensor based sorting, machine vision and robotic picking are improving sorting precision and generating data on waste composition. Digital watermarks and product passports could carry information about materials and additives to the sorting stage. Researchers ask whether these technologies can reduce the trade off between collection convenience and material quality, and how data governance should be organized across firms.</p>
 
 <h3>Future Scenarios</h3>
 <p>Scenario studies combine dynamic stock models with policy and technology assumptions to estimate future secondary supply. For many metals, growing in-use stocks mean that recycling can supply a rising but still partial share of demand while stocks keep expanding; for plastics, scenarios show that recycling alone cannot match growth without reduction and redesign. These findings support research on demand-side strategies and absolute limits to recycling-led circularity.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Composition-resolved material flow models that link sorting performance to downstream quality.</li>
+<li>Composition resolved material flow models that link sorting performance to downstream quality.</li>
 <li>Empirical estimates of how much recycled material displaces virgin production.</li>
 <li>Comparative, transparent LCAs of chemical and mechanical recycling with consistent boundaries.</li>
 <li>Integration of informal recycling sectors into flow models and policy evaluation.</li>
@@ -289,7 +289,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Wishcycling comes from good intentions but adds contamination that can ruin recyclable loads.',
         HIGH_SCHOOL: 'A MRF uses screens, magnets, eddy currents, optical sorters and workers to separate recyclables.',
         UNDERGRADUATE: 'Collection costs are high because every household must be visited regardless of how much material is set out.',
-        GRADUATE: 'EPR shifts financial or physical responsibility for end-of-life management to producers.',
+        GRADUATE: 'EPR shifts financial or physical responsibility for end of life management to producers.',
         PHD: 'Chemical recycling depolymerizes or otherwise breaks plastics into building blocks that can be made into new materials.',
       },
     },
@@ -315,7 +315,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Plastic bags tangle around the spinning parts of sorting machines and can stop them working.',
         MIDDLE_SCHOOL: 'Aluminum can be melted and remade again and again without losing quality.',
-        HIGH_SCHOOL: 'A spinning magnetic field pushes non-iron metals like aluminum away from the rest of the stream.',
+        HIGH_SCHOOL: 'A spinning magnetic field pushes noniron metals like aluminum away from the rest of the stream.',
         UNDERGRADUATE: 'Yield is the fraction of incoming material that becomes saleable bales instead of residue.',
         GRADUATE: 'Because virgin material prices rarely include pollution and depletion costs, recycled material is at a structural disadvantage.',
         PHD: 'A tonne recycled may become lower-grade material; composition and quality tracking reveal what mass rates hide.',
@@ -326,9 +326,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What should you do to a can before putting it in the bin?',
         MIDDLE_SCHOOL: 'What is a bale?',
-        HIGH_SCHOOL: 'What is a main drawback of single-stream recycling?',
+        HIGH_SCHOOL: 'What is a main drawback of single stream recycling?',
         UNDERGRADUATE: 'Why does a high landfill fee improve recycling economics?',
-        GRADUATE: 'What are eco-modulated fees?',
+        GRADUATE: 'What are eco modulated fees?',
         PHD: 'What does dynamic stock modeling estimate?',
       },
       options: {
@@ -345,7 +345,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Sorted materials are squeezed into bales so they are easy to ship and sell.',
         HIGH_SCHOOL: 'Mixing everything in one bin is convenient but lowers material quality through contamination.',
         UNDERGRADUATE: 'Avoided disposal cost counts as a saving, so diversion becomes more worthwhile where landfill is expensive.',
-        GRADUATE: 'Modulated fees reward recyclable or reusable designs with lower charges and penalize hard-to-recycle ones.',
+        GRADUATE: 'Modulated fees reward recyclable or reusable designs with lower charges and penalize hard to recycle ones.',
         PHD: 'Dynamic stock models project when products in use will become waste, based on lifetime distributions.',
       },
     },
@@ -355,7 +355,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What should we try before recycling?',
         MIDDLE_SCHOOL: 'What does "closing the loop" mean?',
         HIGH_SCHOOL: 'What happened when China restricted imports of recyclable scrap around 2018?',
-        UNDERGRADUATE: 'What is a typical effect of a deposit-return system?',
+        UNDERGRADUATE: 'What is a typical effect of a deposit return system?',
         GRADUATE: 'Why can rewarding tonnage recycled be a problem in circular economy policy?',
         PHD: 'Why is the role of chemical recycling contested?',
       },
@@ -397,7 +397,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 0,
       explanation: {
-        ELEMENTARY: 'Batteries can spark and start fires, so they go to special drop-off places instead.',
+        ELEMENTARY: 'Batteries can spark and start fires, so they go to special drop off places instead.',
         MIDDLE_SCHOOL: 'Each recycling cycle breaks paper fibers into shorter pieces until they are too weak to use.',
         HIGH_SCHOOL: 'Residue is what is left after sorting; it must be landfilled or burned, which costs money.',
         UNDERGRADUATE: 'Capture rate measures how much of the available recyclable material households actually set out for recycling.',

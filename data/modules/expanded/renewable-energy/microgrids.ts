@@ -43,7 +43,7 @@ const expansion: ModuleExpansion = {
 <p>A microgrid is a local energy system with its own sources of electricity, its own storage and a control system, serving a defined area such as a campus, a neighborhood, a military base or a remote village. What makes a microgrid special is that it can run connected to the main grid or separately. This ability helps communities stay powered during outages and use more local clean energy.</p>
 
 <h3>Connected Mode and Island Mode</h3>
-<p>Most of the time, a grid-connected microgrid trades electricity with the main grid. It might buy power when it needs extra and sell or share power when it has a surplus. When there is a blackout, a special switch opens and the microgrid "islands," meaning it separates and runs on its own. When the main grid comes back, the microgrid carefully reconnects.</p>
+<p>Most of the time, a grid connected microgrid trades electricity with the main grid. It might buy power when it needs extra and sell or share power when it has a surplus. When there is a blackout, a special switch opens and the microgrid "islands," meaning it separates and runs on its own. When the main grid comes back, the microgrid carefully reconnects.</p>
 
 <h3>Key Words</h3>
 <ul>
@@ -51,7 +51,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Point of common coupling:</strong> the place where a microgrid connects to the main grid</li>
 <li><strong>Distributed energy resources:</strong> small energy sources and storage spread across many locations</li>
 <li><strong>Critical load:</strong> equipment that must stay powered, like hospital machines or water pumps</li>
-<li><strong>Off-grid microgrid:</strong> a microgrid that is never connected to a main grid, often on islands or in remote villages</li>
+<li><strong>Off grid microgrid:</strong> a microgrid that is never connected to a main grid, often on islands or in remote villages</li>
 <li><strong>Resilience:</strong> the ability to keep working during problems and recover quickly afterward</li>
 </ul>
 
@@ -74,7 +74,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Microgrid Design, Islanding and Integration</h2>
-<p>A microgrid is a group of interconnected loads and distributed energy resources within clearly defined electrical boundaries that acts as a single controllable entity with respect to the main grid. It can connect and disconnect to operate in either grid-connected or island mode. Designing one means choosing the right mix of generation and storage, planning how it will island safely and deciding how it will interact with the utility grid.</p>
+<p>A microgrid is a group of interconnected loads and distributed energy resources within clearly defined electrical boundaries that acts as a single controllable entity with respect to the main grid. It can connect and disconnect to operate in either grid connected or island mode. Designing one means choosing the right mix of generation and storage, planning how it will island safely and deciding how it will interact with the utility grid.</p>
 
 <h3>Building Blocks</h3>
 <ul>
@@ -96,7 +96,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>The Islanding Challenge</h3>
-<p>When the main grid fails, the microgrid must disconnect and immediately take over setting voltage and frequency. In the main grid, large spinning generators do this naturally. In a microgrid dominated by solar and batteries, at least one inverter must operate in grid-forming mode, acting as the reference that others follow. Islanding can be planned, such as during scheduled maintenance, or unplanned, triggered by a sudden outage. Reconnection also requires care: the microgrid must match the main grid's voltage, frequency and phase before the switch closes.</p>
+<p>When the main grid fails, the microgrid must disconnect and immediately take over setting voltage and frequency. In the main grid, large spinning generators do this naturally. In a microgrid dominated by solar and batteries, at least one inverter must operate in grid forming mode, acting as the reference that others follow. Islanding can be planned, such as during scheduled maintenance, or unplanned, triggered by a sudden outage. Reconnection also requires care: the microgrid must match the main grid's voltage, frequency and phase before the switch closes.</p>
 
 <h3>Comparing Resource Choices</h3>
 <table>
@@ -112,8 +112,8 @@ const expansion: ModuleExpansion = {
 <h3>Integration With the Main Grid</h3>
 <p>When connected, a microgrid can lower costs by reducing peak demand charges, provide services to the utility such as demand response, and support local voltage. Utilities need to know how the microgrid will behave, so interconnection agreements set rules for protection, communication and safety, including making sure the microgrid never accidentally energizes lines that workers believe are dead.</p>
 
-<h3>Real-World Applications</h3>
-<p>Hospitals and emergency centers use microgrids for resilience. Universities use them to cut costs and emissions. Islands use solar-and-battery microgrids to reduce reliance on imported diesel. After major storms and wildfires, communities have increasingly turned to microgrids to protect critical services.</p>
+<h3>Real World Applications</h3>
+<p>Hospitals and emergency centers use microgrids for resilience. Universities use them to cut costs and emissions. Islands use solar and battery microgrids to reduce reliance on imported diesel. After major storms and wildfires, communities have increasingly turned to microgrids to protect critical services.</p>
 `,
         UNDERGRADUATE: `
 <h2>Microgrid Economics, Control Systems and Business Models</h2>
@@ -138,12 +138,12 @@ const expansion: ModuleExpansion = {
 <tr><td>Tertiary</td><td>Minutes to hours</td><td>Optimize dispatch, manage grid exchange and economics</td></tr>
 </tbody>
 </table>
-<p>Primary droop control lets multiple inverters share load without fast communication, which improves robustness. Its drawback is a steady-state deviation from nominal frequency, which secondary control removes. Tertiary control uses forecasts of load, solar output and prices to schedule storage and generators.</p>
+<p>Primary droop control lets multiple inverters share load without fast communication, which improves robustness. Its drawback is a steady state deviation from nominal frequency, which secondary control removes. Tertiary control uses forecasts of load, solar output and prices to schedule storage and generators.</p>
 
 <h3>Value Streams</h3>
 <p>Microgrid value is a stack of separate streams, and projects rarely succeed on one alone:</p>
 <ol>
-<li><strong>Energy savings:</strong> self-generation that costs less than retail purchases.</li>
+<li><strong>Energy savings:</strong> self generation that costs less than retail purchases.</li>
 <li><strong>Demand charge reduction:</strong> batteries shaving the site's peak power draw.</li>
 <li><strong>Grid services:</strong> payments for demand response, capacity or frequency regulation where markets allow.</li>
 <li><strong>Resilience:</strong> avoided losses from outages, valued using outage frequency, duration and cost to the customer.</li>
@@ -151,11 +151,11 @@ const expansion: ModuleExpansion = {
 </ol>
 <p>Resilience is often the reason a microgrid is built but the hardest stream to monetize. Reasoning in words: if a hospital expects rare but long outages, each costing a great deal in disrupted services, the expected annual avoided loss equals the probability of outages times their cost, which may justify a large share of the investment even if it rarely appears on a bill.</p>
 
-<h3>Sizing Trade-offs</h3>
+<h3>Sizing Trade offs</h3>
 <p>Sizing involves balancing capital cost against reliability and fuel savings. Adding more solar and storage reduces fuel use but faces diminishing returns, because covering the last few cloudy days requires a large amount of extra storage. Hybrid designs often keep a generator for rare long events while renewables and batteries supply most energy.</p>
 
 <h3>Business Models</h3>
-<p>Ownership options include customer ownership, utility ownership, third-party ownership through energy-as-a-service contracts, and community or cooperative ownership. Each allocates risk, financing cost and control differently.</p>
+<p>Ownership options include customer ownership, utility ownership, third party ownership through energy as a service contracts, and community or cooperative ownership. Each allocates risk, financing cost and control differently.</p>
 
 <h3>Applied Checklist</h3>
 <ol>
@@ -168,15 +168,15 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Networked Microgrids, Regulatory Challenges and Resilience Value</h2>
-<p>Single-customer microgrids on campuses and bases are well established. The frontier for policy is multi-customer and networked microgrids that cross property lines, use utility wires and serve whole communities. These raise unresolved questions about who may build them, how they are regulated and how resilience is valued and paid for.</p>
+<p>Single customer microgrids on campuses and bases are well established. The frontier for policy is multicustomer and networked microgrids that cross property lines, use utility wires and serve whole communities. These raise unresolved questions about who may build them, how they are regulated and how resilience is valued and paid for.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Networked microgrids:</strong> multiple microgrids that can connect to each other to share resources and support during outages</li>
-<li><strong>Multi-customer microgrid:</strong> a microgrid serving several separately owned buildings, often across public rights of way</li>
+<li><strong>Multicustomer microgrid:</strong> a microgrid serving several separately owned buildings, often across public rights of way</li>
 <li><strong>Franchise rights:</strong> exclusive rights often granted to utilities to provide electric service within a territory</li>
 <li><strong>Resilience valuation:</strong> methods for estimating the economic and social value of avoiding or shortening major outages</li>
-<li><strong>Non-wires alternative:</strong> a distributed solution that defers or replaces traditional grid investment</li>
+<li><strong>Nonwires alternative:</strong> a distributed solution that defers or replaces traditional grid investment</li>
 <li><strong>Community resilience hub:</strong> a facility that provides power, cooling, communication and services to residents during emergencies</li>
 </ul>
 
@@ -186,74 +186,74 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Ownership model</th><th>Advantage</th><th>Concern</th></tr></thead>
 <tbody>
-<tr><td>Utility-owned</td><td>Uses existing wires and expertise, fits regulation</td><td>Costs spread to all ratepayers; possible competitive advantage</td></tr>
-<tr><td>Third-party</td><td>Private capital and innovation</td><td>Legal barriers, interconnection complexity</td></tr>
+<tr><td>Utility owned</td><td>Uses existing wires and expertise, fits regulation</td><td>Costs spread to all ratepayers; possible competitive advantage</td></tr>
+<tr><td>Third party</td><td>Private capital and innovation</td><td>Legal barriers, interconnection complexity</td></tr>
 <tr><td>Community or cooperative</td><td>Local control, benefits retained locally</td><td>Capacity, financing and technical expertise</td></tr>
 <tr><td>Public agency</td><td>Mission focus on critical services</td><td>Budget constraints and procurement rules</td></tr>
 </tbody>
 </table>
 
 <h3>Valuing Resilience</h3>
-<p>Standard cost-benefit methods rely on customer damage functions estimated for short outages, which poorly capture multi-day events where costs escalate and cascade through health, water, communication and supply chains. Approaches include survey-based customer damage functions, regional economic models and scenario-based assessments of critical services. Who bears the cost matters: if resilience benefits accrue to a whole community, but costs fall on a single site owner, microgrids will be underbuilt relative to their social value.</p>
+<p>Standard cost benefit methods rely on customer damage functions estimated for short outages, which poorly capture multiday events where costs escalate and cascade through health, water, communication and supply chains. Approaches include survey based customer damage functions, regional economic models and scenario based assessments of critical services. Who bears the cost matters: if resilience benefits accrue to a whole community, but costs fall on a single site owner, microgrids will be underbuilt relative to their social value.</p>
 
 <h3>Networked Operation</h3>
-<p>Networked microgrids can share reserves, allowing each to be smaller while improving collective reliability. During extended outages, a utility can segment the distribution network into islanded sections powered by local resources. This requires utility-grade protection, communications and operator coordination, and it blurs the line between microgrids and the broader distribution system.</p>
+<p>Networked microgrids can share reserves, allowing each to be smaller while improving collective reliability. During extended outages, a utility can segment the distribution network into islanded sections powered by local resources. This requires utility grade protection, communications and operator coordination, and it blurs the line between microgrids and the broader distribution system.</p>
 
 <h3>Equity</h3>
-<p>Early microgrids clustered at wealthy institutions able to finance them. Equitable deployment focuses on communities with high outage exposure, medical vulnerability or remote locations, and supports local ownership and workforce development. For remote and Indigenous communities, energy sovereignty and community decision-making are central goals alongside cost.</p>
+<p>Early microgrids clustered at wealthy institutions able to finance them. Equitable deployment focuses on communities with high outage exposure, medical vulnerability or remote locations, and supports local ownership and workforce development. For remote and Indigenous communities, energy sovereignty and community decision making are central goals alongside cost.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Identify the critical services the microgrid must protect and for whom.</li>
 <li>Map legal barriers to ownership, wire use and sales between parties.</li>
-<li>Value resilience using methods suited to long-duration events.</li>
+<li>Value resilience using methods suited to long duration events.</li>
 <li>Align who pays with who benefits through tariffs or public funding.</li>
 <li>Plan for coordination with utility operations, including networked operation.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Hierarchical Control, Multi-Agent Systems and Optimal Dispatch</h2>
-<p>Microgrids are an ideal laboratory for power systems research: small enough to model in detail, but dominated by inverters, uncertainty and frequent mode changes that challenge classical theory. This lesson surveys research on control hierarchies, distributed and multi-agent coordination, stability of low-inertia systems and optimal dispatch under uncertainty.</p>
+<h2>Research Frontiers: Hierarchical Control, Multi Agent Systems and Optimal Dispatch</h2>
+<p>Microgrids are an ideal laboratory for power systems research: small enough to model in detail, but dominated by inverters, uncertainty and frequent mode changes that challenge classical theory. This lesson surveys research on control hierarchies, distributed and multiagent coordination, stability of low inertia systems and optimal dispatch under uncertainty.</p>
 
 <h3>Methods and Concepts</h3>
 <ul>
 <li><strong>Virtual synchronous machine:</strong> inverter control that emulates the inertia and damping of a rotating generator</li>
 <li><strong>Consensus algorithm:</strong> a distributed method by which agents converge on shared values, such as frequency correction, through neighbor communication</li>
-<li><strong>Multi-agent system:</strong> a framework in which autonomous software agents representing devices negotiate to achieve system goals</li>
-<li><strong>Model predictive control:</strong> repeatedly solving a finite-horizon optimization with updated forecasts and applying only the first decision</li>
-<li><strong>Small-signal stability:</strong> analysis of whether a system returns to equilibrium after small disturbances, using linearized models</li>
-<li><strong>Chance-constrained optimization:</strong> requiring constraints to hold with a specified probability under uncertainty</li>
+<li><strong>Multiagent system:</strong> a framework in which autonomous software agents representing devices negotiate to achieve system goals</li>
+<li><strong>Model predictive control:</strong> repeatedly solving a finite horizon optimization with updated forecasts and applying only the first decision</li>
+<li><strong>Small signal stability:</strong> analysis of whether a system returns to equilibrium after small disturbances, using linearized models</li>
+<li><strong>Chance constrained optimization:</strong> requiring constraints to hold with a specified probability under uncertainty</li>
 </ul>
 
 <h3>Hierarchical and Distributed Control</h3>
-<p>The classical three-layer hierarchy separates time scales so each layer can be designed independently. Research questions arise where those separations break down, for example when fast secondary control interacts with primary dynamics. Distributed secondary control using consensus removes the single point of failure of a central controller and scales better, but introduces sensitivity to communication delays, packet loss and cyber attacks. Proving stability under realistic communication conditions remains an active topic.</p>
+<p>The classical three layer hierarchy separates time scales so each layer can be designed independently. Research questions arise where those separations break down, for example when fast secondary control interacts with primary dynamics. Distributed secondary control using consensus removes the single point of failure of a central controller and scales better, but introduces sensitivity to communication delays, packet loss and cyber attacks. Proving stability under realistic communication conditions remains an active topic.</p>
 
-<h3>Low-Inertia Stability</h3>
-<p>Inverter-dominated microgrids have little physical inertia, so frequency can change very quickly after disturbances. Grid-forming strategies such as droop, virtual synchronous machines and matching control differ in their stability properties, interaction with each other and behavior during faults, where inverter current limits introduce nonlinearities. A debate continues about whether emulating synchronous machines is the right paradigm or a legacy constraint on what power electronics can achieve.</p>
+<h3>Low Inertia Stability</h3>
+<p>Inverter dominated microgrids have little physical inertia, so frequency can change very quickly after disturbances. Grid forming strategies such as droop, virtual synchronous machines and matching control differ in their stability properties, interaction with each other and behavior during faults, where inverter current limits introduce nonlinearities. A debate continues about whether emulating synchronous machines is the right paradigm or a legacy constraint on what power electronics can achieve.</p>
 
 <h3>Dispatch Under Uncertainty</h3>
 <table>
-<thead><tr><th>Approach</th><th>Treatment of uncertainty</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Approach</th><th>Treatment of uncertainty</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Deterministic with reserves</td><td>Point forecasts plus fixed margins</td><td>Simple but may be conservative or unsafe</td></tr>
 <tr><td>Stochastic programming</td><td>Scenarios with probabilities</td><td>Needs good scenarios, grows computationally</td></tr>
 <tr><td>Robust optimization</td><td>Worst case over an uncertainty set</td><td>Guarantees but can be overly conservative</td></tr>
 <tr><td>Distributionally robust</td><td>Worst case over plausible distributions</td><td>Balances data and conservatism, more complex</td></tr>
-<tr><td>Learning-based control</td><td>Policies learned from data</td><td>Fast online but safety guarantees are limited</td></tr>
+<tr><td>Learning based control</td><td>Policies learned from data</td><td>Fast online but safety guarantees are limited</td></tr>
 </tbody>
 </table>
 
-<h3>Multi-Agent Coordination and Networked Microgrids</h3>
-<p>When multiple microgrids interconnect, each may have its own owner and objectives. Game-theoretic and market-based formulations study how they can trade energy and reserves, with questions about equilibrium existence, efficiency loss from strategic behavior and privacy. Dynamic boundaries, where a distribution network reconfigures into microgrids during an outage, require integrated planning and operations models that combine topology decisions with control constraints.</p>
+<h3>Multi Agent Coordination and Networked Microgrids</h3>
+<p>When multiple microgrids interconnect, each may have its own owner and objectives. Game theoretic and market based formulations study how they can trade energy and reserves, with questions about equilibrium existence, efficiency loss from strategic behavior and privacy. Dynamic boundaries, where a distribution network reconfigures into microgrids during an outage, require integrated planning and operations models that combine topology decisions with control constraints.</p>
 
 <h3>Methodological Issues</h3>
-<p>Many results are validated in simulation on small benchmark systems with idealized communication. Hardware-in-the-loop testing and field data are less common, making it hard to judge real-world performance. Researchers also debate how to compare control strategies fairly given differing assumptions about inverter models and disturbances.</p>
+<p>Many results are validated in simulation on small benchmark systems with idealized communication. Hardware in the loop testing and field data are less common, making it hard to judge real world performance. Researchers also debate how to compare control strategies fairly given differing assumptions about inverter models and disturbances.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Stability guarantees for distributed control under realistic delays, losses and attacks.</li>
-<li>Grid-forming control designs that coordinate with current-limited inverters during faults.</li>
-<li>Tractable dispatch methods that combine robustness with data-driven forecasts.</li>
+<li>Grid forming control designs that coordinate with current limited inverters during faults.</li>
+<li>Tractable dispatch methods that combine robustness with data driven forecasts.</li>
 <li>Coordination mechanisms for independently owned networked microgrids.</li>
 <li>Open hardware and field datasets for reproducible validation.</li>
 </ol>
@@ -267,9 +267,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a microgrid?',
         MIDDLE_SCHOOL: 'What does islanding mean for a microgrid?',
-        HIGH_SCHOOL: 'Why must at least one inverter be grid-forming in an islanded solar-and-battery microgrid?',
+        HIGH_SCHOOL: 'Why must at least one inverter be grid forming in an islanded solar and battery microgrid?',
         UNDERGRADUATE: 'What does droop control allow multiple inverters to do?',
-        GRADUATE: 'Why do multi-customer microgrids often face legal barriers?',
+        GRADUATE: 'Why do multicustomer microgrids often face legal barriers?',
         PHD: 'What does a virtual synchronous machine emulate?',
       },
       options: {
@@ -284,7 +284,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A microgrid is a little power system that serves a nearby area.',
         MIDDLE_SCHOOL: 'When it islands, a microgrid separates from the main grid and keeps supplying power.',
-        HIGH_SCHOOL: 'Without large spinning generators, a grid-forming inverter must act as the reference.',
+        HIGH_SCHOOL: 'Without large spinning generators, a grid forming inverter must act as the reference.',
         UNDERGRADUATE: 'Droop control shares load based on local frequency or voltage deviations.',
         GRADUATE: 'Franchise rights and utility rules can block selling power to neighbors.',
         PHD: 'Virtual synchronous machines emulate inertia and damping to support low-inertia systems.',
@@ -297,7 +297,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a critical load?',
         HIGH_SCHOOL: 'What must happen before a microgrid reconnects to the main grid?',
         UNDERGRADUATE: 'What does secondary control do?',
-        GRADUATE: 'Why are standard customer damage functions poor at valuing multi-day outages?',
+        GRADUATE: 'Why are standard customer damage functions poor at valuing multiday outages?',
         PHD: 'What is a drawback of distributed secondary control using consensus?',
       },
       options: {
@@ -313,7 +313,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Batteries store electricity so it can be used when the sun is not shining.',
         MIDDLE_SCHOOL: 'Critical loads are the most important things to keep powered during an outage.',
         HIGH_SCHOOL: 'Synchronizing voltage, frequency and phase avoids damage when the switch closes.',
-        UNDERGRADUATE: 'Secondary control removes the steady-state offset left by droop control.',
+        UNDERGRADUATE: 'Secondary control removes the steady state offset left by droop control.',
         GRADUATE: 'Long outages cause escalating losses across health, water and supply chains.',
         PHD: 'Consensus avoids a single point of failure but depends on communication quality.',
       },
@@ -322,7 +322,7 @@ const expansion: ModuleExpansion = {
       id: 'rmgq3',
       question: {
         ELEMENTARY: 'Why might a hospital want a microgrid?',
-        MIDDLE_SCHOOL: 'Where are off-grid microgrids often found?',
+        MIDDLE_SCHOOL: 'Where are off grid microgrids often found?',
         HIGH_SCHOOL: 'What is a weakness of using a diesel generator in a microgrid?',
         UNDERGRADUATE: 'Which value stream is often the main reason to build a microgrid but hardest to monetize?',
         GRADUATE: 'What is a community resilience hub?',
@@ -339,7 +339,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Hospitals need power all the time, even when storms knock out the main grid.',
-        MIDDLE_SCHOOL: 'Places far from big power lines often use off-grid microgrids.',
+        MIDDLE_SCHOOL: 'Places far from big power lines often use off grid microgrids.',
         HIGH_SCHOOL: 'Generators need fuel, which costs money, pollutes and can be hard to get after a disaster.',
         UNDERGRADUATE: 'Resilience avoids large outage losses but rarely shows up as a bill saving.',
         GRADUATE: 'Resilience hubs keep residents safe and connected during emergencies.',
@@ -389,8 +389,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Start a backup generator or switch off less important uses', 'Turn on every light', 'Sell the battery', 'Open all the doors'],
         HIGH_SCHOOL: ['Identify loads, especially critical loads, and how they vary', 'Buy the largest generator available', 'Paint the switchgear', 'Remove the main switch'],
         UNDERGRADUATE: ['A third party owns and operates the system and the customer pays for outcomes', 'A free government electricity program', 'A type of battery chemistry', 'A utility billing error'],
-        GRADUATE: ['Community-wide benefits but costs that fall on a single site owner', 'They are always too cheap', 'They produce too much power', 'Communities never want them'],
-        PHD: ['Repeatedly solves a finite-horizon optimization with updated forecasts and applies the first decision', 'Uses a fixed schedule set once a year', 'Ignores forecasts', 'Controls only lighting'],
+        GRADUATE: ['Community wide benefits but costs that fall on a single site owner', 'They are always too cheap', 'They produce too much power', 'Communities never want them'],
+        PHD: ['Repeatedly solves a finite horizon optimization with updated forecasts and applies the first decision', 'Uses a fixed schedule set once a year', 'Ignores forecasts', 'Controls only lighting'],
       },
       correctIndex: 0,
       explanation: {

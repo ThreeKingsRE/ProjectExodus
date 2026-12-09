@@ -19,7 +19,7 @@ const exodologyPaths = [
     id: 'foundations',
     title: 'FOUNDATIONS OF EXODOLOGY',
     subtitle: 'Exodological Literacy',
-    description: 'Understanding exit as a social, ethical, and systems-level phenomenon, especially where sustainability efforts reach structural limits.',
+    description: 'Understanding exit as a social, ethical, and systems level phenomenon, especially where sustainability efforts reach structural limits.',
     level: 'Beginner',
     duration: '6 weeks',
     modules: 11,
@@ -40,7 +40,7 @@ const exodologyPaths = [
     id: 'applied',
     title: 'APPLIED EXODOLOGY',
     subtitle: 'Exodological Application',
-    description: 'Designing and evaluating exit-capable systems, with emphasis on decentralized food, water, and energy solutions.',
+    description: 'Designing and evaluating exit capable systems, with emphasis on decentralized food, water, and energy solutions.',
     level: 'Intermediate',
     duration: '8 weeks',
     modules: 9,
@@ -50,7 +50,7 @@ const exodologyPaths = [
     borderColor: 'border-teal-500/30',
     textColor: 'text-teal-600',
     topics: [
-      'Designing exit-ready systems',
+      'Designing exit ready systems',
       'Decentralized food networks',
       'Water autonomy models',
       'Microgrids and energy independence',
@@ -61,7 +61,7 @@ const exodologyPaths = [
     id: 'strategic',
     title: 'STRATEGIC EXODOLOGY',
     subtitle: 'Exodological Stewardship',
-    description: 'Guiding large-scale, ethical transitions and policy-aware exits without causing instability or harm.',
+    description: 'Guiding large scale, ethical transitions and policy aware exits without causing instability or harm.',
     level: 'Advanced',
     duration: '10 weeks',
     modules: 10,
@@ -72,7 +72,7 @@ const exodologyPaths = [
     textColor: 'text-purple-600',
     topics: [
       'Scaling exits without collapse',
-      'Exit-compatible governance',
+      'Exit compatible governance',
       'Managing backlash and risk',
       'Equity and access',
       'Measuring successful transitions'
@@ -83,7 +83,7 @@ const exodologyPaths = [
 // Trinity pillars
 const trinityPillars = [
   { name: 'Literacy', icon: BookOpen, description: 'Understanding why systems fail' },
-  { name: 'Application', icon: Layers, description: 'Building exit-capable alternatives' },
+  { name: 'Application', icon: Layers, description: 'Building exit capable alternatives' },
   { name: 'Stewardship', icon: Shield, description: 'Leading ethical transitions' }
 ]
 
@@ -201,7 +201,7 @@ export default function ExodologyPage() {
                   href: '/exodology/guide',
                   icon: BookOpen,
                   title: 'Quick Guide',
-                  subtitle: 'New here? Start with a 2-min overview',
+                  subtitle: 'New here? Start with a 2 min overview',
                   color: 'text-amber-500'
                 },
                 {

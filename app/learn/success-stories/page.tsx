@@ -40,7 +40,7 @@ const companies: Story[] = [
     icon: Building2,
     summary: 'An outdoor clothing company that built environmental giving into how it runs.',
     points: [
-      { label: 'Giving', text: 'Has given 1% of sales to environmental groups since 1985, and co-founded the 1% for the Planet network in 2002.' },
+      { label: 'Giving', text: 'Has given 1% of sales to environmental groups since 1985, and cofounded the 1% for the Planet network in 2002.' },
       { label: 'Materials', text: 'Switched all of its cotton to organic cotton in 1996.' },
       { label: 'Repair', text: 'Its Worn Wear program repairs, trades in and resells used Patagonia clothing.' },
       { label: 'Ownership', text: 'In 2022 the founding family moved ownership to a trust and a nonprofit, so profits not reinvested in the company go to environmental work.' },
@@ -51,10 +51,10 @@ const companies: Story[] = [
     name: 'INTERFACE',
     tone: 'accent',
     icon: Factory,
-    summary: 'A carpet tile maker that set itself a public zero-impact goal in the 1990s.',
+    summary: 'A carpet tile maker that set itself a public zero impact goal in the 1990s.',
     points: [
-      { label: 'Mission Zero', text: 'Set a goal in 1994 to have no negative impact on the environment by 2020, then replaced it with a carbon-focused goal called Climate Take Back.' },
-      { label: 'Recycled nets', text: 'Through the Net-Works program it bought discarded fishing nets from coastal communities and recycled them into carpet yarn.' },
+      { label: 'Mission Zero', text: 'Set a goal in 1994 to have no negative impact on the environment by 2020, then replaced it with a carbon focused goal called Climate Take Back.' },
+      { label: 'Recycled nets', text: 'Through the Net Works program it bought discarded fishing nets from coastal communities and recycled them into carpet yarn.' },
       { label: 'Carbon', text: 'Built a prototype carpet tile designed to store more carbon than its production released.' },
     ],
     note: 'Figures on savings and emissions cuts come from the company\'s own reports. Read them as company claims.',
@@ -75,11 +75,11 @@ const companies: Story[] = [
     name: 'UNILEVER',
     tone: 'primary',
     icon: TrendingUp,
-    summary: 'A consumer goods company that ran a ten-year sustainability plan from 2010 to 2020.',
+    summary: 'A consumer goods company that ran a ten year sustainability plan from 2010 to 2020.',
     points: [
       { label: 'Sustainable Living Plan', text: 'Set public targets on emissions, water, waste and sourcing for 2010 to 2020, and reported on them each year.' },
       { label: 'Brand growth', text: 'Unilever reported that in 2018 its "Sustainable Living Brands" grew 69% faster than the rest of the business.' },
-      { label: 'Waste', text: 'Reports that its factories have sent no non-hazardous waste to landfill since 2015.' },
+      { label: 'Waste', text: 'Reports that its factories have sent no nonhazardous waste to landfill since 2015.' },
     ],
     note: 'These are the company\'s own figures, not independent audits.',
   },
@@ -92,8 +92,8 @@ const cities: Story[] = [
     summary: 'Set a goal in 2012 to become carbon neutral by 2025.',
     points: [
       { label: 'Cycling', text: 'Biking is the most common way to get to work or school in the city.' },
-      { label: 'Heating', text: 'Almost every building is on the district heating network, fed partly by waste-to-energy and biomass plants.' },
-      { label: 'Status', text: 'In 2022 the city said it would likely miss the 2025 date, mainly because a carbon capture project at its waste-to-energy plant was delayed.' },
+      { label: 'Heating', text: 'Almost every building is on the district heating network, fed partly by waste to energy and biomass plants.' },
+      { label: 'Status', text: 'In 2022 the city said it would likely miss the 2025 date, mainly because a carbon capture project at its waste to energy plant was delayed.' },
     ],
   },
   {
@@ -119,10 +119,10 @@ const cities: Story[] = [
   {
     name: 'SINGAPORE',
     tone: 'primary',
-    summary: 'A dense city-state with little land or fresh water of its own.',
+    summary: 'A dense city state with little land or fresh water of its own.',
     points: [
       { label: 'NEWater', text: 'Treats used water to drinking standard. The national water agency says NEWater can meet up to 40% of current demand.' },
-      { label: 'Solar', text: 'The Singapore Green Plan 2030 targets at least 2 gigawatt-peak of solar by 2030.' },
+      { label: 'Solar', text: 'The Singapore Green Plan 2030 targets at least 2 gigawatt peak of solar by 2030.' },
       { label: 'Buildings', text: 'Aims to have 80% of buildings (by floor area) certified under its Green Mark scheme by 2030.' },
     ],
   },
@@ -132,9 +132,9 @@ const farms: Story[] = [
   {
     name: 'WHITE OAK PASTURES (Georgia, USA)',
     tone: 'primary',
-    summary: 'A family farm using rotational, multi-species grazing.',
+    summary: 'A family farm using rotational, multispecies grazing.',
     points: [
-      { label: 'Study', text: 'A 2019 life cycle assessment by the consulting firm Quantis estimated that the farm\'s grass-fed beef had net emissions of about -3.5 kg CO₂e per kg of meat, because carbon stored in the soil outweighed the herd\'s emissions.' },
+      { label: 'Study', text: 'A 2019 life cycle assessment by the consulting firm Quantis estimated that the farm\'s grass fed beef had net emissions of about -3.5 kg CO₂e per kg of meat, because carbon stored in the soil outweighed the herd\'s emissions.' },
       { label: 'Practices', text: 'Cattle, sheep, pigs and poultry rotate across pasture. No synthetic fertilizer.' },
       { label: 'Caveat', text: 'This is one farm and one study. Soil carbon gains can slow down as soils fill up, so the result may not hold over decades.' },
     ],
@@ -142,7 +142,7 @@ const farms: Story[] = [
   {
     name: 'BROWN\'S RANCH (North Dakota, USA)',
     tone: 'accent',
-    summary: 'A ranch known for no-till farming, cover crops and grazing.',
+    summary: 'A ranch known for no till farming, cover crops and grazing.',
     points: [
       { label: 'Approach', text: 'Stopped tilling, planted diverse cover crops and grazed livestock on cropland.' },
       { label: 'Results', text: 'The rancher reports large gains in soil organic matter and in how fast rain soaks into the soil, along with lower fertilizer and pesticide costs.' },
@@ -155,7 +155,7 @@ const buildings: Story[] = [
   {
     name: 'BULLITT CENTER (Seattle, USA)',
     tone: 'primary',
-    summary: 'A six-story office building opened in 2013 and certified under the Living Building Challenge in 2015.',
+    summary: 'A six story office building opened in 2013 and certified under the Living Building Challenge in 2015.',
     points: [
       { label: 'Energy', text: 'A rooftop solar array is sized to produce at least as much electricity as the building uses over a year.' },
       { label: 'Water', text: 'Collects rainwater on site and uses composting toilets.' },
@@ -323,7 +323,7 @@ export default function SuccessStoriesPage() {
       <section className="py-24 bg-[var(--muted)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <SectionHeader icon={Sprout} tone="secondary" title="REGENERATIVE FARMS" subtitle="Two well-known farms and what they report" />
+            <SectionHeader icon={Sprout} tone="secondary" title="REGENERATIVE FARMS" subtitle="Two well known farms and what they report" />
             <div className="grid lg:grid-cols-2 gap-8">
               {farms.map((s) => <StoryCard key={s.name} story={s} />)}
             </div>
@@ -344,7 +344,7 @@ export default function SuccessStoriesPage() {
       <section className="py-24 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <SectionHeader icon={Home} tone="primary" title="LOW-ENERGY BUILDINGS" subtitle="Two office buildings designed to use very little energy" />
+            <SectionHeader icon={Home} tone="primary" title="LOW ENERGY BUILDINGS" subtitle="Two office buildings designed to use very little energy" />
             <div className="grid lg:grid-cols-2 gap-8">
               {buildings.map((s) => <StoryCard key={s.name} story={s} />)}
             </div>
@@ -375,7 +375,7 @@ export default function SuccessStoriesPage() {
                   <div className="flex gap-4">
                     <Heart className="w-6 h-6 text-theme-primary flex-shrink-0 mt-1" />
                     <div>
-                      <h3 className="font-black text-lg mb-2 text-[var(--foreground)]">Long-term goals matter</h3>
+                      <h3 className="font-black text-lg mb-2 text-[var(--foreground)]">Long term goals matter</h3>
                       <p className="text-theme-muted font-medium">Most of these changes took a decade or more of steady work.</p>
                     </div>
                   </div>
@@ -383,7 +383,7 @@ export default function SuccessStoriesPage() {
                     <TrendingUp className="w-6 h-6 text-theme-primary flex-shrink-0 mt-1" />
                     <div>
                       <h3 className="font-black text-lg mb-2 text-[var(--foreground)]">Check who is reporting</h3>
-                      <p className="text-theme-muted font-medium">Company and city figures are often self-reported. Independent studies are rarer and worth looking for.</p>
+                      <p className="text-theme-muted font-medium">Company and city figures are often self reported. Independent studies are rarer and worth looking for.</p>
                     </div>
                   </div>
                   <div className="flex gap-4">

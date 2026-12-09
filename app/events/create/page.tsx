@@ -192,7 +192,7 @@ export default function CreateEventPage() {
                 HOST A NEW EVENT
               </h1>
               <p className="text-base sm:text-xl font-semibold text-theme-muted px-4">
-                Bring the sustainability community together - virtually or in person
+                Bring the sustainability community together, virtually or in person
               </p>
             </div>
           </div>

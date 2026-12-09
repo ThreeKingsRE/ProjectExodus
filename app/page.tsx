@@ -67,7 +67,7 @@ export default function Home() {
     {
       number: 8,
       title: 'EQUITY',
-      description: 'Everyone gets their fair share in Justice. Avoid over-extraction and prioritize long-term balance over short-term gain. Do not steal from the Soil, the Worker, or Future Generations.',
+      description: 'Everyone gets their fair share in Justice. Avoid over extraction and prioritize long term balance over short term gain. Do not steal from the Soil, the Worker, or Future Generations.',
       iconName: 'Scale',
       color: '#357777'
     },
@@ -184,7 +184,7 @@ export default function Home() {
               fontWeight: 600,
               lineHeight: 1.3
             }}>
-              A student-run project on sustainable <span style={{
+              A student run project on sustainable <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -240,8 +240,8 @@ export default function Home() {
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     fontWeight: 900
-                  }}>duty, destiny, and responsibility</span>, to ensure that those of you who choose to be a part of our family and make it yours, that{' '}
-                  <span className="font-black text-theme-primary">You will love it the same way if not more than me and the team here at Project Exodus.</span>
+                  }}>duty, destiny, and responsibility</span> to ensure that those of you who choose to be a part of our family, and make it yours,{' '}
+                  <span className="font-black text-theme-primary">will love it as much as, if not more than, the team and I here at Project Exodus.</span>
                 </p>
               </CardContent>
             </Card>
@@ -373,7 +373,7 @@ export default function Home() {
                 </p>
 
                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
-                  Project Exodus is a small student-run project with a few volunteer collaborators.
+                  Project Exodus is a small student run project with a few volunteer collaborators.
                   The site is where we write up proposals, build learning material and talk them through in the open.
                 </p>
 

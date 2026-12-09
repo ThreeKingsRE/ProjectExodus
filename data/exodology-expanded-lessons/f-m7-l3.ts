@@ -6,9 +6,9 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Decentralized energy alternatives offer exit from grid dependence. Microgrids represent a middle path between complete grid dependence and full off-grid living.
+    introduction: `Decentralized energy alternatives offer exit from grid dependence. Microgrids represent a middle path between complete grid dependence and full off grid living.
 
-The previous lessons showed that the large grid is vulnerable at every level, from fuel supply to the neighborhood pole, and that failures far away can cascade quickly. One response is to leave the grid entirely, but full off-grid living is expensive, demands a great deal of skill and storage, and gives up the real benefits of sharing power across a wide area. A microgrid takes a different approach: it keeps the connection when the grid is working and lets a building, campus or community keep essential power when it is not.
+The previous lessons showed that the large grid is vulnerable at every level, from fuel supply to the neighborhood pole, and that failures far away can cascade quickly. One response is to leave the grid entirely, but full off grid living is expensive, demands a great deal of skill and storage, and gives up the real benefits of sharing power across a wide area. A microgrid takes a different approach: it keeps the connection when the grid is working and lets a building, campus or community keep essential power when it is not.
 
 In Exodology's terms, a microgrid is a clear example of **parallel systems** and of a **soft exodus**: alternative capacity built alongside the existing system, reducing dependence step by step rather than in one abrupt break. This lesson explains what a microgrid is, what it offers, the main ways microgrids are built, and the challenges that any honest assessment must include.`,
 
@@ -17,11 +17,11 @@ In Exodology's terms, a microgrid is a clear example of **parallel systems** and
         title: 'What is a Microgrid?',
         content: `A local energy system that can operate independently or connected to the main grid. Includes generation (solar, wind), storage (batteries), distribution, and controls.
 
-The defining feature is the ability to switch between two modes. In **grid-connected mode**, the microgrid exchanges power with the main grid, buying when local supply is short and, where rules allow, selling when it has a surplus. In **island mode**, it disconnects at a single point of connection and runs on its own resources. The United States Department of Energy describes a microgrid in similar terms: a group of connected loads and energy resources within clear electrical boundaries that acts as a single controllable unit and can connect to or disconnect from the grid.
+The defining feature is the ability to switch between two modes. In **grid connected mode**, the microgrid exchanges power with the main grid, buying when local supply is short and, where rules allow, selling when it has a surplus. In **island mode**, it disconnects at a single point of connection and runs on its own resources. The United States Department of Energy describes a microgrid in similar terms: a group of connected loads and energy resources within clear electrical boundaries that acts as a single controllable unit and can connect to or disconnect from the grid.
 
 Each component has a distinct role:
 
-- **Generation** may include solar panels, small wind turbines, small hydropower, or generators running on natural gas, diesel or biofuels. Many existing microgrids still rely partly on fossil-fueled generators, so a microgrid is not automatically a renewable system.
+- **Generation** may include solar panels, small wind turbines, small hydropower, or generators running on natural gas, diesel or biofuels. Many existing microgrids still rely partly on fossil fueled generators, so a microgrid is not automatically a renewable system.
 - **Storage**, most often batteries today, smooths out the variability of solar and wind and supplies power during the first moments of an outage.
 - **Distribution** is the local wiring that links generation, storage and buildings within the microgrid.
 - **Controls** are the computer systems that balance supply and demand, decide when to island and reconnect, and protect equipment.
@@ -61,7 +61,7 @@ A common path is to start small, with a single critical facility such as a clini
 
 Honest assessment requires taking each challenge seriously:
 
-- **High upfront costs**: generation, batteries, switching equipment and controls require substantial investment before any savings arrive. This favors well-funded institutions and risks leaving low-income communities behind unless public funding, cooperative finance or shared ownership fill the gap.
+- **High upfront costs**: generation, batteries, switching equipment and controls require substantial investment before any savings arrive. This favors well funded institutions and risks leaving low income communities behind unless public funding, cooperative finance or shared ownership fill the gap.
 - **Technical complexity**: switching smoothly between connected and island modes, protecting equipment and keeping voltage and frequency stable all require skilled design and ongoing maintenance. A poorly maintained microgrid may fail exactly when it is needed.
 - **Regulatory barriers**: in many places, rules were written for a world of large utilities. Selling electricity to neighbors, or running wires across a public street, can trigger requirements meant for utilities, and interconnection approval can be slow.
 - **Utility resistance**: utilities may see microgrids as a loss of customers and revenue, or as a technical complication for the grid they must keep safe. Some of this resistance protects business interests; some reflects genuine concerns about safety and about who pays for the shared grid.
@@ -71,9 +71,9 @@ These challenges are a reminder that exit has costs, a theme captured in the ter
       },
       {
         title: 'Implications for Exit',
-        content: `Microgrids show what a well-designed partial exit can look like. The connection to the main grid is kept, so the community still shares in its benefits, while the most important needs gain protection against its failures. The result is greater **exit capability**: the ability to step away from the grid temporarily without catastrophic loss.
+        content: `Microgrids show what a well designed partial exit can look like. The connection to the main grid is kept, so the community still shares in its benefits, while the most important needs gain protection against its failures. The result is greater **exit capability**: the ability to step away from the grid temporarily without catastrophic loss.
 
-Exiting well also means attending to those who stay. The costs of maintaining the main grid are shared among its customers, so when wealthier institutions and neighborhoods reduce their dependence, remaining customers may face higher bills or less attention. A community planning a microgrid can honor its **residual duty** by prioritizing shared facilities that serve everyone, such as shelters and clinics, by including low-income households in ownership and benefits, and by continuing to support affordable, reliable service on the main grid. The next lesson puts these ideas into practice through a guided energy exit planning exercise.`
+Exiting well also means attending to those who stay. The costs of maintaining the main grid are shared among its customers, so when wealthier institutions and neighborhoods reduce their dependence, remaining customers may face higher bills or less attention. A community planning a microgrid can honor its **residual duty** by prioritizing shared facilities that serve everyone, such as shelters and clinics, by including low income households in ownership and benefits, and by continuing to support affordable, reliable service on the main grid. The next lesson puts these ideas into practice through a guided energy exit planning exercise.`
       }
     ],
     keyTakeaways: [

@@ -6,7 +6,7 @@ const expansion: ModuleExpansion = {
   lessons: [
     {
       id: 'gb-resil-1',
-      title: 'Weather-Ready Buildings for a Changing Climate',
+      title: 'Weather Ready Buildings for a Changing Climate',
       content: {
         ELEMENTARY: `
 <h2>Buildings Ready for Any Weather</h2>
@@ -43,7 +43,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Designing Buildings for Extreme Weather</h2>
-<p>Buildings usually last fifty years or more. That means a school built today will face the weather of the 2070s, not just the weather of today. As the climate warms, many places are seeing hotter heat waves, heavier rainstorms and higher sea levels. Climate-resilient buildings are designed with that future in mind.</p>
+<p>Buildings usually last fifty years or more. That means a school built today will face the weather of the 2070s, not just the weather of today. As the climate warms, many places are seeing hotter heat waves, heavier rainstorms and higher sea levels. Climate resilient buildings are designed with that future in mind.</p>
 
 <h3>The Main Climate Risks</h3>
 <table>
@@ -77,7 +77,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Climate Risk Assessment and Resilient Design</h2>
-<p>A building is a long-term bet on the future. Its foundation, structure and envelope may serve for many decades, while the climate around it keeps shifting. Climate-resilient design means identifying the hazards a building is likely to face over its whole life, judging how vulnerable it is to each one, and choosing strategies that reduce harm and speed recovery.</p>
+<p>A building is a long term bet on the future. Its foundation, structure and envelope may serve for many decades, while the climate around it keeps shifting. Climate resilient design means identifying the hazards a building is likely to face over its whole life, judging how vulnerable it is to each one, and choosing strategies that reduce harm and speed recovery.</p>
 
 <h3>Risk Is More Than the Hazard</h3>
 <p>Engineers often describe risk as a combination of three things:</p>
@@ -95,37 +95,37 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Hazard addressed</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Hazard addressed</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Elevating the building or critical equipment</td><td>Flooding</td><td>Higher construction cost, access ramps needed</td></tr>
 <tr><td>Wet floodproofing (materials that tolerate getting wet)</td><td>Flooding</td><td>Cleanup still needed after a flood</td></tr>
-<tr><td>High-performance envelope and shading</td><td>Heat and cold</td><td>Requires careful design to avoid overheating in summer</td></tr>
+<tr><td>High performance envelope and shading</td><td>Heat and cold</td><td>Requires careful design to avoid overheating in summer</td></tr>
 <tr><td>Solar panels with battery storage</td><td>Power outages</td><td>Upfront cost and limited backup duration</td></tr>
-<tr><td>Ember-resistant vents and noncombustible cladding</td><td>Wildfire</td><td>Material choices may be more limited</td></tr>
+<tr><td>Ember resistant vents and noncombustible cladding</td><td>Wildfire</td><td>Material choices may be more limited</td></tr>
 </tbody>
 </table>
 
 <h3>Passive Survivability in a Heat Wave</h3>
 <p>Extreme heat is one of the deadliest weather hazards, and the danger grows when power fails and air conditioning stops. Buildings with good insulation, shaded windows, thermal mass and operable windows for night ventilation can stay much cooler without electricity. This is especially important for older people, young children and anyone with health conditions.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Hospitals placing generators and electrical rooms above flood levels rather than in basements.</li>
 <li>Schools designed as community cooling or shelter centers during emergencies.</li>
-<li>Homes in wildfire zones using defensible space and fire-resistant roofs.</li>
+<li>Homes in wildfire zones using defensible space and fire resistant roofs.</li>
 <li>Apartment buildings adding backup power for water pumps and elevators.</li>
 </ol>
 
 <h3>Resilience Is Also About Fairness</h3>
-<p>Lower-income neighborhoods often have fewer trees, older housing and less ability to rebuild after a disaster. Resilient design works best when communities help decide priorities and when protection reaches the people who need it most.</p>
+<p>Lower income neighborhoods often have fewer trees, older housing and less ability to rebuild after a disaster. Resilient design works best when communities help decide priorities and when protection reaches the people who need it most.</p>
 `,
         UNDERGRADUATE: `
 <h2>Building Vulnerability, Adaptation Measures and Standards</h2>
-<p>Climate-resilient building design applies risk analysis to a long-lived asset under a non-stationary climate. Historical weather no longer reliably predicts future loads, so designers must combine hazard projections, site exposure and building-specific vulnerability to choose adaptation measures. This lesson presents the core concepts, a structured assessment method and the role of codes and voluntary standards.</p>
+<p>Climate resilient building design applies risk analysis to a long lived asset under a nonstationary climate. Historical weather no longer reliably predicts future loads, so designers must combine hazard projections, site exposure and building specific vulnerability to choose adaptation measures. This lesson presents the core concepts, a structured assessment method and the role of codes and voluntary standards.</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Non-stationarity:</strong> the condition in which the statistical properties of climate change over time, so past records misrepresent future risk</li>
+<li><strong>Nonstationarity:</strong> the condition in which the statistical properties of climate change over time, so past records misrepresent future risk</li>
 <li><strong>Return period:</strong> the average interval between events of a given size, such as a flood expected once per hundred years on average</li>
 <li><strong>Vulnerability assessment:</strong> a structured evaluation of which hazards could harm a building and how badly</li>
 <li><strong>Critical systems:</strong> building components like power, water, heating and communications whose failure makes a building unusable</li>
@@ -134,7 +134,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Reasoning About Probability</h3>
-<p>A "hundred-year flood" is often misunderstood. It means an event with roughly a one percent chance of occurring in any single year. Over a thirty-year mortgage, that adds up to a substantial chance, roughly one in four, of at least one such flood. If the climate shifts so that the same water level becomes more frequent, the cumulative risk over the building's life rises further. Thinking in lifetime probability rather than annual probability changes which measures look worthwhile.</p>
+<p>A "hundred year flood" is often misunderstood. It means an event with roughly a one percent chance of occurring in any single year. Over a thirty year mortgage, that adds up to a substantial chance, roughly one in four, of at least one such flood. If the climate shifts so that the same water level becomes more frequent, the cumulative risk over the building's life rises further. Thinking in lifetime probability rather than annual probability changes which measures look worthwhile.</p>
 
 <h3>Vulnerability Assessment Method</h3>
 <ol>
@@ -150,16 +150,16 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Category</th><th>Examples</th><th>Typical role</th></tr></thead>
 <tbody>
-<tr><td>Avoid</td><td>Siting outside high-hazard zones</td><td>Most effective, often limited by land availability</td></tr>
+<tr><td>Avoid</td><td>Siting outside high hazard zones</td><td>Most effective, often limited by land availability</td></tr>
 <tr><td>Resist</td><td>Elevated floors, impact glazing, reinforced connections</td><td>Prevent damage up to a design threshold</td></tr>
-<tr><td>Tolerate</td><td>Flood-resistant finishes, raised outlets</td><td>Accept some damage but speed cleanup</td></tr>
-<tr><td>Maintain function</td><td>On-site power, water storage, passive cooling</td><td>Keep occupants safe during outages</td></tr>
+<tr><td>Tolerate</td><td>Flood resistant finishes, raised outlets</td><td>Accept some damage but speed cleanup</td></tr>
+<tr><td>Maintain function</td><td>On site power, water storage, passive cooling</td><td>Keep occupants safe during outages</td></tr>
 <tr><td>Recover</td><td>Spare parts, emergency plans, insurance</td><td>Shorten downtime after an event</td></tr>
 </tbody>
 </table>
 
 <h3>Codes and Resilience Standards</h3>
-<p>Building codes set minimum life-safety requirements, typically based on historical hazard maps. They aim to prevent collapse and loss of life, not necessarily to keep a building usable afterward. Voluntary resilience credits in green rating systems and specialized resilience standards go further, rewarding hazard assessment, backup power, passive survivability and post-event function. Many practitioners argue that codes should move toward forward-looking climate data, though updating maps and standards takes time.</p>
+<p>Building codes set minimum life safety requirements, typically based on historical hazard maps. They aim to prevent collapse and loss of life, not necessarily to keep a building usable afterward. Voluntary resilience credits in green rating systems and specialized resilience standards go further, rewarding hazard assessment, backup power, passive survivability and postevent function. Many practitioners argue that codes should move toward forward looking climate data, though updating maps and standards takes time.</p>
 
 <h3>Avoiding Maladaptation</h3>
 <p>Some measures solve one problem while creating another. Air conditioning reduces heat risk indoors but can increase outdoor heat and emissions. A seawall can protect one property while redirecting water to neighbors. Good assessment checks for these side effects.</p>
@@ -173,47 +173,47 @@ const expansion: ModuleExpansion = {
 <li><strong>Physical risk:</strong> financial exposure from direct climate impacts such as floods, storms, heat and wildfire</li>
 <li><strong>Transition risk:</strong> financial exposure from policy, technology and market changes during decarbonization</li>
 <li><strong>Climate risk disclosure:</strong> reporting how climate hazards may affect an organization or asset, so investors and lenders can judge risk</li>
-<li><strong>Risk-based pricing:</strong> setting insurance premiums to reflect the expected loss of each specific property</li>
+<li><strong>Risk based pricing:</strong> setting insurance premiums to reflect the expected loss of each specific property</li>
 <li><strong>Moral hazard:</strong> the tendency to take more risk when someone else bears part of the cost</li>
 <li><strong>Protection gap:</strong> the difference between total economic losses from disasters and the share that is insured</li>
 </ul>
 
 <h3>Why Disclosure Matters</h3>
-<p>Markets cannot price what they cannot see. When buyers, lenders and investors lack information about flood or heat exposure, properties in high-risk areas may be overvalued. Disclosure frameworks for companies and financial institutions increasingly ask for scenario analysis of physical risks. For real estate portfolios this means assessing hazard exposure asset by asset and describing adaptation plans. Disclosure informs capital allocation, but its quality depends on consistent methods and credible hazard data.</p>
+<p>Markets cannot price what they cannot see. When buyers, lenders and investors lack information about flood or heat exposure, properties in high risk areas may be overvalued. Disclosure frameworks for companies and financial institutions increasingly ask for scenario analysis of physical risks. For real estate portfolios this means assessing hazard exposure asset by asset and describing adaptation plans. Disclosure informs capital allocation, but its quality depends on consistent methods and credible hazard data.</p>
 
 <h3>Insurance as a Signal and a Constraint</h3>
-<p>Insurance transfers risk, but it also sends price signals. When premiums rise or insurers withdraw from high-risk regions, property owners face pressure to adapt or relocate. Public insurance programs and subsidized premiums can keep coverage affordable, but they may also dampen the signal and encourage rebuilding in harm's way. Some insurers offer premium reductions for verified mitigation measures such as fortified roofs, linking building design directly to cost.</p>
+<p>Insurance transfers risk, but it also sends price signals. When premiums rise or insurers withdraw from high risk regions, property owners face pressure to adapt or relocate. Public insurance programs and subsidized premiums can keep coverage affordable, but they may also dampen the signal and encourage rebuilding in harm's way. Some insurers offer premium reductions for verified mitigation measures such as fortified roofs, linking building design directly to cost.</p>
 
 <h3>Policy Instruments</h3>
 <table>
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Forward-looking building codes</td><td>Require design to projected rather than historical hazards</td><td>Slow to update, applies mainly to new construction</td></tr>
-<tr><td>Land-use regulation</td><td>Limits development in high-hazard zones</td><td>Politically contested, affects property values</td></tr>
+<tr><td>Forward looking building codes</td><td>Require design to projected rather than historical hazards</td><td>Slow to update, applies mainly to new construction</td></tr>
+<tr><td>Land use regulation</td><td>Limits development in high hazard zones</td><td>Politically contested, affects property values</td></tr>
 <tr><td>Mandatory hazard disclosure at sale or lease</td><td>Informs buyers and renters</td><td>Information alone may not change behavior</td></tr>
-<tr><td>Retrofit grants and incentives</td><td>Reduce upfront cost of mitigation</td><td>Uptake may favor better-resourced owners</td></tr>
+<tr><td>Retrofit grants and incentives</td><td>Reduce upfront cost of mitigation</td><td>Uptake may favor better resourced owners</td></tr>
 <tr><td>Managed retreat and buyouts</td><td>Move people and assets away from repeat-loss areas</td><td>Social disruption and cultural loss</td></tr>
 </tbody>
 </table>
 
 <h3>The Economics of Avoided Loss</h3>
-<p>Mitigation spending pays off through damages that never occur, which makes benefits less visible than costs. Benefit-cost analysis compares expected avoided losses, discounted over time, with upfront investment. Results depend heavily on discount rate, hazard projections and whether indirect benefits, such as avoided displacement and health effects, are counted.</p>
+<p>Mitigation spending pays off through damages that never occur, which makes benefits less visible than costs. Benefit cost analysis compares expected avoided losses, discounted over time, with upfront investment. Results depend heavily on discount rate, hazard projections and whether indirect benefits, such as avoided displacement and health effects, are counted.</p>
 
 <h3>Equity and Governance</h3>
-<p>Risk-based insurance and disclosure can lower property values in exposed neighborhoods that are already disadvantaged, while wealthier owners can afford to adapt or move. Renters often have no control over building upgrades. Fair policy pairs price signals with targeted support, tenant protections and meaningful participation of affected communities, including Indigenous communities with long-standing ties to place.</p>
+<p>Risk based insurance and disclosure can lower property values in exposed neighborhoods that are already disadvantaged, while wealthier owners can afford to adapt or move. Renters often have no control over building upgrades. Fair policy pairs price signals with targeted support, tenant protections and meaningful participation of affected communities, including Indigenous communities with long standing ties to place.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Characterize physical risk under multiple climate scenarios and time horizons.</li>
 <li>Identify who holds the risk: owners, tenants, lenders, insurers or the public.</li>
-<li>Compare adaptation options using expected avoided loss and co-benefits.</li>
+<li>Compare adaptation options using expected avoided loss and cobenefits.</li>
 <li>Assess distributional effects and unintended incentives.</li>
 <li>Define disclosure, monitoring and review commitments.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers: Projections, Damage Functions and Adaptation Pathways</h2>
-<p>Research on climate-resilient buildings sits at the intersection of climate science, structural and building physics, catastrophe modeling and decision theory. Key challenges include translating coarse climate projections into building-relevant hazards, representing how hazard intensity becomes damage and loss, and designing adaptation strategies that remain sound under deep uncertainty.</p>
+<p>Research on climate resilient buildings sits at the intersection of climate science, structural and building physics, catastrophe modeling and decision theory. Key challenges include translating coarse climate projections into building relevant hazards, representing how hazard intensity becomes damage and loss, and designing adaptation strategies that remain sound under deep uncertainty.</p>
 
 <h3>Methodological Building Blocks</h3>
 <ul>
@@ -226,16 +226,16 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>From Climate Projections to Building Hazards</h3>
-<p>Global models resolve atmospheric processes at scales far coarser than a building site. Statistical and dynamical downscaling, bias correction and morphing of historical weather files are used to create site-specific inputs. Each step adds uncertainty, and extremes, which matter most for resilience, are harder to represent than averages. Compound events, such as a heat wave coinciding with a grid failure, or storm surge with heavy rainfall, require joint probability methods rather than independent treatment of each hazard.</p>
+<p>Global models resolve atmospheric processes at scales far coarser than a building site. Statistical and dynamical downscaling, bias correction and morphing of historical weather files are used to create site specific inputs. Each step adds uncertainty, and extremes, which matter most for resilience, are harder to represent than averages. Compound events, such as a heat wave coinciding with a grid failure, or storm surge with heavy rainfall, require joint probability methods rather than independent treatment of each hazard.</p>
 
 <h3>Damage Functions and Their Limits</h3>
-<p>Depth-damage curves for flooding and fragility curves for wind and earthquakes are central to loss estimation. Many were derived from limited post-event surveys in particular regions and building stocks, and are then transferred elsewhere. Open questions include how to represent duration, water velocity and contamination for floods, how to capture heat-related health damage rather than only physical damage, and how adaptation measures shift curves. Empirical validation is constrained by sparse, proprietary claims data.</p>
+<p>Depth damage curves for flooding and fragility curves for wind and earthquakes are central to loss estimation. Many were derived from limited postevent surveys in particular regions and building stocks, and are then transferred elsewhere. Open questions include how to represent duration, water velocity and contamination for floods, how to capture heat related health damage rather than only physical damage, and how adaptation measures shift curves. Empirical validation is constrained by sparse, proprietary claims data.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Which climate scenarios to design for</td><td>Low-probability, high-impact outcomes argue for conservative design, while cost argues against it</td></tr>
+<tr><td>Which climate scenarios to design for</td><td>Low probability, high impact outcomes argue for conservative design, while cost argues against it</td></tr>
 <tr><td>Measuring resilience beyond avoided damage</td><td>Recovery time, health and social disruption are harder to quantify than repair cost</td></tr>
 <tr><td>Transferability of damage functions</td><td>Construction practices and occupancy differ widely across regions</td></tr>
 <tr><td>Role of cooling in heat adaptation</td><td>Air conditioning protects health but raises energy demand and outdoor heat</td></tr>
@@ -243,10 +243,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Decision Making Under Deep Uncertainty</h3>
-<p>When probabilities themselves are poorly known, optimizing for a single expected-value scenario can produce brittle designs. Approaches such as robust decision making, real options analysis and dynamic adaptive pathways favor flexibility: building in the ability to add flood barriers, increase cooling capacity or raise equipment later, with monitoring triggers that signal when to act. Research examines how to define tipping points, how to value flexibility, and how institutions can commit to future decisions.</p>
+<p>When probabilities themselves are poorly known, optimizing for a single expected value scenario can produce brittle designs. Approaches such as robust decision making, real options analysis and dynamic adaptive pathways favor flexibility: building in the ability to add flood barriers, increase cooling capacity or raise equipment later, with monitoring triggers that signal when to act. Research examines how to define tipping points, how to value flexibility, and how institutions can commit to future decisions.</p>
 
 <h3>Thermal Resilience and Health</h3>
-<p>An active research area links building simulation with heat-health outcomes. Studies examine indoor overheating during prolonged outages, the influence of envelope, ventilation and occupant behavior, and metrics that capture exposure duration rather than peak temperature alone. Integrating physiological thresholds and population vulnerability into building metrics remains methodologically challenging.</p>
+<p>An active research area links building simulation with heat health outcomes. Studies examine indoor overheating during prolonged outages, the influence of envelope, ventilation and occupant behavior, and metrics that capture exposure duration rather than peak temperature alone. Integrating physiological thresholds and population vulnerability into building metrics remains methodologically challenging.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -285,7 +285,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Passive survivability means a building stays safe and livable for a while even without power or water.',
         HIGH_SCHOOL: 'Insulation, shade, thermal mass and night ventilation let a building stay safe without electricity.',
         UNDERGRADUATE: 'A vulnerability assessment identifies hazards, exposure, critical systems and consequences for a specific building.',
-        GRADUATE: 'Without disclosure, properties in high-risk areas can be overvalued and capital misallocated.',
+        GRADUATE: 'Without disclosure, properties in high risk areas can be overvalued and capital misallocated.',
         PHD: 'Damage functions translate hazard intensity into expected damage or loss and are central to catastrophe models.',
       },
     },
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'How can a building stay safe from a flood?',
         MIDDLE_SCHOOL: 'Why do designers now look at future weather, not just past weather?',
         HIGH_SCHOOL: 'In risk thinking, what does exposure mean?',
-        UNDERGRADUATE: 'Roughly what is the chance of at least one hundred-year flood over a thirty-year mortgage?',
+        UNDERGRADUATE: 'Roughly what is the chance of at least one hundred year flood over a thirty year mortgage?',
         GRADUATE: 'What is the protection gap?',
         PHD: 'What is a fragility curve?',
       },
@@ -323,13 +323,13 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What can you do to keep a room cooler during a heat wave?',
         MIDDLE_SCHOOL: 'Which feature is both resilient and saves energy?',
         HIGH_SCHOOL: 'Why do some hospitals place generators above flood levels?',
-        UNDERGRADUATE: 'What does non-stationarity mean for building design?',
+        UNDERGRADUATE: 'What does nonstationarity mean for building design?',
         GRADUATE: 'How can subsidized insurance create moral hazard?',
         PHD: 'Why are adaptation pathways useful under deep uncertainty?',
       },
       options: {
         ELEMENTARY: ['Turn on the oven', 'Open the curtains wide in the sun', 'Close curtains on sunny windows', 'Wear a heavy coat'],
-        MIDDLE_SCHOOL: ['A basement bedroom', 'Single-pane windows', 'Good insulation', 'A dark roof in a hot place'],
+        MIDDLE_SCHOOL: ['A basement bedroom', 'Single pane windows', 'Good insulation', 'A dark roof in a hot place'],
         HIGH_SCHOOL: ['Generators run better on rooftops', 'It is required for all buildings everywhere', 'Basements flood, which can knock out power when it is needed most', 'It makes the generator quieter'],
         UNDERGRADUATE: ['Climate never changes', 'Buildings never move', 'Past weather statistics may misrepresent future risk', 'Codes are updated every year'],
         GRADUATE: ['It always raises premiums sharply', 'It forces everyone to move away', 'It can weaken price signals and encourage rebuilding in harm\'s way', 'It removes all risk from the market'],
@@ -341,7 +341,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Insulation keeps heat out in a heat wave and lowers energy bills all year.',
         HIGH_SCHOOL: 'Equipment in basements is exposed to flooding; raising it keeps critical power running.',
         UNDERGRADUATE: 'With a changing climate, historical records alone can underestimate future hazards.',
-        GRADUATE: 'When premiums do not reflect risk, owners have less reason to adapt or avoid high-risk locations.',
+        GRADUATE: 'When premiums do not reflect risk, owners have less reason to adapt or avoid high risk locations.',
         PHD: 'Adaptation pathways keep options open and use tipping points to trigger the next action.',
       },
     },
@@ -352,14 +352,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a floodplain?',
         HIGH_SCHOOL: 'Which strategy helps a building keep power during an outage?',
         UNDERGRADUATE: 'Which adaptation category accepts some damage but speeds cleanup?',
-        GRADUATE: 'What is a main limitation of forward-looking building codes?',
+        GRADUATE: 'What is a main limitation of forward looking building codes?',
         PHD: 'Why are compound events hard to model?',
       },
       options: {
         ELEMENTARY: ['A big bag of sand', 'A heavy television', 'A pile of homework', 'Water, a flashlight and snacks'],
         MIDDLE_SCHOOL: ['A flat roof', 'A kind of airplane', 'A dry desert', 'Low land near a river or coast that floods from time to time'],
         HIGH_SCHOOL: ['Removing insulation', 'Using darker roof colors', 'Putting wiring in the basement', 'Solar panels with battery storage'],
-        UNDERGRADUATE: ['Avoid', 'Resist', 'Recover', 'Tolerate, such as flood-resistant finishes'],
+        UNDERGRADUATE: ['Avoid', 'Resist', 'Recover', 'Tolerate, such as flood resistant finishes'],
         GRADUATE: ['They make buildings unsafe', 'They ban all new construction', 'They ignore life safety', 'They are slow to update and mainly affect new construction'],
         PHD: ['They never happen', 'They involve only one hazard', 'They are always less damaging', 'Hazards occurring together require joint probabilities rather than independent treatment'],
       },
@@ -386,7 +386,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Many days in a row that are much hotter than normal', 'One cool rainy afternoon', 'A snowy morning', 'A windy night'],
         MIDDLE_SCHOOL: ['Changing how we design and live so climate impacts cause less harm', 'Ignoring weather forecasts', 'Building only on beaches', 'Turning off all smoke alarms'],
-        HIGH_SCHOOL: ['Lower-income areas often have fewer trees, older housing and less ability to rebuild', 'Disasters affect everyone exactly the same', 'Only wealthy areas face storms', 'Fairness has nothing to do with buildings'],
+        HIGH_SCHOOL: ['Lower income areas often have fewer trees, older housing and less ability to rebuild', 'Disasters affect everyone exactly the same', 'Only wealthy areas face storms', 'Fairness has nothing to do with buildings'],
         UNDERGRADUATE: ['A seawall that protects one property but sends water to neighbors', 'Planting shade trees', 'Raising electrical outlets', 'Making an emergency plan'],
         GRADUATE: ['They show up as damages that never occur', 'They are always larger than costs', 'They are paid by insurers in advance', 'They appear immediately on the balance sheet'],
         PHD: ['Many were derived from limited surveys in particular regions and then transferred elsewhere', 'They are updated daily from global data', 'They include every possible hazard', 'They are never used in loss models'],
@@ -397,7 +397,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Adaptation means adjusting designs and habits so climate changes cause less harm.',
         HIGH_SCHOOL: 'Resilience depends on resources, so protection needs to reach the people most at risk.',
         UNDERGRADUATE: 'Maladaptation reduces risk in one place while increasing it elsewhere or creating new problems.',
-        GRADUATE: 'Avoided losses are invisible, so they must be estimated and discounted in benefit-cost analysis.',
+        GRADUATE: 'Avoided losses are invisible, so they must be estimated and discounted in benefit cost analysis.',
         PHD: 'Transferring curves across regions with different construction practices introduces large uncertainty.',
       },
     },

@@ -388,7 +388,7 @@ export const BADGE_CRITERIA = {
   },
   STEWARD: {
     name: 'Steward',
-    description: 'Long-term consistent contributor',
+    description: 'Long term consistent contributor',
     criteria: 'Active contributor for 6+ months',
     icon: 'Shield'
   },

@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 <li>Put a bucket outside when it rains and use the water for plants.</li>
 <li>Ask an older family member how people got water when they were young.</li>
 <li>Draw a picture of a secret water tunnel under a desert.</li>
-<li>Help a grown-up spread leaves or mulch on soil so rain soaks in.</li>
+<li>Help a grown up spread leaves or mulch on soil so rain soaks in.</li>
 </ol>
 
 <h3>Think About It</h3>
@@ -99,10 +99,10 @@ const expansion: ModuleExpansion = {
 <p>A qanat begins at a mother well dug into an alluvial fan at the base of the mountains, where groundwater collects. A gently sloping tunnel, sometimes many kilometers long, leads the water to the surface downhill. Lines of vertical access shafts, visible from the air as rows of craters, were used for digging and maintenance. Qanats spread from ancient Persia across the Middle East, Central Asia and North Africa, where they are known by names such as karez, falaj and foggara. Their key advantage is that flow is limited by the natural recharge of the aquifer, so a working qanat cannot easily overdraw it.</p>
 
 <h3>The Johad</h3>
-<p>In the semi-arid state of Rajasthan in India, johads are crescent-shaped earthen embankments built across small slopes. They hold monsoon runoff in shallow ponds. Some water is used directly by people and livestock, but much of it seeps into the ground, raising the water table in nearby wells. In recent decades, community efforts to rebuild johads and similar structures have been credited with reviving wells and some seasonal streams in parts of the region.</p>
+<p>In the semiarid state of Rajasthan in India, johads are crescent shaped earthen embankments built across small slopes. They hold monsoon runoff in shallow ponds. Some water is used directly by people and livestock, but much of it seeps into the ground, raising the water table in nearby wells. In recent decades, community efforts to rebuild johads and similar structures have been credited with reviving wells and some seasonal streams in parts of the region.</p>
 
 <h3>The Acequia</h3>
-<p>Acequias are community-managed irrigation ditches. The tradition came to the Americas with Spanish settlers, who had in turn inherited practices from Moorish irrigation in Spain, and it blended with existing irrigation knowledge of Pueblo peoples. In northern New Mexico and southern Colorado, acequia members elect a ditch boss, often called the mayordomo, who schedules water turns, and members share the annual work of cleaning the ditch. During shortages, water is shared rather than given only to the oldest claim.</p>
+<p>Acequias are community managed irrigation ditches. The tradition came to the Americas with Spanish settlers, who had in turn inherited practices from Moorish irrigation in Spain, and it blended with existing irrigation knowledge of Pueblo peoples. In northern New Mexico and southern Colorado, acequia members elect a ditch boss, often called the mayordomo, who schedules water turns, and members share the annual work of cleaning the ditch. During shortages, water is shared rather than given only to the oldest claim.</p>
 
 <h3>Comparing Systems</h3>
 <table>
@@ -123,17 +123,17 @@ const expansion: ModuleExpansion = {
 <li>Communities restore ponds, tanks and qanats with local labor and modest funding.</li>
 <li>Cities add rooftop rainwater harvesting rules inspired by older practices.</li>
 <li>Researchers work with elders to record how systems were built and governed.</li>
-<li>Modern tools such as mapping and water-level monitoring help target repairs.</li>
+<li>Modern tools such as mapping and water level monitoring help target repairs.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Traditional Water Systems</h2>
-<p>Traditional water harvesting systems are best understood as socio-technical systems: physical structures coupled to rules, knowledge and institutions that keep them working. Analyzing them requires attention to hydrology, engineering, ecology and governance at once. This lesson builds a framework for evaluating traditional systems, their modern adaptations and the cultural contexts that make them function.</p>
+<p>Traditional water harvesting systems are best understood as socio technical systems: physical structures coupled to rules, knowledge and institutions that keep them working. Analyzing them requires attention to hydrology, engineering, ecology and governance at once. This lesson builds a framework for evaluating traditional systems, their modern adaptations and the cultural contexts that make them function.</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Socio-technical system:</strong> a system whose performance depends on both physical infrastructure and the social rules that operate it</li>
-<li><strong>Common-pool resource:</strong> a resource such as groundwater or a canal where users are hard to exclude and one person's use reduces what others can use</li>
+<li><strong>Socio technical system:</strong> a system whose performance depends on both physical infrastructure and the social rules that operate it</li>
+<li><strong>Common pool resource:</strong> a resource such as groundwater or a canal where users are hard to exclude and one person's use reduces what others can use</li>
 <li><strong>Safe yield:</strong> the rate of withdrawal an aquifer can sustain over the long term without persistent decline</li>
 <li><strong>Managed aquifer recharge:</strong> deliberately routing water into the ground to replenish an aquifer for later use</li>
 <li><strong>Catchment:</strong> the land area that drains rainfall toward a particular pond, tank or stream</li>
@@ -141,10 +141,10 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Hydrological Logic</h3>
-<p>Many traditional systems are self-limiting. A qanat delivers only what the aquifer yields by gravity, so its discharge rises after wet years and falls after dry ones, roughly tracking recharge. In contrast, a motorized deep well can extract faster than recharge until the water table falls. Similarly, tank and johad networks capture runoff that would otherwise leave a catchment quickly, converting a short flood pulse into slower groundwater flow that supports wells through the dry season.</p>
+<p>Many traditional systems are self limiting. A qanat delivers only what the aquifer yields by gravity, so its discharge rises after wet years and falls after dry ones, roughly tracking recharge. In contrast, a motorized deep well can extract faster than recharge until the water table falls. Similarly, tank and johad networks capture runoff that would otherwise leave a catchment quickly, converting a short flood pulse into slower groundwater flow that supports wells through the dry season.</p>
 
 <h3>Institutional Logic</h3>
-<p>Studies of long-lived irrigation commons, including acequias, Balinese subak systems and South Asian tank systems, show recurring features: clear boundaries of membership, rules that fit local conditions, users who help make the rules, monitoring by members, graduated penalties for violations and low-cost ways to resolve disputes. Proportional sharing rules, rather than strict seniority, spread scarcity across members and help maintain cooperation in dry years.</p>
+<p>Studies of long lived irrigation commons, including acequias, Balinese subak systems and South Asian tank systems, show recurring features: clear boundaries of membership, rules that fit local conditions, users who help make the rules, monitoring by members, graduated penalties for violations and low cost ways to resolve disputes. Proportional sharing rules, rather than strict seniority, spread scarcity across members and help maintain cooperation in dry years.</p>
 
 <table>
 <thead><tr><th>Dimension</th><th>Traditional system</th><th>Centralized modern system</th></tr></thead>
@@ -158,7 +158,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Modern Adaptations</h3>
-<p>Revival projects rarely copy historical designs exactly. Common adaptations include lining tank inlets to reduce silt, adding concrete spillways to earthen embankments, mapping recharge zones before siting structures and pairing rooftop harvesting with first-flush diverters that discard the dirtiest early rain. Some cities require rainwater harvesting in new buildings, a policy that echoes older household cisterns.</p>
+<p>Revival projects rarely copy historical designs exactly. Common adaptations include lining tank inlets to reduce silt, adding concrete spillways to earthen embankments, mapping recharge zones before siting structures and pairing rooftop harvesting with first flush diverters that discard the dirtiest early rain. Some cities require rainwater harvesting in new buildings, a policy that echoes older household cisterns.</p>
 
 <h3>Cautions</h3>
 <p>Not every revival succeeds. Upstream harvesting can reduce flows to downstream users, so benefits in one village may be losses in another. Romanticizing tradition can also hide past inequalities, such as caste, gender or class exclusions in who controlled water. Evaluations should ask who gains, who loses and who decides.</p>
@@ -167,7 +167,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Describe the water source, catchment and storage, and estimate seasonal inflows qualitatively.</li>
 <li>Map who uses the system and how rules allocate water and maintenance work.</li>
-<li>Identify threats such as nearby deep wells, siltation, land-use change or loss of members.</li>
+<li>Identify threats such as nearby deep wells, siltation, land use change or loss of members.</li>
 <li>Assess downstream and groundwater effects of expanding the system.</li>
 <li>Involve knowledge holders as partners, not only as sources of information.</li>
 </ol>
@@ -179,11 +179,11 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Indigenous water rights:</strong> legal or customary entitlements of Indigenous peoples to use and govern water, often grounded in prior occupation</li>
-<li><strong>Traditional ecological knowledge:</strong> accumulated, place-based understanding of ecosystems held and transmitted by Indigenous and local communities</li>
+<li><strong>Traditional ecological knowledge:</strong> accumulated, place based understanding of ecosystems held and transmitted by Indigenous and local communities</li>
 <li><strong>Legal pluralism:</strong> the coexistence of state law with customary or Indigenous legal systems governing the same resource</li>
 <li><strong>Free, prior and informed consent:</strong> the principle that Indigenous peoples must be able to approve or refuse projects affecting their lands and waters</li>
 <li><strong>Reserved water rights:</strong> rights recognized for lands set aside for Indigenous nations, with a priority date tied to the reservation</li>
-<li><strong>Co-management:</strong> shared decision making between state agencies and community or Indigenous institutions</li>
+<li><strong>Comanagement:</strong> shared decision making between state agencies and community or Indigenous institutions</li>
 </ul>
 
 <h3>Legal Recognition</h3>
@@ -195,14 +195,14 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Incompatible legal categories</td><td>State systems define rights as transferable volumes, while customary systems may define them as shared obligations</td></tr>
 <tr><td>Evidentiary burdens</td><td>Communities may be asked to prove historical use with documents that were never kept in written form</td></tr>
-<tr><td>Over-allocated basins</td><td>Recognizing senior Indigenous claims can threaten existing junior users, creating political resistance</td></tr>
+<tr><td>Over allocated basins</td><td>Recognizing senior Indigenous claims can threaten existing junior users, creating political resistance</td></tr>
 <tr><td>Funding models</td><td>Infrastructure finance favors large projects with agency owners over many small community structures</td></tr>
 <tr><td>Knowledge extraction</td><td>Research can record traditional knowledge without benefit sharing or community control</td></tr>
 </tbody>
 </table>
 
 <h3>Revitalization Strategies</h3>
-<p>Successful revitalization tends to pair physical repair with institutional strengthening: restoring a tank alongside reconstituting the user group that maintains it, or repairing a qanat while regulating new wells in its capture zone. Programs that pay communities for labor, protect customary allocation rules and avoid imposing standard designs generally show stronger long-term maintenance than externally built structures handed over at the end of a project.</p>
+<p>Successful revitalization tends to pair physical repair with institutional strengthening: restoring a tank alongside reconstituting the user group that maintains it, or repairing a qanat while regulating new wells in its capture zone. Programs that pay communities for labor, protect customary allocation rules and avoid imposing standard designs generally show stronger long term maintenance than externally built structures handed over at the end of a project.</p>
 
 <h3>Equity Considerations</h3>
 <p>Revitalization can reproduce internal inequalities if it restores historical rules without question. Women often carry water and manage household supply but may be excluded from decision bodies. Landless households may lose access when common ponds are reassigned. Good practice includes inclusive membership, transparent allocation and grievance mechanisms.</p>
@@ -210,7 +210,7 @@ const expansion: ModuleExpansion = {
 <h3>An Evaluation Framework</h3>
 <ol>
 <li>Clarify the rights landscape: customary, statutory, reserved and contested claims.</li>
-<li>Establish consent and benefit-sharing terms before documenting knowledge or building.</li>
+<li>Establish consent and benefit sharing terms before documenting knowledge or building.</li>
 <li>Assess hydrological effects across the catchment, including downstream users.</li>
 <li>Design institutions for maintenance, monitoring and dispute resolution.</li>
 <li>Measure outcomes for different groups, not just total water captured.</li>
@@ -227,7 +227,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Water balance closure:</strong> accounting for all inflows, outflows and storage changes so the budget adds up within uncertainty</li>
 <li><strong>Cascade system:</strong> a chain of linked tanks in which spill and seepage from one feeds the next downstream</li>
 <li><strong>Counterfactual baseline:</strong> an estimate of what would have happened without the intervention, needed to attribute effects</li>
-<li><strong>Coupled human-natural system:</strong> a system in which social and biophysical processes interact with feedbacks in both directions</li>
+<li><strong>Coupled human natural system:</strong> a system in which social and biophysical processes interact with feedbacks in both directions</li>
 <li><strong>Political ecology:</strong> a field that studies how power and politics shape access to and control over environmental resources</li>
 </ul>
 
@@ -236,10 +236,10 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Distributed hydrological models</td><td>Represent many small structures across a catchment</td><td>Need detailed data on structure geometry and soils</td></tr>
-<tr><td>Groundwater flow models</td><td>Quantify recharge and qanat capture zones</td><td>Uncertain aquifer parameters in data-poor regions</td></tr>
-<tr><td>Socio-hydrological models</td><td>Capture feedbacks between institutions and water</td><td>Hard to validate; stylized behavioral assumptions</td></tr>
-<tr><td>Agent-based models</td><td>Simulate rule following and cooperation among users</td><td>Sensitive to assumptions about individual behavior</td></tr>
-<tr><td>Remote sensing and historical imagery</td><td>Track tank surface area and land-use change over decades</td><td>Cannot directly observe groundwater</td></tr>
+<tr><td>Groundwater flow models</td><td>Quantify recharge and qanat capture zones</td><td>Uncertain aquifer parameters in data poor regions</td></tr>
+<tr><td>Socio hydrological models</td><td>Capture feedbacks between institutions and water</td><td>Hard to validate; stylized behavioral assumptions</td></tr>
+<tr><td>Agent based models</td><td>Simulate rule following and cooperation among users</td><td>Sensitive to assumptions about individual behavior</td></tr>
+<tr><td>Remote sensing and historical imagery</td><td>Track tank surface area and land use change over decades</td><td>Cannot directly observe groundwater</td></tr>
 </tbody>
 </table>
 
@@ -259,11 +259,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term paired monitoring of restored and unrestored catchments to estimate recharge effects.</li>
+<li>Long term paired monitoring of restored and unrestored catchments to estimate recharge effects.</li>
 <li>Coupled models linking qanat or spring flow to regional pumping and climate scenarios.</li>
 <li>Comparative institutional analysis of how legal recognition affects maintenance and equity.</li>
 <li>Climate resilience assessment of traditional systems under shifting rainfall seasonality.</li>
-<li>Ethical frameworks for co-producing and governing traditional water knowledge.</li>
+<li>Ethical frameworks for coproducing and governing traditional water knowledge.</li>
 </ol>
 `,
       },
@@ -276,17 +276,17 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Were people long ago clever with water?',
         MIDDLE_SCHOOL: 'What is a qanat?',
         HIGH_SCHOOL: 'What is an acequia?',
-        UNDERGRADUATE: 'Why are many traditional systems described as self-limiting?',
+        UNDERGRADUATE: 'Why are many traditional systems described as self limiting?',
         GRADUATE: 'What are Indigenous water rights?',
         PHD: 'What is traditional ecological knowledge?',
       },
       options: {
         ELEMENTARY: ['Yes, they invented smart ways to catch and share water', 'No, they never needed water', 'Water was invented recently', 'Only people today know about water'],
         MIDDLE_SCHOOL: ['An underground tunnel that carries groundwater downhill by gravity', 'A kind of fishing boat', 'A plastic water bottle', 'A swimming pool'],
-        HIGH_SCHOOL: ['A community-managed irrigation ditch system', 'A large modern dam', 'A city water fountain', 'A type of desert plant'],
+        HIGH_SCHOOL: ['A community managed irrigation ditch system', 'A large modern dam', 'A city water fountain', 'A type of desert plant'],
         UNDERGRADUATE: ['Their flow depends on natural recharge, so they cannot easily overdraw the source', 'They switch themselves off with electronic sensors', 'They never deliver any water in dry years', 'They are limited by government quotas only'],
         GRADUATE: ['Legal or customary entitlements of Indigenous peoples to use and govern water', 'Rights that apply only to bottled water companies', 'Rights created only by modern water markets', 'Rights that belong only to national governments'],
-        PHD: ['Place-based understanding of ecosystems held and passed on by Indigenous and local communities', 'Knowledge found only in textbooks', 'Knowledge with no value for science', 'Only the results of laboratory experiments'],
+        PHD: ['Place based understanding of ecosystems held and passed on by Indigenous and local communities', 'Knowledge found only in textbooks', 'Knowledge with no value for science', 'Only the results of laboratory experiments'],
       },
       correctIndex: 0,
       explanation: {
@@ -332,7 +332,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why did people share the work of cleaning ditches?',
         MIDDLE_SCHOOL: 'Why do qanats lose very little water to evaporation?',
         HIGH_SCHOOL: 'Why did many traditional systems decline in the twentieth century?',
-        UNDERGRADUATE: 'What is a common-pool resource?',
+        UNDERGRADUATE: 'What is a common pool resource?',
         GRADUATE: 'What does legal pluralism mean for water?',
         PHD: 'What is a cascade system of tanks?',
       },
@@ -349,7 +349,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'When neighbors work together and take turns, everyone gets the water they need.',
         MIDDLE_SCHOOL: 'Because the water flows in a tunnel underground, the desert sun cannot evaporate it.',
         HIGH_SCHOOL: 'Pumps made deep wells easy, governments took over water management and many young people moved away.',
-        UNDERGRADUATE: 'Groundwater and canals are classic common-pool resources that need rules to avoid overuse.',
+        UNDERGRADUATE: 'Groundwater and canals are classic common pool resources that need rules to avoid overuse.',
         GRADUATE: 'Legal pluralism describes overlapping state and customary systems governing the same water.',
         PHD: 'In a cascade, tanks are hydrologically linked, so changes upstream affect tanks downstream.',
       },
@@ -388,7 +388,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a stepwell?',
         MIDDLE_SCHOOL: 'Why do traditional systems need little energy?',
         HIGH_SCHOOL: 'What job does the mayordomo do in an acequia?',
-        UNDERGRADUATE: 'What does a first-flush diverter do in rooftop harvesting?',
+        UNDERGRADUATE: 'What does a first flush diverter do in rooftop harvesting?',
         GRADUATE: 'Why do externally built structures often decline after projects end?',
         PHD: 'What do qanat discharge records often indicate?',
       },
@@ -406,7 +406,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Water flows downhill by itself, and people do the building and cleaning.',
         HIGH_SCHOOL: 'The elected ditch boss schedules turns and helps organize the shared ditch cleaning.',
         UNDERGRADUATE: 'The first rain washes dust and debris off the roof, so diverting it keeps stored water cleaner.',
-        GRADUATE: 'Programs that strengthen user groups and protect customary rules show better long-term maintenance.',
+        GRADUATE: 'Programs that strengthen user groups and protect customary rules show better long term maintenance.',
         PHD: 'Because qanats drain by gravity, their flow responds to changes in the regional water table.',
       },
     },

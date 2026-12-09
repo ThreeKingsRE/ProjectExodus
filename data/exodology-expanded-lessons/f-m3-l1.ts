@@ -6,17 +6,17 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Understanding why people leave systems requires analyzing both the forces that push them out and the attractions that pull them toward alternatives. This dual-force model—borrowed from migration studies but adapted for Exodology—provides a framework for predicting, planning, and supporting system exits.
+    introduction: `Understanding why people leave systems requires analyzing both the forces that push them out and the attractions that pull them toward alternatives. This dual force model, borrowed from migration studies but adapted for Exodology, provides a framework for predicting, planning, and supporting system exits.
 
-The idea has a real history in migration studies. In the 1880s the geographer Ernst Georg Ravenstein proposed a set of "laws of migration" based on British census data. In 1966 the demographer Everett S. Lee published "A Theory of Migration" in the journal Demography, which is the work most often credited with the push-pull model. Lee sorted the forces behind any move into four groups: **factors associated with the area of origin**, **factors associated with the area of destination**, **intervening obstacles** that lie between the two (distance, cost, laws, lack of information), and **personal factors** that make the same conditions feel different to different people. He also pointed out that people usually know their place of origin far better than their destination, so decisions about a destination always involve some guesswork.
+The idea has a real history in migration studies. In the 1880s the geographer Ernst Georg Ravenstein proposed a set of "laws of migration" based on British census data. In 1966 the demographer Everett S. Lee published "A Theory of Migration" in the journal Demography, which is the work most often credited with the push pull model. Lee sorted the forces behind any move into four groups: **factors associated with the area of origin**, **factors associated with the area of destination**, **intervening obstacles** that lie between the two (distance, cost, laws, lack of information), and **personal factors** that make the same conditions feel different to different people. He also pointed out that people usually know their place of origin far better than their destination, so decisions about a destination always involve some guesswork.
 
 Exodology borrows this structure and applies it to systems rather than places. A person might leave a job, an industry, a religious community, a city, a utility grid or a food system. The same questions apply: what is pushing them away, what is drawing them toward something else, what stands in between, and how does their own situation shape the decision?
 
-This lesson builds the framework step by step. You will see how push and pull combine, how they fall into categories, why people often stay in systems that are clearly failing, and how practitioners can use the model without treating it as a precise formula. Keep in mind throughout that exit is only one possible response. Sometimes the better answer is to stay and press for change, and a good push-pull analysis should make that option visible too.`,
+This lesson builds the framework step by step. You will see how push and pull combine, how they fall into categories, why people often stay in systems that are clearly failing, and how practitioners can use the model without treating it as a precise formula. Keep in mind throughout that exit is only one possible response. Sometimes the better answer is to stay and press for change, and a good push pull analysis should make that option visible too.`,
 
     sections: [
       {
-        title: 'The Push-Pull Framework',
+        title: 'The Push Pull Framework',
         content: `Every exit decision involves two sets of forces:
 
 **Push Factors**: Conditions within the current system that make staying difficult, painful, or impossible. These are the "away from" motivations.
@@ -73,7 +73,7 @@ Strong pull factors make exit destinations viable. Without pull, exit becomes fl
 
 **Networks are a powerful form of pull.** Migration researchers have long observed that people tend to move where others they know have already gone, a pattern often called chain migration. The economist Paul Collier, in Exodus (2013), discusses how an established diaspora lowers the cost and risk of migrating for those who follow. The same applies to system exit: the first members of a new cooperative, community or profession make it far easier for the next ones by offering information, housing, introductions and reassurance.
 
-**Worked example, continued.** For the nurse, possible pulls include a nearby clinic with better staffing (economic and existential), a nurse-run cooperative home care agency (economic and political), or a move to a lower-cost town where a friend already works (social). Each pull is worth testing: what is the clinic's actual turnover? Is the cooperative financially stable? What is the friend's honest account?`
+**Worked example, continued.** For the nurse, possible pulls include a nearby clinic with better staffing (economic and existential), a nurse run cooperative home care agency (economic and political), or a move to a lower cost town where a friend already works (social). Each pull is worth testing: what is the clinic's actual turnover? Is the cooperative financially stable? What is the friend's honest account?`
       },
       {
         title: 'The Exit Threshold',
@@ -81,12 +81,12 @@ Strong pull factors make exit destinations viable. Without pull, exit becomes fl
 
 **Inertia**: The tendency to stay with the familiar, even when it's not optimal. Includes habit, comfort with known difficulties, and fear of unknown challenges.
 
-**Barriers**: Structural obstacles to exit—financial costs, legal restrictions, social ties, lack of alternatives, knowledge gaps.
+**Barriers**: Structural obstacles to exit, financial costs, legal restrictions, social ties, lack of alternatives, knowledge gaps.
 
 **Threshold Calculation**: Exit occurs when:
 (Push Factors) + (Pull Factors) > (Inertia) + (Barriers)
 
-This explains why people stay in clearly failing systems—not because they're unaware, but because the threshold hasn't been crossed.
+This explains why people stay in clearly failing systems, not because they're unaware, but because the threshold hasn't been crossed.
 
 **Read the formula as a picture, not a calculation.** No one can put exact numbers on fear, belonging or meaning, and the forces are not truly separate quantities that add up. The expression is a thinking aid: it reminds you to look at four things at once instead of one. It also matches Lee's structure closely. Push and pull correspond to Lee's origin and destination factors; barriers correspond to his intervening obstacles; and inertia is one of the personal factors that make some people stay where others would go.
 
@@ -98,11 +98,11 @@ This explains why people stay in clearly failing systems—not because they're u
       },
       {
         title: 'Implications for Exodology Practice',
-        content: `Understanding push-pull dynamics informs practice:
+        content: `Understanding push pull dynamics informs practice:
 
 **For those experiencing push**: Recognize that discomfort is valid data. Begin exploring alternatives before desperation forces hasty exits.
 
-**For those building alternatives**: Create genuine pull—not just escape hatches but destinations worth reaching.
+**For those building alternatives**: Create genuine pull, not just escape hatches but destinations worth reaching.
 
 **For advisors and stewards**: Assess both forces. Help people exit before push becomes overwhelming, and ensure pull factors are real, not illusory.
 
@@ -110,11 +110,11 @@ This explains why people stay in clearly failing systems—not because they're u
 
 Three cautions keep this framework honest:
 
-1. **Exit is not always the answer.** Hirschman showed that when the most capable and well-resourced members leave first, the people who remain can lose their strongest voices for reform. A push-pull analysis should always ask whether voice could work, and what leaving would mean for those who stay.
+1. **Exit is not always the answer.** Hirschman showed that when the most capable and well resourced members leave first, the people who remain can lose their strongest voices for reform. A push pull analysis should always ask whether voice could work, and what leaving would mean for those who stay.
 2. **Not everyone can respond to the same forces.** Lee's personal factors include resources, health, family responsibilities and stage of life. The same push that leads one household to move may trap another that cannot afford to leave. Practitioners should watch for people whose push is strong but whose barriers are higher still.
 3. **Avoid manufacturing push.** Deliberately making a system worse so that people will leave it is manipulation, not stewardship. The ethical role of an Exodology practitioner is to help people see their situation clearly and to build real alternatives, not to engineer desperation.
 
-With these cautions in place, the push-pull framework becomes a practical tool for asking good questions. The next three lessons look more closely at economic, social and cultural, and environmental drivers in turn.`
+With these cautions in place, the push pull framework becomes a practical tool for asking good questions. The next three lessons look more closely at economic, social and cultural, and environmental drivers in turn.`
       }
     ],
 
@@ -123,7 +123,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
       'Both forces fall into economic, environmental, social, political, and existential categories',
       'Exit occurs when push plus pull exceeds inertia plus barriers',
       'Effective Exodology addresses both forces strategically',
-      'The push-pull idea comes from migration studies, where Everett S. Lee distinguished origin factors, destination factors, intervening obstacles and personal factors',
+      'The push pull idea comes from migration studies, where Everett S. Lee distinguished origin factors, destination factors, intervening obstacles and personal factors',
       'Pull factors are often overestimated because people know their current system better than its alternatives',
       'The threshold formula is a thinking aid, not a calculation, and voice or reform may be better than exit'
     ],
@@ -134,7 +134,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
         title: 'Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States',
         year: 1970,
         publisher: 'Harvard University Press',
-        relevance: 'Sets out exit and voice as the two main responses to decline and shows how loyalty delays exit, a companion lens to push-pull analysis.',
+        relevance: 'Sets out exit and voice as the two main responses to decline and shows how loyalty delays exit, a companion lens to push pull analysis.',
         url: 'https://openlibrary.org/works/OL2745855W'
       },
       {
@@ -167,7 +167,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
     'Apply the push-pull framework to exit analysis',
     'Categorize exit motivations by type',
     'Calculate exit threshold factors',
-    'Use push-pull analysis in practice',
+    'Use push pull analysis in practice',
     'Describe the four groups of factors in Everett S. Lee\'s theory of migration and how they map onto system exit',
     'Explain why the threshold formula is a heuristic and when voice may be preferable to exit'
   ],

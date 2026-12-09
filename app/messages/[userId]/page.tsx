@@ -320,7 +320,7 @@ export default function ConversationPage({ params }: { params: Promise<{ userId:
                 </div>
                 <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[color-mix(in_srgb,var(--primary)_20%,var(--background))] text-theme-primary text-sm font-black">
                   <Zap className="w-4 h-4 animate-pulse" />
-                  REAL-TIME
+                  REAL TIME
                 </div>
               </div>
             </div>

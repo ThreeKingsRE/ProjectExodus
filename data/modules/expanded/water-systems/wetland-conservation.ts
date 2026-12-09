@@ -38,7 +38,7 @@ const expansion: ModuleExpansion = {
 <li>Stay on the path when you visit a wetland so plants and nests stay safe.</li>
 <li>Put trash in the bin so it never washes into ponds and marshes.</li>
 <li>Watch birds and frogs quietly, and draw what you see in a nature journal.</li>
-<li>Ask a grown-up if there is a wetland clean-up day you can join.</li>
+<li>Ask a grown up if there is a wetland clean up day you can join.</li>
 </ul>
 
 <h3>Think About It</h3>
@@ -74,7 +74,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Swamp</td><td>Trees and shrubs standing in water</td><td>Rivers and floods</td></tr>
 <tr><td>Bog</td><td>Spongy moss, acidic water</td><td>Mostly rain</td></tr>
 <tr><td>Fen</td><td>Sedges and grasses on peat</td><td>Groundwater seeping up</td></tr>
-<tr><td>Mangrove forest</td><td>Salt-tolerant trees on stilt-like roots</td><td>Ocean tides in warm regions</td></tr>
+<tr><td>Mangrove forest</td><td>Salt tolerant trees on stilt like roots</td><td>Ocean tides in warm regions</td></tr>
 </tbody>
 </table>
 
@@ -86,13 +86,13 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Wetland Ecosystem Services, Threats and Protection</h2>
-<p>For much of history, wetlands were seen as wasteland: mosquito-filled ground to be drained and put to "better" use. Science has overturned that view. Wetlands deliver a remarkable set of benefits relative to their size, and losing them carries real costs for flood safety, water quality, fisheries and the climate. This lesson looks at what wetlands do, why they are disappearing and how conservation works.</p>
+<p>For much of history, wetlands were seen as wasteland: mosquito filled ground to be drained and put to "better" use. Science has overturned that view. Wetlands deliver a remarkable set of benefits relative to their size, and losing them carries real costs for flood safety, water quality, fisheries and the climate. This lesson looks at what wetlands do, why they are disappearing and how conservation works.</p>
 
 <h3>The Services Wetlands Provide</h3>
 <ul>
 <li><strong>Flood attenuation:</strong> storing storm water and releasing it slowly, which lowers and delays flood peaks downstream</li>
 <li><strong>Water purification:</strong> trapping sediment and removing nutrients and some pollutants as water moves slowly through plants and soil</li>
-<li><strong>Denitrification:</strong> a process in which soil microbes convert nitrate into harmless nitrogen gas in low-oxygen conditions</li>
+<li><strong>Denitrification:</strong> a process in which soil microbes convert nitrate into harmless nitrogen gas in low oxygen conditions</li>
 <li><strong>Groundwater recharge:</strong> letting water soak down to refill aquifers in some wetland settings</li>
 <li><strong>Carbon storage:</strong> locking away plant material in waterlogged soils, where it decays very slowly</li>
 <li><strong>Shoreline protection:</strong> coastal marshes and mangroves reduce wave energy and erosion during storms</li>
@@ -108,7 +108,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Altered hydrology</td><td>Dams, levees and water diversions change the timing and amount of water</td></tr>
 <tr><td>Pollution</td><td>Excess nutrients cause algal blooms; toxic runoff harms wildlife</td></tr>
 <tr><td>Invasive species</td><td>Aggressive plants can crowd out native vegetation and change habitat</td></tr>
-<tr><td>Sea-level rise</td><td>Coastal marshes can drown if they cannot build up or move inland</td></tr>
+<tr><td>Sea level rise</td><td>Coastal marshes can drown if they cannot build up or move inland</td></tr>
 </tbody>
 </table>
 
@@ -172,7 +172,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Wetland Policy, Mitigation Banking and Valuation</h2>
-<p>Wetland conservation policy has to reconcile development pressure with ecosystem functions that markets historically ignored. Over recent decades, governments have experimented with regulatory permits, offset markets, payments for ecosystem services and protected-area designations. This lesson examines how these instruments work, what evidence suggests about their performance, and how valuation methods inform decisions about which wetlands to protect.</p>
+<p>Wetland conservation policy has to reconcile development pressure with ecosystem functions that markets historically ignored. Over recent decades, governments have experimented with regulatory permits, offset markets, payments for ecosystem services and protected area designations. This lesson examines how these instruments work, what evidence suggests about their performance, and how valuation methods inform decisions about which wetlands to protect.</p>
 
 <h3>Key Policy Concepts</h3>
 <ul>
@@ -180,8 +180,8 @@ const expansion: ModuleExpansion = {
 <li><strong>Mitigation hierarchy:</strong> the required order of avoiding impacts, minimizing them and then compensating for what remains</li>
 <li><strong>Compensatory mitigation:</strong> restoring, creating, enhancing or preserving wetlands to offset permitted losses</li>
 <li><strong>Mitigation banking:</strong> a system in which a third party restores wetlands in advance and sells the resulting credits to developers</li>
-<li><strong>In-lieu fee program:</strong> an arrangement where permittees pay a fee to an agency or nonprofit that later carries out mitigation</li>
-<li><strong>Total economic value:</strong> a framework that sums direct use, indirect use and non-use values of an ecosystem</li>
+<li><strong>In lieu fee program:</strong> an arrangement where permittees pay a fee to an agency or nonprofit that later carries out mitigation</li>
+<li><strong>Total economic value:</strong> a framework that sums direct use, indirect use and nonuse values of an ecosystem</li>
 </ul>
 
 <h3>How Mitigation Banking Works</h3>
@@ -190,25 +190,25 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Permittee-responsible mitigation</td><td>Can be near the impact site</td><td>Historically high failure rates, weak follow-up</td></tr>
+<tr><td>Permittee responsible mitigation</td><td>Can be near the impact site</td><td>Historically high failure rates, weak follow up</td></tr>
 <tr><td>Mitigation banks</td><td>Work completed in advance, professional management</td><td>Spatial mismatch, functional equivalence questions</td></tr>
-<tr><td>In-lieu fee programs</td><td>Pools funds for strategic projects</td><td>Delays between impact and compensation</td></tr>
-<tr><td>Preservation credits</td><td>Protects high-quality existing wetlands</td><td>Adds no new area, so net loss can still occur</td></tr>
+<tr><td>In lieu fee programs</td><td>Pools funds for strategic projects</td><td>Delays between impact and compensation</td></tr>
+<tr><td>Preservation credits</td><td>Protects high quality existing wetlands</td><td>Adds no new area, so net loss can still occur</td></tr>
 </tbody>
 </table>
 
 <h3>Valuing Wetlands</h3>
-<p>Valuation helps make the hidden contributions of wetlands visible in cost-benefit analysis. Common methods include avoided-cost approaches (for example, estimating flood damages or treatment costs that a wetland prevents), market prices for fisheries or products, hedonic pricing based on property values, and stated-preference surveys for non-use values such as the existence of rare species. Benefit transfer, which borrows values from studies of other sites, is widely used but can misrepresent local conditions. Valuation is a decision aid, not a substitute for ecological judgment: some functions resist monetization, and cultural or spiritual values held by Indigenous and local communities may be poorly captured by willingness-to-pay measures.</p>
+<p>Valuation helps make the hidden contributions of wetlands visible in cost benefit analysis. Common methods include avoided cost approaches (for example, estimating flood damages or treatment costs that a wetland prevents), market prices for fisheries or products, hedonic pricing based on property values, and stated preference surveys for nonuse values such as the existence of rare species. Benefit transfer, which borrows values from studies of other sites, is widely used but can misrepresent local conditions. Valuation is a decision aid, not a substitute for ecological judgment: some functions resist monetization, and cultural or spiritual values held by Indigenous and local communities may be poorly captured by willingness to pay measures.</p>
 
 <h3>Governance and Equity</h3>
-<p>Wetland losses and gains are rarely distributed evenly. When an urban wetland is filled and compensated by a rural bank, flood protection and green space may shift away from the neighborhoods that lost them. Strong programs use watershed-based siting, require functional assessments, track outcomes publicly and involve affected communities. Recognizing Indigenous rights and customary use is increasingly part of credible wetland governance internationally.</p>
+<p>Wetland losses and gains are rarely distributed evenly. When an urban wetland is filled and compensated by a rural bank, flood protection and green space may shift away from the neighborhoods that lost them. Strong programs use watershed based siting, require functional assessments, track outcomes publicly and involve affected communities. Recognizing Indigenous rights and customary use is increasingly part of credible wetland governance internationally.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Has the mitigation hierarchy been applied rigorously, with avoidance seriously considered?</li>
 <li>Are credits based on functions, not only area?</li>
 <li>Is compensation sited within the same watershed and near affected communities?</li>
-<li>Are performance standards, monitoring and long-term funding secured?</li>
+<li>Are performance standards, monitoring and long term funding secured?</li>
 <li>Do valuation results inform, rather than replace, ecological and social judgment?</li>
 </ol>
 `,
@@ -221,20 +221,20 @@ const expansion: ModuleExpansion = {
 <li><strong>Blue carbon:</strong> carbon captured and stored by coastal ecosystems such as salt marshes, mangroves and seagrass meadows</li>
 <li><strong>Radiative balance:</strong> the net climate effect of a wetland once carbon dioxide uptake is weighed against methane and nitrous oxide emissions</li>
 <li><strong>Eddy covariance:</strong> a micrometeorological technique that measures gas exchange between ecosystems and the atmosphere from tower-mounted sensors</li>
-<li><strong>Vertical accretion:</strong> the build-up of a marsh surface through sediment deposition and root growth, allowing it to keep pace with sea level</li>
+<li><strong>Vertical accretion:</strong> the build up of a marsh surface through sediment deposition and root growth, allowing it to keep pace with sea level</li>
 <li><strong>Coastal squeeze:</strong> the loss of intertidal habitat when rising seas push wetlands landward against barriers such as seawalls or development</li>
 <li><strong>Additionality:</strong> the requirement that a carbon benefit would not have occurred without the intervention being credited</li>
 </ul>
 
 <h3>Carbon Dynamics</h3>
-<p>Waterlogging slows decomposition, so wetlands accumulate organic carbon over centuries to millennia. Drainage reverses this: exposed peat oxidizes and can become a persistent carbon source, and drained peatlands are prone to fire and subsidence. In coastal systems, sulfate in seawater supports sulfate-reducing microbes that outcompete methanogens, so salt marshes and mangroves typically emit little methane, strengthening their net climate benefit. Freshwater wetlands present a harder accounting problem, because methane is a much stronger greenhouse gas than carbon dioxide over short time horizons. Whether a given wetland is a net warming or cooling influence depends on the time horizon and metric used, which remains an active methodological debate.</p>
+<p>Waterlogging slows decomposition, so wetlands accumulate organic carbon over centuries to millennia. Drainage reverses this: exposed peat oxidizes and can become a persistent carbon source, and drained peatlands are prone to fire and subsidence. In coastal systems, sulfate in seawater supports sulfate reducing microbes that outcompete methanogens, so salt marshes and mangroves typically emit little methane, strengthening their net climate benefit. Freshwater wetlands present a harder accounting problem, because methane is a much stronger greenhouse gas than carbon dioxide over short time horizons. Whether a given wetland is a net warming or cooling influence depends on the time horizon and metric used, which remains an active methodological debate.</p>
 
 <table>
 <thead><tr><th>Measurement approach</th><th>What it captures</th><th>Main limitations</th></tr></thead>
 <tbody>
-<tr><td>Soil coring and dating</td><td>Long-term carbon accumulation rates</td><td>Spatial heterogeneity, dating uncertainty</td></tr>
-<tr><td>Static chambers</td><td>Plot-scale gas fluxes</td><td>Disturbance artifacts, sparse sampling in time</td></tr>
-<tr><td>Eddy covariance towers</td><td>Continuous ecosystem-scale fluxes</td><td>Footprint assumptions, gaps, cost</td></tr>
+<tr><td>Soil coring and dating</td><td>Long term carbon accumulation rates</td><td>Spatial heterogeneity, dating uncertainty</td></tr>
+<tr><td>Static chambers</td><td>Plot scale gas fluxes</td><td>Disturbance artifacts, sparse sampling in time</td></tr>
+<tr><td>Eddy covariance towers</td><td>Continuous ecosystem scale fluxes</td><td>Footprint assumptions, gaps, cost</td></tr>
 <tr><td>Remote sensing and models</td><td>Regional extent and change</td><td>Difficulty detecting inundation under vegetation</td></tr>
 </tbody>
 </table>
@@ -242,8 +242,8 @@ const expansion: ModuleExpansion = {
 <h3>Restoration Ecology Debates</h3>
 <p>Restored wetlands often recover vegetation cover relatively quickly but lag in soil carbon, nutrient cycling and biodiversity for decades. Researchers debate whether restoration targets should aim at historical reference conditions or at novel configurations suited to changed hydrology and climate. Trajectory studies question the assumption of predictable succession toward reference states, and there is ongoing work on how to define functional equivalence for offset programs. The persistence of benefits, especially carbon, matters for crediting: if a restored marsh later drowns or burns, previously credited carbon can be released.</p>
 
-<h3>Coastal Wetlands and Sea-Level Rise</h3>
-<p>Marsh survival depends on feedbacks between inundation, plant productivity and sediment trapping. Models of marsh elevation dynamics suggest many marshes can keep pace with moderate rates of rise where sediment supply is adequate, but sediment-starved systems and those blocked from migrating inland are more vulnerable. Predicting thresholds of collapse requires coupling hydrodynamics, sediment transport and vegetation response, and the uncertainty in these feedbacks remains large. Conservation planning increasingly focuses on protecting migration corridors upland of today's marshes.</p>
+<h3>Coastal Wetlands and Sea Level Rise</h3>
+<p>Marsh survival depends on feedbacks between inundation, plant productivity and sediment trapping. Models of marsh elevation dynamics suggest many marshes can keep pace with moderate rates of rise where sediment supply is adequate, but sediment starved systems and those blocked from migrating inland are more vulnerable. Predicting thresholds of collapse requires coupling hydrodynamics, sediment transport and vegetation response, and the uncertainty in these feedbacks remains large. Conservation planning increasingly focuses on protecting migration corridors upland of today's marshes.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -256,10 +256,10 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Improved remote sensing of inundation and wetland extent beneath vegetation canopies.</li>
-<li>Process-based models linking hydroperiod, redox chemistry and greenhouse gas fluxes.</li>
-<li>Long-term studies of restored wetland trajectories against reference sites.</li>
+<li>Process based models linking hydroperiod, redox chemistry and greenhouse gas fluxes.</li>
+<li>Long term studies of restored wetland trajectories against reference sites.</li>
 <li>Methods to incorporate Indigenous and local ecological knowledge into monitoring and management.</li>
-<li>Integrated assessments of wetlands within nature-based flood and coastal defense portfolios.</li>
+<li>Integrated assessments of wetlands within nature based flood and coastal defense portfolios.</li>
 </ol>
 `,
       },
@@ -310,7 +310,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['They mean exactly the same thing', 'Conservation protects working wetlands; restoration repairs damaged ones', 'Restoration means draining a wetland', 'Conservation means building new wetlands'],
         UNDERGRADUATE: ['The age of the oldest tree in the wetland', 'The seasonal pattern of water depth, duration and frequency of flooding', 'The time it takes to get a permit', 'The number of bird species present'],
         GRADUATE: ['Compensate, then minimize, then avoid', 'Avoid, then minimize, then compensate', 'Minimize only', 'Compensate first and skip avoidance'],
-        PHD: ['Salt water kills all plants', 'Sulfate-reducing microbes outcompete methane-producing microbes', 'Tides add oxygen to all soils', 'Salt marshes store no carbon'],
+        PHD: ['Salt water kills all plants', 'Sulfate reducing microbes outcompete methane producing microbes', 'Tides add oxygen to all soils', 'Salt marshes store no carbon'],
       },
       correctIndex: 1,
       explanation: {
@@ -336,7 +336,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Pollution', 'Draining', 'Conservation', 'Paving'],
         MIDDLE_SCHOOL: ['Ocean tides', 'Hot springs', 'Mostly rain', 'Melting glaciers only'],
         HIGH_SCHOOL: ['Adding nitrogen fertilizer to fields', 'Turning water into ice', 'Microbes converting nitrate into harmless nitrogen gas', 'Plants making oxygen'],
-        UNDERGRADUATE: ['Water contains no oxygen at all', 'Plants remove it through their leaves', 'Oxygen moves into water-filled soil far more slowly than through air', 'Wetland soils are made of metal'],
+        UNDERGRADUATE: ['Water contains no oxygen at all', 'Plants remove it through their leaves', 'Oxygen moves into water filled soil far more slowly than through air', 'Wetland soils are made of metal'],
         GRADUATE: ['Banks always restore more area than is lost', 'Banks are too close to impact sites', 'Credits may not match the specific functions lost and can move benefits away from affected communities', 'Banks never sell credits'],
         PHD: ['Seawater freezing in winter', 'Marshes growing too fast', 'Loss of intertidal habitat when rising seas push wetlands against barriers like seawalls', 'Waves squeezing sand into rocks'],
       },
@@ -344,9 +344,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Protecting a natural place so it stays healthy is called conservation.',
         MIDDLE_SCHOOL: 'Bogs are fed mostly by rain, which is why their water is low in nutrients and acidic.',
-        HIGH_SCHOOL: 'In low-oxygen wetland soils, microbes turn nitrate into nitrogen gas, removing it from the water.',
+        HIGH_SCHOOL: 'In low oxygen wetland soils, microbes turn nitrate into nitrogen gas, removing it from the water.',
         UNDERGRADUATE: 'Oxygen diffuses very slowly through water, so microbes use it up quickly and turn to other chemicals.',
-        GRADUATE: 'Area-based credits and distant bank sites can miss specific functions and shift benefits between communities.',
+        GRADUATE: 'Area based credits and distant bank sites can miss specific functions and shift benefits between communities.',
         PHD: 'When wetlands cannot migrate inland because of development or seawalls, rising seas shrink them.',
       },
     },
@@ -366,7 +366,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A law that requires draining wetlands', 'A tax on frogs', 'A road built through a marsh', 'An agreement where landowners give up the right to drain or develop their land'],
         UNDERGRADUATE: ['The color of their flowers', 'The number of visitors they get', 'Who owns them', 'How water arrives and moves through them'],
         GRADUATE: ['It is too expensive to use', 'It is illegal in most countries', 'It always overvalues wetlands', 'Values borrowed from other sites may misrepresent local conditions'],
-        PHD: ['The age of peat layers', 'The salt content of seawater', 'The height of marsh plants', 'Continuous ecosystem-scale gas exchange with the atmosphere'],
+        PHD: ['The age of peat layers', 'The salt content of seawater', 'The height of marsh plants', 'Continuous ecosystem scale gas exchange with the atmosphere'],
       },
       correctIndex: 3,
       explanation: {

@@ -66,7 +66,7 @@ export default function EmergingTechPage() {
                     This page covers five areas that get a lot of attention: carbon capture, batteries, green hydrogen, indoor farming and AI. Some are already in use. Others are still expensive or unproven at scale. Costs and project plans change quickly, so check the sources under each section before quoting a figure.
                   </p>
                   <p>
-                    A 2018 report by the Global Commission on the Economy and Climate estimated that bold climate action could create <span className="font-bold text-[var(--foreground)]">over 65 million new low-carbon jobs</span> in 2030 and deliver <span className="font-bold text-[var(--foreground)]">$26 trillion</span> in economic benefits through 2030. These are projections, not results.
+                    A 2018 report by the Global Commission on the Economy and Climate estimated that bold climate action could create <span className="font-bold text-[var(--foreground)]">over 65 million new low carbon jobs</span> in 2030 and deliver <span className="font-bold text-[var(--foreground)]">$26 trillion</span> in economic benefits through 2030. These are projections, not results.
                   </p>
                 </div>
 
@@ -118,7 +118,7 @@ export default function EmergingTechPage() {
                       <span className="font-bold text-[var(--foreground)]">Climeworks&apos; Orca plant</span> in Iceland (2021) was designed to capture up to <span className="font-bold">4,000 tons of CO₂ a year</span>. The CO₂ is injected into basalt, where most of it turns to rock within about two years.
                     </p>
                     <p>
-                      Its larger <span className="font-bold text-[var(--foreground)]">Mammoth plant</span> (2024) is designed for up to <span className="font-bold">36,000 tons a year</span>. The company aims for megaton-scale capture by 2030.
+                      Its larger <span className="font-bold text-[var(--foreground)]">Mammoth plant</span> (2024) is designed for up to <span className="font-bold">36,000 tons a year</span>. The company aims for megaton scale capture by 2030.
                     </p>
                     <p className="text-theme-primary font-bold">
                       Direct air capture still costs several hundred dollars per ton. Many companies aim for about $100 per ton.
@@ -129,7 +129,7 @@ export default function EmergingTechPage() {
 
               <Card className="border-4 border-theme-accent">
                 <CardContent className="p-8">
-                  <h3 className="text-2xl font-black mb-4 text-theme-accent">Point-Source Capture</h3>
+                  <h3 className="text-2xl font-black mb-4 text-theme-accent">Point Source Capture</h3>
                   <div className="space-y-4 text-base font-medium text-theme-muted">
                     <p>
                       <span className="font-bold text-[var(--foreground)]">Petra Nova</span> (Texas) captured CO₂ from part of a coal plant&apos;s exhaust starting in 2017. It was shut down in 2020 when oil prices fell and restarted in 2023, which shows how much these projects depend on economics.
@@ -138,7 +138,7 @@ export default function EmergingTechPage() {
                       <span className="font-bold text-[var(--foreground)]">Occidental</span>, which bought Carbon Engineering in 2023, is building a large direct air capture plant in Texas called Stratos.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      The IEA&apos;s net-zero scenario relies on capturing billions of tons of CO₂ a year by 2050.
+                      The IEA&apos;s net zero scenario relies on capturing billions of tons of CO₂ a year by 2050.
                     </p>
                   </div>
                 </CardContent>
@@ -164,7 +164,7 @@ export default function EmergingTechPage() {
                     url: "https://climeworks.com/news/mammoth-dac-plant"
                   },
                   {
-                    title: "The Role of CCUS in Low-Carbon Power Systems",
+                    title: "The Role of CCUS in Low Carbon Power Systems",
                     author: "International Energy Agency",
                     organization: "IEA CCUS Report",
                     year: 2020,
@@ -195,11 +195,11 @@ export default function EmergingTechPage() {
               <Card className="border-4 border-theme-primary">
                 <CardContent className="p-8">
                   <div className="text-4xl mb-4">🔋</div>
-                  <h3 className="text-xl font-black mb-4 text-theme-primary">SOLID-STATE BATTERIES</h3>
+                  <h3 className="text-xl font-black mb-4 text-theme-primary">SOLID STATE BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p>Companies such as <span className="font-bold text-[var(--foreground)]">QuantumScape</span> and Toyota are developing them</p>
-                    <p>Could hold <span className="font-bold">more energy per kilogram</span> than today&apos;s lithium-ion cells and charge faster</p>
-                    <p className="text-theme-primary font-bold">Not yet in mass-market cars as of 2024</p>
+                    <p>Could hold <span className="font-bold">more energy per kilogram</span> than today&apos;s lithium ion cells and charge faster</p>
+                    <p className="text-theme-primary font-bold">Not yet in mass market cars as of 2024</p>
                   </div>
                 </CardContent>
               </Card>
@@ -207,11 +207,11 @@ export default function EmergingTechPage() {
               <Card className="border-4 border-theme-accent">
                 <CardContent className="p-8">
                   <div className="text-4xl mb-4">🧂</div>
-                  <h3 className="text-xl font-black mb-4 text-theme-accent">SODIUM-ION BATTERIES</h3>
+                  <h3 className="text-xl font-black mb-4 text-theme-accent">SODIUM ION BATTERIES</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
-                    <p><span className="font-bold text-[var(--foreground)]">CATL</span> launched commercial sodium-ion cells: <span className="font-bold">160 Wh/kg energy density</span></p>
-                    <p>Uses <span className="font-bold">cheaper, more common materials</span> than lithium-ion, but stores less energy per kilogram</p>
-                    <p className="text-theme-accent font-bold">Suited to grid storage and low-cost cars</p>
+                    <p><span className="font-bold text-[var(--foreground)]">CATL</span> launched commercial sodium ion cells: <span className="font-bold">160 Wh/kg energy density</span></p>
+                    <p>Uses <span className="font-bold">cheaper, more common materials</span> than lithium ion, but stores less energy per kilogram</p>
+                    <p className="text-theme-accent font-bold">Suited to grid storage and low cost cars</p>
                   </div>
                 </CardContent>
               </Card>
@@ -312,15 +312,15 @@ export default function EmergingTechPage() {
                 <div className="space-y-4 text-lg font-medium text-theme-muted">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--foreground)]">Today (2024):</span>
-                    <span className="text-2xl font-black text-theme-secondary">$4-6/kg</span>
+                    <span className="text-2xl font-black text-theme-secondary">$4 to 6/kg</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--foreground)]">2030 Target:</span>
-                    <span className="text-2xl font-black text-theme-primary">$1-2/kg</span>
+                    <span className="text-2xl font-black text-theme-primary">$1 to 2/kg</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-[var(--foreground)]">Price Competitive with:</span>
-                    <span className="font-bold">Grey hydrogen ($1-2/kg) + carbon tax</span>
+                    <span className="font-bold">Grey hydrogen ($1 to 2/kg) + carbon tax</span>
                   </div>
                 </div>
                 <p className="mt-6 text-sm font-bold text-theme-muted">
@@ -384,10 +384,10 @@ export default function EmergingTechPage() {
                       Indoor farms such as <span className="font-bold text-[var(--foreground)]">AeroFarms</span> (New Jersey) grow leafy greens in stacked trays under LED light. They use <span className="font-bold">much less water and land</span> than field farms, by the companies&apos; own figures.
                     </p>
                     <p>
-                      They can grow <span className="font-bold">year-round near cities</span>, but electricity for lighting is expensive. AeroFarms filed for bankruptcy in 2023, and other indoor farm companies have struggled too.
+                      They can grow <span className="font-bold">year round near cities</span>, but electricity for lighting is expensive. AeroFarms filed for bankruptcy in 2023, and other indoor farm companies have struggled too.
                     </p>
                     <p className="text-theme-primary font-bold">
-                      Best suited to fast-growing greens and herbs, not staple crops.
+                      Best suited to fast growing greens and herbs, not staple crops.
                     </p>
                   </div>
                 </CardContent>
@@ -404,7 +404,7 @@ export default function EmergingTechPage() {
                       Farm software such as <span className="font-bold text-[var(--foreground)]">Climate FieldView</span> combines satellite images and field data to help plan planting, watering and fertilizer.
                     </p>
                     <p className="text-theme-accent font-bold">
-                      Self-driving tractors are being tested to reduce labor needs.
+                      Self driving tractors are being tested to reduce labor needs.
                     </p>
                   </div>
                 </CardContent>
@@ -489,7 +489,7 @@ export default function EmergingTechPage() {
                   <h3 className="text-xl font-black mb-4 text-theme-secondary">Climate Modeling</h3>
                   <div className="space-y-3 text-sm font-medium text-theme-muted">
                     <p><span className="font-bold text-[var(--foreground)]">Microsoft&apos;s AI for Earth</span> program (2017) committed $50 million over five years to AI projects on climate and nature</p>
-                    <p>Machine-learning weather models such as Google DeepMind&apos;s GraphCast (2023) have <span className="font-bold">matched or beaten</span> traditional forecasts on many measures</p>
+                    <p>Machine learning weather models such as Google DeepMind&apos;s GraphCast (2023) have <span className="font-bold">matched or beaten</span> traditional forecasts on many measures</p>
                     <p className="text-theme-secondary font-bold">Satellite images and AI can flag new deforestation within days</p>
                   </div>
                 </CardContent>
@@ -544,9 +544,9 @@ export default function EmergingTechPage() {
             <h2 className="text-5xl font-black text-center mb-16 text-[var(--foreground)]">OTHER AREAS TO READ ABOUT</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { icon: Recycle, title: 'Circular Economy Tech', desc: 'Chemical recycling, bio-plastics' },
+                { icon: Recycle, title: 'Circular Economy Tech', desc: 'Chemical recycling, bio plastics' },
                 { icon: Car, title: 'Clean Transportation', desc: 'EVs, hydrogen trucks, SAF' },
-                { icon: Sun, title: 'Next-Gen Solar', desc: 'Perovskites, tandem cells' },
+                { icon: Sun, title: 'Next Gen Solar', desc: 'Perovskites, tandem cells' },
                 { icon: Wind, title: 'Offshore Wind', desc: 'Floating turbines, 15+ MW units' },
               ].map((item, i) => (
                 <Card key={i} className="border-4 border-theme-accent hover:scale-105 transition-transform cursor-pointer">

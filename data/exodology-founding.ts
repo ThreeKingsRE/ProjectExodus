@@ -24,7 +24,7 @@ Where reform asks how a system can be improved from within, and collapse studies
 
 The scope of Exodology encompasses:
 • The conditions under which exit, rather than reform, is the appropriate response
-• The dependencies and lock-in that make exit difficult
+• The dependencies and lock in that make exit difficult
 • The design of alternatives that make exit possible
 • The ethical duties owed to those who leave and to those who stay
 • The practical skills required to plan, guide and steward exit at every scale`
@@ -50,7 +50,7 @@ The scope of Exodology encompasses:
       content: `Exodology builds upon insights from:
 • Systems theory and complexity science
 • Transition studies and sociotechnical systems research
-• Resilience thinking and social-ecological systems
+• Resilience thinking and social ecological systems
 • Political economy and institutional analysis
 • Social movement studies and collective action theory
 • Innovation studies and technological change
@@ -173,10 +173,10 @@ export const exodologyTimeline = {
     {
       name: 'Conceptual Development',
       period: '1980s-1990s',
-      description: 'Ideas about lock-in, leverage and sustainable development that Exodology uses.',
+      description: 'Ideas about lock in, leverage and sustainable development that Exodology uses.',
       events: [
         { year: 1987, title: 'Brundtland Report', description: 'Our Common Future defines sustainable development, framing need for systemic change.' },
-        { year: 1989, title: 'Increasing Returns and Lock-in', description: 'Brian Arthur shows how positive feedback creates path dependence and technological lock-in.' },
+        { year: 1989, title: 'Increasing Returns and Lock in', description: 'Brian Arthur shows how positive feedback creates path dependence and technological lock in.' },
         { year: 1992, title: 'Innovation Systems', description: 'The book "National Systems of Innovation," edited by Bengt-Åke Lundvall, links technological change to the institutions around it.' },
         { year: 1992, title: 'Earth Summit', description: 'Rio Conference establishes global sustainability governance framework.' },
         { year: 1999, title: 'Leverage Points', description: 'Donella Meadows identifies twelve leverage points for system change, from parameters to paradigms.' }
@@ -187,18 +187,18 @@ export const exodologyTimeline = {
       period: '2000s-2010s',
       description: 'Transition studies takes shape as a field with its own frameworks.',
       events: [
-        { year: 2000, title: 'Carbon Lock-in Concept', description: 'Gregory Unruh explains why energy systems resist change through techno-institutional lock-in.' },
+        { year: 2000, title: 'Carbon Lock in Concept', description: 'Gregory Unruh explains why energy systems resist change through techno institutional lock in.' },
         { year: 2002, title: 'Panarchy Framework', description: 'Gunderson and Holling publish on panarchy, integrating adaptive cycles across scales.' },
-        { year: 2002, title: 'Multi-Level Perspective', description: 'Frank Geels introduces MLP, providing core framework for analyzing sociotechnical transitions.' },
+        { year: 2002, title: 'Multi Level Perspective', description: 'Frank Geels introduces MLP, providing core framework for analyzing sociotechnical transitions.' },
         { year: 2007, title: 'Transition Pathways Typology', description: 'Geels and Schot identify four distinct transition pathway patterns.' },
         { year: 2010, title: 'Transition Management', description: 'Derk Loorbach systematizes transition management as governance approach.' },
-        { year: 2015, title: 'Paris Agreement', description: 'Global climate accord creates framework requiring large-scale system transitions.' }
+        { year: 2015, title: 'Paris Agreement', description: 'Global climate accord creates framework requiring large scale system transitions.' }
       ]
     },
     {
       name: 'Founding',
       period: 'Today',
-      description: 'Exodology is proposed as a new field on Projxodus, a small student-run project.',
+      description: 'Exodology is proposed as a new field on Projxodus, a small student run project.',
       events: [
         { year: 'Now', title: 'First Courses on Projxodus', description: 'Projxodus publishes free Exodology courses (EXO 101, 201 and 301), a draft charter and certificates of completion. No university recognizes the field yet.' }
       ]
@@ -297,7 +297,7 @@ export const exodologyEthics = {
 
 2. **Seek Creative Solutions**: Look for approaches that honor multiple principles rather than trading them off.
 
-3. **Prioritize the Vulnerable**: When trade-offs are unavoidable, give priority to protecting those with less power.
+3. **Prioritize the Vulnerable**: When trade offs are unavoidable, give priority to protecting those with less power.
 
 4. **Ensure Process Legitimacy**: Use inclusive processes to navigate difficult choices.
 
@@ -311,7 +311,7 @@ export const exodologyEthics = {
 • **Review**: Asking qualified people to check their work
 • **Community Feedback**: Asking affected communities what they think, and listening
 • **Existing Rules**: Following the professional and legal standards that already apply to their work
-• **Self-Reflection**: Checking their own practice against these guidelines
+• **Self Reflection**: Checking their own practice against these guidelines
 • **Case Notes**: Writing down ethical problems they meet so others can learn from them`
   }
 }
@@ -337,7 +337,7 @@ export const exodologyStyleGuide = {
     },
     {
       title: 'Key Terminology',
-      content: `Most of these terms come from transition studies, especially Frank Geels's multi-level perspective (2002). Use them consistently:
+      content: `Most of these terms come from transition studies, especially Frank Geels's multilevel perspective (2002). Use them consistently:
 
 **Transition**: Fundamental transformation of a system from one stable configuration to another (not merely incremental change)
 
@@ -349,7 +349,7 @@ export const exodologyStyleGuide = {
 
 **Landscape**: Broader contextual factors that influence but are largely outside the control of regime actors
 
-**Lock-in**: Condition where systems resist change due to accumulated advantages and interdependencies
+**Lock in**: Condition where systems resist change due to accumulated advantages and interdependencies
 
 **Catalyst**: Event or condition that triggers or accelerates transition dynamics
 
@@ -362,7 +362,7 @@ export const exodologyStyleGuide = {
 1. **Cite Foundational Works**: Reference the theoretical foundations on which analysis builds
 2. **Ground in Cases**: Support claims with evidence from documented transition cases
 3. **Acknowledge Debates**: Represent contending perspectives fairly
-4. **Credit Appropriately**: Recognize intellectual debts, including to non-academic sources
+4. **Credit Appropriately**: Recognize intellectual debts, including to nonacademic sources
 5. **Follow Standard Formats**: Use consistent citation formatting (APA, Chicago, or publication standard)
 
 When you use an Exodology framework, also cite the older work it comes from.`
@@ -386,11 +386,11 @@ Case studies should be explicit about data sources, analytical methods, and inte
 
 **Figures and Tables**: Include visual representations of system dynamics, timelines, and stakeholder maps where helpful
 
-**Length**: Vary by purpose—brief for teaching cases, comprehensive for research case studies
+**Length**: Vary by purpose, brief for teaching cases, comprehensive for research case studies
 
 **Abstract**: Include structured abstract for longer works (context, methods, findings, implications)
 
-**Keywords**: Identify 5-7 keywords using Exodological terminology for discoverability`
+**Keywords**: Identify 5 to 7 keywords using Exodological terminology for discoverability`
     },
     {
       title: 'Avoiding Common Errors',
@@ -422,13 +422,13 @@ export const exodologyCorePrinciples = [
     number: 2,
     name: 'Non-Linearity',
     short: 'Change is rarely smooth',
-    description: 'Recognize that transitions involve thresholds, feedback loops, and emergent dynamics that defy simple cause-effect reasoning.'
+    description: 'Recognize that transitions involve thresholds, feedback loops, and emergent dynamics that defy simple cause effect reasoning.'
   },
   {
     number: 3,
     name: 'Path Dependence',
     short: 'History matters',
-    description: 'Acknowledge that past decisions constrain future possibilities through lock-in, infrastructure, and institutional memory.'
+    description: 'Acknowledge that past decisions constrain future possibilities through lock in, infrastructure, and institutional memory.'
   },
   {
     number: 4,

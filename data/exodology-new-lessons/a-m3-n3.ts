@@ -29,30 +29,30 @@ Mixing all streams into one pipe, as conventional plumbing does, is convenient b
       },
       {
         title: 'Greywater Reuse Design',
-        content: `The most common and lowest-risk use of greywater is **subsurface irrigation** of plants, especially trees, shrubs and perennials. Widely taught design principles include:
+        content: `The most common and lowest risk use of greywater is **subsurface irrigation** of plants, especially trees, shrubs and perennials. Widely taught design principles include:
 
-- **Do not store untreated greywater.** Within about a day it can turn anaerobic and foul-smelling as bacteria multiply. Simple systems send it straight to the landscape.
+- **Do not store untreated greywater.** Within about a day it can turn anaerobic and foul smelling as bacteria multiply. Simple systems send it straight to the landscape.
 - **Keep it below the surface.** Discharging into mulch basins or under a layer of wood chips prevents people and pets from contacting it and lets soil organisms break down organic matter.
 - **Avoid spraying.** Sprinklers create aerosols that can carry bacteria. Drip systems for greywater need filtration and frequent maintenance.
-- **Do not irrigate the edible parts of root crops or leafy greens** that are eaten raw. Fruit trees are a common, lower-risk choice.
-- **Choose compatible products.** Many soaps and detergents contain salts or boron that build up in soil and harm plants. Plant-friendly products are an essential part of the system.
+- **Do not irrigate the edible parts of root crops or leafy greens** that are eaten raw. Fruit trees are a common, lower risk choice.
+- **Choose compatible products.** Many soaps and detergents contain salts or boron that build up in soil and harm plants. Plant friendly products are an essential part of the system.
 - **Provide a diversion valve** so that greywater can be sent to the sewer or septic system when it contains bleach, when the soil is saturated, or when someone in the household is ill.
 
-Common configurations include laundry-to-landscape systems that use the washing machine pump, branched drains that split flow by gravity between several mulch basins, and constructed wetlands or filters where treatment beyond direct irrigation is needed.`
+Common configurations include laundry to landscape systems that use the washing machine pump, branched drains that split flow by gravity between several mulch basins, and constructed wetlands or filters where treatment beyond direct irrigation is needed.`
       },
       {
-        title: 'Blackwater: Composting and Container-Based Sanitation',
-        content: `Blackwater can be handled in several ways outside a central sewer. Each has trade-offs that should be assessed honestly.
+        title: 'Blackwater: Composting and Container Based Sanitation',
+        content: `Blackwater can be handled in several ways outside a central sewer. Each has trade offs that should be assessed honestly.
 
 **Septic systems** are the most familiar decentralized option in many rural areas. A tank settles solids and the liquid passes to a soil drainage field. They are proven and widely regulated, but they discard nutrients, require periodic pumping, and can contaminate groundwater if poorly sited or maintained.
 
-**Composting toilets** collect excreta, usually with a carbon-rich cover material such as sawdust, and break it down biologically. They save the large volume of water used for flushing. Safety depends on time and, in some approaches, heat: pathogen reduction is reliable only when material is held long enough under the right conditions. Guidance from public health bodies sets out retention times and handling practices. Finished material is most safely used around trees and ornamental plants rather than vegetables, unless treatment has been verified.
+**Composting toilets** collect excreta, usually with a carbon rich cover material such as sawdust, and break it down biologically. They save the large volume of water used for flushing. Safety depends on time and, in some approaches, heat: pathogen reduction is reliable only when material is held long enough under the right conditions. Guidance from public health bodies sets out retention times and handling practices. Finished material is most safely used around trees and ornamental plants rather than vegetables, unless treatment has been verified.
 
-**Urine-diverting toilets** separate urine at the source. Stored urine can, after a holding period recommended in sanitation guidance, be diluted and used as a fertilizer. Faeces are dried or composted separately.
+**Urine diverting toilets** separate urine at the source. Stored urine can, after a holding period recommended in sanitation guidance, be diluted and used as a fertilizer. Faeces are dried or composted separately.
 
-**Container-based sanitation**, in which sealed containers are collected and processed centrally, is used in some cities where sewers are absent. It shows that the choice is not simply between a household system and a city sewer.
+**Container based sanitation**, in which sealed containers are collected and processed centrally, is used in some cities where sewers are absent. It shows that the choice is not simply between a household system and a city sewer.
 
-Every option requires maintenance. A neglected composting toilet is worse than a well-run sewer.`
+Every option requires maintenance. A neglected composting toilet is worse than a well run sewer.`
       },
       {
         title: 'Nutrient Recovery and Closing Loops',
@@ -62,19 +62,19 @@ The reasoning is straightforward. Food grown on farms takes nitrogen, phosphorus
 
 Recovering nutrients from wastewater, through urine diversion, composting, or nutrient recovery at treatment plants, can reduce both pollution and fertilizer dependence. From an Exodological perspective this is a **dependency link between two systems**: food autonomy and water autonomy are connected through the nutrient cycle. A dependency map of a household's food system that ends at "fertilizer" can, in principle, loop back to its own sanitation.
 
-This connection should not be oversold. Recovered nutrients must be handled safely, regulations on using human-derived fertilizer vary widely, and social acceptance can be a real form of exit friction. Pilot projects at community scale, with clear safety protocols, are a more realistic path than individual experimentation with food crops.`
+This connection should not be oversold. Recovered nutrients must be handled safely, regulations on using human derived fertilizer vary widely, and social acceptance can be a real form of exit friction. Pilot projects at community scale, with clear safety protocols, are a more realistic path than individual experimentation with food crops.`
       },
       {
         title: 'Health, Regulation and Residual Duty',
         content: `Wastewater management is one of the places where individual exit most directly affects other people, so ethical and legal care is not optional.
 
-**Public health**: The World Health Organization publishes guidelines on the safe use of wastewater, excreta and greywater, built around a multi-barrier approach: treatment, restrictions on which crops are irrigated, application methods that limit contact, and hygiene practices. These guidelines are a sound starting point for any design, and they reflect decades of experience in public health.
+**Public health**: The World Health Organization publishes guidelines on the safe use of wastewater, excreta and greywater, built around a multibarrier approach: treatment, restrictions on which crops are irrigated, application methods that limit contact, and hygiene practices. These guidelines are a sound starting point for any design, and they reflect decades of experience in public health.
 
 **Regulation**: Rules vary greatly. Some jurisdictions actively permit simple greywater systems without a permit; others prohibit any reuse or require engineered systems. Composting toilets may be allowed only with a backup sewer or septic connection. Working within the law, and pursuing reform through voice where rules are outdated, protects both the practitioner and the credibility of alternatives.
 
 **Neighbors and downstream users**: Wastewater that pools on the surface, runs onto another property or reaches a well affects people who did not choose the risk. Siting and setbacks matter.
 
-**Residual duty to the shared system**: Households that reduce their use of public sewers still benefit from them, especially during illness or system failure. Continuing to support well-functioning public sanitation, rather than treating it as someone else's problem, is part of exiting well.`
+**Residual duty to the shared system**: Households that reduce their use of public sewers still benefit from them, especially during illness or system failure. Continuing to support well functioning public sanitation, rather than treating it as someone else's problem, is part of exiting well.`
       },
       {
         title: 'Choosing a Path: Partial and Staged Approaches',
@@ -93,7 +93,7 @@ At each step, keep the connection to the public system until the alternative has
     keyTakeaways: [
       'Separating greywater, kitchen water, urine and faeces is the foundation of safe reuse',
       'Greywater is best used promptly in subsurface irrigation with compatible products and a diversion valve',
-      'Composting, urine-diverting and container-based sanitation can work, but only with proper retention, handling and maintenance',
+      'Composting, urine diverting and container based sanitation can work, but only with proper retention, handling and maintenance',
       'Nutrient recovery links water autonomy to food autonomy, but must be approached cautiously and at suitable scale',
       'Public health guidance, regulation and residual duty to neighbors and the shared system shape every design'
     ],
@@ -112,7 +112,7 @@ At each step, keep the connection to the public system until the alternative has
         title: 'The Humanure Handbook: A Guide to Composting Human Manure',
         year: 1994,
         publisher: 'Jenkins Publishing',
-        relevance: 'A well-known guide to composting toilets and the case for treating human waste as a resource, useful alongside public health guidance.',
+        relevance: 'A well known guide to composting toilets and the case for treating human waste as a resource, useful alongside public health guidance.',
         url: 'https://openlibrary.org/works/OL12078342W'
       },
       {
@@ -128,7 +128,7 @@ At each step, keep the connection to the public system until the alternative has
   learningObjectives: [
     'Distinguish greywater, kitchen wastewater and blackwater, and explain the risks of each stream',
     'Apply core design principles for safe subsurface greywater irrigation',
-    'Compare septic, composting, urine-diverting and container-based sanitation options',
+    'Compare septic, composting, urine diverting and container based sanitation options',
     'Explain how nutrient recovery links water and food dependencies',
     'Evaluate a wastewater plan against public health guidance, regulation and residual duty'
   ],

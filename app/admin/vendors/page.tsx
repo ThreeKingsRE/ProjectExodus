@@ -185,7 +185,7 @@ export default function VendorsManagementPage() {
                     placeholder="e.g., goal-zero"
                     value={newVendor.slug}
                     onChange={(e) => setNewVendor({ ...newVendor, slug: e.target.value })}
-                    hint="URL-friendly identifier"
+                    hint="URL friendly identifier"
                   />
                 </div>
                 <Textarea

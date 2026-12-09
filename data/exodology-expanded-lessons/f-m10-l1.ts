@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '18 min',
   type: 'instruction',
   content: {
-    introduction: `Not all exits are wise. Sometimes exit is premature—reform is still possible, alternatives aren't ready, or conditions don't warrant departure.
+    introduction: `Not all exits are wise. Sometimes exit is premature, reform is still possible, alternatives aren't ready, or conditions don't warrant departure.
 
 Earlier modules described the response spectrum (optimization, reform, exit, collapse) and the exit threshold, the point at which push and pull factors overcome inertia and barriers. This module turns the question around. Instead of asking what keeps people in failing systems, it asks when leaving would be a mistake. Exodology is not a discipline that favors exit by default; one of its core questions is "When is exit appropriate?", and an honest answer must include "not yet" and sometimes "not at all."
 
@@ -15,11 +15,11 @@ This lesson examines the four main reasons an exit can be premature: reform is s
     sections: [
       {
         title: 'Signs Reform is Still Viable',
-        content: `Genuine decision-making power is available. Resources exist for change. Leadership is open to reform. Structural barriers haven't calcified. Time exists to implement change.
+        content: `Genuine decision making power is available. Resources exist for change. Leadership is open to reform. Structural barriers haven't calcified. Time exists to implement change.
 
 Each of these signs can be checked rather than assumed:
 
-1. **Genuine decision-making power is available.** The test is whether participants can actually change rules, budgets or priorities, not merely be consulted. A seat on a committee whose recommendations are routinely ignored is not decision-making power. A vote that can change outcomes is.
+1. **Genuine decision making power is available.** The test is whether participants can actually change rules, budgets or priorities, not merely be consulted. A seat on a committee whose recommendations are routinely ignored is not decision making power. A vote that can change outcomes is.
 
 2. **Resources exist for change.** Reform needs money, staff time, expertise and attention. A system that agrees with proposed changes but has no capacity to carry them out is not yet reformable in practice.
 
@@ -35,9 +35,9 @@ These signs are the mirror image of the "reform exhaustion signals" from the res
         title: 'Alternatives Not Ready',
         content: `Exit destination doesn't yet exist or function. Transition path is unclear. Resources for transition are insufficient. Knowledge gaps remain unfilled.
 
-Exodology defines exit as deliberate departure toward a viable alternative, and the reform-versus-exit test from Module 2 asks whether people would be fine if the original system disappeared tomorrow. If the honest answer is "no, because there is nowhere to go yet," the exit is premature even if the old system deserves to be left.
+Exodology defines exit as deliberate departure toward a viable alternative, and the reform versus exit test from Module 2 asks whether people would be fine if the original system disappeared tomorrow. If the honest answer is "no, because there is nowhere to go yet," the exit is premature even if the old system deserves to be left.
 
-- **The destination doesn't yet exist or function.** A planned cooperative that has not yet secured land, a microgrid still in design or a community water system without a working treatment process cannot yet meet people's needs. Leaving before it can is a move toward post-exit precarity, the vulnerability experienced after leaving an established system.
+- **The destination doesn't yet exist or function.** A planned cooperative that has not yet secured land, a microgrid still in design or a community water system without a working treatment process cannot yet meet people's needs. Leaving before it can is a move toward postexit precarity, the vulnerability experienced after leaving an established system.
 - **The transition path is unclear.** Even when a destination exists, people need to know how to get there: what steps, in what order, with what support. An unclear path tends to produce reactive flight rather than planned transition.
 - **Resources for transition are insufficient.** Moving between systems costs money, time and energy, and often involves a period of overlap during which people pay for both. Without those resources, people may be stranded halfway.
 - **Knowledge gaps remain unfilled.** New systems demand new skills, from growing food to maintaining equipment to governing a shared resource. Where those skills are missing, the alternative may fail at its first test.
@@ -48,7 +48,7 @@ The usual remedy is the strategy of parallel systems: building alternative infra
         title: 'Costs Exceed Benefits',
         content: `What's lost in exit exceeds what's gained. Relationships, resources, or position can't be replaced. The exit destination isn't actually better.
 
-A careful cost-benefit assessment for exit includes more than money. It should cover:
+A careful cost benefit assessment for exit includes more than money. It should cover:
 
 - **Relationships**: friends, family, colleagues and community ties that may weaken or end, as discussed in the lesson on social and cultural barriers.
 - **Resources**: income, savings, benefits tied to participation, credentials that may not transfer and assets that may lose value.
@@ -59,7 +59,7 @@ Against these go the real gains: escaping harm, ending complicity, access to a b
 
 The third point in the original text deserves particular attention: sometimes the destination "isn't actually better." Pull factors can be exaggerated by hope, marketing or frustration with the current system. An honest comparison looks at evidence about how the alternative performs, not only at how it is described. Behavioral research on loss aversion and status quo bias, covered in Module 9, warns that people tend to overweight what they would lose; the opposite error, overweighting the appeal of something new, is also common. Good analysis tries to correct for both.
 
-Because many of these costs cannot be measured precisely, the goal is not a single number. It is a structured comparison, written down, that makes the trade-offs visible and can be discussed with others who would be affected.`
+Because many of these costs cannot be measured precisely, the goal is not a single number. It is a structured comparison, written down, that makes the trade offs visible and can be discussed with others who would be affected.`
       },
       {
         title: 'Timing Matters',
@@ -130,12 +130,12 @@ The opposite error is also real. Premature exit is one risk; delayed exit is ano
   learningObjectives: [
     'Recognize when reform remains viable',
     'Assess alternative readiness',
-    'Calculate exit cost-benefit',
+    'Calculate exit cost benefit',
     'Distinguish strategic patience from inertia when timing an exit'
   ],
   keyTerms: [
     { term: 'Exit Window', definition: 'The period when exit is possible before collapse becomes inevitable.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
     { term: 'Parallel Systems', definition: 'Alternative infrastructure built alongside existing systems to enable future exit.' },
     { term: 'Lock-in', definition: 'A condition where systems resist change due to accumulated advantages and interdependencies.' },
     { term: 'Premature Exit', definition: 'Leaving a system while reform is still viable, the alternative is not ready, costs exceed benefits, or the timing is wrong.' }

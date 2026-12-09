@@ -91,13 +91,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Synergy:</strong> combining parts of the farm so they benefit each other, such as livestock grazing cover crops</li>
 <li><strong>Input reduction:</strong> relying less on purchased fertilizers, pesticides and fuel</li>
 <li><strong>Soil health:</strong> building organic matter and soil life that hold water and feed plants</li>
-<li><strong>Knowledge sharing:</strong> learning through farmer-to-farmer exchange as well as research</li>
+<li><strong>Knowledge sharing:</strong> learning through farmer to farmer exchange as well as research</li>
 </ul>
 
 <h3>Practices in the Field</h3>
-<p>Common agroecological practices include intercropping, crop rotation with legumes, cover cropping, agroforestry (growing trees with crops or livestock), integrating animals, composting, mulching and creating habitat for beneficial insects. A well-known example from East Africa is push-pull farming, in which plants that repel stem-boring insects are grown among maize, while attractive grasses around the field draw the pests away.</p>
+<p>Common agroecological practices include intercropping, crop rotation with legumes, cover cropping, agroforestry (growing trees with crops or livestock), integrating animals, composting, mulching and creating habitat for beneficial insects. A well known example from East Africa is push pull farming, in which plants that repel stem boring insects are grown among maize, while attractive grasses around the field draw the pests away.</p>
 
-<h3>Trade-offs and Challenges</h3>
+<h3>Trade offs and Challenges</h3>
 <table>
 <thead><tr><th>Benefit</th><th>Challenge</th></tr></thead>
 <tbody>
@@ -119,7 +119,7 @@ const expansion: ModuleExpansion = {
 </ol>
 <p>The first two stages make farms less harmful; the later ones transform how farms and food systems work.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Agroecology is practiced by smallholder farmers across Latin America, Africa and Asia, often supported by farmer networks that share techniques. In many countries, governments and the UN Food and Agriculture Organization now promote agroecology as a way to improve food security, protect the environment and help farmers adapt to climate change.</p>
 `,
         UNDERGRADUATE: `
@@ -132,15 +132,15 @@ const expansion: ModuleExpansion = {
 <li><strong>Functional biodiversity:</strong> the components of biodiversity that deliver services such as pest regulation, pollination and nutrient cycling</li>
 <li><strong>Ecosystem services:</strong> benefits people receive from ecosystems, such as pollination, soil formation and water regulation</li>
 <li><strong>Land equivalent ratio:</strong> the area of sole crops needed to produce the same yields as one unit of intercrop</li>
-<li><strong>Biological nitrogen fixation:</strong> conversion of atmospheric nitrogen into plant-available forms by bacteria living with legumes</li>
+<li><strong>Biological nitrogen fixation:</strong> conversion of atmospheric nitrogen into plant available forms by bacteria living with legumes</li>
 <li><strong>Resilience:</strong> the capacity of a system to absorb shocks and keep functioning</li>
 </ul>
 
 <h3>Agroecology as Science</h3>
-<p>As a science, agroecology studies interactions within agroecosystems: how plant diversity affects pest populations, how soil organic matter influences water holding, and how crop and livestock integration changes nutrient flows. It draws on ecology, agronomy, soil science and, increasingly, social sciences. Its research style emphasizes systems thinking and often involves farmers as co-researchers in participatory trials.</p>
+<p>As a science, agroecology studies interactions within agroecosystems: how plant diversity affects pest populations, how soil organic matter influences water holding, and how crop and livestock integration changes nutrient flows. It draws on ecology, agronomy, soil science and, increasingly, social sciences. Its research style emphasizes systems thinking and often involves farmers as coresearchers in participatory trials.</p>
 
 <h3>Quantitative Reasoning: Intercropping</h3>
-<p>The land equivalent ratio (LER) is a simple tool for comparing intercrops with sole crops. Divide each crop's intercrop yield by its sole-crop yield, then add the fractions. If a maize-bean intercrop yields eighty percent of sole maize and forty percent of sole beans, the LER is 1.2, meaning sole crops would need about twenty percent more land to produce the same harvest. LER above one indicates complementarity, such as legumes supplying nitrogen or crops using light at different heights. However, LER does not capture labor, market value or year-to-year stability, so it is one indicator among several.</p>
+<p>The land equivalent ratio (LER) is a simple tool for comparing intercrops with sole crops. Divide each crop's intercrop yield by its sole crop yield, then add the fractions. If a maize bean intercrop yields eighty percent of sole maize and forty percent of sole beans, the LER is 1.2, meaning sole crops would need about twenty percent more land to produce the same harvest. LER above one indicates complementarity, such as legumes supplying nitrogen or crops using light at different heights. However, LER does not capture labor, market value or year to year stability, so it is one indicator among several.</p>
 
 <h3>Agroecology as Practice</h3>
 <table>
@@ -148,17 +148,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Intercropping</td><td>Complementary resource use, pest dilution</td><td>Harder to mechanize</td></tr>
 <tr><td>Cover crops</td><td>Erosion control, nitrogen supply, soil organic matter</td><td>Seed cost and timing</td></tr>
-<tr><td>Agroforestry</td><td>Shade, microclimate, long-term carbon storage</td><td>Years before trees produce</td></tr>
-<tr><td>Crop-livestock integration</td><td>Nutrient recycling through manure and grazing</td><td>Labor and fencing</td></tr>
+<tr><td>Agroforestry</td><td>Shade, microclimate, long term carbon storage</td><td>Years before trees produce</td></tr>
+<tr><td>Crop livestock integration</td><td>Nutrient recycling through manure and grazing</td><td>Labor and fencing</td></tr>
 <tr><td>Habitat for natural enemies</td><td>Biological pest regulation</td><td>Land taken from crops</td></tr>
 </tbody>
 </table>
 
 <h3>Agroecology as Social Movement</h3>
-<p>Peasant and farmer organizations, notably the international movement La Via Campesina, have adopted agroecology as part of the broader food sovereignty agenda. In this framing, agroecology is not only a toolkit but a challenge to corporate control of seeds and inputs, to land concentration and to trade rules that disadvantage small farmers. Farmer-to-farmer networks, in which farmers teach each other through demonstration plots and exchanges, are a hallmark of the movement.</p>
+<p>Peasant and farmer organizations, notably the international movement La Via Campesina, have adopted agroecology as part of the broader food sovereignty agenda. In this framing, agroecology is not only a toolkit but a challenge to corporate control of seeds and inputs, to land concentration and to trade rules that disadvantage small farmers. Farmer to farmer networks, in which farmers teach each other through demonstration plots and exchanges, are a hallmark of the movement.</p>
 
 <h3>Tensions Among the Three Faces</h3>
-<p>Some actors adopt agroecological practices, such as cover crops, within otherwise conventional systems while ignoring social dimensions. Movement advocates often criticize this as co-optation that strips agroecology of its transformative goals. Researchers must be clear about which definition they are using.</p>
+<p>Some actors adopt agroecological practices, such as cover crops, within otherwise conventional systems while ignoring social dimensions. Movement advocates often criticize this as cooptation that strips agroecology of its transformative goals. Researchers must be clear about which definition they are using.</p>
 
 <h3>A Method for Assessing a Farm</h3>
 <ol>
@@ -175,8 +175,8 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Ten Elements of Agroecology:</strong> an FAO framework listing diversity, co-creation of knowledge, synergies, efficiency, recycling, resilience, human and social values, culture and food traditions, responsible governance, and circular and solidarity economy</li>
-<li><strong>Lock-in:</strong> a situation in which existing technologies, institutions and investments make alternative pathways hard to adopt</li>
+<li><strong>Ten Elements of Agroecology:</strong> an FAO framework listing diversity, cocreation of knowledge, synergies, efficiency, recycling, resilience, human and social values, culture and food traditions, responsible governance, and circular and solidarity economy</li>
+<li><strong>Lock in:</strong> a situation in which existing technologies, institutions and investments make alternative pathways hard to adopt</li>
 <li><strong>Scaling out:</strong> spreading agroecological practices to more farmers and places</li>
 <li><strong>Scaling up:</strong> changing policies, institutions and markets so they support agroecology</li>
 <li><strong>True cost accounting:</strong> valuing environmental, health and social costs and benefits that market prices ignore</li>
@@ -184,17 +184,17 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Policy Frameworks</h3>
-<p>The FAO has hosted international symposia on agroecology and adopted the Ten Elements as a guide for policy. A high-level expert panel advising the UN Committee on World Food Security also set out a list of thirteen agroecological principles and compared agroecology with other innovation pathways such as sustainable intensification and climate-smart agriculture. These frameworks deliberately combine ecological and social dimensions, which distinguishes them from narrower efficiency-focused approaches.</p>
+<p>The FAO has hosted international symposia on agroecology and adopted the Ten Elements as a guide for policy. A high level expert panel advising the UN Committee on World Food Security also set out a list of thirteen agroecological principles and compared agroecology with other innovation pathways such as sustainable intensification and climate smart agriculture. These frameworks deliberately combine ecological and social dimensions, which distinguishes them from narrower efficiency focused approaches.</p>
 
-<h3>Why Scaling Is Hard: Lock-in</h3>
+<h3>Why Scaling Is Hard: Lock in</h3>
 <table>
-<thead><tr><th>Source of lock-in</th><th>Example</th><th>Policy lever</th></tr></thead>
+<thead><tr><th>Source of lock in</th><th>Example</th><th>Policy lever</th></tr></thead>
 <tbody>
 <tr><td>Subsidies</td><td>Payments tied to area or specific commodities favor monocultures</td><td>Redirect payments toward diversity and ecosystem services</td></tr>
-<tr><td>Research priorities</td><td>Funding concentrated on single-crop breeding and inputs</td><td>Fund participatory, systems-level research</td></tr>
-<tr><td>Extension services</td><td>Advice delivered by input companies</td><td>Public and farmer-to-farmer extension</td></tr>
+<tr><td>Research priorities</td><td>Funding concentrated on single crop breeding and inputs</td><td>Fund participatory, systems level research</td></tr>
+<tr><td>Extension services</td><td>Advice delivered by input companies</td><td>Public and farmer to farmer extension</td></tr>
 <tr><td>Market infrastructure</td><td>Processing and logistics built for bulk commodities</td><td>Local food hubs and procurement for diverse crops</td></tr>
-<tr><td>Land tenure</td><td>Insecure tenure discourages long-term soil investment</td><td>Secure tenure, especially for women and smallholders</td></tr>
+<tr><td>Land tenure</td><td>Insecure tenure discourages long term soil investment</td><td>Secure tenure, especially for women and smallholders</td></tr>
 </tbody>
 </table>
 
@@ -202,14 +202,14 @@ const expansion: ModuleExpansion = {
 <p>Agroecological farms often show lower input costs and greater stability, but yields per hectare of a single crop may be lower during transition, and labor needs may rise. Whether agroecology is economically competitive depends heavily on how outputs are valued. Systems that produce many crops plus ecosystem services may outperform monocultures when total output and avoided environmental costs are counted, which is why true cost accounting features prominently in agroecology policy debates.</p>
 
 <h3>Governance and Equity</h3>
-<p>Agroecology frameworks emphasize responsible governance, including secure access to land and seeds, recognition of women's roles in farming and the participation of farmers in research and policy. Equity questions include who captures value from agroecological products, whether premium markets exclude low-income eaters and how transitions affect farmworkers.</p>
+<p>Agroecology frameworks emphasize responsible governance, including secure access to land and seeds, recognition of women's roles in farming and the participation of farmers in research and policy. Equity questions include who captures value from agroecological products, whether premium markets exclude low income eaters and how transitions affect farmworkers.</p>
 
 <h3>Evaluating Transitions</h3>
 <p>Because agroecology spans many dimensions, evaluation tools use multiple criteria. The FAO Tool for Agroecology Performance Evaluation (TAPE) first characterizes a farm against the Ten Elements, then measures performance across economic, environmental, health and social criteria.</p>
 <ol>
 <li>Characterize the starting point and the stage of transition.</li>
 <li>Select indicators covering productivity, income, biodiversity, soil, nutrition and empowerment.</li>
-<li>Compare with appropriate counterfactuals, not just with high-input yields.</li>
+<li>Compare with appropriate counterfactuals, not just with high input yields.</li>
 <li>Track change over multiple years, since benefits accumulate slowly.</li>
 <li>Involve farmers in interpreting results and setting priorities.</li>
 </ol>
@@ -220,7 +220,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Theoretical Frameworks</h3>
 <ul>
-<li><strong>Socio-technical transitions:</strong> frameworks that analyze how niches, regimes and landscape pressures interact to change systems such as agriculture</li>
+<li><strong>Socio technical transitions:</strong> frameworks that analyze how niches, regimes and landscape pressures interact to change systems such as agriculture</li>
 <li><strong>Political ecology:</strong> the study of how power, economics and politics shape environmental change and access to resources</li>
 <li><strong>Territorial approach:</strong> coordinating agroecological transitions across a landscape or region rather than farm by farm</li>
 <li><strong>Multifunctionality:</strong> the capacity of agriculture to produce food alongside environmental, social and cultural outputs</li>
@@ -229,23 +229,23 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Transition Theory and Scale</h3>
-<p>The multi-level perspective frames agroecological farms as niches challenging an industrial regime embedded in markets, regulations and infrastructure. Critics note that this framework can underplay power and treat the regime as uniform. Territorial approaches argue that many ecological processes, such as pest regulation, pollination and water flows, operate at landscape scale, so coordinated change among neighboring farms, local governments and markets is required. Research on territorial transitions examines institutions such as participatory guarantee systems, local food councils and municipal procurement.</p>
+<p>The multilevel perspective frames agroecological farms as niches challenging an industrial regime embedded in markets, regulations and infrastructure. Critics note that this framework can underplay power and treat the regime as uniform. Territorial approaches argue that many ecological processes, such as pest regulation, pollination and water flows, operate at landscape scale, so coordinated change among neighboring farms, local governments and markets is required. Research on territorial transitions examines institutions such as participatory guarantee systems, local food councils and municipal procurement.</p>
 
 <h3>The Metrics Problem</h3>
 <table>
 <thead><tr><th>Metric approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Single-crop yield per hectare</td><td>Simple and widely available</td><td>Ignores other outputs and inputs</td></tr>
+<tr><td>Single crop yield per hectare</td><td>Simple and widely available</td><td>Ignores other outputs and inputs</td></tr>
 <tr><td>Total farm output or nutritional yield</td><td>Captures diversity of production</td><td>Requires detailed data and aggregation choices</td></tr>
-<tr><td>Multi-criteria indicator sets</td><td>Reflects multiple dimensions</td><td>Weighting is value-laden and contested</td></tr>
-<tr><td>Ecosystem service valuation</td><td>Makes hidden benefits visible</td><td>Monetization can obscure non-market values</td></tr>
+<tr><td>Multicriteria indicator sets</td><td>Reflects multiple dimensions</td><td>Weighting is value laden and contested</td></tr>
+<tr><td>Ecosystem service valuation</td><td>Makes hidden benefits visible</td><td>Monetization can obscure nonmarket values</td></tr>
 <tr><td>Resilience and stability indicators</td><td>Captures performance under shocks</td><td>Needs long time series</td></tr>
 </tbody>
 </table>
-<p>A central debate concerns the yield gap between agroecological and conventional systems. Meta-analyses comparing organic or diversified systems with conventional ones generally find lower average yields for some crops, with gaps that narrow under diversification and good management and vary strongly by crop and context. Critics argue that yield comparisons themselves frame the question in the regime's terms.</p>
+<p>A central debate concerns the yield gap between agroecological and conventional systems. Meta analyses comparing organic or diversified systems with conventional ones generally find lower average yields for some crops, with gaps that narrow under diversification and good management and vary strongly by crop and context. Critics argue that yield comparisons themselves frame the question in the regime's terms.</p>
 
 <h3>Methods</h3>
-<p>Agroecology research uses long-term field experiments, landscape ecology with remote sensing, farm typologies, participatory action research and political economy analysis. Mixed methods are common but difficult: integrating plot-scale biophysical data with household and institutional analysis raises issues of scale mismatch and causal inference. Participatory research raises questions of how to share authority with farmers while meeting academic standards.</p>
+<p>Agroecology research uses long term field experiments, landscape ecology with remote sensing, farm typologies, participatory action research and political economy analysis. Mixed methods are common but difficult: integrating plot scale biophysical data with household and institutional analysis raises issues of scale mismatch and causal inference. Participatory research raises questions of how to share authority with farmers while meeting academic standards.</p>
 
 <h3>Political Ecology of Agroecology</h3>
 <p>Political ecologists examine how agroecology is shaped by struggles over land, seeds and markets. One concern is co-optation: corporations or governments adopting the language of agroecology while promoting input substitution without addressing concentration of power. Another is the risk that premium markets confine agroecology to niches serving wealthier consumers. Movement scholars argue that agroecology's transformative potential depends on collective organization and policies that redistribute resources.</p>
@@ -260,9 +260,9 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term comparative studies of territorial transitions and their drivers.</li>
+<li>Long term comparative studies of territorial transitions and their drivers.</li>
 <li>Standardized but flexible multidimensional performance metrics.</li>
-<li>Modeling landscape-scale ecosystem services under coordinated management.</li>
+<li>Modeling landscape scale ecosystem services under coordinated management.</li>
 <li>Analysis of policy mixes that unlock agroecological transitions.</li>
 <li>Research on labor, gender and livelihoods within agroecological systems.</li>
 </ol>
@@ -304,9 +304,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is compost?',
         MIDDLE_SCHOOL: 'What is a cover crop?',
-        HIGH_SCHOOL: 'How does push-pull farming work?',
+        HIGH_SCHOOL: 'How does push pull farming work?',
         UNDERGRADUATE: 'An intercrop yields 80 percent of sole maize and 40 percent of sole beans. What is its land equivalent ratio?',
-        GRADUATE: 'What is meant by lock-in in agricultural systems?',
+        GRADUATE: 'What is meant by lock in in agricultural systems?',
         PHD: 'What is a main criticism of the multi-level perspective on transitions?',
       },
       options: {
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Compost is made from food scraps, leaves and manure that rot into food for the soil.',
         MIDDLE_SCHOOL: 'Cover crops are grown to protect soil from erosion and add nutrients, not mainly for harvest.',
-        HIGH_SCHOOL: 'Push-pull uses repellent plants inside the field and attractive grasses around it to move pests away from maize.',
+        HIGH_SCHOOL: 'Push pull uses repellent plants inside the field and attractive grasses around it to move pests away from maize.',
         UNDERGRADUATE: 'Add the fractions: 0.8 plus 0.4 equals 1.2, so sole crops would need about 20 percent more land.',
         GRADUATE: 'Subsidies, research, extension and infrastructure built for monocultures make switching pathways difficult.',
         PHD: 'Critics argue the framework underplays power relations and treats the industrial regime as uniform.',
@@ -378,7 +378,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Ladybugs eat aphids and other tiny bugs that damage plants.',
         MIDDLE_SCHOOL: 'Crop rotation changes the crop in a field each season to keep soil healthy and pests down.',
         HIGH_SCHOOL: 'Transition often begins with using inputs more efficiently before substituting and redesigning.',
-        UNDERGRADUATE: 'LER compares land use, but it says nothing about labor, prices or year-to-year stability.',
+        UNDERGRADUATE: 'LER compares land use, but it says nothing about labor, prices or year to year stability.',
         GRADUATE: 'Scaling up changes the rules and institutions, while scaling out spreads practices to more farms.',
         PHD: 'Yield gaps exist for some crops but vary by context and shrink with diversification and good management.',
       },

@@ -46,7 +46,7 @@ export function GameModePicker({ onSelect, onCancel }: GameModePickerProps) {
         {/* Key hint */}
         <div className="px-6 py-3 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 border-b border-white/5">
           <p className="text-[11px] text-white/50 text-center">
-            Press <span className="font-black text-cyan-400">1-8</span> keys to hit notes as they reach the bottom.
+            Press <span className="font-black text-cyan-400">1 to 8</span> keys to hit notes as they reach the bottom.
             <span className="hidden sm:inline"> On mobile, tap the lane.</span>
           </p>
         </div>

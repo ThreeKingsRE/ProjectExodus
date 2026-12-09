@@ -36,7 +36,7 @@ export default function BuildingCertificationsPage() {
       origin: 'United Kingdom',
       buildings: '540,000+',
       color: 'primary',
-      description: 'The world\'s first and longest-established sustainability assessment method for the built environment',
+      description: 'The world\'s first and longest established sustainability assessment method for the built environment',
       icon: Building2
     },
     {
@@ -46,7 +46,7 @@ export default function BuildingCertificationsPage() {
       origin: 'United States',
       buildings: 'Growing globally',
       color: 'accent',
-      description: 'Focuses exclusively on enhancing people\'s health and well-being in the built environment',
+      description: 'Focuses exclusively on enhancing people\'s health and well being in the built environment',
       icon: Heart
     },
     {
@@ -56,7 +56,7 @@ export default function BuildingCertificationsPage() {
       origin: 'International',
       buildings: '250 certified, 500 pursuing',
       color: 'secondary',
-      description: 'The most rigorous and comprehensive certification program - net zero energy, water, and waste',
+      description: 'The most rigorous and comprehensive certification program, net zero energy, water, and waste',
       icon: Leaf
     }
   ]
@@ -149,12 +149,12 @@ export default function BuildingCertificationsPage() {
     },
     {
       petal: 'Water',
-      description: 'Net Positive Water - return more water than consumed',
+      description: 'Net Positive Water, return more water than consumed',
       imperatives: 'Net Positive Water'
     },
     {
       petal: 'Energy',
-      description: 'Net Positive Energy - produce more energy than consumed',
+      description: 'Net Positive Energy, produce more energy than consumed',
       imperatives: 'Net Positive Energy, Energy Storage, Embodied Carbon'
     },
     {
@@ -182,7 +182,7 @@ export default function BuildingCertificationsPage() {
   const lbcCertificationTypes = [
     {
       type: 'Living Certification',
-      description: 'Highest level - must meet all 20 imperatives across all 7 petals',
+      description: 'Highest level, must meet all 20 imperatives across all 7 petals',
       requirements: 'Full compliance with all imperatives'
     },
     {
@@ -269,7 +269,7 @@ export default function BuildingCertificationsPage() {
               <Building2 className="w-20 h-20 text-theme-primary mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">BREEAM</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The world's first sustainability assessment method - evaluating management, water, energy, transport, health, resources, and ecology
+                The world's first sustainability assessment method, evaluating management, water, energy, transport, health, resources, and ecology
               </p>
             </div>
 
@@ -329,7 +329,7 @@ export default function BuildingCertificationsPage() {
               <Heart className="w-20 h-20 text-theme-accent mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">WELL BUILDING STANDARD</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The first building standard focused exclusively on human health and wellness - addressing user behavior, operations, and design
+                The first building standard focused exclusively on human health and wellness, addressing user behavior, operations, and design
               </p>
             </div>
 
@@ -376,7 +376,7 @@ export default function BuildingCertificationsPage() {
               <Leaf className="w-20 h-20 text-theme-secondary mx-auto mb-6" />
               <h2 className="text-5xl font-black mb-6 text-[var(--foreground)]">LIVING BUILDING CHALLENGE</h2>
               <p className="text-xl font-bold text-theme-muted max-w-3xl mx-auto">
-                The most rigorous green building certification - philosophy, advocacy tool, and standard for net zero energy, water, and waste
+                The most rigorous green building certification: philosophy, advocacy tool, and standard for net zero energy, water, and waste
               </p>
             </div>
 

@@ -112,7 +112,7 @@ export default function SocialFeedPage() {
               COMMUNITY ROUND TABLE
             </h1>
             <p className="text-xl font-semibold text-theme-muted">
-              Share your sustainability journey, connect with like-minded people
+              Share your sustainability journey, connect with like minded people
             </p>
           </div>
         </div>

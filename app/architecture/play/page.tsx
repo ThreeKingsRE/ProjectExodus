@@ -13,7 +13,7 @@ const gameModes = [
   {
     id: 'flashcard',
     name: 'Flashcard Match',
-    description: 'Match elements with images - Kahoot-style!',
+    description: 'Match elements with images, Kahoot style!',
     icon: Gamepad2,
     color: 'from-amber-500 to-orange-600',
     bgColor: 'bg-amber-500/10',
@@ -38,7 +38,7 @@ const gameModes = [
     color: 'from-purple-500 to-indigo-600',
     bgColor: 'bg-purple-500/10',
     href: '/architecture/play/confusion',
-    features: ['Side-by-Side Comparisons', 'Key Differences', 'Visual Learning'],
+    features: ['Side by Side Comparisons', 'Key Differences', 'Visual Learning'],
   },
 ]
 

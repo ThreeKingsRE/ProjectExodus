@@ -6,7 +6,7 @@ const lesson: NewExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Small exits are usually ignored. Large ones are not. When a region begins to leave a dominant energy system, or a national policy makes it easier for people to leave a long-standing institution, resistance follows. Some of it is organized by those whose interests are threatened. Some of it comes from ordinary people who fear losing their livelihoods, their identity or their way of life. The core principle of Political Embeddedness states it plainly: transitions are contested.
+    introduction: `Small exits are usually ignored. Large ones are not. When a region begins to leave a dominant energy system, or a national policy makes it easier for people to leave a long standing institution, resistance follows. Some of it is organized by those whose interests are threatened. Some of it comes from ordinary people who fear losing their livelihoods, their identity or their way of life. The core principle of Political Embeddedness states it plainly: transitions are contested.
 
 Strategic exodologists often treat backlash as an obstacle to be overcome. This lesson asks for something more careful. Backlash is also **information**. It tells us who expects to carry the transition burden, which promises are not believed, and where the process has failed to give people a voice. Reading backlash well is part of exiting ethically.
 
@@ -15,9 +15,9 @@ The lesson examines the main sources of resistance to large transitions, how to 
     sections: [
       {
         title: 'Backlash as a Normal Feature of Transition',
-        content: `The multi-level perspective, which runs through this curriculum, describes a regime as the dominant, stable configuration of a sociotechnical system. A regime is stable because many actors have invested in it: firms, workers, regulators, consumers and communities whose routines and incomes depend on it. Lock-in is not only technical; it is social and political.
+        content: `The multilevel perspective, which runs through this curriculum, describes a regime as the dominant, stable configuration of a sociotechnical system. A regime is stable because many actors have invested in it: firms, workers, regulators, consumers and communities whose routines and incomes depend on it. Lock in is not only technical; it is social and political.
 
-It follows that any transition strong enough to matter will threaten someone's position. Resistance is therefore not a sign that a transition has gone wrong. Its absence may simply mean the transition is too small to matter yet. What varies is the **form** resistance takes (lobbying, protest, litigation, quiet non-compliance, electoral reversal), its **intensity**, and whether it is directed at the goal of the transition or at the way it is being carried out.
+It follows that any transition strong enough to matter will threaten someone's position. Resistance is therefore not a sign that a transition has gone wrong. Its absence may simply mean the transition is too small to matter yet. What varies is the **form** resistance takes (lobbying, protest, litigation, quiet noncompliance, electoral reversal), its **intensity**, and whether it is directed at the goal of the transition or at the way it is being carried out.
 
 This distinction between goal and process is central. Many people who resist a transition do not oppose the destination; they oppose being asked to pay for it, being excluded from deciding it, or being moved faster than they can adapt. Treating all resistance as opposition to the goal misreads the situation and usually makes it worse.`
       },
@@ -27,9 +27,9 @@ This distinction between goal and process is central. Many people who resist a t
 
 Several patterns recur:
 
-1. **Concentrated losses, diffuse gains.** The benefits of a transition, such as cleaner air or lower long-term costs, are often spread thinly across many people, while the costs fall heavily on a few: a mining town, a particular trade, an industry. Mancur Olson showed that small groups with concentrated stakes find it easier to organize than large groups with diffuse ones. Opposition is therefore often better organized than support.
+1. **Concentrated losses, diffuse gains.** The benefits of a transition, such as cleaner air or lower long term costs, are often spread thinly across many people, while the costs fall heavily on a few: a mining town, a particular trade, an industry. Mancur Olson showed that small groups with concentrated stakes find it easier to organize than large groups with diffuse ones. Opposition is therefore often better organized than support.
 2. **Immediate costs, delayed benefits.** Costs such as higher prices or job losses arrive early; benefits may take years. People reasonably discount promises about the future, especially when past promises were broken.
-3. **Regressive effects.** Measures that look neutral can hit lower-income households hardest, for example taxes on fuel or energy that take a larger share of a small budget.
+3. **Regressive effects.** Measures that look neutral can hit lower income households hardest, for example taxes on fuel or energy that take a larger share of a small budget.
 4. **Stranded positions.** Workers with skills specific to the old system, and communities whose tax base depends on it, face losses that compensation rarely covers fully.
 
 In France, the protests widely known as the gilets jaunes (yellow vests) movement began in late 2018 in reaction to planned increases in fuel taxes, and the government suspended the increase. Analysts continue to debate its causes, but it is widely cited as an example of how a transition measure perceived as unfair to people dependent on cars can generate rapid, broad backlash.`
@@ -38,7 +38,7 @@ In France, the protests widely known as the gilets jaunes (yellow vests) movemen
         title: 'Psychological and Cultural Sources',
         content: `Not all resistance is about money. Research in behavioral economics, notably the work of Daniel Kahneman and Amos Tversky on prospect theory, found that people tend to weigh losses more heavily than equivalent gains. A transition framed as taking something away will meet stronger resistance than its net effects might predict.
 
-**Uncertainty** adds to this. People can often adapt to a known loss more easily than to an open-ended threat. When no one can say what will happen to a town, a job or a service, fear fills the gap.
+**Uncertainty** adds to this. People can often adapt to a known loss more easily than to an open ended threat. When no one can say what will happen to a town, a job or a service, fear fills the gap.
 
 **Identity** is often the deepest source. Systems are not only arrangements for meeting needs; they are sources of pride, belonging and meaning. A community built around an industry may hear a call to exit that industry as a judgment on its history and its people. Arguments about efficiency or emissions do not answer that feeling, and dismissing it as irrational deepens the sense of being looked down upon.
 
@@ -46,9 +46,9 @@ In France, the protests widely known as the gilets jaunes (yellow vests) movemen
       },
       {
         title: 'Organized and Strategic Opposition',
-        content: `Alongside grievance there is organized opposition by actors who benefit from the existing regime and have the resources to defend it. This can include lobbying, funding campaigns, shaping public debate, using legal challenges to delay change, or offering limited reforms designed to relieve pressure without altering the system. In the language of the Foundations path, this is the risk that reform is captured or co-opted.
+        content: `Alongside grievance there is organized opposition by actors who benefit from the existing regime and have the resources to defend it. This can include lobbying, funding campaigns, shaping public debate, using legal challenges to delay change, or offering limited reforms designed to relieve pressure without altering the system. In the language of the Foundations path, this is the risk that reform is captured or coopted.
 
-The economist Albert O. Hirschman, whose work on exit and voice underpins much of this curriculum, also studied the arguments used against change. In The Rhetoric of Reaction he identified three recurring theses: the **perversity** thesis (the change will produce the opposite of what it intends), the **futility** thesis (the change will make no real difference), and the **jeopardy** thesis (the change will endanger something already achieved). Hirschman noted that reformers have their own mirror-image rhetoric, such as claims that a change is historically inevitable.
+The economist Albert O. Hirschman, whose work on exit and voice underpins much of this curriculum, also studied the arguments used against change. In The Rhetoric of Reaction he identified three recurring theses: the **perversity** thesis (the change will produce the opposite of what it intends), the **futility** thesis (the change will make no real difference), and the **jeopardy** thesis (the change will endanger something already achieved). Hirschman noted that reformers have their own mirror image rhetoric, such as claims that a change is historically inevitable.
 
 The value of this work for strategic exodologists is twofold. It helps recognize familiar argument patterns without being captured by them. And it is a warning: each thesis is sometimes true. Transitions can backfire, can fail to achieve much, and can put existing gains at risk. The task is to test such claims on evidence, not to dismiss them because of who makes them.`
       },
@@ -117,7 +117,7 @@ Two failures should be avoided. One is **capitulation**, abandoning a justified 
     'Evaluate when a transition should be adjusted in response to resistance'
   ],
   keyTerms: [
-    { term: 'Backlash', definition: 'Resistance provoked by a transition, ranging from protest and lobbying to non-compliance and electoral reversal.' },
+    { term: 'Backlash', definition: 'Resistance provoked by a transition, ranging from protest and lobbying to noncompliance and electoral reversal.' },
     { term: 'Concentrated Losses', definition: 'Transition costs that fall heavily on a small group, region or industry while benefits are widely spread.' },
     { term: 'Loss Aversion', definition: 'The tendency, documented in behavioural economics, to weigh losses more heavily than equivalent gains.' },
     { term: 'Regime', definition: 'The dominant, stable configuration of a sociotechnical system.' },

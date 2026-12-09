@@ -2,7 +2,7 @@ import type { ExpandedExodologyLesson } from './types'
 
 const lesson: ExpandedExodologyLesson = {
   id: 'f-m9-l1',
-  title: 'Psychological Lock-in',
+  title: 'Psychological Lock in',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 Earlier modules described push factors, pull factors and the exit threshold: the point at which push and pull factors together overcome inertia and barriers to exit. This module turns to the barriers themselves. Psychological barriers come first because they operate inside every person who considers leaving, whatever their income, culture or legal situation. They raise exit friction even when the material path out is open.
 
-Lock-in is a word Exodology borrows from transition studies, where it describes systems that resist change because of accumulated advantages and interdependencies. Psychological lock-in is the same pattern at the level of a mind: habits of thought, attachments and fears that make the current system feel like the only option. Recognizing these patterns is not a judgment on anyone who stays. It is a way of separating a considered decision to stay from a decision that was never really made.`,
+Lock in is a word Exodology borrows from transition studies, where it describes systems that resist change because of accumulated advantages and interdependencies. Psychological lock in is the same pattern at the level of a mind: habits of thought, attachments and fears that make the current system feel like the only option. Recognizing these patterns is not a judgment on anyone who stays. It is a way of separating a considered decision to stay from a decision that was never really made.`,
 
     sections: [
       {
@@ -21,7 +21,7 @@ Cognitive biases are systematic patterns in how people judge and decide. They ar
 
 **Status quo bias.** When one option is the current state or the default, people choose it more often than they would if it were presented as one option among equals. Economists William Samuelson and Richard Zeckhauser described this effect in 1988. A widely documented example comes from workplace retirement plans in the United States: when employees are enrolled automatically and must act to opt out, participation is far higher than when they must act to opt in. The options are identical; only the default differs. Every system a person already belongs to is a default of this kind.
 
-**Sunk cost fallacy.** Resources already spent cannot be recovered whatever one decides next, so in strict terms they should not affect the decision. In practice they do. People stay in degree programs, careers, relationships and projects because of the years already invested. The joint British and French Concorde program is a well-known case in which continued spending was defended partly by what had already been spent, which is why the error is sometimes called the Concorde fallacy.
+**Sunk cost fallacy.** Resources already spent cannot be recovered whatever one decides next, so in strict terms they should not affect the decision. In practice they do. People stay in degree programs, careers, relationships and projects because of the years already invested. The joint British and French Concorde program is a well known case in which continued spending was defended partly by what had already been spent, which is why the error is sometimes called the Concorde fallacy.
 
 **Loss aversion.** In the prospect theory of Daniel Kahneman and Amos Tversky, a loss of a given size is felt more strongly than a gain of the same size. Exit almost always involves certain, visible losses (a salary, a role, a home) in exchange for uncertain gains. Loss aversion makes that trade look worse than it is.
 
@@ -30,16 +30,16 @@ Cognitive biases are systematic patterns in how people judge and decide. They ar
 For exit, the lesson is practical. Before deciding, ask: would I choose this system today if I were not already in it? Treat past investment as information about what you have learned, not as a reason to continue. Write down both losses and gains explicitly, so the gains are not discounted simply because they are uncertain. And set warning indicators in advance, so that evidence of decline is noticed rather than normalized.`
       },
       {
-        title: 'Identity Lock-in',
+        title: 'Identity Lock in',
         content: `When identity is tied to a system (I am a coal miner, I am a corporate employee), exit threatens identity. Exit requires becoming someone new, which is psychologically challenging.
 
 Systems do not only provide income or services. They provide answers to the question "who am I?" Occupations, institutions, religious communities and even consumer habits supply roles, routines, status, a vocabulary and a set of people who recognize us. When a system is part of how a person describes themselves, leaving it can feel less like a decision and more like a loss of self.
 
 Sociologist Helen Rose Fuchs Ebaugh studied this experience in Becoming an Ex, based on interviews with people who had left significant roles, including former nuns, divorced people, retired professionals and others. She described role exit as a process rather than an event: first doubts, a period of seeking and weighing alternatives, a turning point, and then the long work of building an identity as an "ex," in which the former role continues to shape how others see the person and how they see themselves. Her work helps explain why exit can remain unfinished psychologically long after it is finished in practice.
 
-The coal miner example in the original text is a real and well-documented pattern. In coal regions in the United States and Britain, mining has carried meanings of skill, danger, solidarity and family tradition across generations. Offering a displaced miner a job of equal pay in another field does not replace those meanings. This is one reason transitions designed only around income replacement often meet resistance that planners did not expect.
+The coal miner example in the original text is a real and well documented pattern. In coal regions in the United States and Britain, mining has carried meanings of skill, danger, solidarity and family tradition across generations. Offering a displaced miner a job of equal pay in another field does not replace those meanings. This is one reason transitions designed only around income replacement often meet resistance that planners did not expect.
 
-For exit design, identity lock-in suggests several practices. Separate the values a role expressed (craft, service, providing for family, belonging) from the role itself, and look for destinations where those values can continue. Allow time and space for grief. Find people who have already made a similar exit, since they make a new identity imaginable. And for those who stay, remember that a departure can feel like a judgment on their identity too, which makes respectful, non-dismissive exits part of residual duty.`
+For exit design, identity lock in suggests several practices. Separate the values a role expressed (craft, service, providing for family, belonging) from the role itself, and look for destinations where those values can continue. Allow time and space for grief. Find people who have already made a similar exit, since they make a new identity imaginable. And for those who stay, remember that a departure can feel like a judgment on their identity too, which makes respectful, nondismissive exits part of residual duty.`
       },
       {
         title: 'Fear and Uncertainty',
@@ -53,7 +53,7 @@ The three statements describe related but distinct mechanisms.
 
 **Misjudged risk.** Risk aversion is often reasonable. But the current path also carries risk, and because it is familiar that risk is easy to underrate. A worker in a shrinking industry may judge retraining as risky while treating continued employment in a declining sector as safe, even when the evidence points the other way.
 
-For exit, the response is to reduce uncertainty and make risk visible on both sides. Compare the realistic risks of staying with the realistic risks of leaving. Gather concrete information about destinations by visiting, talking with people there and testing small steps. A soft exodus, a gradual, partial exit that builds alternatives while keeping some connections, is often the most direct way to turn the unknown into the known before full commitment. Plan for setbacks as well, since post-exit precarity is real and acknowledging it in advance reduces fear rather than increasing it.`
+For exit, the response is to reduce uncertainty and make risk visible on both sides. Compare the realistic risks of staying with the realistic risks of leaving. Gather concrete information about destinations by visiting, talking with people there and testing small steps. A soft exodus, a gradual, partial exit that builds alternatives while keeping some connections, is often the most direct way to turn the unknown into the known before full commitment. Plan for setbacks as well, since postexit precarity is real and acknowledging it in advance reduces fear rather than increasing it.`
       },
       {
         title: 'Learned Helplessness',
@@ -69,13 +69,13 @@ For exit, learned helplessness is overcome mainly through experience of control 
       },
       {
         title: 'Implications for Exit',
-        content: `The four barriers in this lesson rarely act alone. A long-serving employee in a declining firm may stay because of years already invested (sunk cost), because the job defines who they are (identity), because the alternatives are vague (uncertainty) and because past attempts to change things failed (learned helplessness). Each barrier reinforces the others.
+        content: `The four barriers in this lesson rarely act alone. A long serving employee in a declining firm may stay because of years already invested (sunk cost), because the job defines who they are (identity), because the alternatives are vague (uncertainty) and because past attempts to change things failed (learned helplessness). Each barrier reinforces the others.
 
 Three conclusions follow for Exodological practice:
 
 1. **Diagnose before prescribing.** Ask which barriers are present and how strong each is. The Barrier Assessment Tool later in this module offers a structured way to do this.
 
-2. **Distinguish barriers from reasons.** Psychological lock-in does not mean a person should leave. Some systems are worth staying in, and the next module examines premature exit and strategic staying. The goal is a decision made with awareness, not a decision made by default.
+2. **Distinguish barriers from reasons.** Psychological lock in does not mean a person should leave. Some systems are worth staying in, and the next module examines premature exit and strategic staying. The goal is a decision made with awareness, not a decision made by default.
 
 3. **Design exits that work with human psychology.** Effective exits reduce uncertainty, offer new sources of identity and belonging, start with small successful steps and build collective support. Exits that ignore psychology tend to reach only those who were already able to leave.`
       }
@@ -103,7 +103,7 @@ Three conclusions follow for Exodological practice:
         title: 'Becoming an Ex: The Process of Role Exit',
         year: 1988,
         publisher: 'University of Chicago Press',
-        relevance: 'Sociological study of how people leave significant roles and rebuild identity afterward, directly relevant to identity lock-in.',
+        relevance: 'Sociological study of how people leave significant roles and rebuild identity afterward, directly relevant to identity lock in.',
         url: 'https://openlibrary.org/works/OL4280330W'
       },
       {
@@ -118,7 +118,7 @@ Three conclusions follow for Exodological practice:
   },
   learningObjectives: [
     'Identify cognitive biases affecting exit',
-    'Understand identity lock-in',
+    'Understand identity lock in',
     'Recognize learned helplessness patterns',
     'Propose exit practices that reduce psychological barriers'
   ],

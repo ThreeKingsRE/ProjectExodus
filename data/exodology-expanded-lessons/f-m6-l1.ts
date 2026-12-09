@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Modern water systems seem invisible—turn the tap, water flows. But this invisibility masks deep dependencies and vulnerabilities.
+    introduction: `Modern water systems seem invisible, turn the tap, water flows. But this invisibility masks deep dependencies and vulnerabilities.
 
 Behind every tap stands a chain of sources, treatment plants, pumps, pipes, chemicals, power supplies, skilled workers, budgets and regulators. Most households never see that chain, so they rarely ask what it depends on. Exodology begins its study of water the same way it began its study of food: by mapping structural dependence before asking whether, when and how exit is possible.
 
@@ -19,25 +19,25 @@ This lesson examines four layers of dependency: the centralized infrastructure i
 
 Each item in this list is a link in a single chain, and a failure at any link reaches every household downstream.
 
-**Source dependency.** Most cities draw on one or a few sources, such as a river, a reservoir or an aquifer. When that source shrinks or becomes contaminated, there may be no quick substitute. Cities in the American Southwest, for example, depend heavily on the Colorado River, whose flows have been declining for years and which is shared by several states and Mexico under long-running agreements.
+**Source dependency.** Most cities draw on one or a few sources, such as a river, a reservoir or an aquifer. When that source shrinks or becomes contaminated, there may be no quick substitute. Cities in the American Southwest, for example, depend heavily on the Colorado River, whose flows have been declining for years and which is shared by several states and Mexico under long running agreements.
 
 **Treatment requiring power and chemicals.** Raw water must be filtered and disinfected before it is safe. Treatment plants run on electricity and consume a steady stream of chemicals.
 
 **Aging pipes.** Much of the distribution network in older cities was laid generations ago. Leaks waste treated water, main breaks interrupt service, and older systems may still include lead service lines.
 
-**Pressure requiring pumps.** Water reaches upper floors and distant neighborhoods because pumps keep the system pressurized. When pressure drops, contaminants can enter the pipes, which is why utilities issue boil-water notices after outages.
+**Pressure requiring pumps.** Water reaches upper floors and distant neighborhoods because pumps keep the system pressurized. When pressure drops, contaminants can enter the pipes, which is why utilities issue boil water notices after outages.
 
 **Centralized control.** Decisions about sources, rates, maintenance and treatment are made by utilities and governments. Households have little direct say, and little ability to act alone if the institution fails.
 
 Centralization brings real efficiency: economies of scale, professional operators and consistent public health standards. The same features concentrate risk. For Exodology, this is a classic case of structural dependence: daily life requires continued participation in a system few people can influence or replace.`
       },
       {
-        title: 'Energy-Water Nexus',
+        title: 'Energy Water Nexus',
         content: `Pumping and treating drinking water and wastewater accounts for roughly 2% of US energy use, by common estimates. Power plants need water for cooling. Climate change stresses both systems simultaneously.
 
-The term **energy-water nexus** describes this two-way dependence. Water systems need energy to move and clean water; many energy systems need water to produce electricity.
+The term **energy water nexus** describes this two way dependence. Water systems need energy to move and clean water; many energy systems need water to produce electricity.
 
-**Water depends on power.** Pumps lift water from wells and rivers, push it through treatment and keep distribution lines pressurized. When the grid fails, water systems can fail with it unless they have backup generators and fuel. During the February 2021 winter storm in Texas, power outages and frozen equipment left millions of people under boil-water notices, a vivid example of an energy failure becoming a water failure.
+**Water depends on power.** Pumps lift water from wells and rivers, push it through treatment and keep distribution lines pressurized. When the grid fails, water systems can fail with it unless they have backup generators and fuel. During the February 2021 winter storm in Texas, power outages and frozen equipment left millions of people under boil water notices, a vivid example of an energy failure becoming a water failure.
 
 **Power depends on water.** Thermal power plants, whether fueled by coal, gas or nuclear energy, use large volumes of water for cooling. Hydroelectric dams depend directly on river flows. During the 2003 European heat wave, several French nuclear plants had to reduce output because river water was too warm to cool them safely, and similar curtailments have occurred in later heat waves.
 
@@ -69,7 +69,7 @@ Water infrastructure is built to last for decades, and its designers sized reser
 
 **Declining snowpack.** In mountain regions such as the western United States, winter snow acts as a natural reservoir, melting gradually to feed rivers through the dry season. Warmer winters mean more rain and less snow, and earlier melt, so water arrives when it is least needed and is harder to store.
 
-**Slow aquifer recharge.** Groundwater can take decades or centuries to replenish. Where pumping exceeds recharge, as in parts of the Ogallala Aquifer beneath the US Great Plains, water tables fall and wells must be drilled deeper. In this sense groundwater can be mined like a non-renewable resource, which connects to the slow-motion exit crisis described in the food module.
+**Slow aquifer recharge.** Groundwater can take decades or centuries to replenish. Where pumping exceeds recharge, as in parts of the Ogallala Aquifer beneath the US Great Plains, water tables fall and wells must be drilled deeper. In this sense groundwater can be mined like a nonrenewable resource, which connects to the slow motion exit crisis described in the food module.
 
 For Exodology, climate is a landscape pressure: a broad force largely outside the control of the water regime. Utilities can adapt, but their infrastructure is locked in by past design decisions, a clear case of path dependence. Recognizing this mismatch early widens the exit window and allows gradual, planned responses instead of emergency ones.`
       },
@@ -110,7 +110,7 @@ The following lessons examine what happens when these dependencies fail, and the
       },
       {
         author: 'Pearce, Fred',
-        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty-First Century',
+        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty First Century',
         year: 2006,
         publisher: 'Beacon Press',
         relevance: 'Documents river depletion and groundwater overpumping worldwide, illustrating source and climate dependencies.',
@@ -120,13 +120,13 @@ The following lessons examine what happens when these dependencies fail, and the
   },
   learningObjectives: [
     'Identify key dependencies in centralized water systems',
-    'Understand the energy-water nexus',
+    'Understand the energy water nexus',
     'Connect climate change to water system stress',
     'Assess which water dependencies are most relevant to exit capability in a given place'
   ],
   keyTerms: [
     { term: 'Structural Dependence', definition: 'A condition where survival or basic functioning requires continued participation in a specific system.' },
-    { term: 'Energy-Water Nexus', definition: 'The two-way dependence in which water systems need energy to pump and treat water, and energy systems need water, for example for cooling.' },
+    { term: 'Energy Water Nexus', definition: 'The two way dependence in which water systems need energy to pump and treat water, and energy systems need water, for example for cooling.' },
     { term: 'Critical Node', definition: 'A point in a dependency chain whose failure would cause system breakdown.' },
     { term: 'Aquifer Recharge', definition: 'The natural replenishment of underground water, which can take decades or centuries.' },
     { term: 'Stationarity', definition: 'The assumption, from hydrology and engineering, that future rainfall and river flows will resemble past records.' }

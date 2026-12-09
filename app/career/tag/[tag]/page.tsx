@@ -9,7 +9,7 @@ type Props = { params: Promise<{ tag: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tag = normalizeTag(decodeURIComponent((await params).tag))
-  return { title: `#${tag} · My Career`, description: `Real-world #${tag} work people are proud of, on Project Exodus.` }
+  return { title: `#${tag} · My Career`, description: `Real world #${tag} work people are proud of, on Project Exodus.` }
 }
 
 export default async function TagPage({ params }: Props) {

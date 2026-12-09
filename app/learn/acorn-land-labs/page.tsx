@@ -77,18 +77,18 @@ export default function AcornLandLabsPage() {
         'Humanure composting systems',
         'Greywater wetland systems',
         'Waste stream analysis',
-        'Closed-loop sanitation design'
+        'Closed loop sanitation design'
       ]
     },
     {
       title: 'ENERGY',
-      description: 'Solar, wind, and renewable energy systems for off-grid living',
+      description: 'Solar, wind, and renewable energy systems for off grid living',
       icon: Zap,
       color: 'accent',
       techniques: [
         'Solar PV system design and sizing',
         'Battery bank configuration',
-        'Micro-hydro power assessment',
+        'Microhydro power assessment',
         'Wind energy site evaluation',
         'Energy efficiency optimization'
       ]
@@ -98,7 +98,7 @@ export default function AcornLandLabsPage() {
   const educationalPrograms = [
     {
       title: 'Outdoor Lab',
-      description: 'A working test site in Georgia, USA, where they try out off-grid systems',
+      description: 'A working test site in Georgia, USA, where they try out off grid systems',
       icon: BookOpen,
       features: [
         'Food growing and composting',
@@ -111,7 +111,7 @@ export default function AcornLandLabsPage() {
     },
     {
       title: 'Land Lab SIM',
-      description: 'A planning tool they made for sketching out off-grid homestead systems',
+      description: 'A planning tool they made for sketching out off grid homestead systems',
       icon: Laptop,
       features: [
         'Lay out a site and its systems',
@@ -158,7 +158,7 @@ export default function AcornLandLabsPage() {
     {
       number: 4,
       principle: 'SELF-REGULATION',
-      description: 'Design systems that discourage inappropriate activity and self-correct',
+      description: 'Design systems that discourage inappropriate activity and self correct',
       icon: Recycle,
       color: '#36763d'
     },
@@ -217,7 +217,7 @@ export default function AcornLandLabsPage() {
       category: 'ECONOMIC',
       benefits: [
         'Lower or no utility bills once systems are paid off',
-        'Lower long-term operating costs',
+        'Lower long term operating costs',
         'Revenue from surplus production'
       ],
       icon: Target
@@ -228,7 +228,7 @@ export default function AcornLandLabsPage() {
         'Connection to natural cycles',
         'Enhanced self-sufficiency skills',
         'Community building opportunities',
-        'Hands-on work with your own systems'
+        'Hands on work with your own systems'
       ],
       icon: Heart
     }
@@ -264,7 +264,7 @@ export default function AcornLandLabsPage() {
               ACORN LAND LABS
             </h1>
             <p className="text-2xl font-bold text-theme-muted leading-relaxed">
-              An outside project that teaches off-grid living. We are not affiliated with it.
+              An outside project that teaches off grid living. We are not affiliated with it.
             </p>
             <div className="flex justify-center gap-4">
               <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
@@ -292,10 +292,10 @@ export default function AcornLandLabsPage() {
                 </div>
                 <div className="space-y-4 text-lg font-semibold text-theme-muted leading-relaxed">
                   <p>
-                    Acorn Land Labs is an independent project that tests and teaches off-grid living. It runs an outdoor lab in Georgia, USA, shares videos about what it builds, and has made a homestead planning tool called Land Lab SIM. We include it here because it is a useful example. Project Exodus is not connected to it.
+                    Acorn Land Labs is an independent project that tests and teaches off grid living. It runs an outdoor lab in Georgia, USA, shares videos about what it builds, and has made a homestead planning tool called Land Lab SIM. We include it here because it is a useful example. Project Exodus is not connected to it.
                   </p>
                   <p>
-                    This page groups off-grid living into five areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. The techniques listed under each are common permaculture and off-grid practices, not a description of any one course.
+                    This page groups off grid living into five areas: <span className="font-black text-theme-primary">Food, Water, Shelter, Sanitation, and Energy</span>. The techniques listed under each are common permaculture and off grid practices, not a description of any one course.
                   </p>
                   <p className="font-black text-[var(--foreground)]">
                     For their current courses, tools and prices, check their own website.
@@ -316,7 +316,7 @@ export default function AcornLandLabsPage() {
                 FIVE CORE INFRASTRUCTURE AREAS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
-                The basic systems a self-sufficient home needs
+                The basic systems a self sufficient home needs
               </p>
             </div>
 
@@ -478,7 +478,7 @@ export default function AcornLandLabsPage() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-5xl font-black mb-4 text-[var(--foreground)]">
-                BENEFITS OF OFF-GRID SYSTEMS
+                BENEFITS OF OFF GRID SYSTEMS
               </h2>
               <p className="text-xl font-semibold text-theme-muted">
                 Possible benefits, depending on climate, site and cost
@@ -535,7 +535,7 @@ export default function AcornLandLabsPage() {
                     WHERE TO GO NEXT
                   </h2>
                   <p className="text-xl font-bold text-theme-muted leading-relaxed">
-                    To learn more about Acorn Land Labs, visit their website. For more on low-energy building, see the related pages below.
+                    To learn more about Acorn Land Labs, visit their website. For more on low energy building, see the related pages below.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
                     <a href="https://acornlandlabs.com" target="_blank" rel="noopener noreferrer">
@@ -575,7 +575,7 @@ export default function AcornLandLabsPage() {
                       PASSIVE HOUSE
                     </h3>
                     <p className="text-sm font-semibold text-theme-muted">
-                      Ultra-efficient building standards
+                      Ultra efficient building standards
                     </p>
                   </CardContent>
                 </Card>

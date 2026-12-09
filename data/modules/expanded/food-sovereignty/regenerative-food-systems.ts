@@ -39,7 +39,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Things You Can Do</h3>
 <ul>
-<li>Start a small compost bin or worm bin with a grown-up.</li>
+<li>Start a small compost bin or worm bin with a grown up.</li>
 <li>Plant flowers for bees in a pot or garden.</li>
 <li>Gently dig up a handful of soil and count the living things you find, then put them back.</li>
 </ul>
@@ -52,7 +52,7 @@ const expansion: ModuleExpansion = {
 <p>The word <em>regenerate</em> means to grow back or renew. A regenerative food system does more than avoid harm. It aims to actively improve soil, water, wildlife and communities over time. That idea reaches beyond the farm field to how food is processed, sold, eaten and composted.</p>
 
 <h3>Sustainable vs. Regenerative</h3>
-<p>Sustainable usually means keeping things going without running them down. Regenerative goes one step further: it tries to leave things in better shape than before. Imagine a worn-out field. Keeping it the same is sustainable. Bringing it back to rich, living soil is regenerative.</p>
+<p>Sustainable usually means keeping things going without running them down. Regenerative goes one step further: it tries to leave things in better shape than before. Imagine a worn out field. Keeping it the same is sustainable. Bringing it back to rich, living soil is regenerative.</p>
 
 <h3>The Main Practices on the Farm</h3>
 <table>
@@ -71,7 +71,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Regenerative:</strong> actively improving the health of land, water and communities over time</li>
 <li><strong>Cover crop:</strong> a plant grown mainly to protect and feed the soil rather than to sell</li>
 <li><strong>Tillage:</strong> plowing or turning the soil to prepare it for planting</li>
-<li><strong>Organic matter:</strong> the dark, carbon-rich material in soil made from decayed plants and animals</li>
+<li><strong>Organic matter:</strong> the dark, carbon rich material in soil made from decayed plants and animals</li>
 <li><strong>Erosion:</strong> soil being washed or blown away by water and wind</li>
 <li><strong>Biodiversity:</strong> the variety of living things in a place, from microbes to birds</li>
 </ul>
@@ -110,7 +110,7 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs and Debates</h3>
+<h3>Trade offs and Debates</h3>
 <p>Regenerative farming is not automatically better everywhere. Transitioning can lower yields or income for a few years while soil recovers. Reducing tillage without herbicides can make weed control harder. Claims about how much carbon soil can store are debated, because soil carbon can be lost again if practices change, and it is hard to measure. Critics also warn about <em>greenwashing</em>, where companies use the word regenerative for marketing without real change.</p>
 
 <h3>Beyond the Field</h3>
@@ -124,12 +124,12 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Designing and Measuring Regenerative Food Systems</h2>
-<p>Regenerative food systems are defined less by a fixed list of practices than by intended outcomes: improving soil function, biodiversity, water cycles, farm viability and community well-being over time. That framing raises analytical questions. How should a system be designed to deliver those outcomes, how do we know they are occurring, and how do farms and supply chains move from conventional operation to regenerative function?</p>
+<p>Regenerative food systems are defined less by a fixed list of practices than by intended outcomes: improving soil function, biodiversity, water cycles, farm viability and community well being over time. That framing raises analytical questions. How should a system be designed to deliver those outcomes, how do we know they are occurring, and how do farms and supply chains move from conventional operation to regenerative function?</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Practice-based definition:</strong> describing regenerative agriculture by the methods used, such as cover cropping or reduced tillage</li>
-<li><strong>Outcome-based definition:</strong> describing regenerative agriculture by measured results, such as rising soil organic carbon or improved infiltration</li>
+<li><strong>Practice based definition:</strong> describing regenerative agriculture by the methods used, such as cover cropping or reduced tillage</li>
+<li><strong>Outcome based definition:</strong> describing regenerative agriculture by measured results, such as rising soil organic carbon or improved infiltration</li>
 <li><strong>Soil organic carbon:</strong> the carbon held in soil organic matter, often used as a headline indicator of soil health</li>
 <li><strong>Ecosystem services:</strong> benefits people receive from functioning ecosystems, such as pollination, water filtration and nutrient cycling</li>
 <li><strong>Baseline:</strong> the measured starting condition against which later change is compared</li>
@@ -146,7 +146,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Soil</td><td>Organic carbon, aggregate stability, infiltration rate, biological activity</td><td>High spatial variability; change is slow relative to sampling error</td></tr>
 <tr><td>Biodiversity</td><td>Plant species richness, bird and insect surveys, habitat cover</td><td>Requires repeated surveys and specialist skills</td></tr>
 <tr><td>Water</td><td>Runoff, nitrate leaching, water holding capacity</td><td>Strongly influenced by weather in a given year</td></tr>
-<tr><td>Economic</td><td>Net farm income, input costs, debt load</td><td>Transition costs can mask long-term gains</td></tr>
+<tr><td>Economic</td><td>Net farm income, input costs, debt load</td><td>Transition costs can mask long term gains</td></tr>
 <tr><td>Social</td><td>Labor conditions, land access, community food access</td><td>Often omitted from schemes focused on soil</td></tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ const expansion: ModuleExpansion = {
 <p>Detecting a change in soil carbon illustrates the challenge. Soil carbon stocks are large and vary across a field, while yearly changes from management are small. A credible estimate therefore needs consistent sampling depth, many samples, measurement of bulk density so concentration can be converted to stock, and several years of data. Shallow sampling can overstate gains if carbon is merely redistributed from deeper layers rather than added. Soil carbon also tends to approach a new equilibrium, so gains typically slow over time rather than continuing indefinitely.</p>
 
 <h3>Transition Pathways</h3>
-<p>Transitions are often described in stages: improving efficiency of conventional inputs, substituting biological alternatives, and finally redesigning the system around ecological processes. Barriers include short-term income loss, lack of equipment and advice, land tenure insecurity that discourages long-term investment, and markets that do not reward outcomes.</p>
+<p>Transitions are often described in stages: improving efficiency of conventional inputs, substituting biological alternatives, and finally redesigning the system around ecological processes. Barriers include short term income loss, lack of equipment and advice, land tenure insecurity that discourages long term investment, and markets that do not reward outcomes.</p>
 
 <h3>An Applied Assessment Checklist</h3>
 <ol>
@@ -164,7 +164,7 @@ const expansion: ModuleExpansion = {
 <li>Choose indicators that are sensitive enough to detect change in the time frame.</li>
 <li>Account for transition costs and who bears them.</li>
 <li>Check whether social outcomes such as labor and access are included.</li>
-<li>Re-measure on a fixed schedule and adapt management based on results.</li>
+<li>Remeasure on a fixed schedule and adapt management based on results.</li>
 </ol>
 `,
         GRADUATE: `
@@ -188,11 +188,11 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
-<tr><td>Practice-based standards</td><td>Simple to audit; clear rules for farmers</td><td>Practices may not produce outcomes in every context</td></tr>
-<tr><td>Outcome-based verification</td><td>Rewards actual results; adapts to context</td><td>Costly measurement; results vary with weather</td></tr>
+<tr><td>Practice based standards</td><td>Simple to audit; clear rules for farmers</td><td>Practices may not produce outcomes in every context</td></tr>
+<tr><td>Outcome based verification</td><td>Rewards actual results; adapts to context</td><td>Costly measurement; results vary with weather</td></tr>
 <tr><td>Hybrid or tiered schemes</td><td>Balances simplicity and results</td><td>Complexity can confuse buyers</td></tr>
 <tr><td>Corporate supply chain programs</td><td>Large reach and purchasing power</td><td>Risk of self-defined claims and weak independence</td></tr>
-<tr><td>Participatory guarantee systems</td><td>Low cost, peer-based, builds local trust</td><td>Less recognized in long-distance trade</td></tr>
+<tr><td>Participatory guarantee systems</td><td>Low cost, peer based, builds local trust</td><td>Less recognized in long distance trade</td></tr>
 </tbody>
 </table>
 
@@ -201,10 +201,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Enabling Scale</h3>
 <ol>
-<li><strong>Market demand:</strong> long-term purchase contracts and price premiums that reduce farmer risk.</li>
+<li><strong>Market demand:</strong> long term purchase contracts and price premiums that reduce farmer risk.</li>
 <li><strong>Policy support:</strong> conservation programs, crop insurance rules and technical assistance aligned with soil health.</li>
 <li><strong>Supply chain infrastructure:</strong> processing and storage for diverse rotation crops, not just dominant commodities.</li>
-<li><strong>Knowledge networks:</strong> farmer-to-farmer learning and advisors trained in ecological methods.</li>
+<li><strong>Knowledge networks:</strong> farmer to farmer learning and advisors trained in ecological methods.</li>
 <li><strong>Secure land access:</strong> longer leases and pathways to ownership for new and historically excluded farmers.</li>
 </ol>
 
@@ -213,40 +213,40 @@ const expansion: ModuleExpansion = {
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Is the claim practice-based, outcome-based or both, and is verification independent?</li>
+<li>Is the claim practice based, outcome based or both, and is verification independent?</li>
 <li>Who bears transition costs, and are there mechanisms to share them?</li>
 <li>Are environmental and social outcomes both measured?</li>
 <li>Do incentives reach tenants, small farms and farmworkers?</li>
-<li>Is the scheme robust to reversal and to weather-driven variability?</li>
+<li>Is the scheme robust to reversal and to weather driven variability?</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers: Regenerative Systems Thinking and Transformation</h2>
-<p>Regeneration is both an agronomic program and a normative claim about how human and ecological systems should relate. Research therefore spans soil science, ecology, economics, sociology and philosophy. Open problems include defining regeneration in a falsifiable way, measuring multidimensional outcomes under heterogeneity, and understanding how niche practices become, or fail to become, system-wide transformation.</p>
+<p>Regeneration is both an agronomic program and a normative claim about how human and ecological systems should relate. Research therefore spans soil science, ecology, economics, sociology and philosophy. Open problems include defining regeneration in a falsifiable way, measuring multidimensional outcomes under heterogeneity, and understanding how niche practices become, or fail to become, system wide transformation.</p>
 
 <h3>Theoretical Framings</h3>
 <ul>
 <li><strong>Living systems thinking:</strong> a framing that treats farms and food systems as self-organizing wholes whose capacity for renewal is the target of design</li>
-<li><strong>Social-ecological systems:</strong> an approach that analyzes people and ecosystems as coupled, co-evolving components rather than separate domains</li>
-<li><strong>Multi-level perspective:</strong> a transitions framework describing interactions among niche innovations, dominant regimes and broad landscape pressures</li>
+<li><strong>Social ecological systems:</strong> an approach that analyzes people and ecosystems as coupled, coevolving components rather than separate domains</li>
+<li><strong>Multilevel perspective:</strong> a transitions framework describing interactions among niche innovations, dominant regimes and broad landscape pressures</li>
 <li><strong>Leverage points:</strong> places in a system, from parameters to goals and paradigms, where interventions have differing depth of effect</li>
 <li><strong>Relational values:</strong> values grounded in relationships and responsibilities between people and places rather than only instrumental or intrinsic worth</li>
 <li><strong>Systems change:</strong> fundamental shifts in the structures, relationships and mental models that produce system outcomes</li>
 </ul>
 
 <h3>The Definitional Problem</h3>
-<p>Without a shared definition, regeneration risks being either too vague to test or so narrow that it reduces to a checklist of practices. Outcome-based definitions are more scientifically tractable but require agreement on reference states: regenerate toward what? A degraded prairie, a historically managed Indigenous landscape and a productive mixed farm imply different targets. Some scholars argue regeneration should be defined as increasing a system's capacity for self-renewal rather than reaching a fixed endpoint.</p>
+<p>Without a shared definition, regeneration risks being either too vague to test or so narrow that it reduces to a checklist of practices. Outcome based definitions are more scientifically tractable but require agreement on reference states: regenerate toward what? A degraded prairie, a historically managed Indigenous landscape and a productive mixed farm imply different targets. Some scholars argue regeneration should be defined as increasing a system's capacity for self renewal rather than reaching a fixed endpoint.</p>
 
 <h3>Measurement Under Heterogeneity</h3>
-<p>Outcome measurement faces spatial heterogeneity, slow change relative to noise, and confounding from weather and management. Methods under development include combining direct soil sampling with process models and remote sensing, stratified sampling designs, and Bayesian approaches that update estimates as data accumulate. Debates continue over equivalent soil mass versus fixed-depth accounting, the depth to which carbon should be measured, and whether soils approach saturation limits that cap long-term sequestration.</p>
+<p>Outcome measurement faces spatial heterogeneity, slow change relative to noise, and confounding from weather and management. Methods under development include combining direct soil sampling with process models and remote sensing, stratified sampling designs, and Bayesian approaches that update estimates as data accumulate. Debates continue over equivalent soil mass versus fixed depth accounting, the depth to which carbon should be measured, and whether soils approach saturation limits that cap long term sequestration.</p>
 
 <h3>Methods for Studying Transformation</h3>
 <table>
 <thead><tr><th>Method</th><th>What it reveals</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Long-term paired field trials</td><td>Causal effects of practices on soil and yield</td><td>Slow, costly, may not reflect whole-farm management</td></tr>
-<tr><td>Farm network and on-farm studies</td><td>Performance in real management contexts</td><td>Selection bias toward motivated adopters</td></tr>
-<tr><td>Process-based modeling</td><td>Projections across sites and decades</td><td>Sensitive to parameterization and validation data</td></tr>
+<tr><td>Long term paired field trials</td><td>Causal effects of practices on soil and yield</td><td>Slow, costly, may not reflect whole farm management</td></tr>
+<tr><td>Farm network and on farm studies</td><td>Performance in real management contexts</td><td>Selection bias toward motivated adopters</td></tr>
+<tr><td>Process based modeling</td><td>Projections across sites and decades</td><td>Sensitive to parameterization and validation data</td></tr>
 <tr><td>Qualitative and ethnographic research</td><td>Meaning, identity and social dynamics of transition</td><td>Limited generalizability</td></tr>
 <tr><td>Participatory action research</td><td>Co-designed knowledge useful to practitioners</td><td>Tension between rigor norms and community priorities</td></tr>
 </tbody>
@@ -254,11 +254,11 @@ const expansion: ModuleExpansion = {
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Can regenerative systems match conventional yields at scale, and if not, what land-use displacement follows?</li>
+<li>Can regenerative systems match conventional yields at scale, and if not, what land use displacement follows?</li>
 <li>How much climate mitigation can soils credibly deliver compared with emissions reductions elsewhere?</li>
 <li>Does corporate adoption broaden regeneration or capture and dilute it?</li>
 <li>How should Indigenous land stewardship be recognized without appropriation?</li>
-<li>Is grazing-centered regeneration ecologically justified across diverse rangelands?</li>
+<li>Is grazing centered regeneration ecologically justified across diverse rangelands?</li>
 </ul>
 
 <h3>Transformation Versus Incrementalism</h3>
@@ -267,8 +267,8 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Operational, testable definitions of regeneration based on system capacity for renewal.</li>
-<li>Low-cost, statistically robust monitoring combining sampling, sensing and modeling.</li>
-<li>Whole-system assessments linking farm practices to regional food, water and labor outcomes.</li>
+<li>Low cost, statistically robust monitoring combining sampling, sensing and modeling.</li>
+<li>Whole system assessments linking farm practices to regional food, water and labor outcomes.</li>
 <li>Comparative studies of governance models that distribute regenerative value equitably.</li>
 <li>Methods that respectfully integrate Indigenous and local knowledge with ecological science.</li>
 </ol>
@@ -283,7 +283,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does regenerative farming try to do?',
         MIDDLE_SCHOOL: 'What does the word regenerative mean for a food system?',
         HIGH_SCHOOL: 'How does regenerative differ from sustainable?',
-        UNDERGRADUATE: 'What is an outcome-based definition of regenerative agriculture?',
+        UNDERGRADUATE: 'What is an outcome based definition of regenerative agriculture?',
         GRADUATE: 'Which set of conditions most helps regenerative systems scale?',
         PHD: 'In the leverage points framing, what does systems change involve?',
       },
@@ -292,7 +292,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Actively making land, water and communities better over time', 'Keeping everything exactly the same', 'Letting things get slowly worse', 'Using only machines to grow food'],
         HIGH_SCHOOL: ['Regenerative aims to improve ecosystems while sustainable aims to maintain them', 'They mean exactly the same thing', 'Sustainable always improves soil more', 'Regenerative ignores soil health'],
         UNDERGRADUATE: ['Defining it by measured results such as rising soil carbon or better infiltration', 'Defining it only by the brand on the package', 'Defining it by counting tractors', 'Defining it by farm size alone'],
-        GRADUATE: ['Market demand, policy support, supply chain infrastructure and secure land access', 'Good intentions without funding', 'One-time grants only', 'Marketing campaigns alone'],
+        GRADUATE: ['Market demand, policy support, supply chain infrastructure and secure land access', 'Good intentions without funding', 'One time grants only', 'Marketing campaigns alone'],
         PHD: ['Fundamental shifts in structures, relationships and mental models', 'Small adjustments to input rates', 'Launching new product labels', 'No change to goals or power'],
       },
       correctIndex: 0,
@@ -300,7 +300,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Regenerative farmers try to put more back into the earth than they take, so soil gets healthier.',
         MIDDLE_SCHOOL: 'Regenerate means to renew, so a regenerative system actively improves soil, water and communities.',
         HIGH_SCHOOL: 'Sustainable avoids running resources down, while regenerative tries to leave them in better shape.',
-        UNDERGRADUATE: 'Outcome-based definitions focus on measured changes in soil, water, biodiversity and livelihoods.',
+        UNDERGRADUATE: 'Outcome based definitions focus on measured changes in soil, water, biodiversity and livelihoods.',
         GRADUATE: 'Scaling needs demand and contracts, aligned policy, infrastructure, knowledge networks and secure tenure.',
         PHD: 'Deep leverage points such as goals and paradigms change how the whole system functions.',
       },
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It makes soil harder', 'It removes all water from soil', 'It improves soil structure so soil holds more water', 'It stops plants from growing roots'],
         UNDERGRADUATE: ['Deep soil has no carbon at all', 'Shallow samples are always more accurate', 'Carbon may only be redistributed from deeper layers rather than added', 'Sampling depth has no effect on results'],
         GRADUATE: ['The benefit is added to a product label', 'The farm is added to a mailing list', 'The paid benefit would not have happened without the payment', 'Payments are added every year automatically'],
-        PHD: ['Reference states are always the same everywhere', 'Outcome-based definitions need no target', 'Different landscapes imply different targets, so regenerate toward what must be decided', 'Reference states only matter for yields'],
+        PHD: ['Reference states are always the same everywhere', 'Outcome based definitions need no target', 'Different landscapes imply different targets, so regenerate toward what must be decided', 'Reference states only matter for yields'],
       },
       correctIndex: 2,
       explanation: {
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Throwing food scraps in the trash', 'Making compost from old leaves and food scraps', 'Covering soil with plastic toys', 'Pouring soda on the garden'],
         MIDDLE_SCHOOL: ['They can be burned in a big fire', 'They can be turned into compost that feeds farm soil', 'They should always go to a landfill', 'They can be painted and sold'],
         HIGH_SCHOOL: ['Painting farm buildings green', 'Planting only green vegetables', 'Using the word regenerative for marketing without real change', 'Washing produce with green soap'],
-        UNDERGRADUATE: ['Too much free advice', 'Short-term income loss while soils recover', 'Markets that overpay for outcomes', 'Too much equipment available'],
+        UNDERGRADUATE: ['Too much free advice', 'Short term income loss while soils recover', 'Markets that overpay for outcomes', 'Too much equipment available'],
         GRADUATE: ['Tenants gain too much from soil investment', 'Tenants have little incentive to invest in soil they may not farm next year', 'Leases make soil carbon permanent', 'Landowners always farm their own land'],
         PHD: ['They include every farm in a region', 'They are always randomized trials', 'Selection bias toward motivated adopters', 'They cannot record any yields'],
       },
@@ -355,7 +355,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Compost turns old leaves and food scraps into rich food for the soil.',
         MIDDLE_SCHOOL: 'Composting closes the loop by returning nutrients from eaten food back to the farm.',
-        HIGH_SCHOOL: 'Greenwashing means using green-sounding claims for marketing without making real improvements.',
+        HIGH_SCHOOL: 'Greenwashing means using green sounding claims for marketing without making real improvements.',
         UNDERGRADUATE: 'Yields or income can dip for a few years during transition, which is hard for farms with little savings.',
         GRADUATE: 'Soil investments pay off over many years, so insecure tenure discourages them.',
         PHD: 'Farmers who join networks are often already enthusiastic, which can make results look better than average.',
@@ -400,12 +400,12 @@ const expansion: ModuleExpansion = {
         PHD: 'What is a contested question about grazing in regenerative agriculture?',
       },
       options: {
-        ELEMENTARY: ['Start a compost or worm bin with a grown-up', 'Pour salt on the garden', 'Pull up every plant', 'Leave trash on the ground'],
+        ELEMENTARY: ['Start a compost or worm bin with a grown up', 'Pour salt on the garden', 'Pull up every plant', 'Leave trash on the ground'],
         MIDDLE_SCHOOL: ['It holds more water in dry spells and loses less soil in storms', 'It makes the weather colder', 'It stops all rain from falling', 'It removes the need for plants'],
         HIGH_SCHOOL: ['Soil needs time to recover and new methods take time to learn', 'Regenerative crops are always smaller forever', 'Cover crops poison the main crop', 'Soil gets worse permanently'],
         UNDERGRADUATE: ['A regenerative system should leave people, not just soil, better off', 'Social factors never affect farms', 'Only soil carbon matters', 'Social indicators replace all soil tests'],
-        GRADUATE: ['A low-cost, peer-based verification system that builds local trust', 'A guarantee that crops will never fail', 'A government loan for tractors', 'A corporate label with no checks'],
-        PHD: ['Whether grazing-centered regeneration is ecologically justified across diverse rangelands', 'Whether animals eat plants', 'Whether manure contains nutrients', 'Whether grass grows in sunlight'],
+        GRADUATE: ['A low cost, peer based verification system that builds local trust', 'A guarantee that crops will never fail', 'A government loan for tractors', 'A corporate label with no checks'],
+        PHD: ['Whether grazing centered regeneration is ecologically justified across diverse rangelands', 'Whether animals eat plants', 'Whether manure contains nutrients', 'Whether grass grows in sunlight'],
       },
       correctIndex: 0,
       explanation: {
@@ -413,7 +413,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Healthy soil acts like a sponge and holds together, making farms stronger in droughts and storms.',
         HIGH_SCHOOL: 'Transition periods can bring a few years of lower yield while soil life rebuilds and farmers learn.',
         UNDERGRADUATE: 'Labor conditions, land access and food access are part of whether a system is truly regenerative.',
-        GRADUATE: 'Participatory guarantee systems use peer review among farmers and buyers rather than costly third-party audits.',
+        GRADUATE: 'Participatory guarantee systems use peer review among farmers and buyers rather than costly third party audits.',
         PHD: 'Rangelands differ greatly, and researchers debate whether grazing benefits claimed in some places apply everywhere.',
       },
     },

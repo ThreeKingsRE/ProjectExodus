@@ -185,6 +185,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
   const [editedPublicStory, setEditedPublicStory] = useState('')
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
+  const [editedTagline, setEditedTagline] = useState('')
+  const [editedMission, setEditedMission] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
   // New: Sidebar and live features state
@@ -505,6 +507,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
       setEditedVentureTypeOther(project.layoutConfig?.ventureTypeOther || '')
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
+      setEditedTagline(project.layoutConfig?.tagline || '')
+      setEditedMission(project.layoutConfig?.mission || '')
       setIsEditing(true)
     }
   }
@@ -530,6 +534,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
           hideFromPublic: !editedPublicView,
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
+          tagline: editedTagline,
+          mission: editedMission,
           ventureType: editedVentureType || null,
           ventureTypeOther: editedVentureTypeOther,
         }),
@@ -841,7 +847,11 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
 
                 {isEditing && (
                   <div className="mb-5 space-y-4 rounded-xl border border-[var(--border)] p-4">
-                    <label className="flex items-start gap-3"><input type="checkbox" checked={editedPublicView} disabled={project.visibility !== 'PUBLIC'} onChange={event => setEditedPublicView(event.target.checked)} className="mt-1 h-4 w-4" /><span><strong>Show the overview to everyone</strong><span className="block text-sm text-theme-muted">On by default: anyone with the link, account or not, can read your overview, story and updates and take your survey. Turn off to show it to signed-in people only. Team tools always need sign-in.</span></span></label>
+                    <label className="flex items-start gap-3"><input type="checkbox" checked={editedPublicView} disabled={project.visibility !== 'PUBLIC'} onChange={event => setEditedPublicView(event.target.checked)} className="mt-1 h-4 w-4" /><span><strong>Show the overview to everyone</strong><span className="block text-sm text-theme-muted">On by default: anyone with the link, account or not, can read your overview, story and updates and take your survey. Turn off to show it only to people who are signed in. Team tools always need you to sign in.</span></span></label>
+                    <label htmlFor="edit-tagline" className="block font-bold">Tagline (optional)</label>
+                    <input id="edit-tagline" type="text" value={editedTagline} onChange={event => setEditedTagline(event.target.value)} maxLength={200} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <label htmlFor="edit-mission" className="block font-bold">Initiative and invitation (optional)</label>
+                    <textarea id="edit-mission" value={editedMission} onChange={event => setEditedMission(event.target.value)} maxLength={2000} rows={4} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-6" />
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
                     <input id="edit-survey-url" type="url" inputMode="url" value={editedSurveyUrl} onChange={event => setEditedSurveyUrl(event.target.value)} maxLength={500} placeholder="https://forms.gle/…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>
@@ -858,7 +868,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                     <p className="text-xs text-theme-muted">A line like {'{{table:…}}'} is a live table. Delete the line to remove it from the overview.</p>
                   </div>
                 )}
-                {!isEditing && project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-theme-primary">Public web overview enabled · this initiative can be shared without sign-in.</p>}
+                {!isEditing && project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-theme-primary">Public web overview enabled · this initiative can be shared without anyone signing in.</p>}
                 {!isEditing && project.layoutConfig?.surveyUrl && (
                   <a href={project.layoutConfig.surveyUrl} target="_blank" rel="noreferrer" className="mb-3 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold text-[var(--primary-foreground)]">
                     <ClipboardList className="h-4 w-4" /> TAKE THE SURVEY
@@ -883,7 +893,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                 <div className="flex flex-wrap gap-x-3 gap-y-1 sm:gap-4 text-[11px] sm:text-sm font-bold text-theme-muted [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-4 sm:[&_svg]:!h-4">
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4" />
-                    <span>{project._count?.members || 0} members</span>
+                    <span>{project._count?.members || 0} {(project._count?.members || 0) === 1 ? 'member' : 'members'}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Layers className="w-4 h-4" />
@@ -1201,7 +1211,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                               <div className="flex items-center justify-between mb-2">
                                 <h4 className="font-black">{sg.name}</h4>
                                 <span className="text-sm font-bold text-theme-muted">
-                                  {sg._count.members}{sg.memberLimit ? `/${sg.memberLimit}` : ''} members
+                                  {sg._count.members}{sg.memberLimit ? `/${sg.memberLimit}` : ''} {sg._count.members === 1 && !sg.memberLimit ? 'member' : 'members'}
                                 </span>
                               </div>
                               <p className="text-sm text-theme-muted line-clamp-2">{sg.description}</p>
@@ -1531,7 +1541,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                                 <button
                                   onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleDocumentSharing(doc) }}
                                   className={`rounded px-2 py-0.5 font-bold ${doc.isPublic && doc.status === 'PUBLISHED' ? 'bg-green-500/15 text-green-600' : 'bg-[var(--muted)] hover:text-theme-primary'}`}
-                                  title={doc.isPublic && doc.status === 'PUBLISHED' ? 'Followers can read and comment. Click to make team-only.' : 'Share with followers so they can read and comment'}
+                                  title={doc.isPublic && doc.status === 'PUBLISHED' ? 'Followers can read and comment. Click to make team only.' : 'Share with followers so they can read and comment'}
                                 >
                                   {doc.isPublic && doc.status === 'PUBLISHED' ? 'Shared with followers' : 'Team only · Share'}
                                 </button>
@@ -1719,7 +1729,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-bold text-theme-muted">
                                 <Users className="w-4 h-4 inline mr-1" />
-                                {sg._count.members}{sg.memberLimit ? `/${sg.memberLimit}` : ''} members
+                                {sg._count.members}{sg.memberLimit ? `/${sg.memberLimit}` : ''} {sg._count.members === 1 && !sg.memberLimit ? 'member' : 'members'}
                               </span>
                               {isTeam && !sg.userMembership && (
                                 <Button

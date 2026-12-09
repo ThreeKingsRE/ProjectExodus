@@ -30,7 +30,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Things You Can Do</h3>
 <ol>
-<li>Visit a farmers market with a grown-up and say thank you to a farmer.</li>
+<li>Visit a farmers market with a grown up and say thank you to a farmer.</li>
 <li>Ask where your food was grown when you go shopping.</li>
 <li>Try not to waste food, because a farmer worked hard to grow it.</li>
 </ol>
@@ -58,7 +58,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Input:</strong> anything a farmer buys and brings onto the farm, such as seed, fuel or fertilizer</li>
 <li><strong>Premium price:</strong> extra money a buyer pays for a product grown in a special way</li>
-<li><strong>Value-added product:</strong> a raw farm product turned into something worth more, like jam from berries</li>
+<li><strong>Value added product:</strong> a raw farm product turned into something worth more, like jam from berries</li>
 <li><strong>Direct marketing:</strong> selling food straight to the people who eat it, without stores in between</li>
 <li><strong>Transition period:</strong> the first few years when a farm is changing its methods and learning</li>
 <li><strong>Net income:</strong> the money a farm keeps after paying every one of its costs</li>
@@ -66,7 +66,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Two Approaches</h3>
 <table>
-<thead><tr><th>Part of the business</th><th>Input-heavy approach</th><th>Regenerative approach</th></tr></thead>
+<thead><tr><th>Part of the business</th><th>Input heavy approach</th><th>Regenerative approach</th></tr></thead>
 <tbody>
 <tr><td>Fertilizer</td><td>Buys most of it every year</td><td>Grows some of it with cover crops and manure</td></tr>
 <tr><td>Fuel and machinery</td><td>Many field passes</td><td>Fewer passes when tillage is reduced</td></tr>
@@ -83,7 +83,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Costs, Revenues and Profitability in Regenerative Agriculture</h2>
-<p>A farm's long-term success depends on profitability, not just on how much it harvests. Regenerative agriculture changes both sides of the farm's ledger: it tends to lower some costs and can open new revenue streams, but it may also lower yields at first and demand more management skill. Understanding these trade-offs helps explain why some farmers adopt regenerative practices quickly and others hesitate.</p>
+<p>A farm's long term success depends on profitability, not just on how much it harvests. Regenerative agriculture changes both sides of the farm's ledger: it tends to lower some costs and can open new revenue streams, but it may also lower yields at first and demand more management skill. Understanding these trade offs helps explain why some farmers adopt regenerative practices quickly and others hesitate.</p>
 
 <h3>Yield Is Not the Same as Profit</h3>
 <p>For decades, many farms were judged mainly by yield, the amount of crop per hectare or acre. But a high yield that requires expensive inputs can earn less money than a slightly lower yield with much lower costs. Profit is what remains after costs are subtracted from revenue:</p>
@@ -92,18 +92,18 @@ const expansion: ModuleExpansion = {
 <li><strong>Variable costs:</strong> expenses that rise and fall with production, such as seed, fertilizer and fuel</li>
 <li><strong>Fixed costs:</strong> expenses paid regardless of production, such as land payments, insurance and equipment loans</li>
 <li><strong>Profit margin:</strong> the share of revenue that remains as profit after all costs are paid</li>
-<li><strong>Break-even yield:</strong> the yield needed for revenue to exactly cover costs at a given price</li>
+<li><strong>Break even yield:</strong> the yield needed for revenue to exactly cover costs at a given price</li>
 </ul>
 
 <h3>Where Regenerative Farms Save</h3>
-<p>Studies and farmer experience commonly report that well-managed regenerative systems reduce spending on synthetic fertilizer, pesticides, fuel and machinery. Healthier soils with more organic matter hold more water, which can protect yields in dry years. These savings matter because input prices can swing sharply, and a farm that buys less is less exposed to those swings.</p>
+<p>Studies and farmer experience commonly report that well managed regenerative systems reduce spending on synthetic fertilizer, pesticides, fuel and machinery. Healthier soils with more organic matter hold more water, which can protect yields in dry years. These savings matter because input prices can swing sharply, and a farm that buys less is less exposed to those swings.</p>
 
 <h3>Where Regenerative Farms Spend</h3>
-<p>Some costs rise. Cover crop seed, specialized equipment such as no-till planters, fencing and water systems for rotational grazing, and extra labor or management time all add expense. Diversified farms also need more knowledge and more marketing effort, because each product has its own buyers.</p>
+<p>Some costs rise. Cover crop seed, specialized equipment such as no till planters, fencing and water systems for rotational grazing, and extra labor or management time all add expense. Diversified farms also need more knowledge and more marketing effort, because each product has its own buyers.</p>
 
 <h3>Comparing Profit Drivers</h3>
 <table>
-<thead><tr><th>Profit driver</th><th>Typical effect of regenerative practices</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Profit driver</th><th>Typical effect of regenerative practices</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Input costs</td><td>Often lower once soil health improves</td><td>Savings may take several seasons to appear</td></tr>
 <tr><td>Yields</td><td>Can dip during transition, then stabilize</td><td>Depends on climate, soil and skill</td></tr>
@@ -113,7 +113,7 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Real-World Pathways</h3>
+<h3>Real World Pathways</h3>
 <ol>
 <li><strong>Input reduction:</strong> a grain farm adds cover crops and cuts tillage, aiming to lower fertilizer and fuel bills.</li>
 <li><strong>Stacking enterprises:</strong> a farm adds grazing animals to its crop rotation, earning from both while the animals fertilize fields.</li>
@@ -122,11 +122,11 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Solutions That Help Farmers Transition</h3>
-<p>Farmers can start small on a few fields, keep careful records, learn from neighbors who have already changed, and use cost-share programs where they exist. Lenders, landlords and buyers also matter: a short-term lease or a loan that expects quick returns can make a multi-year transition hard. Making regenerative farming pay is partly a farming challenge and partly a challenge for the whole food system.</p>
+<p>Farmers can start small on a few fields, keep careful records, learn from neighbors who have already changed, and use cost share programs where they exist. Lenders, landlords and buyers also matter: a short term lease or a loan that expects quick returns can make a multiyear transition hard. Making regenerative farming pay is partly a farming challenge and partly a challenge for the whole food system.</p>
 `,
         UNDERGRADUATE: `
 <h2>Enterprise Budgets and the Economics of Transition</h2>
-<p>Evaluating regenerative agriculture economically requires moving beyond anecdotes toward structured analysis. Farm management economics offers tools to compare systems on a consistent basis, separate short-run transition effects from long-run outcomes, and assess the market opportunities that may justify change. This lesson introduces those tools and applies them to regenerative systems.</p>
+<p>Evaluating regenerative agriculture economically requires moving beyond anecdotes toward structured analysis. Farm management economics offers tools to compare systems on a consistent basis, separate short run transition effects from long run outcomes, and assess the market opportunities that may justify change. This lesson introduces those tools and applies them to regenerative systems.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -151,10 +151,10 @@ const expansion: ModuleExpansion = {
 <tr><td>Reduced revenue</td><td>Possible yield dip during early years of transition</td></tr>
 </tbody>
 </table>
-<p>The change is favorable if added revenue plus reduced costs exceed added costs plus reduced revenue. Because many benefits, such as improved water holding capacity, accrue slowly, a single-year partial budget can understate the long-run case. Multi-year analysis with net present value is more appropriate.</p>
+<p>The change is favorable if added revenue plus reduced costs exceed added costs plus reduced revenue. Because many benefits, such as improved water holding capacity, accrue slowly, a single year partial budget can understate the long run case. Multiyear analysis with net present value is more appropriate.</p>
 
 <h3>The Shape of Transition Costs</h3>
-<p>Transition economics often follow a J-curve: returns fall in the first years as yields adjust, equipment is purchased and skills develop, then recover and may exceed the baseline as input savings and soil improvements accumulate. The depth and length of the dip vary widely with climate, soil, starting condition and management. A farm with little cash reserve or high debt may be unable to survive the dip even if the long-run return is positive, which is why financing structure matters as much as average profitability.</p>
+<p>Transition economics often follow a J curve: returns fall in the first years as yields adjust, equipment is purchased and skills develop, then recover and may exceed the baseline as input savings and soil improvements accumulate. The depth and length of the dip vary widely with climate, soil, starting condition and management. A farm with little cash reserve or high debt may be unable to survive the dip even if the long run return is positive, which is why financing structure matters as much as average profitability.</p>
 
 <h3>Market Opportunities</h3>
 <p>Revenue strategies include certified organic or regenerative labels, contracts with food companies seeking regenerative sourcing, direct-to-consumer sales, and value-added processing. Each carries trade-offs: certification has fees and record-keeping demands, corporate contracts may set practice requirements and offer only modest premiums, and direct sales shift labor from production into marketing and customer service. Diversification can stabilize revenue, but it also raises management complexity and may forgo economies of scale.</p>
@@ -165,7 +165,7 @@ const expansion: ModuleExpansion = {
 <li>Record a baseline of yields, input use, costs and prices for several seasons.</li>
 <li>Build a partial budget, valuing family labor and management time explicitly.</li>
 <li>Project cash flows over a realistic transition period and calculate net present value.</li>
-<li>Test sensitivity to yield, price and input cost changes, including a bad-weather year.</li>
+<li>Test sensitivity to yield, price and input cost changes, including a bad weather year.</li>
 <li>Check cash flow and debt capacity to ensure the farm can survive the transition dip.</li>
 </ol>
 `,
@@ -179,15 +179,15 @@ const expansion: ModuleExpansion = {
 <li><strong>Payment for ecosystem services:</strong> a scheme in which beneficiaries or governments pay land managers for actions that provide environmental benefits</li>
 <li><strong>Price premium:</strong> the difference between the price paid for a differentiated product and the price of its commodity equivalent</li>
 <li><strong>Value capture:</strong> the share of final consumer spending that each actor in a supply chain retains</li>
-<li><strong>Certification cost:</strong> the fees, audits, record-keeping and compliance effort required to use a label</li>
+<li><strong>Certification cost:</strong> the fees, audits, record keeping and compliance effort required to use a label</li>
 <li><strong>Insetting:</strong> a company investing in emission reductions or environmental improvements within its own supply chain rather than buying external offsets</li>
 </ul>
 
 <h3>Why Markets Underpay Regenerative Outcomes</h3>
-<p>Many benefits of regenerative management, including reduced nutrient runoff, improved habitat and greater flood resilience, are public goods. Commodity prices reflect the quantity and grade of a crop, not how it was produced. Without intervention, farmers bear the costs of providing these benefits while others enjoy them, leading to underprovision. Policy responses include regulation, cost-share subsidies, outcome-based payments and market differentiation through labels.</p>
+<p>Many benefits of regenerative management, including reduced nutrient runoff, improved habitat and greater flood resilience, are public goods. Commodity prices reflect the quantity and grade of a crop, not how it was produced. Without intervention, farmers bear the costs of providing these benefits while others enjoy them, leading to underprovision. Policy responses include regulation, cost share subsidies, outcome based payments and market differentiation through labels.</p>
 
 <h3>Certification Economics</h3>
-<p>Labels can create premiums, but their economics are uneven. Fixed audit and compliance costs weigh more heavily on small farms. Practice-based standards are easier to verify but may not guarantee outcomes, while outcome-based standards are more meaningful but costlier to measure. A proliferation of overlapping labels can confuse consumers and dilute premiums. Who sets the standard also matters: standards controlled by downstream buyers may emphasize attributes useful for marketing over those valued by farmers or communities.</p>
+<p>Labels can create premiums, but their economics are uneven. Fixed audit and compliance costs weigh more heavily on small farms. Practice based standards are easier to verify but may not guarantee outcomes, while outcome based standards are more meaningful but costlier to measure. A proliferation of overlapping labels can confuse consumers and dilute premiums. Who sets the standard also matters: standards controlled by downstream buyers may emphasize attributes useful for marketing over those valued by farmers or communities.</p>
 
 <h3>Supply Chain Value Capture</h3>
 <table>
@@ -196,22 +196,22 @@ const expansion: ModuleExpansion = {
 <tr><td>Commodity sales</td><td>Low share, large volume</td><td>Price taker; no reward for practices</td></tr>
 <tr><td>Corporate regenerative sourcing programs</td><td>Modest premiums or practice payments</td><td>Contract terms, data demands, short commitments</td></tr>
 <tr><td>Cooperatives and shared processing</td><td>Moderate to high</td><td>Requires capital and collective governance</td></tr>
-<tr><td>Direct-to-consumer</td><td>High share, small volume</td><td>Marketing labor and limited scale</td></tr>
+<tr><td>Direct to consumer</td><td>High share, small volume</td><td>Marketing labor and limited scale</td></tr>
 </tbody>
 </table>
-<p>Concentration among processors and retailers in many food systems gives downstream actors bargaining power to capture much of any regenerative premium. Cooperatives, farmer-owned processing and regional food hubs are institutional responses that aim to keep more value with producers.</p>
+<p>Concentration among processors and retailers in many food systems gives downstream actors bargaining power to capture much of any regenerative premium. Cooperatives, farmer owned processing and regional food hubs are institutional responses that aim to keep more value with producers.</p>
 
 <h3>Designing Ecosystem Service Payments</h3>
 <p>Payment designs differ on several axes: paying for practices versus measured outcomes, one-time versus ongoing payments, public versus private funding, and individual versus landscape-level contracts. Practice payments lower farmer risk but may fund actions with little effect; outcome payments align incentives but shift measurement uncertainty and weather risk onto farmers. Additionality, permanence and leakage concerns arise whenever payments are tied to tradable claims.</p>
 
 <h3>Equity and Governance</h3>
-<p>Tenant farmers may not capture long-term soil benefits on land they do not own, and short leases discourage investment. Smallholders, beginning farmers and farmers from historically excluded groups often face higher barriers to credit, certification and program enrollment. Fair program design considers land tenure, transaction costs, technical assistance and who holds the data generated by monitoring.</p>
+<p>Tenant farmers may not capture long term soil benefits on land they do not own, and short leases discourage investment. Smallholders, beginning farmers and farmers from historically excluded groups often face higher barriers to credit, certification and program enrollment. Fair program design considers land tenure, transaction costs, technical assistance and who holds the data generated by monitoring.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Identify which benefits are private to the farm and which are public.</li>
 <li>Map the supply chain and estimate where premiums are captured.</li>
-<li>Compare practice-based and outcome-based incentives for the context.</li>
+<li>Compare practice based and outcome based incentives for the context.</li>
 <li>Assess transaction and certification costs across farm sizes and tenure types.</li>
 <li>Examine contract length relative to the time needed for soil and financial recovery.</li>
 </ol>
@@ -231,7 +231,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>True Cost Accounting in Practice</h3>
-<p>True cost accounting studies attempt to quantify externalities such as greenhouse gas emissions, nutrient pollution, soil erosion, pesticide exposure and diet-related health effects, then attribute them to farming systems or food products. Results are sensitive to methodological choices: system boundaries, attribution rules, damage functions, discount rates and the shadow prices assigned to carbon or biodiversity. Different studies can reach very different totals, which makes transparency about assumptions essential.</p>
+<p>True cost accounting studies attempt to quantify externalities such as greenhouse gas emissions, nutrient pollution, soil erosion, pesticide exposure and diet related health effects, then attribute them to farming systems or food products. Results are sensitive to methodological choices: system boundaries, attribution rules, damage functions, discount rates and the shadow prices assigned to carbon or biodiversity. Different studies can reach very different totals, which makes transparency about assumptions essential.</p>
 
 <h3>Valuing Natural Capital</h3>
 <table>
@@ -239,28 +239,28 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Replacement cost</td><td>Concrete and easy to explain</td><td>May overstate value if replacement would not actually occur</td></tr>
 <tr><td>Avoided damage</td><td>Links to real harms</td><td>Requires uncertain damage functions</td></tr>
-<tr><td>Stated preference</td><td>Can capture non-use values</td><td>Sensitive to survey design and hypothetical bias</td></tr>
+<tr><td>Stated preference</td><td>Can capture nonuse values</td><td>Sensitive to survey design and hypothetical bias</td></tr>
 <tr><td>Production function</td><td>Ties soil properties to yield and income</td><td>Captures only services that affect production</td></tr>
-<tr><td>Non-monetary indicators</td><td>Avoids commensuration problems</td><td>Hard to aggregate for decision-making</td></tr>
+<tr><td>Nonmonetary indicators</td><td>Avoids commensuration problems</td><td>Hard to aggregate for decision-making</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
-<p>Scholars disagree on whether monetizing nature is the right approach at all. Critics argue that putting prices on ecosystems can commodify relationships that many communities, including Indigenous peoples, understand in non-market terms, and that it risks justifying losses whenever compensation looks cheaper. Supporters argue that unpriced values are effectively valued at zero in policy. A second debate concerns the yield question: whether regenerative systems can meet food demand at scale, which depends on assumptions about diets, waste, land use and how yields evolve over decades rather than during transition. A third concerns scale effects: if regenerative practices raise farm-level returns by cutting inputs, widespread adoption could alter input and output prices in ways single-farm studies cannot capture.</p>
+<p>Scholars disagree on whether monetizing nature is the right approach at all. Critics argue that putting prices on ecosystems can commodify relationships that many communities, including Indigenous peoples, understand in nonmarket terms, and that it risks justifying losses whenever compensation looks cheaper. Supporters argue that unpriced values are effectively valued at zero in policy. A second debate concerns the yield question: whether regenerative systems can meet food demand at scale, which depends on assumptions about diets, waste, land use and how yields evolve over decades rather than during transition. A third concerns scale effects: if regenerative practices raise farm level returns by cutting inputs, widespread adoption could alter input and output prices in ways single farm studies cannot capture.</p>
 
-<h3>Methods for Studying Farm-Level Outcomes</h3>
-<p>Evidence comes from long-term field trials, paired-farm comparisons, panel surveys and modeling. Each has known weaknesses. Field trials offer control but may not reflect commercial management. Farm comparisons suffer from self-selection, because farmers who adopt regenerative practices may differ in skill, land quality or market access. Econometric methods such as matching, difference-in-differences and instrumental variables attempt to address selection, while bioeconomic models link soil processes to farm decisions under uncertainty. Mixed-methods research adds farmer knowledge and motivations that quantitative data miss.</p>
+<h3>Methods for Studying Farm Level Outcomes</h3>
+<p>Evidence comes from long term field trials, paired farm comparisons, panel surveys and modeling. Each has known weaknesses. Field trials offer control but may not reflect commercial management. Farm comparisons suffer from self selection, because farmers who adopt regenerative practices may differ in skill, land quality or market access. Econometric methods such as matching, difference in differences and instrumental variables attempt to address selection, while bioeconomic models link soil processes to farm decisions under uncertainty. Mixed methods research adds farmer knowledge and motivations that quantitative data miss.</p>
 
 <h3>Regenerative Economy Models</h3>
-<p>Some researchers look beyond individual farms to economic institutions: cooperative ownership, community land trusts, public procurement that favors regenerative suppliers, patient capital with long return horizons and alternatives to growth-centered metrics. These proposals raise empirical questions about governance, financing and scalability that remain largely open.</p>
+<p>Some researchers look beyond individual farms to economic institutions: cooperative ownership, community land trusts, public procurement that favors regenerative suppliers, patient capital with long return horizons and alternatives to growth centered metrics. These proposals raise empirical questions about governance, financing and scalability that remain largely open.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Harmonized, transparent true cost accounting methods with explicit uncertainty ranges.</li>
-<li>Causal estimates of transition costs and long-run returns that address farmer self-selection.</li>
+<li>Causal estimates of transition costs and long run returns that address farmer self selection.</li>
 <li>Models linking soil natural capital dynamics to farm finance, credit and land values.</li>
 <li>Analysis of market power and value capture in regenerative supply chains.</li>
-<li>Approaches that combine monetary and non-monetary values, including Indigenous and local knowledge, in decision-making.</li>
+<li>Approaches that combine monetary and nonmonetary values, including Indigenous and local knowledge, in decision making.</li>
 </ol>
 `,
       },
@@ -299,7 +299,7 @@ const expansion: ModuleExpansion = {
       id: 'reconq2',
       question: {
         ELEMENTARY: 'What is profit?',
-        MIDDLE_SCHOOL: 'What is a value-added product?',
+        MIDDLE_SCHOOL: 'What is a value added product?',
         HIGH_SCHOOL: 'Which of these is a fixed cost?',
         UNDERGRADUATE: 'What does a partial budget analyze?',
         GRADUATE: 'Why can certification costs be harder on small farms?',
@@ -329,7 +329,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why can selling at a farmers market help a farmer?',
         MIDDLE_SCHOOL: 'How do cover crops help lower farm costs?',
         HIGH_SCHOOL: 'Which cost often rises when a farm adopts regenerative practices?',
-        UNDERGRADUATE: 'What does the J-curve describe in farm transition?',
+        UNDERGRADUATE: 'What does the J curve describe in farm transition?',
         GRADUATE: 'Why do downstream buyers often capture much of a regenerative premium?',
         PHD: 'Why do comparisons between regenerative and conventional farms suffer from self-selection?',
       },
@@ -358,7 +358,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why do many farmers change one field at a time?',
         HIGH_SCHOOL: 'How does diversity on a farm affect risk?',
         UNDERGRADUATE: 'Why should unpaid family labor be valued in an enterprise budget?',
-        GRADUATE: 'What is a drawback of outcome-based payments for farmers?',
+        GRADUATE: 'What is a drawback of outcome based payments for farmers?',
         PHD: 'Which valuation approach links soil properties to yield and income?',
       },
       options: {
@@ -367,7 +367,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It always increases risk', 'It makes weather worse', 'It has no effect', 'It spreads risk across several products'],
         UNDERGRADUATE: ['Family labor is free and never matters', 'Labor costs are illegal to count', 'It only matters for large farms', 'Ignoring it can make an unprofitable system look profitable'],
         GRADUATE: ['They pay too much for nothing', 'They need no measurement', 'They ignore environmental results', 'They shift measurement uncertainty and weather risk onto farmers'],
-        PHD: ['Stated preference', 'Replacement cost', 'Non-monetary indicators', 'Production function'],
+        PHD: ['Stated preference', 'Replacement cost', 'Nonmonetary indicators', 'Production function'],
       },
       correctIndex: 3,
       explanation: {
@@ -384,7 +384,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a market?',
         MIDDLE_SCHOOL: 'What is an input on a farm?',
-        HIGH_SCHOOL: 'What is a break-even yield?',
+        HIGH_SCHOOL: 'What is a break even yield?',
         UNDERGRADUATE: 'Why is net present value useful for evaluating regenerative practices?',
         GRADUATE: 'Why can tenant farmers struggle to invest in soil health?',
         PHD: 'Why do true cost accounting studies often reach different totals?',
@@ -401,8 +401,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A market is where farmers bring food to sell and families come to buy it.',
         MIDDLE_SCHOOL: 'Inputs are things brought in from outside the farm, such as fertilizer, seed and fuel.',
-        HIGH_SCHOOL: 'At the break-even yield, revenue at a given price exactly equals costs.',
-        UNDERGRADUATE: 'Discounting future cash flows lets analysts compare slow-paying soil benefits with upfront costs.',
+        HIGH_SCHOOL: 'At the break even yield, revenue at a given price exactly equals costs.',
+        UNDERGRADUATE: 'Discounting future cash flows lets analysts compare slow paying soil benefits with upfront costs.',
         GRADUATE: 'Short leases mean the tenant may lose the land before soil investments pay off.',
         PHD: 'Methodological choices strongly shape results, so assumptions must be transparent.',
       },

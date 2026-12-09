@@ -6,7 +6,7 @@ const lesson: NewExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Some of the most serious harms in transitions are ones nobody intended. A program to help households leave an expensive energy system raises prices for those who cannot join it. A policy to reduce one harm shifts it to another place. A well-designed alternative succeeds so quickly that the old system collapses before its remaining users have anywhere to go. None of these outcomes was the goal, yet each was caused by deliberate action.
+    introduction: `Some of the most serious harms in transitions are ones nobody intended. A program to help households leave an expensive energy system raises prices for those who cannot join it. A policy to reduce one harm shifts it to another place. A well designed alternative succeeds so quickly that the old system collapses before its remaining users have anywhere to go. None of these outcomes was the goal, yet each was caused by deliberate action.
 
 The sociologist Robert K. Merton drew attention to this problem in a 1936 essay on the unanticipated consequences of purposive social action. Since then, systems thinkers, engineers and policy scholars have studied why interventions in complex systems so often produce surprises. For Exodology, the question is ethical as well as practical: the Principle of Systemic Responsibility asks practitioners to attend to indirect and cascading effects and to accept accountability for foreseeable negative consequences.
 
@@ -15,7 +15,7 @@ This lesson describes common patterns of unintended consequences in transitions,
     sections: [
       {
         title: 'Why Transitions Produce Surprises',
-        content: `The core principles of Exodology already explain much of the problem. **Systems Thinking** reminds us that systems behave differently from their parts, so changing one element alters relationships we may not see. **Non-Linearity** means that effects can be disproportionate: a small change can push a system past a threshold, while a large one may be absorbed. **Path Dependence** means that interventions interact with a history we may only partly understand.
+        content: `The core principles of Exodology already explain much of the problem. **Systems Thinking** reminds us that systems behave differently from their parts, so changing one element alters relationships we may not see. **Non Linearity** means that effects can be disproportionate: a small change can push a system past a threshold, while a large one may be absorbed. **Path Dependence** means that interventions interact with a history we may only partly understand.
 
 Several further causes are common in practice:
 
@@ -31,7 +31,7 @@ Donella Meadows, whose work on leverage points appears in the timeline of this d
         title: 'Common Patterns of Unintended Consequences',
         content: `Although every transition is different, certain patterns appear often enough to be worth checking for deliberately. Each is drawn from an established field rather than from Exodology itself:
 
-**Rebound effects.** Economists have long observed that efficiency gains can lower the cost of using a resource and so increase its use, offsetting part of the savings. The idea goes back to William Stanley Jevons's nineteenth-century work on coal.
+**Rebound effects.** Economists have long observed that efficiency gains can lower the cost of using a resource and so increase its use, offsetting part of the savings. The idea goes back to William Stanley Jevons's nineteenth century work on coal.
 
 **Displacement or leakage.** A harm reduced in one place reappears elsewhere, for example when a polluting activity simply moves to a jurisdiction with weaker rules.
 
@@ -41,17 +41,17 @@ Donella Meadows, whose work on leverage points appears in the timeline of this d
 
 **Distributional surprises.** Benefits flow mainly to those already able to exit, widening inequality. This is the lifeboat problem appearing as an unintended outcome rather than a design choice.
 
-**Loss of local knowledge.** Simplified, top-down designs override practices that worked for reasons nobody wrote down. James C. Scott documented this pattern in large state schemes, including the scientific forestry of eighteenth and nineteenth-century Germany, where simplified plantations produced well at first and then declined.`
+**Loss of local knowledge.** Simplified, top down designs override practices that worked for reasons nobody wrote down. James C. Scott documented this pattern in large state schemes, including the scientific forestry of eighteenth and nineteenth century Germany, where simplified plantations produced well at first and then declined.`
       },
       {
         title: 'Anticipation Techniques',
         content: `Not every consequence can be foreseen, but many that are called unforeseeable were in fact foreseeable to someone. Practical techniques for widening foresight include:
 
-**Extended dependency mapping.** The dependency mapping taught in earlier paths can be extended outward: for each dependency that a transition changes, ask who else relies on it, and what they rely on in turn. Second- and third-order effects often live in these chains.
+**Extended dependency mapping.** The dependency mapping taught in earlier paths can be extended outward: for each dependency that a transition changes, ask who else relies on it, and what they rely on in turn. Second- and third order effects often live in these chains.
 
-**Stakeholder walk-throughs.** Ask people who operate or depend on the system to walk through how a proposed change would affect their routines. The Ethics Guidelines' call to respect experiential and indigenous knowledge has practical value here.
+**Stakeholder walk throughs.** Ask people who operate or depend on the system to walk through how a proposed change would affect their routines. The Ethics Guidelines' call to respect experiential and indigenous knowledge has practical value here.
 
-**Pre-mortems.** A technique described by the psychologist Gary Klein: before a decision is final, the team imagines that the transition has failed badly and writes down the reasons why. This makes it socially acceptable to raise doubts.
+**Premortems.** A technique described by the psychologist Gary Klein: before a decision is final, the team imagines that the transition has failed badly and writes down the reasons why. This makes it socially acceptable to raise doubts.
 
 **Red teams.** A separate group is asked to find ways the plan could go wrong, including ways people might game it.
 
@@ -89,7 +89,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
     keyTakeaways: [
       'Unintended consequences arise from systems complexity, missing knowledge, behavioral responses, time lags and interactions',
       'Rebound, displacement, gaming, unravelling of the remaining system and distributional surprises are recurring patterns',
-      'Extended dependency mapping, stakeholder walk-throughs, pre-mortems and red teams widen foresight',
+      'Extended dependency mapping, stakeholder walk throughs, premortems and red teams widen foresight',
       'Transitions should be designed for correction, with pilots, reversibility, triggers and feedback channels',
       'When harm occurs, practitioners acknowledge it, repair what they can, adjust the design and document the lesson'
     ],
@@ -108,7 +108,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
         title: 'Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed',
         year: 1998,
         publisher: 'Yale University Press',
-        relevance: 'Shows how simplified, top-down schemes fail when they override local practical knowledge.',
+        relevance: 'Shows how simplified, top down schemes fail when they override local practical knowledge.',
         url: 'https://en.wikipedia.org/wiki/Seeing_Like_a_State'
       },
       {
@@ -133,7 +133,7 @@ There is a tension here. Fear of unintended consequences can become a reason nev
     { term: 'Rebound Effect', definition: 'The increase in use of a resource that follows an efficiency gain, offsetting part of the expected savings.' },
     { term: 'Displacement', definition: 'The movement of a harm from one place, group or sector to another rather than its reduction.' },
     { term: 'Pre-Mortem', definition: 'An exercise, described by Gary Klein, in which a team imagines a plan has failed and identifies the likely reasons.' },
-    { term: 'Monitoring Trigger', definition: 'A pre-agreed indicator and threshold that, when crossed, prompts a specific corrective action.' }
+    { term: 'Monitoring Trigger', definition: 'A preagreed indicator and threshold that, when crossed, prompts a specific corrective action.' }
   ]
 }
 

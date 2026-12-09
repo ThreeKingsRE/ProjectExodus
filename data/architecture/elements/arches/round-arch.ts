@@ -11,7 +11,7 @@ export const ROUND_ARCH: ArchitecturalElement = {
   },
   etymology: {
     origin: 'Latin',
-    meaning: 'A curved structure in the shape of a half-circle',
+    meaning: 'A curved structure in the shape of a half circle',
     rootWord: 'arcus (bow, arch)',
   },
   category: 'STRUCTURAL',
@@ -30,16 +30,16 @@ export const ROUND_ARCH: ArchitecturalElement = {
 
   description: {
     ELEMENTARY: 'A round arch is shaped like half a circle! The Romans were masters at building these, using them for bridges, aqueducts, and buildings like the Colosseum. The curved shape is really strong and can hold a lot of weight.',
-    MIDDLE_SCHOOL: 'The round arch, also called a semicircular arch, forms a perfect half-circle. Romans perfected this design, using it to build massive structures like the Colosseum and aqueducts. The curved shape distributes weight outward to the supporting walls or columns.',
-    HIGH_SCHOOL: 'The round arch, characterized by its semicircular profile, was the fundamental structural element of Roman architecture. The arch transfers loads through compression to its supports (imposts), enabling wide spans without the limitations of post-and-lintel construction. This innovation enabled Roman engineering achievements from bridges to basilicas.',
+    MIDDLE_SCHOOL: 'The round arch, also called a semicircular arch, forms a perfect half circle. Romans perfected this design, using it to build massive structures like the Colosseum and aqueducts. The curved shape distributes weight outward to the supporting walls or columns.',
+    HIGH_SCHOOL: 'The round arch, characterized by its semicircular profile, was the fundamental structural element of Roman architecture. The arch transfers loads through compression to its supports (imposts), enabling wide spans without the limitations of postand lintel construction. This innovation enabled Roman engineering achievements from bridges to basilicas.',
     UNDERGRADUATE: 'The round arch represents a fundamental structural innovation, redirecting gravitational loads laterally through compression to abutments. While precedents exist in Mesopotamia and Etruria, Roman builders systematized arch construction, developing centering techniques and voussoir cutting that enabled repetitive, efficient construction across the empire.',
-    GRADUATE: 'The mechanics of round arch behavior-the conversion of vertical loads to lateral thrust, the necessity of adequate abutment-informed both Roman engineering practice and post-antique understanding. Analysis of Roman monuments reveals sophisticated understanding of structural action, material properties, and construction sequences.',
+    GRADUATE: 'The mechanics of round arch behavior the conversion of vertical loads to lateral thrust, the necessity of adequate abutment informed both Roman engineering practice and postantique understanding. Analysis of Roman monuments reveals sophisticated understanding of structural action, material properties, and construction sequences.',
     PHD: 'Round arch studies encompass structural mechanics, construction history, and cultural analysis. The arch\'s development from Mesopotamian and Etruscan precedents through Roman systematization to medieval transformation reveals complex processes of technological transfer and innovation. Its symbolic associations-from Roman triumph to Romanesque spirituality-extend analysis beyond structure to meaning.',
   },
 
   history: {
     ELEMENTARY: 'The Romans didn\'t invent the arch, but they made it famous! They used round arches to build the Colosseum, giant aqueducts carrying water across valleys, and triumphal arches celebrating military victories. Later, Romanesque churches used round arches everywhere.',
-    MIDDLE_SCHOOL: 'While earlier civilizations used arches, Romans perfected round arch construction. The Pont du Gard aqueduct, Colosseum, and triumphal arches showcase Roman mastery. After Rome fell, Romanesque architecture (11th-12th centuries) continued the round arch tradition in churches and castles across Europe.',
+    MIDDLE_SCHOOL: 'While earlier civilizations used arches, Romans perfected round arch construction. The Pont du Gard aqueduct, Colosseum, and triumphal arches showcase Roman mastery. After Rome fell, Romanesque architecture (11th to 12th centuries) continued the round arch tradition in churches and castles across Europe.',
     HIGH_SCHOOL: 'The round arch emerged in Mesopotamia and was developed by Etruscans before Roman adoption and systematization. Roman concrete construction amplified the arch\'s potential, enabling structures like the Pantheon dome (extended arch principle). Romanesque architecture perpetuated the round arch, while Gothic innovations eventually introduced the pointed arch.',
     UNDERGRADUATE: 'The round arch\'s history reflects complex patterns of technological diffusion and innovation. Mesopotamian brick arches, Etruscan stone construction, and Roman systematization represent distinct developmental phases. Analysis of Roman monuments reveals evolving construction practices, from cut stone voussoirs to concrete arch rings, each with specific structural implications.',
     GRADUATE: 'Critical analysis of round arch development addresses questions of technological transfer, material innovation, and structural understanding. The relationship between Etruscan precedent and Roman practice, the role of concrete in transforming arch possibilities, and the Romanesque "revival" versus continuity all require nuanced examination.',
@@ -47,8 +47,8 @@ export const ROUND_ARCH: ArchitecturalElement = {
   },
 
   characteristics: [
-    'Semicircular (half-circle) shape',
-    'Composed of wedge-shaped voussoirs',
+    'Semicircular (half circle) shape',
+    'Composed of wedge shaped voussoirs',
     'Keystone at the crown',
     'Transfers load through compression',
     'Requires lateral support (abutment)',
@@ -56,7 +56,7 @@ export const ROUND_ARCH: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'Colosseum', location: 'Rome, Italy', year: '70-80 CE', description: 'Rows of round arches in Roman amphitheater' },
+    { name: 'Colosseum', location: 'Rome, Italy', year: '70 to 80 CE', description: 'Rows of round arches in Roman amphitheater' },
     { name: 'Pont du Gard', location: 'Southern France', year: '19 BCE', description: 'Roman aqueduct with three tiers of arches' },
     { name: 'Arch of Constantine', location: 'Rome, Italy', year: '315 CE', description: 'Triumphal arch with round openings' },
     { name: 'Durham Cathedral', location: 'Durham, UK', year: '1093-1133', description: 'Romanesque round arched nave' },

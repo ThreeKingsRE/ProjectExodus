@@ -18,7 +18,7 @@ export type EditAccess = (typeof EDIT_ACCESS)[number]
 export type MemberRole = 'VIEWER' | 'CONTRIBUTOR' | 'MODERATOR' | 'ADMIN' | 'OWNER'
 
 export const SECTION_INFO: Record<FileSection, { label: string; hint: string }> = {
-  PITCH: { label: 'Pitch', hint: 'Pitch decks, one-pagers, and presentations.' },
+  PITCH: { label: 'Pitch', hint: 'Pitch decks, one pagers, and presentations.' },
   FINANCIALS: { label: 'Financials', hint: 'Budgets, feasibility models, and funding plans.' },
   DESIGNS: { label: 'Designs & Plans', hint: 'Drawings, diagrams, axonometrics, schemes, and site plans.' },
   TIMELINE: { label: 'Timeline', hint: 'Schedules, milestones, and Gantt charts.' },

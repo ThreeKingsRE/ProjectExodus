@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 <p>Whatever we spill on the ground can soak down into the aquifer too. Paint, oil and cleaning chemicals should never be poured on the ground or down a storm drain. Leaving grass, trees and soft ground in our yards and parks helps more rain soak in.</p>
 
 <h3>You Can Help</h3>
-<p>Turning off the tap, telling a grown-up about leaks and planting a tree all help your town's water bank stay full and clean. Every drop you save is a drop that can stay underground for later!</p>
+<p>Turning off the tap, telling a grown up about leaks and planting a tree all help your town's water bank stay full and clean. Every drop you save is a drop that can stay underground for later!</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Aquifers: How Groundwater Forms and Why It Needs Protecting</h2>
@@ -59,7 +59,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Permeability:</strong> how easily water can flow through rock or soil</li>
 <li><strong>Infiltration:</strong> the process of water soaking from the surface into the ground</li>
 <li><strong>Recharge area:</strong> the land surface where water enters an aquifer</li>
-<li><strong>Over-pumping:</strong> taking groundwater out faster than nature can refill it</li>
+<li><strong>Over pumping:</strong> taking groundwater out faster than nature can refill it</li>
 </ul>
 
 <h3>Good and Poor Water Holders</h3>
@@ -87,7 +87,7 @@ const expansion: ModuleExpansion = {
 <h3>Types of Aquifers</h3>
 <ul>
 <li><strong>Unconfined aquifer:</strong> an aquifer whose top is the water table and which is recharged directly from the surface above it</li>
-<li><strong>Confined aquifer:</strong> an aquifer sandwiched between low-permeability layers so the water inside is under pressure</li>
+<li><strong>Confined aquifer:</strong> an aquifer sandwiched between low permeability layers so the water inside is under pressure</li>
 <li><strong>Aquitard:</strong> a layer such as clay that slows water movement and separates aquifers</li>
 <li><strong>Artesian well:</strong> a well in a confined aquifer where pressure pushes water up without pumping</li>
 <li><strong>Cone of depression:</strong> the funnel-shaped lowering of the water table around a pumping well</li>
@@ -96,9 +96,9 @@ const expansion: ModuleExpansion = {
 <p>Unconfined aquifers recharge relatively quickly but are more exposed to pollution from the surface. Confined aquifers are better protected but may recharge very slowly, sometimes from distant areas.</p>
 
 <h3>The Water Budget</h3>
-<p>A simple aquifer budget compares inflows with outflows. Inflows include rain seeping through soil, leakage from rivers and irrigation canals, and flow from neighboring aquifers. Outflows include springs, flow into rivers, water taken up by deep-rooted plants and pumping. When pumping is added, the aquifer must respond somehow: stored water declines, natural discharge to streams decreases, or recharge increases. Usually all three happen.</p>
+<p>A simple aquifer budget compares inflows with outflows. Inflows include rain seeping through soil, leakage from rivers and irrigation canals, and flow from neighboring aquifers. Outflows include springs, flow into rivers, water taken up by deep rooted plants and pumping. When pumping is added, the aquifer must respond somehow: stored water declines, natural discharge to streams decreases, or recharge increases. Usually all three happen.</p>
 
-<h3>Consequences of Over-Pumping</h3>
+<h3>Consequences of Over Pumping</h3>
 <table>
 <thead><tr><th>Impact</th><th>What happens</th><th>Can it be reversed?</th></tr></thead>
 <tbody>
@@ -146,7 +146,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Storage mechanism</td><td>Gravity drainage of pores</td><td>Elastic compression and water expansion</td></tr>
 <tr><td>Typical storage coefficient</td><td>Relatively large</td><td>Very small</td></tr>
-<tr><td>Spread of drawdown</td><td>Localized</td><td>Wide-reaching</td></tr>
+<tr><td>Spread of drawdown</td><td>Localized</td><td>Wide reaching</td></tr>
 <tr><td>Exposure to surface pollution</td><td>Higher</td><td>Lower, unless the confining layer is breached</td></tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ const expansion: ModuleExpansion = {
 <h3>Applied Management Checklist</h3>
 <ol>
 <li>Build a conceptual model: geology, boundaries, recharge sources and discharge points.</li>
-<li>Characterize parameters with aquifer tests and long-term monitoring records.</li>
+<li>Characterize parameters with aquifer tests and long term monitoring records.</li>
 <li>Estimate a water budget and identify where capture will come from.</li>
 <li>Define acceptable impacts on streams, wells, land surface and water quality.</li>
 <li>Set and adjust pumping limits based on monitoring results.</li>
@@ -168,11 +168,11 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Aquifer Governance, Conjunctive Use and Managed Aquifer Recharge</h2>
-<p>Aquifers are classic common-pool resources: each pumper benefits fully from the water they extract while the costs of decline, in deeper wells, depleted streams and subsidence, are shared with everyone. Without institutions that coordinate use, rational individual choices produce collective overdraft. This lesson examines how aquifers can be governed as managed storage assets rather than open-access mines.</p>
+<p>Aquifers are classic common pool resources: each pumper benefits fully from the water they extract while the costs of decline, in deeper wells, depleted streams and subsidence, are shared with everyone. Without institutions that coordinate use, rational individual choices produce collective overdraft. This lesson examines how aquifers can be governed as managed storage assets rather than open access mines.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Common-pool resource:</strong> a resource where excluding users is costly and one user's extraction reduces what is left for others</li>
+<li><strong>Common pool resource:</strong> a resource where excluding users is costly and one user's extraction reduces what is left for others</li>
 <li><strong>Conjunctive use:</strong> coordinated management of surface water and groundwater so each is used when it is most abundant</li>
 <li><strong>Managed aquifer recharge:</strong> intentionally adding water to an aquifer for later recovery or environmental benefit</li>
 <li><strong>Water banking:</strong> storing surplus water underground in wet periods and recovering it, often with tradable credits, in dry periods</li>
@@ -197,7 +197,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Governance Design</h3>
 <p>Effective aquifer governance usually combines several elements: a clear definition of who may pump and how much; metering or remote-sensing estimates of actual use; local management bodies with authority to act; and monitoring tied to thresholds that trigger action. Common approaches include pumping allocations, extraction fees, well permitting moratoria and tradable groundwater rights. Each needs reliable measurement; unmetered wells are one of the most common governance gaps worldwide.</p>
-<p>Research on community-managed commons shows that users can govern shared aquifers well when they help write the rules, can monitor one another, face graduated sanctions and have accessible ways to resolve conflicts. Top-down rules without local legitimacy are often poorly enforced.</p>
+<p>Research on community managed commons shows that users can govern shared aquifers well when they help write the rules, can monitor one another, face graduated sanctions and have accessible ways to resolve conflicts. Top down rules without local legitimacy are often poorly enforced.</p>
 
 <h3>Equity Considerations</h3>
 <p>Groundwater decline falls hardest on those with the shallowest, least expensive wells, often small farmers, rural households and disadvantaged communities, while larger users can afford to drill deeper. Allocation rules based on historical use can lock in inequities, and recharge projects can shift benefits toward those who control land and capital. Indigenous nations may hold rights or relationships to springs and groundwater that predate state water law and deserve recognition in planning.</p>
@@ -206,7 +206,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Assess basin conditions: trends in levels, storage, quality, subsidence and stream depletion.</li>
 <li>Define sustainability goals and measurable thresholds with stakeholders.</li>
-<li>Compare demand reduction, recharge and conjunctive-use options on cost and reliability.</li>
+<li>Compare demand reduction, recharge and conjunctive use options on cost and reliability.</li>
 <li>Design monitoring, measurement and enforcement before allocating water.</li>
 <li>Track who gains and loses under each option and adjust through adaptive management.</li>
 </ol>
@@ -219,9 +219,9 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Inverse modeling:</strong> estimating unknown aquifer parameters by fitting model outputs to observed heads, flows and concentrations</li>
 <li><strong>Heterogeneity:</strong> spatial variation in aquifer properties that controls preferential flow and contaminant spreading</li>
-<li><strong>Density-dependent flow:</strong> groundwater flow in which differences in salinity or temperature alter water density and drive movement</li>
+<li><strong>Density dependent flow:</strong> groundwater flow in which differences in salinity or temperature alter water density and drive movement</li>
 <li><strong>Monitored natural attenuation:</strong> relying on documented natural processes such as biodegradation and sorption to reduce contaminant levels over time</li>
-<li><strong>Matrix diffusion:</strong> the slow storage and later release of contaminants from low-permeability zones, which prolongs plumes</li>
+<li><strong>Matrix diffusion:</strong> the slow storage and later release of contaminants from low permeability zones, which prolongs plumes</li>
 <li><strong>Transboundary aquifer:</strong> an aquifer system shared by two or more countries or jurisdictions</li>
 </ul>
 
@@ -229,30 +229,30 @@ const expansion: ModuleExpansion = {
 <p>Numerical groundwater models solve flow and transport equations over a discretized domain, but parameters are known only at scattered boreholes. Calibration is non-unique: many parameter fields reproduce observed heads equally well while predicting different futures. Research responses include highly parameterized calibration with regularization, ensemble methods that propagate uncertainty, and geostatistical or multiple-point simulation of geological structure. Integration of remote sensing, such as satellite gravimetry for regional storage change and satellite radar interferometry for subsidence, adds valuable constraints at scales boreholes cannot provide.</p>
 
 <h3>Saltwater Intrusion</h3>
-<p>Coastal aquifers require variable-density models because seawater is denser than fresh water and forms a wedge beneath it. Pumping, sea-level rise and reduced recharge can all move the interface inland. Questions remain about how to represent mixing zones, tidal and storm-surge forcing, and the relative importance of lateral intrusion versus vertical leakage from flooded land surfaces.</p>
+<p>Coastal aquifers require variable density models because seawater is denser than fresh water and forms a wedge beneath it. Pumping, sea level rise and reduced recharge can all move the interface inland. Questions remain about how to represent mixing zones, tidal and storm surge forcing, and the relative importance of lateral intrusion versus vertical leakage from flooded land surfaces.</p>
 
 <h3>Remediation Debates</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Pump-and-treat</td><td>Hydraulic containment of plumes</td><td>Often slow to reach cleanup goals because of matrix diffusion and tailing</td></tr>
+<tr><td>Pump and treat</td><td>Hydraulic containment of plumes</td><td>Often slow to reach cleanup goals because of matrix diffusion and tailing</td></tr>
 <tr><td>In situ chemical or biological treatment</td><td>Destroys contaminants in place</td><td>Delivery is limited by heterogeneity</td></tr>
-<tr><td>Permeable reactive barriers</td><td>Passive long-term treatment</td><td>Performance can decline as barriers clog or are exhausted</td></tr>
+<tr><td>Permeable reactive barriers</td><td>Passive long term treatment</td><td>Performance can decline as barriers clog or are exhausted</td></tr>
 <tr><td>Monitored natural attenuation</td><td>Low cost, low disturbance</td><td>Requires strong evidence; long time frames</td></tr>
 </tbody>
 </table>
-<p>A central debate concerns technical impracticability: whether restoring some aquifers to drinking-water standards within reasonable time frames is achievable, or whether goals should shift toward containment and risk management. Persistent contaminants such as PFAS intensify this debate because they resist degradation and are hard to treat.</p>
+<p>A central debate concerns technical impracticability: whether restoring some aquifers to drinking water standards within reasonable time frames is achievable, or whether goals should shift toward containment and risk management. Persistent contaminants such as PFAS intensify this debate because they resist degradation and are hard to treat.</p>
 
 <h3>Transboundary Aquifer Governance</h3>
-<p>Many large aquifers cross national borders, yet formal agreements covering groundwater are far rarer than those covering rivers. Challenges include asymmetric information, different legal traditions, uncertain boundaries of the aquifer itself and the slow, delayed effects of pumping across a border. Research examines joint data-sharing arrangements, the applicability of principles such as equitable and reasonable use and no significant harm, and how scientific cooperation can precede and support political agreement.</p>
+<p>Many large aquifers cross national borders, yet formal agreements covering groundwater are far rarer than those covering rivers. Challenges include asymmetric information, different legal traditions, uncertain boundaries of the aquifer itself and the slow, delayed effects of pumping across a border. Research examines joint data sharing arrangements, the applicability of principles such as equitable and reasonable use and no significant harm, and how scientific cooperation can precede and support political agreement.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Uncertainty-aware models that link subsurface heterogeneity to decision-relevant predictions.</li>
-<li>Coupled groundwater, land-surface and climate models that capture recharge change under warming.</li>
-<li>Remediation strategies for persistent contaminants and back-diffusion from low-permeability zones.</li>
-<li>Integration of satellite observations with sparse ground networks for data-poor regions.</li>
-<li>Governance research on transboundary aquifers, including joint monitoring and benefit-sharing.</li>
+<li>Uncertainty aware models that link subsurface heterogeneity to decision relevant predictions.</li>
+<li>Coupled groundwater, land surface and climate models that capture recharge change under warming.</li>
+<li>Remediation strategies for persistent contaminants and back diffusion from low permeability zones.</li>
+<li>Integration of satellite observations with sparse ground networks for data poor regions.</li>
+<li>Governance research on transboundary aquifers, including joint monitoring and benefit sharing.</li>
 </ol>
 `,
       },
@@ -272,7 +272,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['In tiny spaces between rocks and soil underground', 'Inside clouds', 'On top of mountains only', 'Inside tree leaves'],
         MIDDLE_SCHOOL: ['A table where water bottles are kept', 'The top of the zone where all underground spaces are full of water', 'The bottom of the ocean', 'A chart of rainfall'],
-        HIGH_SCHOOL: ['An aquifer with no water in it', 'An aquifer open to the surface everywhere', 'An aquifer between low-permeability layers so its water is under pressure', 'A tank built by people'],
+        HIGH_SCHOOL: ['An aquifer with no water in it', 'An aquifer open to the surface everywhere', 'An aquifer between low permeability layers so its water is under pressure', 'A tank built by people'],
         UNDERGRADUATE: ['Pumping is ultimately balanced by capture, so pumping equal to recharge can still dry up streams', 'It allows no pumping at all', 'Recharge never happens in real aquifers', 'It only applies to surface reservoirs'],
         GRADUATE: ['Using only groundwater forever', 'Banning all surface water use', 'Pumping as much as possible in wet years', 'Coordinating surface water and groundwater so each is used when most abundant'],
         PHD: ['Many different parameter fields can match observed heads equally well yet predict different futures', 'Models can only have one parameter', 'Calibration is never used', 'Observed data always identify a single answer'],
@@ -292,9 +292,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is recharge?',
         MIDDLE_SCHOOL: 'Why does clay barely let water flow through it?',
-        HIGH_SCHOOL: 'Which effect of over-pumping is largely permanent?',
+        HIGH_SCHOOL: 'Which effect of over pumping is largely permanent?',
         UNDERGRADUATE: 'Why does pumping a confined aquifer often cause wider drawdown than pumping an unconfined one?',
-        GRADUATE: 'Why are aquifers described as common-pool resources?',
+        GRADUATE: 'Why are aquifers described as common pool resources?',
         PHD: 'What is matrix diffusion?',
       },
       options: {
@@ -319,7 +319,7 @@ const expansion: ModuleExpansion = {
       id: 'waqq3',
       question: {
         ELEMENTARY: 'What happens if we take too much water from an aquifer?',
-        MIDDLE_SCHOOL: 'What is over-pumping?',
+        MIDDLE_SCHOOL: 'What is over pumping?',
         HIGH_SCHOOL: 'What is a cone of depression?',
         UNDERGRADUATE: 'What does transmissivity describe?',
         GRADUATE: 'What advantage does underground storage have over surface reservoirs?',
@@ -336,7 +336,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'If we take out more than the rain puts back, the water level drops and wells can stop working.',
-        MIDDLE_SCHOOL: 'Over-pumping lowers the water table, makes wells go deeper and can shrink streams.',
+        MIDDLE_SCHOOL: 'Over pumping lowers the water table, makes wells go deeper and can shrink streams.',
         HIGH_SCHOOL: 'Pumping draws water toward the well, lowering the water table in a funnel shape around it.',
         UNDERGRADUATE: 'Transmissivity combines hydraulic conductivity with saturated thickness.',
         GRADUATE: 'Aquifers store water with little evaporation and without flooding valleys, often at lower cost.',
@@ -387,7 +387,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Water that entered an aquifer long ago and is barely recharged today', 'Water containing dinosaur bones', 'Water from melted glaciers last year', 'Bottled water sold in stores'],
         UNDERGRADUATE: ['The increase in recharge and decrease in natural discharge that ultimately balance pumping', 'Catching rainwater in barrels', 'Taking photos of wells', 'Storing water in tanks'],
         GRADUATE: ['Storing surplus water underground in wet periods to recover in dry periods', 'Putting money in a bank to pay water bills', 'Building banks along rivers', 'Selling bottled water'],
-        PHD: ['Asymmetric information, differing legal traditions, uncertain aquifer boundaries and delayed cross-border effects', 'Aquifers never cross borders', 'Groundwater flows instantly between countries', 'All countries already share identical laws'],
+        PHD: ['Asymmetric information, differing legal traditions, uncertain aquifer boundaries and delayed cross border effects', 'Aquifers never cross borders', 'Groundwater flows instantly between countries', 'All countries already share identical laws'],
       },
       correctIndex: 0,
       explanation: {

@@ -22,7 +22,7 @@ import {
 const elementaryContent: LevelContent = {
   level: 'ELEMENTARY',
   estimatedMinutes: 15,
-  readingLevel: 'Grade 2-4',
+  readingLevel: 'Grade 2 to 4',
 
   introduction: `
     <div class="text-lg">
@@ -57,7 +57,7 @@ const elementaryContent: LevelContent = {
           <p class="font-medium">🌡️ Fun Fact:</p>
           <p>Too much carbon makes Earth warmer, like wearing a thick blanket on a hot day!</p>
         </div>
-        <p class="mt-3">But don't worry - we can help make our footprints smaller!</p>
+        <p class="mt-3">But don't worry, we can help make our footprints smaller!</p>
       `
     },
     {
@@ -165,7 +165,7 @@ const elementaryContent: LevelContent = {
         options: [
           'A footprint made of coal',
           'The mark we leave on Earth from using energy',
-          'A foot-shaped cloud',
+          'A foot shaped cloud',
           'A type of shoe'
         ],
         correctAnswer: 'The mark we leave on Earth from using energy',
@@ -229,7 +229,7 @@ const elementaryContent: LevelContent = {
 const highSchoolContent: LevelContent = {
   level: 'HIGH_SCHOOL',
   estimatedMinutes: 30,
-  readingLevel: 'Grade 9-12',
+  readingLevel: 'Grade 9 to 12',
 
   introduction: `
     <div class="space-y-3">
@@ -333,14 +333,14 @@ const highSchoolContent: LevelContent = {
             <ul class="mt-2 space-y-2 text-sm">
               <li>🚗 Drive less: carpool, bike, or use public transit (-2.5 tons/year potential)</li>
               <li>✈️ Reduce air travel: one transatlantic flight = ~1.6 tons CO₂e</li>
-              <li>🥗 Eat less meat: plant-based diet can save up to 2 tons/year</li>
+              <li>🥗 Eat less meat: plant based diet can save up to 2 tons/year</li>
             </ul>
           </div>
 
           <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
             <h5 class="font-semibold text-blue-700 dark:text-blue-300">Medium Impact Actions</h5>
             <ul class="mt-2 space-y-2 text-sm">
-              <li>💡 Switch to LED bulbs and energy-efficient appliances</li>
+              <li>💡 Switch to LED bulbs and energy efficient appliances</li>
               <li>🌡️ Adjust thermostat by 2°F (saves ~2,000 lbs CO₂/year)</li>
               <li>👕 Buy secondhand, reduce fast fashion</li>
             </ul>
@@ -365,7 +365,7 @@ const highSchoolContent: LevelContent = {
         <li>Dietary decisions</li>
         <li>Consumer behavior</li>
       </ul>
-      <p>Small changes add up - reducing your footprint by even 20% makes a meaningful difference!</p>
+      <p>Small changes add up, reducing your footprint by even 20% makes a meaningful difference!</p>
     </div>
   `,
 
@@ -380,7 +380,7 @@ const highSchoolContent: LevelContent = {
     {
       term: 'Carbon Footprint',
       definition: 'The total greenhouse gas emissions caused by an individual, organization, event, or product, typically expressed in tons of carbon dioxide equivalent (CO₂e)',
-      example: 'A round-trip flight from New York to London adds about 1.6 tons to your carbon footprint'
+      example: 'A round trip flight from New York to London adds about 1.6 tons to your carbon footprint'
     },
     {
       term: 'CO₂ Equivalent (CO₂e)',
@@ -389,8 +389,8 @@ const highSchoolContent: LevelContent = {
     },
     {
       term: 'Paris Agreement',
-      definition: 'An international treaty (2015) where nations committed to limiting global warming to 1.5°C above pre-industrial levels by reducing greenhouse gas emissions',
-      example: 'Under the Paris Agreement, the US pledged to cut emissions 50-52% below 2005 levels by 2030'
+      definition: 'An international treaty (2015) where nations committed to limiting global warming to 1.5°C above preindustrial levels by reducing greenhouse gas emissions',
+      example: 'Under the Paris Agreement, the US pledged to cut emissions 50 to 52% below 2005 levels by 2030'
     },
     {
       term: 'Carbon Offset',
@@ -411,7 +411,7 @@ const highSchoolContent: LevelContent = {
         scenario: 'Explore how your daily choices impact your total carbon emissions.',
         variables: [
           { id: 'car-miles', name: 'carMiles', label: 'Miles driven per week', min: 0, max: 500, step: 10, defaultValue: 200, unit: 'miles' },
-          { id: 'flights', name: 'flights', label: 'Round-trip flights per year', min: 0, max: 20, step: 1, defaultValue: 2 },
+          { id: 'flights', name: 'flights', label: 'Round trip flights per year', min: 0, max: 20, step: 1, defaultValue: 2 },
           { id: 'meat-meals', name: 'meatMeals', label: 'Meat meals per week', min: 0, max: 21, step: 1, defaultValue: 10 },
           { id: 'home-temp', name: 'homeTemp', label: 'Home temperature setting', min: 60, max: 80, step: 1, defaultValue: 72, unit: '°F' }
         ],
@@ -460,9 +460,9 @@ const highSchoolContent: LevelContent = {
       {
         id: 'hs-round-3',
         type: 'true_false',
-        question: 'A single round-trip transatlantic flight can add over 1 ton of CO₂ to your footprint',
+        question: 'A single round trip transatlantic flight can add over 1 ton of CO₂ to your footprint',
         correctAnswer: 'True',
-        explanation: 'A round-trip flight from NYC to London produces about 1.6 tons of CO₂e - nearly the entire sustainable annual budget!',
+        explanation: 'A round trip flight from NYC to London produces about 1.6 tons of CO₂e, nearly the entire sustainable annual budget!',
         points: 10,
         difficulty: 2,
         timeLimit: 15
@@ -489,7 +489,7 @@ const highSchoolContent: LevelContent = {
           'Avoiding packaged foods'
         ],
         correctAnswer: 'Reducing meat consumption',
-        explanation: 'Meat production, especially beef, has a very high carbon footprint. Going plant-based can save up to 2 tons/year.',
+        explanation: 'Meat production, especially beef, has a very high carbon footprint. Going plant based can save up to 2 tons/year.',
         points: 10,
         difficulty: 2,
         timeLimit: 20
@@ -520,7 +520,7 @@ const highSchoolContent: LevelContent = {
         question: 'Adjusting your thermostat by how many degrees can save ~2,000 lbs of CO₂ annually?',
         options: ['1°F', '2°F', '5°F', '10°F'],
         correctAnswer: '2°F',
-        explanation: 'Small adjustments - 2° lower in winter, 2° higher in summer - significantly reduce energy use.',
+        explanation: 'Small adjustments, 2° lower in winter, 2° higher in summer, significantly reduce energy use.',
         points: 10,
         difficulty: 2,
         timeLimit: 20
@@ -571,7 +571,7 @@ export const carbonFootprintLevelContent: Record<LearningLevel, LevelContent> = 
     ...elementaryContent, // Placeholder - would be properly customized
     level: 'MIDDLE_SCHOOL',
     estimatedMinutes: 20,
-    readingLevel: 'Grade 6-8'
+    readingLevel: 'Grade 6 to 8'
   },
   HIGH_SCHOOL: highSchoolContent,
   UNDERGRADUATE: {

@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 <p>Biophilic design is an approach to architecture and interior design that intentionally connects people with nature. The term builds on the biophilia hypothesis, popularized by the biologist E. O. Wilson, which proposes that humans have an inborn affinity for life and lifelike processes. Designers translate this idea into specific features, often called patterns, that can be applied to almost any building type.</p>
 
 <h3>Why Our Brains Respond to Nature</h3>
-<p>Two well-known psychological theories help explain why nature can feel restorative:</p>
+<p>Two well known psychological theories help explain why nature can feel restorative:</p>
 <ul>
 <li><strong>Attention Restoration Theory:</strong> the idea that natural scenes gently hold our attention, letting the effortful focus used for work and study recover</li>
 <li><strong>Stress Reduction Theory:</strong> the idea that nature triggers quick, positive emotional responses that lower physical signs of stress</li>
@@ -93,7 +93,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Pattern group</th><th>Design examples</th><th>Possible benefits</th></tr></thead>
 <tbody>
 <tr><td>Visual connection with nature</td><td>Windows facing trees, courtyards, indoor planting</td><td>Lower stress, better mood</td></tr>
-<tr><td>Non-visual connection</td><td>Sound of water, scent of plants, textured wood</td><td>Relaxation, richer sensory experience</td></tr>
+<tr><td>Nonvisual connection</td><td>Sound of water, scent of plants, textured wood</td><td>Relaxation, richer sensory experience</td></tr>
 <tr><td>Dynamic and diffuse light</td><td>Skylights, light that changes through the day</td><td>Supports body clock and alertness</td></tr>
 <tr><td>Thermal and airflow variability</td><td>Operable windows, shaded and sunny zones</td><td>Comfort and a sense of control</td></tr>
 <tr><td>Material connection</td><td>Exposed timber, stone, natural fibers</td><td>Warmth, familiarity</td></tr>
@@ -101,10 +101,10 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-Offs and Challenges</h3>
+<h3>Trade Offs and Challenges</h3>
 <p>Biophilic features are not free. Living walls need irrigation, lighting and maintenance; when neglected they can die or develop moisture problems. Large windows bring in light and views but can cause glare and unwanted heat gain unless shading and good glazing are used. Indoor water features must be kept clean. Good designers weigh these factors and choose features that the building owner can actually maintain.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li><strong>Healthcare:</strong> healing gardens and nature views can make patient rooms less stressful for patients, families and staff.</li>
 <li><strong>Schools:</strong> daylit classrooms with views and natural materials create pleasant learning environments.</li>
@@ -113,7 +113,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Designing for Everyone</h3>
-<p>Access to nature is not shared equally. Dense neighborhoods with few parks and buildings with small or no windows often house people with lower incomes. Biophilic design can be part of making healthy spaces available to all, not only luxury buildings. Simple, low-cost measures such as good window placement and shared planted spaces can go a long way.</p>
+<p>Access to nature is not shared equally. Dense neighborhoods with few parks and buildings with small or no windows often house people with lower incomes. Biophilic design can be part of making healthy spaces available to all, not only luxury buildings. Simple, low cost measures such as good window placement and shared planted spaces can go a long way.</p>
 `,
         UNDERGRADUATE: `
 <h2>Biophilic Design Patterns, Implementation and Evidence</h2>
@@ -138,11 +138,11 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Laboratory experiments with images or virtual reality</td><td>Good control of variables, can measure physiology</td><td>Short exposures, artificial settings</td></tr>
 <tr><td>Hospital and school field studies</td><td>Real people in real buildings</td><td>Hard to isolate one feature from many others</td></tr>
-<tr><td>Workplace surveys</td><td>Large samples, captures satisfaction</td><td>Self-report bias, correlation rather than causation</td></tr>
-<tr><td>Before-and-after case studies</td><td>Practical, close to design decisions</td><td>Often no control group, possible novelty effects</td></tr>
+<tr><td>Workplace surveys</td><td>Large samples, captures satisfaction</td><td>Self report bias, correlation rather than causation</td></tr>
+<tr><td>Before and after case studies</td><td>Practical, close to design decisions</td><td>Often no control group, possible novelty effects</td></tr>
 </tbody>
 </table>
-<p>The overall pattern of evidence suggests that contact with nature is associated with lower stress, better mood and improved recovery of attention. Effect sizes vary widely across studies, and claims of large productivity or financial gains from single interventions should be treated with caution unless they come from well-controlled research.</p>
+<p>The overall pattern of evidence suggests that contact with nature is associated with lower stress, better mood and improved recovery of attention. Effect sizes vary widely across studies, and claims of large productivity or financial gains from single interventions should be treated with caution unless they come from well controlled research.</p>
 
 <h3>Integrating With Building Performance</h3>
 <p>Biophilic strategies interact with other performance goals. Daylighting can reduce lighting energy but must be balanced against solar heat gain and glare. Indoor plants contribute to perceived air freshness, but their measurable effect on indoor air pollutants is generally small compared with mechanical ventilation. Exposed timber supports material connection and may store biogenic carbon, but it raises acoustic and fire design questions. Green roofs and walls can moderate surface temperatures and slow stormwater runoff while also offering views.</p>
@@ -154,7 +154,7 @@ const expansion: ModuleExpansion = {
 <li>Select a mix of patterns covering direct, indirect and spatial experiences.</li>
 <li>Estimate maintenance needs, water use and lifecycle cost for living elements.</li>
 <li>Coordinate with energy, acoustic and fire engineers before finalizing features.</li>
-<li>Plan a post-occupancy survey to learn how occupants actually experience the space.</li>
+<li>Plan a postoccupancy survey to learn how occupants actually experience the space.</li>
 </ol>
 `,
         GRADUATE: `
@@ -163,7 +163,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Outcome Domains</h3>
 <ul>
-<li><strong>Occupant wellbeing:</strong> self-reported mood, satisfaction and perceived stress among people who use a building</li>
+<li><strong>Occupant wellbeing:</strong> self reported mood, satisfaction and perceived stress among people who use a building</li>
 <li><strong>Cognitive performance:</strong> measured abilities such as attention, working memory and task accuracy</li>
 <li><strong>Health outcomes:</strong> clinical indicators such as recovery time, pain medication use or sick leave</li>
 <li><strong>Absenteeism and presenteeism:</strong> days missed from work and reduced effectiveness while present at work</li>
@@ -196,7 +196,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Equity and Access</h3>
-<p>Biophilic design is frequently marketed through premium offices and luxury housing, yet the groups most exposed to stressful, low-quality environments are often in affordable housing, older schools, prisons and low-wage workplaces. Policy levers such as minimum daylight and view standards, public green space requirements and health-focused building standards can spread benefits more widely. Meaningful engagement with occupants, including Indigenous communities with long-standing relationships to local landscapes, can shape designs that reflect local ecology and culture rather than generic imagery.</p>
+<p>Biophilic design is frequently marketed through premium offices and luxury housing, yet the groups most exposed to stressful, low quality environments are often in affordable housing, older schools, prisons and low wage workplaces. Policy levers such as minimum daylight and view standards, public green space requirements and health focused building standards can spread benefits more widely. Meaningful engagement with occupants, including Indigenous communities with long standing relationships to local landscapes, can shape designs that reflect local ecology and culture rather than generic imagery.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -218,7 +218,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Perceptual fluency:</strong> the idea that natural scenes, including fractal patterns, are easier for the visual system to process and therefore feel pleasant</li>
 <li><strong>Autonomic balance:</strong> the shift between sympathetic arousal and parasympathetic recovery, often indexed through heart rate variability</li>
 <li><strong>Circadian entrainment:</strong> alignment of the body clock with daylight cycles, influenced by light intensity, spectrum and timing</li>
-<li><strong>Dose-response relationship:</strong> how the size of an effect changes with the amount, duration or quality of nature exposure</li>
+<li><strong>Dose response relationship:</strong> how the size of an effect changes with the amount, duration or quality of nature exposure</li>
 </ul>
 <p>These mechanisms are not mutually exclusive. A daylit room with plants and views may act through attention, affect and circadian pathways simultaneously, which complicates attempts to attribute outcomes to specific features.</p>
 
@@ -231,7 +231,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Cognitive test batteries</td><td>Attention and memory</td><td>Practice effects, ecological validity</td></tr>
 <tr><td>Electroencephalography and eye tracking</td><td>Neural and visual responses</td><td>Laboratory constraints, interpretation of signals</td></tr>
 <tr><td>Virtual and immersive environments</td><td>Controlled exposure to design variants</td><td>Uncertain transfer to real buildings over long periods</td></tr>
-<tr><td>Experience sampling with wearable sensors</td><td>Real-time responses in daily life</td><td>Missing data, privacy, confounding</td></tr>
+<tr><td>Experience sampling with wearable sensors</td><td>Real time responses in daily life</td><td>Missing data, privacy, confounding</td></tr>
 </tbody>
 </table>
 
@@ -245,7 +245,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Optimal Application</h3>
-<p>A central applied problem is optimization under constraints. Designers must choose among features with different costs, maintenance demands and plausible effect pathways. Research that estimates dose-response curves, for example how view content, window size and viewing distance relate to outcomes, could support evidence-based guidance rather than checklists. Coupling biophilic variables with daylight, thermal and acoustic simulation would allow integrated optimization, but requires validated outcome models that do not yet exist for most features.</p>
+<p>A central applied problem is optimization under constraints. Designers must choose among features with different costs, maintenance demands and plausible effect pathways. Research that estimates dose response curves, for example how view content, window size and viewing distance relate to outcomes, could support evidence based guidance rather than checklists. Coupling biophilic variables with daylight, thermal and acoustic simulation would allow integrated optimization, but requires validated outcome models that do not yet exist for most features.</p>
 
 <h3>Interdisciplinary and Ethical Dimensions</h3>
 <p>Biophilic research draws on psychology, neuroscience, epidemiology, ecology and design. Ecological questions, such as whether planted buildings support urban biodiversity or merely aesthetic greenery, remain underexplored. Ethical issues include the use of nature imagery to make poor environments appear acceptable, and wellness monitoring that may intrude on worker privacy. Research partnerships with communities, including Indigenous knowledge holders, can broaden understanding of human relationships with place beyond a narrowly universal model.</p>
@@ -253,9 +253,9 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal field studies with control groups that track outcomes over years rather than weeks.</li>
-<li>Dose-response modeling for daylight, views and planting density.</li>
-<li>Pre-registered trials and meta-analyses that test for publication bias.</li>
-<li>Cross-cultural studies of nature preference and restoration.</li>
+<li>Dose response modeling for daylight, views and planting density.</li>
+<li>Preregistered trials and meta analyses that test for publication bias.</li>
+<li>Cross cultural studies of nature preference and restoration.</li>
 <li>Integrated metrics linking biophilic features with biodiversity and energy performance.</li>
 </ol>
 `,
@@ -312,7 +312,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 1,
       explanation: {
         ELEMENTARY: "A living wall is like a garden standing up, covered in real plants.",
-        MIDDLE_SCHOOL: "Natural analogues are things that remind us of nature, like wood, leaf patterns or shell-like curves.",
+        MIDDLE_SCHOOL: "Natural analogues are things that remind us of nature, like wood, leaf patterns or shell like curves.",
         HIGH_SCHOOL: "Prospect and refuge describes a preference for seeing far out while feeling sheltered.",
         UNDERGRADUATE: "Plants improve how fresh a space feels, but ventilation usually does far more for measurable air quality.",
         GRADUATE: "When the payer and the beneficiary differ, worthwhile features may not get funded.",
@@ -342,7 +342,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "A plant on the windowsill brings a living piece of nature indoors.",
         MIDDLE_SCHOOL: "Natural daylight means fewer electric lights are needed during the day.",
         HIGH_SCHOOL: "Big windows need good glazing and shading to control glare and solar heat gain.",
-        UNDERGRADUATE: "Evidence suggests real benefits, but sizes vary and strong financial claims need well-controlled research.",
+        UNDERGRADUATE: "Evidence suggests real benefits, but sizes vary and strong financial claims need well controlled research.",
         GRADUATE: "When budgets tighten, biophilic features are often seen as extras and removed.",
         PHD: "Short studies may capture excitement about something new rather than lasting effects.",
       },
@@ -353,14 +353,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "Why do people feel at home near nature?",
         MIDDLE_SCHOOL: "Where might a hospital use biophilic design?",
         HIGH_SCHOOL: "What is the circadian rhythm?",
-        UNDERGRADUATE: "What does a post-occupancy survey help designers learn?",
+        UNDERGRADUATE: "What does a postoccupancy survey help designers learn?",
         GRADUATE: "Which practice helps separate the effects of a biophilic change from other changes?",
         PHD: "What is a dose-response relationship?",
       },
       options: {
         ELEMENTARY: ["Because nature is always noisy", "Because plants are made of plastic", "Because buildings are scary", "Because people lived close to nature for a very long time"],
         MIDDLE_SCHOOL: ["In the parking machine", "Only on the roof tiles", "Inside the electrical wires", "Gardens and windows facing trees for patients"],
-        HIGH_SCHOOL: ["A pattern on wallpaper", "A type of window frame", "The way water flows in fountains", "The roughly 24-hour body clock set mainly by daylight"],
+        HIGH_SCHOOL: ["A pattern on wallpaper", "A type of window frame", "The way water flows in fountains", "The roughly 24 hour body clock set mainly by daylight"],
         UNDERGRADUATE: ["The cost of steel", "The wind speed outside", "The building's tax rate", "How occupants actually experience the space"],
         GRADUATE: ["Skipping baseline measures", "Reporting only positive results", "Removing all surveys", "Using comparison groups or staggered rollouts"],
         PHD: ["A rule for watering plants", "A building code requirement", "A type of medicine", "How effect size changes with the amount or quality of exposure"],
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "For a very long time people lived outdoors, so our bodies still feel at home around nature.",
         MIDDLE_SCHOOL: "Hospitals add gardens and nature views to help patients feel calmer.",
         HIGH_SCHOOL: "The circadian rhythm is our body clock, and daylight helps keep it on time.",
-        UNDERGRADUATE: "Post-occupancy surveys show whether the design works for the people who use it.",
+        UNDERGRADUATE: "Postoccupancy surveys show whether the design works for the people who use it.",
         GRADUATE: "Comparison groups help show whether changes in outcomes come from the design or something else.",
         PHD: "Dose-response describes how outcomes change with more, longer or better nature exposure.",
       },
@@ -382,7 +382,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "Why can people who love a building help sustainability?",
         HIGH_SCHOOL: "Why do living walls need careful planning?",
         UNDERGRADUATE: "Which pair lists two biophilic pattern categories in one common framework?",
-        GRADUATE: "Who is often most exposed to low-quality, stressful buildings?",
+        GRADUATE: "Who is often most exposed to low quality, stressful buildings?",
         PHD: "Why is generalizability a concern in biophilia research?",
       },
       options: {
@@ -390,7 +390,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ["They look after it and keep using it longer", "They knock it down sooner", "They use more lights", "They paint it more often"],
         HIGH_SCHOOL: ["They need irrigation, lighting and maintenance", "They never need water", "They grow without any care", "They are made of plastic"],
         UNDERGRADUATE: ["Nature in the space and natural analogues", "Steel frames and concrete slabs", "Heating and cooling loads", "Doors and corridors"],
-        GRADUATE: ["People in affordable housing, older schools and low-wage workplaces", "Only luxury office tenants", "Nobody at all", "Only architects"],
+        GRADUATE: ["People in affordable housing, older schools and low wage workplaces", "Only luxury office tenants", "Nobody at all", "Only architects"],
         PHD: ["Many studies involve limited age groups and countries", "Every study uses all cultures equally", "Results never vary", "It only matters for plants"],
       },
       correctIndex: 0,

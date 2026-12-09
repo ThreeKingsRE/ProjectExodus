@@ -21,7 +21,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>How to Be a Trash Detective</h3>
-<p>With a grown-up, you can do a trash check at home or at school. Wear gloves and work outside or on a big sheet.</p>
+<p>With a grown up, you can do a trash check at home or at school. Wear gloves and work outside or on a big sheet.</p>
 <ol>
 <li>Pick one day of trash from one bin.</li>
 <li>Sort it into piles: food, paper, plastic, metal, glass and other.</li>
@@ -46,11 +46,11 @@ const expansion: ModuleExpansion = {
 <p>Cities, schools and companies all want to reduce waste. But how do they know where to start, or whether their plans are working? They measure. Waste data tells us how much waste is produced, what it is made of, and where it ends up. Without data, waste plans are just guesses.</p>
 
 <h3>The Waste Audit</h3>
-<p>A waste audit is a hands-on way to study trash. People collect waste from a building over a set time, sort it into categories and weigh each category. The results show which materials make up the biggest share and which could have been recycled, composted or avoided.</p>
+<p>A waste audit is a hands on way to study trash. People collect waste from a building over a set time, sort it into categories and weigh each category. The results show which materials make up the biggest share and which could have been recycled, composted or avoided.</p>
 <ol>
 <li><strong>Plan:</strong> choose which bins to study and for how long, and gather gloves, bags and a scale.</li>
 <li><strong>Collect:</strong> gather the waste without letting people know in advance, so they do not change their habits.</li>
-<li><strong>Sort:</strong> separate items into categories like paper, plastics, food and landfill-only items.</li>
+<li><strong>Sort:</strong> separate items into categories like paper, plastics, food and landfill only items.</li>
 <li><strong>Weigh:</strong> record the weight of each category.</li>
 <li><strong>Analyze:</strong> calculate the percentage each category makes up of the total.</li>
 <li><strong>Act:</strong> use what you learned to make changes, then audit again later.</li>
@@ -175,7 +175,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Material flow analysis:</strong> a systematic method that tracks flows and stocks of materials through a defined system using mass balance</li>
-<li><strong>Economy-wide material flow accounts:</strong> national-level accounts of materials extracted, imported, exported and consumed</li>
+<li><strong>Economy wide material flow accounts:</strong> national level accounts of materials extracted, imported, exported and consumed</li>
 <li><strong>Circular material use rate:</strong> an indicator of the share of material use that comes from recovered waste materials</li>
 <li><strong>Decoupling:</strong> a situation where waste generation grows more slowly than, or falls while, economic activity grows</li>
 <li><strong>Leading indicator:</strong> a measure that signals future outcomes, such as the share of products designed for reuse</li>
@@ -189,14 +189,14 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Indicator type</th><th>Example</th><th>Policy risk</th></tr></thead>
 <tbody>
-<tr><td>Weight-based recycling rate</td><td>Percent of municipal waste recycled by mass</td><td>Rewards heavy materials and downcycling over high-impact light materials</td></tr>
+<tr><td>Weight based recycling rate</td><td>Percent of municipal waste recycled by mass</td><td>Rewards heavy materials and downcycling over high impact light materials</td></tr>
 <tr><td>Generation per capita</td><td>Kilograms of waste per person per year</td><td>Affected by tourism, commuters and business waste in municipal streams</td></tr>
 <tr><td>Disposal per capita</td><td>Landfill and incineration per person</td><td>May encourage export of waste rather than reduction</td></tr>
-<tr><td>Impact-weighted indicators</td><td>Carbon or toxicity avoided by recovery</td><td>Complex, depends on contested methods</td></tr>
+<tr><td>Impact weighted indicators</td><td>Carbon or toxicity avoided by recovery</td><td>Complex, depends on contested methods</td></tr>
 <tr><td>Reuse and prevention indicators</td><td>Share of refillable packaging on the market</td><td>Hard to verify and standardize</td></tr>
 </tbody>
 </table>
-<p>Weight-based targets are simple and auditable but can distort priorities. Glass and construction waste weigh a lot, so collecting them can lift rates while lighter materials with larger environmental footprints, such as plastics and electronics, receive less attention. Many analysts recommend combining weight-based indicators with impact-based and prevention indicators.</p>
+<p>Weight based targets are simple and auditable but can distort priorities. Glass and construction waste weigh a lot, so collecting them can lift rates while lighter materials with larger environmental footprints, such as plastics and electronics, receive less attention. Many analysts recommend combining weight based indicators with impact based and prevention indicators.</p>
 
 <h3>Governance and Institutional Barriers</h3>
 <p>Data ownership is fragmented among municipalities, private haulers, producer responsibility organizations and recyclers. Commercial confidentiality limits disclosure, and reporting burdens fall heavily on small actors. Digital tracking, such as electronic waste transfer notes and mandatory facility reporting, can improve coverage, but requires investment and legal frameworks. Data gaps are typically largest in informal waste sectors, where waste pickers recover significant volumes that rarely appear in official statistics.</p>
@@ -224,7 +224,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Dynamic stock modeling:</strong> estimating future waste flows from products in use based on inflows and lifetime distributions</li>
 <li><strong>Monte Carlo simulation:</strong> repeated random sampling of uncertain inputs to estimate the distribution of model outputs</li>
 <li><strong>Sensitivity analysis:</strong> examining how changes in each input affect results to identify which parameters matter most</li>
-<li><strong>Data pedigree matrix:</strong> a semi-quantitative scoring of data quality by criteria such as reliability, completeness and representativeness</li>
+<li><strong>Data pedigree matrix:</strong> a semiquantitative scoring of data quality by criteria such as reliability, completeness and representativeness</li>
 </ul>
 
 <h3>Uncertainty Characterization</h3>
@@ -299,7 +299,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'A school makes 100 kg of waste: 30 kg recycled, 20 kg composted. What is its diversion rate?',
         HIGH_SCHOOL: 'What does a waste characterization study find out?',
         UNDERGRADUATE: 'Why can a small number of composition samples give unreliable results?',
-        GRADUATE: 'Why can weight-based recycling targets distort priorities?',
+        GRADUATE: 'Why can weight based recycling targets distort priorities?',
         PHD: 'What is dynamic stock modeling used for?',
       },
       options: {
@@ -307,7 +307,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['20 percent', '50 percent', '30 percent', '100 percent'],
         HIGH_SCHOOL: ['How fast trucks drive', 'What materials make up a waste stream', 'How many bins a city owns', 'Who owns the landfill'],
         UNDERGRADUATE: ['Waste is always the same everywhere', 'Composition varies greatly between loads, giving wide confidence intervals', 'Samples are too heavy to weigh', 'Scales are never accurate'],
-        GRADUATE: ['Weight is impossible to measure', 'Heavy materials lift rates while lighter, high-impact materials get less attention', 'Light materials always dominate weight', 'Weight targets ban recycling'],
+        GRADUATE: ['Weight is impossible to measure', 'Heavy materials lift rates while lighter, high impact materials get less attention', 'Light materials always dominate weight', 'Weight targets ban recycling'],
         PHD: ['Estimating future waste flows from products in use and their lifetimes', 'Counting animals in landfills', 'Measuring stock market prices', 'Forecasting the weather'],
       },
       correctIndex: 1,
@@ -390,7 +390,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A picture of boxes or bars that shows numbers so they are easy to compare', 'A type of trash bag', 'A recycling truck', 'A compost pile'],
         MIDDLE_SCHOOL: ['So they do not change their habits and the results stay realistic', 'Because audits are secret forever', 'To make the trash heavier', 'So nobody recycles'],
         HIGH_SCHOOL: ['Weighing trucks entering and leaving a facility', 'Crossing rivers with trash', 'Sorting plastic by color', 'Measuring rainfall'],
-        UNDERGRADUATE: ['Readers can judge reliability and spot method-driven changes', 'Estimates are always more accurate', 'Measured values are never needed', 'It makes reports shorter'],
+        UNDERGRADUATE: ['Readers can judge reliability and spot method driven changes', 'Estimates are always more accurate', 'Measured values are never needed', 'It makes reports shorter'],
         GRADUATE: ['A signal that unintentionally rewards behavior contrary to the policy goal', 'A reward for reducing waste', 'A tax on recycling', 'A fine for littering'],
         PHD: ['Classification error and representativeness of instrumented sites', 'Sensors make all data perfect', 'There are no privacy questions', 'Manual sorting is no longer needed for validation'],
       },

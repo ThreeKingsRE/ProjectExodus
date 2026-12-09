@@ -35,14 +35,14 @@ const expansion: ModuleExpansion = {
 <p>Plants and animals catch fog too. Some desert beetles stand on sand dunes in the foggy morning and let drops collect on their bumpy backs. The water rolls down to their mouths for a drink. Spider webs sparkle with fog drops, and tall trees on misty mountains drip water onto the ground below.</p>
 
 <h3>Try It Yourself</h3>
-<p>On a foggy or misty morning, look closely at a spider web, a fence or a leaf. Can you see little drops shining on it? You can also hang a piece of fine net or an old onion bag outside on a foggy day, with a cup underneath, and see if any water drips in. Remember to ask a grown-up first.</p>
+<p>On a foggy or misty morning, look closely at a spider web, a fence or a leaf. Can you see little drops shining on it? You can also hang a piece of fine net or an old onion bag outside on a foggy day, with a cup underneath, and see if any water drips in. Remember to ask a grown up first.</p>
 
 <h3>Think About It</h3>
 <p>Fog nets help families and schools in some dry, foggy places get water for gardens, animals and sometimes drinking after it is checked to be safe. Isn't it amazing that we can catch water right out of the air?</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>How Fog Nets Pull Water Out of the Air</h2>
-<p>Some of the driest places on Earth sit right next to the ocean. Along certain desert coasts it may barely rain for years, yet thick fog rolls in from the sea on many mornings. Fog harvesting, also called fog collection, uses simple nets to capture that floating water. It is a low-cost, low-energy way to get water where other sources are scarce.</p>
+<p>Some of the driest places on Earth sit right next to the ocean. Along certain desert coasts it may barely rain for years, yet thick fog rolls in from the sea on many mornings. Fog harvesting, also called fog collection, uses simple nets to capture that floating water. It is a low cost, low energy way to get water where other sources are scarce.</p>
 
 <h3>Where Fog Comes From</h3>
 <p>Fog forms when moist air cools until water vapor condenses into droplets. On many desert coasts, cold ocean currents chill the air above the sea, creating fog banks. Wind pushes this fog inland, and when it meets hills or mountains it is forced upward, where it often becomes thicker. These foggy slopes are the best places to put fog nets.</p>
@@ -79,12 +79,12 @@ const expansion: ModuleExpansion = {
 <p>Fog harvesting is a passive technology that captures liquid water from fog using vertical mesh panels. It cannot replace rivers or aquifers for big cities, but in some arid coastal and mountain regions it can provide a meaningful local supply for villages, schools, farms and reforestation projects. Understanding how it works helps explain why some sites succeed and others fail.</p>
 
 <h3>How a Fog Collector Works</h3>
-<p>A typical collector is a rectangular frame with mesh stretched between two posts, set perpendicular to the prevailing wind. Common designs use a double layer of polypropylene shade-cloth mesh, sometimes called Raschel mesh. Fog droplets carried by the wind impact the fibers, coalesce into larger drops and drain by gravity into a trough at the base. Pipes carry the water to a storage tank, sometimes through a simple filter.</p>
+<p>A typical collector is a rectangular frame with mesh stretched between two posts, set perpendicular to the prevailing wind. Common designs use a double layer of polypropylene shade cloth mesh, sometimes called Raschel mesh. Fog droplets carried by the wind impact the fibers, coalesce into larger drops and drain by gravity into a trough at the base. Pipes carry the water to a storage tank, sometimes through a simple filter.</p>
 <ul>
 <li><strong>Liquid water content:</strong> the mass of liquid water held in a given volume of fog, which varies from thin to dense fog</li>
 <li><strong>Prevailing wind:</strong> the direction from which wind blows most often at a site</li>
 <li><strong>Collection efficiency:</strong> the share of water passing through the collector area that actually ends up in the tank</li>
-<li><strong>Raschel mesh:</strong> a knitted polypropylene shade cloth widely used as fog-collecting material</li>
+<li><strong>Raschel mesh:</strong> a knitted polypropylene shade cloth widely used as fog collecting material</li>
 <li><strong>Standard fog collector:</strong> a small, uniform test collector used to compare fog water potential between sites</li>
 </ul>
 
@@ -105,7 +105,7 @@ const expansion: ModuleExpansion = {
 </table>
 <p>Before building large collectors, teams usually install small standard test collectors and record their output for many months, often a full year, because fog varies by season.</p>
 
-<h3>Trade-Offs and Challenges</h3>
+<h3>Trade Offs and Challenges</h3>
 <ul>
 <li>Strong winds can tear mesh or topple frames, so durable anchoring matters.</li>
 <li>Yields are seasonal, so storage tanks must bridge gaps.</li>
@@ -113,7 +113,7 @@ const expansion: ModuleExpansion = {
 <li>Projects that lack local ownership and maintenance have often fallen into disrepair.</li>
 </ul>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Fog collection has been used for drinking and domestic water in remote villages, for irrigating gardens, for watering young trees on bare hillsides until their own canopies can capture fog, and for small enterprises. It works best as one part of a local water system that also includes rainwater harvesting, careful storage and conservation.</p>
 `,
         UNDERGRADUATE: `
@@ -125,7 +125,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Fog water flux:</strong> the rate at which liquid water is carried toward a surface, the product of liquid water content and wind speed</li>
 <li><strong>Aerodynamic efficiency:</strong> the fraction of oncoming fog that actually passes through the mesh rather than being deflected around it</li>
 <li><strong>Deposition efficiency:</strong> the fraction of droplets passing through the mesh that strike and stick to the fibers</li>
-<li><strong>Drainage efficiency:</strong> the fraction of captured water that drains into the gutter rather than being re-entrained or lost</li>
+<li><strong>Drainage efficiency:</strong> the fraction of captured water that drains into the gutter rather than being reentrained or lost</li>
 <li><strong>Shade coefficient:</strong> the proportion of the mesh area that is solid material rather than open space</li>
 <li><strong>Stokes number:</strong> a dimensionless ratio describing whether a droplet follows the airflow or keeps moving in a straight line and hits an obstacle</li>
 </ul>
@@ -138,9 +138,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Design</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Double-layer polypropylene mesh</td><td>Cheap, widely available, field-proven</td><td>Moderate efficiency; UV degradation over years; can clog with water</td></tr>
-<tr><td>Harp-style vertical wire arrays</td><td>Drops slide straight down without horizontal threads blocking them</td><td>Newer, less field experience, wires must stay tensioned</td></tr>
-<tr><td>Three-dimensional or spacer meshes</td><td>Can capture from varying wind directions; robust in strong winds</td><td>Higher material cost</td></tr>
+<tr><td>Double layer polypropylene mesh</td><td>Cheap, widely available, field proven</td><td>Moderate efficiency; UV degradation over years; can clog with water</td></tr>
+<tr><td>Harp style vertical wire arrays</td><td>Drops slide straight down without horizontal threads blocking them</td><td>Newer, less field experience, wires must stay tensioned</td></tr>
+<tr><td>Three dimensional or spacer meshes</td><td>Can capture from varying wind directions; robust in strong winds</td><td>Higher material cost</td></tr>
 <tr><td>Coated or patterned surfaces</td><td>Tuned wetting can speed drainage</td><td>Coating durability outdoors is uncertain</td></tr>
 </tbody>
 </table>
@@ -152,29 +152,29 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Screen candidate regions using fog climatology, terrain and community water needs.</li>
 <li>Install standard test collectors and record daily yields, wind and fog for at least a full annual cycle.</li>
-<li>Estimate the mesh area needed to meet dry-season demand, including a safety margin for poor years.</li>
-<li>Size storage to bridge fog-free periods and design gravity conveyance.</li>
+<li>Estimate the mesh area needed to meet dry season demand, including a safety margin for poor years.</li>
+<li>Size storage to bridge fog free periods and design gravity conveyance.</li>
 <li>Test water quality and decide on treatment for intended uses.</li>
 <li>Agree on governance, maintenance roles and funding for repairs before construction.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Fog Water Potential in Integrated Water Management</h2>
-<p>At the graduate level, fog harvesting is best understood as a niche supply option whose value depends on climate, institutions and the alternatives available. It is rarely a stand-alone solution, but in specific arid coastal and montane settings it can diversify supply, reduce reliance on trucked water and support ecosystem restoration. This lesson examines how to assess fog potential, how climate change may affect it, and how to integrate fog water into local planning.</p>
+<p>At the graduate level, fog harvesting is best understood as a niche supply option whose value depends on climate, institutions and the alternatives available. It is rarely a stand alone solution, but in specific arid coastal and montane settings it can diversify supply, reduce reliance on trucked water and support ecosystem restoration. This lesson examines how to assess fog potential, how climate change may affect it, and how to integrate fog water into local planning.</p>
 
 <h3>Assessing the Resource</h3>
 <ul>
-<li><strong>Fog climatology:</strong> the long-term pattern of fog frequency, timing, thickness and height at a location</li>
+<li><strong>Fog climatology:</strong> the long term pattern of fog frequency, timing, thickness and height at a location</li>
 <li><strong>Marine stratocumulus:</strong> low cloud decks over cool oceans that often supply the advection fog harvested on desert coasts</li>
 <li><strong>Inversion layer:</strong> a layer where temperature rises with height, capping the marine cloud and controlling where fog meets land</li>
 <li><strong>Supply reliability:</strong> the probability that a source meets demand in a given period, especially during critical dry months</li>
 <li><strong>Conjunctive supply:</strong> the coordinated use of several water sources so that each covers the others' weaknesses</li>
 <li><strong>Levelized cost of water:</strong> lifetime capital and operating costs divided by lifetime water delivered, used to compare options</li>
 </ul>
-<p>Assessment combines on-site measurement with regional information. Satellite cloud products and climate reanalyses can screen large areas for persistent low cloud, but local terrain decides whether fog actually intercepts a ridge. Multi-season measurements with standard collectors remain the basis for design.</p>
+<p>Assessment combines on site measurement with regional information. Satellite cloud products and climate reanalyses can screen large areas for persistent low cloud, but local terrain decides whether fog actually intercepts a ridge. Multiseason measurements with standard collectors remain the basis for design.</p>
 
 <h3>Climate Factors and Uncertainty</h3>
-<p>Coastal fog depends on sea surface temperatures, the strength of the inversion and large-scale circulation. Climate variability, including phenomena such as El Nino and La Nina, can shift fog frequency from year to year. Long-term trends in coastal fog are an active research area and appear to differ by region. Planners should therefore treat fog yields as variable, design storage and backup sources accordingly, and avoid assuming that historical records will hold indefinitely.</p>
+<p>Coastal fog depends on sea surface temperatures, the strength of the inversion and large scale circulation. Climate variability, including phenomena such as El Nino and La Nina, can shift fog frequency from year to year. Long term trends in coastal fog are an active research area and appear to differ by region. Planners should therefore treat fog yields as variable, design storage and backup sources accordingly, and avoid assuming that historical records will hold indefinitely.</p>
 
 <h3>Economics and Comparison</h3>
 <table>
@@ -183,17 +183,17 @@ const expansion: ModuleExpansion = {
 <tr><td>Fog collection</td><td>Small, dispersed supply in foggy dry areas</td><td>Low energy, low operating cost; site-limited and seasonal</td></tr>
 <tr><td>Rainwater harvesting</td><td>Household and institutional supply</td><td>Depends on rainfall, often scarce where fog dominates</td></tr>
 <tr><td>Groundwater wells</td><td>Steady supply where aquifers exist</td><td>Pumping energy, depletion and salinity risk</td></tr>
-<tr><td>Small-scale desalination</td><td>Coastal settlements</td><td>Energy, maintenance skills and brine disposal</td></tr>
-<tr><td>Water trucking</td><td>Emergency or default supply in remote areas</td><td>High per-unit cost, fuel use and dependence on outside suppliers</td></tr>
+<tr><td>Small scale desalination</td><td>Coastal settlements</td><td>Energy, maintenance skills and brine disposal</td></tr>
+<tr><td>Water trucking</td><td>Emergency or default supply in remote areas</td><td>High per unit cost, fuel use and dependence on outside suppliers</td></tr>
 </tbody>
 </table>
 <p>Fog collectors have relatively low capital cost per unit of mesh, but cost per liter depends heavily on yield, so the same design can be inexpensive at a strong site and uneconomic at a weak one. Lifetime costs must include mesh replacement, repairs after storms and the labor of caretakers.</p>
 
 <h3>Governance and Equity</h3>
-<p>Fog water is often collected on common or public land, raising questions about who may install collectors and who controls the water. Projects succeed when communities lead decisions, when benefits reach households rather than only a few, and when women, who often carry water-collection burdens, are involved in planning. Externally driven projects without local institutions for maintenance have frequently failed after initial funding ended.</p>
+<p>Fog water is often collected on common or public land, raising questions about who may install collectors and who controls the water. Projects succeed when communities lead decisions, when benefits reach households rather than only a few, and when women, who often carry water collection burdens, are involved in planning. Externally driven projects without local institutions for maintenance have frequently failed after initial funding ended.</p>
 
 <h3>Ecosystem Dimensions</h3>
-<p>Fog is a natural water input for fog-dependent ecosystems such as coastal fog oases and montane cloud forests. Harvesting at small scale is unlikely to deprive these ecosystems, but fog water can also be used to establish tree cover that then captures fog on its own, a restoration strategy explored in several arid regions.</p>
+<p>Fog is a natural water input for fog dependent ecosystems such as coastal fog oases and montane cloud forests. Harvesting at small scale is unlikely to deprive these ecosystems, but fog water can also be used to establish tree cover that then captures fog on its own, a restoration strategy explored in several arid regions.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -213,22 +213,22 @@ const expansion: ModuleExpansion = {
 <li><strong>Biomimetic design:</strong> engineering that imitates structures in living organisms, such as beetle shells, cactus spines or spider silk</li>
 <li><strong>Wettability contrast:</strong> patterning a surface with regions that attract water and regions that repel it to control where drops form and move</li>
 <li><strong>Laplace pressure gradient:</strong> the pressure difference along a curved, tapering surface that can drive drops toward the wider end, as on conical spines</li>
-<li><strong>Re-entrainment:</strong> the loss of captured drops when wind tears them back off the collector before they drain</li>
+<li><strong>Reentrainment:</strong> the loss of captured drops when wind tears them back off the collector before they drain</li>
 <li><strong>Clogging:</strong> the blocking of mesh openings by water films, which reduces airflow and capture</li>
 <li><strong>Atmospheric water harvesting:</strong> the broader field of extracting water from air, including fog capture, dew condensation and sorbent materials</li>
 </ul>
 
 <h3>Biomimetic Collectors</h3>
-<p>Several organisms have inspired collector research. Some Namib Desert beetles are known to collect fog on their bodies, and the idea of bumps that attract water surrounded by water-repelling areas has inspired many patterned surfaces. Researchers have debated how closely particular species match this simplified model, and posture and behavior also matter, which is a useful reminder that biological inspiration should be tested rather than assumed. Cactus spines and some spider silks show how geometry can transport drops directionally. Translating these micro-scale effects into durable, low-cost, square-meter-scale collectors that survive sun, salt and wind remains a central difficulty.</p>
+<p>Several organisms have inspired collector research. Some Namib Desert beetles are known to collect fog on their bodies, and the idea of bumps that attract water surrounded by water repelling areas has inspired many patterned surfaces. Researchers have debated how closely particular species match this simplified model, and posture and behavior also matter, which is a useful reminder that biological inspiration should be tested rather than assumed. Cactus spines and some spider silks show how geometry can transport drops directionally. Translating these microscale effects into durable, low cost, square meter scale collectors that survive sun, salt and wind remains a central difficulty.</p>
 
 <h3>Fluid Mechanics and Design Optimization</h3>
-<p>Theoretical work decomposes collection efficiency into aerodynamic, deposition and drainage components and shows that they pull in different directions. Analyses of porous screens indicate that aerodynamic efficiency falls as solidity rises, while deposition rises with finer fibers and higher solidity. This produces an interior optimum that depends on fiber diameter, droplet size distribution and wind speed. Harp-style designs that remove horizontal fibers aim to reduce clogging and speed drainage. Open questions include performance under gusty, turbulent and variable-direction winds, which laboratory wind tunnels only partly reproduce.</p>
+<p>Theoretical work decomposes collection efficiency into aerodynamic, deposition and drainage components and shows that they pull in different directions. Analyses of porous screens indicate that aerodynamic efficiency falls as solidity rises, while deposition rises with finer fibers and higher solidity. This produces an interior optimum that depends on fiber diameter, droplet size distribution and wind speed. Harp style designs that remove horizontal fibers aim to reduce clogging and speed drainage. Open questions include performance under gusty, turbulent and variable direction winds, which laboratory wind tunnels only partly reproduce.</p>
 <table>
 <thead><tr><th>Research approach</th><th>Contribution</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Wind tunnel experiments</td><td>Controlled testing of efficiency components</td><td>Simplified fog and steady flow</td></tr>
 <tr><td>Computational fluid dynamics</td><td>Resolves flow around fibers and frames</td><td>Costly; droplet-film dynamics hard to model</td></tr>
-<tr><td>Field trials with standard collectors</td><td>Real-world yield data across seasons</td><td>Confounded by site differences and short records</td></tr>
+<tr><td>Field trials with standard collectors</td><td>Real world yield data across seasons</td><td>Confounded by site differences and short records</td></tr>
 <tr><td>Satellite and reanalysis climatology</td><td>Regional mapping of fog potential</td><td>Low cloud near terrain is hard to resolve</td></tr>
 </tbody>
 </table>
@@ -239,18 +239,18 @@ const expansion: ModuleExpansion = {
 <h3>Scaling Challenges and Contested Questions</h3>
 <ul>
 <li>Whether fog harvesting can scale beyond village supply without prohibitive land, material and maintenance demands.</li>
-<li>How to compare fog collection with sorbent-based atmospheric water harvesting, which works in drier air but usually needs energy input.</li>
+<li>How to compare fog collection with sorbent based atmospheric water harvesting, which works in drier air but usually needs energy input.</li>
 <li>Why many past projects were abandoned, and how much this reflects technology versus governance, financing and ownership.</li>
-<li>How to measure long-term durability, including ultraviolet degradation and possible microplastic shedding from polymer meshes.</li>
+<li>How to measure long term durability, including ultraviolet degradation and possible microplastic shedding from polymer meshes.</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Durable, low-cost surfaces that keep their wettability patterns for years outdoors.</li>
-<li>Coupled models linking droplet-scale capture to collector-scale airflow in turbulent winds.</li>
-<li>Improved fog climatologies and projections for fog-dependent regions under climate change.</li>
+<li>Durable, low cost surfaces that keep their wettability patterns for years outdoors.</li>
+<li>Coupled models linking droplet scale capture to collector scale airflow in turbulent winds.</li>
+<li>Improved fog climatologies and projections for fog dependent regions under climate change.</li>
 <li>Longitudinal social research on project sustainability, tenure and community governance.</li>
-<li>Life-cycle assessment comparing fog collection with other small-scale water supply options.</li>
+<li>Life cycle assessment comparing fog collection with other small scale water supply options.</li>
 </ol>
 `,
       },
@@ -301,7 +301,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['To let the mesh change color', 'Because fog varies a lot by season', 'Because the law requires one year of waiting', 'To grow plants on the frame'],
         UNDERGRADUATE: ['More air passes straight through the mesh', 'More air flows around the panel, so less fog reaches the fibers', 'Drainage becomes perfect', 'Wind speed doubles'],
         GRADUATE: ['Using only one water source', 'Coordinating several sources so each covers the others’ weaknesses', 'Selling water to other towns', 'Storing fog in clouds'],
-        PHD: ['Rebuilding a collector after a storm', 'Captured drops being torn back off the collector by wind before draining', 'Re-entering data into a model', 'Planting trees that catch fog'],
+        PHD: ['Rebuilding a collector after a storm', 'Captured drops being torn back off the collector by wind before draining', 'Reentering data into a model', 'Planting trees that catch fog'],
       },
       correctIndex: 1,
       explanation: {

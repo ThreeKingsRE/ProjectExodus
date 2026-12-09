@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Analytics and Research',
-          text: 'We analyze aggregated, de-identified data to understand user behavior, measure the effectiveness of our platform, and conduct research about sustainability trends and impact.'
+          text: 'We analyze aggregated, de identified data to understand user behavior, measure the effectiveness of our platform, and conduct research about sustainability trends and impact.'
         }
       ]
     },
@@ -75,8 +75,8 @@ export default function PrivacyPage() {
         {
           subtitle: 'With Service Providers',
           text: SHOP
-            ? 'We work with trusted third-party service providers who help us operate our platform (hosting, email services, analytics, payment processing). These providers are contractually obligated to protect your information and use it only for specified purposes.'
-            : 'We work with trusted third-party service providers who help us operate our platform (hosting, email services, analytics). These providers are contractually obligated to protect your information and use it only for specified purposes.'
+            ? 'We work with trusted third party service providers who help us operate our platform (hosting, email services, analytics, payment processing). These providers are contractually obligated to protect your information and use it only for specified purposes.'
+            : 'We work with trusted third party service providers who help us operate our platform (hosting, email services, analytics). These providers are contractually obligated to protect your information and use it only for specified purposes.'
         },
         {
           subtitle: 'For Legal Reasons',
@@ -100,12 +100,12 @@ export default function PrivacyPage() {
         {
           subtitle: 'Our Security Measures',
           text: SHOP
-            ? 'We implement industry-standard security measures including encryption (SSL/TLS), secure servers, access controls, regular security audits, and employee training on data protection. Payment information is handled by PCI-compliant payment processors - we never store your full credit card details.'
+            ? 'We implement industry standard security measures including encryption (SSL/TLS), secure servers, access controls, regular security audits, and employee training on data protection. Payment information is handled by PCI compliant payment processors, we never store your full credit card details.'
             : 'All traffic to the site uses HTTPS (TLS). Passwords are stored hashed, never in plain text. We have not had an outside security audit. We do not take payments on the platform today, so we hold no credit card details.'
         },
         {
           subtitle: 'Your Responsibility',
-          text: 'Please use a strong, unique password and keep it confidential. Enable two-factor authentication if available. Be cautious about sharing personal information in public forums.'
+          text: 'Please use a strong, unique password and keep it confidential. Enable two factor authentication if available. Be cautious about sharing personal information in public forums.'
         },
         {
           subtitle: 'Limitations',
@@ -132,7 +132,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Opt-Out',
-          text: 'You can opt out of marketing communications while still receiving important service-related messages.'
+          text: 'You can opt out of marketing communications while still receiving important service related messages.'
         },
         {
           subtitle: 'Cookie Management',
@@ -155,7 +155,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Types of Cookies We Use',
-          text: 'Essential cookies (sign-in and security) and functional cookies (remember preferences such as theme). We do not use analytics or marketing cookies at the moment. The Cookie Policy lists them.'
+          text: 'Essential cookies (sign in and security) and functional cookies (remember preferences such as theme). We do not use analytics or marketing cookies at the moment. The Cookie Policy lists them.'
         },
         {
           subtitle: 'Managing Cookies',
@@ -174,7 +174,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Parental Consent',
-          text: 'Users between 13-18 should have parental or guardian consent before using our platform.'
+          text: 'Users between 13 to 18 should have parental or guardian consent before using our platform.'
         }
       ]
     },

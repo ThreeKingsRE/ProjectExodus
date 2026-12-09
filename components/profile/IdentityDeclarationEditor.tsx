@@ -505,7 +505,7 @@ export function IdentityDeclarationEditor({ initialProfile }: Props) {
                   <p className="text-[10px] sm:text-xs font-bold text-white/80 uppercase tracking-wider truncate">Edit Your Identity Declaration</p>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-white tracking-wide truncate">{profile.name || session?.user?.name || 'Your Username'}</h2>
-                <p className="text-xs sm:text-sm font-medium text-white/90 truncate">{commandment.name} — {commandment.title}</p>
+                <p className="text-xs sm:text-sm font-medium text-white/90 truncate">{commandment.name}: {commandment.title}</p>
               </div>
             </div>
 
@@ -571,7 +571,7 @@ export function IdentityDeclarationEditor({ initialProfile }: Props) {
               {/* Identity Card Preview */}
               <div className={`p-6 bg-gradient-to-br ${commandment.gradient} rounded-2xl text-white relative overflow-hidden`}>
                 <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2" />
-                <p className="text-[10px] font-bold opacity-70 uppercase tracking-wider mb-4">Preview - How others see you</p>
+                <p className="text-[10px] font-bold opacity-70 uppercase tracking-wider mb-4">Preview, How others see you</p>
 
                 {/* Avatar and Name */}
                 <div className="relative flex items-center gap-4 mb-5">
@@ -736,7 +736,7 @@ export function IdentityDeclarationEditor({ initialProfile }: Props) {
                   </div>
                   <div>
                     <label className="text-xs font-black text-theme-muted uppercase mb-1 block">Personal Declaration</label>
-                    <p className="text-[10px] text-theme-muted mb-2">This is your sacred truth - what you stand for at Project Exodus</p>
+                    <p className="text-[10px] text-theme-muted mb-2">This is your sacred truth, what you stand for at Project Exodus</p>
                     <textarea
                       value={profile.declaration}
                       onChange={(e) => handleFieldChange('declaration', e.target.value)}

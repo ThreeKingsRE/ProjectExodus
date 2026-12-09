@@ -32,7 +32,7 @@ const expansion: ModuleExpansion = {
 <p>Green hydrogen can be saved for later, like packing a snack for a long trip. It can help make strong steel for bridges. It can help make plant food for farms. It can even power big trucks and buses. When hydrogen is used in a fuel cell, the only thing that comes out of the tailpipe is water!</p>
 
 <h3>Why Is It Tricky?</h3>
-<p>Hydrogen is so tiny and light that it is hard to keep in a tank. It also takes a lot of electricity to make. So grown-ups are working hard to make it cheaper and to use it where it helps the most.</p>
+<p>Hydrogen is so tiny and light that it is hard to keep in a tank. It also takes a lot of electricity to make. So grown ups are working hard to make it cheaper and to use it where it helps the most.</p>
 
 <h3>Things You Can Do</h3>
 <ol>
@@ -75,7 +75,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Making fertilizer, which already uses a lot of grey hydrogen today</li>
 <li>Making steel without burning coal</li>
-<li>Fueling ships and possibly long-distance trucks</li>
+<li>Fueling ships and possibly long distance trucks</li>
 <li>Storing extra wind and solar energy for many weeks</li>
 </ol>
 
@@ -101,7 +101,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Green hydrogen:</strong> hydrogen made by electrolysis powered by renewable electricity</li>
 <li><strong>Grey hydrogen:</strong> hydrogen made from natural gas without capturing the carbon dioxide released</li>
-<li><strong>Hard-to-abate sector:</strong> an industry such as steel or fertilizer whose emissions are difficult to cut with electricity alone</li>
+<li><strong>Hard to abate sector:</strong> an industry such as steel or fertilizer whose emissions are difficult to cut with electricity alone</li>
 <li><strong>Energy density:</strong> how much energy is stored in a given mass or volume of fuel</li>
 <li><strong>Capacity factor:</strong> how much of the time a machine runs at full output, averaged over a year</li>
 <li><strong>Hydrogen embrittlement:</strong> weakening of some metals when hydrogen atoms seep into them</li>
@@ -111,9 +111,9 @@ const expansion: ModuleExpansion = {
 <p>Hydrogen holds a lot of energy per kilogram but very little per liter as a gas. To store useful amounts it must be compressed to very high pressure, cooled into a liquid at extremely low temperature, or converted into another chemical such as ammonia. Each option costs energy. For large seasonal storage, some regions are studying underground salt caverns, which have stored hydrogen for industry for decades.</p>
 
 <h3>Fuel Cells and Other End Uses</h3>
-<p>A fuel cell reverses electrolysis: hydrogen and oxygen combine to produce electricity, heat and water. Hydrogen can also be burned for high-temperature heat or used as a chemical ingredient. For steelmaking, hydrogen can replace coal in removing oxygen from iron ore, a process called direct reduction.</p>
+<p>A fuel cell reverses electrolysis: hydrogen and oxygen combine to produce electricity, heat and water. Hydrogen can also be burned for high temperature heat or used as a chemical ingredient. For steelmaking, hydrogen can replace coal in removing oxygen from iron ore, a process called direct reduction.</p>
 
-<h3>The Efficiency Trade-Off</h3>
+<h3>The Efficiency Trade Off</h3>
 <p>Converting electricity to hydrogen and back to electricity loses a large share of the original energy, often more than half. A battery electric car uses electricity far more efficiently than a hydrogen car. That is why many experts suggest a priority list: use green hydrogen first where direct electricity cannot do the job, like fertilizer, steel and shipping fuels.</p>
 
 <h3>Making Green Hydrogen Work</h3>
@@ -144,11 +144,11 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Cost driver</th><th>Effect of improvement</th><th>Main lever</th></tr></thead>
 <tbody>
-<tr><td>Electricity price</td><td>Largest effect on operating cost</td><td>Low-cost wind and solar, good resource sites</td></tr>
+<tr><td>Electricity price</td><td>Largest effect on operating cost</td><td>Low cost wind and solar, good resource sites</td></tr>
 <tr><td>Electrolyzer capital cost</td><td>Large effect at low utilization</td><td>Manufacturing scale, standardized designs</td></tr>
 <tr><td>Utilization rate</td><td>Spreads fixed costs</td><td>Hybrid wind and solar, storage, grid connection</td></tr>
-<tr><td>Cost of capital</td><td>Strong effect on capital-heavy projects</td><td>Long-term offtake contracts, policy certainty</td></tr>
-<tr><td>Transport and storage</td><td>Can rival production cost over long distances</td><td>Co-location with demand, pipelines</td></tr>
+<tr><td>Cost of capital</td><td>Strong effect on capital heavy projects</td><td>Long term offtake contracts, policy certainty</td></tr>
+<tr><td>Transport and storage</td><td>Can rival production cost over long distances</td><td>Colocation with demand, pipelines</td></tr>
 </tbody>
 </table>
 
@@ -178,12 +178,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Contract for difference:</strong> a subsidy that pays producers the gap between an agreed strike price and a reference price</li>
 <li><strong>Offtake agreement:</strong> a long-term contract in which a buyer commits to purchase a set volume of hydrogen or its derivatives</li>
 <li><strong>Guarantee of origin:</strong> a certificate tracking how a unit of hydrogen was produced and its emissions profile</li>
-<li><strong>Hydrogen valley:</strong> a regional cluster where production, storage and multiple users are co-located to share infrastructure</li>
+<li><strong>Hydrogen valley:</strong> a regional cluster where production, storage and multiple users are colocated to share infrastructure</li>
 <li><strong>Merit order of use:</strong> a ranking of end uses by how much value hydrogen adds compared with alternatives</li>
 </ul>
 
-<h3>The Chicken-and-Egg Problem</h3>
-<p>Producers will not build electrolyzers without buyers, buyers will not retool plants without reliable supply, and nobody builds pipelines without both. Policy tools try to break this deadlock. Supply-side measures include production tax credits, capital grants and competitive auctions. Demand-side measures include quotas for green hydrogen in refineries or fertilizer production, public procurement of green steel, and carbon pricing that raises the cost of grey hydrogen. Many analysts argue that demand-side policies are underused relative to supply subsidies.</p>
+<h3>The Chicken and Egg Problem</h3>
+<p>Producers will not build electrolyzers without buyers, buyers will not retool plants without reliable supply, and nobody builds pipelines without both. Policy tools try to break this deadlock. Supply side measures include production tax credits, capital grants and competitive auctions. Demand side measures include quotas for green hydrogen in refineries or fertilizer production, public procurement of green steel, and carbon pricing that raises the cost of grey hydrogen. Many analysts argue that demand side policies are underused relative to supply subsidies.</p>
 <table>
 <thead><tr><th>Instrument</th><th>Main target</th><th>Key risk</th></tr></thead>
 <tbody>
@@ -196,7 +196,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Sector Coupling and the Power System</h3>
-<p>Electrolyzers are large, potentially flexible loads. Operated well, they can absorb surplus renewable output and reduce curtailment. Operated poorly, they add demand during scarcity and raise prices and emissions. Market design must align electrolyzer incentives with grid conditions, for example through time-varying network charges and clear rules on matching production to clean supply.</p>
+<p>Electrolyzers are large, potentially flexible loads. Operated well, they can absorb surplus renewable output and reduce curtailment. Operated poorly, they add demand during scarcity and raise prices and emissions. Market design must align electrolyzer incentives with grid conditions, for example through time varying network charges and clear rules on matching production to clean supply.</p>
 
 <h3>Equity and Global Dimensions</h3>
 <p>Countries with excellent solar and wind resources see export opportunities, often as ammonia or other derivatives. Critics warn that export projects can compete with domestic decarbonization, use scarce water or land, and repeat extractive patterns if local communities gain little. Credible strategies address local electricity access, water stewardship, land rights including those of Indigenous peoples, and value capture through domestic processing such as green iron.</p>
@@ -204,7 +204,7 @@ const expansion: ModuleExpansion = {
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Rank end uses by abatement value and the availability of direct electrification.</li>
-<li>Design emissions rules strict enough to prevent higher-carbon outcomes.</li>
+<li>Design emissions rules strict enough to prevent higher carbon outcomes.</li>
 <li>Balance supply and demand support to avoid stranded production.</li>
 <li>Coordinate infrastructure planning with realistic demand clusters.</li>
 <li>Assess distributional impacts on host communities, workers and consumers.</li>
@@ -212,18 +212,18 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Green Hydrogen Systems</h2>
-<p>Green hydrogen research spans electrochemistry, power systems, industrial process design and international political economy. Key open questions concern how to cut electrolyzer cost and scarce-material use, how to integrate highly variable production into industrial processes that prefer steady supply, how to account for emissions credibly, and how global hydrogen trade might evolve. This lesson surveys methods and debates for advanced study.</p>
+<p>Green hydrogen research spans electrochemistry, power systems, industrial process design and international political economy. Key open questions concern how to cut electrolyzer cost and scarce material use, how to integrate highly variable production into industrial processes that prefer steady supply, how to account for emissions credibly, and how global hydrogen trade might evolve. This lesson surveys methods and debates for advanced study.</p>
 
 <h3>Advanced Electrolysis</h3>
 <ul>
-<li><strong>Anion exchange membrane electrolysis:</strong> an emerging design aiming to combine the compactness of membrane systems with cheaper, non-precious catalysts</li>
+<li><strong>Anion exchange membrane electrolysis:</strong> an emerging design aiming to combine the compactness of membrane systems with cheaper, nonprecious catalysts</li>
 <li><strong>Catalyst loading:</strong> the amount of catalytic metal per unit electrode area, a key target for reducing reliance on iridium and platinum</li>
 <li><strong>Degradation rate:</strong> the gradual loss of performance over operating hours, which may accelerate under frequent cycling</li>
-<li><strong>Co-electrolysis:</strong> high-temperature electrolysis of steam and carbon dioxide together to produce synthesis gas for fuels</li>
+<li><strong>Coelectrolysis:</strong> high-temperature electrolysis of steam and carbon dioxide together to produce synthesis gas for fuels</li>
 <li><strong>Direct seawater electrolysis:</strong> research into splitting seawater without separate desalination, challenged by chloride side reactions</li>
 <li><strong>Overpotential:</strong> the extra voltage beyond the thermodynamic minimum required to drive reactions at a useful rate</li>
 </ul>
-<p>Materials research seeks catalysts that maintain activity and durability under dynamic operation. Scarce iridium supply is often cited as a potential bottleneck for proton exchange membrane scale-up, motivating work on lower loadings and alternative chemistries.</p>
+<p>Materials research seeks catalysts that maintain activity and durability under dynamic operation. Scarce iridium supply is often cited as a potential bottleneck for proton exchange membrane scale up, motivating work on lower loadings and alternative chemistries.</p>
 
 <h3>System Integration and Optimization</h3>
 <p>Coupled optimization models size wind, solar, electrolyzers, batteries and hydrogen storage together to minimize delivered cost for a given demand profile. Results are sensitive to weather years, so multi-year and stochastic formulations are increasingly used. A central tension is between variable production and industrial processes such as ammonia synthesis that prefer stable feed; research explores flexible synthesis loops, buffer storage and process redesign to tolerate variability.</p>
@@ -232,23 +232,23 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Hourly versus annual matching</td><td>Trade-off between emissions integrity and early-stage cost</td></tr>
+<tr><td>Hourly versus annual matching</td><td>Trade off between emissions integrity and early stage cost</td></tr>
 <tr><td>Scale of future hydrogen demand</td><td>Projections vary widely depending on assumptions about electrification</td></tr>
 <tr><td>Climate effect of hydrogen leakage</td><td>Hydrogen indirectly extends the lifetime of methane and other warming gases</td></tr>
-<tr><td>Blending into gas networks</td><td>Modest emissions benefit versus infrastructure lock-in concerns</td></tr>
+<tr><td>Blending into gas networks</td><td>Modest emissions benefit versus infrastructure lock in concerns</td></tr>
 <tr><td>Export versus domestic use</td><td>Competing visions of value capture and development</td></tr>
 </tbody>
 </table>
 
-<h3>Life-Cycle and Leakage Research</h3>
-<p>Hydrogen is not itself a direct greenhouse gas, but it reacts in the atmosphere in ways that indirectly increase warming. Leakage rates across production, compression, transport and use are poorly measured, and measurement technology for small, fast-diffusing molecules is still developing. Life-cycle assessment must also address embodied emissions of electrolyzers and renewable equipment, allocation of by-product oxygen and heat, and consistent system boundaries for derivatives.</p>
+<h3>Life Cycle and Leakage Research</h3>
+<p>Hydrogen is not itself a direct greenhouse gas, but it reacts in the atmosphere in ways that indirectly increase warming. Leakage rates across production, compression, transport and use are poorly measured, and measurement technology for small, fast diffusing molecules is still developing. Life cycle assessment must also address embodied emissions of electrolyzers and renewable equipment, allocation of by product oxygen and heat, and consistent system boundaries for derivatives.</p>
 
 <h3>Political Economy of Trade</h3>
 <p>Scholars debate whether hydrogen and its derivatives will form a globally traded commodity or remain largely regional, given conversion losses and shipping costs. Research questions include how certification schemes will interoperate across jurisdictions, how trade might reshape energy geopolitics, and whether exporting regions can capture industrial value rather than exporting raw molecules.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Durable, low-cost catalysts for dynamic operation without scarce metals.</li>
+<li>Durable, low cost catalysts for dynamic operation without scarce metals.</li>
 <li>Integrated models linking weather variability, storage and flexible chemical synthesis.</li>
 <li>Field measurement and modeling of hydrogen leakage and its climate effect.</li>
 <li>Comparative evaluation of certification and matching rules in practice.</li>
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Which of these is a good use for green hydrogen?',
         HIGH_SCHOOL: 'Which electrolyzer type follows changing wind and solar output quickly but needs costly metals?',
         UNDERGRADUATE: 'Why can raising an electrolyzer\'s utilization rate lower the cost of hydrogen?',
-        GRADUATE: 'What is the chicken-and-egg problem in hydrogen markets?',
+        GRADUATE: 'What is the chicken and egg problem in hydrogen markets?',
         PHD: 'What is a central integration tension between variable renewable supply and ammonia synthesis?',
       },
       options: {
@@ -310,7 +310,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'An electrolyzer uses electricity to pull water apart into hydrogen and oxygen.',
         MIDDLE_SCHOOL: 'Green hydrogen is most useful where direct electricity is hard to use, like fertilizer and steel.',
         HIGH_SCHOOL: 'PEM electrolyzers respond quickly but use platinum and iridium.',
-        UNDERGRADUATE: 'Electrolyzers are capital-intensive, so running more hours lowers the capital cost per kilogram.',
+        UNDERGRADUATE: 'Electrolyzers are capital intensive, so running more hours lowers the capital cost per kilogram.',
         GRADUATE: 'No party wants to invest first, which is why policy tries to support supply and demand together.',
         PHD: 'Research explores buffer storage and flexible synthesis to reconcile variable supply with steady processes.',
       },
@@ -321,7 +321,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What comes out of a hydrogen bus tailpipe?',
         MIDDLE_SCHOOL: 'What is electrolysis?',
         HIGH_SCHOOL: 'Why do experts often prefer battery electric cars over hydrogen cars?',
-        UNDERGRADUATE: 'How can grid-powered electrolysis end up with higher emissions than grey hydrogen?',
+        UNDERGRADUATE: 'How can grid powered electrolysis end up with higher emissions than grey hydrogen?',
         GRADUATE: 'Which policy tool creates guaranteed markets by requiring certain users to buy green hydrogen?',
         PHD: 'Why does hydrogen leakage matter for the climate?',
       },
@@ -376,9 +376,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which of these can make electricity for an electrolyzer?',
         MIDDLE_SCHOOL: 'Why is green hydrogen useful for storing energy?',
-        HIGH_SCHOOL: 'What is a hard-to-abate sector?',
+        HIGH_SCHOOL: 'What is a hard to abate sector?',
         UNDERGRADUATE: 'What are the two largest drivers of the levelized cost of green hydrogen?',
-        GRADUATE: 'How can electrolyzers support a renewable-heavy power grid?',
+        GRADUATE: 'How can electrolyzers support a renewable heavy power grid?',
         PHD: 'Why are multi-year weather data used in hydrogen system optimization?',
       },
       options: {

@@ -17,7 +17,7 @@ This lesson looks at social push factors (how people are treated by those around
         title: 'Social Push Factors',
         content: `Social dysfunction drives exit:
 
-**Exclusion and Discrimination**: When systems exclude people based on identity—race, gender, sexuality, disability, religion—those excluded seek systems where they belong.
+**Exclusion and Discrimination**: When systems exclude people based on identity, race, gender, sexuality, disability, religion, those excluded seek systems where they belong.
 
 **Community Breakdown**: Atomization, isolation, and the erosion of social bonds push people toward communities that offer genuine connection.
 
@@ -31,17 +31,17 @@ This lesson looks at social push factors (how people are treated by those around
 
 **How stigma works.** Erving Goffman's Stigma (1963) describes how a mark of difference can spoil a person's identity in the eyes of others. Goffman distinguished people whose stigma is visible from those who can hide it and must constantly manage who knows, a draining effort Goffman linked to "passing." Both experiences create push: one through open exclusion, the other through the daily cost of concealment.
 
-**Worked example.** A young gay man raised in a small, close-knit town may love his family and his landscape, yet feel he cannot be open there. His push factors are social (fear of rejection, lack of peers), not economic. If he moves to a city with an established LGBTQ community, the pull is social too. If his town becomes more accepting over time, through changing attitudes, supportive local leaders or a visible local community, the push may weaken enough that he stays or returns. Both exit and reform are real paths, and many people move between them over a lifetime.`
+**Worked example.** A young gay man raised in a small, close knit town may love his family and his landscape, yet feel he cannot be open there. His push factors are social (fear of rejection, lack of peers), not economic. If he moves to a city with an established LGBTQ community, the pull is social too. If his town becomes more accepting over time, through changing attitudes, supportive local leaders or a visible local community, the push may weaken enough that he stays or returns. Both exit and reform are real paths, and many people move between them over a lifetime.`
       },
       {
         title: 'Cultural Push Factors',
         content: `Cultural factors also drive exit:
 
-**Values Misalignment**: When system values conflict with personal values, continued participation feels like self-betrayal.
+**Values Misalignment**: When system values conflict with personal values, continued participation feels like self betrayal.
 
 **Meaning Deficit**: Systems that offer material sufficiency but no meaning leave people hungry for purpose.
 
-**Identity Suppression**: Pressure to hide or suppress authentic identity—whether cultural, spiritual, or personal—creates exit pressure.
+**Identity Suppression**: Pressure to hide or suppress authentic identity, whether cultural, spiritual, or personal, creates exit pressure.
 
 **Cultural Homogenization**: The flattening of cultural diversity pushes those who value their heritage toward spaces that honor it.
 
@@ -71,11 +71,11 @@ These last two points describe how some people experience mainstream culture rat
 
 These pull factors often matter more than material conditions. People accept material sacrifice for social and cultural fulfillment.
 
-**Why some communities last.** The sociologist Rosabeth Moss Kanter, in Commitment and Community (1972), studied nineteenth-century American communes and utopian communities. She found that the longer-lived ones used more "commitment mechanisms," such as sacrifice, investment of members' resources, shared work and ritual, and renunciation of some outside ties. These mechanisms created strong belonging and helped communities survive.
+**Why some communities last.** The sociologist Rosabeth Moss Kanter, in Commitment and Community (1972), studied nineteenth century American communes and utopian communities. She found that the longer lived ones used more "commitment mechanisms," such as sacrifice, investment of members' resources, shared work and ritual, and renunciation of some outside ties. These mechanisms created strong belonging and helped communities survive.
 
-**The shadow side of strong pull.** Kanter's findings also carry a warning. The same mechanisms that build commitment can raise the cost of leaving: members who have given up savings, careers and outside friendships may find exit almost impossible. High-control groups sometimes deliberately use belonging in this way, offering warmth at first and making departure painful later. When assessing a community's pull, ask how people leave it, whether former members are treated with respect, and whether members keep independent relationships and resources.
+**The shadow side of strong pull.** Kanter's findings also carry a warning. The same mechanisms that build commitment can raise the cost of leaving: members who have given up savings, careers and outside friendships may find exit almost impossible. High control groups sometimes deliberately use belonging in this way, offering warmth at first and making departure painful later. When assessing a community's pull, ask how people leave it, whether former members are treated with respect, and whether members keep independent relationships and resources.
 
-**Intentional design is hard.** Many intentional communities fail within a few years, often over decision-making, money or conflict rather than the original vision. Designing social structures openly is an advantage, but it does not guarantee that the structures will work. Visiting, staying for a trial period and speaking with former members are sensible steps before committing.`
+**Intentional design is hard.** Many intentional communities fail within a few years, often over decision making, money or conflict rather than the original vision. Designing social structures openly is an advantage, but it does not guarantee that the structures will work. Visiting, staying for a trial period and speaking with former members are sensible steps before committing.`
       },
       {
         title: 'The Social Cost of Exit',
@@ -93,7 +93,7 @@ These pull factors often matter more than material conditions. People accept mat
 
 Understanding these costs helps plan transitions that maintain social support throughout.
 
-**The process of becoming an "ex."** The sociologist Helen Rose Fuchs Ebaugh, herself a former nun, studied people leaving roles central to their identity, including former nuns, divorced people, retirees and others leaving careers or identities that had defined them. In Becoming an Ex (1988), Ebaugh described a common sequence: **first doubts** about the role, **seeking and weighing alternatives**, a **turning point** that makes the decision feel final, and **creating the ex-role**, learning to live as someone who used to be something else. Ebaugh found that others often continue to treat a person in terms of their former role long after they have left it.
+**The process of becoming an "ex."** The sociologist Helen Rose Fuchs Ebaugh, herself a former nun, studied people leaving roles central to their identity, including former nuns, divorced people, retirees and others leaving careers or identities that had defined them. In Becoming an Ex (1988), Ebaugh described a common sequence: **first doubts** about the role, **seeking and weighing alternatives**, a **turning point** that makes the decision feel final, and **creating the ex role**, learning to live as someone who used to be something else. Ebaugh found that others often continue to treat a person in terms of their former role long after they have left it.
 
 **Endings come before beginnings.** William Bridges, in Transitions (1980), made a related point: every real transition starts with an ending, passes through an uncertain "neutral zone," and only then arrives at a new beginning. People who expect to move straight from the old community to the new one are often surprised by the disorientation in between.
 
@@ -108,7 +108,7 @@ Understanding these costs helps plan transitions that maintain social support th
       'Social exit carries unique costs that must be planned for',
       'Belonging is a basic human need, and denial of it is a strong push',
       'The commitment mechanisms that make communities last can also make them hard to leave, so check how a group treats those who exit',
-      'Role exit tends to move through doubts, alternatives, a turning point and the creation of an ex-role'
+      'Role exit tends to move through doubts, alternatives, a turning point and the creation of an ex role'
     ],
 
     references: [

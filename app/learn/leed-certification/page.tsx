@@ -107,17 +107,17 @@ export default function LEEDCertificationPage() {
   const leedV5Updates = [
     {
       title: 'Decarbonization Focus',
-      description: 'Worth 50% of certification points - emphasis on embodied and operational carbon reduction',
+      description: 'Worth 50% of certification points, emphasis on embodied and operational carbon reduction',
       icon: Zap
     },
     {
       title: 'Quality of Life',
-      description: 'Worth 25% of points - inclusive design and air quality standards for underserved communities',
+      description: 'Worth 25% of points, inclusive design and air quality standards for underserved communities',
       icon: Heart
     },
     {
       title: 'Conservation & Restoration',
-      description: 'Worth 25% of points - ecosystem preservation and ecological restoration',
+      description: 'Worth 25% of points, ecosystem preservation and ecological restoration',
       icon: Leaf
     },
     {
@@ -170,7 +170,7 @@ export default function LEEDCertificationPage() {
                     <span className="font-black text-theme-primary">LEED (Leadership in Energy and Environmental Design)</span> is a globally recognized certification system developed by the U.S. Green Building Council (USGBC) that provides a comprehensive framework for evaluating the sustainability of buildings.
                   </p>
                   <p>
-                    LEED certification demonstrates a building's commitment to <span className="font-black">energy efficiency</span>, <span className="font-black">environmental impact reduction</span>, and <span className="font-black">occupant well-being</span>.
+                    LEED certification demonstrates a building's commitment to <span className="font-black">energy efficiency</span>, <span className="font-black">environmental impact reduction</span>, and <span className="font-black">occupant wellbeing</span>.
                   </p>
                   <div className="pt-6 border-t-2 border-theme-muted">
                     <p className="text-2xl font-black text-theme-primary mb-4">LEED v5 (2025 Release)</p>
@@ -305,7 +305,7 @@ export default function LEEDCertificationPage() {
                 {
                   step: '5',
                   title: 'Submit for Review',
-                  description: 'Submit documentation for certification review (typically 20-25 business days)'
+                  description: 'Submit documentation for certification review (typically 20 to 25 business days)'
                 },
                 {
                   step: '6',

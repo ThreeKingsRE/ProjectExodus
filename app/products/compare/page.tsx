@@ -22,7 +22,7 @@ type Row = {
 const yesNo = (v: boolean | undefined) =>
   v ? <Check className="w-5 h-5 text-emerald-500 inline" aria-label="Yes" /> : <Minus className="w-5 h-5 text-[var(--muted-foreground)] inline" aria-label="No" />
 
-const orDash = (v: React.ReactNode) => (v === null || v === undefined || v === '' ? <span className="text-[var(--muted-foreground)]">—</span> : v)
+const orDash = (v: React.ReactNode) => (v === null || v === undefined || v === '' ? <span className="text-[var(--muted-foreground)]">n/a</span> : v)
 
 const ROWS: Row[] = [
   {

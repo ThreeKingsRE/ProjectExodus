@@ -79,7 +79,7 @@ export function LiveTableInserter({ projectId, onInsert }: { projectId: string; 
             </label>
           )}
           <label className="block text-sm font-semibold">Cells (optional)
-            <input value={range} onChange={(e) => setRange(e.target.value)} placeholder="e.g. D5:E12 — blank for the whole sheet" className={field} />
+            <input value={range} onChange={(e) => setRange(e.target.value)} placeholder="e.g. D5:E12, blank for the whole sheet" className={field} />
           </label>
           <label className="block text-sm font-semibold">Caption (optional)
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="e.g. Base case at a glance" className={field} />

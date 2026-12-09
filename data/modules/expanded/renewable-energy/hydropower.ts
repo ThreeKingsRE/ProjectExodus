@@ -30,7 +30,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Try It Yourself</h3>
 <ol>
-<li>Ask a grown-up to help you hold a paper or plastic pinwheel under a gently running tap. Watch the water make it spin!</li>
+<li>Ask a grown up to help you hold a paper or plastic pinwheel under a gently running tap. Watch the water make it spin!</li>
 <li>Pour water slowly, then faster. Which way makes the wheel spin quicker?</li>
 <li>Draw a picture of a river, a dam, a turbine and a house with its lights on.</li>
 </ol>
@@ -69,7 +69,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Type</th><th>How it works</th></tr></thead>
 <tbody>
 <tr><td>Reservoir (storage) dam</td><td>A dam stores a large lake and releases water when power is needed</td></tr>
-<tr><td>Run-of-river</td><td>Uses the natural flow of a river with little or no storage</td></tr>
+<tr><td>Run of river</td><td>Uses the natural flow of a river with little or no storage</td></tr>
 <tr><td>Pumped storage</td><td>Pumps water uphill when power is cheap and lets it fall back when power is needed</td></tr>
 <tr><td>Small or micro hydro</td><td>Tiny systems on streams that can power a farm or a village</td></tr>
 </tbody>
@@ -80,7 +80,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Hydroelectric Systems and Dam Engineering</h2>
-<p>A hydroelectric plant is a machine for converting the gravitational potential energy of water into electrical energy. Modern plants are remarkably efficient: the best turbines and generators convert around nine-tenths of the water's available energy into electricity, far better than any fuel-burning power plant. Yet designing a plant means balancing engineering, geology, ecology and the needs of people who live along the river.</p>
+<p>A hydroelectric plant is a machine for converting the gravitational potential energy of water into electrical energy. Modern plants are remarkably efficient: the best turbines and generators convert around nine tenths of the water's available energy into electricity, far better than any fuel burning power plant. Yet designing a plant means balancing engineering, geology, ecology and the needs of people who live along the river.</p>
 
 <h3>The Physics of Hydropower</h3>
 <p>The power available from falling water is proportional to the water's density, the acceleration due to gravity, the flow rate and the head, multiplied by the overall efficiency of the equipment. In words: more water falling a greater height means more power. Because water is dense, even modest heads with large flows produce enormous power, which is why big rivers host some of the largest power stations on Earth.</p>
@@ -97,7 +97,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Turbine</th><th>Type</th><th>Best suited to</th></tr></thead>
 <tbody>
-<tr><td>Pelton wheel</td><td>Impulse: jets of water strike spoon-shaped buckets</td><td>High head, lower flow (mountain sites)</td></tr>
+<tr><td>Pelton wheel</td><td>Impulse: jets of water strike spoon shaped buckets</td><td>High head, lower flow (mountain sites)</td></tr>
 <tr><td>Francis</td><td>Reaction: water flows inward through curved blades fully submerged</td><td>Medium head, medium flow; the most widely used type</td></tr>
 <tr><td>Kaplan</td><td>Reaction: propeller with adjustable blades</td><td>Low head, high flow (large lowland rivers)</td></tr>
 <tr><td>Crossflow and small turbines</td><td>Simple, robust designs</td><td>Small and micro hydro on streams</td></tr>
@@ -107,21 +107,21 @@ const expansion: ModuleExpansion = {
 <h3>Dam Engineering</h3>
 <p>Dams come in several forms. <em>Gravity dams</em> resist water pressure with sheer weight of concrete. <em>Arch dams</em> curve upstream and push the load into the canyon walls, so they need strong rock on both sides. <em>Embankment dams</em> are built from compacted earth or rock and are common in wide valleys. Every design must handle extreme floods, earthquakes and the slow seepage of water through foundations, so dams are monitored closely throughout their lives.</p>
 
-<h3>Trade-offs</h3>
+<h3>Trade offs</h3>
 <p>Hydropower offers low operating emissions, long lifetimes and the ability to change output within minutes. But reservoirs flood land and can displace communities, block migrating fish, trap sediment that would otherwise nourish downstream deltas, and alter water temperature and oxygen. In some warm regions, decaying flooded vegetation releases methane, a powerful greenhouse gas. The impacts vary enormously from one site to the next.</p>
 
-<h3>Solutions and Real-World Applications</h3>
+<h3>Solutions and Real World Applications</h3>
 <ol>
 <li><strong>Upgrading old plants:</strong> new turbines in existing dams can add power without new flooding.</li>
 <li><strong>Adding turbines to existing dams:</strong> many dams built for irrigation or flood control produce no electricity yet.</li>
-<li><strong>Fish passage:</strong> ladders, lifts and fish-friendly turbines help fish move past dams.</li>
+<li><strong>Fish passage:</strong> ladders, lifts and fish friendly turbines help fish move past dams.</li>
 <li><strong>Environmental flows:</strong> releasing water in patterns that mimic natural seasons supports river life.</li>
 <li><strong>Pumped storage:</strong> pairing with wind and solar to store surplus electricity.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Hydropower: Capacity, Impacts and Storage</h2>
-<p>Hydropower is often described as a mature technology, but evaluating a hydro project is far from simple. Output depends on hydrology that varies year to year, environmental impacts are highly site-specific, and the role of a plant on the grid can matter as much as its annual energy. This lesson develops the analytical tools to assess capacity factors, environmental trade-offs and pumped storage.</p>
+<p>Hydropower is often described as a mature technology, but evaluating a hydro project is far from simple. Output depends on hydrology that varies year to year, environmental impacts are highly site specific, and the role of a plant on the grid can matter as much as its annual energy. This lesson develops the analytical tools to assess capacity factors, environmental trade offs and pumped storage.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -129,7 +129,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Capacity factor:</strong> the actual energy produced over a period divided by what the plant would produce running at full capacity the whole time</li>
 <li><strong>Flow duration curve:</strong> a graph showing the percentage of time a river flow is equaled or exceeded, used to size turbines</li>
 <li><strong>Firm energy:</strong> the energy a plant can reliably supply even in dry years</li>
-<li><strong>Round-trip efficiency:</strong> the fraction of electricity used to pump water uphill that is recovered when it flows back down</li>
+<li><strong>Round trip efficiency:</strong> the fraction of electricity used to pump water uphill that is recovered when it flows back down</li>
 <li><strong>Environmental flow:</strong> the minimum quantity and seasonal pattern of water released to sustain downstream ecosystems</li>
 </ul>
 
@@ -139,22 +139,22 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Plant type</th><th>Storage</th><th>Typical role</th><th>Capacity factor drivers</th></tr></thead>
 <tbody>
 <tr><td>Large reservoir</td><td>Weeks to seasons</td><td>Peaking, balancing, seasonal shifting</td><td>Inflow, release rules, market prices</td></tr>
-<tr><td>Run-of-river</td><td>Hours or none</td><td>Baseload-like when flows are steady</td><td>Seasonal hydrology, turbine sizing</td></tr>
+<tr><td>Run of river</td><td>Hours or none</td><td>Baseload like when flows are steady</td><td>Seasonal hydrology, turbine sizing</td></tr>
 <tr><td>Pumped storage</td><td>Hours to days</td><td>Storage and grid services</td><td>Price spreads and system needs; a net consumer of energy</td></tr>
 </tbody>
 </table>
 
 <h3>Environmental Impact Assessment</h3>
-<p>Impacts can be grouped by mechanism. <em>Habitat fragmentation</em> blocks migratory fish and isolates populations. <em>Flow alteration</em> changes the timing and size of floods that shape channels and floodplains. <em>Sediment trapping</em> starves downstream reaches and deltas of sand and silt, causing erosion and subsidence. <em>Water quality changes</em> include thermal stratification in reservoirs and low-oxygen releases. <em>Reservoir greenhouse gas emissions</em> arise from decomposing organic matter and are generally highest in shallow tropical reservoirs with large flooded areas relative to power output. A useful screening ratio is power produced per unit of area flooded: projects that flood large areas for little power tend to have the worst impacts.</p>
+<p>Impacts can be grouped by mechanism. <em>Habitat fragmentation</em> blocks migratory fish and isolates populations. <em>Flow alteration</em> changes the timing and size of floods that shape channels and floodplains. <em>Sediment trapping</em> starves downstream reaches and deltas of sand and silt, causing erosion and subsidence. <em>Water quality changes</em> include thermal stratification in reservoirs and low oxygen releases. <em>Reservoir greenhouse gas emissions</em> arise from decomposing organic matter and are generally highest in shallow tropical reservoirs with large flooded areas relative to power output. A useful screening ratio is power produced per unit of area flooded: projects that flood large areas for little power tend to have the worst impacts.</p>
 
 <h3>Pumped Storage Hydropower</h3>
-<p>Pumped storage moves water between an upper and a lower reservoir. It has long supplied the great majority of the world's grid-scale energy storage capacity. Round-trip efficiency is typically in the range of roughly 70 to 85 percent, so it consumes more electricity than it returns, but it buys cheap surplus power and sells during peaks. Variable-speed units can regulate power while pumping as well as generating, increasing flexibility. Closed-loop designs, which are not connected to a natural river, reduce aquatic impacts.</p>
+<p>Pumped storage moves water between an upper and a lower reservoir. It has long supplied the great majority of the world's grid scale energy storage capacity. Round trip efficiency is typically in the range of roughly 70 to 85 percent, so it consumes more electricity than it returns, but it buys cheap surplus power and sells during peaks. Variable speed units can regulate power while pumping as well as generating, increasing flexibility. Closed loop designs, which are not connected to a natural river, reduce aquatic impacts.</p>
 
 <h3>Applied Method: Screening a Hydro Site</h3>
 <ol>
 <li>Estimate available head and build a flow duration curve from historical records.</li>
 <li>Size turbines against the flow curve and calculate expected annual energy and capacity factor.</li>
-<li>Test output in dry years to find firm energy, and consider climate-driven changes in runoff.</li>
+<li>Test output in dry years to find firm energy, and consider climate driven changes in runoff.</li>
 <li>Screen impacts: flooded area per megawatt, fish migration, sediment, downstream users.</li>
 <li>Identify affected communities and rights holders early, including Indigenous nations.</li>
 <li>Compare with alternatives such as retrofitting existing dams or adding storage elsewhere.</li>
@@ -162,7 +162,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Hydropower in Modern Power Systems</h2>
-<p>As grids absorb growing shares of wind and solar, the value of hydropower is shifting from bulk energy toward flexibility. Graduate-level analysis treats a hydro fleet as a system asset embedded in markets, water governance and aging infrastructure. This lesson examines the grid services hydro provides, the distinct role of run-of-river plants, and the policy and investment questions surrounding modernization.</p>
+<p>As grids absorb growing shares of wind and solar, the value of hydropower is shifting from bulk energy toward flexibility. Graduate level analysis treats a hydro fleet as a system asset embedded in markets, water governance and aging infrastructure. This lesson examines the grid services hydro provides, the distinct role of run of river plants, and the policy and investment questions surrounding modernization.</p>
 
 <h3>Grid Services</h3>
 <ul>
@@ -173,9 +173,9 @@ const expansion: ModuleExpansion = {
 <li><strong>Ramping:</strong> rapidly increasing or decreasing output to follow swings in demand or variable renewables</li>
 <li><strong>Ancillary services market:</strong> a market or tariff that pays resources for reliability services rather than energy alone</li>
 </ul>
-<p>Storage hydro can shift water across hours or seasons, making it an ideal partner for variable renewables. However, frequent cycling increases wear on turbines, seals and generator windings, and rapid flow changes cause <em>hydropeaking</em> downstream, which strands fish and erodes banks. Operators increasingly face a three-way trade-off between revenue, equipment life and river ecology.</p>
+<p>Storage hydro can shift water across hours or seasons, making it an ideal partner for variable renewables. However, frequent cycling increases wear on turbines, seals and generator windings, and rapid flow changes cause <em>hydropeaking</em> downstream, which strands fish and erodes banks. Operators increasingly face a three way trade off between revenue, equipment life and river ecology.</p>
 
-<h3>Run-of-River Systems</h3>
+<h3>Run of River Systems</h3>
 <p>Run-of-river plants divert or pass river flow with minimal storage. They avoid large reservoirs and associated flooding, but they are not impact-free: diversion schemes can leave long reaches of river with greatly reduced flow, and weirs still fragment habitat. Their output follows hydrology, so they contribute energy more than flexibility. In planning, run-of-river resources are often modeled like other variable renewables, with seasonal profiles and correlated dry-year risk.</p>
 
 <h3>Modernization and Investment</h3>
@@ -184,18 +184,18 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Turbine and generator refurbishment</td><td>Higher efficiency and capacity at existing sites</td><td>Outage time and capital cost</td></tr>
 <tr><td>Digital controls and condition monitoring</td><td>Better scheduling, predictive maintenance</td><td>Cybersecurity and workforce skills</td></tr>
-<tr><td>Powering non-powered dams</td><td>New capacity without new reservoirs</td><td>Site-by-site economics, ownership complexity</td></tr>
-<tr><td>Conversion to pumped storage</td><td>Adds storage to the system</td><td>Revenue uncertainty in energy-only markets</td></tr>
+<tr><td>Powering nonpowered dams</td><td>New capacity without new reservoirs</td><td>Site by site economics, ownership complexity</td></tr>
+<tr><td>Conversion to pumped storage</td><td>Adds storage to the system</td><td>Revenue uncertainty in energy only markets</td></tr>
 <tr><td>Dam removal</td><td>River restoration where the asset is obsolete</td><td>Sediment management, stakeholder conflict</td></tr>
 </tbody>
 </table>
 <p>Much of the world's hydro fleet is decades old. Relicensing processes, where they exist, provide recurring windows to renegotiate environmental flows, fish passage and recreation. These decisions can reshape a plant's economics as much as any technology upgrade.</p>
 
 <h3>Markets and Valuation</h3>
-<p>Energy-only markets tend to undervalue hydro flexibility because they price megawatt-hours rather than the ability to respond. Long-duration storage revenues depend on uncertain price spreads, which complicates financing for projects lasting many decades. Policy responses include capacity mechanisms, explicit procurement of flexibility and storage, and contracts that share revenue risk.</p>
+<p>Energy only markets tend to undervalue hydro flexibility because they price megawatt hours rather than the ability to respond. Long duration storage revenues depend on uncertain price spreads, which complicates financing for projects lasting many decades. Policy responses include capacity mechanisms, explicit procurement of flexibility and storage, and contracts that share revenue risk.</p>
 
 <h3>Equity and Governance</h3>
-<p>Large hydro has a long history of displacing communities, frequently Indigenous peoples and rural residents, often with inadequate consent or compensation. Contemporary good practice emphasizes free, prior and informed consent, benefit-sharing agreements, transboundary cooperation on shared rivers, and transparent dam-safety governance.</p>
+<p>Large hydro has a long history of displacing communities, frequently Indigenous peoples and rural residents, often with inadequate consent or compensation. Contemporary good practice emphasizes free, prior and informed consent, benefit sharing agreements, transboundary cooperation on shared rivers, and transparent dam safety governance.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -208,24 +208,24 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Hydropower Science</h2>
-<p>Hydropower research now centers less on turbines than on rivers. The defining questions concern how to reconcile power generation with fish migration and sediment continuity, and how a warming climate will alter the water supply on which entire hydro-dependent grids rely. This lesson surveys research on fish passage technologies, sediment management and climate impacts on hydrology, together with the modeling methods and debates that shape the field.</p>
+<p>Hydropower research now centers less on turbines than on rivers. The defining questions concern how to reconcile power generation with fish migration and sediment continuity, and how a warming climate will alter the water supply on which entire hydro dependent grids rely. This lesson surveys research on fish passage technologies, sediment management and climate impacts on hydrology, together with the modeling methods and debates that shape the field.</p>
 
 <h3>Fish Passage Science</h3>
 <ul>
-<li><strong>Upstream passage:</strong> structures such as pool-and-weir ladders, vertical slot fishways, nature-like bypass channels and fish lifts that help fish ascend past barriers</li>
+<li><strong>Upstream passage:</strong> structures such as pool and weir ladders, vertical slot fishways, nature like bypass channels and fish lifts that help fish ascend past barriers</li>
 <li><strong>Downstream passage:</strong> routes such as surface collectors, screens and spillway releases that help juvenile and adult fish travel past dams</li>
 <li><strong>Passage efficiency:</strong> the proportion of fish approaching a barrier that successfully pass it, often measured with telemetry</li>
-<li><strong>Fish-friendly turbine:</strong> a turbine designed to reduce blade strike, shear and rapid pressure change that injure fish</li>
-<li><strong>Barotrauma:</strong> injury caused by rapid decompression as fish pass through low-pressure zones in turbines</li>
+<li><strong>Fish friendly turbine:</strong> a turbine designed to reduce blade strike, shear and rapid pressure change that injure fish</li>
+<li><strong>Barotrauma:</strong> injury caused by rapid decompression as fish pass through low pressure zones in turbines</li>
 <li><strong>Cumulative passage loss:</strong> the multiplied effect of small losses at each of many dams along a migration route</li>
 </ul>
-<p>A recurring finding is that facilities designed for one species, historically strong-swimming salmonids, can perform poorly for others such as eels, sturgeon and many tropical species. Research uses telemetry, computational fluid dynamics of fishway hydraulics and biological response models that link pressure, shear and strike probability to survival. Cumulative effects matter: modest per-dam losses compound along a chain of dams into large population-level impacts.</p>
+<p>A recurring finding is that facilities designed for one species, historically strong swimming salmonids, can perform poorly for others such as eels, sturgeon and many tropical species. Research uses telemetry, computational fluid dynamics of fishway hydraulics and biological response models that link pressure, shear and strike probability to survival. Cumulative effects matter: modest per dam losses compound along a chain of dams into large population level impacts.</p>
 
 <h3>Sediment Management</h3>
 <p>Reservoirs trap sediment, gradually losing storage while starving downstream reaches. Management strategies include upstream catchment measures, sediment bypass tunnels, sluicing during high flows, drawdown flushing, dredging and density current venting. Each has trade-offs: flushing can release pulses of sediment and low-oxygen water harmful to aquatic life. Research combines morphodynamic models with field monitoring to optimize timing and to evaluate system-scale sediment budgets, including effects on sinking deltas.</p>
 
 <h3>Climate Impacts on Hydrology</h3>
-<p>Climate change alters precipitation, evaporation, snowpack and glacier storage. In snow-dominated basins, earlier melt shifts runoff toward spring and away from summer demand peaks. In glacier-fed basins, melt may first rise and later decline once glaciers shrink past a turning point, sometimes called peak water. Changing drought frequency threatens firm energy in hydro-dependent systems. Projections combine climate model ensembles, downscaling, hydrological models and reservoir operation models, and uncertainty compounds at each step.</p>
+<p>Climate change alters precipitation, evaporation, snowpack and glacier storage. In snow dominated basins, earlier melt shifts runoff toward spring and away from summer demand peaks. In glacier fed basins, melt may first rise and later decline once glaciers shrink past a turning point, sometimes called peak water. Changing drought frequency threatens firm energy in hydro dependent systems. Projections combine climate model ensembles, downscaling, hydrological models and reservoir operation models, and uncertainty compounds at each step.</p>
 <table>
 <thead><tr><th>Modeling choice</th><th>Methodological debate</th></tr></thead>
 <tbody>
@@ -237,17 +237,17 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Contested Questions</h3>
-<p>Reservoir greenhouse gas accounting remains contested, particularly how to attribute emissions to hydropower in multi-purpose reservoirs and how to separate pre-existing natural emissions from those caused by impoundment. Researchers also debate whether new large dams in biodiverse, free-flowing basins can be justified on climate grounds, and how to compare diffuse biodiversity losses with concentrated carbon benefits.</p>
+<p>Reservoir greenhouse gas accounting remains contested, particularly how to attribute emissions to hydropower in multipurpose reservoirs and how to separate preexisting natural emissions from those caused by impoundment. Researchers also debate whether new large dams in biodiverse, free flowing basins can be justified on climate grounds, and how to compare diffuse biodiversity losses with concentrated carbon benefits.</p>
 
 <h3>Systems Planning Methods</h3>
-<p>Basin-scale strategic planning optimizes the siting of dam portfolios rather than evaluating projects one at a time. Multi-objective approaches trace frontiers among energy, sediment delivery, fish connectivity and river length left free-flowing. A common result is that coordinated siting achieves much of the same energy with substantially lower ecological cost than ad hoc development.</p>
+<p>Basin scale strategic planning optimizes the siting of dam portfolios rather than evaluating projects one at a time. Multiobjective approaches trace frontiers among energy, sediment delivery, fish connectivity and river length left free flowing. A common result is that coordinated siting achieves much of the same energy with substantially lower ecological cost than ad hoc development.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Passage solutions validated for non-salmonid and tropical species.</li>
+<li>Passage solutions validated for nonsalmonid and tropical species.</li>
 <li>Integrated sediment and power optimization over reservoir lifetimes.</li>
-<li>Coupled climate, hydrology and grid models for hydro-dependent systems.</li>
-<li>Consistent life-cycle accounting for reservoir emissions in multi-use systems.</li>
+<li>Coupled climate, hydrology and grid models for hydro dependent systems.</li>
+<li>Consistent life cycle accounting for reservoir emissions in multiuse systems.</li>
 <li>Methods for embedding Indigenous knowledge and consent within basin planning.</li>
 </ol>
 `,
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Which two things decide how much power a hydro plant can make?',
         HIGH_SCHOOL: 'What is the job of a spillway?',
         UNDERGRADUATE: 'Why do hydro plants often have modest capacity factors?',
-        GRADUATE: 'Why do energy-only markets tend to undervalue hydropower?',
+        GRADUATE: 'Why do energy only markets tend to undervalue hydropower?',
         PHD: 'Why do cumulative passage losses matter on rivers with many dams?',
       },
       options: {
@@ -299,7 +299,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['To make the dam look nicer', 'To safely release excess water during floods', 'To spin the generator faster', 'To store electricity'],
         UNDERGRADUATE: ['Turbines are always broken', 'Extra turbine capacity is installed deliberately to concentrate output into high-demand hours', 'Water cannot flow at night', 'Hydropower is illegal in most places'],
         GRADUATE: ['Hydro produces no energy', 'They pay for megawatt-hours rather than the ability to respond quickly', 'Hydro is always the most expensive option', 'Markets forbid hydro plants'],
-        PHD: ['Losses at each dam cancel out', 'Small losses at each dam multiply into large population-level impacts', 'Fish only meet one dam', 'Passage losses only affect plants'],
+        PHD: ['Losses at each dam cancel out', 'Small losses at each dam multiply into large population level impacts', 'Fish only meet one dam', 'Passage losses only affect plants'],
       },
       correctIndex: 1,
       explanation: {
@@ -317,7 +317,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What helps fish get past a dam?',
         MIDDLE_SCHOOL: 'What is a penstock?',
         HIGH_SCHOOL: 'Which kind of dam curves upstream and pushes the load into the canyon walls?',
-        UNDERGRADUATE: 'What is the typical round-trip efficiency range of pumped storage?',
+        UNDERGRADUATE: 'What is the typical round trip efficiency range of pumped storage?',
         GRADUATE: 'What is black start capability?',
         PHD: 'In glacier-fed basins, what is "peak water"?',
       },
@@ -346,7 +346,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Which type of hydropower pumps water uphill and lets it fall back later?',
         HIGH_SCHOOL: 'Which is a way to add hydropower without flooding new land?',
         UNDERGRADUATE: 'Which reservoirs generally have the highest greenhouse gas emissions?',
-        GRADUATE: 'What is a key impact of run-of-river diversion schemes?',
+        GRADUATE: 'What is a key impact of run of river diversion schemes?',
         PHD: 'What is barotrauma in fish passing through turbines?',
       },
       options: {
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
     {
       id: 'rhq5',
       question: {
-        ELEMENTARY: 'What can you do to see water power at home with a grown-up?',
+        ELEMENTARY: 'What can you do to see water power at home with a grown up?',
         MIDDLE_SCHOOL: 'What is one problem large dams can cause?',
         HIGH_SCHOOL: 'Why is hydropower useful for matching changing electricity demand?',
         UNDERGRADUATE: 'What is a flow duration curve used for?',

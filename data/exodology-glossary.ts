@@ -38,7 +38,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'system',
     term: 'System',
-    definition: 'An interconnected set of elements—technological, institutional, behavioral, and cultural—that function as an integrated whole. Systems exhibit emergent properties that cannot be understood by examining parts in isolation.',
+    definition: 'An interconnected set of elements, technological, institutional, behavioral, and cultural, that function as an integrated whole. Systems exhibit emergent properties that cannot be understood by examining parts in isolation.',
     category: 'core',
     examples: [
       'The food system (farms, processing, distribution, retail, consumers)',
@@ -63,9 +63,9 @@ export const glossaryTerms: GlossaryTerm[] = [
     definition: 'The dominant, stable configuration of a sociotechnical system, characterized by aligned rules, practices, technologies, and actor networks that reproduce the system over time. Regimes provide stability but also create resistance to change.',
     category: 'framework',
     examples: [
-      'The fossil fuel-based energy regime',
+      'The fossil fuel based energy regime',
       'The industrial agricultural regime',
-      'The automobile-centered mobility regime'
+      'The automobile centered mobility regime'
     ],
     seeAlso: ['niche', 'landscape'],
     level: 'foundational'
@@ -99,7 +99,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   },
   {
     id: 'multi-level-perspective',
-    term: 'Multi-Level Perspective (MLP)',
+    term: 'Multi Level Perspective (MLP)',
     definition: 'An analytical framework that explains transitions as emerging from interactions between three levels: niches (where innovations develop), regimes (the dominant system configuration), and landscapes (broader contextual factors). Transitions occur when niche innovations break through as regimes destabilize under landscape pressure.',
     category: 'framework',
     seeAlso: ['niche', 'regime', 'landscape'],
@@ -112,8 +112,8 @@ export const glossaryTerms: GlossaryTerm[] = [
     category: 'framework',
     examples: [
       'Solar PV in early subsidized markets',
-      'Car-sharing services challenging car ownership',
-      'Plant-based proteins challenging meat production'
+      'Car sharing services challenging car ownership',
+      'Plant based proteins challenging meat production'
     ],
     level: 'intermediate'
   },
@@ -129,20 +129,20 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'lock-in',
     term: 'Lock-in',
-    definition: 'The condition where systems resist change due to accumulated advantages, interdependencies, and increasing returns. Lock-in operates across technological, institutional, and behavioral dimensions simultaneously.',
+    definition: 'The condition where systems resist change due to accumulated advantages, interdependencies, and increasing returns. Lock in operates across technological, institutional, and behavioral dimensions simultaneously.',
     category: 'systems',
     examples: [
       'QWERTY keyboard layout persistence',
-      'Fossil fuel infrastructure lock-in',
-      'Automobile-dependent urban design'
+      'Fossil fuel infrastructure lock in',
+      'Automobile dependent urban design'
     ],
     seeAlso: ['path-dependence', 'carbon-lock-in'],
     level: 'foundational'
   },
   {
     id: 'carbon-lock-in',
-    term: 'Carbon Lock-in',
-    definition: 'The specific form of lock-in that perpetuates fossil fuel dependence through interconnected technological, institutional, and behavioral systems that co-evolved around carbon-intensive energy.',
+    term: 'Carbon Lock in',
+    definition: 'The specific form of lock in that perpetuates fossil fuel dependence through interconnected technological, institutional, and behavioral systems that coevolved around carbon intensive energy.',
     category: 'systems',
     seeAlso: ['lock-in'],
     level: 'intermediate'
@@ -218,14 +218,14 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'emergence',
     term: 'Emergence',
-    definition: 'The phenomenon where system-level properties arise from interactions between components that cannot be predicted from the properties of individual parts. Emergent properties are irreducible to lower-level explanations.',
+    definition: 'The phenomenon where system level properties arise from interactions between components that cannot be predicted from the properties of individual parts. Emergent properties are irreducible to lower level explanations.',
     category: 'systems',
     level: 'advanced'
   },
   {
     id: 'panarchy',
     term: 'Panarchy',
-    definition: 'A model of nested adaptive cycles at multiple scales, showing how systems at different levels (local, regional, global) interact. Small-scale changes can cascade upward (revolt), while larger scales provide memory and stability (remember).',
+    definition: 'A model of nested adaptive cycles at multiple scales, showing how systems at different levels (local, regional, global) interact. Small scale changes can cascade upward (revolt), while larger scales provide memory and stability (remember).',
     category: 'systems',
     level: 'advanced'
   },
@@ -234,7 +234,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'transition-management',
     term: 'Transition Management',
-    definition: 'A governance approach for navigating sustainability transitions that combines long-term vision with short-term experimentation. Key elements include transition arenas, backcasting, and protected niche experiments.',
+    definition: 'A governance approach for navigating sustainability transitions that combines long term vision with short term experimentation. Key elements include transition arenas, backcasting, and protected niche experiments.',
     category: 'practice',
     level: 'intermediate'
   },
@@ -298,7 +298,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'polycentric-governance',
     term: 'Polycentric Governance',
-    definition: 'A governance approach with multiple centers of decision-making at different scales that are formally independent but may function as a coherent system through mutual adjustment and learning.',
+    definition: 'A governance approach with multiple centers of decision making at different scales that are formally independent but may function as a coherent system through mutual adjustment and learning.',
     category: 'governance',
     level: 'advanced'
   },
@@ -344,7 +344,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'procedural-justice',
     term: 'Procedural Justice',
-    definition: 'Concerns about fairness in decision-making processes, including who participates, how decisions are made, and whether processes are transparent and inclusive.',
+    definition: 'Concerns about fairness in decision making processes, including who participates, how decisions are made, and whether processes are transparent and inclusive.',
     category: 'justice',
     seeAlso: ['distributional-justice', 'recognition-justice'],
     level: 'intermediate'

@@ -35,7 +35,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Notice when a room is empty and switch off the lights.</li>
 <li>Close the door to keep warm or cool air inside.</li>
-<li>Tell a grown-up if a room feels too hot or too cold.</li>
+<li>Tell a grown up if a room feels too hot or too cold.</li>
 <li>Open the curtains to use sunlight instead of lamps.</li>
 </ol>
 
@@ -72,7 +72,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Occupancy lighting</td><td>Turns lights off when rooms are empty</td><td>Stops wasted electricity</td></tr>
 <tr><td>Daylight dimming</td><td>Lowers lamps when sunlight is strong</td><td>Uses free light from the sun</td></tr>
-<tr><td>Demand ventilation</td><td>Brings in more fresh air when rooms are crowded</td><td>Keeps air healthy without over-ventilating</td></tr>
+<tr><td>Demand ventilation</td><td>Brings in more fresh air when rooms are crowded</td><td>Keeps air healthy without over ventilating</td></tr>
 <tr><td>Smart thermostats</td><td>Learn schedules and adjust temperature</td><td>Avoids heating or cooling empty spaces</td></tr>
 <tr><td>Energy meters</td><td>Track how much electricity is used</td><td>Helps people find waste</td></tr>
 </tbody>
@@ -86,7 +86,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Building Automation, the Internet of Things and Intelligent Controls</h2>
-<p>A modern commercial building can contain thousands of devices: fans, pumps, chillers, boilers, light fixtures, window shades, meters and sensors. A <em>building automation system</em> ties these together so they can be monitored and controlled from one place. Newer approaches add internet-connected devices and data analytics. This lesson explores how these systems are organized, what they make possible and the trade-offs they bring.</p>
+<p>A modern commercial building can contain thousands of devices: fans, pumps, chillers, boilers, light fixtures, window shades, meters and sensors. A <em>building automation system</em> ties these together so they can be monitored and controlled from one place. Newer approaches add internet connected devices and data analytics. This lesson explores how these systems are organized, what they make possible and the trade offs they bring.</p>
 
 <h3>The Layers of a Building Automation System</h3>
 <p>Most building automation systems are organized in layers, a bit like a company with workers, managers and executives:</p>
@@ -105,10 +105,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Common Intelligent Control Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>How it works</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Strategy</th><th>How it works</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Scheduling and setbacks</td><td>Relaxes temperature targets when the building is unoccupied</td><td>Wrong schedules can leave early arrivals uncomfortable</td></tr>
-<tr><td>Demand-controlled ventilation</td><td>Adjusts outdoor air based on carbon dioxide or occupancy</td><td>Faulty sensors can under-ventilate rooms</td></tr>
+<tr><td>Demand controlled ventilation</td><td>Adjusts outdoor air based on carbon dioxide or occupancy</td><td>Faulty sensors can under ventilate rooms</td></tr>
 <tr><td>Daylight harvesting</td><td>Dims electric lights when daylight is sufficient</td><td>Needs careful sensor placement and calibration</td></tr>
 <tr><td>Fault detection</td><td>Software flags equipment behaving abnormally</td><td>Too many false alarms cause operators to ignore them</td></tr>
 <tr><td>Demand response</td><td>Reduces load when the electric grid is stressed</td><td>Must protect comfort and critical spaces</td></tr>
@@ -118,7 +118,7 @@ const expansion: ModuleExpansion = {
 <h3>Risks and Challenges</h3>
 <p>Smart buildings are not automatically efficient. Poorly programmed controls, overridden settings and broken sensors are common. Connected devices also create cybersecurity risks, since a hacked system could disable heating or unlock doors. Privacy matters too: occupancy data can reveal where people are and when. Good design uses secure networks, collects only needed data and keeps manual overrides for safety.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Schools that ventilate classrooms based on how many students are present.</li>
 <li>Offices that let workers adjust their own comfort through a phone app.</li>
@@ -128,7 +128,7 @@ const expansion: ModuleExpansion = {
 <p>The goal is not gadgets for their own sake. A smart building succeeds when it saves energy, keeps people comfortable and healthy, and is easy for operators to understand and maintain.</p>
 `,
         UNDERGRADUATE: `
-<h2>Smart Building Architectures, Data Analytics and Occupant-Centric Design</h2>
+<h2>Smart Building Architectures, Data Analytics and Occupant Centric Design</h2>
 <p>Smart building technology is best analyzed as an information system layered onto a physical system. The physical building determines what is possible: its envelope, mechanical plant and zoning. The information system determines how close real operation comes to that potential. Many studies of commercial buildings find a persistent gap between designed and actual energy performance, and much of that gap traces to controls, operations and maintenance rather than equipment.</p>
 
 <h3>Core Concepts</h3>
@@ -137,29 +137,29 @@ const expansion: ModuleExpansion = {
 <li><strong>Interoperability:</strong> the ability of systems from different vendors to exchange data and commands meaningfully</li>
 <li><strong>Semantic tagging:</strong> labeling data points with standardized meaning so software can understand what each sensor measures</li>
 <li><strong>Fault detection and diagnostics:</strong> software that identifies equipment faults and suggests probable causes from operating data</li>
-<li><strong>Occupant-centric control:</strong> control that responds to actual occupant presence, preferences and feedback rather than fixed assumptions</li>
+<li><strong>Occupant centric control:</strong> control that responds to actual occupant presence, preferences and feedback rather than fixed assumptions</li>
 <li><strong>Performance gap:</strong> the difference between energy use predicted at design and energy use measured in operation</li>
 </ul>
 
 <h3>From Hierarchies to Data Platforms</h3>
-<p>Traditional building automation is hierarchical and often proprietary: each vendor's controllers speak to that vendor's supervisory software. Point names are frequently cryptic abbreviations chosen by an installer, which makes analysis slow. Newer architectures separate data collection from applications. Data from many systems flows into a common platform with consistent semantic tags, and analytics applications, dashboards and optimization tools draw from it. This separation lowers the cost of adding new applications and reduces vendor lock-in, but it requires upfront effort to map and tag points.</p>
+<p>Traditional building automation is hierarchical and often proprietary: each vendor's controllers speak to that vendor's supervisory software. Point names are frequently cryptic abbreviations chosen by an installer, which makes analysis slow. Newer architectures separate data collection from applications. Data from many systems flows into a common platform with consistent semantic tags, and analytics applications, dashboards and optimization tools draw from it. This separation lowers the cost of adding new applications and reduces vendor lock in, but it requires upfront effort to map and tag points.</p>
 
 <table>
-<thead><tr><th>Architecture feature</th><th>Traditional BAS</th><th>Data-platform approach</th></tr></thead>
+<thead><tr><th>Architecture feature</th><th>Traditional BAS</th><th>Data platform approach</th></tr></thead>
 <tbody>
 <tr><td>Data access</td><td>Through vendor software</td><td>Through open interfaces</td></tr>
-<tr><td>Point naming</td><td>Installer-specific</td><td>Standardized semantic tags</td></tr>
+<tr><td>Point naming</td><td>Installer specific</td><td>Standardized semantic tags</td></tr>
 <tr><td>Analytics</td><td>Limited trending and alarms</td><td>Fault detection, benchmarking, optimization</td></tr>
 <tr><td>Upgrade path</td><td>Often tied to one vendor</td><td>Applications added independently</td></tr>
-<tr><td>Main risk</td><td>Lock-in, opaque logic</td><td>Larger attack surface, integration effort</td></tr>
+<tr><td>Main risk</td><td>Lock in, opaque logic</td><td>Larger attack surface, integration effort</td></tr>
 </tbody>
 </table>
 
 <h3>Analytics: Reasoning About Savings</h3>
-<p>Analytics deliver value by finding specific, fixable problems: a valve leaking hot water into a cooling coil, a fan running all night, simultaneous heating and cooling. Savings estimates should be grounded in a baseline. A common approach models energy use as a function of outdoor temperature and occupancy schedule, then compares post-intervention data against the model's prediction. Because weather varies, simply comparing this year with last year can mislead. Persistence also matters: savings from re-tuning controls tend to erode as overrides accumulate, so continuous monitoring is often worth more than one-time fixes.</p>
+<p>Analytics deliver value by finding specific, fixable problems: a valve leaking hot water into a cooling coil, a fan running all night, simultaneous heating and cooling. Savings estimates should be grounded in a baseline. A common approach models energy use as a function of outdoor temperature and occupancy schedule, then compares postintervention data against the model's prediction. Because weather varies, simply comparing this year with last year can mislead. Persistence also matters: savings from retuning controls tend to erode as overrides accumulate, so continuous monitoring is often worth more than one time fixes.</p>
 
-<h3>Occupant-Centric Design</h3>
-<p>Comfort standards describe average responses, but individuals differ. Occupant-centric approaches gather feedback through apps or simple voting interfaces, learn preferences and widen setpoint bands where people accept it. Studies suggest that occupants tolerate wider temperature ranges when they have some personal control, such as a desk fan or operable window. The design question is how to give meaningful control without letting individual choices undermine whole-building efficiency.</p>
+<h3>Occupant Centric Design</h3>
+<p>Comfort standards describe average responses, but individuals differ. Occupant centric approaches gather feedback through apps or simple voting interfaces, learn preferences and widen setpoint bands where people accept it. Studies suggest that occupants tolerate wider temperature ranges when they have some personal control, such as a desk fan or operable window. The design question is how to give meaningful control without letting individual choices undermine whole building efficiency.</p>
 
 <h3>Cybersecurity and Privacy</h3>
 <p>Connected building systems can be attacked, and older controllers were rarely designed with security in mind. Basic practices include network segmentation separating building controls from business networks, changing default credentials, patch management and logging. Occupancy data can be personal, so collecting aggregate counts rather than identities is a sound default.</p>
@@ -168,26 +168,26 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Define measurable goals: energy, comfort, air quality, maintenance effort.</li>
 <li>Inventory existing systems, points and protocols; check data quality.</li>
-<li>Establish a weather-normalized baseline before changes.</li>
+<li>Establish a weather normalized baseline before changes.</li>
 <li>Prioritize analytics that lead to specific operator actions.</li>
 <li>Include cybersecurity and privacy requirements in procurement.</li>
 <li>Plan for training, ongoing monitoring and verification of persistence.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Advanced Control, Machine Learning and Grid-Interactive Buildings</h2>
+<h2>Advanced Control, Machine Learning and Grid Interactive Buildings</h2>
 <p>At the graduate level, smart building technology raises questions of control theory, system integration with electricity grids, economics and institutional design. Buildings are shifting from passive loads to flexible resources that can adjust consumption in response to grid conditions. Realizing that potential depends on control strategies that anticipate the future, on business models that reward flexibility, and on governance that protects occupants and data.</p>
 
-<h3>Beyond Rule-Based Control</h3>
+<h3>Beyond Rule Based Control</h3>
 <ul>
-<li><strong>Rule-based control:</strong> fixed if-then logic and sequences of operation written by engineers for typical conditions</li>
+<li><strong>Rule based control:</strong> fixed if-then logic and sequences of operation written by engineers for typical conditions</li>
 <li><strong>Model predictive control:</strong> control that uses a model of building dynamics and forecasts to optimize actions over a future horizon</li>
 <li><strong>Reinforcement learning:</strong> a machine learning approach in which a controller learns policies through trial, feedback and reward</li>
 <li><strong>Thermal mass:</strong> the capacity of building materials to store heat, which allows heating or cooling loads to be shifted in time</li>
-<li><strong>Grid-interactive efficient building:</strong> a building that combines efficiency, connectivity and flexible loads to support the grid</li>
+<li><strong>Grid interactive efficient building:</strong> a building that combines efficiency, connectivity and flexible loads to support the grid</li>
 <li><strong>Load flexibility:</strong> the ability to shift, shed or modulate electricity demand without unacceptable loss of service</li>
 </ul>
-<p>Model predictive control (MPC) solves an optimization at each time step: given forecasts of weather, occupancy and electricity prices, choose a sequence of actions that minimizes cost or emissions while respecting comfort constraints, then apply the first action and repeat. Research and pilot projects have reported meaningful savings and load shifting, but adoption is limited by the effort required to build and maintain an adequate model for each building. Data-driven and grey-box models, which combine simplified physics with parameters fitted from operating data, aim to lower that cost.</p>
+<p>Model predictive control (MPC) solves an optimization at each time step: given forecasts of weather, occupancy and electricity prices, choose a sequence of actions that minimizes cost or emissions while respecting comfort constraints, then apply the first action and repeat. Research and pilot projects have reported meaningful savings and load shifting, but adoption is limited by the effort required to build and maintain an adequate model for each building. Data driven and grey box models, which combine simplified physics with parameters fitted from operating data, aim to lower that cost.</p>
 
 <h3>Machine Learning in Practice</h3>
 <p>Machine learning is used for load forecasting, occupancy prediction, anomaly detection and, increasingly, control. Practical concerns dominate: training data from one building may not transfer to another, rare events are poorly represented, and operators may distrust recommendations they cannot explain. Safety constraints are essential when a learning controller acts on real equipment; many deployments keep learned components in an advisory or supervisory role while conventional controls handle safety.</p>
@@ -197,15 +197,15 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Flexibility mode</th><th>Example</th><th>Grid value</th></tr></thead>
 <tbody>
 <tr><td>Shed</td><td>Dim lighting or raise cooling setpoints during a peak event</td><td>Reduces peak demand and emergency costs</td></tr>
-<tr><td>Shift</td><td>Pre-cool using thermal mass or ice storage before the peak</td><td>Moves load to hours with cheaper or cleaner power</td></tr>
+<tr><td>Shift</td><td>Precool using thermal mass or ice storage before the peak</td><td>Moves load to hours with cheaper or cleaner power</td></tr>
 <tr><td>Modulate</td><td>Continuously adjust fan or heat pump power</td><td>Can provide fast balancing services</td></tr>
-<tr><td>Generate and store</td><td>Coordinate on-site solar, batteries and electric vehicle charging</td><td>Reduces net load and supports local networks</td></tr>
+<tr><td>Generate and store</td><td>Coordinate on site solar, batteries and electric vehicle charging</td><td>Reduces net load and supports local networks</td></tr>
 </tbody>
 </table>
-<p>As grids add variable wind and solar, the value of the hour at which energy is used rises relative to the total amount used. Carbon-aware control, which schedules flexible loads according to forecast grid emissions intensity, illustrates this shift.</p>
+<p>As grids add variable wind and solar, the value of the hour at which energy is used rises relative to the total amount used. Carbon aware control, which schedules flexible loads according to forecast grid emissions intensity, illustrates this shift.</p>
 
 <h3>Economics and Business Models</h3>
-<p>Building owners invest in controls but often do not capture the grid value they create, especially where tenants pay energy bills. Time-varying tariffs, demand charges and aggregator programs that pool many buildings can align incentives. Analytics are increasingly sold as services, which lowers upfront cost but raises questions about data ownership and long-term dependence on a provider.</p>
+<p>Building owners invest in controls but often do not capture the grid value they create, especially where tenants pay energy bills. Time varying tariffs, demand charges and aggregator programs that pool many buildings can align incentives. Analytics are increasingly sold as services, which lowers upfront cost but raises questions about data ownership and long term dependence on a provider.</p>
 
 <h3>Governance, Equity and Institutional Barriers</h3>
 <p>Barriers include fragmented responsibilities among owners, facility managers, tenants and vendors; procurement processes that reward lowest first cost; shortages of skilled controls technicians; and weak interoperability. Equity concerns arise because advanced controls concentrate in large, well-resourced buildings, while smaller and lower-income buildings miss the savings. Occupant data raises surveillance concerns, particularly in workplaces. Policy tools include building performance standards, open-protocol requirements in public procurement, workforce training and clear data governance rules.</p>
@@ -221,19 +221,19 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Autonomous Buildings and Human-Building Interaction</h2>
+<h2>Research Frontiers in Autonomous Buildings and Human Building Interaction</h2>
 <p>Research on smart buildings now asks whether buildings can operate with substantially less human supervision, how predictive and learning controllers can be made reliable at scale, and how occupants experience and shape automated environments. These questions sit at the intersection of control engineering, machine learning, building physics, social science and computer security. This lesson surveys methods, contested questions and open research directions.</p>
 
 <h3>Modeling for Control</h3>
 <ul>
-<li><strong>White-box model:</strong> a detailed physics-based simulation of heat, air and moisture flows built from design information</li>
-<li><strong>Black-box model:</strong> a purely data-driven model, such as a neural network, fitted to measured inputs and outputs</li>
-<li><strong>Grey-box model:</strong> a reduced-order physical model, often a resistance-capacitance network, with parameters identified from data</li>
+<li><strong>White box model:</strong> a detailed physics based simulation of heat, air and moisture flows built from design information</li>
+<li><strong>Black box model:</strong> a purely data driven model, such as a neural network, fitted to measured inputs and outputs</li>
+<li><strong>Grey box model:</strong> a reduced order physical model, often a resistance capacitance network, with parameters identified from data</li>
 <li><strong>Digital twin:</strong> a virtual representation of a physical building that is continuously updated with operating data for analysis and control</li>
 <li><strong>System identification:</strong> the process of estimating model structure and parameters from observed system behavior</li>
 <li><strong>Transfer learning:</strong> reusing knowledge learned in one building or task to speed learning in another</li>
 </ul>
-<p>The central trade-off is between fidelity and tractability. Detailed simulation models capture physics well but are expensive to calibrate and too slow for real-time optimization. Grey-box models are tractable and interpretable but may miss nonlinear plant behavior. Black-box models can be accurate within their training distribution yet extrapolate poorly and may violate physical laws. Physics-informed learning, which embeds conservation laws or structural priors into data-driven models, is an active response to this tension.</p>
+<p>The central trade off is between fidelity and tractability. Detailed simulation models capture physics well but are expensive to calibrate and too slow for real time optimization. Grey box models are tractable and interpretable but may miss nonlinear plant behavior. Black box models can be accurate within their training distribution yet extrapolate poorly and may violate physical laws. Physics informed learning, which embeds conservation laws or structural priors into data driven models, is an active response to this tension.</p>
 
 <h3>Learning Control and Safety</h3>
 <p>Reinforcement learning promises controllers that adapt without hand-built models, but sample efficiency is a major obstacle: real buildings cannot explore freely for months at occupants' expense. Common strategies include pre-training in simulation, imitation of existing controllers, constrained or safe reinforcement learning, and hybrid architectures in which learned policies propose actions that a verified layer filters. Benchmarking is contested because results depend heavily on the simulation environment, reward design and baseline controller chosen; a poorly tuned baseline can inflate reported gains.</p>
@@ -243,29 +243,29 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>How much model is enough for predictive control?</td><td>Benefits of fidelity versus engineering cost vary by building type and climate</td></tr>
-<tr><td>What counts as a fair baseline?</td><td>Comparisons against poorly tuned rule-based control may overstate gains</td></tr>
+<tr><td>What counts as a fair baseline?</td><td>Comparisons against poorly tuned rule based control may overstate gains</td></tr>
 <tr><td>Should occupants be modeled as disturbances or agents?</td><td>Occupants adapt to automation, changing the system being controlled</td></tr>
 <tr><td>Can savings scale beyond pilots?</td><td>Deployment costs, data quality and staff skills differ from research settings</td></tr>
-<tr><td>How should digital twins be validated?</td><td>Calibration criteria rarely address control-relevant dynamics</td></tr>
+<tr><td>How should digital twins be validated?</td><td>Calibration criteria rarely address control relevant dynamics</td></tr>
 </tbody>
 </table>
 
-<h3>Human-Building Interaction</h3>
-<p>Human-building interaction studies how people perceive, override and collaborate with automated systems. Findings across many studies suggest that perceived control influences comfort and satisfaction, and that opaque automation invites overrides that defeat its purpose. Research directions include explainable control interfaces, personal comfort models learned from feedback or physiological signals, and participatory design. Ethical questions include consent for sensing, the risk of workplace surveillance, and whether personalized comfort exacerbates inequities between occupants with different degrees of influence.</p>
+<h3>Human Building Interaction</h3>
+<p>Human building interaction studies how people perceive, override and collaborate with automated systems. Findings across many studies suggest that perceived control influences comfort and satisfaction, and that opaque automation invites overrides that defeat its purpose. Research directions include explainable control interfaces, personal comfort models learned from feedback or physiological signals, and participatory design. Ethical questions include consent for sensing, the risk of workplace surveillance, and whether personalized comfort exacerbates inequities between occupants with different degrees of influence.</p>
 
 <h3>Security, Resilience and Autonomy</h3>
 <p>Greater autonomy and connectivity enlarge the attack surface. Research addresses intrusion detection on building networks, resilient control that degrades gracefully when sensors are spoofed, and verification of control logic. Autonomy also interacts with resilience: a building that depends on cloud services may fail during network outages, motivating edge computing and local fallback modes.</p>
 
 <h3>Methodological Debates</h3>
-<p>Measurement and verification remains a weak link. Weather normalization, occupancy changes and concurrent retrofits confound attribution of savings to controls. Randomized or quasi-experimental designs, such as alternating control strategies on comparable days, provide stronger evidence but are rarely used. Open datasets, shared simulation testbeds and reproducible reporting would allow the field to compare methods on equal terms.</p>
+<p>Measurement and verification remains a weak link. Weather normalization, occupancy changes and concurrent retrofits confound attribution of savings to controls. Randomized or quasi experimental designs, such as alternating control strategies on comparable days, provide stronger evidence but are rarely used. Open datasets, shared simulation testbeds and reproducible reporting would allow the field to compare methods on equal terms.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Scalable, low-effort modeling pipelines from metadata and operating data.</li>
-<li>Safe and sample-efficient learning controllers with formal guarantees.</li>
+<li>Scalable, low effort modeling pipelines from metadata and operating data.</li>
+<li>Safe and sample efficient learning controllers with formal guarantees.</li>
 <li>Coordinated control of building portfolios as grid resources.</li>
 <li>Explainable and participatory interfaces that sustain occupant trust.</li>
-<li>Privacy-preserving sensing and analytics.</li>
+<li>Privacy preserving sensing and analytics.</li>
 <li>Rigorous field evaluation methods and open benchmarks.</li>
 </ol>
 `,
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Connecting building systems to computers so they work together automatically', 'Turning every switch by hand', 'Removing all technology from a building', 'Keeping records on paper only'],
         HIGH_SCHOOL: ['Building Automation System', 'Basic Air Supply', 'Best Application Software', 'Building Access Station'],
         UNDERGRADUATE: ['Connected controls can be attacked, disabling heating or unlocking doors', 'Building controls cannot connect to any network', 'Only physical door locks matter for safety', 'Security software makes buildings use more water'],
-        GRADUATE: ['Control that uses a building model and forecasts to optimize actions over a future horizon', 'Fixed if-then rules that never change', 'Operators adjusting valves manually each hour', 'Turning all equipment off at night only'],
+        GRADUATE: ['Control that uses a building model and forecasts to optimize actions over a future horizon', 'Fixed if then rules that never change', 'Operators adjusting valves manually each hour', 'Turning all equipment off at night only'],
         PHD: ['A virtual representation of a building continuously updated with operating data', 'A second identical building built next door', 'A pair of matching thermostats', 'A double layer of wall insulation'],
       },
       correctIndex: 0,
@@ -306,7 +306,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can a smart building do when a classroom is empty?',
         MIDDLE_SCHOOL: 'What is a feedback loop in a smart building?',
-        HIGH_SCHOOL: 'What does demand-controlled ventilation do?',
+        HIGH_SCHOOL: 'What does demand controlled ventilation do?',
         UNDERGRADUATE: 'What does semantic tagging do?',
         GRADUATE: 'What is load flexibility?',
         PHD: 'What is a grey-box model?',
@@ -317,13 +317,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Keeps fans at full speed all day', 'Adjusts outdoor air based on carbon dioxide or occupancy', 'Closes all fresh air vents permanently', 'Measures the color of the walls'],
         UNDERGRADUATE: ['Encrypts all building data', 'Replaces sensors with cameras', 'Turns off unused equipment', 'Labels data points with standardized meaning so software knows what each measures'],
         GRADUATE: ['Ability to shift, shed or modulate demand without unacceptable loss of service', 'Bending of structural beams under load', 'Moving furniture between floors', 'Using more electricity at every hour'],
-        PHD: ['A model built only from a neural network', 'A detailed simulation with no measured data', 'A reduced-order physical model with parameters identified from data', 'A model of building colors and finishes'],
+        PHD: ['A model built only from a neural network', 'A detailed simulation with no measured data', 'A reduced order physical model with parameters identified from data', 'A model of building colors and finishes'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Motion sensors notice nobody is there, so the building brain switches off the lights to save energy.',
         MIDDLE_SCHOOL: 'A feedback loop means the system checks its results and adjusts again, much like your body cooling itself.',
-        HIGH_SCHOOL: 'Demand-controlled ventilation brings in more outdoor air when rooms are crowded and less when they are empty.',
+        HIGH_SCHOOL: 'Demand controlled ventilation brings in more outdoor air when rooms are crowded and less when they are empty.',
         UNDERGRADUATE: 'Standard tags give each point a clear meaning, so analytics software can be applied without manual mapping.',
         GRADUATE: 'Flexibility lets buildings help the grid by moving or reducing load while still serving occupants.',
         PHD: 'Grey-box models combine simplified physics, such as resistance-capacitance networks, with data-fitted parameters.',
@@ -336,7 +336,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does an actuator do?',
         HIGH_SCHOOL: 'What is a protocol in building automation?',
         UNDERGRADUATE: 'What is the performance gap?',
-        GRADUATE: 'Why can pre-cooling a building shift load?',
+        GRADUATE: 'Why can precooling a building shift load?',
         PHD: 'Why is sample efficiency a problem for reinforcement learning in buildings?',
       },
       options: {
@@ -363,14 +363,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'How can you help a smart building save energy?',
         MIDDLE_SCHOOL: 'Why does a smart building still need people?',
         HIGH_SCHOOL: 'What is a privacy concern with smart buildings?',
-        UNDERGRADUATE: 'Why is a weather-normalized baseline used to estimate savings?',
+        UNDERGRADUATE: 'Why is a weather normalized baseline used to estimate savings?',
         GRADUATE: 'What is a key barrier to capturing grid value in rented buildings?',
         PHD: 'Why can a poorly tuned baseline controller mislead research results?',
       },
       options: {
         ELEMENTARY: ['Leave the lights on when you leave', 'Keep the door open on cold days', 'Turn the heater up all the way', 'Switch off lights in empty rooms'],
         MIDDLE_SCHOOL: ['Computers cannot use electricity', 'People must press every switch by hand', 'Smart buildings do not have any sensors', 'People set targets, fix broken sensors and listen to occupants'],
-        HIGH_SCHOOL: ['Sensors make the building louder', 'Wi-Fi makes rooms colder', 'Privacy only matters for paper files', 'Occupancy data can reveal where people are and when'],
+        HIGH_SCHOOL: ['Sensors make the building louder', 'WiFi makes rooms colder', 'Privacy only matters for paper files', 'Occupancy data can reveal where people are and when'],
         UNDERGRADUATE: ['Weather does not affect energy use', 'Baselines are only needed for water bills', 'It makes the building warmer', 'Because weather varies, comparing one year with another can mislead'],
         GRADUATE: ['Grid operators refuse to buy electricity', 'Controls cannot be installed in rented spaces', 'Tenants never use electricity', 'Owners invest in controls but tenants or others may capture the benefits'],
         PHD: ['It always makes results more accurate', 'Baselines are not used in control research', 'It makes the learned controller run slower', 'Comparing against a weak baseline can inflate the reported gains of a new method'],
@@ -391,8 +391,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why is it good for a building to save energy?',
         MIDDLE_SCHOOL: 'What does daylight dimming do?',
         HIGH_SCHOOL: 'Why can too many false alarms be a problem in fault detection?',
-        UNDERGRADUATE: 'What does occupant-centric control respond to?',
-        GRADUATE: 'What is carbon-aware control?',
+        UNDERGRADUATE: 'What does occupant centric control respond to?',
+        GRADUATE: 'What is carbon aware control?',
         PHD: 'Why do opaque automated systems often get overridden?',
       },
       options: {
@@ -408,8 +408,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Using less energy means less fuel burned, cleaner air and lower bills.',
         MIDDLE_SCHOOL: 'Daylight dimming uses free light from the sun by lowering electric lights when it is bright.',
         HIGH_SCHOOL: 'Alarm fatigue causes operators to ignore warnings, so real faults may be missed.',
-        UNDERGRADUATE: 'Occupant-centric control uses real presence and feedback instead of fixed assumptions about people.',
-        GRADUATE: 'Carbon-aware control shifts flexible loads to hours when grid electricity is cleaner.',
+        UNDERGRADUATE: 'Occupant centric control uses real presence and feedback instead of fixed assumptions about people.',
+        GRADUATE: 'Carbon aware control shifts flexible loads to hours when grid electricity is cleaner.',
         PHD: 'Research suggests perceived control matters, and unexplained automation invites overrides.',
       },
     },

@@ -92,12 +92,12 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Emerging Trends and the Zero Waste Transformation</h2>
-<p>Zero waste is moving from a personal lifestyle choice to a goal shaping cities, companies and national policies. Many cities have adopted zero waste targets, businesses are experimenting with reuse and repair models, and governments are passing laws that make producers responsible for what happens to their products. This lesson looks at the forces driving this change, the trends to watch, and the trade-offs along the way.</p>
+<p>Zero waste is moving from a personal lifestyle choice to a goal shaping cities, companies and national policies. Many cities have adopted zero waste targets, businesses are experimenting with reuse and repair models, and governments are passing laws that make producers responsible for what happens to their products. This lesson looks at the forces driving this change, the trends to watch, and the trade offs along the way.</p>
 
 <h3>Three Drivers of Change</h3>
 <p>No single factor will create a zero waste future. Transformation happens when three forces push in the same direction:</p>
 <ul>
-<li><strong>Policy:</strong> rules such as landfill taxes, bans on certain single-use items and requirements that producers pay for collection and recycling</li>
+<li><strong>Policy:</strong> rules such as landfill taxes, bans on certain single use items and requirements that producers pay for collection and recycling</li>
 <li><strong>Business innovation:</strong> new ways of making money from keeping products in use, such as rental, refills, resale and repair services</li>
 <li><strong>Community action:</strong> local groups that run repair cafes, tool libraries, swap events and composting programs</li>
 <li><strong>Extended producer responsibility:</strong> a policy that makes companies responsible for their products after customers are finished with them</li>
@@ -109,7 +109,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Trend</th><th>Promise</th><th>Challenge</th></tr></thead>
 <tbody>
-<tr><td>Reusable packaging systems</td><td>Cuts single-use packaging dramatically</td><td>Needs collection, washing and enough returns to pay off</td></tr>
+<tr><td>Reusable packaging systems</td><td>Cuts single use packaging dramatically</td><td>Needs collection, washing and enough returns to pay off</td></tr>
 <tr><td>Digital product passports</td><td>Records what a product contains, helping repair and recycling</td><td>Data standards and privacy questions</td></tr>
 <tr><td>Advanced sorting with sensors and AI</td><td>Cleaner recycling streams, higher quality materials</td><td>Expensive equipment; cannot fix badly designed products</td></tr>
 <tr><td>Chemical recycling of plastics</td><td>Could handle plastics that mechanical recycling cannot</td><td>Energy use, cost and debate over how much becomes new plastic versus fuel</td></tr>
@@ -117,10 +117,10 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>The Trade-offs</h3>
-<p>Every solution has costs. A reusable container only helps the environment if it is used enough times to make up for the extra material and washing it requires. Recycling is better than landfill, but it is not as good as never making the item. Waste-to-energy plants reduce landfill but can lock cities into needing a steady supply of trash to burn. Thinking about the whole life of a product, from raw materials to final disposal, helps avoid swapping one problem for another.</p>
+<h3>The Trade offs</h3>
+<p>Every solution has costs. A reusable container only helps the environment if it is used enough times to make up for the extra material and washing it requires. Recycling is better than landfill, but it is not as good as never making the item. Waste to energy plants reduce landfill but can lock cities into needing a steady supply of trash to burn. Thinking about the whole life of a product, from raw materials to final disposal, helps avoid swapping one problem for another.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Around the world, communities are testing these ideas. Some cities collect food scraps from every household and turn them into compost. Some festivals and stadiums use only reusable cups. Some electronics makers design phones with replaceable batteries and screens. Many towns host repair cafes where volunteers help fix lamps, clothes and bikes. Together, these show that a zero waste future is not one big invention but thousands of practical changes.</p>
 
 <h3>How You Can Contribute</h3>
@@ -139,25 +139,25 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Material circularity:</strong> the share of materials entering an economy that come from recovered or reused sources rather than virgin extraction</li>
 <li><strong>Decoupling:</strong> separating economic activity from material use or environmental impact, either relatively or absolutely</li>
-<li><strong>Lock-in:</strong> the tendency of existing infrastructure, contracts and habits to keep a linear system in place</li>
+<li><strong>Lock in:</strong> the tendency of existing infrastructure, contracts and habits to keep a linear system in place</li>
 <li><strong>Reverse logistics:</strong> the systems that move products and materials back from users to producers or recyclers</li>
 <li><strong>Rebound effect:</strong> when efficiency gains or lower costs lead to more consumption, cancelling part of the expected savings</li>
 <li><strong>Policy mix:</strong> a combination of instruments such as taxes, standards and public procurement designed to work together</li>
 </ul>
 
 <h3>Why Scaling Is Hard</h3>
-<p>Linear systems benefit from decades of investment. Virgin materials are often cheaper than recovered ones because their prices do not include environmental damage, while recycled materials carry the costs of collection, sorting and cleaning. Landfill and incineration facilities may have long-term contracts that require a minimum tonnage. Products are designed for low upfront cost rather than repair or disassembly. Each barrier reinforces the others, so a single intervention rarely shifts the system.</p>
+<p>Linear systems benefit from decades of investment. Virgin materials are often cheaper than recovered ones because their prices do not include environmental damage, while recycled materials carry the costs of collection, sorting and cleaning. Landfill and incineration facilities may have long term contracts that require a minimum tonnage. Products are designed for low upfront cost rather than repair or disassembly. Each barrier reinforces the others, so a single intervention rarely shifts the system.</p>
 
 <h3>Policy Pathways</h3>
 <table>
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Main limitation</th></tr></thead>
 <tbody>
 <tr><td>Landfill and incineration taxes</td><td>Raise the cost of disposal relative to recovery</td><td>May push waste to cheaper regions or illegal dumping</td></tr>
-<tr><td>Extended producer responsibility</td><td>Shifts end-of-life costs to producers, rewarding better design</td><td>Fees often too low or too flat to change design</td></tr>
+<tr><td>Extended producer responsibility</td><td>Shifts end of life costs to producers, rewarding better design</td><td>Fees often too low or too flat to change design</td></tr>
 <tr><td>Recycled content mandates</td><td>Create stable demand for secondary materials</td><td>Supply quality and verification</td></tr>
 <tr><td>Ecodesign and repairability standards</td><td>Require durability, spare parts and disassembly</td><td>Slow to set and enforce for many product types</td></tr>
 <tr><td>Green public procurement</td><td>Uses government purchasing power to build markets</td><td>Requires capacity and clear criteria</td></tr>
-<tr><td>Pay-as-you-throw charges</td><td>Gives households a price signal to reduce residual waste</td><td>Equity concerns for large or low-income households</td></tr>
+<tr><td>Pay as you throw charges</td><td>Gives households a price signal to reduce residual waste</td><td>Equity concerns for large or low income households</td></tr>
 </tbody>
 </table>
 
@@ -170,9 +170,9 @@ const expansion: ModuleExpansion = {
 <h3>Applied Checklist for Evaluating a Scaling Strategy</h3>
 <ol>
 <li>Identify which level of the waste hierarchy the intervention targets.</li>
-<li>Map the material flow and find where losses and lock-ins occur.</li>
+<li>Map the material flow and find where losses and lock ins occur.</li>
 <li>Check whether price signals favor virgin or recovered materials.</li>
-<li>Estimate break-even use cycles or recovery rates needed for net benefit.</li>
+<li>Estimate break even use cycles or recovery rates needed for net benefit.</li>
 <li>Test for rebound effects and leakage of waste to other places.</li>
 <li>Confirm that infrastructure, policy and business model reinforce each other.</li>
 </ol>
@@ -184,7 +184,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts for Evaluation</h3>
 <ul>
 <li><strong>Circular economy:</strong> an economic system designed to eliminate waste by keeping products and materials in productive use at their highest value</li>
-<li><strong>Stranded assets:</strong> investments such as incinerators or virgin-material plants that may lose value before the end of their expected life as policies tighten</li>
+<li><strong>Stranded assets:</strong> investments such as incinerators or virgin material plants that may lose value before the end of their expected life as policies tighten</li>
 <li><strong>Additionality:</strong> the extent to which an investment or commitment causes change that would not have happened anyway</li>
 <li><strong>Scope of commitment:</strong> the boundary of a corporate pledge, such as only packaging, only one market or the full product portfolio</li>
 <li><strong>Transition finance:</strong> capital directed at moving firms and sectors from linear to circular operations, including blended public and private funding</li>
@@ -192,32 +192,32 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Investment Trends and Barriers</h3>
-<p>Interest in circular investment has grown, spanning recycling infrastructure, reuse platforms, materials innovation and repair services. Yet capital still flows disproportionately to linear activities. Circular projects often face higher perceived risk: secondary material prices are volatile, revenue depends on consumer return behavior, and business models are less familiar to lenders. Reuse systems in particular require upfront investment in assets and logistics with payback spread over many cycles. Public finance, guarantees and long-term offtake agreements can reduce these risks and crowd in private capital.</p>
+<p>Interest in circular investment has grown, spanning recycling infrastructure, reuse platforms, materials innovation and repair services. Yet capital still flows disproportionately to linear activities. Circular projects often face higher perceived risk: secondary material prices are volatile, revenue depends on consumer return behavior, and business models are less familiar to lenders. Reuse systems in particular require upfront investment in assets and logistics with payback spread over many cycles. Public finance, guarantees and long term offtake agreements can reduce these risks and crowd in private capital.</p>
 
 <h3>Assessing Corporate Commitments</h3>
 <table>
 <thead><tr><th>Criterion</th><th>Strong commitment</th><th>Weak commitment</th></tr></thead>
 <tbody>
 <tr><td>Hierarchy focus</td><td>Prioritizes reduction and reuse</td><td>Relies mainly on recyclability claims</td></tr>
-<tr><td>Metrics</td><td>Absolute reductions in virgin material use</td><td>Intensity targets or recyclable-in-theory claims</td></tr>
+<tr><td>Metrics</td><td>Absolute reductions in virgin material use</td><td>Intensity targets or recyclable in theory claims</td></tr>
 <tr><td>Scope</td><td>Covers full portfolio and supply chain</td><td>Limited to flagship products or markets</td></tr>
-<tr><td>Accountability</td><td>Independent verification and public reporting</td><td>Self-reported progress with shifting baselines</td></tr>
+<tr><td>Accountability</td><td>Independent verification and public reporting</td><td>Self reported progress with shifting baselines</td></tr>
 <tr><td>Alignment</td><td>Supports policy that raises standards for all</td><td>Lobbies against binding rules</td></tr>
 </tbody>
 </table>
 <p>A recurring problem is the gap between recyclable and recycled. Packaging can be technically recyclable while collection and markets for it barely exist, so pledges based on design alone can overstate real outcomes.</p>
 
 <h3>Transformation Scenarios</h3>
-<p>Scenario analysis helps decision-makers test strategies against divergent futures rather than a single forecast. Three illustrative archetypes are useful:</p>
+<p>Scenario analysis helps decision makers test strategies against divergent futures rather than a single forecast. Three illustrative archetypes are useful:</p>
 <ol>
 <li><strong>Incremental efficiency:</strong> recycling improves and packaging lightens, but consumption growth offsets gains and absolute material use keeps rising.</li>
-<li><strong>Policy-led circularity:</strong> binding producer responsibility, ecodesign and disposal taxes reshape markets, with costs and benefits depending on enforcement.</li>
-<li><strong>Sufficiency and service shift:</strong> sharing, reuse and product-service systems reduce the number of products needed, challenging volume-based business models.</li>
+<li><strong>Policy led circularity:</strong> binding producer responsibility, ecodesign and disposal taxes reshape markets, with costs and benefits depending on enforcement.</li>
+<li><strong>Sufficiency and service shift:</strong> sharing, reuse and product service systems reduce the number of products needed, challenging volume based business models.</li>
 </ol>
 <p>Each scenario implies different winners and losers, infrastructure needs and risks of stranded assets.</p>
 
 <h3>Equity and Governance</h3>
-<p>Transitions redistribute costs and opportunities. Informal waste pickers, who recover large quantities of material in many cities, can be displaced by formal systems unless they are integrated and protected. Trade in waste and secondhand goods can shift environmental burdens to countries with weaker regulation. Consumer-facing measures such as deposits and disposal charges may weigh more heavily on low-income households. Credible transition plans include just transition measures, inclusive governance and attention to global material flows.</p>
+<p>Transitions redistribute costs and opportunities. Informal waste pickers, who recover large quantities of material in many cities, can be displaced by formal systems unless they are integrated and protected. Trade in waste and secondhand goods can shift environmental burdens to countries with weaker regulation. Consumer facing measures such as deposits and disposal charges may weigh more heavily on low income households. Credible transition plans include just transition measures, inclusive governance and attention to global material flows.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -230,12 +230,12 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Circular and Zero Waste Transitions</h2>
-<p>Research on zero waste futures has moved beyond counting recycling rates toward understanding how whole socio-technical systems change. A socio-technical transition involves the co-evolution of technologies, infrastructures, institutions, markets, practices and cultural meanings. This lesson surveys the modeling approaches used to study circular transitions, the contested questions that divide the field, and open directions for advanced research.</p>
+<p>Research on zero waste futures has moved beyond counting recycling rates toward understanding how whole socio technical systems change. A socio technical transition involves the coevolution of technologies, infrastructures, institutions, markets, practices and cultural meanings. This lesson surveys the modeling approaches used to study circular transitions, the contested questions that divide the field, and open directions for advanced research.</p>
 
 <h3>Theoretical Framings</h3>
 <ul>
-<li><strong>Socio-technical transition:</strong> a fundamental, long-term shift in how a societal function is fulfilled, involving technology and society changing together</li>
-<li><strong>Multi-level perspective:</strong> a framework that explains transitions through interactions among niche innovations, established regimes and broad landscape pressures</li>
+<li><strong>Socio technical transition:</strong> a fundamental, long term shift in how a societal function is fulfilled, involving technology and society changing together</li>
+<li><strong>Multilevel perspective:</strong> a framework that explains transitions through interactions among niche innovations, established regimes and broad landscape pressures</li>
 <li><strong>Strategic niche management:</strong> deliberately protecting and nurturing experiments so that they can learn, build networks and challenge incumbent regimes</li>
 <li><strong>Absolute decoupling:</strong> a fall in total material use or impact while economic output grows, as opposed to only a lower intensity per unit</li>
 <li><strong>Sufficiency:</strong> strategies that reduce overall demand for goods and services rather than only making supply more efficient or circular</li>
@@ -247,32 +247,32 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Method</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Dynamic material flow analysis</td><td>Tracks stocks and flows over time, revealing when products become available for recovery</td><td>Limited behavioral and economic feedback</td></tr>
-<tr><td>Environmentally extended input-output models</td><td>Capture economy-wide and trade-linked effects</td><td>Coarse sector aggregation hides product detail</td></tr>
+<tr><td>Environmentally extended input output models</td><td>Capture economy wide and trade linked effects</td><td>Coarse sector aggregation hides product detail</td></tr>
 <tr><td>Life cycle assessment, including consequential variants</td><td>Detailed impacts of specific products and systems</td><td>Results sensitive to boundaries, allocation and assumed substitution</td></tr>
 <tr><td>Computable general equilibrium models</td><td>Represent prices, rebound and macroeconomic effects</td><td>Strong assumptions about markets and behavior</td></tr>
-<tr><td>Agent-based and system dynamics models</td><td>Explore emergent behavior, feedback and adoption</td><td>Calibration and validation are difficult</td></tr>
+<tr><td>Agent based and system dynamics models</td><td>Explore emergent behavior, feedback and adoption</td><td>Calibration and validation are difficult</td></tr>
 </tbody>
 </table>
-<p>A key insight from stock-flow modeling is that large quantities of material are locked in long-lived stocks such as buildings and infrastructure. Even with perfect recovery, secondary supply cannot meet growing demand while stocks are still expanding, which constrains how circular an economy can become in the near term.</p>
+<p>A key insight from stock flow modeling is that large quantities of material are locked in long lived stocks such as buildings and infrastructure. Even with perfect recovery, secondary supply cannot meet growing demand while stocks are still expanding, which constrains how circular an economy can become in the near term.</p>
 
 <h3>Contested Questions</h3>
 <ul>
 <li>Whether circularity reliably reduces impacts, or whether secondary production mainly adds to supply and lowers prices, displacing less primary production than assumed.</li>
 <li>How large rebound effects are when circular business models cut costs or free up household income.</li>
-<li>Whether efficiency-oriented circularity is compatible with continued growth, or whether sufficiency and degrowth perspectives are needed to achieve absolute reductions.</li>
+<li>Whether efficiency oriented circularity is compatible with continued growth, or whether sufficiency and degrowth perspectives are needed to achieve absolute reductions.</li>
 <li>How to treat thermodynamic limits, since every loop dissipates some material and quality, making full closure physically unattainable.</li>
-<li>Whether chemical recycling and waste-to-energy are enabling technologies or sources of lock-in that slow upstream prevention.</li>
+<li>Whether chemical recycling and waste to energy are enabling technologies or sources of lock in that slow upstream prevention.</li>
 </ul>
 
 <h3>Methodological Debates</h3>
-<p>Circularity indicators remain contested. Mass-based metrics such as recycling rates can reward heavy, low-value flows while ignoring the quality of recovered material and the impacts avoided. Researchers debate how to combine mass, value and impact indicators, how to assign credit for recycling between the producing and using life cycles, and how to account for material exported for recovery. Data scarcity, particularly for informal sectors and the Global South, limits empirical validation and can bias findings toward well-documented regions.</p>
+<p>Circularity indicators remain contested. Mass based metrics such as recycling rates can reward heavy, low value flows while ignoring the quality of recovered material and the impacts avoided. Researchers debate how to combine mass, value and impact indicators, how to assign credit for recycling between the producing and using life cycles, and how to account for material exported for recovery. Data scarcity, particularly for informal sectors and the Global South, limits empirical validation and can bias findings toward well documented regions.</p>
 
 <h3>Governance and Practice Research</h3>
 <p>Transitions research increasingly attends to everyday practices, power and justice. Social practice approaches examine how routines around food, clothing and cleaning are reproduced and could change. Political economy analysis asks how incumbents shape rules and which coalitions enable reform. Justice perspectives examine who governs transitions, whose knowledge counts, including local and Indigenous knowledge about resource stewardship, and how burdens such as waste trade and informal labor are distributed.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Integrated models that couple stock-flow dynamics with economic feedback and behavioral adoption.</li>
+<li>Integrated models that couple stock flow dynamics with economic feedback and behavioral adoption.</li>
 <li>Empirical estimates of displacement rates between secondary and primary materials across sectors.</li>
 <li>Indicators that combine material quality, value retention and avoided environmental impact.</li>
 <li>Evaluation of policy mixes for reuse and sufficiency rather than recycling alone.</li>
@@ -299,14 +299,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Policy, business innovation and community action working together', 'Technology alone', 'Luck and good weather', 'Nothing, because change is impossible'],
         UNDERGRADUATE: ['Barriers such as cheap virgin materials, contracts and product design reinforce each other', 'Linear systems have no barriers', 'Recycling is already free', 'Consumers never change behavior'],
         GRADUATE: ['A system designed to eliminate waste by keeping products and materials in use at their highest value', 'A linear take, make and dispose economy', 'An economy that relies only on recycling', 'An economy with no trade'],
-        PHD: ['A long-term shift in which technologies, institutions, markets and practices change together', 'A change in technology only', 'A change in social attitudes only', 'A short-term price adjustment'],
+        PHD: ['A long term shift in which technologies, institutions, markets and practices change together', 'A change in technology only', 'A change in social attitudes only', 'A short term price adjustment'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'In a zero waste world, things are reused, repaired, shared and composted, so nothing becomes trash.',
         MIDDLE_SCHOOL: 'Waste comes from how we design things. If products are designed to be reused, repaired, recycled or composted, they never need to become trash.',
         HIGH_SCHOOL: 'Transformation happens when supportive policy, new business models and community action all push in the same direction.',
-        UNDERGRADUATE: 'Price signals, long-term disposal contracts and low-cost design all hold the linear system in place, so change needs a coordinated mix.',
+        UNDERGRADUATE: 'Price signals, long term disposal contracts and low cost design all hold the linear system in place, so change needs a coordinated mix.',
         GRADUATE: 'A circular economy keeps products and materials in productive use at their highest value, designing waste out of the system.',
         PHD: 'Socio-technical transitions involve the co-evolution of technology, infrastructure, institutions, markets, practices and culture.',
       },
@@ -333,7 +333,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'At a repair cafe, friendly helpers show people how to fix things like bikes, lamps and clothes so they can keep using them.',
         MIDDLE_SCHOOL: 'Natural materials like food, wood and cotton can safely rot and return nutrients to the soil.',
-        HIGH_SCHOOL: 'Extended producer responsibility shifts end-of-life responsibility to the companies that make and sell products.',
+        HIGH_SCHOOL: 'Extended producer responsibility shifts end of life responsibility to the companies that make and sell products.',
         UNDERGRADUATE: 'If circular models save money, people may spend it on more goods, eroding some of the expected environmental gains.',
         GRADUATE: 'Linear infrastructure built for decades of use can become uneconomic before the end of its life as circular policies take hold.',
         PHD: 'The multi-level perspective explains transitions as niches, regimes and landscape pressures interacting over time.',
@@ -354,8 +354,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Burying waste', 'Burning waste', 'Refusing and reducing so waste is never made', 'Recycling'],
         HIGH_SCHOOL: ['The very first time it is used', 'Only if it is thrown away quickly', 'When it is used enough times to make up for its extra material and washing', 'Never, reusables are always worse'],
         UNDERGRADUATE: ['Melting the product down for recycling', 'Burning it for energy', 'Reusing or repairing the product intact', 'Sending it to landfill'],
-        GRADUATE: ['Claims that packaging is recyclable in theory', 'Self-reported progress with shifting baselines', 'Absolute reductions in virgin material with independent verification', 'Targets covering only one flagship product'],
-        PHD: ['Recycling technology does not exist', 'Materials disappear completely when used', 'Large quantities of material are locked in long-lived stocks such as buildings and infrastructure', 'Demand for materials is always falling'],
+        GRADUATE: ['Claims that packaging is recyclable in theory', 'Self reported progress with shifting baselines', 'Absolute reductions in virgin material with independent verification', 'Targets covering only one flagship product'],
+        PHD: ['Recycling technology does not exist', 'Materials disappear completely when used', 'Large quantities of material are locked in long lived stocks such as buildings and infrastructure', 'Demand for materials is always falling'],
       },
       correctIndex: 2,
       explanation: {
@@ -383,13 +383,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It uses no energy at all', 'It is cheaper than every other option', 'It only works for glass', 'Its energy use, cost and debate over how much becomes new plastic versus fuel'],
         UNDERGRADUATE: ['They make recycling illegal', 'They lower the cost of disposal', 'They have no effect on prices', 'They may push waste to cheaper regions or illegal dumping'],
         GRADUATE: ['Circular projects never need investment', 'They are guaranteed by law to profit', 'Lenders are required to avoid them', 'Volatile secondary material prices and revenue that depends on return behavior'],
-        PHD: ['They are impossible to calculate', 'They always favor light, valuable materials', 'They measure only energy use', 'They can reward heavy, low-value flows while ignoring material quality and avoided impacts'],
+        PHD: ['They are impossible to calculate', 'They always favor light, valuable materials', 'They measure only energy use', 'They can reward heavy, low value flows while ignoring material quality and avoided impacts'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Tiny creatures break down food scraps and leaves into dark, healthy soil that helps plants grow.',
         MIDDLE_SCHOOL: 'A linear economy takes materials, makes products and then throws them away, creating lots of waste.',
-        HIGH_SCHOOL: 'Chemical recycling may handle hard-to-recycle plastics, but its energy use, cost and outputs are still debated.',
+        HIGH_SCHOOL: 'Chemical recycling may handle hard to recycle plastics, but its energy use, cost and outputs are still debated.',
         UNDERGRADUATE: 'Higher disposal costs can encourage waste to move to places with lower charges or into illegal dumping.',
         GRADUATE: 'Uncertain material prices and dependence on customers returning products make revenue harder to predict.',
         PHD: 'Measuring by mass can make heavy, low-value recycling look impressive while missing quality and environmental outcomes.',

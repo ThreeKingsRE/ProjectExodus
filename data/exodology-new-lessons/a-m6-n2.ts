@@ -10,7 +10,7 @@ const lesson: NewExodologyLesson = {
 
 Resilience matters to Exodology for a specific reason. The whole discipline rests on the difference between managed exit and collapse. An alternative that cannot absorb a shock can collapse in miniature, pushing its members back into dependence in a hurry and with little choice about the terms. A resilient alternative bends instead: it loses some function, keeps what matters most, and gives people time to respond.
 
-The lesson covers five design strategies drawn from engineering and resilience research: redundancy, diversity, graceful degradation, modularity and reserves. It then addresses the trade-offs these strategies involve and the justice questions they raise. Resilience Assessment Methods, later in the Applied path, shows how to test whether these designs actually work; this lesson concerns building them in from the start.`,
+The lesson covers five design strategies drawn from engineering and resilience research: redundancy, diversity, graceful degradation, modularity and reserves. It then addresses the trade offs these strategies involve and the justice questions they raise. Resilience Assessment Methods, later in the Applied path, shows how to test whether these designs actually work; this lesson concerns building them in from the start.`,
 
     sections: [
       {
@@ -19,7 +19,7 @@ The lesson covers five design strategies drawn from engineering and resilience r
 
 Resilience researchers such as Brian Walker and David Salt describe resilience as the capacity of a system to absorb disturbance and still keep its basic function and identity. They caution that optimizing a system for one set of conditions often reduces its resilience to others.
 
-For an exit system, this produces an honest trade-off. Resilience costs something: money, space, time and attention. An alternative with no reserves and no backups will look cheaper on paper than one with them. The practitioner's job is to decide, explicitly and with the people affected, how much resilience is worth paying for in each function. Critical needs such as water, heat, food and medical care usually justify more slack than conveniences do.
+For an exit system, this produces an honest trade off. Resilience costs something: money, space, time and attention. An alternative with no reserves and no backups will look cheaper on paper than one with them. The practitioner's job is to decide, explicitly and with the people affected, how much resilience is worth paying for in each function. Critical needs such as water, heat, food and medical care usually justify more slack than conveniences do.
 
 The strategies that follow are ways of buying resilience. None is free, and none should be applied everywhere.`
       },
@@ -35,13 +35,13 @@ The strategies that follow are ways of buying resilience. None is free, and none
 
 Where should redundancy go? Return to your dependency map. The **critical nodes** you identified, where no alternative path exists and failure cascades, are where redundancy pays most. Redundancy elsewhere may be a reasonable choice, but it is a lower priority.
 
-Two cautions. First, redundancy only helps if the duplicates do not fail together; the independence testing covered in Designing Hybrid Arrangements applies here. Second, people are the most important place for redundancy. The key-person dependence described in the previous lesson is addressed by training, documentation and shared roles far more than by equipment.`
+Two cautions. First, redundancy only helps if the duplicates do not fail together; the independence testing covered in Designing Hybrid Arrangements applies here. Second, people are the most important place for redundancy. The key person dependence described in the previous lesson is addressed by training, documentation and shared roles far more than by equipment.`
       },
       {
         title: 'Diversity',
         content: `Redundancy duplicates; **diversity** varies. A system that meets a need in several different ways is less likely to be defeated by a single shock, because different approaches tend to be vulnerable to different things.
 
-Resilience ecologists distinguish two related ideas that are useful here. One is having several different elements that perform the same function. The other, sometimes called **response diversity**, is having elements that perform the same function but respond differently to the same disturbance. A garden with many crop varieties, some drought-tolerant and some frost-tolerant, will rarely lose everything in one bad season.
+Resilience ecologists distinguish two related ideas that are useful here. One is having several different elements that perform the same function. The other, sometimes called **response diversity**, is having elements that perform the same function but respond differently to the same disturbance. A garden with many crop varieties, some drought tolerant and some frost tolerant, will rarely lose everything in one bad season.
 
 A widely documented historical warning is the Irish famine of the 1840s. Much of the rural population depended heavily on potatoes, largely of a narrow range of varieties, and potato blight destroyed crops across the country in successive years. Historians emphasize that the scale of death and emigration was also shaped by political and economic decisions, including land tenure and the response of the government of the day. The lesson for Exodology is double: low diversity created the biological vulnerability, and unjust institutions turned that vulnerability into catastrophe.
 
@@ -58,13 +58,13 @@ Diversity has costs too: more things to learn, maintain and coordinate. The aim 
         title: 'Graceful Degradation',
         content: `**Graceful degradation** is an engineering term for systems that keep providing reduced service when parts of them fail, rather than stopping entirely. A building whose lights fail but whose emergency lighting stays on degrades gracefully. A system that goes completely dark when one component fails does not.
 
-For exit systems, graceful degradation is the small-scale version of the managed exit Exodology prefers to collapse. It can be designed in by deciding, in advance, what the system will do when it cannot do everything.
+For exit systems, graceful degradation is the small scale version of the managed exit Exodology prefers to collapse. It can be designed in by deciding, in advance, what the system will do when it cannot do everything.
 
 A practical method is to sort functions into **tiers**:
 
 1. **Essential**: functions that must continue in any disruption, such as drinking water, warmth, medicine and care for dependent people
 2. **Important**: functions that can be reduced for a period, such as full meals rather than basic meals, or regular meetings
-3. **Deferrable**: functions that can pause entirely, such as expansion projects, events and non-urgent maintenance
+3. **Deferrable**: functions that can pause entirely, such as expansion projects, events and nonurgent maintenance
 
 When capacity drops, the system deliberately sheds the lower tiers first so that the essential tier can continue. A community energy cooperative might agree that in a shortage its stored power goes first to refrigerated medicine and communication, then to heating, then to everything else.
 
@@ -76,13 +76,13 @@ The key is that these choices are made before the crisis, through a fair process
 
 **Modularity** is a design response. A modular system is built from units that can work on their own, so that a failure in one does not spread to all. Examples include:
 
-- Several household-scale water systems rather than one shared system with a single pump
+- Several household scale water systems rather than one shared system with a single pump
 - A food network of several small growing sites rather than one large farm
 - A federation of small cooperatives that support each other rather than one large organization
 
 Modularity creates natural firebreaks. It also makes systems easier to understand and repair, which supports the maintainability principle from Designing Parallel Systems.
 
-The trade-off is real. Larger, integrated systems can be cheaper per unit and can support more specialized equipment. Community scale often enables solutions that individual households cannot afford, as the water alternatives lesson noted. A common compromise is a modular design with shared support: units that can operate independently in a disruption but share knowledge, spare parts and maintenance in normal times.`
+The trade off is real. Larger, integrated systems can be cheaper per unit and can support more specialized equipment. Community scale often enables solutions that individual households cannot afford, as the water alternatives lesson noted. A common compromise is a modular design with shared support: units that can operate independently in a disruption but share knowledge, spare parts and maintenance in normal times.`
       },
       {
         title: 'Resilience for Whom?',
@@ -121,7 +121,7 @@ Resilience is ultimately a property of relationships as much as of equipment. Ma
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Source of the distinction between tight and loose coupling that underlies the case for modular, buffered design.',
@@ -138,7 +138,7 @@ Resilience is ultimately a property of relationships as much as of equipment. Ma
     ]
   },
   learningObjectives: [
-    'Explain the trade-off between efficiency and resilience in the design of exit systems',
+    'Explain the trade off between efficiency and resilience in the design of exit systems',
     'Apply redundancy, reserves and diversity to the critical nodes of a dependency map',
     'Design a tiered graceful degradation plan that separates essential, important and deferrable functions',
     'Compare modular and integrated designs in terms of cascading failure, cost and maintainability',

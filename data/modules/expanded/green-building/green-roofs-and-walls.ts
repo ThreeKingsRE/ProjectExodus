@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Try It Yourself</h3>
-<p>You can make a tiny green wall at home or school. Ask a grown-up to help you plant herbs or flowers in small pots and hang them on a sunny fence or wall. Water them, watch them grow, and see which bugs come to visit!</p>
+<p>You can make a tiny green wall at home or school. Ask a grown up to help you plant herbs or flowers in small pots and hang them on a sunny fence or wall. Water them, watch them grow, and see which bugs come to visit!</p>
 
 <h3>Think About It</h3>
 <p>Imagine if every roof in your town had a garden on top. What would your town look like from an airplane? It would look like a big green patchwork!</p>
@@ -92,7 +92,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Type</th><th>Growing medium depth</th><th>Typical plants</th><th>Maintenance</th></tr></thead>
 <tbody>
 <tr><td>Extensive</td><td>Shallow, typically a few centimeters to about fifteen</td><td>Sedums, mosses, hardy grasses</td><td>Low</td></tr>
-<tr><td>Semi-intensive</td><td>Moderate</td><td>Perennials, grasses, small shrubs</td><td>Moderate</td></tr>
+<tr><td>Semiintensive</td><td>Moderate</td><td>Perennials, grasses, small shrubs</td><td>Moderate</td></tr>
 <tr><td>Intensive</td><td>Deep, often well over fifteen centimeters</td><td>Shrubs, lawns, small trees, food gardens</td><td>High, like a park</td></tr>
 </tbody>
 </table>
@@ -100,7 +100,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Types of Green Walls</h3>
 <ul>
-<li><strong>Extensive green roof:</strong> a shallow, lightweight green roof planted with hardy, low-maintenance species</li>
+<li><strong>Extensive green roof:</strong> a shallow, lightweight green roof planted with hardy, low maintenance species</li>
 <li><strong>Intensive green roof:</strong> a deep green roof that can support shrubs, trees and garden uses</li>
 <li><strong>Green facade:</strong> climbing plants rooted in the ground or planters, growing up cables or trellises</li>
 <li><strong>Living wall system:</strong> modular panels, felt pockets or trays that hold plants and growing media on a wall</li>
@@ -112,7 +112,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Stormwater management:</strong> green roofs retain part of each rainfall and delay peak runoff.</li>
 <li><strong>Cooling:</strong> shading and evapotranspiration keep roof surfaces far cooler than dark roofing on hot days.</li>
-<li><strong>Energy savings:</strong> reduced heat gain lowers cooling demand, particularly in top-floor rooms.</li>
+<li><strong>Energy savings:</strong> reduced heat gain lowers cooling demand, particularly in top floor rooms.</li>
 <li><strong>Roof lifespan:</strong> the plant layer shields the waterproof membrane from sunlight and temperature swings.</li>
 <li><strong>Biodiversity:</strong> native and varied plantings support pollinators and birds.</li>
 <li><strong>Wellbeing and amenity:</strong> accessible roofs and walls give people contact with nature.</li>
@@ -121,8 +121,8 @@ const expansion: ModuleExpansion = {
 <h3>Installation Considerations</h3>
 <p>The first question is always structural: can the roof carry the saturated weight of the system plus snow, people and equipment? A structural engineer must check this. Other considerations include a reliable waterproof membrane with leak detection, roof slope, wind exposure, fire breaks around vents and edges, safe access for maintenance, and an irrigation plan. Living walls need careful plant selection for light levels and a dependable watering and drainage system; when irrigation fails, plants can die quickly.</p>
 
-<h3>Trade-Offs</h3>
-<p>Green roofs cost more upfront than conventional roofs, and living walls can be expensive to maintain. Benefits are spread among the owner, the city and neighbors, which is why many cities offer incentives. Choosing the simplest system that meets the goals often gives the best long-term results.</p>
+<h3>Trade Offs</h3>
+<p>Green roofs cost more upfront than conventional roofs, and living walls can be expensive to maintain. Benefits are spread among the owner, the city and neighbors, which is why many cities offer incentives. Choosing the simplest system that meets the goals often gives the best long term results.</p>
 `,
         UNDERGRADUATE: `
 <h2>Performance of Green Roofs and Walls as Green Infrastructure</h2>
@@ -139,22 +139,22 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Water Balance</h3>
-<p>Stormwater performance can be reasoned through a simple balance: rainfall equals retention plus runoff plus change in storage. A green roof can absorb small storms almost entirely when the substrate is dry, but during long, intense or back-to-back storms, the substrate saturates and behaves more like a conventional roof, though still with some delay. Annual retention therefore depends heavily on climate: roofs in places with many small rain events and warm weather between them tend to retain a larger fraction than roofs in places with long wet seasons. Deeper substrates and higher water-holding capacity increase storage, while plant selection affects how quickly storage recovers between storms.</p>
+<p>Stormwater performance can be reasoned through a simple balance: rainfall equals retention plus runoff plus change in storage. A green roof can absorb small storms almost entirely when the substrate is dry, but during long, intense or back to back storms, the substrate saturates and behaves more like a conventional roof, though still with some delay. Annual retention therefore depends heavily on climate: roofs in places with many small rain events and warm weather between them tend to retain a larger fraction than roofs in places with long wet seasons. Deeper substrates and higher water holding capacity increase storage, while plant selection affects how quickly storage recovers between storms.</p>
 
 <h3>Thermal Performance</h3>
-<p>Green roofs reduce heat flow into the building through shading, evapotranspiration and the insulating and thermal-mass effects of the substrate. The effect is largest in summer, on poorly insulated roofs and in the floors directly below. On a well-insulated modern roof, the additional energy saving is usually modest, though surface temperatures and membrane stress still fall substantially. Dry substrate provides less cooling than moist substrate because evapotranspiration drops, which links thermal performance to irrigation and rainfall.</p>
+<p>Green roofs reduce heat flow into the building through shading, evapotranspiration and the insulating and thermal mass effects of the substrate. The effect is largest in summer, on poorly insulated roofs and in the floors directly below. On a well insulated modern roof, the additional energy saving is usually modest, though surface temperatures and membrane stress still fall substantially. Dry substrate provides less cooling than moist substrate because evapotranspiration drops, which links thermal performance to irrigation and rainfall.</p>
 <table>
 <thead><tr><th>Factor</th><th>Effect on stormwater</th><th>Effect on thermal performance</th></tr></thead>
 <tbody>
 <tr><td>Deeper substrate</td><td>More storage, better retention</td><td>More thermal mass and insulation</td></tr>
 <tr><td>Dense plant cover</td><td>Faster storage recovery between storms</td><td>More shading and evapotranspiration</td></tr>
 <tr><td>Wet antecedent conditions</td><td>Lower retention in the next storm</td><td>Higher evaporative cooling</td></tr>
-<tr><td>Well-insulated roof deck</td><td>No change</td><td>Smaller added energy saving</td></tr>
+<tr><td>Well insulated roof deck</td><td>No change</td><td>Smaller added energy saving</td></tr>
 </tbody>
 </table>
 
 <h3>Green Walls and Facade Thermal Effects</h3>
-<p>Vertical greenery reduces solar heat gain on facades through shading and creates a cooler air layer next to the wall. Benefits are strongest on sun-exposed walls in hot climates. Living wall systems require irrigation and sometimes fertilization, so their water and energy use, and the embodied impacts of panels and pumps, should be counted against their benefits.</p>
+<p>Vertical greenery reduces solar heat gain on facades through shading and creates a cooler air layer next to the wall. Benefits are strongest on sun exposed walls in hot climates. Living wall systems require irrigation and sometimes fertilization, so their water and energy use, and the embodied impacts of panels and pumps, should be counted against their benefits.</p>
 
 <h3>Applied Assessment Method</h3>
 <ol>
@@ -173,7 +173,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Urban heat island:</strong> the phenomenon of cities being warmer than surrounding areas because of dark surfaces, less vegetation and waste heat</li>
-<li><strong>Surface versus air temperature:</strong> green roofs reliably cool surfaces, while effects on street-level air temperature are smaller and depend on scale</li>
+<li><strong>Surface versus air temperature:</strong> green roofs reliably cool surfaces, while effects on street level air temperature are smaller and depend on scale</li>
 <li><strong>Green roof mandate:</strong> a requirement that certain new or renovated buildings include vegetated roof area</li>
 <li><strong>Stormwater fee credit:</strong> a reduction in stormwater utility charges for properties that manage runoff on site</li>
 <li><strong>Green area factor:</strong> a planning score that weights different green features to meet a site-level greening target</li>
@@ -181,7 +181,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Heat Island Mitigation</h3>
-<p>Green roofs cool roof surfaces dramatically on hot days, but their effect on the air people breathe at street level is more limited for tall buildings, because rooftop cooling occurs far above pedestrians. Street trees, green facades and cool pavements often have more direct pedestrian benefits. Large-scale roof greening can still reduce neighborhood temperatures and building cooling loads, especially where low-rise buildings dominate. Planners therefore compare green roofs with alternatives such as reflective cool roofs, which are cheaper and also reduce heat gain but provide no stormwater or habitat benefits.</p>
+<p>Green roofs cool roof surfaces dramatically on hot days, but their effect on the air people breathe at street level is more limited for tall buildings, because rooftop cooling occurs far above pedestrians. Street trees, green facades and cool pavements often have more direct pedestrian benefits. Large scale roof greening can still reduce neighborhood temperatures and building cooling loads, especially where low rise buildings dominate. Planners therefore compare green roofs with alternatives such as reflective cool roofs, which are cheaper and also reduce heat gain but provide no stormwater or habitat benefits.</p>
 <table>
 <thead><tr><th>Strategy</th><th>Heat benefit</th><th>Other benefits</th><th>Relative cost</th></tr></thead>
 <tbody>
@@ -193,13 +193,13 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Biodiversity</h3>
-<p>Green roofs can support pollinators, invertebrates and birds, but monoculture sedum mats offer limited habitat. Biodiversity value rises with varied substrate depths, native plant mixes, deadwood, stones and wet areas. Roofs can act as stepping stones in fragmented urban landscapes, but they are not substitutes for ground-level habitat. Policy that only rewards green area, not ecological quality, risks producing uniform roofs with little biodiversity benefit.</p>
+<p>Green roofs can support pollinators, invertebrates and birds, but monoculture sedum mats offer limited habitat. Biodiversity value rises with varied substrate depths, native plant mixes, deadwood, stones and wet areas. Roofs can act as stepping stones in fragmented urban landscapes, but they are not substitutes for ground level habitat. Policy that only rewards green area, not ecological quality, risks producing uniform roofs with little biodiversity benefit.</p>
 
 <h3>Policy Instruments</h3>
 <p>Cities use mandates for new development, density bonuses, stormwater fee credits, direct grants and green area scoring in planning approval. Mandates scale adoption quickly but may lead to minimal-compliance designs; incentives allow flexibility but reach fewer buildings. Long-term maintenance is often the weakest link, so effective programs include maintenance requirements, inspection or performance verification.</p>
 
 <h3>Equity Considerations</h3>
-<p>Heat exposure often falls hardest on lower-income neighborhoods with little vegetation. Incentive programs that rely on owner applications may favor wealthier districts with newer buildings. Targeting public buildings, affordable housing and schools in heat-vulnerable areas can direct benefits where they are most needed, while attention to rents is needed to avoid greening that contributes to displacement.</p>
+<p>Heat exposure often falls hardest on lower income neighborhoods with little vegetation. Incentive programs that rely on owner applications may favor wealthier districts with newer buildings. Targeting public buildings, affordable housing and schools in heat vulnerable areas can direct benefits where they are most needed, while attention to rents is needed to avoid greening that contributes to displacement.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -211,8 +211,8 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Plant-Building Systems</h2>
-<p>Research on green roofs and walls has moved from short field trials toward coupled modeling, long-term monitoring and ecological analysis. Key open questions concern how plant physiology, substrate hydrology and building physics interact, how performance evolves over decades, and how to scale results from single roofs to city-wide outcomes. This lesson surveys modeling approaches, contested questions and research gaps.</p>
+<h2>Research Frontiers in Plant Building Systems</h2>
+<p>Research on green roofs and walls has moved from short field trials toward coupled modeling, long term monitoring and ecological analysis. Key open questions concern how plant physiology, substrate hydrology and building physics interact, how performance evolves over decades, and how to scale results from single roofs to city wide outcomes. This lesson surveys modeling approaches, contested questions and research gaps.</p>
 
 <h3>Modeling Approaches</h3>
 <ul>
@@ -225,32 +225,32 @@ const expansion: ModuleExpansion = {
 </ul>
 <p>Building energy simulation tools include green roof modules that represent the vegetated layer, but they rely on parameters such as leaf area index, stomatal resistance and substrate properties that are often poorly constrained for the species and media actually used. Sensitivity and calibration studies show that these parameter choices can change predicted savings substantially, so validation against measured data is essential.</p>
 
-<h3>Long-Term Outcomes</h3>
-<p>Most field studies span only a few years, yet systems are expected to last decades. Over time, plant communities shift through colonization and die-back, substrates compact and lose organic matter, and drainage layers can clog. These changes alter hydrological and thermal performance in ways that short trials cannot capture. Long-term performance data across different climates remain a key research gap.</p>
+<h3>Long Term Outcomes</h3>
+<p>Most field studies span only a few years, yet systems are expected to last decades. Over time, plant communities shift through colonization and die back, substrates compact and lose organic matter, and drainage layers can clog. These changes alter hydrological and thermal performance in ways that short trials cannot capture. Long term performance data across different climates remain a key research gap.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>City-scale cooling from roof greening</td><td>Model results depend on building height, coverage, irrigation and boundary-layer assumptions</td></tr>
-<tr><td>Irrigation trade-offs</td><td>Irrigation boosts cooling and plant survival but consumes water and reduces stormwater retention capacity</td></tr>
-<tr><td>Life-cycle net benefit of living walls</td><td>Embodied impacts of panels, pumps and replacements may offset benefits in some designs</td></tr>
+<tr><td>City-scale cooling from roof greening</td><td>Model results depend on building height, coverage, irrigation and boundary layer assumptions</td></tr>
+<tr><td>Irrigation trade offs</td><td>Irrigation boosts cooling and plant survival but consumes water and reduces stormwater retention capacity</td></tr>
+<tr><td>Life cycle net benefit of living walls</td><td>Embodied impacts of panels, pumps and replacements may offset benefits in some designs</td></tr>
 <tr><td>Ecological value of engineered roofs</td><td>Uncertain whether they sustain viable populations or mainly serve transient visitors</td></tr>
 </tbody>
 </table>
 
-<h3>Plant-Building Interactions</h3>
-<p>Plant selection under drought, heat and wind stress is a research field in itself. Some succulents conserve water by limiting transpiration during hot days, which improves survival but reduces evaporative cooling exactly when it is most wanted. This trade-off between survival and cooling performance motivates studies of mixed plantings, substrate amendments and smart irrigation. For walls, microclimate effects on facade moisture, durability and fire safety are active topics.</p>
+<h3>Plant Building Interactions</h3>
+<p>Plant selection under drought, heat and wind stress is a research field in itself. Some succulents conserve water by limiting transpiration during hot days, which improves survival but reduces evaporative cooling exactly when it is most wanted. This trade off between survival and cooling performance motivates studies of mixed plantings, substrate amendments and smart irrigation. For walls, microclimate effects on facade moisture, durability and fire safety are active topics.</p>
 
 <h3>Methodological Debates</h3>
 <p>Comparisons across studies are hampered by differing reference roofs, measurement heights, climate conditions and reporting metrics. Researchers debate whether to normalize results per area, per storm, per year or per unit cost, and how to report uncertainty. Standardized protocols and open data repositories are proposed to improve comparability.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Multi-decade monitoring of hydrological, thermal and ecological performance across climates.</li>
+<li>Multidecade monitoring of hydrological, thermal and ecological performance across climates.</li>
 <li>Better parameterization of plant and substrate properties in building and urban models.</li>
 <li>Optimization of plant mixes that balance survival, cooling and biodiversity.</li>
-<li>Life-cycle assessment including maintenance, irrigation and replacement over full service life.</li>
+<li>Life cycle assessment including maintenance, irrigation and replacement over full service life.</li>
 <li>Methods for valuing and allocating public and private benefits in policy design.</li>
 </ol>
 `,
@@ -271,10 +271,10 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Plants', 'Cars', 'Houses', 'Rocks only'],
         MIDDLE_SCHOOL: ['Absorb it and slow it down', 'Make more rain', 'Send it into drains faster', 'Turn it into ice'],
-        HIGH_SCHOOL: ['A shallow, lightweight roof with hardy, low-maintenance plants', 'A deep roof with trees and lawns', 'A roof with no plants at all', 'A roof painted green'],
+        HIGH_SCHOOL: ['A shallow, lightweight roof with hardy, low maintenance plants', 'A deep roof with trees and lawns', 'A roof with no plants at all', 'A roof painted green'],
         UNDERGRADUATE: ['Retention is water held and returned to the air; detention is water stored and released later', 'They mean exactly the same thing', 'Retention is water that runs off immediately', 'Detention is water that evaporates'],
         GRADUATE: ['Cities being warmer than surrounding rural areas', 'Islands heating up faster than continents', 'Buildings getting colder in winter', 'Cities being cooler than the countryside'],
-        PHD: ['Long-term performance data across different climates', 'Too much monitoring data', 'No questions remain', 'Installation is already perfectly understood'],
+        PHD: ['Long term performance data across different climates', 'Too much monitoring data', 'No questions remain', 'Installation is already perfectly understood'],
       },
       correctIndex: 0,
       explanation: {
@@ -292,8 +292,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'How do plants on a roof help on a hot day?',
         MIDDLE_SCHOOL: 'What does the root barrier in a green roof do?',
         HIGH_SCHOOL: 'What is the first thing to check before installing a green roof?',
-        UNDERGRADUATE: 'Why does a green roof retain less water during back-to-back storms?',
-        GRADUATE: 'Why might green roofs on tall buildings do little for street-level air temperature?',
+        UNDERGRADUATE: 'Why does a green roof retain less water during back to back storms?',
+        GRADUATE: 'Why might green roofs on tall buildings do little for street level air temperature?',
         PHD: 'Why can drought-adapted succulents reduce cooling performance?',
       },
       options: {
@@ -365,7 +365,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A green wall is a building wall covered with living plants.',
         MIDDLE_SCHOOL: 'Green facades use climbing plants, while living walls use panels or pockets fixed to the wall.',
         HIGH_SCHOOL: 'Intensive roofs have deep growing media that can support shrubs, trees and gardens.',
-        UNDERGRADUATE: 'Real-world retention depends on how storms follow each other and how wet the substrate is.',
+        UNDERGRADUATE: 'Real world retention depends on how storms follow each other and how wet the substrate is.',
         GRADUATE: 'Properties that manage runoff on site can earn lower stormwater utility charges.',
         PHD: 'Substrates compact and lose organic matter, changing how much water they hold over decades.',
       },

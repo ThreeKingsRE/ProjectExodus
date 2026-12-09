@@ -43,8 +43,8 @@ const expansion: ModuleExpansion = {
 <p>Every green leaf is a tiny carbon catcher. When farmers grow lots of plants and care for their soil, they help the whole planet stay cooler.</p>
 `,
         MIDDLE_SCHOOL: `
-<h2>Climate-Smart Farming: Adapting and Helping</h2>
-<p>Farming and climate change are connected in two directions. Farms are affected by climate change through heat, droughts, floods and new pests. Farms also contribute to climate change by releasing greenhouse gases. Climate-smart farming tries to do three things at once: keep food production strong, help farms cope with changing weather, and reduce or remove greenhouse gases.</p>
+<h2>Climate Smart Farming: Adapting and Helping</h2>
+<p>Farming and climate change are connected in two directions. Farms are affected by climate change through heat, droughts, floods and new pests. Farms also contribute to climate change by releasing greenhouse gases. Climate smart farming tries to do three things at once: keep food production strong, help farms cope with changing weather, and reduce or remove greenhouse gases.</p>
 
 <h3>The Three Goals</h3>
 <ol>
@@ -76,14 +76,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Practices That Help</h3>
-<p>Cover crops protect soil and add carbon. Using fertilizer at the right time and in the right amount cuts nitrous oxide. Planting trees along fields shades animals and stores carbon. Drought-tolerant seeds and better water storage help crops survive dry spells. Many of these practices do more than one job at once.</p>
+<p>Cover crops protect soil and add carbon. Using fertilizer at the right time and in the right amount cuts nitrous oxide. Planting trees along fields shades animals and stores carbon. Drought tolerant seeds and better water storage help crops survive dry spells. Many of these practices do more than one job at once.</p>
 
 <h3>Why It Matters</h3>
-<p>Farmers feed the world, and a stable climate helps them do it. Climate-smart choices protect harvests today while making the planet safer for the future.</p>
+<p>Farmers feed the world, and a stable climate helps them do it. Climate smart choices protect harvests today while making the planet safer for the future.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Climate-Smart Agriculture: Mitigation and Adaptation</h2>
-<p>Agriculture is uniquely exposed to climate change and is also a significant source of greenhouse gases. When land-use change such as deforestation is included, food systems account for a substantial share of global emissions. Climate-smart agriculture is an approach that seeks to raise productivity, build resilience and reduce emissions together, recognizing that the best mix of practices depends on local conditions.</p>
+<h2>Climate Smart Agriculture: Mitigation and Adaptation</h2>
+<p>Agriculture is uniquely exposed to climate change and is also a significant source of greenhouse gases. When land use change such as deforestation is included, food systems account for a substantial share of global emissions. Climate smart agriculture is an approach that seeks to raise productivity, build resilience and reduce emissions together, recognizing that the best mix of practices depends on local conditions.</p>
 
 <h3>How Climate Change Affects Farms</h3>
 <ul>
@@ -97,7 +97,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Mitigation Strategies</h3>
 <table>
-<thead><tr><th>Practice</th><th>Main effect</th><th>Trade-offs</th></tr></thead>
+<thead><tr><th>Practice</th><th>Main effect</th><th>Trade offs</th></tr></thead>
 <tbody>
 <tr><td>Precise nitrogen management</td><td>Less nitrous oxide and runoff</td><td>Requires testing and planning</td></tr>
 <tr><td>Cover crops and reduced tillage</td><td>Soil carbon gains, less erosion</td><td>Carbon gains vary and can be reversed</td></tr>
@@ -112,20 +112,20 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Diversification:</strong> growing several crops and raising different animals spreads risk.</li>
 <li><strong>Water management:</strong> efficient irrigation, rainwater harvesting and soil that holds more water.</li>
-<li><strong>Climate-adapted varieties:</strong> seeds bred or selected for heat, drought or flood tolerance.</li>
+<li><strong>Climate adapted varieties:</strong> seeds bred or selected for heat, drought or flood tolerance.</li>
 <li><strong>Adjusted timing:</strong> shifting planting dates to match new seasons.</li>
-<li><strong>Information:</strong> weather forecasts and early-warning systems guide decisions.</li>
+<li><strong>Information:</strong> weather forecasts and early warning systems guide decisions.</li>
 </ol>
 
-<h3>Synergies and Trade-offs</h3>
-<p>Some practices help both adaptation and mitigation. Healthier soil with more organic matter holds more water during drought and stores carbon. Trees shade animals and store carbon. But not every practice is a win-win. Expanding irrigation can protect yields while increasing energy use, and draining wetlands for farming releases large amounts of carbon. Good decisions weigh the whole picture.</p>
+<h3>Synergies and Trade offs</h3>
+<p>Some practices help both adaptation and mitigation. Healthier soil with more organic matter holds more water during drought and stores carbon. Trees shade animals and store carbon. But not every practice is a win win. Expanding irrigation can protect yields while increasing energy use, and draining wetlands for farming releases large amounts of carbon. Good decisions weigh the whole picture.</p>
 
-<h3>Real-World Applications</h3>
-<p>Farmers around the world are combining old and new knowledge. Many traditional practices, such as mixing crops, keeping trees on farms and saving locally adapted seeds, already build resilience. Modern tools add precise weather data, soil sensors and improved varieties. Climate-smart farming works best when it builds on what local farmers already know.</p>
+<h3>Real World Applications</h3>
+<p>Farmers around the world are combining old and new knowledge. Many traditional practices, such as mixing crops, keeping trees on farms and saving locally adapted seeds, already build resilience. Modern tools add precise weather data, soil sensors and improved varieties. Climate smart farming works best when it builds on what local farmers already know.</p>
 `,
         UNDERGRADUATE: `
-<h2>Analyzing Farm-Level Climate Strategies</h2>
-<p>At the farm level, climate strategy involves two linked analyses: a greenhouse gas footprint that identifies where emissions come from, and a resilience assessment that identifies where climate risks threaten the operation. Combining them reveals practices that deliver co-benefits and highlights trade-offs that must be managed. This lesson introduces the core concepts, accounting logic and planning methods.</p>
+<h2>Analyzing Farm Level Climate Strategies</h2>
+<p>At the farm level, climate strategy involves two linked analyses: a greenhouse gas footprint that identifies where emissions come from, and a resilience assessment that identifies where climate risks threaten the operation. Combining them reveals practices that deliver cobenefits and highlights trade offs that must be managed. This lesson introduces the core concepts, accounting logic and planning methods.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -138,14 +138,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Building a Farm Footprint</h3>
-<p>A farm footprint typically sums emissions from enteric fermentation, manure, fertilizer and soil nitrous oxide, fuel and electricity, and purchased inputs such as feed and fertilizer manufacture. Removals from soil carbon gains and trees are tracked separately because they are less certain and can be reversed. Methane and nitrous oxide are converted to carbon dioxide equivalents, but the conversion depends on the time horizon chosen. Methane is short-lived but potent, so its relative weight is much larger over twenty years than over a hundred.</p>
+<p>A farm footprint typically sums emissions from enteric fermentation, manure, fertilizer and soil nitrous oxide, fuel and electricity, and purchased inputs such as feed and fertilizer manufacture. Removals from soil carbon gains and trees are tracked separately because they are less certain and can be reversed. Methane and nitrous oxide are converted to carbon dioxide equivalents, but the conversion depends on the time horizon chosen. Methane is short lived but potent, so its relative weight is much larger over twenty years than over a hundred.</p>
 
 <h3>Absolute Versus Intensity Metrics</h3>
 <table>
 <thead><tr><th>Metric</th><th>What it shows</th><th>Risk of misreading</th></tr></thead>
 <tbody>
 <tr><td>Total emissions per farm</td><td>Absolute contribution to warming</td><td>Penalizes larger farms regardless of efficiency</td></tr>
-<tr><td>Emissions per hectare</td><td>Land-based impact</td><td>Can favor low-output systems that need more land</td></tr>
+<tr><td>Emissions per hectare</td><td>Land based impact</td><td>Can favor low output systems that need more land</td></tr>
 <tr><td>Emissions per unit of product</td><td>Efficiency of production</td><td>Can hide rising totals if output grows</td></tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ const expansion: ModuleExpansion = {
 <li>Inventory emissions sources and convert to consistent units.</li>
 <li>Identify the two or three largest sources for targeted action.</li>
 <li>Assess climate hazards and the enterprises most at risk.</li>
-<li>Screen practices for co-benefits across mitigation, adaptation and profit.</li>
+<li>Screen practices for cobenefits across mitigation, adaptation and profit.</li>
 <li>Monitor results and update the plan as conditions change.</li>
 </ol>
 `,
@@ -184,8 +184,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Practice-based payments</td><td>Simple to administer and verify</td><td>Pays for actions, not measured outcomes</td></tr>
-<tr><td>Outcome-based payments</td><td>Rewards actual reductions</td><td>Measurement cost and uncertainty</td></tr>
+<tr><td>Practice based payments</td><td>Simple to administer and verify</td><td>Pays for actions, not measured outcomes</td></tr>
+<tr><td>Outcome based payments</td><td>Rewards actual reductions</td><td>Measurement cost and uncertainty</td></tr>
 <tr><td>Carbon offset markets</td><td>Mobilize private finance</td><td>Additionality, permanence and leakage concerns</td></tr>
 <tr><td>Regulation of specific sources</td><td>Clear standards, such as for manure storage</td><td>Political resistance, uneven enforcement</td></tr>
 <tr><td>Research and extension</td><td>Builds knowledge and options</td><td>Slow, indirect impact</td></tr>
@@ -197,10 +197,10 @@ const expansion: ModuleExpansion = {
 <p>Many climate outcomes in agriculture depend on decisions beyond a single farm: protecting forests and peatlands from conversion, managing watersheds, connecting habitat and coordinating water use. Landscape approaches bring together farmers, communities, governments and companies to negotiate shared goals. Their strength is recognizing interdependence; their challenge is sustaining coordination, clarifying responsibilities and avoiding processes dominated by the most powerful actors.</p>
 
 <h3>Just Transition Principles</h3>
-<p>Climate policy affects farmers unequally. Smallholders often contribute little to emissions but face the highest climate risks and the least access to finance. Livestock-dependent regions may face major economic disruption from emissions policies. A just transition includes meaningful participation in decisions, support for income diversification, secure land tenure, recognition of Indigenous land rights and knowledge, and attention to farm workers as well as landowners.</p>
+<p>Climate policy affects farmers unequally. Smallholders often contribute little to emissions but face the highest climate risks and the least access to finance. Livestock dependent regions may face major economic disruption from emissions policies. A just transition includes meaningful participation in decisions, support for income diversification, secure land tenure, recognition of Indigenous land rights and knowledge, and attention to farm workers as well as landowners.</p>
 
 <h3>Institutional Barriers</h3>
-<p>Barriers include fragmented agencies, short policy cycles relative to long-term soil and tree investments, measurement costs, and commodity support systems built around maximizing output. Trade rules and food price concerns constrain unilateral action. Overcoming them requires aligning agricultural, environmental and social policies rather than adding climate goals on top of unchanged incentives.</p>
+<p>Barriers include fragmented agencies, short policy cycles relative to long term soil and tree investments, measurement costs, and commodity support systems built around maximizing output. Trade rules and food price concerns constrain unilateral action. Overcoming them requires aligning agricultural, environmental and social policies rather than adding climate goals on top of unchanged incentives.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -217,12 +217,12 @@ const expansion: ModuleExpansion = {
 
 <h3>Modeling Approaches</h3>
 <ul>
-<li><strong>Process-based crop models:</strong> simulations of plant growth from physiological processes driven by weather, soil and management inputs</li>
+<li><strong>Process based crop models:</strong> simulations of plant growth from physiological processes driven by weather, soil and management inputs</li>
 <li><strong>Statistical yield models:</strong> empirical relationships between historical weather and yields, used to project climate impacts</li>
 <li><strong>Model ensembles:</strong> combinations of multiple models used to characterize structural uncertainty in projections</li>
-<li><strong>Integrated assessment models:</strong> frameworks linking economy, energy, land use and climate to explore long-term pathways</li>
+<li><strong>Integrated assessment models:</strong> frameworks linking economy, energy, land use and climate to explore long term pathways</li>
 <li><strong>Marginal abatement cost curve:</strong> a ranking of mitigation options by cost per unit of emissions reduced</li>
-<li><strong>Partial equilibrium models:</strong> economic models of agricultural markets used to estimate trade, price and land-use responses</li>
+<li><strong>Partial equilibrium models:</strong> economic models of agricultural markets used to estimate trade, price and land use responses</li>
 </ul>
 
 <h3>Impact Modeling Debates</h3>
@@ -233,7 +233,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Issue</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Soil carbon sequestration potential</td><td>Estimates vary with assumptions about saturation, depth, permanence and nitrogen availability</td></tr>
-<tr><td>Methane metrics</td><td>Different metrics treat short-lived gases very differently, changing policy conclusions</td></tr>
+<tr><td>Methane metrics</td><td>Different metrics treat short lived gases very differently, changing policy conclusions</td></tr>
 <tr><td>Technical versus economic potential</td><td>What is physically possible differs greatly from what is affordable and adopted</td></tr>
 <tr><td>Diet and demand change</td><td>Large modeled potential, uncertain behavioral and cultural feasibility</td></tr>
 <tr><td>Land sparing versus land sharing</td><td>Intensification may free land or spur expansion through rebound effects</td></tr>
@@ -244,13 +244,13 @@ const expansion: ModuleExpansion = {
 <p>Incremental adaptation adjusts existing systems, while transformational adaptation changes what is grown, where and by whom. Research on transformation examines when incremental measures reach their limits, how systems shift to new configurations, and who wins and loses. Socio-technical transition theory and resilience thinking offer contrasting lenses: the former emphasizes niches, regimes and institutional change; the latter emphasizes thresholds, feedbacks and adaptive capacity.</p>
 
 <h3>Methodological Challenges</h3>
-<p>Linking scales is central. Farm-level experiments generate mechanistic insight but may not represent regional heterogeneity, while global models depend on coarse parameters. Uncertainty compounds across climate, crop, economic and behavioral components. Validation is difficult for long-term projections. Participatory scenario methods add stakeholder knowledge but raise questions about representativeness and integration with quantitative models.</p>
+<p>Linking scales is central. Farm level experiments generate mechanistic insight but may not represent regional heterogeneity, while global models depend on coarse parameters. Uncertainty compounds across climate, crop, economic and behavioral components. Validation is difficult for long term projections. Participatory scenario methods add stakeholder knowledge but raise questions about representativeness and integration with quantitative models.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Improved representation of extreme events and compound hazards in crop and livestock models.</li>
 <li>Robust, affordable measurement and modeling of soil carbon and nitrous oxide at scale.</li>
-<li>Endogenous adaptation and farmer decision-making in impact assessments.</li>
+<li>Endogenous adaptation and farmer decision making in impact assessments.</li>
 <li>Evaluation of rebound and leakage effects of mitigation policies across regions.</li>
 <li>Integrating equity and justice metrics into transformation pathway analysis.</li>
 </ol>
@@ -263,7 +263,7 @@ const expansion: ModuleExpansion = {
       id: 'csfq1',
       question: {
         ELEMENTARY: 'How do plants help fight climate change?',
-        MIDDLE_SCHOOL: 'What does adaptation mean in climate-smart farming?',
+        MIDDLE_SCHOOL: 'What does adaptation mean in climate smart farming?',
         HIGH_SCHOOL: 'Which practice reduces nitrous oxide emissions?',
         UNDERGRADUATE: 'Why is the time horizon important when converting methane to carbon dioxide equivalents?',
         GRADUATE: 'What is additionality?',
@@ -273,7 +273,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['They breathe in carbon dioxide and store some carbon in the soil', 'They make the air hotter', 'They burn fuel', 'They make storms'],
         MIDDLE_SCHOOL: ['Changing how we farm to cope with a changing climate', 'Adding more fertilizer every day', 'Ignoring the weather', 'Selling the farm'],
         HIGH_SCHOOL: ['Precise nitrogen management', 'Burning crop residues', 'Draining wetlands', 'Leaving soil bare'],
-        UNDERGRADUATE: ['Methane is short-lived but potent, so its weight is much larger over shorter horizons', 'Methane lasts forever in the air', 'Time horizon has no effect', 'Methane does not trap heat'],
+        UNDERGRADUATE: ['Methane is short lived but potent, so its weight is much larger over shorter horizons', 'Methane lasts forever in the air', 'Time horizon has no effect', 'Methane does not trap heat'],
         GRADUATE: ['A credited benefit must exceed what would have happened anyway', 'Adding extra fertilizer to fields', 'Adding more farms to a program', 'Any benefit is automatically credited'],
         PHD: ['To characterize structural uncertainty from differences among models', 'To make one model run faster', 'To remove all uncertainty', 'To avoid using climate data'],
       },
@@ -300,7 +300,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['A big snowstorm', 'A long time with much less rain than usual', 'A very windy day', 'A flood'],
         MIDDLE_SCHOOL: ['From their hooves', 'From microbes in their stomachs during digestion', 'From the grass after it dies', 'From their fur'],
-        HIGH_SCHOOL: ['Draining wetlands for crops', 'Building soil organic matter that holds water and stores carbon', 'Expanding fuel-intensive irrigation everywhere', 'Burning forests'],
+        HIGH_SCHOOL: ['Draining wetlands for crops', 'Building soil organic matter that holds water and stores carbon', 'Expanding fuel intensive irrigation everywhere', 'Burning forests'],
         UNDERGRADUATE: ['Milk does not cause emissions', 'If the farm adds more cows, totals can rise even as intensity falls', 'Intensity and totals are always identical', 'Total emissions never change'],
         GRADUATE: ['Water leaking from irrigation pipes', 'When cutting emissions in one place causes increases elsewhere', 'Nutrients leaching from soil', 'Data leaking from farm records'],
         PHD: ['Soil contains no carbon', 'Estimates depend on assumptions about saturation, depth, permanence and nitrogen', 'Everyone agrees on one number', 'Soil carbon cannot change'],
@@ -329,7 +329,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['They make the sun brighter', 'They make it rain inside the barn', 'They give cool shade', 'They eat the grass'],
         MIDDLE_SCHOOL: ['Growing only one crop', 'Using more fuel', 'The ability to recover quickly after a shock like a drought', 'A type of fertilizer'],
         HIGH_SCHOOL: ['It makes rice taste different', 'It uses more water', 'It lowers methane but can raise nitrous oxide if poorly managed', 'It has no effect on gases'],
-        UNDERGRADUATE: ['How quickly carbon is measured', 'The price of carbon credits', 'How long carbon stays out of the atmosphere before it could be released', 'The color of carbon-rich soil'],
+        UNDERGRADUATE: ['How quickly carbon is measured', 'The price of carbon credits', 'How long carbon stays out of the atmosphere before it could be released', 'The color of carbon rich soil'],
         GRADUATE: ['It ignores all stakeholders', 'It focuses on one farm only', 'It recognizes interdependence among land uses and stakeholders across an area', 'It avoids coordination'],
         PHD: ['They are the same thing', 'Incremental changes the whole system; transformational adjusts slightly', 'Incremental adjusts existing systems; transformational changes what is grown, where and by whom', 'Neither involves farmers'],
       },
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
       id: 'csfq4',
       question: {
         ELEMENTARY: 'Why do farmers grow many kinds of crops?',
-        MIDDLE_SCHOOL: 'What are the three goals of climate-smart farming?',
+        MIDDLE_SCHOOL: 'What are the three goals of climate smart farming?',
         HIGH_SCHOOL: 'Which is an effect of climate change on farms?',
         UNDERGRADUATE: 'Why are soil carbon removals tracked separately from emissions in a farm footprint?',
         GRADUATE: 'Which is part of a just transition for farmers?',
@@ -364,9 +364,9 @@ const expansion: ModuleExpansion = {
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Growing different crops spreads the risk, so a bad year for one is not a disaster.',
-        MIDDLE_SCHOOL: 'Climate-smart farming aims for strong production, better coping and fewer emissions.',
+        MIDDLE_SCHOOL: 'Climate smart farming aims for strong production, better coping and fewer emissions.',
         HIGH_SCHOOL: 'Warming lets insects and diseases spread into places that were once too cool.',
-        UNDERGRADUATE: 'Soil carbon gains are uncertain and can be lost, unlike already-released emissions.',
+        UNDERGRADUATE: 'Soil carbon gains are uncertain and can be lost, unlike already released emissions.',
         GRADUATE: 'A just transition protects livelihoods and shares costs and benefits fairly.',
         PHD: 'Real farmers adapt, so models with fixed management can misstate climate impacts.',
       },
@@ -376,9 +376,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a greenhouse gas?',
         MIDDLE_SCHOOL: 'What does fertilizer overuse release?',
-        HIGH_SCHOOL: 'Why does climate-smart farming build on local knowledge?',
+        HIGH_SCHOOL: 'Why does climate smart farming build on local knowledge?',
         UNDERGRADUATE: 'What is vulnerability in resilience planning?',
-        GRADUATE: 'What is a weakness of practice-based payments?',
+        GRADUATE: 'What is a weakness of practice based payments?',
         PHD: 'What does a marginal abatement cost curve show?',
       },
       options: {
@@ -393,7 +393,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Greenhouse gases act like a blanket that traps heat around the Earth.',
         MIDDLE_SCHOOL: 'Soil microbes turn extra nitrogen into nitrous oxide.',
-        HIGH_SCHOOL: 'Many long-standing farming practices already help farms cope with climate variability.',
+        HIGH_SCHOOL: 'Many long standing farming practices already help farms cope with climate variability.',
         UNDERGRADUATE: 'Vulnerability combines how exposed and sensitive a farm is with its ability to adapt.',
         GRADUATE: 'Paying for practices is simple, but actual climate outcomes may vary.',
         PHD: 'The curve helps compare options by cost-effectiveness, from cheapest to most expensive.',

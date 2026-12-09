@@ -61,9 +61,9 @@ const learningLevels = [
   { id: 'ELEMENTARY', name: 'Elementary', icon: '1-3', color: 'from-green-400 to-emerald-500', description: 'Perfect for young learners' },
   { id: 'MIDDLE_SCHOOL', name: 'Middle School', icon: '4-6', color: 'from-blue-400 to-cyan-500', description: 'Building foundational knowledge' },
   { id: 'HIGH_SCHOOL', name: 'High School', icon: '9-12', color: 'from-purple-400 to-violet-500', description: 'Deeper understanding' },
-  { id: 'UNDERGRADUATE', name: 'Undergraduate', icon: 'UG', color: 'from-amber-400 to-orange-500', description: 'College-level analysis' },
+  { id: 'UNDERGRADUATE', name: 'Undergraduate', icon: 'UG', color: 'from-amber-400 to-orange-500', description: 'College level analysis' },
   { id: 'GRADUATE', name: 'Graduate', icon: 'GR', color: 'from-rose-400 to-pink-500', description: 'Advanced scholarship' },
-  { id: 'PHD', name: 'PhD', icon: 'PhD', color: 'from-indigo-500 to-purple-600', description: 'Expert-level discourse' },
+  { id: 'PHD', name: 'PhD', icon: 'PhD', color: 'from-indigo-500 to-purple-600', description: 'Expert level discourse' },
 ]
 
 // Game modes
@@ -75,7 +75,7 @@ const gameModes = [
     icon: Gamepad2,
     color: 'from-amber-500 to-orange-600',
     bgColor: 'bg-amber-500/10',
-    features: ['Kahoot-style gameplay', 'Ghost racing mode', 'Personal records'],
+    features: ['Kahoot style gameplay', 'Ghost racing mode', 'Personal records'],
     href: '/architecture/play/flashcard'
   },
   {
@@ -85,7 +85,7 @@ const gameModes = [
     icon: HardHat,
     color: 'from-blue-500 to-indigo-600',
     bgColor: 'bg-blue-500/10',
-    features: ['Bracing & trusses', 'Foundation types', 'Load analysis', 'Multi-view learning'],
+    features: ['Bracing & trusses', 'Foundation types', 'Load analysis', 'Multiview learning'],
     href: '/architecture/structural'
   },
   {
@@ -101,11 +101,11 @@ const gameModes = [
   {
     id: 'confusion',
     name: 'Confusion Buster',
-    description: 'Study commonly confused architectural pairs with side-by-side comparisons.',
+    description: 'Study commonly confused architectural pairs with side by side comparisons.',
     icon: Brain,
     color: 'from-purple-500 to-indigo-600',
     bgColor: 'bg-purple-500/10',
-    features: ['Side-by-side comparisons', 'Key differences', 'Visual learning'],
+    features: ['Side by side comparisons', 'Key differences', 'Visual learning'],
     href: '/architecture/play/confusion'
   },
   {
@@ -130,8 +130,8 @@ const featuredCategories = [
 
 // Structural Engineering learning sets (for the dedicated mode)
 const structuralEngineeringSets = [
-  { id: 'bracing-types', name: 'Bracing Systems', description: 'Diagonal, X-bracing, chevron, BRB, and more', count: 10 },
-  { id: 'truss-types', name: 'Truss Types', description: 'King post to lattice - all major trusses', count: 12 },
+  { id: 'bracing-types', name: 'Bracing Systems', description: 'Diagonal, X bracing, chevron, BRB, and more', count: 10 },
+  { id: 'truss-types', name: 'Truss Types', description: 'King post to lattice, all major trusses', count: 12 },
   { id: 'foundation-types', name: 'Foundation Types', description: 'Spread footings to micropiles', count: 11 },
   { id: 'load-types', name: 'Load Types', description: 'Dead, live, wind, seismic, and environmental loads', count: 11 },
 ]
@@ -285,7 +285,7 @@ export default function ArchitecturePage() {
               </h2>
               <SectionDivider variant="ornate" />
               <p className="text-base text-[var(--muted-foreground)] max-w-lg mx-auto mt-3 font-light leading-relaxed">
-                We would like to host live talks on the history behind well-known buildings.
+                We would like to host live talks on the history behind well known buildings.
                 Nothing is scheduled yet. These are topics we have in mind.
               </p>
             </motion.div>
@@ -362,7 +362,7 @@ export default function ArchitecturePage() {
                   href: '/architecture/play/flashcard',
                   icon: Gamepad2,
                   title: 'Quick Game',
-                  subtitle: 'Jump into a 10-element flashcard round',
+                  subtitle: 'Jump into a 10 element flashcard round',
                   color: 'text-amber-500'
                 },
                 {
@@ -521,8 +521,8 @@ export default function ArchitecturePage() {
                 <ul className="space-y-3 mb-6">
                   {[
                     'Beat your own time records',
-                    'See your progress in real-time',
-                    'No countdown pressure - work at your pace',
+                    'See your progress in real time',
+                    'No countdown pressure, work at your pace',
                     'Track improvement over time',
                   ].map((item) => (
                     <li key={item} className="flex items-center gap-2 text-[var(--foreground)]">
@@ -626,7 +626,7 @@ export default function ArchitecturePage() {
               transition={{ delay: 0.1 }}
               className="text-base text-[var(--muted-foreground)] max-w-lg mx-auto mt-3 font-light"
             >
-              Content adapts to your knowledge level — from elementary school to PhD
+              Content adapts to your knowledge level, from elementary school to PhD
             </motion.p>
           </div>
 

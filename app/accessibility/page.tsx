@@ -78,7 +78,7 @@ export default function AccessibilityPage() {
       items: [
         'Layouts that adapt to screen size',
         'Pinch-to-zoom is not blocked',
-        'Touch-friendly buttons and menus'
+        'Touch friendly buttons and menus'
       ]
     }
   ]
@@ -105,7 +105,7 @@ export default function AccessibilityPage() {
     'NVDA (Windows)',
     'VoiceOver (macOS and iOS)',
     'TalkBack (Android)',
-    'Browser zoom and built-in reader modes'
+    'Browser zoom and built in reader modes'
   ]
 
   return (
@@ -141,7 +141,7 @@ export default function AccessibilityPage() {
                 </h2>
                 <div className="space-y-4 text-base font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Project Exodus is a small student-run project built by volunteers. We want people with
+                    Project Exodus is a small student run project built by volunteers. We want people with
                     disabilities to be able to use the site, and we try to follow common accessibility practice
                     when we build pages.
                   </p>
@@ -286,7 +286,7 @@ export default function AccessibilityPage() {
                           The architecture and structural learning games rely on drawing and dragging
                         </li>
                         <li className="list-disc">
-                          Certain user-generated content may not meet accessibility standards
+                          Certain user generated content may not meet accessibility standards
                         </li>
                         <li className="list-disc">
                           Decorative animations on some pages cannot yet be turned off from the site

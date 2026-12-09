@@ -31,15 +31,15 @@ The cycle then repeats for as long as the transition lasts. This will sound fami
         title: 'Why Long Exits Need Adaptive Management',
         content: `Several features of large, long transitions make fixed plans especially risky.
 
-**Non-linearity.** Transitions involve thresholds and feedback loops. An intervention that has little effect for years may suddenly tip a system, and a plan that assumed steady progress will be caught unprepared.
+**Nonlinearity.** Transitions involve thresholds and feedback loops. An intervention that has little effect for years may suddenly tip a system, and a plan that assumed steady progress will be caught unprepared.
 
 **Shifting landscape.** Over a decade or a generation, the landscape changes in ways no regime actor controls: prices, technologies, climate, laws and political coalitions. A plan fitted to the landscape of its first year will drift out of fit.
 
 **Reflexive actors.** People respond to transitions. Incumbents may resist, backlash may build, and those who stay may organize in new ways. Each response changes the conditions the plan assumed.
 
-**Lock-in at the new end.** The earlier lessons on lock-in showed how systems come to resist change through accumulated advantages and interdependencies. A transition that builds a new system without ongoing review can lock itself into choices that later prove poor, reproducing the very problem it set out to escape.
+**Lock in at the new end.** The earlier lessons on lock in showed how systems come to resist change through accumulated advantages and interdependencies. A transition that builds a new system without ongoing review can lock itself into choices that later prove poor, reproducing the very problem it set out to escape.
 
-**Irreversibility.** The Principle of Precaution asks practitioners to prefer reversible interventions when outcomes are uncertain. Adaptive management puts this into practice by sequencing actions so that early, reversible steps generate learning before later, harder-to-reverse commitments are made. This connects directly to the distinction between soft and hard exodus: a soft exodus that maintains some connections while building alternatives leaves room to learn and adjust that a hard exodus does not.
+**Irreversibility.** The Principle of Precaution asks practitioners to prefer reversible interventions when outcomes are uncertain. Adaptive management puts this into practice by sequencing actions so that early, reversible steps generate learning before later, harder to reverse commitments are made. This connects directly to the distinction between soft and hard exodus: a soft exodus that maintains some connections while building alternatives leaves room to learn and adjust that a hard exodus does not.
 
 In short, adaptive management is how a steward keeps a transition a managed exit rather than letting it drift toward collapse when conditions change.`
       },
@@ -57,15 +57,15 @@ The protected spaces described in transition studies as **niches** are natural s
       },
       {
         title: 'Learning That Changes Assumptions',
-        content: `Not all learning is equal. The organizational theorists Chris Argyris and Donald Schön distinguished **single-loop learning**, in which people adjust their actions to reach a goal more effectively, from **double-loop learning**, in which they question the goals and assumptions that guide those actions.
+        content: `Not all learning is equal. The organizational theorists Chris Argyris and Donald Schön distinguished **single loop learning**, in which people adjust their actions to reach a goal more effectively, from **double loop learning**, in which they question the goals and assumptions that guide those actions.
 
-In a long transition, single-loop learning asks questions like: Is the new food network reaching enough households? Is the retraining program filling its places? These questions matter, and most review cycles focus on them.
+In a long transition, single loop learning asks questions like: Is the new food network reaching enough households? Is the retraining program filling its places? These questions matter, and most review cycles focus on them.
 
-Double-loop learning asks harder questions: Was exit the right response for this part of the system, or would reform have served better? Is our picture of who depends on the old system still accurate? Have we been defining success in a way that leaves certain groups out? Are we building a new dependency rather than restoring exit capability?
+Double loop learning asks harder questions: Was exit the right response for this part of the system, or would reform have served better? Is our picture of who depends on the old system still accurate? Have we been defining success in a way that leaves certain groups out? Are we building a new dependency rather than restoring exit capability?
 
-Double-loop learning connects adaptive management back to the response spectrum. A steward who only ever adjusts tactics may keep pursuing an exit long after the signals have changed, for example after reform has become possible again, or after the alternative has shown that it cannot meet the need. Equally, a steward may discover that a transition planned as a gradual reform has reached reform exhaustion and needs to become an exit.
+Double loop learning connects adaptive management back to the response spectrum. A steward who only ever adjusts tactics may keep pursuing an exit long after the signals have changed, for example after reform has become possible again, or after the alternative has shown that it cannot meet the need. Equally, a steward may discover that a transition planned as a gradual reform has reached reform exhaustion and needs to become an exit.
 
-Building in double-loop questions takes deliberate effort, because they are uncomfortable for those who designed and championed the original plan. Scheduling them separately from routine reviews, and inviting people who were not involved in the original design to take part, makes them more likely to be asked honestly.`
+Building in double loop questions takes deliberate effort, because they are uncomfortable for those who designed and championed the original plan. Scheduling them separately from routine reviews, and inviting people who were not involved in the original design to take part, makes them more likely to be asked honestly.`
       },
       {
         title: 'Governing Adaptive Transitions',
@@ -75,11 +75,11 @@ Building in double-loop questions takes deliberate effort, because they are unco
 
 **Stability versus adaptation.** People need to plan their lives. A household that has invested in a new system, or a worker who has retrained, may be harmed if the transition changes direction suddenly. Frequent adjustment can erode trust as surely as rigid adherence to a failing plan. A common approach in practice is to distinguish commitments that are fixed for a stated period, such as support guaranteed to affected workers, from operational details that are expected to change.
 
-**Built-in review points.** Exit-enabling governance builds periodic review and course correction into institutions rather than relying on goodwill. Transition governance can use the temporary structures and sunset clauses discussed in the governance lessons, so that arrangements are revisited at set intervals.
+**Built in review points.** Exit enabling governance builds periodic review and course correction into institutions rather than relying on goodwill. Transition governance can use the temporary structures and sunset clauses discussed in the governance lessons, so that arrangements are revisited at set intervals.
 
 **Transparency about change.** When the course changes, say so and explain why. Hiding adjustments to protect the reputation of the original plan undermines both learning and trust.
 
-A widely documented example is the adaptive management program for the Glen Canyon Dam on the Colorado River in the United States, where experimental high-flow releases have been used since the 1990s to learn about effects on the river downstream, with a stakeholder group involved in reviewing results. It has been studied as an illustration both of what adaptive management can achieve and of how contested the interpretation of results can become when many interests are at stake.`
+A widely documented example is the adaptive management program for the Glen Canyon Dam on the Colorado River in the United States, where experimental high flow releases have been used since the 1990s to learn about effects on the river downstream, with a stakeholder group involved in reviewing results. It has been studied as an illustration both of what adaptive management can achieve and of how contested the interpretation of results can become when many interests are at stake.`
       },
       {
         title: 'Limits and Misuses',
@@ -91,7 +91,7 @@ A widely documented example is the adaptive management program for the Glen Cany
 
 **Monitoring is costly and easily dropped.** When budgets tighten, monitoring is often the first thing cut. Without it, adaptive management becomes ordinary management with a new name.
 
-**Learning can be captured.** Powerful actors may use the language of experimentation to delay change, endlessly calling for more evidence before acting. The response spectrum lesson noted that reform can be captured or co-opted; so can adaptive processes.
+**Learning can be captured.** Powerful actors may use the language of experimentation to delay change, endlessly calling for more evidence before acting. The response spectrum lesson noted that reform can be captured or coopted; so can adaptive processes.
 
 **Some harms cannot be undone.** The Principle of Precaution reminds us that learning by doing is not acceptable where mistakes would be irreversible and serious. In those cases, caution must come before experimentation.
 
@@ -101,9 +101,9 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
 
     keyTakeaways: [
       'Adaptive management, developed in environmental and resource management, treats actions as tests of explicit assumptions and adjusts as evidence accumulates',
-      'Long exits need it because of non-linearity, a shifting landscape, reflexive actors, new lock-in and the risk of irreversible commitments',
+      'Long exits need it because of nonlinearity, a shifting landscape, reflexive actors, new lock in and the risk of irreversible commitments',
       'Passive approaches adjust one course of action; active approaches compare several, which learns faster but raises fairness questions',
-      'Double-loop learning questions goals and assumptions, linking adaptation back to the response spectrum',
+      'Double loop learning questions goals and assumptions, linking adaptation back to the response spectrum',
       'Adaptation must be governed openly, balancing people\'s need for stability with the need to change course, and guarding against vagueness and capture'
     ],
 
@@ -129,14 +129,14 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Explains feedback, delays and non-linear behaviour, the system features that make fixed plans fail and continuous learning necessary.',
+        relevance: 'Explains feedback, delays and nonlinear behaviour, the system features that make fixed plans fail and continuous learning necessary.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
   },
   learningObjectives: [
     'Describe the origins and core cycle of adaptive management',
-    'Explain why long, large-scale exits require continuous learning and adjustment',
+    'Explain why long, large scale exits require continuous learning and adjustment',
     'Compare passive and active adaptive management and evaluate the ethical questions active approaches raise',
     'Distinguish single-loop from double-loop learning and apply both to a transition plan',
     'Design governance arrangements that allow a transition to change course openly while protecting people\'s need for stability'
@@ -145,8 +145,8 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
     { term: 'Adaptive Management', definition: 'An approach, developed in environmental and resource management and adopted as an Exodology core principle, that treats actions as tests of explicit assumptions and adjusts them as evidence accumulates.' },
     { term: 'Passive Adaptive Management', definition: 'Implementing the best available course of action and adjusting it as monitoring reveals results.' },
     { term: 'Active Adaptive Management', definition: 'Deliberately trying or varying more than one approach in order to learn faster which works.' },
-    { term: 'Double-loop Learning', definition: 'Learning that questions the goals and assumptions behind actions, not only the actions themselves (from Argyris and Schön).' },
-    { term: 'Decision Point', definition: 'A pre-agreed moment in a transition at which evidence is reviewed and a choice is made to continue, adjust or change course.' }
+    { term: 'Double loop Learning', definition: 'Learning that questions the goals and assumptions behind actions, not only the actions themselves (from Argyris and Schön).' },
+    { term: 'Decision Point', definition: 'A preagreed moment in a transition at which evidence is reviewed and a choice is made to continue, adjust or change course.' }
   ]
 }
 

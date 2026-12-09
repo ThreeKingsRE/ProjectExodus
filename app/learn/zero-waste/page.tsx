@@ -100,7 +100,7 @@ export default function ZeroWastePage() {
                       <li>• Releases toxic pollutants (dioxins, heavy metals)</li>
                       <li>• Produces <span className="font-bold">1 ton CO₂ per ton</span> waste burned</li>
                       <li>• Ash residue still requires landfilling</li>
-                      <li>• Disproportionately impacts low-income communities</li>
+                      <li>• Disproportionately impacts low income communities</li>
                     </ul>
                   </div>
 
@@ -165,7 +165,7 @@ export default function ZeroWastePage() {
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Decline single-use plastics (straws, bags, utensils)</span>
+                        <span className="text-[var(--foreground)]">Decline single use plastics (straws, bags, utensils)</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -219,7 +219,7 @@ export default function ZeroWastePage() {
                     <ul className="space-y-2">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Choose multi-purpose items over specialized gadgets</span>
+                        <span className="text-[var(--foreground)]">Choose multipurpose items over specialized gadgets</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -227,7 +227,7 @@ export default function ZeroWastePage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Borrow or rent instead of buying rarely-used items</span>
+                        <span className="text-[var(--foreground)]">Borrow or rent instead of buying rarely used items</span>
                       </li>
                     </ul>
                   </div>
@@ -253,7 +253,7 @@ export default function ZeroWastePage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Buy second-hand (saves <span className="font-bold">70% embodied energy</span>)</span>
+                        <span className="text-[var(--foreground)]">Buy second hand (saves <span className="font-bold">70% embodied energy</span>)</span>
                       </li>
                     </ul>
                     <ul className="space-y-2">
@@ -312,7 +312,7 @@ export default function ZeroWastePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <AlertCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Plastic bags (return to store drop-off)</span>
+                          <span className="text-[var(--foreground)]">Plastic bags (return to store drop off)</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <AlertCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -320,7 +320,7 @@ export default function ZeroWastePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <AlertCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Wish-cycling contaminates <span className="font-bold">25% of loads</span></span>
+                          <span className="text-[var(--foreground)]">Wish cycling contaminates <span className="font-bold">25% of loads</span></span>
                         </li>
                       </ul>
                     </div>
@@ -345,7 +345,7 @@ export default function ZeroWastePage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Creates nutrient-rich soil amendment</span>
+                          <span className="text-[var(--foreground)]">Creates nutrient rich soil amendment</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -417,7 +417,7 @@ export default function ZeroWastePage() {
       <section className="py-20 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-5xl font-black text-[var(--foreground)] mb-12 text-center">ROOM-BY-ROOM ZERO WASTE GUIDE</h2>
+            <h2 className="text-5xl font-black text-[var(--foreground)] mb-12 text-center">ROOM BY ROOM ZERO WASTE GUIDE</h2>
 
             <div className="grid md:grid-cols-2 gap-8">
               <Card className="border-4 border-theme-primary">
@@ -562,7 +562,7 @@ export default function ZeroWastePage() {
                       <ArrowRight className="w-5 h-5 text-theme-primary mt-1 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Repair instead of replace</p>
-                        <p className="text-sm text-theme-muted">Extends product life 5-10x</p>
+                        <p className="text-sm text-theme-muted">Extends product life 5 to 10x</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-3">

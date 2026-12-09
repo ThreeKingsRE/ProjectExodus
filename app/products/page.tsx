@@ -50,7 +50,7 @@ export default async function ProductsPage() {
                 <Leaf className="w-4 h-4 text-[var(--primary)]" /> Exodus score
               </span>
               <span className="inline-flex items-center gap-2">
-                <GitCompareArrows className="w-4 h-4 text-[var(--primary)]" /> Side-by-side compare
+                <GitCompareArrows className="w-4 h-4 text-[var(--primary)]" /> Side by side compare
               </span>
             </div>
           </div>

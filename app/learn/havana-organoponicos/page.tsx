@@ -143,7 +143,7 @@ export default function HavanaOrganoponicosPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <Leaf className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span><span className="font-bold">Self-sufficiency</span> reducing import dependency</span>
+                        <span><span className="font-bold">Self sufficiency</span> reducing import dependency</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <Leaf className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -173,7 +173,7 @@ export default function HavanaOrganoponicosPage() {
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[var(--primary)] to-[color-mix(in_srgb,var(--primary)_80%,black)] flex items-center justify-center">
                     <Building2 className="w-8 h-8 text-[var(--primary-foreground)]" />
                   </div>
-                  <h3 className="text-xl font-black mb-3 text-[var(--foreground)] text-center">RAISED-BED GARDENS</h3>
+                  <h3 className="text-xl font-black mb-3 text-[var(--foreground)] text-center">RAISED BED GARDENS</h3>
                   <p className="text-sm font-medium text-theme-muted text-center">
                     Built using organic matter and compost as base layers. As decomposition formed living ecosystems, the original contaminated city soil became increasingly fertile.
                   </p>
@@ -199,7 +199,7 @@ export default function HavanaOrganoponicosPage() {
                   </div>
                   <h3 className="text-xl font-black mb-3 text-[var(--foreground)] text-center">AGROECOLOGY</h3>
                   <p className="text-sm font-medium text-theme-muted text-center">
-                    Biological pest control for aphids, crop rotation techniques to protect plants. Chemical-free methods ensured successful harvests and healthy soil.
+                    Biological pest control for aphids, crop rotation techniques to protect plants. Chemical free methods ensured successful harvests and healthy soil.
                   </p>
                 </CardContent>
               </Card>
@@ -288,7 +288,7 @@ export default function HavanaOrganoponicosPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-primary">Initial Phase (1990s)</h3>
                   <div className="space-y-3 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-theme-primary">Government-led:</span> Ministry of Agriculture (MINAGRI) coordinated response
+                      <span className="font-bold text-theme-primary">Government led:</span> Ministry of Agriculture (MINAGRI) coordinated response
                     </p>
                     <p>
                       <span className="font-bold text-theme-primary">State provided:</span> Land access, infrastructure, technical support
@@ -308,16 +308,16 @@ export default function HavanaOrganoponicosPage() {
                   <h3 className="text-2xl font-black mb-4 text-theme-accent">Evolved Model (2000s+)</h3>
                   <div className="space-y-3 text-base font-medium text-theme-muted">
                     <p>
-                      <span className="font-bold text-theme-accent">Decentralized:</span> State-managed, cooperative, and private gardens
+                      <span className="font-bold text-theme-accent">Decentralized:</span> State managed, cooperative, and private gardens
                     </p>
                     <p>
-                      <span className="font-bold text-theme-accent">Self-sustaining:</span> Small cooperatives sell directly to consumers/markets
+                      <span className="font-bold text-theme-accent">Self sustaining:</span> Small cooperatives sell directly to consumers/markets
                     </p>
                     <p>
                       <span className="font-bold text-theme-accent">Low external inputs:</span> Recycling organic waste makes farms economically viable
                     </p>
                     <p>
-                      <span className="font-bold text-theme-accent">Community-based:</span> Shared responsibility and sustainable resource management
+                      <span className="font-bold text-theme-accent">Community based:</span> Shared responsibility and sustainable resource management
                     </p>
                   </div>
                 </CardContent>
@@ -377,7 +377,7 @@ export default function HavanaOrganoponicosPage() {
                 <h3 className="text-3xl font-black mb-6 text-theme-primary">Case Study: Rochester, NY Adaptation</h3>
                 <div className="space-y-4 text-base font-medium text-theme-muted">
                   <p>
-                    Both Rochester and Havana share post-industrial landscapes with <span className="font-bold text-[var(--foreground)]">vacant lots, underused land, and food insecurity</span> in low-income neighborhoods, making urban agriculture a relevant tool for community revitalization.
+                    Both Rochester and Havana share postindustrial landscapes with <span className="font-bold text-[var(--foreground)]">vacant lots, underused land, and food insecurity</span> in low income neighborhoods, making urban agriculture a relevant tool for community revitalization.
                   </p>
                   <div className="grid md:grid-cols-2 gap-6 mt-6">
                     <div>
@@ -406,11 +406,11 @@ export default function HavanaOrganoponicosPage() {
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <Heart className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span>Community-driven, low-cost structure</span>
+                          <span>Community driven, low cost structure</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Heart className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span>Ecologically sustainable closed-loop systems</span>
+                          <span>Ecologically sustainable closed loop systems</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Heart className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -449,7 +449,7 @@ export default function HavanaOrganoponicosPage() {
                     <h3 className="text-xl font-black text-theme-primary">COMMUNITY</h3>
                   </div>
                   <p className="text-sm font-medium text-theme-muted text-center">
-                    <span className="font-bold">Regenerative Design</span> - Long-term economic, educational, and social benefits achieved
+                    <span className="font-bold">Regenerative Design</span>: long term economic, educational, and social benefits achieved
                   </p>
                 </CardContent>
               </Card>
@@ -526,7 +526,7 @@ export default function HavanaOrganoponicosPage() {
                 </div>
                 <div className="space-y-6 text-lg font-medium text-theme-muted leading-relaxed">
                   <p>
-                    Havana&apos;s organopónicos show how a city can <span className="font-bold text-[var(--foreground)]">grow a real share of its own vegetables</span> when it has to. What began as an emergency response became a long-term part of the city&apos;s food system.
+                    Havana&apos;s organopónicos show how a city can <span className="font-bold text-[var(--foreground)]">grow a real share of its own vegetables</span> when it has to. What began as an emergency response became a long term part of the city&apos;s food system.
                   </p>
                   <p>
                     It relied on <span className="font-bold text-[var(--foreground)]">state support, cooperatives, organic methods and local labor</span>. Other cities studying it face different conditions, so the methods need adapting rather than copying.
@@ -558,7 +558,7 @@ export default function HavanaOrganoponicosPage() {
                 {
                   title: "Urban Agriculture in Havana: Evidence from Empirical Research",
                   author: "Górna, Ada, and Krzysztof Górny",
-                  organization: "Miscellanea Geographica – Regional Studies on Development 24, no. 2",
+                  organization: "Miscellanea Geographica, Regional Studies on Development 24, no. 2",
                   year: 2020,
                   url: "https://doi.org/10.2478/mgrsd-2020-0012"
                 },
@@ -570,7 +570,7 @@ export default function HavanaOrganoponicosPage() {
                   url: "https://use.metropolis.org/case-studies/food-security-through-urban-agriculture-in-havana-cuba"
                 },
                 {
-                  title: "Urban Farm-Fed Cities: Lessons from Cuba's Organopónicos",
+                  title: "Urban Farm Fed Cities: Lessons from Cuba's Organopónicos",
                   author: "SAGE Magazine",
                   organization: "SAGE Magazine",
                   year: 2018,

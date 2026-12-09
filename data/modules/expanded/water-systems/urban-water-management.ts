@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 <p>Cities concentrate people, buildings and pavement, which transforms the natural water cycle. Traditional urban water management treated supply, wastewater and drainage as separate engineering problems, each solved with pipes and plants. Modern integrated urban water management treats them as one system, looking for solutions that save money, reduce pollution and make cities more resilient.</p>
 
 <h3>How Cities Change the Water Cycle</h3>
-<p>When land is urbanized, impervious surfaces replace soil and vegetation. Less rain infiltrates, so groundwater recharge falls. More rain becomes runoff, which arrives at streams faster and in larger peaks, causing flooding and erosion. Runoff also picks up oil, metals, litter and fertilizer. Meanwhile, cities import water from distant sources and export wastewater, creating a linear system that is energy-intensive and vulnerable to drought.</p>
+<p>When land is urbanized, impervious surfaces replace soil and vegetation. Less rain infiltrates, so groundwater recharge falls. More rain becomes runoff, which arrives at streams faster and in larger peaks, causing flooding and erosion. Runoff also picks up oil, metals, litter and fertilizer. Meanwhile, cities import water from distant sources and export wastewater, creating a linear system that is energy intensive and vulnerable to drought.</p>
 
 <h3>Key Terms</h3>
 <ul>
@@ -87,7 +87,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Green infrastructure:</strong> using plants, soils and natural processes to manage stormwater and provide other benefits</li>
 <li><strong>Gray infrastructure:</strong> conventional engineered systems such as pipes, tanks, culverts and treatment plants</li>
 <li><strong>Combined sewer overflow:</strong> a discharge of untreated sewage and stormwater when a combined system exceeds capacity during storms</li>
-<li><strong>Non-revenue water:</strong> water that is produced but lost to leaks, theft or metering errors before billing</li>
+<li><strong>Nonrevenue water:</strong> water that is produced but lost to leaks, theft or metering errors before billing</li>
 <li><strong>Urban heat island:</strong> the tendency of cities to be warmer than surrounding areas, which vegetation and water can help reduce</li>
 </ul>
 
@@ -98,12 +98,12 @@ const expansion: ModuleExpansion = {
 <tr><td>Examples</td><td>Storm pipes, deep tunnels, concrete channels</td><td>Rain gardens, bioswales, green roofs, permeable pavement, street trees</td></tr>
 <tr><td>Main function</td><td>Move water away quickly</td><td>Slow, soak and filter water near where it falls</td></tr>
 <tr><td>Extra benefits</td><td>Reliable, well understood</td><td>Shade, habitat, cooler streets, groundwater recharge</td></tr>
-<tr><td>Challenges</td><td>Expensive, single-purpose</td><td>Needs space, ongoing maintenance and community care</td></tr>
+<tr><td>Challenges</td><td>Expensive, single purpose</td><td>Needs space, ongoing maintenance and community care</td></tr>
 </tbody>
 </table>
 <p>Most cities use a blend. Green infrastructure reduces the volume reaching pipes, so gray systems can be smaller or overflow less often.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ul>
 <li>Cities with combined sewers have built large storage tunnels while also adding green infrastructure to cut overflows.</li>
 <li>Some arid cities recycle treated wastewater for irrigation, industry or even drinking water after advanced treatment.</li>
@@ -111,7 +111,7 @@ const expansion: ModuleExpansion = {
 <li>Rainwater harvesting on buildings supplies toilet flushing and landscape watering.</li>
 </ul>
 
-<h3>Trade-offs</h3>
+<h3>Trade offs</h3>
 <p>Every option has costs. Deep tunnels are expensive but reliable. Green infrastructure spreads across neighborhoods and depends on maintenance. Recycled water requires public trust. Integrated planning helps compare options fairly, including benefits that do not show up on a water bill, like cooler summers and better parks.</p>
 
 <h3>What You Can Do</h3>
@@ -128,11 +128,11 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Combined sewer:</strong> a single pipe network carrying both sanitary sewage and stormwater to treatment, prone to overflow in heavy rain</li>
-<li><strong>Asset management:</strong> a systematic approach to operating, maintaining, renewing and replacing infrastructure at the lowest life-cycle cost for a target service level</li>
+<li><strong>Asset management:</strong> a systematic approach to operating, maintaining, renewing and replacing infrastructure at the lowest life cycle cost for a target service level</li>
 <li><strong>Level of service:</strong> the defined quality, reliability and performance a utility commits to provide to customers</li>
 <li><strong>Infiltration and inflow:</strong> groundwater and stormwater that enter sanitary sewers through cracks and improper connections, consuming capacity</li>
 <li><strong>One Water:</strong> a planning philosophy that manages all water, including drinking water, wastewater and stormwater, as one resource</li>
-<li><strong>Water balance:</strong> an accounting of all inputs, outputs and losses in a system, used to quantify non-revenue water</li>
+<li><strong>Water balance:</strong> an accounting of all inputs, outputs and losses in a system, used to quantify nonrevenue water</li>
 </ul>
 
 <h3>System Components and Failure Modes</h3>
@@ -156,7 +156,7 @@ const expansion: ModuleExpansion = {
 <h3>Performance Metrics</h3>
 <ul>
 <li>Main breaks per length of pipe per year</li>
-<li>Non-revenue water as a share of production or per connection</li>
+<li>Nonrevenue water as a share of production or per connection</li>
 <li>Number and volume of sewer overflows</li>
 <li>Compliance with drinking water and discharge standards</li>
 <li>Energy use per unit of water delivered and treated</li>
@@ -167,22 +167,22 @@ const expansion: ModuleExpansion = {
 <li>Build an inventory of assets with age, material, condition and criticality.</li>
 <li>Define levels of service with stakeholders.</li>
 <li>Score risk for each asset and prioritize renewal.</li>
-<li>Compare gray, green and demand-side options on life-cycle cost.</li>
-<li>Develop a long-term financial plan that funds renewal sustainably.</li>
+<li>Compare gray, green and demand side options on life cycle cost.</li>
+<li>Develop a long term financial plan that funds renewal sustainably.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Water Utility Management, Rates and Resilience</h2>
-<p>Urban water services are delivered by utilities that are capital-intensive, often natural monopolies, and subject to health, environmental and economic regulation. Graduate-level analysis focuses on how utilities are governed and financed, how rates are designed to balance competing goals, and how systems are made resilient to shocks. This lesson examines these institutional and economic dimensions.</p>
+<p>Urban water services are delivered by utilities that are capital intensive, often natural monopolies, and subject to health, environmental and economic regulation. Graduate level analysis focuses on how utilities are governed and financed, how rates are designed to balance competing goals, and how systems are made resilient to shocks. This lesson examines these institutional and economic dimensions.</p>
 
 <h3>Utility Governance Models</h3>
 <ul>
 <li><strong>Natural monopoly:</strong> an industry where one network provider can serve a market at lower cost than competitors, justifying regulation</li>
 <li><strong>Cost of service:</strong> the total revenue a utility needs to cover operations, maintenance, debt service and capital renewal</li>
 <li><strong>Increasing block rate:</strong> a tariff where the price per unit rises as consumption crosses defined thresholds</li>
-<li><strong>Affordability program:</strong> a discount, credit or assistance scheme that keeps essential water service affordable for low-income customers</li>
+<li><strong>Affordability program:</strong> a discount, credit or assistance scheme that keeps essential water service affordable for low income customers</li>
 <li><strong>System resilience:</strong> the ability of a water system to anticipate, absorb, recover from and adapt to disruptions</li>
-<li><strong>Consent decree:</strong> a court-supervised agreement requiring a utility to fix violations, often sewer overflows, on a set schedule</li>
+<li><strong>Consent decree:</strong> a court supervised agreement requiring a utility to fix violations, often sewer overflows, on a set schedule</li>
 </ul>
 <p>Utilities may be municipal departments, independent public authorities, cooperatives or private companies under concession or regulated ownership. Each model distributes risk, accountability and access to capital differently. Public ownership can access low-cost municipal bonds; private participation may bring operational expertise but raises questions about accountability and pricing.</p>
 
@@ -192,18 +192,18 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Rate structure</th><th>Advantages</th><th>Drawbacks</th></tr></thead>
 <tbody>
 <tr><td>Uniform volumetric</td><td>Simple, understandable</td><td>Weak signal for high discretionary use</td></tr>
-<tr><td>Increasing block</td><td>Targets outdoor and discretionary use</td><td>Can penalize large low-income households</td></tr>
+<tr><td>Increasing block</td><td>Targets outdoor and discretionary use</td><td>Can penalize large low income households</td></tr>
 <tr><td>Seasonal or drought surcharge</td><td>Reflects scarcity timing</td><td>Revenue volatility, complexity</td></tr>
-<tr><td>Budget-based</td><td>Tailors allocations to household size and landscape</td><td>Data-intensive to administer</td></tr>
+<tr><td>Budget based</td><td>Tailors allocations to household size and landscape</td><td>Data-intensive to administer</td></tr>
 </tbody>
 </table>
 <p>Affordability is a growing concern as renewal needs push rates up. Many places restrict how utility revenue can fund customer assistance, so programs often rely on separate funding or partnerships.</p>
 
 <h3>Resilience Planning</h3>
-<p>Threats include drought, floods, heat, earthquakes, cyberattacks, power outages and contamination events. Resilience strategies combine redundancy (multiple sources and connected pressure zones), robustness (seismic-resistant pipe), rapid recovery (emergency interconnections, backup power, mutual aid agreements) and adaptability (diversified portfolios including reuse and stormwater capture).</p>
+<p>Threats include drought, floods, heat, earthquakes, cyberattacks, power outages and contamination events. Resilience strategies combine redundancy (multiple sources and connected pressure zones), robustness (seismic resistant pipe), rapid recovery (emergency interconnections, backup power, mutual aid agreements) and adaptability (diversified portfolios including reuse and stormwater capture).</p>
 
 <h3>Institutional Barriers</h3>
-<p>Separate departments for water, sewer, streets and parks often prevent integrated solutions like green streets. Rate-setting can be politically constrained, deferring maintenance. Regulatory frameworks may favor proven gray infrastructure over distributed solutions with uncertain performance. Fragmentation into many small utilities limits technical capacity, while regionalization raises governance questions.</p>
+<p>Separate departments for water, sewer, streets and parks often prevent integrated solutions like green streets. Rate setting can be politically constrained, deferring maintenance. Regulatory frameworks may favor proven gray infrastructure over distributed solutions with uncertain performance. Fragmentation into many small utilities limits technical capacity, while regionalization raises governance questions.</p>
 
 <h3>Equity in Urban Water</h3>
 <p>Service quality, lead service lines, flooding exposure and shutoff policies often fall unequally along income and racial lines. Equitable management includes prioritizing replacement in underserved areas, transparent shutoff protections and meaningful community engagement in capital planning.</p>
@@ -219,16 +219,16 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Urban Water Sustainability</h2>
-<p>Urban water research asks how cities can transition from centralized, linear systems toward configurations that are resource-efficient, resilient and just. The field draws on urban hydrology, systems engineering, industrial ecology and socio-technical transitions theory. This lesson surveys modeling methods, debates over centralization and open research directions.</p>
+<p>Urban water research asks how cities can transition from centralized, linear systems toward configurations that are resource efficient, resilient and just. The field draws on urban hydrology, systems engineering, industrial ecology and socio technical transitions theory. This lesson surveys modeling methods, debates over centralization and open research directions.</p>
 
 <h3>Urban Hydrology</h3>
-<p>Urbanization alters runoff volume, peak timing, baseflow and water quality, a cluster of effects often called the urban stream syndrome. Research seeks to quantify how distributed green infrastructure restores hydrologic function at catchment scale, a question complicated by heterogeneous soils, maintenance variability and limited long-term monitoring. Non-stationary rainfall under climate change undermines design standards based on historical intensity-duration-frequency curves.</p>
+<p>Urbanization alters runoff volume, peak timing, baseflow and water quality, a cluster of effects often called the urban stream syndrome. Research seeks to quantify how distributed green infrastructure restores hydrologic function at catchment scale, a question complicated by heterogeneous soils, maintenance variability and limited long term monitoring. Nonstationary rainfall under climate change undermines design standards based on historical intensity duration frequency curves.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Urban water metabolism:</strong> an analytical framing that quantifies flows of water, energy and materials through a city as an ecosystem would be studied</li>
 <li><strong>Decentralized system:</strong> water, wastewater or stormwater infrastructure that operates at building, block or neighborhood scale rather than citywide</li>
-<li><strong>Socio-technical transition:</strong> a long-term shift in which technologies, institutions, practices and cultural meanings change together</li>
+<li><strong>Socio technical transition:</strong> a long term shift in which technologies, institutions, practices and cultural meanings change together</li>
 <li><strong>Path dependence:</strong> the tendency of past infrastructure and institutional choices to constrain future options</li>
 <li><strong>Water sensitive city:</strong> a vision of urban form in which water management supports livability, ecology and resilience</li>
 <li><strong>Hydraulic model:</strong> a computational representation of flows and pressures in pipe networks used to simulate system behavior</li>
@@ -240,28 +240,28 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Hydraulic and hydrologic network models</td><td>Simulate pressure, flow, overflow and flooding</td><td>Calibration data scarce; computationally heavy at fine scales</td></tr>
 <tr><td>Urban metabolism accounting</td><td>Quantifies stocks, flows and efficiency</td><td>Boundary choices strongly shape results</td></tr>
-<tr><td>Life-cycle and cost assessment</td><td>Compares centralized and decentralized options</td><td>Sensitive to assumptions about scale and maintenance</td></tr>
-<tr><td>Agent-based and socio-hydrological models</td><td>Represents household adoption and feedbacks</td><td>Validation difficult</td></tr>
-<tr><td>Digital twins</td><td>Real-time operation using sensor data</td><td>Data integration, cybersecurity and cost</td></tr>
+<tr><td>Life cycle and cost assessment</td><td>Compares centralized and decentralized options</td><td>Sensitive to assumptions about scale and maintenance</td></tr>
+<tr><td>Agent based and socio hydrological models</td><td>Represents household adoption and feedbacks</td><td>Validation difficult</td></tr>
+<tr><td>Digital twins</td><td>Real time operation using sensor data</td><td>Data integration, cybersecurity and cost</td></tr>
 </tbody>
 </table>
 
 <h3>Centralized Versus Decentralized</h3>
-<p>Centralized systems benefit from economies of scale in treatment and professional operation, but distribution and collection networks dominate cost and lock cities into specific configurations. Decentralized and hybrid systems, such as building-scale reuse or neighborhood stormwater harvesting, may reduce conveyance costs and enable fit-for-purpose quality, but they shift operational responsibility and raise public health oversight questions. Evidence suggests optimal scale depends on density, topography and existing assets, and that hybrid configurations are often favored. Lower flows in centralized sewers from decentralized reuse can create new problems such as solids deposition and odor.</p>
+<p>Centralized systems benefit from economies of scale in treatment and professional operation, but distribution and collection networks dominate cost and lock cities into specific configurations. Decentralized and hybrid systems, such as building scale reuse or neighborhood stormwater harvesting, may reduce conveyance costs and enable fit for purpose quality, but they shift operational responsibility and raise public health oversight questions. Evidence suggests optimal scale depends on density, topography and existing assets, and that hybrid configurations are often favored. Lower flows in centralized sewers from decentralized reuse can create new problems such as solids deposition and odor.</p>
 
 <h3>Contested Questions</h3>
-<p>Debates include how to value co-benefits of green infrastructure in decision-making, whether decentralization fragments accountability, how to manage risks in potable reuse, and whether infrastructure-led greening displaces long-term residents. Scholars also contest whether transitions are best driven by technical niches, regulatory change or community movements.</p>
+<p>Debates include how to value cobenefits of green infrastructure in decision making, whether decentralization fragments accountability, how to manage risks in potable reuse, and whether infrastructure led greening displaces long term residents. Scholars also contest whether transitions are best driven by technical niches, regulatory change or community movements.</p>
 
 <h3>Transitions and Governance</h3>
-<p>Transitions research uses multi-level perspectives to explain why innovations remain niche despite advantages: entrenched regimes, sunk costs, professional norms and regulation built around centralized models. Experiments, demonstration projects and boundary organizations can help, but scaling them requires changes in finance, standards and capacity.</p>
+<p>Transitions research uses multilevel perspectives to explain why innovations remain niche despite advantages: entrenched regimes, sunk costs, professional norms and regulation built around centralized models. Experiments, demonstration projects and boundary organizations can help, but scaling them requires changes in finance, standards and capacity.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term catchment-scale monitoring of distributed green infrastructure performance.</li>
-<li>Design standards that account for non-stationary rainfall extremes.</li>
-<li>Optimization of hybrid centralized-decentralized configurations including network effects.</li>
+<li>Long term catchment scale monitoring of distributed green infrastructure performance.</li>
+<li>Design standards that account for nonstationary rainfall extremes.</li>
+<li>Optimization of hybrid centralized decentralized configurations including network effects.</li>
 <li>Integrating justice and displacement risks into urban water planning models.</li>
-<li>Cyber-physical security and governance of data-intensive digital twins.</li>
+<li>Cyber physical security and governance of data intensive digital twins.</li>
 </ol>
 `,
       },
@@ -301,7 +301,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What should you NOT flush down the toilet?',
         MIDDLE_SCHOOL: 'Why do cities flood more easily than forests?',
-        HIGH_SCHOOL: 'What is non-revenue water?',
+        HIGH_SCHOOL: 'What is nonrevenue water?',
         UNDERGRADUATE: 'What is infiltration and inflow?',
         GRADUATE: 'What is a drawback of high fixed charges in rate design?',
         PHD: 'What is a known problem when decentralized reuse lowers flows in centralized sewers?',
@@ -318,7 +318,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Only pee, poop and toilet paper should be flushed. Wipes and toys block pipes.',
         MIDDLE_SCHOOL: 'Roads and roofs make rain run off quickly into drains instead of soaking in.',
-        HIGH_SCHOOL: 'Non-revenue water is lost or unbilled water, often from leaking pipes.',
+        HIGH_SCHOOL: 'Nonrevenue water is lost or unbilled water, often from leaking pipes.',
         UNDERGRADUATE: 'Unwanted water entering sewers uses up capacity and can cause overflows.',
         GRADUATE: 'High fixed charges stabilize revenue but reduce the payoff from using less water.',
         PHD: 'Lower flows can let solids settle in pipes, causing blockages and odors.',
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Water stored high up flows down with enough push to reach every tap.',
         MIDDLE_SCHOOL: 'Runoff is rain that flows across surfaces, often into street drains.',
         HIGH_SCHOOL: 'Overflows send untreated mixed water into rivers during heavy storms.',
-        UNDERGRADUATE: 'Risk-based ranking weighs how likely a failure is and how bad it would be.',
+        UNDERGRADUATE: 'Risk based ranking weighs how likely a failure is and how bad it would be.',
         GRADUATE: 'Resilience covers preparing for, absorbing and recovering from shocks.',
         PHD: 'If rainfall extremes are changing, past records no longer reliably describe future design storms.',
       },
@@ -367,7 +367,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Only one person may use water', 'There is only one pipe in a city', 'Using one bottle of water per day', 'Planning supply, wastewater and stormwater together as one connected resource'],
         HIGH_SCHOOL: ['It makes pipes longer', 'It paints pipes green', 'It replaces all treatment plants', 'It reduces the volume reaching pipes, so overflows happen less often'],
         UNDERGRADUATE: ['A gap between two pipes', 'Extra money left over each year', 'A break in the rainy season', 'Many aging assets needing replacement while past funding fell short'],
-        GRADUATE: ['A voluntary customer survey', 'A rate discount for seniors', 'A new type of pipe', 'A court-supervised agreement requiring a utility to fix violations on a schedule'],
+        GRADUATE: ['A voluntary customer survey', 'A rate discount for seniors', 'A new type of pipe', 'A court supervised agreement requiring a utility to fix violations on a schedule'],
         PHD: ['Water always follows the shortest path', 'Pipes must follow roads', 'Rivers change their paths yearly', 'Past infrastructure and institutional choices constrain future options'],
       },
       correctIndex: 3,
@@ -395,7 +395,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A hard surface like a road or roof that water cannot soak into', 'A soft lawn', 'A sandy beach', 'A forest floor'],
         HIGH_SCHOOL: ['A rain garden that soaks up stormwater', 'A deep concrete tunnel', 'A steel water main', 'A pumping station'],
         UNDERGRADUATE: ['The defined quality, reliability and performance a utility commits to provide', 'The floor of a treatment plant', 'The height of a water tower', 'The number of employees'],
-        GRADUATE: ['They can penalize large low-income households', 'They are too simple', 'They encourage outdoor watering', 'They lower all bills'],
+        GRADUATE: ['They can penalize large low income households', 'They are too simple', 'They encourage outdoor watering', 'They lower all bills'],
         PHD: ['Optimal scale depends on density, topography and existing assets', 'Centralized systems have no benefits', 'Decentralized systems need no oversight', 'Hybrid systems use no pipes'],
       },
       correctIndex: 0,

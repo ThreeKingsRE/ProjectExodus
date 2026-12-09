@@ -58,7 +58,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Photovoltaic cell:</strong> a thin layer of material that turns sunlight directly into electricity</li>
 <li><strong>Inverter:</strong> a device that changes direct current into alternating current</li>
 <li><strong>Solar thermal:</strong> using the sun's heat to warm water or air instead of making electricity</li>
-<li><strong>Ground-source heat pump:</strong> a system that uses the steady temperature underground to heat and cool a building</li>
+<li><strong>Ground source heat pump:</strong> a system that uses the steady temperature underground to heat and cool a building</li>
 <li><strong>Net metering:</strong> an arrangement where a building gets credit for extra electricity it sends to the grid</li>
 </ul>
 
@@ -69,7 +69,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Solar panels</td><td>Electricity</td><td>Sunny roofs with little shade</td></tr>
 <tr><td>Solar thermal collectors</td><td>Hot water</td><td>Buildings that use lots of hot water</td></tr>
 <tr><td>Small wind turbine</td><td>Electricity</td><td>Open, windy sites away from tall obstacles</td></tr>
-<tr><td>Ground-source heat pump</td><td>Heating and cooling</td><td>There is space to place pipes underground</td></tr>
+<tr><td>Ground source heat pump</td><td>Heating and cooling</td><td>There is space to place pipes underground</td></tr>
 </tbody>
 </table>
 
@@ -78,21 +78,21 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Building Renewables: Photovoltaics, Solar Thermal, Ground Heat and Small Wind</h2>
-<p>On-site renewable energy turns buildings from passive consumers into active parts of the energy system. The main technologies are photovoltaics, solar thermal collectors, ground-coupled heat pumps and, in limited cases, small wind turbines. Each has different physics, costs and site requirements, and the best choice depends on climate, building type and how energy is used.</p>
+<p>On site renewable energy turns buildings from passive consumers into active parts of the energy system. The main technologies are photovoltaics, solar thermal collectors, ground coupled heat pumps and, in limited cases, small wind turbines. Each has different physics, costs and site requirements, and the best choice depends on climate, building type and how energy is used.</p>
 
 <h3>Photovoltaics: Added or Integrated</h3>
-<p>Photovoltaic modules can be mounted on top of a roof or built into the building itself. <em>Building-integrated photovoltaics</em> (BIPV) replace ordinary materials such as roof tiles, cladding or glass with products that generate electricity. Integration can save material and improve appearance, but integrated modules often run hotter, because they have less air behind them, and that slightly lowers their efficiency.</p>
+<p>Photovoltaic modules can be mounted on top of a roof or built into the building itself. <em>Building integrated photovoltaics</em> (BIPV) replace ordinary materials such as roof tiles, cladding or glass with products that generate electricity. Integration can save material and improve appearance, but integrated modules often run hotter, because they have less air behind them, and that slightly lowers their efficiency.</p>
 <ul>
-<li><strong>Building-integrated photovoltaics:</strong> solar-generating products that replace conventional roofing, facade or glazing materials</li>
+<li><strong>Building integrated photovoltaics:</strong> solar generating products that replace conventional roofing, facade or glazing materials</li>
 <li><strong>Capacity factor:</strong> actual energy produced over a period divided by what the system would produce running at full power the whole time</li>
 <li><strong>Solar fraction:</strong> the share of a building's hot water or heating demand supplied by solar thermal</li>
 <li><strong>Coefficient of performance:</strong> the ratio of heat delivered by a heat pump to the electricity it uses</li>
-<li><strong>Borehole:</strong> a deep, narrow hole drilled to hold the pipe loops of a ground-source heat pump</li>
+<li><strong>Borehole:</strong> a deep, narrow hole drilled to hold the pipe loops of a ground source heat pump</li>
 <li><strong>Turbulence:</strong> chaotic, gusty airflow around buildings that reduces wind turbine output and increases wear</li>
 </ul>
 
 <h3>Solar Thermal and Ground Heat</h3>
-<p>Solar thermal collectors come in two common types: flat-plate collectors and evacuated tubes, which reduce heat loss using a vacuum. They are efficient at converting sunlight into heat but need storage and have a supply mismatch: most sun in summer, most heating demand in winter. Ground-source heat pumps circulate fluid through buried loops, using stable underground temperatures to move heat efficiently. They are not generators, but they deliver several units of heat for each unit of electricity, making them a key partner to on-site electricity.</p>
+<p>Solar thermal collectors come in two common types: flat plate collectors and evacuated tubes, which reduce heat loss using a vacuum. They are efficient at converting sunlight into heat but need storage and have a supply mismatch: most sun in summer, most heating demand in winter. Ground source heat pumps circulate fluid through buried loops, using stable underground temperatures to move heat efficiently. They are not generators, but they deliver several units of heat for each unit of electricity, making them a key partner to on site electricity.</p>
 
 <h3>Comparing the Options</h3>
 <table>
@@ -101,7 +101,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Rooftop PV</td><td>Modular, falling costs, low maintenance</td><td>Output only in daylight; limited by roof area</td></tr>
 <tr><td>BIPV facades</td><td>Uses walls and replaces materials</td><td>Vertical surfaces receive less sun; higher cost</td></tr>
 <tr><td>Solar thermal</td><td>High conversion of sunlight to heat</td><td>Seasonal mismatch; plumbing and maintenance</td></tr>
-<tr><td>Ground-source heat pump</td><td>Very efficient heating and cooling</td><td>High drilling or trenching cost</td></tr>
+<tr><td>Ground source heat pump</td><td>Very efficient heating and cooling</td><td>High drilling or trenching cost</td></tr>
 <tr><td>Small wind</td><td>Can produce at night and in winter</td><td>Poor output in turbulent urban settings</td></tr>
 </tbody>
 </table>
@@ -109,45 +109,45 @@ const expansion: ModuleExpansion = {
 <h3>Why Urban Wind Usually Disappoints</h3>
 <p>Wind power rises steeply with wind speed, so small drops in speed cause large drops in power. Around buildings, wind is slowed and made turbulent by surrounding structures. As a result, small turbines mounted on city rooftops often produce far less than advertised. Open rural sites, or tall towers away from obstacles, are much better.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Schools pairing rooftop PV with heat pumps and efficient lighting.</li>
 <li>Apartment buildings using solar thermal to preheat domestic hot water.</li>
-<li>Campuses with shared ground-source loops serving several buildings.</li>
+<li>Campuses with shared ground source loops serving several buildings.</li>
 <li>Community solar projects that let renters buy into shared arrays.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Sizing, Integration and Economics of Building Renewables</h2>
-<p>Deciding how much renewable capacity a building should host, and of which type, requires matching resource availability to energy demand in both quantity and timing, then testing the economics. This lesson develops the analytical tools for sizing systems, assessing load matching, integrating storage and evaluating cost-effectiveness.</p>
+<p>Deciding how much renewable capacity a building should host, and of which type, requires matching resource availability to energy demand in both quantity and timing, then testing the economics. This lesson develops the analytical tools for sizing systems, assessing load matching, integrating storage and evaluating cost effectiveness.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Load profile:</strong> how a building's energy demand changes hour by hour and season by season</li>
 <li><strong>Load matching:</strong> the degree to which on-site generation occurs at the same time as the building's energy use</li>
-<li><strong>Self-consumption:</strong> the share of on-site generation used directly by the building rather than exported</li>
-<li><strong>Self-sufficiency:</strong> the share of the building's demand met by its own generation</li>
+<li><strong>Self consumption:</strong> the share of on site generation used directly by the building rather than exported</li>
+<li><strong>Self sufficiency:</strong> the share of the building's demand met by its own generation</li>
 <li><strong>Levelized cost of energy:</strong> the lifetime cost of a system divided by the lifetime energy it produces</li>
 <li><strong>Specific yield:</strong> annual energy produced per unit of installed capacity, which reflects local sunshine and system losses</li>
 </ul>
 
 <h3>Estimating Output in Words</h3>
-<p>Annual photovoltaic output roughly equals installed capacity multiplied by the local specific yield, which depends on sunshine, tilt, orientation, shading, temperature and system losses such as inverter and wiring losses. A sunny, low-latitude site can produce substantially more per unit of capacity than a cloudy high-latitude site. Shading on even part of an array can reduce output disproportionately unless the system uses optimizers or microinverters.</p>
+<p>Annual photovoltaic output roughly equals installed capacity multiplied by the local specific yield, which depends on sunshine, tilt, orientation, shading, temperature and system losses such as inverter and wiring losses. A sunny, low latitude site can produce substantially more per unit of capacity than a cloudy high latitude site. Shading on even part of an array can reduce output disproportionately unless the system uses optimizers or microinverters.</p>
 
 <h3>Load Matching and Storage</h3>
-<p>An office's daytime demand often aligns reasonably well with solar generation, whereas a home's evening peak does not. Increasing array size raises self-sufficiency but lowers self-consumption, because more of the extra output is exported at midday. Batteries raise self-consumption by shifting midday surplus to evening, while thermal storage, such as hot water tanks or pre-cooling the building, can do the same at lower cost.</p>
+<p>An office's daytime demand often aligns reasonably well with solar generation, whereas a home's evening peak does not. Increasing array size raises self sufficiency but lowers self consumption, because more of the extra output is exported at midday. Batteries raise self consumption by shifting midday surplus to evening, while thermal storage, such as hot water tanks or precooling the building, can do the same at lower cost.</p>
 <table>
 <thead><tr><th>Storage option</th><th>What it shifts</th><th>Typical role</th></tr></thead>
 <tbody>
 <tr><td>Battery</td><td>Electricity</td><td>Evening use, backup power, peak shaving</td></tr>
 <tr><td>Hot water tank</td><td>Heat from solar thermal or heat pump</td><td>Daily hot water and heating shifts</td></tr>
-<tr><td>Building thermal mass</td><td>Heating or cooling</td><td>Pre-heating or pre-cooling a few hours ahead</td></tr>
+<tr><td>Building thermal mass</td><td>Heating or cooling</td><td>Preheating or precooling a few hours ahead</td></tr>
 <tr><td>Ice or chilled water storage</td><td>Cooling</td><td>Shifting cooling demand away from peak hours</td></tr>
 </tbody>
 </table>
 
 <h3>Economic Analysis</h3>
-<p>The value of on-site generation depends on what it displaces. Electricity used on site avoids retail prices, while exported electricity may be credited at retail, wholesale or a fixed export rate depending on local rules. When export credit is low, systems sized for self-consumption or paired with storage tend to perform better economically. Analysts compare levelized cost with avoided costs, include incentives and degradation, and run sensitivity analysis on prices and discount rates.</p>
+<p>The value of on site generation depends on what it displaces. Electricity used on site avoids retail prices, while exported electricity may be credited at retail, wholesale or a fixed export rate depending on local rules. When export credit is low, systems sized for self consumption or paired with storage tend to perform better economically. Analysts compare levelized cost with avoided costs, include incentives and degradation, and run sensitivity analysis on prices and discount rates.</p>
 
 <h3>Design Checklist</h3>
 <ol>
@@ -155,48 +155,48 @@ const expansion: ModuleExpansion = {
 <li>Collect or model an hourly load profile.</li>
 <li>Map available roof, facade and ground area, including shading.</li>
 <li>Estimate output by technology using local resource data.</li>
-<li>Evaluate self-consumption, export and storage scenarios.</li>
-<li>Compare life-cycle economics and grid interconnection requirements.</li>
+<li>Evaluate self consumption, export and storage scenarios.</li>
+<li>Compare life cycle economics and grid interconnection requirements.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Net-Zero Energy, Storage and Grid Interaction</h2>
-<p>As on-site renewables spread, the question shifts from whether a building can generate energy to how its generation, storage and flexible loads interact with the wider grid. Net-zero energy goals, storage incentives and tariff design shape investment decisions and determine whether buildings help or strain electricity networks. This lesson examines these planning, policy and governance issues.</p>
+<h2>Net Zero Energy, Storage and Grid Interaction</h2>
+<p>As on site renewables spread, the question shifts from whether a building can generate energy to how its generation, storage and flexible loads interact with the wider grid. Net zero energy goals, storage incentives and tariff design shape investment decisions and determine whether buildings help or strain electricity networks. This lesson examines these planning, policy and governance issues.</p>
 
-<h3>Defining Net-Zero Energy</h3>
+<h3>Defining Net Zero Energy</h3>
 <ul>
-<li><strong>Net-zero energy building:</strong> a building that produces as much renewable energy as it uses over a year, typically on an annual balance</li>
+<li><strong>Net zero energy building:</strong> a building that produces as much renewable energy as it uses over a year, typically on an annual balance</li>
 <li><strong>Site versus source energy:</strong> energy measured at the meter compared with the total primary energy needed to deliver it</li>
-<li><strong>Grid-interactive efficient building:</strong> a building that combines efficiency, on-site energy and flexible loads to respond to grid conditions</li>
+<li><strong>Grid interactive efficient building:</strong> a building that combines efficiency, on site energy and flexible loads to respond to grid conditions</li>
 <li><strong>Demand flexibility:</strong> the ability to shift or reduce electricity use in response to prices or grid signals</li>
 <li><strong>Hosting capacity:</strong> the amount of distributed generation a section of the grid can accept without upgrades</li>
 <li><strong>Microgrid:</strong> a local group of generation, storage and loads that can operate connected to or separated from the main grid</li>
 </ul>
-<p>Definitions vary in boundary (single building, campus or community), metric (site energy, source energy, cost or emissions) and whether off-site renewables count. These choices matter: a dense, tall building may never reach net-zero on site, while a low-rise building can do so more easily, even if its total footprint is larger.</p>
+<p>Definitions vary in boundary (single building, campus or community), metric (site energy, source energy, cost or emissions) and whether off site renewables count. These choices matter: a dense, tall building may never reach net zero on site, while a low rise building can do so more easily, even if its total footprint is larger.</p>
 
 <h3>Storage Integration</h3>
-<p>Storage changes the value proposition of building renewables. It enables backup power for resilience, reduces demand charges, increases self-consumption and can provide services to the grid. Yet storage costs, safety requirements, space and degradation must be weighed. Thermal storage and controllable heat pumps can offer much of the same flexibility at lower cost.</p>
+<p>Storage changes the value proposition of building renewables. It enables backup power for resilience, reduces demand charges, increases self consumption and can provide services to the grid. Yet storage costs, safety requirements, space and degradation must be weighed. Thermal storage and controllable heat pumps can offer much of the same flexibility at lower cost.</p>
 
 <h3>Grid Interaction</h3>
 <table>
-<thead><tr><th>Issue</th><th>Building-level effect</th><th>Grid-level effect</th></tr></thead>
+<thead><tr><th>Issue</th><th>Building level effect</th><th>Grid level effect</th></tr></thead>
 <tbody>
 <tr><td>Midday solar exports</td><td>Earns credits under net metering</td><td>Can push voltage up and lower midday prices</td></tr>
-<tr><td>Evening demand peak</td><td>Higher bills under time-of-use rates</td><td>Steep ramp as solar output falls</td></tr>
+<tr><td>Evening demand peak</td><td>Higher bills under time of use rates</td><td>Steep ramp as solar output falls</td></tr>
 <tr><td>Flexible heat pumps and storage</td><td>Lower costs through load shifting</td><td>Reduced peak and better use of renewables</td></tr>
 <tr><td>Islanding microgrids</td><td>Backup during outages</td><td>Requires coordination and protection systems</td></tr>
 </tbody>
 </table>
 
 <h3>Policy and Tariff Design</h3>
-<p>Net metering made early rooftop solar attractive by crediting exports at retail prices. As adoption grows, many jurisdictions have moved toward time-varying export credits and rates that reward self-consumption, storage and flexibility. Building codes increasingly require solar-ready roofs or on-site generation, and some programs value flexibility directly through demand response payments.</p>
+<p>Net metering made early rooftop solar attractive by crediting exports at retail prices. As adoption grows, many jurisdictions have moved toward time varying export credits and rates that reward self consumption, storage and flexibility. Building codes increasingly require solar ready roofs or on site generation, and some programs value flexibility directly through demand response payments.</p>
 
 <h3>Equity and Institutional Barriers</h3>
-<p>Renters, low-income households and residents of multifamily buildings often cannot install their own systems. Community solar and shared building systems can widen access. Tariff changes raise questions about cost-shifting between solar and non-solar customers. Institutional barriers include slow interconnection processes, fragmented permitting and utility business models that earn returns on infrastructure rather than on flexibility.</p>
+<p>Renters, low income households and residents of multifamily buildings often cannot install their own systems. Community solar and shared building systems can widen access. Tariff changes raise questions about cost shifting between solar and nonsolar customers. Institutional barriers include slow interconnection processes, fragmented permitting and utility business models that earn returns on infrastructure rather than on flexibility.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Choose a net-zero definition and boundary appropriate to the project.</li>
+<li>Choose a net zero definition and boundary appropriate to the project.</li>
 <li>Assess annual balance and hourly matching with the grid.</li>
 <li>Value storage and flexibility under current and expected tariffs.</li>
 <li>Check hosting capacity and interconnection timelines.</li>
@@ -204,51 +204,51 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Building-Grid Integration and Community Energy Systems</h2>
+<h2>Research Frontiers in Building Grid Integration and Community Energy Systems</h2>
 <p>Research on building renewables has moved from device efficiency toward system integration: how many buildings with generation, storage and flexible loads interact with distribution networks, markets and each other. Key questions concern coordination, market design, modeling scale and the social organization of community energy. This lesson surveys methods, contested issues and open directions.</p>
 
 <h3>Coordination and Market Participation</h3>
 <ul>
 <li><strong>Transactive energy:</strong> a framework in which buildings and devices exchange price or value signals to coordinate energy use and generation</li>
 <li><strong>Transactive building:</strong> a building that actively participates in energy markets, buying, selling or adjusting power based on value signals</li>
-<li><strong>Peer-to-peer trading:</strong> direct exchange of energy between prosumers within a local network or platform</li>
+<li><strong>Peer to peer trading:</strong> direct exchange of energy between prosumers within a local network or platform</li>
 <li><strong>Aggregator:</strong> an entity that bundles many small flexible resources to participate in markets as one larger resource</li>
 <li><strong>Virtual power plant:</strong> a coordinated portfolio of distributed resources managed together to provide grid services</li>
 <li><strong>Model predictive control:</strong> a control method that repeatedly optimizes future actions using forecasts and a system model</li>
 </ul>
-<p>A central research challenge is coordinating thousands of buildings without centralizing private data or creating instability. Hierarchical, distributed and market-based schemes trade off optimality, privacy, communication requirements and robustness. Simultaneous response to the same price signal can create new peaks, a problem studied as load synchronization or rebound.</p>
+<p>A central research challenge is coordinating thousands of buildings without centralizing private data or creating instability. Hierarchical, distributed and market based schemes trade off optimality, privacy, communication requirements and robustness. Simultaneous response to the same price signal can create new peaks, a problem studied as load synchronization or rebound.</p>
 
 <h3>Modeling at Multiple Scales</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Co-simulation of buildings and networks</td><td>Captures voltage and power flow effects</td><td>Computationally intensive; detailed data needed</td></tr>
-<tr><td>Reduced-order building models</td><td>Fast enough for control and large populations</td><td>Lose physical detail and occupant diversity</td></tr>
-<tr><td>Agent-based community models</td><td>Represent heterogeneous decisions and adoption</td><td>Behavioral assumptions are hard to validate</td></tr>
-<tr><td>Energy system optimization</td><td>Identifies least-cost portfolios of local resources</td><td>Often assumes perfect foresight and coordination</td></tr>
+<tr><td>Cosimulation of buildings and networks</td><td>Captures voltage and power flow effects</td><td>Computationally intensive; detailed data needed</td></tr>
+<tr><td>Reduced order building models</td><td>Fast enough for control and large populations</td><td>Lose physical detail and occupant diversity</td></tr>
+<tr><td>Agent based community models</td><td>Represent heterogeneous decisions and adoption</td><td>Behavioral assumptions are hard to validate</td></tr>
+<tr><td>Energy system optimization</td><td>Identifies least cost portfolios of local resources</td><td>Often assumes perfect foresight and coordination</td></tr>
 </tbody>
 </table>
 
 <h3>Community Energy Systems</h3>
-<p>District heating and cooling networks, shared ground loops, neighborhood batteries and community solar shift the unit of analysis from building to neighborhood. Fifth-generation district networks, which circulate water near ground temperature and let buildings exchange heat, illustrate how diversity of loads can be exploited. Research examines optimal sizing, ownership models, governance and how benefits are shared among participants.</p>
+<p>District heating and cooling networks, shared ground loops, neighborhood batteries and community solar shift the unit of analysis from building to neighborhood. Fifth generation district networks, which circulate water near ground temperature and let buildings exchange heat, illustrate how diversity of loads can be exploited. Research examines optimal sizing, ownership models, governance and how benefits are shared among participants.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Is annual net-zero a meaningful goal, or should targets use hourly, emissions-based matching?</li>
-<li>Do peer-to-peer markets add value beyond well-designed tariffs and aggregation?</li>
-<li>How should distribution network costs be allocated as more customers self-supply?</li>
-<li>When is community-scale generation more efficient than building-scale, given land use and grid costs?</li>
+<li>Is annual net zero a meaningful goal, or should targets use hourly, emissions based matching?</li>
+<li>Do peer to peer markets add value beyond well designed tariffs and aggregation?</li>
+<li>How should distribution network costs be allocated as more customers self supply?</li>
+<li>When is community scale generation more efficient than building scale, given land use and grid costs?</li>
 </ul>
 
 <h3>Advanced Technologies</h3>
-<p>Research continues on higher-efficiency and tandem cells, colored and semi-transparent modules for facades, photovoltaic-thermal collectors, bidirectional electric vehicle charging, and long-duration thermal storage. Each raises integration questions about durability, fire safety, cost, control and how performance is verified in real buildings.</p>
+<p>Research continues on higher efficiency and tandem cells, colored and semitransparent modules for facades, photovoltaic thermal collectors, bidirectional electric vehicle charging, and long duration thermal storage. Each raises integration questions about durability, fire safety, cost, control and how performance is verified in real buildings.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Scalable, privacy-preserving coordination of large populations of flexible buildings.</li>
+<li>Scalable, privacy preserving coordination of large populations of flexible buildings.</li>
 <li>Validated models linking building flexibility to distribution network investment.</li>
-<li>Emissions-based, time-resolved metrics for building generation and storage.</li>
-<li>Governance and benefit-sharing models for equitable community energy.</li>
+<li>Emissions based, time resolved metrics for building generation and storage.</li>
+<li>Governance and benefit sharing models for equitable community energy.</li>
 <li>Field evidence on occupant acceptance of automated flexibility.</li>
 </ol>
 `,
@@ -263,14 +263,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is solar thermal?',
         HIGH_SCHOOL: 'What is BIPV?',
         UNDERGRADUATE: 'What is load matching?',
-        GRADUATE: 'What is a net-zero energy building?',
+        GRADUATE: 'What is a net zero energy building?',
         PHD: 'What is a transactive building?',
       },
       options: {
         ELEMENTARY: ['They make electricity from sunlight', 'They block the sun', 'They only cool the building', 'They make the building heavier'],
         MIDDLE_SCHOOL: ['Using the sun’s heat to warm water or air', 'Solar panels that make electricity only', 'A way of keeping things cold', 'Burning fuel to make steam'],
-        HIGH_SCHOOL: ['Building-integrated photovoltaics that replace ordinary building materials', 'A big indoor power vault', 'Photovoltaic panels kept inside the building', 'A type of wind turbine'],
-        UNDERGRADUATE: ['How closely on-site generation timing matches building energy use', 'Loading equipment onto trucks', 'Matching panel colors to the roof', 'Sizing systems at random'],
+        HIGH_SCHOOL: ['Building integrated photovoltaics that replace ordinary building materials', 'A big indoor power vault', 'Photovoltaic panels kept inside the building', 'A type of wind turbine'],
+        UNDERGRADUATE: ['How closely on site generation timing matches building energy use', 'Loading equipment onto trucks', 'Matching panel colors to the roof', 'Sizing systems at random'],
         GRADUATE: ['A building that produces as much renewable energy as it uses over a year', 'A building that uses no energy at all', 'A building with zero construction cost', 'A building with no power connection'],
         PHD: ['A building that participates in energy markets based on value signals', 'A building used for trading goods', 'A bank building', 'A building with no electricity meter'],
       },
@@ -280,7 +280,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Solar thermal collectors absorb the sun’s heat and use it to warm water.',
         HIGH_SCHOOL: 'BIPV replaces roof tiles, cladding or glass with products that also generate electricity.',
         UNDERGRADUATE: 'Good load matching means more generation is used on site when it is produced.',
-        GRADUATE: 'Net-zero energy is usually an annual balance between renewable production and use.',
+        GRADUATE: 'Net zero energy is usually an annual balance between renewable production and use.',
         PHD: 'Transactive buildings buy, sell or adjust power in response to price or value signals.',
       },
     },
@@ -290,7 +290,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does a battery do for a solar building?',
         MIDDLE_SCHOOL: 'What does an inverter do?',
         HIGH_SCHOOL: 'Why do small rooftop wind turbines in cities often disappoint?',
-        UNDERGRADUATE: 'What happens to self-consumption as a solar array is made larger?',
+        UNDERGRADUATE: 'What happens to self consumption as a solar array is made larger?',
         GRADUATE: 'What is hosting capacity?',
         PHD: 'What is load synchronization or rebound in coordinated buildings?',
       },
@@ -304,10 +304,10 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 2,
       explanation: {
-        ELEMENTARY: 'A battery saves sunny-day electricity for night time.',
+        ELEMENTARY: 'A battery saves sunny day electricity for night time.',
         MIDDLE_SCHOOL: 'Panels make DC, and inverters change it to AC for normal use.',
         HIGH_SCHOOL: 'Wind power drops steeply when wind slows, and buildings make wind slow and gusty.',
-        UNDERGRADUATE: 'Bigger arrays raise self-sufficiency, but a smaller share of their output is used on site.',
+        UNDERGRADUATE: 'Bigger arrays raise self sufficiency, but a smaller share of their output is used on site.',
         GRADUATE: 'Hosting capacity limits how much rooftop generation a network can take without investment.',
         PHD: 'If everyone reacts to the same cheap-price hour, demand can spike at that moment.',
       },
@@ -316,10 +316,10 @@ const expansion: ModuleExpansion = {
       id: 'gbrenq3',
       question: {
         ELEMENTARY: 'Why does a building need a battery or the grid at night?',
-        MIDDLE_SCHOOL: 'What does a ground-source heat pump use?',
+        MIDDLE_SCHOOL: 'What does a ground source heat pump use?',
         HIGH_SCHOOL: 'What is the coefficient of performance of a heat pump?',
         UNDERGRADUATE: 'Why can partial shading cut solar output so much?',
-        GRADUATE: 'Why might a tall, dense building struggle to reach net-zero energy on site?',
+        GRADUATE: 'Why might a tall, dense building struggle to reach net zero energy on site?',
         PHD: 'What is a virtual power plant?',
       },
       options: {
@@ -327,7 +327,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Wind blowing over the roof', 'The steady temperature underground', 'Water from the city supply', 'Heat from burning wood'],
         HIGH_SCHOOL: ['The cost of the heat pump', 'The ratio of heat delivered to electricity used', 'The temperature of the outside air', 'The size of the borehole'],
         UNDERGRADUATE: ['Shade makes panels colder', 'Shade on part of an array can reduce output disproportionately', 'Shade changes the panel color', 'Shade makes inverters run faster'],
-        GRADUATE: ['Tall buildings cannot have heat pumps', 'Its roof area is small relative to its large floor area and energy use', 'Net-zero is only for factories', 'Tall buildings receive no sunlight'],
+        GRADUATE: ['Tall buildings cannot have heat pumps', 'Its roof area is small relative to its large floor area and energy use', 'Net zero is only for factories', 'Tall buildings receive no sunlight'],
         PHD: ['A power plant shown in a video game', 'A coordinated portfolio of distributed resources providing grid services', 'A single large gas turbine', 'A model of a power plant used only for teaching'],
       },
       correctIndex: 1,
@@ -346,8 +346,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What can a building do with extra electricity it makes?',
         MIDDLE_SCHOOL: 'What is net metering?',
         HIGH_SCHOOL: 'What is a key limitation of solar thermal for space heating?',
-        UNDERGRADUATE: 'Why might systems be sized for self-consumption when export credits are low?',
-        GRADUATE: 'Why are many jurisdictions moving away from simple retail-rate net metering?',
+        UNDERGRADUATE: 'Why might systems be sized for self consumption when export credits are low?',
+        GRADUATE: 'Why are many jurisdictions moving away from simple retail rate net metering?',
         PHD: 'What is a fifth-generation district network?',
       },
       options: {
@@ -355,8 +355,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Measuring how tall a building is', 'Counting solar panels on a roof', 'Charging extra for using power at night', 'Getting credit for extra electricity sent to the grid'],
         HIGH_SCHOOL: ['It cannot heat water', 'It only works at night', 'It makes too much electricity', 'Most sun arrives in summer while most heating demand is in winter'],
         UNDERGRADUATE: ['Exported power is always worth more', 'Self-consumption is not allowed', 'Exporting is free of charge', 'Electricity used on site avoids retail prices worth more than export credit'],
-        GRADUATE: ['Solar panels no longer work', 'Net metering is too simple to calculate', 'Retail rates are always zero', 'As adoption grows, tariffs shift to reward self-consumption, storage and flexibility'],
-        PHD: ['A fifth row of power lines', 'A network that burns five fuels', 'A Wi-Fi standard for buildings', 'A network near ground temperature that lets buildings exchange heat'],
+        GRADUATE: ['Solar panels no longer work', 'Net metering is too simple to calculate', 'Retail rates are always zero', 'As adoption grows, tariffs shift to reward self consumption, storage and flexibility'],
+        PHD: ['A fifth row of power lines', 'A network that burns five fuels', 'A WiFi standard for buildings', 'A network near ground temperature that lets buildings exchange heat'],
       },
       correctIndex: 3,
       explanation: {
@@ -364,7 +364,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Net metering credits a building for electricity it sends back to the grid.',
         HIGH_SCHOOL: 'The seasonal mismatch means solar thermal needs storage or a backup for winter heat.',
         UNDERGRADUATE: 'When exports earn little, using generation on site gives better economic value.',
-        GRADUATE: 'Time-varying export credits better reflect the value of power to the grid.',
+        GRADUATE: 'Time varying export credits better reflect the value of power to the grid.',
         PHD: 'Low-temperature networks exploit diverse loads so buildings can share heating and cooling.',
       },
     },

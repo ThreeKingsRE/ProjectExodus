@@ -20,8 +20,8 @@ This lesson shows how to carry out a community assessment as an Exodologist: def
 Ask early:
 
 - **Who asked for this assessment, and why?** A request from a local council, a cooperative board and a group of residents may lead in different directions.
-- **Who is affected but not yet involved?** Renters, young people, older residents, workers who commute in, and groups who are often excluded from local decision-making.
-- **What is your role?** An adviser helps a community understand its situation and options. You are not the decision-maker, and the Charter's principle of reflexivity asks you to be clear about your own position, interests and assumptions.
+- **Who is affected but not yet involved?** Renters, young people, older residents, workers who commute in, and groups who are often excluded from local decision making.
+- **What is your role?** An adviser helps a community understand its situation and options. You are not the decision maker, and the Charter's principle of reflexivity asks you to be clear about your own position, interests and assumptions.
 
 Be explicit about scope and limits from the start. The Principle of Informed Engagement asks practitioners to communicate goals, methods and uncertainties. A short written agreement on purpose, timeline, who will see the findings and who owns the information collected protects both the community and you.`
       },
@@ -35,13 +35,13 @@ Be explicit about scope and limits from the start. The Principle of Informed Eng
 
 **Dependencies interlock.** A plant closure affects income, which affects local shops, which affects food access, which affects health. Trace these chains explicitly; they are where a disruption becomes a cascade.
 
-**Distribution matters.** Some households depend on a system far more than others. A community-wide map should show who would be hit first and hardest if a critical node failed.
+**Distribution matters.** Some households depend on a system far more than others. A community wide map should show who would be hit first and hardest if a critical node failed.
 
 Map collectively. Workshops where residents trace their own connections to shared systems produce better maps than desk research, because residents know about informal arrangements, workarounds and vulnerabilities that do not appear in official data. They also begin building the shared understanding a collective exit will need.`
       },
       {
         title: 'Mapping Assets, Not Only Needs',
-        content: `An assessment that lists only problems can leave a community feeling helpless and invite outsiders to treat it as a set of deficits. Community development practitioners John Kretzmann and John McKnight argued for **asset-based community development**: starting from what a community already has rather than only from what it lacks.
+        content: `An assessment that lists only problems can leave a community feeling helpless and invite outsiders to treat it as a set of deficits. Community development practitioners John Kretzmann and John McKnight argued for **asset based community development**: starting from what a community already has rather than only from what it lacks.
 
 For exit work, assets are the raw material of parallel systems. Look for:
 
@@ -81,7 +81,7 @@ Several practices help:
 
 **Protect sensitive information.** Dependency and resilience data can reveal who is poor, ill, isolated or undocumented. Collect only what is needed, aggregate where possible and agree in advance who may see what.
 
-**Respect diverse knowledge.** The Principle of Procedural Justice asks practitioners to respect experiential and indigenous knowledge. A long-time resident's account of how the town coped with a past flood is evidence, not anecdote.
+**Respect diverse knowledge.** The Principle of Procedural Justice asks practitioners to respect experiential and indigenous knowledge. A long time resident's account of how the town coped with a past flood is evidence, not anecdote.
 
 **Name uncertainty.** Distinguish what was observed, what was reported and what is inferred, in line with the Principle of Intellectual Honesty.
 
@@ -103,7 +103,7 @@ Several practices help:
         title: 'Building Communities from the Inside Out: A Path Toward Finding and Mobilizing a Community\'s Assets',
         year: 1993,
         publisher: 'ACTA Publications',
-        relevance: 'The founding text of asset-based community development, which informs the asset-mapping approach in this lesson.',
+        relevance: 'The founding text of asset based community development, which informs the asset mapping approach in this lesson.',
         url: 'https://openlibrary.org/works/OL11978971W'
       },
       {

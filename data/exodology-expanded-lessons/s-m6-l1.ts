@@ -8,20 +8,20 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `Teaching Exodology extends its reach. Effective education design ensures knowledge transfers and multiplies.
 
-No single steward can guide every household, community or organization that needs to leave a failing system. The earlier lessons in this module looked at institutions that entrench dependency and at organizations that can change course; education is one of the main ways a field builds that capacity in other people. A well-designed course, workshop or mentoring program turns one person's understanding into many people's **exit capability**, and those learners can in turn teach others.
+No single steward can guide every household, community or organization that needs to leave a failing system. The earlier lessons in this module looked at institutions that entrench dependency and at organizations that can change course; education is one of the main ways a field builds that capacity in other people. A well designed course, workshop or mentoring program turns one person's understanding into many people's **exit capability**, and those learners can in turn teach others.
 
-Education design is also an ethical task. The Charter's Educational Standards say Exodological education should prepare practitioners to analyze system dynamics, assess transition readiness, design and facilitate transition processes, and communicate complex dynamics to diverse audiences. This lesson draws on well-established findings from the field of education research, attributed to their sources, to show how to design learning that actually produces those abilities.`,
+Education design is also an ethical task. The Charter's Educational Standards say Exodological education should prepare practitioners to analyze system dynamics, assess transition readiness, design and facilitate transition processes, and communicate complex dynamics to diverse audiences. This lesson draws on well established findings from the field of education research, attributed to their sources, to show how to design learning that actually produces those abilities.`,
 
     sections: [
       {
-        title: 'Learner-Centered Design',
+        title: 'Learner Centered Design',
         content: `Start with learner needs, not content. What do learners need to be able to do? What knowledge supports those abilities? What experiences develop that knowledge?
 
-These three questions reverse the usual order of course planning. Many teachers begin with everything they know about a topic and then try to fit it into the time available. Learner-centered design begins with the people in the room and the situations they face. A group of tenants exploring a housing cooperative, a city department leaving a single software vendor and a farmers' network building local distribution need different things from "exit education," even though the same principles apply to all of them.
+These three questions reverse the usual order of course planning. Many teachers begin with everything they know about a topic and then try to fit it into the time available. Learner centered design begins with the people in the room and the situations they face. A group of tenants exploring a housing cooperative, a city department leaving a single software vendor and a farmers' network building local distribution need different things from "exit education," even though the same principles apply to all of them.
 
 The education researchers Grant Wiggins and Jay McTighe called this approach **backward design** in Understanding by Design. They describe three stages that match the questions above closely: identify the desired results, decide what evidence would show that learners have reached them, and only then plan the learning activities. Applied to Exodology, the first stage might be stated as "participants can map their household's structural dependence on one system and identify two realistic alternatives." The knowledge that supports this (what dependency is, what exit friction looks like, what alternatives exist locally) follows from it, and so do the experiences that build it.
 
-Learner-centered design also means asking what learners already bring. People who have lived through a plant closure, a migration or a failed cooperative often understand exit friction better than any textbook. The Principle of Procedural Justice asks Exodologists to respect diverse forms of knowledge, including experiential knowledge, and a course that treats learners only as empty containers for content wastes the most relevant expertise in the room.`
+Learner centered design also means asking what learners already bring. People who have lived through a plant closure, a migration or a failed cooperative often understand exit friction better than any textbook. The Principle of Procedural Justice asks Exodologists to respect diverse forms of knowledge, including experiential knowledge, and a course that treats learners only as empty containers for content wastes the most relevant expertise in the room.`
       },
       {
         title: 'Experiential Methods',
@@ -56,7 +56,7 @@ Building on what learners already know is not only efficient; it is respectful. 
         title: 'Assessment for Learning',
         content: `How do learners know they're progressing? Demonstrations of capability, not just knowledge tests. Feedback that guides improvement.
 
-Education researchers distinguish **summative assessment**, which judges what someone has learned at the end, from **formative assessment**, which is used during learning to guide the next step. A widely cited review by Paul Black and Dylan Wiliam in 1998 argued that well-designed formative assessment, with specific feedback and opportunities to act on it, can substantially improve learning. "Assessment for learning" is the name often given to this approach.
+Education researchers distinguish **summative assessment**, which judges what someone has learned at the end, from **formative assessment**, which is used during learning to guide the next step. A widely cited review by Paul Black and Dylan Wiliam in 1998 argued that well designed formative assessment, with specific feedback and opportunities to act on it, can substantially improve learning. "Assessment for learning" is the name often given to this approach.
 
 For Exodology, demonstrations of capability are the natural form of assessment because the field is defined by practical competence. Examples include:
 
@@ -65,7 +65,7 @@ For Exodology, demonstrations of capability are the natural form of assessment b
 - Facilitating a short group discussion and receiving feedback on how well all voices were heard.
 - Writing a case study using the structure in the Academic Style Guide: context, stakeholders, analysis, narrative, outcomes and lessons.
 
-Feedback that guides improvement is specific, timely and focused on the work rather than the person. It names what was done well, what is missing and what to try next. A well-designed course lets learners practice the actual tasks and receive feedback on them, not only by testing definitions.`
+Feedback that guides improvement is specific, timely and focused on the work rather than the person. It names what was done well, what is missing and what to try next. A well designed course lets learners practice the actual tasks and receive feedback on them, not only by testing definitions.`
       },
       {
         title: 'Implications for Exit Education',
@@ -125,7 +125,7 @@ Feedback that guides improvement is specific, timely and focused on the work rat
     ]
   },
   learningObjectives: [
-    'Apply learner-centered design',
+    'Apply learner centered design',
     'Create experiential activities',
     'Scaffold learning appropriately',
     'Design meaningful assessment'

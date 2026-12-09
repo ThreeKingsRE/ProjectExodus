@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>When Factories Become Friends</h2>
-<p>In a forest, nothing goes to waste. Fallen leaves feed the soil, the soil feeds the trees, and the trees make new leaves. Some clever factories copy this idea. They become friends and share their leftovers, so one factory's waste becomes another factory's useful stuff. Grown-ups call this <em>industrial symbiosis</em>. It is a big name for a friendly idea!</p>
+<p>In a forest, nothing goes to waste. Fallen leaves feed the soil, the soil feeds the trees, and the trees make new leaves. Some clever factories copy this idea. They become friends and share their leftovers, so one factory's waste becomes another factory's useful stuff. Grown ups call this <em>industrial symbiosis</em>. It is a big name for a friendly idea!</p>
 
 <h3>What Is a Leftover?</h3>
 <p>When a factory makes something, there are often bits left over. A bakery might have extra bread crusts. A sawmill has piles of sawdust. A power plant makes lots of warm water and heat. If nobody uses these leftovers, they might be thrown away. But many leftovers are still useful to someone else!</p>
@@ -45,19 +45,19 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Industrial Symbiosis: Turning Waste Into Value</h2>
-<p>Every factory takes in materials, water and energy and sends out products. But it also sends out things it does not want: scraps, wastewater, heat and gases. Usually these by-products cost money to throw away. <em>Industrial symbiosis</em> is when nearby companies trade these by-products so that one company's waste becomes another company's raw material. Both sides can win, and the environment wins too.</p>
+<p>Every factory takes in materials, water and energy and sends out products. But it also sends out things it does not want: scraps, wastewater, heat and gases. Usually these by products cost money to throw away. <em>Industrial symbiosis</em> is when nearby companies trade these by products so that one company's waste becomes another company's raw material. Both sides can win, and the environment wins too.</p>
 
 <h3>Why Companies Exchange Waste</h3>
 <ul>
 <li><strong>Saving money:</strong> companies pay less to dispose of waste and less to buy new materials.</li>
 <li><strong>Using fewer resources:</strong> fewer new materials have to be mined, pumped or grown.</li>
 <li><strong>Less pollution:</strong> less waste goes to landfills, and less heat and wastewater are dumped.</li>
-<li><strong>New business:</strong> sometimes a whole new company starts because a useful by-product is available.</li>
+<li><strong>New business:</strong> sometimes a whole new company starts because a useful by product is available.</li>
 </ul>
 
 <h3>What Can Be Shared?</h3>
 <table>
-<thead><tr><th>By-product</th><th>Who makes it</th><th>Who can use it</th></tr></thead>
+<thead><tr><th>By product</th><th>Who makes it</th><th>Who can use it</th></tr></thead>
 <tbody>
 <tr><td>Waste heat and steam</td><td>Power plants, factories</td><td>Greenhouses, fish farms, homes</td></tr>
 <tr><td>Brewery grain</td><td>Breweries</td><td>Farms, as animal feed</td></tr>
@@ -68,57 +68,57 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>A Famous Example</h3>
-<p>One of the best-known examples is in the town of Kalundborg in Denmark. Over many years, a power station, an oil refinery, a pharmaceutical company, a plasterboard maker and the town itself started trading steam, water, gas and by-products with each other. Nobody planned the whole system at the start. It grew step by step as managers noticed that their neighbors could use what they had left over.</p>
+<p>One of the best known examples is in the town of Kalundborg in Denmark. Over many years, a power station, an oil refinery, a pharmaceutical company, a plasterboard maker and the town itself started trading steam, water, gas and by products with each other. Nobody planned the whole system at the start. It grew step by step as managers noticed that their neighbors could use what they had left over.</p>
 
 <h3>Key Words</h3>
 <ul>
 <li><strong>Industrial symbiosis:</strong> companies working together to exchange materials, energy, water and by-products</li>
-<li><strong>By-product:</strong> a useful material made while producing something else</li>
+<li><strong>By product:</strong> a useful material made while producing something else</li>
 <li><strong>Raw material:</strong> a basic material used to make a product, like wood, metal or sand</li>
 <li><strong>Waste heat:</strong> heat made by machines or factories that would usually escape into the air or water</li>
 <li><strong>Landfill:</strong> a large site where waste is buried in the ground</li>
 </ul>
 
 <h3>Why It Is Not Always Easy</h3>
-<p>Trading waste needs trust. A company has to be sure its partner will keep supplying the by-product. The material must be clean enough to use, and moving it can be expensive if the companies are far apart. That is why symbiosis works best when companies are close together and talk to each other often.</p>
+<p>Trading waste needs trust. A company has to be sure its partner will keep supplying the by product. The material must be clean enough to use, and moving it can be expensive if the companies are far apart. That is why symbiosis works best when companies are close together and talk to each other often.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Industrial Symbiosis and Eco-Industrial Parks</h2>
-<p>Traditional industry follows a straight line: take resources, make products, dispose of waste. <em>Industrial symbiosis</em> bends that line into loops by connecting separate companies so that the outputs of one become the inputs of another. These exchanges can involve materials, energy, water and even shared services. When many companies cluster to make such exchanges, the area may be called an <em>eco-industrial park</em>. Symbiosis is a practical application of the wider field of industrial ecology, focused on relationships between firms.</p>
+<h2>Industrial Symbiosis and Eco Industrial Parks</h2>
+<p>Traditional industry follows a straight line: take resources, make products, dispose of waste. <em>Industrial symbiosis</em> bends that line into loops by connecting separate companies so that the outputs of one become the inputs of another. These exchanges can involve materials, energy, water and even shared services. When many companies cluster to make such exchanges, the area may be called an <em>eco industrial park</em>. Symbiosis is a practical application of the wider field of industrial ecology, focused on relationships between firms.</p>
 
 <h3>Three Kinds of Exchange</h3>
 <ul>
-<li><strong>By-product exchange:</strong> one firm's leftover material, such as gypsum, ash or spent grain, becomes another firm's input</li>
+<li><strong>By product exchange:</strong> one firm's leftover material, such as gypsum, ash or spent grain, becomes another firm's input</li>
 <li><strong>Utility sharing:</strong> companies share infrastructure like steam networks, water treatment or energy supply</li>
 <li><strong>Joint services:</strong> firms share services like waste collection, transport, training or emergency response</li>
-<li><strong>Cascading:</strong> using energy or water several times in order of decreasing quality, such as high-temperature steam then low-temperature heating</li>
-<li><strong>Eco-industrial park:</strong> an industrial area where companies are located and managed to exchange resources and share infrastructure</li>
+<li><strong>Cascading:</strong> using energy or water several times in order of decreasing quality, such as high temperature steam then low temperature heating</li>
+<li><strong>Eco industrial park:</strong> an industrial area where companies are located and managed to exchange resources and share infrastructure</li>
 <li><strong>Anchor tenant:</strong> a large facility, like a power plant or refinery, whose flows make many exchanges possible</li>
 </ul>
 
-<h3>Self-Organized or Planned?</h3>
+<h3>Self Organized or Planned?</h3>
 <table>
 <thead><tr><th>Approach</th><th>How it starts</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Self-organized</td><td>Companies discover exchanges on their own over time</td><td>Exchanges are economically sound and trusted</td><td>Slow and depends on chance contacts</td></tr>
+<tr><td>Self organized</td><td>Companies discover exchanges on their own over time</td><td>Exchanges are economically sound and trusted</td><td>Slow and depends on chance contacts</td></tr>
 <tr><td>Facilitated</td><td>An organization helps firms find and set up exchanges</td><td>Speeds up matching across a region</td><td>Needs ongoing funding</td></tr>
 <tr><td>Planned park</td><td>Designers choose tenants and infrastructure from the start</td><td>Can build shared utilities in from day one</td><td>Hard to find tenants that fit together exactly</td></tr>
 </tbody>
 </table>
 
-<h3>Benefits and Trade-offs</h3>
-<p>Well-designed symbiosis can reduce landfill, cut the use of virgin materials and fuels, and lower costs. But it brings trade-offs. Companies become dependent on each other, so if one partner closes or changes its process, the others lose a supply or an outlet. Some by-products contain contaminants that must be checked carefully. And symbiosis can lock in polluting facilities: a city heated by a fossil-fuel plant's waste heat may find it harder to close that plant.</p>
+<h3>Benefits and Trade offs</h3>
+<p>Well designed symbiosis can reduce landfill, cut the use of virgin materials and fuels, and lower costs. But it brings trade offs. Companies become dependent on each other, so if one partner closes or changes its process, the others lose a supply or an outlet. Some by products contain contaminants that must be checked carefully. And symbiosis can lock in polluting facilities: a city heated by a fossil fuel plant's waste heat may find it harder to close that plant.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li><strong>District heating:</strong> waste heat from industry warms homes and buildings through networks of insulated pipes.</li>
 <li><strong>Construction materials:</strong> fly ash and steel slag can partly replace cement or gravel in concrete and roads.</li>
-<li><strong>Agriculture:</strong> food industry by-products become animal feed or fertilizer.</li>
+<li><strong>Agriculture:</strong> food industry by products become animal feed or fertilizer.</li>
 <li><strong>Water reuse:</strong> treated wastewater from one site supplies cooling or process water to another.</li>
 </ol>
 
 <h3>What Makes It Work</h3>
-<p>Successful symbiosis usually depends on companies being close together, on good communication and trust between managers, on clear rules about whether a by-product counts as waste, and sometimes on an organization that helps match partners. Technology matters, but relationships often matter more.</p>
+<p>Successful symbiosis usually depends on companies being close together, on good communication and trust between managers, on clear rules about whether a by product counts as waste, and sometimes on an organization that helps match partners. Technology matters, but relationships often matter more.</p>
 `,
         UNDERGRADUATE: `
 <h2>Developing Industrial Symbiosis: Models, Economics and Barriers</h2>
@@ -128,14 +128,14 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Symbiosis facilitator:</strong> an organization that identifies possible exchanges, connects firms and helps overcome barriers between them</li>
 <li><strong>Synergy:</strong> a specific exchange or shared resource between two or more firms</li>
-<li><strong>End-of-waste status:</strong> a legal determination that a processed material is no longer waste and can be traded as a product</li>
+<li><strong>End of waste status:</strong> a legal determination that a processed material is no longer waste and can be traded as a product</li>
 <li><strong>Transaction costs:</strong> the costs of finding partners, negotiating contracts, testing materials and monitoring supply</li>
 <li><strong>Asset specificity:</strong> investment that is valuable only within a particular relationship, such as a pipeline between two plants</li>
 <li><strong>Proximity:</strong> closeness between firms, whether geographic, organizational or cognitive, that makes exchange easier</li>
 </ul>
 
 <h3>Development Pathways</h3>
-<p>Research commonly distinguishes between symbiosis that emerges spontaneously, symbiosis that is uncovered and then extended, and symbiosis that is designed. Spontaneous exchanges arise when managers act on economic self-interest and local contacts. Facilitation programs speed up discovery by running matchmaking workshops, maintaining databases of available by-products and offering technical advice. Designed parks attempt to engineer complementary flows from the outset but often find that markets and technologies change faster than plans.</p>
+<p>Research commonly distinguishes between symbiosis that emerges spontaneously, symbiosis that is uncovered and then extended, and symbiosis that is designed. Spontaneous exchanges arise when managers act on economic self interest and local contacts. Facilitation programs speed up discovery by running matchmaking workshops, maintaining databases of available by products and offering technical advice. Designed parks attempt to engineer complementary flows from the outset but often find that markets and technologies change faster than plans.</p>
 
 <h3>The Economics of an Exchange</h3>
 <p>An exchange makes economic sense when the combined savings of supplier and user exceed the costs of making it work. The supplier saves disposal fees and may earn revenue; the user avoids buying virgin inputs. Against this, the partners must pay for processing, transport, testing, contracts and any dedicated infrastructure. Heavy, low-value materials like ash or aggregates are viable only over short distances, while higher-value flows can travel further. Heat is especially distance-sensitive, because pipes are costly and heat losses grow with length.</p>
@@ -146,23 +146,23 @@ const expansion: ModuleExpansion = {
 <tr><td>Virgin material prices</td><td>High or volatile</td><td>Low and stable</td></tr>
 <tr><td>Distance</td><td>Short, with existing infrastructure</td><td>Long, needing new pipes or trucking</td></tr>
 <tr><td>Material quality</td><td>Consistent and well characterized</td><td>Variable or contaminated</td></tr>
-<tr><td>Regulation</td><td>Clear rules for by-product use</td><td>Ambiguous waste classification and permits</td></tr>
+<tr><td>Regulation</td><td>Clear rules for by product use</td><td>Ambiguous waste classification and permits</td></tr>
 </tbody>
 </table>
 
 <h3>Business Models</h3>
 <ol>
-<li><strong>Bilateral contract:</strong> two firms agree on price, volume and quality for a by-product.</li>
+<li><strong>Bilateral contract:</strong> two firms agree on price, volume and quality for a by product.</li>
 <li><strong>Shared utility company:</strong> partners jointly own a steam, water or energy system.</li>
-<li><strong>Intermediary processor:</strong> a third firm collects, upgrades and resells by-products from several sources.</li>
+<li><strong>Intermediary processor:</strong> a third firm collects, upgrades and resells by products from several sources.</li>
 <li><strong>Park management model:</strong> an operator runs shared infrastructure and services for tenants.</li>
 </ol>
 
 <h3>Implementation Barriers</h3>
 <ul>
-<li>Lack of information about what by-products exist nearby and who might use them.</li>
+<li>Lack of information about what by products exist nearby and who might use them.</li>
 <li>Low trust and concern about sharing commercially sensitive process data.</li>
-<li>Regulatory uncertainty over whether a by-product is legally a waste.</li>
+<li>Regulatory uncertainty over whether a by product is legally a waste.</li>
 <li>Mismatch in timing, volume or quality between supply and demand.</li>
 <li>Dependence risk when a key partner might close or change its process.</li>
 </ul>
@@ -181,7 +181,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Agglomeration economies:</strong> benefits firms gain from locating near each other, such as shared suppliers, labor and knowledge</li>
 <li><strong>Regional resource governance:</strong> coordination of material and energy flows at the scale of a city region or industrial cluster</li>
 <li><strong>Policy mix:</strong> the combination of regulations, taxes, subsidies and information programs acting together on a problem</li>
-<li><strong>Lock-in:</strong> a situation in which existing investments and relationships make it costly to change to better alternatives</li>
+<li><strong>Lock in:</strong> a situation in which existing investments and relationships make it costly to change to better alternatives</li>
 </ul>
 
 <h3>What Enables Symbiosis Networks</h3>
@@ -193,7 +193,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>National or regional program</td><td>Public agency or funded body</td><td>Broad reach and neutral broker role</td><td>Vulnerable to funding cuts</td></tr>
 <tr><td>Park operator</td><td>Industrial park manager</td><td>Deep local knowledge and shared infrastructure</td><td>Limited to one site</td></tr>
-<tr><td>Industry association</td><td>Sector body</td><td>Trust among members</td><td>May overlook cross-sector links</td></tr>
+<tr><td>Industry association</td><td>Sector body</td><td>Trust among members</td><td>May overlook cross sector links</td></tr>
 <tr><td>Digital matchmaking platform</td><td>Private or public provider</td><td>Low-cost discovery at scale</td><td>Data alone rarely builds trust</td></tr>
 </tbody>
 </table>
@@ -201,8 +201,8 @@ const expansion: ModuleExpansion = {
 <h3>Policy Instruments</h3>
 <ol>
 <li><strong>Landfill and disposal taxes:</strong> raise the cost of the alternative, improving exchange economics.</li>
-<li><strong>Clear by-product and end-of-waste rules:</strong> reduce legal uncertainty and permitting delays.</li>
-<li><strong>Spatial and land-use planning:</strong> co-locate compatible industries and reserve corridors for pipes.</li>
+<li><strong>Clear by product and end of waste rules:</strong> reduce legal uncertainty and permitting delays.</li>
+<li><strong>Spatial and land use planning:</strong> colocate compatible industries and reserve corridors for pipes.</li>
 <li><strong>Infrastructure finance:</strong> support shared heat, water or steam networks with long payback periods.</li>
 <li><strong>Public procurement:</strong> create demand for products made with recovered materials.</li>
 <li><strong>Data and reporting:</strong> require or encourage reporting of waste flows so facilitators can find opportunities.</li>
@@ -212,13 +212,13 @@ const expansion: ModuleExpansion = {
 <p>Symbiosis is strongly shaped by place. Heavy industrial clusters, such as chemical complexes and port zones, have dense, diverse flows that favor exchange. Dispersed small and medium enterprises have smaller, more variable flows and less capacity to engage. Regional economic restructuring also matters: when a large anchor facility closes, dependent exchanges can collapse. Planners therefore weigh not only the immediate benefits of a synergy but also its resilience to industrial change and its compatibility with decarbonization.</p>
 
 <h3>Equity and Local Impact</h3>
-<p>Industrial zones are often located near lower-income communities that already bear pollution burdens. Symbiosis can reduce local pollution, but it can also extend the life of polluting plants or bring new waste-processing activities into the same neighborhoods. Credible programs involve local residents in decisions and track local environmental outcomes, not only regional totals.</p>
+<p>Industrial zones are often located near lower income communities that already bear pollution burdens. Symbiosis can reduce local pollution, but it can also extend the life of polluting plants or bring new waste processing activities into the same neighborhoods. Credible programs involve local residents in decisions and track local environmental outcomes, not only regional totals.</p>
 
 <h3>Evaluation Framework</h3>
 <ul>
 <li>Measure avoided disposal, avoided virgin inputs and net emissions against a clear baseline.</li>
 <li>Assess additionality: would the exchange have happened without facilitation or policy support?</li>
-<li>Examine resilience to partner closure and compatibility with long-term decarbonization.</li>
+<li>Examine resilience to partner closure and compatibility with long term decarbonization.</li>
 <li>Consider who bears local environmental and economic impacts.</li>
 <li>Review institutional sustainability, including funding and governance of facilitators.</li>
 </ul>
@@ -229,50 +229,50 @@ const expansion: ModuleExpansion = {
 
 <h3>Analytical Concepts</h3>
 <ul>
-<li><strong>Emergent properties:</strong> system-level behaviors, such as resilience or vulnerability, that arise from interactions among firms rather than from any single firm</li>
+<li><strong>Emergent properties:</strong> system level behaviors, such as resilience or vulnerability, that arise from interactions among firms rather than from any single firm</li>
 <li><strong>Network topology:</strong> the pattern of connections among firms, including density, centrality and modularity</li>
 <li><strong>Hub dependence:</strong> reliance of many exchanges on one highly connected actor, which raises vulnerability to its failure</li>
 <li><strong>Superstructure optimization:</strong> a mathematical approach that enumerates all possible exchanges and selects the best subset under constraints</li>
-<li><strong>Agent-based model:</strong> a simulation in which individual firms follow decision rules, producing network patterns over time</li>
+<li><strong>Agent based model:</strong> a simulation in which individual firms follow decision rules, producing network patterns over time</li>
 <li><strong>Path dependence:</strong> the way early exchanges and investments constrain which later configurations are feasible</li>
 </ul>
 
 <h3>Network Dynamics</h3>
-<p>Longitudinal studies of mature sites show networks growing incrementally, with new exchanges attaching to existing hubs, and occasionally contracting when partners close or processes change. This pattern resembles preferential attachment, but the analogy is imperfect: exchanges are constrained by physical compatibility, distance and regulation, not only by connectivity. Ecological network metrics, borrowed from food-web studies, have been used to compare industrial networks with natural ecosystems, but researchers debate whether such comparisons reveal causal principles or only descriptive similarities.</p>
+<p>Longitudinal studies of mature sites show networks growing incrementally, with new exchanges attaching to existing hubs, and occasionally contracting when partners close or processes change. This pattern resembles preferential attachment, but the analogy is imperfect: exchanges are constrained by physical compatibility, distance and regulation, not only by connectivity. Ecological network metrics, borrowed from food web studies, have been used to compare industrial networks with natural ecosystems, but researchers debate whether such comparisons reveal causal principles or only descriptive similarities.</p>
 
 <h3>Resilience and Vulnerability</h3>
-<p>A network dominated by a single anchor tenant may be efficient but fragile: if the anchor closes, multiple exchanges fail together. Redundancy, diversity of partners and modular structure can improve resilience but may reduce efficiency. Decarbonization creates a particular challenge, because many classic synergies are built around fossil-fueled power plants and refineries whose closure is a policy goal. Research is exploring how networks can be reconfigured around renewable energy, hydrogen, biorefineries and carbon capture.</p>
+<p>A network dominated by a single anchor tenant may be efficient but fragile: if the anchor closes, multiple exchanges fail together. Redundancy, diversity of partners and modular structure can improve resilience but may reduce efficiency. Decarbonization creates a particular challenge, because many classic synergies are built around fossil fueled power plants and refineries whose closure is a policy goal. Research is exploring how networks can be reconfigured around renewable energy, hydrogen, biorefineries and carbon capture.</p>
 
 <h3>Modeling Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Mathematical optimization</td><td>Identifies cost- or emissions-minimizing configurations</td><td>Assumes cooperation and full information that rarely exist</td></tr>
-<tr><td>Agent-based modeling</td><td>Captures decentralized decisions, trust and learning</td><td>Behavioral parameters are hard to calibrate</td></tr>
+<tr><td>Mathematical optimization</td><td>Identifies cost- or emissions minimizing configurations</td><td>Assumes cooperation and full information that rarely exist</td></tr>
+<tr><td>Agent based modeling</td><td>Captures decentralized decisions, trust and learning</td><td>Behavioral parameters are hard to calibrate</td></tr>
 <tr><td>Social network analysis</td><td>Describes structure and change over time</td><td>Explains less about why links form</td></tr>
 <tr><td>Game theory</td><td>Analyzes how partners divide benefits and whether cooperation is stable</td><td>Simplified strategic settings</td></tr>
-<tr><td>Life-cycle assessment of synergies</td><td>Quantifies environmental benefit relative to alternatives</td><td>Allocation of burdens between partners is contested</td></tr>
+<tr><td>Life cycle assessment of synergies</td><td>Quantifies environmental benefit relative to alternatives</td><td>Allocation of burdens between partners is contested</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
 <ol>
-<li><strong>Allocation:</strong> how should environmental burdens and credits be divided between the firm supplying a by-product and the firm using it?</li>
-<li><strong>Self-organization versus design:</strong> can symbiosis be engineered, or only nurtured through facilitation and institutional support?</li>
+<li><strong>Allocation:</strong> how should environmental burdens and credits be divided between the firm supplying a by product and the firm using it?</li>
+<li><strong>Self organization versus design:</strong> can symbiosis be engineered, or only nurtured through facilitation and institutional support?</li>
 <li><strong>Scale:</strong> is symbiosis primarily local, or can regional and national networks capture comparable benefits?</li>
 <li><strong>Environmental net benefit:</strong> do some synergies merely shift impacts, for example by legitimizing contaminated material in products?</li>
 </ol>
 
 <h3>Optimization Meets Social Process</h3>
-<p>A recurring finding is a gap between technical potential identified by models and exchanges realized in practice. Closing that gap requires integrating optimization with social and institutional analysis: multi-agent formulations in which each firm maximizes its own objective, mechanisms for fair benefit sharing, and attention to trust and information asymmetry. Coupling such models with spatial data on waste flows is an active research area.</p>
+<p>A recurring finding is a gap between technical potential identified by models and exchanges realized in practice. Closing that gap requires integrating optimization with social and institutional analysis: multiagent formulations in which each firm maximizes its own objective, mechanisms for fair benefit sharing, and attention to trust and information asymmetry. Coupling such models with spatial data on waste flows is an active research area.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal network datasets that capture the formation and dissolution of exchanges over decades.</li>
 <li>Resilience metrics for symbiosis networks under industrial closure and decarbonization scenarios.</li>
 <li>Methods for fair allocation of costs, benefits and environmental credits among partners.</li>
-<li>Integration of agent-based and optimization models with geospatial waste-flow data.</li>
-<li>Comparative studies of facilitation models and their long-term effectiveness.</li>
+<li>Integration of agent based and optimization models with geospatial waste flow data.</li>
+<li>Comparative studies of facilitation models and their long term effectiveness.</li>
 </ol>
 `,
       },
@@ -284,7 +284,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is industrial symbiosis?',
         MIDDLE_SCHOOL: 'Why do companies exchange waste?',
-        HIGH_SCHOOL: 'What is an eco-industrial park?',
+        HIGH_SCHOOL: 'What is an eco industrial park?',
         UNDERGRADUATE: 'What does a symbiosis facilitator do?',
         GRADUATE: 'Which three conditions repeatedly enable symbiosis networks?',
         PHD: 'What are emergent properties in a symbiosis network?',
@@ -300,8 +300,8 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'In industrial symbiosis, one factory leftovers become useful stuff for another factory.',
-        MIDDLE_SCHOOL: 'Trading by-products cuts disposal costs, saves raw materials and keeps waste out of landfills.',
-        HIGH_SCHOOL: 'Eco-industrial parks cluster companies so they can exchange materials, energy and water.',
+        MIDDLE_SCHOOL: 'Trading by products cuts disposal costs, saves raw materials and keeps waste out of landfills.',
+        HIGH_SCHOOL: 'Eco industrial parks cluster companies so they can exchange materials, energy and water.',
         UNDERGRADUATE: 'Facilitators lower information and trust barriers so firms can find and set up exchanges.',
         GRADUATE: 'Trust, information about flows and policies that make reuse attractive are the core enablers.',
         PHD: 'Resilience and vulnerability emerge from the pattern of interactions, not from any single firm.',
@@ -311,9 +311,9 @@ const expansion: ModuleExpansion = {
       id: 'zwsymbq2',
       question: {
         ELEMENTARY: 'What can spare heat from a factory be used for?',
-        MIDDLE_SCHOOL: 'What is a by-product?',
+        MIDDLE_SCHOOL: 'What is a by product?',
         HIGH_SCHOOL: 'What is cascading in industrial symbiosis?',
-        UNDERGRADUATE: 'What is end-of-waste status?',
+        UNDERGRADUATE: 'What is end of waste status?',
         GRADUATE: 'Why can a disposal or landfill tax encourage symbiosis?',
         PHD: 'Why is hub dependence a concern for symbiosis networks?',
       },
@@ -322,16 +322,16 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['The main product a company sells', 'A useful material made while producing something else', 'A machine in a factory', 'A worker who moves boxes'],
         HIGH_SCHOOL: ['Throwing waste down a waterfall', 'Using energy or water several times in order of decreasing quality', 'Stacking products in tall piles', 'Buying only new materials'],
         UNDERGRADUATE: ['A tax on all products', 'A legal determination that a processed material is no longer waste', 'The final day a factory operates', 'A label meaning a product is broken'],
-        GRADUATE: ['It makes landfills larger', 'It raises the cost of disposal, so reusing by-products becomes more attractive', 'It bans all industry', 'It lowers the price of virgin materials'],
+        GRADUATE: ['It makes landfills larger', 'It raises the cost of disposal, so reusing by products becomes more attractive', 'It bans all industry', 'It lowers the price of virgin materials'],
         PHD: ['Hubs always make networks stronger', 'Many exchanges can fail together if one highly connected actor closes', 'Hubs cannot exist in industry', 'Hub dependence only affects small firms'],
       },
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'Warm water or steam from factories can be piped to keep homes and greenhouses warm.',
-        MIDDLE_SCHOOL: 'By-products like sawdust or spent grain are made alongside the main product and can be useful.',
-        HIGH_SCHOOL: 'Cascading uses high-quality energy first and lower-quality leftovers for less demanding jobs.',
-        UNDERGRADUATE: 'Once a material has end-of-waste status it can be traded as a product, easing exchange.',
-        GRADUATE: 'Making disposal costly improves the economics of finding another use for by-products.',
+        MIDDLE_SCHOOL: 'By products like sawdust or spent grain are made alongside the main product and can be useful.',
+        HIGH_SCHOOL: 'Cascading uses high quality energy first and lower quality leftovers for less demanding jobs.',
+        UNDERGRADUATE: 'Once a material has end of waste status it can be traded as a product, easing exchange.',
+        GRADUATE: 'Making disposal costly improves the economics of finding another use for by products.',
         PHD: 'When exchanges cluster around one anchor, its closure can cause several synergies to collapse together.',
       },
     },
@@ -341,8 +341,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Where did the word symbiosis come from?',
         MIDDLE_SCHOOL: 'How did the Kalundborg symbiosis grow?',
         HIGH_SCHOOL: 'What is a risk of companies depending on each other in symbiosis?',
-        UNDERGRADUATE: 'Why are heavy, low-value by-products like ash usually exchanged only over short distances?',
-        GRADUATE: 'What is lock-in?',
+        UNDERGRADUATE: 'Why are heavy, low value by products like ash usually exchanged only over short distances?',
+        GRADUATE: 'What is lock in?',
         PHD: 'What is the allocation question in symbiosis research?',
       },
       options: {
@@ -356,9 +356,9 @@ const expansion: ModuleExpansion = {
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Symbiosis is a nature word for living things helping each other, like bees and flowers.',
-        MIDDLE_SCHOOL: 'Kalundborg grew gradually as companies noticed their neighbors could use their by-products.',
+        MIDDLE_SCHOOL: 'Kalundborg grew gradually as companies noticed their neighbors could use their by products.',
         HIGH_SCHOOL: 'Interdependence means a closure or process change at one firm can disrupt the others.',
-        UNDERGRADUATE: 'For low-value bulky materials, transport costs rise with distance and erase the savings.',
+        UNDERGRADUATE: 'For low value bulky materials, transport costs rise with distance and erase the savings.',
         GRADUATE: 'For example, a district heating system built on a fossil plant waste heat can make that plant harder to close.',
         PHD: 'How burdens and credits are allocated changes the reported environmental benefit for each partner.',
       },
@@ -387,7 +387,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Ash and slag can partly replace cement or gravel in construction.',
         HIGH_SCHOOL: 'Anchor tenants like power plants have large flows that many neighbors can use.',
         UNDERGRADUATE: 'A dedicated pipeline between two plants loses value if either partner leaves.',
-        GRADUATE: 'Industrial zones are often near lower-income communities, so local impacts must be tracked.',
+        GRADUATE: 'Industrial zones are often near lower income communities, so local impacts must be tracked.',
         PHD: 'Optimization finds ideal configurations, but real firms act in their own interest with limited information.',
       },
     },
@@ -397,17 +397,17 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'How is factory sharing like bees and flowers?',
         MIDDLE_SCHOOL: 'Why does symbiosis work best when companies are close together?',
         HIGH_SCHOOL: 'What is district heating?',
-        UNDERGRADUATE: 'Which situation favors a by-product exchange?',
+        UNDERGRADUATE: 'Which situation favors a by product exchange?',
         GRADUATE: 'What does additionality ask about a facilitated exchange?',
         PHD: 'Why does decarbonization challenge many classic synergies?',
       },
       options: {
         ELEMENTARY: ['Both help each other and both get something good', 'Both are very loud', 'Both live underground', 'Both make honey'],
-        MIDDLE_SCHOOL: ['Moving materials is cheaper and partners can talk and build trust', 'Close companies never compete', 'Far-away companies cannot use waste', 'Laws require companies to be neighbors'],
+        MIDDLE_SCHOOL: ['Moving materials is cheaper and partners can talk and build trust', 'Close companies never compete', 'Far away companies cannot use waste', 'Laws require companies to be neighbors'],
         HIGH_SCHOOL: ['Waste heat warming homes and buildings through networks of insulated pipes', 'Heating only one room with a fireplace', 'A heat wave in a city district', 'Cooling buildings with ice'],
         UNDERGRADUATE: ['High disposal fees and short distances between partners', 'Cheap disposal and long distances', 'Highly variable, contaminated material', 'Unclear rules about waste status'],
         GRADUATE: ['Whether the exchange would have happened without facilitation or policy support', 'Whether the exchange adds more trucks', 'Whether extra factories were built', 'Whether the exchange uses addition in its accounts'],
-        PHD: ['Many synergies are built around fossil-fueled plants whose closure is a policy goal', 'Renewable energy makes all exchanges impossible', 'Decarbonization has no link to industry', 'Carbon has no role in industrial flows'],
+        PHD: ['Many synergies are built around fossil fueled plants whose closure is a policy goal', 'Renewable energy makes all exchanges impossible', 'Decarbonization has no link to industry', 'Carbon has no role in industrial flows'],
       },
       correctIndex: 0,
       explanation: {

@@ -86,7 +86,7 @@ export default async function MarketplacePage() {
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
-              }}>eco-friendly</span> products for a better planet
+              }}>eco friendly</span> products for a better planet
             </p>
             <div className="flex justify-center">
               <Link href="/profile/products/new">
@@ -230,7 +230,7 @@ export default async function MarketplacePage() {
               READY TO SHARE YOUR CREATIONS?
             </h2>
             <p className="text-xl font-semibold opacity-90">
-              Join our community of sustainable makers and reach thousands of eco-conscious customers
+              Join our community of sustainable makers and reach thousands of eco conscious customers
             </p>
             <Link href="/profile/products/new">
               <Button size="lg" className="text-xl px-14 py-10 bg-white text-[var(--primary)] hover:bg-gray-100 rounded-2xl font-black shadow-2xl">

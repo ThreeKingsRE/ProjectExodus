@@ -161,7 +161,7 @@ export function CompactLiveImpactStats() {
       <div className="flex items-center justify-center py-20">
         <div className="text-center">
           <Loader2 className="w-12 h-12 animate-spin text-theme-primary mx-auto mb-4" />
-          <p className="text-theme-muted font-bold">Loading real-time environmental data...</p>
+          <p className="text-theme-muted font-bold">Loading real time environmental data...</p>
         </div>
       </div>
     )
@@ -273,7 +273,7 @@ export function CompactLiveImpactStats() {
           <span className="font-black text-orange-500">Based on Latest Annual Reports</span> from Global Carbon Project, World Bank, FAO, IEA, and OECD.
         </p>
         <p className="text-xs text-theme-muted mb-3">
-          Per-second rates calculated from verified annual totals. Click any card to view the source data.
+          Per second rates calculated from verified annual totals. Click any card to view the source data.
         </p>
         <button
           onClick={fetchEnvironmentalData}

@@ -556,9 +556,9 @@ export default function SettingsPage() {
                             }
                             className="w-full px-4 py-3 rounded-lg bg-[var(--background)] border-2 border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-theme-primary transition-colors font-bold"
                           >
-                            <option value="public">Public - Anyone can view</option>
+                            <option value="public">Public, Anyone can view</option>
                             <option value="followers">Followers Only</option>
-                            <option value="private">Private - Only you</option>
+                            <option value="private">Private, Only you</option>
                           </select>
                         </div>
                       </div>
@@ -709,9 +709,9 @@ export default function SettingsPage() {
                             }
                             className="w-full px-4 py-3 rounded-lg bg-[var(--background)] border-2 border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-theme-primary transition-colors font-bold"
                           >
-                            <option value="public">Public - Anyone can view</option>
+                            <option value="public">Public, Anyone can view</option>
                             <option value="followers">Followers Only</option>
-                            <option value="private">Private - Only you</option>
+                            <option value="private">Private, Only you</option>
                           </select>
                         </div>
                       </div>

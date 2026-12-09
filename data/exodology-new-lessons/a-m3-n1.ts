@@ -44,7 +44,7 @@ When you map your own water system, mark where it touches the energy system, whe
         title: 'Why Water Exit Is Different',
         content: `Water differs from food and energy in ways that change how exit should be approached.
 
-**Quality failures are invisible and fast.** Spoiled food usually looks or smells wrong. Contaminated water often does not. Pathogens and some chemical contaminants cannot be detected without testing, and the consequences can be serious within hours or days. This makes water an area where the **Principle of Precaution** carries particular weight: prefer proven, multi-barrier designs, and treat untested water as unsafe for drinking.
+**Quality failures are invisible and fast.** Spoiled food usually looks or smells wrong. Contaminated water often does not. Pathogens and some chemical contaminants cannot be detected without testing, and the consequences can be serious within hours or days. This makes water an area where the **Principle of Precaution** carries particular weight: prefer proven, multibarrier designs, and treat untested water as unsafe for drinking.
 
 **Water is physically shared.** Rain that you capture would otherwise run off into streams or recharge groundwater that others use. A well you drill draws from an aquifer your neighbors share. Wastewater you release flows to someone downstream. Water autonomy is therefore never purely private; it always has effects on other users.
 
@@ -55,11 +55,11 @@ When you map your own water system, mark where it touches the energy system, whe
         content: `Using the response spectrum, water exit, full or partial, becomes a reasonable consideration in situations such as:
 
 - **Unreliable supply**: intermittent service, frequent outages, or droughts that bring repeated restrictions.
-- **Absent supply**: rural or informal settlements that were never connected, where building community systems is not exit so much as the creation of first-time capacity.
+- **Absent supply**: rural or informal settlements that were never connected, where building community systems is not exit so much as the creation of first time capacity.
 - **Unsafe supply**: documented contamination that the responsible institutions are not addressing. Reform and voice should be pursued in parallel, because exit by those who can afford filters or tanks can weaken pressure to fix the system for everyone else.
 - **Unaffordable or unjust supply**: pricing or governance changes that exclude people from a basic need.
 
-Two widely documented cases show different sides of this. In Cochabamba, Bolivia, a 2000 water privatization contract and the resulting price rises provoked mass protests, and the contract was canceled; the episode is often cited in debates about who should control water. In Cape Town, South Africa, a severe drought led authorities to warn in 2018 of a possible "Day Zero" when municipal taps would be shut off; intensive demand reduction helped avoid it. Neither case is a simple story of exit, but both show how quickly a taken-for-granted dependency can become a live question.`
+Two widely documented cases show different sides of this. In Cochabamba, Bolivia, a 2000 water privatization contract and the resulting price rises provoked mass protests, and the contract was canceled; the episode is often cited in debates about who should control water. In Cape Town, South Africa, a severe drought led authorities to warn in 2018 of a possible "Day Zero" when municipal taps would be shut off; intensive demand reduction helped avoid it. Neither case is a simple story of exit, but both show how quickly a taken for granted dependency can become a live question.`
       },
       {
         title: 'Ethical Principles for Water Autonomy',
@@ -75,12 +75,12 @@ Two widely documented cases show different sides of this. In Cochabamba, Bolivia
       },
       {
         title: 'A Staged Approach to Water Autonomy',
-        content: `Because water is a high-stakes dependency, a soft exodus is almost always more appropriate than a hard one. A practical sequence:
+        content: `Because water is a high stakes dependency, a soft exodus is almost always more appropriate than a hard one. A practical sequence:
 
 1. **Reduce demand first.** Efficient fixtures and fixing leaks cut the volume any alternative must supply, just as demand reduction is the cheapest step in energy.
 2. **Build emergency storage.** A modest store of drinking water, rotated regularly, is the minimum viable water system and gives real exit capability for short disruptions.
-3. **Shift productive uses.** Use harvested rainwater or greywater for gardens and toilets, the lowest-risk tiers, before attempting potable supply.
-4. **Add treated potable backup.** Only with a multi-barrier treatment design and a testing routine.
+3. **Shift productive uses.** Use harvested rainwater or greywater for gardens and toilets, the lowest risk tiers, before attempting potable supply.
+4. **Add treated potable backup.** Only with a multibarrier treatment design and a testing routine.
 5. **Scale to community systems where they make sense.** Shared storage, treatment and governance often provide better safety and lower cost per household than many individual systems.
 
 At each stage, record the boundary between what the alternative carries and what the mains still carries. The next lessons go deeper into rainwater harvesting, wastewater reuse and the governance of shared water.`
@@ -90,7 +90,7 @@ At each stage, record the boundary between what the alternative carries and what
     keyTakeaways: [
       'Water autonomy is exit capability for water: the capacity to meet essential needs if the existing system fails, not disconnection for its own sake',
       'Separating drinking, hygiene, sanitation and productive water clarifies risk, exit friction and priorities',
-      'Water quality failures are invisible and fast, so precaution and multi-barrier treatment are central',
+      'Water quality failures are invisible and fast, so precaution and multibarrier treatment are central',
       'Water is physically shared: capture, abstraction and discharge always affect other users',
       'A staged, partial approach that widens access and honors residual duty is usually the ethical path'
     ],
@@ -101,7 +101,7 @@ At each stage, record the boundary between what the alternative carries and what
         title: 'Cadillac Desert: The American West and Its Disappearing Water',
         year: 1986,
         publisher: 'Viking',
-        relevance: 'A widely read history of large-scale water development in the western United States, showing how deep and politically entangled centralised water dependence can become.',
+        relevance: 'A widely read history of large scale water development in the western United States, showing how deep and politically entangled centralised water dependence can become.',
         url: 'https://en.wikipedia.org/wiki/Cadillac_Desert'
       },
       {
@@ -132,7 +132,7 @@ At each stage, record the boundary between what the alternative carries and what
   keyTerms: [
     { term: 'Water Autonomy', definition: 'The capacity of a household or community to secure enough safe water for essential needs, and to manage wastewater safely, without total reliance on a single external system.' },
     { term: 'Water Need Tiers', definition: 'A way of separating drinking, hygiene, sanitation and productive water so that each can be planned according to its volume and quality requirements.' },
-    { term: 'Multi-Barrier Approach', definition: 'A water safety practice, from public health engineering, of using several independent treatment and protection steps so that one failure does not make water unsafe.' },
+    { term: 'Multi Barrier Approach', definition: 'A water safety practice, from public health engineering, of using several independent treatment and protection steps so that one failure does not make water unsafe.' },
     { term: 'Structural Dependence', definition: 'A condition where survival requires continued participation in a specific system.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]

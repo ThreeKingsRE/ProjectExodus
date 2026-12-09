@@ -35,7 +35,7 @@ const expansion: ModuleExpansion = {
 <h3>Things You Can Do</h3>
 <ol>
 <li>Put food scraps in a compost bin or a green waste bin instead of the trash.</li>
-<li>Ask a grown-up if your town turns food waste into biogas.</li>
+<li>Ask a grown up if your town turns food waste into biogas.</li>
 <li>Never pour cooking oil down the sink. Some places collect it to make biodiesel!</li>
 </ol>
 
@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <p>Biomass is any material that comes from living or recently living things, such as crops, wood, grass, manure and food waste. Biofuels are fuels made from biomass. Some are liquids, like ethanol and biodiesel, and some are gases, like biogas. They matter because they can replace part of the gasoline, diesel and natural gas we use, especially in vehicles and machines that are hard to run on electricity.</p>
 
 <h3>Where the Energy Comes From</h3>
-<p>Plants use <em>photosynthesis</em> to turn sunlight, carbon dioxide and water into sugars. Those sugars are stored as starch, oils and tough fibers called cellulose. When biofuel burns, it releases energy and gives carbon dioxide back to the air. In a well-managed system, new plants absorb that carbon dioxide again as they grow. That is why biofuels are called renewable, although making them still uses energy for farming, transport and factories.</p>
+<p>Plants use <em>photosynthesis</em> to turn sunlight, carbon dioxide and water into sugars. Those sugars are stored as starch, oils and tough fibers called cellulose. When biofuel burns, it releases energy and gives carbon dioxide back to the air. In a well managed system, new plants absorb that carbon dioxide again as they grow. That is why biofuels are called renewable, although making them still uses energy for farming, transport and factories.</p>
 
 <h3>How Each Fuel Is Made</h3>
 <ol>
@@ -77,20 +77,20 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Benefits and Worries</h3>
-<p>Biofuels made from waste are a win: they reduce trash, cut methane escaping from landfills and make useful energy. Biofuels made from food crops are more debated. Growing fuel crops can use land, water and fertilizer that could grow food, and clearing forests for fuel crops releases large amounts of carbon. Scientists are working on fuels from non-food plants, like grasses and crop leftovers, to avoid these problems.</p>
+<p>Biofuels made from waste are a win: they reduce trash, cut methane escaping from landfills and make useful energy. Biofuels made from food crops are more debated. Growing fuel crops can use land, water and fertilizer that could grow food, and clearing forests for fuel crops releases large amounts of carbon. Scientists are working on fuels from nonfood plants, like grasses and crop leftovers, to avoid these problems.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Biofuel Production: Technologies and Trade-offs</h2>
+<h2>Biofuel Production: Technologies and Trade offs</h2>
 <p>Biofuels are among the few renewable options for liquid fuels, which still power most trucks, ships and aircraft. Yet they are also one of the most debated parts of the clean energy transition. Understanding how biofuels are made, and what they cost the land, helps explain why some are celebrated and others criticized.</p>
 
 <h3>Generations of Biofuels</h3>
 <p>Biofuels are often grouped into "generations" based on their feedstock:</p>
 <ul>
-<li><strong>First-generation biofuel:</strong> fuel made from food crops, such as corn ethanol, sugarcane ethanol and biodiesel from soybean or rapeseed oil</li>
-<li><strong>Second-generation biofuel:</strong> fuel made from non-food material such as crop residues, wood waste and grasses, also called cellulosic or advanced biofuel</li>
-<li><strong>Third-generation biofuel:</strong> fuel made from algae, which can grow fast on land that is not used for farming</li>
-<li><strong>Waste-based biofuel:</strong> fuel made from used cooking oil, animal fats, manure or municipal organic waste</li>
-<li><strong>Drop-in fuel:</strong> a biofuel chemically similar enough to petroleum fuel that it works in existing engines and pipelines without changes</li>
+<li><strong>First generation biofuel:</strong> fuel made from food crops, such as corn ethanol, sugarcane ethanol and biodiesel from soybean or rapeseed oil</li>
+<li><strong>Second generation biofuel:</strong> fuel made from nonfood material such as crop residues, wood waste and grasses, also called cellulosic or advanced biofuel</li>
+<li><strong>Third generation biofuel:</strong> fuel made from algae, which can grow fast on land that is not used for farming</li>
+<li><strong>Waste based biofuel:</strong> fuel made from used cooking oil, animal fats, manure or municipal organic waste</li>
+<li><strong>Drop in fuel:</strong> a biofuel chemically similar enough to petroleum fuel that it works in existing engines and pipelines without changes</li>
 </ul>
 
 <h3>Conversion Pathways</h3>
@@ -101,16 +101,16 @@ const expansion: ModuleExpansion = {
 <tr><td>Transesterification</td><td>Oils react with alcohol and a catalyst</td><td>Biodiesel and glycerin</td></tr>
 <tr><td>Hydrotreating</td><td>Oils and fats react with hydrogen</td><td>Renewable diesel and jet fuel</td></tr>
 <tr><td>Anaerobic digestion</td><td>Microbes break down wet waste without oxygen</td><td>Biogas and digestate fertilizer</td></tr>
-<tr><td>Pyrolysis</td><td>Biomass is heated without oxygen</td><td>Bio-oil, syngas and biochar</td></tr>
+<tr><td>Pyrolysis</td><td>Biomass is heated without oxygen</td><td>Bio oil, syngas and biochar</td></tr>
 <tr><td>Gasification</td><td>Biomass is heated with limited oxygen</td><td>Syngas for power or fuel synthesis</td></tr>
 </tbody>
 </table>
 <p>Cellulosic ethanol is harder to make than corn ethanol because cellulose is locked inside tough plant walls bound with lignin. It needs pretreatment and enzymes to free the sugars, which has kept costs high.</p>
 
-<h3>Is It Really Low-Carbon?</h3>
-<p>The carbon released when a biofuel burns was recently absorbed by plants, but that is only part of the story. Fertilizer production, farm machinery, fuel processing and transport all add emissions. The biggest wildcard is land: if forests or grasslands are cleared to grow fuel crops, the carbon stored in trees and soil can outweigh the savings for decades. Waste-based fuels and residues usually perform best because they need no extra land.</p>
+<h3>Is It Really Low Carbon?</h3>
+<p>The carbon released when a biofuel burns was recently absorbed by plants, but that is only part of the story. Fertilizer production, farm machinery, fuel processing and transport all add emissions. The biggest wildcard is land: if forests or grasslands are cleared to grow fuel crops, the carbon stored in trees and soil can outweigh the savings for decades. Waste based fuels and residues usually perform best because they need no extra land.</p>
 
-<h3>Real-World Uses</h3>
+<h3>Real World Uses</h3>
 <ul>
 <li>Many countries blend ethanol into gasoline, and some, such as Brazil, use high ethanol blends widely.</li>
 <li>Renewable diesel and sustainable aviation fuel are growing because they can drop into existing engines.</li>
@@ -135,7 +135,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Energy return on investment:</strong> the ratio of usable energy delivered by a fuel to the energy spent producing it</li>
 <li><strong>Direct land use change:</strong> emissions from converting the specific land where the feedstock is grown, such as clearing forest for a plantation</li>
 <li><strong>Indirect land use change:</strong> emissions from land converted elsewhere when fuel crops displace food production and markets respond</li>
-<li><strong>Co-product allocation:</strong> the rule used to divide emissions between the fuel and by-products such as animal feed or glycerin</li>
+<li><strong>Coproduct allocation:</strong> the rule used to divide emissions between the fuel and by-products such as animal feed or glycerin</li>
 <li><strong>Lignocellulose:</strong> the structural material of plants, made of cellulose, hemicellulose and lignin, which resists breakdown</li>
 </ul>
 
@@ -162,19 +162,19 @@ const expansion: ModuleExpansion = {
 <li>Identify the feedstock and whether it competes with food, feed or existing uses.</li>
 <li>Check land history: was the land recently forest, peatland or grassland?</li>
 <li>Estimate cultivation inputs, especially nitrogen fertilizer and its nitrous oxide emissions.</li>
-<li>Examine process energy sources and co-product handling.</li>
+<li>Examine process energy sources and coproduct handling.</li>
 <li>Compare carbon intensity with the fossil fuel it replaces, including uncertainty ranges.</li>
 <li>Consider the end use: does the fuel serve a sector with few alternatives?</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Bioenergy Policy, Advanced Biofuels and Carbon Accounting</h2>
-<p>Biofuels exist at scale largely because of policy. Blending mandates, low-carbon fuel standards and tax credits create markets that would not otherwise exist. Designing these policies well depends on carbon accounting choices that are technically demanding and politically contested. This lesson examines policy instruments, advanced pathways and the accounting debates that shape them.</p>
+<p>Biofuels exist at scale largely because of policy. Blending mandates, low carbon fuel standards and tax credits create markets that would not otherwise exist. Designing these policies well depends on carbon accounting choices that are technically demanding and politically contested. This lesson examines policy instruments, advanced pathways and the accounting debates that shape them.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Blending mandate:</strong> a requirement that fuel suppliers include a minimum volume or share of biofuel in transport fuels</li>
-<li><strong>Low-carbon fuel standard:</strong> a performance policy that requires the average carbon intensity of fuels sold to decline, with tradable credits for low-intensity fuels</li>
+<li><strong>Low carbon fuel standard:</strong> a performance policy that requires the average carbon intensity of fuels sold to decline, with tradable credits for low intensity fuels</li>
 <li><strong>Sustainability criteria:</strong> rules that exclude feedstocks from high-carbon or high-biodiversity land and require minimum emission savings</li>
 <li><strong>Sustainable aviation fuel:</strong> jet fuel made from biomass, wastes or synthetic routes that meets aviation safety specifications</li>
 <li><strong>Carbon debt:</strong> the upfront emissions from land clearing that must be repaid by fuel savings before a biofuel yields net climate benefit</li>
@@ -186,14 +186,14 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
 <tr><td>Volume mandate</td><td>Predictable demand that supports investment</td><td>Rewards volume rather than carbon performance</td></tr>
-<tr><td>Carbon-intensity standard</td><td>Rewards lower lifecycle emissions continuously</td><td>Depends heavily on accounting assumptions</td></tr>
+<tr><td>Carbon intensity standard</td><td>Rewards lower lifecycle emissions continuously</td><td>Depends heavily on accounting assumptions</td></tr>
 <tr><td>Production tax credit</td><td>Directly lowers producer cost</td><td>Fiscal cost; may subsidize low-value uses</td></tr>
 <tr><td>Feedstock caps and exclusions</td><td>Limits food competition and deforestation risk</td><td>Hard to verify across global supply chains</td></tr>
 </tbody>
 </table>
 
 <h3>Advanced Pathways</h3>
-<p>Advanced biofuels aim to escape the food-versus-fuel trap. Options include cellulosic ethanol, hydrotreated fats and oils, gasification followed by Fischer-Tropsch synthesis, alcohol-to-jet conversion and upgraded pyrolysis oils. Hydrotreated waste oils are the most commercially mature route to renewable diesel and aviation fuel, but waste oil supply is limited, which raises fraud and diversion risks when credits are valuable. Lignocellulosic routes have faced repeated commercial setbacks due to feedstock logistics, pretreatment cost and scale-up difficulty.</p>
+<p>Advanced biofuels aim to escape the food versus fuel trap. Options include cellulosic ethanol, hydrotreated fats and oils, gasification followed by Fischer Tropsch synthesis, alcohol to jet conversion and upgraded pyrolysis oils. Hydrotreated waste oils are the most commercially mature route to renewable diesel and aviation fuel, but waste oil supply is limited, which raises fraud and diversion risks when credits are valuable. Lignocellulosic routes have faced repeated commercial setbacks due to feedstock logistics, pretreatment cost and scale up difficulty.</p>
 
 <h3>Accounting Debates</h3>
 <p>Treating biogenic combustion emissions as zero assumes regrowth offsets them, but timing matters: forest biomass may take decades to reabsorb carbon, while annual crops recapture it within a season. Indirect land use change values derived from economic models vary widely, and regulators must choose a number despite that spread. Allocation methods, system boundaries and the counterfactual fate of wastes can each move a fuel's score substantially. Policies that ignore these choices risk rewarding fuels that do little for the climate.</p>
@@ -203,7 +203,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Define the end-use sector and its alternative decarbonization options.</li>
+<li>Define the end use sector and its alternative decarbonization options.</li>
 <li>Assess lifecycle carbon intensity, including land use change and its uncertainty.</li>
 <li>Test supply limits for wastes and residues against projected demand.</li>
 <li>Examine verification and fraud risk in credit markets.</li>
@@ -212,21 +212,21 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Bioenergy Systems, Land Use and Mitigation Potential</h2>
-<p>Bioenergy occupies a puzzling place in climate research. Many integrated assessment scenarios that limit warming rely on large amounts of biomass, often combined with carbon capture, yet field-level evidence and land-system constraints raise doubts about whether such quantities are achievable sustainably. This lesson surveys modeling methods, contested questions and open research directions.</p>
+<p>Bioenergy occupies a puzzling place in climate research. Many integrated assessment scenarios that limit warming rely on large amounts of biomass, often combined with carbon capture, yet field level evidence and land system constraints raise doubts about whether such quantities are achievable sustainably. This lesson surveys modeling methods, contested questions and open research directions.</p>
 
 <h3>Modeling Approaches</h3>
 <ul>
 <li><strong>Integrated assessment models:</strong> frameworks linking energy, economy, land and climate to explore mitigation pathways and the role of biomass</li>
 <li><strong>Computable general equilibrium models:</strong> economy-wide models used to estimate market-mediated effects such as indirect land use change</li>
 <li><strong>Partial equilibrium land models:</strong> models of agricultural and forestry markets with detailed commodity and land representation</li>
-<li><strong>Process-based crop and ecosystem models:</strong> biophysical simulations of plant growth, soil carbon and nutrient cycling under management and climate</li>
+<li><strong>Process based crop and ecosystem models:</strong> biophysical simulations of plant growth, soil carbon and nutrient cycling under management and climate</li>
 <li><strong>Consequential lifecycle assessment:</strong> an approach that estimates the change in emissions caused by a decision, including market responses</li>
 <li><strong>Attributional lifecycle assessment:</strong> an approach that assigns a share of total emissions to a product based on its supply chain</li>
 </ul>
 <p>The choice between attributional and consequential framing alone can reverse conclusions about a feedstock, which is why policy and academic estimates frequently disagree.</p>
 
 <h3>Biomass Potential Estimates</h3>
-<p>Estimates of sustainable global biomass supply span a wide range because they depend on assumptions about yields, diets, land availability, protected areas, water and residue removal rates. Top-down potentials derived from land availability tend to exceed bottom-up estimates that account for logistics, soil health and competing demands. Reconciling these approaches remains an active area of study.</p>
+<p>Estimates of sustainable global biomass supply span a wide range because they depend on assumptions about yields, diets, land availability, protected areas, water and residue removal rates. Top down potentials derived from land availability tend to exceed bottom up estimates that account for logistics, soil health and competing demands. Reconciling these approaches remains an active area of study.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -235,22 +235,22 @@ const expansion: ModuleExpansion = {
 <tr><td>Carbon neutrality of forest biomass</td><td>Depends on harvest counterfactual, regrowth time and landscape versus stand accounting</td></tr>
 <tr><td>Magnitude of indirect land use change</td><td>Model structure, elasticities and baseline assumptions drive large spreads</td></tr>
 <tr><td>Scale of bioenergy with carbon capture</td><td>Land, water and biodiversity limits conflict with scenario demands</td></tr>
-<tr><td>Best end use of scarce biomass</td><td>Competing claims from aviation, chemicals, power and long-lived materials</td></tr>
-<tr><td>Soil carbon effects of residue removal</td><td>Site-specific and slow to measure, with limited long-term field data</td></tr>
+<tr><td>Best end use of scarce biomass</td><td>Competing claims from aviation, chemicals, power and long lived materials</td></tr>
+<tr><td>Soil carbon effects of residue removal</td><td>Site specific and slow to measure, with limited long term field data</td></tr>
 </tbody>
 </table>
 
 <h3>Temporal Dynamics and Climate Metrics</h3>
-<p>Standard accounting uses global warming potentials over a fixed horizon and treats biogenic carbon as neutral. Dynamic approaches track the timing of emissions and removals, revealing that carbon debts from land conversion or slow-growing forests can matter greatly for near-term warming. Choice of metric, discounting and time horizon remains a methodological debate with direct policy consequences.</p>
+<p>Standard accounting uses global warming potentials over a fixed horizon and treats biogenic carbon as neutral. Dynamic approaches track the timing of emissions and removals, revealing that carbon debts from land conversion or slow growing forests can matter greatly for near term warming. Choice of metric, discounting and time horizon remains a methodological debate with direct policy consequences.</p>
 
 <h3>Systems Integration</h3>
-<p>Biomass is increasingly viewed as a scarce carbon resource rather than simply an energy source. Research explores biorefineries that co-produce fuels, chemicals and materials, the value of biogenic carbon as a feedstock for synthetic fuels, and how bioenergy interacts with electrification and hydrogen. Optimizing allocation across sectors requires models that represent both energy system flexibility and land-system constraints.</p>
+<p>Biomass is increasingly viewed as a scarce carbon resource rather than simply an energy source. Research explores biorefineries that coproduce fuels, chemicals and materials, the value of biogenic carbon as a feedstock for synthetic fuels, and how bioenergy interacts with electrification and hydrogen. Optimizing allocation across sectors requires models that represent both energy system flexibility and land system constraints.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Reconciling top-down biomass potentials with bottom-up supply chain and soil constraints.</li>
+<li>Reconciling top down biomass potentials with bottom up supply chain and soil constraints.</li>
 <li>Better empirical identification of indirect land use change using remote sensing and econometrics.</li>
-<li>Long-term field measurement of soil carbon under residue removal and perennial energy crops.</li>
+<li>Long term field measurement of soil carbon under residue removal and perennial energy crops.</li>
 <li>Coupled models of biodiversity, water and food security alongside energy and climate outcomes.</li>
 <li>Governance and monitoring systems for verifying negative emissions from bioenergy with carbon capture.</li>
 </ol>
@@ -272,7 +272,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Plants and food scraps', 'Rocks', 'Glass bottles', 'Metal spoons'],
         MIDDLE_SCHOOL: ['Gas made when microbes break down organic matter without oxygen', 'Natural gas pumped from deep underground', 'Steam from boiling water', 'Air blown out by wind turbines'],
-        HIGH_SCHOOL: ['Heating biomass without oxygen to make bio-oil, syngas and biochar', 'Burning biomass in an open fire', 'Freezing plants to store energy', 'Soaking crops in water'],
+        HIGH_SCHOOL: ['Heating biomass without oxygen to make bio oil, syngas and biochar', 'Burning biomass in an open fire', 'Freezing plants to store energy', 'Soaking crops in water'],
         UNDERGRADUATE: ['Emissions from land converted elsewhere when fuel crops displace food production', 'Emissions from the exact field where the crop grows', 'Land that never changes use', 'Improvements in soil caused by fertilizer'],
         GRADUATE: ['Capturing carbon dioxide from biomass conversion and storing it underground', 'Burning more biomass without any controls', 'A tax on biofuel imports', 'A method for drying wood chips'],
         PHD: ['They depend on assumptions about yields, diets, land, water and residue removal', 'Biomass supply is a fixed, precisely known number', 'All models use identical assumptions', 'Only weather affects the estimates'],
@@ -280,7 +280,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Plants, food scraps, wood and used cooking oil can all be turned into biofuels.',
-        MIDDLE_SCHOOL: 'In a sealed digester, microbes break down food waste or manure without oxygen and release methane-rich biogas.',
+        MIDDLE_SCHOOL: 'In a sealed digester, microbes break down food waste or manure without oxygen and release methane rich biogas.',
         HIGH_SCHOOL: 'Pyrolysis heats biomass in the absence of oxygen, producing bio-oil, syngas and solid biochar.',
         UNDERGRADUATE: 'When fuel crops take over cropland, food production can shift and cause land clearing somewhere else.',
         GRADUATE: 'Capturing and storing biogenic carbon dioxide could produce net removals if the whole system is sustainable.',
@@ -294,13 +294,13 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'How is ethanol made from corn?',
         HIGH_SCHOOL: 'What is a second-generation (cellulosic) biofuel?',
         UNDERGRADUATE: 'What does carbon intensity measure?',
-        GRADUATE: 'How does a low-carbon fuel standard differ from a volume mandate?',
+        GRADUATE: 'How does a low carbon fuel standard differ from a volume mandate?',
         PHD: 'What distinguishes consequential from attributional lifecycle assessment?',
       },
       options: {
         ELEMENTARY: ['A fuel for buses made from melted rocks', 'A fuel for trucks and buses made from plant oils or old cooking oil', 'A kind of breakfast cereal', 'A soap for washing cars'],
         MIDDLE_SCHOOL: ['Corn kernels are squeezed like oranges', 'Starch is turned into sugar, fermented by yeast into alcohol and then distilled', 'Corn is burned directly in car engines', 'Corn is frozen and melted into fuel'],
-        HIGH_SCHOOL: ['Fuel made from corn kernels and sugar', 'Fuel made from non-food material such as crop residues, wood waste and grasses', 'Fuel made only from crude oil', 'A battery made of plant cells'],
+        HIGH_SCHOOL: ['Fuel made from corn kernels and sugar', 'Fuel made from nonfood material such as crop residues, wood waste and grasses', 'Fuel made only from crude oil', 'A battery made of plant cells'],
         UNDERGRADUATE: ['The price of fuel per liter', 'Lifecycle greenhouse gas emissions per unit of fuel energy', 'The amount of carbon atoms in one molecule', 'How hot the fuel burns'],
         GRADUATE: ['It requires the average carbon intensity of fuels to decline instead of fixing a volume', 'It bans all biofuels', 'It only applies to electricity', 'It sets a minimum fuel price'],
         PHD: ['Consequential LCA estimates the change in emissions caused by a decision, including market responses', 'They are identical methods with different names', 'Attributional LCA always includes indirect land use change', 'Consequential LCA ignores supply chains entirely'],
@@ -309,9 +309,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Biodiesel is made from plant oils, animal fats or used cooking oil and works in diesel engines.',
         MIDDLE_SCHOOL: 'Corn starch becomes sugar, yeast ferments it into alcohol, and distillation purifies the alcohol into fuel.',
-        HIGH_SCHOOL: 'Second-generation fuels use non-food plant material, avoiding direct competition with food crops.',
+        HIGH_SCHOOL: 'Second generation fuels use nonfood plant material, avoiding direct competition with food crops.',
         UNDERGRADUATE: 'Carbon intensity sums emissions across the whole supply chain per megajoule of fuel.',
-        GRADUATE: 'A carbon-intensity standard rewards lower lifecycle emissions, while a volume mandate rewards gallons.',
+        GRADUATE: 'A carbon intensity standard rewards lower lifecycle emissions, while a volume mandate rewards gallons.',
         PHD: 'Consequential LCA models the effects of a choice, while attributional LCA assigns a share of existing emissions to a product.',
       },
     },
@@ -330,8 +330,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A machine that feeds animals', 'A kind of fuel tank', 'The raw material, like corn or used oil, that a fuel is made from', 'The exhaust from a car'],
         HIGH_SCHOOL: ['Trees make fuel crops grow slower', 'Forests block sunlight from farms', 'The carbon stored in trees and soil is released and can outweigh the fuel savings', 'Forests contain no carbon'],
         UNDERGRADUATE: ['It needs no harvesting', 'It is grown underground', 'Its residue, bagasse, can supply process heat', 'It contains no sugar'],
-        GRADUATE: ['A loan used to build a biorefinery', 'The cost of carbon credits', 'Upfront land-clearing emissions that fuel savings must repay before net benefit', 'A tax paid by fossil fuel companies'],
-        PHD: ['They make all biomass look carbon neutral', 'They ignore emissions timing', 'They reveal that slow regrowth creates carbon debts that matter for near-term warming', 'They only apply to annual crops'],
+        GRADUATE: ['A loan used to build a biorefinery', 'The cost of carbon credits', 'Upfront land clearing emissions that fuel savings must repay before net benefit', 'A tax paid by fossil fuel companies'],
+        PHD: ['They make all biomass look carbon neutral', 'They ignore emissions timing', 'They reveal that slow regrowth creates carbon debts that matter for near term warming', 'They only apply to annual crops'],
       },
       correctIndex: 2,
       explanation: {
@@ -348,8 +348,8 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a good thing to do with food scraps?',
         MIDDLE_SCHOOL: 'What is anaerobic digestion?',
-        HIGH_SCHOOL: 'What is a drop-in fuel?',
-        UNDERGRADUATE: 'Why does co-product allocation affect a biofuel\'s carbon intensity?',
+        HIGH_SCHOOL: 'What is a drop in fuel?',
+        UNDERGRADUATE: 'Why does coproduct allocation affect a biofuel\'s carbon intensity?',
         GRADUATE: 'Why do valuable credits for waste oil create a governance risk?',
         PHD: 'Why is biomass increasingly treated as a scarce carbon resource?',
       },
@@ -357,16 +357,16 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Throw them in the river', 'Pour them down the sink', 'Leave them on the sidewalk', 'Put them in a compost or green waste bin'],
         MIDDLE_SCHOOL: ['Burning biomass with lots of air', 'Freezing food waste', 'Drying grass in the sun', 'Breaking down organic material without oxygen to make biogas'],
         HIGH_SCHOOL: ['A fuel that must be dropped into a special new engine', 'A fuel that evaporates instantly', 'A fuel made only from coal', 'A biofuel similar enough to petroleum fuel to work in existing engines'],
-        UNDERGRADUATE: ['It changes the fuel\'s chemical formula', 'It decides the price of corn', 'It has no effect on results', 'It decides how emissions are shared between the fuel and by-products like animal feed'],
+        UNDERGRADUATE: ['It changes the fuel\'s chemical formula', 'It decides the price of corn', 'It has no effect on results', 'It decides how emissions are shared between the fuel and by products like animal feed'],
         GRADUATE: ['Waste oil supply is unlimited', 'Credits make waste oil worthless', 'Waste oil cannot be made into fuel', 'Limited supply plus high value raises fraud and diversion risks'],
         PHD: ['It has no other possible uses', 'Electricity can easily replace all its uses', 'It is easily available in unlimited quantities', 'Aviation, chemicals, power and materials compete for limited sustainable supply'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Composting or collecting food scraps lets them become soil food or even biogas.',
-        MIDDLE_SCHOOL: 'Without oxygen, microbes break down organic matter and release methane-rich biogas.',
-        HIGH_SCHOOL: 'Drop-in fuels like renewable diesel can use existing engines, pipes and pumps.',
-        UNDERGRADUATE: 'Crediting by-products such as distillers grains lowers the share of emissions assigned to the fuel.',
+        MIDDLE_SCHOOL: 'Without oxygen, microbes break down organic matter and release methane rich biogas.',
+        HIGH_SCHOOL: 'Drop in fuels like renewable diesel can use existing engines, pipes and pumps.',
+        UNDERGRADUATE: 'Crediting by products such as distillers grains lowers the share of emissions assigned to the fuel.',
         GRADUATE: 'When supply is tight and credits are valuable, verification becomes critical to prevent mislabeling.',
         PHD: 'Because sustainable supply is limited, researchers ask which sector gains most from each unit of biomass.',
       },

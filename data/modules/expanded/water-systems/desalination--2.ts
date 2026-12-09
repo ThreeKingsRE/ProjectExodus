@@ -5,7 +5,7 @@ import type { ModuleExpansion } from '../types'
 const expansion: ModuleExpansion = {
   topicId: 'water-systems',
   moduleKey: 'desalination~2',
-  title: 'Desalination Trade-offs: Brine, Energy and Alternatives',
+  title: 'Desalination Trade offs: Brine, Energy and Alternatives',
   description: {
     ELEMENTARY: 'Turning seawater into drinking water is amazing, but it uses lots of energy and leaves very salty water behind.',
     MIDDLE_SCHOOL: 'The energy, cost and salty waste of desalination, and other ways towns can find water first.',
@@ -17,7 +17,7 @@ const expansion: ModuleExpansion = {
   lessons: [
     {
       id: 'ws-desal-1',
-      title: 'Desalination Trade-offs: Brine, Energy and Alternatives',
+      title: 'Desalination Trade offs: Brine, Energy and Alternatives',
       content: {
         ELEMENTARY: `
 <h2>Ocean Water to Drinking Water</h2>
@@ -41,10 +41,10 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>The Price of Fresh Water From the Sea</h2>
-<p>Desalination can make drinking water from an almost endless source: the ocean. Countries in the Middle East, North Africa and dry coastal cities in places like Australia and California rely on it. But desalination comes with trade-offs in energy, money and the environment. Smart planners weigh those trade-offs against other ways to get water.</p>
+<p>Desalination can make drinking water from an almost endless source: the ocean. Countries in the Middle East, North Africa and dry coastal cities in places like Australia and California rely on it. But desalination comes with trade offs in energy, money and the environment. Smart planners weigh those trade offs against other ways to get water.</p>
 
 <h3>Energy and Cost</h3>
-<p>Most modern plants use reverse osmosis, which forces seawater through membranes at high pressure. Making a cubic metre of drinking water this way takes around 3 to 4 kilowatt-hours of electricity, several times more than treating river water. Energy is the biggest running cost, and building a large plant can cost billions. Pairing plants with solar or wind power can cut their pollution and help keep energy costs steady.</p>
+<p>Most modern plants use reverse osmosis, which forces seawater through membranes at high pressure. Making a cubic metre of drinking water this way takes around 3 to 4 kilowatt hours of electricity, several times more than treating river water. Energy is the biggest running cost, and building a large plant can cost billions. Pairing plants with solar or wind power can cut their pollution and help keep energy costs steady.</p>
 <ul>
 <li><strong>Reverse osmosis:</strong> pushing water through a membrane at high pressure to remove salt</li>
 <li><strong>Membrane:</strong> a thin sheet with tiny pores that blocks salt</li>
@@ -54,14 +54,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Effects on the Ocean</h3>
-<p>For every litre of fresh water, plants produce more than a litre of brine. Brine is denser than seawater, so it can settle on the seafloor and stress plants and animals there. Intakes can also suck in fish eggs and tiny creatures. Well-designed plants use diffusers to mix brine quickly and screened or under-seafloor intakes to protect marine life.</p>
+<p>For every litre of fresh water, plants produce more than a litre of brine. Brine is denser than seawater, so it can settle on the seafloor and stress plants and animals there. Intakes can also suck in fish eggs and tiny creatures. Well designed plants use diffusers to mix brine quickly and screened or under seafloor intakes to protect marine life.</p>
 
 <h3>Alternatives to Weigh</h3>
-<p>Fixing leaks, saving water, capturing stormwater and recycling wastewater often cost less and use less energy than desalination. Many cities build a mix: conservation and recycling first, with desalination as a drought-proof backup that can run harder when rain is scarce.</p>
+<p>Fixing leaks, saving water, capturing stormwater and recycling wastewater often cost less and use less energy than desalination. Many cities build a mix: conservation and recycling first, with desalination as a drought proof backup that can run harder when rain is scarce.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Is Desalination the Answer?</h2>
-<p>When droughts strike coastal cities, desalination looks like a perfect solution: an unlimited, drought-proof supply of fresh water. Global desalination capacity has grown rapidly, and some countries now get most of their drinking water from the sea. Yet desalination is one of the most energy-intensive and expensive ways to supply water, and it produces large volumes of brine. This chapter weighs those trade-offs and the alternatives planners compare it with.</p>
+<p>When droughts strike coastal cities, desalination looks like a perfect solution: an unlimited, drought proof supply of fresh water. Global desalination capacity has grown rapidly, and some countries now get most of their drinking water from the sea. Yet desalination is one of the most energy intensive and expensive ways to supply water, and it produces large volumes of brine. This chapter weighs those trade offs and the alternatives planners compare it with.</p>
 
 <h3>The Energy Question</h3>
 <p>Reverse osmosis (RO) seawater plants typically use about 3 to 4 kWh of electricity per cubic metre of fresh water, compared with well under 1 kWh for conventional treatment of fresh water. Energy recovery devices recapture pressure from the brine stream and have cut energy use dramatically since the 1990s, but the thermodynamic minimum for separating salt means energy will always be significant. Where electricity comes from fossil fuels, desalination adds to greenhouse emissions; powering plants with renewable energy or buying renewable electricity offsets this.</p>
@@ -77,14 +77,14 @@ const expansion: ModuleExpansion = {
 <p>Seawater RO recovers roughly 40 to 50 percent of intake water as fresh water; the rest returns as brine about twice as salty, sometimes warmer and containing treatment chemicals. Because brine sinks, it can harm seafloor communities like seagrass if poorly dispersed. Diffusers, siting in high-energy waters and limits on salinity at the edge of a mixing zone reduce impacts. Intakes can kill fish larvae through impingement and entrainment; subsurface intakes or fine screens and slow intake velocities help.</p>
 
 <h3>Comparing Options</h3>
-<p>Planners compare desalination with demand reduction, leak reduction, stormwater capture, groundwater banking and water recycling. Potable reuse of treated wastewater typically uses about half the energy of seawater desalination and is also drought-proof, though public acceptance must be built. Many cities treat desalination as an "insurance" supply that runs at full output only in droughts, which raises its cost per unit when it does run.</p>
+<p>Planners compare desalination with demand reduction, leak reduction, stormwater capture, groundwater banking and water recycling. Potable reuse of treated wastewater typically uses about half the energy of seawater desalination and is also drought proof, though public acceptance must be built. Many cities treat desalination as an "insurance" supply that runs at full output only in droughts, which raises its cost per unit when it does run.</p>
 `,
         UNDERGRADUATE: `
-<h2>Desalination Trade-offs</h2>
-<p>Desalination capacity worldwide exceeds 100 million cubic metres per day, concentrated in the Middle East, North Africa and arid coastal regions. Reverse osmosis has largely displaced thermal processes for new seawater plants because of its lower energy use. Nonetheless, desalination remains among the most energy- and capital-intensive water supply options, with environmental impacts at both intake and outfall. This chapter analyses those trade-offs and how desalination compares with alternative supplies.</p>
+<h2>Desalination Trade offs</h2>
+<p>Desalination capacity worldwide exceeds 100 million cubic metres per day, concentrated in the Middle East, North Africa and arid coastal regions. Reverse osmosis has largely displaced thermal processes for new seawater plants because of its lower energy use. Nonetheless, desalination remains among the most energy- and capital intensive water supply options, with environmental impacts at both intake and outfall. This chapter analyses those trade offs and how desalination compares with alternative supplies.</p>
 
 <h3>Energy Intensity and Thermodynamics</h3>
-<p>The theoretical minimum energy to desalinate standard seawater at 50 percent recovery is roughly 1 kWh per cubic metre. Modern seawater RO plants with isobaric energy recovery devices achieve about 2.5 to 3.5 kWh per cubic metre for the RO stage, and 3 to 4 including intake, pre-treatment and conveyance. Brackish water desalination, with lower salinity, requires far less energy. The carbon footprint depends on the electricity mix, ranging from near zero with renewable supply to over 2 kg CO₂ per cubic metre with coal-heavy grids.</p>
+<p>The theoretical minimum energy to desalinate standard seawater at 50 percent recovery is roughly 1 kWh per cubic metre. Modern seawater RO plants with isobaric energy recovery devices achieve about 2.5 to 3.5 kWh per cubic metre for the RO stage, and 3 to 4 including intake, pretreatment and conveyance. Brackish water desalination, with lower salinity, requires far less energy. The carbon footprint depends on the electricity mix, ranging from near zero with renewable supply to over 2 kg CO₂ per cubic metre with coal heavy grids.</p>
 <ul>
 <li><strong>Recovery ratio:</strong> the fraction of feedwater that becomes fresh product water</li>
 <li><strong>Specific energy consumption:</strong> energy used per cubic metre of product water</li>
@@ -104,28 +104,28 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Planning Decisions on Desalination</h2>
-<p>Few water supply decisions are as consequential as committing to a large desalination plant. Plants are capital-intensive, long-lived and energy-hungry, and their value depends on uncertain future demand, climate and alternative supplies. Several cities have built plants during droughts that then sat largely idle when rains returned, while others rely on desalination as a core supply. This chapter examines lifecycle impacts, portfolio planning under uncertainty and governance.</p>
+<p>Few water supply decisions are as consequential as committing to a large desalination plant. Plants are capital intensive, long lived and energy hungry, and their value depends on uncertain future demand, climate and alternative supplies. Several cities have built plants during droughts that then sat largely idle when rains returned, while others rely on desalination as a core supply. This chapter examines lifecycle impacts, portfolio planning under uncertainty and governance.</p>
 
 <h3>Lifecycle and Environmental Assessment</h3>
-<p>Lifecycle assessments show operation dominates impacts through electricity use, so siting near renewable resources or contracting renewable power is the main lever for climate impact. Local marine effects depend on intake design, brine dilution and receiving-water ecology. Cumulative impacts matter in semi-enclosed seas with many plants, where brine and thermal discharges may raise salinity and temperature regionally.</p>
+<p>Lifecycle assessments show operation dominates impacts through electricity use, so siting near renewable resources or contracting renewable power is the main lever for climate impact. Local marine effects depend on intake design, brine dilution and receiving water ecology. Cumulative impacts matter in semienclosed seas with many plants, where brine and thermal discharges may raise salinity and temperature regionally.</p>
 <ul>
 <li><strong>Integrated resource planning:</strong> evaluating supply and demand options together against multiple objectives</li>
 <li><strong>Real options analysis:</strong> valuing flexibility to expand, delay or adapt investments as uncertainty resolves</li>
 <li><strong>Stranded asset:</strong> an investment that is underused or uneconomic before the end of its expected life</li>
-<li><strong>Take-or-pay contract:</strong> an agreement requiring payment for a minimum volume whether or not it is taken</li>
+<li><strong>Take or pay contract:</strong> an agreement requiring payment for a minimum volume whether or not it is taken</li>
 <li><strong>Cumulative impact:</strong> combined environmental effects of multiple facilities or stressors</li>
 </ul>
 
 <h3>Portfolio Planning Under Uncertainty</h3>
-<p>Because desalination provides drought-independent supply, its value is partly as insurance. Robust decision-making and real options approaches compare building large plants early with modular, staged capacity triggered by storage levels or demand. Studies of drought-era plants show the risks of take-or-pay contracts and plants sized for worst-case scenarios that become stranded assets. Combining desalination with aquifer storage, so surplus production in wet years is banked, can improve utilisation.</p>
+<p>Because desalination provides drought independent supply, its value is partly as insurance. Robust decision making and real options approaches compare building large plants early with modular, staged capacity triggered by storage levels or demand. Studies of drought era plants show the risks of take or pay contracts and plants sized for worst case scenarios that become stranded assets. Combining desalination with aquifer storage, so surplus production in wet years is banked, can improve utilisation.</p>
 
 <h3>Comparing With Alternatives</h3>
-<p>Potable reuse offers drought-resilient supply at lower energy use and often lower cost, with public acceptance as the main barrier. Demand management and loss reduction often have the lowest levelised costs. Multi-criteria analysis weighing cost, energy, greenhouse emissions, reliability, ecological impacts and social acceptance supports transparent comparison.</p>
+<p>Potable reuse offers drought resilient supply at lower energy use and often lower cost, with public acceptance as the main barrier. Demand management and loss reduction often have the lowest levelised costs. Multicriteria analysis weighing cost, energy, greenhouse emissions, reliability, ecological impacts and social acceptance supports transparent comparison.</p>
 
 <h3>Governance and Equity</h3>
-<p>Large desalination plants are often delivered through public-private partnerships, which allocate construction and operational risk but can lock utilities into long contracts. Cost recovery through water rates raises affordability concerns, particularly when plants are underused. Transparent planning processes, independent review of demand forecasts and attention to who pays and who benefits are central to legitimate decisions.</p>
+<p>Large desalination plants are often delivered through public private partnerships, which allocate construction and operational risk but can lock utilities into long contracts. Cost recovery through water rates raises affordability concerns, particularly when plants are underused. Transparent planning processes, independent review of demand forecasts and attention to who pays and who benefits are central to legitimate decisions.</p>
 
-<h3>Lessons From Drought-Era Plants</h3>
+<h3>Lessons From Drought Era Plants</h3>
 <p>Several large plants commissioned during severe droughts were placed in standby soon after rains returned, while ratepayers continued to cover capital and contract costs. Later reviews emphasised staged capacity, realistic demand forecasts, flexible contracts and integration with storage. Cities that planned desalination as part of a diversified portfolio, rather than as an emergency response, generally achieved better utilisation and public support.</p>
 `,
         PHD: `
@@ -133,11 +133,11 @@ const expansion: ModuleExpansion = {
 <p>Desalination's role in global water security is growing, yet its sustainability depends on resolving three challenges: reducing energy and carbon intensity, managing brine as a resource rather than a waste, and integrating desalination into water and energy planning under deep uncertainty. This chapter surveys research addressing each.</p>
 
 <h3>Energy and Renewable Coupling</h3>
-<p>Seawater reverse osmosis now operates within a factor of about two to three of the thermodynamic minimum, limiting further gains from membranes alone. Research targets reduced pre-treatment and intake energy, novel processes such as closed-circuit and osmotically assisted RO for high recovery, and direct coupling with variable renewable energy. Flexible operation, ramping output with renewable availability, raises questions about membrane fouling, capital utilisation and storage of product water. Desalination as a flexible load could help balance high-renewable grids, an area where coupled water-energy system modelling is still developing.</p>
+<p>Seawater reverse osmosis now operates within a factor of about two to three of the thermodynamic minimum, limiting further gains from membranes alone. Research targets reduced pretreatment and intake energy, novel processes such as closed circuit and osmotically assisted RO for high recovery, and direct coupling with variable renewable energy. Flexible operation, ramping output with renewable availability, raises questions about membrane fouling, capital utilisation and storage of product water. Desalination as a flexible load could help balance high renewable grids, an area where coupled water energy system modelling is still developing.</p>
 <ul>
 <li><strong>Brine valorisation:</strong> recovering valuable products such as minerals, salts or chemicals from brine</li>
 <li><strong>Osmotically assisted reverse osmosis:</strong> an RO variant that reduces osmotic pressure to reach higher recovery</li>
-<li><strong>Water-energy nexus:</strong> interdependencies between water and energy systems in planning and operation</li>
+<li><strong>Water energy nexus:</strong> interdependencies between water and energy systems in planning and operation</li>
 <li><strong>Deep uncertainty:</strong> conditions where probabilities of future states cannot be reliably estimated</li>
 <li><strong>Membrane fouling:</strong> accumulation of material on membranes that reduces performance and raises energy use</li>
 </ul>
@@ -146,16 +146,16 @@ const expansion: ModuleExpansion = {
 <p>Brine contains magnesium, lithium and other resources, motivating research on selective recovery through crystallisation, electrodialysis and membrane distillation. Economic viability depends on concentrations, energy cost and markets; most approaches remain at pilot scale. Environmental research addresses long-term, cumulative effects of discharges in semi-enclosed seas, interactions with warming and deoxygenation, and ecotoxicology of treatment chemicals, informing outfall standards that are often based on limited data.</p>
 
 <h3>Planning Under Deep Uncertainty</h3>
-<p>Decision-making under deep uncertainty methods, such as robust decision-making and dynamic adaptive pathways, are applied to evaluate when and how much desalination capacity to build relative to reuse, conservation and transfers. Studies of drought-era investments provide natural experiments on how institutions respond to crisis and the long-term costs of rapid commitments.</p>
+<p>Decision making under deep uncertainty methods, such as robust decision making and dynamic adaptive pathways, are applied to evaluate when and how much desalination capacity to build relative to reuse, conservation and transfers. Studies of drought era investments provide natural experiments on how institutions respond to crisis and the long term costs of rapid commitments.</p>
 
 <h3>Equity and Governance</h3>
-<p>Desalination can reshape who controls water, shifting supply from shared river systems to energy-dependent infrastructure owned or operated by private firms. Research on affordability, the distribution of costs across ratepayers and the political economy of mega-projects is needed, particularly in water-stressed countries where desalination is expanding rapidly.</p>
+<p>Desalination can reshape who controls water, shifting supply from shared river systems to energy dependent infrastructure owned or operated by private firms. Research on affordability, the distribution of costs across ratepayers and the political economy of mega projects is needed, particularly in water stressed countries where desalination is expanding rapidly.</p>
 
 <h3>Methodological Needs</h3>
 <p>Integrated models linking hydrology, energy systems, ocean processes and economics, combined with transparent data on plant performance and discharges, would support more balanced comparisons of desalination with other supply and demand options.</p>
 
-<h3>Small-Scale and Decentralised Systems</h3>
-<p>Research also explores small, solar-powered desalination for remote communities and islands, including membrane distillation and capacitive deionisation for brackish water. These systems face challenges in maintenance, fouling and cost per unit, but could expand access where centralised infrastructure is impractical. Evaluating their long-term reliability in the field is an important gap.</p>
+<h3>Small Scale and Decentralised Systems</h3>
+<p>Research also explores small, solar powered desalination for remote communities and islands, including membrane distillation and capacitive deionisation for brackish water. These systems face challenges in maintenance, fouling and cost per unit, but could expand access where centralised infrastructure is impractical. Evaluating their long term reliability in the field is an important gap.</p>
 `,
       },
     },
@@ -213,7 +213,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Brine is denser than seawater, so it sinks.',
         HIGH_SCHOOL: 'Animals can be trapped on intake screens or drawn into the plant.',
         UNDERGRADUATE: 'Regulations allow higher salinity within a defined area while brine dilutes.',
-        GRADUATE: 'Plants built for worst-case droughts can sit idle and become stranded assets.',
+        GRADUATE: 'Plants built for worst case droughts can sit idle and become stranded assets.',
         PHD: 'Valorisation recovers resources like magnesium and lithium from brine.',
       },
     },
@@ -221,17 +221,17 @@ const expansion: ModuleExpansion = {
       id: 'ws-desal2-q3',
       question: {
         ELEMENTARY: 'What should towns try before building a desalination plant?',
-        MIDDLE_SCHOOL: 'How do well-designed plants protect sea life from brine?',
+        MIDDLE_SCHOOL: 'How do well designed plants protect sea life from brine?',
         HIGH_SCHOOL: 'About what share of intake water does seawater RO recover as fresh water?',
         UNDERGRADUATE: 'What options do inland desalination plants face for brine?',
-        GRADUATE: 'Why can take-or-pay contracts be risky for utilities?',
+        GRADUATE: 'Why can take or pay contracts be risky for utilities?',
         PHD: 'What question arises when desalination plants ramp output with renewable availability?',
       },
       options: {
         ELEMENTARY: ['Fixing leaks, catching rainwater and reusing water', 'Building more swimming pools', 'Using more water', 'Nothing'],
         MIDDLE_SCHOOL: ['Using diffusers to mix brine quickly', 'Dumping brine in one place', 'Adding sugar', 'Heating the ocean'],
         HIGH_SCHOOL: ['About 40 to 50 percent', 'About 99 percent', 'About 5 percent', 'Exactly 100 percent'],
-        UNDERGRADUATE: ['Evaporation ponds, deep-well injection or zero liquid discharge', 'Dumping in rivers freely', 'Selling brine as drinking water', 'Nothing is needed'],
+        UNDERGRADUATE: ['Evaporation ponds, deep well injection or zero liquid discharge', 'Dumping in rivers freely', 'Selling brine as drinking water', 'Nothing is needed'],
         GRADUATE: ['They require payment for minimum volumes whether or not water is taken', 'They lower prices', 'They forbid desalination', 'They have no obligations'],
         PHD: ['Effects on membrane fouling, capital utilisation and product water storage', 'Whether plants can be painted', 'Whether seawater is salty', 'How to stop the wind'],
       },
@@ -261,7 +261,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['It uses ten times more', 'It typically uses about half the energy', 'It uses exactly the same', 'It uses no energy'],
         UNDERGRADUATE: ['Energy is free', 'Capital costs dominate and are spread over less water', 'Membranes get cheaper', 'Brine is valuable'],
         GRADUATE: ['Building it twice as big', 'Banking surplus production in aquifers during wet years', 'Turning it off permanently', 'Raising prices only'],
-        PHD: ['Coin flips', 'Robust decision-making and dynamic adaptive pathways', 'Ignoring uncertainty', 'Single-year budgets'],
+        PHD: ['Coin flips', 'Robust decision making and dynamic adaptive pathways', 'Ignoring uncertainty', 'Single year budgets'],
       },
       correctIndex: 1,
       explanation: {
@@ -286,10 +286,10 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Makes water saltier', 'Freezes the ocean', 'Makes fish', 'Takes salt out of seawater to make fresh water'],
         MIDDLE_SCHOOL: ['Using more coal', 'Running all night on diesel', 'Using more brine', 'Pairing plants with solar or wind power'],
-        HIGH_SCHOOL: ['It never works', 'It is the cheapest supply', 'It replaces all rivers', 'It is drought-proof but costly, so it runs fully mainly in droughts'],
+        HIGH_SCHOOL: ['It never works', 'It is the cheapest supply', 'It replaces all rivers', 'It is drought proof but costly, so it runs fully mainly in droughts'],
         UNDERGRADUATE: ['The price of one bottle', 'Daily electricity price', 'A membrane rating', 'Lifetime cost of a supply divided by the volume it delivers'],
-        GRADUATE: ['Choosing randomly', 'Only cost comparisons', 'Political announcements', 'Multi-criteria analysis'],
-        PHD: ['It has no effect on control', 'It returns water to rivers', 'It ends all private involvement', 'It shifts supply toward energy-dependent infrastructure often operated by private firms'],
+        GRADUATE: ['Choosing randomly', 'Only cost comparisons', 'Political announcements', 'Multicriteria analysis'],
+        PHD: ['It has no effect on control', 'It returns water to rivers', 'It ends all private involvement', 'It shifts supply toward energy dependent infrastructure often operated by private firms'],
       },
       correctIndex: 3,
       explanation: {
@@ -297,7 +297,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Using solar or wind electricity cuts the plant\'s pollution.',
         HIGH_SCHOOL: 'Desalination keeps working in droughts, but it is expensive to run all the time.',
         UNDERGRADUATE: 'Levelised cost spreads lifetime cost over all the water delivered.',
-        GRADUATE: 'Multi-criteria analysis weighs cost, energy, reliability, ecology and acceptance together.',
+        GRADUATE: 'Multicriteria analysis weighs cost, energy, reliability, ecology and acceptance together.',
         PHD: 'Desalination moves supply from shared rivers to plants that may be privately run.',
       },
     },

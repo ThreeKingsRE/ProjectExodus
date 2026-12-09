@@ -84,7 +84,7 @@ const expansion: ModuleExpansion = {
 <p>Indigenous food systems are complete ways of producing, sharing and understanding food that are tied to specific lands, languages and relationships. They are not relics of the past: they are living systems that communities continue to practice and adapt. Studying them reveals sophisticated ecological science and helps explain why food sovereignty movements put Indigenous rights at the center.</p>
 
 <h3>What Is Traditional Ecological Knowledge?</h3>
-<p>Traditional ecological knowledge (often shortened to TEK) is a body of knowledge, practice and belief about the relationships between living beings and their environment, built up over many generations and passed on through stories, ceremonies, language and hands-on teaching. It is local, detailed and tested by long experience. It often includes ethical principles, such as reciprocity and taking only what is needed.</p>
+<p>Traditional ecological knowledge (often shortened to TEK) is a body of knowledge, practice and belief about the relationships between living beings and their environment, built up over many generations and passed on through stories, ceremonies, language and hands on teaching. It is local, detailed and tested by long experience. It often includes ethical principles, such as reciprocity and taking only what is needed.</p>
 <ul>
 <li><strong>Traditional ecological knowledge:</strong> knowledge, practices and values about ecosystems built up and passed down over generations</li>
 <li><strong>Reciprocity:</strong> the principle of giving back to the land and community in return for what is taken</li>
@@ -104,12 +104,12 @@ const expansion: ModuleExpansion = {
 <tr><td>Crop diversity</td><td>High, with many varieties and wild foods</td><td>Low, with one variety over large areas</td></tr>
 <tr><td>Knowledge source</td><td>Generations of local observation</td><td>Formal research and input suppliers</td></tr>
 <tr><td>Inputs</td><td>Mostly local, such as seeds, fire and labor</td><td>Purchased fertilizer, pesticides and seed</td></tr>
-<tr><td>Goal</td><td>Long-term community wellbeing and relationship with land</td><td>High yields and market sales</td></tr>
+<tr><td>Goal</td><td>Long term community wellbeing and relationship with land</td><td>High yields and market sales</td></tr>
 </tbody>
 </table>
 
 <h3>How Colonization Disrupted Food Systems</h3>
-<p>Colonization removed many Indigenous peoples from their lands, restricted hunting, fishing and gathering, and destroyed key food sources. Boarding and residential schools separated children from families, breaking the transmission of language and food knowledge. Many communities became dependent on store-bought or government-supplied processed foods, which contributes to high rates of diet-related illness today.</p>
+<p>Colonization removed many Indigenous peoples from their lands, restricted hunting, fishing and gathering, and destroyed key food sources. Boarding and residential schools separated children from families, breaking the transmission of language and food knowledge. Many communities became dependent on store bought or government supplied processed foods, which contributes to high rates of diet related illness today.</p>
 
 <h3>Food Sovereignty Movements</h3>
 <p>Indigenous communities are leading efforts to restore their food systems:</p>
@@ -123,20 +123,20 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Indigenous Food Systems: Ecology, Colonization and Revitalization</h2>
-<p>An Indigenous food system can be analyzed as an integrated social-ecological system: a set of practices, institutions, knowledge and relationships linking a people to the plants, animals, waters and lands of a territory. Understanding these systems requires three lenses at once: ecological (how they work), historical (how colonization reshaped them) and political (how communities are reclaiming them).</p>
+<p>An Indigenous food system can be analyzed as an integrated social ecological system: a set of practices, institutions, knowledge and relationships linking a people to the plants, animals, waters and lands of a territory. Understanding these systems requires three lenses at once: ecological (how they work), historical (how colonization reshaped them) and political (how communities are reclaiming them).</p>
 
 <h3>Core Concepts</h3>
 <ul>
-<li><strong>Social-ecological system:</strong> a linked system of people and nature in which each shapes the other over time</li>
+<li><strong>Social ecological system:</strong> a linked system of people and nature in which each shapes the other over time</li>
 <li><strong>Traditional ecological knowledge:</strong> a cumulative body of knowledge, practice and belief about ecological relationships, transmitted culturally</li>
 <li><strong>Landscape management:</strong> deliberate shaping of habitats through fire, tending, transplanting and harvest rules</li>
-<li><strong>Nutrition transition:</strong> a shift from traditional diets to processed, energy-dense diets, often linked to rising chronic disease</li>
+<li><strong>Nutrition transition:</strong> a shift from traditional diets to processed, energy dense diets, often linked to rising chronic disease</li>
 <li><strong>Seed sovereignty:</strong> the right of communities to save, exchange and control their own seeds</li>
-<li><strong>Revitalization:</strong> community-led efforts to restore traditional foods, practices and the knowledge that sustains them</li>
+<li><strong>Revitalization:</strong> community led efforts to restore traditional foods, practices and the knowledge that sustains them</li>
 </ul>
 
 <h3>Ecological Logic</h3>
-<p>Many landscapes once described by colonists as untouched wilderness were in fact actively managed. Cultural burning maintained open woodlands and prairies, increased the abundance of food plants and game, and reduced the build-up of fuels. Tending practices for root crops, such as harvesting and replanting bulbs, could increase plant density. Harvest rules, seasonal restrictions and ceremonial protocols functioned as resource management institutions. Polycultures such as the milpa achieved stable yields with few external inputs by combining complementary crops.</p>
+<p>Many landscapes once described by colonists as untouched wilderness were in fact actively managed. Cultural burning maintained open woodlands and prairies, increased the abundance of food plants and game, and reduced the build up of fuels. Tending practices for root crops, such as harvesting and replanting bulbs, could increase plant density. Harvest rules, seasonal restrictions and ceremonial protocols functioned as resource management institutions. Polycultures such as the milpa achieved stable yields with few external inputs by combining complementary crops.</p>
 
 <h3>Colonization as Food System Disruption</h3>
 <table>
@@ -153,7 +153,7 @@ const expansion: ModuleExpansion = {
 <p>These mechanisms reinforced one another. Loss of land reduced opportunities to practice knowledge, which weakened transmission, which in turn made restoration harder even after access was regained.</p>
 
 <h3>Quantitative Reasoning in Words</h3>
-<p>Researchers commonly compare the share of a community's diet that comes from traditional foods over time, and relate it to indicators such as nutrient intake and diet-related disease. A general finding across many studies is that traditional foods tend to be nutrient-dense, and that declines in their consumption accompany the nutrition transition. Care is needed, however: associations at community scale do not prove that any single food causes a health outcome, and poverty, stress and access all interact.</p>
+<p>Researchers commonly compare the share of a community's diet that comes from traditional foods over time, and relate it to indicators such as nutrient intake and diet related disease. A general finding across many studies is that traditional foods tend to be nutrient dense, and that declines in their consumption accompany the nutrition transition. Care is needed, however: associations at community scale do not prove that any single food causes a health outcome, and poverty, stress and access all interact.</p>
 
 <h3>Revitalization in Practice</h3>
 <p>Revitalization efforts include tribal farms and gardens, seed banks and rematriation, buffalo restoration herds, salmon habitat restoration, community food programs serving traditional foods to elders, and youth land camps. Success depends not only on agricultural technique but on land access, governance authority, funding and intergenerational teaching.</p>
@@ -162,18 +162,18 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Identify the territory, key species and practices that define the food system.</li>
 <li>Trace historical disruptions and which ones still operate today.</li>
-<li>Locate decision-making authority: who controls land, water and harvest rules?</li>
+<li>Locate decision making authority: who controls land, water and harvest rules?</li>
 <li>Assess knowledge transmission: who holds knowledge and how it is passed on.</li>
-<li>Evaluate revitalization projects by community-defined goals, not only yields.</li>
+<li>Evaluate revitalization projects by community defined goals, not only yields.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Indigenous Food Sovereignty as Self-Determination</h2>
-<p>At the graduate level, Indigenous food sovereignty is best understood not as a subset of food security but as an expression of self-determination and decolonization. Where food security asks whether people have enough safe, nutritious food, Indigenous food sovereignty asks who has authority over the lands, waters, species and knowledge from which food comes, and whose values define a good food system. This lesson examines the conceptual framing, legal foundations, governance and evaluation challenges involved.</p>
+<h2>Indigenous Food Sovereignty as Self Determination</h2>
+<p>At the graduate level, Indigenous food sovereignty is best understood not as a subset of food security but as an expression of self determination and decolonization. Where food security asks whether people have enough safe, nutritious food, Indigenous food sovereignty asks who has authority over the lands, waters, species and knowledge from which food comes, and whose values define a good food system. This lesson examines the conceptual framing, legal foundations, governance and evaluation challenges involved.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Self-determination:</strong> the right of peoples to freely determine their political status and pursue their economic, social and cultural development</li>
+<li><strong>Self determination:</strong> the right of peoples to freely determine their political status and pursue their economic, social and cultural development</li>
 <li><strong>Decolonization:</strong> the process of dismantling colonial structures and restoring Indigenous authority over lands, institutions and knowledge</li>
 <li><strong>Relational accountability:</strong> responsibility to the relationships among people, land and other beings that sustain food</li>
 <li><strong>Free, prior and informed consent:</strong> the standard that Indigenous peoples may give or withhold consent to projects affecting their lands and resources</li>
@@ -185,17 +185,17 @@ const expansion: ModuleExpansion = {
 <p>The broader food sovereignty concept emerged from peasant movements in the 1990s and emphasizes democratic control of food systems. Indigenous scholars and organizers have extended it by stressing sacred and relational dimensions: food as a relationship and responsibility rather than a commodity, and sovereignty as the restoration of responsibilities to land as much as rights over it. This framing challenges programs that improve calorie supply while deepening dependency on external institutions.</p>
 
 <h3>Legal and Political Foundations</h3>
-<p>The United Nations Declaration on the Rights of Indigenous Peoples affirms rights to self-determination, to traditional lands and resources, to maintain cultural practices, and to free, prior and informed consent. Treaties, constitutional provisions and court decisions in various countries recognize hunting, fishing and gathering rights. Yet implementation is uneven, and many food-relevant decisions, such as water allocation, fishery quotas and land-use permits, remain with non-Indigenous agencies.</p>
+<p>The United Nations Declaration on the Rights of Indigenous Peoples affirms rights to self determination, to traditional lands and resources, to maintain cultural practices, and to free, prior and informed consent. Treaties, constitutional provisions and court decisions in various countries recognize hunting, fishing and gathering rights. Yet implementation is uneven, and many food relevant decisions, such as water allocation, fishery quotas and land use permits, remain with non Indigenous agencies.</p>
 
 <h3>Governance Barriers</h3>
 <table>
 <thead><tr><th>Barrier</th><th>How it limits food sovereignty</th><th>Possible response</th></tr></thead>
 <tbody>
-<tr><td>Fragmented jurisdiction</td><td>Land, water, wildlife and health are governed by different authorities</td><td>Co-governance agreements and recognized tribal jurisdiction</td></tr>
-<tr><td>Grant-dependent funding</td><td>Short project cycles undermine long-term programs</td><td>Multi-year, flexible, community-controlled funding</td></tr>
+<tr><td>Fragmented jurisdiction</td><td>Land, water, wildlife and health are governed by different authorities</td><td>Cogovernance agreements and recognized tribal jurisdiction</td></tr>
+<tr><td>Grant dependent funding</td><td>Short project cycles undermine long term programs</td><td>Multiyear, flexible, community controlled funding</td></tr>
 <tr><td>Food program rules</td><td>Assistance programs may exclude traditional or locally harvested foods</td><td>Rules allowing tribal administration and traditional food procurement</td></tr>
 <tr><td>Food safety codes</td><td>Regulations may block serving wild game or fish in institutions</td><td>Code exemptions and culturally appropriate safety protocols</td></tr>
-<tr><td>Environmental degradation</td><td>Contamination and habitat loss reduce traditional food availability</td><td>Restoration with Indigenous-led monitoring</td></tr>
+<tr><td>Environmental degradation</td><td>Contamination and habitat loss reduce traditional food availability</td><td>Restoration with Indigenous led monitoring</td></tr>
 </tbody>
 </table>
 
@@ -205,7 +205,7 @@ const expansion: ModuleExpansion = {
 <h3>Evaluating Indigenous Food Sovereignty Initiatives</h3>
 <ol>
 <li>Are goals, indicators and success criteria defined by the community itself?</li>
-<li>Does the initiative increase Indigenous authority over land, water and decision-making?</li>
+<li>Does the initiative increase Indigenous authority over land, water and decision making?</li>
 <li>Does it strengthen intergenerational transmission of knowledge and language?</li>
 <li>Are health, cultural, ecological and economic outcomes considered together?</li>
 <li>Who owns and controls the data generated about the community?</li>
@@ -213,16 +213,16 @@ const expansion: ModuleExpansion = {
 <p>Conventional metrics such as yield or cost per meal capture only part of these goals. Evaluation that ignores cultural continuity and governance can misjudge initiatives that are succeeding on their own terms.</p>
 `,
         PHD: `
-<h2>Research Frontiers: Knowledge Systems, Co-Management and Indigenous Methodologies</h2>
-<p>Research on Indigenous food systems sits at a contested intersection of ecology, nutrition, law and epistemology. Earlier scholarship often treated Indigenous knowledge as data to be extracted and validated by Western science. Current work increasingly asks how research itself can be governed by Indigenous communities, how distinct knowledge systems can inform decisions without one absorbing the other, and how co-management arrangements actually distribute power. This lesson surveys methods, debates and open directions.</p>
+<h2>Research Frontiers: Knowledge Systems, Co Management and Indigenous Methodologies</h2>
+<p>Research on Indigenous food systems sits at a contested intersection of ecology, nutrition, law and epistemology. Earlier scholarship often treated Indigenous knowledge as data to be extracted and validated by Western science. Current work increasingly asks how research itself can be governed by Indigenous communities, how distinct knowledge systems can inform decisions without one absorbing the other, and how comanagement arrangements actually distribute power. This lesson surveys methods, debates and open directions.</p>
 
 <h3>Methodological Foundations</h3>
 <ul>
-<li><strong>Community-based participatory research:</strong> an approach in which community members share power in defining questions, conducting research and using results</li>
+<li><strong>Community based participatory research:</strong> an approach in which community members share power in defining questions, conducting research and using results</li>
 <li><strong>Indigenous research methodologies:</strong> research approaches grounded in Indigenous worldviews, values and protocols, emphasizing relationships and accountability</li>
 <li><strong>Indigenous data sovereignty:</strong> the right of Indigenous peoples to govern the collection, ownership and use of data about them</li>
-<li><strong>Co-management:</strong> shared responsibility for managing a resource between government agencies and Indigenous or local communities</li>
-<li><strong>Knowledge co-production:</strong> collaborative generation of knowledge by holders of different knowledge systems working together</li>
+<li><strong>Comanagement:</strong> shared responsibility for managing a resource between government agencies and Indigenous or local communities</li>
+<li><strong>Knowledge coproduction:</strong> collaborative generation of knowledge by holders of different knowledge systems working together</li>
 <li><strong>Epistemic justice:</strong> fair recognition of different groups as legitimate producers and holders of knowledge</li>
 </ul>
 
@@ -232,17 +232,17 @@ const expansion: ModuleExpansion = {
 <h3>Integrating Knowledge Systems</h3>
 <p>Several models describe how Indigenous and scientific knowledge can relate. Integration models seek to merge them into one evidence base, which risks decontextualizing Indigenous knowledge and judging it only by scientific criteria. Parallel or braided models keep systems distinct while allowing each to inform decisions, preserving the integrity of knowledge embedded in language, ceremony and relationships. Critics of validation framing argue that requiring scientific confirmation of Indigenous knowledge reproduces colonial hierarchies.</p>
 
-<h3>Co-Management in Practice</h3>
+<h3>Co Management in Practice</h3>
 <table>
-<thead><tr><th>Dimension</th><th>Strong co-management</th><th>Weak co-management</th></tr></thead>
+<thead><tr><th>Dimension</th><th>Strong comanagement</th><th>Weak comanagement</th></tr></thead>
 <tbody>
-<tr><td>Decision authority</td><td>Shared or Indigenous-led decisions with binding effect</td><td>Advisory role only</td></tr>
+<tr><td>Decision authority</td><td>Shared or Indigenous led decisions with binding effect</td><td>Advisory role only</td></tr>
 <tr><td>Knowledge use</td><td>Indigenous knowledge shapes objectives and indicators</td><td>Indigenous knowledge consulted after goals are set</td></tr>
-<tr><td>Monitoring</td><td>Community-led monitoring programs</td><td>Agency monitoring alone</td></tr>
+<tr><td>Monitoring</td><td>Community led monitoring programs</td><td>Agency monitoring alone</td></tr>
 <tr><td>Resourcing</td><td>Stable funding for Indigenous participation</td><td>Participation depends on volunteer time</td></tr>
 </tbody>
 </table>
-<p>Empirical studies of co-management in fisheries, wildlife and protected areas show wide variation, and researchers debate how to measure power-sharing rather than simply the existence of formal arrangements.</p>
+<p>Empirical studies of comanagement in fisheries, wildlife and protected areas show wide variation, and researchers debate how to measure power sharing rather than simply the existence of formal arrangements.</p>
 
 <h3>Methods for Studying Food Systems</h3>
 <p>Researchers combine dietary assessment, harvest surveys, participatory mapping of food sites, oral history, ethnobotany, contaminant analysis and ecological monitoring. Each poses challenges: standard dietary instruments may omit traditional foods; harvest data may be sensitive; and contaminant studies must weigh risks of exposure against the substantial nutritional, cultural and mental health benefits of traditional foods, so that risk communication does not drive people away from them unnecessarily.</p>
@@ -250,15 +250,15 @@ const expansion: ModuleExpansion = {
 <h3>Contested Questions</h3>
 <ol>
 <li>How should research define and measure Indigenous food sovereignty without imposing outside indicators?</li>
-<li>Can co-management be genuinely decolonizing within state legal frameworks, or does it reproduce state authority?</li>
+<li>Can comanagement be genuinely decolonizing within state legal frameworks, or does it reproduce state authority?</li>
 <li>How should benefits from research and commercialization of traditional foods be shared?</li>
 <li>What counts as rigorous evidence when knowledge systems differ in their criteria for truth?</li>
 </ol>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term evaluation of revitalization programs using community-defined indicators.</li>
-<li>Comparative study of co-management institutions and their food security outcomes.</li>
+<li>Long term evaluation of revitalization programs using community defined indicators.</li>
+<li>Comparative study of comanagement institutions and their food security outcomes.</li>
 <li>Climate change impacts on traditional food species, assessed with Indigenous monitoring networks.</li>
 <li>Methods for urban Indigenous food sovereignty, where links to home territories are indirect.</li>
 <li>Ethical frameworks for digital archives of traditional food knowledge.</li>
@@ -319,7 +319,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Squash leaves are big and shady, so they keep the soil moist and stop weeds from growing.',
         MIDDLE_SCHOOL: 'Potatoes were first grown by Indigenous peoples in South America, along with corn, tomatoes and beans.',
         HIGH_SCHOOL: 'Diversity spreads risk: varieties adapted to different conditions mean some survive when others fail.',
-        UNDERGRADUATE: 'Cultural burning maintained open habitats, boosted food plants and game, and reduced fuel build-up.',
+        UNDERGRADUATE: 'Cultural burning maintained open habitats, boosted food plants and game, and reduced fuel build up.',
         GRADUATE: 'FPIC means consent must be free, given before a project, and based on full information, and it can be withheld.',
         PHD: 'Indigenous data sovereignty asserts community authority over how data about them is collected, owned and used.',
       },
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Families save the best seeds so they can plant them again next year and keep their special crops going.',
         MIDDLE_SCHOOL: 'Companion planting puts plants together that help each other, like the Three Sisters.',
         HIGH_SCHOOL: 'Rematriation returns heritage seeds from institutions back to the communities that developed them.',
-        UNDERGRADUATE: 'The nutrition transition is the move from traditional to processed, energy-dense diets, often with rising diet-related disease.',
+        UNDERGRADUATE: 'The nutrition transition is the move from traditional to processed, energy dense diets, often with rising diet related disease.',
         GRADUATE: 'Some codes prevent schools or elder programs from serving traditionally harvested foods like wild game or fish.',
         PHD: 'Critics argue that requiring scientific confirmation treats Western science as the only judge of truth.',
       },
@@ -359,15 +359,15 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is a heritage crop?',
         HIGH_SCHOOL: 'What is a landrace?',
         UNDERGRADUATE: 'What is a good way to evaluate a revitalization project?',
-        GRADUATE: 'Why is grant-dependent funding a barrier for Indigenous food programs?',
+        GRADUATE: 'Why is grant dependent funding a barrier for Indigenous food programs?',
         PHD: 'In strong co-management, what role does Indigenous knowledge play?',
       },
       options: {
         ELEMENTARY: ['They guessed', 'They waited for snow', 'They asked a computer', 'They watched signs in nature like birds and warm soil'],
         MIDDLE_SCHOOL: ['A crop invented last year', 'A crop grown only in labs', 'A plastic plant', 'A traditional variety grown and saved for generations'],
         HIGH_SCHOOL: ['A type of tractor', 'A large plantation', 'A seed company brand', 'A locally adapted crop variety shaped by farmers'],
-        UNDERGRADUATE: ['By yield alone', 'By how many visitors it attracts', 'By outside investors only', 'By community-defined goals, not only yields'],
-        GRADUATE: ['Grants are always too large', 'Grants require no reporting', 'Grants are only for cities', 'Short project cycles undermine long-term programs'],
+        UNDERGRADUATE: ['By yield alone', 'By how many visitors it attracts', 'By outside investors only', 'By community defined goals, not only yields'],
+        GRADUATE: ['Grants are always too large', 'Grants require no reporting', 'Grants are only for cities', 'Short project cycles undermine long term programs'],
         PHD: ['It is ignored', 'It is consulted after goals are set', 'It is used only for publicity', 'It shapes objectives and indicators'],
       },
       correctIndex: 3,
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Heritage crops are traditional varieties a community has saved and grown over many generations.',
         HIGH_SCHOOL: 'A landrace is a crop variety adapted to local conditions through generations of farmer selection.',
         UNDERGRADUATE: 'Revitalization serves health, culture and governance goals, so evaluation should use the community own goals.',
-        GRADUATE: 'Food system restoration takes many years, but short grant cycles make long-term planning difficult.',
+        GRADUATE: 'Food system restoration takes many years, but short grant cycles make long term planning difficult.',
         PHD: 'In strong co-management Indigenous knowledge helps define what is managed for and how success is measured.',
       },
     },
@@ -404,7 +404,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Losing land meant losing gardens, hunting grounds and fishing places that provided traditional foods.',
         HIGH_SCHOOL: 'Reciprocity means giving back in return for what you take from the land and community.',
         UNDERGRADUATE: 'Each disruption made the others worse, so their combined effects lasted even after some ended.',
-        GRADUATE: 'Food sovereignty is about self-determination, so increasing Indigenous authority is a core evaluation question.',
+        GRADUATE: 'Food sovereignty is about self determination, so increasing Indigenous authority is a core evaluation question.',
         PHD: 'Risk messages must weigh exposure against substantial benefits so people are not pushed away from healthy traditional foods.',
       },
     },

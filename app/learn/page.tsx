@@ -120,7 +120,7 @@ export default function LearnPage() {
     { title: 'WATER SYSTEMS', desc: 'Conservation, harvesting, and sustainable water management', icon: Droplet, slug: 'water-systems', color: 'ocean', modules: 33 },
     { title: 'REGENERATIVE AGRICULTURE', desc: 'Farming practices that restore ecosystems and sequester carbon', icon: Sprout, slug: 'regenerative-agriculture', color: 'terra', modules: 33 },
     { title: 'ZERO WASTE LIVING', desc: 'Practical strategies to minimize waste and live lighter', icon: Recycle, slug: 'zero-waste', color: 'moss', modules: 33 },
-    { title: 'GREEN BUILDING', desc: 'Sustainable architecture, materials, and energy-efficient design', icon: Home, slug: 'green-building', color: 'ocean', modules: 33 },
+    { title: 'GREEN BUILDING', desc: 'Sustainable architecture, materials, and energy efficient design', icon: Home, slug: 'green-building', color: 'ocean', modules: 33 },
     { title: 'FOOD SOVEREIGNTY', desc: 'Local food systems, gardening, and community nutrition', icon: Leaf, slug: 'food-sovereignty', color: 'terra', modules: 33 },
   ]
 
@@ -496,7 +496,7 @@ export default function LearnPage() {
             <div key={i} className="flex items-center gap-4 whitespace-nowrap">
               <Lightbulb className="w-6 h-6 text-[var(--primary-foreground)] opacity-70" />
               <span className="text-lg font-bold text-[var(--primary-foreground)]">{item.fact}</span>
-              <span className="text-sm font-medium text-[var(--primary-foreground)] opacity-70">— {item.source}</span>
+              <span className="text-sm font-medium text-[var(--primary-foreground)] opacity-70">{item.source}</span>
               <span className="text-[var(--primary-foreground)] opacity-50 mx-4">•</span>
             </div>
           ))}

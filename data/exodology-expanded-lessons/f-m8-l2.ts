@@ -15,27 +15,27 @@ This lesson looks at residual duty in more detail. It lists the forms the duty c
     sections: [
       {
         title: 'Forms of Residual Duty',
-        content: `Knowledge sharing about how to exit. Creating on-ramps for others to follow. Avoiding extraction that harms those remaining. Advocacy for improved conditions. Resource sharing across the exit divide.
+        content: `Knowledge sharing about how to exit. Creating on ramps for others to follow. Avoiding extraction that harms those remaining. Advocacy for improved conditions. Resource sharing across the exit divide.
 
 Each form addresses a different way in which those who stay can be left worse off.
 
 **Knowledge sharing about how to exit.** The first person to leave a system pays the highest cost in uncertainty, mistakes and lost time. What they learn, such as which steps matter, which costs were hidden, and what they would do differently, is valuable precisely because others lack it. Sharing it reduces exit friction for everyone who follows.
 
-**Creating on-ramps for others to follow.** Knowledge alone is not always enough; people also need practical openings. An on-ramp might be a place in a new cooperative, a training scheme, a shared tool library or an introduction to a network. On-ramps directly address the lifeboat problem by widening exit capability beyond those who already have it.
+**Creating on ramps for others to follow.** Knowledge alone is not always enough; people also need practical openings. An on ramp might be a place in a new cooperative, a training scheme, a shared tool library or an introduction to a network. On ramps directly address the lifeboat problem by widening exit capability beyond those who already have it.
 
 **Avoiding extraction that harms those remaining.** Leaving often involves taking things with you: savings, equipment, skills, clients, members. Some of this is legitimate. But taking shared resources, or departing in a way that strips a community of what it needs to function, shifts the costs of exit onto those who stay. The next lesson treats extraction as a central pattern of harmful exit.
 
 **Advocacy for improved conditions.** People who have left are often freer to speak than those who still depend on the system. They can testify about what they experienced, support reforms, and lend their voice to those still inside.
 
-**Resource sharing across the exit divide.** The exit divide is the gap between those who have left and those who have not. Sharing resources across it can mean money, but also time, equipment or access. Migration offers a widely documented illustration: remittances sent home by migrants are a major source of household income in many low- and middle-income countries, and the World Bank tracks them as a larger flow to those countries than official development aid. Remittances do not undo every cost of emigration, but they show resource sharing across an exit divide operating at very large scale.`
+**Resource sharing across the exit divide.** The exit divide is the gap between those who have left and those who have not. Sharing resources across it can mean money, but also time, equipment or access. Migration offers a widely documented illustration: remittances sent home by migrants are a major source of household income in many low- and middle income countries, and the World Bank tracks them as a larger flow to those countries than official development aid. Remittances do not undo every cost of emigration, but they show resource sharing across an exit divide operating at very large scale.`
       },
       {
         title: 'Limits of Residual Duty',
         content: `You cannot save everyone. Your own wellbeing has value. Those remaining by choice bear less claim. Infinite obligation is paralyzing. Judgment is required, not just rules.
 
-An account of duty without limits would be both unrealistic and self-defeating. Each limit in the original has a sound basis.
+An account of duty without limits would be both unrealistic and self defeating. Each limit in the original has a sound basis.
 
-**You cannot save everyone.** A long-standing principle in moral philosophy holds that "ought implies can": we cannot be obliged to do what is impossible. No individual or small group can lift an entire system's population out of its difficulties.
+**You cannot save everyone.** A long standing principle in moral philosophy holds that "ought implies can": we cannot be obliged to do what is impossible. No individual or small group can lift an entire system's population out of its difficulties.
 
 **Your own wellbeing has value.** The person who exits is also a person whose interests count. A duty that required exiters to sacrifice their own health, security or future would treat them as means rather than as people.
 
@@ -61,21 +61,21 @@ These four actions turn the forms of residual duty into habits.
       },
       {
         title: 'When Duty Conflicts',
-        content: `Sometimes duties conflict—self-preservation vs solidarity, helping many weakly vs few strongly. Ethical Exodology requires navigating these tensions thoughtfully.
+        content: `Sometimes duties conflict, self preservation vs solidarity, helping many weakly vs few strongly. Ethical Exodology requires navigating these tensions thoughtfully.
 
 Two conflicts named in the original are especially common.
 
-**Self-preservation vs solidarity.** A person leaving a harmful workplace may want to support former colleagues by speaking out, but doing so could expose them to legal threats, retaliation or renewed stress. A familiar analogy comes from airline safety instructions: put on your own oxygen mask before helping others. Securing your own stability first is often the precondition for helping anyone else later. Yet the analogy has limits; delay can become indefinite, and the moment when help is most needed may pass. Honest reflection on whether one is protecting oneself or simply avoiding discomfort is part of navigating this tension.
+**Self preservation vs solidarity.** A person leaving a harmful workplace may want to support former colleagues by speaking out, but doing so could expose them to legal threats, retaliation or renewed stress. A familiar analogy comes from airline safety instructions: put on your own oxygen mask before helping others. Securing your own stability first is often the precondition for helping anyone else later. Yet the analogy has limits; delay can become indefinite, and the moment when help is most needed may pass. Honest reflection on whether one is protecting oneself or simply avoiding discomfort is part of navigating this tension.
 
 **Helping many weakly vs few strongly.** A person who has exited might publish a guide that reaches thousands, or mentor three people intensively through their whole transition. The first spreads benefit widely but thinly; the second makes a decisive difference to a few. Neither is automatically better. The choice depends on what kind of help actually changes outcomes: some exits need information, others need sustained personal support.
 
-The Ethics Guidelines offer a general method for such tensions: identify the stakes, seek creative solutions that honor several principles at once, prioritize the vulnerable when trade-offs are unavoidable, use inclusive processes, and document dilemmas and their resolutions so others can learn. Creative solutions are often available. The person who mentors a few can also write up what they learn; the person protecting themselves can support others anonymously or through an organization. **Thoughtful navigation** means looking for these combinations before accepting a stark trade-off.`
+The Ethics Guidelines offer a general method for such tensions: identify the stakes, seek creative solutions that honor several principles at once, prioritize the vulnerable when trade offs are unavoidable, use inclusive processes, and document dilemmas and their resolutions so others can learn. Creative solutions are often available. The person who mentors a few can also write up what they learn; the person protecting themselves can support others anonymously or through an organization. **Thoughtful navigation** means looking for these combinations before accepting a stark trade off.`
       }
     ],
 
     keyTakeaways: [
       'Residual duty takes multiple forms',
-      'Limits exist—you cannot save everyone',
+      'Limits exist, you cannot save everyone',
       'Practical applications make duty concrete',
       'Residual duty is strongest toward those who cannot leave and weaker toward those who stay by choice'
     ],

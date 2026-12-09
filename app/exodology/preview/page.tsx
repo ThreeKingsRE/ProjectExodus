@@ -17,7 +17,7 @@ const lessonContent = [
     id: 'intro',
     type: 'content',
     title: 'What is a System?',
-    content: 'A **system** is an interconnected set of elements—technological, institutional, behavioral, and cultural—that function as an integrated whole.\n\nSystems exhibit *emergent properties* that cannot be understood by examining parts in isolation. The food system, for example, includes farms, processing facilities, distribution networks, retailers, and consumers—all working together.',
+    content: 'A **system** is an interconnected set of elements, technological, institutional, behavioral, and cultural, that function as an integrated whole.\n\nSystems exhibit *emergent properties* that cannot be understood by examining parts in isolation. The food system, for example, includes farms, processing facilities, distribution networks, retailers, and consumers, all working together.',
     insight: 'Think of a system you interact with daily. What are its visible and invisible components?'
   },
   {
@@ -36,13 +36,13 @@ const lessonContent = [
     id: 'content2',
     type: 'content',
     title: 'Why Systems Resist Change',
-    content: 'Systems develop **lock-in**—accumulated advantages, interdependencies, and feedback loops that make change difficult.\n\nConsider the automobile system: roads, gas stations, car manufacturing, suburban design, driving regulations, and cultural attitudes all reinforce each other. Changing one element is hard because everything is connected.',
-    insight: 'Lock-in explains why "obvious" solutions often fail. The system pushes back.'
+    content: 'Systems develop **lock in**, accumulated advantages, interdependencies, and feedback loops that make change difficult.\n\nConsider the automobile system: roads, gas stations, car manufacturing, suburban design, driving regulations, and cultural attitudes all reinforce each other. Changing one element is hard because everything is connected.',
+    insight: 'Lock in explains why "obvious" solutions often fail. The system pushes back.'
   },
   {
     id: 'interactive2',
     type: 'interaction',
-    title: 'Recognizing Lock-in',
+    title: 'Recognizing Lock in',
     question: 'You want to reduce car dependency in a city. Which response best shows systems thinking?',
     options: [
       { id: 'a', text: 'Build more bike lanes', correct: false, feedback: 'Good start, but infrastructure alone won\'t change the system.' },

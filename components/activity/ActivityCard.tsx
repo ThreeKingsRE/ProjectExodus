@@ -93,7 +93,7 @@ export function ActivityCard({ activity, currentUserId }: ActivityCardProps) {
               <div className="flex items-center gap-2 mt-2">
                 <div className="px-2 py-1 rounded-full bg-[var(--background)] text-xs font-bold text-theme-muted flex items-center gap-1">
                   <Users className="w-3 h-3" />
-                  {activity.project.memberCount} members
+                  {activity.project.memberCount} {activity.project.memberCount === 1 ? 'member' : 'members'}
                 </div>
                 <Link href={`/community/projects/${activity.project?.slug}`}>
                   <Button size="sm" variant="outline" className="h-6 text-xs font-bold">
@@ -126,7 +126,7 @@ export function ActivityCard({ activity, currentUserId }: ActivityCardProps) {
               {activity.project?.memberCount !== undefined && (
                 <div className="px-2 py-1 rounded-full bg-[var(--background)] text-xs font-bold text-theme-muted flex items-center gap-1">
                   <Users className="w-3 h-3" />
-                  {activity.project.memberCount} members
+                  {activity.project.memberCount} {activity.project.memberCount === 1 ? 'member' : 'members'}
                 </div>
               )}
               <Link href={`/community/projects/${activity.project?.slug}`}>

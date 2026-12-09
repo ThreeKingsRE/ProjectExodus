@@ -52,7 +52,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'central',
         type: 'MILESTONE',
         label: 'Community Garden Launch',
-        description: 'Central goal - launch a thriving community garden',
+        description: 'Central goal, launch a thriving community garden',
         x: 400,
         y: 300
       },
@@ -282,7 +282,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'recycling',
         type: 'IDEA',
         label: 'Enhanced Recycling System',
-        description: 'Multi-stream recycling stations',
+        description: 'Multistream recycling stations',
         x: 500,
         y: 400
       },
@@ -305,7 +305,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
       {
         id: 'policy',
         type: 'DECISION',
-        label: 'Ban Single-Use Plastics',
+        label: 'Ban Single Use Plastics',
         description: 'Policy decision on plastic restrictions',
         x: 400,
         y: 150
@@ -454,14 +454,14 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'curriculum',
         type: 'TASK',
         label: 'Develop Curriculum',
-        description: 'Age-appropriate sustainability courses',
+        description: 'Age appropriate sustainability courses',
         x: 200,
         y: 200
       },
       {
         id: 'workshops',
         type: 'IDEA',
-        label: 'Hands-On Workshops',
+        label: 'Hands On Workshops',
         description: 'Composting, gardening, energy efficiency',
         x: 300,
         y: 400
@@ -556,7 +556,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'invasive-removal',
         type: 'TASK',
         label: 'Remove Invasive Species',
-        description: 'Clear non-native vegetation',
+        description: 'Clear nonnative vegetation',
         x: 500,
         y: 400
       },
@@ -571,7 +571,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
       {
         id: 'monitoring',
         type: 'NOTE',
-        label: 'Long-term Monitoring',
+        label: 'Long term Monitoring',
         description: 'Track forest health over decades',
         x: 650,
         y: 350
@@ -648,7 +648,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'media',
         type: 'IDEA',
         label: 'Media Campaign',
-        description: 'Op-eds, press releases, social media',
+        description: 'Op eds, press releases, social media',
         x: 600,
         y: 250
       },
@@ -656,7 +656,7 @@ export const MINDMAP_TEMPLATES: MindMapTemplate[] = [
         id: 'opposition',
         type: 'RISK',
         label: 'Industry Opposition',
-        description: 'Well-funded opposition campaign',
+        description: 'Well funded opposition campaign',
         x: 100,
         y: 300
       },

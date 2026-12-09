@@ -23,7 +23,7 @@ Each of these five activities has a distinct purpose.
 
 **Share knowledge of alternatives.** Many people stay in harmful systems because they cannot see a realistic alternative. A steward who knows what options exist, what they have cost others and how they have worked in practice can widen the field of choice. This knowledge must be shared honestly, including the drawbacks and uncertainties of each alternative, in line with the Principle of Intellectual Honesty.
 
-**Facilitate transition planning.** Planning turns an intention into a sequence of steps: building parallel systems, timing departures, managing exit friction and preparing for post-exit precarity. The steward's role is to help people plan, not to write the plan for them. The next lesson examines facilitation and coaching in detail.
+**Facilitate transition planning.** Planning turns an intention into a sequence of steps: building parallel systems, timing departures, managing exit friction and preparing for postexit precarity. The steward's role is to help people plan, not to write the plan for them. The next lesson examines facilitation and coaching in detail.
 
 **Connect people with resources and networks.** Stewards rarely provide everything themselves. They connect people with financial advice, legal help, training, peer groups and communities that have made similar transitions. A good referral is often the most useful thing a steward can offer.
 
@@ -47,7 +47,7 @@ These five commitments apply the Exodology ethics guidelines to the relationship
       },
       {
         title: 'Steward Development',
-        content: `Deep knowledge through personal exit experience. Broad knowledge across domains. Facilitation and coaching skills. Self-care and sustainability.
+        content: `Deep knowledge through personal exit experience. Broad knowledge across domains. Facilitation and coaching skills. Self care and sustainability.
 
 Stewards are developed over time, not simply trained once. The four elements combine depth, breadth, skill and endurance.
 
@@ -57,11 +57,11 @@ Stewards are developed over time, not simply trained once. The four elements com
 
 **Facilitation and coaching skills.** Knowing about exit is different from helping someone else through it. Listening, asking open questions, managing group discussions and handling conflict are learnable skills that improve with practice and feedback. The philosopher and educator Donald Schön described the "reflective practitioner" who learns by thinking carefully about their own practice, during and after the work; this is a useful model for steward development.
 
-**Self-care and sustainability.** Supporting people through difficult transitions can be emotionally demanding. Researchers in the helping professions have documented burnout among people in caring roles. A steward who neglects their own wellbeing may become less effective, less patient or less ethical. Sustainability means pacing the work so that it can continue over the long periods that real transitions require.`
+**Self care and sustainability.** Supporting people through difficult transitions can be emotionally demanding. Researchers in the helping professions have documented burnout among people in caring roles. A steward who neglects their own wellbeing may become less effective, less patient or less ethical. Sustainability means pacing the work so that it can continue over the long periods that real transitions require.`
       },
       {
         title: 'Steward Networks',
-        content: `No steward knows everything. Networks of mutual support and referral. Collective learning and knowledge sharing. Regional and domain-specific networks.
+        content: `No steward knows everything. Networks of mutual support and referral. Collective learning and knowledge sharing. Regional and domain specific networks.
 
 The first sentence states the reason networks exist. The previous module looked at building learning communities for teaching Exodology; steward networks apply similar ideas to practice.
 
@@ -69,7 +69,7 @@ The first sentence states the reason networks exist. The previous module looked 
 
 **Collective learning and knowledge sharing.** Each steward sees only a few cases. A network that shares what worked, what failed and why can learn much faster than any individual. The educational theorist Etienne Wenger described "communities of practice" as groups of people who share a concern and learn together through regular interaction; steward networks can function this way. The Charter's commitment to documenting and analyzing transition cases systematically, and the accountability mechanism of case documentation, give this learning a formal purpose.
 
-**Regional and domain-specific networks.** Some knowledge is local: regulations, institutions, landscapes and community histories differ from place to place. Other knowledge is specialized: energy systems, food systems, finance or organizational change. Regional networks help stewards understand a shared context, while domain networks connect specialists across regions. Many stewards will belong to both.
+**Regional and domain specific networks.** Some knowledge is local: regulations, institutions, landscapes and community histories differ from place to place. Other knowledge is specialized: energy systems, food systems, finance or organizational change. Regional networks help stewards understand a shared context, while domain networks connect specialists across regions. Many stewards will belong to both.
 
 Networks also carry risks. They can become closed circles that share assumptions without questioning them, or that exclude newer practitioners and people from communities the network does not usually reach. Openness to outside perspectives and active inclusion help networks avoid these risks.`
       },
@@ -83,7 +83,7 @@ Networks also carry risks. They can become closed circles that share assumptions
 
 **Stewardship has duties to those who stay.** Stewards guide people out of systems that others remain in. Residual duty applies to the steward's work as well: helping people leave in ways that do not unfairly burden those who remain, and recognizing that some people will choose to stay for good reasons.
 
-The lessons that follow develop these themes: the next examines facilitation and coaching in practice, and later lessons in this module consider generational time, long-term measurement and adaptive management.`
+The lessons that follow develop these themes: the next examines facilitation and coaching in practice, and later lessons in this module consider generational time, long term measurement and adaptive management.`
       }
     ],
 

@@ -1222,7 +1222,7 @@ export function GradedQuiz({
             {finalScore}/{total} Correct Answers
           </p>
           <p className="text-[10px] text-[var(--muted-foreground)] mb-3">
-            Chapter {chapterNumber} Quiz • {passed ? 'Passed — chapter complete' : `${passingScore}% needed to pass`}
+            Chapter {chapterNumber} Quiz • {passed ? 'Passed, chapter complete' : `${passingScore}% needed to pass`}
           </p>
 
           {/* Badge Progress Hint */}

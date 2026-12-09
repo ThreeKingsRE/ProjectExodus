@@ -13,7 +13,7 @@ const expansion: ModuleExpansion = {
 <p>Water seems to be everywhere. It falls as rain, fills lakes and comes out of the tap whenever we want it. But only a tiny part of all the water on Earth is fresh water that people can drink. The rest is salty ocean water or frozen ice. That is why every drop we save really matters!</p>
 
 <h3>Where Does Our Water Go?</h3>
-<p>Think about a normal day. You wash your hands, flush the toilet, brush your teeth, and maybe take a bath. Grown-ups wash dishes and clothes and water the garden. All of that adds up to a lot of water every single day.</p>
+<p>Think about a normal day. You wash your hands, flush the toilet, brush your teeth, and maybe take a bath. Grown ups wash dishes and clothes and water the garden. All of that adds up to a lot of water every single day.</p>
 <ul>
 <li><strong>Fresh water:</strong> water that is not salty and can be cleaned for drinking</li>
 <li><strong>Tap:</strong> the handle and spout in a sink where water comes out</li>
@@ -26,7 +26,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Turn off the tap while you brush your teeth.</li>
 <li>Take a shorter shower. Try singing one song and finishing when it ends!</li>
-<li>Tell a grown-up if you hear a tap dripping or a toilet running.</li>
+<li>Tell a grown up if you hear a tap dripping or a toilet running.</li>
 <li>Only run the dishwasher or washing machine when it is full.</li>
 <li>Keep a jug of water in the fridge so you do not run the tap until it gets cold.</li>
 </ol>
@@ -49,8 +49,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Use</th><th>Why it uses water</th><th>Ways to save</th></tr></thead>
 <tbody>
-<tr><td>Toilets</td><td>Each flush sends several liters down the drain</td><td>Fix leaks, install a low-flush toilet</td></tr>
-<tr><td>Showers</td><td>Water flows every minute you are in there</td><td>Shorter showers, low-flow showerhead</td></tr>
+<tr><td>Toilets</td><td>Each flush sends several liters down the drain</td><td>Fix leaks, install a low flush toilet</td></tr>
+<tr><td>Showers</td><td>Water flows every minute you are in there</td><td>Shorter showers, low flow showerhead</td></tr>
 <tr><td>Taps</td><td>Running water while washing or brushing</td><td>Turn off the tap, add aerators</td></tr>
 <tr><td>Washing machines</td><td>Large amounts per load</td><td>Run full loads, choose efficient models</td></tr>
 <tr><td>Leaks</td><td>Small drips run all day and night</td><td>Find and fix them quickly</td></tr>
@@ -59,7 +59,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Words</h3>
 <ul>
-<li><strong>Low-flow fixture:</strong> a showerhead, tap or toilet designed to use less water while still working well</li>
+<li><strong>Low flow fixture:</strong> a showerhead, tap or toilet designed to use less water while still working well</li>
 <li><strong>Aerator:</strong> a small screen on a tap that mixes air into the water so less water feels like more</li>
 <li><strong>Water meter:</strong> a device that measures how much water a home or building uses</li>
 <li><strong>Xeriscaping:</strong> landscaping with plants that need little extra watering</li>
@@ -68,7 +68,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Outdoor Water Use</h3>
-<p>In warm, dry places, watering lawns and gardens can use more water than everything inside the house. Smart habits include watering early in the morning, using drip irrigation that sends water right to the roots, adding mulch to keep soil moist, and choosing native or drought-tolerant plants.</p>
+<p>In warm, dry places, watering lawns and gardens can use more water than everything inside the house. Smart habits include watering early in the morning, using drip irrigation that sends water right to the roots, adding mulch to keep soil moist, and choosing native or drought tolerant plants.</p>
 
 <h3>How Communities Save Water</h3>
 <p>Towns and cities also work to conserve. Water utilities find and repair leaks in underground pipes, offer rebates for efficient toilets and washing machines, and run campaigns to teach people about saving water. During droughts, they may ask people to water lawns only on certain days. Some communities recycle treated wastewater for parks and golf courses.</p>
@@ -91,21 +91,21 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Water efficiency:</strong> delivering the same service, like a clean shower, using less water</li>
 <li><strong>Demand management:</strong> strategies that reduce or shift the amount of water people use instead of increasing supply</li>
-<li><strong>Non-revenue water:</strong> water a utility treats and pumps but never bills, often because of leaks</li>
+<li><strong>Nonrevenue water:</strong> water a utility treats and pumps but never bills, often because of leaks</li>
 <li><strong>Peak demand:</strong> the highest water use, often on hot summer days, which sets the size of pipes and plants</li>
 <li><strong>Smart irrigation controller:</strong> a device that adjusts watering based on weather or soil moisture</li>
-<li><strong>Water label:</strong> a certification that shows a product meets water-efficiency standards</li>
+<li><strong>Water label:</strong> a certification that shows a product meets water efficiency standards</li>
 </ul>
 
 <h3>Conservation Technologies</h3>
 <table>
-<thead><tr><th>Technology</th><th>How it saves water</th><th>Trade-off or limit</th></tr></thead>
+<thead><tr><th>Technology</th><th>How it saves water</th><th>Trade off or limit</th></tr></thead>
 <tbody>
-<tr><td>High-efficiency toilets</td><td>Fewer liters per flush, some with dual-flush buttons</td><td>Older drain lines may need adequate flow</td></tr>
-<tr><td>Low-flow showerheads</td><td>Restrict flow while keeping pressure</td><td>Poor designs can feel weak, so quality matters</td></tr>
+<tr><td>High efficiency toilets</td><td>Fewer liters per flush, some with dual flush buttons</td><td>Older drain lines may need adequate flow</td></tr>
+<tr><td>Low flow showerheads</td><td>Restrict flow while keeping pressure</td><td>Poor designs can feel weak, so quality matters</td></tr>
 <tr><td>Drip irrigation</td><td>Delivers water to roots with little evaporation</td><td>Needs maintenance to prevent clogging</td></tr>
 <tr><td>Smart controllers</td><td>Skip watering after rain, adjust to weather</td><td>Must be set up correctly</td></tr>
-<tr><td>Smart meters</td><td>Show real-time use and flag leaks</td><td>Installation cost and data privacy questions</td></tr>
+<tr><td>Smart meters</td><td>Show real time use and flag leaks</td><td>Installation cost and data privacy questions</td></tr>
 </tbody>
 </table>
 
@@ -122,7 +122,7 @@ const expansion: ModuleExpansion = {
 <p>A surprising share of treated water in many cities never reaches a customer, lost through cracked mains and faulty connections. Fixing leaks saves water and the energy and chemicals used to treat and pump it. Inside homes, running toilets and dripping taps can waste large amounts over a year.</p>
 
 <h3>Thinking About Fairness</h3>
-<p>Conservation programs should not place an unfair burden on low-income households, who may already use little water and cannot easily afford new appliances. Free fixture installations, targeted rebates and protecting a basic amount of affordable water help make conservation fair for everyone.</p>
+<p>Conservation programs should not place an unfair burden on low income households, who may already use little water and cannot easily afford new appliances. Free fixture installations, targeted rebates and protecting a basic amount of affordable water help make conservation fair for everyone.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Water Use Efficiency and Conservation Programs</h2>
@@ -161,7 +161,7 @@ const expansion: ModuleExpansion = {
 <li>Disaggregate demand by sector and end use to find the largest savings opportunities.</li>
 <li>Estimate savings per measure and the likely participation rate.</li>
 <li>Calculate the levelized cost of saved water and compare with supply alternatives.</li>
-<li>Design for equity, for example with direct installation in low-income homes.</li>
+<li>Design for equity, for example with direct installation in low income homes.</li>
 <li>Evaluate with metered data and a comparison group, adjusting for weather and free riders.</li>
 <li>Account for revenue effects, since lower sales can require rate adjustments.</li>
 </ol>
@@ -172,16 +172,16 @@ const expansion: ModuleExpansion = {
 
 <h3>Policy Instruments</h3>
 <ul>
-<li><strong>Price-based instruments:</strong> tariffs, surcharges and scarcity pricing that change the cost of using additional water</li>
+<li><strong>Price based instruments:</strong> tariffs, surcharges and scarcity pricing that change the cost of using additional water</li>
 <li><strong>Regulatory instruments:</strong> mandatory fixture standards, building codes and outdoor watering restrictions</li>
 <li><strong>Social norms messaging:</strong> feedback that compares a household's use with similar neighbors to motivate change</li>
-<li><strong>Default effect:</strong> the tendency of people to stick with a preset option, such as a pre-programmed efficient irrigation schedule</li>
+<li><strong>Default effect:</strong> the tendency of people to stick with a preset option, such as a preprogrammed efficient irrigation schedule</li>
 <li><strong>Revenue decoupling:</strong> rate designs that separate a utility's fixed-cost recovery from the volume of water sold</li>
-<li><strong>Affordability program:</strong> discounts, lifeline rates or bill assistance that protect low-income customers</li>
+<li><strong>Affordability program:</strong> discounts, lifeline rates or bill assistance that protect low income customers</li>
 </ul>
 
 <h3>Behavioral Insights</h3>
-<p>Many households underestimate how much water they use and where it goes. Home water reports that show personal use beside neighbors' use, with tips and positive feedback for low users, have produced measurable reductions in field trials, though effects vary and can fade without continued contact. Framing matters: messages emphasizing that most neighbors are saving water tend to work better than messages that highlight widespread waste, which can unintentionally normalize it. Real-time feedback from smart meters can help, but only if people actually look at the information.</p>
+<p>Many households underestimate how much water they use and where it goes. Home water reports that show personal use beside neighbors' use, with tips and positive feedback for low users, have produced measurable reductions in field trials, though effects vary and can fade without continued contact. Framing matters: messages emphasizing that most neighbors are saving water tend to work better than messages that highlight widespread waste, which can unintentionally normalize it. Real time feedback from smart meters can help, but only if people actually look at the information.</p>
 
 <h3>Comparing Instruments</h3>
 <table>
@@ -195,14 +195,14 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>The Revenue Paradox</h3>
-<p>Most utility costs are fixed: pipes, treatment plants and debt payments do not shrink when sales fall. When conservation succeeds, revenue falls and rates may need to rise, which can anger customers who feel punished for saving. Decoupling, higher fixed charges balanced with affordability protections, and transparent communication help address this paradox. Long-term planning that anticipates lower demand also avoids building oversized infrastructure.</p>
+<p>Most utility costs are fixed: pipes, treatment plants and debt payments do not shrink when sales fall. When conservation succeeds, revenue falls and rates may need to rise, which can anger customers who feel punished for saving. Decoupling, higher fixed charges balanced with affordability protections, and transparent communication help address this paradox. Long term planning that anticipates lower demand also avoids building oversized infrastructure.</p>
 
 <h3>Equity and Governance</h3>
-<p>Restrictions and price signals affect households differently. Renters may pay for water indirectly and lack control over fixtures. Low-income households often have older, less efficient appliances but less money to replace them. Programs that combine free direct installation, targeted rebates and lifeline rates can deliver savings without shifting burdens onto those least able to bear them.</p>
+<p>Restrictions and price signals affect households differently. Renters may pay for water indirectly and lack control over fixtures. Low income households often have older, less efficient appliances but less money to replace them. Programs that combine free direct installation, targeted rebates and lifeline rates can deliver savings without shifting burdens onto those least able to bear them.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Specify objectives: drought response, long-term demand reduction or infrastructure deferral.</li>
+<li>Specify objectives: drought response, long term demand reduction or infrastructure deferral.</li>
 <li>Choose instruments matched to the objective and time frame.</li>
 <li>Estimate savings using counterfactuals such as randomized or matched comparison groups.</li>
 <li>Assess revenue impact and design rates to remain financially stable.</li>
@@ -219,22 +219,22 @@ const expansion: ModuleExpansion = {
 <li><strong>Persistence:</strong> how long a reduction in water use lasts after an intervention ends or becomes routine</li>
 <li><strong>Demand hardening:</strong> the idea that once easy savings are captured, further reductions during drought become harder to achieve</li>
 <li><strong>Randomized controlled trial:</strong> an evaluation design in which households are randomly assigned to treatment or control groups</li>
-<li><strong>End-use disaggregation:</strong> separating total household use into individual fixtures using high-resolution flow data</li>
+<li><strong>End use disaggregation:</strong> separating total household use into individual fixtures using high resolution flow data</li>
 <li><strong>Stochastic optimization:</strong> mathematical planning that accounts for random variation in supply and demand</li>
 </ul>
 
 <h3>Measuring What Programs Really Save</h3>
-<p>Early conservation estimates relied on engineering calculations: fixture savings multiplied by the number installed. Field evaluations frequently find realized savings that differ from engineering estimates, because of installation quality, user behavior and free riders. Randomized trials, regression discontinuity designs and difference-in-differences methods using billing data now provide more credible estimates, though they have limits in external validity, since results from one utility or culture may not transfer to another.</p>
+<p>Early conservation estimates relied on engineering calculations: fixture savings multiplied by the number installed. Field evaluations frequently find realized savings that differ from engineering estimates, because of installation quality, user behavior and free riders. Randomized trials, regression discontinuity designs and difference in differences methods using billing data now provide more credible estimates, though they have limits in external validity, since results from one utility or culture may not transfer to another.</p>
 
 <h3>Rebound and Persistence</h3>
-<p>The rebound effect in water appears in several forms: a household with an efficient showerhead might take longer showers, and an irrigation district that adopts drip systems might expand irrigated area, so total consumption in the basin may not fall. This basin-scale paradox of irrigation efficiency is well documented in principle and debated in magnitude. For behavioral programs, studies examine whether reductions persist after feedback stops, whether people form lasting habits, and how drought restrictions change long-run norms.</p>
+<p>The rebound effect in water appears in several forms: a household with an efficient showerhead might take longer showers, and an irrigation district that adopts drip systems might expand irrigated area, so total consumption in the basin may not fall. This basin scale paradox of irrigation efficiency is well documented in principle and debated in magnitude. For behavioral programs, studies examine whether reductions persist after feedback stops, whether people form lasting habits, and how drought restrictions change long run norms.</p>
 <table>
 <thead><tr><th>Question</th><th>Typical method</th><th>Key challenge</th></tr></thead>
 <tbody>
-<tr><td>Do social norm reports keep working?</td><td>Long-term randomized trials</td><td>Attrition and changing household composition</td></tr>
+<tr><td>Do social norm reports keep working?</td><td>Long term randomized trials</td><td>Attrition and changing household composition</td></tr>
 <tr><td>Does irrigation efficiency save basin water?</td><td>Hydrologic water accounting</td><td>Distinguishing consumption from return flows</td></tr>
 <tr><td>Is demand hardening real?</td><td>Panel analysis across droughts</td><td>Separating hardening from weather and price effects</td></tr>
-<tr><td>Which fixtures drive savings?</td><td>End-use disaggregation of smart meter data</td><td>Classification accuracy and privacy</td></tr>
+<tr><td>Which fixtures drive savings?</td><td>End use disaggregation of smart meter data</td><td>Classification accuracy and privacy</td></tr>
 </tbody>
 </table>
 
@@ -243,19 +243,19 @@ const expansion: ModuleExpansion = {
 
 <h3>Contested Questions</h3>
 <ul>
-<li>How much basin-scale water is truly saved by efficiency when return flows supported downstream users?</li>
-<li>Should drought restrictions aim for maximum short-term savings or for durable norms?</li>
-<li>How should privacy be balanced against the analytical value of high-resolution meter data?</li>
-<li>Can conservation be counted as a reliable supply in long-term planning given behavioral uncertainty?</li>
+<li>How much basin scale water is truly saved by efficiency when return flows supported downstream users?</li>
+<li>Should drought restrictions aim for maximum short term savings or for durable norms?</li>
+<li>How should privacy be balanced against the analytical value of high resolution meter data?</li>
+<li>Can conservation be counted as a reliable supply in long term planning given behavioral uncertainty?</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-run causal studies of persistence across multiple droughts and policy cycles.</li>
+<li>Long run causal studies of persistence across multiple droughts and policy cycles.</li>
 <li>Integrated models linking household behavior, utility finances and basin hydrology.</li>
-<li>Equity-focused evaluation of how conservation burdens and benefits are distributed.</li>
+<li>Equity focused evaluation of how conservation burdens and benefits are distributed.</li>
 <li>Methods to quantify uncertainty when conservation substitutes for new supply.</li>
-<li>Cross-cultural research on norms, trust and acceptance of conservation policies.</li>
+<li>Cross cultural research on norms, trust and acceptance of conservation policies.</li>
 </ol>
 `,
       },
@@ -266,14 +266,14 @@ const expansion: ModuleExpansion = {
       id: 'wcq1',
       question: {
         ELEMENTARY: 'What is an easy way to save water?',
-        MIDDLE_SCHOOL: 'What does a low-flow showerhead do?',
+        MIDDLE_SCHOOL: 'What does a low flow showerhead do?',
         HIGH_SCHOOL: 'What is the difference between water efficiency and conservation?',
         UNDERGRADUATE: 'What is an increasing block rate?',
         GRADUATE: 'What is social norms messaging?',
         PHD: 'What is the rebound effect?',
       },
       options: {
-        ELEMENTARY: ['Turn off the tap while brushing teeth', 'Leave the water running always', 'Take an hour-long shower', 'Water the grass at noon'],
+        ELEMENTARY: ['Turn off the tap while brushing teeth', 'Leave the water running always', 'Take an hour long shower', 'Water the grass at noon'],
         MIDDLE_SCHOOL: ['Uses less water while still working well', 'Uses more water each minute', 'Only gives hot water', 'Makes no difference at all'],
         HIGH_SCHOOL: ['Efficiency gives the same service with less water; conservation also includes behavior changes', 'They are exactly the same', 'Conservation only means building dams', 'Efficiency means using more water'],
         UNDERGRADUATE: ['A tariff where price per unit rises as use moves into higher blocks', 'The same price for every unit', 'Lower prices for heavier use', 'Free water for everyone'],
@@ -283,7 +283,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Turning off the tap while brushing saves lots of water every day!',
-        MIDDLE_SCHOOL: 'Low-flow fixtures are designed to use less water while still doing their job well.',
+        MIDDLE_SCHOOL: 'Low flow fixtures are designed to use less water while still doing their job well.',
         HIGH_SCHOOL: 'Efficiency is built into equipment, while conservation also covers habits like shorter showers.',
         UNDERGRADUATE: 'Increasing block rates charge higher prices for higher use, targeting discretionary consumption.',
         GRADUATE: 'Comparing use with similar neighbors motivates many households to reduce consumption.',
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'When is the best time to water a garden?',
         MIDDLE_SCHOOL: 'What is xeriscaping?',
-        HIGH_SCHOOL: 'What is non-revenue water?',
+        HIGH_SCHOOL: 'What is nonrevenue water?',
         UNDERGRADUATE: 'Why is weather normalization important when evaluating conservation?',
         GRADUATE: 'What is the "revenue paradox" of conservation?',
         PHD: 'Why might irrigation efficiency not reduce total basin consumption?',
@@ -311,8 +311,8 @@ const expansion: ModuleExpansion = {
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'In the morning or evening the sun is gentler, so less water dries up into the air.',
-        MIDDLE_SCHOOL: 'Xeriscaping uses drought-tolerant and native plants that need little added water.',
-        HIGH_SCHOOL: 'Non-revenue water is treated and pumped but not billed, often because of leaks in mains.',
+        MIDDLE_SCHOOL: 'Xeriscaping uses drought tolerant and native plants that need little added water.',
+        HIGH_SCHOOL: 'Nonrevenue water is treated and pumped but not billed, often because of leaks in mains.',
         UNDERGRADUATE: 'Without adjusting for weather, a naturally rainy year could be mistaken for program savings.',
         GRADUATE: 'Utility costs are mostly fixed, so lower sales can require rate increases that frustrate savers.',
         PHD: 'Efficiency can enable expanded irrigation and cut return flows that downstream users relied on.',
@@ -351,7 +351,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can a rain barrel do?',
         MIDDLE_SCHOOL: 'What is greywater?',
-        HIGH_SCHOOL: 'Why should conservation programs consider low-income households?',
+        HIGH_SCHOOL: 'Why should conservation programs consider low income households?',
         UNDERGRADUATE: 'What does a levelized cost of saved water allow planners to do?',
         GRADUATE: 'What does revenue decoupling do?',
         PHD: 'Why are randomized controlled trials valued in conservation research?',
@@ -369,7 +369,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Rain barrels collect roof water that can be used for gardens instead of tap water.',
         MIDDLE_SCHOOL: 'Greywater is lightly used water that can sometimes be reused for plants.',
         HIGH_SCHOOL: 'Fair programs offer free installations or targeted help so savings do not burden those with the least.',
-        UNDERGRADUATE: 'Spreading cost over lifetime savings gives a per-unit cost comparable with new supply options.',
+        UNDERGRADUATE: 'Spreading cost over lifetime savings gives a per unit cost comparable with new supply options.',
         GRADUATE: 'Decoupling lets utilities recover fixed costs even when conservation reduces sales.',
         PHD: 'Randomization makes treatment and control groups comparable, so differences can be attributed to the program.',
       },
@@ -380,7 +380,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Why does saving water help animals?',
         MIDDLE_SCHOOL: 'How does drip irrigation save water?',
         HIGH_SCHOOL: 'Why does fixing leaks also save energy?',
-        UNDERGRADUATE: 'Why is short-run water demand usually price inelastic?',
+        UNDERGRADUATE: 'Why is short run water demand usually price inelastic?',
         GRADUATE: 'Why can messages that stress widespread waste backfire?',
         PHD: 'What water quality concern can arise when demand falls substantially?',
       },

@@ -1141,9 +1141,9 @@ export function ProfileEditForm({ user }: ProfileEditFormProps) {
                     Control who can see your profile and activity on Project Exodus.
                   </p>
                   <select className="w-full px-4 py-3 rounded-lg bg-[var(--card)] border-2 border-[var(--border)] text-[var(--foreground)] font-medium focus:outline-none focus:border-theme-secondary">
-                    <option>Public - Everyone can see your profile</option>
-                    <option>Community Only - Only registered users</option>
-                    <option>Private - Only you can see your profile</option>
+                    <option>Public, Everyone can see your profile</option>
+                    <option>Community Only, Only registered users</option>
+                    <option>Private, Only you can see your profile</option>
                   </select>
                 </div>
 

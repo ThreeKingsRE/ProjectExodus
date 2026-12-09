@@ -92,7 +92,7 @@ export default function AboutPage() {
               PROJECT EXODUS
             </h1>
             <p className="text-3xl font-black leading-relaxed text-[var(--foreground)]">
-              A STUDENT-RUN PROJECT ON{' '}
+              A STUDENT RUN PROJECT ON{' '}
               <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
@@ -154,8 +154,8 @@ export default function AboutPage() {
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     fontWeight: 900
-                  }}>duty, destiny, and responsibility</span>, to ensure that those of you who choose to be a part of our family and make it yours, that{' '}
-                  <span className="font-black text-[var(--primary)]">You will love it the same way if not more than me and the team here at Project Exodus.</span>
+                  }}>duty, destiny, and responsibility</span> to ensure that those of you who choose to be a part of our family, and make it yours,{' '}
+                  <span className="font-black text-[var(--primary)]">will love it as much as, if not more than, the team and I here at Project Exodus.</span>
                 </p>
               </CardContent>
             </Card>
@@ -290,7 +290,7 @@ export default function AboutPage() {
                     <p>
                       <span className="font-black text-[var(--primary)]">On the site now:</span>{' '}
                       sustainability lessons written at six reading levels, the Exodology learning paths,
-                      architecture and structural learning games, a discussion forum, the Fish Tank, public local-government
+                      architecture and structural learning games, a discussion forum, the Fish Tank, public local government
                       meeting listings, and community initiatives.
                     </p>
                     <p>

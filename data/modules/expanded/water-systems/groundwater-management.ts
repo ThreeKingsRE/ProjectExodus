@@ -83,12 +83,12 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Groundwater Hydrology, Wells and Aquifer Management</h2>
-<p>Groundwater management combines geology, physics and community decision-making. To manage an aquifer well, people need to know how water enters it, how it moves, how wells affect it and who depends on it. Because many users draw from the same aquifer, managing groundwater is as much a social challenge as a technical one.</p>
+<p>Groundwater management combines geology, physics and community decision making. To manage an aquifer well, people need to know how water enters it, how it moves, how wells affect it and who depends on it. Because many users draw from the same aquifer, managing groundwater is as much a social challenge as a technical one.</p>
 
 <h3>Aquifer Types</h3>
 <ul>
 <li><strong>Unconfined aquifer:</strong> an aquifer whose upper surface is the water table, open to recharge from directly above</li>
-<li><strong>Confined aquifer:</strong> an aquifer sandwiched between low-permeability layers that keep its water under pressure</li>
+<li><strong>Confined aquifer:</strong> an aquifer sandwiched between low permeability layers that keep its water under pressure</li>
 <li><strong>Aquitard:</strong> a layer such as clay that slows groundwater movement between aquifers</li>
 <li><strong>Artesian well:</strong> a well in a confined aquifer where pressure pushes water up above the top of the aquifer</li>
 <li><strong>Hydraulic head:</strong> a measure of the water's energy, shown by the level water rises to in a well</li>
@@ -122,12 +122,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Local cooperation:</strong> groups of users agreeing on shared limits and rules.</li>
 </ol>
 
-<h3>Real-World Connections</h3>
+<h3>Real World Connections</h3>
 <p>In several major farming regions around the world, groundwater levels have fallen significantly over recent decades because irrigation pumping exceeds recharge. Satellites that measure tiny changes in Earth's gravity have helped scientists detect these losses over large areas. Responses include more efficient irrigation, crop changes, recharge projects and community agreements on pumping.</p>
 `,
         UNDERGRADUATE: `
 <h2>Groundwater Modeling, Sustainable Yield and Contamination</h2>
-<p>Quantitative groundwater analysis rests on a few physical principles, but applying them to real aquifers is challenging because the subsurface is hidden, variable and slow to respond. This lesson covers the governing concepts, the long-debated idea of sustainable yield, and the transport of contaminants.</p>
+<p>Quantitative groundwater analysis rests on a few physical principles, but applying them to real aquifers is challenging because the subsurface is hidden, variable and slow to respond. This lesson covers the governing concepts, the long debated idea of sustainable yield, and the transport of contaminants.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -136,7 +136,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Transmissivity:</strong> hydraulic conductivity multiplied by aquifer thickness, describing how much water an aquifer can transmit</li>
 <li><strong>Storativity:</strong> the volume of water an aquifer releases from storage per unit area per unit decline in head</li>
 <li><strong>Capture:</strong> the increase in recharge or decrease in natural discharge caused by pumping, which ultimately supplies wells</li>
-<li><strong>Advection-dispersion:</strong> the combined processes that move a contaminant with flowing groundwater and spread it out</li>
+<li><strong>Advection dispersion:</strong> the combined processes that move a contaminant with flowing groundwater and spread it out</li>
 </ul>
 
 <h3>From Darcy to Models</h3>
@@ -154,7 +154,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Contamination</h3>
-<p>Contaminants move with groundwater by advection, spread by dispersion and diffusion, and can be slowed by sorption to aquifer materials or broken down by microbes. Dense non-aqueous phase liquids, such as some chlorinated solvents, can sink below the water table and act as long-lasting sources. Nitrate from fertilizers and septic systems is a widespread concern, as are naturally occurring contaminants like arsenic in some geologic settings. Because groundwater moves slowly, contamination can persist for decades.</p>
+<p>Contaminants move with groundwater by advection, spread by dispersion and diffusion, and can be slowed by sorption to aquifer materials or broken down by microbes. Dense nonaqueous phase liquids, such as some chlorinated solvents, can sink below the water table and act as long lasting sources. Nitrate from fertilizers and septic systems is a widespread concern, as are naturally occurring contaminants like arsenic in some geologic settings. Because groundwater moves slowly, contamination can persist for decades.</p>
 
 <h3>Applied Analysis Checklist</h3>
 <ol>
@@ -168,20 +168,20 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Conjunctive Use, Managed Aquifer Recharge and Governance</h2>
-<p>Groundwater is often managed separately from rivers and reservoirs, yet the two are physically connected and economically substitutable. Graduate-level management focuses on combining sources, storing water underground, and building institutions capable of governing a hidden, shared resource.</p>
+<p>Groundwater is often managed separately from rivers and reservoirs, yet the two are physically connected and economically substitutable. Graduate level management focuses on combining sources, storing water underground, and building institutions capable of governing a hidden, shared resource.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Conjunctive use:</strong> coordinated management of surface water and groundwater to improve overall supply reliability</li>
 <li><strong>Managed aquifer recharge:</strong> intentionally adding water to aquifers for later recovery or environmental benefit</li>
 <li><strong>Aquifer storage and recovery:</strong> injecting water through a well during wet periods and pumping it back from the same well later</li>
-<li><strong>Common-pool resource:</strong> a resource from which it is hard to exclude users and where one user's withdrawal reduces what is left for others</li>
-<li><strong>Groundwater-dependent ecosystem:</strong> an ecosystem such as a spring, fen or riparian forest that relies on groundwater</li>
+<li><strong>Common pool resource:</strong> a resource from which it is hard to exclude users and where one user's withdrawal reduces what is left for others</li>
+<li><strong>Groundwater dependent ecosystem:</strong> an ecosystem such as a spring, fen or riparian forest that relies on groundwater</li>
 <li><strong>Adjudication:</strong> a legal process in which a court determines and allocates groundwater rights among users</li>
 </ul>
 
 <h3>Conjunctive Use Strategies</h3>
-<p>Surface water tends to be plentiful in wet years and scarce in droughts, while aquifers can act as large, evaporation-free reservoirs. In conjunctive use, communities rely more on surface water in wet years, allowing aquifers to recover, and lean on groundwater in dry years. This works only if pumping in dry years is balanced by recovery in wet years, which requires accounting, monitoring and enforceable rules.</p>
+<p>Surface water tends to be plentiful in wet years and scarce in droughts, while aquifers can act as large, evaporation free reservoirs. In conjunctive use, communities rely more on surface water in wet years, allowing aquifers to recover, and lean on groundwater in dry years. This works only if pumping in dry years is balanced by recovery in wet years, which requires accounting, monitoring and enforceable rules.</p>
 
 <h3>Managed Aquifer Recharge Methods</h3>
 <table>
@@ -195,10 +195,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Governance Challenges</h3>
-<p>Groundwater is a classic common-pool resource. Each user has an incentive to pump more before others do, and impacts appear slowly and far away. Historical legal systems often treated groundwater as attached to land ownership with few limits, or separated groundwater law from surface water law even where the two are connected. Effective governance tends to include reliable measurement, clearly defined rights or allocations, local participation in rule-making, credible enforcement, and mechanisms to resolve conflicts. Research on common-pool resources shows that user groups can self-govern successfully when these conditions are present.</p>
+<p>Groundwater is a classic common pool resource. Each user has an incentive to pump more before others do, and impacts appear slowly and far away. Historical legal systems often treated groundwater as attached to land ownership with few limits, or separated groundwater law from surface water law even where the two are connected. Effective governance tends to include reliable measurement, clearly defined rights or allocations, local participation in rule making, credible enforcement, and mechanisms to resolve conflicts. Research on common pool resources shows that user groups can self govern successfully when these conditions are present.</p>
 
 <h3>Equity Considerations</h3>
-<p>When water tables fall, owners of shallow domestic wells, often lower-income rural households, are usually the first to lose access, while large users can afford deeper wells. Indigenous nations may hold water rights or cultural ties to springs and groundwater-fed places that past management ignored. Policies such as pumping caps, well-mitigation funds and inclusive basin planning aim to share burdens fairly.</p>
+<p>When water tables fall, owners of shallow domestic wells, often lower income rural households, are usually the first to lose access, while large users can afford deeper wells. Indigenous nations may hold water rights or cultural ties to springs and groundwater fed places that past management ignored. Policies such as pumping caps, well mitigation funds and inclusive basin planning aim to share burdens fairly.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -210,7 +210,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Groundwater-Surface Water Interaction, Uncertainty and Policy</h2>
+<h2>Research Frontiers: Groundwater Surface Water Interaction, Uncertainty and Policy</h2>
 <p>Groundwater research increasingly focuses on the coupled behavior of aquifers, rivers, land surface and people. Advanced work grapples with uncertainty arising from the hidden subsurface, with scaling from wells to basins, and with designing policy that functions despite incomplete knowledge.</p>
 
 <h3>Key Research Concepts</h3>
@@ -220,43 +220,43 @@ const expansion: ModuleExpansion = {
 <li><strong>Heterogeneity:</strong> spatial variation in aquifer properties that strongly controls flow paths and contaminant transport</li>
 <li><strong>Equifinality:</strong> the situation in which many different parameter sets reproduce observations equally well</li>
 <li><strong>Data assimilation:</strong> methods that update model states and parameters as new observations become available</li>
-<li><strong>Socio-hydrology:</strong> the study of two-way feedbacks between human decisions and water systems</li>
+<li><strong>Socio hydrology:</strong> the study of two way feedbacks between human decisions and water systems</li>
 </ul>
 
-<h3>Groundwater-Surface Water Interactions</h3>
+<h3>Groundwater Surface Water Interactions</h3>
 <p>Streams can gain water from aquifers, lose water to them, or switch between the two seasonally and along their length. Pumping can convert gaining reaches into losing reaches, with impacts on temperature, habitat and water quality. The hyporheic zone is a hotspot for biogeochemical processing, including nitrogen transformation. Representing these exchanges requires fine spatial resolution near streams and careful treatment of streambed properties, which are often poorly known.</p>
 
 <h3>Modeling Uncertainty</h3>
-<p>Groundwater models face structural uncertainty in the conceptual model itself, parameter uncertainty because hydraulic properties vary over orders of magnitude, and forcing uncertainty from recharge and climate. Calibration to heads alone is often non-unique, so different parameter sets may fit observations yet predict different futures.</p>
+<p>Groundwater models face structural uncertainty in the conceptual model itself, parameter uncertainty because hydraulic properties vary over orders of magnitude, and forcing uncertainty from recharge and climate. Calibration to heads alone is often nonunique, so different parameter sets may fit observations yet predict different futures.</p>
 <table>
 <thead><tr><th>Approach</th><th>Purpose</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Multi-model ensembles</td><td>Represent alternative conceptual models</td><td>Weighting models is subjective</td></tr>
+<tr><td>Multimodel ensembles</td><td>Represent alternative conceptual models</td><td>Weighting models is subjective</td></tr>
 <tr><td>Bayesian calibration</td><td>Quantify parameter uncertainty</td><td>Computationally expensive for large models</td></tr>
 <tr><td>Geostatistical simulation</td><td>Generate plausible heterogeneous fields</td><td>Depends on sparse borehole data</td></tr>
 <tr><td>Surrogate models</td><td>Speed up uncertainty analysis</td><td>May miss nonlinear behavior</td></tr>
-<tr><td>Remote sensing integration</td><td>Add large-scale storage and deformation data</td><td>Coarse resolution, separation from other storage terms</td></tr>
+<tr><td>Remote sensing integration</td><td>Add large scale storage and deformation data</td><td>Coarse resolution, separation from other storage terms</td></tr>
 </tbody>
 </table>
 
 <h3>Policy Research</h3>
-<p>Policy scholars study why groundwater depletion persists despite known consequences. Explanations include weak monitoring, energy subsidies that make pumping cheap, legal regimes that fail to link groundwater and surface water, and the political difficulty of limiting established users. Proposed responses include groundwater markets, pumping fees, collective local management and direct metering, each with contested effectiveness and equity implications. Socio-hydrological models explore how feedbacks between scarcity, technology and policy can produce cycles of expansion and crisis.</p>
+<p>Policy scholars study why groundwater depletion persists despite known consequences. Explanations include weak monitoring, energy subsidies that make pumping cheap, legal regimes that fail to link groundwater and surface water, and the political difficulty of limiting established users. Proposed responses include groundwater markets, pumping fees, collective local management and direct metering, each with contested effectiveness and equity implications. Socio hydrological models explore how feedbacks between scarcity, technology and policy can produce cycles of expansion and crisis.</p>
 
 <h3>Contested Questions</h3>
 <ul>
 <li>How should acceptable streamflow depletion be defined when ecological thresholds are uncertain?</li>
 <li>Do groundwater markets improve efficiency without concentrating access among large users?</li>
-<li>How should models communicate uncertainty to decision-makers without paralyzing action?</li>
-<li>How can non-renewable fossil groundwater be governed across generations?</li>
+<li>How should models communicate uncertainty to decision makers without paralyzing action?</li>
+<li>How can nonrenewable fossil groundwater be governed across generations?</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Integrated models linking aquifers, streams, land use and human decisions at basin scale.</li>
 <li>Improved characterization of streambed and aquifer heterogeneity using geophysics and tracers.</li>
-<li>Uncertainty-aware decision frameworks for pumping limits and recharge investment.</li>
+<li>Uncertainty aware decision frameworks for pumping limits and recharge investment.</li>
 <li>Evaluation of how climate change alters recharge timing and magnitude.</li>
-<li>Comparative studies of governance institutions and their long-term outcomes.</li>
+<li>Comparative studies of governance institutions and their long term outcomes.</li>
 </ol>
 `,
       },
@@ -276,7 +276,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Underground in spaces between rocks and sand', 'In clouds', 'On top of mountains', 'In the ocean only'],
         MIDDLE_SCHOOL: ['An underground layer that holds and releases useful water', 'A type of fish', 'A water tank on a roof', 'A river'],
-        HIGH_SCHOOL: ['A funnel-shaped lowering of the water table around a pumping well', 'A mountain made of sand', 'A cloud shape', 'A kind of artesian spring'],
+        HIGH_SCHOOL: ['A funnel shaped lowering of the water table around a pumping well', 'A mountain made of sand', 'A cloud shape', 'A kind of artesian spring'],
         UNDERGRADUATE: ['Pumping equal to recharge would eventually capture natural discharge that feeds streams and wetlands', 'Recharge is always zero', 'Aquifers have unlimited water', 'Pumping never affects anything'],
         GRADUATE: ['Intentionally adding water to aquifers for later recovery or environmental benefit', 'Maximum annual rainfall', 'Minimum aquifer recovery', 'Mapping all aquifer regions'],
         PHD: ['Many different parameter sets reproduce observations equally well', 'All models give identical predictions', 'Aquifers are perfectly uniform', 'Data are always complete'],
@@ -304,7 +304,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['A kind of cloud', 'A deep hole that brings up groundwater', 'A tall tree', 'A puddle on the road'],
         MIDDLE_SCHOOL: ['The bottom of the ocean', 'The top of the saturated zone', 'The surface of a lake', 'The height of clouds'],
-        HIGH_SCHOOL: ['An aquifer open to the surface', 'An aquifer between low-permeability layers, holding water under pressure', 'A dry layer of sand', 'A water storage tank'],
+        HIGH_SCHOOL: ['An aquifer open to the surface', 'An aquifer between low permeability layers, holding water under pressure', 'A dry layer of sand', 'A water storage tank'],
         UNDERGRADUATE: ['Water always flows uphill', 'Flow is proportional to hydraulic conductivity times the hydraulic gradient', 'All aquifers have the same flow', 'Flow depends only on temperature'],
         GRADUATE: ['Using only groundwater forever', 'Coordinating surface water and groundwater to improve reliability', 'Pumping during floods only', 'Banning all wells'],
         PHD: ['The deepest part of a confined aquifer', 'The zone beneath and beside a streambed where surface and groundwater mix', 'A layer of the atmosphere', 'A type of well casing'],
@@ -326,7 +326,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is baseflow?',
         HIGH_SCHOOL: 'What causes saltwater intrusion?',
         UNDERGRADUATE: 'What does a pumping test help estimate?',
-        GRADUATE: 'Why is groundwater called a common-pool resource?',
+        GRADUATE: 'Why is groundwater called a common pool resource?',
         PHD: 'Why do energy subsidies matter for groundwater depletion?',
       },
       options: {
@@ -353,7 +353,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a spring?',
         MIDDLE_SCHOOL: 'Which material lets water flow through most easily?',
         HIGH_SCHOOL: 'Why should a well have a sealed casing?',
-        UNDERGRADUATE: 'Why can dense non-aqueous phase liquids be long-lasting contamination sources?',
+        UNDERGRADUATE: 'Why can dense nonaqueous phase liquids be long lasting contamination sources?',
         GRADUATE: 'Who often loses water access first when water tables fall?',
         PHD: 'Why is calibration to heads alone often insufficient?',
       },
@@ -371,7 +371,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Gravel has large connected spaces, so water flows through it very easily.',
         HIGH_SCHOOL: 'A sealed casing stops polluted surface water from running down the outside of the well.',
         UNDERGRADUATE: 'These dense liquids pool deep in the aquifer and keep releasing contamination for decades.',
-        GRADUATE: 'Shallow domestic wells, often owned by lower-income households, go dry first.',
+        GRADUATE: 'Shallow domestic wells, often owned by lower income households, go dry first.',
         PHD: 'Head data alone leave parameters non-unique, so predictions can diverge despite good fits.',
       },
     },
@@ -391,7 +391,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Compaction of clay layers as water is removed', 'Earthquakes only', 'Too much rainfall', 'Tree roots'],
         UNDERGRADUATE: ['Storage depletion', 'Induced recharge from the ocean', 'Evaporation from the well', 'Rain falling on the wellhead'],
         GRADUATE: ['Injecting water into a well in wet times and pumping it back later', 'Storing water in plastic tanks', 'Buying bottled water', 'Draining aquifers permanently'],
-        PHD: ['Two-way feedbacks between human decisions and water systems', 'Only the chemistry of water', 'Ocean waves', 'The history of plumbing'],
+        PHD: ['Two way feedbacks between human decisions and water systems', 'Only the chemistry of water', 'Ocean waves', 'The history of plumbing'],
       },
       correctIndex: 0,
       explanation: {

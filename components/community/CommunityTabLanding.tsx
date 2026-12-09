@@ -48,7 +48,7 @@ export function CommunityTabLanding({ tab, children }: { tab: keyof typeof tabs;
               See the initiatives <ChevronDown aria-hidden="true" className="h-4 w-4 animate-bounce" />
             </a>
           )}
-          {!children && <p className="mt-5 inline-flex items-center justify-center gap-2 text-sm text-[var(--muted-foreground)]"><Lock aria-hidden="true" size={14} /> Member content and tools unlock after sign-in.</p>}
+          {!children && <p className="mt-5 inline-flex items-center justify-center gap-2 text-sm text-[var(--muted-foreground)]"><Lock aria-hidden="true" size={14} /> Member content and tools unlock after sign in.</p>}
         </div>
       </section>
       {children}

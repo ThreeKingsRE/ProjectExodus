@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 <p>Wetlands act like giant sponges. They soak up water during storms and slowly let it go during dry times. Forests keep soil in place and help rain sink into the ground to fill underground water. Protecting nature is one of the best ways to get ready!</p>
 
 <h3>What You Can Do</h3>
-<p>You can be a weather-ready water hero. Turn off the tap when you brush your teeth. Help water plants in the early morning when less water dries up. Ask your family to make an emergency kit with bottled water. Talk with your class about where your town's water comes from.</p>
+<p>You can be a weather ready water hero. Turn off the tap when you brush your teeth. Help water plants in the early morning when less water dries up. Ask your family to make an emergency kit with bottled water. Talk with your class about where your town's water comes from.</p>
 
 <h3>Think About It</h3>
 <p>Nobody can stop the rain or make it rain. But we can be smart and prepared, so that everyone has enough water no matter what the weather does next.</p>
@@ -113,16 +113,16 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Diversify supply:</strong> combine surface water, groundwater, recycled water and in some places desalination so one failure does not cause a crisis.</li>
 <li><strong>Manage demand:</strong> efficient appliances, leak repair and drought rules reduce stress on supplies.</li>
-<li><strong>Store water smarter:</strong> managed aquifer recharge stores wet-season water underground where it does not evaporate.</li>
+<li><strong>Store water smarter:</strong> managed aquifer recharge stores wet season water underground where it does not evaporate.</li>
 <li><strong>Use nature:</strong> wetlands, floodplains and healthy forests reduce floods and protect water quality.</li>
 <li><strong>Harden infrastructure:</strong> raise or protect treatment plants and pumps in flood zones.</li>
 <li><strong>Plan ahead:</strong> drought plans, flood warnings and emergency drinking water arrangements.</li>
 </ol>
 
-<h3>Trade-Offs</h3>
-<p>Every strategy has costs. Big new dams can store water but flood valleys and lose water to evaporation. Desalination provides drought-proof water but uses a lot of energy. Sea walls protect some areas but can shift flooding elsewhere. Planners try to avoid <em>maladaptation</em>, which is an action that reduces risk in one place or time but increases it somewhere else.</p>
+<h3>Trade Offs</h3>
+<p>Every strategy has costs. Big new dams can store water but flood valleys and lose water to evaporation. Desalination provides drought proof water but uses a lot of energy. Sea walls protect some areas but can shift flooding elsewhere. Planners try to avoid <em>maladaptation</em>, which is an action that reduces risk in one place or time but increases it somewhere else.</p>
 
-<h3>Real-World Thinking</h3>
+<h3>Real World Thinking</h3>
 <p>Many cities now plan for a range of possible futures instead of one forecast. They favor actions that make sense in almost any future, such as fixing leaks and protecting watersheds, while preparing larger projects that can be built if conditions get worse.</p>
 `,
         UNDERGRADUATE: `
@@ -159,7 +159,7 @@ const expansion: ModuleExpansion = {
 <li>Flexibility: designs that can be expanded or modified, such as treatment plants with room for extra units.</li>
 <li>Storage: surface reservoirs, tanks and managed aquifer recharge to bridge dry periods.</li>
 <li>Demand management: efficiency programs and staged drought restrictions.</li>
-<li>Nature-based solutions: watershed protection, floodplain reconnection and urban green infrastructure.</li>
+<li>Nature based solutions: watershed protection, floodplain reconnection and urban green infrastructure.</li>
 <li>Monitoring and early warning: tracking reservoir levels, groundwater and forecasts to trigger action early.</li>
 </ul>
 
@@ -168,31 +168,31 @@ const expansion: ModuleExpansion = {
 <li>Define objectives, services and the planning horizon.</li>
 <li>Identify climate hazards relevant to the system and gather projections and historical data.</li>
 <li>Assess vulnerability of assets and services, including who would be most affected.</li>
-<li>Identify and screen adaptation options for effectiveness, cost, co-benefits and risk of maladaptation.</li>
+<li>Identify and screen adaptation options for effectiveness, cost, cobenefits and risk of maladaptation.</li>
 <li>Prioritize and sequence actions, starting with measures that pay off across many futures.</li>
 <li>Implement, monitor indicators and update the plan as conditions and knowledge change.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Integrated Water Resources Management Under Climate Uncertainty</h2>
-<p>Climate change turns water planning into a problem of making long-lived, costly decisions without knowing the future. Projections disagree on the magnitude and sometimes the direction of change in regional precipitation, and socioeconomic change adds further uncertainty. Graduate-level adaptation therefore focuses on decision frameworks, institutions and equity as much as on hydrology. This lesson examines how integrated water resources management (IWRM) can be adapted for uncertainty.</p>
+<p>Climate change turns water planning into a problem of making long lived, costly decisions without knowing the future. Projections disagree on the magnitude and sometimes the direction of change in regional precipitation, and socioeconomic change adds further uncertainty. Graduate level adaptation therefore focuses on decision frameworks, institutions and equity as much as on hydrology. This lesson examines how integrated water resources management (IWRM) can be adapted for uncertainty.</p>
 
 <h3>Key Planning Concepts</h3>
 <ul>
 <li><strong>Integrated water resources management:</strong> coordinated development and management of water, land and related resources to balance social, economic and environmental goals</li>
-<li><strong>No-regrets strategy:</strong> an action that delivers net benefits whatever climate future occurs, such as leak reduction or efficiency</li>
-<li><strong>Low-regrets strategy:</strong> an action with modest cost that offers large benefits if climate risks materialize</li>
+<li><strong>No regrets strategy:</strong> an action that delivers net benefits whatever climate future occurs, such as leak reduction or efficiency</li>
+<li><strong>Low regrets strategy:</strong> an action with modest cost that offers large benefits if climate risks materialize</li>
 <li><strong>Adaptation pathway:</strong> a sequence of actions over time with defined signposts and triggers for switching to the next action</li>
 <li><strong>Real options:</strong> designing infrastructure so it can be expanded, modified or abandoned later as information improves</li>
 <li><strong>Adaptation tipping point:</strong> the condition at which a current strategy no longer meets its objectives</li>
 </ul>
 
 <h3>From Predict-Then-Act to Robust Planning</h3>
-<p>Traditional planning selects the option that is optimal for a best-estimate forecast. Under climate uncertainty this can lock in expensive infrastructure that performs poorly if the future differs. Robust approaches instead seek strategies that perform acceptably across many plausible futures and remain flexible. Adaptation pathways make this concrete: a utility might begin with demand management and watershed protection, monitor reservoir reliability, and commit to a larger supply project only when an agreed trigger is reached.</p>
+<p>Traditional planning selects the option that is optimal for a best estimate forecast. Under climate uncertainty this can lock in expensive infrastructure that performs poorly if the future differs. Robust approaches instead seek strategies that perform acceptably across many plausible futures and remain flexible. Adaptation pathways make this concrete: a utility might begin with demand management and watershed protection, monitor reservoir reliability, and commit to a larger supply project only when an agreed trigger is reached.</p>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
-<tr><td>Predict-then-act optimization</td><td>Simple, familiar, easy to justify with a single number</td><td>Fragile if the forecast is wrong</td></tr>
+<tr><td>Predict then act optimization</td><td>Simple, familiar, easy to justify with a single number</td><td>Fragile if the forecast is wrong</td></tr>
 <tr><td>Scenario planning</td><td>Explores several distinct futures</td><td>Few scenarios may miss important cases</td></tr>
 <tr><td>Robust decision making</td><td>Tests strategies across many futures to find vulnerabilities</td><td>Analytically demanding; needs good system models</td></tr>
 <tr><td>Adaptation pathways</td><td>Sequences decisions and keeps options open</td><td>Requires monitoring and institutions able to act on triggers</td></tr>
@@ -200,7 +200,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Economics of Adaptation</h3>
-<p>Adaptation investments are often evaluated with cost-benefit analysis, but discount rates, the valuation of ecosystems and the treatment of low-probability, high-impact events strongly affect results. Flexibility has economic value because it lets planners delay irreversible commitments until uncertainty narrows. Financing is a major barrier: small utilities and low-income regions often lack access to capital, and benefits such as avoided damages do not produce revenue.</p>
+<p>Adaptation investments are often evaluated with cost benefit analysis, but discount rates, the valuation of ecosystems and the treatment of low probability, high impact events strongly affect results. Flexibility has economic value because it lets planners delay irreversible commitments until uncertainty narrows. Financing is a major barrier: small utilities and low income regions often lack access to capital, and benefits such as avoided damages do not produce revenue.</p>
 
 <h3>Governance and Institutional Barriers</h3>
 <ul>
@@ -211,15 +211,15 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Equity and Justice</h3>
-<p>Adaptation can reduce or reproduce inequality. Flood defenses may protect valuable property while shifting risk to poorer neighborhoods. Tariff increases to fund new supply can burden low-income households. Just adaptation involves affected communities in decisions, recognizes Indigenous water rights and knowledge, and evaluates who bears costs and who receives benefits.</p>
+<p>Adaptation can reduce or reproduce inequality. Flood defenses may protect valuable property while shifting risk to poorer neighborhoods. Tariff increases to fund new supply can burden low income households. Just adaptation involves affected communities in decisions, recognizes Indigenous water rights and knowledge, and evaluates who bears costs and who receives benefits.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Clarify objectives and performance thresholds for water services and ecosystems.</li>
 <li>Characterize uncertainties, including climate, demand, economics and governance.</li>
-<li>Identify no-regrets measures and candidate pathways with triggers.</li>
-<li>Stress-test strategies across many futures and identify adaptation tipping points.</li>
-<li>Assess costs, co-benefits, distributional effects and financing.</li>
+<li>Identify no regrets measures and candidate pathways with triggers.</li>
+<li>Stress test strategies across many futures and identify adaptation tipping points.</li>
+<li>Assess costs, cobenefits, distributional effects and financing.</li>
 <li>Establish monitoring and institutional processes to revisit decisions.</li>
 </ol>
 `,
@@ -232,26 +232,26 @@ const expansion: ModuleExpansion = {
 <li><strong>Deep uncertainty:</strong> a situation where parties cannot agree on or reliably assign probabilities to future outcomes, system models or values</li>
 <li><strong>Downscaling:</strong> methods that translate coarse global climate model output into finer regional or local information</li>
 <li><strong>Bias correction:</strong> statistical adjustment of model output so its distribution better matches observations over a reference period</li>
-<li><strong>Decision scaling:</strong> a bottom-up approach that first identifies the climate conditions under which a system fails, then asks how likely those conditions are</li>
+<li><strong>Decision scaling:</strong> a bottom up approach that first identifies the climate conditions under which a system fails, then asks how likely those conditions are</li>
 <li><strong>Transformational adaptation:</strong> adaptation that changes the fundamental attributes of a system rather than adjusting it incrementally</li>
 <li><strong>Model ensemble:</strong> a collection of model runs used to represent uncertainty from structure, parameters and initial conditions</li>
 </ul>
 
 <h3>The Model Chain and Its Uncertainties</h3>
-<p>Top-down impact assessment follows a chain: emission scenarios drive global climate models, which are downscaled dynamically with regional models or statistically using observed relationships, bias-corrected, and fed into hydrological and water system models. Uncertainty accumulates at each link. Studies decomposing this cascade often find that climate model structure and internal variability dominate uncertainty in regional precipitation, while hydrological model choice can matter considerably for extremes. Bias correction improves agreement with observations but can distort physical consistency between variables and change trend signals, which is a recurring methodological debate.</p>
+<p>Top down impact assessment follows a chain: emission scenarios drive global climate models, which are downscaled dynamically with regional models or statistically using observed relationships, bias corrected, and fed into hydrological and water system models. Uncertainty accumulates at each link. Studies decomposing this cascade often find that climate model structure and internal variability dominate uncertainty in regional precipitation, while hydrological model choice can matter considerably for extremes. Bias correction improves agreement with observations but can distort physical consistency between variables and change trend signals, which is a recurring methodological debate.</p>
 
-<h3>Top-Down Versus Bottom-Up</h3>
+<h3>Top Down Versus Bottom Up</h3>
 <table>
 <thead><tr><th>Paradigm</th><th>Starting point</th><th>Key criticism</th></tr></thead>
 <tbody>
-<tr><td>Top-down scenario-led</td><td>Climate projections propagated to impacts</td><td>Results depend heavily on which models are used; may imply false precision</td></tr>
-<tr><td>Bottom-up vulnerability-led</td><td>System thresholds and stakeholder objectives</td><td>Needs credible ways to judge plausibility of failure conditions</td></tr>
-<tr><td>Hybrid decision-centric</td><td>Stress tests informed by projections</td><td>Methodologically complex; harder to communicate</td></tr>
+<tr><td>Top down scenario led</td><td>Climate projections propagated to impacts</td><td>Results depend heavily on which models are used; may imply false precision</td></tr>
+<tr><td>Bottom up vulnerability led</td><td>System thresholds and stakeholder objectives</td><td>Needs credible ways to judge plausibility of failure conditions</td></tr>
+<tr><td>Hybrid decision centric</td><td>Stress tests informed by projections</td><td>Methodologically complex; harder to communicate</td></tr>
 </tbody>
 </table>
 
 <h3>Decision Making Under Deep Uncertainty</h3>
-<p>A family of methods has emerged. Robust decision making uses large exploratory ensembles and scenario discovery to identify the conditions under which strategies fail. Dynamic adaptive policy pathways sequence actions with signposts and triggers. Info-gap analysis asks how much deviation from a best estimate a strategy can tolerate. Many-objective robust optimization searches for strategies that balance several objectives across many futures. Open debates include how to choose robustness metrics, which can change rankings, how to sample futures without implying probabilities, and how to evaluate whether these methods improve real decisions.</p>
+<p>A family of methods has emerged. Robust decision making uses large exploratory ensembles and scenario discovery to identify the conditions under which strategies fail. Dynamic adaptive policy pathways sequence actions with signposts and triggers. Info gap analysis asks how much deviation from a best estimate a strategy can tolerate. Many objective robust optimization searches for strategies that balance several objectives across many futures. Open debates include how to choose robustness metrics, which can change rankings, how to sample futures without implying probabilities, and how to evaluate whether these methods improve real decisions.</p>
 
 <h3>Contested Questions</h3>
 <ul>
@@ -267,10 +267,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Process-informed methods for projecting extreme precipitation and compound drought-heat events at decision-relevant scales.</li>
+<li>Process informed methods for projecting extreme precipitation and compound drought heat events at decision relevant scales.</li>
 <li>Evaluation of robustness metrics and their influence on adaptation choices.</li>
 <li>Empirical studies of how adaptation pathways perform once implemented.</li>
-<li>Coupled human-water models that represent feedbacks between adaptation, behavior and hydrology.</li>
+<li>Coupled human water models that represent feedbacks between adaptation, behavior and hydrology.</li>
 <li>Frameworks that integrate equity, Indigenous knowledge and procedural justice into formal decision analysis.</li>
 </ol>
 `,
@@ -285,7 +285,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does climate adaptation mean?',
         HIGH_SCHOOL: 'What is climate vulnerability?',
         UNDERGRADUATE: 'What is adaptive capacity?',
-        GRADUATE: 'What is a no-regrets strategy?',
+        GRADUATE: 'What is a no regrets strategy?',
         PHD: 'What is deep uncertainty?',
       },
       options: {
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['The susceptibility of a system to harm from climate impacts', 'A weather forecast', 'A thermometer reading', 'The amount of rain in a year'],
         UNDERGRADUATE: ['The resources, institutions and flexibility that let a system adjust and cope', 'Ignoring climate problems', 'The size of a dam', 'The temperature of a river'],
         GRADUATE: ['An action that delivers net benefits whatever climate future occurs', 'A risky bet on one forecast', 'Doing nothing', 'Building the largest dam possible'],
-        PHD: ['A situation where probabilities of outcomes cannot be agreed upon or reliably assigned', 'Small, well-measured uncertainty', 'No uncertainty at all', 'Uncertainty that disappears with one more model run'],
+        PHD: ['A situation where probabilities of outcomes cannot be agreed upon or reliably assigned', 'Small, well measured uncertainty', 'No uncertainty at all', 'Uncertainty that disappears with one more model run'],
       },
       correctIndex: 0,
       explanation: {
@@ -302,7 +302,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Adaptation means adjusting our water systems and habits to work in a changing climate.',
         HIGH_SCHOOL: 'Vulnerability describes how likely a system is to be harmed, shaped by exposure, sensitivity and adaptive capacity.',
         UNDERGRADUATE: 'Adaptive capacity is the ability to adjust to change, cope with variability and recover.',
-        GRADUATE: 'No-regrets measures such as leak reduction pay off in any climate scenario.',
+        GRADUATE: 'No regrets measures such as leak reduction pay off in any climate scenario.',
         PHD: 'Under deep uncertainty, experts cannot agree on probabilities, models or values for future outcomes.',
       },
     },
@@ -386,7 +386,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Recycled water comes from treated wastewater, so it keeps flowing even in droughts.',
         HIGH_SCHOOL: 'Underground storage keeps water safe from evaporation until it is needed.',
         UNDERGRADUATE: 'Redundancy means backup sources and routes so service continues when one part fails.',
-        GRADUATE: 'Rights and treaties based on past flows can over-allocate water when supply shrinks.',
+        GRADUATE: 'Rights and treaties based on past flows can over allocate water when supply shrinks.',
         PHD: 'Transformation goes beyond incremental tweaks, for example by reallocating water or relocating settlements.',
       },
     },
@@ -414,7 +414,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'A resilient water system can handle a flood or drought and get back to normal quickly.',
         HIGH_SCHOOL: 'Planning across many futures favors actions that make sense whatever happens.',
         UNDERGRADUATE: 'A plan starts by clarifying what services must be protected and over what time horizon.',
-        GRADUATE: 'Flood defenses or tariff increases can shift risks and costs onto low-income households.',
+        GRADUATE: 'Flood defenses or tariff increases can shift risks and costs onto low income households.',
         PHD: 'Success means harm that did not happen, which can only be estimated against a counterfactual.',
       },
     },

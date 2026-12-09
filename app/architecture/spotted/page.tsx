@@ -205,7 +205,7 @@ export default function SpottedPage() {
               <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
-                  Clear, well-lit photos work best
+                  Clear, well lit photos work best
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />

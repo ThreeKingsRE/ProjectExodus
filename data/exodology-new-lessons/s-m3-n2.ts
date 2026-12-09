@@ -10,7 +10,7 @@ const lesson: NewExodologyLesson = {
 
 Exit capability, the structural capacity to leave a system when needed, is not evenly shared. People with savings, flexible time, strong networks and secure legal status can try an alternative, absorb a setback and try again. People with the fewest options often cannot take even the first step, and they are frequently the people most harmed by staying in a failing system. If exit pathways are open only to the first group, the result is exactly what the lifeboats critique warns about.
 
-This lesson examines why access is unequal, how scarcity itself makes exit harder, how to design on-ramps for those with the least room to maneuver, how alternatives can exclude people even after they join, and how to check whether a pathway is really a ladder or only a lifeboat.`,
+This lesson examines why access is unequal, how scarcity itself makes exit harder, how to design on ramps for those with the least room to maneuver, how alternatives can exclude people even after they join, and how to check whether a pathway is really a ladder or only a lifeboat.`,
 
     sections: [
       {
@@ -38,12 +38,12 @@ The second comes from behavioral economics. In their book on scarcity, Sendhil M
 Both ideas point to the same practical conclusion. Exit involves risk and a period of uncertainty, and people with no margin cannot absorb that risk. A pathway that requires people to take a leap, giving up something secure for something uncertain, will be used mostly by those who can afford to fall. Designing for access means reducing the size of the leap.`
       },
       {
-        title: 'Designing On-Ramps',
-        content: `The Foundations lessons on residual duty describe **creating on-ramps** for others as one of the obligations of those who exit. In practice, an on-ramp is any feature that lets people with limited resources begin an exit safely and in stages. Useful design approaches include:
+        title: 'Designing On Ramps',
+        content: `The Foundations lessons on residual duty describe **creating on ramps** for others as one of the obligations of those who exit. In practice, an on ramp is any feature that lets people with limited resources begin an exit safely and in stages. Useful design approaches include:
 
-**Remove up-front costs.** Spread membership shares over time, offer sliding-scale fees, or let savings from the new system repay the cost of joining. Shared ownership models can allow people to participate without individual capital.
+**Remove up front costs.** Spread membership shares over time, offer sliding scale fees, or let savings from the new system repay the cost of joining. Shared ownership models can allow people to participate without individual capital.
 
-**Allow partial and staged exit.** The response spectrum shows that many transitions sit in the hybrid zone, where people reduce dependence on a system while still using it. An on-ramp lets people meet one need through the alternative before moving others, rather than demanding complete exit at once.
+**Allow partial and staged exit.** The response spectrum shows that many transitions sit in the hybrid zone, where people reduce dependence on a system while still using it. An on ramp lets people meet one need through the alternative before moving others, rather than demanding complete exit at once.
 
 **Keep a fallback.** Where possible, let people return to the old arrangement if the new one fails them during the early period. A reversible first step is far easier to take for someone who cannot afford a mistake.
 
@@ -59,9 +59,9 @@ None of these features is costly in itself, but each requires the designers of a
 
 The political theorist Iris Marion Young drew a useful distinction between **external exclusion**, where people are kept out of a decision process altogether, and **internal exclusion**, where people are formally present but their contributions are not taken seriously, for example because of how they speak, or because the agenda and norms were set before they arrived. Both happen in alternative systems. A cooperative may have open membership but hold meetings at times shift workers cannot attend; a community project may welcome newcomers but treat the founders' preferences as the default.
 
-There are long-standing traditions to draw on. The cooperative movement has treated **voluntary and open membership** as a core principle since the Rochdale Society of Equitable Pioneers in nineteenth-century England, and it remains the first of the cooperative principles maintained by the International Co-operative Alliance. Community land trusts, such as the trust founded in Burlington, Vermont in the 1980s that is now the Champlain Housing Trust, were designed to keep housing permanently affordable so that access did not disappear once early members benefited. These models do not guarantee inclusion, but they show that inclusion can be written into the structure of an alternative rather than left to goodwill.
+There are long standing traditions to draw on. The cooperative movement has treated **voluntary and open membership** as a core principle since the Rochdale Society of Equitable Pioneers in nineteenth century England, and it remains the first of the cooperative principles maintained by the International Cooperative Alliance. Community land trusts, such as the trust founded in Burlington, Vermont in the 1980s that is now the Champlain Housing Trust, were designed to keep housing permanently affordable so that access did not disappear once early members benefited. These models do not guarantee inclusion, but they show that inclusion can be written into the structure of an alternative rather than left to goodwill.
 
-Practical questions for any alternative include: who holds decision-making roles, whose knowledge counts, and whether new and less powerful members can change the rules or only follow them.`
+Practical questions for any alternative include: who holds decision making roles, whose knowledge counts, and whether new and less powerful members can change the rules or only follow them.`
       },
       {
         title: 'Testing Whether a Pathway Is a Ladder',
@@ -73,7 +73,7 @@ Practical questions for any alternative include: who holds decision-making roles
 
 **Involve those with the fewest options in design.** The Principle of Procedural Justice calls for meaningful participation by affected parties and respect for experiential knowledge. The disability rights slogan "nothing about us without us" expresses the same idea: people facing barriers are best placed to identify them. Participation must itself be accessible, with support for time, travel and care costs.
 
-**Watch for trade-offs.** Broadening access can slow a project, raise its costs or dilute the commitment of early members. These tensions are real. The ethics guidelines advise looking first for approaches that honor several principles at once and, when trade-offs cannot be avoided, giving priority to those with less power.
+**Watch for trade offs.** Broadening access can slow a project, raise its costs or dilute the commitment of early members. These tensions are real. The ethics guidelines advise looking first for approaches that honor several principles at once and, when trade offs cannot be avoided, giving priority to those with less power.
 
 A pathway that only the already advantaged can use may still be valuable as an experiment, but it should be described honestly as a niche, not presented as a just transition.`
       }
@@ -82,7 +82,7 @@ A pathway that only the already advantaged can use may still be valuable as an e
     keyTakeaways: [
       'Exit capability is unequally distributed, and financial, time, information, legal, physical, language and network barriers filter who can use an exit pathway',
       'Scarcity of money and time makes risky first steps hardest for those with the fewest options, so access depends on reducing the size of the leap',
-      'On-ramps such as staged exit, removed up-front costs, fallbacks and outreach turn residual duty into concrete design',
+      'On ramps such as staged exit, removed up front costs, fallbacks and outreach turn residual duty into concrete design',
       'Alternatives can exclude people internally as well as externally, so inclusion must be built into their structure',
       'Whether a pathway is a ladder or a lifeboat can be tested by comparing who participates with who is affected'
     ],

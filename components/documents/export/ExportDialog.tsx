@@ -34,27 +34,27 @@ const FORMAT_INFO: Record<
   pdf: {
     label: 'PDF Document',
     icon: <FileText className="w-5 h-5" />,
-    description: 'Portable Document Format - best for printing and sharing',
+    description: 'Portable Document Format, best for printing and sharing',
   },
   docx: {
     label: 'Word Document',
     icon: <File className="w-5 h-5" />,
-    description: 'Microsoft Word format - best for editing',
+    description: 'Microsoft Word format, best for editing',
   },
   html: {
     label: 'HTML',
     icon: <FileCode className="w-5 h-5" />,
-    description: 'Web page format - best for web publishing',
+    description: 'Web page format, best for web publishing',
   },
   md: {
     label: 'Markdown',
     icon: <FileCode className="w-5 h-5" />,
-    description: 'Plain text with formatting - best for developers',
+    description: 'Plain text with formatting, best for developers',
   },
   txt: {
     label: 'Plain Text',
     icon: <FileText className="w-5 h-5" />,
-    description: 'No formatting - universal compatibility',
+    description: 'No formatting, universal compatibility',
   },
 }
 

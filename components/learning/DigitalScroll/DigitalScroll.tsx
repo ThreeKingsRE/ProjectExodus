@@ -2148,7 +2148,7 @@ function generateSummaryPoints(module: Module, level: LearningLevel): string[] {
     ],
     HIGH_SCHOOL: [
       'Systems thinking reveals interconnected relationships',
-      'Data and evidence support informed decision-making',
+      'Data and evidence support informed decision making',
       'Historical context provides perspective on current challenges',
       'Innovation requires both creativity and scientific understanding',
     ],
@@ -2160,12 +2160,12 @@ function generateSummaryPoints(module: Module, level: LearningLevel): string[] {
     ],
     GRADUATE: [
       'Advanced analysis reveals nuanced relationships',
-      'Peer-reviewed literature provides foundational evidence',
+      'Peer reviewed literature provides foundational evidence',
       'Methodological rigor ensures valid conclusions',
       'Synthesis of multiple perspectives enhances understanding',
     ],
     PHD: [
-      'Cutting-edge research pushes boundaries of knowledge',
+      'Cutting edge research pushes boundaries of knowledge',
       'Theoretical frameworks guide empirical investigation',
       'Publication contributes to the broader scientific discourse',
       'Mentorship extends impact beyond individual research',
@@ -2201,23 +2201,23 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
         'Perovskite solar cells could revolutionize the industry with lower costs',
       ],
       UNDERGRADUATE: [
-        'Levelized cost of solar dropped 89% between 2010-2020, faster than any energy source in history',
-        'Floating offshore wind platforms can access winds 60% stronger than near-shore installations',
-        'Bifacial solar panels can increase energy yield by 10-20% by capturing reflected light',
-        'Grid-scale battery storage costs fell 87% in the last decade',
+        'Levelized cost of solar dropped 89% between 2010 to 2020, faster than any energy source in history',
+        'Floating offshore wind platforms can access winds 60% stronger than near shore installations',
+        'Bifacial solar panels can increase energy yield by 10 to 20% by capturing reflected light',
+        'Grid scale battery storage costs fell 87% in the last decade',
         'Agrivoltaics (combining farming and solar) can increase land productivity by 160%',
       ],
       GRADUATE: [
-        'Tandem perovskite-silicon cells have achieved 29.8% efficiency, approaching theoretical limits',
+        'Tandem perovskite silicon cells have achieved 29.8% efficiency, approaching theoretical limits',
         'Machine learning optimization has improved wind farm output by 20% in field trials',
-        'Power-to-X technologies enable seasonal storage of renewable energy as hydrogen or ammonia',
+        'Power to X technologies enable seasonal storage of renewable energy as hydrogen or ammonia',
         'Virtual power plants aggregate distributed resources to provide grid services',
-        'Wake steering in wind farms can increase total output by 3-4% through coordinated control',
+        'Wake steering in wind farms can increase total output by 3 to 4% through coordinated control',
       ],
       PHD: [
         'Hot carrier solar cells could theoretically achieve 66% efficiency by harvesting excess photon energy',
         'Topological insulators show promise for lossless energy transmission',
-        'Quantum dots enable tunable bandgaps for multi-junction solar cells',
+        'Quantum dots enable tunable bandgaps for multijunction solar cells',
         'Metamaterial wind turbine blades could reduce noise while increasing efficiency',
         'Thermophotovoltaic systems can achieve 40%+ efficiency converting heat to electricity',
       ],
@@ -2233,7 +2233,7 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
       MIDDLE_SCHOOL: [
         'The average person generates 4.5 pounds of trash daily',
         'Glass can be recycled forever without losing quality',
-        'Landfills are the third-largest source of methane emissions in the US',
+        'Landfills are the third largest source of methane emissions in the US',
         'Japan recycles 84% of its plastic, one of the highest rates globally',
         'A single reusable bag can replace 700 disposable bags over its lifetime',
       ],
@@ -2242,7 +2242,7 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
         'Extended Producer Responsibility laws exist in 400+ jurisdictions worldwide',
         'Sweden imports trash from other countries to fuel its waste-to-energy plants',
         'Microplastics have been found in 94% of tap water samples in the US',
-        'Zero-waste grocery stores have grown 300% in the last 5 years',
+        'Zero waste grocery stores have grown 300% in the last 5 years',
       ],
       UNDERGRADUATE: [
         'Life Cycle Assessment reveals that product disposal accounts for only 5% of total environmental impact',
@@ -2261,9 +2261,9 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
       PHD: [
         'Thermochemical conversion of mixed waste streams achieves 85% carbon utilization efficiency',
         'Machine learning contamination detection improves recycling stream purity to 99.5%',
-        'Closed-loop textile recycling using ionic liquids preserves fiber quality across cycles',
-        'Cradle-to-cradle certification requires full material health assessment and recyclability planning',
-        'Agent-based modeling reveals optimal intervention points for circular economy transitions',
+        'Closed loop textile recycling using ionic liquids preserves fiber quality across cycles',
+        'Cradle to cradle certification requires full material health assessment and recyclability planning',
+        'Agent based modeling reveals optimal intervention points for circular economy transitions',
       ],
     },
   }
@@ -2284,7 +2284,7 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
     ],
     HIGH_SCHOOL: [
       'The UN Sustainable Development Goals guide global environmental efforts',
-      'Green jobs are among the fastest-growing employment sectors',
+      'Green jobs are among the fastest growing employment sectors',
       'Biomimicry draws inspiration from nature to solve human challenges',
       'Systems thinking reveals how everything is connected',
     ],
@@ -2302,8 +2302,8 @@ function generateFunFacts(module: Module, level: LearningLevel, topicId: string)
     ],
     PHD: [
       'Earth system models integrate human and natural systems at global scales',
-      'Leverage points analysis identifies high-impact intervention opportunities',
-      'Post-normal science addresses issues with high stakes and high uncertainty',
+      'Leverage points analysis identifies high impact intervention opportunities',
+      'Postnormal science addresses issues with high stakes and high uncertainty',
       'Sustainability science is emerging as a distinct transdisciplinary field',
     ],
   }
@@ -2320,14 +2320,14 @@ function generateRealWorldExamples(module: Module, level: LearningLevel, topicId
       { title: 'Outside', description: 'Plant a tree or start a small garden!', icon: '🌳' },
     ],
     MIDDLE_SCHOOL: [
-      { title: 'Community Projects', description: 'Join local clean-up events or start a recycling program at school.', icon: '🤝' },
+      { title: 'Community Projects', description: 'Join local clean up events or start a recycling program at school.', icon: '🤝' },
       { title: 'Smart Shopping', description: 'Choose products with less packaging and bring reusable bags.', icon: '🛒' },
       { title: 'Tech Solutions', description: 'Use apps to track your carbon footprint and find ways to reduce it.', icon: '📱' },
     ],
     HIGH_SCHOOL: [
       { title: 'Career Exploration', description: 'Green jobs in engineering, science, and policy are growing rapidly.', icon: '💼' },
       { title: 'Civic Engagement', description: 'Advocate for sustainable policies in your local government.', icon: '🗳️' },
-      { title: 'Innovation', description: 'Enter sustainability competitions or start an eco-business.', icon: '💡' },
+      { title: 'Innovation', description: 'Enter sustainability competitions or start an eco business.', icon: '💡' },
     ],
     UNDERGRADUATE: [
       { title: 'Research Opportunities', description: 'Join labs working on sustainability solutions and contribute to publications.', icon: '🔬' },

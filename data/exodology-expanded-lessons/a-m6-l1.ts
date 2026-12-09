@@ -33,7 +33,7 @@ A resilient exit needs all four. A community rich in production skills but short
         title: 'Skill Assessment',
         content: `What skills do you have? What skills does exit require? Gap analysis. Prioritization by criticality and difficulty.
 
-Skill assessment applies the dependency-mapping approach from earlier in the Applied path to human capacity.
+Skill assessment applies the dependency mapping approach from earlier in the Applied path to human capacity.
 
 **What skills do you have?** People routinely underestimate their skills because they do not think of everyday abilities, such as cooking for a large family, budgeting on a low income or calming a tense situation, as skills. A useful exercise is to list everything you have done competently in the past year, then sort the list into the four categories.
 
@@ -47,15 +47,15 @@ For failure planning, the most important question is which critical skills are h
       },
       {
         title: 'Skill Development',
-        content: `Learning pathways: formal training, apprenticeship, self-teaching, learning-by-doing. Different skills require different approaches.
+        content: `Learning pathways: formal training, apprenticeship, self teaching, learning by doing. Different skills require different approaches.
 
 **Formal training** includes courses, certifications and college programs. It is efficient for skills with a large body of codified knowledge and for work where certification is legally required or protects safety, such as electrical installation, food handling for sale or professional accounting.
 
 **Apprenticeship** means learning alongside an experienced practitioner. The anthropologist Jean Lave and the educational theorist Etienne Wenger described this as legitimate peripheral participation: newcomers begin with simple, real tasks at the edge of a community of practice and move toward its center as their competence grows. Apprenticeship is well suited to skills that depend on judgment and feel, such as building, animal care or mediation, which are hard to learn from text.
 
-**Self-teaching** through books, videos and online resources is cheap and flexible, and works well for skills that can be practiced safely alone and checked against clear results. Its risk is gaps the learner does not know are there.
+**Self teaching** through books, videos and online resources is cheap and flexible, and works well for skills that can be practiced safely alone and checked against clear results. Its risk is gaps the learner does not know are there.
 
-**Learning-by-doing** means taking on a real project and learning from its problems. It builds confidence and judgment quickly, but mistakes can be costly where safety, food or water are involved.
+**Learning by doing** means taking on a real project and learning from its problems. It builds confidence and judgment quickly, but mistakes can be costly where safety, food or water are involved.
 
 Different skills require different approaches, and a sensible plan mixes them: perhaps a short formal course in safe wiring, followed by working alongside an installer, followed by a supervised first project. The sociologist Richard Sennett has emphasized how much skilled work depends on long, patient repetition; there is rarely a shortcut.
 
@@ -65,9 +65,9 @@ For exit timing, skill development should begin well before the skill is relied 
         title: 'Community Skill Networks',
         content: `No one needs all skills. Skill sharing within communities. Identify and develop complementary skills. Teach what you know.
 
-The image of a fully self-sufficient individual who can do everything is appealing but unrealistic, and pursuing it can lead to exhaustion and isolation. Communities have always relied on a division of skills.
+The image of a fully self sufficient individual who can do everything is appealing but unrealistic, and pursuing it can lead to exhaustion and isolation. Communities have always relied on a division of skills.
 
-**Skill sharing.** Practical forms include skill-share evenings, tool libraries with volunteer instructors, repair cafes, and time banks in which an hour of plumbing help is repaid with an hour of tutoring. These make skills available to those who cannot afford paid training.
+**Skill sharing.** Practical forms include skill share evenings, tool libraries with volunteer instructors, repair cafes, and time banks in which an hour of plumbing help is repaid with an hour of tutoring. These make skills available to those who cannot afford paid training.
 
 **Complementary skills.** A community skill inventory, simply a shared list of who knows what, helps a group see where it is strong and where it depends on one person or on outsiders. It can then encourage members to develop skills that fill gaps rather than duplicating what others already do well. For resilience, critical skills should be held by at least two or three people.
 
@@ -76,10 +76,10 @@ The image of a fully self-sufficient individual who can do everything is appeali
 Equity matters here. Access to training is unequal, and some skills, such as care work and organizing, are often undervalued even when they hold groups together. A fair skill network recognizes these contributions and makes learning accessible to people with less time and money.`
       },
       {
-        title: 'Skills, Failure and Re-entry',
+        title: 'Skills, Failure and Reentry',
         content: `Skills connect directly to the rest of this module. When an alternative system shows the warning signs of failure discussed earlier, the presence or absence of maintenance, troubleshooting and mediation skills often decides whether it can be repaired or must be abandoned.
 
-Skills also shape re-entry. A household returning to conventional systems after an exit that did not work out loses much of its investment in equipment and infrastructure, but keeps what it has learned. Skills in repair, food production, accounting or organizing are often valued in mainstream employment and community life as well. This is one reason to choose, where possible, skills that transfer across contexts, as the lesson on personal economic transition suggested.
+Skills also shape reentry. A household returning to conventional systems after an exit that did not work out loses much of its investment in equipment and infrastructure, but keeps what it has learned. Skills in repair, food production, accounting or organizing are often valued in mainstream employment and community life as well. This is one reason to choose, where possible, skills that transfer across contexts, as the lesson on personal economic transition suggested.
 
 Finally, documenting skills, in written guides, photographs or short videos, protects a community against the loss of key people and helps others learn from its experience. The Applied path returns to documentation and sharing in a later module.`
       }

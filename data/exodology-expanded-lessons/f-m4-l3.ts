@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Energy transitions—from wood to coal, coal to oil, and now fossil fuels to renewables—represent system exits at societal scale. These transitions reshape economies, politics, and daily life. Understanding past energy transitions informs the current transition we must navigate.
+    introduction: `Energy transitions, from wood to coal, coal to oil, and now fossil fuels to renewables, represent system exits at societal scale. These transitions reshape economies, politics, and daily life. Understanding past energy transitions informs the current transition we must navigate.
 
 An energy system is more than a fuel. It includes the machines that use the fuel, the mines, wells, pipelines and grids that deliver it, the skills of the people who run it, the companies and governments that profit from it, and the daily habits built around it. That is why energy transitions behave like the large system exits studied throughout this course: leaving one energy system means rebuilding much of the world around another.
 
@@ -16,46 +16,46 @@ The lesson follows three transitions and then draws out common patterns, includi
 
     sections: [
       {
-        title: 'The Wood-to-Coal Transition',
-        content: `Britain's shift from wood to coal (16th-18th centuries) was the first fossil fuel transition:
+        title: 'The Wood to Coal Transition',
+        content: `Britain's shift from wood to coal (16th to 18th centuries) was the first fossil fuel transition:
 
-**The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass-making). Timber for construction and ships.
+**The Wood System**: Forests provided fuel for heating, cooking, and industry (iron smelting, glass making). Timber for construction and ships.
 
 **Push Factors**: Deforestation created wood scarcity. Growing population and industry demanded more energy than forests could provide.
 
-**Pull Factors**: Coal was abundant, energy-dense, and located near industrial centers. New technologies (steam engine) enabled its use.
+**Pull Factors**: Coal was abundant, energy dense, and located near industrial centers. New technologies (steam engine) enabled its use.
 
 **Transition Dynamics**: Gradual, spanning centuries. Wood and coal coexisted for generations. Not centrally planned but emergent.
 
-**Outcomes**: Industrial Revolution. Urbanization. Air pollution. Climate change (begun). Global British Empire built on coal-powered navy.
+**Outcomes**: Industrial Revolution. Urbanization. Air pollution. Climate change (begun). Global British Empire built on coal powered navy.
 
-**Key Lesson**: Energy transitions reshape everything—economy, geography, politics, daily life.
+**Key Lesson**: Energy transitions reshape everything, economy, geography, politics, daily life.
 
-Several details make this story more precise. Britain's coal use rose during the sixteenth and seventeenth centuries, especially in London, where coal shipped from northeast England was increasingly burned for home heating and in trades such as brewing and brick-making. Historians debate how severe the wood shortage really was; some argue that rising wood prices reflected local transport costs more than a national timber crisis. Either way, where coal was available it was often the cheaper fuel.
+Several details make this story more precise. Britain's coal use rose during the sixteenth and seventeenth centuries, especially in London, where coal shipped from northeast England was increasingly burned for home heating and in trades such as brewing and brick making. Historians debate how severe the wood shortage really was; some argue that rising wood prices reflected local transport costs more than a national timber crisis. Either way, where coal was available it was often the cheaper fuel.
 
 Coal's industrial breakthroughs came in stages. In 1709 Abraham Darby began smelting iron with coke, a fuel made from coal, at Coalbrookdale. In 1712 Thomas Newcomen's steam engine was installed to pump water out of a mine, so one of the first major uses of steam power was getting more coal. James Watt's improvements from the 1760s onward made steam engines far more efficient and suited to driving factory machinery. This is a classic **reinforcing feedback loop**: coal powered engines that made it possible to mine more coal.
 
-At the global scale the transition was much slower. In Smil's account, coal and other fossil fuels overtook traditional biomass, meaning wood, charcoal and crop residues, as the world's main energy source only around the end of the nineteenth century, roughly three centuries after Britain's shift began. Biomass remains an important cooking and heating fuel for many low-income households today.
+At the global scale the transition was much slower. In Smil's account, coal and other fossil fuels overtook traditional biomass, meaning wood, charcoal and crop residues, as the world's main energy source only around the end of the nineteenth century, roughly three centuries after Britain's shift began. Biomass remains an important cooking and heating fuel for many low income households today.
 
-One small clarification on the outcomes: the Royal Navy was coal-powered for most of the nineteenth century and relied on a worldwide network of coaling stations, but it began converting its warships to oil in the years just before the First World War. That switch is itself part of the next transition.`
+One small clarification on the outcomes: the Royal Navy was coal powered for most of the nineteenth century and relied on a worldwide network of coaling stations, but it began converting its warships to oil in the years just before the First World War. That switch is itself part of the next transition.`
       },
       {
-        title: 'The Coal-to-Oil Transition',
+        title: 'The Coal to Oil Transition',
         content: `The 20th century shift from coal to oil transformed modernity:
 
 **The Coal System**: Coal powered factories, trains, ships, and home heating. Coal mining employed millions. Coal regions held political power.
 
-**Push Factors**: Coal's limitations—weight, pollution, solid form—constrained transportation and created urban health crises.
+**Push Factors**: Coal's limitations, weight, pollution, solid form, constrained transportation and created urban health crises.
 
-**Pull Factors**: Oil's advantages—liquid, energy-dense, versatile—enabled automobiles, aviation, plastics, and modern warfare.
+**Pull Factors**: Oil's advantages, liquid, energy dense, versatile, enabled automobiles, aviation, plastics, and modern warfare.
 
-**Transition Dynamics**: Rapid in transportation (1910s-1960s). Electricity generation remained coal-heavy longer. Geographically uneven.
+**Transition Dynamics**: Rapid in transportation (1910s 1960s). Electricity generation remained coal heavy longer. Geographically uneven.
 
-**Outcomes**: Automobile society. Suburban sprawl. Oil-driven geopolitics. Petrochemical revolution. Accelerated climate change.
+**Outcomes**: Automobile society. Suburban sprawl. Oil driven geopolitics. Petrochemical revolution. Accelerated climate change.
 
-**Key Lesson**: New energy systems don't just replace old ones—they create entirely new forms of life.
+**Key Lesson**: New energy systems don't just replace old ones, they create entirely new forms of life.
 
-Oil's rise began with commercial drilling in the mid-nineteenth century, famously at Titusville, Pennsylvania, in 1859, where kerosene for lamps was the first major product. Gasoline became valuable only with the internal combustion engine and the mass-produced car; Ford's Model T, introduced in 1908, helped make cars affordable to many American households. Daniel Yergin's The Prize traces how control of oil shaped corporate power and international politics through the twentieth century.
+Oil's rise began with commercial drilling in the mid nineteenth century, famously at Titusville, Pennsylvania, in 1859, where kerosene for lamps was the first major product. Gasoline became valuable only with the internal combustion engine and the mass produced car; Ford's Model T, introduced in 1908, helped make cars affordable to many American households. Daniel Yergin's The Prize traces how control of oil shaped corporate power and international politics through the twentieth century.
 
 The shift also changed who held power. In Carbon Democracy, the political theorist Timothy Mitchell argues that coal's dependence on large numbers of miners and railway workers gave organized labor unusual leverage, because strikes at a few choke points could halt the economy, and that this leverage helped win democratic and social reforms. Oil, produced by fewer workers and moved by pipeline and tanker, offered less of that leverage. Mitchell's argument is debated, but it highlights a question Exodology cares about: who gains or loses bargaining power when a system changes.
 
@@ -65,7 +65,7 @@ Coal did not disappear. Its share of world energy fell during the oil era, but t
       },
       {
         title: 'The Current Transition',
-        content: `We are now in a fossil fuel-to-renewable transition:
+        content: `We are now in a fossil fuel to renewable transition:
 
 **The Fossil System**: Oil, gas, and coal power nearly everything. Economies, infrastructure, and politics built around fossil extraction and use.
 
@@ -76,17 +76,17 @@ Coal did not disappear. Its share of world energy fell during the oil era, but t
 **Transition Challenges**:
 - Speed needed (decades, not centuries)
 - Incumbent resistance (fossil fuel industry)
-- Infrastructure lock-in
+- Infrastructure lock in
 - Uneven distribution of costs and benefits
 - Scale of transformation required
 
 **Exodology Role**: Designing managed transition from fossil dependence rather than collapse.
 
-Some context helps judge where this transition stands. Fossil fuels still supply roughly four-fifths of the world's primary energy. Meanwhile the cost of solar panels and wind turbines has fallen dramatically; solar module prices fell by roughly 90 percent over the 2010s, and in many places new solar and wind power are now among the cheapest sources of new electricity. Electricity is only part of energy use, however. Steel and cement making, aviation, shipping and some heating are harder to electrify and are changing more slowly.
+Some context helps judge where this transition stands. Fossil fuels still supply roughly four fifths of the world's primary energy. Meanwhile the cost of solar panels and wind turbines has fallen dramatically; solar module prices fell by roughly 90 percent over the 2010s, and in many places new solar and wind power are now among the cheapest sources of new electricity. Electricity is only part of energy use, however. Steel and cement making, aviation, shipping and some heating are harder to electrify and are changing more slowly.
 
-Two features set this transition apart from earlier ones. First, it is being pursued deliberately, mainly to avoid climate damage, rather than happening because a new fuel was simply more convenient, so public policy plays a far larger role than in the past. Second, the speed called for by climate targets is much faster than past global transitions. That does not make it impossible. Some national transitions have been quick: France built most of its nuclear power fleet within roughly fifteen years from the mid-1970s, and the Netherlands shifted rapidly to natural gas after the discovery of the large Groningen gas field in 1959. But it does mean the transition cannot be left to market forces alone.
+Two features set this transition apart from earlier ones. First, it is being pursued deliberately, mainly to avoid climate damage, rather than happening because a new fuel was simply more convenient, so public policy plays a far larger role than in the past. Second, the speed called for by climate targets is much faster than past global transitions. That does not make it impossible. Some national transitions have been quick: France built most of its nuclear power fleet within roughly fifteen years from the mid 1970s, and the Netherlands shifted rapidly to natural gas after the discovery of the large Groningen gas field in 1959. But it does mean the transition cannot be left to market forces alone.
 
-Exodology's contribution is to treat this as a **managed exit** that pays attention to those who remain dependent on the old system: workers in coal, oil and gas; regions whose public budgets rely on them; and households that cannot afford new equipment. The idea of a **just transition**, which grew out of the labor movement, holds that these groups should not bear the costs alone. Reforming existing utilities and energy companies through regulation, investment rules and public planning is a central route here, alongside community-owned alternatives.`
+Exodology's contribution is to treat this as a **managed exit** that pays attention to those who remain dependent on the old system: workers in coal, oil and gas; regions whose public budgets rely on them; and households that cannot afford new equipment. The idea of a **just transition**, which grew out of the labor movement, holds that these groups should not bear the costs alone. Reforming existing utilities and energy companies through regulation, investment rules and public planning is a central route here, alongside community owned alternatives.`
       },
       {
         title: 'Patterns Across Energy Transitions',
@@ -106,7 +106,7 @@ Exodology's contribution is to treat this as a **managed exit** that pays attent
 
 Understanding these patterns helps navigate the transition we're in.
 
-These patterns connect to broader theories. Economists such as W. Brian Arthur have shown how **path dependence** arises when early advantages become locked in through increasing returns: the more a technology is used, the cheaper and more convenient it becomes, and the harder it is for alternatives to compete. Transition researchers, notably Frank Geels, describe change at three levels: **niches**, where new technologies are tried out; **regimes**, the established mix of technologies, rules, firms and habits; and the wider **landscape** of slow-moving pressures such as climate change, demographics and geopolitics. In this multi-level view, transitions happen when landscape pressure weakens a regime at a time when niche alternatives are ready to grow.
+These patterns connect to broader theories. Economists such as W. Brian Arthur have shown how **path dependence** arises when early advantages become locked in through increasing returns: the more a technology is used, the cheaper and more convenient it becomes, and the harder it is for alternatives to compete. Transition researchers, notably Frank Geels, describe change at three levels: **niches**, where new technologies are tried out; **regimes**, the established mix of technologies, rules, firms and habits; and the wider **landscape** of slow moving pressures such as climate change, demographics and geopolitics. In this multilevel view, transitions happen when landscape pressure weakens a regime at a time when niche alternatives are ready to grow.
 
 The claim that each transition has been faster than the last needs a careful qualification. Smil's historical data point the other way at the global level: each new fuel has taken several decades to reach a large share of world supply, and natural gas has risen more slowly than oil did. Some national transitions have been fast, and some newer technologies, such as solar power, are now growing faster than earlier sources did. So the more accurate statement is that transitions can be accelerated by policy and falling costs, not that history guarantees each will be quicker. The current transition must be the fastest yet, and that is exactly why it needs deliberate design.
 
@@ -117,7 +117,7 @@ A worked example ties the patterns together. A town depends on a coal mine and a
     ],
 
     keyTakeaways: [
-      'Energy transitions are societal-scale system exits',
+      'Energy transitions are societal scale system exits',
       'Each transition has been faster than the previous',
       'Transitions create winners, losers, and unplanned consequences',
       'The current transition requires managed Exodology at unprecedented speed',
@@ -139,7 +139,7 @@ A worked example ties the patterns together. A town depends on a coal mine and a
         title: 'Energy and Civilization: A History',
         year: 2017,
         publisher: 'MIT Press',
-        relevance: 'A long history of how energy sources and converters have shaped human societies from foraging to the fossil-fuel age.',
+        relevance: 'A long history of how energy sources and converters have shaped human societies from foraging to the fossil fuel age.',
         url: 'https://openlibrary.org/works/OL20186754W'
       },
       {
@@ -160,10 +160,10 @@ A worked example ties the patterns together. A town depends on a coal mine and a
       },
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
-        relevance: 'Develops the multi-level perspective on socio-technical transitions used in the patterns section.',
+        relevance: 'Develops the multilevel perspective on socio technical transitions used in the patterns section.',
         url: 'https://openlibrary.org/works/OL9793139W'
       }
     ]
@@ -176,10 +176,10 @@ A worked example ties the patterns together. A town depends on a coal mine and a
     'Explain why global energy transitions have historically taken decades and what could speed the current one'
   ],
   keyTerms: [
-    { term: 'Energy Transition', definition: 'A long-term shift in the main sources and uses of energy in a society, together with the technologies, infrastructure and institutions built around them.' },
+    { term: 'Energy Transition', definition: 'A long term shift in the main sources and uses of energy in a society, together with the technologies, infrastructure and institutions built around them.' },
     { term: 'Primary Energy', definition: 'Energy in the form first taken from nature, such as coal, crude oil, natural gas, wood, sunlight or wind, before conversion into fuels or electricity.' },
     { term: 'Path Dependence', definition: 'A situation in which earlier choices make later options more limited or reversal more costly.' },
-    { term: 'Multi-Level Perspective', definition: 'A framework from transition studies that explains change through interactions between niches, established regimes and the wider landscape.' },
+    { term: 'Multi Level Perspective', definition: 'A framework from transition studies that explains change through interactions between niches, established regimes and the wider landscape.' },
     { term: 'Just Transition', definition: 'The principle that workers and communities dependent on a declining industry should be supported rather than left to bear the costs of change.' }
   ]
 }

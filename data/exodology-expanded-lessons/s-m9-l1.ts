@@ -8,29 +8,29 @@ const lesson: ExpandedExodologyLesson = {
   content: {
     introduction: `This lesson integrates all Strategic Exodology concepts into a coherent stewardship framework.
 
-Across the Strategic path you have studied many tools separately: how alternatives scale, how justice shapes who gains and who loses, how policy enables or blocks exit, how regional and global transitions unfold, how stewards guide others, how teaching and learning communities spread knowledge, how movements form, and how to think across generations. Each tool is useful alone. Real transitions, however, do not arrive one tool at a time. A regional food transition, for example, raises questions of scale, justice, policy, movement building and long-term persistence all at once.
+Across the Strategic path you have studied many tools separately: how alternatives scale, how justice shapes who gains and who loses, how policy enables or blocks exit, how regional and global transitions unfold, how stewards guide others, how teaching and learning communities spread knowledge, how movements form, and how to think across generations. Each tool is useful alone. Real transitions, however, do not arrive one tool at a time. A regional food transition, for example, raises questions of scale, justice, policy, movement building and long term persistence all at once.
 
 The Charter of Exodology names Integration as a core commitment: drawing insights together while keeping a coherent framework. This lesson shows how the strategic tools fit together around the role of the steward, how to locate your own work within that whole, and what it means to treat Exodology as a continuing practice rather than a completed course. It also prepares you for the capstone that follows.`,
 
     sections: [
       {
         title: 'The Strategic Toolkit',
-        content: `Scaling, justice, policy, regional/global transitions, stewardship, teaching, movement building, long-term thinking. These tools enable systemic change.
+        content: `Scaling, justice, policy, regional/global transitions, stewardship, teaching, movement building, long term thinking. These tools enable systemic change.
 
 It helps to see what question each tool answers:
 
 - **Scaling**: how does a successful alternative grow, replicate or spread without losing what made it work?
 - **Justice**: who bears the transition burden, who benefits, and who has a voice in decisions?
-- **Policy**: which rules, incentives and institutions block exit, and which could enable it through exit-compatible governance?
+- **Policy**: which rules, incentives and institutions block exit, and which could enable it through exit compatible governance?
 - **Regional and global transitions**: how do exits play out across many communities at once, and how do they interact across scales?
 - **Stewardship**: how do practitioners guide others through exit without imposing solutions?
 - **Teaching**: how is exit knowledge shared so that capacity grows beyond any one person?
 - **Movement building**: how do individual exits add up to collective change?
-- **Long-term thinking**: how do exits and alternatives persist across time and generations?
+- **Long term thinking**: how do exits and alternatives persist across time and generations?
 
-Together these tools respond to the Core Principle of Multi-Level Dynamics, which asks us to analyze interactions between niche innovations, regime stability and landscape pressures. Scaling and teaching work mostly at the niche; policy and justice engage the regime; regional and global analysis and long-term thinking attend to the landscape and to time.
+Together these tools respond to the Core Principle of Multi Level Dynamics, which asks us to analyze interactions between niche innovations, regime stability and landscape pressures. Scaling and teaching work mostly at the niche; policy and justice engage the regime; regional and global analysis and long term thinking attend to the landscape and to time.
 
-The tools also depend on each other. Scaling without justice can reproduce old inequalities in new systems. Policy change without a movement behind it is fragile. Movements without long-term thinking burn out. Systemic change, in the sense the Charter uses, comes from using the tools in combination, which is why integration is the aim of this lesson.`
+The tools also depend on each other. Scaling without justice can reproduce old inequalities in new systems. Policy change without a movement behind it is fragile. Movements without long term thinking burn out. Systemic change, in the sense the Charter uses, comes from using the tools in combination, which is why integration is the aim of this lesson.`
       },
       {
         title: 'Steward as Linchpin',
@@ -38,7 +38,7 @@ The tools also depend on each other. Scaling without justice can reproduce old i
 
 A linchpin is the small pin that holds a wheel on its axle; without it, the parts separate. The strategic steward plays a similar connecting role in three dimensions.
 
-**Connecting scales.** A household's exit from an unreliable energy supply depends on what its community offers, which depends on regional infrastructure and policy, which is shaped by national and global conditions. Stewards help people see these links, so that individual choices add up and higher-level decisions take account of their effects on households.
+**Connecting scales.** A household's exit from an unreliable energy supply depends on what its community offers, which depends on regional infrastructure and policy, which is shaped by national and global conditions. Stewards help people see these links, so that individual choices add up and higher level decisions take account of their effects on households.
 
 **Connecting timescales.** Immediate needs, such as keeping people fed, housed and employed during a transition, must be met without undermining generational goals. As the lesson on Generational Exodology put it, this calls for strategic patience with tactical urgency.
 
@@ -48,7 +48,7 @@ Two cautions follow from the style guide. First, avoid hero narratives: the stew
       },
       {
         title: 'Finding Your Work',
-        content: `Where are you called to serve? What scale? What domain? What role—facilitator, teacher, organizer, builder? What is yours to do?
+        content: `Where are you called to serve? What scale? What domain? What role, facilitator, teacher, organizer, builder? What is yours to do?
 
 These questions move from the field as a whole to your place within it. Working through them honestly can prevent two common mistakes: trying to do everything, and choosing work that does not fit your circumstances.
 
@@ -72,7 +72,7 @@ Completing a curriculum is a milestone, not an end. Three features describe what
 
 3. **Community of practitioners.** No steward knows everything. Communities of practice, groups that share a domain, a community and a practice, as Etienne Wenger described them, let practitioners share knowledge, check each other's work and support each other through difficulty. They are also how the discipline remembers what it has learned.
 
-"The work of a lifetime" is not a demand that every practitioner work without rest; the Strategic path has repeatedly stressed sustainable pace and self-care. It recognizes that the systems Exodology studies change slowly, and that the skill of guiding transitions deepens over years of practice.`
+"The work of a lifetime" is not a demand that every practitioner work without rest; the Strategic path has repeatedly stressed sustainable pace and self care. It recognizes that the systems Exodology studies change slowly, and that the skill of guiding transitions deepens over years of practice.`
       }
     ],
 

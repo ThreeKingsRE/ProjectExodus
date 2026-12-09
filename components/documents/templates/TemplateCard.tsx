@@ -98,7 +98,7 @@ export function TemplateCard({
           <IconComponent className="w-5 h-5" />
         </div>
         {isBuiltIn && (
-          <div className="flex items-center gap-1 text-yellow-500" title="Built-in template">
+          <div className="flex items-center gap-1 text-yellow-500" title="Built in template">
             <Star className="w-3.5 h-3.5 fill-yellow-500" />
           </div>
         )}

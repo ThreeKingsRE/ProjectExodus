@@ -101,7 +101,7 @@ export const BADGE_CRITERIA: BadgeCriteria[] = [
   {
     badge: 'STEWARD',
     name: 'Steward',
-    description: 'Long-term consistent contributor',
+    description: 'Long term consistent contributor',
     check: async (stats) => {
       // Member for at least 90 days with consistent contributions
       return stats.daysSinceJoin >= 90 && stats.contributionScore >= 75

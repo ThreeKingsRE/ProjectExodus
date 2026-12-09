@@ -13,7 +13,7 @@ const expansion: ModuleExpansion = {
 <p>Hello, Detective! Today you are going to solve a mystery. Pick up a pencil. Where did it come from? Where will it go when it is tiny and worn out? Every single thing around you has a story, from its very beginning to its very end. Thinking about that whole story is called <em>lifecycle thinking</em>.</p>
 
 <h3>Chapter One: Where It Comes From</h3>
-<p>Everything starts with something from nature. A pencil starts as a tree and some graphite dug from the ground. A t-shirt might start as cotton growing in a field. A soda can starts as rock with metal inside it.</p>
+<p>Everything starts with something from nature. A pencil starts as a tree and some graphite dug from the ground. A t shirt might start as cotton growing in a field. A soda can starts as rock with metal inside it.</p>
 
 <h3>Chapter Two: Making and Moving</h3>
 <p>Next, factories turn those natural things into products. Machines cut, melt, spin and shape them. Then trucks, trains and ships carry the products to stores. All of this uses energy, water and work from many people.</p>
@@ -71,7 +71,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Smartphone</td><td>Making it (mining metals, building chips)</td><td>Keep it longer and repair it</td></tr>
 <tr><td>Washing machine</td><td>Using it (energy and water)</td><td>Wash full loads in cold water</td></tr>
-<tr><td>Cotton t-shirt</td><td>Growing and processing cotton</td><td>Wear it often and buy secondhand</td></tr>
+<tr><td>Cotton t shirt</td><td>Growing and processing cotton</td><td>Wear it often and buy secondhand</td></tr>
 <tr><td>Car with a gasoline engine</td><td>Using it (burning fuel)</td><td>Walk, bike or share rides</td></tr>
 </tbody>
 </table>
@@ -84,7 +84,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Lifecycle Assessment and Environmental Footprints</h2>
-<p>How do we know whether a reusable bag is better than a single-use one, or whether an electric car is cleaner than a gasoline car? Guessing is not enough. Scientists and engineers use a method called <em>Lifecycle Assessment</em>, or LCA, to measure the environmental impacts of a product across its entire life, from raw materials to disposal.</p>
+<p>How do we know whether a reusable bag is better than a single use one, or whether an electric car is cleaner than a gasoline car? Guessing is not enough. Scientists and engineers use a method called <em>Lifecycle Assessment</em>, or LCA, to measure the environmental impacts of a product across its entire life, from raw materials to disposal.</p>
 
 <h3>The Four Phases of an LCA</h3>
 <ol>
@@ -105,7 +105,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Why the Functional Unit Matters</h3>
-<p>Comparing "one reusable bag" with "one plastic bag" is unfair because the reusable bag is meant to be used many times. Instead, an LCA compares the bags needed to provide the same service, such as carrying a family's groceries for a year. Studies generally find that heavier reusable bags must be used many times before they beat thin single-use bags on climate impact. The lesson is not that reusable bags are bad, but that they must actually be reused often.</p>
+<p>Comparing "one reusable bag" with "one plastic bag" is unfair because the reusable bag is meant to be used many times. Instead, an LCA compares the bags needed to provide the same service, such as carrying a family's groceries for a year. Studies generally find that heavier reusable bags must be used many times before they beat thin single use bags on climate impact. The lesson is not that reusable bags are bad, but that they must actually be reused often.</p>
 
 <h3>Cradle to Grave versus Cradle to Cradle</h3>
 <table>
@@ -117,8 +117,8 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs Between Impacts</h3>
-<p>A product can be better in one category and worse in another. Glass bottles can be reused but are heavier to transport. Paper comes from renewable trees but can take more water and energy to produce than some plastics. Organic cotton avoids synthetic pesticides but may need more land. LCA helps reveal these trade-offs so decisions are made with eyes open.</p>
+<h3>Trade offs Between Impacts</h3>
+<p>A product can be better in one category and worse in another. Glass bottles can be reused but are heavier to transport. Paper comes from renewable trees but can take more water and energy to produce than some plastics. Organic cotton avoids synthetic pesticides but may need more land. LCA helps reveal these trade offs so decisions are made with eyes open.</p>
 
 <h3>Applying Lifecycle Thinking</h3>
 <ol>
@@ -129,7 +129,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         UNDERGRADUATE: `
-<h2>LCA Methodology, Impact Categories and Decision-Making</h2>
+<h2>LCA Methodology, Impact Categories and Decision Making</h2>
 <p>Lifecycle Assessment is the most widely used quantitative method for comparing the environmental performance of products and services. Its power comes from tracing impacts across supply chains and life stages; its weaknesses come from data gaps, modeling choices and the temptation to reduce many impacts to one number. This lesson explains how an LCA is built and how its results should and should not inform decisions.</p>
 
 <h3>Core Concepts</h3>
@@ -148,7 +148,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Midpoint category</th><th>Typical unit</th><th>Main contributors</th></tr></thead>
 <tbody>
 <tr><td>Climate change</td><td>kg carbon dioxide equivalent</td><td>Fossil energy, methane, nitrous oxide</td></tr>
-<tr><td>Acidification</td><td>Acid-forming emissions equivalent</td><td>Sulfur dioxide, nitrogen oxides, ammonia</td></tr>
+<tr><td>Acidification</td><td>Acid forming emissions equivalent</td><td>Sulfur dioxide, nitrogen oxides, ammonia</td></tr>
 <tr><td>Eutrophication</td><td>Nutrient equivalent (nitrogen or phosphorus)</td><td>Fertilizer runoff, wastewater</td></tr>
 <tr><td>Water use or scarcity</td><td>Cubic meters, often weighted by local scarcity</td><td>Irrigation, cooling, processing</td></tr>
 <tr><td>Toxicity (human and ecological)</td><td>Comparative toxic units</td><td>Metals, pesticides, organic chemicals</td></tr>
@@ -157,10 +157,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Methodological Choices That Change Results</h3>
-<p>Allocation is a frequent source of disagreement. If a process makes two products, impacts can be split by mass, by economic value or avoided by expanding the system to include what the co-product displaces. Recycling raises a similar question: should the benefit of recycled content be credited to the product that uses recycled input, or to the product that is recycled at end of life? Different conventions can shift results substantially, which is why transparent reporting of choices is required by the standards.</p>
+<p>Allocation is a frequent source of disagreement. If a process makes two products, impacts can be split by mass, by economic value or avoided by expanding the system to include what the coproduct displaces. Recycling raises a similar question: should the benefit of recycled content be credited to the product that uses recycled input, or to the product that is recycled at end of life? Different conventions can shift results substantially, which is why transparent reporting of choices is required by the standards.</p>
 
-<h3>Quantitative Reasoning: Break-Even Analysis</h3>
-<p>Many comparisons reduce to a break-even point. If a reusable cup has a manufacturing footprint many times that of a disposable cup, it must be used at least that many times, after accounting for washing impacts, to come out ahead. Washing adds a per-use impact, so break-even depends on how it is washed, the electricity mix and the water temperature. Framing results this way turns abstract numbers into actionable guidance.</p>
+<h3>Quantitative Reasoning: Break Even Analysis</h3>
+<p>Many comparisons reduce to a break even point. If a reusable cup has a manufacturing footprint many times that of a disposable cup, it must be used at least that many times, after accounting for washing impacts, to come out ahead. Washing adds a per use impact, so break even depends on how it is washed, the electricity mix and the water temperature. Framing results this way turns abstract numbers into actionable guidance.</p>
 
 <h3>Using LCA in Decisions</h3>
 <ol>
@@ -183,7 +183,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Marginal supplier:</strong> the producer whose output actually changes when demand changes, often different from the average supplier</li>
 <li><strong>Indirect land use change:</strong> land conversion elsewhere caused when demand for a crop displaces other production</li>
 <li><strong>Monte Carlo simulation:</strong> repeatedly sampling uncertain input values to produce a distribution of possible results</li>
-<li><strong>Product environmental footprint:</strong> a standardized, rule-based LCA approach used to make product claims comparable within a category</li>
+<li><strong>Product environmental footprint:</strong> a standardized, rule based LCA approach used to make product claims comparable within a category</li>
 </ul>
 
 <h3>Attributional versus Consequential</h3>
@@ -192,15 +192,15 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Question answered</td><td>What share of impacts belongs to this product?</td><td>What changes if we make this decision?</td></tr>
 <tr><td>Electricity data</td><td>Average grid mix</td><td>Marginal generation that responds to demand</td></tr>
-<tr><td>Co-products</td><td>Often handled by allocation</td><td>Handled by system expansion and substitution</td></tr>
-<tr><td>Market effects</td><td>Usually excluded</td><td>Central, including price-driven responses</td></tr>
-<tr><td>Typical use</td><td>Footprint reporting, labels</td><td>Policy assessment, large-scale decisions</td></tr>
+<tr><td>Coproducts</td><td>Often handled by allocation</td><td>Handled by system expansion and substitution</td></tr>
+<tr><td>Market effects</td><td>Usually excluded</td><td>Central, including price driven responses</td></tr>
+<tr><td>Typical use</td><td>Footprint reporting, labels</td><td>Policy assessment, large scale decisions</td></tr>
 </tbody>
 </table>
-<p>Biofuel policy is a well-known example. Attributional studies of some crop-based fuels showed lower emissions than fossil fuels, but consequential analyses that included indirect land use change suggested benefits could be much smaller or even negative, depending on assumptions. Debates of this kind shaped how some jurisdictions designed biofuel rules.</p>
+<p>Biofuel policy is a well known example. Attributional studies of some crop based fuels showed lower emissions than fossil fuels, but consequential analyses that included indirect land use change suggested benefits could be much smaller or even negative, depending on assumptions. Debates of this kind shaped how some jurisdictions designed biofuel rules.</p>
 
 <h3>Uncertainty and Its Communication</h3>
-<p>Uncertainty in LCA has several sources: parameter uncertainty in measured data, scenario uncertainty in choices such as lifetime or end-of-life route, and model uncertainty in characterization methods. Good practice includes quantifying parameter uncertainty with simulation, testing scenarios explicitly and, when comparing products, examining whether the difference between them remains consistent across the uncertainty range. Overly precise single numbers can mislead decision-makers.</p>
+<p>Uncertainty in LCA has several sources: parameter uncertainty in measured data, scenario uncertainty in choices such as lifetime or end of life route, and model uncertainty in characterization methods. Good practice includes quantifying parameter uncertainty with simulation, testing scenarios explicitly and, when comparing products, examining whether the difference between them remains consistent across the uncertainty range. Overly precise single numbers can mislead decision makers.</p>
 
 <h3>Policy Applications</h3>
 <p>LCA underpins ecodesign rules, carbon footprint labels, green procurement criteria, environmental product declarations in construction and the evaluation of packaging regulations. Standardized category rules make results more comparable but can lock in particular modeling choices. There is also a risk that LCA is used selectively to justify predetermined positions, especially when industry funds studies about its own products.</p>
@@ -223,7 +223,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Social life cycle assessment:</strong> a method assessing social and socio-economic impacts, such as labor conditions and community well-being, across a product's life cycle</li>
+<li><strong>Social life cycle assessment:</strong> a method assessing social and socio economic impacts, such as labor conditions and community well being, across a product's life cycle</li>
 <li><strong>Absolute environmental sustainability assessment:</strong> comparing impacts to a share of a safe operating space defined by planetary boundaries</li>
 <li><strong>Sharing principle:</strong> the rule used to allocate a portion of a global environmental limit to a person, sector or product</li>
 <li><strong>Dynamic LCA:</strong> modeling that accounts for the timing of emissions and changes in technology over time</li>
@@ -232,7 +232,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Social LCA</h3>
-<p>Social LCA extends lifecycle thinking to stakeholders such as workers, local communities, consumers and value chain actors. It addresses topics like fair wages, working hours, health and safety, child labor and community access to resources. Methodological challenges are significant: many indicators are qualitative, site-specific data are scarce, generic country-sector risk databases can obscure local variation, and it is unclear whether social impacts scale with the physical flows used in environmental LCA. Debate continues over whether social LCA should measure performance of companies or consequences for people.</p>
+<p>Social LCA extends lifecycle thinking to stakeholders such as workers, local communities, consumers and value chain actors. It addresses topics like fair wages, working hours, health and safety, child labor and community access to resources. Methodological challenges are significant: many indicators are qualitative, site specific data are scarce, generic country sector risk databases can obscure local variation, and it is unclear whether social impacts scale with the physical flows used in environmental LCA. Debate continues over whether social LCA should measure performance of companies or consequences for people.</p>
 
 <h3>Absolute Sustainability</h3>
 <p>Conventional LCA says whether one option is better than another, not whether either is sustainable. Absolute approaches compare impacts against a share of planetary boundaries. The core difficulty is the sharing principle: allocating a global budget by population, economic value, need or historical responsibility produces very different verdicts, and each embeds ethical choices. Researchers also question how well global boundaries can be downscaled to products and regions.</p>
@@ -242,7 +242,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Equal per capita</td><td>Each person gets an equal share</td><td>Ignores differing needs and circumstances</td></tr>
 <tr><td>Economic value</td><td>Share proportional to value added</td><td>Can favor wealthy sectors and regions</td></tr>
 <tr><td>Grandfathering</td><td>Based on current impact shares</td><td>Rewards historical high emitters</td></tr>
-<tr><td>Needs-based</td><td>Priority to essential functions like food</td><td>Defining essential is contested</td></tr>
+<tr><td>Needs based</td><td>Priority to essential functions like food</td><td>Defining essential is contested</td></tr>
 </tbody>
 </table>
 
@@ -253,13 +253,13 @@ const expansion: ModuleExpansion = {
 <ul>
 <li>Whether value choices in weighting and sharing should be made explicit and participatory, or kept separate from the scientific core.</li>
 <li>How to integrate consequential market modeling without introducing excessive speculative assumptions.</li>
-<li>Whether single-score indicators help decision-makers or hide trade-offs.</li>
+<li>Whether single score indicators help decision makers or hide trade offs.</li>
 <li>How to treat biodiversity loss, which is poorly captured by current characterization methods.</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Site-specific and spatially explicit impact assessment, especially for water and biodiversity.</li>
+<li>Site specific and spatially explicit impact assessment, especially for water and biodiversity.</li>
 <li>Coupling LCA with integrated assessment and energy system scenarios for prospective studies.</li>
 <li>Robust, transparent sharing principles for absolute sustainability assessment.</li>
 <li>Better social indicators grounded in participatory engagement with affected communities.</li>
@@ -332,8 +332,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Which is the happiest ending for an old toy that still works?',
         MIDDLE_SCHOOL: 'What is embodied energy?',
         HIGH_SCHOOL: 'What is a hotspot in an LCA?',
-        UNDERGRADUATE: 'What does a break-even analysis show for a reusable cup?',
-        GRADUATE: 'Why did consequential analyses change debates about some crop-based biofuels?',
+        UNDERGRADUATE: 'What does a break even analysis show for a reusable cup?',
+        GRADUATE: 'Why did consequential analyses change debates about some crop based biofuels?',
         PHD: 'Why does prospective LCA matter for emerging technologies?',
       },
       options: {
@@ -342,7 +342,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A place where products are sold', 'A very warm factory', 'A stage that causes a large share of the total impact', 'A popular product'],
         UNDERGRADUATE: ['Its price compared with a disposable cup', 'How fast it breaks', 'How many uses are needed before it beats a disposable cup', 'Its color options'],
         GRADUATE: ['They ignored land completely', 'They showed biofuels have no emissions', 'Including indirect land use change could make benefits much smaller', 'They proved biofuels are always better'],
-        PHD: ['Lab-scale processes look inefficient, so future scale and background systems must be modeled', 'Emerging technologies never need assessment', 'Only mature technologies matter', 'It removes all uncertainty'],
+        PHD: ['Lab scale processes look inefficient, so future scale and background systems must be modeled', 'Emerging technologies never need assessment', 'Only mature technologies matter', 'It removes all uncertainty'],
       },
       correctIndex: 2,
       explanation: {
@@ -350,7 +350,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Embodied energy counts all the energy used before you even start using the product.',
         HIGH_SCHOOL: 'Hotspots show where to focus improvements because they cause a big share of the impact.',
         UNDERGRADUATE: 'Because a reusable cup has a larger manufacturing footprint, it needs a certain number of uses, including washing, to come out ahead.',
-        GRADUATE: 'Market-driven land conversion elsewhere can add emissions that attributional studies left out.',
+        GRADUATE: 'Market driven land conversion elsewhere can add emissions that attributional studies left out.',
         PHD: 'Prospective LCA models technologies at future scale and with evolving background systems for fairer comparison.',
       },
     },
@@ -377,7 +377,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Transport moves products from factories to stores and homes, and it uses energy.',
         MIDDLE_SCHOOL: 'Cradle to cradle designs products so their materials safely become new products or healthy soil.',
         HIGH_SCHOOL: 'Heavier bags have a bigger making footprint, so they must be reused often to come out ahead.',
-        UNDERGRADUATE: 'An option can lower carbon but raise water use or toxicity, so multiple categories show trade-offs.',
+        UNDERGRADUATE: 'An option can lower carbon but raise water use or toxicity, so multiple categories show trade offs.',
         GRADUATE: 'Consequential LCA uses the generation that actually changes when demand changes, not the average mix.',
         PHD: 'Hybrid LCA fills gaps in process-based supply chains with economy-wide input-output data.',
       },
@@ -398,7 +398,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['The line deciding which processes are included in the study', 'A fence around the factory', 'The border of a country', 'The edge of a product label'],
         UNDERGRADUATE: ['A number converting an emission into its contribution to an impact category', 'A label on a product', 'A shipping cost', 'A product\'s brand name'],
         GRADUATE: ['It may be used selectively to justify predetermined positions', 'It is too simple to matter', 'It cannot measure anything', 'It is banned from policy'],
-        PHD: ['Indicators are often qualitative and site-specific data are scarce', 'There are no people to study', 'It only measures carbon', 'It has no indicators at all'],
+        PHD: ['Indicators are often qualitative and site specific data are scarce', 'There are no people to study', 'It only measures carbon', 'It has no indicators at all'],
       },
       correctIndex: 0,
       explanation: {

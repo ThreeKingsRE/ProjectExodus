@@ -27,7 +27,7 @@ Three features of the Strategic pillar should guide your choice:
       },
       {
         title: 'Choosing a System',
-        content: `Start from the domains you have studied: food, water, energy, economy, and the institutions that govern them. Within a domain, look for a specific system with a recognizable shape, such as a regional water utility, a single-crop agricultural economy, a town's dependence on one large employer, or a district heating network fed by fossil fuels.
+        content: `Start from the domains you have studied: food, water, energy, economy, and the institutions that govern them. Within a domain, look for a specific system with a recognizable shape, such as a regional water utility, a single crop agricultural economy, a town's dependence on one large employer, or a district heating network fed by fossil fuels.
 
 Useful criteria for choosing:
 
@@ -43,7 +43,7 @@ A system that meets most of these criteria is a strong candidate. A system that 
         title: 'Choosing a Scale',
         content: `Recall the scale spectrum: individual, community, regional, national and civilizational. Strategic capstones normally work at community scale or above, because that is where coordination, governance, infrastructure and equity questions become central.
 
-Each scale brings trade-offs:
+Each scale brings trade offs:
 
 **Community scale** (a neighborhood, village or organization) allows detailed knowledge and direct engagement with stakeholders, but your findings may be harder to generalize.
 
@@ -53,7 +53,7 @@ Each scale brings trade-offs:
 
 **Civilizational scale** is rarely workable for a capstone. If your interest lies there, choose a smaller system that shows the larger dynamic and explain the connection.
 
-Whatever scale you choose, name it as your **primary scale** and note the adjacent scales your plan will touch. The fractal principle reminds you that dependency mapping, exit friction and parallel systems apply at every scale, but multi-scale strategy reminds you that action at one scale changes the possibilities at others.`
+Whatever scale you choose, name it as your **primary scale** and note the adjacent scales your plan will touch. The fractal principle reminds you that dependency mapping, exit friction and parallel systems apply at every scale, but multiscale strategy reminds you that action at one scale changes the possibilities at others.`
       },
       {
         title: 'Testing the Fit',
@@ -61,7 +61,7 @@ Whatever scale you choose, name it as your **primary scale** and note the adjace
 
 **Feasibility.** Can you complete a credible diagnosis, strategy, equity analysis and governance plan in the capstone timeframe of three to four weeks? If the system is so large that your dependency map would stay superficial, narrow it. If it is so small that there are no real governance or equity questions, widen it.
 
-**Relevance.** Does the system connect to the Strategic toolkit: scaling, justice, policy, regional or national transition, stewardship, teaching, movement building and long-term thinking? A strong focus lets you use several of these tools, not just one.
+**Relevance.** Does the system connect to the Strategic toolkit: scaling, justice, policy, regional or national transition, stewardship, teaching, movement building and long term thinking? A strong focus lets you use several of these tools, not just one.
 
 **Justice.** Can you identify who depends most heavily on the system, who has the least exit capability, and who would bear the transition burden? If you cannot answer these questions even roughly, you may not yet know the system well enough, or it may be the wrong system for this assignment.
 
@@ -99,7 +99,7 @@ If your candidate shows one of these patterns, it can usually be repaired by nar
       'Choose systems with visible structural dependence, observable signals, possible alternatives and reachable evidence',
       'Test every candidate for feasibility, relevance to the Strategic toolkit and the ability to analyze justice',
       'State your positionality openly and use a labeled hypothetical case when real engagement is not possible',
-      'Avoid foci that are too broad, too small, pre-decided or built around a hero narrative'
+      'Avoid foci that are too broad, too small, predecided or built around a hero narrative'
     ],
 
     references: [

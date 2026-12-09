@@ -10,7 +10,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Turning Scraps Into Super Soil</h2>
-<p>What happens to an apple core, a pile of autumn leaves or some grass clippings? If we put them in the right kind of pile, tiny helpers slowly turn them into dark, crumbly, sweet-smelling stuff called compost. Gardeners love compost so much that they call it black gold, because it makes plants grow strong and healthy.</p>
+<p>What happens to an apple core, a pile of autumn leaves or some grass clippings? If we put them in the right kind of pile, tiny helpers slowly turn them into dark, crumbly, sweet smelling stuff called compost. Gardeners love compost so much that they call it black gold, because it makes plants grow strong and healthy.</p>
 
 <h3>Meet the Tiny Helpers</h3>
 <p>A compost pile is like a busy city full of workers. Most of them are so small you cannot see them. They munch on old plants and food scraps and break them into smaller and smaller pieces until they become new soil.</p>
@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <p>Every living thing eventually dies, and nature has a cleanup crew that recycles it. Decomposition is the process of breaking dead plants and animals into simpler materials that new life can use. Composting is decomposition that people manage on purpose, so it happens faster, smells better and produces something useful for soil.</p>
 
 <h3>Carbon and Nitrogen</h3>
-<p>The microbes in compost need two main kinds of food. Carbon gives them energy, and nitrogen helps them build their bodies. Browns, like dry leaves and straw, are high in carbon. Greens, like food scraps and fresh grass, are higher in nitrogen. Composters talk about the carbon-to-nitrogen ratio, written C:N. A pile works best when it has roughly 25 to 30 times more carbon than nitrogen by weight. Because browns are light and fluffy, that usually means a few buckets of browns for every bucket of greens.</p>
+<p>The microbes in compost need two main kinds of food. Carbon gives them energy, and nitrogen helps them build their bodies. Browns, like dry leaves and straw, are high in carbon. Greens, like food scraps and fresh grass, are higher in nitrogen. Composters talk about the carbon to nitrogen ratio, written C:N. A pile works best when it has roughly 25 to 30 times more carbon than nitrogen by weight. Because browns are light and fluffy, that usually means a few buckets of browns for every bucket of greens.</p>
 
 <h3>Key Words</h3>
 <ul>
@@ -74,21 +74,21 @@ const expansion: ModuleExpansion = {
 <p>When food scraps are buried in a landfill without air, they break down slowly and give off methane, a powerful greenhouse gas. Composting with plenty of air turns the same scraps into a soil builder instead. Compost helps soil hold water like a sponge, feeds earthworms and other soil life, and slowly releases nutrients to plants. Many towns now collect food scraps for composting, and farms use compost to keep their soils healthy year after year.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Composting Methods and Farm-Scale Systems</h2>
+<h2>Composting Methods and Farm Scale Systems</h2>
 <p>Composting is controlled aerobic decomposition. Whether it happens in a backyard bin or a large farm windrow, the same principles apply: balance carbon and nitrogen, manage moisture and oxygen, and let microbial communities succeed one another through distinct temperature phases. Getting these right produces a stable soil amendment, reduces odors and kills many weed seeds and pathogens.</p>
 
 <h3>The Four Phases of a Hot Pile</h3>
 <ol>
-<li><strong>Mesophilic phase:</strong> moderate-temperature microbes break down sugars and easy compounds, and the pile warms up within days.</li>
-<li><strong>Thermophilic phase:</strong> heat-loving microbes take over, and the core commonly reaches roughly 40 to 70 degrees Celsius. Sustained high temperatures kill many pathogens and weed seeds.</li>
-<li><strong>Cooling phase:</strong> as easy food runs out, temperatures fall and moderate-temperature organisms, including many fungi, return.</li>
+<li><strong>Mesophilic phase:</strong> moderate temperature microbes break down sugars and easy compounds, and the pile warms up within days.</li>
+<li><strong>Thermophilic phase:</strong> heat loving microbes take over, and the core commonly reaches roughly 40 to 70 degrees Celsius. Sustained high temperatures kill many pathogens and weed seeds.</li>
+<li><strong>Cooling phase:</strong> as easy food runs out, temperatures fall and moderate temperature organisms, including many fungi, return.</li>
 <li><strong>Curing phase:</strong> slower processes stabilize the material over weeks to months, producing mature compost.</li>
 </ol>
 
 <h3>Key Variables</h3>
 <ul>
-<li><strong>Carbon-to-nitrogen ratio:</strong> a starting mix of roughly 25 to 30 parts carbon to 1 part nitrogen by weight supports fast, odor-free composting</li>
-<li><strong>Moisture content:</strong> about 40 to 60 percent water, like a wrung-out sponge, so microbes stay active without drowning</li>
+<li><strong>Carbon to nitrogen ratio:</strong> a starting mix of roughly 25 to 30 parts carbon to 1 part nitrogen by weight supports fast, odor free composting</li>
+<li><strong>Moisture content:</strong> about 40 to 60 percent water, like a wrung out sponge, so microbes stay active without drowning</li>
 <li><strong>Oxygen supply:</strong> air reaching the pile through turning, forced aeration or coarse bulking materials</li>
 <li><strong>Particle size:</strong> smaller pieces decompose faster, but some coarse material keeps air spaces open</li>
 <li><strong>Pile size:</strong> large enough to hold heat, small enough that air can reach the center</li>
@@ -100,14 +100,14 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Turned windrow</td><td>Long piles turned regularly by machine</td><td>Farms with space and equipment</td></tr>
 <tr><td>Aerated static pile</td><td>Blowers push or pull air through an unturned pile</td><td>Larger volumes and odor control</td></tr>
-<tr><td>In-vessel</td><td>Enclosed drums or containers with controlled conditions</td><td>Urban sites and food waste</td></tr>
-<tr><td>Vermicomposting</td><td>Worms process scraps at cooler temperatures</td><td>Small scale, high-quality product</td></tr>
-<tr><td>Passive pile</td><td>Left mostly alone for a long time</td><td>Low-labor sites, slow and cooler</td></tr>
+<tr><td>In vessel</td><td>Enclosed drums or containers with controlled conditions</td><td>Urban sites and food waste</td></tr>
+<tr><td>Vermicomposting</td><td>Worms process scraps at cooler temperatures</td><td>Small scale, high quality product</td></tr>
+<tr><td>Passive pile</td><td>Left mostly alone for a long time</td><td>Low labor sites, slow and cooler</td></tr>
 </tbody>
 </table>
 
 <h3>Compost on the Farm</h3>
-<p>Farms often compost manure mixed with bedding, crop residues or wood chips. Composting reduces volume, stabilizes nutrients, lowers odor and makes manure easier to spread. Applied to fields, compost adds organic matter, improves soil structure and water holding, and supplies slowly available nutrients. Because compost nutrients are released gradually, farmers often test both the compost and the soil to avoid over-applying phosphorus.</p>
+<p>Farms often compost manure mixed with bedding, crop residues or wood chips. Composting reduces volume, stabilizes nutrients, lowers odor and makes manure easier to spread. Applied to fields, compost adds organic matter, improves soil structure and water holding, and supplies slowly available nutrients. Because compost nutrients are released gradually, farmers often test both the compost and the soil to avoid over applying phosphorus.</p>
 
 <h3>Watch Outs</h3>
 <p>Poorly managed piles can lose nitrogen as ammonia and produce methane in airless pockets. Some persistent herbicides can survive composting and damage sensitive crops, and plastic contamination in collected food waste is a growing concern. Good recipes, regular monitoring and clean feedstocks solve most problems.</p>
@@ -127,7 +127,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Biochemistry of the Process</h3>
-<p>Microbes first consume sugars, starches and proteins, releasing heat, carbon dioxide, water and ammonium. Cellulose and hemicellulose are degraded more slowly, largely by bacteria and fungi with specialized enzymes. Lignin is the most resistant and is broken down mainly by fungi during cooler phases. Nitrogen behavior depends on balance: excess nitrogen relative to carbon is lost as ammonia gas, especially at high pH and temperature, while excess carbon slows the process because microbes run short of nitrogen. Reaching a balanced starting ratio is therefore both an efficiency and a nutrient-conservation decision.</p>
+<p>Microbes first consume sugars, starches and proteins, releasing heat, carbon dioxide, water and ammonium. Cellulose and hemicellulose are degraded more slowly, largely by bacteria and fungi with specialized enzymes. Lignin is the most resistant and is broken down mainly by fungi during cooler phases. Nitrogen behavior depends on balance: excess nitrogen relative to carbon is lost as ammonia gas, especially at high pH and temperature, while excess carbon slows the process because microbes run short of nitrogen. Reaching a balanced starting ratio is therefore both an efficiency and a nutrient conservation decision.</p>
 
 <h3>Microbial Succession</h3>
 <p>Communities shift with temperature and substrate. Mesophilic bacteria and fungi start the process; thermophilic bacteria, including many spore-forming species and actinomycetes, dominate the hot phase; and fungal and actinomycete activity rises again during cooling and curing. Actinomycetes produce the earthy smell associated with finished compost. Turning redistributes material so every part passes through the hot core.</p>
@@ -145,10 +145,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Application Strategy</h3>
-<p>Only a fraction of compost nitrogen becomes available in the first year because most is bound in stable organic matter. Rates based on crop nitrogen needs can therefore deliver far more phosphorus than crops use, building up soil phosphorus and runoff risk. A common approach is to apply compost to meet phosphorus needs or soil-building goals and supplement nitrogen from legumes or other sources.</p>
+<p>Only a fraction of compost nitrogen becomes available in the first year because most is bound in stable organic matter. Rates based on crop nitrogen needs can therefore deliver far more phosphorus than crops use, building up soil phosphorus and runoff risk. A common approach is to apply compost to meet phosphorus needs or soil building goals and supplement nitrogen from legumes or other sources.</p>
 <ol>
 <li>Analyze the compost and the soil before deciding a rate.</li>
-<li>Estimate first-year nutrient availability, not just total content.</li>
+<li>Estimate first year nutrient availability, not just total content.</li>
 <li>Match compost maturity to use: mature compost for seedlings and potting mixes.</li>
 <li>Incorporate or cover compost where runoff risk is high.</li>
 <li>Track soil organic matter and phosphorus over several years.</li>
@@ -156,13 +156,13 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Commercial Composting, Regulation and Compost Tea</h2>
-<p>Composting has grown from an on-farm practice into an organics recycling industry that processes food waste, yard trimmings, manures and biosolids. Scaling up introduces questions of siting, odor, contamination, pathogen control, product standards and market development. At the same time, liquid extracts and teas promise biological benefits with uneven evidence. This lesson examines the institutional and technical landscape.</p>
+<p>Composting has grown from an on farm practice into an organics recycling industry that processes food waste, yard trimmings, manures and biosolids. Scaling up introduces questions of siting, odor, contamination, pathogen control, product standards and market development. At the same time, liquid extracts and teas promise biological benefits with uneven evidence. This lesson examines the institutional and technical landscape.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Feedstock:</strong> the raw organic material accepted by a composting facility, such as food scraps, yard trimmings or manure</li>
-<li><strong>Time-temperature requirement:</strong> a regulatory or certification rule that compost reach specified temperatures for a set number of days to reduce pathogens</li>
-<li><strong>Physical contamination:</strong> non-compostable material such as plastics and glass that lowers compost quality and value</li>
+<li><strong>Time temperature requirement:</strong> a regulatory or certification rule that compost reach specified temperatures for a set number of days to reduce pathogens</li>
+<li><strong>Physical contamination:</strong> noncompostable material such as plastics and glass that lowers compost quality and value</li>
 <li><strong>Tipping fee:</strong> the charge a facility receives for accepting waste, often a major part of its revenue</li>
 <li><strong>Compost tea:</strong> a liquid made by steeping compost in water, sometimes with aeration and added nutrients, intended to transfer microbes</li>
 <li><strong>Organics diversion:</strong> policy that redirects food and yard waste away from landfills toward composting or digestion</li>
@@ -175,8 +175,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Regulatory focus</th><th>Purpose</th><th>Typical approach</th></tr></thead>
 <tbody>
-<tr><td>Pathogen reduction</td><td>Protect human and animal health</td><td>Time-temperature rules and testing for indicator organisms</td></tr>
-<tr><td>Metals and contaminants</td><td>Prevent soil accumulation</td><td>Concentration limits, especially for biosolids-derived compost</td></tr>
+<tr><td>Pathogen reduction</td><td>Protect human and animal health</td><td>Time temperature rules and testing for indicator organisms</td></tr>
+<tr><td>Metals and contaminants</td><td>Prevent soil accumulation</td><td>Concentration limits, especially for biosolids derived compost</td></tr>
 <tr><td>Site permitting</td><td>Control odor, runoff and nuisance</td><td>Pads, stormwater management, setbacks and size thresholds</td></tr>
 <tr><td>Product labeling and certification</td><td>Inform buyers and organic growers</td><td>Quality testing programs and organic input rules</td></tr>
 </tbody>
@@ -208,12 +208,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Specific suppression:</strong> disease reduction attributed to particular antagonistic organisms that can be isolated and transferred</li>
 <li><strong>Community assembly:</strong> the processes, including selection, dispersal and chance, that determine which microbes establish in a habitat</li>
 <li><strong>Priming effect:</strong> a change in decomposition of existing soil organic matter triggered by adding fresh organic material</li>
-<li><strong>Co-composting:</strong> composting a primary feedstock together with an additive such as biochar, minerals or clays</li>
+<li><strong>Cocomposting:</strong> composting a primary feedstock together with an additive such as biochar, minerals or clays</li>
 <li><strong>Coalescence:</strong> the mixing of two whole microbial communities, such as compost and soil, and the resulting new community</li>
 </ul>
 
 <h3>Mechanisms of Disease Suppression</h3>
-<p>Composts can suppress soilborne diseases such as damping-off caused by water molds, especially in container media. Proposed mechanisms include competition for nutrients and space, antibiotic production, parasitism of pathogens and induced systemic resistance in plants. General suppression tends to correlate with high microbial activity in stable but not over-mature compost, while specific suppression depends on particular taxa that may or may not colonize the product. A long-standing puzzle is variability: suppression differs between batches of nominally similar compost, partly because the curing environment strongly influences which antagonists establish.</p>
+<p>Composts can suppress soilborne diseases such as damping off caused by water molds, especially in container media. Proposed mechanisms include competition for nutrients and space, antibiotic production, parasitism of pathogens and induced systemic resistance in plants. General suppression tends to correlate with high microbial activity in stable but not over mature compost, while specific suppression depends on particular taxa that may or may not colonize the product. A long standing puzzle is variability: suppression differs between batches of nominally similar compost, partly because the curing environment strongly influences which antagonists establish.</p>
 
 <h3>Methods and Their Limits</h3>
 <table>
@@ -229,14 +229,14 @@ const expansion: ModuleExpansion = {
 <h3>Compost in Soil: Coalescence and Priming</h3>
 <p>Once applied, compost microbes meet established soil communities. Many introduced organisms decline, yet compost can shift resident communities through added substrate and changed chemistry. Fresh, less stable inputs may prime decomposition of native organic matter, partly offsetting carbon additions. Understanding how compost properties govern persistence of its organic matter in different soils is central to claims about carbon sequestration from compost use.</p>
 
-<h3>Optimization and Co-Composting</h3>
-<p>Co-composting with biochar is studied for effects on nitrogen retention, ammonia and greenhouse gas emissions, and microbial habitat, with results that vary by biochar type and rate. Optimization research seeks to tailor recipes and curing conditions to target outcomes such as suppression, nutrient release or structure improvement, but outcomes remain hard to predict from feedstock data alone.</p>
+<h3>Optimization and Co Composting</h3>
+<p>Cocomposting with biochar is studied for effects on nitrogen retention, ammonia and greenhouse gas emissions, and microbial habitat, with results that vary by biochar type and rate. Optimization research seeks to tailor recipes and curing conditions to target outcomes such as suppression, nutrient release or structure improvement, but outcomes remain hard to predict from feedstock data alone.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Predictive markers of disease suppression that work across composts and pathosystems.</li>
 <li>Causal tests of community coalescence using tracked inoculants and synthetic communities.</li>
-<li>Persistence of compost-derived carbon across soil types, measured with isotopes and fractionation.</li>
+<li>Persistence of compost derived carbon across soil types, measured with isotopes and fractionation.</li>
 <li>Fate of emerging contaminants and microplastics through composting and field application.</li>
 <li>Process models that link feedstock chemistry, temperature history and final product function.</li>
 </ol>
@@ -249,7 +249,7 @@ const expansion: ModuleExpansion = {
       id: 'rcpq1',
       question: {
         ELEMENTARY: 'What do you need to make compost?',
-        MIDDLE_SCHOOL: 'About what carbon-to-nitrogen ratio helps a compost pile work best?',
+        MIDDLE_SCHOOL: 'About what carbon to nitrogen ratio helps a compost pile work best?',
         HIGH_SCHOOL: 'What happens during the thermophilic phase?',
         UNDERGRADUATE: 'What is vermicomposting?',
         GRADUATE: 'What is the main climate reason for diverting food waste from landfills?',
@@ -267,7 +267,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Good compost needs browns, greens, a little water and air for the tiny helpers.',
         MIDDLE_SCHOOL: 'Microbes work best with roughly 25 to 30 times more carbon than nitrogen by weight.',
-        HIGH_SCHOOL: 'In the thermophilic phase, heat-loving microbes heat the pile, killing many pathogens and weed seeds.',
+        HIGH_SCHOOL: 'In the thermophilic phase, heat loving microbes heat the pile, killing many pathogens and weed seeds.',
         UNDERGRADUATE: 'Vermicomposting uses worms, typically red wigglers, together with microbes at cooler temperatures.',
         GRADUATE: 'Food waste in landfills decomposes anaerobically and releases methane; composting with air avoids most of it.',
         PHD: 'General suppression comes from overall microbial activity and competition rather than one specific organism.',
@@ -286,7 +286,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['A banana peel', 'Dry fallen leaves', 'Fresh grass clippings', 'A carrot top'],
         MIDDLE_SCHOOL: ['It has too many browns', 'It is too wet or lacks air', 'It is perfectly finished', 'It is too cold outside'],
-        HIGH_SCHOOL: ['Completely dry like dust', 'About 40 to 60 percent water, like a wrung-out sponge', 'Under water like a pond', 'It does not matter'],
+        HIGH_SCHOOL: ['Completely dry like dust', 'About 40 to 60 percent water, like a wrung out sponge', 'Under water like a pond', 'It does not matter'],
         UNDERGRADUATE: ['It is too dark in color', 'It may still contain phytotoxic compounds and keep tying up nitrogen', 'It has too much humus', 'It contains no microbes'],
         GRADUATE: ['Plastic speeds composting too much', 'It lowers product quality and is expensive to remove', 'Plastic adds nitrogen', 'It improves compost sales'],
         PHD: ['Two composts reaching the same temperature', 'The mixing of whole microbial communities, such as compost and soil', 'The drying of compost in storage', 'A method for measuring pH'],
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Dry leaves are browns. Peels, grass clippings and carrot tops are greens.',
         MIDDLE_SCHOOL: 'Rotten smells usually mean the pile is too wet or lacks air, so adding browns and turning helps.',
-        HIGH_SCHOOL: 'Microbes need moisture, but too much water fills air spaces, so aim for a wrung-out sponge feel.',
+        HIGH_SCHOOL: 'Microbes need moisture, but too much water fills air spaces, so aim for a wrung out sponge feel.',
         UNDERGRADUATE: 'Immature compost can contain compounds that harm germination and can still tie up soil nitrogen.',
         GRADUATE: 'Plastic contamination reduces value and safety of compost and removing it adds cost.',
         PHD: 'Coalescence describes how compost and soil communities mix and form a new community.',
@@ -342,7 +342,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Apple cores', 'Dry leaves', 'Coffee grounds', 'Meat and bones'],
         MIDDLE_SCHOOL: ['More greens', 'More meat scraps', 'Nothing, it is finished', 'More browns'],
-        HIGH_SCHOOL: ['To check its color for fun', 'To make it heavier', 'Because compost has no nutrients', 'To avoid over-applying nutrients like phosphorus'],
+        HIGH_SCHOOL: ['To check its color for fun', 'To make it heavier', 'Because compost has no nutrients', 'To avoid over applying nutrients like phosphorus'],
         UNDERGRADUATE: ['Compost has no nitrogen', 'Nitrogen is released too fast', 'Compost removes phosphorus', 'Only part of the nitrogen is available early, so phosphorus can build up'],
         GRADUATE: ['Teas are always harmful', 'Teas never contain microbes', 'Teas are illegal everywhere', 'Results vary with compost source, brewing method, crop and disease'],
         PHD: ['They are too cheap', 'They only work in the field', 'They cannot measure disease', 'Sterilization changes chemistry as well as biology'],
@@ -352,7 +352,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Meat and bones can smell bad and attract animals, so they stay out of home piles.',
         MIDDLE_SCHOOL: 'An ammonia smell means too many greens, so mix in more browns.',
         HIGH_SCHOOL: 'Compost nutrients add up over time, and testing helps avoid building up too much phosphorus.',
-        UNDERGRADUATE: 'Most compost nitrogen is bound in organic matter, so meeting nitrogen needs can over-supply phosphorus.',
+        UNDERGRADUATE: 'Most compost nitrogen is bound in organic matter, so meeting nitrogen needs can over supply phosphorus.',
         GRADUATE: 'Outcomes depend on many factors, so teas should be treated as experimental and tested against controls.',
         PHD: 'Heat or radiation sterilization alters compost chemistry, so differences are not purely biological.',
       },
@@ -364,7 +364,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is humus?',
         HIGH_SCHOOL: 'What can happen in a compacted pile with airless pockets?',
         UNDERGRADUATE: 'What gives finished compost its earthy smell?',
-        GRADUATE: 'What do time-temperature requirements aim to do?',
+        GRADUATE: 'What do time temperature requirements aim to do?',
         PHD: 'Why does disease suppression vary between batches of similar compost?',
       },
       options: {

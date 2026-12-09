@@ -330,13 +330,13 @@ export default async function MyLearningPage() {
                       <Link href="/learn/passive-house">
                         <div className="p-4 bg-[var(--background)] rounded-lg hover:bg-[var(--card)] transition-colors cursor-pointer">
                           <h4 className="font-black text-sm text-theme-secondary mb-1">Passive House</h4>
-                          <p className="text-xs font-medium text-theme-muted">Ultra-efficient buildings</p>
+                          <p className="text-xs font-medium text-theme-muted">Ultra efficient buildings</p>
                         </div>
                       </Link>
                       <Link href="/learn/acorn-land-labs">
                         <div className="p-4 bg-[var(--background)] rounded-lg hover:bg-[var(--card)] transition-colors cursor-pointer">
                           <h4 className="font-black text-sm text-theme-primary mb-1">Acorn Land Labs</h4>
-                          <p className="text-xs font-medium text-theme-muted">Off-grid systems education</p>
+                          <p className="text-xs font-medium text-theme-muted">Off grid systems education</p>
                         </div>
                       </Link>
                     </div>

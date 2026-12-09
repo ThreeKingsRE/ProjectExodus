@@ -169,7 +169,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-theme-muted font-medium leading-relaxed">
-              A student-run volunteer project on food, water and energy.
+              A student run volunteer project on food, water and energy.
             </p>
           </div>
 
@@ -257,7 +257,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             {/* Copyright */}
             <p className="text-theme-muted font-bold tracking-wide text-center md:text-left">
-              © 2025 PROJECT EXODUS • IN COLLABORATION WITH MR. NOBODY
+              © {new Date().getFullYear()} PROJECT EXODUS • IN COLLABORATION WITH MR. NOBODY
             </p>
 
             {/* Legal Links */}
