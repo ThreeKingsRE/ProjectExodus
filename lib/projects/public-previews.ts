@@ -9,8 +9,8 @@ import { PRIVATE_FILES_DIR } from './live-tables-server'
 // Read-only previews of an initiative's files for visitors who aren't signed in.
 // An organizer opts in by shipping private/projects/<slug>/previews/manifest.json
 // with page images, sheet values and text copies made from their files. The
-// original files stay in /private and download only for team members through
-// /projects/[...path]; nothing here links to them.
+// Original files stay in /private. A sheet preview can explicitly opt in to
+// serving a workbook from its previews folder while the initiative is public.
 
 export type PreviewKind = 'pages' | 'sheets' | 'text'
 
@@ -25,6 +25,7 @@ export interface PreviewItem {
   /** File inside the previews folder (kinds 'sheets' and 'text') */
   source?: string
   current?: boolean
+  publicDownload?: boolean
 }
 
 export interface SheetPreview { name: string; rows: string[][]; truncated?: boolean }
@@ -40,6 +41,7 @@ function validItem(item: unknown): item is PreviewItem {
   const i = item as Record<string, unknown>
   if (typeof i.id !== 'string' || !ID.test(i.id) || i.id.includes('..')) return false
   if (typeof i.title !== 'string' || typeof i.group !== 'string') return false
+  if (i.publicDownload !== undefined && (i.kind !== 'sheets' || typeof i.publicDownload !== 'boolean')) return false
   if (i.kind === 'pages') return Number.isInteger(i.pages) && (i.pages as number) > 0 && (i.pages as number) <= 200
   if (i.kind === 'sheets' || i.kind === 'text') return typeof i.source === 'string' && SOURCE.test(i.source) && !i.source.includes('..')
   return false
@@ -73,6 +75,15 @@ export async function readPreviewSheets(slug: string, item: PreviewItem): Promis
     return Array.isArray(raw?.sheets) ? raw.sheets : []
   } catch {
     return []
+  }
+}
+
+export async function readPublicPreviewWorkbook(slug: string, item: PreviewItem): Promise<Buffer | null> {
+  if (item.kind !== 'sheets' || item.publicDownload !== true) return null
+  try {
+    return await readFile(path.join(folder(slug), 'models', `${item.id}.xlsx`))
+  } catch {
+    return null
   }
 }
 

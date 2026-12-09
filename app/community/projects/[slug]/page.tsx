@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
 import { getPublicProject } from '@/lib/projects/get-public-project'
-import { getPreviewItems } from '@/lib/projects/public-previews'
+import { getPreviewItems, isPublicSlug } from '@/lib/projects/public-previews'
 import { PublicInitiativeOverview } from '@/components/projects/PublicInitiativeOverview'
 import ProjectWorkspace from './ProjectWorkspace'
 
@@ -26,7 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const session = await auth()
-  if (session?.user?.id) return <ProjectWorkspace params={Promise.resolve({ slug })} />
+  if (session?.user?.id) {
+    const downloads = (await getPreviewItems(slug)).filter(item => item.publicDownload)
+    const publicDownloads = downloads.length > 0 && await isPublicSlug(slug) ? downloads : []
+    return <ProjectWorkspace params={Promise.resolve({ slug })} publicDownloads={publicDownloads} />
+  }
   const project = await getPublicProject(slug)
   if (!project) redirect(`/auth/signin?callbackUrl=${encodeURIComponent(`/community/projects/${slug}`)}`)
   const previews = await getPreviewItems(slug)

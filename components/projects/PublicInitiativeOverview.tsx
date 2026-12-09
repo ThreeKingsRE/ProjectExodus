@@ -106,13 +106,13 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
 
 
 /** Read-only previews of the team's files, grouped as the organizer listed them. */
-function FilePreviews({ slug, items }: { slug: string; items: PreviewItem[] }) {
+export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem[] }) {
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
   return <section id="files" aria-label="Files you can preview" className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8">
     <h2 className="flex items-center gap-2 text-lg sm:text-2xl font-black"><Eye size={22} /> Files you can preview</h2>
-    <p className="mt-2 text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">Read every version here, no account needed. The latest version leads each group; earlier versions follow so you can see how the work progressed. Downloads are for signed-in team members.</p>
+    <p className="mt-2 text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Signed-in team members can access additional originals in the Workspace.' : 'Signed-in team members can download originals from the Workspace.'}</p>
     <div className="mt-4 sm:mt-6 space-y-5 sm:space-y-7">
       {Object.entries(groups).map(([group, list]) => <div key={group}>
         <h3 className="mb-2 sm:mb-3 text-base sm:text-lg font-bold">{group}</h3>
