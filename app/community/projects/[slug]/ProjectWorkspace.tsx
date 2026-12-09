@@ -184,6 +184,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
   const [editedPublicStory, setEditedPublicStory] = useState('')
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
+  const [editedTagline, setEditedTagline] = useState('')
+  const [editedMission, setEditedMission] = useState('')
   const [isSaving, setIsSaving] = useState(false)
 
   // New: Sidebar and live features state
@@ -504,6 +506,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
       setEditedVentureTypeOther(project.layoutConfig?.ventureTypeOther || '')
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
+      setEditedTagline(project.layoutConfig?.tagline || '')
+      setEditedMission(project.layoutConfig?.mission || '')
       setIsEditing(true)
     }
   }
@@ -529,6 +533,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
           hideFromPublic: !editedPublicView,
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
+          tagline: editedTagline,
+          mission: editedMission,
           ventureType: editedVentureType || null,
           ventureTypeOther: editedVentureTypeOther,
         }),
@@ -840,6 +846,10 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                 {isEditing && (
                   <div className="mb-5 space-y-4 rounded-xl border border-[var(--border)] p-4">
                     <label className="flex items-start gap-3"><input type="checkbox" checked={editedPublicView} disabled={project.visibility !== 'PUBLIC'} onChange={event => setEditedPublicView(event.target.checked)} className="mt-1 h-4 w-4" /><span><strong>Show the overview to everyone</strong><span className="block text-sm text-theme-muted">On by default: anyone with the link, account or not, can read your overview, story and updates and take your survey. Turn off to show it only to people who are signed in. Team tools always need you to sign in.</span></span></label>
+                    <label htmlFor="edit-tagline" className="block font-bold">Tagline (optional)</label>
+                    <input id="edit-tagline" type="text" value={editedTagline} onChange={event => setEditedTagline(event.target.value)} maxLength={200} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <label htmlFor="edit-mission" className="block font-bold">Initiative and invitation (optional)</label>
+                    <textarea id="edit-mission" value={editedMission} onChange={event => setEditedMission(event.target.value)} maxLength={2000} rows={4} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-6" />
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
                     <input id="edit-survey-url" type="url" inputMode="url" value={editedSurveyUrl} onChange={event => setEditedSurveyUrl(event.target.value)} maxLength={500} placeholder="https://forms.gle/…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>

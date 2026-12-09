@@ -115,12 +115,14 @@ export async function PUT(
         description: description?.trim() || undefined,
         goal: goal?.trim() || undefined,
         status: status || undefined,
-        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || venture ? {
+        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || venture ? {
           layoutConfig: {
             ...previousLayout,
             ...(typeof body.hideFromPublic === 'boolean' ? { hideFromPublic: publication.hideFromPublic } : {}),
             ...(typeof body.publicStory === 'string' ? { publicStory: body.publicStory.slice(0, 16000) } : {}),
             ...(typeof body.surveyUrl === 'string' ? { surveyUrl: surveyUrl ?? '' } : {}),
+            ...(typeof body.tagline === 'string' ? { tagline: body.tagline.trim().slice(0, 200) } : {}),
+            ...(typeof body.mission === 'string' ? { mission: body.mission.trim().slice(0, 2000) } : {}),
             ...(venture ?? {}),
           },
         } : {}),
