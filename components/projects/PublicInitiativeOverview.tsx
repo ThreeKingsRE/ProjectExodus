@@ -6,7 +6,7 @@ import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
-import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
+import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 
@@ -53,8 +53,9 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false, s
 export function PublicInitiativeOverview({ project, previews = [] }: { project: PublicProject; previews?: PreviewItem[] }) {
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
+  const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    {project.coverImage && <img src={project.coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover" />}
+    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover" />}
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/community/projects" className="text-sm font-semibold">← Community initiatives</Link>
