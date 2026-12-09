@@ -35,9 +35,9 @@ A widely documented historical example shows the power of writing things down. T
         title: 'What to Document',
         content: `What worked, what didn't, why. Designs, processes, costs. Lessons learned, mistakes made. Context that shaped decisions.
 
-**What worked, what didn't, why.** The "why" is the most valuable and the most often omitted part. "The co-op's delivery scheme failed" teaches little; "it failed because volunteers could not commit to fixed weekday hours" tells the next group what to design around.
+**What worked, what didn't, why.** The "why" is the most valuable and the most often omitted part. "The coop's delivery scheme failed" teaches little; "it failed because volunteers could not commit to fixed weekday hours" tells the next group what to design around.
 
-**Designs, processes, costs.** Record drawings, specifications, step-by-step procedures and real costs, including volunteer hours. Costs should be dated, since prices change, and should separate one-time from recurring expenses. Honest cost records protect others from plans that only look affordable on paper.
+**Designs, processes, costs.** Record drawings, specifications, step by step procedures and real costs, including volunteer hours. Costs should be dated, since prices change, and should separate one time from recurring expenses. Honest cost records protect others from plans that only look affordable on paper.
 
 **Lessons learned, mistakes made.** Groups are often reluctant to record failure, especially when funders or members are watching. Yet mistakes are frequently the most useful part of the record. The Principle of Intellectual Honesty asks practitioners to acknowledge uncertainties and limitations; documentation that hides failure misleads everyone who relies on it.
 
@@ -49,7 +49,7 @@ Two cautions apply. First, document people's contributions fairly, avoiding what
         title: 'Documentation Methods',
         content: `Written guides, video documentation, case studies, templates and tools. Match method to audience and content.
 
-- **Written guides** suit step-by-step processes and reference material. They are easy to search, print, translate and update.
+- **Written guides** suit step by step processes and reference material. They are easy to search, print, translate and update.
 - **Video documentation** suits physical skills that are hard to describe in words, such as grafting a tree or wiring a panel, and reaches people who learn better by watching.
 - **Case studies** suit complex stories in which context and decisions matter more than procedures. They explain not only what was done but why.
 - **Templates and tools** suit repeated tasks: budget spreadsheets, meeting agendas, membership agreements, checklists. They pass on practice in a form others can use immediately.

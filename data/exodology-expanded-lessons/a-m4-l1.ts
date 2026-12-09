@@ -10,22 +10,22 @@ const lesson: ExpandedExodologyLesson = {
 
 The previous lessons in this module showed how to assess a community's dependencies, assets and readiness, and how to bring residents, institutions and skeptics into the process. Assessment and engagement tell you what a community could do together. Organizing is the work that turns that possibility into people who actually act together, over time, with growing trust and shared ownership of the result.
 
-Organizing is a long-standing practice with its own literature, drawn from labor movements, civil rights campaigns and neighborhood organizations. The Charter of Exodology lists social movement studies and collective action theory among the discipline's theoretical foundations, and this lesson draws on that tradition. It covers why collective exit is worth the effort, the principles that guide organizing, how to find entry points that make sense to people, and how to build commitment step by step. The lessons that follow turn to the structures, cooperatives and commons, that give organized communities a durable form.`,
+Organizing is a long standing practice with its own literature, drawn from labor movements, civil rights campaigns and neighborhood organizations. The Charter of Exodology lists social movement studies and collective action theory among the discipline's theoretical foundations, and this lesson draws on that tradition. It covers why collective exit is worth the effort, the principles that guide organizing, how to find entry points that make sense to people, and how to build commitment step by step. The lessons that follow turn to the structures, cooperatives and commons, that give organized communities a durable form.`,
 
     sections: [
       {
         title: 'Why Collective Exit?',
-        content: `Shared infrastructure reduces per-person costs. Collective action changes systems individuals can't. Community provides support through difficulties. Many exits only make sense at community scale.
+        content: `Shared infrastructure reduces per person costs. Collective action changes systems individuals can't. Community provides support through difficulties. Many exits only make sense at community scale.
 
 Each of these four points describes a different mechanism, and it is worth separating them.
 
-1. **Shared infrastructure reduces per-person costs.** Many alternatives have high fixed costs: a water treatment system, a solar array with storage, a commercial kitchen, a tool collection. Spread across one household, those costs are often out of reach; spread across fifty, they become affordable. The rural electric cooperatives formed in the United States from the 1930s onward, with loans made available under the Rural Electrification Act of 1936, are a widely documented example: farm households that private utilities considered too costly to serve pooled their demand and built their own distribution systems.
+1. **Shared infrastructure reduces per person costs.** Many alternatives have high fixed costs: a water treatment system, a solar array with storage, a commercial kitchen, a tool collection. Spread across one household, those costs are often out of reach; spread across fifty, they become affordable. The rural electric cooperatives formed in the United States from the 1930s onward, with loans made available under the Rural Electrification Act of 1936, are a widely documented example: farm households that private utilities considered too costly to serve pooled their demand and built their own distribution systems.
 
-2. **Collective action changes systems individuals can't.** One household that leaves a utility, a supplier or a platform barely registers. A coordinated group can change prices, rules or public policy, and can negotiate as a body. In the language of the multi-level perspective, a single exit stays in the niche; an organized one can begin to pressure the regime.
+2. **Collective action changes systems individuals can't.** One household that leaves a utility, a supplier or a platform barely registers. A coordinated group can change prices, rules or public policy, and can negotiate as a body. In the language of the multilevel perspective, a single exit stays in the niche; an organized one can begin to pressure the regime.
 
 3. **Community provides support through difficulties.** Exit is stressful and often slower than planned. People who make the transition together share knowledge, cover for one another during setbacks and sustain motivation when progress stalls. This support also lowers exit friction for people who could not manage the transition alone.
 
-4. **Many exits only make sense at community scale.** Some alternatives simply do not exist at household size: a community land trust, a local currency, a microgrid, a food co-op. For these, the question is not whether one person can exit but whether enough people will move together.
+4. **Many exits only make sense at community scale.** Some alternatives simply do not exist at household size: a community land trust, a local currency, a microgrid, a food cooperative. For these, the question is not whether one person can exit but whether enough people will move together.
 
 Collective exit also carries a justice benefit. Individual exit is easiest for those with money, time and skills, and can leave others behind with a weaker system. Organizing that includes people with the least exit capability spreads the benefits more widely, in line with the Principle of Distributive Justice.`
       },
@@ -35,7 +35,7 @@ Collective exit also carries a justice benefit. Individual exit is easiest for t
 
 **Start with shared concerns, not ideology.** People join efforts that address problems they already feel. Leading with a worldview, including the vocabulary of Exodology itself, narrows the group to those who already agree. Leading with a shared concern, such as a rising bill or an unreliable service, brings together people with very different politics. The analysis can come later, and much of it can be developed together.
 
-**Build relationships before asking for commitment.** In many organizing traditions, especially the relational organizing associated with the Industrial Areas Foundation and taught widely by organizers and scholars such as Marshall Ganz, the basic unit of work is the one-to-one conversation: a meeting whose purpose is to learn what another person cares about and why, not to recruit them. Commitments made on the basis of real relationships tend to last; commitments extracted at a first meeting tend not to.
+**Build relationships before asking for commitment.** In many organizing traditions, especially the relational organizing associated with the Industrial Areas Foundation and taught widely by organizers and scholars such as Marshall Ganz, the basic unit of work is the one to one conversation: a meeting whose purpose is to learn what another person cares about and why, not to recruit them. Commitments made on the basis of real relationships tend to last; commitments extracted at a first meeting tend not to.
 
 **Move at the speed of trust.** The phrase, popularized by the writer and facilitator adrienne maree brown, captures a hard lesson. Organizers often want to move faster than the group is ready to. Pushing ahead produces plans that a few people own and many people resist. Trust is built through kept promises, honesty about uncertainty and fair treatment of disagreement, and it cannot be skipped.
 
@@ -50,7 +50,7 @@ An entry point is a concrete, widely felt problem that a collective alternative 
 The examples in the original list illustrate this:
 
 - **Utility rate increases** can open conversations about bulk purchasing, efficiency programs or, over time, community energy ownership.
-- **Food access gaps**, such as a neighborhood without an affordable grocery store, can lead to buying clubs, community gardens or a food co-op.
+- **Food access gaps**, such as a neighborhood without an affordable grocery store, can lead to buying clubs, community gardens or a food cooperative.
 - **Water concerns**, such as contamination or rising rates, can lead to testing programs, shared treatment or participation in how a water system is governed.
 
 The community assessment from earlier in this module is the natural source of candidate entry points: the dependency map shows where people are most exposed, and the asset map shows what they could build on. Choose entry points the community names, not ones the organizer prefers. "Connect Exodology to felt needs" means the framework serves the community's concerns, not the other way round.
@@ -63,7 +63,7 @@ Be honest about limits. A buying club does not end dependence on the food system
 
 **Graduated engagement** describes a path people can climb at their own pace. Someone first attends a meeting or event. Next they participate, by joining a discussion, a work day or a survey. Then they contribute, by taking on a task, offering a skill or investing money. Finally some lead, by taking responsibility for part of the effort and bringing others in. Organizers sometimes call this a ladder of engagement. Each step should be clearly available, and each person should be asked to take the next step, not to jump to the top.
 
-**Don't ask for large commitments before small ones.** A request to invest savings or sign a long-term agreement at a first meeting asks people to trust an effort they have not yet seen work. Small commitments let people test the group, and let the group test whether people follow through, before larger stakes are involved. This mirrors the vetting through small commitments described in the lesson on transition teams.
+**Don't ask for large commitments before small ones.** A request to invest savings or sign a long term agreement at a first meeting asks people to trust an effort they have not yet seen work. Small commitments let people test the group, and let the group test whether people follow through, before larger stakes are involved. This mirrors the vetting through small commitments described in the lesson on transition teams.
 
 **Celebrate small wins to build momentum.** The organizational psychologist Karl Weick argued that large problems are often better tackled as a series of concrete, achievable wins, which build confidence and attract allies. In organizing, a first bulk purchase, a repaired community building or a successful meeting with a utility are worth marking publicly. Momentum matters because, as economist Mancur Olson showed, each individual is tempted to let others do the work of collective action; visible progress makes participation feel worthwhile.
 
@@ -79,7 +79,7 @@ Commitment also has to be renewable. Leaders burn out, and an effort that depend
 
 **What comes after.** Once an alternative exists, the organizing task shifts from building to maintaining: governance, leadership succession and keeping membership open. The next two lessons, on cooperatives and commons, describe structures that help.
 
-**Duties to those who stay.** Not everyone will join. Residual duty asks organizers to keep on-ramps open, share what they learn, and avoid actions that leave non-participants with a weaker or more expensive system.`
+**Duties to those who stay.** Not everyone will join. Residual duty asks organizers to keep on ramps open, share what they learn, and avoid actions that leave nonparticipants with a weaker or more expensive system.`
       }
     ],
 

@@ -6,18 +6,18 @@ const lesson: ExpandedExodologyLesson = {
   duration: '15 min',
   type: 'instruction',
   content: {
-    introduction: `The Exodology Trinity represents the three interconnected competencies required for complete Exodology practice. Like a three-legged stool, removing any one leg causes the whole to fail. Understanding this structure helps learners see how the three learning paths connect and why all three are necessary for certification.
+    introduction: `The Exodology Trinity represents the three interconnected competencies required for complete Exodology practice. Like a three legged stool, removing any one leg causes the whole to fail. Understanding this structure helps learners see how the three learning paths connect and why all three are necessary for certification.
 
 A **competency** here means a combination of knowledge, practical skill and judgment that shows up in what a person can actually do, not just in what they can recite. The three competencies of the Trinity are **Literacy**, **Application** and **Stewardship**, and on Projxodus each one has its own learning path: Foundations, Applied and Strategic.
 
-A note on what "certification" means on this platform. Projxodus courses are free and non-credit. Completing a path (every lesson in it, plus a passed assessment for each module) earns a Projxodus certificate for that pillar: Exodological Literacy, Exodological Application or Exodological Stewardship. Holding all three earns the Master Exodologist recognition. These certificates record your learning on Projxodus. They are not academic credit, an accredited qualification or a professional licence. Exodology is a new discipline being established now, so treat a certificate as evidence of study, not as a credential that employers or institutions will necessarily recognize.
+A note on what "certification" means on this platform. Projxodus courses are free and noncredit. Completing a path (every lesson in it, plus a passed assessment for each module) earns a Projxodus certificate for that pillar: Exodological Literacy, Exodological Application or Exodological Stewardship. Holding all three earns the Master Exodologist recognition. These certificates record your learning on Projxodus. They are not academic credit, an accredited qualification or a professional licence. Exodology is a new discipline being established now, so treat a certificate as evidence of study, not as a credential that employers or institutions will necessarily recognize.
 
-The three-part structure is not unusual. Many fields distinguish between understanding a problem, being able to act on it, and being able to lead others through it. Medicine, for instance, separates scientific knowledge, clinical skill and the professional judgment needed to run a service. What this lesson offers is a way to see how the three fit together in the specific work of designing exits.`,
+The three part structure is not unusual. Many fields distinguish between understanding a problem, being able to act on it, and being able to lead others through it. Medicine, for instance, separates scientific knowledge, clinical skill and the professional judgment needed to run a service. What this lesson offers is a way to see how the three fit together in the specific work of designing exits.`,
 
     sections: [
       {
         title: 'Pillar One: Literacy',
-        content: `**Exodological Literacy** is the foundational competency—the ability to understand, analyze, and evaluate systems through an exit lens.
+        content: `**Exodological Literacy** is the foundational competency, the ability to understand, analyze, and evaluate systems through an exit lens.
 
 A literate exodologist can:
 - Recognize when systems are failing their stated purposes
@@ -34,11 +34,11 @@ That point leads to a practical test for the first item in the list. To judge wh
 
 The second item, telling reformable from unreformable systems, is harder than it sounds and should be approached with humility. Systems that look stuck sometimes change quickly when conditions shift, and systems that look healthy can be closer to a threshold than anyone realizes. A literate exodologist treats "unreformable" as a conclusion that needs evidence, such as repeated failed reform efforts, or incentives that reward the current failure, rather than as a starting assumption.
 
-**Worked example.** A tenant association is unhappy with a large landlord. Literacy questions: Has the association used voice (complaints, negotiation, local housing law)? What does the landlord actually gain from the current state of repairs? Are tenants staying because they want to, or because there is nowhere affordable to go? The answers decide whether the next step is organizing for reform, exploring a tenant-owned alternative, or both.`
+**Worked example.** A tenant association is unhappy with a large landlord. Literacy questions: Has the association used voice (complaints, negotiation, local housing law)? What does the landlord actually gain from the current state of repairs? Are tenants staying because they want to, or because there is nowhere affordable to go? The answers decide whether the next step is organizing for reform, exploring a tenant owned alternative, or both.`
       },
       {
         title: 'Pillar Two: Application',
-        content: `**Exodological Application** is the practical competency—the ability to design, build, and support exit-capable systems.
+        content: `**Exodological Application** is the practical competency, the ability to design, build, and support exit capable systems.
 
 An applied exodologist can:
 - Map dependencies and identify exit friction points
@@ -53,32 +53,32 @@ Two items in this list deserve plain explanations.
 
 A **dependency map** is a list, or a simple diagram, of what a household or community needs (water, food, heat, income, communication), where each comes from, and what each source in turn depends on. **Exit friction** is whatever makes leaving a particular dependency hard: cost, lack of skills, contracts, regulation, or the absence of any alternative nearby. Mapping both shows where effort is most worthwhile.
 
-A **hybrid system** keeps the existing arrangement running while a new one grows alongside it. A household might keep its grid connection while adding rooftop solar and a battery; a town might keep its supermarket while a food co-op builds up its membership. Hybrids are usually the realistic path, because few people can safely drop an essential service overnight. Rob Hopkins's The Transition Handbook (2008) describes community projects built in this gradual, parallel way.
+A **hybrid system** keeps the existing arrangement running while a new one grows alongside it. A household might keep its grid connection while adding rooftop solar and a battery; a town might keep its supermarket while a food cooperative builds up its membership. Hybrids are usually the realistic path, because few people can safely drop an essential service overnight. Rob Hopkins's The Transition Handbook (2008) describes community projects built in this gradual, parallel way.
 
-"Decentralized" deserves a caution too. Smaller and more local is not automatically better. Local systems can be less efficient, harder to maintain, or less fair than well-run large ones, and some services, such as hospitals and high-voltage grids, gain a great deal from scale. Good applied work compares options honestly instead of assuming the local option wins.
+"Decentralized" deserves a caution too. Smaller and more local is not automatically better. Local systems can be less efficient, harder to maintain, or less fair than well run large ones, and some services, such as hospitals and high voltage grids, gain a great deal from scale. Good applied work compares options honestly instead of assuming the local option wins.
 
 **Try it.** Choose one daily need, for example heating your home. Write down where it comes from, what that source depends on, and one realistic step that would reduce your dependence without leaving you worse off if the step fails. That is a miniature version of the applied work in this path.`
       },
       {
         title: 'Pillar Three: Stewardship',
-        content: `**Exodological Stewardship** is the leadership competency—the ability to guide large-scale transitions ethically and effectively.
+        content: `**Exodological Stewardship** is the leadership competency, the ability to guide large scale transitions ethically and effectively.
 
 A stewarding exodologist can:
 - Navigate policy and governance considerations
 - Address equity, justice, and access in transitions
 - Manage risk, backlash, and unintended consequences
-- Design exit-compatible institutions
+- Design exit compatible institutions
 - Maintain stability during mass transitions
 
 Without stewardship, individual exits remain isolated successes. Stewardship transforms personal transitions into systemic change.
 
 Stewardship is where exit meets the people who are not leaving. Every exit affects those who stay, and at scale those effects become a public matter. If many households leave a public water system, for example, the fixed costs of maintaining pipes are spread over fewer customers, and bills can rise for those who remain, who are often the households least able to leave. A steward plans for this in advance, for instance by supporting the public system while alternatives grow, or by designing alternatives that are open to everyone.
 
-Stewardship also means working with existing institutions rather than assuming they are obstacles. Transition research, such as Frank Geels's work on socio-technical transitions, shows that new practices usually begin in small protected spaces, or niches, and spread only when they connect with changes in the wider regime of rules, markets and infrastructure. Policy, regulation and public investment are often what turn a promising pilot into a widely available option. In that sense, reform and exit frequently work together: reform can make room for alternatives, and working alternatives can strengthen the case for reform.
+Stewardship also means working with existing institutions rather than assuming they are obstacles. Transition research, such as Frank Geels's work on socio technical transitions, shows that new practices usually begin in small protected spaces, or niches, and spread only when they connect with changes in the wider regime of rules, markets and infrastructure. Policy, regulation and public investment are often what turn a promising pilot into a widely available option. In that sense, reform and exit frequently work together: reform can make room for alternatives, and working alternatives can strengthen the case for reform.
 
-**Exit-compatible institutions** are institutions designed so that people can leave them without catastrophic loss, and so that the institution can adapt when they do. Portable pensions, the ability to switch utility providers while keeping service, and cooperative bylaws that set out how members can withdraw their share are all ordinary examples.
+**Exit compatible institutions** are institutions designed so that people can leave them without catastrophic loss, and so that the institution can adapt when they do. Portable pensions, the ability to switch utility providers while keeping service, and cooperative bylaws that set out how members can withdraw their share are all ordinary examples.
 
-**Worked example.** A region plans to close a coal-fired power plant. A stewardship approach asks: What happens to the workers and the local tax base? Who pays for cleanup? How will reliable electricity be maintained during the changeover? Who has a seat at the table? Getting the energy technology right is only part of the job.`
+**Worked example.** A region plans to close a coal fired power plant. A stewardship approach asks: What happens to the workers and the local tax base? Who pays for cleanup? How will reliable electricity be maintained during the changeover? Who has a seat at the table? Getting the energy technology right is only part of the job.`
       },
       {
         title: 'How the Pillars Connect',

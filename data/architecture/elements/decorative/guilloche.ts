@@ -60,7 +60,7 @@ export const GUILLOCHE: ArchitecturalElement = {
     { name: 'Ara Pacis', location: 'Rome, Italy', year: '13 to 9 BCE', description: 'Complex guilloche with acanthus scrolls' },
     { name: 'Arch of Constantine', location: 'Rome, Italy', year: '315 CE', description: 'Guilloche bands in frieze decoration' },
     { name: 'Basilica of San Vitale', location: 'Ravenna, Italy', year: '547 CE', description: 'Byzantine stylized guilloche in mosaic borders' },
-    { name: 'Library of Congress', location: 'Washington D.C., USA', year: '1897', description: 'Beaux Arts guilloche in ornamental plasterwork' },
+    { name: 'Library of Congress', location: 'Washington D.C., USA', year: '1897', description: 'Beaux-Arts guilloche in ornamental plasterwork' },
   ],
 
   confusionPairs: [

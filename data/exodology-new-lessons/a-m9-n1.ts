@@ -8,7 +8,7 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `The Exodology ethics guidelines ask practitioners to have qualified people check their work. Projxodus has no system for matching reviewers, so you arrange this yourself. In this exercise you will exchange the exit plan you drafted in the capstone with a peer, review theirs against the tools of the Applied path, and respond to the feedback you receive.
 
-Good peer review is specific, evidence-based and kind without being vague. Its purpose is to find the weaknesses in a plan before reality does: an unmapped dependency, a missing fallback, a group whose burden nobody considered. Treat the plan you review with care. It may describe a real household or community, so keep its details confidential and use them only for this exercise. If you cannot find a peer, ask a trusted friend to read your plan with the step 3 questions in hand, or review your own plan after setting it aside for a day, and say which route you took.`,
+Good peer review is specific, evidence based and kind without being vague. Its purpose is to find the weaknesses in a plan before reality does: an unmapped dependency, a missing fallback, a group whose burden nobody considered. Treat the plan you review with care. It may describe a real household or community, so keep its details confidential and use them only for this exercise. If you cannot find a peer, ask a trusted friend to read your plan with the step 3 questions in hand, or review your own plan after setting it aside for a day, and say which route you took.`,
     gameType: 'guided-exercise',
     steps: [
       {

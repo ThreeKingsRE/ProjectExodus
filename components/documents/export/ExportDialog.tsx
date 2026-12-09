@@ -49,7 +49,7 @@ const FORMAT_INFO: Record<
   md: {
     label: 'Markdown',
     icon: <FileCode className="w-5 h-5" />,
-    description: 'Plain text with formatting - best for developers',
+    description: 'Plain text with formatting, best for developers',
   },
   txt: {
     label: 'Plain Text',

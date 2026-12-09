@@ -6,11 +6,11 @@ const lesson: NewExodologyLesson = {
   duration: '20 min',
   type: 'instruction',
   content: {
-    introduction: `Rainwater harvesting is the most widely applicable water alternative, which is why Water System Alternatives described it as "universally applicable but volume-limited". Almost every building has a roof, and almost every place receives some rain. Collecting it is an old practice found in many cultures, and modern materials have made it easier to do safely at household and community scale.
+    introduction: `Rainwater harvesting is the most widely applicable water alternative, which is why Water System Alternatives described it as "universally applicable but volume limited". Almost every building has a roof, and almost every place receives some rain. Collecting it is an old practice found in many cultures, and modern materials have made it easier to do safely at household and community scale.
 
 From an Exodological perspective, a rainwater system is a **parallel system** for water: it operates now, meeting real needs, while the mains continues to run. Designed well, it reduces demand on the public supply, provides a buffer during outages and droughts, and builds the practical skills a community needs for greater water autonomy. Designed poorly, it breeds mosquitoes, grows bacteria, runs dry when most needed, and can make people ill.
 
-This lesson walks through the design of a rainwater system as a chain of four parts (catchment, conveyance, storage and treatment) and then turns to sizing, community-scale systems, and the legal and ethical questions harvesting raises. The figures here are illustrative; the Water System Calculator later in the module will let you size a system for your own conditions.`,
+This lesson walks through the design of a rainwater system as a chain of four parts (catchment, conveyance, storage and treatment) and then turns to sizing, community scale systems, and the legal and ethical questions harvesting raises. The figures here are illustrative; the Water System Calculator later in the module will let you size a system for your own conditions.`,
 
     sections: [
       {
@@ -19,11 +19,11 @@ This lesson walks through the design of a rainwater system as a chain of four pa
 
 **Good catchment surfaces** are smooth, hard and inert: metal roofing with suitable coatings, glazed tiles and some membrane roofs. They shed water efficiently and do not leach much into it.
 
-**Problem surfaces** include roofs with lead flashing or lead-based paint, treated timber, old asbestos-cement sheets, bitumen or tar products that leach hydrocarbons, and surfaces under overhanging trees that drop leaves and attract birds. Water from these may still be usable for irrigation, but not as a source of drinking water without careful assessment.
+**Problem surfaces** include roofs with lead flashing or lead based paint, treated timber, old asbestos cement sheets, bitumen or tar products that leach hydrocarbons, and surfaces under overhanging trees that drop leaves and attract birds. Water from these may still be usable for irrigation, but not as a source of drinking water without careful assessment.
 
 **Conveyance** carries water from catchment to storage: gutters, downpipes and pipes. Design points include:
 - Gutter guards or leaf screens to keep coarse debris out
-- A **first-flush diverter** that sends the first portion of each rainfall, which carries most of the dust, droppings and debris from the roof, to waste before water reaches the tank
+- A **first flush diverter** that sends the first portion of each rainfall, which carries most of the dust, droppings and debris from the roof, to waste before water reaches the tank
 - Pipes sized for heavy rain so that gutters do not overflow
 - Materials rated for potable water where the water will be drunk
 
@@ -33,7 +33,7 @@ Most contamination in rainwater systems enters at the catchment. Keeping it clea
         title: 'Storage Design',
         content: `Storage is usually the most expensive part of a rainwater system and the one that determines how much exit capability it actually provides. Rain arrives in pulses; demand is steady. The tank bridges the gap.
 
-**Materials**: Common options include polyethylene, steel with food-grade liners, ferrocement, concrete and fibreglass. Each has trade-offs in cost, lifespan, ease of repair and suitability for local skills. Ferrocement, for example, can be built with local labor, which may matter more for a community than the lowest purchase price.
+**Materials**: Common options include polyethylene, steel with food grade liners, ferrocement, concrete and fibreglass. Each has trade offs in cost, lifespan, ease of repair and suitability for local skills. Ferrocement, for example, can be built with local labor, which may matter more for a community than the lowest purchase price.
 
 **Placement**: Tanks are heavy when full (one cubic meter of water weighs about a ton), so foundations must be designed for the load. Raised tanks provide gravity pressure; buried tanks save space and keep water cooler but are harder to inspect.
 
@@ -44,18 +44,18 @@ Most contamination in rainwater systems enters at the catchment. Keeping it clea
 - Draw water from just above the bottom, not from the sludge layer
 - Provide an overflow that discharges safely away from foundations
 
-**Redundancy**: Two smaller tanks can be safer than one large one, because one can be cleaned or repaired while the other stays in service. This is a small-scale example of designing for resilience rather than optimization.`
+**Redundancy**: Two smaller tanks can be safer than one large one, because one can be cleaned or repaired while the other stays in service. This is a small scale example of designing for resilience rather than optimization.`
       },
       {
         title: 'Treatment for Different Uses',
         content: `Treatment should match the intended use, following the water need tiers introduced in the previous lesson.
 
-**Irrigation and toilet flushing**: Usually require only screening and a first-flush diverter. This is the lowest-risk place to begin and often the best first stage of a soft exodus from mains water.
+**Irrigation and toilet flushing**: Usually require only screening and a first flush diverter. This is the lowest risk place to begin and often the best first stage of a soft exodus from mains water.
 
-**Washing and bathing**: Benefit from sediment filtration and a well-maintained tank. Local health guidance varies, and some jurisdictions require disinfection for any indoor use.
+**Washing and bathing**: Benefit from sediment filtration and a well maintained tank. Local health guidance varies, and some jurisdictions require disinfection for any indoor use.
 
-**Drinking and cooking**: Require a **multi-barrier** design, the approach recommended in public health practice, in which several independent steps each reduce risk:
-1. A clean catchment and first-flush diversion
+**Drinking and cooking**: Require a **multibarrier** design, the approach recommended in public health practice, in which several independent steps each reduce risk:
+1. A clean catchment and first flush diversion
 2. Settling in a protected tank
 3. Filtration to remove particles (for example sediment and then finer cartridge or ceramic filters)
 4. Disinfection, commonly ultraviolet light, chlorination or boiling, to inactivate pathogens
@@ -64,13 +64,13 @@ Some households also use activated carbon to improve taste and reduce certain ch
       },
       {
         title: 'Sizing a Rainwater System',
-        content: `Sizing starts from a simple relationship: **one millimeter of rain falling on one square meter of catchment yields about one liter of water**. Real systems collect less, because of evaporation, splash and first-flush losses, so designers multiply by a runoff coefficient, often in the range of 0.8 to 0.9 for smooth roofs.
+        content: `Sizing starts from a simple relationship: **one millimeter of rain falling on one square meter of catchment yields about one liter of water**. Real systems collect less, because of evaporation, splash and first flush losses, so designers multiply by a runoff coefficient, often in the range of 0.8 to 0.9 for smooth roofs.
 
 Potential annual yield (liters) is roughly: **catchment area (m²) × annual rainfall (mm) × runoff coefficient**.
 
 A hypothetical example: a 100 m² metal roof in a place with 600 mm of rain per year and a coefficient of 0.85 could yield about 51,000 liters a year. A household of three using 5 liters per person per day for drinking and cooking needs about 5,500 liters a year, so the roof can comfortably cover potable needs. Covering all household use at, say, 100 liters per person per day would need over 100,000 liters, far beyond what this roof provides.
 
-**Annual totals hide the real constraint.** If most rain falls in a few months, storage must carry the household through the dry season. The tank size needed depends on the longest dry spell you plan for and the daily demand you intend to cover. This is a stock-and-flow problem: inflows arrive in pulses, outflows are steady, and the tank must never empty when it matters.
+**Annual totals hide the real constraint.** If most rain falls in a few months, storage must carry the household through the dry season. The tank size needed depends on the longest dry spell you plan for and the daily demand you intend to cover. This is a stock and flow problem: inflows arrive in pulses, outflows are steady, and the tank must never empty when it matters.
 
 The practical lesson is to decide which tiers of need the system will cover, size for the dry season rather than the yearly average, and reduce demand before adding storage.`
       },
@@ -89,7 +89,7 @@ The practical lesson is to decide which tiers of need the system will cover, siz
 - Rules are needed for allocation during dry periods
 - Contamination of a shared tank affects everyone at once, raising the stakes of maintenance
 
-Rainwater harvesting at community scale has a long history in water-scarce regions. In parts of India, for example, traditional systems of tanks and ponds that capture monsoon rain have been studied and, in some places, revived by local organizations. You do not need to copy a specific model; the transferable point is that shared storage brings governance questions with it, which are the subject of the final lesson in this module.
+Rainwater harvesting at community scale has a long history in water scarce regions. In parts of India, for example, traditional systems of tanks and ponds that capture monsoon rain have been studied and, in some places, revived by local organizations. You do not need to copy a specific model; the transferable point is that shared storage brings governance questions with it, which are the subject of the final lesson in this module.
 
 From an Exodological perspective, community systems also address the lifeboat problem: they extend water autonomy to people who could not build it alone.`
       },
@@ -97,9 +97,9 @@ From an Exodological perspective, community systems also address the lifeboat pr
         title: 'Legal, Ecological and Ethical Considerations',
         content: `Harvesting rain looks like an unambiguously good act, but it carries considerations that a careful practitioner should check.
 
-**Legal rules**: In most places rooftop harvesting is legal and often encouraged, but some jurisdictions regulate it, especially where water rights are allocated by law. Some states in the western United States, for example, have historically limited rainwater capture because of downstream water rights, and have since relaxed those limits to different degrees. Building, plumbing and health codes often govern tank installation, cross-connections with mains plumbing, and indoor use. Check before you build.
+**Legal rules**: In most places rooftop harvesting is legal and often encouraged, but some jurisdictions regulate it, especially where water rights are allocated by law. Some states in the western United States, for example, have historically limited rainwater capture because of downstream water rights, and have since relaxed those limits to different degrees. Building, plumbing and health codes often govern tank installation, cross connections with mains plumbing, and indoor use. Check before you build.
 
-**Cross-connection risk**: A rainwater system must never be able to flow back into the public supply. Backflow prevention protects everyone else who depends on the mains, an obligation that follows directly from residual duty.
+**Cross connection risk**: A rainwater system must never be able to flow back into the public supply. Backflow prevention protects everyone else who depends on the mains, an obligation that follows directly from residual duty.
 
 **Ecological effects**: At a single household, the effect on streams and groundwater is small. At catchment scale, very widespread harvesting could change how much water reaches rivers or recharges aquifers. In many urban areas, by contrast, capturing roof runoff reduces stormwater flooding and pollution. The effect depends on place, and is worth considering when promoting harvesting at scale.
 

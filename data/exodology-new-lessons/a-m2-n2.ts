@@ -10,12 +10,12 @@ const lesson: NewExodologyLesson = {
 
 For Exodology this is not a secondary, logistical concern. If a parallel food system serves mainly those who were already well fed, it has reproduced the **lifeboat problem**: exit for the privileged, with everyone else left more dependent on a system that may be weakened by their departure. The **principle of distributive justice** asks who gains and who loses; distribution design is where that question becomes concrete.
 
-This lesson explains why availability is not the same as access, sets out the dimensions of access a design must address, and describes practical approaches to distribution, affordability and inclusion, along with the trade-offs each involves.`,
+This lesson explains why availability is not the same as access, sets out the dimensions of access a design must address, and describes practical approaches to distribution, affordability and inclusion, along with the trade offs each involves.`,
 
     sections: [
       {
         title: 'Availability Is Not Access',
-        content: `Economist **Amartya Sen** transformed the study of famine by showing that hunger often results not from a lack of food in a region, but from people losing the ability to obtain it. In his analysis of several twentieth-century famines, including the Bengal famine of 1943, he argued that large-scale starvation occurred without a correspondingly large fall in overall food availability. What collapsed was people's **entitlements**: the wages, prices, ownership and social arrangements through which they could command food.
+        content: `Economist **Amartya Sen** transformed the study of famine by showing that hunger often results not from a lack of food in a region, but from people losing the ability to obtain it. In his analysis of several twentieth century famines, including the Bengal famine of 1943, he argued that large scale starvation occurred without a correspondingly large fall in overall food availability. What collapsed was people's **entitlements**: the wages, prices, ownership and social arrangements through which they could command food.
 
 This insight is central to distribution design. A decentralized food system can raise the amount of food produced locally and still leave some households hungry if they cannot afford it, cannot reach it, or are excluded from the arrangements through which it is shared.
 
@@ -61,18 +61,18 @@ Each channel suits different households. CSA schemes give farmers financial secu
 
 Approaches that alternative food initiatives have used include:
 
-- **Sliding-scale or solidarity pricing**, where members who can pay more cross-subsidize those who cannot
+- **Sliding scale or solidarity pricing**, where members who can pay more cross subsidize those who cannot
 - **Flexible payment terms**, such as weekly or monthly instalments instead of a single advance payment
 - **Accepting public food benefits** where these exist, and taking part in programs in several countries that match the value of benefits spent on fresh produce
-- **Work-for-share arrangements**, where labor substitutes for some of the cost, with care that this does not exclude people with caring duties or disabilities
+- **Work for share arrangements**, where labor substitutes for some of the cost, with care that this does not exclude people with caring duties or disabilities
 - **Public procurement**, such as school or hospital meals sourced from local producers, which spreads costs through public budgets and reaches people regardless of income
-- **Community kitchens and shared meals**, which lower per-person cost and build social ties
+- **Community kitchens and shared meals**, which lower per person cost and build social ties
 
-Each has trade-offs. Cross-subsidy depends on enough better-off members; benefit schemes depend on public policy that may change; public procurement brings administrative requirements small producers may struggle to meet. Transparency about these trade-offs, and about who pays, is part of the commitment to intellectual honesty.`
+Each has trade offs. Cross subsidy depends on enough better off members; benefit schemes depend on public policy that may change; public procurement brings administrative requirements small producers may struggle to meet. Transparency about these trade offs, and about who pays, is part of the commitment to intellectual honesty.`
       },
       {
         title: 'Designing for Inclusion and Dignity',
-        content: `Affordable food can still be inaccessible if people feel unwelcome or have no say. Anti-hunger advocate **Mark Winne**, drawing on decades of work in Hartford, Connecticut, criticized both the tendency of alternative food movements to serve mainly affluent customers and the growth of emergency food provision as a permanent substitute for fair access. His work highlights the need to design inclusion in from the start.
+        content: `Affordable food can still be inaccessible if people feel unwelcome or have no say. Antihunger advocate **Mark Winne**, drawing on decades of work in Hartford, Connecticut, criticized both the tendency of alternative food movements to serve mainly affluent customers and the growth of emergency food provision as a permanent substitute for fair access. His work highlights the need to design inclusion in from the start.
 
 Practical design questions include:
 
@@ -86,19 +86,19 @@ Practical design questions include:
 
 5. **Does governance reflect membership?** Cooperatives and food councils whose boards look nothing like their members tend to drift toward the priorities of those who govern.
 
-Inclusion is not only an ethical add-on. A system used by a broad cross-section of a community has more members, more political support and more resilience than one confined to a niche.`
+Inclusion is not only an ethical add on. A system used by a broad cross section of a community has more members, more political support and more resilience than one confined to a niche.`
       },
       {
         title: 'Distribution Under Stress and Duties to Those Who Stay',
         content: `A decentralized food system proves its worth when the dominant system is disrupted. That is also when distribution decisions become hardest.
 
-**Agree allocation rules in advance.** If supply falls short, who receives food first? Deciding this during a crisis invites conflict and favors the well connected. Rules agreed beforehand, through an inclusive process, are more likely to be fair and accepted. The ethics guidelines advise that when trade-offs are unavoidable, priority goes to those with less power.
+**Agree allocation rules in advance.** If supply falls short, who receives food first? Deciding this during a crisis invites conflict and favors the well connected. Rules agreed beforehand, through an inclusive process, are more likely to be fair and accepted. The ethics guidelines advise that when trade offs are unavoidable, priority goes to those with less power.
 
 **Coordinate with existing safety nets.** Food banks, public assistance and emergency services remain essential. A parallel food system should connect to them, not compete with them or undermine their support.
 
 **Avoid weakening what others depend on.** If an alternative draws enough custom away from a local shop that it closes, neighbors who relied on that shop may lose access. This is residual duty in practice: considering the effects of exit on those who remain in the existing system.
 
-**Keep on-ramps open.** Distribution design should make it easy for newcomers to join, including those who arrive in a crisis without having contributed beforehand. A system that closes its doors when demand rises is a lifeboat, not an alternative.
+**Keep on ramps open.** Distribution design should make it easy for newcomers to join, including those who arrive in a crisis without having contributed beforehand. A system that closes its doors when demand rises is a lifeboat, not an alternative.
 
 Fair distribution is ultimately what distinguishes a managed, ethical food transition from a scramble in which those with resources exit and others are left behind.`
       }

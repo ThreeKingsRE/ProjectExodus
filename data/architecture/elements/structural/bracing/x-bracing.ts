@@ -59,7 +59,7 @@ export const X_BRACING: ArchitecturalElement = {
     { name: 'Eiffel Tower', location: 'Paris, France', year: '1889', description: 'Iconic use of X bracing throughout structure' },
     { name: 'Forth Bridge', location: 'Scotland', year: '1890', description: 'Cantilever railway bridge with prominent X bracing' },
     { name: 'Centre Pompidou', location: 'Paris, France', year: '1977', description: 'Exposed X bracing as architectural feature' },
-    { name: 'John Hancock Center', location: 'Chicago, USA', year: '1969', description: 'Giant X-bracing visible on exterior' },
+    { name: 'John Hancock Center', location: 'Chicago, USA', year: '1969', description: 'Giant X bracing visible on exterior' },
   ],
 
   confusionPairs: [

@@ -63,7 +63,7 @@ export const METRO_ENTRANCE: ArchitecturalElement = {
     { name: 'Abbesses Station Édicule', location: 'Paris, France', year: '1912', description: 'The other complete pavilion, originally at Hôtel de Ville, relocated to Abbesses in 1974' },
     { name: 'Châtelet Station Entrance', location: 'Paris, France', year: '1900', description: 'Example of medium type entrance with characteristic railings and "Métropolitain" signage' },
     { name: 'Saint-Michel Station', location: 'Paris, France', year: '1900', description: 'Restored entrance demonstrating Guimard\'s organic ironwork and integrated lighting' },
-    { name: 'Palais Royal - Musée du Louvre', location: 'Paris, France', year: '1900', description: 'Restored entrance with characteristic whiplash curves and botanical forms' },
+    { name: 'Palais Royal, Musée du Louvre', location: 'Paris, France', year: '1900', description: 'Restored entrance with characteristic whiplash curves and botanical forms' },
   ],
 
   confusionPairs: [

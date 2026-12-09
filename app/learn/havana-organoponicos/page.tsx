@@ -570,7 +570,7 @@ export default function HavanaOrganoponicosPage() {
                   url: "https://use.metropolis.org/case-studies/food-security-through-urban-agriculture-in-havana-cuba"
                 },
                 {
-                  title: "Urban Farm-Fed Cities: Lessons from Cuba's Organopónicos",
+                  title: "Urban Farm Fed Cities: Lessons from Cuba's Organopónicos",
                   author: "SAGE Magazine",
                   organization: "SAGE Magazine",
                   year: 2018,

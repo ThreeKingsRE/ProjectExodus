@@ -56,7 +56,7 @@ The last question is important. Regulatory arbitrage, exploiting gaps between ru
 
 Several tools are widely used:
 
-**Formal participation.** Many regulatory systems invite public comment on proposed rules, hold consultations, or allow petitions for rule changes. Well-evidenced submissions from practitioners are often more influential than expected.
+**Formal participation.** Many regulatory systems invite public comment on proposed rules, hold consultations, or allow petitions for rule changes. Well evidenced submissions from practitioners are often more influential than expected.
 
 **Pilots and sandboxes.** Some regulators run controlled experiments that let new approaches operate under supervision. The United Kingdom's financial regulator, for example, launched a regulatory sandbox in 2016, and similar schemes exist in several countries and sectors. Pilots create evidence and relationships at the same time.
 

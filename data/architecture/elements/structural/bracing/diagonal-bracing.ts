@@ -57,7 +57,7 @@ export const DIAGONAL_BRACING: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Traditional Timber Barns', location: 'Global', year: 'Historic', description: 'Visible diagonal bracing in agricultural structures' },
-    { name: 'Half-Timbered Houses', location: 'Europe', year: 'Medieval', description: 'Decorative and structural diagonal members' },
+    { name: 'Half Timbered Houses', location: 'Europe', year: 'Medieval', description: 'Decorative and structural diagonal members' },
     { name: 'Home Insurance Building', location: 'Chicago, USA', year: '1885', description: 'Early skyscraper using diagonal wind bracing' },
     { name: 'Industrial Steel Frames', location: 'Global', year: '1900s-present', description: 'Common in warehouse and factory construction' },
   ],

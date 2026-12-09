@@ -287,7 +287,7 @@ export const trussTypesComparison: ComparisonSet = {
     question: 'Match each description to the correct truss type',
     items: [
       { id: 'tension-diagonals', text: 'Diagonals in tension, slope toward center', correctElementId: 'pratt-truss' },
-      { id: 'compression-diagonals', text: 'Diagonals in compression - slope away from center', correctElementId: 'howe-truss' },
+      { id: 'compression-diagonals', text: 'Diagonals in compression, slope away from center', correctElementId: 'howe-truss' },
       { id: 'no-verticals', text: 'Equilateral triangles, no vertical members', correctElementId: 'warren-truss' },
       { id: 'single-post', text: 'Simplest form, single central vertical post', correctElementId: 'king-post-truss' },
     ],
@@ -445,7 +445,7 @@ export const loadTypesComparison: ComparisonSet = {
       name: 'Dead Load',
       component: DeadLoadSVG,
       views: [
-        { id: 'realistic', label: 'Realistic', description: 'Building cross-section showing self-weight', component: DeadLoadSVG },
+        { id: 'realistic', label: 'Realistic', description: 'Building cross section showing self weight', component: DeadLoadSVG },
         { id: 'symbolic', label: 'Symbolic', description: 'Simple icon representation', component: DeadLoadSymbolicSVG },
         { id: 'effect', label: 'Effect', description: 'Structural deformation under load', component: DeadLoadEffectSVG },
       ],
@@ -741,7 +741,7 @@ export const advancedTrussComparison: ComparisonSet = {
   matchingGame: {
     question: 'Match each description to the correct truss',
     items: [
-      { id: 'curved-top', text: 'Curved top chord - arch efficiency', correctElementId: 'bowstring-truss' },
+      { id: 'curved-top', text: 'Curved top chord, arch efficiency', correctElementId: 'bowstring-truss' },
       { id: 'no-diagonals', text: 'No diagonals, rectangular openings only', correctElementId: 'vierendeel-truss' },
       { id: 'w-pattern', text: 'W pattern subdivided web members', correctElementId: 'fink-truss' },
       { id: 'dense-mesh', text: 'Dense overlapping diagonal mesh', correctElementId: 'lattice-truss' },
@@ -825,7 +825,7 @@ export const advancedFoundationsComparison: ComparisonSet = {
   matchingGame: {
     question: 'Match each foundation to its key feature',
     items: [
-      { id: 'no-vibration', text: 'Drilled in place - no vibration', correctElementId: 'bored-pile' },
+      { id: 'no-vibration', text: 'Drilled in place, no vibration', correctElementId: 'bored-pile' },
       { id: 'continuous-wall', text: 'Continuous footing under walls', correctElementId: 'strip-footing' },
       { id: 'multi-column', text: 'One footing for multiple columns', correctElementId: 'combined-footing' },
       { id: 'weight-balance', text: 'Excavation weight balances building', correctElementId: 'floating-foundation' },

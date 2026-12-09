@@ -114,7 +114,7 @@ export function FocusMode({
               size="sm"
               variant={typewriterMode ? 'primary' : 'ghost'}
               onClick={() => setTypewriterMode(!typewriterMode)}
-              title="Typewriter Mode - Keep cursor centered"
+              title="Typewriter Mode, Keep cursor centered"
               className="h-7 px-2 text-xs gap-1"
             >
               <Pencil className="w-3 h-3" />

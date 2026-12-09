@@ -421,7 +421,7 @@ export const caseStudies: CaseStudy[] = [
     implications: 'Rotterdam demonstrates that proactive, anticipatory system transitions are possible when supported by credible risk assessments, political leadership, and innovative solutions that provide cobenefits. The case offers Exodological insights into how transitions can be initiated before crisis, the role of knowledge institutions in supporting change, and the importance of making adaptation visible and valuable beyond its primary function. It also illustrates the longer timescales and different dynamics of planned versus crisis driven transitions.',
     references: [
       { title: 'Rotterdam Climate Change Adaptation Strategy', author: 'City of Rotterdam', year: 2013, type: 'Report' },
-      { title: 'Adaptation to Climate Change-Related Risks in Dutch Urban Areas: Stimuli and Barriers', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
+      { title: 'Adaptation to Climate Change Related Risks in Dutch Urban Areas: Stimuli and Barriers', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
       { title: 'Climate Adaptation and Flood Risk in Coastal Cities', author: 'Aerts et al.', year: 2012, type: 'Book' }
     ]
   },

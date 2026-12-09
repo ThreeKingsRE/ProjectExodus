@@ -59,7 +59,7 @@ export const ROOF_GARDEN: ArchitecturalElement = {
     { name: 'Villa Savoye', location: 'Poissy, France', year: '1929-1931', description: 'Le Corbusier\'s iconic roof garden as part of Five Points demonstration' },
     { name: 'Unité d\'Habitation', location: 'Marseille, France', year: '1947-1952', description: 'Le Corbusier\'s rooftop with sculptural elements, running track, and nursery' },
     { name: 'Rockefeller Center', location: 'New York City, USA', year: '1933-1939', description: 'Famous Art Deco roof gardens above the city' },
-    { name: 'California Academy of Sciences', location: 'San Francisco, USA', year: '2008', description: 'Renzo Piano\'s 2.5-acre living roof with native plants' },
+    { name: 'California Academy of Sciences', location: 'San Francisco, USA', year: '2008', description: 'Renzo Piano\'s 2.5 acre living roof with native plants' },
     { name: 'ACROS Fukuoka Prefectural Hall', location: 'Fukuoka, Japan', year: '1995', description: 'Emilio Ambasz\'s stepped roof garden integrating building with park' },
   ],
 

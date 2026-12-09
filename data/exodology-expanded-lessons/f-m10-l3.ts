@@ -20,9 +20,9 @@ The key distinction is between staying by default and staying by choice. Inertia
 Each condition describes a situation in which a person's presence adds something that their absence would remove:
 
 - **When you have power to affect change.** Power can be formal, such as a vote, a budget or a management role, or informal, such as expertise, trust and relationships. Someone with real leverage inside a system can sometimes achieve more by staying than by leaving.
-- **When your presence protects others.** A union representative, a teacher, a doctor or a long-standing community member may shield others from harm simply by being there, watching and speaking up.
+- **When your presence protects others.** A union representative, a teacher, a doctor or a long standing community member may shield others from harm simply by being there, watching and speaking up.
 - **When exit would validate abandonment.** If a system's leaders hope critics will leave, departure can give them what they want. Staying can signal that those affected will not simply go away.
-- **When reform is genuinely possible.** The signs of viable reform from the lesson on premature exit apply here: real decision-making power, resources, open leadership, structures that have not calcified and time to act.
+- **When reform is genuinely possible.** The signs of viable reform from the lesson on premature exit apply here: real decision making power, resources, open leadership, structures that have not calcified and time to act.
 
 Albert Hirschman described this choice in terms of exit and voice. Voice, the attempt to change a system from within by speaking up, organizing or protesting, depends on people staying long enough to use it. Hirschman also argued that loyalty can hold exit at bay and so make voice possible. Strategic staying is a decision to use voice while it can still work.`
       },
@@ -36,7 +36,7 @@ These four practices turn staying from a default into a strategy:
 
 2. **Set conditions for exit.** Decide in advance what would make you leave, such as a reform that fails to pass by a certain date, a line the system crosses or a cost to your health that becomes too high. Conditions set in calm times are easier to honor than decisions made under pressure.
 
-3. **Build power while inside.** Voice is more effective when it is organized. Community organizers have long stressed that change comes from building relationships, forming groups and acting together rather than from individual complaint. Saul Alinsky's work on community organizing is one well-known account of this approach.
+3. **Build power while inside.** Voice is more effective when it is organized. Community organizers have long stressed that change comes from building relationships, forming groups and acting together rather than from individual complaint. Saul Alinsky's work on community organizing is one well known account of this approach.
 
 4. **Create exit options even while staying.** Keep skills current, maintain savings, build relationships outside the system and support the development of parallel systems. Having a credible exit option also strengthens voice: those in charge are more likely to listen to people who could leave.
 
@@ -60,7 +60,7 @@ This duty has limits. Module 8 noted that you cannot save everyone, that your ow
 
 Strategic staying needs an end condition, otherwise it slowly becomes the inertia it was meant to replace.
 
-- **Set benchmarks.** Concrete, time-bound markers, such as a policy change, a vote, a budget decision or a measurable improvement, let you judge progress honestly.
+- **Set benchmarks.** Concrete, time bound markers, such as a policy change, a vote, a budget decision or a measurable improvement, let you judge progress honestly.
 - **Recognize when reform has failed.** The reform exhaustion signals from Module 2 are a useful checklist: repeated reforms that do not address core problems, rising effort for falling results, problems that return and active undermining by those who benefit from the system.
 - **Exit before burnout makes exit impossible.** Psychologists Christina Maslach and Michael Leiter describe burnout as a response to chronic workplace stress marked by exhaustion, cynicism and a reduced sense of effectiveness. Someone in that state may lack the energy, health or clarity to plan a good exit, and may end up in the reactive flight described in the previous lesson.
 
@@ -68,7 +68,7 @@ Leaving after a serious attempt at reform is not failure. The knowledge, relatio
       },
       {
         title: 'Implications for Exit',
-        content: `The stay-and-fight option changes how exit decisions are framed. The question is not simply "leave or stay?" but "what is my presence worth here, for how long and on what terms?"
+        content: `The stay and fight option changes how exit decisions are framed. The question is not simply "leave or stay?" but "what is my presence worth here, for how long and on what terms?"
 
 A practical approach combines the elements above:
 

@@ -15,7 +15,7 @@ A transition team can be a few households sharing a garden, the organizing commi
     sections: [
       {
         title: 'Team Composition',
-        content: `Skills needed: technical, financial, social, emotional. Roles: builders, connectors, sustainers. Diversity of perspective improves problem-solving.
+        content: `Skills needed: technical, financial, social, emotional. Roles: builders, connectors, sustainers. Diversity of perspective improves problem solving.
 
 **Skills.** Each of the four skill areas covers a different part of the work:
 
@@ -46,11 +46,11 @@ Formation should also be open. Teams formed only from existing networks can unin
       },
       {
         title: 'Team Dynamics',
-        content: `Clear communication norms. Decision-making processes. Conflict resolution methods. Burnout prevention. Teams that last are intentionally maintained.
+        content: `Clear communication norms. Decision making processes. Conflict resolution methods. Burnout prevention. Teams that last are intentionally maintained.
 
 **Clear communication norms** answer practical questions: how information is shared, how quickly people are expected to respond, which decisions must be discussed in meetings, and how members raise concerns. Writing these down prevents many misunderstandings. The organizational scholar Amy Edmondson uses the term psychological safety for a shared belief that it is safe to speak up with questions, concerns or mistakes. Her research found that teams with higher psychological safety report problems earlier and learn faster, which matters greatly in transitions, where early warnings prevent larger failures.
 
-**Decision-making processes** should be agreed before contested decisions arise. A team needs to know which decisions belong to everyone, which to an elected group and which to the people doing the work, and what method is used: consensus, voting or delegated authority. Each has trade-offs. Consensus builds commitment but can be slow and can give a single person a veto; voting is faster but can leave a minority feeling excluded.
+**Decision making processes** should be agreed before contested decisions arise. A team needs to know which decisions belong to everyone, which to an elected group and which to the people doing the work, and what method is used: consensus, voting or delegated authority. Each has trade offs. Consensus builds commitment but can be slow and can give a single person a veto; voting is faster but can leave a minority feeling excluded.
 
 **Conflict resolution methods** give a team a known path when disagreements become personal or persistent, from direct conversation to mediation. The next lesson, on conflict and resilience, covers these methods in detail; the point here is that a team should choose its methods while relations are good.
 
@@ -70,7 +70,7 @@ A single team, however strong, has limited skills, money and time. Connections t
 
 **Share learning across groups.** The education researcher Etienne Wenger described communities of practice: groups of people who share a concern and learn from each other through regular interaction. Teams working on similar exits can form such communities, sharing designs, failures and solutions so that each group does not have to rediscover everything alone. Honest sharing of failures is especially valuable, since failures are often the most useful lessons and the least often reported.
 
-Networks also carry responsibilities. Larger, better-resourced teams can support smaller ones, and successful teams can help those still starting. Sharing learning openly, within appropriate ethical bounds, reflects the Charter's commitment to sharing knowledge and collaborating across boundaries.`
+Networks also carry responsibilities. Larger, better resourced teams can support smaller ones, and successful teams can help those still starting. Sharing learning openly, within appropriate ethical bounds, reflects the Charter's commitment to sharing knowledge and collaborating across boundaries.`
       },
       {
         title: 'Teams and Ethical Exit',

@@ -57,7 +57,7 @@ export const PLINTH: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'Parthenon Stylobate', location: 'Athens, Greece', year: '447 to 432 BCE', description: 'Three-stepped plinth platform for Doric columns' },
+    { name: 'Parthenon Stylobate', location: 'Athens, Greece', year: '447 to 432 BCE', description: 'Three stepped plinth platform for Doric columns' },
     { name: 'Palazzo Rucellai', location: 'Florence, Italy', year: '1446-1451', description: 'Rusticated stone plinth course by Alberti' },
     { name: 'British Museum', location: 'London, England', year: '1823-1852', description: 'Monumental plinth supporting Ionic colonnade' },
     { name: 'National Gallery of Art', location: 'Washington D.C., USA', year: '1941', description: 'Neoclassical building with prominent marble plinth' },

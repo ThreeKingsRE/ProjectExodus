@@ -57,7 +57,7 @@ export const HANDRAIL: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'Tulip Stairs Handrail', location: 'Queen\'s House, London', year: '1635', description: 'First geometric self-supporting stair in Britain with wrought iron rail' },
+    { name: 'Tulip Stairs Handrail', location: 'Queen\'s House, London', year: '1635', description: 'First geometric self supporting stair in Britain with wrought iron rail' },
     { name: 'Barcelona Pavilion', location: 'Barcelona, Spain', year: '1929', description: 'Mies van der Rohe\'s minimal chrome plated handrail' },
     { name: 'Guggenheim Museum', location: 'New York City, USA', year: '1959', description: 'Continuous rail along Wright\'s spiral ramp' },
     { name: 'Apple Store Glass Stair', location: 'Various locations', year: '2000s', description: 'Structural glass balustrade with minimal stainless handrail' },

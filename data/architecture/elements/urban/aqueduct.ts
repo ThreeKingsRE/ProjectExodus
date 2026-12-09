@@ -60,7 +60,7 @@ export const AQUEDUCT: ArchitecturalElement = {
     { name: 'Pont du Gard', location: 'Nîmes, France', year: '1st century CE', description: 'Three tiered Roman aqueduct, 49m tall, UNESCO site' },
     { name: 'Segovia Aqueduct', location: 'Segovia, Spain', year: '1st to 2nd century CE', description: 'Roman aqueduct with 167 arches, still standing in city center' },
     { name: 'Aqua Claudia', location: 'Rome, Italy', year: '38 to 52 CE', description: 'Major Roman aqueduct, 69 km long with impressive arcade remains' },
-    { name: 'Croton Aqueduct', location: 'New York, USA', year: '1842', description: '19th-century aqueduct bringing water from upstate to NYC' },
+    { name: 'Croton Aqueduct', location: 'New York, USA', year: '1842', description: '19th century aqueduct bringing water from upstate to NYC' },
     { name: 'Los Arcos del Sitio', location: 'Tepotzotlán, Mexico', year: '1855', description: 'Monumental colonial aqueduct with single tall arcade' },
   ],
 

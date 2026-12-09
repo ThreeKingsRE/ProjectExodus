@@ -8,9 +8,9 @@ const lesson: NewExodologyLesson = {
   content: {
     introduction: `Sometimes an exit does not work. An alternative fails despite good design, circumstances change, a household's needs grow beyond what a parallel system can meet, or the costs of staying outside a system turn out to be higher than anyone expected. When that happens, people need a way back. This lesson is about planning that way back in advance, so that returning is an ethical, dignified choice rather than a desperate scramble.
 
-Re-entry can feel like an uncomfortable topic in a discipline devoted to exit. But Exodology has never treated exit as an end in itself. Its goal is **exit capability**: the structural capacity to leave when needed without catastrophic loss. The same reasoning applies in reverse. People who cannot return when an alternative fails are exposed to exactly the kind of post-exit precarity that Exodology tries to prevent. And the style guide warns against teleological framing, the assumption that a transition has one inevitable endpoint. A path that sometimes leads back is still a legitimate path.
+Reentry can feel like an uncomfortable topic in a discipline devoted to exit. But Exodology has never treated exit as an end in itself. Its goal is **exit capability**: the structural capacity to leave when needed without catastrophic loss. The same reasoning applies in reverse. People who cannot return when an alternative fails are exposed to exactly the kind of postexit precarity that Exodology tries to prevent. And the style guide warns against teleological framing, the assumption that a transition has one inevitable endpoint. A path that sometimes leads back is still a legitimate path.
 
-This lesson builds on Transition Path Design, which advised designing fallback points and never burning bridges before alternatives are proven, and on Managing Transition Risk, which introduced the commitment curve. It covers why re-entry belongs in exit planning, how to keep the way back open, how to decide when to return, how to protect dignity, and what responsibilities arise when a collective alternative winds down.`,
+This lesson builds on Transition Path Design, which advised designing fallback points and never burning bridges before alternatives are proven, and on Managing Transition Risk, which introduced the commitment curve. It covers why reentry belongs in exit planning, how to keep the way back open, how to decide when to return, how to protect dignity, and what responsibilities arise when a collective alternative winds down.`,
 
     sections: [
       {
@@ -21,17 +21,17 @@ Several principles from earlier in the curriculum point in the same direction:
 
 **The Principle of Precaution** asks practitioners to prefer reversible interventions when outcomes are uncertain. A planned route back is what makes an exit reversible.
 
-**The commitment curve** from Managing Transition Risk showed that reversal becomes harder as commitment deepens. Re-entry planning is the practice of keeping reversal affordable for as long as possible, and of knowing clearly when it stops being affordable.
+**The commitment curve** from Managing Transition Risk showed that reversal becomes harder as commitment deepens. Reentry planning is the practice of keeping reversal affordable for as long as possible, and of knowing clearly when it stops being affordable.
 
-**Residual duty** reminds us that exit affects others. Dependents, family members and fellow members of an alternative may bear the consequences if an exit fails with no way back. Planning re-entry is partly an obligation to them.
+**Residual duty** reminds us that exit affects others. Dependents, family members and fellow members of an alternative may bear the consequences if an exit fails with no way back. Planning reentry is partly an obligation to them.
 
 **Humility**, one of the Charter's ethical obligations, acknowledges the limits of prediction. No one can be certain an alternative will work, so honest planning includes the case where it does not.
 
-Re-entry is also not the same as giving up. Returning to a system for one function, for a period, while the alternative is repaired or redesigned, may be the step that allows a later and better exit.`
+Reentry is also not the same as giving up. Returning to a system for one function, for a period, while the alternative is repaired or redesigned, may be the step that allows a later and better exit.`
       },
       {
         title: 'Keeping the Way Back Open',
-        content: `Many systems are easy to leave and hard to rejoin. Places on waiting lists are lost, credit histories lapse, professional registrations expire, accounts are closed, seniority is forfeited, and relationships fade. A re-entry plan begins by identifying these costs before leaving.
+        content: `Many systems are easy to leave and hard to rejoin. Places on waiting lists are lost, credit histories lapse, professional registrations expire, accounts are closed, seniority is forfeited, and relationships fade. A reentry plan begins by identifying these costs before leaving.
 
 For each system you are exiting, ask:
 - What would it take to return? Are there waiting periods, fees, eligibility rules or minimum terms?
@@ -40,27 +40,27 @@ For each system you are exiting, ask:
 - Which skills or qualifications need to be kept current?
 - Is there a point beyond which return becomes impossible or very costly?
 
-Then decide which bridges to keep. Common low-cost measures include keeping a basic account open, maintaining a professional registration, keeping copies of records, staying in touch with former colleagues, and keeping a connection to a utility in a dormant or minimal form during the early stages of transition.
+Then decide which bridges to keep. Common low cost measures include keeping a basic account open, maintaining a professional registration, keeping copies of records, staying in touch with former colleagues, and keeping a connection to a utility in a dormant or minimal form during the early stages of transition.
 
 Not every bridge is worth keeping. Some cost more than they protect, and some would compromise the reasons for leaving. The point, as with partial exit, is to choose deliberately rather than discover too late which bridges have quietly burned.
 
-Pay particular attention to those with the least margin. A household with savings and transferable skills can absorb a failed exit far more easily than one without. Re-entry planning matters most for those who could least afford for it to fail.`
+Pay particular attention to those with the least margin. A household with savings and transferable skills can absorb a failed exit far more easily than one without. Reentry planning matters most for those who could least afford for it to fail.`
       },
       {
         title: 'Deciding When to Return',
-        content: `The hardest part of re-entry is often recognizing that it is needed. Two errors are common: returning too quickly after a setback that could have been overcome, and staying too long in an alternative that is clearly failing.
+        content: `The hardest part of reentry is often recognizing that it is needed. Two errors are common: returning too quickly after a setback that could have been overcome, and staying too long in an alternative that is clearly failing.
 
 Research in psychology and organizational behavior has documented the **sunk cost effect** and **escalation of commitment**: the tendency to keep investing in a course of action because of what has already been invested, rather than because of what the future holds. Exit projects are especially exposed to this, because they carry strong values, identity and community attachment.
 
-A practical safeguard is to set **re-entry triggers** in advance, while judgment is calm. For example:
+A practical safeguard is to set **reentry triggers** in advance, while judgment is calm. For example:
 - If reserves fall below a set level and cannot be restored within a defined period
 - If an essential need, such as safe water or necessary medical care, cannot be met reliably
 - If the warning signs from Common Exit System Failures persist after repair attempts
 - If the burden is falling on people who did not choose it, such as children or dependents
 
-A trigger does not have to mean full return. Options include **partial re-entry**, returning for one function while keeping others in the alternative; **temporary re-entry**, returning for a period while the alternative is repaired; and **full re-entry**. Matching the response to the problem avoids treating every setback as total failure.
+A trigger does not have to mean full return. Options include **partial reentry**, returning for one function while keeping others in the alternative; **temporary reentry**, returning for a period while the alternative is repaired; and **full reentry**. Matching the response to the problem avoids treating every setback as total failure.
 
-Decisions about re-entry should be made with the people affected, using the same participatory approach as the original exit decision.`
+Decisions about reentry should be made with the people affected, using the same participatory approach as the original exit decision.`
       },
       {
         title: 'Dignity and Stigma',
@@ -70,45 +70,45 @@ Sociologist Erving Goffman's classic study of stigma described how people manage
 
 Exodology's commitment to ethical exit implies a commitment to dignified return. In practice, this means:
 
-**Normalize re-entry in advance.** Communities that discuss openly, from the start, that some members may need to return make it far easier for those members to do so without shame.
+**Normalize reentry in advance.** Communities that discuss openly, from the start, that some members may need to return make it far easier for those members to do so without shame.
 
 **Separate the person from the system.** A failed alternative is information about the alternative, its design and its circumstances, not a verdict on the character of those who tried it.
 
 **Keep relationships across the boundary.** People who return to a dominant system can remain friends, allies and advisers to those who stay in the alternative, and often bring valuable knowledge in both directions.
 
-William Bridges, writing about personal transitions, emphasized that every transition begins with an ending that has to be acknowledged. Re-entry is a transition too. Taking time to recognize what was attempted, what was learned and what was lost helps people move forward rather than carry the experience as a private failure.`
+William Bridges, writing about personal transitions, emphasized that every transition begins with an ending that has to be acknowledged. Reentry is a transition too. Taking time to recognize what was attempted, what was learned and what was lost helps people move forward rather than carry the experience as a private failure.`
       },
       {
         title: 'Collective Reentry: Winding Down an Alternative Well',
-        content: `When an alternative serving many people cannot continue, re-entry becomes a collective process, and the ethical stakes rise. An energy cooperative closing, a food network dissolving or a mutual aid group ending all leave people who had come to depend on them.
+        content: `When an alternative serving many people cannot continue, reentry becomes a collective process, and the ethical stakes rise. An energy cooperative closing, a food network dissolving or a mutual aid group ending all leave people who had come to depend on them.
 
-The principle is the one at the heart of Exodology: a managed exit is better than collapse. Here, it is the alternative itself that needs a managed exit. Elements of an orderly wind-down include:
+The principle is the one at the heart of Exodology: a managed exit is better than collapse. Here, it is the alternative itself that needs a managed exit. Elements of an orderly wind down include:
 
 - **Early, honest notice** to members and dependents, with as much time as possible to make other arrangements
 - **Protecting essential needs first**, so that no one is suddenly left without water, food, heat or care
-- **Prioritizing the vulnerable**, in line with the guidance to give priority to those with less power when trade-offs are unavoidable
+- **Prioritizing the vulnerable**, in line with the guidance to give priority to those with less power when trade offs are unavoidable
 - **Fair settlement** of member contributions, deposits, debts and shared assets, following the group's own rules and applicable law
 - **Transferring what can be saved**, such as equipment, knowledge, records or members, to another alternative that can continue the work
-- **Helping members re-enter**, for example by sharing information about how to rejoin services or by supporting those who face the highest re-entry costs
+- **Helping members reenter**, for example by sharing information about how to rejoin services or by supporting those who face the highest reentry costs
 
 There is also a duty to those who stayed in the dominant system all along. A sudden mass return can strain services, as when many households seek to rejoin a utility or waiting list at once. Coordinating with those systems where possible reduces harm to others.
 
-The way an alternative ends affects whether people will trust the next one. A well-managed ending protects future exit capability.`
+The way an alternative ends affects whether people will trust the next one. A well managed ending protects future exit capability.`
       },
       {
         title: 'Learning from Return',
-        content: `A failed exit is one of the most valuable sources of knowledge an Exodologist can have, provided it is examined honestly. Documenting and Sharing, later in the Applied path, asks practitioners to record what did not work as well as what did. Re-entry is the moment when that matters most.
+        content: `A failed exit is one of the most valuable sources of knowledge an Exodologist can have, provided it is examined honestly. Documenting and Sharing, later in the Applied path, asks practitioners to record what did not work as well as what did. Reentry is the moment when that matters most.
 
-Useful questions for a post-return review include:
+Useful questions for a postreturn review include:
 - Which failure modes appeared, and which warning signs were visible in hindsight?
 - Was the exit attempted at the wrong time, at the wrong scale, or with the wrong design?
-- Were the re-entry triggers set well? Did they fire too early, too late, or not at all?
+- Were the reentry triggers set well? Did they fire too early, too late, or not at all?
 - Who bore the costs of failure and of return, and was that fair?
 - What would make a future exit from this system more likely to succeed?
 
 Hirschman's analysis of exit and voice is relevant here. Someone who has left a system and come back often understands it differently, and may be well placed to use voice: to press for reforms, to explain why people seek alternatives, or to make the system easier to leave and rejoin. Returning does not end a person's contribution to transition; it can change its form.
 
-Finally, re-entry may be a stage rather than an end point. Many people who return from one attempt later exit again with better preparation, stronger relationships and clearer understanding. Documenting the first attempt carefully is what allows the second to be better.`
+Finally, reentry may be a stage rather than an end point. Many people who return from one attempt later exit again with better preparation, stronger relationships and clearer understanding. Documenting the first attempt carefully is what allows the second to be better.`
       }
     ],
 

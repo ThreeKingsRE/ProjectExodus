@@ -54,7 +54,7 @@ export const OGEE_ARCH: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Ely Cathedral Lady Chapel', location: 'Ely, UK', year: '1321-1349', description: 'Decorated Gothic ogee arches' },
-    { name: 'Colegio de San Gregorio', location: 'Valladolid, Spain', year: '1488-1498', description: 'Isabelline Gothic ogee trefoil arch - three-centered base covered by S-curved ogee with trefoil decoration' },
+    { name: 'Colegio de San Gregorio', location: 'Valladolid, Spain', year: '1488-1498', description: 'Isabelline Gothic ogee trefoil arch, three centered base covered by S curved ogee with trefoil decoration' },
     { name: 'Taj Mahal', location: 'Agra, India', year: '1632-1653', description: 'Mughal ogee (cusped) arches' },
     { name: 'St. Mary Redcliffe', location: 'Bristol, UK', year: '14th to 15th century', description: 'Elaborate ogee doorway' },
   ],

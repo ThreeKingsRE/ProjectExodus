@@ -20,7 +20,7 @@ This lesson covers how to identify who has a stake in a community exit, how to c
 Consider at least these groups:
 
 - **Residents who want change**: often the organizing core, but rarely representative of the whole community.
-- **Residents most dependent on the current system**: people with the least exit capability, such as low-income households, older residents, disabled people, renters and those without transport. They have the most to gain and the most to lose.
+- **Residents most dependent on the current system**: people with the least exit capability, such as low income households, older residents, disabled people, renters and those without transport. They have the most to gain and the most to lose.
 - **Those who will stay**: some people will not or cannot take part in a parallel system. Residual duty applies to them from the start, not only after an exit is complete.
 - **Local institutions**: councils, utilities, schools, clinics, employers, congregations, banks and credit unions. Some may become partners; some are part of the system being partly exited.
 - **Workers in the current system**: the people who run the bus route, staff the store or maintain the plant may face real losses from a transition.
@@ -70,7 +70,7 @@ Common sources of skepticism include:
 
 Listen first, record concerns accurately and report back on what changed because of them. Where a concern cannot be met, say so and explain why.
 
-Some opposition comes from those who benefit from the current arrangement and will use their influence to block alternatives. Here the core principle of political embeddedness applies directly. Community organizing traditions differ on how to respond: Saul Alinsky's approach, for example, treats conflict with powerful interests as a necessary part of building community power, while consensus-building approaches emphasize finding shared ground. Each has costs. An adviser should help the community see these trade-offs clearly and choose its own approach, rather than imposing one.`
+Some opposition comes from those who benefit from the current arrangement and will use their influence to block alternatives. Here the core principle of political embeddedness applies directly. Community organizing traditions differ on how to respond: Saul Alinsky's approach, for example, treats conflict with powerful interests as a necessary part of building community power, while consensus building approaches emphasize finding shared ground. Each has costs. An adviser should help the community see these trade offs clearly and choose its own approach, rather than imposing one.`
       },
       {
         title: 'Making Participation Accessible',
@@ -79,10 +79,10 @@ Some opposition comes from those who benefit from the current arrangement and wi
 Practical measures include:
 
 - **Go to people.** Hold conversations where people already gather: congregations, schools, markets, workplaces, tenant associations. A public meeting is one channel, not the only one.
-- **Vary formats and times.** Offer small group conversations, door-to-door visits, written and online input, and meetings at different times of day.
+- **Vary formats and times.** Offer small group conversations, door to door visits, written and online input, and meetings at different times of day.
 - **Remove practical barriers.** Childcare, interpretation, accessible venues, food and transport can determine who is in the room.
 - **Work through trusted messengers.** Leaders of existing associations, identified in the asset map, can reach people an outside adviser cannot. The organizing principle of moving at the speed of trust applies here.
-- **Recognize the cost of participation.** Time spent in meetings is time not spent earning or caring. Where resources allow, some projects compensate participants from groups that are otherwise under-represented.
+- **Recognize the cost of participation.** Time spent in meetings is time not spent earning or caring. Where resources allow, some projects compensate participants from groups that are otherwise under represented.
 - **Close the loop.** Report back on what was heard and what was done with it. People who see no result from participating will not participate again.
 
 Finally, watch for who is still missing. An engagement process that reaches the same people repeatedly will produce a plan for those people. Check participation against the stakeholder list, and adjust until the groups most dependent on the current system are genuinely part of the conversation.`

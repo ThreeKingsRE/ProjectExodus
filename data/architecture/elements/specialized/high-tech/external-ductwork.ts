@@ -62,7 +62,7 @@ export const EXTERNAL_DUCTWORK: ArchitecturalElement = {
       name: 'Centre Pompidou',
       location: 'Paris, France',
       year: '1977',
-      description: 'Rogers/Piano\'s cultural center with color-coded external services (blue=air, green=water, yellow=electric, red=circulation)'
+      description: 'Rogers/Piano\'s cultural center with color coded external services (blue=air, green=water, yellow=electric, red=circulation)'
     },
     {
       name: 'Lloyd\'s Building',

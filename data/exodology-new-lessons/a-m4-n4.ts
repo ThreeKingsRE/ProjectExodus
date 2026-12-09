@@ -19,9 +19,9 @@ The lesson builds on the cooperative and commons governance lessons elsewhere in
 
 This shape has three consequences for exit planning:
 
-**The cost of capital matters enormously.** When most costs are paid upfront, the interest rate on borrowed money can determine whether a project is affordable. The same microgrid can be viable with low-cost public or cooperative finance and unaffordable with expensive private loans.
+**The cost of capital matters enormously.** When most costs are paid upfront, the interest rate on borrowed money can determine whether a project is affordable. The same microgrid can be viable with low cost public or cooperative finance and unaffordable with expensive private loans.
 
-**Reserves must be built from the start.** A project that spends all its income on day-to-day costs will face a crisis when the batteries reach end of life. A dedicated replacement reserve, funded steadily from revenue, is the financial equivalent of the fallback points described in transition path design.
+**Reserves must be built from the start.** A project that spends all its income on day to day costs will face a crisis when the batteries reach end of life. A dedicated replacement reserve, funded steadily from revenue, is the financial equivalent of the fallback points described in transition path design.
 
 **Resilience value is real but hard to price.** A microgrid earns measurable value through lower bills or payments for exported power. Its most important value, keeping critical loads running during a grid failure, appears only in rare events. Funders and members can underestimate this in normal years. Making the resilience case explicit, for example by naming the clinic, water pump or shelter it protects, helps keep support steady between crises.`
       },
@@ -35,7 +35,7 @@ This shape has three consequences for exit planning:
 
 **Loans**: Debt from banks, credit unions, cooperative lenders or public agencies preserves ownership but creates repayment obligations. The history of rural electrification in the United States is instructive: beginning in the 1930s, federal loans through the Rural Electrification Administration allowed farmers to form electric cooperatives and build lines into areas private utilities had not served. Many of those cooperatives still operate.
 
-**Third-party ownership and power purchase agreements**: A developer owns the equipment and sells power or services to the community. This lowers the upfront burden but places a key asset in outside hands, often for many years. In Exodology terms, a critical node may move from one external actor to another.
+**Third party ownership and power purchase agreements**: A developer owns the equipment and sells power or services to the community. This lowers the upfront burden but places a key asset in outside hands, often for many years. In Exodology terms, a critical node may move from one external actor to another.
 
 A useful question for each option is the one the dependency map always asks: if this financier withdrew or changed its terms, could the community still meet its essential needs?`
       },
@@ -47,21 +47,21 @@ A useful question for each option is the one the dependency map always asks: if 
 
 **Municipal or public ownership**: a local government owns the system as public infrastructure. Accountability runs through elections and public procedures, which can be legitimate but slow.
 
-**Cooperative ownership**: the users own the system and govern it democratically, following the cooperative principles covered in the Cooperative Structures lesson. US rural electric cooperatives are a long-established example at large scale.
+**Cooperative ownership**: the users own the system and govern it democratically, following the cooperative principles covered in the Cooperative Structures lesson. US rural electric cooperatives are a long established example at large scale.
 
-**Community or nonprofit ownership**: a community trust or nonprofit owns the system on behalf of residents. On the Isle of Eigg in Scotland, the community-owned island has run its own renewable electricity grid since 2008, combining hydro, wind and solar with battery storage and backup generation.
+**Community or nonprofit ownership**: a community trust or nonprofit owns the system on behalf of residents. On the Isle of Eigg in Scotland, the community owned island has run its own renewable electricity grid since 2008, combining hydro, wind and solar with battery storage and backup generation.
 
-**Private or third-party ownership**: as described above, an outside company owns and operates the assets.
+**Private or third party ownership**: as described above, an outside company owns and operates the assets.
 
 **Hybrid models**: many projects combine forms. In Denmark, which has a long tradition of cooperative wind ownership, the Middelgrunden offshore wind farm near Copenhagen is roughly half owned by a cooperative of local investors and half by a utility.
 
-A notable example of citizens taking over distribution itself comes from Schönau in Germany, where residents organized after the Chernobyl disaster and, following local referendums, took over the town's power grid in the late 1990s. These are well-documented cases, but each grew from particular laws, histories and local conditions. Practitioners should study them for patterns rather than copy them as templates.`
+A notable example of citizens taking over distribution itself comes from Schönau in Germany, where residents organized after the Chernobyl disaster and, following local referendums, took over the town's power grid in the late 1990s. These are well documented cases, but each grew from particular laws, histories and local conditions. Practitioners should study them for patterns rather than copy them as templates.`
       },
       {
         title: 'Governance: The Decisions Shared Energy Requires',
-        content: `Governance is the set of rules about who decides what, and how. Elinor Ostrom's institutional research distinguishes between day-to-day **operational rules** (how things are done) and **collective-choice rules** (how the operational rules themselves are made and changed). Both are needed. For a community microgrid, the decisions that recur most often include:
+        content: `Governance is the set of rules about who decides what, and how. Elinor Ostrom's institutional research distinguishes between day to day **operational rules** (how things are done) and **collective choice rules** (how the operational rules themselves are made and changed). Both are needed. For a community microgrid, the decisions that recur most often include:
 
-**Tariffs and cost sharing**: How are costs divided among members? Flat fees, charges per kilowatt-hour, time-of-use prices that encourage load shifting, or a low-cost basic allowance with higher prices above it? Each has different effects on fairness and on behavior.
+**Tariffs and cost sharing**: How are costs divided among members? Flat fees, charges per kilowatt hour, time of use prices that encourage load shifting, or a low cost basic allowance with higher prices above it? Each has different effects on fairness and on behavior.
 
 **Allocation during scarcity**: When the system islands and storage is limited, who gets power? The load tiers from the previous lesson need a legitimate decision process behind them. Eigg, for example, caps the amount of power each household and business can draw at one time, a rule that shares a limited supply and is widely understood by residents.
 
@@ -81,23 +81,23 @@ These decisions are where the **Principle of Procedural Justice** becomes concre
 
 **Voice inside the project**: Members need meaningful ways to raise problems and influence decisions: regular meetings, accessible information, elected boards with real authority, and responsiveness to complaints. When voice is ignored, frustration accumulates and trust erodes, often well before anyone leaves.
 
-**Exit from the project**: Members should be able to leave on fair terms. Clear rules on how shares are redeemed, how outstanding costs are settled, and how a departing household reconnects to the main grid protect individual exit capability. Rules that make leaving prohibitively expensive or practically impossible create new lock-in.
+**Exit from the project**: Members should be able to leave on fair terms. Clear rules on how shares are redeemed, how outstanding costs are settled, and how a departing household reconnects to the main grid protect individual exit capability. Rules that make leaving prohibitively expensive or practically impossible create new lock in.
 
-**Exit of the project itself**: Alternatives can fail. Funding may run out, key volunteers may move away, or equipment may reach the end of its life without replacement. A responsible governance framework includes a plan for that outcome: how members are kept supplied, how assets are transferred or sold, and how the community returns to the main grid with dignity. This connects to the re-entry planning taught in the module on designing for failure.
+**Exit of the project itself**: Alternatives can fail. Funding may run out, key volunteers may move away, or equipment may reach the end of its life without replacement. A responsible governance framework includes a plan for that outcome: how members are kept supplied, how assets are transferred or sold, and how the community returns to the main grid with dignity. This connects to the reentry planning taught in the module on designing for failure.
 
 **Keeping the grid connection as a fallback**: For most community microgrids, the main grid connection is both a source of revenue and a safety net. Maintaining it, and maintaining a working relationship with the utility, keeps options open. This is the soft exodus in practice: building a functional alternative without burning bridges before it is proven.`
       },
       {
         title: 'Justice and Those Who Stay',
-        content: `The Microgrid Fundamentals lesson raised the concern that energy exit by better-resourced households can shift shared grid costs onto those who remain. Economics and governance are where that concern is either addressed or ignored.
+        content: `The Microgrid Fundamentals lesson raised the concern that energy exit by better resourced households can shift shared grid costs onto those who remain. Economics and governance are where that concern is either addressed or ignored.
 
-**Who can join?** If membership requires owning a roof, a building or capital to invest, renters and low-income households are excluded by design. Options that widen access include subscription arrangements in which members share the output of a common array without owning equipment, reserved places or reduced fees for low-income households, and siting shared assets at facilities everyone uses.
+**Who can join?** If membership requires owning a roof, a building or capital to invest, renters and low income households are excluded by design. Options that widen access include subscription arrangements in which members share the output of a common array without owning equipment, reserved places or reduced fees for low income households, and siting shared assets at facilities everyone uses.
 
 **Who benefits in a crisis?** The **lifeboat problem** is sharpest during outages. A microgrid that protects a clinic, a cooling or warming center, a water pump or a shelter extends its benefit to people who are not members. Many projects make serving such facilities part of their founding purpose.
 
 **What is owed to the wider system?** Residual duty can take concrete economic forms: continuing to pay a fair share of grid costs, exporting surplus power, sharing designs and lessons openly, and supporting policies that protect customers who remain fully dependent on the main grid.
 
-**Being honest about trade-offs**: Equity measures cost money and can slow projects down. A project that tries to serve everyone may never be built; one that serves only those who can pay may deepen inequality. There is no formula that resolves this. The founding ethics guidance asks practitioners to identify the stakes clearly, look for solutions that honor several principles at once and, where trade-offs are unavoidable, give priority to protecting those with less power.
+**Being honest about trade offs**: Equity measures cost money and can slow projects down. A project that tries to serve everyone may never be built; one that serves only those who can pay may deepen inequality. There is no formula that resolves this. The founding ethics guidance asks practitioners to identify the stakes clearly, look for solutions that honor several principles at once and, where trade offs are unavoidable, give priority to protecting those with less power.
 
 Shared energy is ultimately a social arrangement that happens to use electrical equipment. Its economics and governance decide whether it increases exit capability for a whole community or only for some.`
       }

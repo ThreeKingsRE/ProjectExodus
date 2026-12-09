@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../types';
 export const ASTWERK_BRANCHES_WORK: ArchitecturalElement = {
   id: 'astwerk-branches-work',
   slug: 'astwerk-branches-work',
-  name: 'Astwerk / Branches-Work',
+  name: 'Astwerk / Branches Work',
   alternativeNames: ['Branch Work', 'Vegetal Framework', 'Tree Architecture', 'Astornament'],
   pronunciation: {
     phonetic: 'AHST-verk / BRANCH-ez-wurk',

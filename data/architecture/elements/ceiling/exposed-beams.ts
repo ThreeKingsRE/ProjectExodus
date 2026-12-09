@@ -60,7 +60,7 @@ export const EXPOSED_BEAMS: ArchitecturalElement = {
   famousExamples: [
     { name: 'Westminster Hall', location: 'London, England', year: '1097 (hammerbeam roof 1393 to 1401)', description: 'Magnificent medieval timber hammerbeam roof' },
     { name: 'Gamble House', location: 'Pasadena, USA', year: '1908', description: 'Arts and Crafts exposed timber ceiling systems' },
-    { name: 'Horyu-ji Temple', location: 'Nara, Japan', year: '607 CE (rebuilt)', description: 'Ancient Japanese postand beam construction' },
+    { name: 'Horyu ji Temple', location: 'Nara, Japan', year: '607 CE (rebuilt)', description: 'Ancient Japanese postand beam construction' },
     { name: 'Ely Cathedral Octagon', location: 'Ely, England', year: '1322-1342', description: 'Medieval timber lantern with exposed structure' },
     { name: 'Fallingwater', location: 'Pennsylvania, USA', year: '1937', description: 'Frank Lloyd Wright\'s integration of natural materials including wood beams' },
   ],

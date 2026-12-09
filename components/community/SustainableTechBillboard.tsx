@@ -33,7 +33,7 @@ const SLIDES: BillboardSlide[] = [
     title: 'Mechanical Trees',
     subtitle: 'CO₂ capture 1,000× faster than nature',
     description:
-      'Klaus Lackner\'s MechanicalTree™ uses passive moisture-swing sorbent discs — no energy-intensive fans. Each 10-meter column absorbs CO₂ from ambient air; discs saturate in ~20 minutes, retract into a sealed canister to release pure CO₂. A cluster of 12 trees captures ~1 ton/day. Carbon Collect Ltd deployed the first prototype at ASU\'s Tempe campus in 2022, with Gen-II announced in 2024 targeting under $200/ton by 2030.',
+      'Klaus Lackner\'s MechanicalTree™ uses passive moisture swing sorbent discs, no energy intensive fans. Each 10 meter column absorbs CO₂ from ambient air; discs saturate in ~20 minutes, retract into a sealed canister to release pure CO₂. A cluster of 12 trees captures ~1 ton/day. Carbon Collect Ltd deployed the first prototype at ASU\'s Tempe campus in 2022, with Gen II announced in 2024 targeting under $200/ton by 2030.',
     stat: '1,000×',
     statLabel: 'faster than real trees',
     source: 'Arizona State University / Carbon Collect',
@@ -47,9 +47,9 @@ const SLIDES: BillboardSlide[] = [
     id: 'system-3e',
     category: 'Green Building',
     title: 'System 3E, Poland',
-    subtitle: 'Mortar-free perlite block construction',
+    subtitle: 'Mortar free perlite block construction',
     description:
-      'System 3E is a patented Polish construction technology using interlocking perlite blocks (90-99% volcanic mineral) that click together — no mortar, glue, or water. A 100m² house\'s walls go up in 24 hours, 75% faster than traditional methods. Single-layer walls achieve U-value 0.198 W/m²K with REI-240+ fire rating. CO₂ emissions reduced 54% vs conventional, 80% less waste, 100% recyclable. Deployed in 100+ projects across Poland, Spain, Sweden, Netherlands, and the UK.',
+      'System 3E is a patented Polish construction technology using interlocking perlite blocks (90 to 99% volcanic mineral) that click together, no mortar, glue, or water. A 100m² house\'s walls go up in 24 hours, 75% faster than traditional methods. Single layer walls achieve U value 0.198 W/m²K with REI-240+ fire rating. CO₂ emissions reduced 54% vs conventional, 80% less waste, 100% recyclable. Deployed in 100+ projects across Poland, Spain, Sweden, Netherlands, and the UK.',
     stat: '24hr',
     statLabel: 'walls for a 100m² house',
     source: 'System 3E',

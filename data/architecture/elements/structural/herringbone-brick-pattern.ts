@@ -76,7 +76,7 @@ export const HERRINGBONE_BRICK_PATTERN: ArchitecturalElement = {
       name: 'Guastavino Tile Vaults',
       location: 'United States, various',
       year: '1885-1960s',
-      description: 'Later adaptation of self-supporting tile construction inspired by Mediterranean traditions including herringbone patterns',
+      description: 'Later adaptation of self supporting tile construction inspired by Mediterranean traditions including herringbone patterns',
     },
   ],
 

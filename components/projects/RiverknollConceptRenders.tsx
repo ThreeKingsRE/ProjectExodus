@@ -29,7 +29,7 @@ const renders = {
   },
   mixed: {
     file: 'option-single-and-double-rit-orange.webp',
-    alt: 'Two-story cutaway with one single bed in the left bedroom and two beds in the right bedroom',
+    alt: 'Two story cutaway with one single bed in the left bedroom and two beds in the right bedroom',
     title: 'Two bedrooms · three students',
     caption: 'One private single and one shared double, with a shared kitchen and living room.',
   },

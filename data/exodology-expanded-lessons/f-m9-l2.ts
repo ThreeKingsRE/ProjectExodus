@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 The previous lesson examined barriers inside the mind. This lesson looks at barriers between people: the relationships, shared expectations, judgments and flows of information that make leaving costly even for someone who has resolved their own doubts. These barriers are often invisible to those who hold them in place, because they feel like ordinary life rather than constraint.
 
-They are also double-edged. The same ties and norms that hold people inside a failing system give meaning, care and support. Exodology does not treat social embeddedness as a problem to be removed. It asks how embeddedness shapes exit friction, who bears the resulting costs, and how exits can be designed so that relationships are carried forward rather than simply broken.`,
+They are also double edged. The same ties and norms that hold people inside a failing system give meaning, care and support. Exodology does not treat social embeddedness as a problem to be removed. It asks how embeddedness shapes exit friction, who bears the resulting costs, and how exits can be designed so that relationships are carried forward rather than simply broken.`,
 
     sections: [
       {
@@ -43,7 +43,7 @@ Norms differ widely across cultures, generations and communities, and Exodologis
       },
       {
         title: 'Stigma',
-        content: `Exiters may face stigma—seen as dropouts, failures, or abandoners. Stigma creates social cost that must be weighed against exit benefits.
+        content: `Exiters may face stigma, seen as dropouts, failures, or abandoners. Stigma creates social cost that must be weighed against exit benefits.
 
 Sociologist Erving Goffman, in his 1963 book Stigma, described stigma as an attribute that discredits a person in the eyes of others and reduces them from a whole person to a single, devalued label. Labels attached to exiters, such as dropout, quitter, deserter or traitor, work in this way. They focus attention on the act of leaving and obscure the reasons for it.
 
@@ -51,7 +51,7 @@ Stigma has concrete costs:
 
 - **Relational costs**: strained or lost relationships with those who remain.
 - **Reputational costs**: damage that can follow a person into new settings, such as gaps in a résumé that employers read as failure.
-- **Psychological costs**: shame and self-doubt, which can reinforce the identity difficulties described in the previous lesson.
+- **Psychological costs**: shame and self doubt, which can reinforce the identity difficulties described in the previous lesson.
 
 In some communities stigma is formalized. Some religious communities, for example, practice shunning of members who leave after making commitments; among the Amish, this practice is known as Meidung. Most stigma is informal, but it can be just as powerful.
 

@@ -15,11 +15,11 @@ This lesson describes the most common ways exit systems fail and the warning sig
     sections: [
       {
         title: 'Why Alternatives Fail',
-        content: `It helps to begin with a realistic picture. New systems are usually smaller, less funded and less tested than the systems they are meant to replace. The dominant regime has had decades to accumulate infrastructure, institutions, skills and habits; this accumulated advantage is exactly what the style guide calls **lock-in**. A parallel system has none of that, and it often runs on volunteer time and enthusiasm.
+        content: `It helps to begin with a realistic picture. New systems are usually smaller, less funded and less tested than the systems they are meant to replace. The dominant regime has had decades to accumulate infrastructure, institutions, skills and habits; this accumulated advantage is exactly what the style guide calls **lock in**. A parallel system has none of that, and it often runs on volunteer time and enthusiasm.
 
 Two consequences follow. First, failure rates for new alternatives are high, as they are for new ventures of every kind. Second, the reasons alternatives fail are often not technical. A solar array rarely fails because solar does not work; it fails because no one was assigned to maintain the inverter, the reserve fund was spent, or the person who understood the system moved away.
 
-The Ethics Guidelines ask for **humility**, acknowledging the limits of prediction and control in complex systems. Sociologist Charles Perrow, studying accidents in high-risk industries, argued that in systems that are complex and tightly connected, some failures are effectively normal: they arise from unexpected interactions between parts rather than from a single error. Exit systems are not nuclear plants, but the insight carries over. The practitioner's task is not to guarantee success but to understand how failure tends to arise, so that it can be noticed early and handled well.
+The Ethics Guidelines ask for **humility**, acknowledging the limits of prediction and control in complex systems. Sociologist Charles Perrow, studying accidents in high risk industries, argued that in systems that are complex and tightly connected, some failures are effectively normal: they arise from unexpected interactions between parts rather than from a single error. Exit systems are not nuclear plants, but the insight carries over. The practitioner's task is not to guarantee success but to understand how failure tends to arise, so that it can be noticed early and handled well.
 
 The failure modes below are grouped for clarity. In practice they interact, and one usually triggers another.`
       },
@@ -27,11 +27,11 @@ The failure modes below are grouped for clarity. In practice they interact, and 
         title: 'Capacity Failures: People, Money and Maintenance',
         content: `The most common failures are failures of capacity: the system simply runs out of what it needs to keep going.
 
-**Key-person dependence**: Dependency mapping taught you to find critical nodes where no alternative path exists. In many alternatives the most important critical node is a person: the founder who holds the vision, the one member who can repair the water pump, the treasurer who alone can access the bank account. When that person leaves, falls ill or burns out, the system can stop almost overnight.
+**Key person dependence**: Dependency mapping taught you to find critical nodes where no alternative path exists. In many alternatives the most important critical node is a person: the founder who holds the vision, the one member who can repair the water pump, the treasurer who alone can access the bank account. When that person leaves, falls ill or burns out, the system can stop almost overnight.
 
 **Burnout**: Alternatives often depend on a small core doing far more than their share. Enthusiasm carries this for a while, then fades. Building Transition Teams warned that teams which last are intentionally maintained; burnout is what happens when they are not.
 
-**Financial exhaustion**: Start-up grants end, reserves are spent on routine costs, and the system was never designed to cover its own maintenance and replacement. Many community projects are funded to build but not to keep running.
+**Financial exhaustion**: Start up grants end, reserves are spent on routine costs, and the system was never designed to cover its own maintenance and replacement. Many community projects are funded to build but not to keep running.
 
 **Maintenance neglect**: Equipment, records and skills all decay without upkeep. Because the dominant system often still works, the alternative is used less and maintained less, until it is discovered broken when it is needed.
 
@@ -47,19 +47,19 @@ What these failures share is that they are slow. They build quietly over months 
 
 **Unclear decision rules**: When no one knows how decisions are made, or who can make them in an emergency, the group is slow in a crisis and vulnerable to whoever acts first.
 
-**Historical illustration**: Nineteenth-century intentional communities offer well-documented examples. Robert Owen's community at New Harmony, Indiana, founded in 1825, dissolved within a few years amid disputes over governance, property and labor. Brook Farm in Massachusetts (1841 to 1847) struggled financially for years before a fire destroyed a major new building it had invested in. Historians give many reasons for each outcome, and no single cause should be assumed; but both show how governance, money and relationships fail together.`
+**Historical illustration**: Nineteenth century intentional communities offer well documented examples. Robert Owen's community at New Harmony, Indiana, founded in 1825, dissolved within a few years amid disputes over governance, property and labor. Brook Farm in Massachusetts (1841 to 1847) struggled financially for years before a fire destroyed a major new building it had invested in. Historians give many reasons for each outcome, and no single cause should be assumed; but both show how governance, money and relationships fail together.`
       },
       {
         title: 'Design Failures: Hidden Dependencies, Complexity and Scale',
         content: `Some failures are built in from the start.
 
-**Hidden dependence on the exited system**: Designing Hybrid Arrangements described how an alternative can quietly rely on the same critical node as the existing system, such as grid-tied solar that shuts down when the grid does. More broadly, an alternative may depend on supply chains, payment systems, insurance, legal permissions or spare parts controlled by the very regime it is meant to replace. When that regime falters or pushes back, the alternative falls with it.
+**Hidden dependence on the exited system**: Designing Hybrid Arrangements described how an alternative can quietly rely on the same critical node as the existing system, such as grid tied solar that shuts down when the grid does. More broadly, an alternative may depend on supply chains, payment systems, insurance, legal permissions or spare parts controlled by the very regime it is meant to replace. When that regime falters or pushes back, the alternative falls with it.
 
 **Complexity beyond capacity**: Designing Parallel Systems advised designing for maintainability by the community that will use it. Systems that need specialist knowledge, rare parts or constant attention can work well in their first year and fail in their fifth.
 
 **Scale mismatch**: Some alternatives grow too fast, taking on members, debt or functions before governance and skills can keep up. Others never grow beyond the minimum viable system, so they cannot spread fixed costs and stay fragile indefinitely. Both are failures of scale, in opposite directions.
 
-**Optimization over resilience**: A system tuned for maximum efficiency in normal conditions, with no spare capacity, no reserves and no backups, can be excellent until the first disruption. The next lesson addresses this trade-off directly.
+**Optimization over resilience**: A system tuned for maximum efficiency in normal conditions, with no spare capacity, no reserves and no backups, can be excellent until the first disruption. The next lesson addresses this trade off directly.
 
 Design failures are best caught by revisiting dependency maps for the alternative itself, not only for the systems being left.`
       },
@@ -67,9 +67,9 @@ Design failures are best caught by revisiting dependency maps for the alternativ
         title: 'Drift, Capture and Exclusion',
         content: `A quieter kind of failure leaves the alternative running but no longer serving its purpose.
 
-**Mission drift**: Under financial pressure, alternatives may gradually adopt the practices of the system they set out to leave. In cooperative studies this is known as the degeneration debate: Beatrice and Sidney Webb argued, around the turn of the twentieth century, that worker cooperatives tend over time to become conventional businesses, for example by hiring non-member workers. Later researchers have contested how inevitable this is, and examples such as long-lived cooperatives show it is not universal. The useful point for Exodology is that drift is a real risk that needs watching.
+**Mission drift**: Under financial pressure, alternatives may gradually adopt the practices of the system they set out to leave. In cooperative studies this is known as the degeneration debate: Beatrice and Sidney Webb argued, around the turn of the twentieth century, that worker cooperatives tend over time to become conventional businesses, for example by hiring nonmember workers. Later researchers have contested how inevitable this is, and examples such as long lived cooperatives show it is not universal. The useful point for Exodology is that drift is a real risk that needs watching.
 
-**Capture and co-optation**: The response spectrum lesson warned that reform can be captured or co-opted. Alternatives can be too. A dominant firm may buy a successful alternative, a funder may impose conditions that change its direction, or regulation may be written so that only incumbents can comply. The alternative survives in name while the exit capability it was meant to create disappears.
+**Capture and cooptation**: The response spectrum lesson warned that reform can be captured or coopted. Alternatives can be too. A dominant firm may buy a successful alternative, a funder may impose conditions that change its direction, or regulation may be written so that only incumbents can comply. The alternative survives in name while the exit capability it was meant to create disappears.
 
 **Exclusion**: The lifeboat problem from Foundations applies here. An alternative that only serves those who can afford its membership fees, time commitments or skills may succeed on its own terms while failing the justice orientation that Exodology requires. This is a failure even when the books balance.
 

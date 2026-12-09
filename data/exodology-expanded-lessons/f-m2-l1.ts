@@ -6,7 +6,7 @@ const lesson: ExpandedExodologyLesson = {
   duration: "22 min",
   type: "instruction",
   content: {
-    introduction: `When systems fail to serve their purposes, communities face a choice about how to respond. This lesson maps the full spectrum of responses—from minor optimization to complete exit—and provides frameworks for determining which response is appropriate in different contexts.
+    introduction: `When systems fail to serve their purposes, communities face a choice about how to respond. This lesson maps the full spectrum of responses, from minor optimization to complete exit, and provides frameworks for determining which response is appropriate in different contexts.
 
 This lesson is the hinge of the module. Later lessons look closely at the limits of reform and at collapse; here the aim is to see the whole range of options side by side, so that no single response becomes a reflex. The spectrum is a thinking tool, not a ladder you must climb. Many problems are solved well by the first or second step, and moving further along carries real costs.
 
@@ -28,7 +28,7 @@ Changing structures, rules, or incentives while maintaining the system's core id
 *Appropriate when*: The system's core purpose is valid but its mechanisms are flawed.
 
 **3. Exit**
-Deliberate departure from a system to build or join alternatives. Examples: community-supported agriculture, energy cooperatives, alternative currencies.
+Deliberate departure from a system to build or join alternatives. Examples: community supported agriculture, energy cooperatives, alternative currencies.
 *Appropriate when*: The system's fundamental structure cannot be reformed to serve its stated purpose.
 
 **4. Collapse** (Most Disruptive)
@@ -42,10 +42,10 @@ First, the categories describe **how much of the system is changed or left behin
 Second, the order of the spectrum is also an order of **cost and risk**. Each step to the right usually asks more of people: more money, new skills, broken relationships and greater uncertainty. That is why a sensible default is to try the least disruptive response that can actually solve the problem, and to move further along only when the evidence says it cannot.
 
 **Worked example: a town's bus service.** Buses are late and half empty.
-- *Optimization*: retime routes and add real-time arrival information.
+- *Optimization*: retime routes and add real time arrival information.
 - *Reform*: change who runs the service, how it is funded, or what it is measured on (for example, rewarding passengers carried rather than miles driven).
-- *Exit*: residents set up a car-share cooperative or community transport scheme and stop relying on the bus.
-- *Collapse*: the operator goes bankrupt mid-contract, and people without cars are stranded with no plan.
+- *Exit*: residents set up a car share cooperative or community transport scheme and stop relying on the bus.
+- *Collapse*: the operator goes bankrupt mid contract, and people without cars are stranded with no plan.
 
 Notice that the collapse case hurts most the people least able to exit. That pattern recurs throughout this course.`
       },
@@ -57,7 +57,7 @@ Notice that the collapse case hurts most the people least able to exit. That pat
 
 **Exit creates alternatives**: Successful exit means viable alternatives exist. Participants can meet their needs outside the original system.
 
-**The hybrid zone**: In practice, many transitions involve elements of both—reforming systems while simultaneously building alternatives (parallel systems).
+**The hybrid zone**: In practice, many transitions involve elements of both, reforming systems while simultaneously building alternatives (parallel systems).
 
 A useful test: If the original system disappeared tomorrow, would those who've "reformed" it be fine, or would they be in crisis? If crisis, it's reform. If fine, it's exit.
 
@@ -66,13 +66,13 @@ The "disappeared tomorrow" test is a quick heuristic, not a precise measurement.
 - **Degrees of exit.** Exit is rarely all or nothing. A household that installs rooftop solar but stays connected to the grid has reduced its dependence without ending it. Elsewhere in this course this is called a soft exodus. On the test above, that household would be partly fine (daytime power) and partly in crisis (nights and winter).
 - **Parallel systems as a bridge.** Researchers in **transition studies**, notably Frank Geels, describe how new practices often develop in protected niches and only later grow strong enough to change or replace the dominant system. Organic farming, for example, began as a small alternative network and later shaped mainstream regulation and supermarket shelves. That history is neither pure reform nor pure exit.
 
-Reform and exit also interact. Hirschman observed that the possibility of exit can give voice more force, because an organization that might lose members has a reason to listen. He also warned of the opposite effect: when exit is easy, the most quality-conscious members often leave first, taking with them the people most likely to push for improvement. A credible alternative can strengthen reformers; a mass departure can leave reform with no one to carry it.
+Reform and exit also interact. Hirschman observed that the possibility of exit can give voice more force, because an organization that might lose members has a reason to listen. He also warned of the opposite effect: when exit is easy, the most quality conscious members often leave first, taking with them the people most likely to push for improvement. A credible alternative can strengthen reformers; a mass departure can leave reform with no one to carry it.
 
 **Try it.** Pick one change you or your community made recently. Apply the test: if the original system disappeared tomorrow, what would happen to you? Was the change reform, exit or a hybrid?`
       },
       {
         title: "The Collapse Trap",
-        content: `Collapse is not a chosen response—it's what happens when other responses fail or are blocked. Understanding collapse helps us avoid it:
+        content: `Collapse is not a chosen response, it's what happens when other responses fail or are blocked. Understanding collapse helps us avoid it:
 
 **Characteristics of collapse**:
 - Rapid, not gradual
@@ -83,7 +83,7 @@ Reform and exit also interact. Hirschman observed that the possibility of exit c
 
 **Why systems collapse**:
 - Exit barriers prevent departure until breakdown
-- Reform is captured or co-opted
+- Reform is captured or coopted
 - Leaders deny problems until crisis
 - Interdependencies cause cascading failures
 
@@ -91,11 +91,11 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
 
 A note on the word **rapid**. In collapse studies, speed is relative. Tainter, in The Collapse of Complex Societies (1988), describes collapse as a rapid, significant loss of an established level of social and political complexity, where rapid means within a few decades rather than over centuries. To the people living through it, a decline over twenty or thirty years may not feel sudden at all.
 
-Tainter's central argument is useful here. He treats societies as problem-solving organizations: they add layers of administration, specialists, infrastructure and control to deal with problems, and each layer has costs. Over time, further investment in complexity tends to yield smaller benefits, which economists call **diminishing marginal returns**. A society in that position spends more just to stand still and has little in reserve when a shock arrives.
+Tainter's central argument is useful here. He treats societies as problem solving organizations: they add layers of administration, specialists, infrastructure and control to deal with problems, and each layer has costs. Over time, further investment in complexity tends to yield smaller benefits, which economists call **diminishing marginal returns**. A society in that position spends more just to stand still and has little in reserve when a shock arrives.
 
-The causes listed above connect to other lessons. **Exit barriers** and **captured reform** are two sides of the same trap: if people can neither leave nor change things, pressure builds with no release. Systems modelers working on the Limits to Growth studies, including Donella Meadows and co-authors, explored a related pattern called **overshoot and collapse**, in which a system grows past the limits of its resource base before the warning signals arrive.
+The causes listed above connect to other lessons. **Exit barriers** and **captured reform** are two sides of the same trap: if people can neither leave nor change things, pressure builds with no release. Systems modelers working on the Limits to Growth studies, including Donella Meadows and coauthors, explored a related pattern called **overshoot and collapse**, in which a system grows past the limits of its resource base before the warning signals arrive.
 
-The **exit window** is therefore not a fixed date but a condition: a period when people still have the resources, time, relationships and alternatives to leave in an orderly way. Most of what closes the window, such as used-up savings, broken trust and lost skills, builds up quietly.`
+The **exit window** is therefore not a fixed date but a condition: a period when people still have the resources, time, relationships and alternatives to leave in an orderly way. Most of what closes the window, such as used up savings, broken trust and lost skills, builds up quietly.`
       },
       {
         title: "Reading the Signals",

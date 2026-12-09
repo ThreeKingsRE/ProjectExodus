@@ -36,9 +36,9 @@ A good scenario is concrete. Rather than "the grid fails", write: "Electricity i
 - What backups exist, and do any of them depend on the same failed input?
 - Who in the household or community is affected first and most?
 
-Run several scenarios that stress different systems: a supply disruption, a utility outage, a loss of income, a health emergency, the departure of key people. Choose scenarios that are plausible for your place rather than dramatic. A flood-prone neighborhood should test flooding before it tests anything exotic.
+Run several scenarios that stress different systems: a supply disruption, a utility outage, a loss of income, a health emergency, the departure of key people. Choose scenarios that are plausible for your place rather than dramatic. A flood prone neighborhood should test flooding before it tests anything exotic.
 
-Record each point where the scenario reveals a hidden dependency. The **weakest-link** insight from autonomy scoring is often confirmed here: a water system that depends on an electric pump, or a cooperative whose bank account only one person can access.`
+Record each point where the scenario reveals a hidden dependency. The **weakest link** insight from autonomy scoring is often confirmed here: a water system that depends on an electric pump, or a cooperative whose bank account only one person can access.`
       },
       {
         title: 'Method 2: Thresholds and Recovery Time',
@@ -46,7 +46,7 @@ Record each point where the scenario reveals a hidden dependency. The **weakest-
 
 **Identify thresholds.** For each essential system, ask what level of disruption would push it past the point of managed response. For a household food system, the threshold might be the point when stored food runs out. For a community energy cooperative, it might be the point when reserve funds cannot cover a major repair. Thresholds are rarely exact, so record a range and the evidence for it.
 
-**Estimate recovery time.** Dependency mapping introduced recovery time as one feature of a critical node. Here, estimate it explicitly: if this component fails, how long until it works again, and what do people do in the meantime? Compare recovery time with **duration** from the previous lesson. If your energy system takes three weeks to repair but your reserves last one week, there is a two-week gap where the household falls back into dependence or hardship.
+**Estimate recovery time.** Dependency mapping introduced recovery time as one feature of a critical node. Here, estimate it explicitly: if this component fails, how long until it works again, and what do people do in the meantime? Compare recovery time with **duration** from the previous lesson. If your energy system takes three weeks to repair but your reserves last one week, there is a two week gap where the household falls back into dependence or hardship.
 
 **Look for slow erosion.** Not all disruptions are sudden. Systems can drift toward a threshold gradually: a seed library that loses one knowledgeable volunteer each year, or reserves slowly spent on routine costs. Systems thinkers such as Donella Meadows describe how stocks that drain slowly are easy to ignore until they run out. Ask what is slowly declining, not only what could fail overnight.`
       },
@@ -61,7 +61,7 @@ Useful questions include:
 - **How are decisions made under pressure?** Does the group have an agreed way to decide quickly, or will a crisis expose unresolved conflict? Conflict and Resilience covered building these capacities; assessment checks whether they actually exist.
 - **What external relationships exist?** Ties to neighboring communities, local services and other cooperatives can provide help when local capacity is overwhelmed.
 
-A simple method is a **relationship walk-through**: list the households in a block or group and, for each, name who would notice if they needed help within a day. Gaps in that list are resilience gaps. This exercise must be handled with respect and consent, since it touches on people's privacy and circumstances.`
+A simple method is a **relationship walk through**: list the households in a block or group and, for each, name who would notice if they needed help within a day. Gaps in that list are resilience gaps. This exercise must be handled with respect and consent, since it touches on people's privacy and circumstances.`
       },
       {
         title: 'Equity and Honest Reporting',

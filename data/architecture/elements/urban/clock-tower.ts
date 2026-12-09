@@ -57,7 +57,7 @@ export const CLOCK_TOWER: ArchitecturalElement = {
   ],
 
   famousExamples: [
-    { name: 'Big Ben (Elizabeth Tower)', location: 'London, England', year: '1859', description: 'Gothic Revival tower with 13.5-ton bell, iconic British landmark' },
+    { name: 'Big Ben (Elizabeth Tower)', location: 'London, England', year: '1859', description: 'Gothic Revival tower with 13.5 ton bell, iconic British landmark' },
     { name: 'Zytglogge', location: 'Bern, Switzerland', year: '13th century (clock 1530)', description: 'Medieval tower with astronomical clock and moving figures' },
     { name: 'Makkah Royal Clock Tower', location: 'Mecca, Saudi Arabia', year: '2012', description: 'World\'s largest clock face, 601m tall' },
     { name: 'Rajabai Tower', location: 'Mumbai, India', year: '1878', description: 'Venetian Gothic tower in university complex' },

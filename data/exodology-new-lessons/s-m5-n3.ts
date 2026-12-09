@@ -37,7 +37,7 @@ The strengths of this arrangement are redundancy, experimentation and local fit:
       },
       {
         title: 'Shared Rules, Standards and Focal Points',
-        content: `Many actors can coordinate without talking to each other if they share a few clear reference points. The economist Thomas Schelling showed that people facing a coordination problem often converge on a **focal point**: an option that stands out as the obvious one, such as a round number, a public date or an established convention. Transitions can create focal points deliberately: a public phase-out date, a common technical standard, or a widely announced milestone gives thousands of actors something to plan around.
+        content: `Many actors can coordinate without talking to each other if they share a few clear reference points. The economist Thomas Schelling showed that people facing a coordination problem often converge on a **focal point**: an option that stands out as the obvious one, such as a round number, a public date or an established convention. Transitions can create focal points deliberately: a public phase out date, a common technical standard, or a widely announced milestone gives thousands of actors something to plan around.
 
 **Standards** play a similar role. When independent producers and users agree on how components connect, they can act separately and still build a system that works together. The internet is a widely documented case: its core protocols were developed largely through open, voluntary processes such as those of the Internet Engineering Task Force, and countless organizations adopted them without a central owner directing each step.
 
@@ -47,13 +47,13 @@ Some transitions, however, cannot be gradual. When Sweden switched from driving 
         title: 'Collective Action and the First Mover Problem',
         content: `Coordination is not only a matter of information. Even when everyone knows what to do, each actor may wait for others to move first. Mancur Olson's classic analysis of collective action argued that in large groups individuals often have weak incentives to contribute to shared goals, because the benefits are spread widely while the costs fall on whoever acts. Ostrom's later work showed that communities can overcome this problem under the right conditions, which is one reason her findings matter so much to Exodology.
 
-In a mass exit the problem often appears as a **first-mover penalty**. The first households to leave a system pay the highest costs for immature alternatives; the first municipality to change suppliers carries the risk alone; the first cooperative to build a parallel system finds no network to join. If everyone waits, the exit window may close and the response spectrum shifts toward collapse.
+In a mass exit the problem often appears as a **first mover penalty**. The first households to leave a system pay the highest costs for immature alternatives; the first municipality to change suppliers carries the risk alone; the first cooperative to build a parallel system finds no network to join. If everyone waits, the exit window may close and the response spectrum shifts toward collapse.
 
 Practical responses include:
 
 1. **Conditional commitments**, in which actors pledge to move once a stated number of others have also committed, so no one is exposed alone.
 2. **Anchor actors**, such as public institutions or large cooperatives, who move early because they can absorb the risk and whose move signals viability to others.
-3. **Shared early-mover support**, so that the extra costs of going first are spread rather than borne by those who happen to act.
+3. **Shared early mover support**, so that the extra costs of going first are spread rather than borne by those who happen to act.
 4. **Visible progress**, which turns individual decisions into a collective story that others can join.
 
 None of these tools works if people do not trust each other or the process, which is why legitimacy is a coordination resource and not only an ethical concern.`
@@ -68,14 +68,14 @@ Two cautions apply. First, information systems can become instruments of control
       },
       {
         title: 'Power and Justice in Distributed Coordination',
-        content: `Distributed coordination is not automatically fair. Actors with money, time, professional networks and legal expertise coordinate easily; people with fewer resources often cannot attend the meetings, read the standards or carry the risk of moving early. Without attention, a decentralized exit can reproduce the lifeboat problem at scale: the well-resourced leave smoothly while others are left in a weakening system.
+        content: `Distributed coordination is not automatically fair. Actors with money, time, professional networks and legal expertise coordinate easily; people with fewer resources often cannot attend the meetings, read the standards or carry the risk of moving early. Without attention, a decentralized exit can reproduce the lifeboat problem at scale: the well resourced leave smoothly while others are left in a weakening system.
 
 Several questions help keep coordination aligned with the Principle of Distributive Justice and the Charter's commitment to centering marginalized communities:
 
 - **Who sets the shared rules and standards?** Standards embed choices about cost, compatibility and access.
 - **Who is represented in intermediate bodies?** Networks of cooperatives and associations can become exclusive clubs.
-- **Who carries first-mover costs?** Support for early movers should not flow only to those who need it least.
-- **Who coordinates on behalf of those who stay?** Residual duty at scale includes keeping the remaining system viable and creating on-ramps for those who cannot yet leave.
+- **Who carries first mover costs?** Support for early movers should not flow only to those who need it least.
+- **Who coordinates on behalf of those who stay?** Residual duty at scale includes keeping the remaining system viable and creating on ramps for those who cannot yet leave.
 
 There is also an honest tension here. Centralized coordination can sometimes protect the vulnerable more reliably than a patchwork of local initiatives, and local control can sometimes entrench local power. The strategic exodologist does not choose a side in advance. The task is to design arrangements in which central and distributed coordination check and complement each other, and to keep asking who gains and who loses as the arrangements evolve.`
       }

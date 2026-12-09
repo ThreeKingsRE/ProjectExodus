@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../../types';
 export const DOUBLE_HEIGHT_SPACE: ArchitecturalElement = {
   id: 'double-height-space',
   slug: 'double-height-space',
-  name: 'Double-Height Space',
+  name: 'Double Height Space',
   alternativeNames: ['Two Story Space', 'Void Space', 'Vertical Volume', 'Double Height Room'],
   pronunciation: {
     phonetic: 'DUB ul HITE SPAYS',
@@ -60,7 +60,7 @@ export const DOUBLE_HEIGHT_SPACE: ArchitecturalElement = {
     { name: 'Salk Institute', location: 'La Jolla, California, USA', year: '1959-1965', description: 'Louis Kahn\'s laboratories with double height interstitial service floors' },
     { name: 'Ford Foundation Building', location: 'New York City, USA', year: '1963-1968', description: 'Kevin Roche\'s pioneering 12 story atrium office building' },
     { name: 'Hyatt Regency Atlanta', location: 'Atlanta, Georgia, USA', year: '1967', description: 'John Portman\'s revolutionary 22 story hotel atrium' },
-    { name: 'Yale Center for British Art', location: 'New Haven, Connecticut, USA', year: '1969-1974', description: 'Louis Kahn\'s museum with double-height galleries lit from above' },
+    { name: 'Yale Center for British Art', location: 'New Haven, Connecticut, USA', year: '1969-1974', description: 'Louis Kahn\'s museum with double height galleries lit from above' },
   ],
 
   confusionPairs: [

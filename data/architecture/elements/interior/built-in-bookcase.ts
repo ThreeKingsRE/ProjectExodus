@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../types';
 export const BUILT_IN_BOOKCASE: ArchitecturalElement = {
   id: 'built-in-bookcase',
   slug: 'built-in-bookcase',
-  name: 'Built-in Bookcase',
+  name: 'Built in Bookcase',
   alternativeNames: ['Fixed shelving', 'Library shelving', 'Wall of books'],
   pronunciation: {
     phonetic: 'BILT in BOOK kayss',

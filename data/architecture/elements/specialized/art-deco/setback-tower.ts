@@ -63,7 +63,7 @@ export const SETBACK_TOWER: ArchitecturalElement = {
     { name: 'Chrysler Building', location: 'New York, USA', year: '1928-1930', description: 'Dramatic setback profile culminating in distinctive steel spire' },
     { name: '30 Rockefeller Plaza', location: 'New York, USA', year: '1930-1933', description: 'Vertical slab with modest setbacks and limestone facade' },
     { name: 'American Radiator Building', location: 'New York, USA', year: '1924', description: 'Early setback tower with black brick and gold terra cotta crown' },
-    { name: 'Tribune Tower', location: 'Chicago, USA', year: '1922-1925', description: 'Gothic-inspired setback tower from famous 1922 competition' },
+    { name: 'Tribune Tower', location: 'Chicago, USA', year: '1922-1925', description: 'Gothic inspired setback tower from famous 1922 competition' },
   ],
 
   confusionPairs: [

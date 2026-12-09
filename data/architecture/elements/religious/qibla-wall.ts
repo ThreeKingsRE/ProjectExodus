@@ -59,7 +59,7 @@ export const QIBLA_WALL: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Great Mosque of Cordoba Qibla Wall', location: 'Córdoba, Spain', year: '785-987', description: 'Elaborate horseshoe arches with mosaics and marble' },
-    { name: 'Masjid-i Shah (Imam Mosque) Qibla Wall', location: 'Isfahan, Iran', year: '1611-1629', description: 'Stunning Safavid tilework covering entire wall' },
+    { name: 'Masjid i Shah (Imam Mosque) Qibla Wall', location: 'Isfahan, Iran', year: '1611-1629', description: 'Stunning Safavid tilework covering entire wall' },
     { name: 'Sultan Ahmed Mosque Qibla Wall', location: 'Istanbul, Turkey', year: '1609-1616', description: 'Blue Iznik tiles with calligraphic decoration' },
     { name: 'Taj Mahal Mosque Qibla Wall', location: 'Agra, India', year: '1632-1653', description: 'White marble with pietra dura inlay' },
     { name: 'Great Mosque of Kairouan Qibla Wall', location: 'Kairouan, Tunisia', year: '9th century (rebuilt)', description: 'Lustre tiles and marble panels' },

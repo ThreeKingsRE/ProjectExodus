@@ -17,9 +17,9 @@ A useful way to read the lesson is to follow a single question through every sec
         title: 'The Core Framework',
         content: `Exodology studies ethical exit from failing systems. The Trinity of Literacy, Application, and Stewardship guides practice. Exit exists on a spectrum from optimization through reform to exit to collapse.
 
-**Ethical exit from failing systems.** Module 1 defined Exodology as the study and practice of designing ethical exits from systems that no longer serve people or the planet, and set out its three core questions: when is exit appropriate, how do we exit ethically, and what comes after exit? It also distinguished Exodology from collapse studies, survivalism, anti-system ideology and migration studies. Exodology does not oppose systems in general; it evaluates when specific systems have failed their purpose.
+**Ethical exit from failing systems.** Module 1 defined Exodology as the study and practice of designing ethical exits from systems that no longer serve people or the planet, and set out its three core questions: when is exit appropriate, how do we exit ethically, and what comes after exit? It also distinguished Exodology from collapse studies, survivalism, antisystem ideology and migration studies. Exodology does not oppose systems in general; it evaluates when specific systems have failed their purpose.
 
-**The Trinity.** Literacy is understanding: why systems fail, when exit is appropriate and how to depart ethically. Application is building: designing exit-capable alternatives in food, water, energy and other domains. Stewardship is guiding: steering large-scale transitions with attention to policy, equity and stability. The Foundations path is the Literacy pillar. Without it, as Module 1 put it, exit becomes reactive rather than strategic.
+**The Trinity.** Literacy is understanding: why systems fail, when exit is appropriate and how to depart ethically. Application is building: designing exit capable alternatives in food, water, energy and other domains. Stewardship is guiding: steering large scale transitions with attention to policy, equity and stability. The Foundations path is the Literacy pillar. Without it, as Module 1 put it, exit becomes reactive rather than strategic.
 
 **The response spectrum.** Module 2 placed exit within a range of responses:
 
@@ -34,31 +34,31 @@ Two ideas from that module run through the rest of the path. First, reform maint
         title: 'Understanding Why People Leave',
         content: `Push factors drive people out; pull factors attract them to alternatives. Exit occurs when push + pull > inertia + barriers. Economic, social, environmental, and existential factors all matter.
 
-**Push and pull.** Module 3 borrowed the push-pull framework from migration research, where it is associated with Everett Lee's 1966 article "A Theory of Migration." Push factors are conditions within a system that drive people to seek exit, such as falling wages, exclusion or environmental harm. Pull factors are attractions of alternatives, such as opportunity, belonging or a safer environment.
+**Push and pull.** Module 3 borrowed the push pull framework from migration research, where it is associated with Everett Lee's 1966 article "A Theory of Migration." Push factors are conditions within a system that drive people to seek exit, such as falling wages, exclusion or environmental harm. Pull factors are attractions of alternatives, such as opportunity, belonging or a safer environment.
 
 **The exit threshold.** The formula push + pull > inertia + barriers is a way of thinking, not a precise calculation. It explains why people often remain in systems that clearly harm them: push and pull may be strong, but inertia and barriers are stronger. It also shows that there are two ways to make exit possible: increase the attraction of alternatives, or reduce the barriers that hold people in place.
 
 **Multiple factors.** Economic drivers such as debt and precarious work, social and cultural drivers such as exclusion, environmental drivers such as drought or pollution, and existential questions of meaning and identity rarely act alone. Module 4's case study of the Great Migration showed several of them combined: racial oppression and economic exploitation in the South as push, industrial jobs and greater freedom in northern and western cities as pull.
 
-**Connection to barriers.** The other side of the threshold was examined in Module 9. Psychological lock-in, social and cultural ties, stigma, information control and economic mechanisms such as debt and benefits tied to participation all raise the barrier side of the equation. Understanding why people leave is incomplete without understanding why they stay.`
+**Connection to barriers.** The other side of the threshold was examined in Module 9. Psychological lock in, social and cultural ties, stigma, information control and economic mechanisms such as debt and benefits tied to participation all raise the barrier side of the equation. Understanding why people leave is incomplete without understanding why they stay.`
       },
       {
         title: 'System Analysis',
         content: `Food, water, and energy systems have deep dependencies that create vulnerability. Understanding failure modes helps anticipate crises. Alternatives exist across these domains.
 
-**Deep dependencies.** Modules 5 to 7 examined three systems on which daily life depends. Industrial agriculture depends on fossil fuels, purchased seed, water, soil and long supply chains. Centralized water systems depend on energy, chemicals, aging pipes and stable climate patterns. The electrical grid underpins nearly everything else, including water treatment, food refrigeration and communication. The systems also depend on each other, as the energy-water nexus showed.
+**Deep dependencies.** Modules 5 to 7 examined three systems on which daily life depends. Industrial agriculture depends on fossil fuels, purchased seed, water, soil and long supply chains. Centralized water systems depend on energy, chemicals, aging pipes and stable climate patterns. The electrical grid underpins nearly everything else, including water treatment, food refrigeration and communication. The systems also depend on each other, as the energy water nexus showed.
 
-**Failure modes.** Each module traced how these dependencies turn into failures: supply disruptions and economic crises in food systems; the water failures in Flint, Cape Town and Jackson; and grid failures such as Texas in 2021 and Puerto Rico in 2017. A recurring pattern is the cascade, in which one failure spreads through connected systems. Another is the slow-motion crisis, in which years of underinvestment or governance failure precede an acute event.
+**Failure modes.** Each module traced how these dependencies turn into failures: supply disruptions and economic crises in food systems; the water failures in Flint, Cape Town and Jackson; and grid failures such as Texas in 2021 and Puerto Rico in 2017. A recurring pattern is the cascade, in which one failure spreads through connected systems. Another is the slow motion crisis, in which years of underinvestment or governance failure precede an acute event.
 
-**Alternatives.** Each domain also has alternatives: food sovereignty, community seed banks and community-supported agriculture; rainwater harvesting, cooperative water systems and water commons; microgrids and community energy. Most of these are not complete replacements. They are partial or parallel systems that reduce dependence and build exit capability step by step.
+**Alternatives.** Each domain also has alternatives: food sovereignty, community seed banks and community supported agriculture; rainwater harvesting, cooperative water systems and water commons; microgrids and community energy. Most of these are not complete replacements. They are partial or parallel systems that reduce dependence and build exit capability step by step.
 
 **Why this matters for exit.** System analysis connects the ethical and strategic questions to concrete conditions. Knowing where a system is fragile tells us where crises are likely; knowing which alternatives are mature tells us whether exit is ready or premature.`
       },
       {
         title: 'Ethical Navigation',
-        content: `Exit has ethical dimensions: responsibilities to those who stay, avoiding harmful patterns, knowing when not to exit. Barriers—psychological, social, economic—must be understood and addressed.
+        content: `Exit has ethical dimensions: responsibilities to those who stay, avoiding harmful patterns, knowing when not to exit. Barriers, psychological, social, economic, must be understood and addressed.
 
-**Responsibilities to those who stay.** Module 8 introduced residual duty, the continuing obligation to those who remain in systems we have left, and the lifeboat problem, the critique that exit often serves the privileged. Residual duty takes concrete forms: sharing knowledge, creating on-ramps, avoiding extraction and advocating for better conditions. It also has limits; no one can save everyone.
+**Responsibilities to those who stay.** Module 8 introduced residual duty, the continuing obligation to those who remain in systems we have left, and the lifeboat problem, the critique that exit often serves the privileged. Residual duty takes concrete forms: sharing knowledge, creating on ramps, avoiding extraction and advocating for better conditions. It also has limits; no one can save everyone.
 
 **Avoiding harmful patterns.** Module 10 identified reactive flight, extraction exit, escapist exit and destabilizing exit. Each one shifts costs onto others, often the people with the least exit capability.
 
@@ -75,7 +75,7 @@ Two ideas from that module run through the rest of the path. First, reform maint
 3. **Analyze the system.** What does the plant depend on, how has it failed, and what alternatives exist, such as household storage, rainwater harvesting or a cooperative system?
 4. **Navigate the ethics.** Who could exit and who could not? Would wealthier households leaving the municipal system shrink its revenue base and harm those who remain? Is exit premature while reform is still possible?
 
-A literate answer might combine several responses: pressing for reform of the plant, building community storage and rainwater capacity in parallel, and making sure the alternatives are open to low-income households. That combination, rather than a single choice between staying and leaving, is typical of what the Foundations path prepares learners to see.
+A literate answer might combine several responses: pressing for reform of the plant, building community storage and rainwater capacity in parallel, and making sure the alternatives are open to low income households. That combination, rather than a single choice between staying and leaving, is typical of what the Foundations path prepares learners to see.
 
 The Applied path builds on this foundation by moving from analysis to design: mapping dependencies in detail, building alternative systems and planning transitions.`
       }

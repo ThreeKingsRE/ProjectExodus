@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../types';
 export const ROCK_CUT_FACADE: ArchitecturalElement = {
   id: 'rock-cut-facade',
   slug: 'rock-cut-facade',
-  name: 'Rock-Cut Facade',
+  name: 'Rock Cut Facade',
   alternativeNames: ['Carved Facade', 'Excavated Facade', 'Simulated Architecture Facade'],
   pronunciation: {
     phonetic: 'ROK kut fuh SOD',

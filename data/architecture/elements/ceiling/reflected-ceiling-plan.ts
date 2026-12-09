@@ -83,7 +83,7 @@ export const REFLECTED_CEILING_PLAN: ArchitecturalElement = {
       name: 'Apple Park',
       location: 'Cupertino, USA',
       year: '2017',
-      description: 'Foster + Partners\' circular headquarters features extensive curved ceiling systems requiring advanced BIM-generated RCPs for coordinating radial lighting, HVAC, and acoustical treatments.',
+      description: 'Foster + Partners\' circular headquarters features extensive curved ceiling systems requiring advanced BIM generated RCPs for coordinating radial lighting, HVAC, and acoustical treatments.',
     },
     {
       name: 'Shed at Hudson Yards',

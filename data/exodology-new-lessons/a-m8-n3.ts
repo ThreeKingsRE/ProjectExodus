@@ -15,7 +15,7 @@ This lesson shows how to turn a community exit plan into phased, accountable act
     sections: [
       {
         title: 'Why Implementation Fails',
-        content: `In their classic study of a federal economic development program in Oakland, California, Jeffrey Pressman and Aaron Wildavsky showed how a program with broad support, committed funding and good intentions could still achieve far less than planned. One of their central observations was that implementation depends on a long chain of separate agreements and decisions. Each approval, permit or sign-off is a point where things can be delayed or stopped, and even when each one is likely to go well, the chance that all of them go well, on time, is much lower.
+        content: `In their classic study of a federal economic development program in Oakland, California, Jeffrey Pressman and Aaron Wildavsky showed how a program with broad support, committed funding and good intentions could still achieve far less than planned. One of their central observations was that implementation depends on a long chain of separate agreements and decisions. Each approval, permit or sign off is a point where things can be delayed or stopped, and even when each one is likely to go well, the chance that all of them go well, on time, is much lower.
 
 Community exits face the same arithmetic. A community solar project may need agreement from a landowner, a planning authority, a grid operator, a lender, an installer and the members of a new cooperative. A food hub may need a building lease, health permits, growers, buyers and volunteers.
 
@@ -24,9 +24,9 @@ Other common causes of failure include:
 - **Diffuse responsibility**: everyone agreed, so no one acted.
 - **Plans that assume ideal conditions**: no allowance for delay, turnover or bad weather.
 - **Overcommitment**: trying to build every parallel system at once.
-- **Loss of local knowledge**: James C. Scott's study of large state planning schemes documents how plans that override practical local knowledge often fail, a caution that applies equally to well-meaning community plans drafted by outside advisers.
+- **Loss of local knowledge**: James C. Scott's study of large state planning schemes documents how plans that override practical local knowledge often fail, a caution that applies equally to well meaning community plans drafted by outside advisers.
 
-The response is not a longer plan but a better-structured one: fewer dependencies at each stage, clear ownership and a built-in way to learn and adjust.`
+The response is not a longer plan but a better structured one: fewer dependencies at each stage, clear ownership and a built in way to learn and adjust.`
       },
       {
         title: 'Phasing with Clear Conditions',
@@ -65,7 +65,7 @@ As an adviser, avoid becoming the owner of core tasks. If the plan depends on yo
         title: 'Resourcing the Work Realistically',
         content: `Resource staging, introduced in transition path design, asks when each resource will be needed. At community scale, three kinds of resource deserve particular care.
 
-**Money.** Distinguish start-up costs, running costs and the cost of a transition period during which the community may pay for both old and new systems. Avoid depending on a single grant or a single lender; a funding gap at the wrong moment can stall a phase midway, which is often worse than not starting. Community share offers, member contributions, credit unions, local government programs and charitable funders each have different strings attached; record them.
+**Money.** Distinguish start up costs, running costs and the cost of a transition period during which the community may pay for both old and new systems. Avoid depending on a single grant or a single lender; a funding gap at the wrong moment can stall a phase midway, which is often worse than not starting. Community share offers, member contributions, credit unions, local government programs and charitable funders each have different strings attached; record them.
 
 **People and time.** Most community exits rely heavily on volunteers. Estimate hours honestly, plan for turnover and watch for burnout, which the lessons on transition teams and conflict identify as a recurring risk. Consider which roles need paid staff as the project grows.
 
@@ -92,9 +92,9 @@ Donella Meadows emphasized that delays in feedback are a major source of poor de
 
 Watch for these patterns:
 
-**The early-adopter trap.** The first households to join a parallel system are often those with the most time, money and confidence. If their departure reduces the revenue or political attention the existing system receives, those left on it may see services decline. This is the lifeboat problem at community scale.
+**The early adopter trap.** The first households to join a parallel system are often those with the most time, money and confidence. If their departure reduces the revenue or political attention the existing system receives, those left on it may see services decline. This is the lifeboat problem at community scale.
 
-**Stranded costs.** When enough users leave a shared system, such as a utility or a local store, its fixed costs fall on fewer people. Plan for this before it happens, for example by phasing the shift, negotiating with the institution concerned or creating on-ramps so that remaining households can join the alternative on fair terms.
+**Stranded costs.** When enough users leave a shared system, such as a utility or a local store, its fixed costs fall on fewer people. Plan for this before it happens, for example by phasing the shift, negotiating with the institution concerned or creating on ramps so that remaining households can join the alternative on fair terms.
 
 **Workers in the old system.** If the transition reduces jobs, include retraining, priority hiring in the new system or other support in the plan, in keeping with the commitment to a just transition.
 

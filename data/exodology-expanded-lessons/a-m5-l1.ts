@@ -10,7 +10,7 @@ const lesson: ExpandedExodologyLesson = {
 
 Earlier lessons in this module described why most exits are partial and how to live with two systems at once while moving between them. Money is where that dual dependency is felt most sharply. Rent, loans and bills keep arriving from the existing system while the alternative is still being built, and the alternative usually costs money before it saves any. A person can be fully convinced that an exit is wise and still be unable to make it, simply because the household budget has no room for a period of lower or less certain income.
 
-This lesson treats the household economy as a system with its own exit friction. It looks at four levers: reducing the costs of leaving, building the capital that carries a household through the transition, diversifying where income comes from, and restructuring spending so that it supports exit rather than opposing it. None of these is a guarantee, and people start from very different positions. The aim is not to blame anyone for their constraints, but to show which constraints can be changed, in what order, and with what trade-offs.`,
+This lesson treats the household economy as a system with its own exit friction. It looks at four levers: reducing the costs of leaving, building the capital that carries a household through the transition, diversifying where income comes from, and restructuring spending so that it supports exit rather than opposing it. None of these is a guarantee, and people start from very different positions. The aim is not to blame anyone for their constraints, but to show which constraints can be changed, in what order, and with what trade offs.`,
 
     sections: [
       {
@@ -19,19 +19,19 @@ This lesson treats the household economy as a system with its own exit friction.
 
 Each of these four points works on a different part of exit friction.
 
-**Debt reduction.** Debt is a commitment to keep earning from the existing system at a set rate, for a set time, regardless of what else changes. Interest compounds, so a balance that is not paid down grows, and missed payments can bring penalties that make the next exit even harder. Paying down debt, especially high-interest consumer debt, converts a fixed obligation into freedom of choice. Where debt cannot be reduced quickly, renegotiating terms or consolidating at a lower rate can still lower the monthly amount that must be earned.
+**Debt reduction.** Debt is a commitment to keep earning from the existing system at a set rate, for a set time, regardless of what else changes. Interest compounds, so a balance that is not paid down grows, and missed payments can bring penalties that make the next exit even harder. Paying down debt, especially high interest consumer debt, converts a fixed obligation into freedom of choice. Where debt cannot be reduced quickly, renegotiating terms or consolidating at a lower rate can still lower the monthly amount that must be earned.
 
 **Lower fixed costs.** Fixed costs are the expenses that arrive every month whatever happens: rent or mortgage, insurance, subscriptions, car payments. They set the minimum income a household needs. The lower that floor, the smaller the income the alternative system has to provide before the household can rely on it. Variable costs can be cut in a bad month; fixed costs usually cannot, which is why they matter more for exit than their size alone suggests.
 
 **Transferable skills.** A skill that is valued in only one employer or one industry ties its holder to that system. Skills that are useful across many settings, such as bookkeeping, repair, teaching, writing or care work, keep more doors open. The next module returns to skills in depth.
 
-**Relationship capital.** Family, friends, neighbors and community groups can lend, share housing, swap labor or simply help in a crisis. These ties are a real safety net, often the first one people use. They also carry obligations: relying on others is a two-way relationship, and a sound plan asks what the household can offer in return.
+**Relationship capital.** Family, friends, neighbors and community groups can lend, share housing, swap labor or simply help in a crisis. These ties are a real safety net, often the first one people use. They also carry obligations: relying on others is a two way relationship, and a sound plan asks what the household can offer in return.
 
 For exit, the practical lesson is sequence. Reducing exit costs is usually the first financial step, because it lowers the stakes of every later decision. A household with little debt and modest fixed costs can afford to try an alternative, and can afford to come back if it does not work.`
       },
       {
         title: 'Building Transition Capital',
-        content: `Financial reserves for transition period. Skills for alternative livelihoods. Equipment and tools for self-provisioning. Knowledge of alternative systems.
+        content: `Financial reserves for transition period. Skills for alternative livelihoods. Equipment and tools for self provisioning. Knowledge of alternative systems.
 
 Capital here means any stock of resources that carries a household through the gap between leaving one arrangement and relying on another. The original text names four kinds, and a sound plan builds all of them rather than only one.
 
@@ -39,7 +39,7 @@ Capital here means any stock of resources that carries a household through the g
 
 **Skills for alternative livelihoods.** These are the skills that will produce income or value inside the alternative system, such as growing food for sale, installing solar equipment or running a cooperative's accounts. Unlike savings, skills are not used up when spent.
 
-**Equipment and tools.** Tools for self-provisioning, from a pressure canner to a rain barrel to a sewing machine, turn time into goods the household would otherwise buy. They are worth acquiring before the transition, when income is still steady, and they can often be shared through tool libraries rather than owned outright.
+**Equipment and tools.** Tools for self provisioning, from a pressure canner to a rain barrel to a sewing machine, turn time into goods the household would otherwise buy. They are worth acquiring before the transition, when income is still steady, and they can often be shared through tool libraries rather than owned outright.
 
 **Knowledge of alternative systems.** Knowing which cooperatives operate locally, how a community land trust works, or which neighbors already produce food lowers the cost of entering those systems later.
 
@@ -53,7 +53,7 @@ This is the economic form of partial exit, and it follows the same logic as the 
 
 **Why multiple streams.** A household with one source of income has a single point of failure: if that job or contract ends, everything else is at risk. Several smaller sources rarely all fail at once, so diversification lowers the chance of sudden collapse. The cost is complexity. More streams mean more scheduling, more paperwork and often less security for each one, so diversification should be deliberate rather than an accumulation of side jobs.
 
-**Income from exited systems.** During transition, most people keep some income from the system they are leaving, for example by moving from full-time to part-time employment, or by taking contract work in their old field. This is not a betrayal of the exit; it is what pays for the transition. The lesson on fallback points applies directly: keeping a working link to the old income source is how a household avoids burning bridges before the alternative is proven.
+**Income from exited systems.** During transition, most people keep some income from the system they are leaving, for example by moving from full time to part time employment, or by taking contract work in their old field. This is not a betrayal of the exit; it is what pays for the transition. The lesson on fallback points applies directly: keeping a working link to the old income source is how a household avoids burning bridges before the alternative is proven.
 
 **Income from alternative systems.** The alternative system may provide money (sales from a market garden, wages from a worker cooperative), goods and services that replace purchases, or credits in a time bank or local currency, covered in the next lesson. Its contribution usually starts small and uncertain.
 
@@ -63,13 +63,13 @@ For those who stay, it is worth remembering that leaving a workplace gradually a
       },
       {
         title: 'Expense Restructuring',
-        content: `Which expenses support exit? (tools, skills) Which oppose it? (debt service, high fixed costs) Restructure toward exit-supporting expenses.
+        content: `Which expenses support exit? (tools, skills) Which oppose it? (debt service, high fixed costs) Restructure toward exit supporting expenses.
 
 The point of this section is that spending is not only a cost to be minimized. It is also a set of choices about which system the household is investing in.
 
-**Exit-supporting expenses** build capacity that lasts: tools, training, seeds and materials, membership shares in a cooperative, time spent learning a trade. They may raise spending in the short term while lowering dependence in the long term.
+**Exit supporting expenses** build capacity that lasts: tools, training, seeds and materials, membership shares in a cooperative, time spent learning a trade. They may raise spending in the short term while lowering dependence in the long term.
 
-**Exit-opposing expenses** lock the household further into the existing system: interest payments, long contracts, high fixed costs, and purchases that require continued spending on proprietary parts or services. They tend to reduce future choices without building anything that persists.
+**Exit opposing expenses** lock the household further into the existing system: interest payments, long contracts, high fixed costs, and purchases that require continued spending on proprietary parts or services. They tend to reduce future choices without building anything that persists.
 
 **A practical method.** List every regular expense for a typical month and mark each as supporting exit, opposing exit, or neutral. Then ask three questions of each opposing item: can it be ended, reduced, or replaced with something that supports exit? For example, a hypothetical household paying for a gym membership, a car loan and takeout meals might replace part of that spending with a bicycle, a shared vehicle and a community kitchen garden. The total may not fall much at first, but the direction of the spending changes.
 
@@ -83,7 +83,7 @@ The financial planning exercise that follows this lesson turns these steps into 
 
 Exodology's concern with exit equity and transition burden applies here. The fact that exit is easier for those who already have more is a structural feature, not a personal failing. It is one reason the Applied path moves from individual to collective exit: shared infrastructure, cooperatives, mutual aid and commons can provide reserves, tools and income sources that few households could build alone.
 
-It is also worth being honest about risk. Leaving a stable job or reducing income is a real gamble, and alternatives can fail. The re-entry planning lesson later in the path treats a dignified return as a legitimate outcome. A well-planned personal transition keeps that path open, protects dependents from the downside, and does not ask others to carry costs they did not agree to.`
+It is also worth being honest about risk. Leaving a stable job or reducing income is a real gamble, and alternatives can fail. The reentry planning lesson later in the path treats a dignified return as a legitimate outcome. A well planned personal transition keeps that path open, protects dependents from the downside, and does not ask others to carry costs they did not agree to.`
       }
     ],
 

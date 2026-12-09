@@ -91,7 +91,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     description: {
       ELEMENTARY: 'Over 11,000 years ago, people built Gobekli Tepe, huge stone circles with carved pillars taller than a grown up! Nobody knows exactly why, but it may be the worlds first temple.',
       MIDDLE_SCHOOL: 'The PPNA era gave us Gobekli Tepe in Turkey, massive stone circles with T shaped pillars carved with animal reliefs. It was built by hunter gatherers before farming was invented!',
-      HIGH_SCHOOL: 'Pre Pottery Neolithic A architecture includes the first monumental structures in human history, notably Gobekli Tepe with its T shaped limestone pillars up to 5.5 meters tall and weighing up to 50 tons.',
+      HIGH_SCHOOL: 'Pre-Pottery Neolithic A architecture includes the first monumental structures in human history, notably Gobekli Tepe with its T shaped limestone pillars up to 5.5 meters tall and weighing up to 50 tons.',
       UNDERGRADUATE: 'PPNA architecture challenges the assumption that monumental construction required agricultural surplus. Gobekli Tepe demonstrates complex labor organization among preagricultural communities for ritual purposes.',
       GRADUATE: 'The PPNA architectural record forces reconsideration of social complexity models, as Gobekli Tepe implies organized labor, symbolic communication, and possibly feasting rituals among nonsedentary populations.',
       PHD: 'Current PPNA research employs ground-penetrating radar, archaeoastronomical analysis, and isotopic studies to understand construction logistics, possible astronomical alignments, and the relationship between monumental architecture and the origins of agriculture.',
@@ -149,7 +149,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
   },
   {
     id: 'catalhoyuk',
-    name: 'Catalhoyuk Proto-Urban',
+    name: 'Catalhoyuk Proto Urban',
     shortName: 'Catalhoyuk',
     startYear: -7500,
     endYear: -5700,
@@ -952,7 +952,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     iconicBuildings: [
       { name: 'Forbidden City', location: 'Beijing, China', year: '1406-1420', lat: 39.92, lng: 116.39 },
-      { name: 'Horyu-ji Temple', location: 'Nara, Japan', year: 'c. 607 CE', lat: 34.61, lng: 135.73 },
+      { name: 'Horyu ji Temple', location: 'Nara, Japan', year: 'c. 607 CE', lat: 34.61, lng: 135.73 },
       { name: 'Bulguksa Temple', location: 'Gyeongju, South Korea', year: '751 CE', lat: 35.79, lng: 129.33 },
     ],
     influencedBy: ['ancient-chinese'],
@@ -1099,7 +1099,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
       'Postand beam with minimal walls',
     ],
     iconicBuildings: [
-      { name: 'Kinkaku-ji (Golden Pavilion)', location: 'Kyoto, Japan', year: '1397 (rebuilt 1955)', lat: 35.04, lng: 135.73 },
+      { name: 'Kinkaku ji (Golden Pavilion)', location: 'Kyoto, Japan', year: '1397 (rebuilt 1955)', lat: 35.04, lng: 135.73 },
       { name: 'Himeji Castle', location: 'Himeji, Japan', year: '1333-1609', lat: 34.84, lng: 134.69 },
       { name: 'Katsura Imperial Villa', location: 'Kyoto, Japan', year: '1615-1663', lat: 34.98, lng: 135.71 },
     ],
@@ -1729,7 +1729,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     ],
     iconicBuildings: [
       { name: 'Shah Mosque (Imam Mosque)', location: 'Isfahan, Iran', year: '1611-1638', lat: 32.65, lng: 51.68 },
-      { name: 'Naqsh-e Jahan Square', location: 'Isfahan, Iran', year: '1598-1629', lat: 32.66, lng: 51.68 },
+      { name: 'Naqsh e Jahan Square', location: 'Isfahan, Iran', year: '1598-1629', lat: 32.66, lng: 51.68 },
       { name: 'Ali Qapu Palace', location: 'Isfahan, Iran', year: 'c. 1597-1660', lat: 32.66, lng: 51.68 },
     ],
     influencedBy: ['timurid', 'early-islamic', 'ottoman-classical'],
@@ -2197,11 +2197,11 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
     color: '#DCDCDC',
     icon: '\u{1F3DB}\uFE0F',
     description: {
-      ELEMENTARY: 'Beaux Arts buildings are the grandest, most decorated buildings you can imagine! Grand Central Terminal and many museums were built in this fancy, classical style.',
-      MIDDLE_SCHOOL: 'Beaux Arts architecture combined classical Greek and Roman forms with Renaissance planning. Grand public buildings like Grand Central Terminal and the New York Public Library showcase this monumental style.',
-      HIGH_SCHOOL: 'Beaux Arts architecture, trained at the \u00C9cole des Beaux Arts in Paris, emphasized classical composition, monumental planning, and rich sculptural decoration for civic and institutional buildings.',
-      UNDERGRADUATE: 'The Beaux Arts system of architectural education \u2014 esquisse, plan composition, and section \u2014 dominated professional training for a century, establishing conventions of civic monumentality that persist in public architecture.',
-      GRADUATE: 'Beaux Arts methodology\'s emphasis on parti, march\u00E9, and hierarchical spatial organization established a systematic design approach later critiqued but never fully replaced by Modernist pedagogy.',
+      ELEMENTARY: 'Beaux-Arts buildings are the grandest, most decorated buildings you can imagine! Grand Central Terminal and many museums were built in this fancy, classical style.',
+      MIDDLE_SCHOOL: 'Beaux-Arts architecture combined classical Greek and Roman forms with Renaissance planning. Grand public buildings like Grand Central Terminal and the New York Public Library showcase this monumental style.',
+      HIGH_SCHOOL: 'Beaux-Arts architecture, trained at the \u00C9cole des Beaux-Arts in Paris, emphasized classical composition, monumental planning, and rich sculptural decoration for civic and institutional buildings.',
+      UNDERGRADUATE: 'The Beaux-Arts system of architectural education \u2014 esquisse, plan composition, and section \u2014 dominated professional training for a century, establishing conventions of civic monumentality that persist in public architecture.',
+      GRADUATE: 'Beaux-Arts methodology\'s emphasis on parti, march\u00E9, and hierarchical spatial organization established a systematic design approach later critiqued but never fully replaced by Modernist pedagogy.',
       PHD: 'Current research re-evaluates Beaux-Arts methodology as a sophisticated design system, examining its influence on urban planning (City Beautiful movement) and its continuing relevance in civic architecture.',
     },
     keyCharacteristics: [
@@ -2636,7 +2636,7 @@ export const ARCHITECTURAL_PERIODS: PeriodDefinition[] = [
 
   {
     id: 'high-tech',
-    name: 'High-Tech Architecture',
+    name: 'High Tech Architecture',
     shortName: 'High-Tech',
     startYear: 1970,
     endYear: 2000,

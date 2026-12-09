@@ -39,7 +39,7 @@ export const EGG_AND_DART: ArchitecturalElement = {
 
   history: {
     ELEMENTARY: 'Ancient Greeks invented the egg and dart pattern over 2,500 years ago. They carved it by hand into marble on their temples. The Romans loved this pattern too and used it all over their empire. Builders have been copying this beautiful design ever since!',
-    MIDDLE_SCHOOL: 'The egg and dart pattern originated in ancient Greece around the 6th to 5th centuries BCE, appearing on Ionic capitals and moldings. Greek artisans likely drew inspiration from earlier Near Eastern designs. Romans adopted and spread the pattern throughout their empire. Renaissance architects revived egg and dart in the 1400s 1500s, and it became a standard ornament through the Neoclassical and Beaux Arts periods.',
+    MIDDLE_SCHOOL: 'The egg and dart pattern originated in ancient Greece around the 6th to 5th centuries BCE, appearing on Ionic capitals and moldings. Greek artisans likely drew inspiration from earlier Near Eastern designs. Romans adopted and spread the pattern throughout their empire. Renaissance architects revived egg and dart in the 1400s 1500s, and it became a standard ornament through the Neoclassical and Beaux-Arts periods.',
     HIGH_SCHOOL: 'Egg and dart ornament emerged in Archaic Greek architecture (6th century BCE), with early examples showing experimentation in form and spacing. By the Classical period (5th to 4th centuries BCE), the pattern had been refined to characteristic proportions seen on the Erechtheion. Roman craftsmen produced both hand carved and molded versions. Renaissance architects, studying Roman remains, codified the pattern in treatises, ensuring its continued use through subsequent classical revivals.',
     UNDERGRADUATE: 'The development of egg and dart ornament traces from possible origins in ancient Near Eastern palmette and lotus motifs through Greek refinement and Roman standardization. The Temple of Apollo at Bassae demonstrates transitional forms. By the Hellenistic period, egg and dart had become a conventional element of Ionic capitals. Roman workshops developed terra cotta molds for mass production. Renaissance recovery of the motif relied heavily on studying the Temple of Fortuna Virilis and other Roman monuments, as few Greek examples were accessible.',
     GRADUATE: 'Scholarly analysis of egg and dart ornament addresses questions of origin, meaning, and transmission. While some scholars link the motif to Egyptian lotus patterns, others see independent Greek development. The alternation of ovoid and pointed forms may encode fertility and protective symbolism, though ancient textual evidence is lacking. Renaissance systematization, particularly in Vignola\'s and Palladio\'s treatises, created idealized versions that influenced centuries of practice. The 19th century development of machine carving and composition ornament democratized egg and dart but raised questions about craft authenticity.',
@@ -57,10 +57,10 @@ export const EGG_AND_DART: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Erechtheion Capital', location: 'Athens, Greece', year: '421 to 406 BCE', description: 'Classic Greek egg and dart on Ionic capitals' },
-    { name: 'Temple of Portunus', location: 'Rome, Italy', year: '120 to 80 BCE', description: 'Roman egg-and-dart on Ionic order' },
+    { name: 'Temple of Portunus', location: 'Rome, Italy', year: '120 to 80 BCE', description: 'Roman egg and dart on Ionic order' },
     { name: 'Palazzo Rucellai', location: 'Florence, Italy', year: '1446-1451', description: 'Early Renaissance revival of egg and dart' },
     { name: 'Palace of Versailles', location: 'Versailles, France', year: '1661-1715', description: 'Elaborate Baroque egg and dart ornament' },
-    { name: 'Marble House', location: 'Newport, Rhode Island, USA', year: '1888-1892', description: 'Beaux Arts egg and dart in Gilded Age mansion' },
+    { name: 'Marble House', location: 'Newport, Rhode Island, USA', year: '1888-1892', description: 'Beaux-Arts egg and dart in Gilded Age mansion' },
   ],
 
   confusionPairs: [

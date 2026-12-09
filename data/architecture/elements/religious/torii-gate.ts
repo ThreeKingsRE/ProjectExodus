@@ -59,7 +59,7 @@ export const TORII_GATE: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'Itsukushima Shrine Torii', location: 'Miyajima Island, Hiroshima, Japan', year: '1875 (current, rebuilt periodically)', description: 'Iconic "floating" torii in tidal waters, UNESCO World Heritage site' },
-    { name: 'Fushimi Inari Taisha Senbon-torii', location: 'Kyoto, Japan', year: 'Various (accumulated over centuries)', description: 'Approximately 10,000 vermillion torii forming mountain tunnels' },
+    { name: 'Fushimi Inari Taisha Senbon torii', location: 'Kyoto, Japan', year: 'Various (accumulated over centuries)', description: 'Approximately 10,000 vermillion torii forming mountain tunnels' },
     { name: 'Ise Jingu Naiku Torii', location: 'Ise, Mie, Japan', year: 'Rebuilt every 20 years', description: 'Shinmei style cypress torii at Japan\'s most sacred Shinto shrine' },
     { name: 'Meiji Shrine Torii', location: 'Tokyo, Japan', year: '1920 (rebuilt 1975)', description: 'Massive cypress torii, one of Japan\'s largest' },
     { name: 'Heian Shrine Torii', location: 'Kyoto, Japan', year: '1895', description: 'Large vermillion torii marking shrine approach' },

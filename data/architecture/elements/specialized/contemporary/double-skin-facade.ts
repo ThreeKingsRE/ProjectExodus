@@ -3,7 +3,7 @@ import type { ArchitecturalElement } from '../../../types';
 export const DOUBLE_SKIN_FACADE: ArchitecturalElement = {
   id: 'double-skin-facade',
   slug: 'double-skin-facade',
-  name: 'Double-Skin Facade',
+  name: 'Double Skin Facade',
   alternativeNames: ['Twin Wall Facade', 'Climate Facade', 'Ventilated Facade', 'Double Envelope'],
   pronunciation: {
     phonetic: 'DUH bul SKIN fuh SAHD',
