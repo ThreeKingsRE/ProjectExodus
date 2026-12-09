@@ -42,7 +42,7 @@ This lesson therefore has two aims. The first is analytical: to understand how n
 **International justice.** Countries differ greatly in their historical contribution to problems such as climate change, their capacity to act and their exposure to harm. International climate agreements recognize this through the principle of common but differentiated responsibilities, and in 2022 countries agreed to establish a fund for loss and damage suffered by vulnerable countries. Questions about who should pay, and how much, remain deeply contested.`
       },
       {
-        title: 'Multi-Level Alignment',
+        title: 'Multi Level Alignment',
         content: `How local exits contribute to national/global transition. How national/global frameworks enable local exits. Aligning action across scales.
 
 This section develops the bottom-up, top-down and middle-out strategies introduced in Scaling Exodology, and the Core Principle of multi-level dynamics.
@@ -84,9 +84,9 @@ Alignment can also fail. National targets can be announced without local deliver
     keyTakeaways: [
       'National transitions involve industrial and labor policy',
       'Global transitions require international coordination',
-      'Multi-level alignment is essential',
+      'Multilevel alignment is essential',
       'Strategic positioning identifies leverage points',
-      'Large-scale exits can create new dependencies, so exit capability should be preserved in what comes next'
+      'Large scale exits can create new dependencies, so exit capability should be preserved in what comes next'
     ],
 
     references: [
@@ -100,7 +100,7 @@ Alignment can also fail. National targets can be announced without local deliver
       },
       {
         author: 'Barrett, Scott',
-        title: 'Environment and Statecraft: The Strategy of Environmental Treaty-Making',
+        title: 'Environment and Statecraft: The Strategy of Environmental Treaty Making',
         year: 2003,
         publisher: 'Oxford University Press',
         relevance: 'Analysis of why international environmental agreements succeed or fail, including the Montreal Protocol and climate treaties.',

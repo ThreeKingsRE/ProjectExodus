@@ -171,7 +171,7 @@ export default function TagsManagementPage() {
                     placeholder="e.g., renewable-energy"
                     value={newTag.slug}
                     onChange={(e) => setNewTag({ ...newTag, slug: e.target.value })}
-                    hint="URL-friendly identifier"
+                    hint="URL friendly identifier"
                   />
                 </div>
                 <div className="flex gap-3">

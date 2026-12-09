@@ -27,28 +27,28 @@ export default function PassiveHousePage() {
   const fivePrinciples = [
     {
       title: 'Superinsulated Envelope',
-      description: 'Continuous insulation throughout the building envelope with typical U-values of 0.10–0.15 W/m²·K',
+      description: 'Continuous insulation throughout the building envelope with typical U values of 0.10 to 0.15 W/m²·K',
       icon: Home,
       details: 'Prevents heat loss and maintains stable indoor temperatures',
       color: 'primary'
     },
     {
       title: 'Airtight Construction',
-      description: 'Achieve n50 ≤ 0.6 air changes per hour at ±50 Pa during blower-door testing',
+      description: 'Achieve n50 ≤ 0.6 air changes per hour at ±50 Pa during blower door testing',
       icon: Shield,
       details: 'Eliminates drafts and uncontrolled air infiltration',
       color: 'accent'
     },
     {
-      title: 'High-Performance Windows & Doors',
-      description: 'Triple/quad glazing with low-e coatings and whole-window U-values ≤0.80 W/m²·K',
+      title: 'High Performance Windows & Doors',
+      description: 'Triple/quad glazing with low e coatings and whole window U values ≤0.80 W/m²·K',
       icon: Building2,
       details: 'Minimize heat transfer while maximizing solar gains',
       color: 'secondary'
     },
     {
-      title: 'Thermal-Bridge-Free Design',
-      description: 'Continuous insulation with psi-values below 0.01 W/(mK) at all junctions',
+      title: 'Thermal Bridge Free Design',
+      description: 'Continuous insulation with psi values below 0.01 W/(mK) at all junctions',
       icon: Thermometer,
       details: 'Prevent cold spots and energy loss at connections',
       color: 'primary'
@@ -91,7 +91,7 @@ export default function PassiveHousePage() {
 
   const constructionTechniques = [
     {
-      technique: 'Double-Stud Walls',
+      technique: 'Double Stud Walls',
       description: 'Two parallel stud walls with continuous insulation in the gap',
       benefit: 'No thermal bridging through studs',
       icon: Home
@@ -104,14 +104,14 @@ export default function PassiveHousePage() {
     },
     {
       technique: 'Structural Insulated Panels (SIPs)',
-      description: 'Factory-made sandwich panels with foam core',
+      description: 'Factory made sandwich panels with foam core',
       benefit: 'Greater precision and reduced installation errors',
       icon: Shield
     },
     {
-      technique: 'Cross-Laminated Timber (CLT)',
+      technique: 'Cross Laminated Timber (CLT)',
       description: 'Engineered wood with layers oriented at right angles',
-      benefit: 'Carbon-negative and excellent thermal performance',
+      benefit: 'Carbon negative and excellent thermal performance',
       icon: Home
     }
   ]
@@ -119,8 +119,8 @@ export default function PassiveHousePage() {
   const windowDetails = [
     {
       feature: 'Glazing',
-      specification: 'Triple or quad-pane with low-e coatings',
-      performance: 'U-value ≤0.80 W/m²·K'
+      specification: 'Triple or quad pane with low e coatings',
+      performance: 'U value ≤0.80 W/m²·K'
     },
     {
       feature: 'Gas Fills',
@@ -128,8 +128,8 @@ export default function PassiveHousePage() {
       performance: 'Reduces conductive heat transfer'
     },
     {
-      feature: 'Warm-Edge Spacers',
-      specification: 'Low-conductivity spacer materials',
+      feature: 'Warm Edge Spacers',
+      specification: 'Low conductivity spacer materials',
       performance: 'Prevents condensation at edges'
     },
     {
@@ -197,12 +197,12 @@ export default function PassiveHousePage() {
     },
     {
       metric: 'Total Energy Use',
-      savings: '60-70% reduction',
+      savings: '60 to 70% reduction',
       comparison: 'vs. code minimum'
     },
     {
       metric: 'Peak Heating Load',
-      savings: '75-90% reduction',
+      savings: '75 to 90% reduction',
       comparison: 'Smaller HVAC systems needed'
     }
   ]

@@ -32,7 +32,7 @@ Each item in this list is a link in a single chain, and a failure at any link re
 Centralization brings real efficiency: economies of scale, professional operators and consistent public health standards. The same features concentrate risk. For Exodology, this is a classic case of structural dependence: daily life requires continued participation in a system few people can influence or replace.`
       },
       {
-        title: 'Energy-Water Nexus',
+        title: 'Energy Water Nexus',
         content: `Pumping and treating drinking water and wastewater accounts for roughly 2% of US energy use, by common estimates. Power plants need water for cooling. Climate change stresses both systems simultaneously.
 
 The term **energy-water nexus** describes this two-way dependence. Water systems need energy to move and clean water; many energy systems need water to produce electricity.
@@ -110,7 +110,7 @@ The following lessons examine what happens when these dependencies fail, and the
       },
       {
         author: 'Pearce, Fred',
-        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty-First Century',
+        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty First Century',
         year: 2006,
         publisher: 'Beacon Press',
         relevance: 'Documents river depletion and groundwater overpumping worldwide, illustrating source and climate dependencies.',
@@ -120,13 +120,13 @@ The following lessons examine what happens when these dependencies fail, and the
   },
   learningObjectives: [
     'Identify key dependencies in centralized water systems',
-    'Understand the energy-water nexus',
+    'Understand the energy water nexus',
     'Connect climate change to water system stress',
     'Assess which water dependencies are most relevant to exit capability in a given place'
   ],
   keyTerms: [
     { term: 'Structural Dependence', definition: 'A condition where survival or basic functioning requires continued participation in a specific system.' },
-    { term: 'Energy-Water Nexus', definition: 'The two-way dependence in which water systems need energy to pump and treat water, and energy systems need water, for example for cooling.' },
+    { term: 'Energy Water Nexus', definition: 'The two way dependence in which water systems need energy to pump and treat water, and energy systems need water, for example for cooling.' },
     { term: 'Critical Node', definition: 'A point in a dependency chain whose failure would cause system breakdown.' },
     { term: 'Aquifer Recharge', definition: 'The natural replenishment of underground water, which can take decades or centuries.' },
     { term: 'Stationarity', definition: 'The assumption, from hydrology and engineering, that future rainfall and river flows will resemble past records.' }

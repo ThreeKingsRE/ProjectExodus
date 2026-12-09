@@ -6,7 +6,7 @@ export const CROWN_MOLDING: ArchitecturalElement = {
   name: 'Crown Molding',
   alternativeNames: ['Cornice', 'Ceiling molding', 'Cove molding'],
   pronunciation: {
-    phonetic: 'KROWN MOL-ding',
+    phonetic: 'KROWN MOL ding',
     language: 'English',
   },
   etymology: {
@@ -31,10 +31,10 @@ export const CROWN_MOLDING: ArchitecturalElement = {
 
   description: {
     ELEMENTARY: 'Crown molding is the decorative trim where the wall meets the ceiling. It\'s like a fancy border that goes all around the top of the room, making the space look finished and elegant. Some crown molding is simple and some has beautiful patterns and curves.',
-    MIDDLE_SCHOOL: 'Crown molding is the decorative trim installed at the junction of walls and ceilings. Typically made from wood, plaster, or polyurethane, it serves both aesthetic functions (completing room proportions, adding architectural character) and practical purposes (concealing gaps, protecting wall-ceiling joints). Profile complexity varies from simple coves to elaborate classical compositions.',
-    HIGH_SCHOOL: 'Crown molding represents the interior application of classical cornice design principles, translating exterior architectural orders to domestic scale. Profiles derive from combinations of cyma recta, cyma reversa, ovolo, and cavetto curves, often incorporating flat bands (fascia) and decorative elements like dentils or egg-and-dart. Size and complexity typically correspond to ceiling height and room importance. Installation requires precise miter cuts at corners and coping joints along runs.',
+    MIDDLE_SCHOOL: 'Crown molding is the decorative trim installed at the junction of walls and ceilings. Typically made from wood, plaster, or polyurethane, it serves both aesthetic functions (completing room proportions, adding architectural character) and practical purposes (concealing gaps, protecting wall ceiling joints). Profile complexity varies from simple coves to elaborate classical compositions.',
+    HIGH_SCHOOL: 'Crown molding represents the interior application of classical cornice design principles, translating exterior architectural orders to domestic scale. Profiles derive from combinations of cyma recta, cyma reversa, ovolo, and cavetto curves, often incorporating flat bands (fascia) and decorative elements like dentils or egg and dart. Size and complexity typically correspond to ceiling height and room importance. Installation requires precise miter cuts at corners and coping joints along runs.',
     UNDERGRADUATE: 'Crown molding design engages classical proportion theory, craft tradition, and spatial perception. The relationship between molding profile, room dimensions, and ceiling height follows loosely standardized ratios, though contemporary practice often violates historical norms. Material choices-solid wood, MDF, plaster, composition, or polymer-affect appearance, durability, and installation methods. The transition from hand-planed to router-cut to extruded production democratized elaborate profiles while standardizing designs. Contemporary minimalist architecture often eliminates crown molding, creating stark wall-ceiling junctions.',
-    GRADUATE: 'Analysis of crown molding encompasses architectural theory, manufacturing history, and aesthetic discourse. Research addresses the translation of exterior classical orders to interior application, the role of pattern books in standardizing profiles, and regional variations in traditional forms. The industrialization of molding production-from hand planes through circular saws to continuous extrusion-transformed accessibility and design possibilities. Conservation challenges include matching historic profiles, understanding original materials and finishes, and deciding whether to retain or remove later additions. The debate over crown molding in modern design reflects broader tensions between ornament and simplicity.',
+    GRADUATE: 'Analysis of crown molding encompasses architectural theory, manufacturing history, and aesthetic discourse. Research addresses the translation of exterior classical orders to interior application, the role of pattern books in standardizing profiles, and regional variations in traditional forms. The industrialization of molding production from hand planes through circular saws to continuous extrusion transformed accessibility and design possibilities. Conservation challenges include matching historic profiles, understanding original materials and finishes, and deciding whether to retain or remove later additions. The debate over crown molding in modern design reflects broader tensions between ornament and simplicity.',
     PHD: 'Crown molding scholarship engages architectural history, material culture, and design theory. Investigations include analysis of historical profile evolution, documentation of regional craft traditions, and examination of pattern book influences on vernacular practice. Technical research addresses wood molding plane technology, plaster running techniques, and polymer formulation. Theoretical questions concern the meaning of classical references in domestic contexts, the role of ornamental detail in spatial perception, and the social signaling functions of architectural elaboration. Contemporary research examines sustainability implications of different materials and the heritage value of historic plasterwork.',
   },
 
@@ -48,7 +48,7 @@ export const CROWN_MOLDING: ArchitecturalElement = {
   },
 
   characteristics: [
-    'Installed at wall-ceiling junction',
+    'Installed at wall ceiling junction',
     'Profiles based on classical molding types',
     'Size proportional to ceiling height and room scale',
     'Requires precise miter joints at corners',
@@ -60,7 +60,7 @@ export const CROWN_MOLDING: ArchitecturalElement = {
 
   famousExamples: [
     { name: 'State Dining Room Crown, The White House', location: 'Washington DC, USA', year: '1902', description: 'Elaborate plaster cornice in neoclassical design by McKim, Mead & White' },
-    { name: 'Marble Hall Cornice, Kedleston Hall', location: 'Derbyshire, UK', year: '1765', description: 'Robert Adam\'s classical plaster enrichment with modillions and egg-and-dart' },
+    { name: 'Marble Hall Cornice, Kedleston Hall', location: 'Derbyshire, UK', year: '1765', description: 'Robert Adam\'s classical plaster enrichment with modillions and egg and dart' },
     { name: 'Drawing Room, Drayton Hall', location: 'Charleston, USA', year: '1742', description: 'Georgian modillion cornice with original plaster ornament' },
     { name: 'Salon de la Princesse, Hôtel de Soubise', location: 'Paris, France', year: '1735-1740', description: 'Rococo gilded cornice integrating with ceiling decoration' },
     { name: 'Great Hall, Blenheim Palace', location: 'Oxfordshire, UK', year: '1722', description: 'Baroque plaster cornice by Nicholas Hawksmoor' },

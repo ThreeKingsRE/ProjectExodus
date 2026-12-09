@@ -34,13 +34,13 @@ interface BrainstormPanelProps {
 const SAGE_OPENER_FRESH: ChatTurn = {
   role: 'assistant',
   content:
-    "Hey — I'm Sage. Let's design your initiative together. What are you trying to build, and what's pulling you toward it?",
+    "Hey, I'm Sage. Let's design your initiative together. What are you trying to build, and what's pulling you toward it?",
 }
 
 const sageOpenerFromPlan = (name?: string): ChatTurn => ({
   role: 'assistant',
   content: name
-    ? `I read your plan — ${name} sounds great. What do you want to refine or talk through?`
+    ? `I read your plan, ${name} sounds great. What do you want to refine or talk through?`
     : 'I read your plan. What do you want to refine or talk through?',
 })
 

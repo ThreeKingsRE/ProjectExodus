@@ -99,7 +99,7 @@ Start small and adapt. Following the core principle of adaptive management, a yo
     references: [
       {
         author: 'Ostrom, Elinor, Gardner, Roy & Walker, James',
-        title: 'Rules, Games, and Common-Pool Resources',
+        title: 'Rules, Games, and Common Pool Resources',
         year: 1994,
         publisher: 'University of Michigan Press',
         relevance: 'Combines field studies and experiments to show how communities devise and enforce rules for shared resources, extending the design principles discussed in this lesson.',
@@ -118,7 +118,7 @@ Start small and adapt. Following the core principle of adaptive management, a yo
         title: 'The Wealth of Networks: How Social Production Transforms Markets and Freedom',
         year: 2006,
         publisher: 'Yale University Press',
-        relevance: 'Analyzes commons-based peer production, the model behind open source software and Wikipedia.',
+        relevance: 'Analyzes commons based peer production, the model behind open source software and Wikipedia.',
         url: 'https://openlibrary.org/works/OL5836132W'
       }
     ]

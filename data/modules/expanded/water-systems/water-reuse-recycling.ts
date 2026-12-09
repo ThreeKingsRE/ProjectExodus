@@ -28,7 +28,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Reuse at Home</h3>
-<p>You can be a water recycler too! Here are some ideas to try with a grown-up:</p>
+<p>You can be a water recycler too! Here are some ideas to try with a grown up:</p>
 <ol>
 <li>Pour leftover drinking water from your bottle onto a plant instead of down the sink.</li>
 <li>Catch the cold water that runs while the shower warms up in a bucket, then use it to water the garden.</li>
@@ -58,13 +58,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Water reuse:</strong> using treated wastewater for a new, helpful purpose</li>
 <li><strong>Effluent:</strong> the treated water that flows out of a wastewater treatment plant</li>
 <li><strong>Disinfection:</strong> killing or inactivating germs, often with chlorine or ultraviolet light</li>
-<li><strong>Non-potable:</strong> water that is safe for some jobs, like watering, but not for drinking</li>
+<li><strong>Nonpotable:</strong> water that is safe for some jobs, like watering, but not for drinking</li>
 <li><strong>Potable:</strong> water that is safe enough for people to drink</li>
 <li><strong>Greywater:</strong> lightly used water from sinks, showers and washing machines, but not toilets</li>
 </ul>
 
 <h3>Matching the Water to the Job</h3>
-<p>Not every job needs drinking-quality water. Engineers try to match how clean the water is to what it will be used for. This saves energy and money.</p>
+<p>Not every job needs drinking quality water. Engineers try to match how clean the water is to what it will be used for. This saves energy and money.</p>
 <table>
 <thead><tr><th>Use</th><th>How clean the water must be</th></tr></thead>
 <tbody>
@@ -84,13 +84,13 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Water Recycling: Applications and Treatment Requirements</h2>
-<p>Water reuse means deliberately treating wastewater so it can serve a new purpose. It is sometimes described as "drought-proof" water, because cities keep producing wastewater even when rainfall fails. However, reuse is only safe when treatment matches the intended use and when several layers of protection are in place. This lesson looks at the types of reuse, the treatment needed for each and the trade-offs involved.</p>
+<p>Water reuse means deliberately treating wastewater so it can serve a new purpose. It is sometimes described as "drought proof" water, because cities keep producing wastewater even when rainfall fails. However, reuse is only safe when treatment matches the intended use and when several layers of protection are in place. This lesson looks at the types of reuse, the treatment needed for each and the trade offs involved.</p>
 
 <h3>Types of Reuse</h3>
 <ul>
-<li><strong>Non-potable reuse:</strong> using recycled water for irrigation, industry, toilet flushing or cooling, delivered in separate pipes</li>
+<li><strong>Nonpotable reuse:</strong> using recycled water for irrigation, industry, toilet flushing or cooling, delivered in separate pipes</li>
 <li><strong>Indirect potable reuse:</strong> putting highly treated water into a natural buffer such as an aquifer or reservoir before it is withdrawn and treated again for drinking</li>
-<li><strong>Direct potable reuse:</strong> sending advanced-treated water straight into a drinking water system without an environmental buffer</li>
+<li><strong>Direct potable reuse:</strong> sending advanced treated water straight into a drinking water system without an environmental buffer</li>
 <li><strong>De facto reuse:</strong> unplanned reuse that happens when a town downstream draws water from a river that contains another town's treated wastewater</li>
 <li><strong>Greywater reuse:</strong> collecting water from showers and laundry to use on site, usually for irrigation or toilets</li>
 </ul>
@@ -116,15 +116,15 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Trade-offs</h3>
+<h3>Trade offs</h3>
 <p>Advanced treatment, especially reverse osmosis, uses a good deal of energy, although usually less than desalinating seawater. Reverse osmosis also produces a concentrate stream that must be disposed of carefully, which is hard for inland cities. Reuse can reduce flows returned to rivers, which may harm downstream users or ecosystems that depend on that water. Planners must weigh these effects against the benefits of a local, reliable supply.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <p>Recycled water irrigates farms in arid regions, cools power plants, supplies factories that need large volumes, and in several dry regions around the world it is purified to drinking standards. Space stations recycle almost all their water, showing how far the technology can go when every drop counts.</p>
 `,
         UNDERGRADUATE: `
 <h2>Potable Reuse: Treatment, Regulation and Public Acceptance</h2>
-<p>Potable reuse turns municipal wastewater into a drinking water source. It sits at the intersection of engineering, public health regulation and social psychology. A technically sound project can still fail if the public does not trust it, and a popular project can fail if reliability cannot be demonstrated. This lesson analyzes the main reuse pathways, the multiple-barrier principle, how regulators set treatment targets and what research shows about acceptance.</p>
+<p>Potable reuse turns municipal wastewater into a drinking water source. It sits at the intersection of engineering, public health regulation and social psychology. A technically sound project can still fail if the public does not trust it, and a popular project can fail if reliability cannot be demonstrated. This lesson analyzes the main reuse pathways, the multiple barrier principle, how regulators set treatment targets and what research shows about acceptance.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -133,7 +133,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Environmental buffer:</strong> an aquifer, reservoir or river that provides retention time, dilution and some natural treatment before withdrawal</li>
 <li><strong>Critical control point:</strong> a treatment step where monitoring can confirm, in near real time, that a barrier is working</li>
 <li><strong>Surrogate parameter:</strong> an easily measured indicator, such as conductivity or total organic carbon, used to infer membrane or process performance</li>
-<li><strong>Fit-for-purpose treatment:</strong> designing treatment to the quality needed for a specific end use rather than one standard for all</li>
+<li><strong>Fit for purpose treatment:</strong> designing treatment to the quality needed for a specific end use rather than one standard for all</li>
 </ul>
 
 <h3>Indirect Versus Direct Potable Reuse</h3>
@@ -156,13 +156,13 @@ const expansion: ModuleExpansion = {
 <p>Studies of reuse projects show that acceptance depends less on technical detail than on trust in the institutions running the system, the perceived need for new water, and how the project is described. Terms such as "toilet to tap" have hurt projects, while early engagement, transparent data, demonstration facilities where visitors can taste the product, and framing around water purification have helped. Acceptance is generally higher for uses with less personal contact, such as irrigation, than for drinking.</p>
 
 <h3>Quantitative Reasoning</h3>
-<p>Consider why multiple barriers matter. If one barrier removes ninety-nine percent of viruses, that is two logs. Stacking three independent barriers, each achieving several logs, can give total removal in the range of many logs, so even a partial failure of one barrier leaves a large margin. The key word is independent: barriers that fail for the same reason, such as a power outage, do not add as much protection as their logs suggest.</p>
+<p>Consider why multiple barriers matter. If one barrier removes ninety nine percent of viruses, that is two logs. Stacking three independent barriers, each achieving several logs, can give total removal in the range of many logs, so even a partial failure of one barrier leaves a large margin. The key word is independent: barriers that fail for the same reason, such as a power outage, do not add as much protection as their logs suggest.</p>
 
 <h3>Applied Checklist for Evaluating a Reuse Proposal</h3>
 <ol>
 <li>Identify the end use and the quality it truly requires.</li>
 <li>List each barrier, its credited removal and how it is monitored.</li>
-<li>Check for common-mode failures that could disable several barriers at once.</li>
+<li>Check for common mode failures that could disable several barriers at once.</li>
 <li>Plan concentrate and residuals management, especially for inland sites.</li>
 <li>Assess downstream effects of reduced river discharge.</li>
 <li>Design a public engagement process that starts before major decisions.</li>
@@ -190,16 +190,16 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Option</th><th>Relative cost</th><th>Drought reliability</th><th>Key planning issue</th></tr></thead>
 <tbody>
 <tr><td>Conservation and efficiency</td><td>Usually lowest</td><td>Reduces demand rather than adding supply</td><td>Demand hardening limits future savings</td></tr>
-<tr><td>Non-potable reuse</td><td>Low to moderate, driven by pipe networks</td><td>High</td><td>Separate distribution and seasonal demand</td></tr>
+<tr><td>Nonpotable reuse</td><td>Low to moderate, driven by pipe networks</td><td>High</td><td>Separate distribution and seasonal demand</td></tr>
 <tr><td>Potable reuse</td><td>Moderate to high</td><td>High</td><td>Energy, concentrate and public acceptance</td></tr>
 <tr><td>Seawater desalination</td><td>Typically highest</td><td>Very high</td><td>Energy, marine impacts and coastal siting</td></tr>
 <tr><td>Imported water</td><td>Varies widely</td><td>Often vulnerable to regional drought</td><td>Dependence on other basins and agreements</td></tr>
 </tbody>
 </table>
-<p>A common finding is that potable reuse can be cheaper than non-potable reuse at scale, because it uses existing drinking water pipes rather than building a new purple pipe network. That makes the choice between them partly an infrastructure question rather than just a treatment one.</p>
+<p>A common finding is that potable reuse can be cheaper than nonpotable reuse at scale, because it uses existing drinking water pipes rather than building a new purple pipe network. That makes the choice between them partly an infrastructure question rather than just a treatment one.</p>
 
 <h3>Economics and Finance</h3>
-<p>Reuse projects are capital-intensive and long-lived. Utilities typically fund them through rates, bonds, connection charges and sometimes grants. Valuation should include avoided costs, such as reduced nutrient discharge upgrades or deferred imports, and the insurance value of drought-resilient supply, which simple cost-per-unit comparisons miss. Pricing recycled water below its cost to encourage uptake can create cross-subsidies that need to be justified transparently.</p>
+<p>Reuse projects are capital intensive and long lived. Utilities typically fund them through rates, bonds, connection charges and sometimes grants. Valuation should include avoided costs, such as reduced nutrient discharge upgrades or deferred imports, and the insurance value of drought resilient supply, which simple cost per unit comparisons miss. Pricing recycled water below its cost to encourage uptake can create cross subsidies that need to be justified transparently.</p>
 
 <h3>Governance and Institutional Barriers</h3>
 <ul>
@@ -215,34 +215,34 @@ const expansion: ModuleExpansion = {
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Define portfolio objectives: cost, reliability, environmental flows, energy and equity.</li>
-<li>Compare options on levelized cost plus reliability and avoided-cost values.</li>
+<li>Compare options on levelized cost plus reliability and avoided cost values.</li>
 <li>Model interactions with conservation, stormwater and downstream users.</li>
 <li>Map institutional responsibilities and legal ownership of effluent.</li>
 <li>Plan governance, monitoring and public communication for the life of the project.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Emerging Contaminants, Risk and Fit-for-Purpose Reuse</h2>
-<p>Water reuse research has moved from proving that advanced treatment works to asking harder questions. Which contaminants matter, at what concentrations and in what mixtures? How should risk be quantified when data are sparse? How can treatment be tailored to each end use without over-engineering? This lesson surveys methods and debates in contaminants of emerging concern, quantitative risk assessment, monitoring and system design.</p>
+<h2>Research Frontiers: Emerging Contaminants, Risk and Fit for Purpose Reuse</h2>
+<p>Water reuse research has moved from proving that advanced treatment works to asking harder questions. Which contaminants matter, at what concentrations and in what mixtures? How should risk be quantified when data are sparse? How can treatment be tailored to each end use without over engineering? This lesson surveys methods and debates in contaminants of emerging concern, quantitative risk assessment, monitoring and system design.</p>
 
 <h3>Key Research Concepts</h3>
 <ul>
 <li><strong>Contaminants of emerging concern:</strong> chemicals and microbes not routinely regulated, such as pharmaceuticals, personal care products and persistent industrial compounds</li>
-<li><strong>Quantitative microbial risk assessment:</strong> a modeling framework that combines pathogen concentrations, treatment performance, exposure and dose-response to estimate infection risk</li>
-<li><strong>Bioanalytical tools:</strong> cell-based assays that measure biological effects of whole mixtures, such as estrogenic or genotoxic activity</li>
-<li><strong>Non-target analysis:</strong> high-resolution mass spectrometry approaches that screen for unknown compounds rather than a predefined list</li>
+<li><strong>Quantitative microbial risk assessment:</strong> a modeling framework that combines pathogen concentrations, treatment performance, exposure and dose response to estimate infection risk</li>
+<li><strong>Bioanalytical tools:</strong> cell based assays that measure biological effects of whole mixtures, such as estrogenic or genotoxic activity</li>
+<li><strong>Nontarget analysis:</strong> high-resolution mass spectrometry approaches that screen for unknown compounds rather than a predefined list</li>
 <li><strong>Transformation products:</strong> new compounds formed when parent chemicals are partly degraded by treatment or in the environment</li>
 <li><strong>Antimicrobial resistance:</strong> the spread of resistant bacteria and resistance genes, for which wastewater is a recognized pathway</li>
 </ul>
 
 <h3>Contaminants of Emerging Concern</h3>
-<p>Wastewater carries thousands of chemicals at low concentrations. Targeted analysis can measure only a small subset, which raises the problem of the unknown remainder. Research approaches include selecting indicator compounds that represent classes of behavior, using bioassays to capture mixture effects, and applying non-target screening to discover unexpected compounds. Persistent and mobile substances, including many per- and polyfluoroalkyl substances, are a particular concern because they resist oxidation and biological treatment and can pass through some barriers. Reverse osmosis removes many of them, but this moves the problem into the concentrate.</p>
+<p>Wastewater carries thousands of chemicals at low concentrations. Targeted analysis can measure only a small subset, which raises the problem of the unknown remainder. Research approaches include selecting indicator compounds that represent classes of behavior, using bioassays to capture mixture effects, and applying nontarget screening to discover unexpected compounds. Persistent and mobile substances, including many per- and polyfluoroalkyl substances, are a particular concern because they resist oxidation and biological treatment and can pass through some barriers. Reverse osmosis removes many of them, but this moves the problem into the concentrate.</p>
 
 <h3>Risk Assessment Methods</h3>
-<p>Quantitative microbial risk assessment typically uses Monte Carlo simulation to propagate variability in raw pathogen loads, treatment performance and exposure. A central research theme is the representation of short-duration failures: average performance may be excellent, but brief off-spec events can dominate annual risk. Chemical risk assessment faces different challenges, including low-dose mixture effects and the lack of toxicity data for many compounds. Approaches such as thresholds of toxicological concern provide screening values when compound-specific data are absent, though their applicability is debated.</p>
+<p>Quantitative microbial risk assessment typically uses Monte Carlo simulation to propagate variability in raw pathogen loads, treatment performance and exposure. A central research theme is the representation of short duration failures: average performance may be excellent, but brief off spec events can dominate annual risk. Chemical risk assessment faces different challenges, including low dose mixture effects and the lack of toxicity data for many compounds. Approaches such as thresholds of toxicological concern provide screening values when compound specific data are absent, though their applicability is debated.</p>
 
-<h3>Fit-for-Purpose Design</h3>
-<p>Fit-for-purpose treatment aims to deliver only the quality each use requires, saving energy and cost. Research explores alternatives to full reverse osmosis for potable reuse, such as ozone combined with biologically active filtration and granular activated carbon, which avoid concentrate but may leave more dissolved salts and some persistent compounds. Decentralized building-scale systems raise questions about monitoring, operation and responsibility at small scales.</p>
+<h3>Fit for Purpose Design</h3>
+<p>Fit for purpose treatment aims to deliver only the quality each use requires, saving energy and cost. Research explores alternatives to full reverse osmosis for potable reuse, such as ozone combined with biologically active filtration and granular activated carbon, which avoid concentrate but may leave more dissolved salts and some persistent compounds. Decentralized building scale systems raise questions about monitoring, operation and responsibility at small scales.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -250,14 +250,14 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Is reverse osmosis necessary for potable reuse?</td><td>It provides a strong barrier but creates concentrate and energy burdens; carbon-based trains avoid these with different residual risks</td></tr>
 <tr><td>How safe is safe enough?</td><td>Reference risk levels for infection are policy choices and differ between jurisdictions</td></tr>
-<tr><td>How to regulate unknown chemicals</td><td>Compound-by-compound limits cannot keep pace with the number of chemicals in use</td></tr>
+<tr><td>How to regulate unknown chemicals</td><td>Compound by compound limits cannot keep pace with the number of chemicals in use</td></tr>
 <tr><td>Role of the environmental buffer</td><td>Its protective value is hard to quantify, which complicates comparisons with direct reuse</td></tr>
-<tr><td>Agricultural reuse and soil</td><td>Long-term accumulation of salts, metals and trace organics in soils and crops remains uncertain</td></tr>
+<tr><td>Agricultural reuse and soil</td><td>Long term accumulation of salts, metals and trace organics in soils and crops remains uncertain</td></tr>
 </tbody>
 </table>
 
 <h3>Monitoring and Sensing</h3>
-<p>Because laboratory pathogen assays take too long for process control, reuse relies on surrogates and online sensors. Research seeks surrogates that correlate robustly with pathogen and trace organic removal, and sensors that can detect membrane integrity breaches at higher resolution. Data-driven fault detection and digital twins of treatment trains are emerging, but validation for regulatory credit remains a barrier.</p>
+<p>Because laboratory pathogen assays take too long for process control, reuse relies on surrogates and online sensors. Research seeks surrogates that correlate robustly with pathogen and trace organic removal, and sensors that can detect membrane integrity breaches at higher resolution. Data driven fault detection and digital twins of treatment trains are emerging, but validation for regulatory credit remains a barrier.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -265,7 +265,7 @@ const expansion: ModuleExpansion = {
 <li>Treatment and destruction options for persistent compounds in reverse osmosis concentrate.</li>
 <li>Risk models that represent short failures, operator response and correlated barrier failures.</li>
 <li>Understanding the role of reuse in the spread of antimicrobial resistance genes.</li>
-<li>Life-cycle comparisons of reuse trains that include energy, residuals and chemical use.</li>
+<li>Life cycle comparisons of reuse trains that include energy, residuals and chemical use.</li>
 <li>Social science on trust, governance and how acceptance changes after projects operate.</li>
 </ol>
 `,
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Watering parks, cooling factories and even drinking after advanced treatment', 'Nothing at all', 'Only filling swimming pools', 'Only feeding fish'],
         HIGH_SCHOOL: ['Putting highly treated water into an aquifer or reservoir before it is withdrawn and treated again for drinking', 'Drinking wastewater with no treatment', 'Pouring treated water into the ocean', 'Using recycled water only on golf courses'],
         UNDERGRADUATE: ['Several independent treatment and monitoring steps so one failure does not compromise safety', 'A single very strong filter', 'Building walls around treatment plants', 'Testing water once a year'],
-        GRADUATE: ['Managing drinking water, wastewater, stormwater and recycled water as one connected resource', 'Using only one source of fresh water', 'Selling water in one-liter bottles', 'Letting one agency set all water prices nationally'],
+        GRADUATE: ['Managing drinking water, wastewater, stormwater and recycled water as one connected resource', 'Using only one source of fresh water', 'Selling water in one liter bottles', 'Letting one agency set all water prices nationally'],
         PHD: ['Chemicals and microbes not routinely regulated, such as pharmaceuticals and persistent industrial compounds', 'Customer experience centers at utilities', 'Clean energy credits for treatment plants', 'Carbon emission controls on pumps'],
       },
       correctIndex: 0,
@@ -308,7 +308,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is greywater?',
         HIGH_SCHOOL: 'What does reverse osmosis do in an advanced treatment train?',
         UNDERGRADUATE: 'What does one log of pathogen removal mean?',
-        GRADUATE: 'Why can potable reuse sometimes cost less than non-potable reuse at scale?',
+        GRADUATE: 'Why can potable reuse sometimes cost less than nonpotable reuse at scale?',
         PHD: 'What is quantitative microbial risk assessment?',
       },
       options: {
@@ -317,7 +317,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Adds salt to the water', 'Forces water through a dense membrane that blocks salts, many chemicals and viruses', 'Heats water to boiling', 'Adds color to the water'],
         UNDERGRADUATE: ['A complete removal of all pathogens', 'A tenfold decrease in pathogen concentration', 'One pathogen removed per liter', 'A doubling of pathogen concentration'],
         GRADUATE: ['It needs no treatment', 'It uses existing drinking water pipes instead of a new separate network', 'It is always subsidized by the national government', 'It never uses energy'],
-        PHD: ['A survey of customer opinions', 'A model combining pathogen levels, treatment performance, exposure and dose-response to estimate infection risk', 'A method for counting fish', 'A financial audit of utilities'],
+        PHD: ['A survey of customer opinions', 'A model combining pathogen levels, treatment performance, exposure and dose response to estimate infection risk', 'A method for counting fish', 'A financial audit of utilities'],
       },
       correctIndex: 1,
       explanation: {
@@ -353,7 +353,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'In secondary treatment, microbes break down the organic matter dissolved in the water.',
         HIGH_SCHOOL: 'Many river cities already use water that includes treated wastewater from upstream towns.',
         UNDERGRADUATE: 'Without the time and dilution of a buffer, direct schemes need more treatment redundancy and monitoring.',
-        GRADUATE: 'Avoided costs, like deferred imports or discharge upgrades, are real benefits that simple unit-cost comparisons miss.',
+        GRADUATE: 'Avoided costs, like deferred imports or discharge upgrades, are real benefits that simple unit cost comparisons miss.',
         PHD: 'These compounds pass through many processes, and membranes concentrate them into the reject stream.',
       },
     },
@@ -401,7 +401,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Advanced oxidation', 'Screening', 'Primary settling', 'Stabilization'],
         UNDERGRADUATE: ['Trust in institutions, perceived need and how the project is described', 'The color of the treatment building', 'The number of pumps used', 'Only the price of water'],
         GRADUATE: ['It lowers wastewater flows and can concentrate salts, affecting reuse treatment', 'It has no connection to reuse', 'It always doubles reuse supply', 'It removes the need for treatment'],
-        PHD: ['Brief off-spec events can dominate annual risk even when average performance is excellent', 'Short failures never affect risk', 'Models only use average values', 'Failures always last for years'],
+        PHD: ['Brief off spec events can dominate annual risk even when average performance is excellent', 'Short failures never affect risk', 'Models only use average values', 'Failures always last for years'],
       },
       correctIndex: 0,
       explanation: {

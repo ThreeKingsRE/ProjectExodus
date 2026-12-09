@@ -122,23 +122,23 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Riparian and Prior Appropriation Systems: The Evolution of Water Law</h2>
-<p>Water law is a product of hydrology and history. Doctrines that emerged in humid England fit poorly in the arid American West, and doctrines designed for nineteenth-century mining camps strain under modern demands for environmental protection, urban growth and tribal justice. This lesson analyzes the logic of the principal doctrines, how they have evolved and the tensions that drive ongoing reform.</p>
+<p>Water law is a product of hydrology and history. Doctrines that emerged in humid England fit poorly in the arid American West, and doctrines designed for nineteenth century mining camps strain under modern demands for environmental protection, urban growth and tribal justice. This lesson analyzes the logic of the principal doctrines, how they have evolved and the tensions that drive ongoing reform.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Usufructuary right:</strong> a right to use water rather than to own the water itself, which is the nature of most water rights</li>
 <li><strong>Reasonable use:</strong> the riparian standard that a use must not unreasonably interfere with other riparian owners</li>
 <li><strong>Beneficial use:</strong> the appropriation requirement that water be applied to a recognized productive purpose without waste</li>
-<li><strong>No-injury rule:</strong> the principle that a change in a water right's use, place or timing must not harm other right holders</li>
+<li><strong>No injury rule:</strong> the principle that a change in a water right's use, place or timing must not harm other right holders</li>
 <li><strong>Reserved water rights:</strong> rights implied when the federal government sets aside land, such as reservations, carrying a priority date of the reservation</li>
 <li><strong>Instream flow right:</strong> a water right held to keep water in a stream for ecological or recreational purposes</li>
 </ul>
 
 <h3>Riparian Doctrine and Its Evolution</h3>
-<p>Riparian rights originated in English common law, where landowners along a stream were entitled to its flow. The early "natural flow" version prohibited significant diminishment, which proved too restrictive for mills and industry. Courts shifted toward the reasonable use rule, balancing competing uses. Many eastern US states have since overlaid riparian law with regulated permit systems, sometimes called regulated riparianism, in which an agency issues time-limited permits and can plan allocations during drought.</p>
+<p>Riparian rights originated in English common law, where landowners along a stream were entitled to its flow. The early "natural flow" version prohibited significant diminishment, which proved too restrictive for mills and industry. Courts shifted toward the reasonable use rule, balancing competing uses. Many eastern US states have since overlaid riparian law with regulated permit systems, sometimes called regulated riparianism, in which an agency issues time limited permits and can plan allocations during drought.</p>
 
 <h3>Prior Appropriation and Its Evolution</h3>
-<p>Prior appropriation developed in western mining and farming settlements, where water had to be moved far from streams. Its elements are intent, diversion, beneficial use and priority. Early systems required physical diversion, which excluded instream uses. Over time many states added permit systems, recognized instream flow rights, allowed transfers subject to the no-injury rule and applied public trust principles. A landmark California decision concerning diversions from Mono Lake held that the state retains a continuing duty to protect public trust resources, even against established appropriative rights.</p>
+<p>Prior appropriation developed in western mining and farming settlements, where water had to be moved far from streams. Its elements are intent, diversion, beneficial use and priority. Early systems required physical diversion, which excluded instream uses. Over time many states added permit systems, recognized instream flow rights, allowed transfers subject to the no injury rule and applied public trust principles. A landmark California decision concerning diversions from Mono Lake held that the state retains a continuing duty to protect public trust resources, even against established appropriative rights.</p>
 
 <table>
 <thead><tr><th>Groundwater doctrine</th><th>Principle</th><th>Typical concern</th></tr></thead>
@@ -151,21 +151,21 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Persistent Tensions</h3>
-<p>Several tensions shape modern debates. The "use it or lose it" principle can discourage conservation, since saved water may be forfeited. Over-allocation means paper rights in some basins exceed real supply. Conjunctive management of connected groundwater and surface water remains difficult because the doctrines developed separately. Tribal reserved rights, often senior to most others, remain unquantified in many basins, creating uncertainty and longstanding injustice. Climate change reduces and shifts flows, sharpening every conflict.</p>
+<p>Several tensions shape modern debates. The "use it or lose it" principle can discourage conservation, since saved water may be forfeited. Over allocation means paper rights in some basins exceed real supply. Conjunctive management of connected groundwater and surface water remains difficult because the doctrines developed separately. Tribal reserved rights, often senior to most others, remain unquantified in many basins, creating uncertainty and longstanding injustice. Climate change reduces and shifts flows, sharpening every conflict.</p>
 
 <h3>Applied Method: Analyzing a Water Rights Dispute</h3>
 <ol>
 <li>Identify the source (surface, groundwater or both) and the governing doctrine.</li>
 <li>List the right holders, their priority dates, quantities and purposes.</li>
 <li>Assess hydrological connections, such as wells that deplete streamflow.</li>
-<li>Apply relevant rules: no-injury, beneficial use, forfeiture and public trust.</li>
+<li>Apply relevant rules: no injury, beneficial use, forfeiture and public trust.</li>
 <li>Consider federal, tribal and interstate obligations.</li>
 <li>Evaluate options such as transfers, leases, shortage sharing agreements or settlements.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>International Water Law, Transboundary Disputes and Reform</h2>
-<p>Hundreds of river and lake basins, and many aquifers, are shared by two or more countries. Upstream states control flows that downstream states depend on, while downstream states may hold long-established uses and greater economic or military power. International water law provides principles for managing these asymmetries, but it is largely built on treaties and customary principles that leave room for interpretation. This lesson examines that law, the patterns of transboundary conflict and cooperation, and directions for reform.</p>
+<p>Hundreds of river and lake basins, and many aquifers, are shared by two or more countries. Upstream states control flows that downstream states depend on, while downstream states may hold long established uses and greater economic or military power. International water law provides principles for managing these asymmetries, but it is largely built on treaties and customary principles that leave room for interpretation. This lesson examines that law, the patterns of transboundary conflict and cooperation, and directions for reform.</p>
 
 <h3>Key Principles</h3>
 <ul>
@@ -178,7 +178,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Sources of International Water Law</h3>
-<p>The main global instrument is the 1997 UN Convention on the Law of the Non-Navigational Uses of International Watercourses, which codifies equitable and reasonable utilization, the no-significant-harm obligation and procedures for notification and dispute settlement. It entered into force in 2014 but has relatively limited ratification, so much practice relies on customary law and basin-specific treaties. Long-lived treaties, such as the agreement between India and Pakistan on the Indus system, show that cooperation can persist through political conflict, while other basins lack comprehensive agreements.</p>
+<p>The main global instrument is the 1997 UN Convention on the Law of the Non Navigational Uses of International Watercourses, which codifies equitable and reasonable utilization, the no significant harm obligation and procedures for notification and dispute settlement. It entered into force in 2014 but has relatively limited ratification, so much practice relies on customary law and basin specific treaties. Long lived treaties, such as the agreement between India and Pakistan on the Indus system, show that cooperation can persist through political conflict, while other basins lack comprehensive agreements.</p>
 
 <h3>Conflict and Cooperation</h3>
 <p>Popular commentary often predicts "water wars," but research on international basins has generally found that cooperative events, such as treaties and joint projects, have been more common than violent conflict between states over water. Disputes are real, however: large dams, diversions and groundwater pumping can provoke diplomatic crises, and water can be a factor in local violence or broader instability. The capacity of institutions to absorb change, especially rapid change in flows or infrastructure, matters more than scarcity alone.</p>
@@ -195,7 +195,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Domestic Reform Efforts</h3>
-<p>Within countries, reforms include converting old rights to time-limited permits, establishing caps and environmental reserves, enabling markets with safeguards, and recognizing Indigenous water rights and cultural flows. Some jurisdictions have experimented with granting legal personhood to rivers, as New Zealand did for the Whanganui River, reflecting Maori relationships with the river. Reform faces strong institutional barriers: existing right holders resist change, adjudication is slow and costly, and political boundaries rarely match basins.</p>
+<p>Within countries, reforms include converting old rights to time limited permits, establishing caps and environmental reserves, enabling markets with safeguards, and recognizing Indigenous water rights and cultural flows. Some jurisdictions have experimented with granting legal personhood to rivers, as New Zealand did for the Whanganui River, reflecting Maori relationships with the river. Reform faces strong institutional barriers: existing right holders resist change, adjudication is slow and costly, and political boundaries rarely match basins.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -221,7 +221,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Theoretical Foundations</h3>
-<p>Research on common-pool resources showed that communities can sustainably govern shared resources without either privatization or central control when certain design principles are met, such as clear boundaries, rules matched to local conditions, participation in rule-making, monitoring, graduated sanctions and conflict resolution. This work underpins much of today's polycentric and adaptive governance research. Critics note that design principles may underplay power asymmetries, historical dispossession and the role of the state.</p>
+<p>Research on common pool resources showed that communities can sustainably govern shared resources without either privatization or central control when certain design principles are met, such as clear boundaries, rules matched to local conditions, participation in rule making, monitoring, graduated sanctions and conflict resolution. This work underpins much of today's polycentric and adaptive governance research. Critics note that design principles may underplay power asymmetries, historical dispossession and the role of the state.</p>
 
 <h3>The Adaptation Paradox in Water Law</h3>
 <p>Water rights systems value certainty, which encourages investment and reduces conflict. Adaptive management values flexibility, which permits learning and response. These goals pull in opposite directions. Fixed allocations promise security but break when flows decline; flexible rules adapt but can undermine trust and property expectations. Research explores mechanisms that combine both, such as proportional allocations, conditional rights, triggers tied to hydrological indicators, sunset clauses and periodic review.</p>
@@ -231,27 +231,27 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Comparative institutional analysis</td><td>How design features relate to outcomes across basins</td><td>Small samples and confounding contexts</td></tr>
 <tr><td>Legal and doctrinal analysis</td><td>How rules are interpreted and evolve</td><td>May miss practice on the ground</td></tr>
-<tr><td>Agent-based and hydro-economic models</td><td>Effects of rule changes on allocation and welfare</td><td>Simplified representations of behavior</td></tr>
+<tr><td>Agent based and hydro economic models</td><td>Effects of rule changes on allocation and welfare</td><td>Simplified representations of behavior</td></tr>
 <tr><td>Ethnographic and political ecology studies</td><td>Power, meaning and lived experience of water</td><td>Limited generalizability</td></tr>
 </tbody>
 </table>
 
 <h3>Justice and Plural Legal Orders</h3>
-<p>Settler-colonial water law often excluded Indigenous peoples from allocation, and contemporary research examines remedies including reserved rights settlements, cultural flows, co-governance and rights of nature. These developments raise questions about commensurability: how can water as a relational being be accommodated in systems built on volumetric entitlements? Scholars debate whether rights-of-nature approaches meaningfully change outcomes or mainly carry symbolic weight, and how they interact with existing rights holders.</p>
+<p>Settler colonial water law often excluded Indigenous peoples from allocation, and contemporary research examines remedies including reserved rights settlements, cultural flows, cogovernance and rights of nature. These developments raise questions about commensurability: how can water as a relational being be accommodated in systems built on volumetric entitlements? Scholars debate whether rights of nature approaches meaningfully change outcomes or mainly carry symbolic weight, and how they interact with existing rights holders.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Can prior appropriation systems adapt to non-stationary hydrology without fundamental restructuring?</li>
+<li>Can prior appropriation systems adapt to nonstationary hydrology without fundamental restructuring?</li>
 <li>Does polycentric governance improve outcomes, or does it diffuse accountability?</li>
-<li>How should compensation be handled when reallocation reduces long-held rights?</li>
+<li>How should compensation be handled when reallocation reduces long held rights?</li>
 <li>What indicators can measure the adaptiveness or legitimacy of water institutions?</li>
 </ul>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Empirical evaluation of adaptive allocation mechanisms during multi-year droughts.</li>
-<li>Methods that integrate legal rules into coupled human-water system models.</li>
-<li>Studies of co-governance arrangements between states and Indigenous nations.</li>
+<li>Empirical evaluation of adaptive allocation mechanisms during multiyear droughts.</li>
+<li>Methods that integrate legal rules into coupled human water system models.</li>
+<li>Studies of cogovernance arrangements between states and Indigenous nations.</li>
 <li>Comparative analysis of transboundary institutions facing rapid hydrological change.</li>
 <li>Frameworks for evaluating legitimacy and procedural justice alongside efficiency.</li>
 </ol>
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does downstream mean?',
         MIDDLE_SCHOOL: 'Which water system is common in the wetter eastern United States?',
         HIGH_SCHOOL: 'What happens to junior users under prior appropriation during a drought?',
-        UNDERGRADUATE: 'What is the no-injury rule?',
+        UNDERGRADUATE: 'What is the no injury rule?',
         GRADUATE: 'What has research on international basins generally found about water conflict?',
         PHD: 'What is polycentric governance?',
       },

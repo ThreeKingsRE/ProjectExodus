@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 's-m2-n1',
-  title: 'Exit-Compatible Policy Design',
+  title: 'Exit Compatible Policy Design',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -64,7 +64,7 @@ Practical techniques include:
 Systems thinkers such as Donella Meadows warned that interventions in complex systems often produce effects no one intended. Reversibility is a form of humility built into the rules. It does not guarantee good outcomes, but it keeps the cost of mistakes from becoming permanent.`
       },
       {
-        title: 'Tensions and Trade-offs',
+        title: 'Tensions and Trade offs',
         content: `Exit-compatible policy design involves honest trade-offs that should be named rather than hidden:
 
 **Exit versus investment.** Long-term commitments sometimes make investment possible. A community energy project may need members to commit for years so that it can borrow money. Shortening every commitment can starve parallel systems of the stability they need.
@@ -80,11 +80,11 @@ There is no formula that resolves these tensions. The Ethics Guidelines suggest 
     ],
 
     keyTakeaways: [
-      'Rules create or reinforce many dependencies, so lock-in is often designed even when no one intended it',
+      'Rules create or reinforce many dependencies, so lock in is often designed even when no one intended it',
       'Portability, interoperability, fair contract terms, review clauses and low barriers to alternatives help keep exit possible',
       'Fair exit pairs exit rights with protections for those who stay, such as notice, service obligations and voice channels',
       'Reversible, monitored policy reflects the Principle of Precaution and keeps mistakes from becoming permanent',
-      'Exit-compatible design involves real trade-offs between exit, investment and collective goods that must be resolved through inclusive processes'
+      'Exit compatible design involves real trade offs between exit, investment and collective goods that must be resolved through inclusive processes'
     ],
 
     references: [
@@ -118,7 +118,7 @@ There is no formula that resolves these tensions. The Ethics Guidelines suggest 
     'Identify policy features that create or reduce unnecessary exit friction',
     'Apply portability, interoperability, review clauses and default design to a policy proposal',
     'Design protections that make exit fair for those who remain in a system',
-    'Evaluate trade-offs between exit rights, long-term investment and collective goods'
+    'Evaluate trade offs between exit rights, long term investment and collective goods'
   ],
   keyTerms: [
     { term: 'Exit Friction', definition: 'The resistance, costs and barriers that make leaving a system difficult or costly.' },

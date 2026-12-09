@@ -62,7 +62,7 @@ export default async function VendorsPage() {
       id: '4',
       name: 'Seventh Generation',
       slug: 'seventh-generation',
-      description: 'Plant-based household products that are safe for your family and the environment',
+      description: 'Plant based household products that are safe for your family and the environment',
       website: 'https://seventhgeneration.com',
       location: 'Vermont, USA',
       productCount: 35,

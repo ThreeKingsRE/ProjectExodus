@@ -121,7 +121,7 @@ Resilience is ultimately a property of relationships as much as of equipment. Ma
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Source of the distinction between tight and loose coupling that underlies the case for modular, buffered design.',
@@ -138,7 +138,7 @@ Resilience is ultimately a property of relationships as much as of equipment. Ma
     ]
   },
   learningObjectives: [
-    'Explain the trade-off between efficiency and resilience in the design of exit systems',
+    'Explain the trade off between efficiency and resilience in the design of exit systems',
     'Apply redundancy, reserves and diversity to the critical nodes of a dependency map',
     'Design a tiered graceful degradation plan that separates essential, important and deferrable functions',
     'Compare modular and integrated designs in terms of cascading failure, cost and maintainability',

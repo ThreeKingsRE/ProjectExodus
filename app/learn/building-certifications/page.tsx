@@ -36,7 +36,7 @@ export default function BuildingCertificationsPage() {
       origin: 'United Kingdom',
       buildings: '540,000+',
       color: 'primary',
-      description: 'The world\'s first and longest-established sustainability assessment method for the built environment',
+      description: 'The world\'s first and longest established sustainability assessment method for the built environment',
       icon: Building2
     },
     {
@@ -46,7 +46,7 @@ export default function BuildingCertificationsPage() {
       origin: 'United States',
       buildings: 'Growing globally',
       color: 'accent',
-      description: 'Focuses exclusively on enhancing people\'s health and well-being in the built environment',
+      description: 'Focuses exclusively on enhancing people\'s health and well being in the built environment',
       icon: Heart
     },
     {
@@ -56,7 +56,7 @@ export default function BuildingCertificationsPage() {
       origin: 'International',
       buildings: '250 certified, 500 pursuing',
       color: 'secondary',
-      description: 'The most rigorous and comprehensive certification program - net zero energy, water, and waste',
+      description: 'The most rigorous and comprehensive certification program, net zero energy, water, and waste',
       icon: Leaf
     }
   ]
@@ -149,12 +149,12 @@ export default function BuildingCertificationsPage() {
     },
     {
       petal: 'Water',
-      description: 'Net Positive Water - return more water than consumed',
+      description: 'Net Positive Water, return more water than consumed',
       imperatives: 'Net Positive Water'
     },
     {
       petal: 'Energy',
-      description: 'Net Positive Energy - produce more energy than consumed',
+      description: 'Net Positive Energy, produce more energy than consumed',
       imperatives: 'Net Positive Energy, Energy Storage, Embodied Carbon'
     },
     {
@@ -182,7 +182,7 @@ export default function BuildingCertificationsPage() {
   const lbcCertificationTypes = [
     {
       type: 'Living Certification',
-      description: 'Highest level - must meet all 20 imperatives across all 7 petals',
+      description: 'Highest level, must meet all 20 imperatives across all 7 petals',
       requirements: 'Full compliance with all imperatives'
     },
     {

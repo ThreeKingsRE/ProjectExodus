@@ -48,7 +48,7 @@ const guideSteps = [
     id: 'start',
     title: 'Ready to Begin?',
     subtitle: 'Where to go next',
-    content: 'Take the four-question quiz to pick a starting course, or browse the lessons yourself. The courses are free.',
+    content: 'Take the four question quiz to pick a starting course, or browse the lessons yourself. The courses are free.',
     visual: 'cta',
     icon: Play
   }

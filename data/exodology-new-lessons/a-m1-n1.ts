@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 'a-m1-n1',
-  title: 'Identifying Lock-in Mechanisms',
+  title: 'Identifying Lock in Mechanisms',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -14,7 +14,7 @@ The lesson builds on the principle of **path dependence** (history matters) and 
 
     sections: [
       {
-        title: 'Lock-in as a Structural Property',
+        title: 'Lock in as a Structural Property',
         content: `It is tempting to treat lock-in as a matter of willpower: people would leave if they wanted to badly enough. Exodology rejects this framing. Lock-in is usually a structural property of a system, produced by how its parts fit together, how it has grown over time, and who benefits from it staying as it is.
 
 Economist **W. Brian Arthur** showed how positive feedback can produce lock-in: once a technology or arrangement gets ahead, its advantages grow simply because it is ahead, and an alternative that might have been better can be shut out. **Gregory Unruh** later described **carbon lock-in** as a techno-institutional complex in which energy technologies, infrastructure, firms, regulations and habits reinforce one another. Both ideas appear in the Exodology timeline as intellectual foundations of the discipline.
@@ -56,7 +56,7 @@ A related idea from organizational economics is **asset specificity**: an invest
 Switching costs connect directly to the **exit friction** score you assign in dependency mapping. Naming the specific type of switching cost makes the score explainable, and it points to remedies: a data cost calls for an export plan, a training cost for skill-building, a durable-purchase cost for timing the exit with the equipment's replacement cycle.`
       },
       {
-        title: 'Infrastructure, Institutional and Knowledge Lock-in',
+        title: 'Infrastructure, Institutional and Knowledge Lock in',
         content: `Some lock-in sits beyond any single relationship, in the wider arrangements a system depends on.
 
 **Infrastructure lock-in**: Physical systems built for one way of doing things make other ways difficult. Settlement patterns designed around private cars make car-free living hard regardless of individual preference. Infrastructure lasts for decades, so this form of lock-in is slow to loosen.
@@ -70,7 +70,7 @@ Switching costs connect directly to the **exit friction** score you assign in de
 These forms usually cannot be addressed by one household. They are why the **fractal principle** matters: the same dependency may require individual, community and policy action at once.`
       },
       {
-        title: 'Designed Versus Emergent Lock-in',
+        title: 'Designed Versus Emergent Lock in',
         content: `Lock-in can arise in two ways, and the difference matters ethically and strategically.
 
 **Emergent lock-in** develops without anyone intending it. Early choices, network effects and accumulated infrastructure simply make the incumbent hard to leave. No one designed suburban car dependence as a trap; it emerged from many decisions over time.
@@ -84,7 +84,7 @@ For the practitioner, the distinction guides response. Emergent lock-in is often
 Intellectual honesty requires one more point. Not every lock-in is harmful. Standards, shared infrastructure and stable institutions also provide reliability, and some stability is what lets people plan their lives. The question is not whether lock-in exists, but whether it prevents people from leaving a system that has failed them.`
       },
       {
-        title: 'Diagnosing Lock-in on Your Dependency Map',
+        title: 'Diagnosing Lock in on Your Dependency Map',
         content: `To bring these ideas into practice, return to the critical nodes and high-friction dependencies on your map and ask a set of diagnostic questions for each:
 
 1. **Does it get more valuable as more people use it?** If so, coordination effects are present, and exit may need to be collective.
@@ -104,11 +104,11 @@ Record the mechanism next to each dependency, not just the friction score. Over 
     ],
 
     keyTakeaways: [
-      'Lock-in is usually a structural property of systems, not a failure of individual will',
+      'Lock in is usually a structural property of systems, not a failure of individual will',
       'Increasing returns, network effects and switching costs make incumbents cheap to stay in and expensive to leave',
-      'Infrastructure, institutions, complementary systems and lost knowledge create lock-in beyond any single relationship',
-      'Distinguishing emergent from designed lock-in guides whether to build alternatives, use voice, or both',
-      'Recording the specific lock-in mechanism for each dependency turns a friction score into an actionable diagnosis'
+      'Infrastructure, institutions, complementary systems and lost knowledge create lock in beyond any single relationship',
+      'Distinguishing emergent from designed lock in guides whether to build alternatives, use voice, or both',
+      'Recording the specific lock in mechanism for each dependency turns a friction score into an actionable diagnosis'
     ],
 
     references: [
@@ -117,7 +117,7 @@ Record the mechanism next to each dependency, not just the friction score. Over 
         title: 'Increasing Returns and Path Dependence in the Economy',
         year: 1994,
         publisher: 'University of Michigan Press',
-        relevance: 'Explains how positive feedback and increasing returns produce path dependence and lock-in of technologies and institutions.',
+        relevance: 'Explains how positive feedback and increasing returns produce path dependence and lock in of technologies and institutions.',
         url: 'https://openlibrary.org/works/OL3466925W'
       },
       {
@@ -125,7 +125,7 @@ Record the mechanism next to each dependency, not just the friction score. Over 
         title: 'Information Rules: A Strategic Guide to the Network Economy',
         year: 1998,
         publisher: 'Harvard Business School Press',
-        relevance: 'Offers a widely used classification of switching costs and lock-in, applicable to analysing exit friction in many systems.',
+        relevance: 'Offers a widely used classification of switching costs and lock in, applicable to analysing exit friction in many systems.',
         url: 'https://openlibrary.org/works/OL1906587W'
       },
       {
@@ -133,7 +133,7 @@ Record the mechanism next to each dependency, not just the friction score. Over 
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Introduces reinforcing feedback loops and system structure, the underlying dynamics behind many lock-in mechanisms.',
+        relevance: 'Introduces reinforcing feedback loops and system structure, the underlying dynamics behind many lock in mechanisms.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
@@ -141,7 +141,7 @@ Record the mechanism next to each dependency, not just the friction score. Over 
   learningObjectives: [
     'Explain why lock-in is a structural property of systems rather than a matter of individual will',
     'Identify increasing returns, network effects and switching costs in a given dependency',
-    'Classify infrastructure, institutional, complementarity and knowledge lock-in',
+    'Classify infrastructure, institutional, complementarity and knowledge lock in',
     'Distinguish emergent from designed lock-in and relate each to an appropriate response',
     'Apply diagnostic questions to record the lock-in mechanisms holding each critical node on a dependency map'
   ],
@@ -150,7 +150,7 @@ Record the mechanism next to each dependency, not just the friction score. Over 
     { term: 'Increasing Returns', definition: 'A dynamic, described by economist W. Brian Arthur, in which a system becomes more attractive the more widely it is adopted, reinforcing its dominance.' },
     { term: 'Switching Costs', definition: 'The costs of moving from one system or provider to another, such as contract penalties, specific equipment, retraining and data migration.' },
     { term: 'Asset Specificity', definition: 'A concept from organizational economics: an investment whose value depends on a particular relationship and is largely lost if that relationship ends.' },
-    { term: 'Path Dependence', definition: 'The principle that past decisions constrain future possibilities through lock-in, infrastructure and institutional memory.' },
+    { term: 'Path Dependence', definition: 'The principle that past decisions constrain future possibilities through lock in, infrastructure and institutional memory.' },
     { term: 'Exit Friction', definition: 'The resistance, costs, and barriers that make leaving a system difficult or costly.' }
   ]
 }

@@ -35,7 +35,7 @@ const MODE_OPTIONS: {
   {
     value: 'view',
     label: 'Viewing',
-    description: 'Read-only mode',
+    description: 'Read only mode',
     icon: <Eye className="w-4 h-4" />,
   },
 ]
@@ -122,7 +122,7 @@ export function ModeSelector({
               <div className="px-3 py-2 mt-1 border-t border-[var(--border)]">
                 <p className="text-[10px] text-[var(--muted)]">
                   {!canEdit && !canSuggest
-                    ? 'You have view-only access to this document.'
+                    ? 'You have view only access to this document.'
                     : !canEdit
                     ? 'You can suggest changes but cannot edit directly.'
                     : 'Suggesting mode is not enabled for this document.'}

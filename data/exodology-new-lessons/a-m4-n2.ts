@@ -52,7 +52,7 @@ Together these concepts replace the question "which technology is best?" with a 
 For an exit planner, wind is usually best treated as a complement to solar where the resource is proven, rather than as a default choice.`
       },
       {
-        title: 'Micro-Hydro: Reliable but Site-Specific',
+        title: 'Micro Hydro: Reliable but Site Specific',
         content: `Where a suitable stream or river exists, micro-hydro can be the most valuable source in a microgrid.
 
 **Strengths**: A small run-of-river system diverts part of a stream's flow through a pipe to a turbine and returns it downstream. Unlike solar and wind, it can generate continuously, day and night, as long as water flows. That steady output reduces the need for storage dramatically. Well-built systems can operate for decades with simple maintenance, and the technology is mature enough that it can be built and maintained with regional skills.
@@ -108,10 +108,10 @@ A simple comparison table, listing each option against energy delivered, timing,
     references: [
       {
         author: 'MacKay, David J. C.',
-        title: 'Sustainable Energy - Without the Hot Air',
+        title: 'Sustainable Energy, Without the Hot Air',
         year: 2008,
         publisher: 'UIT Cambridge',
-        relevance: 'Widely used, numbers-based comparison of renewable sources that models how to estimate what each can actually deliver.',
+        relevance: 'Widely used, numbers based comparison of renewable sources that models how to estimate what each can actually deliver.',
         url: 'https://openlibrary.org/works/OL16797804W'
       },
       {
@@ -134,8 +134,8 @@ A simple comparison table, listing each option against energy delivered, timing,
   },
   learningObjectives: [
     'Distinguish power from energy and apply capacity factor and timing when comparing generation sources',
-    'Compare solar, wind, micro-hydro and dispatchable sources by output pattern, maintenance needs and dependencies',
-    'Identify the commons, land-use and neighbor impacts that each generation option creates',
+    'Compare solar, wind, microhydro and dispatchable sources by output pattern, maintenance needs and dependencies',
+    'Identify the commons, land use and neighbor impacts that each generation option creates',
     'Evaluate whether a backup source will remain available during the failures a microgrid is designed to survive',
     'Design a staged generation portfolio that prioritizes critical loads, complementarity and maintainability'
   ],
@@ -144,7 +144,7 @@ A simple comparison table, listing each option against energy delivered, timing,
     { term: 'Dispatchable Source', definition: 'A generation source that can be turned on, off or adjusted when needed, such as a generator or hydro with storage.' },
     { term: 'Variable Generation', definition: 'Generation whose output depends on weather or daylight, such as solar and wind, and cannot be fully controlled by the operator.' },
     { term: 'Power Density', definition: 'The rate of energy supply per unit of land area, used to compare how much space different energy sources require.' },
-    { term: 'Run-of-River Hydro', definition: 'Hydropower that diverts part of a stream through a turbine and returns it downstream, without a large storage reservoir.' }
+    { term: 'Run of River Hydro', definition: 'Hydropower that diverts part of a stream through a turbine and returns it downstream, without a large storage reservoir.' }
   ]
 }
 

@@ -42,7 +42,7 @@ const expansion: ModuleExpansion = {
 `,
         MIDDLE_SCHOOL: `
 <h2>Water Access Around the World</h2>
-<p>Water security means that people can reliably get enough clean water for their needs, now and in the future, while staying safe from water-related dangers like floods. Billions of people around the world still lack safely managed drinking water at home, and even more lack safe sanitation. This lesson explores why access is unequal and what can be done.</p>
+<p>Water security means that people can reliably get enough clean water for their needs, now and in the future, while staying safe from water related dangers like floods. Billions of people around the world still lack safely managed drinking water at home, and even more lack safe sanitation. This lesson explores why access is unequal and what can be done.</p>
 
 <h3>Different Kinds of Water Problems</h3>
 <p>Scientists describe two main reasons people go without water. Sometimes there simply is not enough water in a region. Other times, water exists but people cannot reach it or afford it because of missing infrastructure or money.</p>
@@ -77,7 +77,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Water Security: Dimensions, Threats and Solutions</h2>
-<p>Water security is widely described as the capacity of a population to safeguard sustainable access to adequate quantities of acceptable-quality water for livelihoods, human well-being and development, while protecting against water-related disasters and preserving ecosystems. It is broader than water supply alone: it connects health, food, energy, economics, ecosystems and peace.</p>
+<p>Water security is widely described as the capacity of a population to safeguard sustainable access to adequate quantities of acceptable quality water for livelihoods, human well being and development, while protecting against water related disasters and preserving ecosystems. It is broader than water supply alone: it connects health, food, energy, economics, ecosystems and peace.</p>
 
 <h3>The Dimensions of Water Security</h3>
 <ul>
@@ -93,7 +93,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Threat</th><th>How it undermines security</th><th>Example responses</th></tr></thead>
 <tbody>
-<tr><td>Over-extraction</td><td>Rivers run dry and aquifers fall faster than they recharge</td><td>Allocation limits, efficient irrigation</td></tr>
+<tr><td>Over extraction</td><td>Rivers run dry and aquifers fall faster than they recharge</td><td>Allocation limits, efficient irrigation</td></tr>
 <tr><td>Pollution</td><td>Makes available water unsafe or costly to treat</td><td>Wastewater treatment, source protection</td></tr>
 <tr><td>Climate change</td><td>More variable rainfall, droughts, floods and glacier loss</td><td>Storage, flood planning, adaptive management</td></tr>
 <tr><td>Weak infrastructure</td><td>Leaking pipes, intermittent supply, unsafe storage</td><td>Investment, maintenance, local operators</td></tr>
@@ -110,7 +110,7 @@ const expansion: ModuleExpansion = {
 <h3>Pathways to Water Security</h3>
 <ol>
 <li><strong>Infrastructure:</strong> treatment plants, pipes, storage and flood defenses, both built and natural.</li>
-<li><strong>Nature-based solutions:</strong> protecting forests, wetlands and floodplains that store and clean water.</li>
+<li><strong>Nature based solutions:</strong> protecting forests, wetlands and floodplains that store and clean water.</li>
 <li><strong>Efficiency and reuse:</strong> using less and recycling treated wastewater.</li>
 <li><strong>Fair governance:</strong> clear rights, affordable services and inclusive decision making.</li>
 <li><strong>Monitoring:</strong> tracking rainfall, river flows, groundwater and quality to plan ahead.</li>
@@ -135,9 +135,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Framing</th><th>Central question</th><th>Typical indicators</th></tr></thead>
 <tbody>
-<tr><td>Resource scarcity</td><td>Is there enough water?</td><td>Per capita availability, withdrawal-to-availability ratios</td></tr>
+<tr><td>Resource scarcity</td><td>Is there enough water?</td><td>Per capita availability, withdrawal to availability ratios</td></tr>
 <tr><td>Human development</td><td>Can people access safe water and sanitation?</td><td>Service coverage, affordability, time spent collecting water</td></tr>
-<tr><td>Risk-based</td><td>What is the probability and consequence of water-related harm?</td><td>Flood and drought losses, supply reliability</td></tr>
+<tr><td>Risk based</td><td>What is the probability and consequence of water related harm?</td><td>Flood and drought losses, supply reliability</td></tr>
 <tr><td>Economic</td><td>How does water affect growth and productivity?</td><td>Water productivity, losses to shortages</td></tr>
 <tr><td>Ecosystem</td><td>Are environmental water needs met?</td><td>Environmental flow compliance, biodiversity indices</td></tr>
 </tbody>
@@ -170,7 +170,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Transboundary waters:</strong> rivers, lakes and aquifers shared by two or more countries or jurisdictions</li>
 <li><strong>Benefit sharing:</strong> an approach to shared rivers that divides the benefits of water use, such as power or food, rather than only volumes</li>
 <li><strong>Polycentric governance:</strong> a system of multiple overlapping decision centers that coordinate without a single authority</li>
-<li><strong>Hydro-hegemony:</strong> the idea that powerful riparian states can shape water arrangements in their favor through power asymmetries</li>
+<li><strong>Hydro hegemony:</strong> the idea that powerful riparian states can shape water arrangements in their favor through power asymmetries</li>
 </ul>
 
 <h3>Policy Instruments</h3>
@@ -181,7 +181,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Tariffs with social protections</td><td>Fund services while keeping basic needs affordable</td><td>Poorly targeted subsidies benefit wealthier users</td></tr>
 <tr><td>Infrastructure investment</td><td>Expand storage, treatment and distribution</td><td>Maintenance neglect, stranded assets</td></tr>
 <tr><td>Risk management and insurance</td><td>Reduce flood and drought losses</td><td>Moral hazard, unequal coverage</td></tr>
-<tr><td>Source and ecosystem protection</td><td>Maintain natural storage and filtration</td><td>Enforcement and land-use conflicts</td></tr>
+<tr><td>Source and ecosystem protection</td><td>Maintain natural storage and filtration</td><td>Enforcement and land use conflicts</td></tr>
 </tbody>
 </table>
 
@@ -205,20 +205,20 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Water Security Measurement and Futures</h2>
-<p>Water security research has expanded from resource accounting toward multidimensional, risk-based and justice-oriented approaches. Scholars debate how to measure it, at which scale, and how to project it under deep uncertainty. Transboundary governance and the coupling of social and hydrological dynamics remain active frontiers. This lesson surveys those methods and debates.</p>
+<p>Water security research has expanded from resource accounting toward multidimensional, risk based and justice oriented approaches. Scholars debate how to measure it, at which scale, and how to project it under deep uncertainty. Transboundary governance and the coupling of social and hydrological dynamics remain active frontiers. This lesson surveys those methods and debates.</p>
 
 <h3>Key Research Concepts</h3>
 <ul>
 <li><strong>Composite index:</strong> an aggregate measure combining multiple normalized indicators into a single score for comparison</li>
-<li><strong>Experiential measurement:</strong> survey-based scales that capture how people actually experience water insecurity in daily life</li>
-<li><strong>Socio-hydrology:</strong> a field studying the two-way coevolution of human societies and hydrological systems</li>
+<li><strong>Experiential measurement:</strong> survey based scales that capture how people actually experience water insecurity in daily life</li>
+<li><strong>Socio hydrology:</strong> a field studying the two way coevolution of human societies and hydrological systems</li>
 <li><strong>Deep uncertainty:</strong> conditions in which experts cannot agree on probabilities or models for key future drivers</li>
 <li><strong>Scenario analysis:</strong> exploring alternative plausible futures to test how water security might evolve under different assumptions</li>
 <li><strong>Virtual water trade:</strong> the water embedded in traded goods, which can redistribute water stress across regions</li>
 </ul>
 
 <h3>Measurement Debates</h3>
-<p>Composite indices make complex conditions comparable and communicable, but they embed value judgments in indicator selection, normalization and weighting. Small methodological changes can reorder country rankings. Alternative approaches include dashboards that avoid aggregation, multi-criteria analysis with stakeholder-derived weights, and experiential scales administered in household surveys that capture worry, disruption and coping behaviors. Experiential measures reveal insecurity in places that look secure by infrastructure coverage, but they raise questions of cross-cultural comparability.</p>
+<p>Composite indices make complex conditions comparable and communicable, but they embed value judgments in indicator selection, normalization and weighting. Small methodological changes can reorder country rankings. Alternative approaches include dashboards that avoid aggregation, multicriteria analysis with stakeholder derived weights, and experiential scales administered in household surveys that capture worry, disruption and coping behaviors. Experiential measures reveal insecurity in places that look secure by infrastructure coverage, but they raise questions of cross cultural comparability.</p>
 
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
@@ -226,15 +226,15 @@ const expansion: ModuleExpansion = {
 <tr><td>Composite indices</td><td>Comparability, communication</td><td>Hidden value judgments, sensitivity to weights</td></tr>
 <tr><td>Indicator dashboards</td><td>Transparency across dimensions</td><td>Harder to summarize for decision makers</td></tr>
 <tr><td>Experiential scales</td><td>Capture lived experience at household level</td><td>Survey cost, comparability across contexts</td></tr>
-<tr><td>Risk-based metrics</td><td>Link hazards to expected losses</td><td>Require probability estimates that may be unavailable</td></tr>
+<tr><td>Risk based metrics</td><td>Link hazards to expected losses</td><td>Require probability estimates that may be unavailable</td></tr>
 </tbody>
 </table>
 
 <h3>Transboundary Research</h3>
-<p>Studies of shared basins examine how treaty design, power asymmetries, data sharing and economic interdependence shape cooperation. Hydro-political analysis shows that formal cooperation can coexist with unequal outcomes, so the presence of a treaty does not by itself indicate equity. Research on transboundary aquifers is constrained by limited data on storage and flow across borders. Remote sensing of terrestrial water storage has improved observation of large-scale groundwater trends but cannot replace local measurements.</p>
+<p>Studies of shared basins examine how treaty design, power asymmetries, data sharing and economic interdependence shape cooperation. Hydro political analysis shows that formal cooperation can coexist with unequal outcomes, so the presence of a treaty does not by itself indicate equity. Research on transboundary aquifers is constrained by limited data on storage and flow across borders. Remote sensing of terrestrial water storage has improved observation of large scale groundwater trends but cannot replace local measurements.</p>
 
 <h3>Modeling Future Water Security</h3>
-<p>Projections couple climate models, hydrological models and socioeconomic scenarios of population, land use and demand. Uncertainty compounds across this chain, especially for regional precipitation. Decision-oriented approaches such as robust decision making and adaptation pathways shift the question from predicting the future to identifying strategies that remain acceptable across many futures, along with signposts that trigger changes in strategy.</p>
+<p>Projections couple climate models, hydrological models and socioeconomic scenarios of population, land use and demand. Uncertainty compounds across this chain, especially for regional precipitation. Decision oriented approaches such as robust decision making and adaptation pathways shift the question from predicting the future to identifying strategies that remain acceptable across many futures, along with signposts that trigger changes in strategy.</p>
 
 <h3>Contested Questions</h3>
 <p>Is water security best framed as risk management or as justice? Does a security framing risk militarizing water or privileging state interests over communities and ecosystems? How should virtual water trade be interpreted: as a buffer that relieves local scarcity, or as a channel that exports water stress? These questions shape both research design and policy uptake.</p>
@@ -242,10 +242,10 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Validated, comparable experiential measures linked to infrastructure and hydrological data.</li>
-<li>Socio-hydrological models that capture feedbacks between institutions, behavior and water availability.</li>
+<li>Socio hydrological models that capture feedbacks between institutions, behavior and water availability.</li>
 <li>Methods to integrate equity and procedural justice into security indices and scenarios.</li>
-<li>Governance research on shared aquifers and climate-adaptive treaty provisions.</li>
-<li>Assessment of how compound hazards, such as drought followed by flood, affect long-term security.</li>
+<li>Governance research on shared aquifers and climate adaptive treaty provisions.</li>
+<li>Assessment of how compound hazards, such as drought followed by flood, affect long term security.</li>
 </ol>
 `,
       },
@@ -263,7 +263,7 @@ const expansion: ModuleExpansion = {
         PHD: 'What is a composite water security index?',
       },
       options: {
-        ELEMENTARY: ['No, many people still need help getting clean water', 'Yes, everyone does', 'Water does not matter', 'Only grown-ups need clean water'],
+        ELEMENTARY: ['No, many people still need help getting clean water', 'Yes, everyone does', 'Water does not matter', 'Only grown ups need clean water'],
         MIDDLE_SCHOOL: ['Billions of people', 'Nobody at all', 'Only about ten people', 'Only people living in cities'],
         HIGH_SCHOOL: ['Reliable access to enough water of acceptable quality, with protection from water disasters', 'Water kept in locked tanks', 'Water owned by private guards', 'Having a swimming pool'],
         UNDERGRADUATE: ['Availability, access, quality, stability, hazards and ecosystems', 'Only the total amount of rain', 'Only water quality', 'Only the price of water'],
@@ -303,7 +303,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Germs are too small to see, which is why water must be cleaned even when it looks clear.',
         MIDDLE_SCHOOL: 'Economic scarcity means water is there but people lack the infrastructure or money to use it safely.',
         HIGH_SCHOOL: 'Agriculture uses the most fresh water, which links water security to food security.',
-        UNDERGRADUATE: 'A well-served country can still contain informal settlements or rural areas with severe insecurity.',
+        UNDERGRADUATE: 'A well served country can still contain informal settlements or rural areas with severe insecurity.',
         GRADUATE: 'Benefit sharing broadens negotiation from volumes to the value water creates.',
         PHD: 'Experiential scales capture worry, disruption and coping at the household level.',
       },
@@ -324,14 +324,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Rainwater harvesting', 'Wetland protection', 'Over-extraction', 'Leak repair'],
         UNDERGRADUATE: ['The pressure inside water pipes', 'The stress people feel when they are thirsty', 'The ratio of water withdrawals to available renewable supply', 'The weight of water in a tank'],
         GRADUATE: ['Volumes are always too small', 'They never include rivers', 'Climate change can shift flows so fixed volumes no longer match reality', 'Treaties cannot be signed'],
-        PHD: ['The study of water chemistry only', 'A survey of social media about water', 'The study of the two-way coevolution of human societies and hydrological systems', 'A method for building dams'],
+        PHD: ['The study of water chemistry only', 'A survey of social media about water', 'The study of the two way coevolution of human societies and hydrological systems', 'A method for building dams'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Washing hands with soap removes germs and helps keep everyone healthy.',
         MIDDLE_SCHOOL: 'Sanitation keeps human waste away from drinking water, which prevents disease.',
         HIGH_SCHOOL: 'Taking more water than nature replaces drains rivers and lowers groundwater levels.',
-        UNDERGRADUATE: 'High withdrawal-to-availability ratios indicate competition and vulnerability.',
+        UNDERGRADUATE: 'High withdrawal to availability ratios indicate competition and vulnerability.',
         GRADUATE: 'Proportional or adaptive provisions cope better with changing flows than fixed volumes.',
         PHD: 'Socio-hydrology models feedbacks between human decisions and water availability over time.',
       },
@@ -341,7 +341,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a well?',
         MIDDLE_SCHOOL: 'Who often does the job of collecting water in places without taps?',
-        HIGH_SCHOOL: 'What is a nature-based solution for water security?',
+        HIGH_SCHOOL: 'What is a nature based solution for water security?',
         UNDERGRADUATE: 'Why can two basins with the same annual water have different water security?',
         GRADUATE: 'What is the human right to water?',
         PHD: 'What is the aim of adaptation pathways and robust decision making for water futures?',
@@ -385,7 +385,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Local people know their water best and help make projects work for a long time.',
-        MIDDLE_SCHOOL: 'Climate change can bring longer droughts, stronger floods and changes in glacier-fed rivers.',
+        MIDDLE_SCHOOL: 'Climate change can bring longer droughts, stronger floods and changes in glacier fed rivers.',
         HIGH_SCHOOL: 'Shortages in water or energy can cascade into the other sector.',
         UNDERGRADUATE: 'Adaptive capacity reduces vulnerability by allowing adjustment to change.',
         GRADUATE: 'Fragmentation and neglect of maintenance are common institutional causes of insecurity.',

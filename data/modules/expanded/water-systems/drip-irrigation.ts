@@ -19,7 +19,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['One drop at a time to the roots', 'Big sprays in the air', 'Flooding the whole area', 'Only when it rains'],
-        MIDDLE_SCHOOL: ['30-50% less water', 'Same amount', 'More water', '10% less'],
+        MIDDLE_SCHOOL: ['30 to 50% less water', 'Same amount', 'More water', '10% less'],
         HIGH_SCHOOL: ['A filter', 'Nothing', 'Hot water', 'Fast flow'],
         UNDERGRADUATE: ['Pressure compensation and uniform emitters', 'Long tubing only', 'No design needed', 'High pressure only'],
         GRADUATE: ['Purposely applying less than full crop water needs', 'Giving extra water', 'No irrigation', 'Flood irrigation'],
@@ -28,10 +28,10 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Drip irrigation slowly drips water right at plant roots!',
-        MIDDLE_SCHOOL: 'Drip irrigation uses 30-50% less water than sprinklers.',
+        MIDDLE_SCHOOL: 'Drip irrigation uses 30 to 50% less water than sprinklers.',
         HIGH_SCHOOL: 'Filters remove particles that could clog small emitter openings.',
-        UNDERGRADUATE: 'Pressure-compensating emitters ensure uniform flow despite pressure changes.',
-        GRADUATE: 'Deficit irrigation strategically under-waters to improve water productivity.',
+        UNDERGRADUATE: 'Pressure compensating emitters ensure uniform flow despite pressure changes.',
+        GRADUATE: 'Deficit irrigation strategically under waters to improve water productivity.',
         PHD: 'Variable rate irrigation optimizes application based on spatial variability in crop needs.',
       },
     },
@@ -40,7 +40,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What are the tiny openings that let water out called?',
         MIDDLE_SCHOOL: 'What does a backflow preventer do?',
-        HIGH_SCHOOL: 'Where are pressure-compensating emitters essential?',
+        HIGH_SCHOOL: 'Where are pressure compensating emitters essential?',
         UNDERGRADUATE: 'What emission uniformity should drip systems target?',
         GRADUATE: 'What does regulated deficit irrigation do?',
         PHD: 'Which equation governs unsaturated soil water flow?',
@@ -51,7 +51,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Only on flat, short runs', 'On slopes or long runs', 'Only indoors', 'Never'],
         UNDERGRADUATE: ['Below 20 percent', 'Above 85 percent', 'About 50 percent', 'Exactly 10 percent'],
         GRADUATE: ['Doubles water at all stages', 'Applies controlled water stress in tolerant growth stages', 'Stops irrigation entirely', 'Floods fields during flowering'],
-        PHD: ['The Hazen-Williams equation only', 'The Richards equation', 'Newton\'s second law', 'The ideal gas law'],
+        PHD: ['The Hazen Williams equation only', 'The Richards equation', 'Newton\'s second law', 'The ideal gas law'],
       },
       correctIndex: 1,
       explanation: {
@@ -113,7 +113,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Buried clay pots slowly released water to plant roots.',
         MIDDLE_SCHOOL: 'Morning watering reduces evaporation.',
-        HIGH_SCHOOL: 'Quarter-inch tubing is limited to about 30 to 50 feet.',
+        HIGH_SCHOOL: 'Quarter inch tubing is limited to about 30 to 50 feet.',
         UNDERGRADUATE: 'Crop ET = ET₀ × Kc.',
         GRADUATE: 'Algae and bacterial slimes are biological clogging agents.',
         PHD: 'SDI buries emitters below the soil surface.',

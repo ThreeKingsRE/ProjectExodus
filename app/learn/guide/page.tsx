@@ -55,11 +55,11 @@ export default function SustainabilityGuidePage() {
       slug: 'water',
       description: 'Use less water at home',
       tips: [
-        'Fix leaks promptly - a dripping faucet wastes gallons daily',
-        'Install low-flow showerheads and faucet aerators',
+        'Fix leaks promptly, a dripping faucet wastes gallons daily',
+        'Install low flow showerheads and faucet aerators',
         'Collect rainwater for garden irrigation',
         'Run dishwashers and washing machines only with full loads',
-        'Choose drought-resistant native plants for landscaping'
+        'Choose drought resistant native plants for landscaping'
       ]
     },
     {
@@ -69,7 +69,7 @@ export default function SustainabilityGuidePage() {
       description: 'Food choices with a smaller footprint',
       tips: [
         'Buy local, seasonal produce to reduce transportation emissions',
-        'Reduce meat consumption - try Meatless Mondays',
+        'Reduce meat consumption, try Meatless Mondays',
         'Choose organic when possible to support sustainable farming',
         'Minimize food waste through meal planning and proper storage',
         'Grow your own herbs, vegetables, or fruits'
@@ -83,7 +83,7 @@ export default function SustainabilityGuidePage() {
       tips: [
         'Buy quality items that last rather than cheap disposable goods',
         'Support businesses with transparent sustainability practices',
-        'Choose products with eco-certifications and labels',
+        'Choose products with eco certifications and labels',
         'Buy secondhand when possible',
         'Ask "Do I really need this?" before every purchase'
       ]
@@ -94,11 +94,11 @@ export default function SustainabilityGuidePage() {
       slug: 'home',
       description: 'A healthier, more efficient home',
       tips: [
-        'Use natural, non-toxic cleaning products',
+        'Use natural, nontoxic cleaning products',
         'Choose sustainable materials for furniture and decor',
         'Maximize natural lighting to reduce electricity use',
         'Add indoor plants to improve air quality',
-        'Opt for energy-efficient appliances'
+        'Opt for energy efficient appliances'
       ]
     }
   ]
@@ -107,7 +107,7 @@ export default function SustainabilityGuidePage() {
     {
       icon: ShoppingBag,
       action: 'Bring reusable bags',
-      impact: 'Fewer single-use bags thrown away'
+      impact: 'Fewer single use bags thrown away'
     },
     {
       icon: Droplet,

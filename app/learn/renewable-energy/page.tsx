@@ -109,7 +109,7 @@ export default function RenewableEnergyPage() {
                   <h3 className="text-3xl font-black text-theme-primary mb-6">Solar Growth</h3>
                   <div className="prose prose-lg max-w-none">
                     <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                      Solar photovoltaic (PV) technology has grown very quickly and is now the <span className="font-bold text-theme-primary">fastest-growing renewable energy source globally</span>. In 2023 the world added <span className="font-black text-2xl text-theme-primary">more solar capacity than ever before</span>, though agencies give different totals for the year (roughly 350 to 450 GW).
+                      Solar photovoltaic (PV) technology has grown very quickly and is now the <span className="font-bold text-theme-primary">fastest growing renewable energy source globally</span>. In 2023 the world added <span className="font-black text-2xl text-theme-primary">more solar capacity than ever before</span>, though agencies give different totals for the year (roughly 350 to 450 GW).
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -126,7 +126,7 @@ export default function RenewableEnergyPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-theme-primary mt-1 flex-shrink-0" />
-                            <span className="text-[var(--foreground)]">Residential solar payback: <span className="font-black">6-8 years</span> average</span>
+                            <span className="text-[var(--foreground)]">Residential solar payback: <span className="font-black">6 to 8 years</span> average</span>
                           </li>
                         </ul>
                       </div>
@@ -136,7 +136,7 @@ export default function RenewableEnergyPage() {
                         <ul className="space-y-3">
                           <li className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
-                            <span className="text-[var(--foreground)]">Commercial panels: <span className="font-black">22-24% efficiency</span></span>
+                            <span className="text-[var(--foreground)]">Commercial panels: <span className="font-black">22 to 24% efficiency</span></span>
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
@@ -144,7 +144,7 @@ export default function RenewableEnergyPage() {
                           </li>
                           <li className="flex items-start gap-3">
                             <CheckCircle className="w-5 h-5 text-theme-accent mt-1 flex-shrink-0" />
-                            <span className="text-[var(--foreground)]">Bifacial panels: <span className="font-black">+10-30% output</span></span>
+                            <span className="text-[var(--foreground)]">Bifacial panels: <span className="font-black">+10 to 30% output</span></span>
                           </li>
                         </ul>
                       </div>
@@ -180,7 +180,7 @@ export default function RenewableEnergyPage() {
                         url: "https://www.seia.org/solar-market-insight-report"
                       },
                       {
-                        title: "Best Research-Cell Efficiency Chart",
+                        title: "Best Research Cell Efficiency Chart",
                         author: "National Renewable Energy Laboratory",
                         organization: "NREL",
                         year: 2024,
@@ -201,19 +201,19 @@ export default function RenewableEnergyPage() {
                       <ul className="space-y-4">
                         <li>
                           <p className="font-bold text-lg text-[var(--foreground)] mb-2">Monocrystalline Silicon</p>
-                          <p className="text-theme-muted">Highest efficiency (20-24%), best for limited space, premium cost</p>
+                          <p className="text-theme-muted">Highest efficiency (20 to 24%), best for limited space, premium cost</p>
                         </li>
                         <li>
                           <p className="font-bold text-lg text-[var(--foreground)] mb-2">Polycrystalline Silicon</p>
-                          <p className="text-theme-muted">Good efficiency (15-20%), lower cost, widely available</p>
+                          <p className="text-theme-muted">Good efficiency (15 to 20%), lower cost, widely available</p>
                         </li>
                         <li>
-                          <p className="font-bold text-lg text-[var(--foreground)] mb-2">Thin-Film (CIGS, CdTe)</p>
+                          <p className="font-bold text-lg text-[var(--foreground)] mb-2">Thin Film (CIGS, CdTe)</p>
                           <p className="text-theme-muted">Flexible, lightweight, performs well in low light</p>
                         </li>
                         <li>
                           <p className="font-bold text-lg text-[var(--foreground)] mb-2">Perovskite (Emerging)</p>
-                          <p className="text-theme-muted">High lab efficiency and potentially cheap to make, but long-term durability is still being tested</p>
+                          <p className="text-theme-muted">High lab efficiency and potentially cheap to make, but long term durability is still being tested</p>
                         </li>
                       </ul>
                     </div>
@@ -301,7 +301,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">LCOE: <span className="font-bold">$24-75/MWh</span></span>
+                        <span className="text-[var(--foreground)]">LCOE: <span className="font-bold">$24 to 75/MWh</span></span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -309,7 +309,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Modern turbines: <span className="font-bold">5-7 MW</span></span>
+                        <span className="text-[var(--foreground)]">Modern turbines: <span className="font-bold">5 to 7 MW</span></span>
                       </li>
                     </ul>
                   </div>
@@ -331,7 +331,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Latest turbines: <span className="font-bold">15-18 MW</span></span>
+                        <span className="text-[var(--foreground)]">Latest turbines: <span className="font-bold">15 to 18 MW</span></span>
                       </li>
                     </ul>
                   </div>
@@ -345,7 +345,7 @@ export default function RenewableEnergyPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Can reach <span className="font-bold">deep-water sites</span> where most offshore wind is</span>
+                        <span className="text-[var(--foreground)]">Can reach <span className="font-bold">deep water sites</span> where most offshore wind is</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -362,7 +362,7 @@ export default function RenewableEnergyPage() {
                 <div className="bg-[color-mix(in_srgb,var(--accent)_10%,var(--background))] p-8 rounded-xl border-2 border-theme-accent my-8">
                   <h4 className="text-2xl font-black text-theme-accent mb-4">Bigger Turbines</h4>
                   <p className="text-[var(--foreground)] leading-relaxed mb-4">
-                    Offshore turbines keep getting larger. The <span className="font-bold">Vestas V236-15.0 MW</span> and <span className="font-bold">GE Haliade-X 14 MW</span> turbines have rotors more than 220 meters across. GE has said one turn of the Haliade-X rotor can power a UK home for about two days.
+                    Offshore turbines keep getting larger. The <span className="font-bold">Vestas V236 to 15.0 MW</span> and <span className="font-bold">GE Haliade X 14 MW</span> turbines have rotors more than 220 meters across. GE has said one turn of the Haliade-X rotor can power a UK home for about two days.
                   </p>
                   <p className="text-[var(--foreground)] leading-relaxed">
                     Turbines rated at <span className="font-black">18 MW and above</span> have since been announced. Larger turbines mean fewer foundations per megawatt, which helps bring down costs, although offshore wind costs rose in 2022 and 2023 with interest rates and material prices.
@@ -430,17 +430,17 @@ export default function RenewableEnergyPage() {
                     <h4 className="text-2xl font-black text-theme-primary mb-4">Battery Technologies</h4>
                     <div className="space-y-4">
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-primary">
-                        <h5 className="font-black text-lg text-theme-primary mb-2">Lithium-Ion Batteries</h5>
+                        <h5 className="font-black text-lg text-theme-primary mb-2">Lithium Ion Batteries</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
                           <li>• <span className="font-bold">Most new grid batteries</span> are lithium-ion</li>
                           <li>• Cost declined <span className="font-bold">90% since 2010</span></li>
                           <li>• Now <span className="font-bold">$139/kWh</span> per kWh for battery packs (2023, BloombergNEF)</li>
-                          <li>• Round-trip efficiency: <span className="font-bold">85-95%</span></li>
+                          <li>• Round trip efficiency: <span className="font-bold">85-95%</span></li>
                         </ul>
                       </div>
 
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-accent">
-                        <h5 className="font-black text-lg text-theme-accent mb-2">Sodium-Ion Batteries (Emerging)</h5>
+                        <h5 className="font-black text-lg text-theme-accent mb-2">Sodium Ion Batteries (Emerging)</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
                           <li>• <span className="font-bold">Cheaper, more common materials</span></li>
                           <li>• No cobalt or lithium required</li>
@@ -452,7 +452,7 @@ export default function RenewableEnergyPage() {
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-secondary">
                         <h5 className="font-black text-lg text-theme-secondary mb-2">Flow Batteries</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
-                          <li>• <span className="font-bold">10-20 hour</span> duration capability</li>
+                          <li>• <span className="font-bold">10 to 20 hour</span> duration capability</li>
                           <li>• <span className="font-bold">25+ year lifespan</span></li>
                           <li>• Very long cycle life</li>
                           <li>• Ideal for grid-scale storage</li>
@@ -469,16 +469,16 @@ export default function RenewableEnergyPage() {
                         <ul className="space-y-2 text-sm text-theme-muted">
                           <li>• <span className="font-bold">Most of the world&apos;s</span> grid storage capacity</li>
                           <li>• <span className="font-bold">About 180 GW</span> installed worldwide (IHA)</li>
-                          <li>• 70-85% round-trip efficiency</li>
-                          <li>• 50-100 year operational life</li>
+                          <li>• 70 to 85% round trip efficiency</li>
+                          <li>• 50 to 100 year operational life</li>
                         </ul>
                       </div>
 
                       <div className="bg-[var(--background)] p-5 rounded-lg border-2 border-theme-accent">
                         <h5 className="font-black text-lg text-theme-accent mb-2">Compressed Air Energy Storage</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
-                          <li>• Long duration: <span className="font-bold">8-24 hours</span></li>
-                          <li>• <span className="font-bold">42-54% efficiency</span> (improving)</li>
+                          <li>• Long duration: <span className="font-bold">8 to 24 hours</span></li>
+                          <li>• <span className="font-bold">42 to 54% efficiency</span> (improving)</li>
                           <li>• Lower environmental impact</li>
                           <li>• Scalable to GW-scale</li>
                         </ul>
@@ -488,7 +488,7 @@ export default function RenewableEnergyPage() {
                         <h5 className="font-black text-lg text-theme-secondary mb-2">Thermal Energy Storage</h5>
                         <ul className="space-y-2 text-sm text-theme-muted">
                           <li>• Molten salt keeps heat for hours with <span className="font-bold">small losses</span></li>
-                          <li>• Storage duration: <span className="font-bold">6-15 hours</span></li>
+                          <li>• Storage duration: <span className="font-bold">6 to 15 hours</span></li>
                                                     <li>• Pairs well with concentrated solar power</li>
                         </ul>
                       </div>
@@ -531,7 +531,7 @@ export default function RenewableEnergyPage() {
                       url: "https://www.irena.org/publications/2024/electricity-storage-and-renewables-costs-and-markets"
                     },
                     {
-                      title: "Grid-Scale Battery Storage Technical Report",
+                      title: "Grid Scale Battery Storage Technical Report",
                       author: "National Renewable Energy Laboratory",
                       organization: "NREL",
                       year: 2024,
@@ -561,7 +561,7 @@ export default function RenewableEnergyPage() {
                       <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Rooftop Solar + Battery</p>
-                        <p className="text-sm text-theme-muted">5-10 kW solar, 10-15 kWh storage</p>
+                        <p className="text-sm text-theme-muted">5 to 10 kW solar, 10 to 15 kWh storage</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-2">
@@ -575,7 +575,7 @@ export default function RenewableEnergyPage() {
                       <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Payback Period</p>
-                        <p className="text-sm text-theme-muted">Often 6-10 years, depending on location and incentives</p>
+                        <p className="text-sm text-theme-muted">Often 6 to 10 years, depending on location and incentives</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-2">
@@ -597,8 +597,8 @@ export default function RenewableEnergyPage() {
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
                       <div>
-                        <p className="font-bold text-[var(--foreground)]">Large-Scale Solar</p>
-                        <p className="text-sm text-theme-muted">100 kW - 5 MW systems</p>
+                        <p className="font-bold text-[var(--foreground)]">Large Scale Solar</p>
+                        <p className="text-sm text-theme-muted">100 kW, 5 MW systems</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-2">
@@ -619,7 +619,7 @@ export default function RenewableEnergyPage() {
                       <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Payback Period</p>
-                        <p className="text-sm text-theme-muted">Often 4-7 years in the US</p>
+                        <p className="text-sm text-theme-muted">Often 4 to 7 years in the US</p>
                       </div>
                     </li>
                   </ul>
@@ -629,13 +629,13 @@ export default function RenewableEnergyPage() {
               <Card className="border-4 border-theme-secondary">
                 <CardContent className="p-8">
                   <Zap className="w-12 h-12 text-theme-secondary mb-4" />
-                  <h3 className="text-2xl font-black text-theme-secondary mb-4">UTILITY-SCALE</h3>
+                  <h3 className="text-2xl font-black text-theme-secondary mb-4">UTILITY SCALE</h3>
                   <ul className="space-y-3">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-theme-secondary mt-0.5 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-[var(--foreground)]">Project Size</p>
-                        <p className="text-sm text-theme-muted">10 MW - 2+ GW solar/wind farms</p>
+                        <p className="text-sm text-theme-muted">10 MW, 2+ GW solar/wind farms</p>
                       </div>
                     </li>
                     <li className="flex items-start gap-2">

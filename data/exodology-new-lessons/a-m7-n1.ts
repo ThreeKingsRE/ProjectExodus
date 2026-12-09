@@ -130,7 +130,7 @@ Three habits keep measurement aligned with the discipline's commitments.
     'Select the essential systems to measure for a given household or community',
     'Assess a system along coverage, duration, redundancy and exit friction',
     'Construct an ordinal scoring scale with written criteria and supporting evidence',
-    'Evaluate an autonomy profile for distributional and residual-duty concerns'
+    'Evaluate an autonomy profile for distributional and residual duty concerns'
   ],
   keyTerms: [
     { term: 'Autonomy', definition: 'The degree to which a household or community can meet an essential need without being forced to remain in a particular system; the practical expression of exit capability.' },

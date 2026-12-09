@@ -54,13 +54,13 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Famous Examples</h3>
-<p>Kamikatsu, a small town in Japan, became well known for asking residents to sort their waste into dozens of categories and for running a shop where people leave and take reusable goods. San Francisco in the United States became known for requiring homes and businesses to separate recycling and compost, with three color-coded bins. These places show that both small and large communities can make big changes.</p>
+<p>Kamikatsu, a small town in Japan, became well known for asking residents to sort their waste into dozens of categories and for running a shop where people leave and take reusable goods. San Francisco in the United States became known for requiring homes and businesses to separate recycling and compost, with three color coded bins. These places show that both small and large communities can make big changes.</p>
 
 <h3>Tools Communities Use</h3>
 <table>
 <thead><tr><th>Tool</th><th>How it helps</th></tr></thead>
 <tbody>
-<tr><td>Three-bin collection</td><td>Makes recycling and composting as easy as throwing away trash</td></tr>
+<tr><td>Three bin collection</td><td>Makes recycling and composting as easy as throwing away trash</td></tr>
 <tr><td>Compost program</td><td>Turns food scraps into soil instead of landfill gas</td></tr>
 <tr><td>Swap shops and reuse centers</td><td>Give usable items a second home</td></tr>
 <tr><td>Repair cafes</td><td>Keep electronics, clothes and bikes in use longer</td></tr>
@@ -77,7 +77,7 @@ const expansion: ModuleExpansion = {
 
 <h3>The Building Blocks of a Zero Waste Plan</h3>
 <ul>
-<li><strong>Pay-as-you-throw:</strong> a pricing system where households pay more for putting out more trash, while recycling and compost cost less or nothing</li>
+<li><strong>Pay as you throw:</strong> a pricing system where households pay more for putting out more trash, while recycling and compost cost less or nothing</li>
 <li><strong>Mandatory separation:</strong> a rule requiring residents and businesses to sort recyclables and organics from trash</li>
 <li><strong>Organics collection:</strong> curbside pickup of food scraps and yard waste for composting or digestion</li>
 <li><strong>Disposal ban:</strong> a rule that forbids sending certain materials, such as cardboard or food, to landfill</li>
@@ -90,13 +90,13 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Strength</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Strength</th><th>Trade off</th></tr></thead>
 <tbody>
-<tr><td>Pay-as-you-throw</td><td>Strong incentive to reduce trash</td><td>Can encourage illegal dumping if enforcement is weak; may burden low-income households</td></tr>
+<tr><td>Pay as you throw</td><td>Strong incentive to reduce trash</td><td>Can encourage illegal dumping if enforcement is weak; may burden low-income households</td></tr>
 <tr><td>Mandatory separation</td><td>Raises participation quickly</td><td>Needs outreach and enforcement staff</td></tr>
 <tr><td>Organics collection</td><td>Targets the heaviest, most polluting part of trash</td><td>Requires composting capacity and odor control</td></tr>
 <tr><td>Education campaigns</td><td>Cheap and builds support</td><td>Effects fade without convenient infrastructure</td></tr>
-<tr><td>Single-use item bans</td><td>Removes hard-to-recycle items</td><td>Substitutes may have their own impacts</td></tr>
+<tr><td>Single use item bans</td><td>Removes hard-to-recycle items</td><td>Substitutes may have their own impacts</td></tr>
 </tbody>
 </table>
 
@@ -129,12 +129,12 @@ const expansion: ModuleExpansion = {
 <p>Diversion rate is the most commonly reported metric, but it can mislead. It rises if a city starts counting construction debris or uses residue as landfill cover, even when household behavior has not changed. It also says nothing about prevention: a city that halves its waste generation might see its diversion rate fall. Analysts therefore pair diversion with per capita generation, per capita residual waste and contamination rates. Residual waste per person is often the clearest indicator of zero waste progress because it captures both prevention and recovery.</p>
 
 <h3>Where the Leverage Is</h3>
-<p>Characterization studies in many cities find that organics, mostly food and yard waste, make up a large share of residual waste, often the single biggest category. Paper and packaging come next. This pattern explains why organics collection and packaging policy are usually the highest-impact steps after basic recycling.</p>
+<p>Characterization studies in many cities find that organics, mostly food and yard waste, make up a large share of residual waste, often the single biggest category. Paper and packaging come next. This pattern explains why organics collection and packaging policy are usually the highest impact steps after basic recycling.</p>
 <table>
 <thead><tr><th>Intervention</th><th>Main metric affected</th><th>Typical cost driver</th></tr></thead>
 <tbody>
 <tr><td>Organics collection</td><td>Residual waste, methane emissions</td><td>Extra collection routes and processing capacity</td></tr>
-<tr><td>Pay-as-you-throw</td><td>Generation rate and capture rate</td><td>Billing systems, container tracking, enforcement</td></tr>
+<tr><td>Pay as you throw</td><td>Generation rate and capture rate</td><td>Billing systems, container tracking, enforcement</td></tr>
 <tr><td>Recycling cart upgrade</td><td>Capture rate</td><td>Carts and sorting facility upgrades</td></tr>
 <tr><td>Contamination outreach</td><td>Contamination rate, bale value</td><td>Staff for cart tagging and feedback</td></tr>
 <tr><td>Reuse and repair support</td><td>Generation rate</td><td>Grants, space and staff</td></tr>
@@ -142,7 +142,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Quantitative Reasoning</h3>
-<p>Comparing options requires a consistent unit, such as cost per tonne diverted or emissions avoided per tonne. Because collection is usually the largest cost in the system, adding a new stream is cheapest when trash collection frequency can be reduced at the same time. For example, weekly organics with every-other-week trash can roughly hold truck costs steady while shifting tonnage.</p>
+<p>Comparing options requires a consistent unit, such as cost per tonne diverted or emissions avoided per tonne. Because collection is usually the largest cost in the system, adding a new stream is cheapest when trash collection frequency can be reduced at the same time. For example, weekly organics with every other week trash can roughly hold truck costs steady while shifting tonnage.</p>
 
 <h3>Applied Method: Building a Zero Waste Plan</h3>
 <ol>
@@ -160,29 +160,29 @@ const expansion: ModuleExpansion = {
 <h3>Policy Instruments at the Municipal Level</h3>
 <ul>
 <li><strong>Flow control:</strong> municipal authority to direct where collected waste is taken, which shapes facility finance and competition</li>
-<li><strong>Put-or-pay contract:</strong> an agreement requiring a city to deliver a minimum tonnage to a facility or pay for the shortfall</li>
-<li><strong>Green procurement:</strong> using public purchasing to favor reusable, repairable and recycled-content products</li>
+<li><strong>Put or pay contract:</strong> an agreement requiring a city to deliver a minimum tonnage to a facility or pay for the shortfall</li>
+<li><strong>Green procurement:</strong> using public purchasing to favor reusable, repairable and recycled content products</li>
 <li><strong>Informal sector:</strong> waste pickers and small traders who collect and sell recyclables outside formal contracts</li>
 <li><strong>Just transition:</strong> a change in an economic system that protects the livelihoods and rights of affected workers and communities</li>
 <li><strong>Environmental justice:</strong> the principle that pollution burdens and environmental benefits should not fall unfairly on marginalized groups</li>
 </ul>
 
-<h3>Contracts and Lock-in</h3>
-<p>Long-term disposal contracts with minimum tonnage guarantees can penalize a city for succeeding at waste reduction. Similarly, hauler contracts paid per tonne collected reward volume rather than diversion. Cities pursuing zero waste increasingly redesign contracts around performance: payments tied to contamination rates, diversion targets or service quality, and shorter terms that preserve flexibility.</p>
+<h3>Contracts and Lock in</h3>
+<p>Long term disposal contracts with minimum tonnage guarantees can penalize a city for succeeding at waste reduction. Similarly, hauler contracts paid per tonne collected reward volume rather than diversion. Cities pursuing zero waste increasingly redesign contracts around performance: payments tied to contamination rates, diversion targets or service quality, and shorter terms that preserve flexibility.</p>
 
 <h3>Integrating Informal Waste Workers</h3>
 <p>In many cities of the Global South, informal waste pickers recover a large share of recyclables, often at little or no cost to the municipality and under hazardous conditions. Modernization programs that introduce mechanized collection or incineration can displace them overnight. Integration approaches include recognizing cooperatives as service providers, paying for collection services, granting access to sorting spaces, and providing protective equipment and social protection. Organized waste picker movements have argued that integration should be designed with workers, not for them.</p>
 <table>
 <thead><tr><th>Approach</th><th>Benefit</th><th>Risk</th></tr></thead>
 <tbody>
-<tr><td>Contracting cooperatives for door-to-door collection</td><td>Stable income, better source separation</td><td>Payments may be delayed or set below cost</td></tr>
+<tr><td>Contracting cooperatives for door to door collection</td><td>Stable income, better source separation</td><td>Payments may be delayed or set below cost</td></tr>
 <tr><td>Licensing and identification cards</td><td>Legal recognition and access to waste</td><td>Can exclude the most vulnerable if requirements are strict</td></tr>
 <tr><td>Inclusion in EPR systems</td><td>Producer funding reaches collectors</td><td>Formal recyclers may capture most of the value</td></tr>
 <tr><td>Privatized mechanized collection</td><td>Uniform coverage</td><td>Displacement and loss of livelihoods</td></tr>
 </tbody>
 </table>
 
-<h3>Equity in High-Income Contexts</h3>
+<h3>Equity in High Income Contexts</h3>
 <p>Equity concerns are not limited to informal economies. Pay-as-you-throw can be regressive without discounts; multifamily buildings often have poorer recycling access than detached homes; and landfills, transfer stations and incinerators have historically been sited near low-income communities and communities of color. A zero waste plan should map who receives services and who hosts facilities.</p>
 
 <h3>Evaluation Framework</h3>
@@ -201,13 +201,13 @@ const expansion: ModuleExpansion = {
 <h3>Urban Metabolism</h3>
 <ul>
 <li><strong>Urban metabolism:</strong> the study of material and energy flows into, within and out of a city, by analogy with the metabolism of an organism</li>
-<li><strong>Material flow analysis:</strong> a mass-balance method that traces quantities of materials through processes and stocks in a defined system</li>
-<li><strong>In-use stock:</strong> materials accumulated in buildings, infrastructure and durable goods that may become future waste or resources</li>
-<li><strong>Consumption-based accounting:</strong> attributing upstream impacts of imported goods to the place where they are consumed</li>
-<li><strong>Socio-technical regime:</strong> the stable configuration of technologies, rules, markets and practices that shapes how a system operates</li>
+<li><strong>Material flow analysis:</strong> a mass balance method that traces quantities of materials through processes and stocks in a defined system</li>
+<li><strong>In use stock:</strong> materials accumulated in buildings, infrastructure and durable goods that may become future waste or resources</li>
+<li><strong>Consumption based accounting:</strong> attributing upstream impacts of imported goods to the place where they are consumed</li>
+<li><strong>Socio technical regime:</strong> the stable configuration of technologies, rules, markets and practices that shapes how a system operates</li>
 <li><strong>Social practice theory:</strong> an approach that studies routines as combinations of materials, competences and meanings rather than individual choices</li>
 </ul>
-<p>Urban metabolism studies reveal that household waste is a small fraction of a city's total material throughput, much of which is construction material and imported goods with impacts elsewhere. This raises a boundary question: a city can reach high diversion while its consumption-based material footprint grows. Researchers debate whether zero waste targets should be framed around territorial waste, consumption footprints or in-use stocks.</p>
+<p>Urban metabolism studies reveal that household waste is a small fraction of a city's total material throughput, much of which is construction material and imported goods with impacts elsewhere. This raises a boundary question: a city can reach high diversion while its consumption based material footprint grows. Researchers debate whether zero waste targets should be framed around territorial waste, consumption footprints or in use stocks.</p>
 
 <h3>Waste Governance</h3>
 <p>Political ecology approaches treat waste as a site of power: who defines something as waste, who profits from managing it, and who bears its burdens. Work in this tradition examines the privatization of municipal services, the rise of global scrap trade, and the knowledge claims of waste pickers who contest official definitions of value. Governance scholars analyze polycentric arrangements in which municipalities, producers, cooperatives and residents share authority, asking when such arrangements improve outcomes and when they diffuse responsibility.</p>
@@ -217,7 +217,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Lens</th><th>Unit of analysis</th><th>Typical method</th><th>Blind spot</th></tr></thead>
 <tbody>
-<tr><td>Urban metabolism</td><td>Material flows and stocks</td><td>Material flow analysis, input-output models</td><td>Agency, power and meaning</td></tr>
+<tr><td>Urban metabolism</td><td>Material flows and stocks</td><td>Material flow analysis, input output models</td><td>Agency, power and meaning</td></tr>
 <tr><td>Behavioral economics</td><td>Individual decisions</td><td>Field experiments, surveys</td><td>Infrastructure and routine</td></tr>
 <tr><td>Social practice theory</td><td>Shared practices</td><td>Ethnography, diaries, interviews</td><td>Quantification and scaling</td></tr>
 <tr><td>Political ecology</td><td>Power relations</td><td>Case studies, historical analysis</td><td>Generalizable prediction</td></tr>
@@ -225,17 +225,17 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Contested Questions</h3>
-<p>Is zero waste a meaningful target or a rhetorical device that obscures trade-offs? Do diversion metrics systematically overstate progress? Can community-led initiatives scale without losing the participatory qualities that make them work? How should informal recovery be counted in official statistics, and does counting it change policy? These questions remain open, partly because data are fragmented and definitions vary between jurisdictions.</p>
+<p>Is zero waste a meaningful target or a rhetorical device that obscures trade offs? Do diversion metrics systematically overstate progress? Can community led initiatives scale without losing the participatory qualities that make them work? How should informal recovery be counted in official statistics, and does counting it change policy? These questions remain open, partly because data are fragmented and definitions vary between jurisdictions.</p>
 
 <h3>Methodological Challenges</h3>
-<p>Waste data suffer from inconsistent categories, missing commercial streams and limited time series. Mixed methods designs that link material flow accounts with qualitative study of practices are promising but demanding. Attribution is difficult: when residual waste falls, separating the effect of a policy from economic cycles, packaging lightweighting or demographic change requires careful quasi-experimental design.</p>
+<p>Waste data suffer from inconsistent categories, missing commercial streams and limited time series. Mixed methods designs that link material flow accounts with qualitative study of practices are promising but demanding. Attribution is difficult: when residual waste falls, separating the effect of a policy from economic cycles, packaging lightweighting or demographic change requires careful quasi experimental design.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Linking territorial waste metrics with consumption-based material footprints at the city scale.</li>
+<li>Linking territorial waste metrics with consumption based material footprints at the city scale.</li>
 <li>Comparative studies of informal sector integration and its effect on livelihoods and recovery.</li>
 <li>Longitudinal research on how sorting and reuse practices form, persist or decay.</li>
-<li>Quasi-experimental evaluation of pay-as-you-throw, organics mandates and contract redesign.</li>
+<li>Quasi experimental evaluation of pay as you throw, organics mandates and contract redesign.</li>
 <li>Governance analysis of how producer responsibility interacts with municipal zero waste plans.</li>
 </ol>
 `,
@@ -248,7 +248,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How do towns make less trash?',
         MIDDLE_SCHOOL: 'Which two places are well known for their zero waste efforts?',
-        HIGH_SCHOOL: 'What is pay-as-you-throw?',
+        HIGH_SCHOOL: 'What is pay as you throw?',
         UNDERGRADUATE: 'What is a waste characterization study?',
         GRADUATE: 'Why do many zero waste advocates call for integrating informal waste workers?',
         PHD: 'What does urban metabolism research study?',
@@ -264,8 +264,8 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'When families, schools, shops and leaders all reuse, recycle and compost, very little trash goes to the landfill.',
-        MIDDLE_SCHOOL: 'Kamikatsu asks residents to sort into dozens of categories, and San Francisco uses three color-coded bins with required sorting.',
-        HIGH_SCHOOL: 'Pay-as-you-throw makes trash cost more than recycling or compost, giving people a reason to reduce it.',
+        MIDDLE_SCHOOL: 'Kamikatsu asks residents to sort into dozens of categories, and San Francisco uses three color coded bins with required sorting.',
+        HIGH_SCHOOL: 'Pay as you throw makes trash cost more than recycling or compost, giving people a reason to reduce it.',
         UNDERGRADUATE: 'Characterization tells planners which materials make up the waste stream so they can target the biggest categories.',
         GRADUATE: 'Informal workers often recover a large share of recyclables; integration protects their livelihoods and improves the system.',
         PHD: 'Urban metabolism traces material and energy flows through a city much like nutrients through an organism.',
@@ -278,7 +278,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does "diversion" mean in a zero waste community?',
         HIGH_SCHOOL: 'Why can confusing recycling rules cause problems?',
         UNDERGRADUATE: 'Why is residual waste per person often a better indicator than diversion rate?',
-        GRADUATE: 'Why can a put-or-pay disposal contract work against zero waste goals?',
+        GRADUATE: 'Why can a put or pay disposal contract work against zero waste goals?',
         PHD: 'What is a key boundary problem raised by urban metabolism studies?',
       },
       options: {
@@ -287,7 +287,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['They make bins look nicer', 'They lead to contamination that can spoil whole truckloads', 'They make people recycle more of everything', 'They lower the cost of collection'],
         UNDERGRADUATE: ['It is easier to spell', 'It captures both waste prevention and recovery, unlike diversion rate', 'It ignores food waste', 'It always rises when waste increases'],
         GRADUATE: ['It forbids recycling entirely', 'The city must pay for a minimum tonnage even if waste falls', 'It lowers disposal costs as waste drops', 'It only applies to compost'],
-        PHD: ['Cities have no material flows', 'A city can reach high diversion while its consumption-based material footprint grows', 'Household waste is the largest material flow in every city', 'Imports never create impacts elsewhere'],
+        PHD: ['Cities have no material flows', 'A city can reach high diversion while its consumption based material footprint grows', 'Household waste is the largest material flow in every city', 'Imports never create impacts elsewhere'],
       },
       correctIndex: 1,
       explanation: {
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Diversion means sending materials somewhere useful instead of to the landfill.',
         HIGH_SCHOOL: 'When people are unsure, the wrong items end up in bins, and contamination can make a load unrecyclable.',
         UNDERGRADUATE: 'Diversion rate can fall when prevention succeeds; residual waste per person rewards both reducing and recovering.',
-        GRADUATE: 'Minimum tonnage guarantees penalize the city for reducing waste, creating lock-in.',
+        GRADUATE: 'Minimum tonnage guarantees penalize the city for reducing waste, creating lock in.',
         PHD: 'Territorial waste metrics can improve while upstream impacts of imported consumption rise.',
       },
     },
@@ -304,18 +304,18 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can you do with toys you have outgrown?',
         MIDDLE_SCHOOL: 'What happens at a repair cafe?',
-        HIGH_SCHOOL: 'What is a possible downside of pay-as-you-throw?',
+        HIGH_SCHOOL: 'What is a possible downside of pay as you throw?',
         UNDERGRADUATE: 'Which category is often the largest part of residual municipal waste?',
-        GRADUATE: 'Which is an equity concern for zero waste programs in high-income cities?',
+        GRADUATE: 'Which is an equity concern for zero waste programs in high income cities?',
         PHD: 'How does social practice theory explain waste behavior?',
       },
       options: {
         ELEMENTARY: ['Throw them in the trash', 'Hide them in the closet forever', 'Give them to friends or a swap shop', 'Bury them in the yard'],
         MIDDLE_SCHOOL: ['People buy new electronics', 'Trash is burned for energy', 'Volunteers help people fix broken items for free', 'Recycling is sorted by machines'],
-        HIGH_SCHOOL: ['It makes recycling harder to find', 'It removes all trash bins', 'It can encourage illegal dumping and burden low-income households', 'It makes trash free'],
+        HIGH_SCHOOL: ['It makes recycling harder to find', 'It removes all trash bins', 'It can encourage illegal dumping and burden low income households', 'It makes trash free'],
         UNDERGRADUATE: ['Glass bottles', 'Batteries', 'Organics such as food and yard waste', 'Aluminum cans'],
         GRADUATE: ['All neighborhoods have equal access and burdens', 'Equity only matters in rural areas', 'Facilities such as landfills and incinerators have often been sited near marginalized communities', 'Multifamily buildings always have better recycling access'],
-        PHD: ['As purely individual price-driven choices', 'As random acts with no pattern', 'As routines built from materials, competences and shared meanings', 'As something that never changes'],
+        PHD: ['As purely individual price driven choices', 'As random acts with no pattern', 'As routines built from materials, competences and shared meanings', 'As something that never changes'],
       },
       correctIndex: 2,
       explanation: {
@@ -349,9 +349,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'A landfill is a giant hole where trash is buried and stays for a very long time.',
         MIDDLE_SCHOOL: 'Food rotting without air releases methane, which warms the planet strongly.',
-        HIGH_SCHOOL: 'Cities also need reuse, repair, green purchasing and producer take-back to stop waste before it exists.',
+        HIGH_SCHOOL: 'Cities also need reuse, repair, green purchasing and producer take back to stop waste before it exists.',
         UNDERGRADUATE: 'Shifting trash to every other week while adding weekly organics can keep truck costs roughly steady.',
-        GRADUATE: 'Performance-based contracts reward the outcomes a zero waste plan wants rather than tonnage.',
+        GRADUATE: 'Performance based contracts reward the outcomes a zero waste plan wants rather than tonnage.',
         PHD: 'Many factors change waste at once, so isolating a policy effect requires careful design and good data.',
       },
     },

@@ -108,7 +108,7 @@ Understanding these costs helps plan transitions that maintain social support th
       'Social exit carries unique costs that must be planned for',
       'Belonging is a basic human need, and denial of it is a strong push',
       'The commitment mechanisms that make communities last can also make them hard to leave, so check how a group treats those who exit',
-      'Role exit tends to move through doubts, alternatives, a turning point and the creation of an ex-role'
+      'Role exit tends to move through doubts, alternatives, a turning point and the creation of an ex role'
     ],
 
     references: [

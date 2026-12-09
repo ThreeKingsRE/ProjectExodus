@@ -50,7 +50,7 @@ const expansion: ModuleExpansion = {
 <p>A food system includes every step food takes: growing, processing, transporting, selling, eating and disposing. Floods, droughts, power outages, pandemics and even a single blocked shipping route can disrupt these steps. A resilient food system is one that can absorb these shocks, keep feeding people and recover quickly.</p>
 
 <h3>Shocks and Stresses</h3>
-<p>Experts sort problems into two kinds. A <em>shock</em> is sudden, like a hurricane. A <em>stress</em> is slow and long-lasting, like years of drought or rising food prices. Both can make it harder for families to get enough food.</p>
+<p>Experts sort problems into two kinds. A <em>shock</em> is sudden, like a hurricane. A <em>stress</em> is slow and long lasting, like years of drought or rising food prices. Both can make it harder for families to get enough food.</p>
 <table>
 <thead><tr><th>Type</th><th>Examples</th><th>Effect on food</th></tr></thead>
 <tbody>
@@ -85,14 +85,14 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Food System Vulnerabilities and Resilience Strategies</h2>
-<p>Modern food systems are remarkably efficient. Supermarkets restock daily from distant suppliers, and many stores keep only a few days of inventory on hand. This just-in-time model lowers costs but leaves little slack. When something breaks, such as a port, a highway, a processing plant or the power grid, shortages can appear quickly. Resilience thinking asks how to keep efficiency while reducing that fragility.</p>
+<p>Modern food systems are remarkably efficient. Supermarkets restock daily from distant suppliers, and many stores keep only a few days of inventory on hand. This just in time model lowers costs but leaves little slack. When something breaks, such as a port, a highway, a processing plant or the power grid, shortages can appear quickly. Resilience thinking asks how to keep efficiency while reducing that fragility.</p>
 
 <h3>Sources of Vulnerability</h3>
 <ul>
 <li><strong>Long supply chains:</strong> food that crosses many regions and borders has more points where it can be delayed</li>
 <li><strong>Concentration:</strong> when a few large plants or companies handle most of a product, one closure has outsized effects</li>
 <li><strong>Low crop diversity:</strong> reliance on a few varieties makes harvests vulnerable to a single pest, disease or weather pattern</li>
-<li><strong>Just-in-time inventory:</strong> keeping minimal stock to save money, which leaves little buffer in emergencies</li>
+<li><strong>Just in time inventory:</strong> keeping minimal stock to save money, which leaves little buffer in emergencies</li>
 <li><strong>Climate exposure:</strong> more frequent heat waves, droughts and floods affecting production regions</li>
 <li><strong>Household poverty:</strong> families with little income or savings cannot stock up or absorb price spikes</li>
 </ul>
@@ -117,15 +117,15 @@ const expansion: ModuleExpansion = {
 <li><strong>Plan for emergencies:</strong> city food plans map warehouses, stores and distribution points before a disaster.</li>
 </ol>
 
-<h3>Trade-offs</h3>
+<h3>Trade offs</h3>
 <p>Resilience often costs money in normal times. Extra inventory, backup suppliers and smaller distributed facilities can be less efficient than one large plant. Local food is not automatically resilient either: a region that relies only on its own farms can suffer badly if a local drought strikes. Most experts favor a <em>balanced</em> system that mixes local and global sources.</p>
 
-<h3>Real-World Lessons</h3>
-<p>During widespread disruptions such as the early months of the COVID-19 pandemic, many places saw empty shelves for some products while farmers elsewhere had to dump milk or plow under vegetables because their usual buyers, like restaurants and schools, closed. The food existed, but the system could not redirect it quickly. That experience pushed many communities to invest in flexible distribution, local processing and stronger food assistance networks.</p>
+<h3>Real World Lessons</h3>
+<p>During widespread disruptions such as the early months of the COVID 19 pandemic, many places saw empty shelves for some products while farmers elsewhere had to dump milk or plow under vegetables because their usual buyers, like restaurants and schools, closed. The food existed, but the system could not redirect it quickly. That experience pushed many communities to invest in flexible distribution, local processing and stronger food assistance networks.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Food System Resilience</h2>
-<p>Resilience has become a central organizing concept in food security analysis, but it is used in several overlapping ways. Engineering resilience emphasizes how quickly a system returns to its previous state after a disturbance. Ecological and social-ecological resilience emphasize the capacity to absorb disturbance, reorganize and keep essential functions, sometimes in a new configuration. This lesson develops tools for assessing vulnerability and designing adaptation strategies.</p>
+<p>Resilience has become a central organizing concept in food security analysis, but it is used in several overlapping ways. Engineering resilience emphasizes how quickly a system returns to its previous state after a disturbance. Ecological and social ecological resilience emphasize the capacity to absorb disturbance, reorganize and keep essential functions, sometimes in a new configuration. This lesson develops tools for assessing vulnerability and designing adaptation strategies.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -148,16 +148,16 @@ const expansion: ModuleExpansion = {
 <tr><td>Diversity</td><td>Different components respond differently to shocks</td><td>Loss of economies of scale</td></tr>
 <tr><td>Modularity</td><td>Limits cascading failures</td><td>Can reduce coordination and efficiency</td></tr>
 <tr><td>Connectivity</td><td>Allows food to move from surplus to deficit areas</td><td>Also spreads shocks such as price spikes and disease</td></tr>
-<tr><td>Buffer stocks</td><td>Smooth short-term supply gaps</td><td>Storage costs and spoilage</td></tr>
+<tr><td>Buffer stocks</td><td>Smooth short term supply gaps</td><td>Storage costs and spoilage</td></tr>
 </tbody>
 </table>
 
 <h3>Quantitative Reasoning in Words</h3>
-<p>Redundancy illustrates why diversification works. If a city depends on a single supply route that fails in a given year with some small probability, the city faces that full probability of disruption. With two independent routes, both must fail for supply to stop, so the joint probability is much smaller. The key word is <em>independent</em>: if both routes cross the same flood-prone river, a single flood takes out both, and the apparent redundancy disappears. Analysts therefore look for correlated risks hidden behind apparent diversity.</p>
+<p>Redundancy illustrates why diversification works. If a city depends on a single supply route that fails in a given year with some small probability, the city faces that full probability of disruption. With two independent routes, both must fail for supply to stop, so the joint probability is much smaller. The key word is <em>independent</em>: if both routes cross the same flood prone river, a single flood takes out both, and the apparent redundancy disappears. Analysts therefore look for correlated risks hidden behind apparent diversity.</p>
 
 <h3>Adaptation Strategies by Level</h3>
 <ul>
-<li>Farm level: diversified rotations, drought-tolerant varieties, water harvesting, crop insurance</li>
+<li>Farm level: diversified rotations, drought tolerant varieties, water harvesting, crop insurance</li>
 <li>Supply chain level: multiple suppliers, regional processing, flexible contracts, cold storage</li>
 <li>Household level: income diversification, savings, social networks, food assistance access</li>
 <li>Government level: strategic reserves, early warning systems, trade policy, emergency plans</li>
@@ -184,7 +184,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Cascading failure:</strong> a breakdown in one part of the system that triggers failures in connected parts</li>
 <li><strong>Entitlement failure:</strong> hunger caused by loss of income or access rather than an absolute shortage of food</li>
 <li><strong>Anticipatory action:</strong> releasing assistance based on forecasts before a shock fully hits, rather than after</li>
-<li><strong>Maladaptation:</strong> a response that reduces short-term risk but increases vulnerability later or for other groups</li>
+<li><strong>Maladaptation:</strong> a response that reduces short term risk but increases vulnerability later or for other groups</li>
 </ul>
 
 <h3>How Shocks Propagate</h3>
@@ -192,7 +192,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Building Adaptive Capacity</h3>
 <table>
-<thead><tr><th>Domain</th><th>Capacity-building measures</th><th>Governance challenge</th></tr></thead>
+<thead><tr><th>Domain</th><th>Capacity building measures</th><th>Governance challenge</th></tr></thead>
 <tbody>
 <tr><td>Economic</td><td>Social protection, cash transfers, crop insurance, credit access</td><td>Fiscal cost and targeting accuracy</td></tr>
 <tr><td>Institutional</td><td>Early warning systems, contingency plans, coordination bodies</td><td>Fragmented mandates across agencies</td></tr>
@@ -202,11 +202,11 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Policy Trade-offs</h3>
-<p>Strategic grain reserves can stabilize supply but are costly and can distort markets if poorly managed. Self-sufficiency policies may reduce dependence on trade but increase exposure to local harvest failure. Export restrictions protect domestic consumers in the short term but can worsen global price spikes. Resilience planning requires explicit discussion of these trade-offs rather than treating resilience as a costless good.</p>
+<h3>Policy Trade offs</h3>
+<p>Strategic grain reserves can stabilize supply but are costly and can distort markets if poorly managed. Self sufficiency policies may reduce dependence on trade but increase exposure to local harvest failure. Export restrictions protect domestic consumers in the short term but can worsen global price spikes. Resilience planning requires explicit discussion of these trade offs rather than treating resilience as a costless good.</p>
 
 <h3>Equity in Resilience</h3>
-<p>Resilience is unevenly distributed. Wealthier households and large firms recover faster, while low-income, rural, Indigenous and marginalized communities often face greater exposure and fewer resources. A system that bounces back on average may leave the most vulnerable worse off. Asking resilience of what, to what, and for whom helps expose these differences.</p>
+<p>Resilience is unevenly distributed. Wealthier households and large firms recover faster, while low income, rural, Indigenous and marginalized communities often face greater exposure and fewer resources. A system that bounces back on average may leave the most vulnerable worse off. Asking resilience of what, to what, and for whom helps expose these differences.</p>
 
 <h3>Transformation Pathways</h3>
 <p>When recurring shocks overwhelm a system, returning to the previous state may simply set up the next failure. Transformation might mean shifting crop systems in a drying region, rebuilding regional processing after consolidation, or reshaping governance so communities control key resources. Transformation is politically difficult because it creates winners and losers.</p>
@@ -226,12 +226,12 @@ const expansion: ModuleExpansion = {
 
 <h3>Theoretical Foundations</h3>
 <ul>
-<li><strong>Complex adaptive system:</strong> a system of many interacting components that self-organize, adapt and produce emergent behavior over time</li>
+<li><strong>Complex adaptive system:</strong> a system of many interacting components that self organize, adapt and produce emergent behavior over time</li>
 <li><strong>Panarchy:</strong> a framework describing nested adaptive cycles of growth, conservation, release and reorganization across scales</li>
 <li><strong>Regime shift:</strong> an abrupt, persistent change in system structure and function when a threshold is crossed</li>
 <li><strong>Tipping point:</strong> a critical threshold beyond which small changes produce large, often irreversible effects</li>
 <li><strong>Deep uncertainty:</strong> a situation in which experts cannot agree on models, probabilities or how to value outcomes</li>
-<li><strong>Robustness-fragility trade-off:</strong> the idea that optimizing a system against known disturbances can make it fragile to unexpected ones</li>
+<li><strong>Robustness fragility trade off:</strong> the idea that optimizing a system against known disturbances can make it fragile to unexpected ones</li>
 </ul>
 
 <h3>Conceptual Debates</h3>
@@ -242,9 +242,9 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Approach</th><th>What it captures</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Capacity indices</td><td>Assets, access to services, social capital and adaptive capacity at household level</td><td>Assumes capacities translate into outcomes; weighting is subjective</td></tr>
-<tr><td>Outcome-based measures</td><td>Recovery of food security or consumption after observed shocks</td><td>Requires panel data spanning shocks</td></tr>
+<tr><td>Outcome based measures</td><td>Recovery of food security or consumption after observed shocks</td><td>Requires panel data spanning shocks</td></tr>
 <tr><td>Network analysis</td><td>Connectivity, centrality and concentration in trade and supply networks</td><td>Static structure may not reflect dynamic rerouting</td></tr>
-<tr><td>Simulation and agent-based models</td><td>Emergent responses of farmers, traders and consumers to shocks</td><td>Validation against real events is difficult</td></tr>
+<tr><td>Simulation and agent based models</td><td>Emergent responses of farmers, traders and consumers to shocks</td><td>Validation against real events is difficult</td></tr>
 <tr><td>Early warning indicators</td><td>Rising variance or autocorrelation as signals of approaching thresholds</td><td>Noisy in social systems; false alarms common</td></tr>
 </tbody>
 </table>
@@ -266,7 +266,7 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Integrated models linking climate, production, trade, prices and household outcomes.</li>
-<li>Panel and natural-experiment designs that observe recovery trajectories after real shocks.</li>
+<li>Panel and natural experiment designs that observe recovery trajectories after real shocks.</li>
 <li>Methods to detect correlated and compound risks hidden in apparently diverse systems.</li>
 <li>Frameworks integrating power, justice and food sovereignty into resilience analysis.</li>
 <li>Evaluation of anticipatory action and adaptive pathway approaches in food security programs.</li>
@@ -309,14 +309,14 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What does the saying about eggs and baskets teach us about food?',
         MIDDLE_SCHOOL: 'What is the difference between a shock and a stress?',
-        HIGH_SCHOOL: 'What is just-in-time inventory?',
+        HIGH_SCHOOL: 'What is just in time inventory?',
         UNDERGRADUATE: 'Why might two supply routes provide less redundancy than they appear to?',
         GRADUATE: 'What is an entitlement failure?',
         PHD: 'Why do critics say resilience language can depoliticize vulnerability?',
       },
       options: {
         ELEMENTARY: ['Eggs should never go in baskets', 'Getting food from many places keeps everyone safer', 'One basket is always best', 'Baskets are only for picnics'],
-        MIDDLE_SCHOOL: ['They are exactly the same', 'A shock is sudden and a stress is slow and long-lasting', 'A stress is always faster than a shock', 'Shocks only happen in cities'],
+        MIDDLE_SCHOOL: ['They are exactly the same', 'A shock is sudden and a stress is slow and long lasting', 'A stress is always faster than a shock', 'Shocks only happen in cities'],
         HIGH_SCHOOL: ['Storing years of food in every store', 'Keeping minimal stock to save money, leaving little buffer', 'Delivering food only at midnight', 'Growing all food inside the store'],
         UNDERGRADUATE: ['Two routes always fail less often than one', 'If both share the same hazard, one event can cut both', 'Routes never fail at all', 'Redundancy only applies to farms'],
         GRADUATE: ['When a farm runs out of seeds', 'Hunger caused by lost income or access rather than absolute food shortage', 'When a law gives people too much food', 'A failure to enter a store'],
@@ -326,8 +326,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'If all your food comes from one place and that place has a problem, you have nothing. Many sources are safer.',
         MIDDLE_SCHOOL: 'A hurricane is a shock; years of drought or rising prices are stresses.',
-        HIGH_SCHOOL: 'Just-in-time saves money but means stores can empty quickly when deliveries stop.',
-        UNDERGRADUATE: 'Correlated risks, like a shared flood-prone river crossing, can make redundancy disappear.',
+        HIGH_SCHOOL: 'Just in time saves money but means stores can empty quickly when deliveries stop.',
+        UNDERGRADUATE: 'Correlated risks, like a shared flood prone river crossing, can make redundancy disappear.',
         GRADUATE: 'People can go hungry when they lose the income or access needed to obtain food that exists.',
         PHD: 'Asking communities to bounce back can draw attention away from inequality and other root causes.',
       },
@@ -375,7 +375,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['It makes all food cheaper', 'It stops all storms', 'It removes the need for farms', 'It is making extreme weather more frequent in many places'],
         HIGH_SCHOOL: ['Local farms never grow food', 'Local food is always more expensive', 'Local food cannot be stored', 'A local drought can hit a region that relies only on its own farms'],
         UNDERGRADUATE: ['It always lowers prices', 'It removes all risk forever', 'It makes systems simpler', 'Idle backup capacity raises costs in normal times'],
-        GRADUATE: ['Adapting perfectly to every shock', 'Refusing to adapt at all', 'Adapting only in wealthy areas', 'A response that lowers short-term risk but raises vulnerability later or for others'],
+        GRADUATE: ['Adapting perfectly to every shock', 'Refusing to adapt at all', 'Adapting only in wealthy areas', 'A response that lowers short term risk but raises vulnerability later or for others'],
         PHD: ['They are always perfectly accurate', 'They cannot be calculated', 'They only work for weather', 'They are noisy and can produce false alarms'],
       },
       correctIndex: 3,
@@ -393,7 +393,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Why is it good to grow many kinds of food?',
         MIDDLE_SCHOOL: 'What is food security?',
-        HIGH_SCHOOL: 'What happened to some farm products early in the COVID-19 pandemic?',
+        HIGH_SCHOOL: 'What happened to some farm products early in the COVID 19 pandemic?',
         UNDERGRADUATE: 'What is response diversity?',
         GRADUATE: 'Why can export restrictions worsen global food crises?',
         PHD: 'What does the robustness-fragility trade-off suggest?',

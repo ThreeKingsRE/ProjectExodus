@@ -112,7 +112,7 @@ Many learning communities depend quietly on one energetic founder. When that per
         title: 'Pedagogy of the Oppressed',
         year: 1970,
         publisher: 'Herder and Herder',
-        relevance: 'Contrasts "banking" education with problem-posing education, the basis for the shift from teaching to facilitating.',
+        relevance: 'Contrasts "banking" education with problem posing education, the basis for the shift from teaching to facilitating.',
         url: 'https://openlibrary.org/works/OL1870518W'
       },
       {
@@ -135,7 +135,7 @@ Many learning communities depend quietly on one energetic founder. When that per
     { term: 'Community of Practice', definition: 'A group of people who share a domain of concern, relationships of mutual help, and a practice they develop together over time.' },
     { term: 'Legitimate Peripheral Participation', definition: 'The process by which newcomers learn by taking on real but limited tasks in a community and gradually moving toward central roles (from Lave and Wenger).' },
     { term: 'Peer Learning', definition: 'Learning in which participants teach and learn from one another rather than relying mainly on an expert.' },
-    { term: 'Problem-Posing Education', definition: 'Paulo Freire\'s approach in which teachers and learners investigate real problems together, in contrast to "banking" education.' },
+    { term: 'Problem Posing Education', definition: 'Paulo Freire\'s approach in which teachers and learners investigate real problems together, in contrast to "banking" education.' },
     { term: 'Residual Duty', definition: 'Continuing ethical obligations to those who remain in systems we have left.' }
   ]
 }

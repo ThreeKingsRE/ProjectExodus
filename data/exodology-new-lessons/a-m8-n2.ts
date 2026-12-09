@@ -119,7 +119,7 @@ Finally, watch for who is still missing. An engagement process that reaches the 
         title: 'Rules for Radicals: A Pragmatic Primer for Realistic Radicals',
         year: 1971,
         publisher: 'Random House',
-        relevance: 'A classic, and debated, statement of conflict-based community organizing that illustrates one way communities respond to organized opposition.',
+        relevance: 'A classic, and debated, statement of conflict based community organizing that illustrates one way communities respond to organized opposition.',
         url: 'https://openlibrary.org/works/OL4782340W'
       }
     ]

@@ -23,7 +23,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Why Working Together Matters</h3>
-<p>Imagine a town where one helper only looks after drinking water, another only looks after rain, and a third only looks after drains. If they never talk, the rain might wash dirt into the river that the drinking-water helper needs! When everyone shares and plans together, the water stays cleaner and there is enough for people, plants and animals.</p>
+<p>Imagine a town where one helper only looks after drinking water, another only looks after rain, and a third only looks after drains. If they never talk, the rain might wash dirt into the river that the drinking water helper needs! When everyone shares and plans together, the water stays cleaner and there is enough for people, plants and animals.</p>
 
 <h3>Everyone Shares the River</h3>
 <p>Farmers need water for crops. Fish need water to swim. Families need water to drink. Factories need water to make things. A good water plan makes sure there is fair sharing, so nobody takes too much and nobody is left out.</p>
@@ -96,7 +96,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Approaches</h3>
 <table>
-<thead><tr><th>Feature</th><th>Sector-by-sector management</th><th>Integrated management</th></tr></thead>
+<thead><tr><th>Feature</th><th>Sector by sector management</th><th>Integrated management</th></tr></thead>
 <tbody>
 <tr><td>Planning unit</td><td>City, district or agency mandate</td><td>River basin or aquifer</td></tr>
 <tr><td>Decision makers</td><td>Engineers within one agency</td><td>Multiple agencies plus stakeholders</td></tr>
@@ -109,7 +109,7 @@ const expansion: ModuleExpansion = {
 <h3>IWRM in Action</h3>
 <p>River basin organizations bring together governments that share a river to agree on allocation, pollution limits and flood planning. Some cities pay upstream farmers to protect forests and reduce fertilizer use, because cleaner source water is cheaper than more treatment. Others combine stormwater capture, groundwater recharge and recycled water into a single supply plan.</p>
 
-<h3>Trade-offs and Criticism</h3>
+<h3>Trade offs and Criticism</h3>
 <p>IWRM sounds sensible, but critics point out that it can be vague, hard to measure and slow. Powerful users may dominate "participatory" meetings. Many countries have adopted IWRM in law but struggle to put it into practice because agencies resist sharing authority or data. Good implementation usually starts with practical, shared problems rather than trying to integrate everything at once.</p>
 
 <h3>What You Can Do</h3>
@@ -144,10 +144,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Why Basin Accounting Matters</h3>
-<p>A common analytical error is to treat efficiency gains as new water. If farmers convert from flood to drip irrigation, they withdraw less, but crops may consume the same amount and the return flow that downstream users relied on shrinks. At the basin scale, real savings come only from reducing consumptive use or non-beneficial evaporation. Integrated accounting distinguishes withdrawals, consumption and return flows so that apparent savings are not double counted.</p>
+<p>A common analytical error is to treat efficiency gains as new water. If farmers convert from flood to drip irrigation, they withdraw less, but crops may consume the same amount and the return flow that downstream users relied on shrinks. At the basin scale, real savings come only from reducing consumptive use or nonbeneficial evaporation. Integrated accounting distinguishes withdrawals, consumption and return flows so that apparent savings are not double counted.</p>
 
 <h3>Stakeholder Engagement in Practice</h3>
-<p>Participation ranges from informing the public to sharing decision authority. Effective processes are transparent about which decisions are open, represent less powerful users, provide shared data that all parties trust, and allow time for negotiation. Poorly designed processes can legitimize decisions already made or let the best-organized interests dominate. Analysts often assess participation by asking who was present, what they could influence and whether outcomes changed as a result.</p>
+<p>Participation ranges from informing the public to sharing decision authority. Effective processes are transparent about which decisions are open, represent less powerful users, provide shared data that all parties trust, and allow time for negotiation. Poorly designed processes can legitimize decisions already made or let the best organized interests dominate. Analysts often assess participation by asking who was present, what they could influence and whether outcomes changed as a result.</p>
 
 <h3>Implementation Barriers</h3>
 <ul>
@@ -183,13 +183,13 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Basin Planning Processes</h3>
-<p>Basin plans typically move through characterization of the resource, identification of pressures and impacts, setting objectives, selecting a program of measures, implementation and review. Well-designed processes repeat this cycle on a fixed schedule, so the plan is updated as conditions and knowledge change. The planning cycle is also where trade-offs among sectors become explicit, which makes it politically sensitive.</p>
+<p>Basin plans typically move through characterization of the resource, identification of pressures and impacts, setting objectives, selecting a program of measures, implementation and review. Well designed processes repeat this cycle on a fixed schedule, so the plan is updated as conditions and knowledge change. The planning cycle is also where trade offs among sectors become explicit, which makes it politically sensitive.</p>
 <table>
 <thead><tr><th>Basin organization model</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
 <tr><td>Advisory or coordinating council</td><td>Low cost, builds trust and data sharing</td><td>No power to enforce allocation or pollution limits</td></tr>
 <tr><td>Planning authority with statutory plans</td><td>Plans bind other agencies</td><td>Depends on political backing and funding</td></tr>
-<tr><td>Integrated operating authority</td><td>Can run infrastructure for basin-wide goals</td><td>Concentrates power; may sideline local voices</td></tr>
+<tr><td>Integrated operating authority</td><td>Can run infrastructure for basin wide goals</td><td>Concentrates power; may sideline local voices</td></tr>
 <tr><td>Transboundary commission</td><td>Forum for states sharing a river</td><td>Bound by sovereignty and treaty limits</td></tr>
 </tbody>
 </table>
@@ -198,12 +198,12 @@ const expansion: ModuleExpansion = {
 <p>Integration does not require merging agencies. Coordination can be achieved through shared data platforms, joint scenario development, binding plans that other agencies must consider, interagency agreements and financial instruments such as conditional grants. Each mechanism has different transaction costs and different vulnerabilities to political turnover.</p>
 
 <h3>Political Economy and Equity</h3>
-<p>Reallocating water creates winners and losers. Users with long-held rights, large irrigation districts and industries often have more influence than small farmers, informal settlements or Indigenous communities whose customary rights may not be recognized in statutory law. Equity-focused governance asks who is at the table, whose knowledge counts and how impacts are distributed. Recognizing Indigenous rights and knowledge in basin planning is increasingly seen as both a justice obligation and a source of insight about long-term resource behavior.</p>
+<p>Reallocating water creates winners and losers. Users with long held rights, large irrigation districts and industries often have more influence than small farmers, informal settlements or Indigenous communities whose customary rights may not be recognized in statutory law. Equity focused governance asks who is at the table, whose knowledge counts and how impacts are distributed. Recognizing Indigenous rights and knowledge in basin planning is increasingly seen as both a justice obligation and a source of insight about long term resource behavior.</p>
 
 <h3>Evaluating Governance Performance</h3>
 <ol>
 <li>Effectiveness: are water objectives such as reliability, quality and ecological flows being met?</li>
-<li>Efficiency: are resources allocated to high-value uses at reasonable cost?</li>
+<li>Efficiency: are resources allocated to high value uses at reasonable cost?</li>
 <li>Legitimacy: do affected groups accept the process and its outcomes?</li>
 <li>Adaptiveness: can institutions revise rules as climate and demand change?</li>
 <li>Accountability: are decision makers answerable for results, with transparent data?</li>
@@ -214,38 +214,38 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Integrated Modeling, Adaptive Management and Transformation</h2>
-<p>Scholarship on integrated water management has shifted from asking whether integration is desirable to examining how coupled human and water systems behave, how decisions can be made under deep uncertainty, and how water systems undergo transformation rather than incremental change. This lesson surveys modeling approaches, adaptive management, socio-hydrology and the critiques that shape current research agendas.</p>
+<p>Scholarship on integrated water management has shifted from asking whether integration is desirable to examining how coupled human and water systems behave, how decisions can be made under deep uncertainty, and how water systems undergo transformation rather than incremental change. This lesson surveys modeling approaches, adaptive management, socio hydrology and the critiques that shape current research agendas.</p>
 
 <h3>Integrated Modeling Approaches</h3>
 <ul>
-<li><strong>Hydro-economic models:</strong> models coupling hydrological simulation with economic valuation to evaluate allocation across uses</li>
-<li><strong>Integrated assessment models:</strong> frameworks linking climate, land use, water and economic sub-models for scenario analysis</li>
-<li><strong>Agent-based models:</strong> simulations in which individual actors follow decision rules, generating emergent basin behavior</li>
-<li><strong>System dynamics models:</strong> stock-and-flow representations that capture feedback loops and delays in coupled systems</li>
-<li><strong>Socio-hydrology:</strong> a field that treats people as an endogenous part of the water cycle, studying the co-evolution of society and hydrology</li>
+<li><strong>Hydro economic models:</strong> models coupling hydrological simulation with economic valuation to evaluate allocation across uses</li>
+<li><strong>Integrated assessment models:</strong> frameworks linking climate, land use, water and economic submodels for scenario analysis</li>
+<li><strong>Agent based models:</strong> simulations in which individual actors follow decision rules, generating emergent basin behavior</li>
+<li><strong>System dynamics models:</strong> stock and flow representations that capture feedback loops and delays in coupled systems</li>
+<li><strong>Socio hydrology:</strong> a field that treats people as an endogenous part of the water cycle, studying the coevolution of society and hydrology</li>
 <li><strong>Participatory modeling:</strong> building models jointly with stakeholders to combine knowledge and build shared understanding</li>
 </ul>
 
-<h3>Socio-Hydrological Dynamics</h3>
-<p>Socio-hydrology studies feedbacks that conventional scenario models treat as external. Examples include the levee effect, in which flood protection encourages development in floodplains and raises exposure to rare large floods, and the reservoir effect, in which expanded supply induces demand growth that leaves systems vulnerable to drought. These dynamics highlight that management interventions change the system they are designed to manage, which challenges the assumption of stationary behavior.</p>
+<h3>Socio Hydrological Dynamics</h3>
+<p>Socio hydrology studies feedbacks that conventional scenario models treat as external. Examples include the levee effect, in which flood protection encourages development in floodplains and raises exposure to rare large floods, and the reservoir effect, in which expanded supply induces demand growth that leaves systems vulnerable to drought. These dynamics highlight that management interventions change the system they are designed to manage, which challenges the assumption of stationary behavior.</p>
 
 <h3>Adaptive Management Under Deep Uncertainty</h3>
-<p>Adaptive management treats policies as hypotheses, monitoring outcomes and revising actions as knowledge accumulates. Its passive form updates decisions based on experience, while its active form deliberately designs interventions to learn. Decision-making approaches for deep uncertainty, such as robust decision making and adaptation pathways, identify strategies that perform acceptably across many futures and specify signposts and tipping points that trigger a change of course.</p>
+<p>Adaptive management treats policies as hypotheses, monitoring outcomes and revising actions as knowledge accumulates. Its passive form updates decisions based on experience, while its active form deliberately designs interventions to learn. Decision making approaches for deep uncertainty, such as robust decision making and adaptation pathways, identify strategies that perform acceptably across many futures and specify signposts and tipping points that trigger a change of course.</p>
 <table>
 <thead><tr><th>Approach</th><th>Core idea</th><th>Research challenge</th></tr></thead>
 <tbody>
-<tr><td>Robust decision making</td><td>Stress-test strategies across many plausible futures</td><td>Choosing which uncertainties and metrics to explore</td></tr>
+<tr><td>Robust decision making</td><td>Stress test strategies across many plausible futures</td><td>Choosing which uncertainties and metrics to explore</td></tr>
 <tr><td>Adaptation pathways</td><td>Sequence actions with triggers for switching</td><td>Defining observable, timely signposts</td></tr>
 <tr><td>Active adaptive management</td><td>Experiment deliberately to reduce uncertainty</td><td>Political tolerance for experimentation and failure</td></tr>
-<tr><td>Participatory scenario planning</td><td>Co-create narratives of possible futures</td><td>Linking qualitative narratives to quantitative models</td></tr>
+<tr><td>Participatory scenario planning</td><td>Cocreate narratives of possible futures</td><td>Linking qualitative narratives to quantitative models</td></tr>
 </tbody>
 </table>
 
 <h3>Critiques of IWRM</h3>
-<p>Critical scholarship argues that IWRM has been promoted as a universal template despite limited evidence of improved outcomes, that its vagueness allows it to legitimize very different agendas, and that its emphasis on basins can obscure power relations and the importance of other scales such as cities, aquifers and global trade in embedded water. Others argue that the term matters less than practical, problem-driven coordination. Empirical evaluation is hard because integration is multidimensional and counterfactuals are rarely available.</p>
+<p>Critical scholarship argues that IWRM has been promoted as a universal template despite limited evidence of improved outcomes, that its vagueness allows it to legitimize very different agendas, and that its emphasis on basins can obscure power relations and the importance of other scales such as cities, aquifers and global trade in embedded water. Others argue that the term matters less than practical, problem driven coordination. Empirical evaluation is hard because integration is multidimensional and counterfactuals are rarely available.</p>
 
 <h3>System Transformation</h3>
-<p>Transitions research asks how water systems shift from centralized, supply-oriented regimes toward more diverse portfolios that include decentralization, reuse, nature-based solutions and demand management. Frameworks drawn from socio-technical transitions examine niches where innovations develop, the regimes that resist them and the landscape pressures, such as droughts or floods, that open windows for change.</p>
+<p>Transitions research asks how water systems shift from centralized, supply oriented regimes toward more diverse portfolios that include decentralization, reuse, nature based solutions and demand management. Frameworks drawn from socio technical transitions examine niches where innovations develop, the regimes that resist them and the landscape pressures, such as droughts or floods, that open windows for change.</p>
 
 <h3>Methodological Debates</h3>
 <ul>
@@ -257,7 +257,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Empirical tests of socio-hydrological feedbacks across many basins.</li>
+<li>Empirical tests of socio hydrological feedbacks across many basins.</li>
 <li>Methods to embed equity and procedural justice into optimization and robustness metrics.</li>
 <li>Evaluation designs that can attribute outcomes to governance reforms.</li>
 <li>Coupling basin models with urban and global trade scales.</li>
@@ -284,7 +284,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['How water, land and related resources are developed and managed across sectors', 'Only how drinking water is priced', 'Only how dams are built', 'Only how fish are counted'],
         UNDERGRADUATE: ['Crops may consume the same water while return flows to downstream users shrink', 'Drip irrigation always uses more water', 'Drip systems create water from the air', 'Basins do not have downstream users'],
         GRADUATE: ['Multiple overlapping centers of decision making that coordinate without a single authority', 'One central ministry making every water decision', 'A governance system with no rules', 'Governance by a single private company'],
-        PHD: ['The study of people as an endogenous part of the water cycle and their co-evolution with hydrology', 'The study of water chemistry only', 'A method for drilling wells', 'A type of reservoir'],
+        PHD: ['The study of people as an endogenous part of the water cycle and their coevolution with hydrology', 'The study of water chemistry only', 'A method for drilling wells', 'A type of reservoir'],
       },
       correctIndex: 0,
       explanation: {
@@ -385,7 +385,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is groundwater?',
         MIDDLE_SCHOOL: 'What is a stakeholder?',
-        HIGH_SCHOOL: 'What is one weakness of sector-by-sector water management?',
+        HIGH_SCHOOL: 'What is one weakness of sector by sector water management?',
         UNDERGRADUATE: 'Which of these is a common barrier to implementing IWRM?',
         GRADUATE: 'What is legal pluralism in water governance?',
         PHD: 'What distinguishes active adaptive management from passive adaptive management?',
@@ -402,7 +402,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Groundwater is rain that soaked deep into the soil and is stored underground.',
         MIDDLE_SCHOOL: 'Stakeholders include farmers, families, businesses, nature groups and anyone affected by water choices.',
-        HIGH_SCHOOL: 'Single-purpose agencies optimize their own goals and often harm other users downstream.',
+        HIGH_SCHOOL: 'Single purpose agencies optimize their own goals and often harm other users downstream.',
         UNDERGRADUATE: 'Overlapping mandates and reluctance to share authority are major barriers to integration.',
         GRADUATE: 'Legal pluralism recognizes that formal law and customary rules can both govern water.',
         PHD: 'Active adaptive management treats interventions as experiments designed to learn.',

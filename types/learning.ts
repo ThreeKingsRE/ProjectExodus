@@ -63,7 +63,7 @@ export const LEARNING_LEVELS: Record<LearningLevel, LevelMeta> = {
     label: 'Undergraduate',
     shortLabel: 'Undergrad',
     ageRange: '18-22',
-    description: 'In-depth analysis and critical thinking',
+    description: 'In depth analysis and critical thinking',
     icon: '🔬',
     color: 'orange',
     readingAge: 20,
@@ -85,7 +85,7 @@ export const LEARNING_LEVELS: Record<LearningLevel, LevelMeta> = {
     label: 'PhD',
     shortLabel: 'PhD',
     ageRange: 'Expert',
-    description: 'Cutting-edge research and synthesis',
+    description: 'Cutting edge research and synthesis',
     icon: '🧬',
     color: 'amber',
     readingAge: 28,
@@ -133,7 +133,7 @@ export const ACTIVITY_TYPES: Record<ActivityType, ActivityMeta> = {
   SIMULATION: {
     type: 'SIMULATION',
     label: 'Simulation',
-    description: 'Adjust variables and see real-time outcomes',
+    description: 'Adjust variables and see real time outcomes',
     icon: '⚙️',
     supportsMobile: true
   },

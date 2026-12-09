@@ -36,7 +36,7 @@ const expansion: ModuleExpansion = {
 
 <h3>You Can Help the Future Farm Too</h3>
 <ol>
-<li>Start a small compost bin or worm bin with a grown-up.</li>
+<li>Start a small compost bin or worm bin with a grown up.</li>
 <li>Grow a flower pot for bees on a windowsill or balcony.</li>
 <li>Try to finish your food so less goes to waste.</li>
 <li>Visit a farmers market and ask a farmer how they care for their soil.</li>
@@ -61,7 +61,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Practice</th><th>What it does for the farm</th></tr></thead>
 <tbody>
-<tr><td>No-till or reduced tillage</td><td>Protects soil structure and the fungi and worms living in it</td></tr>
+<tr><td>No till or reduced tillage</td><td>Protects soil structure and the fungi and worms living in it</td></tr>
 <tr><td>Cover crops</td><td>Shields soil from erosion and adds organic matter</td></tr>
 <tr><td>Crop rotation</td><td>Breaks pest cycles and balances nutrients</td></tr>
 <tr><td>Managed grazing</td><td>Moves animals so grass can recover and manure feeds the soil</td></tr>
@@ -72,7 +72,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Words</h3>
 <ul>
 <li><strong>Regenerative agriculture:</strong> farming that aims to improve soil, water and biodiversity while producing food</li>
-<li><strong>Soil organic matter:</strong> the dark, carbon-rich material made from decayed plants, animals and microbes</li>
+<li><strong>Soil organic matter:</strong> the dark, carbon rich material made from decayed plants, animals and microbes</li>
 <li><strong>Carbon sequestration:</strong> pulling carbon dioxide out of the air and storing it, for example in soil or trees</li>
 <li><strong>Erosion:</strong> the wearing away of soil by wind or water</li>
 <li><strong>Biodiversity:</strong> the variety of living things in a place, from microbes to mammals</li>
@@ -90,7 +90,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Emerging Trends and the Potential of Regenerative Transformation</h2>
-<p>Regenerative agriculture has moved from a niche idea to a topic discussed by farmers, food companies, governments and investors. But talking about change is not the same as achieving it. This lesson examines the forces driving the shift, the trends shaping the next few decades, the trade-offs involved and what a genuine transformation of farming would require.</p>
+<p>Regenerative agriculture has moved from a niche idea to a topic discussed by farmers, food companies, governments and investors. But talking about change is not the same as achieving it. This lesson examines the forces driving the shift, the trends shaping the next few decades, the trade offs involved and what a genuine transformation of farming would require.</p>
 
 <h3>What Drives Transformation?</h3>
 <p>No single factor can change an entire food system. Change tends to happen when several forces line up at once:</p>
@@ -104,7 +104,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Terms</h3>
 <ul>
 <li><strong>Transition period:</strong> the years when a farm is changing practices and soil biology is still adjusting, often with lower or more variable yields</li>
-<li><strong>Outcome-based approach:</strong> judging farms by measured results such as soil carbon or water quality rather than by a checklist of practices</li>
+<li><strong>Outcome based approach:</strong> judging farms by measured results such as soil carbon or water quality rather than by a checklist of practices</li>
 <li><strong>Supply chain:</strong> the full path food travels from farm through processing and distribution to the consumer</li>
 <li><strong>Ecosystem services:</strong> benefits nature provides people, such as clean water, pollination and flood control</li>
 <li><strong>Greenwashing:</strong> making environmental claims that sound better than the real practices or results</li>
@@ -116,11 +116,11 @@ const expansion: ModuleExpansion = {
 <li><strong>Corporate sourcing pledges:</strong> large food companies increasingly announce goals to source from regeneratively managed land, creating demand but also raising questions about verification.</li>
 <li><strong>Carbon and ecosystem markets:</strong> programs that pay farmers for storing carbon or improving water quality are expanding, though measurement remains difficult.</li>
 <li><strong>Digital agriculture:</strong> satellites, drones, soil sensors and farm software help track change and target inputs.</li>
-<li><strong>Perennial crops and agroforestry:</strong> crops that live for years and trees integrated with fields keep roots in the soil year-round.</li>
+<li><strong>Perennial crops and agroforestry:</strong> crops that live for years and trees integrated with fields keep roots in the soil year round.</li>
 <li><strong>Certification and labels:</strong> several regenerative labels now exist, but definitions vary, which can confuse shoppers.</li>
 </ol>
 
-<h3>Weighing the Trade-offs</h3>
+<h3>Weighing the Trade offs</h3>
 <table>
 <thead><tr><th>Promise</th><th>Challenge</th></tr></thead>
 <tbody>
@@ -132,8 +132,8 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>Real-World Applications</h3>
-<p>Around the world, farmers are combining practices to suit their own land. Grain farmers plant cover crops between harvests and stop plowing. Ranchers move cattle frequently to mimic wild herds. Smallholders in many tropical regions intercrop trees with food crops, building on long-standing local traditions. What works on one farm may not work on another, which is why local knowledge and experimentation are central to the movement.</p>
+<h3>Real World Applications</h3>
+<p>Around the world, farmers are combining practices to suit their own land. Grain farmers plant cover crops between harvests and stop plowing. Ranchers move cattle frequently to mimic wild herds. Smallholders in many tropical regions intercrop trees with food crops, building on long standing local traditions. What works on one farm may not work on another, which is why local knowledge and experimentation are central to the movement.</p>
 
 <h3>What Would Real Transformation Look Like?</h3>
 <p>A true transformation would mean regenerative practices becoming normal rather than exceptional: supported by policy, rewarded by markets, taught in agricultural schools and trusted because results are measured honestly. It would also mean making sure farmers of all sizes, including small, young and historically excluded farmers, can take part and benefit.</p>
@@ -149,7 +149,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Scaling up:</strong> changing policies, laws, markets and institutions so the wider system supports the practice</li>
 <li><strong>Scaling deep:</strong> shifting values, norms and culture, such as how farmers and consumers define a good farm</li>
 <li><strong>Adoption curve:</strong> the pattern in which a few innovators adopt first, followed by larger groups as risk and uncertainty fall</li>
-<li><strong>Lock-in:</strong> the tendency of existing equipment, contracts, infrastructure and habits to keep a system on its current path</li>
+<li><strong>Lock in:</strong> the tendency of existing equipment, contracts, infrastructure and habits to keep a system on its current path</li>
 <li><strong>Measurement, reporting and verification:</strong> the process of quantifying outcomes, documenting them and having them checked independently</li>
 </ul>
 <p>Scaling out without scaling up tends to stall, because farmers face the same unsupportive markets and policies. Scaling up without scaling deep risks shallow adoption, where practices are adopted on paper but not understood or maintained.</p>
@@ -158,8 +158,8 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Enabler</th><th>Role in scaling</th><th>Typical gap</th></tr></thead>
 <tbody>
-<tr><td>Technology</td><td>Equipment such as no-till drills and roller-crimpers; monitoring tools</td><td>Up-front cost and fit for small farms</td></tr>
-<tr><td>Training and advice</td><td>Builds the management skill regenerative systems require</td><td>Too few advisors trained in whole-system approaches</td></tr>
+<tr><td>Technology</td><td>Equipment such as no-till drills and roller-crimpers; monitoring tools</td><td>Up front cost and fit for small farms</td></tr>
+<tr><td>Training and advice</td><td>Builds the management skill regenerative systems require</td><td>Too few advisors trained in whole system approaches</td></tr>
 <tr><td>Finance</td><td>Covers transition costs and yield risk</td><td>Lenders and insurers often treat new practices as riskier</td></tr>
 <tr><td>Supply chains and markets</td><td>Provide buyers for diverse rotations and price signals</td><td>Limited processing and markets for minor crops</td></tr>
 <tr><td>Policy</td><td>Shapes incentives through subsidies, insurance and conservation programs</td><td>Programs often reward yield over soil outcomes</td></tr>
@@ -191,7 +191,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Food system transformation:</strong> a fundamental, system-wide change in production, distribution and consumption rather than incremental adjustment</li>
+<li><strong>Food system transformation:</strong> a fundamental, system wide change in production, distribution and consumption rather than incremental adjustment</li>
 <li><strong>Payment for ecosystem services:</strong> public or private payments to land managers for delivering environmental outcomes such as carbon storage or clean water</li>
 <li><strong>Blended finance:</strong> combining public, philanthropic and private capital so that concessional money absorbs risk and attracts commercial investment</li>
 <li><strong>Policy coherence:</strong> the degree to which agricultural, environmental, trade and health policies pull in the same direction</li>
@@ -205,7 +205,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Main limitation</th></tr></thead>
 <tbody>
 <tr><td>Redirected subsidies</td><td>Link existing farm payments to environmental outcomes or practices</td><td>Political resistance from current beneficiaries</td></tr>
-<tr><td>Conservation cost-share programs</td><td>Pay part of the cost of adopting practices such as cover crops</td><td>Often short-term and oversubscribed</td></tr>
+<tr><td>Conservation cost share programs</td><td>Pay part of the cost of adopting practices such as cover crops</td><td>Often short term and oversubscribed</td></tr>
 <tr><td>Crop insurance reform</td><td>Remove penalties for practices like cover cropping; recognize resilience</td><td>Actuarial data on new practices is limited</td></tr>
 <tr><td>Public procurement</td><td>Schools and hospitals buy from regenerative producers</td><td>Price constraints and supply reliability</td></tr>
 <tr><td>Regulation of claims</td><td>Set standards for labels and carbon claims</td><td>Risk of rigid definitions that ignore local context</td></tr>
@@ -215,7 +215,7 @@ const expansion: ModuleExpansion = {
 <p>Policy coherence matters: a carbon payment program will struggle if trade and subsidy policies continue to reward maximum output of a few commodities.</p>
 
 <h3>Investment Flows</h3>
-<p>Private interest has grown through corporate supply-chain commitments, impact investment funds, farmland investors and carbon credit developers. Each brings different time horizons and expectations. Corporate programs often pay per acre enrolled for a few years, while soil change unfolds over a decade or more. Farmland investors can enable long-term stewardship or, conversely, concentrate ownership and raise land prices beyond the reach of new farmers. Blended finance structures, where public or philanthropic capital takes first losses, are one approach to bridging the gap between transition risk and commercial return expectations.</p>
+<p>Private interest has grown through corporate supply chain commitments, impact investment funds, farmland investors and carbon credit developers. Each brings different time horizons and expectations. Corporate programs often pay per acre enrolled for a few years, while soil change unfolds over a decade or more. Farmland investors can enable long term stewardship or, conversely, concentrate ownership and raise land prices beyond the reach of new farmers. Blended finance structures, where public or philanthropic capital takes first losses, are one approach to bridging the gap between transition risk and commercial return expectations.</p>
 
 <h3>Equity and Governance</h3>
 <p>Transformation is distributional. Who owns land, who holds data and who captures price premiums determine whether regeneration benefits farmers or mainly intermediaries. Tenant farmers, smallholders, women farmers and historically dispossessed groups often face the largest barriers to accessing programs. Indigenous land stewardship traditions are frequently cited as inspiration, which raises questions about recognition, consent and benefit sharing. Governance arrangements that include farmers in program design tend to produce more durable adoption.</p>
@@ -223,9 +223,9 @@ const expansion: ModuleExpansion = {
 <h3>Transformative Scenarios</h3>
 <p>Scenario analysis explores plausible futures rather than predicting one. Useful axes for regenerative agriculture include the strength of public policy support and the degree of market concentration:</p>
 <ul>
-<li><em>Corporate-led incrementalism:</em> large buyers drive practice adoption within existing commodity chains; fast spread but shallow change and risk of greenwashing.</li>
-<li><em>Policy-led transition:</em> public programs reorient subsidies and research; broad reach but vulnerable to political cycles.</li>
-<li><em>Territorial and community-led:</em> regional food systems, cooperatives and farmer networks drive change; deep transformation but slower and uneven.</li>
+<li><em>Corporate led incrementalism:</em> large buyers drive practice adoption within existing commodity chains; fast spread but shallow change and risk of greenwashing.</li>
+<li><em>Policy led transition:</em> public programs reorient subsidies and research; broad reach but vulnerable to political cycles.</li>
+<li><em>Territorial and community led:</em> regional food systems, cooperatives and farmer networks drive change; deep transformation but slower and uneven.</li>
 <li><em>Stalled transition:</em> pilot programs remain small while climate and input shocks intensify.</li>
 </ul>
 
@@ -241,7 +241,7 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers and Paradigm Shifts in Regenerative Agriculture</h2>
-<p>Regenerative agriculture sits at an awkward point in its intellectual history: it has wide public momentum, yet its definitions, mechanisms and outcomes remain contested in the scientific literature. Doctoral-level work must engage with this tension directly. This lesson surveys modeling approaches, unresolved empirical questions, epistemological debates about what counts as evidence, and the case for transdisciplinary research as a response to complex food system problems.</p>
+<p>Regenerative agriculture sits at an awkward point in its intellectual history: it has wide public momentum, yet its definitions, mechanisms and outcomes remain contested in the scientific literature. Doctoral level work must engage with this tension directly. This lesson surveys modeling approaches, unresolved empirical questions, epistemological debates about what counts as evidence, and the case for transdisciplinary research as a response to complex food system problems.</p>
 
 <h3>The Definitional Problem</h3>
 <p>Definitions of regenerative agriculture fall broadly into practice-based ones, which list techniques such as reduced tillage and cover cropping, outcome-based ones, which specify improvements in soil health, biodiversity or livelihoods, and principle-based or philosophical ones that emphasize whole-system thinking. The choice is not academic: it determines what is measured, what is certified and which farms qualify for payment. Practice-based definitions are easier to verify but may reward ineffective adoption; outcome-based definitions are more meaningful but costly and noisy to measure.</p>
@@ -249,39 +249,39 @@ const expansion: ModuleExpansion = {
 <h3>Key Research Concepts</h3>
 <ul>
 <li><strong>Transdisciplinary research:</strong> research that integrates multiple academic disciplines with the knowledge of farmers and other stakeholders to address real-world problems</li>
-<li><strong>Process-based soil models:</strong> simulation models that represent carbon and nitrogen cycling through pools with different turnover rates driven by climate, soil and management</li>
-<li><strong>Soil carbon saturation:</strong> the hypothesis that a soil's capacity to stabilize carbon, especially in mineral-associated forms, approaches an upper limit</li>
-<li><strong>Socio-technical transition:</strong> a change in a linked system of technologies, institutions, markets and practices rather than in one component alone</li>
+<li><strong>Process based soil models:</strong> simulation models that represent carbon and nitrogen cycling through pools with different turnover rates driven by climate, soil and management</li>
+<li><strong>Soil carbon saturation:</strong> the hypothesis that a soil's capacity to stabilize carbon, especially in mineral associated forms, approaches an upper limit</li>
+<li><strong>Socio technical transition:</strong> a change in a linked system of technologies, institutions, markets and practices rather than in one component alone</li>
 <li><strong>Participatory action research:</strong> research in which the people affected help define questions, generate data and interpret findings</li>
-<li><strong>Measure-model-verify approach:</strong> combining direct sampling with models and remote sensing to estimate outcomes at scale with quantified uncertainty</li>
+<li><strong>Measure model verify approach:</strong> combining direct sampling with models and remote sensing to estimate outcomes at scale with quantified uncertainty</li>
 </ul>
 
 <h3>Modeling Approaches</h3>
-<p>Biophysical modeling of regenerative outcomes typically relies on process-based soil carbon and crop models calibrated against long-term experiments. Newer conceptual frameworks distinguish particulate from mineral-associated organic matter, with differing vulnerability to disturbance, and challenge older pool structures. At larger scales, integrated assessment and land-use models explore how widespread adoption would interact with yields, land demand and trade. Agent-based and system dynamics models examine adoption, social learning and market feedbacks. Each family carries different assumptions, and coupling them remains technically and conceptually difficult.</p>
+<p>Biophysical modeling of regenerative outcomes typically relies on process based soil carbon and crop models calibrated against long term experiments. Newer conceptual frameworks distinguish particulate from mineral associated organic matter, with differing vulnerability to disturbance, and challenge older pool structures. At larger scales, integrated assessment and land use models explore how widespread adoption would interact with yields, land demand and trade. Agent based and system dynamics models examine adoption, social learning and market feedbacks. Each family carries different assumptions, and coupling them remains technically and conceptually difficult.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>How much soil carbon can regenerative practices sequester, and for how long?</td><td>Gains depend on soil, climate and baseline; sampling depth, saturation and reversibility shape estimates</td></tr>
-<tr><td>Do yield effects cause land-use leakage?</td><td>Lower yields in some systems may shift production and emissions elsewhere</td></tr>
+<tr><td>Do yield effects cause land use leakage?</td><td>Lower yields in some systems may shift production and emissions elsewhere</td></tr>
 <tr><td>Can grazing management substantially offset livestock emissions?</td><td>Results vary by site, and methane and soil carbon have different dynamics</td></tr>
 <tr><td>Is soil carbon suitable for offset markets?</td><td>Permanence, additionality and measurement uncertainty are hard to guarantee</td></tr>
-<tr><td>Are farmer observations valid evidence?</td><td>Tension between controlled trials and experiential, place-based knowledge</td></tr>
+<tr><td>Are farmer observations valid evidence?</td><td>Tension between controlled trials and experiential, place based knowledge</td></tr>
 </tbody>
 </table>
 
 <h3>Methodological Debates</h3>
-<p>Field experiments isolate single practices, yet regenerative systems are bundles whose effects may be interactive and slow to emerge. On-farm comparisons capture realism but suffer from selection effects, since adopters differ systematically from non-adopters. Meta-analyses aggregate heterogeneous studies with different depths, durations and baselines, which can produce misleading averages. Equivalent soil mass corrections, deeper sampling and long-term monitoring networks are increasingly treated as methodological minimums for carbon claims. There is also debate over whether the field should prioritize carbon at all, or treat it as one co-benefit among water regulation, biodiversity and farm resilience.</p>
+<p>Field experiments isolate single practices, yet regenerative systems are bundles whose effects may be interactive and slow to emerge. On farm comparisons capture realism but suffer from selection effects, since adopters differ systematically from nonadopters. Meta analyses aggregate heterogeneous studies with different depths, durations and baselines, which can produce misleading averages. Equivalent soil mass corrections, deeper sampling and long term monitoring networks are increasingly treated as methodological minimums for carbon claims. There is also debate over whether the field should prioritize carbon at all, or treat it as one cobenefit among water regulation, biodiversity and farm resilience.</p>
 
 <h3>Paradigm Shifts and Transdisciplinarity</h3>
-<p>Some scholars frame regeneration as a paradigm shift from input-substitution toward ecological intensification and system redesign, aligned with agroecology. Others warn that the term is being absorbed into existing commodity systems with minimal structural change. Transdisciplinary and participatory approaches respond by co-producing knowledge with farmers, recognizing local and Indigenous knowledge systems on their own terms and attending to power in who sets research agendas.</p>
+<p>Some scholars frame regeneration as a paradigm shift from input substitution toward ecological intensification and system redesign, aligned with agroecology. Others warn that the term is being absorbed into existing commodity systems with minimal structural change. Transdisciplinary and participatory approaches respond by coproducing knowledge with farmers, recognizing local and Indigenous knowledge systems on their own terms and attending to power in who sets research agendas.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term, deep-sampling networks that quantify soil carbon change and its permanence across contrasting soils and climates.</li>
+<li>Long term, deep sampling networks that quantify soil carbon change and its permanence across contrasting soils and climates.</li>
 <li>Models that couple soil processes, farm economics and adoption behavior with explicit uncertainty.</li>
-<li>Landscape-scale studies of biodiversity, water and leakage effects of widespread adoption.</li>
+<li>Landscape scale studies of biodiversity, water and leakage effects of widespread adoption.</li>
 <li>Rigorous evaluation of policy and market programs, including additionality and distributional impacts.</li>
 <li>Methods for integrating farmer and Indigenous knowledge into evidence synthesis without extracting or misrepresenting it.</li>
 <li>Assessment of how regenerative systems perform under compound climate extremes.</li>
@@ -315,7 +315,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Climate change, soil erosion, health worries and the high cost of inputs are pushing people toward regenerative farming.',
         HIGH_SCHOOL: 'No single factor changes a food system; policy, markets, peer networks and science must line up together.',
         UNDERGRADUATE: 'Scaling needs suitable equipment and tools, skilled advice, transition finance, markets for the whole rotation and supportive policy.',
-        GRADUATE: 'Transformation means system-wide change in production, processing, distribution and consumption, not incremental tweaks.',
+        GRADUATE: 'Transformation means system wide change in production, processing, distribution and consumption, not incremental tweaks.',
         PHD: 'Transdisciplinary research combines disciplines and co-produces knowledge with farmers and other stakeholders.',
       },
     },
@@ -363,14 +363,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['Yields always double in the first season', 'Soil biology adjusts and yields can be lower or more variable for a few years', 'All pests disappear immediately', 'The farm no longer needs any management'],
         UNDERGRADUATE: ['Because regenerative practices are illegal on rented land', 'Because benefits build over years on land they may not keep farming', 'Because rented land cannot grow cover crops', 'Because tenants are not allowed to sell crops'],
         GRADUATE: ['It replaces all private investment entirely', 'It absorbs early risk so commercial investors are willing to participate', 'It guarantees the highest possible returns to investors', 'It is used only to buy farmland'],
-        PHD: ['Soils can store unlimited carbon if enough compost is added', 'A soil’s capacity to stabilize carbon, especially in mineral-associated forms, approaches an upper limit', 'Carbon in soil never decomposes', 'Saturated soils release no carbon dioxide'],
+        PHD: ['Soils can store unlimited carbon if enough compost is added', 'A soil’s capacity to stabilize carbon, especially in mineral associated forms, approaches an upper limit', 'Carbon in soil never decomposes', 'Saturated soils release no carbon dioxide'],
       },
       correctIndex: 1,
       explanation: {
         ELEMENTARY: 'Pollinators like bees and butterflies carry pollen between flowers, which helps plants make fruit and seeds.',
         MIDDLE_SCHOOL: 'Precision agriculture uses sensors, drones, satellites and maps to target water and inputs exactly where they are needed.',
         HIGH_SCHOOL: 'During the transition, soils and farmer skills are still adjusting, so yields can dip or vary before benefits build.',
-        UNDERGRADUATE: 'Transition costs are front-loaded and benefits arrive later, so insecure tenure weakens the incentive to invest in soil.',
+        UNDERGRADUATE: 'Transition costs are front loaded and benefits arrive later, so insecure tenure weakens the incentive to invest in soil.',
         GRADUATE: 'Concessional public or philanthropic money takes on risk, such as first losses, to attract commercial capital.',
         PHD: 'The saturation hypothesis holds that stable, mineral-associated carbon storage approaches a limit set largely by soil properties.',
       },
@@ -380,24 +380,24 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which is something you can do to help future farms?',
         MIDDLE_SCHOOL: 'Which practice helps break pest cycles and balance nutrients?',
-        HIGH_SCHOOL: 'What is an outcome-based approach to regenerative agriculture?',
+        HIGH_SCHOOL: 'What is an outcome based approach to regenerative agriculture?',
         UNDERGRADUATE: 'In transition theory, what is a niche?',
         GRADUATE: 'Which scenario combines fast spread of practices with shallow change and greenwashing risk?',
         PHD: 'Why can on-farm comparisons of adopters and non-adopters be misleading?',
       },
       options: {
-        ELEMENTARY: ['Throw food scraps in the trash', 'Leave the lights on all day', 'Pick all the flowers in the park', 'Start a compost bin with a grown-up'],
+        ELEMENTARY: ['Throw food scraps in the trash', 'Leave the lights on all day', 'Pick all the flowers in the park', 'Start a compost bin with a grown up'],
         MIDDLE_SCHOOL: ['Plowing every week', 'Leaving soil bare', 'Using only one crop forever', 'Crop rotation'],
         HIGH_SCHOOL: ['Judging farms only by their size', 'Judging farms only by the brand of their tractors', 'Judging farms by how many practices they list', 'Judging farms by measured results such as soil carbon or water quality'],
         UNDERGRADUATE: ['The dominant set of established institutions', 'A government subsidy program', 'A global climate shock', 'A protected space where innovations develop, such as pioneer farms and farmer networks'],
-        GRADUATE: ['Territorial and community-led', 'Policy-led transition', 'Stalled transition', 'Corporate-led incrementalism'],
-        PHD: ['Farms cannot be measured at all', 'Adopters always have worse soil', 'Comparisons are too expensive to run', 'Adopters may differ systematically from non-adopters, creating selection effects'],
+        GRADUATE: ['Territorial and community led', 'Policy-led transition', 'Stalled transition', 'Corporate led incrementalism'],
+        PHD: ['Farms cannot be measured at all', 'Adopters always have worse soil', 'Comparisons are too expensive to run', 'Adopters may differ systematically from nonadopters, creating selection effects'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Composting turns food scraps into rich food for soil, just like regenerative farms do.',
         MIDDLE_SCHOOL: 'Rotating crops changes what grows in a field each season, which interrupts pests and balances soil nutrients.',
-        HIGH_SCHOOL: 'An outcome-based approach measures real results rather than simply checking which practices were used.',
+        HIGH_SCHOOL: 'An outcome based approach measures real results rather than simply checking which practices were used.',
         UNDERGRADUATE: 'Niches are spaces where new practices develop before they can challenge the dominant regime.',
         GRADUATE: 'When large buyers drive adoption inside existing commodity chains, practices spread quickly but change can be superficial.',
         PHD: 'Farmers who choose to adopt may already differ in soil, wealth or skill, so differences cannot be attributed to practices alone.',
@@ -409,7 +409,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does "regenerate" mean?',
         MIDDLE_SCHOOL: 'What is one challenge farmers face when switching to regenerative farming?',
         HIGH_SCHOOL: 'Why is selling soil carbon payments a challenge?',
-        UNDERGRADUATE: 'What is lock-in?',
+        UNDERGRADUATE: 'What is lock in?',
         GRADUATE: 'Why does policy coherence matter for regenerative transformation?',
         PHD: 'Why is soil carbon contested as a basis for offset markets?',
       },
@@ -426,7 +426,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Regenerate means helping something become healthy again, like making tired soil rich and alive.',
         MIDDLE_SCHOOL: 'Switching takes new tools, new skills and several years, and yields may dip during the change.',
         HIGH_SCHOOL: 'Soil carbon varies across a field and can be released again if practices change, so payments are hard to verify.',
-        UNDERGRADUATE: 'Lock-in describes how established infrastructure, contracts and routines make it hard to change direction.',
+        UNDERGRADUATE: 'Lock in describes how established infrastructure, contracts and routines make it hard to change direction.',
         GRADUATE: 'A regenerative program is undermined if subsidy and trade policies keep rewarding maximum commodity output.',
         PHD: 'Offsets need durable, additional and measurable reductions, all of which are uncertain for soil carbon.',
       },

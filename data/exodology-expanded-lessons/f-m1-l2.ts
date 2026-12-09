@@ -111,7 +111,7 @@ In practice, most people are stronger in one pillar than the others, and that is
       'Each pillar is necessary but insufficient alone',
       'The pillars are cyclical, not linear',
       'The Master Exodologist certificate needs all three course certificates',
-      'Projxodus certificates are free, non-credit recognitions of completed learning paths, not accredited qualifications or licences',
+      'Projxodus certificates are free, noncredit recognitions of completed learning paths, not accredited qualifications or licences',
       'Reform and exit often work together: policy can open room for alternatives, and working alternatives can strengthen the case for reform',
       'Real exits are usually collective, so a team can combine strengths across the three pillars'
     ],
@@ -135,7 +135,7 @@ In practice, most people are stronger in one pillar than the others, and that is
       },
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
         relevance: 'Explains how new practices grow from niches into wider system change, a core idea for Stewardship.',
@@ -184,7 +184,7 @@ In practice, most people are stronger in one pillar than the others, and that is
       definition: 'An arrangement that keeps an existing system running while a new alternative grows alongside it, allowing gradual transition.'
     },
     {
-      term: 'Exit-Compatible Institution',
+      term: 'Exit Compatible Institution',
       definition: 'An institution designed so that people can leave it without catastrophic loss and so that it can adapt when they do.'
     }
   ]

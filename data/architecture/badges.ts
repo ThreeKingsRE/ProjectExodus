@@ -291,7 +291,7 @@ export const BADGES: Badge[] = [
   {
     id: 'speed-demon',
     name: 'Speed Demon',
-    description: 'Complete a 25-question quiz in under 2 minutes',
+    description: 'Complete a 25 question quiz in under 2 minutes',
     icon: '🏎️',
     tier: 'SILVER',
     category: 'SPEED',
@@ -310,7 +310,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'personal_best_beaten', count: 10 },
     xpReward: 500,
     rarity: 0.1,
-    unlockedMessage: "You keep beating yourself! Self-improvement at its finest!",
+    unlockedMessage: "You keep beating yourself! Self improvement at its finest!",
   },
   {
     id: 'ghost-hunter',
@@ -374,7 +374,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'periods_studied', count: 20 },
     xpReward: 750,
     rarity: 0.05,
-    unlockedMessage: "From ancient to modern—you've seen it all!",
+    unlockedMessage: "From ancient to modern, you've seen it all!",
   },
 
   // Regional specialist badges
@@ -428,7 +428,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'category_mastery', category: 'COLUMN', count: 20 },
     xpReward: 400,
     rarity: 0.1,
-    unlockedMessage: "Doric, Ionic, Corinthian—you know them all!",
+    unlockedMessage: "Doric, Ionic, Corinthian, you know them all!",
   },
   {
     id: 'arch-aficionado',
@@ -440,7 +440,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'subcategory_mastery', subcategory: 'arches', count: 15 },
     xpReward: 350,
     rarity: 0.12,
-    unlockedMessage: "From round to pointed to horseshoe—arches are your thing!",
+    unlockedMessage: "From round to pointed to horseshoe, arches are your thing!",
   },
   {
     id: 'window-wizard',
@@ -452,7 +452,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'category_mastery', category: 'WINDOW', count: 20 },
     xpReward: 400,
     rarity: 0.1,
-    unlockedMessage: "Rose windows, Palladian, oriel—you see through them all!",
+    unlockedMessage: "Rose windows, Palladian, oriel, you see through them all!",
   },
   {
     id: 'roof-reader',
@@ -464,7 +464,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'category_mastery', category: 'ROOF', count: 20 },
     xpReward: 400,
     rarity: 0.1,
-    unlockedMessage: "Gable, hip, mansard—you've got buildings covered!",
+    unlockedMessage: "Gable, hip, mansard, you've got buildings covered!",
   },
   {
     id: 'door-devotee',
@@ -488,7 +488,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'category_mastery', category: 'FORTIFICATION', count: 20 },
     xpReward: 400,
     rarity: 0.1,
-    unlockedMessage: "Battlements, barbicans, bastions—you're castle-ready!",
+    unlockedMessage: "Battlements, barbicans, bastions, you're castle ready!",
   },
   {
     id: 'sacred-scholar',
@@ -749,7 +749,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'era_mastery', era: 'medieval', count: 30 },
     xpReward: 450,
     rarity: 0.08,
-    unlockedMessage: "Gothic, Romanesque, Byzantine—the medieval world is yours!",
+    unlockedMessage: "Gothic, Romanesque, Byzantine, the medieval world is yours!",
   },
   {
     id: 'renaissance-virtuoso',
@@ -773,7 +773,7 @@ export const BADGES: Badge[] = [
     requirement: { type: 'era_mastery', era: 'modern', count: 30 },
     xpReward: 450,
     rarity: 0.08,
-    unlockedMessage: "Modernism to deconstructivism—you know the cutting edge!",
+    unlockedMessage: "Modernism to deconstructivism, you know the cutting edge!",
   },
 ];
 

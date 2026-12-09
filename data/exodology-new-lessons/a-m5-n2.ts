@@ -99,7 +99,7 @@ A hybrid that answers these questions well is not only more just; it is also mor
     keyTakeaways: [
       'Hybrids can be highly resilient or highly fragile depending on design',
       'Every function in a hybrid needs a named primary, a named fallback and a known trigger for switching',
-      'The joins between systems—physical, informational, financial, legal and social—are where hybrids often fail',
+      'The joins between systems, physical, informational, financial, legal and social, are where hybrids often fail',
       'Test independence by comparing dependency maps of both systems and finding shared failure points',
       'Hybrids carry distributional effects; ask who bears the cost of maintaining the shared system'
     ],

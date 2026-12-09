@@ -36,14 +36,14 @@ const expansion: ModuleExpansion = {
 
 <h3>Let's Explore</h3>
 <ol>
-<li>Look closely at a piece of barbecue charcoal with a grown-up and find the tiny holes.</li>
+<li>Look closely at a piece of barbecue charcoal with a grown up and find the tiny holes.</li>
 <li>Talk about which leftover plant parts on a farm could be made into biochar.</li>
 <li>Help with a compost bin, since compost and biochar are great partners.</li>
 </ol>
 `,
         MIDDLE_SCHOOL: `
 <h2>How Biochar Is Made and Why Soil Likes It</h2>
-<p>Biochar is a charcoal-like material made by heating plant matter or other organic material with little or no oxygen. It is added to soil to improve how soil holds water and nutrients, and to store carbon for a long time. People in some places have added charred material to soils for centuries. In parts of the Amazon basin, for example, very dark, fertile soils formed around old settlements where charcoal, food waste and other materials built up over long periods.</p>
+<p>Biochar is a charcoal like material made by heating plant matter or other organic material with little or no oxygen. It is added to soil to improve how soil holds water and nutrients, and to store carbon for a long time. People in some places have added charred material to soils for centuries. In parts of the Amazon basin, for example, very dark, fertile soils formed around old settlements where charcoal, food waste and other materials built up over long periods.</p>
 
 <h3>Pyrolysis: Heating Without Burning</h3>
 <p>The process that makes biochar is called pyrolysis. When you burn wood in a campfire, oxygen reacts with it and most of the wood turns into gases and a small amount of ash. In pyrolysis, the material is heated in a space with little oxygen, so it cannot fully burn. Water and gases are driven out, and what stays behind is a solid that is rich in carbon.</p>
@@ -89,22 +89,22 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Method</th><th>Main conditions</th><th>Main products</th></tr></thead>
 <tbody>
 <tr><td>Slow pyrolysis</td><td>Moderate to high temperature, slow heating, long residence time</td><td>Highest share of biochar, plus gases</td></tr>
-<tr><td>Fast pyrolysis</td><td>Very rapid heating, short residence time</td><td>Mostly liquid bio-oil, less char</td></tr>
+<tr><td>Fast pyrolysis</td><td>Very rapid heating, short residence time</td><td>Mostly liquid bio oil, less char</td></tr>
 <tr><td>Gasification</td><td>High temperature with limited oxygen</td><td>Mostly fuel gas, small amount of char</td></tr>
-<tr><td>Simple kilns and pits</td><td>Low-cost, often open-top flame-curtain designs</td><td>Biochar for local use, less control over quality</td></tr>
+<tr><td>Simple kilns and pits</td><td>Low cost, often open top flame curtain designs</td><td>Biochar for local use, less control over quality</td></tr>
 </tbody>
 </table>
 <p>Gases released during pyrolysis can be burned to keep the process going or to supply heat, which improves energy efficiency. Poorly run kilns, however, can release smoke and methane, which reduces the climate benefit.</p>
 
 <h3>Why Biochar Is Stable</h3>
-<p>During pyrolysis, the carbon atoms in plant matter rearrange into ring-shaped structures called aromatic rings, which link into larger sheets. These structures are hard for microbes to break down because they are chemically stable and offer few easy points of attack. Higher temperatures generally create more condensed aromatic structures and therefore more stable biochar.</p>
+<p>During pyrolysis, the carbon atoms in plant matter rearrange into ring shaped structures called aromatic rings, which link into larger sheets. These structures are hard for microbes to break down because they are chemically stable and offer few easy points of attack. Higher temperatures generally create more condensed aromatic structures and therefore more stable biochar.</p>
 
 <h3>Key Terms</h3>
 <ul>
 <li><strong>Aromatic carbon:</strong> carbon arranged in stable ring structures that resist microbial breakdown</li>
 <li><strong>Cation exchange capacity:</strong> the ability of a material to hold positively charged nutrients such as calcium and potassium</li>
 <li><strong>Liming effect:</strong> the rise in soil pH caused by alkaline ash and surface groups in many biochars</li>
-<li><strong>Bio-oil:</strong> a liquid fuel produced mainly by fast pyrolysis of biomass</li>
+<li><strong>Bio oil:</strong> a liquid fuel produced mainly by fast pyrolysis of biomass</li>
 <li><strong>Syngas:</strong> a mixture of combustible gases released during pyrolysis and gasification</li>
 <li><strong>Residence time:</strong> how long the material stays at the target temperature in the reactor</li>
 </ul>
@@ -121,7 +121,7 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         UNDERGRADUATE: `
-<h2>Feedstocks, Pyrolysis and Soil-Plant Interactions</h2>
+<h2>Feedstocks, Pyrolysis and Soil Plant Interactions</h2>
 <p>Biochar is not one material but a family of materials whose properties depend on the feedstock and the pyrolysis conditions. Predicting how a given biochar will affect soil and plants requires understanding these production variables and the mechanisms by which biochar interacts with water, nutrients, microbes and roots. This lesson develops that analytical framework.</p>
 
 <h3>Core Concepts</h3>
@@ -139,18 +139,18 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Feedstock</th><th>Typical traits of biochar</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Woody biomass</td><td>High carbon, low ash, fairly low nutrients</td><td>Good for carbon storage and structure</td></tr>
-<tr><td>Crop residues such as straw</td><td>Moderate carbon, higher ash and potassium</td><td>Removing residue has soil trade-offs</td></tr>
+<tr><td>Crop residues such as straw</td><td>Moderate carbon, higher ash and potassium</td><td>Removing residue has soil trade offs</td></tr>
 <tr><td>Manures</td><td>High ash, higher phosphorus and other nutrients</td><td>More fertilizer value, lower stable carbon</td></tr>
 <tr><td>Nut shells and hulls</td><td>Dense, high carbon</td><td>Often available as processing wastes</td></tr>
 </tbody>
 </table>
 
-<h3>Temperature Trade-offs</h3>
+<h3>Temperature Trade offs</h3>
 <p>As pyrolysis temperature rises, char yield falls because more mass leaves as gas, while the remaining carbon becomes more aromatic and stable. Surface area and pH generally increase, while volatile matter and some functional groups that hold nutrients decrease. Lower-temperature biochars therefore tend to have more surface chemistry for nutrient retention but less long-term stability; higher-temperature biochars favor carbon storage. Producers choose conditions to fit the intended use.</p>
 
-<h3>Soil-Plant Mechanisms</h3>
+<h3>Soil Plant Mechanisms</h3>
 <ol>
-<li><strong>Water:</strong> internal pores and changed soil structure can raise plant-available water, mostly in coarse soils.</li>
+<li><strong>Water:</strong> internal pores and changed soil structure can raise plant available water, mostly in coarse soils.</li>
 <li><strong>pH:</strong> alkaline ash and surface groups can neutralize acidity and reduce aluminum toxicity.</li>
 <li><strong>Nutrients:</strong> surface functional groups can increase cation exchange capacity, especially as biochar ages and oxidizes.</li>
 <li><strong>Biology:</strong> pores and altered chemistry can shift microbial communities and mycorrhizal colonization.</li>
@@ -158,14 +158,14 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Interpreting Field Results</h3>
-<p>Meta-analyses of field trials generally find average yield gains that are modest overall, larger in acidic and low-fertility tropical soils and small or negligible in fertile temperate soils. Variation is high, so results from one site should not be generalized. Effects can also change over years as biochar ages.</p>
+<p>Meta analyses of field trials generally find average yield gains that are modest overall, larger in acidic and low fertility tropical soils and small or negligible in fertile temperate soils. Variation is high, so results from one site should not be generalized. Effects can also change over years as biochar ages.</p>
 
 <h3>An Applied Selection Checklist</h3>
 <ol>
 <li>Identify the soil constraint: acidity, water holding, low cation exchange or carbon storage goal.</li>
 <li>Choose feedstock and temperature to match that constraint.</li>
 <li>Request a laboratory analysis of carbon, ash, pH and contaminants.</li>
-<li>Pre-charge with compost or nutrients if nitrogen immobilization is a risk.</li>
+<li>Precharge with compost or nutrients if nitrogen immobilization is a risk.</li>
 <li>Run a small replicated strip trial before scaling up.</li>
 </ol>
 `,
@@ -198,14 +198,14 @@ const expansion: ModuleExpansion = {
 <p>Voluntary certification schemes set thresholds for these properties and production conditions, giving buyers some confidence in quality. Standardization remains uneven across regions.</p>
 
 <h3>Application Rates and Methods</h3>
-<p>Early research often used very high application rates that are uneconomic for most farms. Practice has moved toward lower rates, banding near roots, mixing with compost or manure, and adding biochar to animal bedding or feed before it reaches the field. These approaches stack benefits and spread costs. Because biochar is long-lived, a single application can be thought of as a capital investment rather than an annual input, which changes how it should be evaluated economically.</p>
+<p>Early research often used very high application rates that are uneconomic for most farms. Practice has moved toward lower rates, banding near roots, mixing with compost or manure, and adding biochar to animal bedding or feed before it reaches the field. These approaches stack benefits and spread costs. Because biochar is long lived, a single application can be thought of as a capital investment rather than an annual input, which changes how it should be evaluated economically.</p>
 
 <h3>Lifecycle Carbon Accounting</h3>
 <ol>
 <li>Feedstock sourcing: residues and wastes are preferable; dedicated crops raise land-use questions.</li>
 <li>Counterfactual: residue that would have decomposed quickly gives more credit than residue that would have been used for other purposes.</li>
 <li>Transport and processing: energy for collection, drying and pyrolysis.</li>
-<li>Co-products: useful heat or energy can displace fossil fuels, but must not be double counted.</li>
+<li>Coproducts: useful heat or energy can displace fossil fuels, but must not be double counted.</li>
 <li>Storage: the fraction of carbon expected to persist over the chosen time horizon.</li>
 <li>Soil effects: changes in nitrous oxide, native soil carbon and crop yield.</li>
 </ol>
@@ -219,14 +219,14 @@ const expansion: ModuleExpansion = {
 
 <h3>Surface Chemistry</h3>
 <ul>
-<li><strong>Surface functional groups:</strong> oxygen-containing groups such as carboxyl and phenolic groups that govern charge and sorption on biochar</li>
+<li><strong>Surface functional groups:</strong> oxygen containing groups such as carboxyl and phenolic groups that govern charge and sorption on biochar</li>
 <li><strong>Aromatic condensation:</strong> the degree to which carbon rings are fused into larger sheets, which controls stability and reactivity</li>
 <li><strong>Oxidative aging:</strong> the gradual oxidation of biochar surfaces in soil, which usually increases cation exchange capacity over time</li>
 <li><strong>Redox activity:</strong> the capacity of biochar to accept or donate electrons, influencing microbial processes</li>
 <li><strong>Sorption:</strong> the binding of molecules such as nutrients, organic compounds or pollutants to biochar surfaces</li>
 <li><strong>Priming effect:</strong> a change, positive or negative, in the decomposition of native soil organic matter caused by adding new material</li>
 </ul>
-<p>Spectroscopic methods such as nuclear magnetic resonance and X-ray based techniques reveal aromatic structure and surface groups, but linking these measurements to field behavior remains difficult. Biochar surfaces evolve as minerals, organic matter and microbial products coat them.</p>
+<p>Spectroscopic methods such as nuclear magnetic resonance and X ray based techniques reveal aromatic structure and surface groups, but linking these measurements to field behavior remains difficult. Biochar surfaces evolve as minerals, organic matter and microbial products coat them.</p>
 
 <h3>Microbial Interactions</h3>
 <p>Biochar can alter microbial habitat through pore structure, pH, sorbed compounds and redox properties. Reported effects include shifts in community composition, changes in nitrogen cycling, and in some studies reduced nitrous oxide emissions, possibly linked to electron shuttling that favors complete denitrification. Effects on mycorrhizal fungi vary. Many findings come from short incubations or pot trials, and the persistence of these effects in the field is less certain.</p>
@@ -237,7 +237,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Short incubations with decay models</td><td>Controlled and fast</td><td>Extrapolating years of data to centuries is uncertain</td></tr>
 <tr><td>Chemical proxies such as hydrogen to carbon ratios</td><td>Cheap and scalable</td><td>Indirect; calibration debated</td></tr>
-<tr><td>Natural chars and fire-derived carbon in old soils</td><td>Long time scales</td><td>Different formation conditions and unknown history</td></tr>
+<tr><td>Natural chars and fire derived carbon in old soils</td><td>Long time scales</td><td>Different formation conditions and unknown history</td></tr>
 <tr><td>Isotope tracing in field trials</td><td>Separates biochar from native carbon</td><td>Expensive and limited in duration</td></tr>
 </tbody>
 </table>
@@ -253,10 +253,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term field trials with isotopic labeling to constrain decay rates and priming.</li>
+<li>Long term field trials with isotopic labeling to constrain decay rates and priming.</li>
 <li>Mechanistic models linking biochar structure to persistence under different soil conditions.</li>
 <li>Understanding aging of biochar surfaces and its effect on nutrient retention.</li>
-<li>Field-scale evidence for microbial and greenhouse gas effects.</li>
+<li>Field scale evidence for microbial and greenhouse gas effects.</li>
 <li>Integrated assessments of biomass competition, equity and land use.</li>
 </ol>
 `,
@@ -307,7 +307,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A farm animal feeder', 'The raw material, like wood or straw, that becomes biochar', 'A kind of fertilizer spreader', 'A storage barn'],
         HIGH_SCHOOL: ['Fast pyrolysis', 'Slow pyrolysis', 'Gasification', 'Open burning'],
         UNDERGRADUATE: ['It rises sharply', 'It falls because more mass leaves as gas', 'It stays exactly the same', 'It becomes negative'],
-        GRADUATE: ['It must be reapplied every week', 'It is long-lived, so one application delivers benefits over many years', 'It has no cost', 'It disappears after one season'],
+        GRADUATE: ['It must be reapplied every week', 'It is long lived, so one application delivers benefits over many years', 'It has no cost', 'It disappears after one season'],
         PHD: ['It always falls to zero', 'It usually increases as surfaces oxidize', 'It cannot be measured', 'It depends only on air temperature'],
       },
       correctIndex: 1,
@@ -389,7 +389,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Oxygen', 'Water', 'Sand', 'Sugar'],
         MIDDLE_SCHOOL: ['How much empty space it has in small holes', 'How heavy it is', 'Its smell', 'Its price'],
-        HIGH_SCHOOL: ['Liquid bio-oil', 'Only ash', 'Only water', 'Compost'],
+        HIGH_SCHOOL: ['Liquid bio oil', 'Only ash', 'Only water', 'Compost'],
         UNDERGRADUATE: ['Specific surface area and stability', 'Volatile matter', 'Char yield', 'Moisture content'],
         GRADUATE: ['Agronomic benefits alone often do not cover costs, so carbon payments can close the gap', 'They make biochar free to produce', 'They remove the need for verification', 'They guarantee higher yields'],
         PHD: ['Electron shuttling by biochar may favor complete denitrification to nitrogen gas', 'Biochar kills all soil bacteria', 'Biochar adds large amounts of nitrate', 'Biochar blocks all rainfall'],
@@ -398,7 +398,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Without oxygen the plant stuff cannot burn, which is how biochar is made.',
         MIDDLE_SCHOOL: 'Porosity is how much tiny empty space a material has.',
-        HIGH_SCHOOL: 'Fast pyrolysis heats biomass very quickly and yields mostly bio-oil.',
+        HIGH_SCHOOL: 'Fast pyrolysis heats biomass very quickly and yields mostly bio oil.',
         UNDERGRADUATE: 'Higher temperatures usually raise surface area and aromatic stability while lowering yield.',
         GRADUATE: 'Production and logistics costs are high, and yield gains are uncertain in many soils.',
         PHD: 'Redox-active biochar may help microbes complete denitrification, though field evidence varies.',

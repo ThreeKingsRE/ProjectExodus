@@ -51,7 +51,7 @@ const expansion: ModuleExpansion = {
 <p>Experts often describe the transition as three steps that work together:</p>
 <ol>
 <li><strong>Use energy wisely:</strong> better insulation, LED lights and efficient machines mean we need less energy in the first place.</li>
-<li><strong>Clean up electricity:</strong> replace coal and gas power plants with solar, wind, hydropower and other low-carbon sources.</li>
+<li><strong>Clean up electricity:</strong> replace coal and gas power plants with solar, wind, hydropower and other low carbon sources.</li>
 <li><strong>Electrify everything we can:</strong> switch cars, home heating and cooking from burning fuel to using clean electricity.</li>
 </ol>
 
@@ -85,7 +85,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Energy Transition Scenarios: Challenges and Opportunities</h2>
-<p>An energy transition is a long-term shift in how a society produces and uses energy. History has seen several, such as the move from wood to coal and from coal to oil. Today's transition is different because it is driven deliberately by climate goals and air quality rather than only by cost or convenience. This masterclass lesson pulls together the pieces you have studied, from solar and wind to storage, grids and policy, into one big picture.</p>
+<p>An energy transition is a long term shift in how a society produces and uses energy. History has seen several, such as the move from wood to coal and from coal to oil. Today's transition is different because it is driven deliberately by climate goals and air quality rather than only by cost or convenience. This masterclass lesson pulls together the pieces you have studied, from solar and wind to storage, grids and policy, into one big picture.</p>
 
 <h3>What Scenarios Are and Why We Use Them</h3>
 <p>Nobody can predict the future exactly, so analysts build <em>scenarios</em>: internally consistent stories about how the energy system could change under different assumptions. A scenario might assume fast cost declines for batteries, strong climate policy, or slow construction of power lines. Comparing scenarios shows which choices matter most.</p>
@@ -94,18 +94,18 @@ const expansion: ModuleExpansion = {
 <li><strong>Net zero:</strong> a state in which the greenhouse gases released are balanced by those removed from the air</li>
 <li><strong>Intermittency:</strong> the variable output of solar and wind as weather and daylight change</li>
 <li><strong>Flexibility:</strong> the ability of a power system to adjust supply or demand quickly to stay balanced</li>
-<li><strong>Hard-to-abate sectors:</strong> industries such as steel, cement, shipping and aviation that are difficult to decarbonize</li>
+<li><strong>Hard to abate sectors:</strong> industries such as steel, cement, shipping and aviation that are difficult to decarbonize</li>
 </ul>
 
 <h3>The Main Building Blocks</h3>
 <table>
-<thead><tr><th>Strategy</th><th>What it does</th><th>Main trade-off</th></tr></thead>
+<thead><tr><th>Strategy</th><th>What it does</th><th>Main trade off</th></tr></thead>
 <tbody>
 <tr><td>Efficiency</td><td>Delivers the same service with less energy</td><td>Upfront cost for upgrades</td></tr>
 <tr><td>Renewable electricity</td><td>Replaces fossil power with solar, wind, hydro and geothermal</td><td>Variable output, land use and new transmission</td></tr>
 <tr><td>Electrification</td><td>Moves vehicles and heating onto the grid</td><td>Increases total electricity demand</td></tr>
 <tr><td>Storage and grids</td><td>Shifts and moves clean power to balance supply</td><td>Cost and materials such as lithium</td></tr>
-<tr><td>Clean fuels</td><td>Hydrogen and other low-carbon fuels for hard-to-abate uses</td><td>Conversion losses and high current costs</td></tr>
+<tr><td>Clean fuels</td><td>Hydrogen and other low carbon fuels for hard to abate uses</td><td>Conversion losses and high current costs</td></tr>
 </tbody>
 </table>
 
@@ -130,7 +130,7 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Transition Pathways, System Integration and Sectoral Decarbonization</h2>
-<p>A transition pathway is a time-ordered sequence of changes in technologies, infrastructure and demand that takes an energy system from its current state to a target such as net-zero emissions. Analyzing pathways means thinking across sectors at once, because decisions in one sector change the options and costs in another. This capstone lesson integrates generation, networks, storage and end-use sectors into one analytical frame.</p>
+<p>A transition pathway is a time ordered sequence of changes in technologies, infrastructure and demand that takes an energy system from its current state to a target such as net zero emissions. Analyzing pathways means thinking across sectors at once, because decisions in one sector change the options and costs in another. This capstone lesson integrates generation, networks, storage and end use sectors into one analytical frame.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -139,11 +139,11 @@ const expansion: ModuleExpansion = {
 <li><strong>Carbon budget:</strong> the cumulative amount of carbon dioxide that can be emitted while keeping warming below a chosen limit</li>
 <li><strong>Levelized cost of energy:</strong> the average lifetime cost of producing a unit of energy from a given plant</li>
 <li><strong>System integration cost:</strong> the extra costs of balancing, backup, storage and networks required to absorb variable generation</li>
-<li><strong>Lock-in:</strong> the tendency of long-lived infrastructure to commit a system to a technology and its emissions for decades</li>
+<li><strong>Lock in:</strong> the tendency of long-lived infrastructure to commit a system to a technology and its emissions for decades</li>
 </ul>
 
 <h3>Why Cumulative Emissions Shape the Pathway</h3>
-<p>Warming depends roughly on cumulative carbon dioxide emissions, not on the emissions of any single year. Two pathways that reach net zero in the same year can therefore have very different climate outcomes if one cuts early and the other cuts late. This is why near-term action on mature technologies matters more than waiting for perfect solutions.</p>
+<p>Warming depends roughly on cumulative carbon dioxide emissions, not on the emissions of any single year. Two pathways that reach net zero in the same year can therefore have very different climate outcomes if one cuts early and the other cuts late. This is why near term action on mature technologies matters more than waiting for perfect solutions.</p>
 
 <h3>Sectoral Decarbonization at a Glance</h3>
 <table>
@@ -153,22 +153,22 @@ const expansion: ModuleExpansion = {
 <tr><td>Light transport</td><td>Battery electric vehicles, public transit, active travel</td><td>Moderate; technology available, turnover takes time</td></tr>
 <tr><td>Buildings</td><td>Efficiency retrofits, heat pumps, electric cooking</td><td>Moderate; many owners and slow renovation</td></tr>
 <tr><td>Heavy industry</td><td>Electrified heat, hydrogen, process change, carbon capture</td><td>High; high-temperature heat and process emissions</td></tr>
-<tr><td>Aviation and shipping</td><td>Efficiency, sustainable fuels, ammonia, hydrogen-based fuels</td><td>High; energy density requirements</td></tr>
+<tr><td>Aviation and shipping</td><td>Efficiency, sustainable fuels, ammonia, hydrogen based fuels</td><td>High; energy density requirements</td></tr>
 </tbody>
 </table>
 
 <h3>System Integration</h3>
-<p>As variable renewables grow, the value of each additional unit tends to fall, because many units produce at the same time and can depress prices or be curtailed. Integration strategies counter this effect: geographic diversity through transmission, short-duration batteries for daily cycles, longer-duration storage for multi-day lulls, flexible demand from electric vehicles and heat pumps, and firm low-carbon capacity for rare extreme periods. Sector coupling converts electrification from a burden into a resource, since flexible loads can absorb surplus generation.</p>
+<p>As variable renewables grow, the value of each additional unit tends to fall, because many units produce at the same time and can depress prices or be curtailed. Integration strategies counter this effect: geographic diversity through transmission, short duration batteries for daily cycles, longer duration storage for multiday lulls, flexible demand from electric vehicles and heat pumps, and firm low carbon capacity for rare extreme periods. Sector coupling converts electrification from a burden into a resource, since flexible loads can absorb surplus generation.</p>
 
 <h3>Stock Turnover and Timing</h3>
-<p>Energy assets last a long time: vehicles for over a decade, power plants and buildings for many decades. The pace of transition is therefore limited by replacement cycles. A useful rule of thumb is that each new long-lived asset should be compatible with the target, since anything fossil-based built today is likely still operating far into the transition period.</p>
+<p>Energy assets last a long time: vehicles for over a decade, power plants and buildings for many decades. The pace of transition is therefore limited by replacement cycles. A useful rule of thumb is that each new long lived asset should be compatible with the target, since anything fossil based built today is likely still operating far into the transition period.</p>
 
 <h3>An Applied Pathway Checklist</h3>
 <ol>
 <li>Establish an emissions baseline by sector and fuel.</li>
 <li>Project demand for energy services, with efficiency improvements.</li>
 <li>Choose supply options and estimate both plant and integration costs.</li>
-<li>Map asset lifetimes to find natural replacement windows and avoid lock-in.</li>
+<li>Map asset lifetimes to find natural replacement windows and avoid lock in.</li>
 <li>Test the pathway against reliability, land, materials and cumulative emissions constraints.</li>
 <li>Identify which actors must act, and which policies would make them act.</li>
 </ol>
@@ -182,7 +182,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Just transition:</strong> a transition that supports workers and communities affected by change and shares benefits fairly</li>
 <li><strong>Policy mix:</strong> the combination of carbon pricing, standards, subsidies and public investment used together</li>
 <li><strong>Stranded assets:</strong> investments that lose value early because changing policy or markets make them uneconomic</li>
-<li><strong>Multi-level governance:</strong> coordination of climate and energy decisions across local, regional, national and international bodies</li>
+<li><strong>Multilevel governance:</strong> coordination of climate and energy decisions across local, regional, national and international bodies</li>
 <li><strong>Policy feedback:</strong> the way a policy creates constituencies and industries that later defend or expand it</li>
 <li><strong>Social license:</strong> the ongoing acceptance a project or policy holds among affected communities</li>
 </ul>
@@ -191,11 +191,11 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Carbon pricing</td><td>Cost-effective across many emitters</td><td>Politically difficult; weak on infrastructure and innovation</td></tr>
+<tr><td>Carbon pricing</td><td>Cost effective across many emitters</td><td>Politically difficult; weak on infrastructure and innovation</td></tr>
 <tr><td>Performance standards</td><td>Predictable outcomes; works where prices are muted</td><td>Can be less flexible and costlier at the margin</td></tr>
 <tr><td>Subsidies and tax credits</td><td>Build early markets and industries</td><td>Fiscal cost; risk of rewarding projects that would happen anyway</td></tr>
 <tr><td>Public investment</td><td>Delivers networks and enabling infrastructure</td><td>Requires capable agencies and stable budgets</td></tr>
-<tr><td>Phase-out commitments</td><td>Clear signals that limit lock-in</td><td>Need credible compensation and support to hold</td></tr>
+<tr><td>Phase out commitments</td><td>Clear signals that limit lock in</td><td>Need credible compensation and support to hold</td></tr>
 </tbody>
 </table>
 <p>Most successful transitions rely on a sequenced mix: early support builds industries and coalitions, which in turn make stricter pricing and standards politically durable.</p>
@@ -207,7 +207,7 @@ const expansion: ModuleExpansion = {
 <li>Income support, pension protection and retraining tied to real local job opportunities.</li>
 <li>Economic diversification, including reuse of existing sites and grid connections.</li>
 <li>Site remediation and replacement of lost local tax revenue.</li>
-<li>Attention to energy affordability for low-income households and to Indigenous rights in project siting.</li>
+<li>Attention to energy affordability for low income households and to Indigenous rights in project siting.</li>
 </ol>
 
 <h3>Institutional Barriers</h3>
@@ -217,40 +217,40 @@ const expansion: ModuleExpansion = {
 <p>Transitions often speed up after early adopters drive costs down along learning curves. Policy can deliberately target such reinforcing feedbacks: public procurement to create demand, standards that ratchet over time, and investment in enabling infrastructure such as charging networks and transmission. Coalitions between new industries and affected communities help sustain momentum.</p>
 
 <h3>Evaluating Transition Strategies</h3>
-<p>A robust evaluation framework asks whether a strategy is effective at cutting cumulative emissions, cost-effective, fair in its distribution of costs and benefits, politically durable, and adaptive to new information. Monitoring should track not only emissions but employment, energy burdens, reliability and public trust.</p>
+<p>A robust evaluation framework asks whether a strategy is effective at cutting cumulative emissions, cost effective, fair in its distribution of costs and benefits, politically durable, and adaptive to new information. Monitoring should track not only emissions but employment, energy burdens, reliability and public trust.</p>
 `,
         PHD: `
 <h2>Research Frontiers: Transition Theory and Transformation Pathways</h2>
-<p>Energy transitions research spans engineering, economics, political science, sociology and history. The central puzzle is how large, interconnected socio-technical systems change direction, and whether deliberate intervention can make that change faster and fairer than historical transitions. This lesson surveys major theoretical frameworks, modeling approaches and contested questions for advanced study.</p>
+<p>Energy transitions research spans engineering, economics, political science, sociology and history. The central puzzle is how large, interconnected socio technical systems change direction, and whether deliberate intervention can make that change faster and fairer than historical transitions. This lesson surveys major theoretical frameworks, modeling approaches and contested questions for advanced study.</p>
 
 <h3>Theoretical Frameworks</h3>
 <ul>
-<li><strong>Socio-technical system:</strong> a configuration of technologies, infrastructures, markets, rules, practices and cultural meanings that together deliver a service</li>
-<li><strong>Multi-level perspective:</strong> a framework explaining transitions as interactions among niches, a dominant regime and a broader landscape</li>
+<li><strong>Socio technical system:</strong> a configuration of technologies, infrastructures, markets, rules, practices and cultural meanings that together deliver a service</li>
+<li><strong>Multilevel perspective:</strong> a framework explaining transitions as interactions among niches, a dominant regime and a broader landscape</li>
 <li><strong>Technological innovation systems:</strong> an approach that analyzes the actors, networks and functions that help an emerging technology grow</li>
 <li><strong>Path dependence:</strong> the way earlier choices and increasing returns constrain later options and stabilize incumbent systems</li>
 <li><strong>Strategic niche management:</strong> deliberately protecting experiments so that novel technologies and practices can mature</li>
 <li><strong>Positive tipping point:</strong> a threshold beyond which reinforcing feedbacks make a low-carbon option self-propagating</li>
 </ul>
-<p>The multi-level perspective has been influential for interpreting historical transitions but is criticized for underplaying agency, power and spatial variation. Political economy approaches stress conflict between incumbents and challengers, while practice theory focuses on how everyday routines such as heating, cooking and travel reproduce energy demand.</p>
+<p>The multilevel perspective has been influential for interpreting historical transitions but is criticized for underplaying agency, power and spatial variation. Political economy approaches stress conflict between incumbents and challengers, while practice theory focuses on how everyday routines such as heating, cooking and travel reproduce energy demand.</p>
 
 <h3>Modeling Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>What it captures</th><th>Known limitations</th></tr></thead>
 <tbody>
 <tr><td>Integrated assessment models</td><td>Global economy, energy and climate interactions over long horizons</td><td>Coarse resolution; strong assumptions on costs and behavior</td></tr>
-<tr><td>Energy system optimization models</td><td>Least-cost technology portfolios under constraints</td><td>Assume perfect foresight and rational actors</td></tr>
-<tr><td>Simulation and agent-based models</td><td>Heterogeneous decision-makers and emergent dynamics</td><td>Hard to calibrate and validate</td></tr>
+<tr><td>Energy system optimization models</td><td>Least cost technology portfolios under constraints</td><td>Assume perfect foresight and rational actors</td></tr>
+<tr><td>Simulation and agent based models</td><td>Heterogeneous decision makers and emergent dynamics</td><td>Hard to calibrate and validate</td></tr>
 <tr><td>Historical and comparative case studies</td><td>Institutions, politics and contingency</td><td>Limited generalizability</td></tr>
 </tbody>
 </table>
-<p>A recurring methodological debate concerns how models represent technology learning. Many earlier projections underestimated how quickly solar photovoltaic and battery costs would fall, raising questions about exogenous cost assumptions and the value of endogenous learning curves. Another concerns the reliance of some pathways on large-scale carbon dioxide removal, whose feasibility and sustainability are uncertain.</p>
+<p>A recurring methodological debate concerns how models represent technology learning. Many earlier projections underestimated how quickly solar photovoltaic and battery costs would fall, raising questions about exogenous cost assumptions and the value of endogenous learning curves. Another concerns the reliance of some pathways on large scale carbon dioxide removal, whose feasibility and sustainability are uncertain.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Can historical transition speeds inform today's transition, or is deliberate policy-driven change fundamentally different?</li>
-<li>How much decarbonization should rely on demand reduction and sufficiency versus supply-side technology?</li>
-<li>What role, if any, should firm low-carbon sources such as nuclear or fossil generation with carbon capture play in high-renewable systems?</li>
+<li>Can historical transition speeds inform today's transition, or is deliberate policy driven change fundamentally different?</li>
+<li>How much decarbonization should rely on demand reduction and sufficiency versus supply side technology?</li>
+<li>What role, if any, should firm low carbon sources such as nuclear or fossil generation with carbon capture play in high renewable systems?</li>
 <li>How should global carbon budgets be shared between countries with different historical responsibility and development needs?</li>
 <li>Do positive tipping points generalize across sectors, or are they specific to modular technologies?</li>
 </ul>
@@ -259,7 +259,7 @@ const expansion: ModuleExpansion = {
 <p>A major frontier is bridging quantitative models and qualitative transition theory. Approaches include using narrative scenarios to constrain model parameters, iterating between stakeholders and modelers, and adding feasibility indicators for political, institutional and social dimensions. Critics caution that technical feasibility does not imply societal feasibility, and that optimization outputs can be mistaken for forecasts.</p>
 
 <h3>Justice and Geography</h3>
-<p>Research increasingly examines distributive, procedural and recognition justice: who gains and loses, who participates in decisions, and whose knowledge and identities are respected. Mineral supply chains, land use for renewables and access to finance in lower-income countries raise questions that national-scale models often omit. Spatially explicit analysis is needed to capture local conflicts and opportunities.</p>
+<p>Research increasingly examines distributive, procedural and recognition justice: who gains and loses, who participates in decisions, and whose knowledge and identities are respected. Mineral supply chains, land use for renewables and access to finance in lower income countries raise questions that national scale models often omit. Spatially explicit analysis is needed to capture local conflicts and opportunities.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -316,16 +316,16 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['They make smoke', 'They spin in the wind', 'They save extra electricity to use later', 'They turn sunlight into power'],
         MIDDLE_SCHOOL: ['Because power lines make electricity', 'Because batteries burn fuel', 'Because the sun sets and the wind does not always blow', 'Because clean power is always too strong'],
         HIGH_SCHOOL: ['An exact prediction of the future', 'A list of power plant addresses', 'A plausible, internally consistent description of how the future might look', 'A law requiring renewable energy'],
-        UNDERGRADUATE: ['Because only this year counts in climate models', 'Because emissions disappear after one year', 'Because warming depends roughly on total emissions over time', 'Because single-year emissions cannot be measured'],
+        UNDERGRADUATE: ['Because only this year counts in climate models', 'Because emissions disappear after one year', 'Because warming depends roughly on total emissions over time', 'Because single year emissions cannot be measured'],
         GRADUATE: ['A new renewable plant connected to the grid', 'A subsidy for clean energy', 'An investment that loses value early because policy or markets change', 'A power line that crosses a border'],
-        PHD: ['A point at which a technology stops improving', 'The moment fossil fuel prices peak', 'A threshold beyond which reinforcing feedbacks make a low-carbon option self-propagating', 'The maximum share of renewables a grid can hold'],
+        PHD: ['A point at which a technology stops improving', 'The moment fossil fuel prices peak', 'A threshold beyond which reinforcing feedbacks make a low carbon option self propagating', 'The maximum share of renewables a grid can hold'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Batteries save extra electricity so we can use it later, even at night.',
         MIDDLE_SCHOOL: 'Solar and wind change with the time of day and the weather, so helpers keep power steady.',
         HIGH_SCHOOL: 'Scenarios are plausible stories about the future, used to compare choices rather than predict exactly.',
-        UNDERGRADUATE: 'Warming tracks cumulative carbon dioxide, so early cuts matter even if the net-zero year is the same.',
+        UNDERGRADUATE: 'Warming tracks cumulative carbon dioxide, so early cuts matter even if the net zero year is the same.',
         GRADUATE: 'Stranded assets lose value before the end of their expected life as policy or markets shift.',
         PHD: 'Positive tipping points are thresholds after which reinforcing feedbacks drive low-carbon options forward.',
       },
@@ -335,8 +335,8 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which of these is a fossil fuel?',
         MIDDLE_SCHOOL: 'What does decarbonization mean?',
-        HIGH_SCHOOL: 'Which sectors are called hard-to-abate?',
-        UNDERGRADUATE: 'What is lock-in?',
+        HIGH_SCHOOL: 'Which sectors are called hard to abate?',
+        UNDERGRADUATE: 'What is lock in?',
         GRADUATE: 'What is a main strength of carbon pricing?',
         PHD: 'What is a common criticism of the multi-level perspective?',
       },
@@ -345,7 +345,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Making more carbon dioxide', 'Cutting the carbon dioxide released when we make and use energy', 'Removing all electricity from homes', 'Building more gas stations'],
         HIGH_SCHOOL: ['Home lighting and phone charging', 'Steel, cement, shipping and aviation', 'Small rooftop solar systems', 'Walking and cycling'],
         UNDERGRADUATE: ['A lock on a power station door', 'The tendency of long-lived infrastructure to commit a system to a technology for decades', 'A rule that bans new energy projects', 'A way to store electricity'],
-        GRADUATE: ['It builds transmission lines directly', 'It is cost-effective across many emitters', 'It is always politically easy', 'It guarantees exact emissions outcomes for each plant'],
+        GRADUATE: ['It builds transmission lines directly', 'It is cost effective across many emitters', 'It is always politically easy', 'It guarantees exact emissions outcomes for each plant'],
         PHD: ['It relies only on quantitative cost data', 'It underplays agency, power and spatial variation', 'It ignores technology entirely', 'It cannot describe historical transitions'],
       },
       correctIndex: 1,
@@ -353,8 +353,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Coal is a fossil fuel. Sun, wind and rivers are clean energy sources.',
         MIDDLE_SCHOOL: 'Decarbonization means cutting the carbon dioxide released by our energy use.',
         HIGH_SCHOOL: 'Steel, cement, shipping and aviation are hard to decarbonize because of high heat, process emissions or fuel needs.',
-        UNDERGRADUATE: 'Lock-in happens when long-lived assets commit a system to a technology and its emissions for decades.',
-        GRADUATE: 'Carbon pricing lets many emitters find their cheapest reductions, making it cost-effective, though politically difficult.',
+        UNDERGRADUATE: 'Lock in happens when long lived assets commit a system to a technology and its emissions for decades.',
+        GRADUATE: 'Carbon pricing lets many emitters find their cheapest reductions, making it cost effective, though politically difficult.',
         PHD: 'Critics argue the multi-level perspective underplays agency, power and differences across places.',
       },
     },
@@ -400,7 +400,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Wind turbines', 'Solar panels', 'Batteries', 'Smoke stacks'],
         MIDDLE_SCHOOL: ['Dirtier air', 'Cleaner air that helps people breathe more easily', 'Fewer jobs everywhere', 'Louder streets'],
         HIGH_SCHOOL: ['The bending strength of wind turbine blades', 'The ability to adjust supply or demand quickly to stay balanced', 'The number of power plants in a country', 'The price of electricity at night'],
-        UNDERGRADUATE: ['Because energy assets are cheap to replace every year', 'Because long-lived assets are replaced only slowly over their lifetimes', 'Because new technology cannot be built', 'Because demand never changes'],
+        UNDERGRADUATE: ['Because energy assets are cheap to replace every year', 'Because long lived assets are replaced only slowly over their lifetimes', 'Because new technology cannot be built', 'Because demand never changes'],
         GRADUATE: ['Too many transmission lines being approved', 'Slow and fragmented permitting for transmission and generation', 'Utilities rewarded only for cutting emissions', 'Excessive public support from all sides'],
         PHD: ['They always include politics and behavior perfectly', 'They can be mistaken for forecasts, and technical feasibility does not imply societal feasibility', 'They are too qualitative', 'They never consider costs'],
       },

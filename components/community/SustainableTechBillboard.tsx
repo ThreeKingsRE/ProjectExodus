@@ -46,7 +46,7 @@ const SLIDES: BillboardSlide[] = [
   {
     id: 'system-3e',
     category: 'Green Building',
-    title: 'System 3E — Poland',
+    title: 'System 3E, Poland',
     subtitle: 'Mortar-free perlite block construction',
     description:
       'System 3E is a patented Polish construction technology using interlocking perlite blocks (90-99% volcanic mineral) that click together — no mortar, glue, or water. A 100m² house\'s walls go up in 24 hours, 75% faster than traditional methods. Single-layer walls achieve U-value 0.198 W/m²K with REI-240+ fire rating. CO₂ emissions reduced 54% vs conventional, 80% less waste, 100% recyclable. Deployed in 100+ projects across Poland, Spain, Sweden, Netherlands, and the UK.',
@@ -63,9 +63,9 @@ const SLIDES: BillboardSlide[] = [
     id: 'hemp-insulation',
     category: 'Sustainable Materials',
     title: 'HempWool Insulation',
-    subtitle: 'Carbon-negative, R-3.5 per inch',
+    subtitle: 'Carbon negative, R-3.5 per inch',
     description:
-      'Hempitecture\'s HempWool (92% hemp fiber) is the first US-manufactured hemp batt insulation, rated R-3.69/inch — matching fiberglass but carbon-negative. ASTM E84 testing scored flame spread 0, smoke developed 0 (best possible). Zero mold growth, naturally repels rodents and termites. Installed in 1,500+ projects, sequestering 1.2 million lbs of CO₂ total. Backed by an $8.4M DOE grant for a Tennessee processing plant and Saint-Gobain partnership. 200% sales growth in 2024.',
+      'Hempitecture\'s HempWool (92% hemp fiber) is the first US manufactured hemp batt insulation, rated R-3.69/inch, matching fiberglass but carbon negative. ASTM E84 testing scored flame spread 0, smoke developed 0 (best possible). Zero mold growth, naturally repels rodents and termites. Installed in 1,500+ projects, sequestering 1.2 million lbs of CO₂ total. Backed by an $8.4M DOE grant for a Tennessee processing plant and Saint Gobain partnership. 200% sales growth in 2024.',
     stat: '1.62',
     statLabel: 'tons CO₂ absorbed per ton',
     source: 'Hempitecture Inc.',
@@ -79,9 +79,9 @@ const SLIDES: BillboardSlide[] = [
     id: 'climeworks',
     category: 'Direct Air Capture',
     title: 'Climeworks Mammoth',
-    subtitle: 'World\'s largest DAC plant — Iceland',
+    subtitle: 'World\'s largest DAC plant, Iceland',
     description:
-      'Climeworks\' Mammoth plant in Hellisheiði, Iceland launched May 2024 as the world\'s largest DAC facility — 10× its predecessor Orca. 72 modular collector containers use geothermal energy to heat sorbents and release captured CO₂. Via Carbfix, the CO₂ is dissolved in water and injected into basalt through 2 on-site wells, mineralizing into rock in under 2 years — permanent geological storage. Carbfix has mineralized over 80,000 tons of CO₂ in Iceland since 2012.',
+      'Climeworks\' Mammoth plant in Hellisheiði, Iceland launched May 2024 as the world\'s largest DAC facility, 10× its predecessor Orca. 72 modular collector containers use geothermal energy to heat sorbents and release captured CO₂. Via Carbfix, the CO₂ is dissolved in water and injected into basalt through 2 on site wells, mineralizing into rock in under 2 years, permanent geological storage. Carbfix has mineralized over 80,000 tons of CO₂ in Iceland since 2012.',
     stat: '36,000',
     statLabel: 'tons CO₂ capacity/year',
     source: 'Climeworks AG',
@@ -94,10 +94,10 @@ const SLIDES: BillboardSlide[] = [
   {
     id: 'solein',
     category: 'Future Food',
-    title: 'Solein — Protein From Air',
+    title: 'Solein, Protein From Air',
     subtitle: 'Solar Foods, Finland',
     description:
-      'Solar Foods produces Solein by feeding hydrogen-oxidizing bacteria (Xanthobacter sp.) a gas mix of CO₂, O₂, and H₂ inside bioreactors. The result: a 65-78% protein powder with complete amino acids, naturally occurring B12, and a PDCAAS of 1.0 matching whey. Uses ~10L water/kg vs 2,500L for soy. Factory 01 in Vantaa hit full capacity (160 tons/year) in late 2025. Approved in Singapore (2022), US GRAS (2024), EU approval expected 2026. Factory 02 targeting 6,400 tons/year by 2029.',
+      'Solar Foods produces Solein by feeding hydrogen oxidizing bacteria (Xanthobacter sp.) a gas mix of CO₂, O₂, and H₂ inside bioreactors. The result: a 65 to 78% protein powder with complete amino acids, naturally occurring B12, and a PDCAAS of 1.0 matching whey. Uses ~10L water/kg vs 2,500L for soy. Factory 01 in Vantaa hit full capacity (160 tons/year) in late 2025. Approved in Singapore (2022), US GRAS (2024), EU approval expected 2026. Factory 02 targeting 6,400 tons/year by 2029.',
     stat: '100×',
     statLabel: 'less land than soy protein',
     source: 'Solar Foods Ltd.',
@@ -113,7 +113,7 @@ const SLIDES: BillboardSlide[] = [
     title: 'Seabin Project',
     subtitle: 'Floating trash collectors for marinas',
     description:
-      'Founded in 2015 by Australian surfer Andrew Turton and designer Pete Ceglinski, the Seabin is a floating trash skimmer for marinas and ports. A 500W submersible pump filters up to 600,000 liters/day, catching debris, microplastics down to 2mm (microfibres to 0.3mm with add-on filter), and surface oils. Each unit captures ~3.9 kg/day (~1.4 tons/year). Over 860 units across 52+ countries have collectively removed 3,250+ tons of marine litter — 4.7 million plastic items in 2023 alone.',
+      'Founded in 2015 by Australian surfer Andrew Turton and designer Pete Ceglinski, the Seabin is a floating trash skimmer for marinas and ports. A 500W submersible pump filters up to 600,000 liters/day, catching debris, microplastics down to 2mm (microfibres to 0.3mm with add on filter), and surface oils. Each unit captures ~3.9 kg/day (~1.4 tons/year). Over 860 units across 52+ countries have collectively removed 3,250+ tons of marine litter, 4.7 million plastic items in 2023 alone.',
     stat: '860+',
     statLabel: 'units in 52+ countries',
     source: 'Seabin Project',

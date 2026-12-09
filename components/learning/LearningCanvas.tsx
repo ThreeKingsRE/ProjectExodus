@@ -39,7 +39,7 @@ const DIAGRAM_MAP: Record<string, { component: React.ComponentType<{ animated?: 
   'water-cycle': {
     component: WaterCycleDiagram,
     title: 'The Water Cycle',
-    description: 'Watch how water moves through our planet - evaporating from oceans, forming clouds, falling as rain, and flowing back to the sea. This endless cycle sustains all life on Earth.'
+    description: 'Watch how water moves through our planet, evaporating from oceans, forming clouds, falling as rain, and flowing back to the sea. This endless cycle sustains all life on Earth.'
   },
   'solar-energy': {
     component: SolarEnergyDiagram,
@@ -54,7 +54,7 @@ const DIAGRAM_MAP: Record<string, { component: React.ComponentType<{ animated?: 
   'composting-process': {
     component: CompostingProcessDiagram,
     title: 'The Composting Process',
-    description: 'Nature\'s recycling system! Watch organic matter transform into nutrient-rich soil through the work of microorganisms and decomposers.'
+    description: 'Nature\'s recycling system! Watch organic matter transform into nutrient rich soil through the work of microorganisms and decomposers.'
   },
   'food-web': {
     component: FoodWebDiagram,
@@ -74,7 +74,7 @@ const DIAGRAM_MAP: Record<string, { component: React.ComponentType<{ animated?: 
   'photosynthesis': {
     component: PhotosynthesisDiagram,
     title: 'Photosynthesis',
-    description: 'The miracle of green! Plants capture sunlight and transform it into food, releasing life-giving oxygen in the process.'
+    description: 'The miracle of green! Plants capture sunlight and transform it into food, releasing life giving oxygen in the process.'
   },
   'carbon-cycle': {
     component: CarbonCycleDiagram,

@@ -43,16 +43,16 @@ export function WasteHierarchyPyramid({
       description: 'Transform waste into new materials or return nutrients to the soil.',
       color: '#EAB308',
       icon: '🔄',
-      examples: ['Recycle paper, glass, metal', 'Compost food scraps', 'E-waste recycling'],
+      examples: ['Recycle paper, glass, metal', 'Compost food scraps', 'Ewaste recycling'],
       impact: 'GOOD OPTION'
     },
     {
       id: 'recover',
       name: 'Energy Recovery',
-      description: 'Convert non-recyclable waste to energy through incineration or biogas.',
+      description: 'Convert nonrecyclable waste to energy through incineration or biogas.',
       color: '#F97316',
       icon: '⚡',
-      examples: ['Waste-to-energy plants', 'Biogas from landfills', 'Refuse-derived fuel'],
+      examples: ['Waste to energy plants', 'Biogas from landfills', 'Refuse derived fuel'],
       impact: 'LESS PREFERRED'
     },
     {

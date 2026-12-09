@@ -148,10 +148,10 @@ A few further mistakes are common among people who have already done some mappin
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
-        relevance: 'Explains how tight coupling and complex interactions let small failures cascade, which is what critical-node analysis tries to anticipate.',
+        relevance: 'Explains how tight coupling and complex interactions let small failures cascade, which is what critical node analysis tries to anticipate.',
         url: 'https://openlibrary.org/works/OL4468929W'
       },
       {
@@ -159,7 +159,7 @@ A few further mistakes are common among people who have already done some mappin
         title: 'Brittle Power: Energy Strategy for National Security',
         year: 1982,
         publisher: 'Brick House Publishing',
-        relevance: 'Analyzes the vulnerabilities of centralized energy systems and argues for designing resilience in, a large-scale version of dependency mapping.',
+        relevance: 'Analyzes the vulnerabilities of centralized energy systems and argues for designing resilience in, a large scale version of dependency mapping.',
         url: 'https://openlibrary.org/works/OL5898356W'
       },
       {
@@ -167,7 +167,7 @@ A few further mistakes are common among people who have already done some mappin
         title: 'Building Communities from the Inside Out: A Path Toward Finding and Mobilizing a Community\'s Assets',
         year: 1993,
         publisher: 'ACTA Publications',
-        relevance: 'Sets out asset-based community mapping, the counterpart to dependency mapping that records capacities a community already has.',
+        relevance: 'Sets out asset based community mapping, the counterpart to dependency mapping that records capacities a community already has.',
         url: 'https://openlibrary.org/works/OL11978971W'
       }
     ]

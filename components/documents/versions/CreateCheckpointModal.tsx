@@ -109,7 +109,7 @@ export function CreateCheckpointModal({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Final Draft, Client Review, Pre-launch"
+              placeholder="e.g., Final Draft, Client Review, Prelaunch"
               disabled={isCreating}
               className="w-full px-3 py-2 text-sm bg-[var(--background)] border border-[var(--border)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/50 disabled:opacity-50"
               autoFocus
@@ -156,7 +156,7 @@ export function CreateCheckpointModal({
           <div className="space-y-2">
             <p className="text-xs text-[var(--muted)] font-medium">Quick suggestions:</p>
             <div className="flex flex-wrap gap-2">
-              {['Draft', 'Review Ready', 'Final Version', 'Pre-edit Backup', 'Client Feedback'].map((suggestion) => (
+              {['Draft', 'Review Ready', 'Final Version', 'Preedit Backup', 'Client Feedback'].map((suggestion) => (
                 <button
                   key={suggestion}
                   type="button"

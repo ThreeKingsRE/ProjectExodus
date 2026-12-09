@@ -14,7 +14,7 @@ Education design is also an ethical task. The Charter's Educational Standards sa
 
     sections: [
       {
-        title: 'Learner-Centered Design',
+        title: 'Learner Centered Design',
         content: `Start with learner needs, not content. What do learners need to be able to do? What knowledge supports those abilities? What experiences develop that knowledge?
 
 These three questions reverse the usual order of course planning. Many teachers begin with everything they know about a topic and then try to fit it into the time available. Learner-centered design begins with the people in the room and the situations they face. A group of tenants exploring a housing cooperative, a city department leaving a single software vendor and a farmers' network building local distribution need different things from "exit education," even though the same principles apply to all of them.
@@ -125,7 +125,7 @@ Feedback that guides improvement is specific, timely and focused on the work rat
     ]
   },
   learningObjectives: [
-    'Apply learner-centered design',
+    'Apply learner centered design',
     'Create experiential activities',
     'Scaffold learning appropriately',
     'Design meaningful assessment'

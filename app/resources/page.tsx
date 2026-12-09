@@ -106,7 +106,7 @@ const resources: Resource[] = [
   {
     id: '8',
     title: 'Seasonal Eating Calendar',
-    description: 'Month-by-month guide to eating locally and seasonally in your region.',
+    description: 'Month by month guide to eating locally and seasonally in your region.',
     category: 'worksheets',
     format: 'PDF',
     topic: 'Food',

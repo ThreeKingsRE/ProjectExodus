@@ -26,12 +26,12 @@ const expansion: ModuleExpansion = {
 <p>Here is a neat trick. Scientists turn over rocks in a stream and look at the tiny bugs and snails living there. Some little creatures, like mayfly babies, only live in very clean water. If scientists find lots of them, the stream is probably healthy. If they only find a few kinds of tough bugs, the water may need help.</p>
 
 <h3>Why Testing Matters</h3>
-<p>Testing helps people find problems early, before anyone gets sick. If a test shows something is wrong, grown-ups can find out where the problem is coming from and fix it. The water in your tap is tested often so it is safe to drink.</p>
+<p>Testing helps people find problems early, before anyone gets sick. If a test shows something is wrong, grown ups can find out where the problem is coming from and fix it. The water in your tap is tested often so it is safe to drink.</p>
 
 <h3>Be a Water Helper</h3>
 <ol>
 <li>Never pour paint, oil or medicine down the sink or a drain.</li>
-<li>Pick up litter near streams and lakes with a grown-up.</li>
+<li>Pick up litter near streams and lakes with a grown up.</li>
 <li>Look closely at a pond or stream: is it clear or cloudy? Can you see any little creatures?</li>
 <li>Ask your teacher if your class can join a stream study day.</li>
 </ol>
@@ -47,7 +47,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Test</th><th>What it measures</th><th>Why it matters</th></tr></thead>
 <tbody>
-<tr><td>Temperature</td><td>How warm or cold the water is</td><td>Warm water holds less oxygen and stresses cold-water fish</td></tr>
+<tr><td>Temperature</td><td>How warm or cold the water is</td><td>Warm water holds less oxygen and stresses cold water fish</td></tr>
 <tr><td>Dissolved oxygen</td><td>Oxygen gas mixed into the water</td><td>Fish and insects need it to breathe</td></tr>
 <tr><td>pH</td><td>How acidic or basic the water is</td><td>Most aquatic life needs water near neutral</td></tr>
 <tr><td>Turbidity</td><td>How cloudy the water is</td><td>Cloudy water blocks light and can smother habitats</td></tr>
@@ -97,7 +97,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Test strips and color kits</td><td>Minutes</td><td>Low to moderate</td><td>Education, screening, volunteer programs</td></tr>
 <tr><td>Handheld electronic meters</td><td>Minutes</td><td>Moderate to high when calibrated</td><td>Field measurements of pH, oxygen, conductivity</td></tr>
 <tr><td>Laboratory analysis</td><td>Days</td><td>High</td><td>Regulatory compliance, trace contaminants</td></tr>
-<tr><td>Biological surveys</td><td>Hours plus identification time</td><td>Depends on skill</td><td>Long-term ecological health</td></tr>
+<tr><td>Biological surveys</td><td>Hours plus identification time</td><td>Depends on skill</td><td>Long term ecological health</td></tr>
 <tr><td>Continuous sensors</td><td>Real time</td><td>Variable, needs maintenance</td><td>Tracking daily cycles and storm events</td></tr>
 </tbody>
 </table>
@@ -105,7 +105,7 @@ const expansion: ModuleExpansion = {
 <h3>Why One Sample Is Not Enough</h3>
 <p>Water quality changes with time of day, season and weather. Dissolved oxygen often rises in the afternoon as plants photosynthesize and falls overnight. A storm can flush sediment and bacteria into a stream within hours. Good monitoring samples at planned locations and times, often upstream and downstream of a possible source, so that results can be compared fairly.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li><strong>Drinking water:</strong> utilities test source water and treated water regularly to meet health standards.</li>
 <li><strong>Beach advisories:</strong> bacteria tests help decide when swimming is safe.</li>
@@ -134,16 +134,16 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Design type</th><th>Question answered</th><th>Typical approach</th></tr></thead>
 <tbody>
-<tr><td>Fixed-station trend monitoring</td><td>Is quality changing over years?</td><td>Same sites, regular intervals, consistent methods</td></tr>
+<tr><td>Fixed station trend monitoring</td><td>Is quality changing over years?</td><td>Same sites, regular intervals, consistent methods</td></tr>
 <tr><td>Probabilistic survey</td><td>What share of streams in a region are in good condition?</td><td>Randomly selected sites to allow unbiased estimates</td></tr>
-<tr><td>Targeted investigation</td><td>Where is a pollutant coming from?</td><td>Upstream-downstream pairs, intensive sampling near suspected sources</td></tr>
+<tr><td>Targeted investigation</td><td>Where is a pollutant coming from?</td><td>Upstream downstream pairs, intensive sampling near suspected sources</td></tr>
 <tr><td>Compliance monitoring</td><td>Does a discharge or water body meet standards?</td><td>Sampling frequency and methods specified by rules</td></tr>
-<tr><td>Event-based sampling</td><td>What happens during storms?</td><td>Automatic samplers triggered by flow or rainfall</td></tr>
+<tr><td>Event based sampling</td><td>What happens during storms?</td><td>Automatic samplers triggered by flow or rainfall</td></tr>
 </tbody>
 </table>
 
 <h3>QA/QC in Practice</h3>
-<p>A quality assurance project plan documents objectives, methods, responsibilities and data quality criteria such as precision, accuracy and completeness. Quality control samples quantify error: field blanks reveal contamination during handling, duplicates measure precision, and spiked samples or certified reference materials test accuracy. Instruments are calibrated against standards before use and checked afterward for drift. Chain-of-custody records track each sample from collection to analysis, which matters when data support regulatory or legal decisions.</p>
+<p>A quality assurance project plan documents objectives, methods, responsibilities and data quality criteria such as precision, accuracy and completeness. Quality control samples quantify error: field blanks reveal contamination during handling, duplicates measure precision, and spiked samples or certified reference materials test accuracy. Instruments are calibrated against standards before use and checked afterward for drift. Chain of custody records track each sample from collection to analysis, which matters when data support regulatory or legal decisions.</p>
 
 <h3>Interpreting the Data</h3>
 <p>Water quality data are rarely normally distributed. Concentrations are often skewed, include values below the detection limit, and vary with flow and season. Several practices help:</p>
@@ -187,36 +187,36 @@ const expansion: ModuleExpansion = {
 <tr><td>Evaluate and adjust</td><td>Compare outcomes to targets and revise actions</td></tr>
 </tbody>
 </table>
-<p>Adaptive management only works if monitoring has enough power to detect expected changes within a useful time frame. Lag times are a common obstacle: nutrients stored in soils and groundwater can delay water quality response for years after practices are adopted, so short-term data may falsely suggest failure.</p>
+<p>Adaptive management only works if monitoring has enough power to detect expected changes within a useful time frame. Lag times are a common obstacle: nutrients stored in soils and groundwater can delay water quality response for years after practices are adopted, so short term data may falsely suggest failure.</p>
 
 <h3>Equity and Governance</h3>
-<p>Monitoring networks are unevenly distributed. Small rural systems, private wells and some Indigenous and low-income communities may have sparse data, which can hide exposure. Community-based monitoring, data-sharing agreements that respect community ownership, and transparent public reporting can address these gaps. Who decides where monitors go shapes whose problems are seen.</p>
+<p>Monitoring networks are unevenly distributed. Small rural systems, private wells and some Indigenous and low income communities may have sparse data, which can hide exposure. Community based monitoring, data sharing agreements that respect community ownership, and transparent public reporting can address these gaps. Who decides where monitors go shapes whose problems are seen.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Confirm that designated uses and criteria reflect current science and community uses.</li>
 <li>Check whether monitoring is spatially and temporally adequate for the decisions it supports.</li>
 <li>Assess how allocations will be implemented, especially for nonpoint sources.</li>
-<li>Build in lag-time expectations and interim milestones.</li>
+<li>Build in lag time expectations and interim milestones.</li>
 <li>Publish data and progress in accessible forms to support accountability.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Sensor Networks and Predictive Water Quality</h2>
-<p>Water quality science is shifting from sparse grab samples toward high-frequency sensing, large integrated datasets and predictive models. These tools reveal dynamics that monthly sampling misses, but they also raise new problems in data quality, model transferability and decision making. This lesson surveys methods, debates and research directions.</p>
+<p>Water quality science is shifting from sparse grab samples toward high frequency sensing, large integrated datasets and predictive models. These tools reveal dynamics that monthly sampling misses, but they also raise new problems in data quality, model transferability and decision making. This lesson surveys methods, debates and research directions.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>High-frequency monitoring:</strong> measuring water quality at intervals of minutes to hours using in-situ sensors</li>
+<li><strong>High frequency monitoring:</strong> measuring water quality at intervals of minutes to hours using in-situ sensors</li>
 <li><strong>Surrogate regression:</strong> estimating hard-to-measure constituents from continuously measured proxies such as turbidity or conductivity</li>
 <li><strong>Biofouling:</strong> the growth of organisms on sensor surfaces that biases readings over time</li>
-<li><strong>Concentration-discharge relationship:</strong> how a constituent's concentration changes with streamflow, revealing source and transport behavior</li>
+<li><strong>Concentration discharge relationship:</strong> how a constituent's concentration changes with streamflow, revealing source and transport behavior</li>
 <li><strong>Data assimilation:</strong> combining model predictions with observations to update estimates of system state</li>
-<li><strong>Process-based model:</strong> a model built from physical, chemical and biological equations rather than statistical patterns alone</li>
+<li><strong>Process based model:</strong> a model built from physical, chemical and biological equations rather than statistical patterns alone</li>
 </ul>
 
-<h3>What High-Frequency Data Reveal</h3>
-<p>Continuous records capture storm pulses, diel cycles in oxygen and nitrate, and hysteresis, in which concentrations differ on the rising and falling limbs of a hydrograph. Hysteresis patterns help distinguish near-channel sources from distant ones and indicate whether a constituent is supply-limited or transport-limited. Such analysis was rarely possible with monthly samples, which tend to miss short events that may carry a large share of annual loads.</p>
+<h3>What High Frequency Data Reveal</h3>
+<p>Continuous records capture storm pulses, diel cycles in oxygen and nitrate, and hysteresis, in which concentrations differ on the rising and falling limbs of a hydrograph. Hysteresis patterns help distinguish near channel sources from distant ones and indicate whether a constituent is supply limited or transport limited. Such analysis was rarely possible with monthly samples, which tend to miss short events that may carry a large share of annual loads.</p>
 
 <h3>Sensor Challenges</h3>
 <p>Field sensors face biofouling, sediment burial, drift, power and communication failures. Wipers, protective housings and frequent servicing reduce fouling, but data still require correction using calibration checks and paired grab samples. Optical sensors for nitrate and dissolved organic matter can be affected by turbidity and temperature. Automated anomaly detection and transparent correction workflows are active areas of method development, as is quantifying uncertainty after correction.</p>
@@ -225,26 +225,26 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Approach</th><th>Strengths</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Process-based watershed models</td><td>Represent mechanisms, support scenario analysis</td><td>Many parameters, equifinality, heavy data needs</td></tr>
+<tr><td>Process based watershed models</td><td>Represent mechanisms, support scenario analysis</td><td>Many parameters, equifinality, heavy data needs</td></tr>
 <tr><td>Statistical and regression models</td><td>Transparent, efficient with long records</td><td>Limited extrapolation beyond observed conditions</td></tr>
 <tr><td>Machine learning models</td><td>Capture nonlinear patterns in large datasets</td><td>Risk of poor transfer to new sites or climates, limited interpretability</td></tr>
-<tr><td>Hybrid or physics-guided models</td><td>Combine mechanistic structure with data-driven flexibility</td><td>Methodologically young, validation standards still forming</td></tr>
+<tr><td>Hybrid or physics guided models</td><td>Combine mechanistic structure with data driven flexibility</td><td>Methodologically young, validation standards still forming</td></tr>
 </tbody>
 </table>
 
 <h3>Contested Questions</h3>
-<p>Researchers debate how far data-driven models can be trusted for forecasting under changing climate and land use, when training data come from a different regime. Another debate concerns equifinality: many parameter sets in process models can fit observations equally well while implying different responses to management. There are also questions about whether dense sensing in a few well-funded catchments biases scientific understanding toward particular landscapes.</p>
+<p>Researchers debate how far data driven models can be trusted for forecasting under changing climate and land use, when training data come from a different regime. Another debate concerns equifinality: many parameter sets in process models can fit observations equally well while implying different responses to management. There are also questions about whether dense sensing in a few well funded catchments biases scientific understanding toward particular landscapes.</p>
 
 <h3>Forecasting and Early Warning</h3>
-<p>Short-term forecasts of harmful algal blooms, fecal bacteria at beaches and source water turbidity can support operational decisions. Value depends on forecast skill, lead time and how users act on warnings. Evaluating forecasts by decision outcomes, not just statistical accuracy, is an emerging practice.</p>
+<p>Short term forecasts of harmful algal blooms, fecal bacteria at beaches and source water turbidity can support operational decisions. Value depends on forecast skill, lead time and how users act on warnings. Evaluating forecasts by decision outcomes, not just statistical accuracy, is an emerging practice.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Robust, low-maintenance sensors for nutrients, organic contaminants and pathogens.</li>
+<li>Robust, low maintenance sensors for nutrients, organic contaminants and pathogens.</li>
 <li>Standardized, reproducible workflows for correcting and flagging sensor data.</li>
 <li>Models that transfer reliably across sites and remain valid under nonstationary conditions.</li>
-<li>Integrating community-collected data with professional networks while respecting data sovereignty.</li>
-<li>Linking forecast information to decisions and measuring its real-world value.</li>
+<li>Integrating community collected data with professional networks while respecting data sovereignty.</li>
+<li>Linking forecast information to decisions and measuring its real world value.</li>
 </ol>
 `,
       },
@@ -342,7 +342,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does pH measure?',
         HIGH_SCHOOL: 'What is eutrophication?',
         UNDERGRADUATE: 'What is a detection limit?',
-        GRADUATE: 'Why can short-term monitoring falsely suggest that restoration has failed?',
+        GRADUATE: 'Why can short term monitoring falsely suggest that restoration has failed?',
         PHD: 'What is a surrogate regression?',
       },
       options: {

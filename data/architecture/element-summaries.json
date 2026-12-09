@@ -32,7 +32,7 @@
    "umayyad"
   ],
   "difficultyScore": 2,
-  "phonetic": "HORS-shoo arch",
+  "phonetic": "HORS shoo arch",
   "teaser": "The horseshoe arch, where the arc exceeds a semicircle, developed in Visigothic Spain before Islamic conquest."
  },
  {
@@ -81,7 +81,7 @@
   "name": "Ogee Arch",
   "alternativeNames": [
    "Cyma Arch",
-   "S-Curve Arch",
+   "S Curve Arch",
    "Inflected Arch"
   ],
   "category": "STRUCTURAL",
@@ -110,8 +110,8 @@
    "indian"
   ],
   "difficultyScore": 3,
-  "phonetic": "OH-jee arch",
-  "teaser": "The ogee arch combines concave and convex curves, creating an S-shaped profile that rises to a point."
+  "phonetic": "OH jee arch",
+  "teaser": "The ogee arch combines concave and convex curves, creating an S shaped profile that rises to a point."
  },
  {
   "id": "pointed-arch",
@@ -121,7 +121,7 @@
    "Gothic Arch",
    "Ogival Arch",
    "Lancet Arch",
-   "Two-Centered Arch"
+   "Two Centered Arch"
   ],
   "category": "STRUCTURAL",
   "subcategory": "arches",
@@ -148,7 +148,7 @@
    "islamic"
   ],
   "difficultyScore": 1,
-  "phonetic": "POYN-tid arch",
+  "phonetic": "POYN tid arch",
   "teaser": "The pointed arch, fundamental to Gothic architecture, offers structural advantages over round arches."
  },
  {
@@ -194,7 +194,7 @@
   "slug": "trefoil-arch",
   "name": "Trefoil Arch",
   "alternativeNames": [
-   "Three-Lobed Arch",
+   "Three Lobed Arch",
    "Trifoil Arch",
    "Cloverleaf Arch"
   ],
@@ -222,7 +222,7 @@
    "decorative"
   ],
   "difficultyScore": 2,
-  "phonetic": "TREE-foil arch",
+  "phonetic": "TREE foil arch",
   "teaser": "The trefoil arch incorporates three circular arcs (lobes) within an overall pointed or round arch frame."
  },
  {
@@ -230,7 +230,7 @@
   "slug": "tudor-arch",
   "name": "Tudor Arch",
   "alternativeNames": [
-   "Four-Centered Arch",
+   "Four Centered Arch",
    "Depressed Arch",
    "English Arch"
   ],
@@ -257,8 +257,8 @@
    "oxford"
   ],
   "difficultyScore": 3,
-  "phonetic": "TOO-der arch",
-  "teaser": "The Tudor arch, technically a four-centered arch, features a wide, flattened profile with a gentle point at the crown."
+  "phonetic": "TOO der arch",
+  "teaser": "The Tudor arch, technically a four centered arch, features a wide, flattened profile with a gentle point at the crown."
  },
  {
   "id": "voussoir",
@@ -298,7 +298,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "voo-SWAHR",
-  "teaser": "Voussoirs are the wedge-shaped units composing an arch, each transferring loads to its neighbors through compression."
+  "teaser": "Voussoirs are the wedge shaped units composing an arch, each transferring loads to its neighbors through compression."
  },
  {
   "id": "ceiling-rose",
@@ -339,7 +339,7 @@
    "decoration"
   ],
   "difficultyScore": 1,
-  "phonetic": "SEE-ling ROHZ",
+  "phonetic": "SEE ling ROHZ",
   "teaser": "Ceiling roses are ornamental medallions positioned at ceiling centers, historically serving both aesthetic and practical functions."
  },
  {
@@ -379,7 +379,7 @@
    "acoustic"
   ],
   "difficultyScore": 2,
-  "phonetic": "KOF-erd SEE-ling",
+  "phonetic": "KOF erd SEE ling",
   "teaser": "The coffered ceiling divides a surface into a grid of sunken panels through intersecting beams or ribs."
  },
  {
@@ -417,7 +417,7 @@
    "art-deco"
   ],
   "difficultyScore": 2,
-  "phonetic": "KOHVD SEE-ling",
+  "phonetic": "KOHVD SEE ling",
   "teaser": "Coved ceilings employ a concave curved surface to transition from vertical wall to horizontal ceiling plane, creating visual continuity and spatial flow."
  },
  {
@@ -428,8 +428,8 @@
    "Suspended Ceiling",
    "Drop Ceiling",
    "False Ceiling",
-   "T-Bar Ceiling",
-   "Lay-In Ceiling"
+   "T Bar Ceiling",
+   "Lay In Ceiling"
   ],
   "category": "CEILING",
   "subcategory": "ceiling_systems",
@@ -453,7 +453,7 @@
    "modular"
   ],
   "difficultyScore": 1,
-  "phonetic": "DROPT SEE-ling",
+  "phonetic": "DROPT SEE ling",
   "teaser": "Dropped ceiling systems employ suspended metal grid frameworks supporting modular panels, creating a secondary ceiling plane below structural slabs or roof decks."
  },
  {
@@ -495,7 +495,7 @@
    "frame"
   ],
   "difficultyScore": 1,
-  "phonetic": "eks-POHZD BEEMZ",
+  "phonetic": "eks POHZD BEEMZ",
   "teaser": "Exposed ceiling beams serve structural functions while creating significant aesthetic character."
  },
  {
@@ -538,7 +538,7 @@
   ],
   "difficultyScore": 4,
   "phonetic": "moo-KAR-nas",
-  "teaser": "Muqarnas represents one of the most sophisticated ceiling systems in Islamic architecture, featuring three-dimensional ornamental vaulting formed by tiers of niche-like geometric cells."
+  "teaser": "Muqarnas represents one of the most sophisticated ceiling systems in Islamic architecture, featuring three dimensional ornamental vaulting formed by tiers of niche like geometric cells."
  },
  {
   "id": "reflected-ceiling-plan",
@@ -577,7 +577,7 @@
    "coordination drawing"
   ],
   "difficultyScore": 3,
-  "phonetic": "rih-FLEK-ted SEE-ling PLAN",
+  "phonetic": "rih FLEK ted SEE ling PLAN",
   "teaser": "The Reflected Ceiling Plan is an essential architectural drawing convention that documents ceiling-mounted building systems."
  },
  {
@@ -616,7 +616,7 @@
    "pavilion"
   ],
   "difficultyScore": 3,
-  "phonetic": "TEN-ted SEE-ling",
+  "phonetic": "TEN ted SEE ling",
   "teaser": "Tented ceilings represent Ottoman architectural translation of nomadic tent traditions into permanent palace architecture."
  },
  {
@@ -654,7 +654,7 @@
    "bedroom"
   ],
   "difficultyScore": 1,
-  "phonetic": "TRAY SEE-ling",
+  "phonetic": "TRAY SEE ling",
   "teaser": "Tray ceiling design employs vertical or geometric transitions to create a raised central ceiling area surrounded by a lower perimeter."
  },
  {
@@ -890,7 +890,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "eye-ON-ik",
-  "teaser": "The Ionic order, originating in 6th century BCE Ionia (western Turkey), is characterized by its volute capital, slender proportions (height 8-9 times diameter), and attic base."
+  "teaser": "The Ionic order, originating in 6th century BCE Ionia (western Turkey), is characterized by its volute capital, slender proportions (height 8 to 9 times diameter), and attic base."
  },
  {
   "id": "pilaster",
@@ -929,7 +929,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "pi-LAS-ter",
-  "teaser": "Pilasters are rectangular columns attached to walls, projecting typically one-third to one-half their width."
+  "teaser": "Pilasters are rectangular columns attached to walls, projecting typically one third to one half their width."
  },
  {
   "id": "tuscan-column",
@@ -1084,7 +1084,7 @@
    "heraldic framework",
    "spanish gothic",
    "botanical ornament",
-   "three-dimensional carving"
+   "three dimensional carving"
   ],
   "difficultyScore": 4,
   "phonetic": "AHST-verk / BRANCH-ez-wurk",
@@ -1293,7 +1293,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "EGG-and-DART",
-  "teaser": "The egg-and-dart motif represents a canonical ornamental pattern in classical architecture, characterized by alternating convex ovoid forms and pointed dart or anchor shapes carved in relief."
+  "teaser": "The egg and dart motif represents a canonical ornamental pattern in classical architecture, characterized by alternating convex ovoid forms and pointed dart or anchor shapes carved in relief."
  },
  {
   "id": "finial",
@@ -1335,7 +1335,7 @@
    "apex"
   ],
   "difficultyScore": 2,
-  "phonetic": "FY-nee-ul or FIN-ee-ul",
+  "phonetic": "FY nee ul or FIN ee ul",
   "teaser": "The finial represents a universal architectural device for marking terminations and transitions, appearing in virtually all building traditions."
  },
  {
@@ -1497,7 +1497,7 @@
    "tulips"
   ],
   "difficultyScore": 3,
-  "phonetic": "IZ-nik tiles",
+  "phonetic": "IZ nik tiles",
   "teaser": "Iznik tiles represent the pinnacle of Ottoman ceramic art, produced in Iznik (northwestern Turkey) primarily during the 16th-17th centuries."
  },
  {
@@ -1538,7 +1538,7 @@
   ],
   "difficultyScore": 4,
   "phonetic": "moo-KAR-nas",
-  "teaser": "Muqarnas represents one of the most distinctive architectural innovations of Islamic civilization, consisting of a three-dimensional ornamental vaulting system formed by tiers of niche-like cells."
+  "teaser": "Muqarnas represents one of the most distinctive architectural innovations of Islamic civilization, consisting of a three dimensional ornamental vaulting system formed by tiers of niche like cells."
  },
  {
   "id": "plateresque-ornament",
@@ -1576,7 +1576,7 @@
    "horror vacui"
   ],
   "difficultyScore": 4,
-  "phonetic": "pla-ter-ESK OR-nuh-ment",
+  "phonetic": "pla ter ESK OR nuh ment",
   "teaser": "Plateresque ornament represents a distinctive Spanish decorative phenomenon where architectural surfaces receive treatment comparable to luxury metalwork."
  },
  {
@@ -1742,7 +1742,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "dohm",
-  "teaser": "A dome is a three-dimensional structural element formed by rotating an arch around its central axis."
+  "teaser": "A dome is a three dimensional structural element formed by rotating an arch around its central axis."
  },
  {
   "id": "oculus",
@@ -1812,7 +1812,7 @@
    "colorful"
   ],
   "difficultyScore": 1,
-  "phonetic": "UN-yun dohm",
+  "phonetic": "UN yun dohm",
   "teaser": "The onion dome is characterized by a profile that extends beyond the drum before tapering to a point."
  },
  {
@@ -1963,8 +1963,8 @@
    "decorative"
   ],
   "difficultyScore": 2,
-  "phonetic": "DOOR NAH-ker",
-  "teaser": "Door knocker design combines functional and decorative purposes, consisting of a fixed mounting plate secured to the door and a pivoting striker element (often ring-shaped or hammer-style) that produces sound through…"
+  "phonetic": "DOOR NAH ker",
+  "teaser": "Door knocker design combines functional and decorative purposes, consisting of a fixed mounting plate secured to the door and a pivoting striker element (often ring shaped or hammer style) that produces sound through…"
  },
  {
   "id": "dutch-door",
@@ -1974,7 +1974,7 @@
    "Split Door",
    "Half Door",
    "Stable Door",
-   "Double-Hung Door"
+   "Double Hung Door"
   ],
   "category": "DOOR",
   "subcategory": "door_types",
@@ -2003,7 +2003,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "DUHCH door",
-  "teaser": "The Dutch door employs a horizontal division at approximately mid-height, with each section mounted on independent hinges."
+  "teaser": "The Dutch door employs a horizontal division at approximately mid height, with each section mounted on independent hinges."
  },
  {
   "id": "lintel",
@@ -2054,7 +2054,7 @@
    "Panel Door",
    "Raised Panel Door",
    "Recessed Panel Door",
-   "Multi-Panel Door"
+   "Multi Panel Door"
   ],
   "category": "DOOR",
   "subcategory": "door_types",
@@ -2083,7 +2083,7 @@
    "joinery"
   ],
   "difficultyScore": 2,
-  "phonetic": "PAN-uld door",
+  "phonetic": "PAN uld door",
   "teaser": "The paneled door represents a sophisticated joinery solution that addresses wood's tendency to warp and split with changes in moisture."
  },
  {
@@ -2123,7 +2123,7 @@
    "pilaster"
   ],
   "difficultyScore": 3,
-  "phonetic": "PED-ih-ment door",
+  "phonetic": "PED ih ment door",
   "teaser": "Pediment door design applies classical temple architecture vocabulary to residential and institutional entrances."
  },
  {
@@ -2161,7 +2161,7 @@
    "disappearing"
   ],
   "difficultyScore": 3,
-  "phonetic": "PAH-kit door",
+  "phonetic": "PAH kit door",
   "teaser": "Pocket door mechanisms consist of an overhead track mounted to a header beam, wheeled hangers supporting the door panel, and a specially framed wall pocket typically requiring 2x6 or 2x4 wall construction with additio…"
  },
  {
@@ -2237,8 +2237,8 @@
    "efficiency"
   ],
   "difficultyScore": 3,
-  "phonetic": "rih-VAHL-ving door",
-  "teaser": "Revolving door systems feature a central vertical shaft supporting three or four door wings arranged at equal angles (90° or 120°), rotating within a curved enclosure typically 6.5-7 feet in diameter."
+  "phonetic": "rih VAHL ving door",
+  "teaser": "Revolving door systems feature a central vertical shaft supporting three or four door wings arranged at equal angles (90° or 120°), rotating within a curved enclosure typically 6.5 to 7 feet in diameter."
  },
  {
   "id": "door-transom",
@@ -2360,7 +2360,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "BAL-uh-strayd",
-  "teaser": "A balustrade consists of a handrail or coping supported by regularly spaced balusters-short vertical elements typically featuring turned profiles with swelling and narrowing sections."
+  "teaser": "A balustrade consists of a handrail or coping supported by regularly spaced balusters short vertical elements typically featuring turned profiles with swelling and narrowing sections."
  },
  {
   "id": "heraldic-altarpiece-facade",
@@ -2398,7 +2398,7 @@
    "spanish renaissance"
   ],
   "difficultyScore": 5,
-  "phonetic": "her-AL-dik AL-ter-pees fuh-SOD",
+  "phonetic": "her AL dik AL ter pees fuh SOD",
   "teaser": "The heraldic altarpiece facade represents a distinctive Isabelline Gothic innovation synthesizing religious architectural forms with political ideology."
  },
  {
@@ -2407,8 +2407,8 @@
   "name": "Isabelline Facade",
   "alternativeNames": [
    "Isabelline Gothic Facade",
-   "Gothic-Plateresque Facade",
-   "Hispano-Flemish Facade"
+   "Gothic Plateresque Facade",
+   "Hispano Flemish Facade"
   ],
   "category": "FACADE",
   "subcategory": "ornamental",
@@ -2438,8 +2438,8 @@
    "decorative"
   ],
   "difficultyScore": 4,
-  "phonetic": "iz-uh-BEL-een fuh-SOD",
-  "teaser": "The Isabelline facade represents a distinctive late Gothic Spanish style emerging during the reign of the Catholic Monarchs (Isabel and Ferdinand, 1474-1516)."
+  "phonetic": "iz uh BEL een fuh SOD",
+  "teaser": "The Isabelline facade represents a distinctive late Gothic Spanish style emerging during the reign of the Catholic Monarchs (Isabel and Ferdinand, 1474 to 1516)."
  },
  {
   "id": "juliet-balcony",
@@ -2481,8 +2481,8 @@
    "french door"
   ],
   "difficultyScore": 2,
-  "phonetic": "JOO-lee-et BAL-kuh-nee",
-  "teaser": "Juliet balconies are architectural features consisting of railings or balustrades placed directly at the threshold of French doors or floor-to-ceiling windows, without a significant projecting platform."
+  "phonetic": "JOO lee et BAL kuh nee",
+  "teaser": "Juliet balconies are architectural features consisting of railings or balustrades placed directly at the threshold of French doors or floor to ceiling windows, without a significant projecting platform."
  },
  {
   "id": "loggia",
@@ -2523,7 +2523,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "LOH-jah",
-  "teaser": "Loggias are covered arcaded or colonnaded galleries integral to building facades, creating semi-outdoor spaces that mediate between interior and exterior environments."
+  "teaser": "Loggias are covered arcaded or colonnaded galleries integral to building facades, creating semioutdoor spaces that mediate between interior and exterior environments."
  },
  {
   "id": "pediment",
@@ -2605,7 +2605,7 @@
    "french architecture"
   ],
   "difficultyScore": 3,
-  "phonetic": "port ko-SHAIR",
+  "phonetic": "port ko SHAIR",
   "teaser": "Porte-cochères are architectural elements providing covered vehicle entrances, typically consisting of a passage through or portico extending from a building's ground floor, allowing carriages or automobiles to drive…"
  },
  {
@@ -2777,8 +2777,8 @@
    "stone architecture"
   ],
   "difficultyScore": 4,
-  "phonetic": "ROK-kut fuh-SOD",
-  "teaser": "Rock-cut facades represent a unique architectural phenomenon where builders create subtractive simulations of additive construction."
+  "phonetic": "ROK kut fuh SOD",
+  "teaser": "Rock cut facades represent a unique architectural phenomenon where builders create subtractive simulations of additive construction."
  },
  {
   "id": "rustication",
@@ -2820,7 +2820,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "rus-ti-KAY-shun",
-  "teaser": "Rustication is a masonry technique emphasizing the joints between stone blocks through deep V-cuts or chamfers, often combined with projecting or textured block faces."
+  "teaser": "Rustication is a masonry technique emphasizing the joints between stone blocks through deep V cuts or chamfers, often combined with projecting or textured block faces."
  },
  {
   "id": "string-course",
@@ -2907,7 +2907,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "TIM-puh-num",
-  "teaser": "Tympana are decorative semi-circular or triangular fields that occupy the space within pediments or above arched doorways, traditionally filled with sculptural or painted decoration."
+  "teaser": "Tympana are decorative semicircular or triangular fields that occupy the space within pediments or above arched doorways, traditionally filled with sculptural or painted decoration."
  },
  {
   "id": "accessibility-ramp",
@@ -2918,7 +2918,7 @@
    "Wheelchair Ramp",
    "Handicap Ramp",
    "Accessible Ramp",
-   "Barrier-Free Ramp"
+   "Barrier Free Ramp"
   ],
   "category": "FLOOR",
   "subcategory": "circulation",
@@ -2941,8 +2941,8 @@
    "code"
   ],
   "difficultyScore": 2,
-  "phonetic": "ak-ses-ih-BIL-ih-tee RAMP",
-  "teaser": "Accessibility ramps provide barrier-free vertical circulation complying with regulations like the Americans with Disabilities Act (ADA)."
+  "phonetic": "ak ses ih BIL ih tee RAMP",
+  "teaser": "Accessibility ramps provide barrier free vertical circulation complying with regulations like the Americans with Disabilities Act (ADA)."
  },
  {
   "id": "baluster",
@@ -2989,7 +2989,7 @@
   "alternativeNames": [
    "Floating Stair",
    "Suspended Stair",
-   "Wall-Mounted Stair",
+   "Wall Mounted Stair",
    "Bracket Stair"
   ],
   "category": "FLOOR",
@@ -3013,7 +3013,7 @@
    "cantilever"
   ],
   "difficultyScore": 4,
-  "phonetic": "KAN-tih-lee-verd STAIR",
+  "phonetic": "KAN tih lee verd STAIR",
   "teaser": "Cantilevered stair construction involves embedding steel reinforcement or structural brackets deep into a supporting wall or central spine."
  },
  {
@@ -3089,7 +3089,7 @@
    "processional"
   ],
   "difficultyScore": 3,
-  "phonetic": "GRAND STAIR-kays",
+  "phonetic": "GRAND STAIR kays",
   "teaser": "The grand staircase serves ceremonial and representational functions beyond mere circulation."
  },
  {
@@ -3162,7 +3162,7 @@
    "wheelchair"
   ],
   "difficultyScore": 3,
-  "phonetic": "HEL-ih-kul RAMP",
+  "phonetic": "HEL ih kul RAMP",
   "teaser": "Helical ramps follow a three-dimensional curve around a central void or solid core, rising continuously at a constant or variable slope."
  },
  {
@@ -3241,8 +3241,8 @@
    "pictorial"
   ],
   "difficultyScore": 3,
-  "phonetic": "moh-ZAY-ik FLOOR",
-  "teaser": "Floor mosaics employ tesserae-small cubes of stone, glass, or ceramic-set into a mortar bed to create decorative surfaces."
+  "phonetic": "moh ZAY ik FLOOR",
+  "teaser": "Floor mosaics employ tesserae small cubes of stone, glass, or ceramic set into a mortar bed to create decorative surfaces."
  },
  {
   "id": "newel-post",
@@ -3280,7 +3280,7 @@
    "structural"
   ],
   "difficultyScore": 2,
-  "phonetic": "NOO-uhl POHST",
+  "phonetic": "NOO uhl POHST",
   "teaser": "The newel post provides principal structural support for the stair balustrade, anchoring the handrail at starting points, landings, and terminations."
  },
  {
@@ -3320,7 +3320,7 @@
    "cut stone"
   ],
   "difficultyScore": 4,
-  "phonetic": "OH-pus SEK-til-ay",
+  "phonetic": "OH pus SEK til ay",
   "teaser": "Opus sectile flooring consists of precisely cut and shaped pieces of colored marble, porphyry, serpentine, and other decorative stones fitted together to form geometric patterns or pictorial scenes."
  },
  {
@@ -3477,7 +3477,7 @@
    "caracol"
   ],
   "difficultyScore": 3,
-  "phonetic": "SPY-ruhl STAIR-kays",
+  "phonetic": "SPY ruhl STAIR kays",
   "teaser": "Spiral staircases follow a helical path around a central axis, which may be a solid newel column or an open void."
  },
  {
@@ -3636,7 +3636,7 @@
   "slug": "waffle-slab",
   "name": "Waffle Slab",
   "alternativeNames": [
-   "Two-Way Joist System",
+   "Two Way Joist System",
    "Grid Slab",
    "Coffered Slab",
    "Waffle Raft"
@@ -3663,7 +3663,7 @@
    "efficient"
   ],
   "difficultyScore": 4,
-  "phonetic": "WAH-ful SLAB",
+  "phonetic": "WAH ful SLAB",
   "teaser": "Waffle slab construction uses a grid of intersecting concrete ribs (joists) typically 3-6 feet apart, with solid concrete areas at column locations."
  },
  {
@@ -3891,7 +3891,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "TOW-er",
-  "teaser": "The fortification tower serves multiple military functions: elevated observation, flanking fire along curtain walls, and last-resort refuge (the keep or donjon)."
+  "teaser": "The fortification tower serves multiple military functions: elevated observation, flanking fire along curtain walls, and last resort refuge (the keep or donjon)."
  },
  {
   "id": "allee",
@@ -3973,7 +3973,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "AR-bor",
-  "teaser": "The arbor is an arched or tunnel-like garden structure providing support for climbing plants while creating framed passages or seating alcoves."
+  "teaser": "The arbor is an arched or tunnel like garden structure providing support for climbing plants while creating framed passages or seating alcoves."
  },
  {
   "id": "belvedere",
@@ -4015,7 +4015,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "BEL-vuh-deer",
-  "teaser": "The belvedere is a viewing structure-either a tower, rooftop pavilion, or elevated platform-positioned to command prospect over landscape or cityscape."
+  "teaser": "The belvedere is a viewing structure either a tower, rooftop pavilion, or elevated platform positioned to command prospect over landscape or cityscape."
  },
  {
   "id": "canal",
@@ -4222,7 +4222,7 @@
    "kitchen garden"
   ],
   "difficultyScore": 2,
-  "phonetic": "GAR-den WAWL",
+  "phonetic": "GAR den WAWL",
   "teaser": "The garden wall serves multiple functions: defining boundaries, providing security, creating microclimates, and offering support for plants."
  },
  {
@@ -4342,7 +4342,7 @@
   ],
   "difficultyScore": 4,
   "phonetic": "HAH-hah",
-  "teaser": "The ha-ha is an engineering solution to the landscape design problem of boundary without visual interruption."
+  "teaser": "The ha ha is an engineering solution to the landscape design problem of boundary without visual interruption."
  },
  {
   "id": "nymphaeum",
@@ -4421,7 +4421,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "PER-guh-luh",
-  "teaser": "The pergola is an open garden structure consisting of columns or posts supporting a framework of beams and cross-rafters."
+  "teaser": "The pergola is an open garden structure consisting of columns or posts supporting a framework of beams and cross rafters."
  },
  {
   "id": "terrace",
@@ -4577,7 +4577,7 @@
    "literature"
   ],
   "difficultyScore": 2,
-  "phonetic": "BILT-in BOOK-kayss",
+  "phonetic": "BILT in BOOK kayss",
   "teaser": "Built-in bookcases represent the integration of furniture and architecture, transforming functional storage into spatial design."
  },
  {
@@ -4652,7 +4652,7 @@
    "decoration"
   ],
   "difficultyScore": 2,
-  "phonetic": "KROWN MOL-ding",
+  "phonetic": "KROWN MOL ding",
   "teaser": "Crown molding represents the interior application of classical cornice design principles, translating exterior architectural orders to domestic scale."
  },
  {
@@ -5049,7 +5049,7 @@
    "bells"
   ],
   "difficultyScore": 2,
-  "phonetic": "BELL TOW-er",
+  "phonetic": "BELL TOW er",
   "teaser": "Bell towers represent a distinctive architectural element combining functional, acoustic, structural, and symbolic requirements."
  },
  {
@@ -5216,8 +5216,8 @@
   "slug": "monolithic-church",
   "name": "Monolithic Church",
   "alternativeNames": [
-   "Rock-Cut Church",
-   "Rock-Hewn Church",
+   "Rock Cut Church",
+   "Rock Hewn Church",
    "Subtractive Architecture"
   ],
   "category": "RELIGIOUS",
@@ -5248,7 +5248,7 @@
    "african architecture"
   ],
   "difficultyScore": 4,
-  "phonetic": "mon-oh-LITH-ik CHURCH",
+  "phonetic": "mon oh LITH ik CHURCH",
   "teaser": "Monolithic churches represent a unique architectural paradigm where buildings are created entirely through excavation rather than construction."
  },
  {
@@ -5300,7 +5300,7 @@
   "alternativeNames": [
    "Ta",
    "Tah",
-   "Multi-tiered Tower"
+   "Multitiered Tower"
   ],
   "category": "RELIGIOUS",
   "subcategory": "east_asian",
@@ -5327,7 +5327,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "puh-GOH-duh",
-  "teaser": "The pagoda is a multi-tiered tower characteristic of East Asian architecture, evolving from Indian Buddhist stupas through Central Asian and Chinese transformations."
+  "teaser": "The pagoda is a multitiered tower characteristic of East Asian architecture, evolving from Indian Buddhist stupas through Central Asian and Chinese transformations."
  },
  {
   "id": "qibla-wall",
@@ -5372,7 +5372,7 @@
    "decorated"
   ],
   "difficultyScore": 3,
-  "phonetic": "KIB-lah WALL",
+  "phonetic": "KIB lah WALL",
   "teaser": "The qibla wall embodies the fundamental Islamic principle of directional prayer toward the Kaaba in Mecca, architecturally expressing theology through orientation and decoration."
  },
  {
@@ -5451,7 +5451,7 @@
   ],
   "difficultyScore": 4,
   "phonetic": "shih-KAR-uh",
-  "teaser": "The shikhara is the towering superstructure above a Hindu temple's inner sanctum, embodying the temple-as-mountain concept central to Hindu cosmology."
+  "teaser": "The shikhara is the towering superstructure above a Hindu temple's inner sanctum, embodying the temple as mountain concept central to Hindu cosmology."
  },
  {
   "id": "stupa",
@@ -5684,8 +5684,8 @@
    "french"
   ],
   "difficultyScore": 4,
-  "phonetic": "FLY-ing BUH-tris",
-  "teaser": "The flying buttress is a structural element consisting of an inclined bar or arch of masonry carried on a half-arch that extends from the upper part of a wall to a pier some distance away."
+  "phonetic": "FLY ing BUH tris",
+  "teaser": "The flying buttress is a structural element consisting of an inclined bar or arch of masonry carried on a half arch that extends from the upper part of a wall to a pier some distance away."
  },
  {
   "id": "gable",
@@ -5723,7 +5723,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "GAY-bul",
-  "teaser": "The gable represents the triangular wall section formed between the sloping edges of a dual-pitched roof."
+  "teaser": "The gable represents the triangular wall section formed between the sloping edges of a dual pitched roof."
  },
  {
   "id": "hip-roof",
@@ -5732,7 +5732,7 @@
   "alternativeNames": [
    "Hipped Roof",
    "Pavilion Roof (when pyramidal)",
-   "Four-Sided Roof"
+   "Four Sided Roof"
   ],
   "category": "ROOF",
   "subcategory": "roof_forms",
@@ -5811,7 +5811,7 @@
   "alternativeNames": [
    "French Roof",
    "Curb Roof",
-   "Gambrel Roof (when two-sided)"
+   "Gambrel Roof (when two sided)"
   ],
   "category": "ROOF",
   "subcategory": "roof_forms",
@@ -5840,7 +5840,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "man-SARD",
-  "teaser": "The mansard roof is a four-sided gambrel-style roof characterized by two distinct slopes on each side-a steep lower slope (often approaching vertical) and a shallower upper slope (sometimes nearly flat)."
+  "teaser": "The mansard roof is a four sided gambrel style roof characterized by two distinct slopes on each side a steep lower slope (often approaching vertical) and a shallower upper slope (sometimes nearly flat)."
  },
  {
   "id": "rafter",
@@ -5876,7 +5876,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "RAF-ter",
-  "teaser": "Rafters are inclined framing members that transfer roof loads — dead load (roofing materials), live load (snow, maintenance), and wind — to the building's walls or beams."
+  "teaser": "Rafters are inclined framing members that transfer roof loads, dead load (roofing materials), live load (snow, maintenance), and wind, to the building's walls or beams."
  },
  {
   "id": "ridgepole",
@@ -5923,7 +5923,7 @@
    "Art Deco Spandrel Panel",
    "Ornamental Spandrel",
    "Facade Panel",
-   "Inter-window Panel"
+   "Inter window Panel"
   ],
   "category": "FACADE",
   "subcategory": "wall_panel",
@@ -5952,7 +5952,7 @@
    "relief"
   ],
   "difficultyScore": 3,
-  "phonetic": "DEK-or-ay-tiv SPAN-drel",
+  "phonetic": "DEK or ay tiv SPAN drel",
   "teaser": "The decorative spandrel represents a key element in Art Deco facade composition, transforming a structural necessity into an ornamental opportunity."
  },
  {
@@ -5991,7 +5991,7 @@
    "massing"
   ],
   "difficultyScore": 3,
-  "phonetic": "SET-bak TOW-er",
+  "phonetic": "SET bak TOW er",
   "teaser": "The setback tower represents the architectural synthesis of regulatory necessity and aesthetic innovation."
  },
  {
@@ -6071,7 +6071,7 @@
    "1930s"
   ],
   "difficultyScore": 2,
-  "phonetic": "SUN-burst PAT-ern",
+  "phonetic": "SUN burst PAT ern",
   "teaser": "The sunburst pattern represents Art Deco's optimistic celebration of modernity and technological progress."
  },
  {
@@ -6150,7 +6150,7 @@
    "decoration"
   ],
   "difficultyScore": 2,
-  "phonetic": "ZIG-zag moh-TEEF",
+  "phonetic": "ZIG zag moh TEEF",
   "teaser": "The zigzag motif represents Art Deco's revolutionary break from classical ornament, replacing flowing curves with bold geometric angularity."
  },
  {
@@ -6189,7 +6189,7 @@
    "dynamic"
   ],
   "difficultyScore": 3,
-  "phonetic": "KURVD fuh-SAHD",
+  "phonetic": "KURVD fuh SAHD",
   "teaser": "The curved facade represents Art Nouveau's most dramatic architectural innovation, transforming static walls into dynamic sculptural surfaces."
  },
  {
@@ -6230,7 +6230,7 @@
    "cast-iron"
   ],
   "difficultyScore": 2,
-  "phonetic": "FLOR-ul EYE-urn-wurk",
+  "phonetic": "FLOR ul EYE urn wurk",
   "teaser": "Floral ironwork exemplifies Art Nouveau's synthesis of industrial materials and organic design, transforming structural iron from simple functional elements into elaborate botanical sculpture."
  },
  {
@@ -6268,8 +6268,8 @@
    "modular"
   ],
   "difficultyScore": 3,
-  "phonetic": "MET-roh EN-truhns",
-  "teaser": "Guimard's Paris Metro entrances (1900-1913) demonstrate Art Nouveau's application to modern urban infrastructure, synthesizing artistic vision, engineering efficiency, and mass production."
+  "phonetic": "MET roh EN truhns",
+  "teaser": "Guimard's Paris Metro entrances (1900 to 1913) demonstrate Art Nouveau's application to modern urban infrastructure, synthesizing artistic vision, engineering efficiency, and mass production."
  },
  {
   "id": "organic-ornament",
@@ -6311,7 +6311,7 @@
    "guimard"
   ],
   "difficultyScore": 2,
-  "phonetic": "or-GAN-ik OR-nuh-muhnt",
+  "phonetic": "or GAN ik OR nuh muhnt",
   "teaser": "Organic ornament represents Art Nouveau's fundamental aesthetic principle: deriving decorative forms from direct observation of nature rather than historical precedent."
  },
  {
@@ -6352,7 +6352,7 @@
    "copper-foil"
   ],
   "difficultyScore": 3,
-  "phonetic": "STAYND GLAS noo-VOH",
+  "phonetic": "STAYND GLAS noo VOH",
   "teaser": "Art Nouveau stained glass represents both technical innovation and aesthetic transformation in glass art."
  },
  {
@@ -6392,8 +6392,8 @@
    "line"
   ],
   "difficultyScore": 2,
-  "phonetic": "WIP-lash KURV",
-  "teaser": "The whiplash curve represents Art Nouveau's fundamental break from classical geometric ornament, embodying the movement's philosophy of organic, nature-inspired design."
+  "phonetic": "WIP lash KURV",
+  "teaser": "The whiplash curve represents Art Nouveau's fundamental break from classical geometric ornament, embodying the movement's philosophy of organic, nature inspired design."
  },
  {
   "id": "beton-brut",
@@ -6401,7 +6401,7 @@
   "name": "Béton Brut",
   "alternativeNames": [
    "Raw Concrete",
-   "Board-Marked Concrete",
+   "Board Marked Concrete",
    "Unfinished Concrete"
   ],
   "category": "FACADE",
@@ -6426,7 +6426,7 @@
    "modernism"
   ],
   "difficultyScore": 2,
-  "phonetic": "bay-TOHN BROO",
+  "phonetic": "bay TOHN BROO",
   "teaser": "Béton brut is raw, unfinished concrete left intentionally exposed as both structure and finish."
  },
  {
@@ -6460,8 +6460,8 @@
    "hammered"
   ],
   "difficultyScore": 3,
-  "phonetic": "BUSH-ham-erd kon-KREET",
-  "teaser": "Bush-hammered concrete involves mechanically striking cured concrete with a pneumatic or manual bush hammer, creating a controlled roughened surface by fracturing and removing the cement paste to expose aggregate."
+  "phonetic": "BUSH ham erd kon KREET",
+  "teaser": "Bush hammered concrete involves mechanically striking cured concrete with a pneumatic or manual bush hammer, creating a controlled roughened surface by fracturing and removing the cement paste to expose aggregate."
  },
  {
   "id": "deep-window-recess",
@@ -6495,8 +6495,8 @@
    "fortress"
   ],
   "difficultyScore": 2,
-  "phonetic": "DEEP WIN-doh ree-SES",
-  "teaser": "Deep window recesses in Brutalist architecture result from genuinely thick structural walls (often 50-100cm) combined with windows set back from the facade plane."
+  "phonetic": "DEEP WIN doh ree SES",
+  "teaser": "Deep window recesses in Brutalist architecture result from genuinely thick structural walls (often 50 to 100cm) combined with windows set back from the facade plane."
  },
  {
   "id": "exposed-service-tower",
@@ -6530,7 +6530,7 @@
    "goldfinger"
   ],
   "difficultyScore": 3,
-  "phonetic": "eks-POHZD SUR-vis TOW-er",
+  "phonetic": "eks POHZD SUR vis TOW er",
   "teaser": "Exposed service towers embody Brutalism's principle of \"honest\" functional expression, separating \"served\" spaces (living/working areas) from \"servant\" spaces (circulation and services) into distinct formal elements."
  },
  {
@@ -6564,7 +6564,7 @@
    "gravity-defying"
   ],
   "difficultyScore": 3,
-  "phonetic": "MAS-iv KAN-til-ee-ver",
+  "phonetic": "MAS iv KAN til ee ver",
   "teaser": "Massive cantilevers in Brutalist architecture are heavy concrete elements extending beyond their vertical support, relying on tensile reinforcement and structural depth to resist bending moments."
  },
  {
@@ -6599,8 +6599,8 @@
    "monumental"
   ],
   "difficultyScore": 3,
-  "phonetic": "SKULP-chur-al STAIR-kase",
-  "teaser": "Sculptural staircases represent Brutalism's celebration of concrete as a plastic, formable material capable of creating complex three-dimensional geometries."
+  "phonetic": "SKULP chur al STAIR kase",
+  "teaser": "Sculptural staircases represent Brutalism's celebration of concrete as a plastic, formable material capable of creating complex three dimensional geometries."
  },
  {
   "id": "diagrid-structure",
@@ -6639,15 +6639,15 @@
    "grid"
   ],
   "difficultyScore": 4,
-  "phonetic": "DY-uh-grid STRUK-chur",
-  "teaser": "The diagrid system consists of diagonal members typically arranged at 60-75 degree angles, forming triangulated modules that provide structural rigidity through geometry rather than requiring extensive internal bracing."
+  "phonetic": "DY uh grid STRUK chur",
+  "teaser": "The diagrid system consists of diagonal members typically arranged at 60 to 75 degree angles, forming triangulated modules that provide structural rigidity through geometry rather than requiring extensive internal bra…"
  },
  {
   "id": "double-skin-facade",
   "slug": "double-skin-facade",
   "name": "Double-Skin Facade",
   "alternativeNames": [
-   "Twin-Wall Facade",
+   "Twin Wall Facade",
    "Climate Facade",
    "Ventilated Facade",
    "Double Envelope"
@@ -6677,7 +6677,7 @@
    "green-building"
   ],
   "difficultyScore": 4,
-  "phonetic": "DUH-bul SKIN fuh-SAHD",
+  "phonetic": "DUH bul SKIN fuh SAHD",
   "teaser": "The double-skin facade system comprises an outer skin (typically single glazing), a ventilated cavity with integrated shading devices, and an inner skin (usually insulated glazing)."
  },
  {
@@ -6687,7 +6687,7 @@
   "alternativeNames": [
    "ETFE Pillow",
    "Pneumatic ETFE",
-   "Air-Inflated Panel",
+   "Air Inflated Panel",
    "Foil Cushion",
    "ETFE Bubble"
   ],
@@ -6717,7 +6717,7 @@
    "foil"
   ],
   "difficultyScore": 3,
-  "phonetic": "EE-tee-eff-EE KUSH-un",
+  "phonetic": "EE tee eff EE KUSH un",
   "teaser": "ETFE cushion systems consist of aluminum frames supporting pneumatically inflated multilayer foil pillows."
  },
  {
@@ -6767,7 +6767,7 @@
   "name": "Mass Timber",
   "alternativeNames": [
    "CLT",
-   "Cross-Laminated Timber",
+   "Cross Laminated Timber",
    "Glulam",
    "Laminated Wood",
    "Engineered Timber"
@@ -6799,8 +6799,8 @@
    "structure"
   ],
   "difficultyScore": 3,
-  "phonetic": "MASS TIM-ber",
-  "teaser": "Mass timber construction uses engineered wood products including CLT (cross-laminated timber panels, typically 3-7 layers, 60-300mm thick) and glulam beams."
+  "phonetic": "MASS TIM ber",
+  "teaser": "Mass timber construction uses engineered wood products including CLT (cross laminated timber panels, typically 3 to 7 layers, 60 to 300mm thick) and glulam beams."
  },
  {
   "id": "parametric-facade",
@@ -6837,7 +6837,7 @@
    "generative"
   ],
   "difficultyScore": 4,
-  "phonetic": "par-uh-MET-rik fuh-SAHD",
+  "phonetic": "par uh MET rik fuh SAHD",
   "teaser": "Parametric design uses computational algorithms to generate building facades based on multiple variables."
  },
  {
@@ -6875,8 +6875,8 @@
    "foster"
   ],
   "difficultyScore": 3,
-  "phonetic": "eks-POHZD STRUK-chur",
-  "teaser": "Exposed structure embodies the High-Tech principle of structural honesty-making visible the engineering systems that support the building."
+  "phonetic": "eks POHZD STRUK chur",
+  "teaser": "Exposed structure embodies the High Tech principle of structural honesty making visible the engineering systems that support the building."
  },
  {
   "id": "external-ductwork",
@@ -6913,8 +6913,8 @@
    "color-coded"
   ],
   "difficultyScore": 3,
-  "phonetic": "eks-TUR-nul DUKT-wurk",
-  "teaser": "External servicing represents a core High-Tech strategy: separating served spaces from servant spaces by externalizing mechanical systems."
+  "phonetic": "eks TUR nul DUKT wurk",
+  "teaser": "External servicing represents a core High Tech strategy: separating served spaces from servant spaces by externalizing mechanical systems."
  },
  {
   "id": "gerberette",
@@ -6988,7 +6988,7 @@
    "lloyds"
   ],
   "difficultyScore": 2,
-  "phonetic": "GLAS EL-uh-vay-tor",
+  "phonetic": "GLAS EL uh vay tor",
   "teaser": "Glass elevator systems externalize vertical circulation, serving both functional and symbolic purposes."
  },
  {
@@ -6997,7 +6997,7 @@
   "name": "Space Frame",
   "alternativeNames": [
    "Space Truss",
-   "Three-Dimensional Truss",
+   "Three Dimensional Truss",
    "Lattice Structure",
    "Geodesic Frame"
   ],
@@ -7027,7 +7027,7 @@
   ],
   "difficultyScore": 4,
   "phonetic": "SPAYSS FRAYM",
-  "teaser": "Space frame systems achieve exceptional strength-to-weight ratios through three-dimensional triangulation."
+  "teaser": "Space frame systems achieve exceptional strength to weight ratios through three dimensional triangulation."
  },
  {
   "id": "tension-cable",
@@ -7065,7 +7065,7 @@
    "otto"
   ],
   "difficultyScore": 4,
-  "phonetic": "TEN-shun KAY-bul",
+  "phonetic": "TEN shun KAY bul",
   "teaser": "Tension cable structures exploit steel's exceptional tensile strength to create efficient long-span systems."
  },
  {
@@ -7107,7 +7107,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "breez-so-LAY",
-  "teaser": "Brise-soleil represent a climate-responsive architectural element developed as Modern architecture spread to tropical and subtropical regions."
+  "teaser": "Brise soleil represent a climate responsive architectural element developed as Modern architecture spread to tropical and subtropical regions."
  },
  {
   "id": "curtain-wall-modern",
@@ -7116,7 +7116,7 @@
   "alternativeNames": [
    "Glass Curtain Wall",
    "Metal and Glass Facade",
-   "Non-load-bearing Wall"
+   "Nonload bearing Wall"
   ],
   "category": "FACADE",
   "subcategory": "modernist_systems",
@@ -7145,7 +7145,7 @@
    "corporate"
   ],
   "difficultyScore": 2,
-  "phonetic": "KUR-tin WAWL",
+  "phonetic": "KUR tin WAWL",
   "teaser": "Curtain wall systems represent a fundamental innovation of Modern architecture, separating the building's structural and enclosure functions."
  },
  {
@@ -7153,10 +7153,10 @@
   "slug": "double-height-space",
   "name": "Double-Height Space",
   "alternativeNames": [
-   "Two-Story Space",
+   "Two Story Space",
    "Void Space",
    "Vertical Volume",
-   "Double-Height Room"
+   "Double Height Room"
   ],
   "category": "INTERIOR",
   "subcategory": "modernist_spatial",
@@ -7184,8 +7184,8 @@
    "spatial"
   ],
   "difficultyScore": 2,
-  "phonetic": "DUB-ul HITE SPAYS",
-  "teaser": "Double-height spaces emerged as a key strategy in Modern architecture, enabled by structural frames that freed floor plans from load-bearing wall constraints."
+  "phonetic": "DUB ul HITE SPAYS",
+  "teaser": "Double height spaces emerged as a key strategy in Modern architecture, enabled by structural frames that freed floor plans from load bearing wall constraints."
  },
  {
   "id": "free-plan",
@@ -7232,7 +7232,7 @@
   "alternativeNames": [
    "Pilotis",
    "Stilts",
-   "Ground-level Columns"
+   "Ground level Columns"
   ],
   "category": "STRUCTURAL",
   "subcategory": "modernist_principles",
@@ -7297,7 +7297,7 @@
    "spatial sequence"
   ],
   "difficultyScore": 2,
-  "phonetic": "RAMP sir-kyoo-LAY-shun",
+  "phonetic": "RAMP sir kyoo LAY shun",
   "teaser": "The architectural ramp represents a Modern reinterpretation of circulation as experiential journey rather than merely functional connection."
  },
  {
@@ -7334,7 +7334,7 @@
    "continuous glazing"
   ],
   "difficultyScore": 2,
-  "phonetic": "RIB-un WIN-doh",
+  "phonetic": "RIB un WIN doh",
   "teaser": "The ribbon window emerged as a direct consequence of reinforced concrete and steel frame construction, which transferred structural loads to internal columns rather than exterior walls."
  },
  {
@@ -7374,7 +7374,7 @@
    "flat roof"
   ],
   "difficultyScore": 2,
-  "phonetic": "ROOF GAR-den",
+  "phonetic": "ROOF GAR den",
   "teaser": "The modernist roof garden emerged from the functional possibilities of reinforced concrete flat roofs, which could support soil and vegetation unlike traditional pitched roofs."
  },
  {
@@ -7382,7 +7382,7 @@
   "slug": "adobe",
   "name": "Adobe",
   "alternativeNames": [
-   "Sun-Dried Brick",
+   "Sun Dried Brick",
    "Mud Brick",
    "Adobe Brick"
   ],
@@ -7455,7 +7455,7 @@
    "rustic"
   ],
   "difficultyScore": 2,
-  "phonetic": "LOG KAB-in",
+  "phonetic": "LOG KAB in",
   "teaser": "Log construction represents a sophisticated timber building tradition adapted to forested regions with cold climates."
  },
  {
@@ -7616,7 +7616,7 @@
    "unesco"
   ],
   "difficultyScore": 3,
-  "phonetic": "TROO-loh (plural: TROO-lee)",
+  "phonetic": "TROO loh (plural: TROO lee)",
   "teaser": "Trulli represent a distinctive Mediterranean vernacular architecture employing sophisticated dry stone corbelling technique."
  },
  {
@@ -7697,7 +7697,7 @@
   ],
   "difficultyScore": 3,
   "phonetic": "YURT (or GAIR in Mongolian)",
-  "teaser": "Yurt architecture represents a sophisticated solution to nomadic pastoral requirements - portability, durability, thermal performance, and structural stability across extreme environments."
+  "teaser": "Yurt architecture represents a sophisticated solution to nomadic pastoral requirements, portability, durability, thermal performance, and structural stability across extreme environments."
  },
  {
   "id": "herringbone-brick-pattern",
@@ -7706,7 +7706,7 @@
   "alternativeNames": [
    "Spina di Pesce",
    "Fish Spine Pattern",
-   "Self-Supporting Masonry",
+   "Self Supporting Masonry",
    "Diagonal Brick Laying"
   ],
   "category": "STRUCTURAL",
@@ -7736,7 +7736,7 @@
    "italy"
   ],
   "difficultyScore": 5,
-  "phonetic": "HAIR-ing-bone BRIK PAT-ern",
+  "phonetic": "HAIR ing bone BRIK PAT ern",
   "teaser": "The herringbone brick pattern represents a revolutionary construction innovation solving specific structural and practical challenges."
  },
  {
@@ -7850,8 +7850,8 @@
    "processional"
   ],
   "difficultyScore": 3,
-  "phonetic": "TRIP-ul STEPT PLAT-form",
-  "teaser": "Triple-stepped platforms represent an architectural element combining practical engineering with ceremonial significance."
+  "phonetic": "TRIP ul STEPT PLAT form",
+  "teaser": "Triple stepped platforms represent an architectural element combining practical engineering with ceremonial significance."
  },
  {
   "id": "diagonal-bracing",
@@ -7860,7 +7860,7 @@
   "alternativeNames": [
    "Single Diagonal Brace",
    "Diagonal Strut",
-   "Lean-To Brace"
+   "Lean To Brace"
   ],
   "category": "STRUCTURAL",
   "subcategory": "bracing_systems",
@@ -7889,8 +7889,8 @@
    "compression"
   ],
   "difficultyScore": 2,
-  "phonetic": "dy-AG-uh-nul BRAY-sing",
-  "teaser": "Diagonal bracing is a fundamental lateral force-resisting system where a single member spans diagonally across a structural bay."
+  "phonetic": "dy AG uh nul BRAY sing",
+  "teaser": "Diagonal bracing is a fundamental lateral force resisting system where a single member spans diagonally across a structural bay."
  },
  {
   "id": "x-bracing",
@@ -7898,7 +7898,7 @@
   "name": "X-Bracing",
   "alternativeNames": [
    "Cross Bracing",
-   "Tension-Only X-Brace",
+   "Tension Only X Brace",
    "Diagonal Cross Bracing"
   ],
   "category": "STRUCTURAL",
@@ -7926,17 +7926,17 @@
    "earthquake"
   ],
   "difficultyScore": 2,
-  "phonetic": "EKS BRAY-sing",
-  "teaser": "X-bracing provides bi-directional lateral resistance by employing two diagonal members that intersect at the bay center."
+  "phonetic": "EKS BRAY sing",
+  "teaser": "X bracing provides bi directional lateral resistance by employing two diagonal members that intersect at the bay center."
  },
  {
   "id": "chevron-bracing",
   "slug": "chevron-bracing",
   "name": "Chevron Bracing",
   "alternativeNames": [
-   "Inverted V-Bracing",
+   "Inverted V Bracing",
    "V-Bracing",
-   "K-Bracing (incorrectly)"
+   "K Bracing (incorrectly)"
   ],
   "category": "STRUCTURAL",
   "subcategory": "bracing_systems",
@@ -7960,8 +7960,8 @@
    "commercial"
   ],
   "difficultyScore": 3,
-  "phonetic": "SHEV-ron BRAY-sing",
-  "teaser": "Chevron bracing (inverted V-bracing) provides lateral resistance while maintaining accessibility at the lower part of the frame."
+  "phonetic": "SHEV ron BRAY sing",
+  "teaser": "Chevron bracing (inverted V bracing) provides lateral resistance while maintaining accessibility at the lower part of the frame."
  },
  {
   "id": "pratt-truss",
@@ -8032,7 +8032,7 @@
    "soil"
   ],
   "difficultyScore": 2,
-  "phonetic": "SPRED FOOT-ing",
+  "phonetic": "SPRED FOOT ing",
   "teaser": "Spread footings are shallow foundations that distribute column loads to the soil over an enlarged area."
  },
  {
@@ -8070,7 +8070,7 @@
   ],
   "difficultyScore": 1,
   "phonetic": "DED LOHD",
-  "teaser": "Dead loads are permanent gravity loads from the self-weight of structural and non-structural components."
+  "teaser": "Dead loads are permanent gravity loads from the self weight of structural and nonstructural components."
  },
  {
   "id": "aqueduct",
@@ -8229,7 +8229,7 @@
    "medieval"
   ],
   "difficultyScore": 2,
-  "phonetic": "SIT-ee GAYT",
+  "phonetic": "SIT ee GAYT",
   "teaser": "The city gate is a controlled passage through fortification walls, combining defensive, administrative, and symbolic functions."
  },
  {
@@ -8268,8 +8268,8 @@
    "horology"
   ],
   "difficultyScore": 2,
-  "phonetic": "KLOK TOW-er",
-  "teaser": "The clock tower is a vertical structure featuring public-facing clock dials, typically incorporating bell-striking mechanisms and observation platforms."
+  "phonetic": "KLOK TOW er",
+  "teaser": "The clock tower is a vertical structure featuring public facing clock dials, typically incorporating bell striking mechanisms and observation platforms."
  },
  {
   "id": "colonnade",
@@ -8345,7 +8345,7 @@
    "urban planning"
   ],
   "difficultyScore": 3,
-  "phonetic": "eks-kuh-VAY-shun TRENCH",
+  "phonetic": "eks kuh VAY shun TRENCH",
   "teaser": "Excavation trenches represent essential infrastructure for subtractive architecture, serving multiple critical functions simultaneously."
  },
  {
@@ -8354,7 +8354,7 @@
   "name": "Imperial Gate / Bâb-ı Hümâyûn",
   "alternativeNames": [
    "Gate of the Sultan",
-   "Bab-i Humayun",
+   "Bab i Humayun",
    "Imperial Entrance"
   ],
   "category": "URBAN",
@@ -8370,7 +8370,7 @@
   ],
   "searchTags": [
    "imperial gate",
-   "bab-i humayun",
+   "bab i humayun",
    "topkapi",
    "ottoman",
    "istanbul",
@@ -8383,7 +8383,7 @@
    "ottoman empire"
   ],
   "difficultyScore": 3,
-  "phonetic": "BAB-uh hew-my-YOON",
+  "phonetic": "BAB uh hew my YOON",
   "teaser": "The Imperial Gate represents Ottoman architectural vocabulary for monumental entrances combining functional requirements with symbolic expression."
  },
  {
@@ -8422,7 +8422,7 @@
    "istanbul"
   ],
   "difficultyScore": 4,
-  "phonetic": "LAY-erd KORT-yard SIS-tem",
+  "phonetic": "LAY erd KORT yard SIS tem",
   "teaser": "Layered courtyard systems represent a distinctive palace organization principle contrasting with European monolithic palace designs."
  },
  {
@@ -8462,8 +8462,8 @@
    "urban"
   ],
   "difficultyScore": 2,
-  "phonetic": "MAR-kit HAWL",
-  "teaser": "The market hall is an enclosed or semi-enclosed structure providing covered trading space organized around circulation aisles and vendor stalls."
+  "phonetic": "MAR kit HAWL",
+  "teaser": "The market hall is an enclosed or semienclosed structure providing covered trading space organized around circulation aisles and vendor stalls."
  },
  {
   "id": "obelisk",
@@ -8502,7 +8502,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "OB-uh-lisk",
-  "teaser": "The obelisk is a monolithic or constructed tower with square or rectangular cross-section, tapering sides, and pyramidal apex (pyramidion)."
+  "teaser": "The obelisk is a monolithic or constructed tower with square or rectangular cross section, tapering sides, and pyramidal apex (pyramidion)."
  },
  {
   "id": "plaza",
@@ -8582,7 +8582,7 @@
    "classical"
   ],
   "difficultyScore": 2,
-  "phonetic": "try-UM-ful ARCH",
+  "phonetic": "try UM ful ARCH",
   "teaser": "The triumphal arch is a monumental structure featuring one or more arched openings, typically adorned with sculptural reliefs, inscriptions, and attic stories crowned with quadriga (chariot) sculptures."
  },
  {
@@ -8619,7 +8619,7 @@
    "structural"
   ],
   "difficultyScore": 2,
-  "phonetic": "BAR-el vawlt",
+  "phonetic": "BAR el vawlt",
   "teaser": "The barrel vault, or tunnel vault, is a continuous semicircular vault extending along a single axis."
  },
  {
@@ -8684,7 +8684,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "groyn vawlt",
-  "teaser": "The groin vault results from the intersection of two barrel vaults at right angles, creating X-shaped ridges (groins) on the ceiling."
+  "teaser": "The groin vault results from the intersection of two barrel vaults at right angles, creating X shaped ridges (groins) on the ceiling."
  },
  {
   "id": "rib-vault",
@@ -8804,7 +8804,7 @@
   "name": "Curtain Wall",
   "alternativeNames": [
    "Glass Wall",
-   "Non-Load-Bearing Wall",
+   "Non Load Bearing Wall",
    "Glazed Facade",
    "Skin"
   ],
@@ -8831,7 +8831,7 @@
    "non-structural"
   ],
   "difficultyScore": 3,
-  "phonetic": "KUR-tin WAWL",
+  "phonetic": "KUR tin WAWL",
   "teaser": "The curtain wall system separates the building's structure from its enclosure."
  },
  {
@@ -8873,7 +8873,7 @@
   ],
   "difficultyScore": 2,
   "phonetic": "DAY-doh",
-  "teaser": "The dado represents the systematic tripartite division of interior walls, analogous to the base-shaft-capital organization of classical columns."
+  "teaser": "The dado represents the systematic tripartite division of interior walls, analogous to the base shaft capital organization of classical columns."
  },
  {
   "id": "masonry",
@@ -8987,7 +8987,7 @@
    "edge"
   ],
   "difficultyScore": 2,
-  "phonetic": "PAIR-uh-pet or PAIR-uh-pit",
+  "phonetic": "PAIR uh pet or PAIR uh pit",
   "teaser": "Architectural parapets serve multiple functions: life safety (guardrail for roof access), fire separation (party walls between buildings), equipment screening, and architectural expression."
  },
  {
@@ -9066,7 +9066,7 @@
    "joinery"
   ],
   "difficultyScore": 2,
-  "phonetic": "WAYNE-skaht or WAYNE-skut",
+  "phonetic": "WAYNE skaht or WAYNE skut",
   "teaser": "Wainscot design integrates panel construction, proportional relationships, and interior character."
  },
  {
@@ -9074,7 +9074,7 @@
   "slug": "casement-window",
   "name": "Casement Window",
   "alternativeNames": [
-   "Side-Hung Window",
+   "Side Hung Window",
    "Hinged Window",
    "French Window"
   ],
@@ -9108,7 +9108,7 @@
    "ventilation"
   ],
   "difficultyScore": 2,
-  "phonetic": "KAYSS-ment WIN-doh",
+  "phonetic": "KAYSS ment WIN doh",
   "teaser": "The casement window represents one of the oldest and most enduring window types, characterized by a hinged sash that pivots from the vertical edge to swing open."
  },
  {
@@ -9199,7 +9199,7 @@
   "slug": "lunette",
   "name": "Lunette",
   "alternativeNames": [
-   "Half-Moon Window",
+   "Half Moon Window",
    "Semicircular Window",
    "Lunette Window",
    "Fanlight"
@@ -9315,7 +9315,7 @@
    "victorian"
   ],
   "difficultyScore": 3,
-  "phonetic": "OR-ee-el WIN-doh",
+  "phonetic": "OR ee el WIN doh",
   "teaser": "The oriel window is a distinctive architectural feature consisting of a windowed projection extending from an upper story wall, typically supported by corbels, brackets, or cantilevered construction."
  },
  {
@@ -9359,8 +9359,8 @@
    "jefferson"
   ],
   "difficultyScore": 2,
-  "phonetic": "puh-LAY-dee-an WIN-doh",
-  "teaser": "The Palladian window features a tripartite composition: a central arched opening (typically semicircular) flanked by two narrower trabeated (flat-topped) openings, with the divisions marked by columns, pilasters, or p…"
+  "phonetic": "puh LAY dee an WIN doh",
+  "teaser": "The Palladian window features a tripartite composition: a central arched opening (typically semicircular) flanked by two narrower trabeated (flat topped) openings, with the divisions marked by columns, pilasters, or p…"
  },
  {
   "id": "rose-window",
@@ -9398,7 +9398,7 @@
    "radiating"
   ],
   "difficultyScore": 2,
-  "phonetic": "ROHZ WIN-doh",
+  "phonetic": "ROHZ WIN doh",
   "teaser": "The rose window represents the pinnacle of Gothic architectural and artistic achievement, combining engineering prowess with religious symbolism."
  },
  {
@@ -9409,7 +9409,7 @@
    "Sliding Sash",
    "Box Sash",
    "Hung Sash",
-   "Double-Hung Window"
+   "Double Hung Window"
   ],
   "category": "WINDOW",
   "subcategory": "operable_windows",
@@ -9438,7 +9438,7 @@
    "traditional"
   ],
   "difficultyScore": 2,
-  "phonetic": "SASH WIN-doh",
+  "phonetic": "SASH WIN doh",
   "teaser": "The sash window represents a significant development in window technology, becoming the standard operable window type in Anglo-American architecture from the late 17th through the 19th centuries."
  },
  {
@@ -9483,7 +9483,7 @@
    "persienne"
   ],
   "difficultyScore": 2,
-  "phonetic": "WIN-doh SHUT-er",
+  "phonetic": "WIN doh SHUT er",
   "teaser": "Window shutters represent a functional architectural element addressing climate control, security, and aesthetics across diverse regional traditions."
  },
  {

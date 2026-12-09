@@ -13,7 +13,7 @@ const expansion: ModuleExpansion = {
 <p>Hi, I am Myco, a tiny fungus who lives in the soil! You cannot see me very well, because I am made of threads thinner than a hair. But I have a very important job. I help plants get the food and water they need, and the plants help me back. We are best friends who live together underground!</p>
 
 <h3>What Is a Fungus?</h3>
-<p>Mushrooms are one kind of fungus. But most of a fungus lives hidden in the soil as long, skinny threads. These threads spread out through the dirt like a giant spider web. Some fungi make friends with plant roots. Scientists call these friendly fungi <em>mycorrhizal fungi</em>. It is a big word, so you can say "my-co-RYE-zal."</p>
+<p>Mushrooms are one kind of fungus. But most of a fungus lives hidden in the soil as long, skinny threads. These threads spread out through the dirt like a giant spider web. Some fungi make friends with plant roots. Scientists call these friendly fungi <em>mycorrhizal fungi</em>. It is a big word, so you can say "my co RYE zal."</p>
 <ul>
 <li><strong>Fungus:</strong> a living thing, like a mushroom or mold, that is not a plant or an animal</li>
 <li><strong>Root:</strong> the part of a plant that grows under the ground and drinks water</li>
@@ -40,7 +40,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Try It Yourself</h3>
-<p>Next time you are in a forest or a garden with a grown-up, gently lift a pile of old leaves. You might see thin white threads underneath. Those could be fungi hard at work! Remember to put the leaves back to keep them cozy.</p>
+<p>Next time you are in a forest or a garden with a grown up, gently lift a pile of old leaves. You might see thin white threads underneath. Those could be fungi hard at work! Remember to put the leaves back to keep them cozy.</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Mycorrhizae: Partnerships Between Roots and Fungi</h2>
@@ -70,7 +70,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Type</th><th>Where the fungus grows</th><th>Common partners</th></tr></thead>
 <tbody>
-<tr><td>Arbuscular mycorrhizae</td><td>Inside root cells, forming tiny tree-shaped structures</td><td>Most crops, grasses, vegetables and many trees</td></tr>
+<tr><td>Arbuscular mycorrhizae</td><td>Inside root cells, forming tiny tree shaped structures</td><td>Most crops, grasses, vegetables and many trees</td></tr>
 <tr><td>Ectomycorrhizae</td><td>Around the outside of roots, like a sleeve</td><td>Many forest trees such as pines and oaks</td></tr>
 </tbody>
 </table>
@@ -111,7 +111,7 @@ const expansion: ModuleExpansion = {
 </table>
 <p>The key mechanism is reach. Phosphorus moves very slowly in soil, so roots quickly use up the phosphorus right next to them, creating a depletion zone. Hyphae are far thinner than roots and extend well beyond that zone, exploring a much larger soil volume for a fraction of the carbon cost of growing more roots.</p>
 
-<h3>Trade-offs and Context</h3>
+<h3>Trade offs and Context</h3>
 <p>The partnership is not always a good deal for the plant. When soil phosphorus is very high, the carbon a plant spends on its fungi may outweigh what it gets back, and plants often reduce colonization. In poor or dry soils, the benefit is usually much larger. Ecologists describe the relationship as a continuum from mutualism toward mild parasitism depending on conditions.</p>
 
 <h3>Mycorrhizae and Soil Structure</h3>
@@ -120,24 +120,24 @@ const expansion: ModuleExpansion = {
 <h3>Farming for Fungi</h3>
 <ol>
 <li><strong>Reduce tillage</strong> so hyphal networks stay intact between crops.</li>
-<li><strong>Keep living roots</strong> in the soil year-round with cover crops, so fungi always have a host.</li>
-<li><strong>Diversify rotations</strong> and limit long runs of non-host crops such as brassicas.</li>
+<li><strong>Keep living roots</strong> in the soil year round with cover crops, so fungi always have a host.</li>
+<li><strong>Diversify rotations</strong> and limit long runs of nonhost crops such as brassicas.</li>
 <li><strong>Match fertilizer to need</strong>, avoiding heavy phosphorus applications that suppress colonization.</li>
 <li><strong>Avoid long bare fallows</strong>, which can leave the next crop poorly colonized.</li>
 </ol>
 `,
         UNDERGRADUATE: `
 <h2>Mycorrhizal Diversity and Agricultural Management</h2>
-<p>Mycorrhizal symbioses are a lever for reducing fertilizer dependence and improving resilience, but managing them on farms requires understanding their diversity, their context-dependent costs and benefits, and the limits of products sold to boost them. This lesson frames mycorrhizae as a managed ecosystem service rather than a simple input.</p>
+<p>Mycorrhizal symbioses are a lever for reducing fertilizer dependence and improving resilience, but managing them on farms requires understanding their diversity, their context dependent costs and benefits, and the limits of products sold to boost them. This lesson frames mycorrhizae as a managed ecosystem service rather than a simple input.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Mycorrhizal dependency:</strong> the degree to which a plant species needs the symbiosis to reach normal growth at a given nutrient level</li>
-<li><strong>Mycorrhizal responsiveness:</strong> the measured growth difference between colonized and non-colonized plants under specific conditions</li>
+<li><strong>Mycorrhizal responsiveness:</strong> the measured growth difference between colonized and noncolonized plants under specific conditions</li>
 <li><strong>Inoculum potential:</strong> the capacity of a soil to colonize new roots, based on spores, hyphae and colonized root fragments</li>
 <li><strong>Obligate biotroph:</strong> an organism that can only grow by obtaining carbon from a living host, as AM fungi do</li>
-<li><strong>Non-host crop:</strong> a plant species that does not form mycorrhizae, such as most brassicas and beets</li>
-<li><strong>Glomalin-related soil protein:</strong> a soil protein fraction associated with AM fungi and often used as an indicator of aggregate stability</li>
+<li><strong>Nonhost crop:</strong> a plant species that does not form mycorrhizae, such as most brassicas and beets</li>
+<li><strong>Glomalin related soil protein:</strong> a soil protein fraction associated with AM fungi and often used as an indicator of aggregate stability</li>
 </ul>
 
 <h3>Diversity Matters</h3>
@@ -147,9 +147,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Practice</th><th>Typical effect</th><th>Mechanism</th></tr></thead>
 <tbody>
-<tr><td>Intensive tillage</td><td>Lower early-season colonization</td><td>Breaks hyphal networks and dilutes propagules</td></tr>
+<tr><td>Intensive tillage</td><td>Lower early season colonization</td><td>Breaks hyphal networks and dilutes propagules</td></tr>
 <tr><td>Long bare fallow</td><td>Poor colonization of following crop</td><td>Propagules decline without a host</td></tr>
-<tr><td>Non-host crop in rotation</td><td>Reduced inoculum for next crop</td><td>No carbon supply to sustain fungi</td></tr>
+<tr><td>Nonhost crop in rotation</td><td>Reduced inoculum for next crop</td><td>No carbon supply to sustain fungi</td></tr>
 <tr><td>High soluble phosphorus</td><td>Suppressed colonization</td><td>Plants reduce carbon allocation when nutrients are abundant</td></tr>
 <tr><td>Diverse cover crops</td><td>Higher inoculum potential</td><td>Continuous living hosts maintain networks</td></tr>
 <tr><td>Some fungicides</td><td>Variable, sometimes negative</td><td>Direct toxicity depends on the compound</td></tr>
@@ -157,7 +157,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Inoculation: Promise and Caution</h3>
-<p>Commercial inoculants contain spores or colonized root material of selected AM species. Results in field trials are inconsistent. Benefits are most likely where native inoculum is depleted, such as on eroded soils, mine reclamation sites, after long fallows or in soilless nursery media. In many working agricultural soils, native fungi are already present and inoculation adds little. Quality control is also a concern because AM fungi cannot be grown in pure culture without a host, and product viability varies. Introducing non-native strains raises ecological questions about displacing local communities.</p>
+<p>Commercial inoculants contain spores or colonized root material of selected AM species. Results in field trials are inconsistent. Benefits are most likely where native inoculum is depleted, such as on eroded soils, mine reclamation sites, after long fallows or in soilless nursery media. In many working agricultural soils, native fungi are already present and inoculation adds little. Quality control is also a concern because AM fungi cannot be grown in pure culture without a host, and product viability varies. Introducing nonnative strains raises ecological questions about displacing local communities.</p>
 
 <h3>Thinking Quantitatively</h3>
 <p>Plants allocate a meaningful share of their photosynthate to mycorrhizal partners. Whether that is a good investment depends on the marginal return: in low-phosphorus soils, a small carbon cost can yield a large increase in nutrient uptake; in high-phosphorus soils, the same cost may yield little. Field decisions should therefore compare the cost of fertilizer against the yield response with and without management that favors fungi, rather than assuming the symbiosis is always beneficial.</p>
@@ -165,7 +165,7 @@ const expansion: ModuleExpansion = {
 <h3>An Applied Checklist</h3>
 <ol>
 <li>Assess soil phosphorus and avoid applying more than the crop needs.</li>
-<li>Review the rotation for long fallows or consecutive non-host crops.</li>
+<li>Review the rotation for long fallows or consecutive nonhost crops.</li>
 <li>Add cover crops that are good hosts, such as many grasses and legumes.</li>
 <li>Reduce tillage intensity where feasible.</li>
 <li>Measure root colonization in a few fields to track change over time.</li>
@@ -187,14 +187,14 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Carbon Flow Into Soil</h3>
-<p>Mycorrhizal fungi are a fast route by which recently fixed carbon reaches the soil. Hyphal turnover and fungal necromass contribute to mineral-associated organic matter, which tends to persist longer than plant litter. This pathway is one reason living roots and continuous cover are emphasized in soil carbon strategies. However, the same fungi can also stimulate decomposition of existing organic matter in some contexts, so their net effect on soil carbon stocks is not uniform.</p>
+<p>Mycorrhizal fungi are a fast route by which recently fixed carbon reaches the soil. Hyphal turnover and fungal necromass contribute to mineral associated organic matter, which tends to persist longer than plant litter. This pathway is one reason living roots and continuous cover are emphasized in soil carbon strategies. However, the same fungi can also stimulate decomposition of existing organic matter in some contexts, so their net effect on soil carbon stocks is not uniform.</p>
 
 <h3>Network Dynamics</h3>
 <p>Common mycorrhizal networks are well documented in the sense that a single fungal individual can colonize multiple plants. What is debated is how much carbon, nutrients or signals actually move between plants through them, and whether such transfer changes plant performance in the field. Experimental results show strong context dependence, and some early claims about cooperative resource sharing among trees have been criticized as outrunning the evidence. Planners should treat network transfer as an open research question rather than a justification for specific practices.</p>
 
 <h3>Mycorrhizal Type and Nutrient Economies</h3>
 <table>
-<thead><tr><th>Feature</th><th>AM-dominated systems</th><th>ECM-dominated systems</th></tr></thead>
+<thead><tr><th>Feature</th><th>AM dominated systems</th><th>ECM dominated systems</th></tr></thead>
 <tbody>
 <tr><td>Typical vegetation</td><td>Most crops, grasslands, many tropical forests</td><td>Many temperate and boreal forests</td></tr>
 <tr><td>Nutrient cycling</td><td>Faster, more inorganic nutrient supply</td><td>Slower, more organic nutrient forms</td></tr>
@@ -204,10 +204,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Policy and Program Design</h3>
-<p>Mycorrhizal function is rarely measured directly in conservation programs. Instead, programs pay for practices assumed to support it, such as reduced tillage and cover cropping. This is pragmatic but creates a gap between practice and outcome. Low-cost indicators, including root colonization assays and aggregate stability tests, could strengthen monitoring. Regulation of inoculant products is another gap: claims are often weakly verified, and farmers bear the risk of buying ineffective products.</p>
+<p>Mycorrhizal function is rarely measured directly in conservation programs. Instead, programs pay for practices assumed to support it, such as reduced tillage and cover cropping. This is pragmatic but creates a gap between practice and outcome. Low cost indicators, including root colonization assays and aggregate stability tests, could strengthen monitoring. Regulation of inoculant products is another gap: claims are often weakly verified, and farmers bear the risk of buying ineffective products.</p>
 
 <h3>Equity and Knowledge</h3>
-<p>Many farmers and Indigenous land stewards have long managed soils in ways that favor fungi, through mixed plantings, minimal disturbance and returning organic matter to land. Recognizing this knowledge, and involving farmers in on-farm trials, makes research more relevant and builds trust. Access to soil biology testing is also uneven, which can concentrate the benefits of biologically based management among better-resourced farms.</p>
+<p>Many farmers and Indigenous land stewards have long managed soils in ways that favor fungi, through mixed plantings, minimal disturbance and returning organic matter to land. Recognizing this knowledge, and involving farmers in on farm trials, makes research more relevant and builds trust. Access to soil biology testing is also uneven, which can concentrate the benefits of biologically based management among better resourced farms.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -231,17 +231,17 @@ const expansion: ModuleExpansion = {
 <li><strong>Stable isotope probing:</strong> a method that tracks labeled carbon or nitrogen into organisms to identify who uses which resources</li>
 <li><strong>Amplicon sequencing:</strong> high-throughput sequencing of marker genes used to describe fungal community composition</li>
 </ul>
-<p>Plants and AM fungi communicate before contact. Strigolactones in root exudates prime the fungus, while fungal signals activate plant pathways that prepare cortical cells for accommodation. Many of these signaling components are shared with the legume-rhizobium symbiosis, suggesting that nodulation evolved by co-opting the older mycorrhizal program. Phosphate and ammonium transporters on the periarbuscular membrane deliver nutrients to the plant, and transporters for sugars and lipids move carbon to the fungus. The discovery that AM fungi depend on host-derived fatty acids reshaped understanding of the symbiosis and its costs.</p>
+<p>Plants and AM fungi communicate before contact. Strigolactones in root exudates prime the fungus, while fungal signals activate plant pathways that prepare cortical cells for accommodation. Many of these signaling components are shared with the legume rhizobium symbiosis, suggesting that nodulation evolved by coopting the older mycorrhizal program. Phosphate and ammonium transporters on the periarbuscular membrane deliver nutrients to the plant, and transporters for sugars and lipids move carbon to the fungus. The discovery that AM fungi depend on host derived fatty acids reshaped understanding of the symbiosis and its costs.</p>
 
 <h3>Methodological Debates</h3>
 <table>
 <thead><tr><th>Issue</th><th>Why it is debated</th></tr></thead>
 <tbody>
 <tr><td>Species concepts in AM fungi</td><td>Multinucleate hyphae and genetic variation complicate defining individuals and species</td></tr>
-<tr><td>Marker gene choice</td><td>Different regions resolve taxa unevenly, affecting cross-study comparisons</td></tr>
-<tr><td>Glomalin quantification</td><td>Common extraction methods co-extract other proteins and humic compounds</td></tr>
+<tr><td>Marker gene choice</td><td>Different regions resolve taxa unevenly, affecting cross study comparisons</td></tr>
+<tr><td>Glomalin quantification</td><td>Common extraction methods coextract other proteins and humic compounds</td></tr>
 <tr><td>Greenhouse versus field results</td><td>Pot studies often exaggerate responses relative to complex field conditions</td></tr>
-<tr><td>Evidence for network-mediated transfer</td><td>Isotope movement can occur through soil pathways, not only through hyphae</td></tr>
+<tr><td>Evidence for network mediated transfer</td><td>Isotope movement can occur through soil pathways, not only through hyphae</td></tr>
 </tbody>
 </table>
 
@@ -258,9 +258,9 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Linking fungal genotype and community traits to measurable functions in field crops.</li>
 <li>Quantifying fungal contributions to persistent soil carbon through necromass pathways.</li>
-<li>Robust tests of network-mediated transfer with field-relevant scales and controls.</li>
+<li>Robust tests of network mediated transfer with field relevant scales and controls.</li>
 <li>Representing mycorrhizal types and carbon costs in ecosystem and Earth system models.</li>
-<li>Assessing the ecological risks and benefits of large-scale inoculation programs.</li>
+<li>Assessing the ecological risks and benefits of large scale inoculation programs.</li>
 </ol>
 `,
       },
@@ -283,13 +283,13 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A branched fungal structure inside root cells where nutrients and carbon are exchanged', 'A type of leaf pore', 'A bacterium that fixes nitrogen', 'A mushroom cap above ground'],
         UNDERGRADUATE: ['They are obligate biotrophs that need a living host to grow', 'They grow too fast in the lab', 'They only live in seawater', 'They are plants, not fungi'],
         GRADUATE: ['A fungal network that colonizes the roots of two or more plants at once', 'A network of irrigation pipes', 'A single root with no fungi', 'A group of farmers sharing seed'],
-        PHD: ['Root-released hormones that stimulate fungal spore germination and hyphal branching', 'Fungal enzymes that digest roots', 'Soil minerals that block colonization', 'Leaf pigments that capture light'],
+        PHD: ['Root released hormones that stimulate fungal spore germination and hyphal branching', 'Fungal enzymes that digest roots', 'Soil minerals that block colonization', 'Leaf pigments that capture light'],
       },
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'The fungus threads reach far into the soil and bring water and nutrients back to the plant.',
         MIDDLE_SCHOOL: 'Plants share sugars from photosynthesis with the fungus, which cannot make its own food from sunlight.',
-        HIGH_SCHOOL: 'Arbuscules are tree-like structures inside cortical cells that create a large surface for exchange.',
+        HIGH_SCHOOL: 'Arbuscules are tree like structures inside cortical cells that create a large surface for exchange.',
         UNDERGRADUATE: 'AM fungi can only obtain carbon from a living plant, so they cannot be grown in pure culture.',
         GRADUATE: 'A single fungal network can link several plants; how much moves between them is still debated.',
         PHD: 'Strigolactones in root exudates prime AM fungi before contact, promoting germination and branching.',
@@ -347,7 +347,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Cabbage, broccoli and their relatives usually do not partner with mycorrhizal fungi.',
         HIGH_SCHOOL: 'Hyphae and their sticky products bind particles into crumbs that hold water and air.',
         UNDERGRADUATE: 'Continuous living hosts from cover crops keep fungal networks and propagules alive.',
-        GRADUATE: 'Fungal and microbial remains help build mineral-associated organic matter that persists longer.',
+        GRADUATE: 'Fungal and microbial remains help build mineral associated organic matter that persists longer.',
         PHD: 'Extraction methods are not specific, so measured glomalin includes other compounds.',
       },
     },
@@ -358,16 +358,16 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is the mycelium?',
         HIGH_SCHOOL: 'Where do ectomycorrhizal fungi form a mantle?',
         UNDERGRADUATE: 'What is mycorrhizal responsiveness?',
-        GRADUATE: 'How do AM-dominated systems typically differ from ECM-dominated ones?',
+        GRADUATE: 'How do AM dominated systems typically differ from ECM dominated ones?',
         PHD: 'What does the common symbiosis signaling pathway suggest about nodulation in legumes?',
       },
       options: {
         ELEMENTARY: ['Leave the ground bare all year', 'Dig the soil every day', 'Pour salt on the garden', 'Keep plants growing and dig less'],
         MIDDLE_SCHOOL: ['A single root hair', 'A mushroom cap', 'A drop of plant sugar', 'A whole network of fungal threads in the soil'],
         HIGH_SCHOOL: ['On top of leaves', 'Inside seeds', 'Inside flowers', 'Around the outside of root tips'],
-        UNDERGRADUATE: ['The color of colonized roots', 'The number of mushrooms in a field', 'The weight of soil in a pot', 'The measured growth difference between colonized and non-colonized plants'],
+        UNDERGRADUATE: ['The color of colonized roots', 'The number of mushrooms in a field', 'The weight of soil in a pot', 'The measured growth difference between colonized and noncolonized plants'],
         GRADUATE: ['ECM systems are found only in crops', 'AM fungi decompose organic matter more strongly', 'There is no difference', 'AM systems usually have faster, more inorganic nutrient cycling'],
-        PHD: ['Nodulation evolved before land plants', 'Rhizobia and fungi use unrelated plant genes', 'Legumes cannot form mycorrhizae', 'Nodulation likely evolved by co-opting the older mycorrhizal signaling program'],
+        PHD: ['Nodulation evolved before land plants', 'Rhizobia and fungi use unrelated plant genes', 'Legumes cannot form mycorrhizae', 'Nodulation likely evolved by coopting the older mycorrhizal signaling program'],
       },
       correctIndex: 3,
       explanation: {

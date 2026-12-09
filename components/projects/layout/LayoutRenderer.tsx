@@ -365,7 +365,7 @@ function SubgroupsPreview({
         >
           <p className="font-medium text-sm line-clamp-1">{s.name}</p>
           <p className="text-xs text-[var(--muted-foreground)] mt-1">
-            {s.memberCount} members
+            {s.memberCount} {s.memberCount === 1 ? 'member' : 'members'}
           </p>
         </Link>
       ))}

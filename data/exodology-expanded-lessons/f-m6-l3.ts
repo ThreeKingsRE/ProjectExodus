@@ -68,7 +68,7 @@ These five strategies form a sequence that moves from the household toward the c
 The sequence reflects a broader Exodology lesson: the best time to build alternatives is during the exit window, before a crisis forces a hard exodus.`
       },
       {
-        title: 'Tensions and Trade-offs',
+        title: 'Tensions and Trade offs',
         content: `Water alternatives raise honest tensions that a careful practitioner should name.
 
 **Private resilience versus public strength.** Cape Town showed that when wealthier households install private supplies, they may lose interest in the shared system. Household measures are most ethical when paired with continued support for public water.
@@ -107,7 +107,7 @@ The sequence reflects a broader Exodology lesson: the best time to build alterna
     'Identify household and community water options',
     'Apply commons framework',
     'Plan transition strategies',
-    'Evaluate the trade-offs between private, community and public water alternatives'
+    'Evaluate the trade offs between private, community and public water alternatives'
   ],
   keyTerms: [
     { term: 'Commons', definition: 'A resource shared by a group together with the rules the group uses to manage it (a concept from political economy).' },

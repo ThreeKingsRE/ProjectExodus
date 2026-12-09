@@ -99,7 +99,7 @@ If your candidate shows one of these patterns, it can usually be repaired by nar
       'Choose systems with visible structural dependence, observable signals, possible alternatives and reachable evidence',
       'Test every candidate for feasibility, relevance to the Strategic toolkit and the ability to analyze justice',
       'State your positionality openly and use a labeled hypothetical case when real engagement is not possible',
-      'Avoid foci that are too broad, too small, pre-decided or built around a hero narrative'
+      'Avoid foci that are too broad, too small, predecided or built around a hero narrative'
     ],
 
     references: [

@@ -88,7 +88,7 @@ Systems thinkers such as Donella Meadows emphasize that buffers, stocks held in 
     references: [
       {
         author: 'Hughes, Thomas P.',
-        title: 'Networks of Power: Electrification in Western Society, 1880-1930',
+        title: 'Networks of Power: Electrification in Western Society, 1880 to 1930',
         year: 1983,
         publisher: 'Johns Hopkins University Press',
         relevance: 'Historical study of how large electrical systems developed and acquired momentum, central to understanding why infrastructure is slow to change.',
@@ -96,7 +96,7 @@ Systems thinkers such as Donella Meadows emphasize that buffers, stocks held in 
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains how tight coupling and interactive complexity produce cascading failures, a key risk when infrastructure is changed under pressure.',
@@ -113,7 +113,7 @@ Systems thinkers such as Donella Meadows emphasize that buffers, stocks held in 
     ]
   },
   learningObjectives: [
-    'Explain why infrastructure is typically the slowest and most path-dependent element of a mass exit',
+    'Explain why infrastructure is typically the slowest and most path dependent element of a mass exit',
     'Map critical infrastructure and its interdependencies to identify cascading failure risks',
     'Analyze how user departure can trigger decline in the remaining system and who bears its costs',
     'Compare parallel operation, cutover and gradual retirement as approaches to infrastructure handover',

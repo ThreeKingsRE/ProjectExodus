@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 <h3>Things You Can Do</h3>
 <ol>
 <li>Find out whose land you live on and learn the name of the Indigenous people of that place.</li>
-<li>Ask a grown-up which foods grow near you in each season.</li>
+<li>Ask a grown up which foods grow near you in each season.</li>
 <li>When you pick fruit or flowers, leave plenty for animals and for next year.</li>
 <li>Say thank you for your food, to the people who made it and to the land that grew it.</li>
 </ol>
@@ -44,7 +44,7 @@ const expansion: ModuleExpansion = {
 <p>A <em>food way</em> is everything about how a group of people gets, prepares, shares and celebrates food. Indigenous food ways are some of the oldest on Earth. They are built on close observation of local ecosystems, and they connect food to language, family, ceremony and responsibility to the land. Many are still practiced today, and communities are working hard to keep them strong.</p>
 
 <h3>Traditional Ecological Knowledge</h3>
-<p>Over many generations, Indigenous peoples developed detailed knowledge about how local plants, animals and weather behave. This is often called <em>traditional ecological knowledge</em>. It is passed down through stories, songs, language and hands-on practice, not usually through textbooks. For example, people may know that when a certain flower blooms, a certain fish is beginning to run in the river. These connections act like a living calendar.</p>
+<p>Over many generations, Indigenous peoples developed detailed knowledge about how local plants, animals and weather behave. This is often called <em>traditional ecological knowledge</em>. It is passed down through stories, songs, language and hands on practice, not usually through textbooks. For example, people may know that when a certain flower blooms, a certain fish is beginning to run in the river. These connections act like a living calendar.</p>
 
 <h3>Key Words</h3>
 <ul>
@@ -99,23 +99,23 @@ const expansion: ModuleExpansion = {
 <tr><td>Diversity</td><td>Many species harvested across seasons</td><td>A few dominant crops and breeds</td></tr>
 <tr><td>Knowledge transfer</td><td>Elders, language, practice on the land</td><td>Formal training, manuals, companies</td></tr>
 <tr><td>Purpose of harvest</td><td>Nourishment, sharing, ceremony, identity</td><td>Mainly sale on markets</td></tr>
-<tr><td>Relationship to place</td><td>Deeply local and long-term</td><td>Often distant from where food is eaten</td></tr>
+<tr><td>Relationship to place</td><td>Deeply local and long term</td><td>Often distant from where food is eaten</td></tr>
 <tr><td>Main risks</td><td>Loss of land access, pollution, climate change</td><td>Soil loss, pollution, vulnerability to shocks</td></tr>
 </tbody>
 </table>
 
 <h3>Disruption and Its Consequences</h3>
-<p>Colonization disrupted food ways in several connected ways: loss of land and water, restrictions on hunting and fishing, dams and pollution that harmed fish runs, residential and boarding schools that separated children from families and languages, and food aid programs that replaced fresh traditional foods with processed staples. The result has been a nutrition transition in many communities, with higher rates of diet-related disease and food insecurity.</p>
+<p>Colonization disrupted food ways in several connected ways: loss of land and water, restrictions on hunting and fishing, dams and pollution that harmed fish runs, residential and boarding schools that separated children from families and languages, and food aid programs that replaced fresh traditional foods with processed staples. The result has been a nutrition transition in many communities, with higher rates of diet related disease and food insecurity.</p>
 
 <h3>Revival in Action</h3>
 <ol>
-<li><strong>Land-based education:</strong> programs where youth learn harvesting, processing and stories directly from Elders.</li>
+<li><strong>Land based education:</strong> programs where youth learn harvesting, processing and stories directly from Elders.</li>
 <li><strong>Restoring habitats:</strong> rebuilding salmon streams, wild rice beds or shellfish gardens.</li>
-<li><strong>Community food enterprises:</strong> Indigenous-led businesses and restaurants that showcase traditional ingredients.</li>
+<li><strong>Community food enterprises:</strong> Indigenous led businesses and restaurants that showcase traditional ingredients.</li>
 <li><strong>Treaty and harvesting rights:</strong> legal and political efforts to secure access to traditional territories.</li>
 <li><strong>Language revival:</strong> teaching the words for foods, places and seasons, which carry ecological knowledge.</li>
 </ol>
-<p>Non-Indigenous people can support this work by learning whose land they live on, listening to Indigenous voices, and supporting Indigenous-led food organizations without taking ownership of their knowledge.</p>
+<p>Non Indigenous people can support this work by learning whose land they live on, listening to Indigenous voices, and supporting Indigenous led food organizations without taking ownership of their knowledge.</p>
 `,
         UNDERGRADUATE: `
 <h2>Analyzing Indigenous Food Ways: Culture, Ecology and Decolonization</h2>
@@ -124,9 +124,9 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Traditional ecological knowledge:</strong> a cumulative body of knowledge, practice and belief about relationships among living beings and their environment, transmitted culturally across generations</li>
-<li><strong>Biocultural diversity:</strong> the linked diversity of life, languages and cultures, which tend to co-occur and decline together</li>
+<li><strong>Biocultural diversity:</strong> the linked diversity of life, languages and cultures, which tend to cooccur and decline together</li>
 <li><strong>Foodways:</strong> the full set of practices and meanings surrounding food, from acquisition to preparation, sharing and ceremony</li>
-<li><strong>Nutrition transition:</strong> a shift from diverse traditional diets toward processed, energy-dense foods, often with rising diet-related disease</li>
+<li><strong>Nutrition transition:</strong> a shift from diverse traditional diets toward processed, energy dense foods, often with rising diet related disease</li>
 <li><strong>Decolonizing food:</strong> restoring Indigenous control over food, land and knowledge while dismantling structures that suppressed traditional practices</li>
 <li><strong>Settler colonialism:</strong> a form of colonization in which settlers stay and seek to replace Indigenous land relations and institutions</li>
 </ul>
@@ -150,8 +150,8 @@ const expansion: ModuleExpansion = {
 <h3>What Decolonizing Food Means</h3>
 <p>Decolonizing food is more than eating traditional foods. It includes reconnecting with traditional foods and practices, but also restoring the conditions that make them possible: secure land and water rights, healthy habitats, community governance over harvesting, and control over how knowledge is shared. It also involves questioning dietary guidelines, institutional menus and research practices that treat settler food norms as default.</p>
 
-<h3>Health and Well-Being</h3>
-<p>Many communities report that returning to traditional foods supports physical health, but also mental, emotional and spiritual well-being through connection to land and identity. Researchers should treat these as linked outcomes rather than measuring only nutrients, since harvesting itself involves physical activity, social bonds and cultural continuity.</p>
+<h3>Health and Well Being</h3>
+<p>Many communities report that returning to traditional foods supports physical health, but also mental, emotional and spiritual well being through connection to land and identity. Researchers should treat these as linked outcomes rather than measuring only nutrients, since harvesting itself involves physical activity, social bonds and cultural continuity.</p>
 
 <h3>An Analytical Checklist</h3>
 <ol>
@@ -159,48 +159,48 @@ const expansion: ModuleExpansion = {
 <li>Trace which disruption mechanisms affected it and how they interacted.</li>
 <li>Ask who governs access to land, water and harvest today.</li>
 <li>Assess knowledge transmission: are Elders, youth and language connected?</li>
-<li>Evaluate revitalization efforts by community-defined goals, not only external metrics.</li>
+<li>Evaluate revitalization efforts by community defined goals, not only external metrics.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Indigenous Food Ways: Rights, Policy and Knowledge Co-Production</h2>
-<p>At the graduate level, Indigenous food ways raise questions of rights, governance and ethics. Restoring food ways depends on legal recognition of land and harvesting rights, on how public institutions treat traditional foods, and on whether partnerships with researchers, governments and businesses respect Indigenous self-determination. This lesson examines these institutional conditions and the frameworks used to evaluate them.</p>
+<h2>Indigenous Food Ways: Rights, Policy and Knowledge Co Production</h2>
+<p>At the graduate level, Indigenous food ways raise questions of rights, governance and ethics. Restoring food ways depends on legal recognition of land and harvesting rights, on how public institutions treat traditional foods, and on whether partnerships with researchers, governments and businesses respect Indigenous self determination. This lesson examines these institutional conditions and the frameworks used to evaluate them.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Self-determination:</strong> the right of Indigenous peoples to freely determine their political status and pursue their economic, social and cultural development</li>
+<li><strong>Self determination:</strong> the right of Indigenous peoples to freely determine their political status and pursue their economic, social and cultural development</li>
 <li><strong>Free, prior and informed consent:</strong> the principle that Indigenous peoples must be able to give or withhold consent to projects affecting their lands and resources</li>
-<li><strong>Knowledge co-production:</strong> research and planning partnerships in which Indigenous and other knowledge holders jointly define questions, methods and uses of results</li>
-<li><strong>Co-management:</strong> shared decision-making between Indigenous nations and state agencies over fisheries, wildlife or lands</li>
+<li><strong>Knowledge coproduction:</strong> research and planning partnerships in which Indigenous and other knowledge holders jointly define questions, methods and uses of results</li>
+<li><strong>Comanagement:</strong> shared decision making between Indigenous nations and state agencies over fisheries, wildlife or lands</li>
 <li><strong>Indigenous data sovereignty:</strong> the right of Indigenous peoples to govern the collection, ownership and use of data about their communities, lands and knowledge</li>
 <li><strong>Biocultural heritage:</strong> the interlinked knowledge, practices, species, landscapes and values held collectively by Indigenous and local communities</li>
 </ul>
 
 <h3>Rights Foundations</h3>
-<p>The United Nations Declaration on the Rights of Indigenous Peoples, adopted by the UN General Assembly in 2007, affirms rights to self-determination, to lands and resources traditionally used, to maintain cultural heritage and traditional knowledge, and to free, prior and informed consent. Many national settings also include treaties, constitutional provisions or court decisions recognizing harvesting rights. In practice, implementation is uneven, and harvesting rights may exist on paper while habitat loss, pollution or regulatory barriers make them hard to exercise.</p>
+<p>The United Nations Declaration on the Rights of Indigenous Peoples, adopted by the UN General Assembly in 2007, affirms rights to self determination, to lands and resources traditionally used, to maintain cultural heritage and traditional knowledge, and to free, prior and informed consent. Many national settings also include treaties, constitutional provisions or court decisions recognizing harvesting rights. In practice, implementation is uneven, and harvesting rights may exist on paper while habitat loss, pollution or regulatory barriers make them hard to exercise.</p>
 
 <h3>Policy Barriers to Traditional Foods</h3>
 <table>
 <thead><tr><th>Barrier</th><th>How it affects food ways</th><th>Possible policy response</th></tr></thead>
 <tbody>
 <tr><td>Food safety rules designed for commercial supply chains</td><td>Prevent wild game or traditionally processed foods from being served in schools, clinics or Elder care</td><td>Recognize traditional food safety practices and create appropriate pathways</td></tr>
-<tr><td>Fragmented jurisdiction</td><td>Fish, wildlife, land and health managed by separate agencies with different rules</td><td>Co-management agreements and coordinated planning</td></tr>
-<tr><td>Short-term project funding</td><td>Programs end before skills and institutions are rebuilt</td><td>Long-term, flexible funding controlled by communities</td></tr>
+<tr><td>Fragmented jurisdiction</td><td>Fish, wildlife, land and health managed by separate agencies with different rules</td><td>Comanagement agreements and coordinated planning</td></tr>
+<tr><td>Short term project funding</td><td>Programs end before skills and institutions are rebuilt</td><td>Long term, flexible funding controlled by communities</td></tr>
 <tr><td>Habitat degradation</td><td>Rights cannot be exercised if species are depleted or contaminated</td><td>Restoration tied to cultural use and Indigenous monitoring</td></tr>
 </tbody>
 </table>
 
-<h3>Knowledge Co-Production Done Well</h3>
-<p>Extractive research has a long history: knowledge, samples or genetic resources taken without consent or benefit to the communities that hold them. Co-production aims to reverse this. Good practice involves community approval of research questions, Indigenous governance of data, recognition of knowledge holders, shared interpretation of results and clear agreements on benefits and intellectual property. International instruments such as the Nagoya Protocol on access and benefit-sharing address genetic resources and associated traditional knowledge, but many communities find that legal tools alone do not protect collectively held, orally transmitted knowledge.</p>
+<h3>Knowledge Co Production Done Well</h3>
+<p>Extractive research has a long history: knowledge, samples or genetic resources taken without consent or benefit to the communities that hold them. Coproduction aims to reverse this. Good practice involves community approval of research questions, Indigenous governance of data, recognition of knowledge holders, shared interpretation of results and clear agreements on benefits and intellectual property. International instruments such as the Nagoya Protocol on access and benefit sharing address genetic resources and associated traditional knowledge, but many communities find that legal tools alone do not protect collectively held, orally transmitted knowledge.</p>
 
 <h3>Economics and Equity</h3>
-<p>Traditional foods often have high cultural and nutritional value that markets do not capture. Commercialization of Indigenous ingredients can create income but also risks appropriation, overharvest and loss of control. Equity-focused approaches support Indigenous-owned enterprises, protect community naming and branding, and prioritize community food security before export markets.</p>
+<p>Traditional foods often have high cultural and nutritional value that markets do not capture. Commercialization of Indigenous ingredients can create income but also risks appropriation, overharvest and loss of control. Equity focused approaches support Indigenous owned enterprises, protect community naming and branding, and prioritize community food security before export markets.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Does the initiative strengthen Indigenous decision-making authority over land, harvest and knowledge?</li>
+<li>Does the initiative strengthen Indigenous decision making authority over land, harvest and knowledge?</li>
 <li>Were communities involved in setting goals, through free, prior and informed consent?</li>
-<li>Are outcomes measured using community-defined indicators, including cultural and relational well-being?</li>
+<li>Are outcomes measured using community defined indicators, including cultural and relational well being?</li>
 <li>Who owns and controls the data and knowledge generated?</li>
 <li>Is funding stable enough to rebuild intergenerational transmission?</li>
 </ol>
@@ -213,21 +213,21 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Indigenous methodologies:</strong> research approaches grounded in Indigenous worldviews, relational ethics and accountability to community, often emphasizing respect, reciprocity and responsibility</li>
 <li><strong>Relational accountability:</strong> the principle that researchers are responsible to all their relations, including community members, ancestors, future generations and the land</li>
-<li><strong>Community-based participatory research:</strong> research in which community partners share power across design, data collection, analysis and dissemination</li>
-<li><strong>Two-eyed seeing:</strong> an approach that draws on the strengths of Indigenous and Western knowledge together without merging or ranking them</li>
+<li><strong>Community based participatory research:</strong> research in which community partners share power across design, data collection, analysis and dissemination</li>
+<li><strong>Two eyed seeing:</strong> an approach that draws on the strengths of Indigenous and Western knowledge together without merging or ranking them</li>
 <li><strong>CARE principles:</strong> principles for Indigenous data governance emphasizing collective benefit, authority to control, responsibility and ethics</li>
-<li><strong>Biocultural approach:</strong> research framing that treats species, landscapes, languages and cultural practices as co-evolved and mutually dependent</li>
+<li><strong>Biocultural approach:</strong> research framing that treats species, landscapes, languages and cultural practices as coevolved and mutually dependent</li>
 </ul>
-<p>Indigenous methodologies challenge assumptions common in conventional research: that knowledge is individually owned, that the researcher is a neutral observer, and that results are valuable independent of their use by the community. Story, ceremony, land-based practice and conversation may be legitimate methods of inquiry and validation.</p>
+<p>Indigenous methodologies challenge assumptions common in conventional research: that knowledge is individually owned, that the researcher is a neutral observer, and that results are valuable independent of their use by the community. Story, ceremony, land based practice and conversation may be legitimate methods of inquiry and validation.</p>
 
 <h3>Measuring What Matters</h3>
-<p>Standard food security metrics focus on household access to purchased food and calories. They may miss the dimensions most important to Indigenous food ways: access to harvesting areas, the condition of culturally important species, sharing networks, transmission of skills and language, and spiritual relationships. Researchers are developing community-defined indicators, network analyses of food sharing, and mixed-methods designs that combine harvest surveys with narrative and place-based knowledge.</p>
+<p>Standard food security metrics focus on household access to purchased food and calories. They may miss the dimensions most important to Indigenous food ways: access to harvesting areas, the condition of culturally important species, sharing networks, transmission of skills and language, and spiritual relationships. Researchers are developing community defined indicators, network analyses of food sharing, and mixed methods designs that combine harvest surveys with narrative and place based knowledge.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Should traditional knowledge be integrated into science-based management?</td><td>Integration can validate knowledge but also extract it from its context and subordinate it to state authority</td></tr>
+<tr><td>Should traditional knowledge be integrated into science based management?</td><td>Integration can validate knowledge but also extract it from its context and subordinate it to state authority</td></tr>
 <tr><td>Can intellectual property law protect collective knowledge?</td><td>Patent and copyright systems assume individual authors and fixed works, which fit poorly with oral, communal knowledge</td></tr>
 <tr><td>What counts as "traditional" food?</td><td>Food ways have always adapted; rigid definitions can freeze cultures or exclude contemporary Indigenous cuisines</td></tr>
 <tr><td>Is commercialization of Indigenous foods empowering?</td><td>It can build economies, yet may invite appropriation and pressure on wild populations</td></tr>
@@ -243,9 +243,9 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Community-defined indicators of food sovereignty and food way vitality that can inform policy without being imposed from outside.</li>
-<li>Comparative study of co-management institutions and their effects on harvesting access and species recovery.</li>
-<li>Climate change impacts on culturally important species and Indigenous-led adaptation strategies.</li>
+<li>Community defined indicators of food sovereignty and food way vitality that can inform policy without being imposed from outside.</li>
+<li>Comparative study of comanagement institutions and their effects on harvesting access and species recovery.</li>
+<li>Climate change impacts on culturally important species and Indigenous led adaptation strategies.</li>
 <li>Legal and governance mechanisms that protect collective knowledge more effectively than current intellectual property regimes.</li>
 <li>Methods for linking language revitalization, ecological restoration and nutrition outcomes in a single research design.</li>
 </ol>
@@ -261,15 +261,15 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is traditional ecological knowledge?',
         HIGH_SCHOOL: 'What is Indigenous food sovereignty?',
         UNDERGRADUATE: 'What does decolonizing food mean?',
-        GRADUATE: 'What is knowledge co-production?',
+        GRADUATE: 'What is knowledge coproduction?',
         PHD: 'What are Indigenous methodologies?',
       },
       options: {
         ELEMENTARY: ['Indigenous peoples and their Elders', 'Nobody remembers anything about old foods', 'Only people who work in supermarkets', 'Only robots that sort food'],
-        MIDDLE_SCHOOL: ['Knowledge about nature and food passed down through generations', 'Facts printed only in new science books', 'A brand-new discovery made last year', 'Rules for running a supermarket'],
+        MIDDLE_SCHOOL: ['Knowledge about nature and food passed down through generations', 'Facts printed only in new science books', 'A brand new discovery made last year', 'Rules for running a supermarket'],
         HIGH_SCHOOL: ['The right of Indigenous peoples to control their own food systems, lands and harvesting', 'Control of Indigenous food by distant governments', 'A system where no one controls food', 'Ownership of traditional foods by large companies'],
         UNDERGRADUATE: ['Reconnecting with traditional foods while restoring Indigenous control over land, food and knowledge', 'Replacing traditional foods with imported staples', 'Ignoring the history of colonization', 'Only changing restaurant menus'],
-        GRADUATE: ['Partnerships where Indigenous and other knowledge holders jointly define questions, methods and uses', 'Collecting Indigenous knowledge for outside use without consent', 'Research done entirely without community contact', 'One-way surveys whose results stay with the researchers'],
+        GRADUATE: ['Partnerships where Indigenous and other knowledge holders jointly define questions, methods and uses', 'Collecting Indigenous knowledge for outside use without consent', 'Research done entirely without community contact', 'One way surveys whose results stay with the researchers'],
         PHD: ['Research approaches grounded in Indigenous worldviews, relational ethics and accountability to community', 'Applying only conventional laboratory methods', 'Research with no ethical framework', 'Choosing methods at random'],
       },
       correctIndex: 0,
@@ -278,7 +278,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Traditional ecological knowledge is wisdom about nature and food that people pass through generations by stories and practice.',
         HIGH_SCHOOL: 'Indigenous food sovereignty is the right of Indigenous peoples to define and control their own food systems.',
         UNDERGRADUATE: 'Decolonizing food means reconnecting with traditional foods and restoring the land rights, governance and knowledge control that make them possible.',
-        GRADUATE: 'Knowledge co-production involves equal partnerships that respect Indigenous governance of knowledge and data.',
+        GRADUATE: 'Knowledge coproduction involves equal partnerships that respect Indigenous governance of knowledge and data.',
         PHD: 'Indigenous methodologies are research approaches grounded in Indigenous worldviews, with accountability to community and land.',
       },
     },
@@ -324,7 +324,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A kind of tall tree', 'A new baby in the family', 'An older, respected person who shares knowledge and stories', 'A type of fishing boat'],
         MIDDLE_SCHOOL: ['Taking as much as possible for yourself', 'Selling food for the highest price', 'Giving back in return for what you receive, including to the land', 'Eating only one kind of food'],
         HIGH_SCHOOL: ['Paving over root gardens', 'Spraying pesticides on berry patches', 'Cultural burning to renew berry patches and grazing land', 'Draining wetlands to plant one crop'],
-        UNDERGRADUATE: ['A move toward more diverse wild foods', 'A school course about vitamins', 'A shift from diverse traditional diets toward processed foods, often with more diet-related disease', 'A government plan to increase fishing'],
+        UNDERGRADUATE: ['A move toward more diverse wild foods', 'A school course about vitamins', 'A shift from diverse traditional diets toward processed foods, often with more diet related disease', 'A government plan to increase fishing'],
         GRADUATE: ['They are written specifically for wild foods', 'They encourage serving traditional foods in all institutions', 'Rules designed for commercial supply chains can block wild game or traditionally processed foods from schools and clinics', 'They apply only to restaurants abroad'],
         PHD: ['It is designed perfectly for oral, communal knowledge', 'It forbids any recognition of knowledge holders', 'It assumes individual authors and fixed works, which fit poorly with collective, orally transmitted knowledge', 'It applies only to music, not food'],
       },
@@ -333,7 +333,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Elders are respected older people who teach younger people stories, skills and food knowledge.',
         MIDDLE_SCHOOL: 'Reciprocity means giving back for what you receive, such as caring for the land that feeds you.',
         HIGH_SCHOOL: 'Cultural burning renews plants like berries and improves habitat, increasing food while keeping biodiversity.',
-        UNDERGRADUATE: 'The nutrition transition is a shift toward processed, energy-dense foods that has been linked to diet-related disease.',
+        UNDERGRADUATE: 'The nutrition transition is a shift toward processed, energy dense foods that has been linked to diet related disease.',
         GRADUATE: 'Rules built for commercial food chains often lack pathways for wild game and traditional processing.',
         PHD: 'Intellectual property regimes center individual authors and fixed works, a poor fit for communal, oral knowledge.',
       },
@@ -345,7 +345,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'How did boarding and residential schools affect Indigenous food ways?',
         HIGH_SCHOOL: 'Which is an example of revitalizing Indigenous food ways?',
         UNDERGRADUATE: 'Why do the mechanisms of colonial disruption reinforce each other?',
-        GRADUATE: 'What is co-management?',
+        GRADUATE: 'What is comanagement?',
         PHD: 'Why is the question "what counts as traditional food?" contested?',
       },
       options: {
@@ -353,16 +353,16 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['They taught children more family recipes', 'They had no effect on food', 'They helped children spend more time with Elders', 'They separated children from families, so food traditions were not passed down'],
         HIGH_SCHOOL: ['Building a dam that blocks salmon', 'Replacing wild foods with snack foods', 'Banning Indigenous languages', 'Land-based education where youth learn harvesting from Elders'],
         UNDERGRADUATE: ['Because each mechanism happened in a different century', 'Because they only affected urban areas', 'Because they were all reversed quickly', 'Because losing land, skills and language each weakens the others'],
-        GRADUATE: ['A business partnership between two supermarkets', 'Management by a single national agency alone', 'Leaving resources completely unmanaged', 'Shared decision-making between Indigenous nations and state agencies over fisheries, wildlife or lands'],
+        GRADUATE: ['A business partnership between two supermarkets', 'Management by a single national agency alone', 'Leaving resources completely unmanaged', 'Shared decision making between Indigenous nations and state agencies over fisheries, wildlife or lands'],
         PHD: ['Because food ways have never changed', 'Because no traditional foods exist today', 'Because only scientists may define it', 'Because food ways have always adapted, and rigid definitions can freeze cultures or exclude contemporary cuisines'],
       },
       correctIndex: 3,
       explanation: {
         ELEMENTARY: 'Sharing a big harvest makes sure everyone, including Elders, has enough to eat.',
         MIDDLE_SCHOOL: 'Children sent away to these schools could not learn food skills and language from their families.',
-        HIGH_SCHOOL: 'Land-based education reconnects youth, Elders and land so knowledge keeps being passed down.',
+        HIGH_SCHOOL: 'Land based education reconnects youth, Elders and land so knowledge keeps being passed down.',
         UNDERGRADUATE: 'Without land, skills cannot be practiced; without skills and language, knowledge and demand for land access weaken further.',
-        GRADUATE: 'Co-management shares authority between Indigenous nations and governments over resources.',
+        GRADUATE: 'Comanagement shares authority between Indigenous nations and governments over resources.',
         PHD: 'Food ways are living and adaptive, so fixed definitions of "traditional" can misrepresent them.',
       },
     },

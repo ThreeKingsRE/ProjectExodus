@@ -106,7 +106,7 @@ It is also worth being honest about risk. Leaving a stable job or reducing incom
       },
       {
         author: 'Gratton, Lynda & Scott, Andrew',
-        title: 'The 100-Year Life: Living and Working in an Age of Longevity',
+        title: 'The 100 Year Life: Living and Working in an Age of Longevity',
         year: 2016,
         publisher: 'Bloomsbury',
         relevance: 'Discusses career transitions and the importance of intangible assets such as skills, health and relationships alongside financial assets.',

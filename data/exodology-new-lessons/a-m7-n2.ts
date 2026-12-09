@@ -93,7 +93,7 @@ This keeps a community aware of where its confidence is earned and where it is h
         title: 'Resilience Thinking: Sustaining Ecosystems and People in a Changing World',
         year: 2006,
         publisher: 'Island Press',
-        relevance: 'An accessible introduction to resilience, thresholds and adaptability in social-ecological systems.',
+        relevance: 'An accessible introduction to resilience, thresholds and adaptability in social ecological systems.',
         url: 'https://openlibrary.org/works/OL18760646W'
       },
       {
@@ -126,7 +126,7 @@ This keeps a community aware of where its confidence is earned and where it is h
     { term: 'Disruption Scenario', definition: 'A concrete, plausible "what if" exercise that walks a dependency map through a specific shock to reveal what fails and in what order.' },
     { term: 'Threshold', definition: 'A point beyond which a system shifts into a different state that may be hard or impossible to reverse.' },
     { term: 'Recovery Time', definition: 'How long it takes for a failed component or system to function again after disruption.' },
-    { term: 'Social Resilience', definition: 'The contribution of relationships, shared knowledge and decision-making capacity to how well a community withstands disruption.' }
+    { term: 'Social Resilience', definition: 'The contribution of relationships, shared knowledge and decision making capacity to how well a community withstands disruption.' }
   ]
 }
 

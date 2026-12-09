@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 's-m6-n1',
-  title: 'Institutional Lock-in Analysis',
+  title: 'Institutional Lock in Analysis',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -22,7 +22,7 @@ Researchers in institutional economics and political science describe several me
 For Exodology, this is the core principle of **Path Dependence** in institutional form. Lock-in is rarely the product of a single bad decision. It is accumulated: each reasonable step makes the next alternative a little more expensive, until exit friction is high enough that people stay in a system they would not choose today.`
       },
       {
-        title: 'The Main Forms of Institutional Lock-in',
+        title: 'The Main Forms of Institutional Lock in',
         content: `When analyzing a specific institution, it helps to distinguish the forms lock-in can take. These categories are drawn from the lock-in literature and overlap in practice:
 
 **Technical and infrastructural**: Physical assets and standards that only work within the existing system, such as a grid designed around large central plants or software that only reads one proprietary format.
@@ -38,7 +38,7 @@ For Exodology, this is the core principle of **Path Dependence** in institutiona
 **Social**: Relationships, identities and obligations bound up with participation, so that leaving the institution feels like leaving a community.`
       },
       {
-        title: 'Analyzing Lock-in: A Practical Method',
+        title: 'Analyzing Lock in: A Practical Method',
         content: `Institutional lock-in analysis builds directly on the dependency mapping method from the Applied path. The difference is that the map now includes the rules and organizations that hold dependencies in place, not only the flows of goods and services. A careful analysis works through a sequence of questions:
 
 1. **Identify the core function.** What need does the institution actually meet for its participants? Lock-in persists partly because the need is real.
@@ -54,7 +54,7 @@ For Exodology, this is the core principle of **Path Dependence** in institutiona
 6. **Locate leverage points.** Where would a change in rules, standards or contracts reduce several forms of lock-in at once? These are candidates for exit-enabling reform or parallel systems.`
       },
       {
-        title: 'Reading Lock-in Through Exit and Voice',
+        title: 'Reading Lock in Through Exit and Voice',
         content: `Albert Hirschman's "Exit, Voice, and Loyalty" offers a useful lens for interpreting a lock-in analysis. Hirschman argued that members of a declining organization can respond by leaving (exit) or by speaking up to change it (voice), and that loyalty shapes which they choose. He also observed that the two interact: when exit is easy, organizations receive a clear signal of decline, but the most quality-conscious members may leave before their voice can improve things. When exit is impossible, voice may be the only option, but it can also be ignored because the institution knows members cannot go.
 
 This matters for interpreting lock-in. High exit friction can weaken accountability, because the institution has little to lose by ignoring complaints. It can also push dissatisfaction underground until it surfaces as crisis, which is one route by which the response spectrum slides from reform toward **collapse**. Low exit friction, on the other hand, can drain an institution of the members most able to reform it.
@@ -62,7 +62,7 @@ This matters for interpreting lock-in. High exit friction can weaken accountabil
 A good lock-in analysis therefore does not assume that all lock-in is harmful or that all exit is beneficial. It asks whether the current balance of exit and voice allows the institution to learn, and whether people can leave before the exit window closes.`
       },
       {
-        title: 'Justice and the Uneven Distribution of Lock-in',
+        title: 'Justice and the Uneven Distribution of Lock in',
         content: `Lock-in is not experienced equally. A household with savings can pay a termination fee or invest in an alternative; a household living month to month cannot. A large firm can lobby for an exemption; a small cooperative may not even know the rule exists. The Strategic justice lesson called this unequal distribution of **exit capability**, and lock-in analysis should make it visible.
 
 Practically, this means every lock-in analysis should ask three additional questions. First, which groups face the highest exit friction, and why? Second, if some participants do leave, does the cost of the institution shift onto those who remain? A utility losing its wealthier customers to private alternatives, for example, may need to spread fixed costs over a poorer remaining base. Third, what does **residual duty** require of those who exit first?
@@ -70,7 +70,7 @@ Practically, this means every lock-in analysis should ask three additional quest
 These questions connect institutional analysis to the ethics guidelines. The Principle of Distributive Justice asks practitioners to analyze who gains and who loses; lock-in analysis is one of the most concrete ways to do so. An analysis that identifies lock-in but ignores who is trapped by it is incomplete by the discipline's own standards.`
       },
       {
-        title: 'Common Errors in Lock-in Analysis',
+        title: 'Common Errors in Lock in Analysis',
         content: `Several errors recur when practitioners first analyze institutional lock-in:
 
 **The villain narrative.** It is tempting to explain lock-in entirely by the bad intentions of incumbents. Interests matter, but much lock-in is the unplanned result of many reasonable decisions. The Style Guide warns against hero narratives; villain narratives are their mirror image.
@@ -86,11 +86,11 @@ These questions connect institutional analysis to the ethics guidelines. The Pri
     ],
 
     keyTakeaways: [
-      'Institutions turn ordinary dependencies into structural dependence through technical, economic, legal, political, cognitive and social lock-in',
-      'Lock-in usually accumulates through path dependence rather than a single decision, so analysis should avoid villain narratives',
+      'Institutions turn ordinary dependencies into structural dependence through technical, economic, legal, political, cognitive and social lock in',
+      'Lock in usually accumulates through path dependence rather than a single decision, so analysis should avoid villain narratives',
       'Institutional lock-in analysis extends dependency mapping by adding the rules and organizations that hold dependencies in place',
-      'The balance of exit and voice determines whether a locked-in institution can still learn before the exit window closes',
-      'Lock-in is unevenly distributed, so every analysis must ask who is trapped and who bears the cost when others leave'
+      'The balance of exit and voice determines whether a locked in institution can still learn before the exit window closes',
+      'Lock in is unevenly distributed, so every analysis must ask who is trapped and who bears the cost when others leave'
     ],
 
     references: [
@@ -99,7 +99,7 @@ These questions connect institutional analysis to the ethics guidelines. The Pri
         title: 'Institutions, Institutional Change and Economic Performance',
         year: 1990,
         publisher: 'Cambridge University Press',
-        relevance: 'Explains how institutional frameworks become self-reinforcing as organizations grow up around existing rules.',
+        relevance: 'Explains how institutional frameworks become self reinforcing as organizations grow up around existing rules.',
         url: 'https://openlibrary.org/works/OL2095641W'
       },
       {
@@ -107,7 +107,7 @@ These questions connect institutional analysis to the ethics guidelines. The Pri
         title: 'Increasing Returns and Path Dependence in the Economy',
         year: 1994,
         publisher: 'University of Michigan Press',
-        relevance: 'Sets out how increasing returns produce path dependence and lock-in of technologies and arrangements.',
+        relevance: 'Sets out how increasing returns produce path dependence and lock in of technologies and arrangements.',
         url: 'https://openlibrary.org/works/OL3466925W'
       },
       {
@@ -115,7 +115,7 @@ These questions connect institutional analysis to the ethics guidelines. The Pri
         title: 'Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States',
         year: 1970,
         publisher: 'Harvard University Press',
-        relevance: 'Provides the exit and voice lens used to interpret how lock-in affects accountability and decline.',
+        relevance: 'Provides the exit and voice lens used to interpret how lock in affects accountability and decline.',
         url: 'https://openlibrary.org/works/OL2745855W'
       },
       {
@@ -130,10 +130,10 @@ These questions connect institutional analysis to the ethics guidelines. The Pri
   },
   learningObjectives: [
     'Explain the mechanisms through which institutions entrench dependency',
-    'Classify the forms of lock-in operating at critical nodes of an institutional dependency map',
-    'Conduct a structured lock-in analysis that identifies maintainers, beneficiaries and leverage points',
-    'Interpret lock-in using the interaction of exit and voice',
-    'Evaluate how lock-in distributes exit friction unevenly across groups'
+    'Classify the forms of lock in operating at critical nodes of an institutional dependency map',
+    'Conduct a structured lock in analysis that identifies maintainers, beneficiaries and leverage points',
+    'Interpret lock in using the interaction of exit and voice',
+    'Evaluate how lock in distributes exit friction unevenly across groups'
   ],
   keyTerms: [
     { term: 'Lock-in', definition: 'Condition where systems resist change due to accumulated advantages and interdependencies.' },

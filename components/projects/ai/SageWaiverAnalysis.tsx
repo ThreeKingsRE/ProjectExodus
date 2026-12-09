@@ -412,7 +412,7 @@ function generateFallbackAnalysis(
   const positiveFactors = [
     hasHighStock && 'High STOCK score shows platform engagement',
     hasRelevantCourses && `Completed ${request.relevantCourses.length} relevant course(s)`,
-    isLongTermMember && 'Long-term platform member',
+    isLongTermMember && 'Long term platform member',
     request.userCoursesCompleted >= 5 && 'Strong learning track record'
   ].filter(Boolean) as string[]
 

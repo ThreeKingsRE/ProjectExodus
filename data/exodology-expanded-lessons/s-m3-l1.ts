@@ -86,7 +86,7 @@ How much rooftop solar actually shifts costs to other customers is debated; it d
 Eric Klinenberg's study of the 1995 Chicago heat wave, in which more than 700 people died, adds a further dimension. Deaths were concentrated among older people living alone and in neighborhoods where shops, sidewalks and community life had thinned out. Klinenberg argued that social isolation and neglected social infrastructure, not heat alone, explained much of the pattern. The people least able to leave a failing system are often the least visible. A ladder has to reach them, which usually means going to find them rather than waiting for them to apply.`
       },
       {
-        title: 'Justice-Centered Exit Design',
+        title: 'Justice Centered Exit Design',
         content: `Design exits with justice at the center:
 
 **Access**: Who can participate in this exit? What barriers exist? How can they be reduced?
@@ -119,7 +119,7 @@ Sometimes the most just option is not exit at all. When those most harmed by a s
       'Exit capability is unequally distributed; justice requires addressing this',
       'Key concepts include exit equity, transition burden, and procedural justice',
       'The "lifeboats" critique challenges exits that serve only the privileged',
-      'Justice-centered design asks: access, voice, burdens, benefits, responsibility',
+      'Justice centered design asks: access, voice, burdens, benefits, responsibility',
       'Exit by the most resourceful can weaken voice and resources for those who remain',
       'Distributive, capability, procedural, restorative and intergenerational views ask different questions; use more than one',
       'Justice criteria can conflict; frameworks make trade-offs visible rather than removing them'
@@ -182,7 +182,7 @@ Sometimes the most just option is not exit at all. When those most harmed by a s
     { term: 'Capability Approach', definition: 'A view of justice and development, associated with Amartya Sen and Martha Nussbaum, that judges arrangements by what people are actually able to do and to be.' },
     { term: 'Procedural Justice', definition: 'Fairness in how decisions are made, including whether the people affected have a real voice in making them.' },
     { term: 'Difference Principle', definition: 'John Rawls\'s principle that social and economic inequalities are acceptable only if they work to the greatest benefit of the least advantaged.' },
-    { term: 'Social Connection Model', definition: 'Iris Marion Young\'s account of shared, forward-looking responsibility for structural injustice among all who take part in the processes that produce it.' }
+    { term: 'Social Connection Model', definition: 'Iris Marion Young\'s account of shared, forward looking responsibility for structural injustice among all who take part in the processes that produce it.' }
   ]
 }
 

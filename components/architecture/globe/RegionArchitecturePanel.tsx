@@ -284,7 +284,7 @@ export function RegionArchitecturePanel({
                     <p className="text-[9px] mt-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>
                       {inf.direction === 'incoming' ? 'Received from' : 'Spread to'}{' '}
                       <span style={{ color: 'rgba(212,165,74,0.6)' }}>{otherRegionName}</span>
-                      {' · '}{formatYear(inf.toPeriod.startYear)}{inf.toPeriod.ongoing ? ' – present' : ` – ${formatYear(inf.toPeriod.endYear)}`}
+                      {' · '}{formatYear(inf.toPeriod.startYear)}{inf.toPeriod.ongoing ? ', present' : `, ${formatYear(inf.toPeriod.endYear)}`}
                     </p>
                   </div>
 

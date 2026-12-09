@@ -128,7 +128,7 @@ export default function SustainableFashionPage() {
                 </div>
 
                 <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                  Fast fashion has created a culture of disposable clothing, where garments are worn an average of only <span className="font-black text-2xl text-theme-secondary">7-10 times</span> before being discarded. The industry produces <span className="font-bold text-theme-secondary">100 billion garments annually</span>—14 items for every person on Earth—with most ending up in landfills within a year.
+                  Fast fashion has created a culture of disposable clothing, where garments are worn an average of only <span className="font-black text-2xl text-theme-secondary">7 to 10 times</span> before being discarded. The industry produces <span className="font-bold text-theme-secondary">100 billion garments annually</span>—14 items for every person on Earth—with most ending up in landfills within a year.
                 </p>
 
                 <div className="grid md:grid-cols-2 gap-6 my-8">
@@ -247,7 +247,7 @@ export default function SustainableFashionPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">High-quality materials</span>
+                        <span className="text-[var(--foreground)]">High quality materials</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -255,7 +255,7 @@ export default function SustainableFashionPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Mono-material for recyclability</span>
+                        <span className="text-[var(--foreground)]">Mono material for recyclability</span>
                       </li>
                     </ul>
                   </div>
@@ -274,7 +274,7 @@ export default function SustainableFashionPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Resale and second-hand markets</span>
+                        <span className="text-[var(--foreground)]">Resale and second hand markets</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -289,7 +289,7 @@ export default function SustainableFashionPage() {
                     <ul className="space-y-2 text-sm">
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Textile-to-textile recycling</span>
+                        <span className="text-[var(--foreground)]">Textile to textile recycling</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -301,7 +301,7 @@ export default function SustainableFashionPage() {
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                        <span className="text-[var(--foreground)]">Closed-loop production systems</span>
+                        <span className="text-[var(--foreground)]">Closed loop production systems</span>
                       </li>
                     </ul>
                   </div>
@@ -367,7 +367,7 @@ export default function SustainableFashionPage() {
                       <ul className="text-sm text-theme-muted space-y-1">
                         <li>• Requires <span className="font-bold">50% less water</span> than cotton</li>
                         <li>• Sequesters <span className="font-bold">1.63 tons CO₂ per ton</span> of fiber</li>
-                        <li>• No pesticides needed, naturally pest-resistant</li>
+                        <li>• No pesticides needed, naturally pest resistant</li>
                         <li>• Regenerates soil in 4 months</li>
                       </ul>
                     </div>
@@ -386,7 +386,7 @@ export default function SustainableFashionPage() {
                       <h4 className="font-black text-lg text-[var(--foreground)] mb-2">Tencel™ (Lyocell)</h4>
                       <ul className="text-sm text-theme-muted space-y-1">
                         <li>• Made from sustainably harvested eucalyptus</li>
-                        <li>• <span className="font-bold">99% solvent recovery</span> in closed-loop process</li>
+                        <li>• <span className="font-bold">99% solvent recovery</span> in closed loop process</li>
                         <li>• <span className="font-bold">80% less water</span> than conventional cotton</li>
                         <li>• Fully biodegradable</li>
                       </ul>
@@ -437,7 +437,7 @@ export default function SustainableFashionPage() {
                         <li>• <span className="font-bold">11 plastic bottles</span> = 1 jacket</li>
                         <li>• Removes marine pollution</li>
                         <li>• Identical performance to virgin polyester</li>
-                        <li>• Brands: Patagonia, Adidas, G-Star RAW</li>
+                        <li>• Brands: Patagonia, Adidas, G Star RAW</li>
                       </ul>
                     </div>
                   </div>
@@ -504,7 +504,7 @@ export default function SustainableFashionPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
-                      <span className="text-[var(--foreground)]">Shop second-hand and vintage</span>
+                      <span className="text-[var(--foreground)]">Shop second hand and vintage</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -541,7 +541,7 @@ export default function SustainableFashionPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-5 h-5 text-theme-accent mt-0.5 flex-shrink-0" />
-                      <span className="text-[var(--foreground)]">Offer take-back and repair programs</span>
+                      <span className="text-[var(--foreground)]">Offer take back and repair programs</span>
                     </li>
                   </ul>
                 </CardContent>

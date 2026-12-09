@@ -342,7 +342,7 @@ export default function TipTapEditor({
 
   const insertImageWithMetadata = (src: string) => {
     const caption = (window.prompt('Caption (optional — leave blank to skip):') || '').trim()
-    const credit = (window.prompt('Photo credit (optional — e.g. "Photo: Jane Smith"):') || '').trim()
+    const credit = (window.prompt('Photo credit (optional, e.g. "Photo: Jane Smith"):') || '').trim()
     if (!caption && !credit) {
       // No metadata — fall back to plain image insertion.
       editor.chain().focus().setImage({ src }).run()

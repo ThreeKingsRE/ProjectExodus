@@ -82,7 +82,7 @@ Energy decisions also have consequences beyond the household. When many wealthie
     keyTakeaways: [
       'Multiple generation technologies for different contexts',
       'Storage is often the limiting factor',
-      'Demand reduction is most cost-effective',
+      'Demand reduction is most cost effective',
       'Hybrid grid relationships usually optimal',
       'Design first for keeping critical loads running during an outage, and share the benefits of energy alternatives with those who stay on the grid'
     ],
@@ -90,10 +90,10 @@ Energy decisions also have consequences beyond the household. When many wealthie
     references: [
       {
         author: 'MacKay, David J. C.',
-        title: 'Sustainable Energy - Without the Hot Air',
+        title: 'Sustainable Energy, Without the Hot Air',
         year: 2008,
         publisher: 'UIT Cambridge',
-        relevance: 'A numbers-based comparison of generation, storage and demand reduction that shows how to estimate what each option can actually deliver.',
+        relevance: 'A numbers based comparison of generation, storage and demand reduction that shows how to estimate what each option can actually deliver.',
         url: 'https://openlibrary.org/works/OL16797804W'
       },
       {
@@ -123,7 +123,7 @@ Energy decisions also have consequences beyond the household. When many wealthie
   keyTerms: [
     { term: 'Demand Reduction', definition: 'Lowering energy needs through efficiency, passive design and changes in use, so that less generation and storage are required.' },
     { term: 'Critical Loads', definition: 'The uses of energy that must keep running during an outage, such as water pumping, refrigeration of medicines and communications.' },
-    { term: 'Grid-Tied System', definition: 'A local energy system connected to the wider grid, exchanging power with it in normal times.' },
+    { term: 'Grid Tied System', definition: 'A local energy system connected to the wider grid, exchanging power with it in normal times.' },
     { term: 'Microgrid', definition: 'A group of loads and local energy resources within defined boundaries that can operate connected to the grid or on its own in island mode.' },
     { term: 'Soft Exodus', definition: 'A gradual, partial exit that maintains some connections while building alternatives.' }
   ]

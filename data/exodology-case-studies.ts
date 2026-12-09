@@ -80,8 +80,8 @@ export const caseStudies: CaseStudy[] = [
       transitionType: 'Paradigmatic Shift with Structural Reconfiguration',
       phaseIdentification: 'Currently in Late Transition Phase with elements of Consolidation emerging. Initial Destabilization (1986-2000) created conditions; Acceleration Phase (2000-2015) saw rapid renewable deployment; current phase involves grid integration challenges and coal phase-out.',
       keyMechanisms: [
-        'Feed-in tariffs creating guaranteed returns for renewable investment',
-        'Decentralization of ownership (50% of renewables citizen-owned by 2012)',
+        'Feed in tariffs creating guaranteed returns for renewable investment',
+        'Decentralization of ownership (50% of renewables citizen owned by 2012)',
         'Technological learning curves driving cost reductions',
         'Regulatory frameworks mandating grid access for renewables',
         'Public narrative shift framing transition as national project'
@@ -94,26 +94,26 @@ export const caseStudies: CaseStudy[] = [
         'Industrial competitiveness concerns over energy costs'
       ],
       catalyticEvents: [
-        'Chernobyl disaster (1986) - initial paradigm questioning',
-        'Red-Green coalition government (1998) - political window',
-        'Renewable Energy Act passage (2000) - institutional framework',
-        'Fukushima disaster (2011) - acceleration trigger',
-        'Paris Agreement (2015) - international commitment reinforcement'
+        'Chernobyl disaster (1986), initial paradigm questioning',
+        'Red Green coalition government (1998), political window',
+        'Renewable Energy Act passage (2000), institutional framework',
+        'Fukushima disaster (2011), acceleration trigger',
+        'Paris Agreement (2015), international commitment reinforcement'
       ]
     },
     implementation: {
-      approach: 'Policy-driven transition with market mechanisms, combining regulatory mandates with economic incentives while attempting to manage social and regional equity concerns.',
+      approach: 'Policy driven transition with market mechanisms, combining regulatory mandates with economic incentives while attempting to manage social and regional equity concerns.',
       timeline: [
-        { phase: 'Foundation', duration: '1990-2000', activities: 'Anti-nuclear movement building, initial feed-in law (1991), political coalition formation' },
-        { phase: 'Launch', duration: '2000-2004', activities: 'Renewable Energy Act, nuclear phase-out agreement, solar and wind deployment acceleration' },
+        { phase: 'Foundation', duration: '1990-2000', activities: 'Antinuclear movement building, initial feed in law (1991), political coalition formation' },
+        { phase: 'Launch', duration: '2000-2004', activities: 'Renewable Energy Act, nuclear phase out agreement, solar and wind deployment acceleration' },
         { phase: 'Expansion', duration: '2004-2011', activities: 'Massive renewable capacity additions, citizen cooperative proliferation, grid stress emergence' },
-        { phase: 'Acceleration', duration: '2011-2017', activities: 'Post-Fukushima nuclear acceleration, coal phase-out discussions, market design reforms' },
+        { phase: 'Acceleration', duration: '2011-2017', activities: 'Post Fukushima nuclear acceleration, coal phase out discussions, market design reforms' },
         { phase: 'Integration', duration: '2017-present', activities: 'Grid modernization, sector coupling, hydrogen strategy, coal exit law' }
       ],
       challenges: [
         'Maintaining grid stability with variable renewable generation',
         'Managing electricity price increases for consumers and industry',
-        'Coordinating federal-state implementation differences',
+        'Coordinating federal state implementation differences',
         'Addressing stranded assets and utility financial viability',
         'Ensuring just transition for coal-dependent regions'
       ],
@@ -130,7 +130,7 @@ export const caseStudies: CaseStudy[] = [
         'Renewable electricity share increased from 6% (2000) to 46% (2022)',
         'Over 900 citizen energy cooperatives formed',
         'Global technology leadership in solar and wind manufacturing (early phase)',
-        'Demonstrated viability of large-scale renewable integration',
+        'Demonstrated viability of large scale renewable integration',
         'Created replicable policy models adopted internationally'
       ],
       limitations: [
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
         'Utility business model disruption more severe than anticipated',
         'Citizen ownership became dominant force (not foreseen in policy design)',
         'Negative wholesale electricity prices during high renewable production',
-        'Political backlash creating renewable deployment slowdown (2018-2020)'
+        'Political backlash creating renewable deployment slowdown (2018 to 2020)'
       ],
       metrics: [
         { label: 'Renewable Share', before: '6% (2000)', after: '46% (2022)' },
@@ -155,7 +155,7 @@ export const caseStudies: CaseStudy[] = [
       ]
     },
     lessonsLearned: [
-      'Stable, long-term policy frameworks are essential for investor confidence',
+      'Stable, long term policy frameworks are essential for investor confidence',
       'Decentralized ownership can accelerate transition but complicates coordination',
       'Grid infrastructure investment must parallel generation capacity additions',
       'Social acceptance requires visible local benefits and fair cost distribution',
@@ -164,7 +164,7 @@ export const caseStudies: CaseStudy[] = [
       'Catalytic events can accelerate but also create path dependencies',
       'Just transition measures for affected communities are politically necessary'
     ],
-    implications: 'The Energiewende demonstrates that national-scale energy system transitions are technically and politically feasible, while revealing the complexity of managing multiple simultaneous transformations. Key Exodological insights include the importance of opening political windows during catalytic events, the power of distributed ownership in building transition constituencies, and the necessity of adaptive governance as unexpected dynamics emerge. The case underscores that transitions are non-linear, contested, and require sustained political commitment over decades.',
+    implications: 'The Energiewende demonstrates that national scale energy system transitions are technically and politically feasible, while revealing the complexity of managing multiple simultaneous transformations. Key Exodological insights include the importance of opening political windows during catalytic events, the power of distributed ownership in building transition constituencies, and the necessity of adaptive governance as unexpected dynamics emerge. The case underscores that transitions are nonlinear, contested, and require sustained political commitment over decades.',
     references: [
       { title: 'The German Energiewende: History and Status Quo', author: 'Hake et al.', year: 2015, type: 'Journal Article' },
       { title: 'The Energiewende in Germany: Background, Developments and Future Challenges', author: 'Beveridge & Kern', year: 2013, type: 'Journal Article' },
@@ -175,22 +175,22 @@ export const caseStudies: CaseStudy[] = [
   {
     id: 'cuba-urban-agriculture',
     title: 'Cuba\'s Urban Agriculture Revolution',
-    subtitle: 'Crisis-Driven Food System Transformation',
+    subtitle: 'Crisis Driven Food System Transformation',
     category: 'agricultural',
     scale: 'national',
     duration: '1989-2005',
     location: 'Cuba',
     year: 1989,
     status: 'completed',
-    summary: 'Following the Soviet collapse, Cuba underwent a rapid, unplanned transition from industrial to organic urban agriculture. This case represents a paradigmatic example of crisis-catalyzed system transformation, demonstrating both the potential and limitations of rapid adaptive change under extreme pressure.',
+    summary: 'Following the Soviet collapse, Cuba underwent a rapid, unplanned transition from industrial to organic urban agriculture. This case represents a paradigmatic example of crisis catalyzed system transformation, demonstrating both the potential and limitations of rapid adaptive change under extreme pressure.',
     context: {
       background: 'Cuba\'s pre-1989 agricultural system was heavily industrialized and dependent on Soviet imports: petroleum for mechanization, synthetic fertilizers, pesticides, and animal feed. When the Soviet Union collapsed, Cuba lost 80% of its import capacity virtually overnight, triggering what the government termed the "Special Period."',
-      initialSystem: 'Highly mechanized, monoculture-based state farms producing sugar for export. Food security dependent on imports (57% of calories). Centralized distribution through state channels. Minimal urban food production.',
+      initialSystem: 'Highly mechanized, monoculture based state farms producing sugar for export. Food security dependent on imports (57% of calories). Centralized distribution through state channels. Minimal urban food production.',
       pressures: [
-        'Loss of 80% of import capacity (1989-1992)',
+        'Loss of 80% of import capacity (1989 to 1992)',
         'Petroleum availability dropped 53%',
         'Fertilizer imports dropped 77%',
-        'Food availability dropped 30-50%',
+        'Food availability dropped 30 to 50%',
         'Average caloric intake fell from 2,900 to 1,800 calories/day',
         'US embargo intensification'
       ],
@@ -205,14 +205,14 @@ export const caseStudies: CaseStudy[] = [
     },
     exodologicalAnalysis: {
       transitionType: 'Crisis-Induced Rapid Restructuring',
-      phaseIdentification: 'Compressed transition phases: Shock/Destabilization (1989-1993), Rapid Reorganization (1993-1998), Consolidation (1998-2005). The crisis compressed what might have been decades of gradual transition into approximately five years of intensive transformation.',
+      phaseIdentification: 'Compressed transition phases: Shock/Destabilization (1989 to 1993), Rapid Reorganization (1993 to 1998), Consolidation (1998 to 2005). The crisis compressed what might have been decades of gradual transition into approximately five years of intensive transformation.',
       keyMechanisms: [
         'State resource reallocation to urban agriculture',
         'Land reform enabling urban growing spaces',
         'Knowledge networks disseminating agroecological techniques',
-        'Emergence of organoponicos (raised-bed urban gardens)',
+        'Emergence of organoponicos (raised bed urban gardens)',
         'Local markets incentivizing production',
-        'Scientist-farmer collaboration for biological pest control'
+        'Scientist farmer collaboration for biological pest control'
       ],
       resistancePatterns: [
         'Initial bureaucratic resistance to decentralization',
@@ -222,15 +222,15 @@ export const caseStudies: CaseStudy[] = [
         'Distribution system adaptation challenges'
       ],
       catalyticEvents: [
-        'Soviet collapse (1989) - systemic shock',
-        'Tightening of US embargo (1992) - external pressure',
-        'Food crisis peak (1993-1994) - necessity driver',
+        'Soviet collapse (1989), systemic shock',
+        'Tightening of US embargo (1992), external pressure',
+        'Food crisis peak (1993 to 1994), necessity driver',
         'Government policy shift to prioritize urban agriculture (1994)',
-        'First organoponico success demonstrations (1994-1995)'
+        'First organoponico success demonstrations (1994 to 1995)'
       ]
     },
     implementation: {
-      approach: 'Emergency adaptive response combining top-down resource allocation with bottom-up innovation. State provided land, materials, and technical support while local initiatives drove experimentation and adaptation.',
+      approach: 'Emergency adaptive response combining top down resource allocation with bottom up innovation. State provided land, materials, and technical support while local initiatives drove experimentation and adaptation.',
       timeline: [
         { phase: 'Crisis Onset', duration: '1989-1992', activities: 'Soviet collapse, import crisis, initial food shortages, scattered survival gardens' },
         { phase: 'Organized Response', duration: '1993-1995', activities: 'Government urban agriculture program, first organoponicos, agroecology research scaling' },
@@ -247,7 +247,7 @@ export const caseStudies: CaseStudy[] = [
       adaptations: [
         'Development of biological pest control production centers',
         'Vermiculture for organic fertilizer production',
-        'Raised-bed systems (organoponicos) for contaminated or paved areas',
+        'Raised bed systems (organoponicos) for contaminated or paved areas',
         'Intensive intercropping and succession planting',
         'Local seed saving and exchange networks'
       ]
@@ -263,7 +263,7 @@ export const caseStudies: CaseStudy[] = [
       limitations: [
         'Limited ability to replace all pre-crisis calories',
         'Continued protein deficiency challenges',
-        'Labor-intensive nature limiting scalability',
+        'Labor intensive nature limiting scalability',
         'Vulnerability to climate events (hurricanes)',
         'Dependency on state support for inputs'
       ],
@@ -272,27 +272,27 @@ export const caseStudies: CaseStudy[] = [
         'Revival of traditional farming knowledge',
         'Health improvements from organic produce access',
         'Community social cohesion benefits',
-        'International interest and "agro-tourism"'
+        'International interest and "agro tourism"'
       ],
       metrics: [
         { label: 'Urban Vegetable Production (Havana)', before: '<5%', after: '50%+ (2000)' },
         { label: 'Urban Gardens', before: 'Minimal', after: '380,000+ nationwide' },
         { label: 'Organic Production', before: '~0%', after: '~65% of vegetables' },
         { label: 'Agricultural Employment', before: 'Concentrated rural', after: '350,000+ urban' },
-        { label: 'Food Self-Sufficiency', before: '43%', after: '~70% (vegetables)' }
+        { label: 'Food Self Sufficiency', before: '43%', after: '~70% (vegetables)' }
       ]
     },
     lessonsLearned: [
       'Crisis can catalyze transformation otherwise considered impossible',
       'Necessity drives rapid innovation and adoption',
-      'Scientific-practitioner collaboration accelerates knowledge transfer',
+      'Scientific practitioner collaboration accelerates knowledge transfer',
       'Decentralization can emerge even in centralized political systems',
       'Urban spaces contain significant underutilized agricultural potential',
       'Agroecological methods can achieve high productivity at scale',
       'Social organization is as important as technical solutions',
       'Transitions under duress have different dynamics than planned transitions'
     ],
-    implications: 'Cuba\'s experience offers crucial Exodological insights into crisis-driven transitions. It demonstrates that societies can reorganize fundamental systems rapidly when survival demands it, but also that such transitions carry high human costs and may not be fully replicable under non-crisis conditions. The case highlights the importance of pre-existing social organization, scientific capacity, and government responsiveness in enabling rapid adaptation. It challenges assumptions about the time required for agricultural transitions and demonstrates the viability of agroecological approaches at urban scale.',
+    implications: 'Cuba\'s experience offers crucial Exodological insights into crisis driven transitions. It demonstrates that societies can reorganize fundamental systems rapidly when survival demands it, but also that such transitions carry high human costs and may not be fully replicable under noncrisis conditions. The case highlights the importance of preexisting social organization, scientific capacity, and government responsiveness in enabling rapid adaptation. It challenges assumptions about the time required for agricultural transitions and demonstrates the viability of agroecological approaches at urban scale.',
     references: [
       { title: 'Sustainable Agriculture and Resistance: Transforming Food Production in Cuba', author: 'Funes et al.', year: 2002, type: 'Book' },
       { title: 'The Paradox of Cuban Agriculture', author: 'Altieri & Funes-Monzote', year: 2012, type: 'Journal Article' },
@@ -314,7 +314,7 @@ export const caseStudies: CaseStudy[] = [
       background: 'Rotterdam, Europe\'s largest port, sits largely below sea level in the Rhine-Meuse delta. Traditional Dutch water management focused on keeping water out through dikes and pumping. Climate change projections indicated this approach would become increasingly inadequate and expensive.',
       initialSystem: 'Conventional "grey infrastructure" water management: dikes, pumping stations, underground drainage. Separation between water management and urban planning. Reactive approach to flooding events.',
       pressures: [
-        'Sea level rise projections (0.5-1m by 2100)',
+        'Sea level rise projections (0.5 to 1m by 2100)',
         'Increased precipitation intensity and frequency',
         'Urban heat island intensification',
         'Aging infrastructure requiring replacement',
@@ -326,20 +326,20 @@ export const caseStudies: CaseStudy[] = [
         'Water boards (regional water authorities)',
         'Port of Rotterdam (economic driver)',
         'Residents and businesses',
-        'Knowledge institutions (TU Delft, UNESCO-IHE)',
+        'Knowledge institutions (TU Delft, UNESCO IHE)',
         'Insurance industry',
         'Real estate developers'
       ]
     },
     exodologicalAnalysis: {
       transitionType: 'Anticipatory Paradigm Shift',
-      phaseIdentification: 'Currently in Advanced Implementation Phase. Visioning/Planning (2005-2010), Pilot Projects (2010-2015), Mainstreaming (2015-present). Notable for being driven by anticipated rather than realized crisis.',
+      phaseIdentification: 'Currently in Advanced Implementation Phase. Visioning/Planning (2005 to 2010), Pilot Projects (2010 to 2015), Mainstreaming (2015 present). Notable for being driven by anticipated rather than realized crisis.',
       keyMechanisms: [
         'Integrated spatial planning linking water and urban development',
-        'Multi-functional infrastructure design (water squares, green roofs)',
-        'Public-private partnership financing models',
+        'Multifunctional infrastructure design (water squares, green roofs)',
+        'Public private partnership financing models',
         'Knowledge platform connecting research and practice',
-        'Citizen engagement and co-design processes',
+        'Citizen engagement and codesign processes',
         'Regulatory integration requiring climate adaptation in development'
       ],
       resistancePatterns: [
@@ -350,24 +350,24 @@ export const caseStudies: CaseStudy[] = [
         'Tension between port expansion and adaptation needs'
       ],
       catalyticEvents: [
-        'Delta Committee report (2008) - authoritative framing',
-        'Extreme rainfall events (2011, 2014) - tangible demonstrations',
-        'Rotterdam Climate Initiative launch (2007) - political commitment',
-        'EU Mayors Adapt initiative (2014) - network effects',
-        'Paris Agreement (2015) - international framework'
+        'Delta Committee report (2008), authoritative framing',
+        'Extreme rainfall events (2011, 2014), tangible demonstrations',
+        'Rotterdam Climate Initiative launch (2007), political commitment',
+        'EU Mayors Adapt initiative (2014), network effects',
+        'Paris Agreement (2015), international framework'
       ]
     },
     implementation: {
-      approach: 'Long-term strategic planning with incremental implementation, emphasizing multi-functional solutions that provide co-benefits beyond climate adaptation. Strong emphasis on knowledge development and international exchange.',
+      approach: 'Long term strategic planning with incremental implementation, emphasizing multifunctional solutions that provide cobenefits beyond climate adaptation. Strong emphasis on knowledge development and international exchange.',
       timeline: [
         { phase: 'Foundation', duration: '2005-2010', activities: 'Rotterdam Climate Proof program launch, vulnerability assessments, strategy development' },
         { phase: 'Demonstration', duration: '2010-2015', activities: 'Pilot projects (water squares, green roofs), monitoring and evaluation, citizen engagement' },
         { phase: 'Scaling', duration: '2015-2020', activities: 'Policy mainstreaming, regulatory requirements, private sector integration' },
-        { phase: 'Maturation', duration: '2020-present', activities: 'District-scale implementation, international knowledge sharing, strategy updating' }
+        { phase: 'Maturation', duration: '2020-present', activities: 'District scale implementation, international knowledge sharing, strategy updating' }
       ],
       challenges: [
         'Integrating adaptation into existing urban fabric',
-        'Financing long-term infrastructure investments',
+        'Financing long term infrastructure investments',
         'Balancing adaptation with other urban priorities',
         'Maintaining political commitment across electoral cycles',
         'Coordinating with regional and national water management'
@@ -389,7 +389,7 @@ export const caseStudies: CaseStudy[] = [
         'Knowledge export generating economic and diplomatic value'
       ],
       limitations: [
-        'High-risk areas still require traditional protection',
+        'High risk areas still require traditional protection',
         'Adaptation retrofitting slower than new construction integration',
         'Socioeconomic disparities in adaptation investment',
         'Full system transformation still decades away',
@@ -410,15 +410,15 @@ export const caseStudies: CaseStudy[] = [
     },
     lessonsLearned: [
       'Anticipatory transitions require compelling narratives about future risks',
-      'Multi-functional solutions build broader coalitions of support',
+      'Multifunctional solutions build broader coalitions of support',
       'Visible demonstration projects accelerate adoption',
-      'Long-term commitment requires institutional embedding',
+      'Long term commitment requires institutional embedding',
       'Knowledge development and sharing strengthens implementation',
-      'Co-benefits (livability, aesthetics) may matter more than primary function',
+      'Cobenefits (livability, aesthetics) may matter more than primary function',
       'Incremental implementation allows learning and adjustment',
       'International networks provide validation and learning opportunities'
     ],
-    implications: 'Rotterdam demonstrates that proactive, anticipatory system transitions are possible when supported by credible risk assessments, political leadership, and innovative solutions that provide co-benefits. The case offers Exodological insights into how transitions can be initiated before crisis, the role of knowledge institutions in supporting change, and the importance of making adaptation visible and valuable beyond its primary function. It also illustrates the longer timescales and different dynamics of planned versus crisis-driven transitions.',
+    implications: 'Rotterdam demonstrates that proactive, anticipatory system transitions are possible when supported by credible risk assessments, political leadership, and innovative solutions that provide cobenefits. The case offers Exodological insights into how transitions can be initiated before crisis, the role of knowledge institutions in supporting change, and the importance of making adaptation visible and valuable beyond its primary function. It also illustrates the longer timescales and different dynamics of planned versus crisis driven transitions.',
     references: [
       { title: 'Rotterdam Climate Change Adaptation Strategy', author: 'City of Rotterdam', year: 2013, type: 'Report' },
       { title: 'Adaptation to Climate Change-Related Risks in Dutch Urban Areas: Stimuli and Barriers', author: 'Runhaar et al.', year: 2012, type: 'Journal Article' },
@@ -435,14 +435,14 @@ export const caseStudies: CaseStudy[] = [
     location: 'Denmark',
     year: 1973,
     status: 'completed',
-    summary: 'Denmark\'s transformation from near-total oil dependency to generating over 50% of electricity from wind represents a multi-decade transition shaped by oil crises, anti-nuclear movements, cooperative ownership, and sustained industrial policy.',
+    summary: 'Denmark\'s transformation from near total oil dependency to generating over 50% of electricity from wind represents a multidecade transition shaped by oil crises, antinuclear movements, cooperative ownership, and sustained industrial policy.',
     context: {
       background: 'In 1973, Denmark imported 99% of its energy, primarily as oil. The oil crisis exposed this vulnerability, while the global anti-nuclear movement found strong expression in Danish society, closing off the nuclear path taken by neighbors.',
       initialSystem: 'Centralized electricity system based on imported oil and coal. Large utilities controlling generation. Minimal renewable energy or energy efficiency focus.',
       pressures: [
         'Oil price shocks (1973, 1979)',
         'Energy import dependency vulnerability',
-        'Strong anti-nuclear public opinion',
+        'Strong antinuclear public opinion',
         'Environmental movement growth',
         'Rural development concerns',
         'Industrial policy for technology leadership'
@@ -459,12 +459,12 @@ export const caseStudies: CaseStudy[] = [
     },
     exodologicalAnalysis: {
       transitionType: 'Gradual Paradigm Shift with Niche Development',
-      phaseIdentification: 'Full transition arc from Destabilization (1973-1979) through Niche Formation (1979-1990), Acceleration (1990-2005), and Consolidation (2005-2020).',
+      phaseIdentification: 'Full transition arc from Destabilization (1973 to 1979) through Niche Formation (1979 to 1990), Acceleration (1990 to 2005), and Consolidation (2005 to 2020).',
       keyMechanisms: [
         'R&D investment through national laboratory',
-        'Feed-in tariffs guaranteeing prices',
+        'Feed in tariffs guaranteeing prices',
         'Cooperative ownership enabling local investment',
-        'Distance rules limiting utility-scale initially',
+        'Distance rules limiting utility scale initially',
         'Technology learning and cost reduction',
         'Export market development'
       ],
@@ -476,19 +476,19 @@ export const caseStudies: CaseStudy[] = [
         'Competition from gas post-North Sea development'
       ],
       catalyticEvents: [
-        'First oil crisis (1973) - initial shock',
-        'Anti-nuclear movement victory (late 1970s)',
+        'First oil crisis (1973), initial shock',
+        'Antinuclear movement victory (late 1970s)',
         'Government R&D commitment (1979)',
-        'First feed-in tariff (1981)',
+        'First feed in tariff (1981)',
         'Offshore development breakthrough (1991)'
       ]
     },
     implementation: {
-      approach: 'Long-term industrial policy combining R&D investment, market creation through feed-in tariffs, and enabling frameworks for cooperative ownership.',
+      approach: 'Long term industrial policy combining R&D investment, market creation through feed in tariffs, and enabling frameworks for cooperative ownership.',
       timeline: [
-        { phase: 'Crisis Response', duration: '1973-1979', activities: 'Energy conservation measures, oil alternatives exploration, anti-nuclear decision' },
+        { phase: 'Crisis Response', duration: '1973-1979', activities: 'Energy conservation measures, oil alternatives exploration, antinuclear decision' },
         { phase: 'Technology Development', duration: '1979-1990', activities: 'Risø test station, early commercial turbines, cooperative wind farms, first incentives' },
-        { phase: 'Market Growth', duration: '1990-2005', activities: 'Feed-in tariff expansion, industry scaling, offshore development, export growth' },
+        { phase: 'Market Growth', duration: '1990-2005', activities: 'Feed in tariff expansion, industry scaling, offshore development, export growth' },
         { phase: 'System Integration', duration: '2005-2020', activities: 'Grid modernization, electricity market integration, 50%+ wind share achievement' }
       ],
       challenges: [
@@ -503,7 +503,7 @@ export const caseStudies: CaseStudy[] = [
         'Flexible power plants for balancing',
         'Electricity market design for variable renewables',
         'Offshore expansion when onshore saturated',
-        'Power-to-X strategies for sector coupling'
+        'Power to X strategies for sector coupling'
       ]
     },
     outcomes: {
@@ -511,7 +511,7 @@ export const caseStudies: CaseStudy[] = [
         'Wind provides 50%+ of Danish electricity (2020)',
         'Global leader in wind technology and exports',
         'Vestas and Ørsted among global industry leaders',
-        'Near-complete phase-out of coal',
+        'Near complete phase out of coal',
         'Model for wind development adopted globally'
       ],
       limitations: [
@@ -534,13 +534,13 @@ export const caseStudies: CaseStudy[] = [
       ]
     },
     lessonsLearned: [
-      'Multi-decade transitions require sustained political commitment',
-      'Crisis can open policy windows but follow-through matters more',
+      'Multidecade transitions require sustained political commitment',
+      'Crisis can open policy windows but follow through matters more',
       'Cooperative ownership builds enduring social acceptance',
       'R&D investment creates technology leadership opportunities',
       'Industrial policy can shape global industries',
       'Grid integration challenges intensify with scale',
-      'Anti-nuclear movements can enable rather than obstruct transitions'
+      'Antinuclear movements can enable rather than obstruct transitions'
     ],
     implications: 'Denmark\'s wind transition illustrates the full arc of a successful energy system transformation over nearly five decades. Key Exodological insights include the importance of crisis in opening political windows, the role of distributed ownership in building and maintaining transition constituencies, and the value of patient industrial policy. The case demonstrates that transitions to renewable energy are not merely technical but profoundly political and social, requiring alignment of institutions, ownership structures, and public narratives.',
     references: [
@@ -582,7 +582,7 @@ export const caseStudies: CaseStudy[] = [
     },
     exodologicalAnalysis: {
       transitionType: 'Paradigmatic Innovation and Institutional Embedding',
-      phaseIdentification: 'Conceptualization (1972-1990), Operationalization (1990-2008), Institutionalization (2008-present). Remarkably deliberate and planned transition with strong political continuity.',
+      phaseIdentification: 'Conceptualization (1972 to 1990), Operationalization (1990 to 2008), Institutionalization (2008 present). Remarkably deliberate and planned transition with strong political continuity.',
       keyMechanisms: [
         'Royal leadership and continuity',
         'Constitutional embedding of GNH principles',
@@ -607,7 +607,7 @@ export const caseStudies: CaseStudy[] = [
       ]
     },
     implementation: {
-      approach: 'Top-down paradigm introduction with gradual operationalization and institutionalization. Unique combination of royal authority, democratic transition, and technocratic development of measurement tools.',
+      approach: 'Top down paradigm introduction with gradual operationalization and institutionalization. Unique combination of royal authority, democratic transition, and technocratic development of measurement tools.',
       timeline: [
         { phase: 'Conceptualization', duration: '1972-1990', activities: 'Philosophical articulation, initial policy orientation, gradual modernization' },
         { phase: 'Operationalization', duration: '1990-2008', activities: 'Four pillars defined, GNH Commission, beginning of measurement development' },
@@ -621,10 +621,10 @@ export const caseStudies: CaseStudy[] = [
         'Maintaining distinctiveness while engaging globally'
       ],
       adaptations: [
-        'Development of 9-domain GNH Index',
+        'Development of 9 domain GNH Index',
         'Policy screening tool for all government initiatives',
         'Environmental conservation as GNH pillar',
-        'High-value, low-volume tourism policy',
+        'High value, low volume tourism policy',
         'Free education and healthcare as GNH implementation'
       ]
     },
@@ -638,7 +638,7 @@ export const caseStudies: CaseStudy[] = [
       ],
       limitations: [
         'Youth unemployment remains significant',
-        'Rural-urban development disparities',
+        'Rural urban development disparities',
         'Some citizens prioritize economic development',
         'External economic dependencies persist',
         'Replication challenges for other nations'
@@ -646,7 +646,7 @@ export const caseStudies: CaseStudy[] = [
       unexpectedResults: [
         'Global interest in alternative development metrics',
         'Diplomatic soft power from GNH leadership',
-        'Attraction of values-aligned tourists and researchers',
+        'Attraction of values aligned tourists and researchers',
         'Influence on UN sustainable development discussions'
       ],
       metrics: [
@@ -696,10 +696,10 @@ export const caseStudyTemplate = {
   transitionTypes: [
     'Paradigmatic Shift',
     'Structural Reconfiguration',
-    'Crisis-Induced Restructuring',
+    'Crisis Induced Restructuring',
     'Anticipatory Transition',
     'Gradual Evolution',
-    'Technology-Driven Transformation'
+    'Technology Driven Transformation'
   ],
   phases: [
     'Pre-Development',

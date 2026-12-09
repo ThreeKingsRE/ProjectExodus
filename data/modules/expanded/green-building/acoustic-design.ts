@@ -95,14 +95,14 @@ const expansion: ModuleExpansion = {
 <tr><td>Concrete or masonry wall</td><td>Blocking airborne sound with mass</td><td>Absorbing, so rooms can echo</td></tr>
 <tr><td>Double stud wall with insulation</td><td>Blocking sound with separated layers</td><td>Uses more floor space</td></tr>
 <tr><td>Resilient floor underlay</td><td>Reducing impact sound</td><td>Low-frequency thumps from heavy footfalls</td></tr>
-<tr><td>Recycled cotton or wood-fiber panels</td><td>Absorption with lower embodied impacts</td><td>Moisture-prone locations without treatment</td></tr>
+<tr><td>Recycled cotton or wood fiber panels</td><td>Absorption with lower embodied impacts</td><td>Moisture prone locations without treatment</td></tr>
 </tbody>
 </table>
 
-<h3>Trade-Offs with Sustainable Design</h3>
-<p>Green buildings sometimes create acoustic problems. Exposed concrete ceilings store heat for passive cooling but are hard and reflective. Natural ventilation openings let outdoor noise in. Open-plan layouts spread daylight but also spread conversation. Solutions include hanging absorbing baffles that leave most of the concrete exposed, acoustically lined ventilation openings and zoning quiet work away from busy areas. Choosing absorbers made from recycled or bio-based materials also aligns acoustics with low-carbon goals.</p>
+<h3>Trade Offs with Sustainable Design</h3>
+<p>Green buildings sometimes create acoustic problems. Exposed concrete ceilings store heat for passive cooling but are hard and reflective. Natural ventilation openings let outdoor noise in. Open plan layouts spread daylight but also spread conversation. Solutions include hanging absorbing baffles that leave most of the concrete exposed, acoustically lined ventilation openings and zoning quiet work away from busy areas. Choosing absorbers made from recycled or bio based materials also aligns acoustics with low carbon goals.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
 <li>Classrooms need short reverberation times and low background noise so every student can hear clearly.</li>
 <li>Hospitals need privacy for patient conversations and quiet for healing and sleep.</li>
@@ -112,15 +112,15 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Acoustic Metrics, Prediction Methods and Design Strategies</h2>
-<p>Acoustic design becomes rigorous when performance is expressed in metrics that can be predicted during design and measured after construction. This lesson introduces the main single-number ratings, the basic physics behind prediction, and a structured approach to designing for speech, privacy and quiet.</p>
+<p>Acoustic design becomes rigorous when performance is expressed in metrics that can be predicted during design and measured after construction. This lesson introduces the main single number ratings, the basic physics behind prediction, and a structured approach to designing for speech, privacy and quiet.</p>
 
 <h3>Core Metrics</h3>
 <ul>
-<li><strong>Sound Transmission Class:</strong> a single-number rating of how well a wall or floor assembly blocks airborne sound in laboratory tests</li>
-<li><strong>Impact Insulation Class:</strong> a single-number rating of how well a floor-ceiling assembly resists transmission of impact sound</li>
+<li><strong>Sound Transmission Class:</strong> a single number rating of how well a wall or floor assembly blocks airborne sound in laboratory tests</li>
+<li><strong>Impact Insulation Class:</strong> a single number rating of how well a floor ceiling assembly resists transmission of impact sound</li>
 <li><strong>Noise Reduction Coefficient:</strong> an average of a material's sound absorption across speech frequencies, from zero to about one</li>
 <li><strong>Reverberation time:</strong> the time for sound to decay by sixty decibels after the source stops, often written as RT60</li>
-<li><strong>Speech intelligibility:</strong> how accurately listeners can understand speech, affected by reverberation and signal-to-noise ratio</li>
+<li><strong>Speech intelligibility:</strong> how accurately listeners can understand speech, affected by reverberation and signal to noise ratio</li>
 <li><strong>Noise criteria curves:</strong> rating curves used to set acceptable background noise from building services in different room types</li>
 </ul>
 
@@ -129,7 +129,7 @@ const expansion: ModuleExpansion = {
 <p>For sound insulation, the mass law states that a single solid layer blocks more sound as its mass per area increases, roughly gaining a fixed amount of insulation each time mass doubles. Because doubling mass repeatedly is heavy and costly, designers instead use separated layers with cavity insulation and resilient connections, which can outperform a single heavy wall. Real performance is often limited by weak points: a small gap, an electrical box or a shared duct can drastically reduce a wall's effective rating.</p>
 
 <h3>Decibel Reasoning</h3>
-<p>Decibels are logarithmic. Two equal sources together are about three decibels louder than one, not twice the number. A ten-decibel increase is perceived as roughly twice as loud. This explains why removing one dominant noise source often matters more than treating several minor ones.</p>
+<p>Decibels are logarithmic. Two equal sources together are about three decibels louder than one, not twice the number. A ten decibel increase is perceived as roughly twice as loud. This explains why removing one dominant noise source often matters more than treating several minor ones.</p>
 
 <h3>Design Targets by Space</h3>
 <table>
@@ -137,7 +137,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Classroom</td><td>Speech clarity</td><td>Short reverberation, quiet HVAC, absorptive ceiling</td></tr>
 <tr><td>Open office</td><td>Speech privacy and focus</td><td>Absorptive ceiling, screens, sound masking, quiet rooms</td></tr>
-<tr><td>Apartment</td><td>Separation between units</td><td>High-rated party walls and floors, sealed penetrations</td></tr>
+<tr><td>Apartment</td><td>Separation between units</td><td>High rated party walls and floors, sealed penetrations</td></tr>
 <tr><td>Hospital ward</td><td>Rest and confidentiality</td><td>Absorptive finishes that can be cleaned, low equipment noise</td></tr>
 <tr><td>Music room</td><td>Balanced sound and isolation</td><td>Mix of absorption and diffusion, isolated construction</td></tr>
 </tbody>
@@ -155,7 +155,7 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Soundscape Design, Noise Regulation and Sustainable Acoustics</h2>
-<p>Traditional acoustic practice treats sound as a problem to reduce. Graduate-level thinking broadens the frame. The soundscape approach asks how people perceive the whole acoustic environment in context, while noise policy shapes what is built where. At the same time, decarbonization goals reshape buildings in ways that interact with acoustics. This lesson connects design, policy and sustainability.</p>
+<p>Traditional acoustic practice treats sound as a problem to reduce. Graduate level thinking broadens the frame. The soundscape approach asks how people perceive the whole acoustic environment in context, while noise policy shapes what is built where. At the same time, decarbonization goals reshape buildings in ways that interact with acoustics. This lesson connects design, policy and sustainability.</p>
 
 <h3>Key Concepts</h3>
 <ul>
@@ -171,22 +171,22 @@ const expansion: ModuleExpansion = {
 <p>Two places with the same measured decibel level can feel very different. Moving water, birdsong and distant voices are often experienced as pleasant, while mechanical hums and traffic are not. Soundscape practice, now described in international standards, uses surveys and perceptual attributes alongside measurements. Designers may introduce wanted sounds, such as water features in a courtyard, as well as reduce unwanted ones. Participation matters: local residents understand which sounds carry cultural meaning or signal a sense of place.</p>
 
 <h3>Regulation and Planning</h3>
-<p>Noise policy operates at several scales. Building codes in many countries set minimum airborne and impact separation between dwellings. Planning systems may restrict housing near airports, highways and industry, or require upgraded windows and ventilation. Health-based guidelines inform limits for environmental noise. A recurring tension is that stringent separation requirements can push housing away from transit corridors, conflicting with compact, low-carbon urban form.</p>
+<p>Noise policy operates at several scales. Building codes in many countries set minimum airborne and impact separation between dwellings. Planning systems may restrict housing near airports, highways and industry, or require upgraded windows and ventilation. Health based guidelines inform limits for environmental noise. A recurring tension is that stringent separation requirements can push housing away from transit corridors, conflicting with compact, low carbon urban form.</p>
 
 <h3>Sustainability Interactions</h3>
 <table>
 <thead><tr><th>Sustainable strategy</th><th>Acoustic risk</th><th>Mitigation</th></tr></thead>
 <tbody>
-<tr><td>Natural ventilation</td><td>Outdoor noise enters through openings</td><td>Attenuated vents, quiet-side openings, mixed-mode systems</td></tr>
+<tr><td>Natural ventilation</td><td>Outdoor noise enters through openings</td><td>Attenuated vents, quiet side openings, mixed mode systems</td></tr>
 <tr><td>Exposed thermal mass</td><td>Long reverberation from hard ceilings</td><td>Hanging baffles, wall absorbers, partial coverage</td></tr>
-<tr><td>Lightweight mass timber floors</td><td>Weaker low-frequency impact isolation</td><td>Floating floors, toppings, resilient layers</td></tr>
-<tr><td>Heat pumps and outdoor units</td><td>New sources of tonal noise in neighborhoods</td><td>Placement, enclosures, low-noise equipment selection</td></tr>
+<tr><td>Lightweight mass timber floors</td><td>Weaker low frequency impact isolation</td><td>Floating floors, toppings, resilient layers</td></tr>
+<tr><td>Heat pumps and outdoor units</td><td>New sources of tonal noise in neighborhoods</td><td>Placement, enclosures, low noise equipment selection</td></tr>
 <tr><td>Dense infill near transit</td><td>Higher traffic noise exposure</td><td>Facade design, layout with a quiet side</td></tr>
 </tbody>
 </table>
 
 <h3>Economics and Equity</h3>
-<p>Acoustic upgrades are cheaper when designed in than when retrofitted. Yet value engineering often removes them because benefits such as sleep quality and productivity are not priced. Noise exposure frequently falls hardest on lower-income households living near major roads and industry, who may also have less ability to retrofit windows. Equitable policy considers subsidized upgrades, enforcement in rental housing and community input on new infrastructure.</p>
+<p>Acoustic upgrades are cheaper when designed in than when retrofitted. Yet value engineering often removes them because benefits such as sleep quality and productivity are not priced. Noise exposure frequently falls hardest on lower income households living near major roads and industry, who may also have less ability to retrofit windows. Equitable policy considers subsidized upgrades, enforcement in rental housing and community input on new infrastructure.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -199,45 +199,45 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Acoustic Performance, Wellbeing and Environmental Noise</h2>
-<p>Acoustics research spans physics, engineering, psychology and public health. Key questions include how accurately we can predict acoustic performance of new low-carbon constructions, how sound affects health and cognition, and how to move from exposure limits to positive soundscape outcomes. This lesson surveys methods, contested issues and open research directions.</p>
+<p>Acoustics research spans physics, engineering, psychology and public health. Key questions include how accurately we can predict acoustic performance of new low carbon constructions, how sound affects health and cognition, and how to move from exposure limits to positive soundscape outcomes. This lesson surveys methods, contested issues and open research directions.</p>
 
 <h3>Methodological Vocabulary</h3>
 <ul>
 <li><strong>Geometrical acoustics:</strong> modeling methods such as ray tracing and image sources that treat sound as rays, suitable at higher frequencies</li>
-<li><strong>Wave-based modeling:</strong> numerical methods such as finite element or finite difference approaches that solve the wave equation directly</li>
+<li><strong>Wave based modeling:</strong> numerical methods such as finite element or finite difference approaches that solve the wave equation directly</li>
 <li><strong>Auralization:</strong> creating audible simulations of a space so listeners can judge acoustic designs before they are built</li>
-<li><strong>Exposure-response function:</strong> a relationship linking noise exposure levels to the probability of an outcome such as high annoyance</li>
+<li><strong>Exposure response function:</strong> a relationship linking noise exposure levels to the probability of an outcome such as high annoyance</li>
 <li><strong>Psychoacoustics:</strong> the study of how humans perceive sound attributes such as loudness, sharpness and roughness</li>
 <li><strong>Confounding:</strong> distortion of an estimated effect by a third variable linked to both exposure and outcome</li>
 </ul>
 
 <h3>Prediction Challenges</h3>
-<p>Geometrical acoustics underperforms at low frequencies and in small rooms where wave effects dominate, while wave-based methods are computationally demanding. Hybrid methods combine them across frequency bands. For sound insulation, lightweight constructions such as timber and cross-laminated timber behave differently from heavy masonry: low-frequency impact noise and flanking through connections are hard to predict, and laboratory ratings may not reflect field performance. Research on junction modeling, statistical energy analysis and in-situ measurement is therefore closely tied to the growth of low-carbon timber buildings.</p>
+<p>Geometrical acoustics underperforms at low frequencies and in small rooms where wave effects dominate, while wave based methods are computationally demanding. Hybrid methods combine them across frequency bands. For sound insulation, lightweight constructions such as timber and cross laminated timber behave differently from heavy masonry: low frequency impact noise and flanking through connections are hard to predict, and laboratory ratings may not reflect field performance. Research on junction modeling, statistical energy analysis and in situ measurement is therefore closely tied to the growth of low carbon timber buildings.</p>
 
 <h3>Health and Wellbeing Evidence</h3>
-<p>Epidemiological research links long-term environmental noise exposure, especially from road, rail and aircraft traffic, with annoyance, sleep disturbance and increased cardiovascular risk, and studies of children have associated aircraft noise with poorer reading and memory. Proposed mechanisms include stress responses and fragmented sleep. Methodological difficulties include exposure misclassification, since outdoor facade levels may not represent indoor exposure, and confounding by air pollution, which shares traffic sources. Indoor acoustics research on offices and classrooms connects reverberation and irrelevant speech to cognitive performance, but effect sizes vary with task and population.</p>
+<p>Epidemiological research links long term environmental noise exposure, especially from road, rail and aircraft traffic, with annoyance, sleep disturbance and increased cardiovascular risk, and studies of children have associated aircraft noise with poorer reading and memory. Proposed mechanisms include stress responses and fragmented sleep. Methodological difficulties include exposure misclassification, since outdoor facade levels may not represent indoor exposure, and confounding by air pollution, which shares traffic sources. Indoor acoustics research on offices and classrooms connects reverberation and irrelevant speech to cognitive performance, but effect sizes vary with task and population.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Are energy-based levels adequate indicators?</td><td>Intermittency, tonality and low frequency affect responses beyond average levels</td></tr>
+<tr><td>Are energy based levels adequate indicators?</td><td>Intermittency, tonality and low frequency affect responses beyond average levels</td></tr>
 <tr><td>How to separate noise and air pollution effects</td><td>Shared sources produce correlated exposures</td></tr>
 <tr><td>Can soundscape quality be standardized?</td><td>Perception depends on culture, context and expectation</td></tr>
-<tr><td>Open-plan offices and wellbeing</td><td>Benefits for interaction trade against distraction and loss of privacy</td></tr>
+<tr><td>Open plan offices and wellbeing</td><td>Benefits for interaction trade against distraction and loss of privacy</td></tr>
 </tbody>
 </table>
 
 <h3>Emerging Methods</h3>
-<p>Low-cost sensor networks and smartphone measurements generate dense urban noise data but raise calibration and privacy questions. Machine learning classifies sound sources and predicts perceptual ratings. Virtual reality with auralization supports participatory design experiments. Physiological measures, including heart rate variability, complement surveys but require careful interpretation.</p>
+<p>Low cost sensor networks and smartphone measurements generate dense urban noise data but raise calibration and privacy questions. Machine learning classifies sound sources and predicts perceptual ratings. Virtual reality with auralization supports participatory design experiments. Physiological measures, including heart rate variability, complement surveys but require careful interpretation.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Reliable prediction of low-frequency impact and flanking transmission in mass timber and hybrid structures.</li>
+<li>Reliable prediction of low frequency impact and flanking transmission in mass timber and hybrid structures.</li>
 <li>Indicators that capture intermittency, tonality and positive sounds, not only average energy.</li>
-<li>Study designs that disentangle noise from co-occurring urban exposures.</li>
+<li>Study designs that disentangle noise from cooccurring urban exposures.</li>
 <li>Acoustic consequences of mass electrification, including heat pump noise in dense neighborhoods.</li>
-<li>Inclusive research on neurodivergent and hearing-impaired occupants, whose acoustic needs are often overlooked.</li>
+<li>Inclusive research on neurodivergent and hearing impaired occupants, whose acoustic needs are often overlooked.</li>
 </ol>
 `,
       },
@@ -267,7 +267,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Hard, smooth surfaces bounce sound around, making a room loud and echoey.',
         MIDDLE_SCHOOL: 'Absorbing materials soak up sound energy, reducing echoes and noise.',
         HIGH_SCHOOL: 'Reverberation time measures how long sound lingers, which depends on room volume and absorption.',
-        UNDERGRADUATE: 'STC is a single-number rating of an assembly blocking airborne sound in laboratory tests.',
+        UNDERGRADUATE: 'STC is a single number rating of an assembly blocking airborne sound in laboratory tests.',
         GRADUATE: 'A soundscape focuses on how people perceive the whole acoustic environment, not just decibel levels.',
         PHD: 'Epidemiological studies link chronic traffic noise to annoyance, poor sleep and cardiovascular risk.',
       },
@@ -322,7 +322,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'When a classroom is calm, every student can hear and learn better.',
         MIDDLE_SCHOOL: 'Each step of ten decibels sounds roughly twice as loud to human ears.',
-        HIGH_SCHOOL: 'Cover means sound masking, which makes far-off conversations less distracting.',
+        HIGH_SCHOOL: 'Cover means sound masking, which makes far off conversations less distracting.',
         UNDERGRADUATE: 'On a logarithmic scale, doubling sound energy adds about three decibels.',
         GRADUATE: 'Openings that let air in also let traffic and city noise in, so they need attenuation.',
         PHD: 'Because traffic produces both noise and air pollution, their effects are confounded.',
@@ -343,7 +343,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Adding thick carpet', 'Hanging fabric panels', 'Adding soft cushions', 'Leaving concrete bare to store heat'],
         HIGH_SCHOOL: ['Paint the concrete bright colors', 'Remove all furniture', 'Add more glass', 'Hang absorbing baffles while leaving most concrete exposed'],
         UNDERGRADUATE: ['Gaps make walls heavier', 'Gaps absorb all sound', 'Gaps only matter for heat', 'Sound passes easily through weak points, limiting overall performance'],
-        GRADUATE: ['They are too heavy for buildings', 'They absorb too much sound', 'They block too much daylight', 'Weaker isolation of low-frequency impact noise'],
+        GRADUATE: ['They are too heavy for buildings', 'They absorb too much sound', 'They block too much daylight', 'Weaker isolation of low frequency impact noise'],
         PHD: ['They are always too high', 'They are illegal to report', 'They measure only light', 'Intermittency, tonality and low frequency affect responses beyond average levels'],
       },
       correctIndex: 3,
@@ -352,7 +352,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Bare concrete stores heat but its hard surface makes sound bounce.',
         HIGH_SCHOOL: 'Partial coverage with baffles adds absorption while most of the thermal mass still works.',
         UNDERGRADUATE: 'Sound takes the easiest route, so gaps and penetrations can dominate transmission.',
-        GRADUATE: 'Lightweight floors need floating layers or toppings to control low-frequency footfall noise.',
+        GRADUATE: 'Lightweight floors need floating layers or toppings to control low frequency footfall noise.',
         PHD: 'People respond to features such as tonal hums and intermittent events that average levels can hide.',
       },
     },

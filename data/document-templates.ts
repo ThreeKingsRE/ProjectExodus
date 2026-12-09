@@ -59,7 +59,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     </tr>
     <tr>
       <td><strong>Time</strong></td>
-      <td>[Start time] - [End time]</td>
+      <td>[Start time], [End time]</td>
     </tr>
     <tr>
       <td><strong>Location</strong></td>
@@ -78,16 +78,16 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Attendees</h2>
 <ul>
-  <li>[Name] - [Role]</li>
-  <li>[Name] - [Role]</li>
-  <li>[Name] - [Role]</li>
+  <li>[Name], [Role]</li>
+  <li>[Name], [Role]</li>
+  <li>[Name], [Role]</li>
 </ul>
 
 <h2>Agenda</h2>
 <ol>
-  <li>[Agenda item 1] - [Time allocation]</li>
-  <li>[Agenda item 2] - [Time allocation]</li>
-  <li>[Agenda item 3] - [Time allocation]</li>
+  <li>[Agenda item 1], [Time allocation]</li>
+  <li>[Agenda item 2], [Time allocation]</li>
+  <li>[Agenda item 3], [Time allocation]</li>
 </ol>
 
 <h2>Discussion Points</h2>
@@ -135,7 +135,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>Next Steps</h2>
 <ul>
   <li><strong>Next meeting:</strong> [Date, Time, Location]</li>
-  <li><strong>Follow-up items:</strong> [List any items requiring follow-up]</li>
+  <li><strong>Follow up items:</strong> [List any items requiring follow-up]</li>
 </ul>
 
 <h2>Additional Notes</h2>
@@ -154,7 +154,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <p><em>Prepared by: [Your Name] | Date: [Date]</em></p>
 
 <h2>Executive Summary</h2>
-<p>Provide a high-level overview of the project in 2-3 paragraphs. Include the problem being addressed, your proposed solution, expected outcomes, and why this project is important. This section should give stakeholders a clear understanding of the project at a glance.</p>
+<p>Provide a high level overview of the project in 2 to 3 paragraphs. Include the problem being addressed, your proposed solution, expected outcomes, and why this project is important. This section should give stakeholders a clear understanding of the project at a glance.</p>
 
 <h2>Problem Statement</h2>
 <h3>Current Situation</h3>
@@ -250,7 +250,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     </tr>
     <tr>
       <td>Contingency</td>
-      <td>[10-20% buffer]</td>
+      <td>[10 to 20% buffer]</td>
       <td>$[Amount]</td>
     </tr>
     <tr>
@@ -321,7 +321,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Team & Resources</h2>
 <ul>
-  <li><strong>Project Lead:</strong> [Name] - [Role & responsibilities]</li>
+  <li><strong>Project Lead:</strong> [Name], [Role & responsibilities]</li>
   <li><strong>Team Members:</strong> [Names and roles]</li>
   <li><strong>Stakeholders:</strong> [Key stakeholders and their involvement]</li>
 </ul>
@@ -353,7 +353,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     </tr>
     <tr>
       <td><strong>Date Range</strong></td>
-      <td>[Start date] - [End date]</td>
+      <td>[Start date], [End date]</td>
     </tr>
     <tr>
       <td><strong>Facilitator</strong></td>
@@ -369,19 +369,19 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>What Went Well</h2>
 <p><em>Celebrate successes and things we should continue doing.</em></p>
 <ul>
-  <li>[Success 1 - describe what worked well]</li>
-  <li>[Success 2 - describe what worked well]</li>
-  <li>[Success 3 - describe what worked well]</li>
-  <li>[Success 4 - describe what worked well]</li>
+  <li>[Success 1, describe what worked well]</li>
+  <li>[Success 2, describe what worked well]</li>
+  <li>[Success 3, describe what worked well]</li>
+  <li>[Success 4, describe what worked well]</li>
 </ul>
 
 <h2>What Didn't Go Well</h2>
 <p><em>Identify challenges and areas for improvement (no blame, just learning).</em></p>
 <ul>
-  <li>[Challenge 1 - describe the issue and its impact]</li>
-  <li>[Challenge 2 - describe the issue and its impact]</li>
-  <li>[Challenge 3 - describe the issue and its impact]</li>
-  <li>[Challenge 4 - describe the issue and its impact]</li>
+  <li>[Challenge 1, describe the issue and its impact]</li>
+  <li>[Challenge 2, describe the issue and its impact]</li>
+  <li>[Challenge 3, describe the issue and its impact]</li>
+  <li>[Challenge 4, describe the issue and its impact]</li>
 </ul>
 
 <h2>Action Items</h2>
@@ -420,9 +420,9 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>Shoutouts</h2>
 <p><em>Recognize team members who went above and beyond.</em></p>
 <ul>
-  <li><strong>[Name]:</strong> [Reason for recognition - specific accomplishment or behavior]</li>
-  <li><strong>[Name]:</strong> [Reason for recognition - specific accomplishment or behavior]</li>
-  <li><strong>[Name]:</strong> [Reason for recognition - specific accomplishment or behavior]</li>
+  <li><strong>[Name]:</strong> [Reason for recognition, specific accomplishment or behavior]</li>
+  <li><strong>[Name]:</strong> [Reason for recognition, specific accomplishment or behavior]</li>
+  <li><strong>[Name]:</strong> [Reason for recognition, specific accomplishment or behavior]</li>
 </ul>
 
 <h2>Follow-up from Previous Retrospective</h2>
@@ -509,19 +509,19 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
   </thead>
   <tbody>
     <tr>
-      <td>FR-001</td>
+      <td>FR 001</td>
       <td>[Functional requirement description]</td>
       <td>Must Have</td>
       <td>[Notes]</td>
     </tr>
     <tr>
-      <td>FR-002</td>
+      <td>FR 002</td>
       <td>[Functional requirement description]</td>
       <td>Should Have</td>
       <td>[Notes]</td>
     </tr>
     <tr>
-      <td>FR-003</td>
+      <td>FR 003</td>
       <td>[Functional requirement description]</td>
       <td>Nice to Have</td>
       <td>[Notes]</td>
@@ -529,7 +529,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
   </tbody>
 </table>
 
-<h3>Non-Functional Requirements</h3>
+<h3>Non Functional Requirements</h3>
 <ul>
   <li><strong>Performance:</strong> [Response time, throughput requirements]</li>
   <li><strong>Scalability:</strong> [Expected load, growth projections]</li>
@@ -540,7 +540,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Architecture</h2>
 <h3>System Overview</h3>
-<p>[High-level description of the system architecture]</p>
+<p>[High level description of the system architecture]</p>
 <p><em>[Consider adding an architecture diagram here]</em></p>
 
 <h3>Components</h3>
@@ -721,7 +721,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     category: 'Engineering',
     type: 'STORY',
     content: `<h1>User Story: [Story Title]</h1>
-<p><em>Story ID: [US-XXX] | Priority: [High/Medium/Low] | Points: [X]</em></p>
+<p><em>Story ID: [US XXX] | Priority: [High/Medium/Low] | Points: [X]</em></p>
 
 <h2>User Story</h2>
 <blockquote>
@@ -753,7 +753,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
   <strong>Then</strong> [expected result]</li>
 </ul>
 
-<h3>Non-Functional Criteria</h3>
+<h3>Non Functional Criteria</h3>
 <ul>
   <li>[ ] Accessible according to WCAG 2.1 AA standards</li>
   <li>[ ] Page load time under [X] seconds</li>
@@ -845,7 +845,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     category: 'Engineering',
     type: 'BUG',
     content: `<h1>Bug Report: [Brief Description]</h1>
-<p><em>Bug ID: [BUG-XXX] | Severity: [Critical/High/Medium/Low] | Priority: [P0/P1/P2/P3]</em></p>
+<p><em>Bug ID: [BUG XXX] | Severity: [Critical/High/Medium/Low] | Priority: [P0/P1/P2/P3]</em></p>
 
 <h2>Summary</h2>
 <p>[One or two sentences describing the bug]</p>
@@ -871,7 +871,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     </tr>
     <tr>
       <td><strong>Device</strong></td>
-      <td>[Desktop/Mobile/Tablet - specific model if relevant]</td>
+      <td>[Desktop/Mobile/Tablet, specific model if relevant]</td>
     </tr>
     <tr>
       <td><strong>User Account</strong></td>
@@ -882,10 +882,10 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Steps to Reproduce</h2>
 <ol>
-  <li>[First step - be specific, include URLs, button names, etc.]</li>
+  <li>[First step, be specific, include URLs, button names, etc.]</li>
   <li>[Second step]</li>
   <li>[Third step]</li>
-  <li>[Fourth step - the action that triggers the bug]</li>
+  <li>[Fourth step, the action that triggers the bug]</li>
 </ol>
 
 <h3>Preconditions</h3>
@@ -898,7 +898,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <p>[Describe what should happen when following the steps above]</p>
 
 <h2>Actual Behavior</h2>
-<p>[Describe what actually happens - include any error messages exactly as shown]</p>
+<p>[Describe what actually happens, include any error messages exactly as shown]</p>
 
 <h2>Screenshots / Recordings</h2>
 <p><em>[Attach screenshots, screen recordings, or GIFs that demonstrate the issue]</em></p>
@@ -912,7 +912,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <pre><code>[Paste any relevant network request/response details]</code></pre>
 
 <h3>Server Logs</h3>
-<pre><code>[Paste any relevant server-side error logs]</code></pre>
+<pre><code>[Paste any relevant server side error logs]</code></pre>
 
 <h2>Impact Assessment</h2>
 <table>
@@ -927,7 +927,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
     </tr>
     <tr>
       <td><strong>Workaround Available</strong></td>
-      <td>[Yes/No - describe workaround if available]</td>
+      <td>[Yes/No, describe workaround if available]</td>
     </tr>
     <tr>
       <td><strong>Business Impact</strong></td>
@@ -940,7 +940,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <ul>
   <li>[When did this start happening?]</li>
   <li>[Was this working before? After what change?]</li>
-  <li>[Any patterns noticed - specific times, user types, etc.?]</li>
+  <li>[Any patterns noticed, specific times, user types, etc.?]</li>
 </ul>
 
 <h2>Related Issues</h2>
@@ -983,7 +983,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <p><em>Author(s): [Names] | Institution: [Organization] | Date: [Date]</em></p>
 
 <h2>Abstract</h2>
-<p>[Write a 150-300 word summary covering: research objectives, methodology used, key findings, and main conclusions. This should give readers a complete overview of your research without reading the full report.]</p>
+<p>[Write a 150 to 300 word summary covering: research objectives, methodology used, key findings, and main conclusions. This should give readers a complete overview of your research without reading the full report.]</p>
 
 <h2>1. Introduction</h2>
 <h3>1.1 Background</h3>
@@ -1022,7 +1022,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>3. Methodology</h2>
 <h3>3.1 Research Design</h3>
-<p>[Describe your overall approach - qualitative, quantitative, mixed methods, etc.]</p>
+<p>[Describe your overall approach, qualitative, quantitative, mixed methods, etc.]</p>
 
 <h3>3.2 Data Collection</h3>
 <p>[Explain how you gathered your data]</p>
@@ -1131,10 +1131,10 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Project Overview</h2>
 <h3>Project Summary</h3>
-<p>[Provide a 2-3 sentence summary of what this design project is about]</p>
+<p>[Provide a 2 to 3 sentence summary of what this design project is about]</p>
 
 <h3>Background</h3>
-<p>[Explain the context - why is this project happening? What led to this need?]</p>
+<p>[Explain the context, why is this project happening? What led to this need?]</p>
 
 <h3>Project Type</h3>
 <p>[e.g., Website redesign, Mobile app, Brand identity, Marketing campaign, Product packaging, etc.]</p>
@@ -1311,7 +1311,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h2>Inspiration & Direction</h2>
 <h3>Visual Direction</h3>
-<p>[Describe the desired look and feel - modern, playful, sophisticated, minimalist, etc.]</p>
+<p>[Describe the desired look and feel, modern, playful, sophisticated, minimalist, etc.]</p>
 
 <h3>Competitor Analysis</h3>
 <table>
@@ -1375,7 +1375,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
   {
     id: 'content-brief',
     name: 'Content Brief',
-    description: 'Plan content with topic, keywords, outline, key points, and call-to-action.',
+    description: 'Plan content with topic, keywords, outline, key points, and call to action.',
     icon: 'FileEdit',
     category: 'Content',
     type: 'CONTENT',
@@ -1426,9 +1426,9 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h3>Secondary Keywords</h3>
 <ul>
-  <li>[Keyword 1] - [Search volume]</li>
-  <li>[Keyword 2] - [Search volume]</li>
-  <li>[Keyword 3] - [Search volume]</li>
+  <li>[Keyword 1], [Search volume]</li>
+  <li>[Keyword 2], [Search volume]</li>
+  <li>[Keyword 3], [Search volume]</li>
 </ul>
 
 <h3>Related Topics to Cover</h3>
@@ -1487,11 +1487,11 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>Key Points to Include</h2>
 <p><em>These points MUST be covered in the content:</em></p>
 <ul>
-  <li>[ ] [Essential point 1 - why it's important]</li>
-  <li>[ ] [Essential point 2 - why it's important]</li>
-  <li>[ ] [Essential point 3 - why it's important]</li>
-  <li>[ ] [Essential point 4 - why it's important]</li>
-  <li>[ ] [Essential point 5 - why it's important]</li>
+  <li>[ ] [Essential point 1, why it's important]</li>
+  <li>[ ] [Essential point 2, why it's important]</li>
+  <li>[ ] [Essential point 3, why it's important]</li>
+  <li>[ ] [Essential point 4, why it's important]</li>
+  <li>[ ] [Essential point 5, why it's important]</li>
 </ul>
 
 <h2>Call to Action (CTA)</h2>
@@ -1526,9 +1526,9 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 
 <h3>Data & Statistics to Include</h3>
 <ul>
-  <li>[Stat 1] - Source: [Link]</li>
-  <li>[Stat 2] - Source: [Link]</li>
-  <li>[Stat 3] - Source: [Link]</li>
+  <li>[Stat 1], Source: [Link]</li>
+  <li>[Stat 2], Source: [Link]</li>
+  <li>[Stat 3], Source: [Link]</li>
 </ul>
 
 <h3>Expert Quotes</h3>
@@ -1561,7 +1561,7 @@ export const DOCUMENT_TEMPLATES: DocumentTemplate[] = [
 <h2>Visual Requirements</h2>
 <ul>
   <li><strong>Featured Image:</strong> [Description of needed image]</li>
-  <li><strong>In-content Images:</strong> [Number and types of images needed]</li>
+  <li><strong>In content Images:</strong> [Number and types of images needed]</li>
   <li><strong>Infographics:</strong> [Any data visualizations needed]</li>
   <li><strong>Screenshots:</strong> [Any product/process screenshots]</li>
 </ul>

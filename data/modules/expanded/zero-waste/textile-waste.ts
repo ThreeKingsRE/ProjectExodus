@@ -9,8 +9,8 @@ const expansion: ModuleExpansion = {
       title: 'Fashion and Waste: Where Old Clothes Go',
       content: {
         ELEMENTARY: `
-<h2>The Journey of Your T-Shirt</h2>
-<p>Hi, I am Tilly the T-shirt! I started as a fluffy cotton plant in a sunny field. People picked me, spun me into thread, wove me into cloth, dyed me blue and sewed me into a shirt. That took lots of water, energy and hard work. So please do not throw me away too soon!</p>
+<h2>The Journey of Your T Shirt</h2>
+<p>Hi, I am Tilly the T shirt! I started as a fluffy cotton plant in a sunny field. People picked me, spun me into thread, wove me into cloth, dyed me blue and sewed me into a shirt. That took lots of water, energy and hard work. So please do not throw me away too soon!</p>
 
 <h3>Why Throwing Clothes Away Hurts the Planet</h3>
 <p>When clothes go in the trash, they usually end up in a big pile of garbage called a landfill, or they get burned. All the water, energy and work that went into making them is lost. Some clothes are made from plastic threads, and those can take a very, very long time to break down.</p>
@@ -21,10 +21,10 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Clothes Can Have Many Lives</h3>
-<p>The good news is that clothes can be used again and again. A jacket that is too small for you might be just right for a younger cousin. A shirt with a hole can be sewn. A worn-out towel can become cleaning rags.</p>
+<p>The good news is that clothes can be used again and again. A jacket that is too small for you might be just right for a younger cousin. A shirt with a hole can be sewn. A worn out towel can become cleaning rags.</p>
 <ul>
 <li><strong>Donate:</strong> to give things you no longer need to people or places that can use them</li>
-<li><strong>Hand-me-down:</strong> clothing passed from an older child to a younger one</li>
+<li><strong>Hand me down:</strong> clothing passed from an older child to a younger one</li>
 <li><strong>Mend:</strong> to fix a hole or tear so something can be used again</li>
 </ul>
 
@@ -32,8 +32,8 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Take good care of your clothes so they last a long time.</li>
 <li>Pass clothes you have outgrown to friends, family or a donation center.</li>
-<li>Ask a grown-up to help you sew on a button or patch a hole.</li>
-<li>Turn old socks into puppets or old T-shirts into bags.</li>
+<li>Ask a grown up to help you sew on a button or patch a hole.</li>
+<li>Turn old socks into puppets or old T shirts into bags.</li>
 <li>Swap clothes with friends instead of always buying new ones.</li>
 </ol>
 
@@ -45,12 +45,12 @@ const expansion: ModuleExpansion = {
 <p>Clothes have never been cheaper or easier to buy. New styles appear in stores and online every few weeks, and many people buy more clothes than ever before while wearing each item fewer times. This pattern is called <em>fast fashion</em>, and it has created a mountain of textile waste.</p>
 
 <h3>How Fast Fashion Works</h3>
-<p>Fast fashion brands copy runway trends quickly and produce huge amounts of low-cost clothing. To keep prices low, they often use cheap materials and fast production. Clothes that are poorly made wear out faster, and clothes that are cheap feel easy to throw away. The result is a cycle: buy, wear a few times, throw away, buy again.</p>
+<p>Fast fashion brands copy runway trends quickly and produce huge amounts of low cost clothing. To keep prices low, they often use cheap materials and fast production. Clothes that are poorly made wear out faster, and clothes that are cheap feel easy to throw away. The result is a cycle: buy, wear a few times, throw away, buy again.</p>
 
 <h3>Key Words</h3>
 <ul>
 <li><strong>Fast fashion:</strong> cheap, trendy clothing made quickly and often thrown away after only a few wears</li>
-<li><strong>Slow fashion:</strong> buying fewer, better-made clothes and keeping them for a long time</li>
+<li><strong>Slow fashion:</strong> buying fewer, better made clothes and keeping them for a long time</li>
 <li><strong>Synthetic fiber:</strong> a fiber made from plastic, such as polyester or nylon</li>
 <li><strong>Natural fiber:</strong> a fiber that comes from plants or animals, such as cotton, linen or wool</li>
 <li><strong>Microfiber:</strong> a tiny piece of fiber that breaks off clothes, often during washing</li>
@@ -75,7 +75,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Ask yourself if you will wear something many times before buying it.</li>
 <li>Shop secondhand or swap clothes with friends.</li>
-<li>Wash clothes in cool water and air-dry them so they last longer.</li>
+<li>Wash clothes in cool water and air dry them so they last longer.</li>
 <li>Learn simple repairs like sewing buttons and patching holes.</li>
 </ol>
 `,
@@ -94,7 +94,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Export</td><td>Lower-grade items baled and shipped to other countries</td><td>Some are resold; surplus may be dumped or burned abroad</td></tr>
 <tr><td>Upcycling</td><td>Garments redesigned into new products</td><td>Adds value but small in scale</td></tr>
 <tr><td>Downcycling</td><td>Shredded into rags, insulation, padding</td><td>Delays disposal but loses fiber quality</td></tr>
-<tr><td>Fiber-to-fiber recycling</td><td>Fibers recovered to make new yarn</td><td>Ideal but still a tiny share of the total</td></tr>
+<tr><td>Fiber to fiber recycling</td><td>Fibers recovered to make new yarn</td><td>Ideal but still a tiny share of the total</td></tr>
 <tr><td>Disposal</td><td>Landfill or incineration</td><td>All materials and embedded resources lost</td></tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Terms</h3>
 <ul>
 <li><strong>Upcycling:</strong> turning old garments or fabric into new products of equal or higher value</li>
-<li><strong>Downcycling:</strong> recycling material into a lower-quality product, such as clothes into insulation</li>
+<li><strong>Downcycling:</strong> recycling material into a lower quality product, such as clothes into insulation</li>
 <li><strong>Fiber blend:</strong> fabric made from two or more fiber types, such as cotton mixed with polyester</li>
 <li><strong>Mechanical recycling:</strong> shredding fabric back into fibers, which makes the fibers shorter and weaker</li>
 <li><strong>Chemical recycling:</strong> using chemical processes to break fibers down into raw materials that can be rebuilt</li>
@@ -116,7 +116,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Buy less, choose well:</strong> durable clothes worn many times have a lower impact per wear.</li>
 <li><strong>Extend life:</strong> repair, careful washing and resale keep garments in use.</li>
-<li><strong>Design for recycling:</strong> single-fiber fabrics and removable trims make recycling easier.</li>
+<li><strong>Design for recycling:</strong> single fiber fabrics and removable trims make recycling easier.</li>
 <li><strong>Better collection:</strong> separate textile collection keeps clothes out of trash bins.</li>
 <li><strong>Producer responsibility:</strong> some places require brands to fund collection and recycling.</li>
 </ol>
@@ -128,15 +128,15 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Clothing utilization:</strong> the average number of times a garment is worn before it stops being used</li>
-<li><strong>Post-consumer textiles:</strong> clothing and household textiles discarded by users after use</li>
-<li><strong>Pre-consumer textiles:</strong> cutting scraps, offcuts and unsold stock generated before products reach users</li>
-<li><strong>Closed-loop recycling:</strong> recycling a material back into the same kind of product, such as old garments into new garments</li>
-<li><strong>Open-loop recycling:</strong> recycling a material into a different product, usually of lower value</li>
+<li><strong>Postconsumer textiles:</strong> clothing and household textiles discarded by users after use</li>
+<li><strong>Preconsumer textiles:</strong> cutting scraps, offcuts and unsold stock generated before products reach users</li>
+<li><strong>Closed loop recycling:</strong> recycling a material back into the same kind of product, such as old garments into new garments</li>
+<li><strong>Open loop recycling:</strong> recycling a material into a different product, usually of lower value</li>
 <li><strong>Circular fashion:</strong> an approach in which clothes are designed, used and recovered so their materials stay in productive use</li>
 </ul>
 
 <h3>Where Impacts Occur</h3>
-<p>Life-cycle studies of apparel typically find that fiber production and wet processing (dyeing and finishing) account for a large share of impacts, with the use phase significant for items washed and tumble-dried often. Disposal itself is usually a smaller share of a garment's footprint. The implication is important: the main benefit of keeping textiles out of landfill is avoiding new production, not just avoiding disposal emissions.</p>
+<p>Life cycle studies of apparel typically find that fiber production and wet processing (dyeing and finishing) account for a large share of impacts, with the use phase significant for items washed and tumble dried often. Disposal itself is usually a smaller share of a garment's footprint. The implication is important: the main benefit of keeping textiles out of landfill is avoiding new production, not just avoiding disposal emissions.</p>
 
 <h3>Recovery Routes Compared</h3>
 <table>
@@ -151,7 +151,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Innovation in Circular Fashion</h3>
-<p>Innovation is happening on several fronts: automated near-infrared sorting to identify fiber composition, chemical processes to separate cotton from polyester in blends, digital product labels that record material content, rental and resale business models, and design approaches using single fibers and removable trims. Each addresses a different bottleneck, and none works without reliable collection volumes and markets for recycled fiber.</p>
+<p>Innovation is happening on several fronts: automated near infrared sorting to identify fiber composition, chemical processes to separate cotton from polyester in blends, digital product labels that record material content, rental and resale business models, and design approaches using single fibers and removable trims. Each addresses a different bottleneck, and none works without reliable collection volumes and markets for recycled fiber.</p>
 
 <h3>Applied Method: Assessing a Garment's Circularity</h3>
 <ol>
@@ -181,10 +181,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Technology</th><th>Inputs</th><th>Output</th><th>Barriers to scale</th></tr></thead>
 <tbody>
-<tr><td>Mechanical shredding</td><td>Sorted single-fiber textiles</td><td>Short recycled fibers</td><td>Quality loss, need for virgin blending</td></tr>
-<tr><td>Polyester depolymerization</td><td>Polyester-rich textiles</td><td>Monomers for new polyester</td><td>Energy use, dye and additive removal, cost versus virgin</td></tr>
-<tr><td>Cellulose dissolution</td><td>Cotton-rich textiles</td><td>Pulp for man-made cellulosic fibers</td><td>Feedstock purity, investment, offtake agreements</td></tr>
-<tr><td>Blend separation</td><td>Cotton-polyester blends</td><td>Separated streams</td><td>Process yields, early-stage commercialization</td></tr>
+<tr><td>Mechanical shredding</td><td>Sorted single fiber textiles</td><td>Short recycled fibers</td><td>Quality loss, need for virgin blending</td></tr>
+<tr><td>Polyester depolymerization</td><td>Polyester rich textiles</td><td>Monomers for new polyester</td><td>Energy use, dye and additive removal, cost versus virgin</td></tr>
+<tr><td>Cellulose dissolution</td><td>Cotton rich textiles</td><td>Pulp for man made cellulosic fibers</td><td>Feedstock purity, investment, offtake agreements</td></tr>
+<tr><td>Blend separation</td><td>Cotton polyester blends</td><td>Separated streams</td><td>Process yields, early stage commercialization</td></tr>
 </tbody>
 </table>
 
@@ -197,7 +197,7 @@ const expansion: ModuleExpansion = {
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Map flows from production through collection, sorting, export and final disposal.</li>
-<li>Distinguish reuse, closed-loop recycling and downcycling in reported recovery rates.</li>
+<li>Distinguish reuse, closed loop recycling and downcycling in reported recovery rates.</li>
 <li>Test whether business models displace new production or add consumption.</li>
 <li>Assess the financing gap between recycled and virgin fiber.</li>
 <li>Examine impacts on workers and communities in importing countries.</li>
@@ -211,15 +211,15 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Depolymerization:</strong> chemically breaking a polymer such as polyester into monomers that can be purified and repolymerized</li>
 <li><strong>Selective dissolution:</strong> using solvents that dissolve one fiber in a blend while leaving others intact for separate recovery</li>
-<li><strong>Bio-based fibers:</strong> fibers made from renewable biological feedstocks, whose impacts depend on land, chemicals and end of life</li>
-<li><strong>Mono-material design:</strong> designing garments from a single fiber family, including threads and trims, to simplify recycling</li>
+<li><strong>Bio based fibers:</strong> fibers made from renewable biological feedstocks, whose impacts depend on land, chemicals and end of life</li>
+<li><strong>Mono material design:</strong> designing garments from a single fiber family, including threads and trims, to simplify recycling</li>
 <li><strong>Fiber degradation:</strong> the loss of fiber length and strength over washing, wear and mechanical recycling cycles</li>
 <li><strong>Microfiber release:</strong> fragments shed during production, wear and laundering that enter wastewater and the environment</li>
 </ul>
-<p>Material research faces a mismatch between chemistry and garments: real textiles contain dyes, finishes, elastane and contaminants that reduce yields and complicate purification. A key frontier is processes robust to heterogeneous post-consumer feedstock rather than clean industrial scraps.</p>
+<p>Material research faces a mismatch between chemistry and garments: real textiles contain dyes, finishes, elastane and contaminants that reduce yields and complicate purification. A key frontier is processes robust to heterogeneous postconsumer feedstock rather than clean industrial scraps.</p>
 
 <h3>Modeling Textile Systems</h3>
-<p>Dynamic material flow analysis is used to estimate stocks of clothing in wardrobes and future discard volumes, while prospective life-cycle assessment evaluates emerging recycling technologies at projected scale. Both depend on uncertain parameters such as garment lifetimes, wear frequency and sorting yields. Agent-based models explore how consumer choices, brand strategies and policy interact, for example whether resale platforms extend lifetimes or accelerate turnover.</p>
+<p>Dynamic material flow analysis is used to estimate stocks of clothing in wardrobes and future discard volumes, while prospective life cycle assessment evaluates emerging recycling technologies at projected scale. Both depend on uncertain parameters such as garment lifetimes, wear frequency and sorting yields. Agent based models explore how consumer choices, brand strategies and policy interact, for example whether resale platforms extend lifetimes or accelerate turnover.</p>
 <p>Data scarcity is itself a research problem. Collection and sorting data are often proprietary, export statistics record weight rather than quality, and fiber composition labels can be inaccurate. Studies that combine sorting trials, trade data and household surveys are improving estimates, but results remain sensitive to assumptions about what share of collected textiles is genuinely reusable.</p>
 
 <h3>Consumer Behavior Debates</h3>
@@ -229,20 +229,20 @@ const expansion: ModuleExpansion = {
 <tr><td>Does resale displace new purchases?</td><td>Resale may extend use or may fund more buying, a form of rebound</td></tr>
 <tr><td>Value-action gap</td><td>Stated environmental concern often does not predict actual purchasing</td></tr>
 <tr><td>Durability: physical or emotional?</td><td>Garments are often discarded for style or fit, not wear, so technical durability may not raise lifetimes</td></tr>
-<tr><td>Recycling versus sufficiency</td><td>Technology-led strategies may legitimize high consumption rather than reduce it</td></tr>
+<tr><td>Recycling versus sufficiency</td><td>Technology led strategies may legitimize high consumption rather than reduce it</td></tr>
 </tbody>
 </table>
 
 <h3>Political Economy and Justice</h3>
-<p>Textile production and end-of-life handling are concentrated in different regions from consumption. Research examines how responsibility is distributed along value chains, how used-clothing trade affects local industries and waste systems, and how circular transitions affect garment workers, sorters and informal traders. Questions of who captures value in recycled fiber markets are increasingly prominent.</p>
+<p>Textile production and end of life handling are concentrated in different regions from consumption. Research examines how responsibility is distributed along value chains, how used clothing trade affects local industries and waste systems, and how circular transitions affect garment workers, sorters and informal traders. Questions of who captures value in recycled fiber markets are increasingly prominent.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Recycling processes tolerant of mixed, dyed and contaminated post-consumer feedstock.</li>
+<li>Recycling processes tolerant of mixed, dyed and contaminated postconsumer feedstock.</li>
 <li>Robust estimates of garment lifetimes and displacement rates for resale and rental.</li>
 <li>Prospective assessment of chemical recycling at industrial scale, including energy and solvent use.</li>
-<li>Interventions that close the value-action gap and support sufficiency-oriented practices.</li>
-<li>Justice-centered analysis of global used-textile flows and circular economy transitions.</li>
+<li>Interventions that close the value action gap and support sufficiency oriented practices.</li>
+<li>Justice centered analysis of global used textile flows and circular economy transitions.</li>
 </ol>
 `,
       },
@@ -255,7 +255,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What can we do with clothes we have outgrown?',
         MIDDLE_SCHOOL: 'What is fast fashion?',
         HIGH_SCHOOL: 'Which route keeps the most value in a used garment?',
-        UNDERGRADUATE: 'What is closed-loop textile recycling?',
+        UNDERGRADUATE: 'What is closed loop textile recycling?',
         GRADUATE: 'What is textile EPR?',
         PHD: 'What is depolymerization?',
       },
@@ -272,8 +272,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Clothes you have outgrown can be donated or given to friends and family so they get a second life.',
         MIDDLE_SCHOOL: 'Fast fashion is cheap, trendy clothing designed to be bought quickly and often discarded after a few wears.',
         HIGH_SCHOOL: 'Reuse keeps the garment whole, so none of the resources used to make it are lost.',
-        UNDERGRADUATE: 'Closed-loop means the material returns to the same product type, such as garment to garment.',
-        GRADUATE: 'Textile EPR makes clothing brands responsible for financing the end-of-life management of what they sell.',
+        UNDERGRADUATE: 'Closed loop means the material returns to the same product type, such as garment to garment.',
+        GRADUATE: 'Textile EPR makes clothing brands responsible for financing the end of life management of what they sell.',
         PHD: 'Depolymerization breaks polymers such as polyester into monomers that can be repolymerized into new fiber.',
       },
     },
@@ -283,7 +283,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What does it mean to mend clothes?',
         MIDDLE_SCHOOL: 'Which of these is a synthetic fiber?',
         HIGH_SCHOOL: 'What is a drawback of mechanical textile recycling?',
-        UNDERGRADUATE: 'According to life-cycle studies, where does much of a garment\'s impact occur?',
+        UNDERGRADUATE: 'According to life cycle studies, where does much of a garment\'s impact occur?',
         GRADUATE: 'What does a destruction ban do?',
         PHD: 'What is the value-action gap?',
       },
@@ -311,14 +311,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is a fiber?',
         MIDDLE_SCHOOL: 'Why is it hard to recycle most clothes into new clothes?',
         HIGH_SCHOOL: 'What is downcycling?',
-        UNDERGRADUATE: 'What can automated near-infrared sorting help identify?',
+        UNDERGRADUATE: 'What can automated near infrared sorting help identify?',
         GRADUATE: 'When do resale and rental models deliver environmental benefits?',
         PHD: 'Why might greater technical durability not lengthen garment lifetimes?',
       },
       options: {
-        ELEMENTARY: ['A kind of button', 'A type of shoe', 'A tiny thread-like strand used to make cloth', 'A clothes hanger'],
+        ELEMENTARY: ['A kind of button', 'A type of shoe', 'A tiny thread like strand used to make cloth', 'A clothes hanger'],
         MIDDLE_SCHOOL: ['Clothes are too light', 'Clothes never wear out', 'They are often blends with buttons, zippers and dyes that are hard to separate', 'Clothes are made of glass'],
-        HIGH_SCHOOL: ['Selling clothes at a lower price', 'Buying fewer clothes', 'Recycling material into a lower-quality product such as insulation', 'Making clothes darker'],
+        HIGH_SCHOOL: ['Selling clothes at a lower price', 'Buying fewer clothes', 'Recycling material into a lower quality product such as insulation', 'Making clothes darker'],
         UNDERGRADUATE: ['The price of a garment', 'The brand of a garment', 'The fiber composition of a garment', 'Who owned the garment before'],
         GRADUATE: ['Whenever they exist', 'When they increase total buying', 'When they displace new purchases rather than add to them', 'Only when items are shipped long distances'],
         PHD: ['Durable fabrics cannot be worn', 'Garments wear out in a single wash', 'Many garments are discarded for style or fit rather than physical wear', 'Durability always shortens lifetimes'],
@@ -327,8 +327,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Fibers are tiny strands that are spun into yarn and then woven or knitted into cloth.',
         MIDDLE_SCHOOL: 'Blended fibers and attached parts make separating clothing materials difficult.',
-        HIGH_SCHOOL: 'Downcycling turns fabric into lower-value products like rags, padding or insulation.',
-        UNDERGRADUATE: 'Near-infrared sorters read the fabric to identify what fibers it contains.',
+        HIGH_SCHOOL: 'Downcycling turns fabric into lower value products like rags, padding or insulation.',
+        UNDERGRADUATE: 'Near infrared sorters read the fabric to identify what fibers it contains.',
         GRADUATE: 'Circular models help only if they replace new production instead of adding consumption.',
         PHD: 'Emotional and style durability matter, since many clothes are discarded while still physically usable.',
       },
@@ -336,10 +336,10 @@ const expansion: ModuleExpansion = {
     {
       id: 'zwtexq4',
       question: {
-        ELEMENTARY: 'What can an old T-shirt become?',
+        ELEMENTARY: 'What can an old T shirt become?',
         MIDDLE_SCHOOL: 'What is a microfiber?',
         HIGH_SCHOOL: 'What is a fiber blend?',
-        UNDERGRADUATE: 'What are pre-consumer textiles?',
+        UNDERGRADUATE: 'What are preconsumer textiles?',
         GRADUATE: 'Why is used clothing export an equity concern?',
         PHD: 'What is a major challenge for chemical recycling of real post-consumer textiles?',
       },
@@ -349,14 +349,14 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['A fabric made from a single fiber', 'A dye mixture', 'A type of zipper', 'Fabric made from two or more fiber types'],
         UNDERGRADUATE: ['Clothes discarded after years of use', 'Clothes donated to charity', 'Clothes sold online', 'Cutting scraps and unsold stock created before products reach users'],
         GRADUATE: ['Exports are always fully resold', 'Importing countries pay nothing', 'Exports never contain waste', 'Unsellable portions become waste in systems not built to handle it'],
-        PHD: ['Post-consumer textiles are perfectly clean', 'Chemistry cannot affect polymers', 'There are no dyes in clothing', 'Dyes, finishes, elastane and contaminants reduce yields'],
+        PHD: ['Postconsumer textiles are perfectly clean', 'Chemistry cannot affect polymers', 'There are no dyes in clothing', 'Dyes, finishes, elastane and contaminants reduce yields'],
       },
       correctIndex: 3,
       explanation: {
-        ELEMENTARY: 'Old T-shirts can be cut and tied into bags or used as cleaning rags.',
+        ELEMENTARY: 'Old T shirts can be cut and tied into bags or used as cleaning rags.',
         MIDDLE_SCHOOL: 'Microfibers are tiny fibers that break off clothes, often during washing.',
         HIGH_SCHOOL: 'A blend mixes fibers, like cotton and polyester, which makes recycling harder.',
-        UNDERGRADUATE: 'Pre-consumer textiles are waste from manufacturing, such as offcuts and unsold stock.',
+        UNDERGRADUATE: 'Preconsumer textiles are waste from manufacturing, such as offcuts and unsold stock.',
         GRADUATE: 'Part of each exported bale cannot be resold and becomes a waste burden in the receiving country.',
         PHD: 'Real garments are chemically messy, which complicates purification and reduces process yields.',
       },
@@ -373,7 +373,7 @@ const expansion: ModuleExpansion = {
       },
       options: {
         ELEMENTARY: ['A landfill or a fire that burns trash', 'Back to the cotton field', 'Into a new store', 'Up into the clouds'],
-        MIDDLE_SCHOOL: ['Washing in cool water and air-drying', 'Washing in very hot water every day', 'Throwing clothes on the floor', 'Wearing them only once'],
+        MIDDLE_SCHOOL: ['Washing in cool water and air drying', 'Washing in very hot water every day', 'Throwing clothes on the floor', 'Wearing them only once'],
         HIGH_SCHOOL: ['Production impacts are spread over more wears', 'Old clothes become lighter', 'Washing has no impact', 'It makes dyes disappear'],
         UNDERGRADUATE: ['How many times a garment is worn before it stops being used', 'How much a garment weighs', 'How fast a garment is sewn', 'How many stores sell a garment'],
         GRADUATE: ['A digital record of a product\'s materials and origin to support repair and recycling', 'A travel document for fashion designers', 'An online coupon', 'A social media account for a brand'],
@@ -382,7 +382,7 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Trashed clothes are usually buried in a landfill or burned, and all their materials are lost.',
-        MIDDLE_SCHOOL: 'Cool washing and air-drying are gentler on fabric, so clothes last longer.',
+        MIDDLE_SCHOOL: 'Cool washing and air drying are gentler on fabric, so clothes last longer.',
         HIGH_SCHOOL: 'Most impact happens when a garment is made, so more wears means less impact per wear.',
         UNDERGRADUATE: 'Clothing utilization counts the average number of wears before a garment is discarded.',
         GRADUATE: 'A product passport records material content and origin, helping repairers and recyclers.',

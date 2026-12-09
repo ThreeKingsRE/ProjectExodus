@@ -32,7 +32,7 @@ export async function broadcastEvent(
   event: RealtimeEvent
 ): Promise<void> {
   if (!pusherServer) {
-    console.warn('Pusher server not configured, skipping real-time broadcast')
+    console.warn('Pusher server not configured, skipping real time broadcast')
     return
   }
 

@@ -75,7 +75,7 @@ The Ethics Guidelines offer a general method for such tensions: identify the sta
 
     keyTakeaways: [
       'Residual duty takes multiple forms',
-      'Limits exist—you cannot save everyone',
+      'Limits exist, you cannot save everyone',
       'Practical applications make duty concrete',
       'Residual duty is strongest toward those who cannot leave and weaker toward those who stay by choice'
     ],

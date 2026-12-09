@@ -101,9 +101,9 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
 
     keyTakeaways: [
       'Adaptive management, developed in environmental and resource management, treats actions as tests of explicit assumptions and adjusts as evidence accumulates',
-      'Long exits need it because of non-linearity, a shifting landscape, reflexive actors, new lock-in and the risk of irreversible commitments',
+      'Long exits need it because of nonlinearity, a shifting landscape, reflexive actors, new lock in and the risk of irreversible commitments',
       'Passive approaches adjust one course of action; active approaches compare several, which learns faster but raises fairness questions',
-      'Double-loop learning questions goals and assumptions, linking adaptation back to the response spectrum',
+      'Double loop learning questions goals and assumptions, linking adaptation back to the response spectrum',
       'Adaptation must be governed openly, balancing people\'s need for stability with the need to change course, and guarding against vagueness and capture'
     ],
 
@@ -129,14 +129,14 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Explains feedback, delays and non-linear behaviour, the system features that make fixed plans fail and continuous learning necessary.',
+        relevance: 'Explains feedback, delays and nonlinear behaviour, the system features that make fixed plans fail and continuous learning necessary.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
   },
   learningObjectives: [
     'Describe the origins and core cycle of adaptive management',
-    'Explain why long, large-scale exits require continuous learning and adjustment',
+    'Explain why long, large scale exits require continuous learning and adjustment',
     'Compare passive and active adaptive management and evaluate the ethical questions active approaches raise',
     'Distinguish single-loop from double-loop learning and apply both to a transition plan',
     'Design governance arrangements that allow a transition to change course openly while protecting people\'s need for stability'
@@ -145,8 +145,8 @@ Used well, adaptive management keeps a transition honest, responsive and humble 
     { term: 'Adaptive Management', definition: 'An approach, developed in environmental and resource management and adopted as an Exodology core principle, that treats actions as tests of explicit assumptions and adjusts them as evidence accumulates.' },
     { term: 'Passive Adaptive Management', definition: 'Implementing the best available course of action and adjusting it as monitoring reveals results.' },
     { term: 'Active Adaptive Management', definition: 'Deliberately trying or varying more than one approach in order to learn faster which works.' },
-    { term: 'Double-loop Learning', definition: 'Learning that questions the goals and assumptions behind actions, not only the actions themselves (from Argyris and Schön).' },
-    { term: 'Decision Point', definition: 'A pre-agreed moment in a transition at which evidence is reviewed and a choice is made to continue, adjust or change course.' }
+    { term: 'Double loop Learning', definition: 'Learning that questions the goals and assumptions behind actions, not only the actions themselves (from Argyris and Schön).' },
+    { term: 'Decision Point', definition: 'A preagreed moment in a transition at which evidence is reviewed and a choice is made to continue, adjust or change course.' }
   ]
 }
 

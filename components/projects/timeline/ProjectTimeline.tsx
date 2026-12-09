@@ -158,9 +158,9 @@ export function ProjectTimeline({ projectId }: { projectId: string }) {
   }
 
   const title = view === 'day' ? fmtDay(cursor, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
-    : view === 'week' ? `${fmtDay(from, { month: 'short', day: 'numeric' })} – ${fmtDay(addDays(to, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
+    : view === 'week' ? `${fmtDay(from, { month: 'short', day: 'numeric' })}, ${fmtDay(addDays(to, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
     : view === 'month' ? cursor.toLocaleDateString([], { month: 'long', year: 'numeric' })
-    : `${fmtDay(from, { month: 'short', day: 'numeric' })} – ${fmtDay(addDays(to, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
+    : `${fmtDay(from, { month: 'short', day: 'numeric' })}, ${fmtDay(addDays(to, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
 
   return (
     <div className="space-y-4">
@@ -294,11 +294,11 @@ function describeWhen(e: CalEntry) {
   if (e.allDay) {
     const s = allDayToLocal(e.start)
     const en = allDayToLocal(e.end)
-    return sameDay(s, en) ? fmtDay(s, { weekday: 'long', month: 'long', day: 'numeric' }) : `${fmtDay(s)} – ${fmtDay(en)}`
+    return sameDay(s, en) ? fmtDay(s, { weekday: 'long', month: 'long', day: 'numeric' }) : `${fmtDay(s)}, ${fmtDay(en)}`
   }
   return sameDay(e.start, e.end) || e.end.getTime() - e.start.getTime() < 86400000
-    ? `${fmtDay(e.start, { weekday: 'long', month: 'long', day: 'numeric' })}, ${fmtTime(e.start)} – ${fmtTime(e.end)}`
-    : `${fmtDay(e.start)} ${fmtTime(e.start)} – ${fmtDay(e.end)} ${fmtTime(e.end)}`
+    ? `${fmtDay(e.start, { weekday: 'long', month: 'long', day: 'numeric' })}, ${fmtTime(e.start)}, ${fmtTime(e.end)}`
+    : `${fmtDay(e.start)} ${fmtTime(e.start)}, ${fmtDay(e.end)} ${fmtTime(e.end)}`
 }
 
 function Chip({ e, onOpen, compact }: { e: CalEntry; onOpen: (e: CalEntry) => void; compact?: boolean }) {

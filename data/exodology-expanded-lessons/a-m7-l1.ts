@@ -92,7 +92,7 @@ Resilience should be built before it is needed, in calm periods, so that it is t
         title: 'Nonviolent Communication: A Language of Compassion',
         year: 1999,
         publisher: 'PuddleDancer Press',
-        relevance: 'A widely used method for direct, non-blaming communication about conflicts, needs and requests.',
+        relevance: 'A widely used method for direct, nonblaming communication about conflicts, needs and requests.',
         url: 'https://openlibrary.org/works/OL2018966W'
       },
       {

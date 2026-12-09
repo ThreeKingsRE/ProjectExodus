@@ -17,7 +17,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Carbon:</strong> a building block found in all living things, from trees to people</li>
 <li><strong>Carbon dioxide:</strong> an invisible gas in the air that plants breathe in to make food</li>
-<li><strong>Climate change:</strong> the slow warming of Earth caused by too much heat-trapping gas in the air</li>
+<li><strong>Climate change:</strong> the slow warming of Earth caused by too much heat trapping gas in the air</li>
 </ul>
 
 <h3>How Plants Pull Carbon Into the Soil</h3>
@@ -40,7 +40,7 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>You Can Help</h3>
-<p>Start a small compost pile with a grown-up, plant something in a pot, or leave fallen leaves under bushes. Every bit of healthy soil is a tiny treasure chest that keeps carbon safe.</p>
+<p>Start a small compost pile with a grown up, plant something in a pot, or leave fallen leaves under bushes. Every bit of healthy soil is a tiny treasure chest that keeps carbon safe.</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Storing Carbon Underground</h2>
@@ -79,7 +79,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Benefits Beyond Climate</h3>
-<p>Soil with more organic matter holds more water, resists erosion and supplies nutrients to crops. So carbon-rich soil helps farms survive droughts and heavy rain. That is why farmers often care about soil carbon even if they are not thinking about the climate at all.</p>
+<p>Soil with more organic matter holds more water, resists erosion and supplies nutrients to crops. So carbon rich soil helps farms survive droughts and heavy rain. That is why farmers often care about soil carbon even if they are not thinking about the climate at all.</p>
 
 <h3>The Catch</h3>
 <p>Soil cannot hold unlimited carbon, and building it up takes many years. It can also be lost quickly if good practices stop. Soil carbon is a helpful tool, but it works alongside cutting emissions from fossil fuels, not instead of it.</p>
@@ -93,27 +93,27 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Root exudates:</strong> sugars and other compounds released by living roots that feed soil microbes</li>
 <li><strong>Soil aggregate:</strong> a clump of soil particles glued together by roots, fungi and microbial products</li>
-<li><strong>Mineral-associated organic matter:</strong> carbon bonded to clay and silt particles, which tends to persist for a long time</li>
+<li><strong>Mineral associated organic matter:</strong> carbon bonded to clay and silt particles, which tends to persist for a long time</li>
 <li><strong>Particulate organic matter:</strong> larger fragments of partly decomposed plant material that cycle more quickly</li>
 <li><strong>Carbon sink:</strong> anything that absorbs more carbon from the atmosphere than it releases</li>
 </ul>
 
 <h3>How Carbon Stays Put</h3>
-<p>Scientists now think that carbon persists in soil mainly because it is physically protected or chemically bonded, rather than because it is inherently hard to digest. Carbon inside aggregates is shielded from microbes. Carbon attached to clay minerals is also protected. Microbes themselves play a big role: much of the long-lasting carbon comes from dead microbial cells and their by-products.</p>
+<p>Scientists now think that carbon persists in soil mainly because it is physically protected or chemically bonded, rather than because it is inherently hard to digest. Carbon inside aggregates is shielded from microbes. Carbon attached to clay minerals is also protected. Microbes themselves play a big role: much of the long lasting carbon comes from dead microbial cells and their by products.</p>
 
 <h3>Practices and Their Effects</h3>
 <table>
 <thead><tr><th>Practice</th><th>Mechanism</th><th>Typical effect</th></tr></thead>
 <tbody>
 <tr><td>Cover cropping</td><td>More living roots and residue inputs</td><td>Generally positive</td></tr>
-<tr><td>No-till or reduced tillage</td><td>Less aggregate disruption, less erosion</td><td>Positive near the surface; deeper effects vary</td></tr>
-<tr><td>Diverse rotations with perennials</td><td>Deep roots, year-round cover</td><td>Often positive</td></tr>
+<tr><td>No till or reduced tillage</td><td>Less aggregate disruption, less erosion</td><td>Positive near the surface; deeper effects vary</td></tr>
+<tr><td>Diverse rotations with perennials</td><td>Deep roots, year round cover</td><td>Often positive</td></tr>
 <tr><td>Agroforestry</td><td>Trees add carbon to soil and wood</td><td>Positive, large potential per area</td></tr>
-<tr><td>Well-managed grazing</td><td>Stimulates root growth, adds manure</td><td>Variable, depends on management and climate</td></tr>
+<tr><td>Well managed grazing</td><td>Stimulates root growth, adds manure</td><td>Variable, depends on management and climate</td></tr>
 </tbody>
 </table>
 
-<h3>Limits and Trade-offs</h3>
+<h3>Limits and Trade offs</h3>
 <p>Soil carbon gains slow down as soils approach a new balance, often after a few decades. Gains can be reversed if practices change. Measuring change is difficult because carbon varies a lot across a field. Also, some practices that build carbon may increase other greenhouse gases, such as nitrous oxide from added nitrogen.</p>
 
 <h3>Why It Still Matters</h3>
@@ -130,11 +130,11 @@ const expansion: ModuleExpansion = {
 <li><strong>Equivalent soil mass:</strong> a method that compares carbon in the same mass of soil rather than the same depth, correcting for compaction changes</li>
 <li><strong>Saturation:</strong> the idea that soils have an upper limit on how much stable carbon they can hold, linked to their fine mineral content</li>
 <li><strong>Minimum detectable difference:</strong> the smallest change in carbon stock that a sampling design can reliably detect</li>
-<li><strong>Process-based model:</strong> a simulation that estimates carbon change from climate, soil and management inputs</li>
+<li><strong>Process based model:</strong> a simulation that estimates carbon change from climate, soil and management inputs</li>
 </ul>
 
 <h3>From Concentration to Stock</h3>
-<p>Laboratories report carbon as a concentration, a percentage of soil mass. Converting to a stock requires multiplying by bulk density and depth. If a practice like no-till increases surface compaction, fixed-depth sampling captures more soil mass and can overstate carbon gains. Equivalent soil mass methods correct this bias. Depth also matters: some practices redistribute carbon toward the surface rather than increasing the total, so shallow sampling can mislead.</p>
+<p>Laboratories report carbon as a concentration, a percentage of soil mass. Converting to a stock requires multiplying by bulk density and depth. If a practice like no till increases surface compaction, fixed depth sampling captures more soil mass and can overstate carbon gains. Equivalent soil mass methods correct this bias. Depth also matters: some practices redistribute carbon toward the surface rather than increasing the total, so shallow sampling can mislead.</p>
 
 <h3>Why Sampling Is Hard</h3>
 <p>Soil carbon can vary severalfold within a single field because of topography, texture and history. Annual changes from improved practices are small compared with total stocks. Detecting them therefore requires many samples, careful relocation of sampling points and often several years between measurements. Stratifying fields by soil type or landscape position reduces variance.</p>
@@ -142,14 +142,14 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Quantification approach</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
 <tr><td>Direct soil sampling</td><td>Measures actual carbon</td><td>Costly; high variance; slow to detect change</td></tr>
-<tr><td>Process-based modeling</td><td>Cheap at scale; projects future changes</td><td>Depends on calibration; uncertain for new practices</td></tr>
-<tr><td>Hybrid measure-and-model</td><td>Balances cost and accuracy</td><td>Complex; requires validation data</td></tr>
+<tr><td>Process based modeling</td><td>Cheap at scale; projects future changes</td><td>Depends on calibration; uncertain for new practices</td></tr>
+<tr><td>Hybrid measure and model</td><td>Balances cost and accuracy</td><td>Complex; requires validation data</td></tr>
 <tr><td>Remote sensing and spectroscopy</td><td>Rapid, lower cost per sample</td><td>Indirect; needs local calibration</td></tr>
 </tbody>
 </table>
 
 <h3>Practices Compared</h3>
-<p>Practices that increase carbon inputs, such as cover crops, perennials and agroforestry, generally show more consistent gains than those that only reduce disturbance. Converting cropland to perennial vegetation typically yields the largest per-hectare increases. Effects depend strongly on climate, soil texture and starting carbon level: depleted soils tend to gain faster.</p>
+<p>Practices that increase carbon inputs, such as cover crops, perennials and agroforestry, generally show more consistent gains than those that only reduce disturbance. Converting cropland to perennial vegetation typically yields the largest per hectare increases. Effects depend strongly on climate, soil texture and starting carbon level: depleted soils tend to gain faster.</p>
 
 <h3>Links to Carbon Markets</h3>
 <p>Because soil carbon is hard to measure, market protocols rely on combinations of sampling and modeling, with deductions for uncertainty and reversal risk. Understanding the measurement basics helps students critically evaluate credits claimed from farmland.</p>
@@ -170,7 +170,7 @@ const expansion: ModuleExpansion = {
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Additionality:</strong> the requirement that carbon storage would not have happened without the incentive or payment</li>
-<li><strong>Baseline:</strong> the estimated carbon trajectory under business-as-usual management, against which gains are measured</li>
+<li><strong>Baseline:</strong> the estimated carbon trajectory under business as usual management, against which gains are measured</li>
 <li><strong>Permanence:</strong> how long stored carbon remains out of the atmosphere, and what happens if it is released</li>
 <li><strong>Buffer pool:</strong> a share of credits set aside to cover potential future reversals across a program</li>
 <li><strong>Leakage:</strong> emissions displaced elsewhere because of a project, such as production shifting to other land</li>
@@ -178,19 +178,19 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>How Protocols Address Uncertainty</h3>
-<p>Protocols typically combine baseline soil sampling, process-based modeling and periodic re-sampling. Uncertainty deductions reduce the credits issued in proportion to measurement and model error. Buffer pools insure against reversal. Some protocols require monitoring commitments of many years, while others use shorter contracts and discount credits to reflect lower assurance.</p>
+<p>Protocols typically combine baseline soil sampling, process based modeling and periodic resampling. Uncertainty deductions reduce the credits issued in proportion to measurement and model error. Buffer pools insure against reversal. Some protocols require monitoring commitments of many years, while others use shorter contracts and discount credits to reflect lower assurance.</p>
 
 <h3>The Additionality Problem</h3>
-<p>Many farmers already use practices such as no-till or cover crops. Paying them for continuing these practices may not create new climate benefit, yet excluding them can penalize early adopters. Establishing a credible baseline is difficult because counterfactual management is unobservable. Regional adoption data and performance standards are common tools, each with weaknesses.</p>
+<p>Many farmers already use practices such as no till or cover crops. Paying them for continuing these practices may not create new climate benefit, yet excluding them can penalize early adopters. Establishing a credible baseline is difficult because counterfactual management is unobservable. Regional adoption data and performance standards are common tools, each with weaknesses.</p>
 
 <h3>Comparing Policy Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strengths</th><th>Concerns</th></tr></thead>
 <tbody>
 <tr><td>Offset credits sold to emitters</td><td>Private finance at scale</td><td>Offsetting fossil emissions with uncertain, reversible carbon</td></tr>
-<tr><td>Practice-based public payments</td><td>Simple, lower measurement cost</td><td>Does not guarantee carbon outcomes</td></tr>
+<tr><td>Practice based public payments</td><td>Simple, lower measurement cost</td><td>Does not guarantee carbon outcomes</td></tr>
 <tr><td>Supply chain insetting</td><td>Links to company sourcing; supports farmers directly</td><td>Double counting risk; varied claims standards</td></tr>
-<tr><td>Results-based payments</td><td>Pays for measured outcomes</td><td>Shifts measurement risk and cost to farmers</td></tr>
+<tr><td>Results based payments</td><td>Pays for measured outcomes</td><td>Shifts measurement risk and cost to farmers</td></tr>
 </tbody>
 </table>
 
@@ -198,7 +198,7 @@ const expansion: ModuleExpansion = {
 <p>High transaction costs for sampling and verification can exclude smaller farms. Contracts may contain long commitments that restrict future land decisions or transfer to new owners. Tenant farmers may adopt practices while landowners hold carbon rights. Programs that pool farms through cooperatives or offer upfront payments can reduce these barriers. Respecting the land knowledge of Indigenous and local communities, and ensuring fair benefit sharing, are increasingly recognized as integrity concerns.</p>
 
 <h3>Institutional Barriers</h3>
-<p>The field contains multiple competing protocols, registries and claim standards with different rules, making credits hard to compare. Independent verification capacity is limited, and data on farm management are often proprietary. Policy makers must decide whether to treat soil carbon primarily as an offset, a co-benefit of soil health programs or a separate mitigation category.</p>
+<p>The field contains multiple competing protocols, registries and claim standards with different rules, making credits hard to compare. Independent verification capacity is limited, and data on farm management are often proprietary. Policy makers must decide whether to treat soil carbon primarily as an offset, a cobenefit of soil health programs or a separate mitigation category.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -224,7 +224,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Saturation and Potential</h3>
-<p>A key question is whether soils have a carbon saturation limit tied to fine mineral surfaces. If mineral-associated carbon saturates, further gains must come from faster-cycling particulate pools, which are more vulnerable to loss. Estimates of global agricultural sequestration potential vary widely because they depend on assumptions about saturation, achievable adoption, input availability and the duration of gains.</p>
+<p>A key question is whether soils have a carbon saturation limit tied to fine mineral surfaces. If mineral associated carbon saturates, further gains must come from faster cycling particulate pools, which are more vulnerable to loss. Estimates of global agricultural sequestration potential vary widely because they depend on assumptions about saturation, achievable adoption, input availability and the duration of gains.</p>
 
 <h3>Permanence and Climate Feedbacks</h3>
 <p>Warming tends to increase microbial decomposition rates, which may offset or reverse gains, though the temperature sensitivity of different pools remains debated. Changes in moisture, plant productivity and microbial community composition further complicate projections. Management reversals, such as returning to intensive tillage or converting perennials, can release accumulated carbon faster than it was built.</p>
@@ -233,19 +233,19 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Does no-till increase total profile carbon?</td><td>Surface gains may be offset by deeper losses; results depend on sampling depth</td></tr>
+<tr><td>Does no till increase total profile carbon?</td><td>Surface gains may be offset by deeper losses; results depend on sampling depth</td></tr>
 <tr><td>How large is realistic global potential?</td><td>Estimates hinge on saturation, adoption, input supply and time horizon</td></tr>
-<tr><td>How should impermanence be valued?</td><td>Tonne-year accounting, discounting and buffer approaches yield different climate equivalence</td></tr>
+<tr><td>How should impermanence be valued?</td><td>Tonne year accounting, discounting and buffer approaches yield different climate equivalence</td></tr>
 <tr><td>Do grazing systems sequester substantial carbon?</td><td>Responses vary by climate and soil; methane must be included in net balances</td></tr>
 <tr><td>Can models replace measurement?</td><td>Models perform well on average but poorly for individual fields and novel practices</td></tr>
 </tbody>
 </table>
 
 <h3>Quantification Methods</h3>
-<p>Advances include spectroscopic estimation of carbon in the field, digital soil mapping that combines sampling with environmental covariates, and Bayesian frameworks that merge measurements with model priors. Each requires careful calibration, and errors can be correlated across fields, which matters when aggregating credits. Statistical power analysis shows that detecting realistic annual changes at the field scale requires substantial sampling effort, which motivates landscape-level or program-level approaches.</p>
+<p>Advances include spectroscopic estimation of carbon in the field, digital soil mapping that combines sampling with environmental covariates, and Bayesian frameworks that merge measurements with model priors. Each requires careful calibration, and errors can be correlated across fields, which matters when aggregating credits. Statistical power analysis shows that detecting realistic annual changes at the field scale requires substantial sampling effort, which motivates landscape level or program level approaches.</p>
 
 <h3>Model Representation</h3>
-<p>Traditional pool-based models assign carbon to conceptual pools with fixed turnover rates. Newer microbially explicit models represent enzyme activity, microbial biomass and mineral sorption. These capture mechanisms such as priming but add parameters that are difficult to constrain with available data, and they can produce divergent projections under warming.</p>
+<p>Traditional pool based models assign carbon to conceptual pools with fixed turnover rates. Newer microbially explicit models represent enzyme activity, microbial biomass and mineral sorption. These capture mechanisms such as priming but add parameters that are difficult to constrain with available data, and they can produce divergent projections under warming.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -302,7 +302,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['The soil is broken', 'The soil holds lots of carbon', 'The soil is made of rocks', 'The soil is too cold'],
         MIDDLE_SCHOOL: ['Water flowing through soil', 'Carbon dioxide released as soil organisms break down organic matter', 'Plants growing taller', 'Soil being plowed'],
-        HIGH_SCHOOL: ['Because it is always impossible for microbes to digest', 'Because it is physically protected in aggregates or bonded to minerals', 'Because soil is frozen year-round', 'Because plants never die'],
+        HIGH_SCHOOL: ['Because it is always impossible for microbes to digest', 'Because it is physically protected in aggregates or bonded to minerals', 'Because soil is frozen year round', 'Because plants never die'],
         UNDERGRADUATE: ['It sets the color of soil', 'It converts carbon concentration into mass per area', 'It measures soil temperature', 'It replaces the need for depth'],
         GRADUATE: ['Extra water stored for irrigation', 'A share of credits set aside to cover future reversals', 'A pool of farmers waiting to join', 'A fund for buying fertilizer'],
         PHD: ['A machine that pumps carbon into soil', 'Conversion of plant inputs into persistent microbial necromass through microbial growth and death', 'Microbes releasing all carbon to the air', 'A pump that drains wet soils'],
@@ -349,9 +349,9 @@ const expansion: ModuleExpansion = {
       id: 'rcarbq4',
       question: {
         ELEMENTARY: 'Which action helps keep carbon in the soil?',
-        MIDDLE_SCHOOL: 'Besides helping the climate, what does carbon-rich soil do?',
-        HIGH_SCHOOL: 'Which greenhouse gas might rise with some carbon-building practices?',
-        UNDERGRADUATE: 'Which land change typically yields the largest per-hectare soil carbon increase?',
+        MIDDLE_SCHOOL: 'Besides helping the climate, what does carbon rich soil do?',
+        HIGH_SCHOOL: 'Which greenhouse gas might rise with some carbon building practices?',
+        UNDERGRADUATE: 'Which land change typically yields the largest per hectare soil carbon increase?',
         GRADUATE: 'What is leakage?',
         PHD: 'Why does sampling depth matter in debates about no-till carbon gains?',
       },
@@ -368,7 +368,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Growing plants keep feeding the soil with carbon through their roots.',
         MIDDLE_SCHOOL: 'Organic matter helps soil hold water, resist erosion and feed crops.',
         HIGH_SCHOOL: 'Added nitrogen can increase nitrous oxide, a potent greenhouse gas.',
-        UNDERGRADUATE: 'Perennial vegetation adds deep roots and year-round inputs, often giving the largest gains.',
+        UNDERGRADUATE: 'Perennial vegetation adds deep roots and year round inputs, often giving the largest gains.',
         GRADUATE: 'Leakage occurs when activity shifts elsewhere, cancelling some of the benefit.',
         PHD: 'No-till can concentrate carbon near the surface, so total profile changes require deeper sampling.',
       },
@@ -378,17 +378,17 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can you do at home to help soil?',
         MIDDLE_SCHOOL: 'What does carbon sequestration mean?',
-        HIGH_SCHOOL: 'What is mineral-associated organic matter?',
+        HIGH_SCHOOL: 'What is mineral associated organic matter?',
         UNDERGRADUATE: 'What does minimum detectable difference describe?',
         GRADUATE: 'What is a baseline in a soil carbon protocol?',
         PHD: 'Why do estimates of global soil carbon potential vary widely?',
       },
       options: {
-        ELEMENTARY: ['Start a compost pile with a grown-up', 'Pour soda on the garden', 'Cover the yard with plastic', 'Pull up every plant'],
+        ELEMENTARY: ['Start a compost pile with a grown up', 'Pour soda on the garden', 'Cover the yard with plastic', 'Pull up every plant'],
         MIDDLE_SCHOOL: ['Capturing carbon dioxide from the air and storing it for a long time', 'Burning carbon for energy', 'Selling carbon at a store', 'Releasing carbon from soil'],
         HIGH_SCHOOL: ['Carbon bonded to clay and silt particles that tends to persist', 'Carbon found only in rocks', 'Carbon floating in the air', 'Carbon inside living animals'],
         UNDERGRADUATE: ['The smallest change in carbon stock a sampling design can reliably detect', 'The largest carbon stock possible', 'The depth of the deepest root', 'The cost of one soil sample'],
-        GRADUATE: ['The estimated carbon trajectory under business-as-usual management', 'The bottom of the soil profile', 'The first payment to a farmer', 'The maximum price of a credit'],
+        GRADUATE: ['The estimated carbon trajectory under business as usual management', 'The bottom of the soil profile', 'The first payment to a farmer', 'The maximum price of a credit'],
         PHD: ['They depend on assumptions about saturation, adoption, input supply and time horizon', 'Everyone uses identical assumptions', 'Soil carbon cannot be estimated', 'Potential is the same in every soil'],
       },
       correctIndex: 0,

@@ -92,7 +92,7 @@ export function ArticlePageView({ article, slug, bodyHtml, countView = false }: 
                 <div className="inline-flex items-center gap-2 px-5 py-2 bg-amber-500/20 border-2 border-amber-500 rounded-full shadow-lg">
                   <FileText className="w-4 h-4 text-amber-700 dark:text-amber-300" />
                   <span className="text-sm font-black text-amber-700 dark:text-amber-300 uppercase tracking-wide">
-                    {article.status === 'DRAFT' ? 'Draft — only you can see this' : article.status}
+                    {article.status === 'DRAFT' ? 'Draft, only you can see this' : article.status}
                   </span>
                 </div>
               </div>

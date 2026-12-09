@@ -66,7 +66,7 @@ Decentralizing control means asking who sets the rules at each stage: who owns t
 This links decentralization to the principle of **political embeddedness**. Shifting control away from the narrow waist of the hourglass is contested; actors who benefit from concentration may resist. It also links to **procedural justice**: a decentralized system run by a small, unrepresentative group is not more just than a centralized one. Decentralization of control has to come with fair participation.`
       },
       {
-        title: 'Limits and Trade-offs of Going Local',
+        title: 'Limits and Trade offs of Going Local',
         content: `Decentralization is a means, not an end, and it has real limits.
 
 **The local trap**: Planning scholars **Branden Born and Mark Purcell** warned against assuming that the local scale is inherently more sustainable, just or democratic. Local systems can be exclusive, exploitative or ecologically poor. Scale is a design choice, and its outcomes depend on who controls it and for what purpose.
@@ -131,7 +131,7 @@ In multi-level terms, decentralized food initiatives often begin as **niches**, 
         title: 'Small Is Beautiful: A Study of Economics As If People Mattered',
         year: 1973,
         publisher: 'Blond & Briggs',
-        relevance: 'Classic argument for human-scale, appropriate technology and organisation, underpinning the principle of appropriate scale.',
+        relevance: 'Classic argument for human scale, appropriate technology and organisation, underpinning the principle of appropriate scale.',
         url: 'https://en.wikipedia.org/wiki/Small_Is_Beautiful'
       }
     ]
@@ -148,7 +148,7 @@ In multi-level terms, decentralized food initiatives often begin as **niches**, 
     { term: 'Concentration Risk', definition: 'Vulnerability that arises when many functions or people depend on a single source, facility or route.' },
     { term: 'Appropriate Scale', definition: 'Matching each function to the smallest scale at which it works well and can be maintained and governed by those who rely on it.' },
     { term: 'Food Sovereignty', definition: 'The right of peoples to define their own food systems, including control over how food is produced, distributed and consumed.' },
-    { term: 'Polycentric Governance', definition: 'A term associated with Vincent and Elinor Ostrom for governance with many overlapping centres of decision-making rather than a single authority.' },
+    { term: 'Polycentric Governance', definition: 'A term associated with Vincent and Elinor Ostrom for governance with many overlapping centres of decision making rather than a single authority.' },
     { term: 'Soft Exodus', definition: 'A gradual, partial exit that maintains some connections while building alternatives.' }
   ]
 }

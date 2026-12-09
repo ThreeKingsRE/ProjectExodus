@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Render page titles and meta tags in the <head> for every visitor, not streamed
+  // into the body, so readers, link previews and text tools never see them as page text.
+  htmlLimitedBots: /.*/,
   // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],

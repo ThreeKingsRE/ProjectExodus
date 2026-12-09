@@ -140,7 +140,7 @@ Balance matters here too. Alternative food systems still feed only a small share
         title: 'Civic Agriculture: Reconnecting Farm, Food, and Community',
         year: 2004,
         publisher: 'Tufts University Press',
-        relevance: 'Describes community-based food systems as an alternative path to industrial agriculture.',
+        relevance: 'Describes community based food systems as an alternative path to industrial agriculture.',
         url: 'https://openlibrary.org/works/OL4643230W'
       },
       {
@@ -173,7 +173,7 @@ Balance matters here too. Alternative food systems still feed only a small share
     { term: 'Enclosure', definition: 'The process of converting open fields and common land into separately owned, fenced holdings, ending customary rights of use.' },
     { term: 'Commons', definition: 'Land or resources used and governed by a community under shared rules rather than owned outright by one person.' },
     { term: 'Path Dependence', definition: 'A situation in which earlier choices make later options more limited or reversal more costly.' },
-    { term: 'Green Revolution', definition: 'The spread from the 1960s of high-yielding crop varieties combined with fertilizer, irrigation and pesticides in many lower-income countries.' },
+    { term: 'Green Revolution', definition: 'The spread from the 1960s of high yielding crop varieties combined with fertilizer, irrigation and pesticides in many lower income countries.' },
     { term: 'Food Sovereignty', definition: 'The right of peoples and communities to define their own food and agriculture policies, a framework developed by La Via Campesina.' }
   ]
 }

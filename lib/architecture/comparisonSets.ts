@@ -73,7 +73,7 @@ export const greekColumnsComparison: ComparisonSet = {
   category: 'columns',
   difficulty: 'beginner',
   title: 'The Three Greek Orders',
-  subtitle: 'Doric, Ionic, and Corinthian - How to tell them apart',
+  subtitle: 'Doric, Ionic, and Corinthian, How to tell them apart',
   description: 'The ancient Greeks developed three distinct column styles, each with its own proportions, decorative elements, and cultural associations. Learning to distinguish these is fundamental to reading Classical architecture.',
 
   elements: [
@@ -86,7 +86,7 @@ export const greekColumnsComparison: ComparisonSet = {
     {
       label: 'Base',
       values: {
-        doric: 'NO BASE - column sits directly on platform (stylobate)',
+        doric: 'NO BASE, column sits directly on platform (stylobate)',
         ionic: 'Elaborate Attic base with torus and scotia moldings',
         corinthian: 'Similar to Ionic - ornate base with multiple moldings',
       },
@@ -96,8 +96,8 @@ export const greekColumnsComparison: ComparisonSet = {
       label: 'Proportions',
       values: {
         doric: 'Stocky and muscular - 1:4 to 1:6 (height to diameter)',
-        ionic: 'Slender and elegant - 1:9 ratio',
-        corinthian: 'Tallest and most slender - 1:10+ ratio',
+        ionic: 'Slender and elegant, 1:9 ratio',
+        corinthian: 'Tallest and most slender, 1:10+ ratio',
       },
     },
     {
@@ -130,38 +130,38 @@ export const greekColumnsComparison: ComparisonSet = {
       values: {
         doric: 'Triglyphs and metopes in frieze',
         ionic: 'Continuous frieze, dentils under cornice',
-        corinthian: 'Most ornate - modillions, acanthus, elaborate cornice',
+        corinthian: 'Most ornate, modillions, acanthus, elaborate cornice',
       },
     },
     {
       label: 'Origin & Date',
       values: {
-        doric: 'Mainland Greece - 7th century BCE (earliest)',
-        ionic: 'Ionian Islands/Asia Minor - 6th century BCE',
-        corinthian: 'Athens - 5th century BCE (latest, most evolved)',
+        doric: 'Mainland Greece, 7th century BCE (earliest)',
+        ionic: 'Ionian Islands/Asia Minor, 6th century BCE',
+        corinthian: 'Athens, 5th century BCE (latest, most evolved)',
       },
     },
     {
       label: 'Famous Example',
       values: {
-        doric: 'Parthenon, Athens (447-432 BCE)',
-        ionic: 'Erechtheion, Athens (421-406 BCE)',
+        doric: 'Parthenon, Athens (447 to 432 BCE)',
+        ionic: 'Erechtheion, Athens (421 to 406 BCE)',
         corinthian: 'Temple of Olympian Zeus, Athens (completed 131 CE)',
       },
     },
     {
       label: 'Roman Usage',
       values: {
-        doric: 'Roman Doric - added base, became Tuscan order',
+        doric: 'Roman Doric, added base, became Tuscan order',
         ionic: 'Used extensively in Roman temples',
-        corinthian: 'Romans\' favorite - used for grandest buildings',
+        corinthian: 'Romans\' favorite, used for grandest buildings',
       },
     },
   ],
 
   culturalContext: 'The three Greek orders represent an evolution in architectural sophistication and cultural values. The Doric order emerged first among the Dorian Greeks of mainland Greece, embodying their martial culture. The Ionic order developed in the Ionian colonies, reflecting their emphasis on grace and learning. The Corinthian order, invented in Athens, represented the height of Classical refinement and was later adopted enthusiastically by the Romans for their most important buildings.',
 
-  historicalTimeline: 'Doric (700 BCE) → Ionic (600 BCE) → Corinthian (500 BCE) → Roman adaptations (100 BCE - 400 CE) → Renaissance revival (1400s) → Neoclassical (1700s-1800s) → Still used today in government buildings worldwide',
+  historicalTimeline: 'Doric (700 BCE) → Ionic (600 BCE) → Corinthian (500 BCE) → Roman adaptations (100 BCE, 400 CE) → Renaissance revival (1400s) → Neoclassical (1700s 1800s) → Still used today in government buildings worldwide',
 
   memoryTip: '**D**oric = **D**irect (no base), **I**onic = **I**ntricate scrolls, **C**orinthian = **C**urly leaves',
 
@@ -170,7 +170,7 @@ export const greekColumnsComparison: ComparisonSet = {
     items: [
       {
         id: 'no-base',
-        text: 'No base - sits directly on platform',
+        text: 'No base, sits directly on platform',
         correctElementId: 'doric'
       },
       {
@@ -245,7 +245,7 @@ export const archEvolutionComparison: ComparisonSet = {
       values: {
         round: 'Ancient Rome, ~200 BCE - engineering innovation',
         pointed: 'Gothic Europe, ~1100 CE - structural breakthrough',
-        horseshoe: 'Visigothic/Islamic, ~600 CE - cultural signature',
+        horseshoe: 'Visigothic/Islamic, ~600 CE, cultural signature',
         ogee: 'Persian/Islamic, ~1200 CE → Gothic, ~1300 CE',
       },
       highlighted: true,
@@ -266,7 +266,7 @@ export const archEvolutionComparison: ComparisonSet = {
         round: 'Limited span - wider arches need thicker supports',
         pointed: 'Greater span possible with less support',
         horseshoe: 'Similar to round arch',
-        ogee: 'Moderate span - decorative form',
+        ogee: 'Moderate span, decorative form',
       },
     },
     {
@@ -292,8 +292,8 @@ export const archEvolutionComparison: ComparisonSet = {
       values: {
         round: 'Solid, stable, eternal - Roman power',
         pointed: 'Soaring, vertical, heavenly - Gothic aspiration',
-        horseshoe: 'Embracing, welcoming - Islamic hospitality',
-        ogee: 'Flowing, elegant, exotic - Eastern refinement',
+        horseshoe: 'Embracing, welcoming, Islamic hospitality',
+        ogee: 'Flowing, elegant, exotic, Eastern refinement',
       },
     },
     {
@@ -301,12 +301,12 @@ export const archEvolutionComparison: ComparisonSet = {
       values: {
         round: 'Pont du Gard aqueduct, France (19 BCE)',
         pointed: 'Notre-Dame Cathedral, Paris (1163-1345)',
-        horseshoe: 'Great Mosque of Córdoba, Spain (784-987)',
+        horseshoe: 'Great Mosque of Córdoba, Spain (784 to 987)',
         ogee: 'Doge\'s Palace, Venice (1340s)',
       },
     },
     {
-      label: 'Cross-Cultural Influence',
+      label: 'Cross Cultural Influence',
       values: {
         round: 'Roman → Byzantine → Romanesque → Renaissance',
         pointed: 'Islamic pointed arches → Gothic Europe via Crusades',
@@ -316,7 +316,7 @@ export const archEvolutionComparison: ComparisonSet = {
     },
   ],
 
-  culturalContext: 'The arch\'s evolution shows how engineering innovations spread and transform across cultures. Romans perfected the round arch for massive engineering projects. Islamic architects in the Middle East developed the pointed arch independently. When Crusaders returned from the Holy Land, they brought this innovation to Europe, where Gothic architects realized its structural potential - enabling the soaring cathedrals that defined the Middle Ages.',
+  culturalContext: 'The arch\'s evolution shows how engineering innovations spread and transform across cultures. Romans perfected the round arch for massive engineering projects. Islamic architects in the Middle East developed the pointed arch independently. When Crusaders returned from the Holy Land, they brought this innovation to Europe, where Gothic architects realized its structural potential, enabling the soaring cathedrals that defined the Middle Ages.',
 
   historicalTimeline: 'Round arch (Ancient Rome 200 BCE) → Horseshoe (Visigoths/Islam 600 CE) → Pointed arch develops independently in Islamic architecture (800s) → Gothic architects adopt pointed arch (1100s) → Ogee arrives via Islamic/Persian influence (1200s-1300s)',
 
@@ -327,22 +327,22 @@ export const archEvolutionComparison: ComparisonSet = {
     items: [
       {
         id: 'roman-engineering',
-        text: 'Ancient Rome - engineering innovation',
+        text: 'Ancient Rome, engineering innovation',
         correctElementId: 'round'
       },
       {
         id: 'gothic-structural',
-        text: 'Gothic - allows taller buildings',
+        text: 'Gothic, allows taller buildings',
         correctElementId: 'pointed'
       },
       {
         id: 'islamic-cultural',
-        text: 'Islamic - cultural signature',
+        text: 'Islamic, cultural signature',
         correctElementId: 'horseshoe'
       },
       {
         id: 'persian-decorative',
-        text: 'Persian/Islamic - decorative curves',
+        text: 'Persian/Islamic, decorative curves',
         correctElementId: 'ogee'
       }
     ]
@@ -357,8 +357,8 @@ export const sacredWindowsComparison: ComparisonSet = {
   category: 'windows',
   difficulty: 'intermediate',
   title: 'Sacred Light: Cathedral Windows',
-  subtitle: 'Rose, Clerestory, and Stained Glass - Divine illumination',
-  description: 'In medieval cathedrals, windows weren\'t just openings - they were theology in glass, transforming physical light into spiritual illumination.',
+  subtitle: 'Rose, Clerestory, and Stained Glass, Divine illumination',
+  description: 'In medieval cathedrals, windows weren\'t just openings, they were theology in glass, transforming physical light into spiritual illumination.',
 
   elements: [
     { id: 'rose', name: 'Rose Window', component: RoseWindowSVG },
@@ -370,8 +370,8 @@ export const sacredWindowsComparison: ComparisonSet = {
     {
       label: 'Location in Church',
       values: {
-        rose: 'West facade (main entrance) or transept ends - focal point',
-        clerestory: 'High windows in nave walls - above the arcade',
+        rose: 'West facade (main entrance) or transept ends, focal point',
+        clerestory: 'High windows in nave walls, above the arcade',
         stained: 'Anywhere - aisles, chapels, choir - tells stories',
       },
       highlighted: true,
@@ -379,8 +379,8 @@ export const sacredWindowsComparison: ComparisonSet = {
     {
       label: 'Primary Purpose',
       values: {
-        rose: 'Symbolic centerpiece - represents divine perfection/cosmos',
-        clerestory: 'Illumination - flood nave with natural light',
+        rose: 'Symbolic centerpiece, represents divine perfection/cosmos',
+        clerestory: 'Illumination, flood nave with natural light',
         stained: 'Education - "Bible for the illiterate" in colored glass',
       },
       highlighted: true,
@@ -388,16 +388,16 @@ export const sacredWindowsComparison: ComparisonSet = {
     {
       label: 'Design Pattern',
       values: {
-        rose: 'Circular with radiating petals/tracery - geometric perfection',
-        clerestory: 'Row of tall, narrow windows - often lancet style',
+        rose: 'Circular with radiating petals/tracery, geometric perfection',
+        clerestory: 'Row of tall, narrow windows, often lancet style',
         stained: 'Narrative panels with biblical scenes and saints',
       },
     },
     {
       label: 'Light Quality',
       values: {
-        rose: 'Spectacular colored rays - dramatic afternoon light',
-        clerestory: 'Bright, diffuse overhead light - illuminates entire space',
+        rose: 'Spectacular colored rays, dramatic afternoon light',
+        clerestory: 'Bright, diffuse overhead light, illuminates entire space',
         stained: 'Rich colored light - creates jewel-like interior',
       },
     },
@@ -421,21 +421,21 @@ export const sacredWindowsComparison: ComparisonSet = {
       label: 'Evolution',
       values: {
         rose: 'Romanesque small → Gothic enormous (Chartres: 43 ft diameter!)',
-        clerestory: 'Romanesque small openings → Gothic floor-to-ceiling',
+        clerestory: 'Romanesque small openings → Gothic floor to ceiling',
         stained: 'Early simple → High Gothic elaborate narrative cycles',
       },
     },
     {
       label: 'Famous Example',
       values: {
-        rose: 'Notre-Dame north rose (1250s) - 43 ft, 80 panels',
-        clerestory: 'Chartres Cathedral (1194-1220) - revolutionary height',
+        rose: 'Notre Dame north rose (1250s), 43 ft, 80 panels',
+        clerestory: 'Chartres Cathedral (1194 to 1220), revolutionary height',
         stained: 'Sainte-Chapelle, Paris (1248) - 15 windows, 1,113 scenes!',
       },
     },
   ],
 
-  culturalContext: 'Medieval cathedral windows served multiple purposes: practical (illumination), theological (divine light symbolism), and educational (teaching Bible stories to illiterate congregations). Abbot Suger of Saint-Denis pioneered this "metaphysics of light" in the 1140s, believing colored light brought worshippers closer to God. The technology of stained glass - melting sand with metal oxides for color, cutting shapes, joining with lead - was one of the most sophisticated crafts of the Middle Ages.',
+  culturalContext: 'Medieval cathedral windows served multiple purposes: practical (illumination), theological (divine light symbolism), and educational (teaching Bible stories to illiterate congregations). Abbot Suger of Saint Denis pioneered this "metaphysics of light" in the 1140s, believing colored light brought worshippers closer to God. The technology of stained glass, melting sand with metal oxides for color, cutting shapes, joining with lead, was one of the most sophisticated crafts of the Middle Ages.',
 
   memoryTip: '**R**ose = **R**ound and radial, **C**lerestory = **C**lear (high) light, **S**tained = **S**tories in glass',
 
@@ -444,17 +444,17 @@ export const sacredWindowsComparison: ComparisonSet = {
     items: [
       {
         id: 'west-facade',
-        text: 'West facade - symbolic centerpiece',
+        text: 'West facade, symbolic centerpiece',
         correctElementId: 'rose'
       },
       {
         id: 'high-walls',
-        text: 'High walls - floods nave with light',
+        text: 'High walls, floods nave with light',
         correctElementId: 'clerestory'
       },
       {
         id: 'biblical-stories',
-        text: 'Biblical stories - Bible for illiterate',
+        text: 'Biblical stories, Bible for illiterate',
         correctElementId: 'stained'
       }
     ]

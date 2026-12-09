@@ -223,7 +223,7 @@ export default function PrintTextbook(props: {
                 <h3>Chapter {c.number}: {c.title}</h3>
                 <ol>
                   {c.quiz.map((q, qi) => (
-                    <li key={qi}><strong>{String.fromCharCode(65 + q.correctIndex)}.</strong> {q.options[q.correctIndex]}{q.explanation ? ` — ${q.explanation}` : ''}</li>
+                    <li key={qi}><strong>{String.fromCharCode(65 + q.correctIndex)}.</strong> {q.options[q.correctIndex]}{q.explanation ? `, ${q.explanation}` : ''}</li>
                   ))}
                 </ol>
               </div>

@@ -84,21 +84,21 @@ const expansion: ModuleExpansion = {
 <p>Integration only helps when it is managed carefully. Animals left too long in one place can trample soil and overeat plants. Good managers watch the grass height, move animals often, keep them away from streams and make sure the animals are healthy and comfortable.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Integrated Crop-Livestock Systems</h2>
-<p>An integrated crop-livestock system combines plant and animal production on the same farm, or across neighboring farms, so that the outputs of one become inputs for the other. Manure fertilizes crops, crops and residues feed animals, and grazing becomes a tool for managing cover crops and weeds. These systems are an important part of regenerative agriculture, but they also bring trade-offs that farmers must manage.</p>
+<h2>Integrated Crop Livestock Systems</h2>
+<p>An integrated crop livestock system combines plant and animal production on the same farm, or across neighboring farms, so that the outputs of one become inputs for the other. Manure fertilizes crops, crops and residues feed animals, and grazing becomes a tool for managing cover crops and weeds. These systems are an important part of regenerative agriculture, but they also bring trade offs that farmers must manage.</p>
 
 <h3>How Integration Works</h3>
 <ul>
-<li><strong>Crop-livestock integration:</strong> combining animal and plant production so each supplies resources the other needs</li>
+<li><strong>Crop livestock integration:</strong> combining animal and plant production so each supplies resources the other needs</li>
 <li><strong>Nutrient cycling:</strong> the return of nutrients in manure and urine to the soil where new plants can use them</li>
-<li><strong>Cover crop grazing:</strong> letting livestock eat cover crops, turning a soil-building crop into animal feed</li>
+<li><strong>Cover crop grazing:</strong> letting livestock eat cover crops, turning a soil building crop into animal feed</li>
 <li><strong>Residue grazing:</strong> grazing animals on stalks and leaves left after a grain harvest</li>
 <li><strong>Stocking rate:</strong> the number of animals kept on an area of land over a period of time</li>
 <li><strong>Ley:</strong> a temporary pasture grown for a few years in a rotation before returning to crops</li>
 </ul>
 
 <h3>Benefits for Soil and Farm</h3>
-<p>Grazing animals return most of the nutrients they eat in manure and urine. When the grazing is well timed, plants respond with new root growth, which feeds soil organisms and builds organic matter. Adding a few years of grass-legume pasture to a crop rotation, called a ley, can rebuild soil structure that years of annual crops wore down. Animals also give the farm a second source of income, which can spread risk when crop prices or weather are bad.</p>
+<p>Grazing animals return most of the nutrients they eat in manure and urine. When the grazing is well timed, plants respond with new root growth, which feeds soil organisms and builds organic matter. Adding a few years of grass legume pasture to a crop rotation, called a ley, can rebuild soil structure that years of annual crops wore down. Animals also give the farm a second source of income, which can spread risk when crop prices or weather are bad.</p>
 
 <h3>Comparing Farm Designs</h3>
 <table>
@@ -111,10 +111,10 @@ const expansion: ModuleExpansion = {
 </tbody>
 </table>
 
-<h3>The Trade-offs</h3>
-<p>Integration is not automatically good. Grazing wet soils can cause compaction, which slows water infiltration and root growth. Overgrazing removes the plant cover that protects soil. Animals need water, fencing, shelter and daily care, which takes labor and skill. Ruminants also produce methane, a powerful greenhouse gas, during digestion. Well-managed integration tries to gain the soil and economic benefits while limiting these risks.</p>
+<h3>The Trade offs</h3>
+<p>Integration is not automatically good. Grazing wet soils can cause compaction, which slows water infiltration and root growth. Overgrazing removes the plant cover that protects soil. Animals need water, fencing, shelter and daily care, which takes labor and skill. Ruminants also produce methane, a powerful greenhouse gas, during digestion. Well managed integration tries to gain the soil and economic benefits while limiting these risks.</p>
 
-<h3>Real-World Practices</h3>
+<h3>Real World Practices</h3>
 <ol>
 <li><strong>Grazing cover crops in fall or spring</strong> to provide feed while leaving enough plant material to protect the soil.</li>
 <li><strong>Rotational grazing</strong> with portable electric fence so animals move to fresh pasture frequently.</li>
@@ -133,7 +133,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Enterprise budget:</strong> a projection of the revenues, variable costs and fixed costs for one product or activity on a farm</li>
 <li><strong>Forage budget:</strong> a comparison of expected forage production with the feed demand of the herd across the season</li>
 <li><strong>Animal unit:</strong> a standard measure that converts different livestock types into a common unit of forage demand</li>
-<li><strong>Farm-gate nutrient balance:</strong> nutrients entering the farm in feed and fertilizer minus nutrients leaving in products</li>
+<li><strong>Farm gate nutrient balance:</strong> nutrients entering the farm in feed and fertilizer minus nutrients leaving in products</li>
 <li><strong>Feed conversion efficiency:</strong> the amount of animal product produced per unit of feed consumed</li>
 </ul>
 
@@ -151,7 +151,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Enterprise Economics</h3>
-<p>Each enterprise should be budgeted separately and then together. A cow-calf or stocker enterprise might look marginal on its own, but when it also replaces fertilizer, terminates cover crops without herbicide, or reduces machinery passes, the whole-farm return can improve. Analysts should assign a fair value to shared resources, such as the cover crop that serves both soil and feed, rather than charging the full cost to one enterprise. Labor is often the binding constraint: daily moves, water checks and animal health work compete with crop operations at planting and harvest.</p>
+<p>Each enterprise should be budgeted separately and then together. A cow calf or stocker enterprise might look marginal on its own, but when it also replaces fertilizer, terminates cover crops without herbicide, or reduces machinery passes, the whole farm return can improve. Analysts should assign a fair value to shared resources, such as the cover crop that serves both soil and feed, rather than charging the full cost to one enterprise. Labor is often the binding constraint: daily moves, water checks and animal health work compete with crop operations at planting and harvest.</p>
 
 <h3>Environmental Impacts</h3>
 <p>Integration can reduce nitrate leaching and fertilizer use when manure replaces purchased nitrogen at agronomic rates. It can also concentrate nutrients near water tanks, gates and shade if animals are not moved. Greenhouse gas accounting must include enteric methane from ruminants, nitrous oxide from manure and urine patches, and any changes in soil carbon. Results expressed per hectare and per kilogram of product can point in different directions, so both should be reported.</p>
@@ -159,46 +159,46 @@ const expansion: ModuleExpansion = {
 <h3>An Evaluation Checklist</h3>
 <ol>
 <li>Build a monthly forage budget and identify feed gaps.</li>
-<li>Prepare enterprise budgets for crops and livestock, then a whole-farm budget.</li>
-<li>Calculate a farm-gate nutrient balance before and after integration.</li>
+<li>Prepare enterprise budgets for crops and livestock, then a whole farm budget.</li>
+<li>Calculate a farm gate nutrient balance before and after integration.</li>
 <li>Estimate labor hours by month and compare with crop workload peaks.</li>
 <li>Assess infrastructure needs: fencing, water points, handling facilities.</li>
 <li>Identify environmental risks such as compaction, stream access and nutrient hot spots.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Designing Multi-Species and Silvopastoral Integration</h2>
-<p>At the graduate level, livestock integration is a design and evaluation problem spanning ecology, economics and policy. Multi-species grazing, silvopasture and crop-livestock rotations can raise land productivity and resilience, but they are knowledge-intensive and poorly supported by institutions built around specialized commodity production. Credible claims about their benefits depend on careful lifecycle assessment with clearly defined boundaries.</p>
+<h2>Designing Multi Species and Silvopastoral Integration</h2>
+<p>At the graduate level, livestock integration is a design and evaluation problem spanning ecology, economics and policy. Multispecies grazing, silvopasture and crop livestock rotations can raise land productivity and resilience, but they are knowledge intensive and poorly supported by institutions built around specialized commodity production. Credible claims about their benefits depend on careful lifecycle assessment with clearly defined boundaries.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Multi-species grazing:</strong> grazing different livestock species together or in sequence so their different diets use the vegetation more completely</li>
+<li><strong>Multispecies grazing:</strong> grazing different livestock species together or in sequence so their different diets use the vegetation more completely</li>
 <li><strong>Silvopasture:</strong> the deliberate combination of trees, forage and livestock managed together on the same land</li>
 <li><strong>Lifecycle assessment:</strong> a method for tallying resource use and emissions across every stage of producing a product</li>
 <li><strong>Functional unit:</strong> the reference quantity, such as a kilogram of protein or a hectare of land, to which impacts are expressed</li>
 <li><strong>Land equivalent ratio:</strong> the area of separate monocultures needed to match the output of one integrated system</li>
-<li><strong>Allocation:</strong> the rule for dividing shared impacts among co-products such as meat, crops and soil services</li>
+<li><strong>Allocation:</strong> the rule for dividing shared impacts among coproducts such as meat, crops and soil services</li>
 </ul>
 
-<h3>Multi-Species Grazing</h3>
+<h3>Multi Species Grazing</h3>
 <p>Cattle tend to prefer grasses, sheep select more broadleaf plants, and goats browse shrubs. Grazing them together or in sequence can improve vegetation use and weed control. Different species also host many different internal parasites, so alternating them can interrupt parasite cycles. The costs are more complex fencing, handling and marketing, and different predator and health risks for each species.</p>
 
 <h3>Silvopasture</h3>
-<p>Trees in pasture provide shade that reduces heat stress, shelter from wind, and potential products such as timber, nuts or fodder. They add long-lived woody carbon and deep roots. Trade-offs include reduced forage growth under dense canopy, long establishment periods during which young trees need protection from browsing, and long payback horizons that conflict with land tenure and lending terms.</p>
+<p>Trees in pasture provide shade that reduces heat stress, shelter from wind, and potential products such as timber, nuts or fodder. They add long lived woody carbon and deep roots. Trade offs include reduced forage growth under dense canopy, long establishment periods during which young trees need protection from browsing, and long payback horizons that conflict with land tenure and lending terms.</p>
 
 <h3>Lifecycle Assessment Choices</h3>
 <table>
 <thead><tr><th>Choice</th><th>Options</th><th>Why it matters</th></tr></thead>
 <tbody>
 <tr><td>Functional unit</td><td>Per kg product, per hectare, per unit of nutrition</td><td>Extensive systems often look worse per kg and better per hectare</td></tr>
-<tr><td>System boundary</td><td>Farm gate, including feed imports, including land-use change</td><td>Imported feed can shift impacts off the farm</td></tr>
+<tr><td>System boundary</td><td>Farm gate, including feed imports, including land use change</td><td>Imported feed can shift impacts off the farm</td></tr>
 <tr><td>Soil carbon</td><td>Excluded, measured, modeled</td><td>Can dominate results but is uncertain and may saturate</td></tr>
-<tr><td>Allocation</td><td>Mass, economic value, system expansion</td><td>Determines how much burden falls on each co-product</td></tr>
+<tr><td>Allocation</td><td>Mass, economic value, system expansion</td><td>Determines how much burden falls on each coproduct</td></tr>
 </tbody>
 </table>
 
 <h3>Economics and Institutional Barriers</h3>
-<p>Specialized supply chains, processing infrastructure and advisory services make integration harder. Insurance products, credit and commodity programs are often designed for single enterprises. Small and mid-sized processing capacity for livestock is limited in many regions. Integrated farms must also manage more marketing channels. Policy levers include cost-share for fencing and water, support for local processing, and advisory programs that cover whole-farm design.</p>
+<p>Specialized supply chains, processing infrastructure and advisory services make integration harder. Insurance products, credit and commodity programs are often designed for single enterprises. Small and mid sized processing capacity for livestock is limited in many regions. Integrated farms must also manage more marketing channels. Policy levers include cost share for fencing and water, support for local processing, and advisory programs that cover whole farm design.</p>
 
 <h3>Equity Considerations</h3>
 <p>Pastoralist and smallholder systems around the world have long practiced forms of integration. Programs that promote integration should respect existing tenure and grazing rights, include those communities in design, and avoid imposing models that suit only large operations with capital for infrastructure.</p>
@@ -222,27 +222,27 @@ const expansion: ModuleExpansion = {
 <li><strong>Methanogens:</strong> archaea in the rumen that use hydrogen and carbon dioxide to produce methane</li>
 <li><strong>Feed additives:</strong> compounds added to diets to inhibit methane formation or redirect hydrogen in the rumen</li>
 <li><strong>Methane intensity:</strong> methane emitted per unit of animal product, distinct from total methane emitted</li>
-<li><strong>Warming metrics:</strong> methods such as GWP100 or newer flow-based metrics that convert short-lived methane into climate effects</li>
+<li><strong>Warming metrics:</strong> methods such as GWP100 or newer flow based metrics that convert short lived methane into climate effects</li>
 <li><strong>Rumen microbiome:</strong> the community of bacteria, archaea, fungi and protozoa that ferments feed in ruminants</li>
 </ul>
-<p>Mitigation options include improving forage quality, selective breeding for lower-emitting animals, and feed additives that inhibit methanogenesis. Many of these work well in confined systems where diets are controlled, but delivering additives to grazing animals is harder. A persistent question is whether practices that lower methane intensity, by raising productivity, also lower total emissions, or whether they enable herd growth that offsets the gains.</p>
+<p>Mitigation options include improving forage quality, selective breeding for lower emitting animals, and feed additives that inhibit methanogenesis. Many of these work well in confined systems where diets are controlled, but delivering additives to grazing animals is harder. A persistent question is whether practices that lower methane intensity, by raising productivity, also lower total emissions, or whether they enable herd growth that offsets the gains.</p>
 
 <h3>The Climate Accounting Debate</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Can grazing soil carbon offset enteric methane?</td><td>Offsets depend on site, baseline and saturation; evidence ranges from partial to substantial</td></tr>
-<tr><td>Which warming metric to use</td><td>Short-lived methane is treated very differently by stock-based and flow-based metrics</td></tr>
-<tr><td>Per-product or per-area comparison</td><td>Conclusions about intensive versus extensive systems can reverse</td></tr>
-<tr><td>Role of livestock in dietary transitions</td><td>Trade-offs among emissions, nutrition, land use and livelihoods</td></tr>
+<tr><td>Which warming metric to use</td><td>Short lived methane is treated very differently by stock based and flow based metrics</td></tr>
+<tr><td>Per product or per area comparison</td><td>Conclusions about intensive versus extensive systems can reverse</td></tr>
+<tr><td>Role of livestock in dietary transitions</td><td>Trade offs among emissions, nutrition, land use and livelihoods</td></tr>
 </tbody>
 </table>
 
 <h3>Animal Welfare Science</h3>
-<p>Integrated outdoor systems offer animals more space, natural behavior and varied diets, but also expose them to weather extremes, predators, parasites and variable feed quality. Welfare science increasingly assesses outcome-based indicators, such as body condition, lameness, behavior and affective states, rather than only resource inputs. Open questions include how to weight positive welfare against risk, and how welfare interacts with environmental targets, for example when shade trees reduce heat stress but compete with forage.</p>
+<p>Integrated outdoor systems offer animals more space, natural behavior and varied diets, but also expose them to weather extremes, predators, parasites and variable feed quality. Welfare science increasingly assesses outcome based indicators, such as body condition, lameness, behavior and affective states, rather than only resource inputs. Open questions include how to weight positive welfare against risk, and how welfare interacts with environmental targets, for example when shade trees reduce heat stress but compete with forage.</p>
 
 <h3>Systems Optimization Methods</h3>
-<p>Integrated farms have many coupled decisions: stocking rate, rotation sequence, cover crop species, grazing timing and market channels. Researchers use whole-farm simulation models, multi-objective optimization to trace trade-off frontiers among profit, emissions, soil carbon and labor, and participatory modeling with farmers to capture local constraints. Sensing technologies such as virtual fencing, GPS collars and remote sensing of biomass create new data streams but also raise questions about cost, data ownership and welfare effects of new devices.</p>
+<p>Integrated farms have many coupled decisions: stocking rate, rotation sequence, cover crop species, grazing timing and market channels. Researchers use whole farm simulation models, multiobjective optimization to trace trade off frontiers among profit, emissions, soil carbon and labor, and participatory modeling with farmers to capture local constraints. Sensing technologies such as virtual fencing, GPS collars and remote sensing of biomass create new data streams but also raise questions about cost, data ownership and welfare effects of new devices.</p>
 
 <h3>Methodological Challenges</h3>
 <p>Field experiments are expensive, slow and difficult to replicate because grazing systems are large and management is adaptive rather than fixed. Comparisons often confound the effect of grazing with manager skill. Chamber and tracer methods for methane measurement each have biases, and scaling from animal to herd to landscape introduces uncertainty.</p>
@@ -250,8 +250,8 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Practical methane mitigation delivery for grazing animals.</li>
-<li>Long-term, well-replicated trials comparing integrated and specialized systems with full accounting.</li>
-<li>Outcome-based welfare indicators suited to extensive and multi-species systems.</li>
+<li>Long term, well replicated trials comparing integrated and specialized systems with full accounting.</li>
+<li>Outcome based welfare indicators suited to extensive and multispecies systems.</li>
 <li>Models linking rumen microbiome, diet and soil processes across scales.</li>
 <li>Methods to include equity, livelihoods and cultural values in system optimization.</li>
 </ol>
@@ -265,9 +265,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How do farm animals help plants grow?',
         MIDDLE_SCHOOL: 'What is nutrient cycling?',
-        HIGH_SCHOOL: 'What is crop-livestock integration?',
+        HIGH_SCHOOL: 'What is crop livestock integration?',
         UNDERGRADUATE: 'What is typically the largest single cost in a livestock enterprise?',
-        GRADUATE: 'What is multi-species grazing?',
+        GRADUATE: 'What is multispecies grazing?',
         PHD: 'What is enteric methane?',
       },
       options: {
@@ -340,7 +340,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'More manure than the land can use can run off into water and pollute it.',
         HIGH_SCHOOL: 'Hooves pressing on wet soil squeeze out pore space, which slows infiltration and roots.',
         UNDERGRADUATE: 'Grazing avoids harvest, storage and feeding costs because the animal does that work.',
-        GRADUATE: 'Many parasites are species-specific, so alternating species breaks their life cycles.',
+        GRADUATE: 'Many parasites are species specific, so alternating species breaks their life cycles.',
         PHD: 'Lower emissions per unit of product do not guarantee lower total emissions if output expands.',
       },
     },
@@ -350,8 +350,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is hay?',
         MIDDLE_SCHOOL: 'Which animal is especially good at eating shrubs and brush?',
         HIGH_SCHOOL: 'What is mob grazing?',
-        UNDERGRADUATE: 'What is a farm-gate nutrient balance?',
-        GRADUATE: 'What is a trade-off of silvopasture?',
+        UNDERGRADUATE: 'What is a farm gate nutrient balance?',
+        GRADUATE: 'What is a trade off of silvopasture?',
         PHD: 'Why are outcome-based indicators increasingly used in animal welfare science?',
       },
       options: {

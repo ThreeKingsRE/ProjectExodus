@@ -36,14 +36,14 @@ export default function ReturnsPage() {
       step: 4,
       icon: DollarSign,
       title: 'Receive Refund',
-      description: 'Once received and inspected, your refund will be processed within 5-7 business days'
+      description: 'Once received and inspected, your refund will be processed within 5 to 7 business days'
     }
   ]
 
   const policies = [
     {
       icon: Clock,
-      title: '30-Day Return Window',
+      title: '30 Day Return Window',
       description: 'Items can be returned within 30 days of delivery for a full refund or exchange'
     },
     {
@@ -54,7 +54,7 @@ export default function ReturnsPage() {
     {
       icon: RefreshCcw,
       title: 'Free Exchanges',
-      description: 'We offer free exchanges on all products - just pay return shipping'
+      description: 'We offer free exchanges on all products, just pay return shipping'
     },
     {
       icon: DollarSign,

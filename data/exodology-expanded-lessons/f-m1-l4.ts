@@ -124,8 +124,8 @@ The pattern across all five is that most successful movements combine exit with 
 
     keyTakeaways: [
       'Multiple converging crises create conditions where exit becomes necessary',
-      'Reform faces structural limits in growth-dependent systems',
-      'Technology and knowledge-sharing make exit more accessible',
+      'Reform faces structural limits in growth dependent systems',
+      'Technology and knowledge sharing make exit more accessible',
       'Exit movements already exist across food, water, energy, and economic systems',
       'The pressures differ in certainty: climate risk is well documented, while peak oil and the pace of technological disruption are contested',
       'Reform has real successes, such as the Montreal Protocol, and is often the right first step; reform and exit frequently work together',
@@ -154,7 +154,7 @@ The pattern across all five is that most successful movements combine exit with 
         title: 'The Good Ancestor: How to Think Long Term in a Short-Term World',
         year: 2020,
         publisher: 'WH Allen',
-        relevance: 'Examines short-termism in politics and describes institutions designed to represent future generations.',
+        relevance: 'Examines short termism in politics and describes institutions designed to represent future generations.',
         url: 'https://openlibrary.org/works/OL21663854W'
       },
       {
@@ -162,7 +162,7 @@ The pattern across all five is that most successful movements combine exit with 
         title: 'Energy Autonomy: The Economic, Social and Technological Case for Renewable Energy',
         year: 2007,
         publisher: 'Earthscan',
-        relevance: 'Argues for decentralized, community-owned renewable energy, the core idea behind energy democracy movements.',
+        relevance: 'Argues for decentralized, community owned renewable energy, the core idea behind energy democracy movements.',
         url: 'https://openlibrary.org/works/OL2479450W'
       },
       {
@@ -189,7 +189,7 @@ The pattern across all five is that most successful movements combine exit with 
     },
     {
       term: 'Path Dependence',
-      definition: 'The tendency of early choices to become self-reinforcing, making later change more costly even when better options exist.'
+      definition: 'The tendency of early choices to become self reinforcing, making later change more costly even when better options exist.'
     },
     {
       term: 'Regulatory Capture',
@@ -201,7 +201,7 @@ The pattern across all five is that most successful movements combine exit with 
     },
     {
       term: 'Food Sovereignty',
-      definition: 'The right of peoples to define their own food and farming systems, a concept promoted by La Vía Campesina since the mid-1990s.'
+      definition: 'The right of peoples to define their own food and farming systems, a concept promoted by La Vía Campesina since the mid 1990s.'
     }
   ]
 }

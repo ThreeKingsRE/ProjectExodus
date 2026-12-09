@@ -180,7 +180,7 @@ export default function GreenBuildingPage() {
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">South-facing windows (N. Hemisphere)</span>
+                          <span className="text-[var(--foreground)]">South facing windows (N. Hemisphere)</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -202,7 +202,7 @@ export default function GreenBuildingPage() {
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Cross-ventilation design</span>
+                          <span className="text-[var(--foreground)]">Cross ventilation design</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -228,7 +228,7 @@ export default function GreenBuildingPage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Stores heat/cool for time-shifting</span>
+                          <span className="text-[var(--foreground)]">Stores heat/cool for time shifting</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-secondary mt-0.5 flex-shrink-0" />
@@ -255,7 +255,7 @@ export default function GreenBuildingPage() {
                       {
                         title: "Natural Ventilation for Cooling in Buildings",
                         author: "ASHRAE",
-                        organization: "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+                        organization: "American Society of Heating, Refrigerating and Air Conditioning Engineers",
                         year: 2024,
                         url: "https://www.ashrae.org/"
                       },
@@ -275,11 +275,11 @@ export default function GreenBuildingPage() {
                 <CardContent className="p-10">
                   <div className="flex items-center gap-4 mb-6">
                     <Home className="w-12 h-12 text-theme-accent" />
-                    <h3 className="text-3xl font-black text-theme-accent">SUPER-INSULATION & AIRTIGHTNESS</h3>
+                    <h3 className="text-3xl font-black text-theme-accent">SUPER INSULATION & AIRTIGHTNESS</h3>
                   </div>
 
                   <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                    The building envelope is the most cost-effective efficiency investment. Passive House standard buildings use <span className="font-black text-2xl text-theme-accent">90% less energy</span> for heating and cooling than typical code-built structures through exceptional insulation and airtightness. Return on investment: <span className="font-bold text-theme-accent">8-12 years</span>, with comfort and health benefits that last the building's lifetime.
+                    The building envelope is the most cost-effective efficiency investment. Passive House standard buildings use <span className="font-black text-2xl text-theme-accent">90% less energy</span> for heating and cooling than typical code built structures through exceptional insulation and airtightness. Return on investment: <span className="font-bold text-theme-accent">8 to 12 years</span>, with comfort and health benefits that last the building's lifetime.
                   </p>
 
                   <div className="grid md:grid-cols-2 gap-8">
@@ -288,20 +288,20 @@ export default function GreenBuildingPage() {
                       <div className="space-y-4">
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-accent">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Walls: R-40 to R-60</h5>
-                          <p className="text-sm text-theme-muted">vs. code minimum R-13 to R-21</p>
-                          <p className="text-sm text-theme-muted mt-2">Materials: Dense-pack cellulose, mineral wool, rigid foam board</p>
+                          <p className="text-sm text-theme-muted">vs. code minimum R 13 to R 21</p>
+                          <p className="text-sm text-theme-muted mt-2">Materials: Dense pack cellulose, mineral wool, rigid foam board</p>
                         </div>
 
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-primary">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Roof: R-60 to R-80</h5>
-                          <p className="text-sm text-theme-muted">vs. code minimum R-38 to R-49</p>
-                          <p className="text-sm text-theme-muted mt-2">Critical zone: 25-40% heat loss through inadequate roof insulation</p>
+                          <p className="text-sm text-theme-muted">vs. code minimum R 38 to R 49</p>
+                          <p className="text-sm text-theme-muted mt-2">Critical zone: 25 to 40% heat loss through inadequate roof insulation</p>
                         </div>
 
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-secondary">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Foundation: R-30 to R-40</h5>
-                          <p className="text-sm text-theme-muted">vs. typical R-10 or uninsulated</p>
-                          <p className="text-sm text-theme-muted mt-2">Often-neglected zone with massive heat loss</p>
+                          <p className="text-sm text-theme-muted">vs. typical R 10 or uninsulated</p>
+                          <p className="text-sm text-theme-muted mt-2">Often neglected zone with massive heat loss</p>
                         </div>
                       </div>
                     </div>
@@ -313,16 +313,16 @@ export default function GreenBuildingPage() {
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Blower Door Test</h5>
                           <ul className="text-sm text-theme-muted space-y-1 mt-2">
                             <li>• Passive House: <span className="font-bold">≤0.6 ACH50</span> (air changes/hour at 50 Pa)</li>
-                            <li>• Typical new build: <span className="font-bold">5-7 ACH50</span></li>
-                            <li>• Older homes: <span className="font-bold">10-20+ ACH50</span></li>
-                            <li>• Air leakage = <span className="font-bold">25-40% heat loss</span></li>
+                            <li>• Typical new build: <span className="font-bold">5 to 7 ACH50</span></li>
+                            <li>• Older homes: <span className="font-bold">10 to 20+ ACH50</span></li>
+                            <li>• Air leakage = <span className="font-bold">25 to 40% heat loss</span></li>
                           </ul>
                         </div>
 
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-accent">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Windows & Doors</h5>
                           <ul className="text-sm text-theme-muted space-y-1 mt-2">
-                            <li>• Triple-pane, low-E windows: <span className="font-bold">U-0.15 to U-0.20</span></li>
+                            <li>• Triple pane, low E windows: <span className="font-bold">U-0.15 to U-0.20</span></li>
                             <li>• vs. standard double-pane: <span className="font-bold">U-0.30 to U-0.50</span></li>
                             <li>• Proper installation: continuous air barrier</li>
                             <li>• Heat loss reduction: <span className="font-bold">50-70%</span></li>
@@ -332,7 +332,7 @@ export default function GreenBuildingPage() {
                         <div className="bg-[var(--muted)] p-5 rounded-lg border-2 border-theme-secondary">
                           <h5 className="font-black text-lg text-[var(--foreground)] mb-2">Ventilation with HRV/ERV</h5>
                           <ul className="text-sm text-theme-muted space-y-1 mt-2">
-                            <li>• Heat Recovery: <span className="font-bold">85-95% efficiency</span></li>
+                            <li>• Heat Recovery: <span className="font-bold">85 to 95% efficiency</span></li>
                             <li>• Continuous fresh air without heat loss</li>
                             <li>• Filters remove pollutants, allergens</li>
                             <li>• Superior indoor air quality</li>
@@ -355,7 +355,7 @@ export default function GreenBuildingPage() {
                       {
                         title: "Building Envelope Thermal Performance Analysis",
                         author: "ASHRAE",
-                        organization: "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+                        organization: "American Society of Heating, Refrigerating and Air Conditioning Engineers",
                         year: 2024,
                         url: "https://www.ashrae.org/technical-resources/standards-and-guidelines"
                       },
@@ -379,12 +379,12 @@ export default function GreenBuildingPage() {
                   </div>
 
                   <p className="text-lg text-[var(--foreground)] leading-relaxed mb-6">
-                    Material selection determines a building's embodied carbon—emissions from manufacturing, transport, and installation. With operational emissions declining due to efficiency improvements and grid decarbonization, embodied carbon now represents <span className="font-black text-2xl text-theme-secondary">20-50%</span> of a building's lifetime emissions. Low-carbon materials can reduce embodied emissions by <span className="font-bold text-theme-secondary">40-70%</span>.
+                    Material selection determines a building's embodied carbon—emissions from manufacturing, transport, and installation. With operational emissions declining due to efficiency improvements and grid decarbonization, embodied carbon now represents <span className="font-black text-2xl text-theme-secondary">20-50%</span> of a building's lifetime emissions. Low carbon materials can reduce embodied emissions by <span className="font-bold text-theme-secondary">40-70%</span>.
                   </p>
 
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="bg-[var(--muted)] p-6 rounded-xl border-2 border-theme-secondary">
-                      <h4 className="text-xl font-black text-theme-secondary mb-4">Low-Carbon Structural Materials</h4>
+                      <h4 className="text-xl font-black text-theme-secondary mb-4">Low Carbon Structural Materials</h4>
                       <div className="space-y-3">
                         <div>
                           <h5 className="font-bold text-[var(--foreground)] mb-1">Mass Timber (CLT, Glulam)</h5>
@@ -396,12 +396,12 @@ export default function GreenBuildingPage() {
                           </ul>
                         </div>
                         <div>
-                          <h5 className="font-bold text-[var(--foreground)] mb-1">Low-Carbon Concrete</h5>
+                          <h5 className="font-bold text-[var(--foreground)] mb-1">Low Carbon Concrete</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Supplementary cementitious materials (fly ash, slag)</li>
                             <li>• Reduces cement content <span className="font-bold">30-70%</span></li>
-                            <li>• Carbon-cured concrete sequesters CO₂</li>
-                            <li>• Hempcrete: carbon-negative, insulating</li>
+                            <li>• Carbon cured concrete sequesters CO₂</li>
+                            <li>• Hempcrete: carbon negative, insulating</li>
                           </ul>
                         </div>
                         <div>
@@ -416,7 +416,7 @@ export default function GreenBuildingPage() {
                     </div>
 
                     <div className="bg-[var(--muted)] p-6 rounded-xl border-2 border-theme-primary">
-                      <h4 className="text-xl font-black text-theme-primary mb-4">Natural & Bio-Based Materials</h4>
+                      <h4 className="text-xl font-black text-theme-primary mb-4">Natural & Bio Based Materials</h4>
                       <div className="space-y-3">
                         <div>
                           <h5 className="font-bold text-[var(--foreground)] mb-1">Cellulose Insulation</h5>
@@ -430,14 +430,14 @@ export default function GreenBuildingPage() {
                           <h5 className="font-bold text-[var(--foreground)] mb-1">Cork Flooring</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
                             <li>• Harvested from bark (tree lives 200+ years)</li>
-                            <li>• Carbon-negative production</li>
+                            <li>• Carbon negative production</li>
                             <li>• Natural antimicrobial properties</li>
                           </ul>
                         </div>
                         <div>
                           <h5 className="font-bold text-[var(--foreground)] mb-1">Bamboo</h5>
                           <ul className="text-sm text-theme-muted space-y-1">
-                            <li>• Grows to maturity in <span className="font-bold">3-5 years</span> vs. 30+ for hardwood</li>
+                            <li>• Grows to maturity in <span className="font-bold">3 to 5 years</span> vs. 30+ for hardwood</li>
                             <li>• Stronger than oak in compression</li>
                             <li>• Flooring, cabinetry, structural elements</li>
                           </ul>
@@ -500,7 +500,7 @@ export default function GreenBuildingPage() {
                     <DollarSign className="w-12 h-12 text-theme-primary mx-auto mb-4" />
                     <div className="text-5xl font-black text-theme-primary mb-2">0-8%</div>
                     <p className="font-bold text-[var(--foreground)]">Additional Upfront Cost</p>
-                    <p className="text-sm text-theme-muted mt-2">For high-performance green buildings vs. conventional</p>
+                    <p className="text-sm text-theme-muted mt-2">For high performance green buildings vs. conventional</p>
                   </div>
                   <div className="text-center">
                     <TrendingDown className="w-12 h-12 text-theme-accent mx-auto mb-4" />
@@ -519,7 +519,7 @@ export default function GreenBuildingPage() {
                 <div className="bg-[color-mix(in_srgb,var(--primary)_10%,var(--background))] p-8 rounded-xl border-2 border-theme-primary">
                   <h4 className="text-2xl font-black text-theme-primary mb-4">Total Cost of Ownership Analysis</h4>
                   <p className="text-[var(--foreground)] leading-relaxed mb-4">
-                    Green buildings deliver financial returns far exceeding upfront premiums. Over a <span className="font-bold">20-year building lifecycle</span>, a Passive House saves <span className="font-black">$150,000-$300,000</span> in energy costs (typical home) with only <span className="font-bold">$15,000-$40,000</span> additional upfront investment—a <span className="font-black">10:1 to 20:1 return</span>.
+                    Green buildings deliver financial returns far exceeding upfront premiums. Over a <span className="font-bold">20 year building lifecycle</span>, a Passive House saves <span className="font-black">$150,000-$300,000</span> in energy costs (typical home) with only <span className="font-bold">$15,000-$40,000</span> additional upfront investment, a <span className="font-black">10:1 to 20:1 return</span>.
                   </p>
                   <div className="grid md:grid-cols-2 gap-6 mt-6">
                     <div>
@@ -539,7 +539,7 @@ export default function GreenBuildingPage() {
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
-                          <span className="text-[var(--foreground)]">Higher resale value (+7-18%)</span>
+                          <span className="text-[var(--foreground)]">Higher resale value (+7 to 18%)</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-primary mt-0.5 flex-shrink-0" />
@@ -548,7 +548,7 @@ export default function GreenBuildingPage() {
                       </ul>
                     </div>
                     <div>
-                      <h5 className="font-black text-lg text-[var(--foreground)] mb-3">Non-Financial Benefits</h5>
+                      <h5 className="font-black text-lg text-[var(--foreground)] mb-3">Non Financial Benefits</h5>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <CheckCircle className="w-4 h-4 text-theme-accent mt-0.5 flex-shrink-0" />
@@ -579,7 +579,7 @@ export default function GreenBuildingPage() {
                   statistic="Green building costs and return on investment"
                   sources={[
                     {
-                      title: "The Economics of High-Performance Buildings",
+                      title: "The Economics of High Performance Buildings",
                       author: "Rocky Mountain Institute",
                       organization: "RMI",
                       year: 2024,

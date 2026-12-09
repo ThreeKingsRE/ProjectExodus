@@ -96,7 +96,7 @@ A trajectory read this way tells a story that no single score can: where you are
       'Use a small set of activity, capacity and outcome indicators, weighted toward capacity and outcomes',
       'Review on a steady rhythm and after real disruptions, and let reviews lead to adjustments in the transition plan',
       'Measures distort when they become targets; pair numbers with narrative and review the indicators themselves',
-      'Read the trajectory over time, expecting non-linearity and attending to effects on those who stay'
+      'Read the trajectory over time, expecting nonlinearity and attending to effects on those who stay'
     ],
 
     references: [
@@ -121,7 +121,7 @@ A trajectory read this way tells a story that no single score can: where you are
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Explains delays and non-linear behaviour, which shape how progress in a system appears over time.',
+        relevance: 'Explains delays and nonlinear behaviour, which shape how progress in a system appears over time.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
@@ -131,7 +131,7 @@ A trajectory read this way tells a story that no single score can: where you are
     'Classify indicators as activity, capacity or outcome measures and select a balanced set',
     'Design a review rhythm that connects tracking to adjustments in a transition plan',
     'Identify ways in which measures can distort behaviour and apply safeguards',
-    'Interpret a progress trajectory in light of non-linearity, the commitment curve and residual duty'
+    'Interpret a progress trajectory in light of nonlinearity, the commitment curve and residual duty'
   ],
   keyTerms: [
     { term: 'Baseline', definition: 'A dated record of scores, evidence and context taken before a transition, against which later progress is compared.' },

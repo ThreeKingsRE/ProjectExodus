@@ -41,7 +41,7 @@ const expansion: ModuleExpansion = {
 <li>Turn off lights when you leave a room. Less electricity needed means fewer power plants running.</li>
 <li>Unplug chargers when they are not being used.</li>
 <li>Ask your family or teacher where your town's electricity comes from.</li>
-<li>Draw a picture of your dream clean-energy town!</li>
+<li>Draw a picture of your dream clean energy town!</li>
 </ol>
 <p>Lots of countries and towns are already working on a clean grid. One day, the electricity in your home could be powered completely by sunshine, wind and water. That is a bright idea!</p>
 `,
@@ -66,7 +66,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Build lots of wind and solar.</strong> They are now among the cheapest ways to make new electricity in much of the world.</li>
 <li><strong>Add storage.</strong> Batteries and other storage save extra energy for when it is needed.</li>
-<li><strong>Expand transmission lines.</strong> High-voltage lines move power from sunny deserts and windy plains to cities.</li>
+<li><strong>Expand transmission lines.</strong> High voltage lines move power from sunny deserts and windy plains to cities.</li>
 <li><strong>Retire the dirtiest plants.</strong> Coal plants close first, and gas plants run less and less.</li>
 </ol>
 
@@ -77,7 +77,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Variable energy:</strong> power from sources like wind and solar whose output changes with the weather</li>
 <li><strong>Transmission line:</strong> a high-voltage power line that carries electricity long distances</li>
 <li><strong>Demand:</strong> how much electricity people are using at a given moment</li>
-<li><strong>Carbon-free:</strong> producing no carbon dioxide while generating electricity</li>
+<li><strong>Carbon free:</strong> producing no carbon dioxide while generating electricity</li>
 </ul>
 
 <h3>Balancing Supply and Demand</h3>
@@ -88,7 +88,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Grid Decarbonization: Pathways, Challenges and Solutions</h2>
-<p>The electricity sector is often seen as the easiest major sector to decarbonize, because proven clean technologies already exist and costs have fallen sharply. Yet getting from a grid that is partly clean to one that is almost entirely carbon-free raises hard engineering, economic and social questions. This lesson explores the main pathways, the challenges that grow as clean energy shares rise, and the tools that address them.</p>
+<p>The electricity sector is often seen as the easiest major sector to decarbonize, because proven clean technologies already exist and costs have fallen sharply. Yet getting from a grid that is partly clean to one that is almost entirely carbon free raises hard engineering, economic and social questions. This lesson explores the main pathways, the challenges that grow as clean energy shares rise, and the tools that address them.</p>
 
 <h3>Core Ideas</h3>
 <ul>
@@ -101,7 +101,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>The Easy Part and the Hard Part</h3>
-<p>Early steps in decarbonization are relatively straightforward: replace coal with a mix of wind, solar and natural gas, and emissions fall quickly. Coal-to-gas switching has driven large emission cuts in some countries, but gas still emits carbon dioxide and leaks methane, a powerful greenhouse gas, so it is generally seen as a bridge rather than a destination. The last portion of decarbonization is harder because the grid must stay reliable during long stretches with little wind or sun, such as calm winter weeks.</p>
+<p>Early steps in decarbonization are relatively straightforward: replace coal with a mix of wind, solar and natural gas, and emissions fall quickly. Coal to gas switching has driven large emission cuts in some countries, but gas still emits carbon dioxide and leaks methane, a powerful greenhouse gas, so it is generally seen as a bridge rather than a destination. The last portion of decarbonization is harder because the grid must stay reliable during long stretches with little wind or sun, such as calm winter weeks.</p>
 
 <h3>Comparing Clean Resources</h3>
 <table>
@@ -111,8 +111,8 @@ const expansion: ModuleExpansion = {
 <tr><td>Wind</td><td>Low cost, often produces at night and in winter</td><td>Variable, siting and transmission needs</td></tr>
 <tr><td>Batteries</td><td>Fast response, shifts energy by hours</td><td>Limited duration for multi-day gaps</td></tr>
 <tr><td>Hydropower</td><td>Flexible and firm where available</td><td>Limited sites, ecological impacts, drought risk</td></tr>
-<tr><td>Nuclear</td><td>Firm, carbon-free, small land footprint</td><td>High cost, long build times, waste management</td></tr>
-<tr><td>Geothermal</td><td>Firm, carbon-free</td><td>Location-dependent, drilling cost</td></tr>
+<tr><td>Nuclear</td><td>Firm, carbon free, small land footprint</td><td>High cost, long build times, waste management</td></tr>
+<tr><td>Geothermal</td><td>Firm, carbon free</td><td>Location dependent, drilling cost</td></tr>
 </tbody>
 </table>
 
@@ -127,7 +127,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Solutions in Practice</h3>
 <p>Grid operators combine several tools. Geographic diversity helps, because the wind is often blowing somewhere across a large region. Storage shifts solar into the evening. Demand flexibility lets water heaters, electric vehicles and factories adjust when they use power. Firm clean resources such as hydropower, geothermal and nuclear cover long gaps. Some regions now run for hours at a time on very high shares of renewable electricity, showing that high levels are technically achievable with good planning.</p>
-<p>Decarbonizing the grid also multiplies benefits: as transportation and heating electrify, each clean kilowatt-hour cuts emissions in those sectors too.</p>
+<p>Decarbonizing the grid also multiplies benefits: as transportation and heating electrify, each clean kilowatt hour cuts emissions in those sectors too.</p>
 `,
         UNDERGRADUATE: `
 <h2>Planning a Decarbonized Power System</h2>
@@ -136,7 +136,7 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Renewable portfolio standard:</strong> a requirement that a set share of electricity sales come from eligible renewable sources by a target date</li>
-<li><strong>Clean energy standard:</strong> a broader requirement that counts all low- or zero-carbon sources, often including nuclear</li>
+<li><strong>Clean energy standard:</strong> a broader requirement that counts all low- or zero carbon sources, often including nuclear</li>
 <li><strong>Capacity expansion model:</strong> an optimization model that chooses which generation, storage and transmission to build over time at least cost</li>
 <li><strong>Levelized cost of energy:</strong> the average lifetime cost per unit of energy produced, used to compare technologies</li>
 <li><strong>Net load:</strong> demand minus variable renewable output, representing what other resources must supply</li>
@@ -148,7 +148,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr></thead>
 <tbody>
 <tr><td>Renewable portfolio standard</td><td>Mandates a share of renewable sales, often with tradable credits</td><td>Clear, proven driver of deployment</td><td>May exclude firm clean resources</td></tr>
-<tr><td>Clean energy standard</td><td>Mandates a share of clean sales, technology-inclusive</td><td>Flexibility to use any zero-carbon source</td><td>Definitions of "clean" can be contested</td></tr>
+<tr><td>Clean energy standard</td><td>Mandates a share of clean sales, technology inclusive</td><td>Flexibility to use any zero-carbon source</td><td>Definitions of "clean" can be contested</td></tr>
 <tr><td>Carbon price</td><td>Taxes or caps emissions, letting markets find cuts</td><td>Economically efficient in theory</td><td>Political resistance; price may be too low</td></tr>
 <tr><td>Emissions performance standard</td><td>Limits emissions rate for each plant</td><td>Direct control of pollution</td><td>Less flexibility in how cuts are achieved</td></tr>
 <tr><td>Subsidies and tax credits</td><td>Lower cost of clean technologies</td><td>Politically popular, accelerate learning</td><td>Fiscal cost; not targeted at emissions directly</td></tr>
@@ -156,16 +156,16 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Why Levelized Cost Is Not Enough</h3>
-<p>Levelized cost compares technologies on average cost per megawatt-hour, but electricity is worth different amounts at different times. Solar produced at noon on a grid already saturated with solar is worth less than energy delivered at the evening peak. As variable renewable shares rise, their market value tends to decline relative to the average price, an effect sometimes called value deflation. Planners therefore use system-level models that account for timing, location and reliability rather than ranking technologies by levelized cost alone.</p>
+<p>Levelized cost compares technologies on average cost per megawatt hour, but electricity is worth different amounts at different times. Solar produced at noon on a grid already saturated with solar is worth less than energy delivered at the evening peak. As variable renewable shares rise, their market value tends to decline relative to the average price, an effect sometimes called value deflation. Planners therefore use system level models that account for timing, location and reliability rather than ranking technologies by levelized cost alone.</p>
 
 <h3>The Shape of Net Load</h3>
-<p>When large amounts of solar are added, net load drops at midday and ramps up steeply in the evening, creating the well-known "duck curve." This shape demands fast-ramping resources and makes storage valuable for shifting midday surplus. Over longer periods, the critical problem becomes multi-day periods of low wind and sun, which short-duration batteries cannot cover alone.</p>
+<p>When large amounts of solar are added, net load drops at midday and ramps up steeply in the evening, creating the well known "duck curve." This shape demands fast ramping resources and makes storage valuable for shifting midday surplus. Over longer periods, the critical problem becomes multiday periods of low wind and sun, which short duration batteries cannot cover alone.</p>
 
 <h3>Integration Challenges</h3>
 <ol>
 <li><strong>Ramping:</strong> resources must follow steep changes in net load.</li>
 <li><strong>Curtailment:</strong> surplus renewable energy must be stored, exported or wasted.</li>
-<li><strong>Inertia and frequency:</strong> fewer synchronous generators require fast frequency response and grid-forming inverters.</li>
+<li><strong>Inertia and frequency:</strong> fewer synchronous generators require fast frequency response and grid forming inverters.</li>
 <li><strong>Transmission congestion:</strong> limited lines trap clean power in remote areas.</li>
 <li><strong>Resource adequacy:</strong> reliability must be checked across all hours and weather years, not only the peak hour.</li>
 </ol>
@@ -181,12 +181,12 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Deep Decarbonization: Firm Capacity and Policy Design</h2>
-<p>Deep decarbonization studies consistently find that reaching very high clean shares is achievable, but that cost rises sharply in the last stretch unless firm low-carbon resources, long-duration storage or large-scale flexibility are available. This lesson examines the role of firm capacity, the scenario evidence on the "last mile," and the policy, market and governance designs that determine whether deep decarbonization is affordable and fair.</p>
+<p>Deep decarbonization studies consistently find that reaching very high clean shares is achievable, but that cost rises sharply in the last stretch unless firm low carbon resources, long duration storage or large scale flexibility are available. This lesson examines the role of firm capacity, the scenario evidence on the "last mile," and the policy, market and governance designs that determine whether deep decarbonization is affordable and fair.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Firm low-carbon resource:</strong> a carbon-free or near carbon-free resource that can deliver power on demand for extended periods regardless of weather</li>
-<li><strong>Long-duration storage:</strong> storage able to discharge for many hours to days, bridging extended low-renewable periods</li>
+<li><strong>Firm low carbon resource:</strong> a carbon free or near carbon free resource that can deliver power on demand for extended periods regardless of weather</li>
+<li><strong>Long duration storage:</strong> storage able to discharge for many hours to days, bridging extended low renewable periods</li>
 <li><strong>Dunkelflaute:</strong> a term for extended periods of low wind and low solar output, often in winter</li>
 <li><strong>Option value:</strong> the value of keeping technology choices open while uncertainty about cost and performance is resolved</li>
 <li><strong>Just transition:</strong> policies ensuring workers and communities dependent on fossil energy share in the benefits of decarbonization</li>
@@ -194,38 +194,38 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Scenario Evidence on the Last Mile</h3>
-<p>Many modeling studies show that the cost of decarbonizing a grid rises nonlinearly as emissions approach zero when the only tools available are variable renewables and short-duration batteries. Large overbuilds of wind and solar and heavy curtailment would be needed to cover rare, extended low-output periods. Adding firm options such as geothermal, nuclear, hydropower, long-duration storage, gas with carbon capture or clean fuels flattens the cost curve. The precise numbers differ widely by region and assumptions, but the qualitative finding that a diverse portfolio lowers cost is robust across much of the literature.</p>
+<p>Many modeling studies show that the cost of decarbonizing a grid rises nonlinearly as emissions approach zero when the only tools available are variable renewables and short duration batteries. Large overbuilds of wind and solar and heavy curtailment would be needed to cover rare, extended low output periods. Adding firm options such as geothermal, nuclear, hydropower, long duration storage, gas with carbon capture or clean fuels flattens the cost curve. The precise numbers differ widely by region and assumptions, but the qualitative finding that a diverse portfolio lowers cost is robust across much of the literature.</p>
 
 <h3>Policy Design Choices</h3>
 <table>
-<thead><tr><th>Design question</th><th>Options</th><th>Key trade-off</th></tr></thead>
+<thead><tr><th>Design question</th><th>Options</th><th>Key trade off</th></tr></thead>
 <tbody>
 <tr><td>Target definition</td><td>Renewable share, clean share, emissions cap</td><td>Technology neutrality versus clarity and public support</td></tr>
 <tr><td>Accounting</td><td>Annual matching versus hourly matching of clean supply</td><td>Simplicity versus incentives for firm and flexible resources</td></tr>
 <tr><td>Capacity procurement</td><td>Capacity markets, bilateral obligations, central procurement</td><td>Market efficiency versus planning certainty</td></tr>
 <tr><td>Transmission planning</td><td>Regional versus local, proactive versus reactive</td><td>Cost allocation disputes versus access to cheap resources</td></tr>
-<tr><td>Fossil retirement</td><td>Managed phase-out, securitization, market-driven exit</td><td>Ratepayer cost versus stranded asset risk</td></tr>
+<tr><td>Fossil retirement</td><td>Managed phase out, securitization, market driven exit</td><td>Ratepayer cost versus stranded asset risk</td></tr>
 </tbody>
 </table>
 
 <h3>Market Design Under High Renewables</h3>
-<p>Energy-only markets reward energy delivered at marginal cost. When near-zero-marginal-cost wind and solar dominate, prices fall in many hours, weakening revenue for all resources, including those needed for reliability. Responses include scarcity pricing, capacity mechanisms, long-term contracts for clean resources, and new products for flexibility and system strength. Each has implications for who bears risk: investors, utilities or consumers.</p>
+<p>Energy only markets reward energy delivered at marginal cost. When near zero marginal cost wind and solar dominate, prices fall in many hours, weakening revenue for all resources, including those needed for reliability. Responses include scarcity pricing, capacity mechanisms, long term contracts for clean resources, and new products for flexibility and system strength. Each has implications for who bears risk: investors, utilities or consumers.</p>
 
 <h3>Governance and Equity</h3>
-<p>Decarbonization redistributes costs and benefits. Closing fossil plants can harm local economies and tax bases, while new transmission and generation affect landowners, ecosystems and Indigenous territories. Meaningful consultation, benefit-sharing agreements and community ownership can improve legitimacy and speed deployment. Rate design matters too: recovering fixed grid costs through volumetric charges can burden households that cannot invest in their own solar or efficiency.</p>
+<p>Decarbonization redistributes costs and benefits. Closing fossil plants can harm local economies and tax bases, while new transmission and generation affect landowners, ecosystems and Indigenous territories. Meaningful consultation, benefit sharing agreements and community ownership can improve legitimacy and speed deployment. Rate design matters too: recovering fixed grid costs through volumetric charges can burden households that cannot invest in their own solar or efficiency.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
 <li>Specify targets, accounting rules and the time horizon.</li>
-<li>Model multiple weather years to capture extended low-output events.</li>
-<li>Compare portfolios with and without firm low-carbon and long-duration options.</li>
+<li>Model multiple weather years to capture extended low output events.</li>
+<li>Compare portfolios with and without firm low carbon and long duration options.</li>
 <li>Assess market and institutional readiness to procure needed resources.</li>
 <li>Analyze distributional impacts on workers, ratepayers and frontline communities.</li>
 </ol>
 `,
         PHD: `
 <h2>Research Frontiers in Grid Decarbonization</h2>
-<p>Grid decarbonization research spans engineering, economics and social science. Its central tools are energy system models whose outputs inform targets and investment, yet these models face deep uncertainty about technology costs, demand, weather and human behavior. This lesson surveys modeling methods, debates about technology pathways and the emerging study of transition dynamics as a socio-technical process.</p>
+<p>Grid decarbonization research spans engineering, economics and social science. Its central tools are energy system models whose outputs inform targets and investment, yet these models face deep uncertainty about technology costs, demand, weather and human behavior. This lesson surveys modeling methods, debates about technology pathways and the emerging study of transition dynamics as a socio technical process.</p>
 
 <h3>Modeling Methods</h3>
 <ul>
@@ -244,25 +244,25 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Role of nuclear and carbon capture</td><td>Cost and deployment-rate assumptions dominate results and are deeply uncertain</td></tr>
-<tr><td>Need for long-duration and seasonal storage</td><td>Depends on weather-year selection, demand flexibility and firm alternatives</td></tr>
+<tr><td>Role of nuclear and carbon capture</td><td>Cost and deployment rate assumptions dominate results and are deeply uncertain</td></tr>
+<tr><td>Need for long duration and seasonal storage</td><td>Depends on weather year selection, demand flexibility and firm alternatives</td></tr>
 <tr><td>Value of transmission expansion</td><td>Technically large benefits, but social acceptance and permitting are rarely modeled</td></tr>
 <tr><td>Annual versus hourly clean accounting</td><td>Different accounting rules produce different emissions outcomes and investment signals</td></tr>
-<tr><td>Hydrogen in the power sector</td><td>Competing uses, round-trip losses and infrastructure needs remain uncertain</td></tr>
+<tr><td>Hydrogen in the power sector</td><td>Competing uses, round trip losses and infrastructure needs remain uncertain</td></tr>
 </tbody>
 </table>
 
-<h3>Near-Optimal Spaces and Uncertainty</h3>
-<p>Least-cost optimization yields a single plan that can be misleading when many very different portfolios cost nearly the same. Modeling to generate alternatives and related methods map this near-optimal space, revealing which decisions are robust (for example, large wind and solar build-out) and which are fragile. Combined with scenario discovery and robust decision-making, these approaches shift emphasis from prediction to understanding trade-offs under deep uncertainty.</p>
+<h3>Near Optimal Spaces and Uncertainty</h3>
+<p>Least cost optimization yields a single plan that can be misleading when many very different portfolios cost nearly the same. Modeling to generate alternatives and related methods map this near optimal space, revealing which decisions are robust (for example, large wind and solar build out) and which are fragile. Combined with scenario discovery and robust decision making, these approaches shift emphasis from prediction to understanding trade offs under deep uncertainty.</p>
 
 <h3>Transition Dynamics</h3>
-<p>Optimization models usually assume a central planner with perfect foresight. Real transitions involve path dependence, incumbent resistance, learning-by-doing, supply chain constraints and public acceptance. Research on transition dynamics uses historical analysis of diffusion rates, agent-based models of investors and households, and political economy analysis of coalitions and policy feedback. A key open question is how fast clean technologies can scale relative to historical precedents, and what limits growth: materials, workforce, permitting or finance.</p>
+<p>Optimization models usually assume a central planner with perfect foresight. Real transitions involve path dependence, incumbent resistance, learning by doing, supply chain constraints and public acceptance. Research on transition dynamics uses historical analysis of diffusion rates, agent based models of investors and households, and political economy analysis of coalitions and policy feedback. A key open question is how fast clean technologies can scale relative to historical precedents, and what limits growth: materials, workforce, permitting or finance.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Integrating stability and inverter-based resource constraints into planning models.</li>
-<li>Representing climate change impacts on weather, demand and hydropower in long-term planning.</li>
-<li>Coupling energy models with social acceptance, siting conflicts and land-use analysis.</li>
+<li>Integrating stability and inverter based resource constraints into planning models.</li>
+<li>Representing climate change impacts on weather, demand and hydropower in long term planning.</li>
+<li>Coupling energy models with social acceptance, siting conflicts and land use analysis.</li>
 <li>Empirical validation of model projections against observed deployment and costs.</li>
 <li>Incorporating distributional justice metrics alongside cost and emissions in optimization.</li>
 </ol>
@@ -285,7 +285,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A big web of wires that carries electricity to everyone', 'A kind of solar panel', 'A tall tower that spins in the wind', 'A box that saves electricity'],
         MIDDLE_SCHOOL: ['Cutting the carbon dioxide released when making electricity until it is close to zero', 'Removing all power lines', 'Using more coal', 'Turning off electricity at night'],
         HIGH_SCHOOL: ['Generation that can be counted on to produce power whenever needed, for as long as needed', 'A battery that lasts only minutes', 'Power from sources that vary with the weather', 'The maximum size of a solar panel'],
-        UNDERGRADUATE: ['It counts all low- or zero-carbon sources, often including nuclear', 'It only counts solar power', 'It bans all renewable energy', 'It applies only to transportation fuels'],
+        UNDERGRADUATE: ['It counts all low- or zero carbon sources, often including nuclear', 'It only counts solar power', 'It bans all renewable energy', 'It applies only to transportation fuels'],
         GRADUATE: ['Extended periods of low wind and low solar output', 'A type of battery chemistry', 'A carbon pricing mechanism', 'A sudden spike in electricity demand'],
         PHD: ['To find near-optimal solutions that differ substantially from the least-cost plan', 'To make the model run faster by removing constraints', 'To generate electricity from alternative fuels', 'To produce a single exact forecast of the future'],
       },
@@ -294,7 +294,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'The grid is a giant web of wires that connects power plants to homes and schools.',
         MIDDLE_SCHOOL: 'Decarbonization means reducing the carbon dioxide from making electricity toward zero.',
         HIGH_SCHOOL: 'Firm capacity can deliver power on demand regardless of weather, for extended periods.',
-        UNDERGRADUATE: 'A clean energy standard is technology-inclusive, counting any zero-carbon source.',
+        UNDERGRADUATE: 'A clean energy standard is technology inclusive, counting any zero carbon source.',
         GRADUATE: 'Dunkelflaute refers to calm, dark periods, often in winter, when wind and solar output are low.',
         PHD: 'MGA maps the near-optimal space to show which decisions are robust and which are fragile.',
       },
@@ -305,8 +305,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Which of these makes clean electricity without smoke?',
         MIDDLE_SCHOOL: 'What must be true on the grid at every single moment?',
         HIGH_SCHOOL: 'Why is natural gas often described as a bridge rather than a destination?',
-        UNDERGRADUATE: 'Why is levelized cost of energy alone not enough to plan a high-renewable grid?',
-        GRADUATE: 'What do many deep decarbonization studies find about firm low-carbon resources?',
+        UNDERGRADUATE: 'Why is levelized cost of energy alone not enough to plan a high renewable grid?',
+        GRADUATE: 'What do many deep decarbonization studies find about firm low carbon resources?',
         PHD: 'Why can coarse temporal resolution bias capacity expansion results?',
       },
       options: {
@@ -323,7 +323,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Supply and demand must balance instantly, every moment, to keep the grid working.',
         HIGH_SCHOOL: 'Gas emits less than coal but still releases carbon dioxide, and leaked methane is a powerful greenhouse gas.',
         UNDERGRADUATE: 'Timing and location change the value of energy, so system models are needed.',
-        GRADUATE: 'Firm options cover rare extended low-output periods without massive overbuilding.',
+        GRADUATE: 'Firm options cover rare extended low output periods without massive overbuilding.',
         PHD: 'Averaging away variability hides the hours when flexibility is most needed.',
       },
     },
@@ -360,9 +360,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What can you do to help the grid use less electricity?',
         MIDDLE_SCHOOL: 'Which source can run any time but makes the most carbon pollution?',
-        HIGH_SCHOOL: 'Why do inverter-based resources need advanced controls for grid stability?',
+        HIGH_SCHOOL: 'Why do inverter based resources need advanced controls for grid stability?',
         UNDERGRADUATE: 'What causes the "duck curve" shape in net load?',
-        GRADUATE: 'Why do energy-only markets face challenges under high renewable shares?',
+        GRADUATE: 'Why do energy only markets face challenges under high renewable shares?',
         PHD: 'Which issue is often missing from optimization models of transmission expansion?',
       },
       options: {
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Wind', 'Solar', 'Nuclear', 'Coal'],
         HIGH_SCHOOL: ['They make too much smoke', 'They only work at night', 'They are always unstable', 'They lack the natural frequency support of traditional spinning generators'],
         UNDERGRADUATE: ['Too much wind at night', 'Nuclear plants turning off', 'High winter heating loads', 'Large amounts of solar lowering midday net load, followed by a steep evening ramp'],
-        GRADUATE: ['Prices are always too high', 'Renewables cannot sell energy', 'Markets are banned', 'Near-zero marginal cost resources depress prices, weakening revenue for reliability resources'],
+        GRADUATE: ['Prices are always too high', 'Renewables cannot sell energy', 'Markets are banned', 'Near zero marginal cost resources depress prices, weakening revenue for reliability resources'],
         PHD: ['Electrical resistance', 'Line voltage', 'Construction materials', 'Social acceptance and permitting'],
       },
       correctIndex: 3,
@@ -397,7 +397,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A power plant that burns coal', 'A solar panel', 'A wind turbine', 'A dam with a water wheel'],
         MIDDLE_SCHOOL: ['Cars and heating that run on clean electricity become cleaner too', 'Electric cars do not need electricity', 'It makes gas cheaper', 'It means using fewer power lines'],
         HIGH_SCHOOL: ['The wind is often blowing somewhere across a large region', 'Wind blows the same everywhere at once', 'It makes turbines taller', 'It removes the need for any power lines'],
-        UNDERGRADUATE: ['Rare extended low-output events may be missed if only one year is studied', 'Weather never changes between years', 'Only the peak hour matters', 'It is required to calculate levelized cost'],
+        UNDERGRADUATE: ['Rare extended low output events may be missed if only one year is studied', 'Weather never changes between years', 'Only the peak hour matters', 'It is required to calculate levelized cost'],
         GRADUATE: ['They can burden households that cannot invest in their own solar or efficiency', 'They make electricity free for everyone', 'They only affect large factories', 'They remove all fixed costs'],
         PHD: ['Past choices and existing infrastructure shape and constrain future options', 'Every transition follows the same path', 'Technologies can change instantly', 'Models always predict the correct path'],
       },
@@ -406,7 +406,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Coal plants burn coal and make smoke. Sun, wind and water make clean electricity.',
         MIDDLE_SCHOOL: 'When the grid is clean, everything that runs on electricity gets cleaner as well.',
         HIGH_SCHOOL: 'Spreading wind farms over a wide area smooths out local calm spells.',
-        UNDERGRADUATE: 'Multi-day low wind and sun periods vary by year, and they drive reliability needs.',
+        UNDERGRADUATE: 'Multiday low wind and sun periods vary by year, and they drive reliability needs.',
         GRADUATE: 'Households that use less grid power through rooftop solar shift fixed costs onto others.',
         PHD: 'Incumbent infrastructure, institutions and interests make some transition paths easier than others.',
       },

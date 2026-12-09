@@ -18,10 +18,10 @@ export interface Classroom {
 // Default classrooms available across topics
 export const DEFAULT_CLASSROOMS: Classroom[] = [
   { id: 'fundamentals', name: 'Fundamentals', description: 'Core concepts and basic principles', icon: 'BookOpen', order: 1 },
-  { id: 'practical-skills', name: 'Practical Skills', description: 'Hands-on techniques and how-to guides', icon: 'Wrench', order: 2 },
+  { id: 'practical-skills', name: 'Practical Skills', description: 'Hands on techniques and how to guides', icon: 'Wrench', order: 2 },
   { id: 'deep-dive', name: 'Deep Dive', description: 'Advanced theory and scientific understanding', icon: 'Microscope', order: 3 },
-  { id: 'real-world', name: 'Real World', description: 'Case studies and real-world applications', icon: 'Globe', order: 4 },
-  { id: 'projects', name: 'Projects', description: 'Hands-on projects and activities', icon: 'Hammer', order: 5 },
+  { id: 'real-world', name: 'Real World', description: 'Case studies and real world applications', icon: 'Globe', order: 4 },
+  { id: 'projects', name: 'Projects', description: 'Hands on projects and activities', icon: 'Hammer', order: 5 },
 ]
 
 // Module Types
@@ -139,7 +139,7 @@ export interface CourseAccreditation {
   courseStructure: string // How modules map to a semester
   finalExam: {
     description: string
-    format: string // e.g., "proctored, timed, 2-hour comprehensive exam"
+    format: string // e.g., "proctored, timed, 2 hour comprehensive exam"
     weight: string // e.g., "30% of final grade"
   }
   capstoneProject: {
@@ -184,7 +184,7 @@ export const TOPICS: TopicDefinition[] = [
     modules: renewableEnergyModules,
     courseAccreditation: {
       courseTitle: 'Renewable Energy Systems: Technology, Policy, and Integration',
-      catalogDescription: 'A comprehensive examination of renewable energy technologies, grid integration strategies, and the socioeconomic forces driving the global energy transition. Students analyze photovoltaic and concentrated solar systems, onshore and offshore wind engineering, hydropower modernization, geothermal resource development, and advanced energy storage architectures. The course emphasizes quantitative analysis of system performance metrics including levelized cost of energy (LCOE), capacity factors, and grid reliability contributions. Students evaluate policy frameworks such as renewable portfolio standards, carbon pricing mechanisms, and federal tax incentives that shape deployment trajectories. Through applied projects, learners design renewable energy systems for real-world scenarios, conduct resource assessments, and model grid integration challenges at high penetration levels. The course integrates environmental justice perspectives, examining equitable access to clean energy and community ownership models. Designed for learners seeking professional competency in sustainable energy systems with pathways to industry certification and graduate study.',
+      catalogDescription: 'A comprehensive examination of renewable energy technologies, grid integration strategies, and the socioeconomic forces driving the global energy transition. Students analyze photovoltaic and concentrated solar systems, onshore and offshore wind engineering, hydropower modernization, geothermal resource development, and advanced energy storage architectures. The course emphasizes quantitative analysis of system performance metrics including levelized cost of energy (LCOE), capacity factors, and grid reliability contributions. Students evaluate policy frameworks such as renewable portfolio standards, carbon pricing mechanisms, and federal tax incentives that shape deployment trajectories. Through applied projects, learners design renewable energy systems for real world scenarios, conduct resource assessments, and model grid integration challenges at high penetration levels. The course integrates environmental justice perspectives, examining equitable access to clean energy and community ownership models. Designed for learners seeking professional competency in sustainable energy systems with pathways to industry certification and graduate study.',
       totalCreditHours: 3,
       totalLearningHours: 45,
       learningOutcomes: [
@@ -195,20 +195,20 @@ export const TOPICS: TopicDefinition[] = [
         'Assess the environmental, social, and equity dimensions of energy transition policies',
         'Design a renewable energy system proposal incorporating technical, economic, and regulatory constraints',
         'Critically evaluate emerging technologies and their potential to disrupt current energy paradigms',
-        'Communicate technical findings through professional reports and data-driven presentations'
+        'Communicate technical findings through professional reports and data driven presentations'
       ],
-      courseStructure: 'The course is organized into 6 thematic units delivered over 15 weeks. Unit 1: Solar Energy Systems (Weeks 1-3). Unit 2: Wind Energy Engineering (Weeks 4-6). Unit 3: Hydropower and Geothermal Systems (Weeks 7-9). Unit 4: Energy Storage and Grid Integration (Weeks 10-11). Unit 5: Policy, Markets, and Energy Justice (Weeks 12-13). Unit 6: Capstone Project and Comprehensive Assessment (Weeks 14-15). Each unit includes asynchronous lessons, interactive simulations, reflection exercises, and a summative module assessment.',
+      courseStructure: 'The course is organized into 6 thematic units delivered over 15 weeks. Unit 1: Solar Energy Systems (Weeks 1 to 3). Unit 2: Wind Energy Engineering (Weeks 4 to 6). Unit 3: Hydropower and Geothermal Systems (Weeks 7 to 9). Unit 4: Energy Storage and Grid Integration (Weeks 10 to 11). Unit 5: Policy, Markets, and Energy Justice (Weeks 12 to 13). Unit 6: Capstone Project and Comprehensive Assessment (Weeks 14 to 15). Each unit includes asynchronous lessons, interactive simulations, reflection exercises, and a summative module assessment.',
       finalExam: {
-        description: 'Comprehensive proctored examination covering all course units. Includes multiple-choice, short-answer, and case-study analysis sections testing conceptual understanding, quantitative problem-solving, and critical evaluation of real-world scenarios.',
+        description: 'Comprehensive proctored examination covering all course units. Includes multiple choice, short answer, and case study analysis sections testing conceptual understanding, quantitative problem solving, and critical evaluation of real world scenarios.',
         format: 'Proctored, timed, 2-hour comprehensive exam with 60 multiple-choice questions and 4 extended-response problems',
         weight: '25% of final grade'
       },
       capstoneProject: {
         title: 'Community Renewable Energy Transition Plan',
-        description: 'Students develop a comprehensive renewable energy transition plan for a real or simulated community. The project integrates resource assessment, technology selection, system sizing, economic analysis, grid integration planning, and equity considerations into a professional-quality deliverable.',
+        description: 'Students develop a comprehensive renewable energy transition plan for a real or simulated community. The project integrates resource assessment, technology selection, system sizing, economic analysis, grid integration planning, and equity considerations into a professional quality deliverable.',
         deliverables: [
-          'Executive summary (500 words) suitable for municipal decision-makers',
-          'Technical resource assessment with site-specific solar, wind, or hybrid analysis',
+          'Executive summary (500 words) suitable for municipal decision makers',
+          'Technical resource assessment with site specific solar, wind, or hybrid analysis',
           'System design with equipment specifications, layout, and performance projections',
           'Financial pro forma including LCOE, payback period, NPV, and sensitivity analysis',
           'Grid integration plan addressing interconnection, variability, and storage needs',
@@ -254,7 +254,7 @@ export const TOPICS: TopicDefinition[] = [
   {
     id: 'green-building',
     title: 'GREEN BUILDING',
-    description: 'Sustainable architecture, materials, and energy-efficient design',
+    description: 'Sustainable architecture, materials, and energy efficient design',
     icon: 'Home',
     color: 'ocean',
     modules: greenBuildingModules

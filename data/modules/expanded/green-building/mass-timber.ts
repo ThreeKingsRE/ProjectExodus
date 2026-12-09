@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 <h3>Building Like a Puzzle</h3>
 <p>Mass timber pieces are made in a factory, cut to the exact size, and then brought to the building site. Workers lift them with cranes and fit them together like puzzle pieces. This can be quicker and quieter than some other ways of building.</p>
 <ol>
-<li>Trees are grown and harvested from cared-for forests.</li>
+<li>Trees are grown and harvested from cared for forests.</li>
 <li>The wood is dried and cut into boards.</li>
 <li>Boards are glued into big panels and beams in a factory.</li>
 <li>Trucks bring the pieces to the building site.</li>
@@ -49,10 +49,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Product</th><th>How it is made</th><th>Common use</th></tr></thead>
 <tbody>
-<tr><td>Cross-laminated timber (CLT)</td><td>Layers of boards glued with each layer at right angles to the one below</td><td>Floors, walls and roofs</td></tr>
-<tr><td>Glued-laminated timber (glulam)</td><td>Layers glued with the grain all running the same way</td><td>Beams and columns</td></tr>
-<tr><td>Nail-laminated timber (NLT)</td><td>Boards stood on edge and nailed together side by side</td><td>Floors and roofs</td></tr>
-<tr><td>Dowel-laminated timber (DLT)</td><td>Boards joined with hardwood pins instead of glue or nails</td><td>Floors and roofs</td></tr>
+<tr><td>Cross laminated timber (CLT)</td><td>Layers of boards glued with each layer at right angles to the one below</td><td>Floors, walls and roofs</td></tr>
+<tr><td>Glued laminated timber (glulam)</td><td>Layers glued with the grain all running the same way</td><td>Beams and columns</td></tr>
+<tr><td>Nail laminated timber (NLT)</td><td>Boards stood on edge and nailed together side by side</td><td>Floors and roofs</td></tr>
+<tr><td>Dowel laminated timber (DLT)</td><td>Boards joined with hardwood pins instead of glue or nails</td><td>Floors and roofs</td></tr>
 </tbody>
 </table>
 
@@ -63,7 +63,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Engineered wood:</strong> wood products made by bonding smaller pieces into larger, stronger parts</li>
 <li><strong>Grain:</strong> the direction of the wood fibers, which follows how the tree grew</li>
-<li><strong>Cross-laminated timber:</strong> a panel made of wood layers glued at right angles to each other</li>
+<li><strong>Cross laminated timber:</strong> a panel made of wood layers glued at right angles to each other</li>
 <li><strong>Glulam:</strong> beams and columns made of wood layers glued with the grain in one direction</li>
 <li><strong>Carbon storage:</strong> carbon taken from the air by trees and kept inside the wood</li>
 <li><strong>Prefabrication:</strong> making building parts in a factory before bringing them to the site</li>
@@ -81,16 +81,16 @@ const expansion: ModuleExpansion = {
 <p>Mass timber is not perfect. It must be kept dry during construction and use, or it can rot or grow mold. Sound can travel through wooden floors, so designers add layers to quiet footsteps. Fire safety needs careful planning. And the planet benefits only if the wood comes from forests that are managed responsibly, so that trees are regrown and forest ecosystems stay healthy.</p>
 `,
         HIGH_SCHOOL: `
-<h2>Cross-Laminated Timber, Glulam and Tall Wood Buildings</h2>
-<p>For much of the twentieth century, tall buildings were made of steel and reinforced concrete, while wood was limited to houses and small structures. Engineered mass timber has changed that. Large panels and beams made from bonded lumber can now carry the loads of mid-rise and even high-rise buildings. Understanding how these products work, and where they face limits, is key to evaluating their role in sustainable construction.</p>
+<h2>Cross Laminated Timber, Glulam and Tall Wood Buildings</h2>
+<p>For much of the twentieth century, tall buildings were made of steel and reinforced concrete, while wood was limited to houses and small structures. Engineered mass timber has changed that. Large panels and beams made from bonded lumber can now carry the loads of mid rise and even high rise buildings. Understanding how these products work, and where they face limits, is key to evaluating their role in sustainable construction.</p>
 
 <h3>The Main Products</h3>
 <ul>
-<li><strong>Cross-laminated timber (CLT):</strong> a panel of three, five, seven or more layers of boards glued at right angles, giving strength and stiffness in two directions</li>
-<li><strong>Glued-laminated timber (glulam):</strong> layers glued with parallel grain to form long, strong beams and columns, even curved shapes</li>
-<li><strong>Laminated veneer lumber (LVL):</strong> thin wood veneers glued with parallel grain for high-strength beams and headers</li>
+<li><strong>Cross laminated timber (CLT):</strong> a panel of three, five, seven or more layers of boards glued at right angles, giving strength and stiffness in two directions</li>
+<li><strong>Glued laminated timber (glulam):</strong> layers glued with parallel grain to form long, strong beams and columns, even curved shapes</li>
+<li><strong>Laminated veneer lumber (LVL):</strong> thin wood veneers glued with parallel grain for high strength beams and headers</li>
 <li><strong>Char layer:</strong> the blackened outer zone that forms when large timber burns, insulating the wood inside</li>
-<li><strong>Post-and-beam system:</strong> a structure of columns and beams supporting floor panels, common in mass timber offices</li>
+<li><strong>Postand beam system:</strong> a structure of columns and beams supporting floor panels, common in mass timber offices</li>
 <li><strong>Moisture content:</strong> the amount of water in wood, which affects strength, shrinkage and durability</li>
 </ul>
 
@@ -102,7 +102,7 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Property</th><th>Mass timber</th><th>Steel</th><th>Reinforced concrete</th></tr></thead>
 <tbody>
 <tr><td>Weight</td><td>Light</td><td>Moderate</td><td>Heavy</td></tr>
-<tr><td>Embodied carbon of manufacture</td><td>Generally low, with stored biogenic carbon</td><td>High unless recycled or low-carbon production</td><td>High, mainly from cement</td></tr>
+<tr><td>Embodied carbon of manufacture</td><td>Generally low, with stored biogenic carbon</td><td>High unless recycled or low carbon production</td><td>High, mainly from cement</td></tr>
 <tr><td>Fire behavior</td><td>Chars predictably</td><td>Loses strength at high temperature; needs protection</td><td>Good resistance; can spall</td></tr>
 <tr><td>Construction speed</td><td>Fast, prefabricated</td><td>Fast</td><td>Slower; curing time</td></tr>
 <tr><td>Sensitivity to moisture</td><td>High; must be protected</td><td>Corrosion risk</td><td>Low</td></tr>
@@ -112,12 +112,12 @@ const expansion: ModuleExpansion = {
 <h3>Designing Tall Wood Buildings</h3>
 <p>Tall mass timber buildings often use hybrid systems. A concrete core may house stairs and elevators and resist wind and earthquake forces, while timber columns, beams and CLT floors carry gravity loads. Designers pay close attention to floor vibration, sound transmission between apartments, shrinkage over many stories and how steel connectors are protected from fire.</p>
 
-<h3>Real-World Applications and Sustainability</h3>
-<p>Mass timber has been used in schools, offices, libraries, apartments and sports halls in many countries. Its sustainability depends on the forest: wood from forests that are replanted and managed for long-term health delivers far greater benefits than wood from poorly managed or cleared forests. Certification schemes help buyers trace wood to responsibly managed sources. Designing for disassembly can also let timber elements be reused at the end of a building's life, extending carbon storage.</p>
+<h3>Real World Applications and Sustainability</h3>
+<p>Mass timber has been used in schools, offices, libraries, apartments and sports halls in many countries. Its sustainability depends on the forest: wood from forests that are replanted and managed for long term health delivers far greater benefits than wood from poorly managed or cleared forests. Certification schemes help buyers trace wood to responsibly managed sources. Designing for disassembly can also let timber elements be reused at the end of a building's life, extending carbon storage.</p>
 `,
         UNDERGRADUATE: `
 <h2>Mass Timber: Structural Systems, Fire Safety and Lifecycle</h2>
-<p>Mass timber combines a renewable, carbon-storing raw material with industrial precision manufacturing. Its engineering, however, differs fundamentally from steel and concrete: wood is anisotropic, hygroscopic and combustible, and its behavior depends on load duration and moisture. This lesson analyzes structural systems, fire design principles and lifecycle considerations needed to evaluate mass timber projects critically.</p>
+<p>Mass timber combines a renewable, carbon storing raw material with industrial precision manufacturing. Its engineering, however, differs fundamentally from steel and concrete: wood is anisotropic, hygroscopic and combustible, and its behavior depends on load duration and moisture. This lesson analyzes structural systems, fire design principles and lifecycle considerations needed to evaluate mass timber projects critically.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -134,15 +134,15 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>System</th><th>Description</th><th>Typical application</th></tr></thead>
 <tbody>
 <tr><td>Panelized (platform) CLT</td><td>CLT walls and floors act as bearing and shear walls</td><td>Apartments and dormitories with repetitive layouts</td></tr>
-<tr><td>Post-and-beam with CLT floors</td><td>Glulam columns and beams support CLT slabs</td><td>Offices needing open, flexible floor plates</td></tr>
-<tr><td>Hybrid with concrete or steel core</td><td>Core resists lateral loads; timber carries gravity</td><td>Mid-rise and tall buildings</td></tr>
-<tr><td>Timber-concrete composite floors</td><td>Concrete topping connected to timber for stiffness and acoustics</td><td>Longer spans and vibration-sensitive floors</td></tr>
+<tr><td>Postand beam with CLT floors</td><td>Glulam columns and beams support CLT slabs</td><td>Offices needing open, flexible floor plates</td></tr>
+<tr><td>Hybrid with concrete or steel core</td><td>Core resists lateral loads; timber carries gravity</td><td>Mid rise and tall buildings</td></tr>
+<tr><td>Timber concrete composite floors</td><td>Concrete topping connected to timber for stiffness and acoustics</td><td>Longer spans and vibration sensitive floors</td></tr>
 </tbody>
 </table>
-<p>For floor design, serviceability often governs over strength. Timber floors are light relative to their stiffness, which can make them lively under footfall. Designers check deflection, vibration response and long-term deformation, and may add mass or composite action to improve performance.</p>
+<p>For floor design, serviceability often governs over strength. Timber floors are light relative to their stiffness, which can make them lively under footfall. Designers check deflection, vibration response and long term deformation, and may add mass or composite action to improve performance.</p>
 
 <h3>Fire Safety Principles</h3>
-<p>Fire design for mass timber typically combines several approaches. The reduced cross-section method subtracts the expected char depth plus a small zone of heat-affected wood and checks that the remaining section carries its loads. Encapsulation with non-combustible boards delays the onset of charring. Connections, often steel, must be protected because steel conducts heat into the wood. A key research and code concern is whether exposed timber contributes fuel that sustains a fire after the room's contents burn out, which is why codes limit the amount of exposed timber in taller buildings.</p>
+<p>Fire design for mass timber typically combines several approaches. The reduced cross section method subtracts the expected char depth plus a small zone of heat affected wood and checks that the remaining section carries its loads. Encapsulation with noncombustible boards delays the onset of charring. Connections, often steel, must be protected because steel conducts heat into the wood. A key research and code concern is whether exposed timber contributes fuel that sustains a fire after the room's contents burn out, which is why codes limit the amount of exposed timber in taller buildings.</p>
 
 <h3>Lifecycle Benefits and Caveats</h3>
 <p>Whole-building lifecycle assessments commonly find that mass timber structures have lower upfront embodied carbon than comparable concrete or steel structures, although results depend on assumptions. In words, reasoning should account for: emissions from forestry, transport, drying and adhesive production; the amount of carbon stored in the wood; how long it stays stored; and end-of-life fate, such as reuse, landfill or burning. Studies that count stored carbon as a permanent benefit without considering end-of-life or forest dynamics can overstate advantages.</p>
@@ -163,20 +163,20 @@ const expansion: ModuleExpansion = {
 <p>The expansion of mass timber has outpaced the experience base that underpins most building regulation. Code bodies, insurers, engineers and contractors have had to develop new rules and practices for tall timber buildings, while research continues on fire, connections and hybrid behavior. This lesson examines how codes have evolved, why connection design is central, how hybrid systems allocate structural roles, and what institutional barriers shape adoption.</p>
 
 <h3>Evolution of Timber Building Codes</h3>
-<p>Historically, codes limited combustible construction to low heights. Over the past decade or so, many jurisdictions have revised rules based on fire testing and performance analysis. In the United States, recent editions of the International Building Code introduced new tall mass timber construction types that permit significantly taller buildings, with requirements for noncombustible protection that increase with height. Other countries have taken prescriptive or performance-based routes. Common elements include sprinklers, limits on exposed timber surfaces, protection of connections and fire-resistance ratings for structural members.</p>
+<p>Historically, codes limited combustible construction to low heights. Over the past decade or so, many jurisdictions have revised rules based on fire testing and performance analysis. In the United States, recent editions of the International Building Code introduced new tall mass timber construction types that permit significantly taller buildings, with requirements for noncombustible protection that increase with height. Other countries have taken prescriptive or performance based routes. Common elements include sprinklers, limits on exposed timber surfaces, protection of connections and fire resistance ratings for structural members.</p>
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Performance-based design:</strong> demonstrating that a building meets safety objectives through analysis and testing rather than prescriptive rules alone</li>
-<li><strong>Dowel-type fastener:</strong> a connector such as a screw, nail, bolt or dowel that transfers load through bearing and bending</li>
+<li><strong>Performance based design:</strong> demonstrating that a building meets safety objectives through analysis and testing rather than prescriptive rules alone</li>
+<li><strong>Dowel type fastener:</strong> a connector such as a screw, nail, bolt or dowel that transfers load through bearing and bending</li>
 <li><strong>Ductility:</strong> the ability of a connection or structure to deform significantly without sudden failure</li>
-<li><strong>Timber-concrete composite:</strong> a floor system in which a concrete topping is mechanically connected to timber to act together</li>
+<li><strong>Timber concrete composite:</strong> a floor system in which a concrete topping is mechanically connected to timber to act together</li>
 <li><strong>Encapsulation:</strong> covering timber surfaces with non-combustible materials to delay or prevent charring</li>
-<li><strong>Self-tapping screw:</strong> a long, high-strength screw driven without pre-drilling, widely used in mass timber joints and reinforcement</li>
+<li><strong>Self tapping screw:</strong> a long, high strength screw driven without predrilling, widely used in mass timber joints and reinforcement</li>
 </ul>
 
 <h3>Why Connections Govern</h3>
-<p>Timber members are strong, but wood can fail in brittle ways, such as splitting or block tear-out, particularly in tension perpendicular to grain or shear. Ductility in timber structures comes mainly from connections, where steel fasteners yield and wood crushes locally. For seismic design this is crucial, as energy dissipation depends on connection behavior. Engineers use yield-based models for dowel-type fasteners, respect minimum spacing and edge distances, and reinforce wood with self-tapping screws to avoid brittle modes. Connections must also be protected from fire, accommodate moisture-driven shrinkage and be buildable within tight tolerances.</p>
+<p>Timber members are strong, but wood can fail in brittle ways, such as splitting or block tear out, particularly in tension perpendicular to grain or shear. Ductility in timber structures comes mainly from connections, where steel fasteners yield and wood crushes locally. For seismic design this is crucial, as energy dissipation depends on connection behavior. Engineers use yield based models for dowel type fasteners, respect minimum spacing and edge distances, and reinforce wood with self tapping screws to avoid brittle modes. Connections must also be protected from fire, accommodate moisture driven shrinkage and be buildable within tight tolerances.</p>
 
 <h3>Hybrid Structural Systems</h3>
 <table>
@@ -184,8 +184,8 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Timber with concrete core</td><td>Core resists lateral loads; timber frame carries gravity</td><td>Differential movement between concrete and timber</td></tr>
 <tr><td>Timber with steel frame</td><td>Steel beams or braces provide long spans or lateral resistance</td><td>Fire protection and connection detailing at interfaces</td></tr>
-<tr><td>Timber-concrete composite floors</td><td>Concrete adds stiffness, mass and acoustic separation</td><td>Added embodied carbon and wet trades on site</td></tr>
-<tr><td>Timber with post-tensioned rocking walls</td><td>Walls rock and recenter in earthquakes</td><td>Detailing and limited code provisions</td></tr>
+<tr><td>Timber concrete composite floors</td><td>Concrete adds stiffness, mass and acoustic separation</td><td>Added embodied carbon and wet trades on site</td></tr>
+<tr><td>Timber with posttensioned rocking walls</td><td>Walls rock and recenter in earthquakes</td><td>Detailing and limited code provisions</td></tr>
 </tbody>
 </table>
 <p>Hybrids often balance competing goals: concrete improves acoustics and vibration but raises embodied carbon; steel extends spans but complicates fire design. Optimal choices depend on building use, height and local supply chains.</p>
@@ -195,7 +195,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Identify the applicable code pathway: prescriptive tall timber provisions or performance-based design.</li>
+<li>Identify the applicable code pathway: prescriptive tall timber provisions or performance based design.</li>
 <li>Define the structural system and the role of any hybrid components.</li>
 <li>Assess connection ductility, fire protection and moisture tolerances.</li>
 <li>Quantify embodied carbon including hybrid materials and transport.</li>
@@ -210,42 +210,42 @@ const expansion: ModuleExpansion = {
 <h3>Timber Mechanics</h3>
 <ul>
 <li><strong>Creep:</strong> the gradual increase in deformation of timber under sustained load, amplified by changes in moisture content</li>
-<li><strong>Mechano-sorptive effect:</strong> additional deformation that occurs when wood under load experiences cycles of wetting and drying</li>
+<li><strong>Mechano sorptive effect:</strong> additional deformation that occurs when wood under load experiences cycles of wetting and drying</li>
 <li><strong>Orthotropic modeling:</strong> representing wood with distinct properties along three principal axes: longitudinal, radial and tangential</li>
 <li><strong>Size effect:</strong> the tendency of larger timber members to show lower strength because they are more likely to contain critical defects</li>
 <li><strong>Dynamic life cycle assessment:</strong> an approach that accounts for the timing of emissions and removals rather than summing them as if simultaneous</li>
 <li><strong>Carbon debt:</strong> the period during which harvesting causes net atmospheric carbon to rise before regrowth recaptures it</li>
 </ul>
-<p>Wood is a natural composite with variability arising from species, growth conditions and defects such as knots. Research uses multiscale models linking cell-wall structure to member behavior, and probabilistic approaches to capture variability. Long-term behavior, including creep, mechano-sorption and duration-of-load effects, remains important for tall buildings, where cumulative shrinkage and deformation over many stories must be predicted. Monitoring of completed buildings provides data on moisture and movement that is still limited.</p>
+<p>Wood is a natural composite with variability arising from species, growth conditions and defects such as knots. Research uses multiscale models linking cell wall structure to member behavior, and probabilistic approaches to capture variability. Long term behavior, including creep, mechano sorption and duration of load effects, remains important for tall buildings, where cumulative shrinkage and deformation over many stories must be predicted. Monitoring of completed buildings provides data on moisture and movement that is still limited.</p>
 
 <h3>Fire Science Questions</h3>
-<p>Compartment fire experiments with exposed timber have shown that burning structural surfaces can sustain fires and alter their dynamics. A major question is whether a timber compartment reliably reaches burnout and self-extinguishes, which depends on char layer behavior, delamination of CLT layers in some adhesives and ventilation conditions. Research on adhesive performance at elevated temperatures, char fall-off and the role of encapsulation informs code development.</p>
+<p>Compartment fire experiments with exposed timber have shown that burning structural surfaces can sustain fires and alter their dynamics. A major question is whether a timber compartment reliably reaches burnout and self extinguishes, which depends on char layer behavior, delamination of CLT layers in some adhesives and ventilation conditions. Research on adhesive performance at elevated temperatures, char fall off and the role of encapsulation informs code development.</p>
 
 <h3>Biogenic Carbon Accounting Debates</h3>
 <table>
 <thead><tr><th>Approach</th><th>Logic</th><th>Criticism</th></tr></thead>
 <tbody>
-<tr><td>Carbon neutrality assumption</td><td>Emissions from wood equal carbon absorbed, so biogenic flows net to zero</td><td>Ignores timing, forest dynamics and end-of-life fate</td></tr>
-<tr><td>Minus one, plus one accounting</td><td>Uptake counted as negative; release at end of life counted as positive</td><td>Results depend heavily on assumed end-of-life scenarios</td></tr>
-<tr><td>Dynamic and time-weighted methods</td><td>Values temporary storage by its timing and duration</td><td>Choice of time horizon is value-laden</td></tr>
-<tr><td>Landscape-level forest modeling</td><td>Compares forest carbon under harvest and no-harvest scenarios</td><td>Counterfactual baselines are uncertain and contested</td></tr>
+<tr><td>Carbon neutrality assumption</td><td>Emissions from wood equal carbon absorbed, so biogenic flows net to zero</td><td>Ignores timing, forest dynamics and end of life fate</td></tr>
+<tr><td>Minus one, plus one accounting</td><td>Uptake counted as negative; release at end of life counted as positive</td><td>Results depend heavily on assumed end of life scenarios</td></tr>
+<tr><td>Dynamic and time weighted methods</td><td>Values temporary storage by its timing and duration</td><td>Choice of time horizon is value laden</td></tr>
+<tr><td>Landscape level forest modeling</td><td>Compares forest carbon under harvest and no harvest scenarios</td><td>Counterfactual baselines are uncertain and contested</td></tr>
 </tbody>
 </table>
 <p>The central contested question is the counterfactual: what would happen to forest carbon without the additional harvest? If increased demand leads to more intensive harvesting, forest carbon stocks may fall for decades even if products store carbon. If demand supports maintaining forests rather than converting land, benefits may be larger. Substitution benefits, from avoiding steel and concrete, also depend on assumptions about what the timber displaces.</p>
 
 <h3>Forestry Sustainability</h3>
-<p>Scaling mass timber raises questions about forest supply, biodiversity, soil carbon and the rights of forest-dependent communities. Research examines how harvest intensity, rotation length and management practices affect ecosystem services, and how certification performs in practice. Indigenous forest stewardship and tenure rights are increasingly recognized as central to legitimate and sustainable forest management. Climate change itself, through fire, drought and pests, adds risk to long-term supply projections.</p>
+<p>Scaling mass timber raises questions about forest supply, biodiversity, soil carbon and the rights of forest dependent communities. Research examines how harvest intensity, rotation length and management practices affect ecosystem services, and how certification performs in practice. Indigenous forest stewardship and tenure rights are increasingly recognized as central to legitimate and sustainable forest management. Climate change itself, through fire, drought and pests, adds risk to long term supply projections.</p>
 
 <h3>Methodological Debates</h3>
-<p>Comparative lifecycle assessments of timber and other structures vary widely because of differing system boundaries, functional units, data sources and biogenic accounting methods. Critics argue that building-scale studies cannot capture market-mediated effects on forests, calling for consequential rather than attributional methods. Others note that consequential models depend on uncertain economic assumptions. Transparency about methods and sensitivity analysis is widely regarded as essential.</p>
+<p>Comparative lifecycle assessments of timber and other structures vary widely because of differing system boundaries, functional units, data sources and biogenic accounting methods. Critics argue that building scale studies cannot capture market mediated effects on forests, calling for consequential rather than attributional methods. Others note that consequential models depend on uncertain economic assumptions. Transparency about methods and sensitivity analysis is widely regarded as essential.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Long-term monitoring of moisture, creep and shrinkage in tall timber buildings.</li>
-<li>Fire behavior of exposed timber compartments, including decay phase and self-extinction.</li>
-<li>Consistent, time-aware biogenic carbon accounting linked to landscape forest models.</li>
-<li>Design-for-disassembly methods and grading standards for reclaimed mass timber.</li>
-<li>Use of lower-value and underused species in engineered products.</li>
+<li>Long term monitoring of moisture, creep and shrinkage in tall timber buildings.</li>
+<li>Fire behavior of exposed timber compartments, including decay phase and self extinction.</li>
+<li>Consistent, time aware biogenic carbon accounting linked to landscape forest models.</li>
+<li>Design for disassembly methods and grading standards for reclaimed mass timber.</li>
+<li>Use of lower value and underused species in engineered products.</li>
 <li>Integration of biodiversity and community rights into timber supply assessments.</li>
 </ol>
 `,
@@ -260,12 +260,12 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What does CLT stand for?',
         HIGH_SCHOOL: 'How do large mass timber members behave in a fire?',
         UNDERGRADUATE: 'What is a timber connection?',
-        GRADUATE: 'What is a timber-concrete composite floor?',
+        GRADUATE: 'What is a timber concrete composite floor?',
         PHD: 'What is creep in timber?',
       },
       options: {
         ELEMENTARY: ['By gluing layers of wood together', 'By painting it', 'By freezing it', 'By heating it until it melts'],
-        MIDDLE_SCHOOL: ['Cross-laminated timber', 'Cool light tube', 'Clean little tree', 'Colored lumber type'],
+        MIDDLE_SCHOOL: ['Cross laminated timber', 'Cool light tube', 'Clean little tree', 'Colored lumber type'],
         HIGH_SCHOOL: ['They form a protective char layer that insulates the inner wood', 'They burn instantly', 'They melt like plastic', 'They explode'],
         UNDERGRADUATE: ['A joint where timber elements meet and transfer loads', 'A wireless network link', 'A social relationship between builders', 'A type of glue'],
         GRADUATE: ['A concrete topping connected to timber so both act together', 'A floor made only of concrete', 'A floor made only of timber', 'Timber and concrete stored side by side'],
@@ -274,10 +274,10 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Many layers of wood are glued together to make giant, super strong panels and beams.',
-        MIDDLE_SCHOOL: 'CLT is cross-laminated timber: layers glued at right angles for strength in two directions.',
+        MIDDLE_SCHOOL: 'CLT is cross laminated timber: layers glued at right angles for strength in two directions.',
         HIGH_SCHOOL: 'The char layer insulates the wood beneath, which keeps its strength during a fire.',
         UNDERGRADUATE: 'Connections using screws, dowels, bolts or plates transfer loads between members.',
-        GRADUATE: 'Timber-concrete composites add stiffness, mass and acoustic separation to timber floors.',
+        GRADUATE: 'Timber concrete composites add stiffness, mass and acoustic separation to timber floors.',
         PHD: 'Creep is long-term deformation under sustained load, made worse by moisture changes.',
       },
     },
@@ -305,7 +305,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Glulam layers all run with the grain in one direction, making long strong beams.',
         HIGH_SCHOOL: 'A concrete core often provides lateral resistance while timber carries gravity loads.',
         UNDERGRADUATE: 'Rolling shear in the cross layers often governs CLT panel design.',
-        GRADUATE: 'Wood itself tends to fail brittlely, so ductility comes mainly from well-designed connections.',
+        GRADUATE: 'Wood itself tends to fail brittlely, so ductility comes mainly from well designed connections.',
         PHD: 'The counterfactual forest scenario largely determines whether harvesting for timber yields net climate benefit.',
       },
     },
@@ -332,7 +332,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Pieces are made in a factory, cut to size, then brought to the site.',
         MIDDLE_SCHOOL: 'Wet wood can rot or grow mold, so it must be protected during and after construction.',
         HIGH_SCHOOL: 'A sacrificial layer is extra thickness that may char, leaving enough wood to carry loads.',
-        UNDERGRADUATE: 'Vibration, deflection and long-term deformation often control timber floor sizing.',
+        UNDERGRADUATE: 'Vibration, deflection and long term deformation often control timber floor sizing.',
         GRADUATE: 'Timber shrinks and moves differently from concrete, which must be accommodated in detailing.',
         PHD: 'Moisture cycling under load causes additional deformation beyond ordinary creep.',
       },
@@ -351,7 +351,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['It is made of metal', 'It is always wet', 'It is too heavy to burn', 'A black crusty char forms and protects the inside'],
         MIDDLE_SCHOOL: ['To make it look like a checkerboard', 'To make it lighter than air', 'To use less glue', 'To spread strength in two directions and keep it stable'],
         HIGH_SCHOOL: ['Forests do not affect carbon', 'Only tree height matters', 'Any wood source is equally good', 'Benefits depend on forests being replanted and kept healthy'],
-        UNDERGRADUATE: ['By counting forestry emissions', 'By including transport', 'By testing for vibration', 'By treating stored carbon as permanent without considering end-of-life or forests'],
+        UNDERGRADUATE: ['By counting forestry emissions', 'By including transport', 'By testing for vibration', 'By treating stored carbon as permanent without considering end of life or forests'],
         GRADUATE: ['Too many experienced contractors', 'Wood is banned everywhere', 'Insurance always costs less', 'Higher construction insurance pricing and limited contractor experience'],
         PHD: ['All studies use identical methods', 'Timber properties never vary', 'Steel has no carbon', 'Different boundaries, functional units, data and biogenic accounting methods'],
       },
@@ -359,8 +359,8 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'The char crust on the outside protects the wood inside, so it burns slowly.',
         MIDDLE_SCHOOL: 'Alternating layer directions gives strength both ways and limits swelling and shrinking.',
-        HIGH_SCHOOL: 'Climate benefits are strongest when wood comes from forests managed for long-term health.',
-        UNDERGRADUATE: 'Ignoring end-of-life fate and forest dynamics can exaggerate the carbon storage benefit.',
+        HIGH_SCHOOL: 'Climate benefits are strongest when wood comes from forests managed for long term health.',
+        UNDERGRADUATE: 'Ignoring end of life fate and forest dynamics can exaggerate the carbon storage benefit.',
         GRADUATE: 'Perceived fire and water risks raise insurance costs, and inexperience adds cost and caution.',
         PHD: 'Methodological choices drive large differences, so transparency and sensitivity analysis are essential.',
       },
@@ -371,8 +371,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What lifts mass timber pieces into place on a building site?',
         MIDDLE_SCHOOL: 'What is prefabrication?',
         HIGH_SCHOOL: 'Which statement compares mass timber with reinforced concrete correctly?',
-        UNDERGRADUATE: 'What does the reduced cross-section method do?',
-        GRADUATE: 'What is performance-based design?',
+        UNDERGRADUATE: 'What does the reduced cross section method do?',
+        GRADUATE: 'What is performance based design?',
         PHD: 'What is carbon debt in forest-based products?',
       },
       options: {
@@ -388,8 +388,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Big cranes lift the pieces, and workers fit them together like puzzle pieces.',
         MIDDLE_SCHOOL: 'Prefabrication means making parts in a factory so they can be assembled quickly on site.',
         HIGH_SCHOOL: 'Timber is light and its manufacture generally emits less, but it must be protected from moisture.',
-        UNDERGRADUATE: 'The method removes char and a heat-affected zone, then checks the remaining wood.',
-        GRADUATE: 'Performance-based design uses analysis and testing to demonstrate safety beyond prescriptive rules.',
+        UNDERGRADUATE: 'The method removes char and a heat affected zone, then checks the remaining wood.',
+        GRADUATE: 'Performance based design uses analysis and testing to demonstrate safety beyond prescriptive rules.',
         PHD: 'Carbon debt describes the delay before regrowth offsets carbon released by harvest.',
       },
     },

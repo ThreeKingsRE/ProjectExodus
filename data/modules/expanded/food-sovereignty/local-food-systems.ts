@@ -32,7 +32,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Things You Can Do</h3>
 <ul>
-<li>Visit a farmers market with a grown-up and try a new vegetable.</li>
+<li>Visit a farmers market with a grown up and try a new vegetable.</li>
 <li>Ask at the store which fruits were grown nearby.</li>
 <li>Plant a few seeds in a pot and grow your own very local food!</li>
 <li>Learn which foods are in season where you live.</li>
@@ -53,8 +53,8 @@ const expansion: ModuleExpansion = {
 <tr><td>Farmers market</td><td>Farmers set up stands in a public place and sell directly to shoppers</td></tr>
 <tr><td>CSA (Community Supported Agriculture)</td><td>Families pay a farm before the season and get a box of food each week</td></tr>
 <tr><td>Farm stand</td><td>A small shop at the edge of a farm where people stop to buy fresh produce</td></tr>
-<tr><td>Local grocery or co-op</td><td>A store that buys from farms in the region and labels local products</td></tr>
-<tr><td>Farm-to-school</td><td>School cafeterias buy some ingredients from nearby farms</td></tr>
+<tr><td>Local grocery or cooperative</td><td>A store that buys from farms in the region and labels local products</td></tr>
+<tr><td>Farm to school</td><td>School cafeterias buy some ingredients from nearby farms</td></tr>
 </tbody>
 </table>
 
@@ -77,35 +77,35 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Local Food Systems: Infrastructure, Economics and Community</h2>
-<p>A local food system is more than a farmers market on Saturday morning. It is a network of farms, processors, distributors, retailers, institutions and eaters that lets food grown in a region reach people in that same region. Building one requires physical infrastructure, workable business models and community support. This lesson looks at all three, along with the trade-offs involved.</p>
+<p>A local food system is more than a farmers market on Saturday morning. It is a network of farms, processors, distributors, retailers, institutions and eaters that lets food grown in a region reach people in that same region. Building one requires physical infrastructure, workable business models and community support. This lesson looks at all three, along with the trade offs involved.</p>
 
 <h3>The Missing Middle</h3>
-<p>Small farms can sell directly to customers, and very large farms sell to national supply chains. Mid-sized farms often fall into a gap: they produce too much to sell only at markets but too little to meet the volume and packaging demands of big distributors. Local food infrastructure tries to fill this "missing middle."</p>
+<p>Small farms can sell directly to customers, and very large farms sell to national supply chains. Mid sized farms often fall into a gap: they produce too much to sell only at markets but too little to meet the volume and packaging demands of big distributors. Local food infrastructure tries to fill this "missing middle."</p>
 <ul>
 <li><strong>Aggregation:</strong> collecting products from many small farms so they can be sold in larger, consistent volumes</li>
 <li><strong>Food hub:</strong> a business or organization that aggregates, stores, distributes and markets food from local producers</li>
 <li><strong>Cold chain:</strong> refrigerated storage and transport that keeps perishable food safe and fresh</li>
 <li><strong>Processing:</strong> washing, cutting, cooking, freezing or packaging raw farm products so buyers can use them</li>
 <li><strong>Institutional buyer:</strong> a large purchaser such as a school district, hospital or university dining service</li>
-<li><strong>Value chain:</strong> a supply chain built on shared values and fair, long-term relationships among partners</li>
+<li><strong>Value chain:</strong> a supply chain built on shared values and fair, long term relationships among partners</li>
 </ul>
 
 <h3>The Economics</h3>
-<p>When food passes through a long chain, the farmer often receives only a small share of the final price. Direct and regional sales can raise that share. Money spent at locally owned businesses also tends to be re-spent locally on wages, supplies and services, which economists call a <em>multiplier effect</em>. The size of that effect depends on how much the businesses involved buy from each other rather than from outside the region.</p>
-<p>Local food is not automatically cheaper. Small farms lack economies of scale, and labor costs are real. Some programs make local produce more affordable for low-income shoppers, for example by matching nutrition benefits spent at farmers markets.</p>
+<p>When food passes through a long chain, the farmer often receives only a small share of the final price. Direct and regional sales can raise that share. Money spent at locally owned businesses also tends to be respent locally on wages, supplies and services, which economists call a <em>multiplier effect</em>. The size of that effect depends on how much the businesses involved buy from each other rather than from outside the region.</p>
+<p>Local food is not automatically cheaper. Small farms lack economies of scale, and labor costs are real. Some programs make local produce more affordable for low income shoppers, for example by matching nutrition benefits spent at farmers markets.</p>
 
 <h3>Comparing Market Channels</h3>
 <table>
 <thead><tr><th>Channel</th><th>Advantages</th><th>Challenges</th></tr></thead>
 <tbody>
-<tr><td>Farmers markets</td><td>High price share for farmers, direct relationships</td><td>Time-intensive, weather-dependent, limited volume</td></tr>
+<tr><td>Farmers markets</td><td>High price share for farmers, direct relationships</td><td>Time intensive, weather dependent, limited volume</td></tr>
 <tr><td>CSA shares</td><td>Upfront cash for farmers, shared risk</td><td>Members may get produce they do not want</td></tr>
 <tr><td>Food hubs</td><td>Reach larger buyers, shared trucks and storage</td><td>Thin profit margins, need steady supply and demand</td></tr>
 <tr><td>Institutional procurement</td><td>Large, reliable demand</td><td>Strict pricing, safety and delivery requirements</td></tr>
 </tbody>
 </table>
 
-<h3>Community Benefits and Trade-offs</h3>
+<h3>Community Benefits and Trade offs</h3>
 <p>Supporters point to fresher food, stronger farm livelihoods, preserved farmland near cities and closer ties between eaters and growers. Critics note that "local" says nothing on its own about farming practices, labor conditions or carbon emissions. For many foods, how the food is produced accounts for more of its climate impact than transportation does. A strong local food system therefore pairs proximity with good practices and fair access.</p>
 
 <h3>What You Can Do</h3>
@@ -124,13 +124,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Foodshed:</strong> the geographic area that supplies or could supply food to a particular population center</li>
 <li><strong>Short food supply chain:</strong> a chain with few intermediaries and close geographic or social ties between producers and consumers</li>
 <li><strong>Food miles:</strong> a measure of the distance food travels from production to consumption</li>
-<li><strong>Life-cycle assessment:</strong> an accounting method that tracks environmental impacts across all stages of a product</li>
+<li><strong>Life cycle assessment:</strong> an accounting method that tracks environmental impacts across all stages of a product</li>
 <li><strong>Local multiplier:</strong> the additional local economic activity generated when spending circulates among local businesses</li>
 <li><strong>Procurement policy:</strong> rules that guide what public institutions buy, sometimes including preferences for local products</li>
 </ul>
 
 <h3>The Limits of Food Miles</h3>
-<p>Food miles are intuitive but incomplete. Transport emissions depend heavily on mode: per unit of food moved, ocean shipping is very efficient, rail is efficient, trucking is less so, and air freight is by far the most carbon-intensive. A small farm truck carrying a light load to market can produce more emissions per kilogram than a full container ship. For many foods, especially animal products, the production stage dominates total emissions. Life-cycle studies therefore generally find that what you eat matters more than how far it traveled, with air-freighted perishables as a notable exception.</p>
+<p>Food miles are intuitive but incomplete. Transport emissions depend heavily on mode: per unit of food moved, ocean shipping is very efficient, rail is efficient, trucking is less so, and air freight is by far the most carbon intensive. A small farm truck carrying a light load to market can produce more emissions per kilogram than a full container ship. For many foods, especially animal products, the production stage dominates total emissions. Life cycle studies therefore generally find that what you eat matters more than how far it traveled, with air freighted perishables as a notable exception.</p>
 <table>
 <thead><tr><th>Stage</th><th>Typical share of impact</th><th>Notes</th></tr></thead>
 <tbody>
@@ -142,7 +142,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Policy Levers</h3>
-<p>Governments support local and regional food through several channels: grants for food hubs and processing facilities, institutional procurement targets, incentives that make produce affordable for nutrition-program participants, farmland preservation and technical assistance for new farmers. Policies differ in whether they emphasize economic development, public health, environmental goals or equity, and those emphases shape who benefits.</p>
+<p>Governments support local and regional food through several channels: grants for food hubs and processing facilities, institutional procurement targets, incentives that make produce affordable for nutrition program participants, farmland preservation and technical assistance for new farmers. Policies differ in whether they emphasize economic development, public health, environmental goals or equity, and those emphases shape who benefits.</p>
 
 <h3>Network Structure</h3>
 <p>Regional food systems can be analyzed as networks. Hubs, distributors and anchor institutions act as central nodes; their failure or success affects many producers at once. Diverse networks with multiple buyers and channels tend to be more resilient than ones that depend on a single large customer. Trust, shared values and transparent pricing hold these networks together as much as trucks and warehouses do.</p>
@@ -151,7 +151,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Define the goal: farm income, nutrition, emissions, resilience or equity.</li>
 <li>Set a geographic boundary that matches the products involved.</li>
-<li>Use life-cycle data, not distance alone, to assess environmental claims.</li>
+<li>Use life cycle data, not distance alone, to assess environmental claims.</li>
 <li>Trace where money flows to estimate local economic effects.</li>
 <li>Check who can access the food in terms of price, location and culture.</li>
 </ol>
@@ -162,23 +162,23 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Food hub:</strong> an intermediary that actively manages aggregation, distribution and marketing of source-identified food from regional producers</li>
-<li><strong>Economic multiplier:</strong> the ratio of total regional economic activity to an initial expenditure, reflecting how much spending is re-spent locally</li>
+<li><strong>Food hub:</strong> an intermediary that actively manages aggregation, distribution and marketing of source identified food from regional producers</li>
+<li><strong>Economic multiplier:</strong> the ratio of total regional economic activity to an initial expenditure, reflecting how much spending is respent locally</li>
 <li><strong>Import substitution:</strong> replacing goods bought from outside a region with goods produced inside it</li>
-<li><strong>Anchor institution:</strong> a large, place-based organization such as a hospital or university whose purchasing can stabilize local markets</li>
-<li><strong>Values-based supply chain:</strong> a chain in which partners share commitments to fair prices, transparency and product differentiation</li>
+<li><strong>Anchor institution:</strong> a large, place based organization such as a hospital or university whose purchasing can stabilize local markets</li>
+<li><strong>Values based supply chain:</strong> a chain in which partners share commitments to fair prices, transparency and product differentiation</li>
 <li><strong>Defensive localism:</strong> a critique describing local food efforts that exclude outsiders or ignore inequality within the locality</li>
 </ul>
 
 <h3>Food Hubs as Institutions</h3>
-<p>Food hubs take many forms: nonprofit, cooperative, for-profit and public. Their core services typically include aggregation, cold storage, light processing, distribution, marketing and producer support such as food safety training. Many hubs operate on thin margins and struggle to reach the volume needed to cover fixed costs. Common risks include dependence on grant funding, a narrow base of buyers, seasonal supply swings and the difficulty of competing with conventional distributors on price.</p>
+<p>Food hubs take many forms: nonprofit, cooperative, for profit and public. Their core services typically include aggregation, cold storage, light processing, distribution, marketing and producer support such as food safety training. Many hubs operate on thin margins and struggle to reach the volume needed to cover fixed costs. Common risks include dependence on grant funding, a narrow base of buyers, seasonal supply swings and the difficulty of competing with conventional distributors on price.</p>
 <table>
 <thead><tr><th>Hub model</th><th>Strengths</th><th>Typical risks</th></tr></thead>
 <tbody>
 <tr><td>Nonprofit</td><td>Mission focus, access to grants, community trust</td><td>Funding volatility, weak commercial discipline</td></tr>
 <tr><td>Producer cooperative</td><td>Farmer ownership and control of pricing</td><td>Capital constraints, slow decision making</td></tr>
-<tr><td>For-profit</td><td>Commercial efficiency, scalable</td><td>Mission drift under margin pressure</td></tr>
-<tr><td>Public or quasi-public</td><td>Infrastructure investment, long horizon</td><td>Political cycles, bureaucratic rigidity</td></tr>
+<tr><td>For profit</td><td>Commercial efficiency, scalable</td><td>Mission drift under margin pressure</td></tr>
+<tr><td>Public or quasi public</td><td>Infrastructure investment, long horizon</td><td>Political cycles, bureaucratic rigidity</td></tr>
 </tbody>
 </table>
 
@@ -186,7 +186,7 @@ const expansion: ModuleExpansion = {
 <p>Advocates often cite multiplier effects to justify public support. Input-output models estimate these effects, but results depend on assumptions. Gross multipliers can overstate benefits if they ignore displacement: a dollar spent at a farmers market may simply be a dollar not spent at a local grocery. Net impact analysis asks what spending would have happened otherwise. Local ownership and local input purchasing raise multipliers; heavy reliance on imported inputs lowers them.</p>
 
 <h3>Governance and Equity</h3>
-<p>Regional food systems are shaped by municipal planning, state agricultural agencies, food policy councils, public health departments and philanthropic funders. Fragmented authority creates coordination problems. Equity concerns are central: premium local markets can serve affluent consumers while low-income neighborhoods and farmworkers see few benefits. Scholars warn against assuming that local scale is inherently just. Effective strategies pair localization with affordability programs, fair labor standards and support for producers who have historically faced barriers to land and credit.</p>
+<p>Regional food systems are shaped by municipal planning, state agricultural agencies, food policy councils, public health departments and philanthropic funders. Fragmented authority creates coordination problems. Equity concerns are central: premium local markets can serve affluent consumers while low income neighborhoods and farmworkers see few benefits. Scholars warn against assuming that local scale is inherently just. Effective strategies pair localization with affordability programs, fair labor standards and support for producers who have historically faced barriers to land and credit.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -205,8 +205,8 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Resilience:</strong> the capacity of a system to absorb disturbance, adapt and continue to deliver its essential functions</li>
 <li><strong>Redundancy:</strong> the presence of multiple suppliers, routes or channels that can substitute when one fails</li>
-<li><strong>Modularity:</strong> a network structure of semi-independent parts that limits the spread of failures</li>
-<li><strong>Self-sufficiency ratio:</strong> the share of a region's food demand that could be met by its own production</li>
+<li><strong>Modularity:</strong> a network structure of semiindependent parts that limits the spread of failures</li>
+<li><strong>Self sufficiency ratio:</strong> the share of a region's food demand that could be met by its own production</li>
 <li><strong>Facility location model:</strong> an optimization method that chooses where to place hubs or processing plants to minimize cost or risk</li>
 <li><strong>Scale politics:</strong> the view that the meaning and effects of "local" are produced by social and political processes rather than given by geography</li>
 </ul>
@@ -216,7 +216,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Property</th><th>Favors localization</th><th>Favors broader trade</th></tr></thead>
 <tbody>
-<tr><td>Exposure to distant disruptions</td><td>Reduced dependence on long-haul logistics</td><td>Not applicable</td></tr>
+<tr><td>Exposure to distant disruptions</td><td>Reduced dependence on long haul logistics</td><td>Not applicable</td></tr>
 <tr><td>Exposure to regional climate shocks</td><td>Not applicable</td><td>Diversification across growing regions</td></tr>
 <tr><td>Speed of adaptation</td><td>Shorter feedback loops, relational trust</td><td>Larger firms with more capital to reroute</td></tr>
 <tr><td>Cost efficiency</td><td>Lower transport for bulky perishables</td><td>Economies of scale and comparative advantage</td></tr>
@@ -227,7 +227,7 @@ const expansion: ModuleExpansion = {
 <p>Foodshed analysis estimates how much of a population's diet could be produced within a given radius, using land capability, yields and dietary scenarios; results are highly sensitive to diet assumptions, particularly the share of animal products. Supply chain optimization uses mixed-integer programming to site hubs and processing facilities, increasingly with stochastic or robust formulations to incorporate disruption risk. Network analysis characterizes connectivity and centrality among actors, while agent-based models explore how farmer, buyer and policy decisions interact over time. Life-cycle assessment remains central for environmental claims, but debates continue over allocation methods and system boundaries.</p>
 
 <h3>Policy Effectiveness</h3>
-<p>Evaluating local food policy is methodologically difficult. Programs are rarely randomized, outcomes such as farm viability unfold over long periods, and selection effects are strong because motivated farmers and communities are more likely to participate. Researchers use quasi-experimental designs, mixed methods and longitudinal case studies, but attribution remains contested. There is also debate about which outcomes to prioritize, since economic, environmental and equity goals can conflict.</p>
+<p>Evaluating local food policy is methodologically difficult. Programs are rarely randomized, outcomes such as farm viability unfold over long periods, and selection effects are strong because motivated farmers and communities are more likely to participate. Researchers use quasi experimental designs, mixed methods and longitudinal case studies, but attribution remains contested. There is also debate about which outcomes to prioritize, since economic, environmental and equity goals can conflict.</p>
 
 <h3>Critical Perspectives</h3>
 <p>Critical geographers argue against the "local trap," the assumption that local scale is inherently more sustainable or just. Food sovereignty scholarship reframes the issue around democratic control and the rights of producers and communities, so that scale becomes one variable among many rather than the goal itself.</p>
@@ -268,7 +268,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Local food was picked recently, so it is fresh, and buying it helps farmers in your community.',
         MIDDLE_SCHOOL: 'In Community Supported Agriculture, families buy a share in advance and share the season with the farm.',
         HIGH_SCHOOL: 'Food hubs collect products from many farms so they can reach larger buyers efficiently.',
-        UNDERGRADUATE: 'Life-cycle studies show farm production usually dominates, so distance alone can mislead.',
+        UNDERGRADUATE: 'Life cycle studies show farm production usually dominates, so distance alone can mislead.',
         GRADUATE: 'Hubs bundle aggregation, cold storage, distribution, marketing and producer support services.',
         PHD: 'Foodshed analysis uses land, yields and diet scenarios to estimate regional food self-sufficiency.',
       },
@@ -279,14 +279,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Where can you meet the farmer who grew your food?',
         MIDDLE_SCHOOL: 'What are food miles?',
         HIGH_SCHOOL: 'What is the "missing middle" in local food systems?',
-        UNDERGRADUATE: 'Which way of moving food is usually the most carbon-intensive?',
+        UNDERGRADUATE: 'Which way of moving food is usually the most carbon intensive?',
         GRADUATE: 'Why can gross multiplier estimates overstate the benefits of local purchasing?',
         PHD: 'What is the main argument that local food systems may be MORE vulnerable to some shocks?',
       },
       options: {
         ELEMENTARY: ['Inside a cereal box', 'At a farmers market', 'At the movie theater', 'On a cartoon'],
         MIDDLE_SCHOOL: ['The number of farmers in a town', 'The distance food travels from where it is grown to where it is eaten', 'The speed of a delivery truck', 'The price of food per kilogram'],
-        HIGH_SCHOOL: ['Farms that have no crops at all', 'Mid-sized farms too big for direct markets but too small for national distributors', 'The center aisle of a supermarket', 'Farms located exactly between two cities'],
+        HIGH_SCHOOL: ['Farms that have no crops at all', 'Mid sized farms too big for direct markets but too small for national distributors', 'The center aisle of a supermarket', 'Farms located exactly between two cities'],
         UNDERGRADUATE: ['Ocean shipping', 'Air freight', 'Rail', 'A fully loaded freight train'],
         GRADUATE: ['They ignore displacement of spending that would have happened locally anyway', 'They always undercount benefits', 'They are banned by law', 'They only measure farm yields'],
         PHD: ['Local production can be hit by correlated regional shocks like drought', 'Local farms never face weather risk', 'Trade always fails first', 'Local systems have no farms'],
@@ -295,7 +295,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'At a farmers market, farmers sell their own food and you can say hello.',
         MIDDLE_SCHOOL: 'Food miles measure the distance food travels, though distance is not the whole story.',
-        HIGH_SCHOOL: 'Mid-sized farms often lack a market channel that fits their volume, and hubs try to fill that gap.',
+        HIGH_SCHOOL: 'Mid sized farms often lack a market channel that fits their volume, and hubs try to fill that gap.',
         UNDERGRADUATE: 'Air freight emits far more per unit of food moved than ships, trains or full trucks.',
         GRADUATE: 'Net impact analysis asks what would have been spent otherwise, which gross multipliers skip.',
         PHD: 'A single region can face drought or flood all at once, while trade spreads risk across climates.',
@@ -316,8 +316,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['The farmer must give all the money back', 'The store pays for the damage', 'Members share the risk and may get a little less', 'Nothing can ever change'],
         HIGH_SCHOOL: ['A metal chain used on tractors', 'A list of winter vegetables', 'Refrigerated storage and transport that keeps perishable food safe', 'A line of people waiting for ice cream'],
         UNDERGRADUATE: ['A storage building on a farm', 'A shed where tools are kept', 'The area that supplies or could supply food to a population center', 'A tax on imported food'],
-        GRADUATE: ['A ship anchor used for fishing', 'A national bank', 'A large place-based buyer such as a hospital or university', 'A rule against food imports'],
-        PHD: ['It makes every part depend on one supplier', 'It removes all links between actors', 'Semi-independent parts limit how far a failure spreads', 'It guarantees the lowest cost'],
+        GRADUATE: ['A ship anchor used for fishing', 'A national bank', 'A large place based buyer such as a hospital or university', 'A rule against food imports'],
+        PHD: ['It makes every part depend on one supplier', 'It removes all links between actors', 'Semiindependent parts limit how far a failure spreads', 'It guarantees the lowest cost'],
       },
       correctIndex: 2,
       explanation: {
@@ -370,7 +370,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['The time when ripe food is picked from plants', 'A kind of tractor', 'A rainy day', 'A food that is frozen'],
         MIDDLE_SCHOOL: ['Not always, because how food is grown matters too', 'Yes, distance is the only thing that matters', 'No, local food is always worse', 'Only if it comes in a box'],
-        HIGH_SCHOOL: ['Money spent at local businesses is re-spent locally on wages and supplies', 'Prices always double every year', 'Farmers grow twice as many crops', 'Stores multiply their shelves'],
+        HIGH_SCHOOL: ['Money spent at local businesses is respent locally on wages and supplies', 'Prices always double every year', 'Farmers grow twice as many crops', 'Stores multiply their shelves'],
         UNDERGRADUATE: ['Many goods like grains and dairy need a larger geographic base to be viable', 'Regional food is always imported', 'Local food is illegal in most places', 'Regions have no farms'],
         GRADUATE: ['Local ownership and buying inputs locally', 'Buying all inputs from far away', 'Sending profits to distant shareholders', 'Closing local businesses'],
         PHD: ['Assuming local scale is inherently more sustainable or just', 'Being unable to leave a farmers market', 'A law requiring local purchases', 'A type of pest on local farms'],

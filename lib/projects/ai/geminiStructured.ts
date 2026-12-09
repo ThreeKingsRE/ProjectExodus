@@ -64,7 +64,7 @@ export async function callGeminiStructured<T = unknown>(
     if (res.status === 429) {
       throw new Error(
         'Sage is over the Gemini API\'s rate limit right now. ' +
-        'The site\'s daily AI quota has been used up — try again later, or the admin can upgrade the API plan.'
+        'The site\'s daily AI quota has been used up, try again later, or the admin can upgrade the API plan.'
       )
     }
     if (res.status === 401 || res.status === 403) {

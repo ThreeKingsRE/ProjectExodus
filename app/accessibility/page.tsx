@@ -78,7 +78,7 @@ export default function AccessibilityPage() {
       items: [
         'Layouts that adapt to screen size',
         'Pinch-to-zoom is not blocked',
-        'Touch-friendly buttons and menus'
+        'Touch friendly buttons and menus'
       ]
     }
   ]
@@ -105,7 +105,7 @@ export default function AccessibilityPage() {
     'NVDA (Windows)',
     'VoiceOver (macOS and iOS)',
     'TalkBack (Android)',
-    'Browser zoom and built-in reader modes'
+    'Browser zoom and built in reader modes'
   ]
 
   return (

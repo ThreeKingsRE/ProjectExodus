@@ -37,10 +37,10 @@ const quizQuestions = [
   {
     id: 'time',
     question: 'How much time can you dedicate weekly?',
-    subtitle: 'Be realistic - consistent progress beats burnout',
+    subtitle: 'Be realistic, consistent progress beats burnout',
     options: [
-      { id: 'light', label: '1-2 hours per week', icon: Compass, points: { foundations: 3, applied: 1, strategic: 0 } },
-      { id: 'moderate', label: '3-5 hours per week', icon: Map, points: { foundations: 2, applied: 3, strategic: 1 } },
+      { id: 'light', label: '1 to 2 hours per week', icon: Compass, points: { foundations: 3, applied: 1, strategic: 0 } },
+      { id: 'moderate', label: '3 to 5 hours per week', icon: Map, points: { foundations: 2, applied: 3, strategic: 1 } },
       { id: 'intensive', label: '6+ hours per week', icon: Target, points: { foundations: 1, applied: 2, strategic: 3 } }
     ]
   },

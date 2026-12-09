@@ -181,7 +181,7 @@ Conclusion: reform is clearly the right response here, perhaps with small househ
         title: "Civic Agriculture: Reconnecting Farm, Food, and Community",
         year: 2004,
         publisher: "Tufts University Press",
-        relevance: "Describes community-oriented alternatives that grow alongside industrial agriculture, an example of the hybrid approach.",
+        relevance: "Describes community oriented alternatives that grow alongside industrial agriculture, an example of the hybrid approach.",
         url: "https://openlibrary.org/works/OL4643230W"
       }
     ]
@@ -194,7 +194,7 @@ Conclusion: reform is clearly the right response here, perhaps with small househ
     "Evaluate claims that reform has failed fairly, including the risk of declaring futility too early"
   ],
   keyTerms: [
-    { term: "Reform Limit", definition: "A structural constraint, whether architectural, governance, economic, cultural or path-dependent, that prevents reform from achieving a needed change." },
+    { term: "Reform Limit", definition: "A structural constraint, whether architectural, governance, economic, cultural or path dependent, that prevents reform from achieving a needed change." },
     { term: "Reform Exhaustion", definition: "A state in which repeated reform efforts produce little lasting change and reformers lose energy, resources or support." },
     { term: "Reform Theater", definition: "Announcements and activity that give the appearance of reform without producing measurable change." },
     { term: "Regulatory Capture", definition: "A situation in which a regulator comes to serve the interests of the industry it regulates rather than the public." },

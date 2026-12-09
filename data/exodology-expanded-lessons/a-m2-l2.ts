@@ -108,7 +108,7 @@ Two cautions apply. First, local food systems can reproduce exclusion if they se
         title: 'The Art of Fermentation',
         year: 2012,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Comprehensive guide to fermentation as a low-energy preservation method and to the food traditions that sustain it.',
+        relevance: 'Comprehensive guide to fermentation as a low energy preservation method and to the food traditions that sustain it.',
         url: 'https://openlibrary.org/works/OL16461965W'
       },
       {
@@ -131,7 +131,7 @@ Two cautions apply. First, local food systems can reproduce exclusion if they se
     { term: 'Community Supported Agriculture (CSA)', definition: 'An arrangement in which members pay a farm in advance for a share of its harvest, sharing the risks and rewards of the season.' },
     { term: 'Food Hub', definition: 'An organization that gathers, stores and distributes food from many local producers to larger buyers.' },
     { term: 'Food Sovereignty', definition: 'The right of peoples to define their own food and agriculture systems, including control over seed, land and knowledge.' },
-    { term: 'Open-Pollinated Variety', definition: 'A plant variety whose saved seed reliably grows plants like the parent, making seed saving possible.' }
+    { term: 'Open Pollinated Variety', definition: 'A plant variety whose saved seed reliably grows plants like the parent, making seed saving possible.' }
   ]
 }
 

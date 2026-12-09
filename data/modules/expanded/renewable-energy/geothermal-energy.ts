@@ -31,7 +31,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Be a Heat Detective</h3>
 <ol>
-<li>On a hot day, feel the grass, then feel a little bit under the soil with a grown-up. Is it cooler?</li>
+<li>On a hot day, feel the grass, then feel a little bit under the soil with a grown up. Is it cooler?</li>
 <li>On a cold day, try again. Does the soil feel warmer than the air?</li>
 <li>Draw the Earth like a peach: a thin skin, a thick middle, and a hot pit in the center.</li>
 </ol>
@@ -69,7 +69,7 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Electricity</td><td>High (very hot water or steam)</td><td>Geothermal power plants near volcanic areas</td></tr>
 <tr><td>Direct heating</td><td>Medium (warm to hot water)</td><td>Heating homes, greenhouses and swimming pools</td></tr>
-<tr><td>Ground-source heat pumps</td><td>Low (normal ground temperature)</td><td>Heating and cooling houses almost anywhere</td></tr>
+<tr><td>Ground source heat pumps</td><td>Low (normal ground temperature)</td><td>Heating and cooling houses almost anywhere</td></tr>
 </tbody>
 </table>
 
@@ -95,14 +95,14 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Plant type</th><th>How it works</th><th>Resource needed</th></tr></thead>
 <tbody>
 <tr><td>Dry steam</td><td>Steam from the reservoir goes straight to the turbine</td><td>Rare reservoirs that produce mostly steam</td></tr>
-<tr><td>Flash steam</td><td>High-pressure hot water is depressurized so part of it flashes into steam</td><td>Very hot water reservoirs; the most common type</td></tr>
+<tr><td>Flash steam</td><td>High pressure hot water is depressurized so part of it flashes into steam</td><td>Very hot water reservoirs; the most common type</td></tr>
 <tr><td>Binary cycle</td><td>Hot water heats a separate working fluid that boils and drives the turbine</td><td>Moderate-temperature water; fluids stay in closed loops</td></tr>
 </tbody>
 </table>
-<p>Binary plants are increasingly important because moderate-temperature resources are far more common than very hot ones. Their closed loops also mean very low emissions to air.</p>
+<p>Binary plants are increasingly important because moderate temperature resources are far more common than very hot ones. Their closed loops also mean very low emissions to air.</p>
 
-<h3>Ground-Source Heat Pumps</h3>
-<p>A few meters below the surface, the ground stays at a fairly constant temperature year-round. A ground-source heat pump circulates fluid through buried pipes to collect that heat in winter and to dump heat into the ground in summer. Because it moves heat rather than creating it, it can deliver several units of heat for each unit of electricity it uses. Heat pumps work almost anywhere, which makes them the most widely applicable form of geothermal technology.</p>
+<h3>Ground Source Heat Pumps</h3>
+<p>A few meters below the surface, the ground stays at a fairly constant temperature year round. A ground source heat pump circulates fluid through buried pipes to collect that heat in winter and to dump heat into the ground in summer. Because it moves heat rather than creating it, it can deliver several units of heat for each unit of electricity it uses. Heat pumps work almost anywhere, which makes them the most widely applicable form of geothermal technology.</p>
 
 <h3>Resource Assessment</h3>
 <p>Before building a plant, developers explore. Geologists map hot springs and faults; geochemists analyze fluids to estimate underground temperatures; geophysicists use surveys that detect electrical conductivity and other signals of hot fluids. Exploration wells confirm temperature and flow. Drilling is the largest cost and the greatest risk, because a dry or cool well can cost as much as a successful one.</p>
@@ -118,12 +118,12 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Enhanced Systems, Binary Cycles and Resource Sustainability</h2>
-<p>Conventional geothermal power is limited to sites where heat, fluid and permeability coincide naturally. Expanding geothermal beyond those sites requires engineering the reservoir itself and converting lower-temperature heat efficiently. This lesson analyzes binary cycle thermodynamics, enhanced geothermal systems and the question of whether geothermal production is truly renewable at the timescale of a power plant.</p>
+<p>Conventional geothermal power is limited to sites where heat, fluid and permeability coincide naturally. Expanding geothermal beyond those sites requires engineering the reservoir itself and converting lower temperature heat efficiently. This lesson analyzes binary cycle thermodynamics, enhanced geothermal systems and the question of whether geothermal production is truly renewable at the timescale of a power plant.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Enhanced geothermal system:</strong> a reservoir created or improved by injecting fluid to open fractures in hot rock with low natural permeability</li>
-<li><strong>Organic Rankine cycle:</strong> a power cycle that uses an organic working fluid with a low boiling point so moderate-temperature heat can drive a turbine</li>
+<li><strong>Organic Rankine cycle:</strong> a power cycle that uses an organic working fluid with a low boiling point so moderate temperature heat can drive a turbine</li>
 <li><strong>Carnot efficiency:</strong> the theoretical maximum fraction of heat that can be converted to work between two temperatures</li>
 <li><strong>Thermal drawdown:</strong> the gradual cooling of a reservoir when heat is extracted faster than it is replenished</li>
 <li><strong>Thermal breakthrough:</strong> the arrival of cooler injected fluid at a production well, lowering produced temperature</li>
@@ -131,9 +131,9 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Binary Cycle Thermodynamics</h3>
-<p>The maximum efficiency of any heat engine depends on the temperature difference between heat source and heat sink. With brine at moderate temperatures and ambient air as the sink, the theoretical ceiling is low, and practical binary plants convert only around a tenth of the heat they receive into net electricity, sometimes less. This is why binary performance is sensitive to ambient temperature: air-cooled plants produce noticeably less on hot days. Engineers select working fluids whose boiling behavior closely matches the falling temperature of the brine, reducing mismatch losses in heat exchangers.</p>
+<p>The maximum efficiency of any heat engine depends on the temperature difference between heat source and heat sink. With brine at moderate temperatures and ambient air as the sink, the theoretical ceiling is low, and practical binary plants convert only around a tenth of the heat they receive into net electricity, sometimes less. This is why binary performance is sensitive to ambient temperature: air cooled plants produce noticeably less on hot days. Engineers select working fluids whose boiling behavior closely matches the falling temperature of the brine, reducing mismatch losses in heat exchangers.</p>
 <table>
-<thead><tr><th>Design lever</th><th>Effect on output</th><th>Trade-off</th></tr></thead>
+<thead><tr><th>Design lever</th><th>Effect on output</th><th>Trade off</th></tr></thead>
 <tbody>
 <tr><td>Working fluid selection</td><td>Better temperature matching raises efficiency</td><td>Flammability, cost, environmental properties of the fluid</td></tr>
 <tr><td>Air versus evaporative cooling</td><td>Evaporative cooling improves summer output</td><td>Consumes water</td></tr>
@@ -143,7 +143,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Enhanced Geothermal Systems</h3>
-<p>Hot rock exists at drillable depths almost everywhere, but it is usually too tight for fluid to flow. EGS creates permeability by injecting fluid at pressures that cause existing fractures to slip and open, a process called hydraulic stimulation. Fluid then circulates from injection to production wells, collecting heat. Key engineering challenges include achieving enough flow, avoiding short-circuit pathways that cause early thermal breakthrough, and managing seismicity. Techniques borrowed from the oil and gas industry, including horizontal drilling and multi-stage stimulation, have renewed interest in EGS.</p>
+<p>Hot rock exists at drillable depths almost everywhere, but it is usually too tight for fluid to flow. EGS creates permeability by injecting fluid at pressures that cause existing fractures to slip and open, a process called hydraulic stimulation. Fluid then circulates from injection to production wells, collecting heat. Key engineering challenges include achieving enough flow, avoiding short circuit pathways that cause early thermal breakthrough, and managing seismicity. Techniques borrowed from the oil and gas industry, including horizontal drilling and multistage stimulation, have renewed interest in EGS.</p>
 
 <h3>Is Geothermal Renewable?</h3>
 <p>Heat flow from the deep Earth is tiny compared with the rate at which a power plant extracts heat, so individual reservoirs cool over a project's lifetime. Geothermal is therefore better described as a <em>sustainable</em> resource when managed well: production can continue for many decades with reinjection, and rested reservoirs recover over longer timescales. Some historic fields saw output decline due to overproduction, then partially recovered after operators increased reinjection.</p>
@@ -158,8 +158,8 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Reservoir Engineering, Induced Seismicity and Co-Production</h2>
-<p>At graduate level, geothermal development is a problem of subsurface uncertainty, risk governance and finance. Projects succeed or fail on reservoir performance that cannot be fully known before drilling, and public acceptance can hinge on a single felt earthquake. This lesson examines reservoir engineering practice, how induced seismicity is managed and regulated, and the growing opportunities for co-production with other industries.</p>
+<h2>Reservoir Engineering, Induced Seismicity and Co Production</h2>
+<p>At graduate level, geothermal development is a problem of subsurface uncertainty, risk governance and finance. Projects succeed or fail on reservoir performance that cannot be fully known before drilling, and public acceptance can hinge on a single felt earthquake. This lesson examines reservoir engineering practice, how induced seismicity is managed and regulated, and the growing opportunities for coproduction with other industries.</p>
 
 <h3>Reservoir Engineering</h3>
 <ul>
@@ -168,7 +168,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Tracer testing:</strong> injecting a detectable substance and timing its arrival at production wells to map flow paths</li>
 <li><strong>Scaling:</strong> deposition of minerals such as silica or calcite inside wells and equipment as fluid cools or depressurizes</li>
 <li><strong>History matching:</strong> calibrating a reservoir model so it reproduces observed production data</li>
-<li><strong>Make-up wells:</strong> additional wells drilled during operation to replace declining production</li>
+<li><strong>Make up wells:</strong> additional wells drilled during operation to replace declining production</li>
 </ul>
 <p>Reservoir managers balance production rates, reinjection placement and well spacing. Injecting too close to producers risks early cooling; injecting too far fails to support pressure. Strategies evolve as monitoring data reveal how the reservoir actually behaves.</p>
 
@@ -179,17 +179,17 @@ const expansion: ModuleExpansion = {
 <tbody>
 <tr><td>Site screening</td><td>Avoid critically stressed faults near population</td><td>Faults may be unmapped</td></tr>
 <tr><td>Dense seismic monitoring</td><td>Detect small events in real time</td><td>Requires sustained investment</td></tr>
-<tr><td>Traffic light protocols</td><td>Pre-agreed thresholds that slow or stop injection</td><td>Largest events can occur after injection stops</td></tr>
+<tr><td>Traffic light protocols</td><td>Preagreed thresholds that slow or stop injection</td><td>Largest events can occur after injection stops</td></tr>
 <tr><td>Soft stimulation</td><td>Cyclic or staged injection to limit pressure build-up</td><td>Still under evaluation</td></tr>
 <tr><td>Community engagement and compensation</td><td>Build trust and address damage</td><td>Cannot substitute for technical safety</td></tr>
 </tbody>
 </table>
 
-<h3>Co-Production Opportunities</h3>
+<h3>Co Production Opportunities</h3>
 <p>Many oil and gas fields produce large volumes of hot water as a byproduct. Running that water through binary units can generate electricity without new drilling. Abandoned wells may be repurposed for heat. Some geothermal brines contain dissolved lithium, and extracting it alongside power could create a valuable domestic supply of battery materials, although extraction processes and brine chemistry are still being proven at scale. Geothermal heat can also serve district heating, industry and agriculture directly, often with higher overall efficiency than electricity generation.</p>
 
 <h3>Finance and Policy</h3>
-<p>Exploration risk makes early-stage geothermal hard to finance privately. Policy tools include government-backed drilling insurance, cost-shared exploration, public geological data and streamlined permitting for exploration wells. Because geothermal provides firm clean power, some planners argue it deserves capacity value that energy-only prices do not capture.</p>
+<p>Exploration risk makes early stage geothermal hard to finance privately. Policy tools include government backed drilling insurance, cost shared exploration, public geological data and streamlined permitting for exploration wells. Because geothermal provides firm clean power, some planners argue it deserves capacity value that energy only prices do not capture.</p>
 
 <h3>Equity and Governance</h3>
 <p>Geothermal resources often overlap with lands of cultural significance, including sacred springs and Indigenous territories. Durable projects involve communities from exploration onward, share benefits and respect decisions about sites that should not be developed.</p>
@@ -199,8 +199,8 @@ const expansion: ModuleExpansion = {
 <li>Characterize resource uncertainty with probabilistic estimates rather than single values.</li>
 <li>Assess seismic hazard and risk, including exposure of nearby buildings.</li>
 <li>Design monitoring, response protocols and liability arrangements before injection.</li>
-<li>Evaluate co-production and direct-use options for added value.</li>
-<li>Structure finance to share early-stage risk appropriately.</li>
+<li>Evaluate coproduction and direct use options for added value.</li>
+<li>Structure finance to share early stage risk appropriately.</li>
 </ol>
 `,
         PHD: `
@@ -211,25 +211,25 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Critical point:</strong> the temperature and pressure above which liquid and vapor water become indistinguishable, roughly 374 degrees Celsius and about 22 megapascals for pure water</li>
 <li><strong>Supercritical fluid:</strong> a fluid above its critical point with high enthalpy and unusual transport properties</li>
-<li><strong>Brittle-ductile transition:</strong> the depth where rock shifts from fracturing to flowing, influencing whether permeability can be sustained</li>
+<li><strong>Brittle ductile transition:</strong> the depth where rock shifts from fracturing to flowing, influencing whether permeability can be sustained</li>
 <li><strong>Enthalpy:</strong> the heat content of a fluid, which determines how much energy each kilogram can deliver</li>
 <li><strong>Casing integrity:</strong> the ability of steel and cement well linings to survive extreme temperature, pressure and corrosion</li>
-<li><strong>Magma-adjacent drilling:</strong> drilling close to shallow magma bodies to reach extremely high temperatures</li>
+<li><strong>Magma adjacent drilling:</strong> drilling close to shallow magma bodies to reach extremely high temperatures</li>
 </ul>
-<p>Pilot projects in volcanic regions have reached supercritical conditions, demonstrating high-enthalpy fluid but also revealing problems with corrosive acidic fluids, casing failure and thermal cycling. A central scientific question is whether permeability can persist near or below the brittle-ductile transition, or whether rock there deforms plastically and seals fractures.</p>
+<p>Pilot projects in volcanic regions have reached supercritical conditions, demonstrating high enthalpy fluid but also revealing problems with corrosive acidic fluids, casing failure and thermal cycling. A central scientific question is whether permeability can persist near or below the brittle ductile transition, or whether rock there deforms plastically and seals fractures.</p>
 
 <h3>Advanced Drilling Technologies</h3>
 <table>
 <thead><tr><th>Approach</th><th>Principle</th><th>Research challenge</th></tr></thead>
 <tbody>
-<tr><td>Improved mechanical drilling</td><td>Polycrystalline diamond bits and better high-temperature electronics</td><td>Bit wear and tool survival in hot, hard rock</td></tr>
+<tr><td>Improved mechanical drilling</td><td>Polycrystalline diamond bits and better high temperature electronics</td><td>Bit wear and tool survival in hot, hard rock</td></tr>
 <tr><td>Directional and multilateral wells</td><td>Many branches from one well to contact more rock</td><td>Steering and logging at high temperature</td></tr>
 <tr><td>Thermal spallation</td><td>Rapid heating fractures rock into flakes</td><td>Applicability across rock types and depths</td></tr>
-<tr><td>Directed energy drilling</td><td>Lasers, plasma or millimeter-wave energy vaporize or melt rock</td><td>Energy delivery at depth, debris removal, borehole stability</td></tr>
-<tr><td>Closed-loop systems</td><td>Fluid circulates in sealed pipes without contacting rock</td><td>Low heat transfer rates limit output per well</td></tr>
+<tr><td>Directed energy drilling</td><td>Lasers, plasma or millimeter wave energy vaporize or melt rock</td><td>Energy delivery at depth, debris removal, borehole stability</td></tr>
+<tr><td>Closed loop systems</td><td>Fluid circulates in sealed pipes without contacting rock</td><td>Low heat transfer rates limit output per well</td></tr>
 </tbody>
 </table>
-<p>Drilling costs rise steeply with depth, so cost reductions are the decisive lever for making deep geothermal widely available. Learning-curve arguments suggest repeated standardized drilling could lower costs substantially, but evidence remains limited.</p>
+<p>Drilling costs rise steeply with depth, so cost reductions are the decisive lever for making deep geothermal widely available. Learning curve arguments suggest repeated standardized drilling could lower costs substantially, but evidence remains limited.</p>
 
 <h3>Modeling Methods</h3>
 <p>Thermo-hydro-mechanical-chemical (THMC) models couple heat transport, fluid flow, rock deformation and mineral reactions. At supercritical conditions, sharp changes in fluid density, viscosity and heat capacity near the critical point make these models numerically difficult and data-poor. Discrete fracture network models represent individual fractures but require statistical assumptions about geometry that are hard to verify. Coupling these with seismicity models that forecast induced events remains an active area.</p>
@@ -238,14 +238,14 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Can engineered permeability be sustained for decades, or will mineral precipitation and fracture closure erode it?</li>
 <li>How transferable are lessons from oil and gas drilling to hard, hot crystalline rock?</li>
-<li>Are closed-loop designs a practical path or limited by fundamental heat transfer constraints?</li>
+<li>Are closed loop designs a practical path or limited by fundamental heat transfer constraints?</li>
 <li>How should induced seismicity risk be weighed against climate benefits in densely populated regions?</li>
 </ol>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Materials and cements that withstand supercritical, corrosive fluids over many years.</li>
-<li>High-temperature downhole sensors and electronics for real-time reservoir monitoring.</li>
+<li>High temperature downhole sensors and electronics for real time reservoir monitoring.</li>
 <li>Validated THMC models calibrated against deep field experiments.</li>
 <li>Integrated assessments comparing deep geothermal with other firm clean power sources.</li>
 <li>Governance research on public engagement and acceptable seismic risk thresholds.</li>
@@ -270,7 +270,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['The crust', 'The mantle', 'The core', 'The magma'],
         HIGH_SCHOOL: ['The rate at which temperature increases with depth', 'The slope of a volcano', 'The speed of a geyser', 'The angle of a drill bit'],
         UNDERGRADUATE: ['The temperature difference between brine and the heat sink is small, limiting theoretical efficiency', 'Binary plants have no turbine', 'They burn the working fluid', 'They only run at night'],
-        GRADUATE: ['Pre-agreed seismic thresholds that slow or stop injection', 'A system for road traffic near plants', 'Colored lights on drilling rigs', 'A schedule for staff shifts'],
+        GRADUATE: ['Preagreed seismic thresholds that slow or stop injection', 'A system for road traffic near plants', 'Colored lights on drilling rigs', 'A schedule for staff shifts'],
         PHD: ['It influences whether fracture permeability can be sustained or rock flows and seals', 'It marks where water freezes', 'It is the surface of the ocean floor', 'It has no effect on permeability'],
       },
       correctIndex: 0,
@@ -288,7 +288,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is a geyser?',
         MIDDLE_SCHOOL: 'What is reinjection?',
-        HIGH_SCHOOL: 'Which plant type uses a separate low-boiling-point working fluid?',
+        HIGH_SCHOOL: 'Which plant type uses a separate low boiling point working fluid?',
         UNDERGRADUATE: 'What is thermal breakthrough?',
         GRADUATE: 'What does tracer testing reveal?',
         PHD: 'Roughly what are the critical temperature and pressure of pure water?',
@@ -316,9 +316,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'When does geothermal power work?',
         MIDDLE_SCHOOL: 'Where are the best places for geothermal power often found?',
-        HIGH_SCHOOL: 'Why can ground-source heat pumps work almost anywhere?',
+        HIGH_SCHOOL: 'Why can ground source heat pumps work almost anywhere?',
         UNDERGRADUATE: 'What does an enhanced geothermal system do?',
-        GRADUATE: 'What is co-production in geothermal?',
+        GRADUATE: 'What is coproduction in geothermal?',
         PHD: 'What is a main limitation of closed-loop geothermal systems?',
       },
       options: {
@@ -335,7 +335,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Hot rock lies closer to the surface near plate edges and volcanoes.',
         HIGH_SCHOOL: 'A few meters down, ground temperature stays steady, which heat pumps can use.',
         UNDERGRADUATE: 'EGS stimulates fractures so fluid can circulate through hot rock with low natural permeability.',
-        GRADUATE: 'Co-production adds geothermal power or mineral recovery to existing fluid flows.',
+        GRADUATE: 'Coproduction adds geothermal power or mineral recovery to existing fluid flows.',
         PHD: 'Sealed pipes only collect heat by conduction, which limits output.',
       },
     },
@@ -346,12 +346,12 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Which use of geothermal needs the highest temperatures?',
         HIGH_SCHOOL: 'What is the largest cost and greatest risk in geothermal development?',
         UNDERGRADUATE: 'Why is geothermal described as sustainable rather than strictly renewable at plant timescales?',
-        GRADUATE: 'Why is early-stage geothermal hard to finance privately?',
+        GRADUATE: 'Why is early stage geothermal hard to finance privately?',
         PHD: 'What do THMC models couple together?',
       },
       options: {
         ELEMENTARY: ['A blender', 'A bicycle', 'A toaster', 'A heat pump'],
-        MIDDLE_SCHOOL: ['Heating a swimming pool', 'Ground-source heat pumps', 'Warming a greenhouse', 'Making electricity'],
+        MIDDLE_SCHOOL: ['Heating a swimming pool', 'Ground source heat pumps', 'Warming a greenhouse', 'Making electricity'],
         HIGH_SCHOOL: ['Painting the plant', 'Buying the turbine', 'Hiring guides', 'Drilling wells'],
         UNDERGRADUATE: ['Geothermal heat is infinite at every site', 'Reservoirs never cool', 'It is the same as burning coal', 'Plants extract heat faster than deep heat flow replaces it, so reservoirs cool without careful management'],
         GRADUATE: ['There is no electricity demand', 'Geothermal is always illegal', 'Turbines are too cheap', 'Exploration risk: a failed well can cost as much as a successful one'],
@@ -363,7 +363,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Electricity generation needs very hot water or steam.',
         HIGH_SCHOOL: 'Drilling is expensive and a cool or dry well can still cost a lot.',
         UNDERGRADUATE: 'Reservoirs cool during production but can be managed for decades and recover over time.',
-        GRADUATE: 'Uncertain drilling results make lenders wary, so public risk-sharing tools help.',
+        GRADUATE: 'Uncertain drilling results make lenders wary, so public risk sharing tools help.',
         PHD: 'THMC models link thermal, hydraulic, mechanical and chemical processes.',
       },
     },

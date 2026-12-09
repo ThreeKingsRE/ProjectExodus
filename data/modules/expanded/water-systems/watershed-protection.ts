@@ -93,7 +93,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Protection Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade-offs</th></tr></thead>
+<thead><tr><th>Strategy</th><th>Main benefit</th><th>Trade offs</th></tr></thead>
 <tbody>
 <tr><td>Protecting headwater forests</td><td>Clean source water, stable flows</td><td>Land purchase or easement costs</td></tr>
 <tr><td>Riparian buffers</td><td>Filter sediment and nutrients, shade streams</td><td>Takes some land out of production</td></tr>
@@ -111,7 +111,7 @@ const expansion: ModuleExpansion = {
 `,
         UNDERGRADUATE: `
 <h2>Watershed Hydrology, BMPs and Nonpoint Source Control</h2>
-<p>Controlling nonpoint source pollution requires understanding how water and pollutants move through a watershed and choosing practices that interrupt those pathways cost-effectively. This lesson connects watershed hydrology to the design, selection and evaluation of best management practices.</p>
+<p>Controlling nonpoint source pollution requires understanding how water and pollutants move through a watershed and choosing practices that interrupt those pathways cost effectively. This lesson connects watershed hydrology to the design, selection and evaluation of best management practices.</p>
 
 <h3>Core Concepts</h3>
 <ul>
@@ -124,7 +124,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Pathways Matter</h3>
-<p>Pollutants travel by different routes. Sediment and phosphorus bound to soil particles move mainly with surface runoff during storms. Nitrate dissolves readily and travels largely through shallow groundwater and tile drains, so surface buffers alone may intercept little of it. A large share of annual sediment and phosphorus loads is often delivered during a small number of high-flow events, which means sampling only during calm weather can badly underestimate loads.</p>
+<p>Pollutants travel by different routes. Sediment and phosphorus bound to soil particles move mainly with surface runoff during storms. Nitrate dissolves readily and travels largely through shallow groundwater and tile drains, so surface buffers alone may intercept little of it. A large share of annual sediment and phosphorus loads is often delivered during a small number of high flow events, which means sampling only during calm weather can badly underestimate loads.</p>
 
 <h3>Selecting BMPs</h3>
 <table>
@@ -137,10 +137,10 @@ const expansion: ModuleExpansion = {
 <tr><td>Bioretention in urban areas</td><td>Runoff volume, metals, sediment</td><td>Infiltration and filtration through soil media</td><td>Clogging without upkeep</td></tr>
 </tbody>
 </table>
-<p>Practices are often combined in a treatment train, with source controls first, then practices that intercept flow on the way, then edge-of-field or in-stream treatment. Removal efficiencies reported for individual practices vary widely by site, design and maintenance, so planners should treat published values as ranges rather than guarantees.</p>
+<p>Practices are often combined in a treatment train, with source controls first, then practices that intercept flow on the way, then edge of field or in stream treatment. Removal efficiencies reported for individual practices vary widely by site, design and maintenance, so planners should treat published values as ranges rather than guarantees.</p>
 
-<h3>Targeting and Cost-Effectiveness</h3>
-<p>Because a small fraction of a watershed frequently generates a large share of the load, targeting practices to critical source areas can deliver far more improvement per dollar than spreading them evenly. Cost-effectiveness is usually expressed as cost per unit of pollutant reduced. Targeting depends on data about soils, slopes, connectivity and land management, often supported by watershed models and field observation.</p>
+<h3>Targeting and Cost Effectiveness</h3>
+<p>Because a small fraction of a watershed frequently generates a large share of the load, targeting practices to critical source areas can deliver far more improvement per dollar than spreading them evenly. Cost effectiveness is usually expressed as cost per unit of pollutant reduced. Targeting depends on data about soils, slopes, connectivity and land management, often supported by watershed models and field observation.</p>
 
 <h3>Applied Method: Building a Watershed Load Analysis</h3>
 <ol>
@@ -149,7 +149,7 @@ const expansion: ModuleExpansion = {
 <li>Estimate loads by source using monitoring data and a calibrated model.</li>
 <li>Identify critical source areas and the dominant transport pathways.</li>
 <li>Select BMPs matched to pollutants and pathways, and estimate reductions as ranges.</li>
-<li>Plan monitoring that accounts for lag times and storm-driven loading.</li>
+<li>Plan monitoring that accounts for lag times and storm driven loading.</li>
 </ol>
 `,
         GRADUATE: `
@@ -176,9 +176,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Mechanism</th><th>How it works</th><th>Strengths</th><th>Challenges</th></tr></thead>
 <tbody>
-<tr><td>Public cost-share programs</td><td>Government pays part of BMP costs for landowners</td><td>Broad reach, established delivery</td><td>Not always targeted to critical areas</td></tr>
+<tr><td>Public cost share programs</td><td>Government pays part of BMP costs for landowners</td><td>Broad reach, established delivery</td><td>Not always targeted to critical areas</td></tr>
 <tr><td>Utility source water investment</td><td>Water utilities fund upstream protection through rates</td><td>Links beneficiaries to providers</td><td>Needs evidence of avoided treatment costs</td></tr>
-<tr><td>Stormwater utility fees</td><td>Property fees based on impervious area</td><td>Stable revenue, polluter-pays signal</td><td>Political resistance</td></tr>
+<tr><td>Stormwater utility fees</td><td>Property fees based on impervious area</td><td>Stable revenue, polluter pays signal</td><td>Political resistance</td></tr>
 <tr><td>Water quality trading</td><td>Credits from low-cost reductions sold to higher-cost sources</td><td>Potential cost savings</td><td>Thin markets, verification, uncertainty ratios</td></tr>
 <tr><td>Conservation easements and land purchase</td><td>Permanent protection of key parcels</td><td>Durable outcomes</td><td>High upfront cost</td></tr>
 </tbody>
@@ -200,11 +200,11 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Watershed Modeling, Ecosystem Services and Payments for Watershed Services</h2>
-<p>Watershed science now sits at the intersection of hydrology, ecology and economics. Researchers seek to predict how land management changes water quantity and quality, to value those changes for decision-making, and to design incentive schemes that reliably deliver them. Each step involves contested methods and substantial uncertainty, which this lesson examines.</p>
+<p>Watershed science now sits at the intersection of hydrology, ecology and economics. Researchers seek to predict how land management changes water quantity and quality, to value those changes for decision making, and to design incentive schemes that reliably deliver them. Each step involves contested methods and substantial uncertainty, which this lesson examines.</p>
 
 <h3>Key Research Concepts</h3>
 <ul>
-<li><strong>Semi-distributed model:</strong> a watershed model that divides a basin into units with similar properties and routes their outputs through a channel network</li>
+<li><strong>Semidistributed model:</strong> a watershed model that divides a basin into units with similar properties and routes their outputs through a channel network</li>
 <li><strong>Equifinality:</strong> the condition in which many different model structures or parameter sets reproduce observations equally well</li>
 <li><strong>Ecosystem services:</strong> benefits people obtain from ecosystems, such as water purification, flow regulation and erosion control</li>
 <li><strong>Payments for watershed services:</strong> arrangements in which downstream beneficiaries compensate upstream land managers for practices that protect water</li>
@@ -213,10 +213,10 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Modeling Approaches and Their Limits</h3>
-<p>Process-based watershed models simulate runoff, erosion and nutrient cycling across land units and route them to outlets. They are widely used to estimate the effects of land use change and BMP adoption, but calibration at a single outlet constrains internal processes only weakly. Equifinality means a model may match observed streamflow while misrepresenting where pollutants originate, undermining targeting decisions. Research responses include multi-site and multi-variable calibration, uncertainty frameworks, tracer data, high-frequency sensor records and hybrid approaches that combine process models with statistical or machine learning methods.</p>
+<p>Process based watershed models simulate runoff, erosion and nutrient cycling across land units and route them to outlets. They are widely used to estimate the effects of land use change and BMP adoption, but calibration at a single outlet constrains internal processes only weakly. Equifinality means a model may match observed streamflow while misrepresenting where pollutants originate, undermining targeting decisions. Research responses include multisite and multivariable calibration, uncertainty frameworks, tracer data, high frequency sensor records and hybrid approaches that combine process models with statistical or machine learning methods.</p>
 
 <h3>Legacy Effects and Time Lags</h3>
-<p>Long residence times in soils and groundwater mean that watershed responses to management can take years to decades. Legacy nutrient stores can mask the benefits of current practices, creating political difficulty when results do not appear on funding timelines. Modeling and empirical work on travel-time distributions is helping to set realistic expectations and to distinguish failure of practices from slow system response.</p>
+<p>Long residence times in soils and groundwater mean that watershed responses to management can take years to decades. Legacy nutrient stores can mask the benefits of current practices, creating political difficulty when results do not appear on funding timelines. Modeling and empirical work on travel time distributions is helping to set realistic expectations and to distinguish failure of practices from slow system response.</p>
 
 <h3>Valuing Watershed Services</h3>
 <table>
@@ -225,13 +225,13 @@ const expansion: ModuleExpansion = {
 <tr><td>Avoided cost</td><td>Compare protection with treatment or infrastructure costs</td><td>Measures cost, not welfare; depends on the alternative chosen</td></tr>
 <tr><td>Stated preference</td><td>Surveys of willingness to pay for water quality</td><td>Hypothetical bias, sensitivity to framing</td></tr>
 <tr><td>Hedonic pricing</td><td>Property values near cleaner waters</td><td>Captures only capitalized local benefits</td></tr>
-<tr><td>Production function</td><td>Link ecosystem change to outputs such as fish or crops</td><td>Requires well-understood ecological relationships</td></tr>
+<tr><td>Production function</td><td>Link ecosystem change to outputs such as fish or crops</td><td>Requires well understood ecological relationships</td></tr>
 </tbody>
 </table>
 <p>Debates persist about whether monetary valuation helps protect ecosystems by making their contributions visible or risks narrowing diverse values, including relational and cultural values held by Indigenous and local communities, into a single metric.</p>
 
 <h3>Payments for Watershed Services: Evidence and Design</h3>
-<p>Payment schemes range from municipal programs paying upstream farmers and forest owners, to water funds pooling contributions from multiple users, to national programs paying for forest conservation. Evaluations show mixed results. Common problems include weak additionality when payments go to land unlikely to be cleared anyway, difficulty verifying hydrological outcomes, and payments too small to change behavior. Well-designed programs target areas with high threat and high hydrological importance, use conditionality, and pay attention to land tenure and equity, since excluding informal landholders can deepen inequality.</p>
+<p>Payment schemes range from municipal programs paying upstream farmers and forest owners, to water funds pooling contributions from multiple users, to national programs paying for forest conservation. Evaluations show mixed results. Common problems include weak additionality when payments go to land unlikely to be cleared anyway, difficulty verifying hydrological outcomes, and payments too small to change behavior. Well designed programs target areas with high threat and high hydrological importance, use conditionality, and pay attention to land tenure and equity, since excluding informal landholders can deepen inequality.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
@@ -269,7 +269,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A watershed is like a giant bowl of land where all the rain flows to the same place.',
         MIDDLE_SCHOOL: 'Ridges and high ground decide which way rain flows, separating neighboring watersheds.',
         HIGH_SCHOOL: 'Nonpoint pollution comes from farms, lawns and roads across the landscape, not one pipe.',
-        UNDERGRADUATE: 'A small part of a watershed often produces much of the load, so targeting it is cost-effective.',
+        UNDERGRADUATE: 'A small part of a watershed often produces much of the load, so targeting it is cost effective.',
         GRADUATE: 'The TMDL sets the pollutant budget and divides it among point and nonpoint sources.',
         PHD: 'These schemes pay upstream managers for practices that protect water used downstream.',
       },
@@ -313,10 +313,10 @@ const expansion: ModuleExpansion = {
         PHD: 'What does additionality require in a payment scheme?',
       },
       options: {
-        ELEMENTARY: ['Paint', 'Soapy car-wash water', 'Only rain', 'Pet waste'],
+        ELEMENTARY: ['Paint', 'Soapy car wash water', 'Only rain', 'Pet waste'],
         MIDDLE_SCHOOL: ['The top of a mountain', 'The middle of a lake', 'The strip of land and plants along a stream bank', 'A parking lot near a river'],
         HIGH_SCHOOL: ['Forests make water pipes cheaper', 'Forests sell water to cities', 'Forests do much of the filtering, so water needs less treatment', 'Forests stop people from using water'],
-        UNDERGRADUATE: ['Pollutants only move at night', 'Calm weather increases pollution', 'Much of the sediment and phosphorus load is delivered in a few high-flow events', 'Samplers cannot work in sunshine'],
+        UNDERGRADUATE: ['Pollutants only move at night', 'Calm weather increases pollution', 'Much of the sediment and phosphorus load is delivered in a few high flow events', 'Samplers cannot work in sunshine'],
         GRADUATE: ['A load given to farms and natural background', 'A limit on household garbage', 'The share of an allowable load assigned to permitted point sources', 'A fee for landfill use'],
         PHD: ['Payments must be added to tax bills', 'Outcomes must be added up across years', 'The paid-for outcome would not have happened without the payment', 'Every landowner must receive a payment'],
       },
@@ -345,7 +345,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A soft forest floor', 'A sandy beach', 'A grassy meadow', 'A hard surface like a roof or road that water cannot soak into'],
         HIGH_SCHOOL: ['A strip of tape across a river', 'A paved road along a stream', 'A fence that keeps people out', 'A band of plants between land and water that filters runoff'],
         UNDERGRADUATE: ['Nutrients added to new fertilizer', 'Nutrients found only in oceans', 'Nutrients in drinking water bottles', 'Nitrogen and phosphorus stored in soils and groundwater that keep leaking for years'],
-        GRADUATE: ['Conservation easements', 'Water quality trading', 'Public cost-share programs', 'Stormwater utility fees'],
+        GRADUATE: ['Conservation easements', 'Water quality trading', 'Public cost share programs', 'Stormwater utility fees'],
         PHD: ['It is based on actual property sales', 'It ignores all survey data', 'It measures only treatment costs', 'Hypothetical bias and sensitivity to how questions are framed'],
       },
       correctIndex: 3,
@@ -372,7 +372,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['Rainwater that flows over the ground instead of soaking in', 'A running race', 'Water inside a bottle', 'Snow on a mountain top'],
         MIDDLE_SCHOOL: ['The small streams at the top of a watershed where a river begins', 'The mouth of a river at the ocean', 'A type of fish', 'A water treatment plant'],
         HIGH_SCHOOL: ['Nutrient overload causing algae blooms and low oxygen', 'Water freezing in winter', 'Sand blowing into rivers', 'Fish swimming upstream'],
-        UNDERGRADUATE: ['A combination of practices from source control to edge-of-field treatment', 'A train that carries water', 'A single filter at a treatment plant', 'A schedule for testing water'],
+        UNDERGRADUATE: ['A combination of practices from source control to edge of field treatment', 'A train that carries water', 'A single filter at a treatment plant', 'A schedule for testing water'],
         GRADUATE: ['Credible shared science, a neutral convener and early inclusion of land managers and Indigenous nations', 'Excluding farmers from meetings', 'Making decisions before consultation', 'Having no clear decision rules'],
         PHD: ['Improvements may take years to decades, so results can miss funding timelines', 'Programs always show results within a month', 'Legacy nutrients are easy to remove', 'Lag times are always zero'],
       },

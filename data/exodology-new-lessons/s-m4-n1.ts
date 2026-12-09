@@ -88,7 +88,7 @@ Throughout, record uncertainty explicitly. Saying "we do not know how large this
     keyTakeaways: [
       'Transition risks can be sorted by domain, by who carries them, and by speed, reversibility and coupling',
       'Every risk should have a named carrier; unassigned risks usually fall on those with the least voice',
-      'Tightly coupled, irreversible and fast-moving risks deserve priority under the Principle of Precaution',
+      'Tightly coupled, irreversible and fast moving risks deserve priority under the Principle of Precaution',
       'The risks of staying must be assessed with the same rigour as the risks of leaving',
       'A typology prompts systematic thinking but cannot guarantee that every risk has been found'
     ],
@@ -96,7 +96,7 @@ Throughout, record uncertainty explicitly. Saying "we do not know how large this
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains why tightly coupled, interactively complex systems produce failures that should be expected rather than treated as anomalies.',
@@ -107,7 +107,7 @@ Throughout, record uncertainty explicitly. Saying "we do not know how large this
         title: 'The Black Swan: The Impact of the Highly Improbable',
         year: 2007,
         publisher: 'Random House',
-        relevance: 'Examines rare, high-impact events and the limits of forecasting, relevant to deep uncertainty in transitions.',
+        relevance: 'Examines rare, high impact events and the limits of forecasting, relevant to deep uncertainty in transitions.',
         url: 'https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable'
       },
       {
@@ -132,7 +132,7 @@ Throughout, record uncertainty explicitly. Saying "we do not know how large this
     { term: 'Risk Carrier', definition: 'The person, group or system that would bear the harm if a given risk materializes.' },
     { term: 'Tight Coupling', definition: 'A condition, described by Charles Perrow, in which parts of a system affect each other quickly and with little slack.' },
     { term: 'Deep Uncertainty', definition: 'A situation in which the likelihood of outcomes cannot be reliably estimated, as distinct from calculable risk.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' }
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' }
   ]
 }
 

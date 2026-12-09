@@ -2,7 +2,7 @@ import type { ExpandedExodologyLesson } from './types'
 
 const lesson: ExpandedExodologyLesson = {
   id: 'f-m9-l1',
-  title: 'Psychological Lock-in',
+  title: 'Psychological Lock in',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -30,7 +30,7 @@ Cognitive biases are systematic patterns in how people judge and decide. They ar
 For exit, the lesson is practical. Before deciding, ask: would I choose this system today if I were not already in it? Treat past investment as information about what you have learned, not as a reason to continue. Write down both losses and gains explicitly, so the gains are not discounted simply because they are uncertain. And set warning indicators in advance, so that evidence of decline is noticed rather than normalized.`
       },
       {
-        title: 'Identity Lock-in',
+        title: 'Identity Lock in',
         content: `When identity is tied to a system (I am a coal miner, I am a corporate employee), exit threatens identity. Exit requires becoming someone new, which is psychologically challenging.
 
 Systems do not only provide income or services. They provide answers to the question "who am I?" Occupations, institutions, religious communities and even consumer habits supply roles, routines, status, a vocabulary and a set of people who recognize us. When a system is part of how a person describes themselves, leaving it can feel less like a decision and more like a loss of self.
@@ -103,7 +103,7 @@ Three conclusions follow for Exodological practice:
         title: 'Becoming an Ex: The Process of Role Exit',
         year: 1988,
         publisher: 'University of Chicago Press',
-        relevance: 'Sociological study of how people leave significant roles and rebuild identity afterward, directly relevant to identity lock-in.',
+        relevance: 'Sociological study of how people leave significant roles and rebuild identity afterward, directly relevant to identity lock in.',
         url: 'https://openlibrary.org/works/OL4280330W'
       },
       {
@@ -118,7 +118,7 @@ Three conclusions follow for Exodological practice:
   },
   learningObjectives: [
     'Identify cognitive biases affecting exit',
-    'Understand identity lock-in',
+    'Understand identity lock in',
     'Recognize learned helplessness patterns',
     'Propose exit practices that reduce psychological barriers'
   ],

@@ -164,7 +164,7 @@ Responsible economic exit requires honest assessment, not just hope.
     { term: 'Worker Cooperative', definition: 'A business owned and democratically governed by the people who work in it.' },
     { term: 'Reality Gap', definition: 'The difference between what a system promised when people joined it and what they actually experience.' },
     { term: 'Bandwidth Tax', definition: 'The reduction in attention and planning capacity that comes from coping with scarcity of money or time.' },
-    { term: 'Algorithmic Management', definition: 'The use of software to assign, monitor, evaluate and discipline workers, common on app-based platforms.' }
+    { term: 'Algorithmic Management', definition: 'The use of software to assign, monitor, evaluate and discipline workers, common on app based platforms.' }
   ]
 }
 

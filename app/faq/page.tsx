@@ -26,8 +26,8 @@ export default function FAQPage() {
         {
           q: 'What is Project Exodus?',
           a: SHOP
-            ? 'Project Exodus is a sustainable living marketplace and community platform. We connect conscious consumers with eco-friendly products, educational resources, and like-minded changemakers committed to building a better, more sustainable future.'
-            : 'A small student-run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public local-government meeting listings.'
+            ? 'Project Exodus is a sustainable living marketplace and community platform. We connect conscious consumers with eco friendly products, educational resources, and like minded changemakers committed to building a better, more sustainable future.'
+            : 'A small student run project with a few volunteer collaborators. The site has free sustainability lessons, the Exodology learning path, community initiatives such as the Riverknoll Renewal proposal, a discussion forum and public local government meeting listings.'
         },
         {
           q: 'How does Project Exodus work?',
@@ -63,7 +63,7 @@ export default function FAQPage() {
         },
         {
           q: 'Can I track my order?',
-          a: 'Yes! Once your order ships, you\'ll receive a tracking number from the vendor via email. You can use this to monitor your shipment in real-time.'
+          a: 'Yes! Once your order ships, you\'ll receive a tracking number from the vendor via email. You can use this to monitor your shipment in real time.'
         },
         {
           q: 'What if I have issues with my order?',
@@ -82,19 +82,19 @@ export default function FAQPage() {
       questions: [
         {
           q: 'How much does shipping cost?',
-          a: 'Shipping costs vary by vendor, your location, and the products you order. Most vendors offer free shipping on orders over a certain threshold (typically $50-75). Exact costs are displayed at checkout.'
+          a: 'Shipping costs vary by vendor, your location, and the products you order. Most vendors offer free shipping on orders over a certain threshold (typically $50 to 75). Exact costs are displayed at checkout.'
         },
         {
           q: 'How long does shipping take?',
-          a: 'Standard shipping typically takes 5-7 business days within the US. Express shipping (2-3 days) is available for most products. International orders take 10-21 business days depending on destination and customs.'
+          a: 'Standard shipping typically takes 5 to 7 business days within the US. Express shipping (2 to 3 days) is available for most products. International orders take 10 to 21 business days depending on destination and customs.'
         },
         {
           q: 'Do you ship internationally?',
           a: 'Yes! Many of our vendors ship worldwide. International shipping rates and times vary by destination. Note that you may be responsible for customs fees and import duties.'
         },
         {
-          q: 'Is your shipping eco-friendly?',
-          a: 'Absolutely! We partner with vendors who use carbon-neutral shipping, sustainable packaging materials (recyclable, compostable, or reusable), and eco-conscious carriers whenever possible.'
+          q: 'Is your shipping eco friendly?',
+          a: 'Absolutely! We partner with vendors who use carbon neutral shipping, sustainable packaging materials (recyclable, compostable, or reusable), and eco conscious carriers whenever possible.'
         }
       ]
     },
@@ -105,7 +105,7 @@ export default function FAQPage() {
       questions: [
         {
           q: 'What is your return policy?',
-          a: 'Most vendors offer 30-day returns on unused items in original packaging. The specific return policy may vary by vendor, so check the product page or vendor storefront for details.'
+          a: 'Most vendors offer 30 day returns on unused items in original packaging. The specific return policy may vary by vendor, so check the product page or vendor storefront for details.'
         },
         {
           q: 'How do I initiate a return?',
@@ -113,11 +113,11 @@ export default function FAQPage() {
         },
         {
           q: 'Who pays for return shipping?',
-          a: 'Customers typically pay return shipping unless the item is defective or there was an error with the order. Some vendors offer free return shipping - check their specific policy.'
+          a: 'Customers typically pay return shipping unless the item is defective or there was an error with the order. Some vendors offer free return shipping, check their specific policy.'
         },
         {
           q: 'How long do refunds take?',
-          a: 'Once the vendor receives and inspects your return, refunds are typically processed within 5-7 business days to your original payment method. Allow additional time for your bank to process the refund.'
+          a: 'Once the vendor receives and inspects your return, refunds are typically processed within 5 to 7 business days to your original payment method. Allow additional time for your bank to process the refund.'
         },
         {
           q: 'Can I exchange an item?',
@@ -156,17 +156,17 @@ export default function FAQPage() {
         {
           shopOnly: true,
           q: 'How do you define sustainable products?',
-          a: 'We look for products that minimize environmental impact through eco-friendly materials, ethical manufacturing, reduced waste, energy efficiency, durability, and transparent supply chains. Each product includes details about its sustainability features.'
+          a: 'We look for products that minimize environmental impact through eco friendly materials, ethical manufacturing, reduced waste, energy efficiency, durability, and transparent supply chains. Each product includes details about its sustainability features.'
         },
         {
           shopOnly: true,
           q: 'What is your sustainability scoring system?',
-          a: 'We rate products across multiple criteria: materials (renewable, recycled, biodegradable), manufacturing (fair labor, low emissions), packaging (minimal, recyclable), and lifecycle (durability, end-of-life options). Higher scores indicate better sustainability.'
+          a: 'We rate products across multiple criteria: materials (renewable, recycled, biodegradable), manufacturing (fair labor, low emissions), packaging (minimal, recyclable), and lifecycle (durability, end of life options). Higher scores indicate better sustainability.'
         },
         {
           shopOnly: true,
           q: 'Do you offset carbon emissions?',
-          a: 'Yes! We work with vendors who participate in carbon offset programs. Many also use carbon-neutral shipping and invest in renewable energy for their operations.'
+          a: 'Yes! We work with vendors who participate in carbon offset programs. Many also use carbon neutral shipping and invest in renewable energy for their operations.'
         },
         {
           q: 'How can I live more sustainably?',
@@ -212,7 +212,7 @@ export default function FAQPage() {
         },
         {
           q: 'What are the requirements to sell on Project Exodus?',
-          a: 'Vendors must demonstrate authentic sustainability practices, ethical manufacturing, transparent supply chains, quality products, and commitment to environmental responsibility. We prioritize businesses with third-party certifications.'
+          a: 'Vendors must demonstrate authentic sustainability practices, ethical manufacturing, transparent supply chains, quality products, and commitment to environmental responsibility. We prioritize businesses with third party certifications.'
         },
         {
           q: 'What fees do you charge vendors?',
@@ -220,7 +220,7 @@ export default function FAQPage() {
         },
         {
           q: 'How do payments work for vendors?',
-          a: 'Vendors receive payments directly from customers through their own payment processing systems. We don\'t handle transactions - we simply connect buyers with sellers.'
+          a: 'Vendors receive payments directly from customers through their own payment processing systems. We don\'t handle transactions, we simply connect buyers with sellers.'
         }
       ]
     }

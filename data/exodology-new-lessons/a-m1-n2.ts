@@ -113,7 +113,7 @@ Common mistakes to avoid include treating scores as precise when they are estima
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Introduces tight and loose coupling, which helps identify dependencies where failures spread fastest and buffers matter most.',
@@ -124,7 +124,7 @@ Common mistakes to avoid include treating scores as precise when they are estima
         title: 'Resilience Thinking: Sustaining Ecosystems and People in a Changing World',
         year: 2006,
         publisher: 'Island Press',
-        relevance: 'Explains thresholds and resilience in social-ecological systems, informing which dependencies to protect first.',
+        relevance: 'Explains thresholds and resilience in social ecological systems, informing which dependencies to protect first.',
         url: 'https://openlibrary.org/works/OL21006148W'
       },
       {
@@ -147,7 +147,7 @@ Common mistakes to avoid include treating scores as precise when they are estima
   keyTerms: [
     { term: 'Critical Node', definition: 'A point in a dependency chain whose failure would cause system breakdown.' },
     { term: 'Exit Leverage Point', definition: 'A dependency that can be addressed to increase exit capability significantly.' },
-    { term: 'Tight Coupling', definition: 'A term from Charles Perrow\'s study of high-risk technologies: a condition in which failures spread quickly with little slack or time to respond.' },
+    { term: 'Tight Coupling', definition: 'A term from Charles Perrow\'s study of high risk technologies: a condition in which failures spread quickly with little slack or time to respond.' },
     { term: 'Buffer', definition: 'A reserve or redundancy, such as stored water or a second supplier, that buys time when a dependency fails without removing the dependency itself.' },
     { term: 'Exit Window', definition: 'The period when exit is possible before collapse becomes inevitable.' }
   ]

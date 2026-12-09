@@ -33,7 +33,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Look for fruit or nut trees in your neighborhood or park.</li>
 <li>Count how many layers you can see in a nearby garden or woods.</li>
-<li>Help plant a tree or a berry bush with a grown-up.</li>
+<li>Help plant a tree or a berry bush with a grown up.</li>
 <li>Collect fallen leaves to make compost instead of throwing them away.</li>
 </ol>
 `,
@@ -74,7 +74,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Agroforestry Systems, Food Forests and Multistory Cropping</h2>
-<p>Agroforestry is the intentional integration of trees and shrubs with crops and livestock. Rather than treating trees as obstacles to agriculture, agroforestry designs them in as productive partners. These systems range from simple rows of trees along field edges to complex, many-layered home gardens that resemble natural forests. This lesson explores the main system types, how they work and the trade-offs involved.</p>
+<p>Agroforestry is the intentional integration of trees and shrubs with crops and livestock. Rather than treating trees as obstacles to agriculture, agroforestry designs them in as productive partners. These systems range from simple rows of trees along field edges to complex, many layered home gardens that resemble natural forests. This lesson explores the main system types, how they work and the trade offs involved.</p>
 
 <h3>Key Concepts</h3>
 <ul>
@@ -91,20 +91,20 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Systems</h3>
 <table>
-<thead><tr><th>System</th><th>Main benefits</th><th>Main trade-offs</th></tr></thead>
+<thead><tr><th>System</th><th>Main benefits</th><th>Main trade offs</th></tr></thead>
 <tbody>
 <tr><td>Alley cropping</td><td>Diversifies income, reduces erosion, works with machinery</td><td>Tree roots and shade can reduce crop yields near rows</td></tr>
 <tr><td>Silvopasture</td><td>Shade and shelter for animals, timber or nut income</td><td>Needs careful grazing management to protect young trees</td></tr>
 <tr><td>Windbreaks</td><td>Protect crops and soil, reduce livestock stress</td><td>Take land out of crop production</td></tr>
-<tr><td>Food forests</td><td>High diversity, low annual tilling, long-lived harvests</td><td>Labor-intensive harvest, slow establishment, hard to mechanize</td></tr>
+<tr><td>Food forests</td><td>High diversity, low annual tilling, long lived harvests</td><td>Labor intensive harvest, slow establishment, hard to mechanize</td></tr>
 </tbody>
 </table>
 
 <h3>How the Interactions Work</h3>
-<p>Trees and crops interact both positively and negatively. Deep tree roots can bring up nutrients and water from lower soil layers and add organic matter through leaf fall. Nitrogen-fixing trees and shrubs can improve soil fertility. Trees moderate temperature and wind, which can reduce water loss from crops. On the other hand, trees compete for light, water and nutrients. Good design manages this balance through species choice, spacing, orientation of rows and pruning.</p>
+<p>Trees and crops interact both positively and negatively. Deep tree roots can bring up nutrients and water from lower soil layers and add organic matter through leaf fall. Nitrogen fixing trees and shrubs can improve soil fertility. Trees moderate temperature and wind, which can reduce water loss from crops. On the other hand, trees compete for light, water and nutrients. Good design manages this balance through species choice, spacing, orientation of rows and pruning.</p>
 
-<h3>Real-World Applications</h3>
-<p>Shade-grown coffee and cacao, grown under taller trees, are well-known examples of multistory cropping in the tropics. Home gardens with many layers of fruit trees, vegetables and spices are common in many tropical regions and have supported families for generations. In temperate regions, farmers plant windbreaks, nut tree alleys and silvopasture systems. In cities, community groups plant public food forests in parks.</p>
+<h3>Real World Applications</h3>
+<p>Shade grown coffee and cacao, grown under taller trees, are well known examples of multistory cropping in the tropics. Home gardens with many layers of fruit trees, vegetables and spices are common in many tropical regions and have supported families for generations. In temperate regions, farmers plant windbreaks, nut tree alleys and silvopasture systems. In cities, community groups plant public food forests in parks.</p>
 
 <h3>Getting Started</h3>
 <ol>
@@ -146,7 +146,7 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Dynamics Over Time</h3>
-<p>Agroforestry systems are not static. In early years, young trees cast little shade and annual crops dominate. As canopies close, light-demanding crops decline and shade-tolerant species become more suitable. Designers plan for this succession, for example by shifting from grains in the alleys to forage or shade-tolerant crops later, or by thinning and pruning trees to maintain light levels.</p>
+<p>Agroforestry systems are not static. In early years, young trees cast little shade and annual crops dominate. As canopies close, light demanding crops decline and shade tolerant species become more suitable. Designers plan for this succession, for example by shifting from grains in the alleys to forage or shade tolerant crops later, or by thinning and pruning trees to maintain light levels.</p>
 
 <h3>Ecological Benefits in Analytical Terms</h3>
 <p>Compared with open annual cropping, well-designed agroforestry generally increases soil organic matter, reduces erosion and runoff and provides habitat for beneficial insects and birds. These benefits depend on design and management; dense plantings on poor sites or poorly matched species can underperform.</p>
@@ -167,7 +167,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Key Concepts</h3>
 <ul>
-<li><strong>Net present value:</strong> the sum of future costs and benefits discounted to today's value, used to compare long-term investments</li>
+<li><strong>Net present value:</strong> the sum of future costs and benefits discounted to today's value, used to compare long term investments</li>
 <li><strong>Discount rate:</strong> the rate used to reduce the value of future benefits, reflecting time preference and risk</li>
 <li><strong>Establishment cost:</strong> the upfront spending on planting stock, labor, protection and lost crop area when trees are planted</li>
 <li><strong>Payment for ecosystem services:</strong> a scheme that pays land managers for practices that provide environmental benefits</li>
@@ -176,7 +176,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>The Economic Profile</h3>
-<p>Agroforestry has a characteristic cash-flow shape: costs come early and benefits arrive later. Farmers pay for seedlings, fencing and labor, and may give up some crop area, while trees take years to yield fruit, nuts or timber. When discount rates are high, as they often are for farmers with limited savings and expensive credit, the present value of distant tree income shrinks and the investment looks unattractive even if long-run returns are strong. Diversified income, reduced input costs and lower risk from weather shocks can improve the case, but these benefits are harder to see on a simple budget.</p>
+<p>Agroforestry has a characteristic cash flow shape: costs come early and benefits arrive later. Farmers pay for seedlings, fencing and labor, and may give up some crop area, while trees take years to yield fruit, nuts or timber. When discount rates are high, as they often are for farmers with limited savings and expensive credit, the present value of distant tree income shrinks and the investment looks unattractive even if long run returns are strong. Diversified income, reduced input costs and lower risk from weather shocks can improve the case, but these benefits are harder to see on a simple budget.</p>
 
 <h3>Carbon Sequestration and Markets</h3>
 <p>Trees store carbon in wood and roots, and agroforestry can increase soil carbon. This has generated interest in carbon payments. However, estimates of sequestration vary widely by climate, species, management and measurement method. Carbon markets also impose transaction costs for measurement, reporting and verification that can be prohibitive for smallholders unless projects aggregate many farms. Questions of additionality and permanence are central: carbon is credited only if it would not otherwise have been stored and only if it stays stored.</p>
@@ -185,9 +185,9 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>How it helps</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Cost-share and planting grants</td><td>Reduce establishment costs</td><td>Do not cover the long wait before income</td></tr>
+<tr><td>Cost share and planting grants</td><td>Reduce establishment costs</td><td>Do not cover the long wait before income</td></tr>
 <tr><td>Technical assistance and extension</td><td>Address knowledge gaps in design and management</td><td>Requires trained staff and sustained funding</td></tr>
-<tr><td>Ecosystem service payments</td><td>Reward public benefits that markets ignore</td><td>Measurement costs and uncertain long-term funding</td></tr>
+<tr><td>Ecosystem service payments</td><td>Reward public benefits that markets ignore</td><td>Measurement costs and uncertain long term funding</td></tr>
 <tr><td>Secure land tenure</td><td>Gives farmers confidence to invest in long-lived trees</td><td>Politically complex reforms</td></tr>
 <tr><td>Market development for tree products</td><td>Creates buyers for fruit, nuts and timber</td><td>Requires processing and supply chain investment</td></tr>
 </tbody>
@@ -210,20 +210,20 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Agroforestry: Optimization, Adaptation and Scaling</h2>
-<p>Agroforestry research spans plant ecophysiology, landscape ecology, economics and political ecology. Long system lifetimes, site-specific interactions and diverse management practices make it difficult to generalize. This lesson surveys modeling approaches, contested claims about climate benefits and the research agenda on adoption and scaling.</p>
+<p>Agroforestry research spans plant ecophysiology, landscape ecology, economics and political ecology. Long system lifetimes, site specific interactions and diverse management practices make it difficult to generalize. This lesson surveys modeling approaches, contested claims about climate benefits and the research agenda on adoption and scaling.</p>
 
 <h3>Modeling Approaches</h3>
 <ul>
-<li><strong>Process-based models:</strong> simulations that represent light capture, water use and growth of trees and crops from physiological principles</li>
+<li><strong>Process based models:</strong> simulations that represent light capture, water use and growth of trees and crops from physiological principles</li>
 <li><strong>Light interception modeling:</strong> methods that estimate how canopy structure distributes radiation among layers over a day and season</li>
 <li><strong>Bioeconomic models:</strong> models coupling biophysical growth with farm economics to evaluate management choices</li>
 <li><strong>Species distribution modeling:</strong> statistical models projecting where species will be climatically suitable under future scenarios</li>
 <li><strong>Adoption models:</strong> analyses of the household, institutional and market factors that predict whether farmers take up a practice</li>
-<li><strong>Long-term field trials:</strong> experiments maintained for many years to capture tree maturation and system succession</li>
+<li><strong>Long term field trials:</strong> experiments maintained for many years to capture tree maturation and system succession</li>
 </ul>
 
 <h3>Optimization Under Complexity</h3>
-<p>Optimizing an agroforestry design means choosing species combinations, spacing, row orientation and management to meet multiple objectives such as yield, income, carbon and biodiversity. Process-based models can explore designs that would take decades to test in the field, but they require parameters for many species that are poorly characterized, particularly underutilized and indigenous trees. Calibration is often based on a small number of sites, raising questions about transferability.</p>
+<p>Optimizing an agroforestry design means choosing species combinations, spacing, row orientation and management to meet multiple objectives such as yield, income, carbon and biodiversity. Process based models can explore designs that would take decades to test in the field, but they require parameters for many species that are poorly characterized, particularly underutilized and indigenous trees. Calibration is often based on a small number of sites, raising questions about transferability.</p>
 
 <h3>Climate Adaptation and Mitigation</h3>
 <p>Agroforestry is proposed as both mitigation and adaptation. Tree cover can buffer crops against heat and drought through shading and microclimate effects, but under severe water limitation, competition for soil water may intensify. Sequestration estimates are highly variable, and soil carbon changes are slow, spatially heterogeneous and costly to measure. Researchers also debate how to account for carbon in harvested wood products and how to compare agroforestry with alternatives such as natural regeneration.</p>
@@ -240,19 +240,19 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Scaling Barriers and Political Ecology</h3>
-<p>Adoption research identifies recurring barriers: insecure tenure, limited access to quality planting material, knowledge gaps, credit constraints, labor demands and weak markets for tree products. Political ecology adds attention to power: large tree-planting initiatives may override local land uses, favor commercial species over local food trees, or shift control of land toward outside actors. Research that centers farmer knowledge and Indigenous land stewardship often reveals long-standing agroforestry systems that formal statistics overlook.</p>
+<p>Adoption research identifies recurring barriers: insecure tenure, limited access to quality planting material, knowledge gaps, credit constraints, labor demands and weak markets for tree products. Political ecology adds attention to power: large tree planting initiatives may override local land uses, favor commercial species over local food trees, or shift control of land toward outside actors. Research that centers farmer knowledge and Indigenous land stewardship often reveals long standing agroforestry systems that formal statistics overlook.</p>
 
 <h3>Measurement Challenges</h3>
-<p>Remote sensing increasingly maps tree cover on farms, but distinguishing agroforestry from other tree cover and detecting small or young trees remains difficult. Ground measurement of yields in diverse, multi-product systems is labor-intensive, and standard agricultural statistics often record only the dominant crop.</p>
+<p>Remote sensing increasingly maps tree cover on farms, but distinguishing agroforestry from other tree cover and detecting small or young trees remains difficult. Ground measurement of yields in diverse, multiproduct systems is labor intensive, and standard agricultural statistics often record only the dominant crop.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Parameterizing process models for underutilized and indigenous tree species.</li>
-<li>Long-term trials capturing full system succession under changing climates.</li>
-<li>Robust, low-cost methods for measuring carbon and yields in diverse systems.</li>
+<li>Long term trials capturing full system succession under changing climates.</li>
+<li>Robust, low cost methods for measuring carbon and yields in diverse systems.</li>
 <li>Comparative studies of finance models and their equity outcomes.</li>
-<li>Participatory research co-designed with farmers and Indigenous communities.</li>
-<li>Landscape-scale analysis of biodiversity and water effects of agroforestry expansion.</li>
+<li>Participatory research codesigned with farmers and Indigenous communities.</li>
+<li>Landscape scale analysis of biodiversity and water effects of agroforestry expansion.</li>
 </ol>
 `,
       },
@@ -320,25 +320,25 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'How do fallen leaves help a food forest?',
         MIDDLE_SCHOOL: 'What is a perennial plant?',
-        HIGH_SCHOOL: 'Which is a well-known example of multistory cropping in the tropics?',
-        UNDERGRADUATE: 'What happens to light-demanding crops as tree canopies close over time?',
+        HIGH_SCHOOL: 'Which is a well known example of multistory cropping in the tropics?',
+        UNDERGRADUATE: 'What happens to light demanding crops as tree canopies close over time?',
         GRADUATE: 'Why can secure tree tenure encourage agroforestry?',
         PHD: 'Why is it hard to measure yields in diverse food forests?',
       },
       options: {
         ELEMENTARY: ['They make the trees fall over', 'They turn the soil into rock', 'They break down into rich soil', 'They scare the bees away'],
         MIDDLE_SCHOOL: ['A plant that dies after one season', 'A plant made of plastic', 'A plant that lives for many years', 'A plant that grows only underwater'],
-        HIGH_SCHOOL: ['Wheat grown alone on open plains', 'Corn grown under bright lights indoors', 'Shade-grown coffee and cacao under taller trees', 'Rice grown in desert sand'],
+        HIGH_SCHOOL: ['Wheat grown alone on open plains', 'Corn grown under bright lights indoors', 'Shade grown coffee and cacao under taller trees', 'Rice grown in desert sand'],
         UNDERGRADUATE: ['They always grow faster', 'They are unaffected', 'They tend to decline as shade increases', 'They turn into trees'],
         GRADUATE: ['It makes trees grow faster', 'It removes the need for seedlings', 'It gives farmers confidence to invest in long-lived trees', 'It guarantees carbon payments'],
-        PHD: ['There is nothing to harvest', 'Yields are always identical', 'Many products and standard statistics recording only one crop make it labor-intensive', 'Food forests are never studied'],
+        PHD: ['There is nothing to harvest', 'Yields are always identical', 'Many products and standard statistics recording only one crop make it labor intensive', 'Food forests are never studied'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'Fallen leaves rot and become rich soil that feeds the plants.',
         MIDDLE_SCHOOL: 'Perennials, like fruit trees, live and produce for many years.',
         HIGH_SCHOOL: 'Coffee and cacao grown under taller trees are classic tropical multistory systems.',
-        UNDERGRADUATE: 'As trees mature and shade increases, designers shift to shade-tolerant crops or prune trees.',
+        UNDERGRADUATE: 'As trees mature and shade increases, designers shift to shade tolerant crops or prune trees.',
         GRADUATE: 'People who know they can use and harvest the trees later are more willing to plant them now.',
         PHD: 'Multi-product systems need detailed measurement, and official statistics often miss minor products.',
       },
@@ -348,7 +348,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which layer of a food forest has strawberries and herbs?',
         MIDDLE_SCHOOL: 'How do tree roots help farms?',
-        HIGH_SCHOOL: 'What is a main trade-off of alley cropping?',
+        HIGH_SCHOOL: 'What is a main trade off of alley cropping?',
         UNDERGRADUATE: 'What is facilitation in plant ecology?',
         GRADUATE: 'Why can subsidy and insurance programs discourage agroforestry?',
         PHD: 'What concern does political ecology raise about large tree-planting initiatives?',

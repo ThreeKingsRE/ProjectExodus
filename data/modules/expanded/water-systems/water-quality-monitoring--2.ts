@@ -11,7 +11,7 @@ const expansion: ModuleExpansion = {
     MIDDLE_SCHOOL: 'How community volunteers test local water, record results and help protect streams and taps.',
     HIGH_SCHOOL: 'Running a community water monitoring project: what to test, how to get reliable data and how to act on it.',
     UNDERGRADUATE: 'Citizen science for water quality: methods, quality assurance, data sharing and influence on management.',
-    GRADUATE: 'Community-based water monitoring: data quality frameworks, integration with agencies and environmental justice.',
+    GRADUATE: 'Community based water monitoring: data quality frameworks, integration with agencies and environmental justice.',
     PHD: 'Research on participatory water monitoring: data validity, low-cost sensing, knowledge co-production and power.',
   },
   lessons: [
@@ -21,7 +21,7 @@ const expansion: ModuleExpansion = {
       content: {
         ELEMENTARY: `
 <h2>Be a Water Detective</h2>
-<p>Is the stream behind your school healthy? Is the water from your tap clean? You do not have to be a grown-up scientist to find out. Kids, families and neighbours all over the world test their local water and share what they learn. They are called community scientists, and they help keep rivers and drinking water safe.</p>
+<p>Is the stream behind your school healthy? Is the water from your tap clean? You do not have to be a grown up scientist to find out. Kids, families and neighbours all over the world test their local water and share what they learn. They are called community scientists, and they help keep rivers and drinking water safe.</p>
 
 <h3>What Water Detectives Look For</h3>
 <p>Water detectives use simple test strips that change colour when dipped in water. One colour shows if the water is too sour or too soapy. Another shows if there is too much fertiliser, which can make slimy green algae grow. They also measure the water's temperature, because fish like cool water.</p>
@@ -37,7 +37,7 @@ const expansion: ModuleExpansion = {
 <p>Some tiny water bugs, like mayfly and stonefly babies, only live in clean water. If you scoop them up in a net, it is a good sign the stream is healthy! If you only find bugs that can handle dirty water, the stream may need help.</p>
 
 <h3>Sharing What You Find</h3>
-<p>Water detectives write down their results and share them online or with the town. If something looks wrong, grown-ups can check it and fix the problem. Your notes help protect the water for fish, birds and people.</p>
+<p>Water detectives write down their results and share them online or with the town. If something looks wrong, grown ups can check it and fix the problem. Your notes help protect the water for fish, birds and people.</p>
 `,
         MIDDLE_SCHOOL: `
 <h2>Citizen Scientists and Local Water</h2>
@@ -62,7 +62,7 @@ const expansion: ModuleExpansion = {
 `,
         HIGH_SCHOOL: `
 <h2>Running a Community Water Monitoring Project</h2>
-<p>Water quality changes with every rainstorm, season and new development upstream. Professional monitoring networks sample only a fraction of waterways, often infrequently. Community-based monitoring, where trained volunteers collect water data, fills those gaps. Done well, it produces credible information that agencies use, and it builds local stewardship. This chapter walks through designing and running such a project.</p>
+<p>Water quality changes with every rainstorm, season and new development upstream. Professional monitoring networks sample only a fraction of waterways, often infrequently. Community based monitoring, where trained volunteers collect water data, fills those gaps. Done well, it produces credible information that agencies use, and it builds local stewardship. This chapter walks through designing and running such a project.</p>
 
 <h3>1. Ask a Clear Question</h3>
 <p>Good projects start with a purpose: Is our creek safe for swimming after storms? Is road salt raising salinity? Are farm nutrients reaching the lake? The question determines what to measure, where and how often. For swimming safety, weekly E. coli samples near beaches matter; for road salt, conductivity measured in winter and spring is key.</p>
@@ -81,14 +81,14 @@ const expansion: ModuleExpansion = {
 <p>Volunteers sample at fixed sites on a schedule and upload results to shared databases. Over time, baseline data reveal normal patterns, so unusual readings stand out. Graphs and maps help communities see trends, such as bacteria spiking after heavy rain.</p>
 
 <h3>4. Turn Data Into Action</h3>
-<p>Results can prompt follow-up testing by agencies, repairs to sewers or septic systems, changes to road-salting practices or new riverside buffers. Community monitoring has also documented contamination in drinking water, including lead in older homes, leading to pipe replacement. The key is building relationships with agencies before problems arise, so data are welcomed rather than dismissed.</p>
+<p>Results can prompt follow up testing by agencies, repairs to sewers or septic systems, changes to road salting practices or new riverside buffers. Community monitoring has also documented contamination in drinking water, including lead in older homes, leading to pipe replacement. The key is building relationships with agencies before problems arise, so data are welcomed rather than dismissed.</p>
 `,
         UNDERGRADUATE: `
 <h2>Citizen Science for Water Quality</h2>
 <p>Volunteer water monitoring has a long history, from lake clarity measurements to stream bug surveys, and it has expanded with cheaper sensors, smartphone apps and open data platforms. Citizen science can extend spatial and temporal coverage, detect episodic pollution and engage communities in watershed management. Its value depends on fitness for purpose: data must meet quality standards appropriate to how they will be used. This chapter covers methods, quality assurance, data management and pathways to management influence.</p>
 
 <h3>Methods and Parameters</h3>
-<p>Volunteer programmes typically measure physical parameters (temperature, turbidity, conductivity), chemical parameters (pH, dissolved oxygen, nitrate, phosphate, chloride) and biological indicators. Macroinvertebrate indices such as EPT richness (mayflies, stoneflies and caddisflies) integrate conditions over time and are robust to sampling timing. Bacterial monitoring uses culture-based methods for E. coli or enterococci. Low-cost electronic sensors now allow continuous logging of temperature and conductivity.</p>
+<p>Volunteer programmes typically measure physical parameters (temperature, turbidity, conductivity), chemical parameters (pH, dissolved oxygen, nitrate, phosphate, chloride) and biological indicators. Macroinvertebrate indices such as EPT richness (mayflies, stoneflies and caddisflies) integrate conditions over time and are robust to sampling timing. Bacterial monitoring uses culture based methods for E. coli or enterococci. Low cost electronic sensors now allow continuous logging of temperature and conductivity.</p>
 <ul>
 <li><strong>EPT richness:</strong> the number of mayfly, stonefly and caddisfly taxa, a common indicator of stream health</li>
 <li><strong>Data quality objective:</strong> a statement of the precision and accuracy required for an intended data use</li>
@@ -98,62 +98,62 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Quality Assurance and Tiered Data Use</h3>
-<p>Agencies often use tiered frameworks: lower tiers support education and awareness, middle tiers support screening and identifying problems for follow-up, and the highest tiers, with documented methods and quality control, can inform regulatory assessments. Precision is checked with duplicates, accuracy with standards and comparisons to professional labs, and contamination with field blanks.</p>
+<p>Agencies often use tiered frameworks: lower tiers support education and awareness, middle tiers support screening and identifying problems for follow up, and the highest tiers, with documented methods and quality control, can inform regulatory assessments. Precision is checked with duplicates, accuracy with standards and comparisons to professional labs, and contamination with field blanks.</p>
 
 <h3>Data Management</h3>
 <p>Standardised data formats, metadata on methods and location, and open platforms enable integration with agency databases. Without these, volunteer data remain in spreadsheets and have little influence. Recording site coordinates, sampling time, method and who collected each sample makes later analysis and quality review possible.</p>
 
 <h3>Influence on Management</h3>
-<p>Studies find volunteer data have contributed to impairment listings, total maximum daily load development, beach advisories and local land-use decisions, particularly where programmes partnered with agencies from the start. Barriers include agency scepticism, staff capacity to use data, and mismatches between volunteer monitoring and regulatory protocols. Formal agreements that specify data standards and intended uses help overcome these barriers.</p>
+<p>Studies find volunteer data have contributed to impairment listings, total maximum daily load development, beach advisories and local land use decisions, particularly where programmes partnered with agencies from the start. Barriers include agency scepticism, staff capacity to use data, and mismatches between volunteer monitoring and regulatory protocols. Formal agreements that specify data standards and intended uses help overcome these barriers.</p>
 `,
         GRADUATE: `
-<h2>Community-Based Water Monitoring</h2>
-<p>Community-based water monitoring (CBWM) ranges from agency-led volunteer programmes to community-driven initiatives that challenge official assessments. Its growth reflects gaps in government monitoring, technological change and demands for environmental justice. For practitioners and researchers, the central questions are how to ensure data quality, how to integrate community data into decision-making, and how monitoring can shift power in water governance. This chapter addresses each.</p>
+<h2>Community Based Water Monitoring</h2>
+<p>Community based water monitoring (CBWM) ranges from agency led volunteer programmes to community driven initiatives that challenge official assessments. Its growth reflects gaps in government monitoring, technological change and demands for environmental justice. For practitioners and researchers, the central questions are how to ensure data quality, how to integrate community data into decision making, and how monitoring can shift power in water governance. This chapter addresses each.</p>
 
 <h3>Models of Participation</h3>
-<p>Participation models range from contributory (volunteers collect data for agency-designed programmes), to collaborative (communities and agencies co-design questions and methods), to co-created and community-led monitoring that addresses residents' concerns, sometimes in opposition to official narratives. The model shapes which questions are asked, whose expertise counts and how results are used.</p>
+<p>Participation models range from contributory (volunteers collect data for agency designed programmes), to collaborative (communities and agencies codesign questions and methods), to cocreated and community led monitoring that addresses residents' concerns, sometimes in opposition to official narratives. The model shapes which questions are asked, whose expertise counts and how results are used.</p>
 <ul>
 <li><strong>Contributory model:</strong> volunteers collect data for projects designed by scientists or agencies</li>
-<li><strong>Co-created monitoring:</strong> community members and scientists design and run monitoring together</li>
+<li><strong>Cocreated monitoring:</strong> community members and scientists design and run monitoring together</li>
 <li><strong>Data sovereignty:</strong> the right of communities, including Indigenous peoples, to govern data about them and their lands</li>
 <li><strong>Environmental justice:</strong> fair treatment and meaningful involvement of all people in environmental decisions</li>
 <li><strong>Interoperability:</strong> the ability of data systems to exchange and use each other's data</li>
 </ul>
 
 <h3>Data Quality Frameworks</h3>
-<p>Data quality is not binary but fit for purpose. Quality assurance plans, standard operating procedures, training, calibration records and inter-comparison studies establish credibility. Statistical analyses comparing volunteer and professional data often show comparable accuracy for many parameters when protocols are followed, with greater variability for parameters requiring precise lab methods. Documenting uncertainty, rather than hiding it, increases trust.</p>
+<p>Data quality is not binary but fit for purpose. Quality assurance plans, standard operating procedures, training, calibration records and inter comparison studies establish credibility. Statistical analyses comparing volunteer and professional data often show comparable accuracy for many parameters when protocols are followed, with greater variability for parameters requiring precise lab methods. Documenting uncertainty, rather than hiding it, increases trust.</p>
 
 <h3>Integration With Agencies</h3>
-<p>Integration requires interoperable data systems, agreements on how data will be used, and agency capacity to act on new information. Successful examples include state programmes that accept qualifying volunteer data for water quality assessments, and early-warning networks for harmful algal blooms combining volunteer observations with satellite and sensor data.</p>
+<p>Integration requires interoperable data systems, agreements on how data will be used, and agency capacity to act on new information. Successful examples include state programmes that accept qualifying volunteer data for water quality assessments, and early warning networks for harmful algal blooms combining volunteer observations with satellite and sensor data.</p>
 
 <h3>Environmental Justice and Indigenous Data Sovereignty</h3>
-<p>Communities facing contamination, such as lead in drinking water or industrial pollution, have used independent monitoring to document problems and press for remedies. Indigenous-led monitoring programmes link water quality to cultural practices and rights, and assert data sovereignty over how information about their waters is collected, stored and shared. Respecting these principles, including consent and benefit sharing, is essential for ethical partnerships.</p>
+<p>Communities facing contamination, such as lead in drinking water or industrial pollution, have used independent monitoring to document problems and press for remedies. Indigenous led monitoring programmes link water quality to cultural practices and rights, and assert data sovereignty over how information about their waters is collected, stored and shared. Respecting these principles, including consent and benefit sharing, is essential for ethical partnerships.</p>
 
 <h3>Sustaining Programmes</h3>
 <p>Volunteer retention, stable funding, equipment maintenance and feedback showing how data are used are recurring challenges. Programmes that close the loop, showing volunteers how their work changed decisions, tend to last longer and recruit more widely. Partnerships with schools and universities can provide steady participants, equipment and analytical support.</p>
 `,
         PHD: `
 <h2>Research on Participatory Water Monitoring</h2>
-<p>Participatory monitoring sits at the intersection of environmental science, data science and the politics of knowledge. As low-cost sensors and digital platforms proliferate, research questions extend beyond whether volunteers can produce accurate data to how participatory data reshape environmental governance, what new forms of uncertainty and bias they introduce, and how knowledge co-production can be made equitable. This chapter surveys those frontiers.</p>
+<p>Participatory monitoring sits at the intersection of environmental science, data science and the politics of knowledge. As low cost sensors and digital platforms proliferate, research questions extend beyond whether volunteers can produce accurate data to how participatory data reshape environmental governance, what new forms of uncertainty and bias they introduce, and how knowledge coproduction can be made equitable. This chapter surveys those frontiers.</p>
 
 <h3>Data Validity and Bias</h3>
-<p>Validation studies compare volunteer and professional measurements, generally finding good agreement for robust parameters and protocols. Less studied are structural biases: monitoring sites cluster where volunteers live and have access, sampling times reflect volunteer availability, and programmes are more common in wealthier, often whiter, communities. These patterns can bias regional assessments and may reproduce inequities in where problems are detected. Statistical approaches including spatial weighting, occupancy models and integration with probabilistic agency surveys aim to correct for non-random sampling.</p>
+<p>Validation studies compare volunteer and professional measurements, generally finding good agreement for robust parameters and protocols. Less studied are structural biases: monitoring sites cluster where volunteers live and have access, sampling times reflect volunteer availability, and programmes are more common in wealthier, often whiter, communities. These patterns can bias regional assessments and may reproduce inequities in where problems are detected. Statistical approaches including spatial weighting, occupancy models and integration with probabilistic agency surveys aim to correct for nonrandom sampling.</p>
 <ul>
 <li><strong>Sampling bias:</strong> systematic error arising when sampled sites or times do not represent the population of interest</li>
-<li><strong>Low-cost sensor:</strong> an inexpensive electronic instrument for continuous measurement, often with higher uncertainty</li>
-<li><strong>Knowledge co-production:</strong> collaborative generation of knowledge by scientists and non-scientists</li>
+<li><strong>Low cost sensor:</strong> an inexpensive electronic instrument for continuous measurement, often with higher uncertainty</li>
+<li><strong>Knowledge coproduction:</strong> collaborative generation of knowledge by scientists and non-scientists</li>
 <li><strong>Epistemic justice:</strong> fairness in whose knowledge is recognised as credible and authoritative</li>
 <li><strong>Sensor drift:</strong> gradual change in a sensor's readings over time that is not caused by real changes</li>
 </ul>
 
-<h3>Low-Cost Sensing and Data Infrastructure</h3>
-<p>Low-cost sensors for conductivity, temperature, turbidity and even nutrients enable dense, continuous networks. Challenges include calibration, sensor drift, biofouling and data management at scale. Research develops automated quality control, machine-learning correction using co-located reference instruments, and interoperable standards. Questions remain about how to communicate uncertainty from such networks to decision-makers and the public.</p>
+<h3>Low Cost Sensing and Data Infrastructure</h3>
+<p>Low cost sensors for conductivity, temperature, turbidity and even nutrients enable dense, continuous networks. Challenges include calibration, sensor drift, biofouling and data management at scale. Research develops automated quality control, machine learning correction using colocated reference instruments, and interoperable standards. Questions remain about how to communicate uncertainty from such networks to decision makers and the public.</p>
 
-<h3>Knowledge Co-Production and Power</h3>
-<p>Science and technology studies examine how community monitoring can contest official knowledge, as in cases of drinking water contamination where residents' data were initially dismissed. Concepts such as epistemic justice and civic science frame research on whose observations count, how credibility is negotiated and how monitoring changes relationships between communities and agencies. Indigenous-led monitoring raises questions about integrating Indigenous knowledge systems and respecting data sovereignty.</p>
+<h3>Knowledge Co Production and Power</h3>
+<p>Science and technology studies examine how community monitoring can contest official knowledge, as in cases of drinking water contamination where residents' data were initially dismissed. Concepts such as epistemic justice and civic science frame research on whose observations count, how credibility is negotiated and how monitoring changes relationships between communities and agencies. Indigenous led monitoring raises questions about integrating Indigenous knowledge systems and respecting data sovereignty.</p>
 
 <h3>Impact Evaluation</h3>
-<p>Evidence on outcomes, such as policy changes, pollution reductions or improved compliance, is largely case-based. Systematic comparative studies and theory-based evaluation approaches are needed to understand the conditions under which participatory monitoring influences decisions and environmental outcomes.</p>
+<p>Evidence on outcomes, such as policy changes, pollution reductions or improved compliance, is largely case based. Systematic comparative studies and theory based evaluation approaches are needed to understand the conditions under which participatory monitoring influences decisions and environmental outcomes.</p>
 
 <h3>Future Directions</h3>
 <p>Combining participatory data with remote sensing, agency monitoring and modelling in data assimilation frameworks could improve estimates of water quality across space and time. Doing so in ways that preserve community ownership and benefit sharing is both a technical and an ethical research challenge. Governance arrangements specifying who can access, interpret and publish integrated datasets will shape whether these systems empower communities or simply extract their observations.</p>
@@ -241,7 +241,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A sample is a little bit of water collected to test.',
         MIDDLE_SCHOOL: 'Turbidity measures how cloudy water is.',
         HIGH_SCHOOL: 'A chain of custody tracks a sample so it is handled correctly.',
-        UNDERGRADUATE: 'High-tier data with documented quality control can inform regulatory assessments.',
+        UNDERGRADUATE: 'High tier data with documented quality control can inform regulatory assessments.',
         GRADUATE: 'Feedback showing impact keeps volunteers engaged.',
         PHD: 'Epistemic justice concerns whose knowledge is treated as credible.',
       },
@@ -266,7 +266,7 @@ const expansion: ModuleExpansion = {
       },
       correctIndex: 2,
       explanation: {
-        ELEMENTARY: 'Writing down and sharing results helps grown-ups check and fix problems.',
+        ELEMENTARY: 'Writing down and sharing results helps grown ups check and fix problems.',
         MIDDLE_SCHOOL: 'Comparisons with a lab show whether volunteer data can be trusted.',
         HIGH_SCHOOL: 'Knowing normal conditions makes unusual readings stand out.',
         UNDERGRADUATE: 'A data quality objective states how precise and accurate data must be for a use.',
@@ -289,8 +289,8 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A scale showing how acidic or basic water is', 'A type of fish', 'Water speed', 'A kind of algae'],
         HIGH_SCHOOL: ['So data are welcomed rather than dismissed', 'To avoid sharing data', 'Agencies require payment', 'It is not useful'],
         UNDERGRADUATE: ['They enable integration with agency databases', 'They make data secret', 'They replace sampling', 'They are only decorative'],
-        GRADUATE: ['Early-warning networks for harmful algal blooms', 'Paper notebooks only', 'Ignoring satellites', 'Single annual samples'],
-        PHD: ['Largely case-based, needing systematic comparative studies', 'Fully settled by large trials', 'Non-existent', 'Only about fish'],
+        GRADUATE: ['Early warning networks for harmful algal blooms', 'Paper notebooks only', 'Ignoring satellites', 'Single annual samples'],
+        PHD: ['Largely case based, needing systematic comparative studies', 'Fully settled by large trials', 'Non-existent', 'Only about fish'],
       },
       correctIndex: 0,
       explanation: {
@@ -298,7 +298,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'pH shows how acidic or basic water is.',
         HIGH_SCHOOL: 'Existing relationships help agencies trust and act on community data.',
         UNDERGRADUATE: 'Standard formats and metadata let volunteer data join agency systems.',
-        GRADUATE: 'Algal bloom early-warning networks combine volunteer, satellite and sensor data.',
+        GRADUATE: 'Algal bloom early warning networks combine volunteer, satellite and sensor data.',
         PHD: 'Evidence on outcomes is mostly case studies, so systematic research is needed.',
       },
     },

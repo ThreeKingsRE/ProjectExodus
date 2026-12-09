@@ -16,7 +16,7 @@ This lesson builds the framework step by step. You will see how push and pull co
 
     sections: [
       {
-        title: 'The Push-Pull Framework',
+        title: 'The Push Pull Framework',
         content: `Every exit decision involves two sets of forces:
 
 **Push Factors**: Conditions within the current system that make staying difficult, painful, or impossible. These are the "away from" motivations.
@@ -123,7 +123,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
       'Both forces fall into economic, environmental, social, political, and existential categories',
       'Exit occurs when push plus pull exceeds inertia plus barriers',
       'Effective Exodology addresses both forces strategically',
-      'The push-pull idea comes from migration studies, where Everett S. Lee distinguished origin factors, destination factors, intervening obstacles and personal factors',
+      'The push pull idea comes from migration studies, where Everett S. Lee distinguished origin factors, destination factors, intervening obstacles and personal factors',
       'Pull factors are often overestimated because people know their current system better than its alternatives',
       'The threshold formula is a thinking aid, not a calculation, and voice or reform may be better than exit'
     ],
@@ -134,7 +134,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
         title: 'Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States',
         year: 1970,
         publisher: 'Harvard University Press',
-        relevance: 'Sets out exit and voice as the two main responses to decline and shows how loyalty delays exit, a companion lens to push-pull analysis.',
+        relevance: 'Sets out exit and voice as the two main responses to decline and shows how loyalty delays exit, a companion lens to push pull analysis.',
         url: 'https://openlibrary.org/works/OL2745855W'
       },
       {
@@ -167,7 +167,7 @@ With these cautions in place, the push-pull framework becomes a practical tool f
     'Apply the push-pull framework to exit analysis',
     'Categorize exit motivations by type',
     'Calculate exit threshold factors',
-    'Use push-pull analysis in practice',
+    'Use push pull analysis in practice',
     'Describe the four groups of factors in Everett S. Lee\'s theory of migration and how they map onto system exit',
     'Explain why the threshold formula is a heuristic and when voice may be preferable to exit'
   ],

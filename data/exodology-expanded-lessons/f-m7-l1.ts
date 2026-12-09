@@ -101,7 +101,7 @@ A practical approach follows the logic of a **soft exodus**:
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High-Risk Technologies',
+        title: 'Normal Accidents: Living with High Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains why tightly coupled, complex technological systems are prone to cascading failures, a frame that applies directly to power grids.',

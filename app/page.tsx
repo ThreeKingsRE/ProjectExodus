@@ -67,7 +67,7 @@ export default function Home() {
     {
       number: 8,
       title: 'EQUITY',
-      description: 'Everyone gets their fair share in Justice. Avoid over-extraction and prioritize long-term balance over short-term gain. Do not steal from the Soil, the Worker, or Future Generations.',
+      description: 'Everyone gets their fair share in Justice. Avoid over extraction and prioritize long term balance over short term gain. Do not steal from the Soil, the Worker, or Future Generations.',
       iconName: 'Scale',
       color: '#357777'
     },

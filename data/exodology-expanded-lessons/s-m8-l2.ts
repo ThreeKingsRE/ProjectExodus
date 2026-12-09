@@ -116,7 +116,7 @@ For exits, evolution matters because the conditions that justified the exit will
     { term: 'Redundancy', definition: 'Having more than one way to meet each essential need, so that one failure does not stop the function.' },
     { term: 'Modularity', definition: 'Building a system from loosely connected parts so that one part can fail without causing the whole to collapse.' },
     { term: 'Institutional Memory', definition: 'The knowledge an organization keeps over time through documentation, culture and ritual.' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' }
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' }
   ]
 }
 

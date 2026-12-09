@@ -106,7 +106,7 @@ If you are working with a hypothetical or composite case, the same honesty appli
 
     keyTakeaways: [
       'Context comes before strategy because path dependence shapes what transitions are possible',
-      'Strategic dependency maps identify critical functions, critical nodes, exit friction, lock-in and existing parallel systems',
+      'Strategic dependency maps identify critical functions, critical nodes, exit friction, lock in and existing parallel systems',
       'Combine documentary, quantitative, stakeholder and observational evidence, and triangulate important claims',
       'Comparable cases discipline your thinking when you name both their similarities and their limits',
       'Research ethics and an evidence log keep your plan honest and trustworthy to those affected'
@@ -118,7 +118,7 @@ If you are working with a hypothetical or composite case, the same honesty appli
         title: 'Making Social Science Matter: Why Social Inquiry Fails and How It Can Succeed Again',
         year: 2001,
         publisher: 'Cambridge University Press',
-        relevance: 'Argues for context-dependent, case-based social research focused on values and power, the kind of inquiry a transition plan requires.',
+        relevance: 'Argues for context dependent, case based social research focused on values and power, the kind of inquiry a transition plan requires.',
         url: 'https://en.wikipedia.org/wiki/Making_Social_Science_Matter'
       },
       {
@@ -126,14 +126,14 @@ If you are working with a hypothetical or composite case, the same honesty appli
         title: 'Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed',
         year: 1998,
         publisher: 'Yale University Press',
-        relevance: 'Shows how large-scale plans fail when they ignore local, practical knowledge, a warning for any strategic plan built only on institutional sources.',
+        relevance: 'Shows how large scale plans fail when they ignore local, practical knowledge, a warning for any strategic plan built only on institutional sources.',
         url: 'https://en.wikipedia.org/wiki/Seeing_Like_a_State'
       }
     ]
   },
   learningObjectives: [
     'Explain why historical context and path dependence must be researched before designing a transition strategy',
-    'Construct a strategic-scale dependency map that identifies critical functions, critical nodes, exit friction and lock-in',
+    'Construct a strategic scale dependency map that identifies critical functions, critical nodes, exit friction and lock in',
     'Select and triangulate documentary, quantitative, stakeholder and observational evidence',
     'Analyze comparable cases by identifying both transferable lessons and limits of generalization',
     'Apply the ethics guidelines to research involving affected communities'

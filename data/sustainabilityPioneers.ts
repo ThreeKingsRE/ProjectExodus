@@ -17,10 +17,10 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     birthYear: 1928,
     deathYear: 2016,
     nationality: 'Australian',
-    shortBio: 'Bill Mollison co-developed the concept of permaculture with David Holmgren, creating a sustainable design system that mimics natural ecosystems.',
+    shortBio: 'Bill Mollison codeveloped the concept of permaculture with David Holmgren, creating a sustainable design system that mimics natural ecosystems.',
     fullBio: 'Bill Mollison was an Australian researcher, author, scientist, teacher, and biologist. He is considered the father of permaculture, a term he coined with David Holmgren in 1978. Mollison spent years observing natural systems in the Tasmanian wilderness, which inspired his revolutionary approach to sustainable agriculture and design. He founded the Permaculture Institute and trained thousands of designers worldwide.',
     contributions: [
-      'Co-developed permaculture design principles',
+      'Codeveloped permaculture design principles',
       'Founded the Permaculture Institute',
       'Authored "Permaculture: A Designers\' Manual"',
       'Established the permaculture diploma system',
@@ -32,14 +32,14 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
   {
     id: 'david-holmgren',
     name: 'David Holmgren',
-    title: 'Co-originator of Permaculture',
+    title: 'Cooriginator of Permaculture',
     portrait: '/images/pioneers/david-holmgren.jpg',
     birthYear: 1955,
     nationality: 'Australian',
-    shortBio: 'David Holmgren co-originated the permaculture concept and developed its ethical and design principles.',
-    fullBio: 'David Holmgren is an Australian environmental designer, ecological educator and writer. As a young student, he co-developed the permaculture concept with Bill Mollison in the 1970s. He later refined the 12 permaculture principles that guide sustainable design worldwide. His property Melliodora is a demonstration of permaculture principles in practice.',
+    shortBio: 'David Holmgren cooriginated the permaculture concept and developed its ethical and design principles.',
+    fullBio: 'David Holmgren is an Australian environmental designer, ecological educator and writer. As a young student, he codeveloped the permaculture concept with Bill Mollison in the 1970s. He later refined the 12 permaculture principles that guide sustainable design worldwide. His property Melliodora is a demonstration of permaculture principles in practice.',
     contributions: [
-      'Co-originated permaculture with Bill Mollison',
+      'Cooriginated permaculture with Bill Mollison',
       'Developed the 12 Permaculture Design Principles',
       'Authored "Permaculture: Principles & Pathways Beyond Sustainability"',
       'Created the Melliodora permaculture demonstration site',
@@ -56,12 +56,12 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     birthYear: 1913,
     deathYear: 2008,
     nationality: 'Japanese',
-    shortBio: 'Masanobu Fukuoka developed the revolutionary "do-nothing" farming method that works with nature rather than against it.',
-    fullBio: 'Masanobu Fukuoka was a Japanese farmer and philosopher who developed a radical yet simple organic method of growing grain called natural farming. His approach, sometimes called "do-nothing farming," involves minimal human interference with natural processes. His book "The One-Straw Revolution" influenced sustainable agriculture movements worldwide.',
+    shortBio: 'Masanobu Fukuoka developed the revolutionary "do nothing" farming method that works with nature rather than against it.',
+    fullBio: 'Masanobu Fukuoka was a Japanese farmer and philosopher who developed a radical yet simple organic method of growing grain called natural farming. His approach, sometimes called "do nothing farming," involves minimal human interference with natural processes. His book "The One Straw Revolution" influenced sustainable agriculture movements worldwide.',
     contributions: [
       'Developed natural farming method (no tillage, no fertilizer, no pesticides)',
       'Pioneered seed ball technique for reforestation',
-      'Authored "The One-Straw Revolution"',
+      'Authored "The One Straw Revolution"',
       'Influenced organic and regenerative agriculture globally',
       'Demonstrated grain yields comparable to modern methods without chemicals'
     ],
@@ -95,8 +95,8 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     portrait: '/images/pioneers/allan-savory.jpg',
     birthYear: 1935,
     nationality: 'Zimbabwean',
-    shortBio: 'Allan Savory developed Holistic Management, a systems-thinking approach that uses planned grazing to regenerate grasslands and sequester carbon.',
-    fullBio: 'Allan Savory is a Zimbabwean ecologist, livestock farmer, and president of the Savory Institute. He developed Holistic Management, a decision-making framework and land management approach that can reverse desertification while addressing global challenges such as climate change, food security, and social instability.',
+    shortBio: 'Allan Savory developed Holistic Management, a systems thinking approach that uses planned grazing to regenerate grasslands and sequester carbon.',
+    fullBio: 'Allan Savory is a Zimbabwean ecologist, livestock farmer, and president of the Savory Institute. He developed Holistic Management, a decision making framework and land management approach that can reverse desertification while addressing global challenges such as climate change, food security, and social instability.',
     contributions: [
       'Developed Holistic Management framework',
       'Founded the Savory Institute',
@@ -119,7 +119,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     birthYear: 1944,
     deathYear: 2010,
     nationality: 'German',
-    shortBio: 'Hermann Scheer was the driving force behind Germany\'s renewable energy revolution and the architect of feed-in tariff policies adopted worldwide.',
+    shortBio: 'Hermann Scheer was the driving force behind Germany\'s renewable energy revolution and the architect of feed in tariff policies adopted worldwide.',
     fullBio: 'Hermann Scheer was a German politician and one of the most influential advocates for solar energy. He served in the German Bundestag and was instrumental in passing Germany\'s Renewable Energy Act. His work made Germany a world leader in solar power and influenced renewable energy policies globally.',
     contributions: [
       'Architect of Germany\'s Renewable Energy Act',
@@ -145,7 +145,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Coined "negawatts" concept for energy efficiency',
       'Authored "Soft Energy Paths" and "Reinventing Fire"',
       'Consulted for governments and Fortune 500 companies',
-      'Designed ultra-efficient buildings and vehicles'
+      'Designed ultra efficient buildings and vehicles'
     ],
     relatedTopics: ['renewable-energy', 'energy-efficiency', 'green-building'],
     learnMoreUrl: 'https://rmi.org/'
@@ -161,14 +161,14 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     portrait: '/images/pioneers/bea-johnson.jpg',
     birthYear: 1974,
     nationality: 'French-American',
-    shortBio: 'Bea Johnson popularized the zero-waste lifestyle, demonstrating that a family of four can fit a year\'s worth of trash in a small jar.',
-    fullBio: 'Bea Johnson is a French-American author, speaker, and zero-waste advocate. She started her family\'s zero-waste journey in 2008 and documented it on her blog and in her book "Zero Waste Home." Her practical approach has inspired millions to reduce their waste and live more sustainably.',
+    shortBio: 'Bea Johnson popularized the zero waste lifestyle, demonstrating that a family of four can fit a year\'s worth of trash in a small jar.',
+    fullBio: 'Bea Johnson is a French American author, speaker, and zero waste advocate. She started her family\'s zero waste journey in 2008 and documented it on her blog and in her book "Zero Waste Home." Her practical approach has inspired millions to reduce their waste and live more sustainably.',
     contributions: [
-      'Pioneered the zero-waste home movement',
+      'Pioneered the zero waste home movement',
       'Authored "Zero Waste Home" (translated into 30+ languages)',
       'Created the 5Rs hierarchy: Refuse, Reduce, Reuse, Recycle, Rot',
       'Demonstrated a family can produce only a jar of trash per year',
-      'Inspired zero-waste shops and communities worldwide'
+      'Inspired zero waste shops and communities worldwide'
     ],
     relatedTopics: ['zero-waste', 'circular-economy', 'sustainable-living'],
     learnMoreUrl: 'https://zerowastehome.com/'
@@ -180,7 +180,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     portrait: '/images/pioneers/william-mcdonough.jpg',
     birthYear: 1951,
     nationality: 'American',
-    shortBio: 'William McDonough co-developed the Cradle to Cradle design framework, transforming how we think about products and waste.',
+    shortBio: 'William McDonough codeveloped the Cradle to Cradle design framework, transforming how we think about products and waste.',
     fullBio: 'William McDonough is an American architect and designer who, along with chemist Michael Braungart, developed the Cradle to Cradle design philosophy. This approach reimagines industry as a positive force, where products are designed to be fully recycled or safely returned to nature.',
     contributions: [
       'Co-developed Cradle to Cradle design framework',
@@ -208,7 +208,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     contributions: [
       'Founded Architecture 2030',
       'Authored "The Passive Solar Energy Book"',
-      'Created the 2030 Challenge for carbon-neutral buildings',
+      'Created the 2030 Challenge for carbon neutral buildings',
       'Influenced building codes and standards worldwide',
       'Pioneered passive solar design principles'
     ],
@@ -270,7 +270,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
       'Leads Centre for Science and Environment',
       'Revived traditional johads (water harvesting structures)',
       'Authored reports on water democracy and climate justice',
-      'Advocated for community-based water management',
+      'Advocated for community based water management',
       'Received Stockholm Water Prize'
     ],
     relatedTopics: ['water-systems', 'environmental-justice', 'traditional-knowledge'],
@@ -290,7 +290,7 @@ export const SUSTAINABILITY_PIONEERS: Founder[] = [
     shortBio: 'Vandana Shiva champions seed freedom, biodiversity, and the rights of small farmers against corporate agriculture.',
     fullBio: 'Dr. Vandana Shiva is an Indian scholar, environmental activist, and food sovereignty advocate. She founded Navdanya, a network of seed keepers and organic producers, and has been a leading voice against GMO patents and corporate control of the food system. Her work connects ecological sustainability with social justice.',
     contributions: [
-      'Founded Navdanya seed-saving network',
+      'Founded Navdanya seed saving network',
       'Established 150+ community seed banks in India',
       'Authored "Staying Alive" and "Monocultures of the Mind"',
       'Led global campaigns against seed patents',

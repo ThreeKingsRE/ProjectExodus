@@ -13,7 +13,7 @@ const expansion: ModuleExpansion = {
 <p>Hi, I am Patch the Raccoon, and I love finding treasures! Lots of things that people throw away are not really finished. A torn shirt, a wobbly chair or an empty jar can still be useful. Today we will learn two super powers: <em>repairing</em> and <em>upcycling</em>.</p>
 
 <h3>Repairing: Making Things Work Again</h3>
-<p>When something breaks, we do not always need a new one. We can fix it! A grown-up can sew a button back on a coat. Glue can mend a cracked toy. A bike shop can patch a flat tire. Every time we fix something, we keep it out of the trash can for longer.</p>
+<p>When something breaks, we do not always need a new one. We can fix it! A grown up can sew a button back on a coat. Glue can mend a cracked toy. A bike shop can patch a flat tire. Every time we fix something, we keep it out of the trash can for longer.</p>
 <ul>
 <li><strong>Repair:</strong> fixing something that is broken so it works again</li>
 <li><strong>Mend:</strong> another word for fixing, often used for clothes with holes or rips</li>
@@ -33,7 +33,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Try It at Home</h3>
 <ol>
-<li>Ask a grown-up to show you how to sew on a button.</li>
+<li>Ask a grown up to show you how to sew on a button.</li>
 <li>Turn an empty jar into a pencil holder and decorate it.</li>
 <li>Make a puppet from a sock that lost its partner.</li>
 <li>Before throwing something away, ask: can it be fixed or turned into something new?</li>
@@ -102,7 +102,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Planned obsolescence:</strong> designing or managing products so they become outdated or stop working sooner than necessary</li>
 <li><strong>Repairability:</strong> how easily a product can be opened, diagnosed and fixed with available parts and tools</li>
 </ul>
-<p>Safety matters. Lithium-ion batteries can catch fire if punctured, and some appliances store dangerous electrical charge even when unplugged. Learn from guides and experienced people, and leave risky jobs to professionals.</p>
+<p>Safety matters. Lithium ion batteries can catch fire if punctured, and some appliances store dangerous electrical charge even when unplugged. Learn from guides and experienced people, and leave risky jobs to professionals.</p>
 
 <h3>Upcycling as Creative Design</h3>
 <p>Upcycling combines sustainability with design. Furniture makers rebuild pallets into shelves, fashion designers cut old garments into new ones, and artists turn scrap metal into sculpture. Good upcycling produces something people genuinely want to keep. Poor upcycling just delays the trip to the landfill, or uses so much glue and new material that it adds waste.</p>
@@ -119,9 +119,9 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Options for a Broken Phone</h3>
 <table>
-<thead><tr><th>Option</th><th>Environmental impact</th><th>Typical trade-off</th></tr></thead>
+<thead><tr><th>Option</th><th>Environmental impact</th><th>Typical trade off</th></tr></thead>
 <tbody>
-<tr><td>Self-repair with a kit</td><td>Lowest</td><td>Needs skill and patience; some risk of damage</td></tr>
+<tr><td>Self repair with a kit</td><td>Lowest</td><td>Needs skill and patience; some risk of damage</td></tr>
 <tr><td>Independent repair shop</td><td>Low</td><td>Depends on access to parts and information</td></tr>
 <tr><td>Manufacturer repair</td><td>Low</td><td>Can be slower or more expensive</td></tr>
 <tr><td>Replace with new phone</td><td>Highest</td><td>Convenient, but most impact comes from manufacturing</td></tr>
@@ -146,10 +146,10 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Why Longevity Matters Quantitatively</h3>
-<p>For products whose impact is concentrated in manufacturing, such as smartphones, laptops and clothing, the impact per year of use falls roughly in proportion to how long the product lasts. If a phone that would have been used for two years is repaired and used for four, its manufacturing burden is spread over twice as many years, roughly halving the annual share. For energy-using appliances, the picture is more nuanced: a very old, inefficient refrigerator may justify replacement because the use phase dominates.</p>
+<p>For products whose impact is concentrated in manufacturing, such as smartphones, laptops and clothing, the impact per year of use falls roughly in proportion to how long the product lasts. If a phone that would have been used for two years is repaired and used for four, its manufacturing burden is spread over twice as many years, roughly halving the annual share. For energy using appliances, the picture is more nuanced: a very old, inefficient refrigerator may justify replacement because the use phase dominates.</p>
 
 <h3>Economics of Repair</h3>
-<p>Repair is labor-intensive while manufacturing is highly automated. In high-wage economies, falling product prices and rising labor costs have pushed the repair cost ratio upward, making replacement look rational to consumers. Other barriers include:</p>
+<p>Repair is labor intensive while manufacturing is highly automated. In high wage economies, falling product prices and rising labor costs have pushed the repair cost ratio upward, making replacement look rational to consumers. Other barriers include:</p>
 <ul>
 <li>Limited supply or high prices of spare parts</li>
 <li>Restricted access to manuals and diagnostic software</li>
@@ -167,7 +167,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Modularity</td><td>Components can be swapped without replacing the whole product</td></tr>
 <tr><td>Diagnostics</td><td>Error codes and documentation help locate faults</td></tr>
 <tr><td>Parts availability</td><td>Spare parts are offered for years after sale</td></tr>
-<tr><td>Durable materials</td><td>Wear-prone parts are made robust or easily replaceable</td></tr>
+<tr><td>Durable materials</td><td>Wear prone parts are made robust or easily replaceable</td></tr>
 </tbody>
 </table>
 
@@ -180,17 +180,17 @@ const expansion: ModuleExpansion = {
 <li>Check whether those parts can be reached with common tools.</li>
 <li>Confirm spare parts and repair information are available and affordable.</li>
 <li>Estimate the repair cost ratio over the expected lifetime.</li>
-<li>Compare embodied and use-phase impacts to decide whether repair or efficient replacement is better.</li>
+<li>Compare embodied and use phase impacts to decide whether repair or efficient replacement is better.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Repair Cafes, the Maker Movement and Repairability Policy</h2>
-<p>At the graduate level, repair is analyzed as a socio-technical system involving communities, markets and regulation. Grassroots initiatives such as repair cafes and makerspaces build skills and social connection, while policy instruments try to reshape manufacturer incentives. This lesson examines how these pieces interact, how their effects can be evaluated, and who benefits.</p>
+<p>At the graduate level, repair is analyzed as a socio technical system involving communities, markets and regulation. Grassroots initiatives such as repair cafes and makerspaces build skills and social connection, while policy instruments try to reshape manufacturer incentives. This lesson examines how these pieces interact, how their effects can be evaluated, and who benefits.</p>
 
 <h3>Community Repair Initiatives</h3>
 <ul>
 <li><strong>Repair cafe:</strong> a recurring community event where volunteers with repair skills help visitors fix broken items, often for free or by donation</li>
-<li><strong>Makerspace:</strong> a shared workshop offering tools, equipment and skill-sharing for building, modifying and repairing objects</li>
+<li><strong>Makerspace:</strong> a shared workshop offering tools, equipment and skill sharing for building, modifying and repairing objects</li>
 <li><strong>Tool library:</strong> a lending service where members borrow tools rather than buying them</li>
 <li><strong>Independent repair sector:</strong> small businesses that fix products outside manufacturer networks and depend on access to parts and information</li>
 <li><strong>Repairability index:</strong> a score shown at the point of sale that rates how easy a product is to repair</li>
@@ -202,7 +202,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Mechanism</th><th>Limitations</th></tr></thead>
 <tbody>
-<tr><td>Ecodesign and right to repair rules</td><td>Require spare parts, information and repair-friendly design for set periods</td><td>Product-by-product rulemaking is slow; enforcement varies</td></tr>
+<tr><td>Ecodesign and right to repair rules</td><td>Require spare parts, information and repair friendly design for set periods</td><td>Product-by-product rulemaking is slow; enforcement varies</td></tr>
 <tr><td>Repairability labels</td><td>Inform purchasing and create reputational competition</td><td>Scores depend on methodology; consumers may weigh price more</td></tr>
 <tr><td>Reduced tax on repair services</td><td>Lowers the repair cost ratio</td><td>Fiscal cost; benefit may not fully pass to consumers</td></tr>
 <tr><td>Repair vouchers or bonuses</td><td>Directly subsidize repairs</td><td>Administrative burden; risk of price increases</td></tr>
@@ -211,10 +211,10 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Manufacturer Positions and Market Structure</h3>
-<p>Manufacturers argue that restricting repair protects safety, cybersecurity and intellectual property. Critics argue that restrictions also protect after-sales revenue and shorten replacement cycles. Policy design must weigh legitimate safety concerns, such as battery handling, against anticompetitive effects. Software locks and parts pairing have become central points of contention because they can disable functioning third-party parts.</p>
+<p>Manufacturers argue that restricting repair protects safety, cybersecurity and intellectual property. Critics argue that restrictions also protect after sales revenue and shorten replacement cycles. Policy design must weigh legitimate safety concerns, such as battery handling, against anticompetitive effects. Software locks and parts pairing have become central points of contention because they can disable functioning third party parts.</p>
 
 <h3>Equity and Labor</h3>
-<p>Affordable repair matters most for low-income households, rural communities far from authorized service centers and regions where informal repair economies are vital livelihoods. In many lower-income countries, extensive repair networks already keep phones and appliances in use for years. Policy should support these workers with access to parts and information rather than displacing them. Repair also offers local, skilled employment that is difficult to offshore.</p>
+<p>Affordable repair matters most for low income households, rural communities far from authorized service centers and regions where informal repair economies are vital livelihoods. In many lower income countries, extensive repair networks already keep phones and appliances in use for years. Policy should support these workers with access to parts and information rather than displacing them. Repair also offers local, skilled employment that is difficult to offshore.</p>
 
 <h3>Evaluating Repair Interventions</h3>
 <ol>
@@ -233,7 +233,7 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Maintenance and repair studies:</strong> scholarship that treats upkeep, rather than innovation, as the central activity sustaining technological systems</li>
 <li><strong>Tacit knowledge:</strong> practical know-how learned through doing and observation that is hard to write down in manuals</li>
-<li><strong>Socio-technical lock-in:</strong> the reinforcement of a dominant system by infrastructure, business models, norms and regulation</li>
+<li><strong>Socio technical lock in:</strong> the reinforcement of a dominant system by infrastructure, business models, norms and regulation</li>
 <li><strong>Product lifetime research:</strong> study of the technical, economic and behavioral factors that determine how long products remain in use</li>
 <li><strong>Repair ecologies:</strong> networks of repairers, parts suppliers, information sources and users that together make repair possible in a place</li>
 <li><strong>Consumer obsolescence:</strong> replacement driven by user perceptions and desires rather than product failure</li>
@@ -252,11 +252,11 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Skill Development and Knowledge Transfer</h3>
-<p>Repair competence depends heavily on tacit knowledge. Research examines how online video tutorials, community repair events and apprenticeships transmit skills, and whether digital documentation can substitute for in-person learning. A recurring finding is that confidence and social support matter alongside technical information. Researchers also study how gender, age and class shape who repairs and which kinds of repair are valued or made invisible.</p>
+<p>Repair competence depends heavily on tacit knowledge. Research examines how online video tutorials, community repair events and apprenticeships transmit skills, and whether digital documentation can substitute for in person learning. A recurring finding is that confidence and social support matter alongside technical information. Researchers also study how gender, age and class shape who repairs and which kinds of repair are valued or made invisible.</p>
 
 <h3>Contested Questions</h3>
 <ul>
-<li>Do repair interventions extend lifetimes enough to offset the use-phase efficiency gains of newer energy-using products?</li>
+<li>Do repair interventions extend lifetimes enough to offset the use phase efficiency gains of newer energy using products?</li>
 <li>How large are displacement and rebound effects when repair saves money?</li>
 <li>Are product lifetimes shortening, or is the evidence mixed across categories and regions?</li>
 <li>To what extent is planned obsolescence deliberate, versus an emergent outcome of cost and market pressures?</li>
@@ -264,13 +264,13 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Systemic Barriers</h3>
-<p>Barriers operate across levels. At the design level, integration, miniaturization and adhesives reduce repairability. At the market level, low new-product prices, high labor costs and control of parts and software concentrate power with manufacturers. At the cultural level, fashion cycles and status consumption encourage replacement. At the institutional level, warranty law, intellectual property rules and trade patterns shape options. Transition research uses frameworks such as multi-level perspectives to examine how niche repair practices might challenge these regimes.</p>
+<p>Barriers operate across levels. At the design level, integration, miniaturization and adhesives reduce repairability. At the market level, low new product prices, high labor costs and control of parts and software concentrate power with manufacturers. At the cultural level, fashion cycles and status consumption encourage replacement. At the institutional level, warranty law, intellectual property rules and trade patterns shape options. Transition research uses frameworks such as multilevel perspectives to examine how niche repair practices might challenge these regimes.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal data on product lifetimes and the real effect of right to repair laws.</li>
 <li>Methods to measure displacement and rebound from repair in life cycle studies.</li>
-<li>Comparative research on repair economies in the Global South and North, avoiding romanticization of necessity-driven repair.</li>
+<li>Comparative research on repair economies in the Global South and North, avoiding romanticization of necessity driven repair.</li>
 <li>The effects of software, connectivity and parts pairing on repairability and ownership.</li>
 <li>Pedagogies that build durable repair skills and confidence across diverse populations.</li>
 </ol>
@@ -301,7 +301,7 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Upcycling turns something old, like a sock, into something new, like a puppet!',
         MIDDLE_SCHOOL: 'Much of a product\'s impact comes from making it, so repair avoids that impact and keeps the old item out of the landfill.',
-        HIGH_SCHOOL: 'Right to repair supporters ask for access to parts, manuals, tools and repair-friendly designs.',
+        HIGH_SCHOOL: 'Right to repair supporters ask for access to parts, manuals, tools and repair friendly designs.',
         UNDERGRADUATE: 'Modular design lets a failed part be swapped without replacing the whole product.',
         GRADUATE: 'Repair cafes bring together skilled volunteers and people with broken things, often for free.',
         PHD: 'Repair competence relies heavily on tacit knowledge gained through practice and observation.',
@@ -340,7 +340,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What could an empty glass jar become?',
         MIDDLE_SCHOOL: 'Why are some products hard to repair?',
-        HIGH_SCHOOL: 'Why must you be careful when repairing devices with lithium-ion batteries?',
+        HIGH_SCHOOL: 'Why must you be careful when repairing devices with lithium ion batteries?',
         UNDERGRADUATE: 'If repair doubles a phone\'s years of use, what happens to its manufacturing impact per year?',
         GRADUATE: 'Why are software locks and parts pairing controversial?',
         PHD: 'Which method is best suited to studying the social relations of informal repair markets?',
@@ -350,14 +350,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['They are too easy to open', 'Spare parts are everywhere', 'Parts may be glued and need special tools or parts that are not sold', 'Repair is illegal everywhere'],
         HIGH_SCHOOL: ['They are always harmless', 'They are too light to handle', 'They can catch fire if punctured or damaged', 'They never need replacing'],
         UNDERGRADUATE: ['It doubles', 'It stays the same', 'It falls roughly by half', 'It disappears completely'],
-        GRADUATE: ['They make repair cheaper', 'They are required by every law', 'They can disable working third-party parts and restrict independent repair', 'They only affect furniture'],
+        GRADUATE: ['They make repair cheaper', 'They are required by every law', 'They can disable working third party parts and restrict independent repair', 'They only affect furniture'],
         PHD: ['Product teardown', 'Life cycle assessment', 'Ethnography of repair workshops and markets', 'Laboratory testing of batteries'],
       },
       correctIndex: 2,
       explanation: {
         ELEMENTARY: 'A decorated jar makes a great pencil or crayon holder!',
         MIDDLE_SCHOOL: 'Glue, special screws and missing spare parts make many products hard to fix.',
-        HIGH_SCHOOL: 'Damaged lithium-ion batteries can overheat and catch fire, so follow safety guides or ask a professional.',
+        HIGH_SCHOOL: 'Damaged lithium ion batteries can overheat and catch fire, so follow safety guides or ask a professional.',
         UNDERGRADUATE: 'The same manufacturing burden spread over twice as many years roughly halves the annual share.',
         GRADUATE: 'Critics say software locks protect after-sales revenue; manufacturers cite safety and security.',
         PHD: 'Ethnography reveals skills, social relations and informal economies that teardowns and LCAs cannot.',
@@ -377,7 +377,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['A place where trash is buried in the ground', 'A toy store', 'A garden', 'A swimming pool'],
         MIDDLE_SCHOOL: ['Repair', 'Recycling', 'Burning', 'Downcycling'],
         HIGH_SCHOOL: ['Designing or managing products so they become outdated sooner than necessary', 'A plan to repair everything', 'A recycling schedule', 'A school timetable'],
-        UNDERGRADUATE: ['Its use-phase energy consumption may dominate its total impact', 'Refrigerators cannot be repaired', 'New refrigerators have no manufacturing impact', 'Old refrigerators use no electricity'],
+        UNDERGRADUATE: ['Its use phase energy consumption may dominate its total impact', 'Refrigerators cannot be repaired', 'New refrigerators have no manufacturing impact', 'Old refrigerators use no electricity'],
         GRADUATE: ['Money saved by repairing is spent on other goods, offsetting some benefits', 'A repaired product breaks again', 'A repair cafe closes', 'A part bounces back into place'],
         PHD: ['Reinforcement of a dominant system by infrastructure, business models, norms and regulation', 'A tool that locks screws', 'A type of glued assembly', 'A software password'],
       },
@@ -386,7 +386,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'A landfill is a big site where trash is buried. Fixing things keeps them out of it!',
         MIDDLE_SCHOOL: 'Repair keeps the object whole and working, which usually saves the most resources.',
         HIGH_SCHOOL: 'Planned obsolescence shortens how long products stay useful.',
-        UNDERGRADUATE: 'For energy-using appliances, an efficient replacement can sometimes outweigh the benefits of extending an inefficient one.',
+        UNDERGRADUATE: 'For energy using appliances, an efficient replacement can sometimes outweigh the benefits of extending an inefficient one.',
         GRADUATE: 'Rebound effects can reduce the net environmental benefit of savings from repair.',
         PHD: 'Lock-in explains why replacement-oriented systems persist even when repair is beneficial.',
       },

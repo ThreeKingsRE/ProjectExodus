@@ -64,7 +64,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Riparian buffers</td><td>Filter soil and nutrients; shade streams to keep them cool</td></tr>
 <tr><td>Wetlands</td><td>Store floodwater; clean water; provide homes for frogs and birds</td></tr>
 <tr><td>Woodlots</td><td>Provide habitat, shade, wood and carbon storage</td></tr>
-<tr><td>Flower strips</td><td>Feed pollinators and pest-eating insects</td></tr>
+<tr><td>Flower strips</td><td>Feed pollinators and pest eating insects</td></tr>
 </tbody>
 </table>
 
@@ -93,21 +93,21 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Landscape Features</h3>
 <table>
-<thead><tr><th>Feature</th><th>Main ecological function</th><th>Farm trade-off</th></tr></thead>
+<thead><tr><th>Feature</th><th>Main ecological function</th><th>Farm trade off</th></tr></thead>
 <tbody>
 <tr><td>Hedgerows</td><td>Corridors, nesting, natural enemies</td><td>Shade field edges; need maintenance</td></tr>
 <tr><td>Riparian buffers</td><td>Filter sediment and nutrients, shade streams</td><td>Take some land out of production</td></tr>
-<tr><td>Restored wetlands</td><td>Flood storage, nutrient removal, habitat</td><td>May occupy wet, low-yield areas</td></tr>
+<tr><td>Restored wetlands</td><td>Flood storage, nutrient removal, habitat</td><td>May occupy wet, low yield areas</td></tr>
 <tr><td>Grassed waterways</td><td>Prevent gully erosion in drainage paths</td><td>Must be crossed carefully by machinery</td></tr>
-<tr><td>Field-margin flower strips</td><td>Support pollinators and pest predators</td><td>Need establishment and weed control</td></tr>
+<tr><td>Field margin flower strips</td><td>Support pollinators and pest predators</td><td>Need establishment and weed control</td></tr>
 </tbody>
 </table>
 
 <h3>Watershed Management</h3>
-<p>Nitrogen and phosphorus washing off farmland can cause algal blooms in lakes and low-oxygen "dead zones" in coastal waters. Because this pollution comes from many farms, no single farm can solve it. Watershed management targets the places that contribute most, such as steep slopes near streams, and coordinates actions across many landowners. Placing a buffer or wetland where runoff concentrates can be far more effective than spreading measures evenly.</p>
+<p>Nitrogen and phosphorus washing off farmland can cause algal blooms in lakes and low oxygen "dead zones" in coastal waters. Because this pollution comes from many farms, no single farm can solve it. Watershed management targets the places that contribute most, such as steep slopes near streams, and coordinates actions across many landowners. Placing a buffer or wetland where runoff concentrates can be far more effective than spreading measures evenly.</p>
 
-<h3>Real-World Applications</h3>
-<p>Many countries run programs that pay farmers to establish buffers, hedgerows or wetlands. Some regions organize farmer-led watershed groups that share monitoring data and plan improvements together. Conservation organizations work with farmers to create corridors linking protected areas through farmland.</p>
+<h3>Real World Applications</h3>
+<p>Many countries run programs that pay farmers to establish buffers, hedgerows or wetlands. Some regions organize farmer led watershed groups that share monitoring data and plan improvements together. Conservation organizations work with farmers to create corridors linking protected areas through farmland.</p>
 
 <h3>Solutions at the Landscape Scale</h3>
 <ol>
@@ -118,27 +118,27 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         UNDERGRADUATE: `
-<h2>Landscape-Scale Planning, Connectivity and Green Infrastructure</h2>
+<h2>Landscape Scale Planning, Connectivity and Green Infrastructure</h2>
 <p>Landscape integration asks how farmland, natural habitat and infrastructure can be arranged so a region produces food while sustaining biodiversity, water quality and climate resilience. This lesson introduces the analytical concepts used in landscape planning, contrasts the land sparing and land sharing frameworks, and presents a method for prioritizing interventions.</p>
 
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Structural connectivity:</strong> the physical continuity of habitat across a landscape, measured from maps</li>
 <li><strong>Functional connectivity:</strong> how easily a particular species actually moves through a landscape, given its behavior and dispersal ability</li>
-<li><strong>Green infrastructure:</strong> a planned network of natural and semi-natural areas that delivers ecosystem services such as flood control and habitat</li>
+<li><strong>Green infrastructure:</strong> a planned network of natural and seminatural areas that delivers ecosystem services such as flood control and habitat</li>
 <li><strong>Multifunctional landscape:</strong> a landscape managed to provide several outcomes at once, such as food, water quality and biodiversity</li>
 <li><strong>Land sparing:</strong> concentrating high-yield farming on less land to set aside more area for nature</li>
-<li><strong>Land sharing:</strong> integrating wildlife-friendly practices and habitat within farmed land</li>
+<li><strong>Land sharing:</strong> integrating wildlife friendly practices and habitat within farmed land</li>
 </ul>
 
 <h3>Measuring Connectivity</h3>
-<p>Structural connectivity can look good on a map while functional connectivity is poor: a narrow hedgerow may serve birds well but be avoided by forest-interior species. Analysts use tools such as resistance surfaces, where each land cover is assigned a cost of movement for a target species, and graph models that treat patches as nodes linked by possible movement paths. The key insight, in words, is that connectivity is species-specific, so planning should start by asking which organisms and processes the network is meant to serve.</p>
+<p>Structural connectivity can look good on a map while functional connectivity is poor: a narrow hedgerow may serve birds well but be avoided by forest interior species. Analysts use tools such as resistance surfaces, where each land cover is assigned a cost of movement for a target species, and graph models that treat patches as nodes linked by possible movement paths. The key insight, in words, is that connectivity is species specific, so planning should start by asking which organisms and processes the network is meant to serve.</p>
 
 <h3>Sparing Versus Sharing</h3>
 <table>
 <thead><tr><th>Dimension</th><th>Land sparing</th><th>Land sharing</th></tr></thead>
 <tbody>
-<tr><td>Strategy</td><td>Intensify farmland, protect separate reserves</td><td>Wildlife-friendly farming across the matrix</td></tr>
+<tr><td>Strategy</td><td>Intensify farmland, protect separate reserves</td><td>Wildlife friendly farming across the matrix</td></tr>
 <tr><td>Favors</td><td>Species that need large undisturbed habitat</td><td>Species that tolerate or rely on farmland mosaics</td></tr>
 <tr><td>Risks</td><td>Intensification can increase pollution; yield gains may not translate into spared land</td><td>Lower yields may push farming into other natural areas</td></tr>
 <tr><td>Ecosystem services in farmland</td><td>Often reduced</td><td>Often enhanced, such as pollination and pest control</td></tr>
@@ -153,14 +153,14 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Define objectives: which species, water quality targets and services matter?</li>
 <li>Map existing habitat, land use, soils, slopes and drainage.</li>
-<li>Identify critical areas: corridors, runoff hotspots, flood-prone zones.</li>
+<li>Identify critical areas: corridors, runoff hotspots, flood prone zones.</li>
 <li>Estimate the benefit and cost of candidate interventions in each area.</li>
 <li>Rank options by benefit per unit cost and by contribution to connectivity.</li>
 <li>Engage landowners early, since implementation depends on their participation.</li>
 </ol>
 `,
         GRADUATE: `
-<h2>Landscape Governance and Multi-Stakeholder Coordination</h2>
+<h2>Landscape Governance and Multi Stakeholder Coordination</h2>
 <p>Most ecological processes that matter to agriculture, from pollinator movement to nutrient runoff, operate at scales larger than any single farm. Yet land decisions are made by many separate owners under different rules. Landscape governance is the set of institutions and processes through which these actors coordinate. This lesson examines governance models, conservation networks, incentive design and the equity questions they raise.</p>
 
 <h3>Key Concepts</h3>
@@ -170,26 +170,26 @@ const expansion: ModuleExpansion = {
 <li><strong>Agglomeration payment:</strong> an incentive bonus paid when neighboring landowners enroll adjacent land in conservation</li>
 <li><strong>Conservation easement:</strong> a legal agreement that limits certain uses of land to protect conservation values while ownership stays private</li>
 <li><strong>Boundary organization:</strong> an intermediary that connects farmers, scientists, agencies and communities</li>
-<li><strong>Polycentric governance:</strong> a system with multiple, overlapping centers of decision-making rather than one central authority</li>
+<li><strong>Polycentric governance:</strong> a system with multiple, overlapping centers of decision making rather than one central authority</li>
 </ul>
 
 <h3>Why Coordination Is Hard</h3>
-<p>Benefits of habitat and water protection spill over to neighbors and downstream users, while costs fall on the landowner who acts. This creates under-provision. Transaction costs of negotiating among many owners are high, and trust may be limited. Landowners also differ in goals, finances and tenure, so a one-size program rarely fits.</p>
+<p>Benefits of habitat and water protection spill over to neighbors and downstream users, while costs fall on the landowner who acts. This creates under provision. Transaction costs of negotiating among many owners are high, and trust may be limited. Landowners also differ in goals, finances and tenure, so a one size program rarely fits.</p>
 
 <h3>Governance Models</h3>
 <table>
 <thead><tr><th>Model</th><th>How it works</th><th>Strengths and limits</th></tr></thead>
 <tbody>
-<tr><td>Top-down regulation</td><td>Rules on buffers or drainage set by government</td><td>Clear standards; may face resistance and enforcement gaps</td></tr>
+<tr><td>Top down regulation</td><td>Rules on buffers or drainage set by government</td><td>Clear standards; may face resistance and enforcement gaps</td></tr>
 <tr><td>Voluntary incentive programs</td><td>Payments for practices on individual farms</td><td>Popular; enrollment often scattered and poorly connected</td></tr>
-<tr><td>Collective agri-environment schemes</td><td>Groups of farmers apply and manage jointly</td><td>Better spatial coherence; needs strong local facilitation</td></tr>
+<tr><td>Collective agri environment schemes</td><td>Groups of farmers apply and manage jointly</td><td>Better spatial coherence; needs strong local facilitation</td></tr>
 <tr><td>Watershed partnerships</td><td>Farmers, cities and agencies share goals and monitoring</td><td>Builds trust; dependent on long-term funding</td></tr>
-<tr><td>Land trusts and easements</td><td>Secure long-term protection of key parcels</td><td>Durable; can be costly and slow to assemble networks</td></tr>
+<tr><td>Land trusts and easements</td><td>Secure long term protection of key parcels</td><td>Durable; can be costly and slow to assemble networks</td></tr>
 </tbody>
 </table>
 
 <h3>Designing Incentives for Connectivity</h3>
-<p>Individual-farm payments tend to produce a scattered pattern of habitat. Mechanisms that reward spatial coordination, such as agglomeration bonuses, collective contracts or auctions that score contiguity, can produce more connected networks. Payments based on measured outcomes, like water quality improvements, align incentives with results but transfer risk to farmers when outcomes depend on weather or neighbors.</p>
+<p>Individual farm payments tend to produce a scattered pattern of habitat. Mechanisms that reward spatial coordination, such as agglomeration bonuses, collective contracts or auctions that score contiguity, can produce more connected networks. Payments based on measured outcomes, like water quality improvements, align incentives with results but transfer risk to farmers when outcomes depend on weather or neighbors.</p>
 
 <h3>Equity and Inclusion</h3>
 <p>Landscape initiatives can sideline tenants, small farmers and Indigenous communities if participation requires ownership, capital or technical capacity. Indigenous land stewardship has shaped many landscapes over long periods, and inclusive governance recognizes rights and knowledge rather than consulting communities only after plans are set. Benefit sharing, accessible processes and attention to who bears restrictions are central to legitimacy.</p>
@@ -201,16 +201,16 @@ const expansion: ModuleExpansion = {
 <li>Choose instruments that reward spatial coordination where connectivity matters.</li>
 <li>Establish shared monitoring and adaptive review.</li>
 <li>Assess fairness of participation, costs and benefits.</li>
-<li>Secure long-term funding and facilitation capacity.</li>
+<li>Secure long term funding and facilitation capacity.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers: Landscape Ecology and Social-Ecological Systems</h2>
-<p>Integrating agriculture into landscapes is a problem of spatial ecology, optimization and human behavior at once. Research asks how landscape pattern governs ecological processes, how to choose spatial configurations that balance multiple objectives, and how social and ecological dynamics co-evolve. This lesson surveys theories, methods, debates and open directions.</p>
+<h2>Research Frontiers: Landscape Ecology and Social Ecological Systems</h2>
+<p>Integrating agriculture into landscapes is a problem of spatial ecology, optimization and human behavior at once. Research asks how landscape pattern governs ecological processes, how to choose spatial configurations that balance multiple objectives, and how social and ecological dynamics coevolve. This lesson surveys theories, methods, debates and open directions.</p>
 
 <h3>Theoretical Foundations</h3>
 <ul>
-<li><strong>Social-ecological system:</strong> a coupled system in which human and ecological components interact and shape each other over time</li>
+<li><strong>Social ecological system:</strong> a coupled system in which human and ecological components interact and shape each other over time</li>
 <li><strong>Metapopulation:</strong> a set of local populations linked by dispersal, persisting through a balance of local extinction and recolonization</li>
 <li><strong>Extinction debt:</strong> future species losses that are expected because of past habitat loss but have not yet occurred</li>
 <li><strong>Composition versus configuration:</strong> the distinction between how much of each land cover exists and how it is spatially arranged</li>
@@ -219,32 +219,32 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Pattern and Process</h3>
-<p>A central question is whether landscape composition or configuration matters more. Habitat amount often explains much of the variation in species richness, and some researchers argue that configuration effects are secondary once amount is accounted for. Others find configuration matters for particular processes, such as edge-dependent pest control or dispersal-limited species. Disentangling these is difficult because amount and fragmentation are correlated in real landscapes.</p>
+<p>A central question is whether landscape composition or configuration matters more. Habitat amount often explains much of the variation in species richness, and some researchers argue that configuration effects are secondary once amount is accounted for. Others find configuration matters for particular processes, such as edge dependent pest control or dispersal limited species. Disentangling these is difficult because amount and fragmentation are correlated in real landscapes.</p>
 
 <h3>Spatial Optimization Methods</h3>
 <table>
 <thead><tr><th>Method</th><th>Use</th><th>Limitation</th></tr></thead>
 <tbody>
 <tr><td>Systematic conservation planning algorithms</td><td>Select efficient site portfolios for targets</td><td>Often static; may ignore landowner behavior</td></tr>
-<tr><td>Multi-objective spatial optimization</td><td>Trace trade-off frontiers among food, water and biodiversity</td><td>Requires credible production functions for each service</td></tr>
+<tr><td>Multiobjective spatial optimization</td><td>Trace trade off frontiers among food, water and biodiversity</td><td>Requires credible production functions for each service</td></tr>
 <tr><td>Circuit theory connectivity models</td><td>Estimate movement probability across resistance surfaces</td><td>Resistance values often based on expert opinion</td></tr>
-<tr><td>Agent-based land-use models</td><td>Simulate landowner decisions and emergent patterns</td><td>Hard to parameterize and validate behavior</td></tr>
-<tr><td>Coupled hydrological-economic models</td><td>Target nutrient reductions across watersheds</td><td>Uncertainty in fate and transport of nutrients</td></tr>
+<tr><td>Agent based land use models</td><td>Simulate landowner decisions and emergent patterns</td><td>Hard to parameterize and validate behavior</td></tr>
+<tr><td>Coupled hydrological economic models</td><td>Target nutrient reductions across watersheds</td><td>Uncertainty in fate and transport of nutrients</td></tr>
 </tbody>
 </table>
 
-<h3>Social-Ecological Dynamics</h3>
-<p>Landscapes are shaped by feedbacks: degraded water quality may trigger regulation, which changes land use, which alters ecological outcomes and public perceptions. Frameworks for analyzing social-ecological systems emphasize resource systems, users, governance and outcomes, and how their interactions produce sustainability or collapse. Telecoupling adds that land use in one region responds to demand elsewhere, so local sparing can drive distant conversion, a form of leakage that complicates landscape-level evaluation.</p>
+<h3>Social Ecological Dynamics</h3>
+<p>Landscapes are shaped by feedbacks: degraded water quality may trigger regulation, which changes land use, which alters ecological outcomes and public perceptions. Frameworks for analyzing social ecological systems emphasize resource systems, users, governance and outcomes, and how their interactions produce sustainability or collapse. Telecoupling adds that land use in one region responds to demand elsewhere, so local sparing can drive distant conversion, a form of leakage that complicates landscape level evaluation.</p>
 
 <h3>Contested Questions</h3>
 <p>Debates include whether land sparing or sharing better conserves biodiversity at regional scales, how to value services that do not enter markets, and whether optimization outputs are legitimate guides when landowners and communities hold differing values. Methodologically, scholars debate the transferability of ecosystem service models between regions and the appropriate scale for evaluation, given that conclusions can change with the chosen extent and resolution.</p>
 
 <h3>Methodological Challenges</h3>
-<p>Landscape-scale experiments are rare because the units are large and owned by many people, so most evidence is observational and prone to confounding. Time lags such as extinction debt mean current patterns may reflect past landscapes. Integrating qualitative social data with quantitative ecological models remains difficult, yet both are required to understand coupled dynamics.</p>
+<p>Landscape scale experiments are rare because the units are large and owned by many people, so most evidence is observational and prone to confounding. Time lags such as extinction debt mean current patterns may reflect past landscapes. Integrating qualitative social data with quantitative ecological models remains difficult, yet both are required to understand coupled dynamics.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Quasi-experimental designs that exploit policy changes to estimate landscape effects causally.</li>
+<li>Quasi experimental designs that exploit policy changes to estimate landscape effects causally.</li>
 <li>Connectivity models validated with movement data from tracking and genetics.</li>
 <li>Optimization methods that include landowner behavior, equity and uncertainty.</li>
 <li>Accounting for telecoupled leakage in landscape and regional assessments.</li>
@@ -269,7 +269,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: ['So animals, plants and farms can thrive together', 'Farms should be kept far from nature', 'Nature is not important', 'Only big farms matter'],
         MIDDLE_SCHOOL: ['A strip of habitat connecting natural areas so animals can move', 'A road built for cars', 'A tall fence', 'A border between countries'],
         HIGH_SCHOOL: ['How easily organisms, water or nutrients move between parts of a landscape', 'The number of roads in a region', 'How many phones work in a field', 'The size of a single farm'],
-        UNDERGRADUATE: ['A planned network of natural areas that delivers ecosystem services', 'Concrete pipes and levees only', 'Painted buildings', 'Green-colored machinery'],
+        UNDERGRADUATE: ['A planned network of natural areas that delivers ecosystem services', 'Concrete pipes and levees only', 'Painted buildings', 'Green colored machinery'],
         GRADUATE: ['Arrangements to coordinate land management across ownership boundaries', 'Rules that apply to one farm only', 'Having no rules at all', 'Decisions made only by one government office'],
         PHD: ['A coupled system in which human and ecological parts shape each other', 'A purely ecological system with no people', 'A purely social system with no nature', 'Two systems that never interact'],
       },
@@ -318,7 +318,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'What is fragmentation?',
         HIGH_SCHOOL: 'Why are small, isolated populations at greater risk?',
         UNDERGRADUATE: 'What does land sparing mean?',
-        GRADUATE: 'Why do individual-farm payments often produce poorly connected habitat?',
+        GRADUATE: 'Why do individual farm payments often produce poorly connected habitat?',
         PHD: 'What is the composition versus configuration distinction?',
       },
       options: {
@@ -374,14 +374,14 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why do farmers, towns and conservation groups often work together on rivers?',
         HIGH_SCHOOL: 'Why does connectivity matter more as the climate changes?',
         UNDERGRADUATE: 'Why are many researchers now treating sparing and sharing as a spectrum?',
-        GRADUATE: 'What is a key trade-off of outcome-based payments?',
+        GRADUATE: 'What is a key trade off of outcome based payments?',
         PHD: 'Why is most landscape-scale evidence observational?',
       },
       options: {
         ELEMENTARY: ['To travel safely to find food and friends', 'To play hide and seek only', 'To get away from all other animals forever', 'Animals never need to move'],
         MIDDLE_SCHOOL: ['What happens upstream affects everyone downstream', 'Rivers belong to only one farm', 'Water never moves', 'It makes rivers longer'],
         HIGH_SCHOOL: ['Many species need to shift ranges as conditions warm', 'Animals stop moving in warm weather', 'Climate change makes habitat larger', 'Connectivity only matters in winter'],
-        UNDERGRADUATE: ['Real landscapes often combine reserves, corridors and wildlife-friendly farmland', 'Neither idea has any evidence', 'Sharing always wins everywhere', 'Sparing always wins everywhere'],
+        UNDERGRADUATE: ['Real landscapes often combine reserves, corridors and wildlife friendly farmland', 'Neither idea has any evidence', 'Sharing always wins everywhere', 'Sparing always wins everywhere'],
         GRADUATE: ['They align pay with results but shift weather and neighbor risk onto farmers', 'They remove all risk from farmers', 'They ignore results completely', 'They only pay for paperwork'],
         PHD: ['Landscapes are large and owned by many people, so experiments are rare', 'Landscapes are too small to study', 'Observation is always unbiased', 'Experiments are banned by law'],
       },

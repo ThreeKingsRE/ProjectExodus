@@ -2,7 +2,7 @@ import type { ExpandedExodologyLesson } from './types'
 
 const lesson: ExpandedExodologyLesson = {
   id: 'f-m10-l3',
-  title: 'The Stay-and-Fight Option',
+  title: 'The Stay and Fight Option',
   duration: '15 min',
   type: 'instruction',
   content: {

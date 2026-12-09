@@ -47,7 +47,7 @@ const pathsData: Record<string, {
       'Understanding sustainability and why it matters',
       'Calculating and reducing your carbon footprint',
       'Building sustainable daily habits',
-      'Making eco-friendly choices at home',
+      'Making eco friendly choices at home',
       'Reducing waste and consumption',
       'Finding people near you who care about the same things'
     ],
@@ -64,7 +64,7 @@ const pathsData: Record<string, {
     requirements: [
       'No prior knowledge needed',
       'Curiosity and willingness to learn',
-      'About 2-3 hours per week'
+      'About 2 to 3 hours per week'
     ],
     outcomes: [
       'Understand key sustainability concepts',
@@ -89,7 +89,7 @@ const pathsData: Record<string, {
       'Home energy audits and efficiency',
       'Solar and renewable energy basics',
       'Water harvesting and conservation systems',
-      'Non-toxic cleaning and home care',
+      'Nontoxic cleaning and home care',
       'Sustainable interior design',
       'Smart home technology for efficiency'
     ],
@@ -100,9 +100,9 @@ const pathsData: Record<string, {
       { week: 2, title: 'LED Lighting & Smart Controls', description: 'Lighting efficiency strategies', available: false, lessons: 3 },
       { week: 3, title: 'Rainwater Harvesting', description: 'Collect and use rainwater', available: false, lessons: 4 },
       { week: 3, title: 'Greywater Systems', description: 'Reusing household water safely', available: false, lessons: 3 },
-      { week: 4, title: 'Non-Toxic Cleaning', description: 'DIY natural cleaning products', available: false, lessons: 3 },
+      { week: 4, title: 'Non Toxic Cleaning', description: 'DIY natural cleaning products', available: false, lessons: 3 },
       { week: 4, title: 'Indoor Air Quality', description: 'Plants and ventilation for health', available: false, lessons: 3 },
-      { week: 5, title: 'Sustainable Materials', description: 'Choosing eco-friendly furnishings', available: false, lessons: 4 },
+      { week: 5, title: 'Sustainable Materials', description: 'Choosing eco friendly furnishings', available: false, lessons: 4 },
       { week: 5, title: 'Composting Masterclass', slug: 'composting', description: 'Turning kitchen scraps into compost', available: true, lessons: 4 },
       { week: 6, title: 'Smart Home Integration', description: 'Technology for sustainability', available: false, lessons: 3 },
       { week: 6, title: 'Home Sustainability Audit', description: 'Putting it all together', available: false, lessons: 2 }
@@ -110,7 +110,7 @@ const pathsData: Record<string, {
     requirements: [
       'Completed Sustainability 101 or equivalent knowledge',
       'Access to your home for hands-on projects',
-      'About 3-4 hours per week'
+      'About 3 to 4 hours per week'
     ],
     outcomes: [
       'Know where your home uses the most energy and water',
@@ -160,7 +160,7 @@ const pathsData: Record<string, {
     requirements: [
       'Completed intermediate path or equivalent',
       'Interest in local or community projects',
-      'About 4-5 hours per week'
+      'About 4 to 5 hours per week'
     ],
     outcomes: [
       'Think in systems and interconnections',

@@ -79,7 +79,7 @@ const BADGE_INFO: Record<RecognitionBadge, BadgeInfo> = {
   },
   STEWARD: {
     name: 'Steward',
-    description: 'Long-term consistent contributor',
+    description: 'Long term consistent contributor',
     icon: Shield,
     color: 'text-indigo-500',
     bgColor: 'bg-indigo-500/10'

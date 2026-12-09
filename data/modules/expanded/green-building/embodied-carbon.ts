@@ -28,7 +28,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Fix and reuse:</strong> keep old buildings and fix them up instead of knocking them down.</li>
 <li><strong>Use less:</strong> design buildings that need fewer materials.</li>
-<li><strong>Choose wisely:</strong> pick materials that need less energy to make, like wood from well-cared-for forests.</li>
+<li><strong>Choose wisely:</strong> pick materials that need less energy to make, like wood from well cared for forests.</li>
 <li><strong>Use again:</strong> reuse old bricks, doors and beams in new buildings.</li>
 </ol>
 <ul>
@@ -64,7 +64,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Which Materials Carry the Most?</h3>
 <table>
-<thead><tr><th>Material</th><th>Why it has embodied carbon</th><th>Lower-carbon idea</th></tr></thead>
+<thead><tr><th>Material</th><th>Why it has embodied carbon</th><th>Lower carbon idea</th></tr></thead>
 <tbody>
 <tr><td>Concrete</td><td>Cement needs very high heat, and the heated limestone releases carbon dioxide</td><td>Use less cement in the mix, use only what the design needs</td></tr>
 <tr><td>Steel</td><td>Melting iron ore takes lots of energy</td><td>Use steel made from recycled scrap with cleaner electricity</td></tr>
@@ -86,8 +86,8 @@ const expansion: ModuleExpansion = {
 <h3>Carbon Across the Life Cycle</h3>
 <ul>
 <li><strong>Upfront carbon:</strong> emissions released before a building is used, from material production and construction</li>
-<li><strong>Use-stage embodied carbon:</strong> emissions from maintenance, repair and replacing parts like roofs, finishes and equipment</li>
-<li><strong>End-of-life carbon:</strong> emissions from demolition, transport of waste, processing and landfill</li>
+<li><strong>Use stage embodied carbon:</strong> emissions from maintenance, repair and replacing parts like roofs, finishes and equipment</li>
+<li><strong>End of life carbon:</strong> emissions from demolition, transport of waste, processing and landfill</li>
 <li><strong>Whole life carbon:</strong> embodied and operational carbon added together over the building's entire life</li>
 <li><strong>Carbon dioxide equivalent:</strong> a unit that converts different greenhouse gases into the amount of carbon dioxide with the same warming effect</li>
 </ul>
@@ -97,13 +97,13 @@ const expansion: ModuleExpansion = {
 
 <h3>Comparing Reduction Strategies</h3>
 <table>
-<thead><tr><th>Strategy</th><th>How it cuts carbon</th><th>Trade-offs</th></tr></thead>
+<thead><tr><th>Strategy</th><th>How it cuts carbon</th><th>Trade offs</th></tr></thead>
 <tbody>
 <tr><td>Reuse an existing building</td><td>Avoids most new structural material</td><td>May need creative design to fit new uses</td></tr>
 <tr><td>Efficient structural design</td><td>Uses less material for the same strength</td><td>Needs more engineering time</td></tr>
-<tr><td>Lower-cement concrete mixes</td><td>Replaces some cement with other materials</td><td>Some mixes gain strength more slowly</td></tr>
+<tr><td>Lower cement concrete mixes</td><td>Replaces some cement with other materials</td><td>Some mixes gain strength more slowly</td></tr>
 <tr><td>Recycled steel</td><td>Melting scrap uses less energy than making steel from ore</td><td>Limited by scrap supply and quality</td></tr>
-<tr><td>Timber and bio-based materials</td><td>Lower production emissions, stores carbon</td><td>Depends on sustainable forestry, fire and moisture design</td></tr>
+<tr><td>Timber and bio based materials</td><td>Lower production emissions, stores carbon</td><td>Depends on sustainable forestry, fire and moisture design</td></tr>
 <tr><td>Local sourcing</td><td>Reduces transport emissions</td><td>Transport is often a small share compared to manufacturing</td></tr>
 </tbody>
 </table>
@@ -111,9 +111,9 @@ const expansion: ModuleExpansion = {
 <h3>Carbon Accounting Tools</h3>
 <p>To compare materials fairly, designers use life cycle assessment, a method that adds up impacts across all stages. Manufacturers can publish Environmental Product Declarations, standardized reports showing a product's environmental impacts, including its global warming potential. These let designers compare, for example, two concrete mixes with the same strength.</p>
 
-<h3>Real-World Applications</h3>
+<h3>Real World Applications</h3>
 <ol>
-<li>Engineers specify concrete by performance rather than a fixed cement amount, allowing lower-carbon mixes.</li>
+<li>Engineers specify concrete by performance rather than a fixed cement amount, allowing lower carbon mixes.</li>
 <li>Designers compare embodied carbon of design options early, when changes are cheapest.</li>
 <li>Some governments and companies set limits on the carbon content of materials they buy.</li>
 <li>Salvaged materials such as bricks, timber and steel sections are reused in new projects.</li>
@@ -149,7 +149,7 @@ const expansion: ModuleExpansion = {
 <p>Upfront carbon corresponds to modules A1 to A5. Because these emissions occur now, many targets focus on them first.</p>
 
 <h3>Where the Carbon Is</h3>
-<p>In typical multi-story buildings, the structure and foundations usually account for the largest share of upfront carbon, often followed by the envelope. Over a long study period, frequent replacements of finishes, services and facade components can add substantially. Mechanical, electrical and plumbing systems are often underestimated due to limited data, and refrigerant leakage can be significant.</p>
+<p>In typical multistory buildings, the structure and foundations usually account for the largest share of upfront carbon, often followed by the envelope. Over a long study period, frequent replacements of finishes, services and facade components can add substantially. Mechanical, electrical and plumbing systems are often underestimated due to limited data, and refrigerant leakage can be significant.</p>
 
 <h3>Quantitative Reasoning</h3>
 <p>Embodied carbon for a material equals its quantity multiplied by an emission factor from an EPD or database. For example, if a design reduces concrete volume by a tenth through efficient slab design and also uses a mix with a lower carbon factor, the two reductions multiply, delivering a larger combined cut than either alone. Comparisons must use the same functional unit, study period and modules; otherwise results are not comparable.</p>
@@ -158,7 +158,7 @@ const expansion: ModuleExpansion = {
 <ol>
 <li><strong>Build nothing:</strong> question the need and reuse existing assets where possible.</li>
 <li><strong>Build less:</strong> optimize space use, grids, spans and structural efficiency.</li>
-<li><strong>Build clever:</strong> select lower-carbon materials and specify performance-based concrete.</li>
+<li><strong>Build clever:</strong> select lower carbon materials and specify performance based concrete.</li>
 <li><strong>Build efficiently:</strong> reduce construction waste and plan for disassembly and reuse.</li>
 </ol>
 
@@ -166,23 +166,23 @@ const expansion: ModuleExpansion = {
 <ol>
 <li>Define the goal, functional unit, study period and modules included.</li>
 <li>Extract quantities from the design model or cost plan.</li>
-<li>Assign emission factors, preferring product-specific EPDs where available.</li>
+<li>Assign emission factors, preferring product specific EPDs where available.</li>
 <li>Identify hotspots and test alternatives at concept stage.</li>
 <li>Document assumptions and uncertainties so results can be reviewed.</li>
 </ol>
 `,
         GRADUATE: `
 <h2>Embodied Carbon Policy, Benchmarks and Supply Chains</h2>
-<p>Embodied carbon has moved from voluntary practice into public policy. Governments are using procurement, building regulation and disclosure requirements to drive reductions, while industry is developing benchmarks and low-carbon products. This lesson examines the policy toolkit, the role of benchmarks, the economics of decarbonizing heavy materials, and governance challenges along global supply chains.</p>
+<p>Embodied carbon has moved from voluntary practice into public policy. Governments are using procurement, building regulation and disclosure requirements to drive reductions, while industry is developing benchmarks and low carbon products. This lesson examines the policy toolkit, the role of benchmarks, the economics of decarbonizing heavy materials, and governance challenges along global supply chains.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Buy Clean policy:</strong> a public procurement approach that requires or prefers construction materials below set carbon limits</li>
 <li><strong>Embodied carbon benchmark:</strong> a reference distribution of carbon intensity for similar buildings or products used to set targets</li>
 <li><strong>Global warming potential limit:</strong> a maximum carbon value per unit of product or per unit of building area set by policy</li>
-<li><strong>Green premium:</strong> the additional cost of a low-carbon product compared with its conventional equivalent</li>
+<li><strong>Green premium:</strong> the additional cost of a low carbon product compared with its conventional equivalent</li>
 <li><strong>Carbon leakage:</strong> the shift of emissions to places with weaker climate rules when production moves to avoid costs</li>
-<li><strong>Offtake agreement:</strong> a long-term commitment to purchase a product, which can help finance new low-carbon production</li>
+<li><strong>Offtake agreement:</strong> a long term commitment to purchase a product, which can help finance new low carbon production</li>
 </ul>
 
 <h3>Policy Instruments</h3>
@@ -190,23 +190,23 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Instrument</th><th>How it works</th><th>Strengths and weaknesses</th></tr></thead>
 <tbody>
 <tr><td>Disclosure requirements</td><td>Projects must report whole life carbon</td><td>Builds data and capacity; no direct reduction</td></tr>
-<tr><td>Building-level limits</td><td>Caps carbon intensity for new buildings</td><td>Flexible for designers; needs robust benchmarks and verification</td></tr>
-<tr><td>Product-level procurement limits</td><td>Public buyers set limits for concrete, steel and other materials</td><td>Uses public purchasing power; depends on EPD availability</td></tr>
+<tr><td>Building level limits</td><td>Caps carbon intensity for new buildings</td><td>Flexible for designers; needs robust benchmarks and verification</td></tr>
+<tr><td>Product level procurement limits</td><td>Public buyers set limits for concrete, steel and other materials</td><td>Uses public purchasing power; depends on EPD availability</td></tr>
 <tr><td>Carbon pricing and border adjustments</td><td>Price emissions in production and imports</td><td>Broad signal; politically complex, leakage concerns</td></tr>
 <tr><td>Reuse and retrofit incentives</td><td>Favor renovation over demolition through planning rules</td><td>Targets the largest lever; may conflict with density goals</td></tr>
 </tbody>
 </table>
 
 <h3>Benchmarks and Targets</h3>
-<p>Benchmarks require large, consistent datasets. Variation in scope, modules, data sources and study periods means that published figures are often not comparable. Many jurisdictions start with disclosure, then use the resulting data to set limits that tighten over time. Targets must account for building type, structure and climate, while avoiding loopholes such as excluding hard-to-measure building systems.</p>
+<p>Benchmarks require large, consistent datasets. Variation in scope, modules, data sources and study periods means that published figures are often not comparable. Many jurisdictions start with disclosure, then use the resulting data to set limits that tighten over time. Targets must account for building type, structure and climate, while avoiding loopholes such as excluding hard to measure building systems.</p>
 
 <h3>Decarbonizing Heavy Materials</h3>
-<p>Cement and steel present different challenges. For cement, near-term levers include reducing clinker content through supplementary materials such as slag, fly ash and calcined clays, while process emissions from calcination may ultimately require carbon capture. For steel, recycled scrap melted in electric arc furnaces with clean electricity offers large reductions, while primary steel may shift toward hydrogen-based direct reduction. These pathways need major capital investment, and public procurement can provide the stable demand that justifies it.</p>
+<p>Cement and steel present different challenges. For cement, near term levers include reducing clinker content through supplementary materials such as slag, fly ash and calcined clays, while process emissions from calcination may ultimately require carbon capture. For steel, recycled scrap melted in electric arc furnaces with clean electricity offers large reductions, while primary steel may shift toward hydrogen based direct reduction. These pathways need major capital investment, and public procurement can provide the stable demand that justifies it.</p>
 
 <h3>Supply Chain Governance</h3>
 <ol>
 <li><strong>Data quality:</strong> generic averages can hide large differences between plants, rewarding no one for improvement.</li>
-<li><strong>Verification:</strong> EPDs need third-party review and consistent product category rules.</li>
+<li><strong>Verification:</strong> EPDs need third party review and consistent product category rules.</li>
 <li><strong>Small producers:</strong> the cost of producing EPDs can burden smaller and regional suppliers.</li>
 <li><strong>International trade:</strong> imported materials may have less transparent data.</li>
 </ol>
@@ -216,7 +216,7 @@ const expansion: ModuleExpansion = {
 
 <h3>Evaluation Framework</h3>
 <ol>
-<li>Assess data readiness and the availability of product-specific declarations.</li>
+<li>Assess data readiness and the availability of product specific declarations.</li>
 <li>Choose instruments matched to market maturity, starting with disclosure where needed.</li>
 <li>Set limits informed by benchmarks and a clear schedule of tightening.</li>
 <li>Monitor costs, supply and compliance, and support smaller producers.</li>
@@ -225,7 +225,7 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers in Embodied Carbon Accounting</h2>
-<p>Embodied carbon accounting has become central to building decarbonization, yet its numbers rest on methodological choices and data of variable quality. For researchers, the open questions concern uncertainty, temporal dynamics, the treatment of biogenic carbon and end-of-life benefits, and how to model systemic reduction pathways across the building stock and material industries.</p>
+<p>Embodied carbon accounting has become central to building decarbonization, yet its numbers rest on methodological choices and data of variable quality. For researchers, the open questions concern uncertainty, temporal dynamics, the treatment of biogenic carbon and end of life benefits, and how to model systemic reduction pathways across the building stock and material industries.</p>
 
 <h3>Methodological Concepts</h3>
 <ul>
@@ -234,26 +234,26 @@ const expansion: ModuleExpansion = {
 <li><strong>Biogenic carbon:</strong> carbon absorbed from the atmosphere by plants and stored in bio-based materials such as timber</li>
 <li><strong>Dynamic life cycle assessment:</strong> a method that accounts for when emissions and removals occur, not only their totals</li>
 <li><strong>Parameter uncertainty:</strong> uncertainty in input values such as quantities and emission factors</li>
-<li><strong>Scenario uncertainty:</strong> uncertainty from choices about future conditions, such as grid decarbonization or end-of-life practices</li>
+<li><strong>Scenario uncertainty:</strong> uncertainty from choices about future conditions, such as grid decarbonization or end of life practices</li>
 </ul>
 
 <h3>Data Quality and Uncertainty</h3>
-<p>Studies comparing whole building assessments often find wide variation in results for similar buildings. Causes include incomplete quantity take-offs, differing system boundaries, use of generic versus product-specific data and differing assumptions about replacement cycles. Probabilistic methods, such as Monte Carlo simulation with distributions for quantities and factors, can express results as ranges, but require data on variability that is often lacking. Mechanical, electrical and plumbing systems and refrigerants remain especially poorly characterized.</p>
+<p>Studies comparing whole building assessments often find wide variation in results for similar buildings. Causes include incomplete quantity take offs, differing system boundaries, use of generic versus product specific data and differing assumptions about replacement cycles. Probabilistic methods, such as Monte Carlo simulation with distributions for quantities and factors, can express results as ranges, but require data on variability that is often lacking. Mechanical, electrical and plumbing systems and refrigerants remain especially poorly characterized.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Positions and stakes</th></tr></thead>
 <tbody>
 <tr><td>How to count biogenic carbon in timber</td><td>Counting storage as an uptake at the start versus treating carbon as neutral over the life cycle can change comparisons with concrete and steel</td></tr>
-<tr><td>Module D benefits</td><td>Crediting future recycling may double count benefits or rely on uncertain end-of-life practices</td></tr>
+<tr><td>Module D benefits</td><td>Crediting future recycling may double count benefits or rely on uncertain end of life practices</td></tr>
 <tr><td>Timing of emissions</td><td>Equal weighting of all emissions ignores that early emissions contribute to near-term warming</td></tr>
-<tr><td>Future grid and production assumptions</td><td>Assuming decarbonized future replacements may understate or overstate use-stage impacts</td></tr>
+<tr><td>Future grid and production assumptions</td><td>Assuming decarbonized future replacements may understate or overstate use stage impacts</td></tr>
 <tr><td>Concrete carbonation uptake</td><td>Concrete reabsorbs some carbon dioxide over time; how much to credit is uncertain</td></tr>
 </tbody>
 </table>
 
 <h3>Systemic Reduction Pathways</h3>
-<p>Building-level assessments cannot reveal whether reductions are real at the scale of the economy. Stock and flow models of materials, linked with building stock models, allow researchers to estimate future material demand under scenarios of population, floor area per person, renovation rates and material substitution. Such models show that demand-side measures, including extending building life, using existing floor area more intensively and avoiding vacancy, can rival supply-side technology changes. Consequential thinking is needed for questions such as whether increased timber demand affects forest carbon stocks, or whether reduced clinker content shifts scarce supplementary materials from other users.</p>
+<p>Building level assessments cannot reveal whether reductions are real at the scale of the economy. Stock and flow models of materials, linked with building stock models, allow researchers to estimate future material demand under scenarios of population, floor area per person, renovation rates and material substitution. Such models show that demand side measures, including extending building life, using existing floor area more intensively and avoiding vacancy, can rival supply side technology changes. Consequential thinking is needed for questions such as whether increased timber demand affects forest carbon stocks, or whether reduced clinker content shifts scarce supplementary materials from other users.</p>
 
 <h3>Methodological Debates</h3>
 <ol>
@@ -265,9 +265,9 @@ const expansion: ModuleExpansion = {
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Open, harmonized datasets of building-level embodied carbon with transparent metadata.</li>
-<li>Uncertainty quantification methods suitable for design-stage decision-making.</li>
-<li>Integrated forest and building models for evaluating large-scale timber use.</li>
+<li>Open, harmonized datasets of building level embodied carbon with transparent metadata.</li>
+<li>Uncertainty quantification methods suitable for design stage decision making.</li>
+<li>Integrated forest and building models for evaluating large scale timber use.</li>
 <li>Dynamic accounting approaches compatible with carbon budgets.</li>
 <li>Material flow models linking building policy to industrial decarbonization pathways.</li>
 </ol>
@@ -292,7 +292,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["Emissions released before a building is used", "Emissions from running the building", "Emissions after demolition only", "There is no such thing"],
         UNDERGRADUATE: ["Environmental Product Declaration", "Electric Power Device", "Energy Performance Design", "Emission Prevention Document"],
         GRADUATE: ["Public procurement that requires or prefers materials below carbon limits", "A rule about cleaning products", "An air cleaning standard", "A water treatment law"],
-        PHD: ["Carbon absorbed by plants and stored in bio-based materials like timber", "Carbon from fossil fuels", "Carbon released by calcination", "Carbon in steel scrap"],
+        PHD: ["Carbon absorbed by plants and stored in bio based materials like timber", "Carbon from fossil fuels", "Carbon released by calcination", "Carbon in steel scrap"],
       },
       correctIndex: 0,
       explanation: {
@@ -300,7 +300,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "Embodied carbon comes from the whole life story of materials, not from running the building.",
         HIGH_SCHOOL: "Upfront carbon comes from material production and construction, before anyone moves in.",
         UNDERGRADUATE: "An EPD is a verified, standardized report of a product's environmental impacts.",
-        GRADUATE: "Buy Clean policies use public purchasing to favor lower-carbon materials.",
+        GRADUATE: "Buy Clean policies use public purchasing to favor lower carbon materials.",
         PHD: "Biogenic carbon was recently captured from the atmosphere by growing plants.",
       },
     },
@@ -320,7 +320,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["Kilns run on sunlight", "Calcination releases carbon dioxide from limestone itself", "Cement contains no carbon", "Cement is made without heat"],
         UNDERGRADUATE: ["C1 to C4", "A1 to A5", "B1 to B7", "Module D only"],
         GRADUATE: ["Disclosure is required by every law", "Disclosure builds the data needed to set credible limits", "Limits are illegal", "Disclosure cuts carbon directly"],
-        PHD: ["The average share of global flows for a product", "How system-wide emissions change as a result of a decision", "Only transport emissions", "The price of carbon"],
+        PHD: ["The average share of global flows for a product", "How system wide emissions change as a result of a decision", "Only transport emissions", "The price of carbon"],
       },
       correctIndex: 1,
       explanation: {
@@ -336,9 +336,9 @@ const expansion: ModuleExpansion = {
       id: "gbecq3",
       question: {
         ELEMENTARY: "What is cement used to make?",
-        MIDDLE_SCHOOL: "Which lower-carbon idea fits steel?",
+        MIDDLE_SCHOOL: "Which lower carbon idea fits steel?",
         HIGH_SCHOOL: "Which strategy usually avoids the most new structural material?",
-        UNDERGRADUATE: "Which part of a typical multi-story building usually has the largest share of upfront carbon?",
+        UNDERGRADUATE: "Which part of a typical multistory building usually has the largest share of upfront carbon?",
         GRADUATE: "Which route offers large reductions for steel?",
         PHD: "What is a concern with crediting Module D benefits?",
       },
@@ -376,7 +376,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["Only the carbon in paint", "Only operational energy", "Only demolition emissions", "Embodied and operational carbon added together over the building's life"],
         UNDERGRADUATE: ["A department of an engineering firm", "A unit of electricity", "A building's heating system", "The quantified function used as a basis for comparison"],
         GRADUATE: ["Gas leaking from pipes", "Carbon stored in timber", "Concrete absorbing carbon", "Emissions shifting to places with weaker climate rules"],
-        PHD: ["It ignores timing", "It is simpler to communicate", "It removes all uncertainty", "It accounts for when emissions occur, reflecting near-term warming"],
+        PHD: ["It ignores timing", "It is simpler to communicate", "It removes all uncertainty", "It accounts for when emissions occur, reflecting near term warming"],
       },
       correctIndex: 3,
       explanation: {
@@ -394,8 +394,8 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: "What does reuse mean?",
         MIDDLE_SCHOOL: "When is embodied carbon released?",
         HIGH_SCHOOL: "What does an Environmental Product Declaration help designers do?",
-        UNDERGRADUATE: "What happens when a design uses less concrete and a lower-carbon mix?",
-        GRADUATE: "Which are near-term levers for cutting cement emissions?",
+        UNDERGRADUATE: "What happens when a design uses less concrete and a lower carbon mix?",
+        GRADUATE: "Which are near term levers for cutting cement emissions?",
         PHD: "What have demand-side measures been shown to do in stock and flow models?",
       },
       options: {
@@ -404,7 +404,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ["Compare products, such as two concrete mixes, on their impacts", "Choose paint colors", "Measure room noise", "Design window shapes"],
         UNDERGRADUATE: ["The reductions multiply into a larger combined cut", "The reductions cancel out", "Carbon goes up", "Nothing changes"],
         GRADUATE: ["Reducing clinker with slag, fly ash and calcined clays", "Adding more clinker", "Using thicker walls", "Shipping cement farther"],
-        PHD: ["They can rival supply-side technology changes", "They have no effect", "They always increase emissions", "They only affect transport"],
+        PHD: ["They can rival supply side technology changes", "They have no effect", "They always increase emissions", "They only affect transport"],
       },
       correctIndex: 0,
       explanation: {

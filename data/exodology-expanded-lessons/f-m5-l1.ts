@@ -89,7 +89,7 @@ The next lesson examines how these dependencies turn into actual failures, and t
     keyTakeaways: [
       'Industrial agriculture depends on fossil fuels at every stage',
       'Seed and genetic dependencies create corporate control and fragility',
-      'Industrial methods deplete soil and water—their own resource base',
+      'Industrial methods deplete soil and water, their own resource base',
       'Long, concentrated supply chains create systemic vulnerability',
       'The dependencies interact: a shock in one, such as energy prices, increases pressure on the others',
       'Slow depletion can close the window for a gradual exit before the crisis is visible'
@@ -131,9 +131,9 @@ The next lesson examines how these dependencies turn into actual failures, and t
   keyTerms: [
     { term: 'Structural Dependence', definition: 'A condition where survival or basic functioning requires continued participation in a specific system.' },
     { term: 'Exit Friction', definition: 'The resistance, costs, and barriers that make leaving a system difficult or costly.' },
-    { term: 'Haber-Bosch Process', definition: 'The industrial method of making ammonia for nitrogen fertilizer from atmospheric nitrogen and hydrogen, usually derived from natural gas.' },
+    { term: 'Haber Bosch Process', definition: 'The industrial method of making ammonia for nitrogen fertilizer from atmospheric nitrogen and hydrogen, usually derived from natural gas.' },
     { term: 'Hybrid Seed', definition: 'Seed produced by crossing two parent lines; its plants are uniform and vigorous, but seed saved from them does not reliably reproduce the same traits.' },
-    { term: 'Just-in-Time Delivery', definition: 'A supply method that keeps minimal stock on hand and relies on frequent deliveries, lowering costs but reducing buffers against disruption.' },
+    { term: 'Just in Time Delivery', definition: 'A supply method that keeps minimal stock on hand and relies on frequent deliveries, lowering costs but reducing buffers against disruption.' },
     { term: 'Soft Exodus', definition: 'A gradual, partial exit that maintains some connections while building alternatives.' }
   ]
 }

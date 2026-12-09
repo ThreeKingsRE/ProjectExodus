@@ -66,22 +66,22 @@ const expansion: ModuleExpansion = {
 <tr><td>Heavy feeder</td><td>Corn</td><td>High yield but uses much nitrogen</td></tr>
 <tr><td>Legume</td><td>Soybeans, clover</td><td>Adds nitrogen to the soil</td></tr>
 <tr><td>Small grain</td><td>Wheat, oats</td><td>Covers soil and breaks pest cycles</td></tr>
-<tr><td>Deep-rooted forage</td><td>Alfalfa</td><td>Builds soil structure and adds nitrogen</td></tr>
+<tr><td>Deep rooted forage</td><td>Alfalfa</td><td>Builds soil structure and adds nitrogen</td></tr>
 </tbody>
 </table>
 
 <h3>A Famous Example</h3>
-<p>In Europe hundreds of years ago, farmers used a three-field system where one field rested each year. Later, farmers added clover and turnips to their rotations. The clover fed the soil and the turnips fed animals over winter, so there was no need to leave fields empty. Today, rotations are still one of the simplest ways for farmers to keep soil healthy and use fewer chemicals.</p>
+<p>In Europe hundreds of years ago, farmers used a three field system where one field rested each year. Later, farmers added clover and turnips to their rotations. The clover fed the soil and the turnips fed animals over winter, so there was no need to leave fields empty. Today, rotations are still one of the simplest ways for farmers to keep soil healthy and use fewer chemicals.</p>
 `,
         HIGH_SCHOOL: `
 <h2>Designing Crop Rotations</h2>
 <p>A crop rotation is a planned sequence of crops on a field over several years. Good rotation design is like solving a puzzle: each crop must fit the soil, climate, market and equipment, while the sequence as a whole controls pests, balances nutrients and protects soil. This lesson looks at how rotations work and how farmers design them.</p>
 
 <h3>Pest and Disease Cycles</h3>
-<p>Many pests are specialists. A classic example is the corn rootworm, whose larvae feed on corn roots. In much of its range, adult beetles lay eggs in cornfields, so rotating to soybeans means the hatching larvae find no corn and die. Diseases that survive in crop residue or soil, and nematodes that feed on specific roots, can be reduced the same way. Pests adapt, however: in some regions rootworm populations have evolved behaviors that partly defeat simple two-crop rotations, which is one reason longer, more diverse rotations are valuable.</p>
+<p>Many pests are specialists. A classic example is the corn rootworm, whose larvae feed on corn roots. In much of its range, adult beetles lay eggs in cornfields, so rotating to soybeans means the hatching larvae find no corn and die. Diseases that survive in crop residue or soil, and nematodes that feed on specific roots, can be reduced the same way. Pests adapt, however: in some regions rootworm populations have evolved behaviors that partly defeat simple two crop rotations, which is one reason longer, more diverse rotations are valuable.</p>
 
 <h3>Nutrient Management</h3>
-<p>Rotations shape the nutrient budget of a field. Legumes add nitrogen through fixation. Deep-rooted crops can recover nutrients that leached below shallow roots. Crops differ in how much residue they leave and how fast it breaks down, which affects organic matter and the nitrogen available to the next crop.</p>
+<p>Rotations shape the nutrient budget of a field. Legumes add nitrogen through fixation. Deep rooted crops can recover nutrients that leached below shallow roots. Crops differ in how much residue they leave and how fast it breaks down, which affects organic matter and the nitrogen available to the next crop.</p>
 
 <h3>Design Principles</h3>
 <ul>
@@ -96,7 +96,7 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Rotation</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
-<tr><td>Continuous corn</td><td>Simple; one set of equipment</td><td>Pest build-up, high fertilizer needs</td></tr>
+<tr><td>Continuous corn</td><td>Simple; one set of equipment</td><td>Pest build up, high fertilizer needs</td></tr>
 <tr><td>Corn and soybean</td><td>Breaks some pest cycles; nitrogen credit</td><td>Limited diversity; weeds adapt</td></tr>
 <tr><td>Corn, soybean, small grain with clover</td><td>Better weed and pest control; more soil cover</td><td>Needs markets for grain and forage</td></tr>
 <tr><td>Grain crops with several years of alfalfa or grass</td><td>Large soil structure and nitrogen benefits</td><td>Requires livestock or a hay market</td></tr>
@@ -104,9 +104,9 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Weeds and Timing</h3>
-<p>Weeds tend to thrive in crops planted at the same time each year. Rotating spring-planted crops with fall-planted grains and perennial forages changes when the soil is disturbed and shaded, so no single weed species is always favored. This reduces reliance on herbicides and slows herbicide resistance.</p>
+<p>Weeds tend to thrive in crops planted at the same time each year. Rotating spring planted crops with fall planted grains and perennial forages changes when the soil is disturbed and shaded, so no single weed species is always favored. This reduces reliance on herbicides and slows herbicide resistance.</p>
 
-<h3>Real-World Application</h3>
+<h3>Real World Application</h3>
 <p>Vegetable growers often divide their land into blocks and rotate crop families through them on a fixed cycle. Grain farmers may add a small grain and a cover crop to a corn and soybean system. In both cases, keeping a written field history is essential so the plan can be followed and improved.</p>
 `,
         UNDERGRADUATE: `
@@ -119,12 +119,12 @@ const expansion: ModuleExpansion = {
 <li><strong>Nitrogen credit:</strong> the reduction in fertilizer nitrogen needed after a legume, accounted for in nutrient planning</li>
 <li><strong>Rotation length:</strong> the number of years before the same crop returns to a field</li>
 <li><strong>Break crop:</strong> a crop from a different family inserted to interrupt pests, diseases and weeds of the main crop</li>
-<li><strong>Enterprise budget:</strong> a calculation of expected costs, revenues and returns for one crop on a per-area basis</li>
+<li><strong>Enterprise budget:</strong> a calculation of expected costs, revenues and returns for one crop on a per area basis</li>
 <li><strong>Risk diversification:</strong> spreading income across crops so that a poor season or price for one does not ruin the farm</li>
 </ul>
 
 <h3>Explaining the Rotation Effect</h3>
-<p>Researchers attribute the rotation effect to several overlapping causes: fewer specialized pathogens and nematodes, reduced autotoxic or allelopathic residues, better soil structure and water relations, more diverse soil biology and improved nutrient cycling beyond nitrogen alone. The relative importance differs by crop, soil and climate, which is why the effect is measured empirically through long-term rotation experiments rather than predicted from first principles.</p>
+<p>Researchers attribute the rotation effect to several overlapping causes: fewer specialized pathogens and nematodes, reduced autotoxic or allelopathic residues, better soil structure and water relations, more diverse soil biology and improved nutrient cycling beyond nitrogen alone. The relative importance differs by crop, soil and climate, which is why the effect is measured empirically through long term rotation experiments rather than predicted from first principles.</p>
 
 <h3>How Rotation Length Matters</h3>
 <p>Pathogens and pests vary in how long they survive without a host. Some foliar diseases decline within a year, while resting structures of certain soilborne pathogens persist for many years. A rotation must be long enough to let target pests decline. Longer rotations also tend to include more crop types, which spreads labor and builds soil organic matter, especially when perennial forages are included.</p>
@@ -140,7 +140,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Labor</td><td>Short, intense workload</td><td>Workload spread across seasons</td></tr>
 </tbody>
 </table>
-<p>Long-term trials in grain regions have found that extending a corn and soybean rotation with small grains and forage legumes can maintain yields and profitability while reducing synthetic fertilizer and herbicide use. Whether this works on a given farm depends heavily on markets for the added crops.</p>
+<p>Long term trials in grain regions have found that extending a corn and soybean rotation with small grains and forage legumes can maintain yields and profitability while reducing synthetic fertilizer and herbicide use. Whether this works on a given farm depends heavily on markets for the added crops.</p>
 
 <h3>An Optimization Checklist</h3>
 <ol>
@@ -152,29 +152,29 @@ const expansion: ModuleExpansion = {
 </ol>
 `,
         GRADUATE: `
-<h2>Complex Rotations, Modeling and Long-Term Trials</h2>
-<p>Rotation research sits at the meeting point of agronomy, ecology and economics. Because rotation effects unfold over years and interact with weather, management and markets, they are studied through long-term experiments and simulation models. This lesson examines how complex rotations are evaluated, what models can and cannot represent, and why institutions often discourage diversification.</p>
+<h2>Complex Rotations, Modeling and Long Term Trials</h2>
+<p>Rotation research sits at the meeting point of agronomy, ecology and economics. Because rotation effects unfold over years and interact with weather, management and markets, they are studied through long term experiments and simulation models. This lesson examines how complex rotations are evaluated, what models can and cannot represent, and why institutions often discourage diversification.</p>
 
 <h3>Key Concepts</h3>
 <ul>
 <li><strong>Legacy effect:</strong> an influence of a previous crop on soil, pests or yields that persists for one or more years after it was grown</li>
-<li><strong>Long-term experiment:</strong> a replicated field trial maintained for decades to observe slow changes in soil and productivity</li>
+<li><strong>Long term experiment:</strong> a replicated field trial maintained for decades to observe slow changes in soil and productivity</li>
 <li><strong>Crop simulation model:</strong> a computer model that represents crop growth, soil water and nutrients over time under given management and weather</li>
 <li><strong>Yield stability:</strong> how consistent yields are across years with different weather</li>
 <li><strong>Path dependence:</strong> the tendency of past investments, markets and policies to lock farms into existing practices</li>
-<li><strong>Multi-criteria evaluation:</strong> comparing options using several outcomes at once, such as profit, emissions, soil health and risk</li>
+<li><strong>Multicriteria evaluation:</strong> comparing options using several outcomes at once, such as profit, emissions, soil health and risk</li>
 </ul>
 
-<h3>What Long-Term Trials Show</h3>
+<h3>What Long Term Trials Show</h3>
 <p>Some of the world's oldest agricultural experiments, started in the nineteenth century in Europe and North America, include rotation comparisons. Together with newer trials, they show consistent patterns: diverse rotations tend to raise soil organic matter, reduce pest pressure and improve yield stability, especially in dry or otherwise stressful years. They also show that benefits take years to emerge, which short trials systematically miss.</p>
 
 <h3>Modeling Approaches</h3>
 <table>
 <thead><tr><th>Approach</th><th>Strength</th><th>Limitation</th></tr></thead>
 <tbody>
-<tr><td>Process-based crop models</td><td>Simulate water and nitrogen carryover between crops</td><td>Represent pests, diseases and soil biology poorly</td></tr>
-<tr><td>Statistical analysis of trial networks</td><td>Captures real-world rotation effects</td><td>Hard to extrapolate to new climates or crops</td></tr>
-<tr><td>Whole-farm optimization</td><td>Includes labor, markets and machinery constraints</td><td>Depends on uncertain price assumptions</td></tr>
+<tr><td>Process based crop models</td><td>Simulate water and nitrogen carryover between crops</td><td>Represent pests, diseases and soil biology poorly</td></tr>
+<tr><td>Statistical analysis of trial networks</td><td>Captures real world rotation effects</td><td>Hard to extrapolate to new climates or crops</td></tr>
+<tr><td>Whole farm optimization</td><td>Includes labor, markets and machinery constraints</td><td>Depends on uncertain price assumptions</td></tr>
 <tr><td>Participatory scenario planning</td><td>Builds on farmer knowledge and local constraints</td><td>Less generalizable</td></tr>
 </tbody>
 </table>
@@ -192,27 +192,27 @@ const expansion: ModuleExpansion = {
 </ol>
 
 <h3>Evaluation Framework</h3>
-<p>A robust evaluation compares rotations across many years and weather conditions, reports yield stability as well as averages, includes environmental outcomes such as nitrate losses, and accounts for labor and market access. Multi-criteria evaluation makes trade-offs explicit rather than reducing them to a single profit number.</p>
+<p>A robust evaluation compares rotations across many years and weather conditions, reports yield stability as well as averages, includes environmental outcomes such as nitrate losses, and accounts for labor and market access. Multicriteria evaluation makes trade offs explicit rather than reducing them to a single profit number.</p>
 `,
         PHD: `
 <h2>Research Frontiers: Rotations, Soil Microbiomes and Disease Dynamics</h2>
-<p>Rotation effects have long been documented empirically, but their mechanisms remain partly unresolved. Contemporary research uses molecular microbial ecology, plant-soil feedback theory and long-term trials to ask how crop sequences reshape soil communities, how those changes influence disease and productivity, and how to predict rotation outcomes in new environments. This lesson outlines the concepts, evidence and open questions.</p>
+<p>Rotation effects have long been documented empirically, but their mechanisms remain partly unresolved. Contemporary research uses molecular microbial ecology, plant soil feedback theory and long term trials to ask how crop sequences reshape soil communities, how those changes influence disease and productivity, and how to predict rotation outcomes in new environments. This lesson outlines the concepts, evidence and open questions.</p>
 
 <h3>Conceptual Toolkit</h3>
 <ul>
-<li><strong>Plant-soil feedback:</strong> the process by which a plant changes soil biota and chemistry in ways that affect later plants, positively or negatively</li>
+<li><strong>Plant soil feedback:</strong> the process by which a plant changes soil biota and chemistry in ways that affect later plants, positively or negatively</li>
 <li><strong>Disease-suppressive soil:</strong> a soil in which a pathogen causes little disease despite being present and a susceptible host being grown</li>
-<li><strong>Take-all decline:</strong> the reduction of take-all disease of wheat after several years of continuous wheat, linked to build-up of antagonistic microbes</li>
+<li><strong>Take all decline:</strong> the reduction of take all disease of wheat after several years of continuous wheat, linked to build up of antagonistic microbes</li>
 <li><strong>Rhizosphere recruitment:</strong> the selection by roots of particular microbes from the surrounding soil through exudates and signals</li>
 <li><strong>Functional redundancy:</strong> the presence of several taxa able to perform the same ecological function</li>
 <li><strong>Legacy period:</strong> the duration over which a previous crop measurably affects soil communities or the next crop</li>
 </ul>
 
 <h3>Microbiome Responses to Rotation</h3>
-<p>Each crop recruits a characteristic rhizosphere community, and residues differ in chemistry. Diverse rotations therefore expose soil to varied inputs over time. Many studies report shifts in community composition and, in some cases, higher microbial biomass or diversity under diverse rotations, though diversity responses are not universal. A key debate is whether greater diversity itself causes benefits or whether specific functional groups, such as pathogen antagonists or nutrient-cycling organisms, matter more.</p>
+<p>Each crop recruits a characteristic rhizosphere community, and residues differ in chemistry. Diverse rotations therefore expose soil to varied inputs over time. Many studies report shifts in community composition and, in some cases, higher microbial biomass or diversity under diverse rotations, though diversity responses are not universal. A key debate is whether greater diversity itself causes benefits or whether specific functional groups, such as pathogen antagonists or nutrient cycling organisms, matter more.</p>
 
 <h3>Disease Dynamics: A Paradox</h3>
-<p>Rotation is the classic tool for reducing soilborne disease, yet take-all decline shows that monoculture can sometimes create suppression, as antagonistic bacteria accumulate on infected roots. This illustrates that disease outcomes depend on the pathogen's survival biology, the host sequence and community responses. Specific suppression can be lost when rotation interrupts the host, while general suppression may be enhanced by diverse inputs. Reconciling these patterns requires pathosystem-specific study.</p>
+<p>Rotation is the classic tool for reducing soilborne disease, yet take all decline shows that monoculture can sometimes create suppression, as antagonistic bacteria accumulate on infected roots. This illustrates that disease outcomes depend on the pathogen's survival biology, the host sequence and community responses. Specific suppression can be lost when rotation interrupts the host, while general suppression may be enhanced by diverse inputs. Reconciling these patterns requires pathosystem specific study.</p>
 
 <h3>Contested Questions</h3>
 <table>
@@ -226,15 +226,15 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Methods</h3>
-<p>Research combines long-term trials with sequencing, functional assays, stable-isotope probing, and feedback experiments in which soil conditioned by one crop is used to grow another. Network analysis identifies co-occurring taxa, though co-occurrence does not demonstrate interaction. Data from multiple trials can be pooled in meta-analyses, but differing protocols complicate comparison.</p>
+<p>Research combines long term trials with sequencing, functional assays, stable isotope probing, and feedback experiments in which soil conditioned by one crop is used to grow another. Network analysis identifies cooccurring taxa, though cooccurrence does not demonstrate interaction. Data from multiple trials can be pooled in meta analyses, but differing protocols complicate comparison.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
-<li>Causal experiments linking rotation-driven microbial changes to yield and disease outcomes.</li>
+<li>Causal experiments linking rotation driven microbial changes to yield and disease outcomes.</li>
 <li>Integrating pest and microbial processes into crop simulation models.</li>
 <li>Standardized protocols for measuring legacy effects across trial networks.</li>
 <li>Rotation design for climate resilience, including drought and heat buffering.</li>
-<li>Managing the trade-off between specific suppression under monoculture and broad benefits of diversity.</li>
+<li>Managing the trade off between specific suppression under monoculture and broad benefits of diversity.</li>
 </ol>
 `,
       },
@@ -264,7 +264,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Changing crops leaves pests hungry and confused and helps keep the soil healthy.',
         MIDDLE_SCHOOL: 'Pests and diseases that attack one crop find food every year and multiply.',
         HIGH_SCHOOL: 'Legumes host bacteria that fix nitrogen, helping replace what heavy feeders used.',
-        UNDERGRADUATE: 'Rotated crops often out-yield continuous crops even when both get ample fertilizer.',
+        UNDERGRADUATE: 'Rotated crops often out yield continuous crops even when both get ample fertilizer.',
         GRADUATE: 'Legacy effects carry a crop\'s influence on soil, pests or yield into later years.',
         PHD: 'Plant-soil feedback describes how plants condition soil for the plants that follow.',
       },
@@ -273,10 +273,10 @@ const expansion: ModuleExpansion = {
       id: 'rrtq2',
       question: {
         ELEMENTARY: 'Which plant helps put nitrogen into the soil?',
-        MIDDLE_SCHOOL: 'Where do the helpful nitrogen-fixing bacteria live on legumes?',
+        MIDDLE_SCHOOL: 'Where do the helpful nitrogen fixing bacteria live on legumes?',
         HIGH_SCHOOL: 'How does rotating corn to soybeans help control corn rootworm?',
         UNDERGRADUATE: 'Why must a rotation sometimes be several years long?',
-        GRADUATE: 'What do process-based crop models often represent poorly?',
+        GRADUATE: 'What do process based crop models often represent poorly?',
         PHD: 'What is take-all decline?',
       },
       options: {
@@ -332,7 +332,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why did farmers long ago add clover to their rotations?',
         HIGH_SCHOOL: 'How do rotations help control weeds?',
         UNDERGRADUATE: 'What can make a diverse rotation hard for a farm to adopt?',
-        GRADUATE: 'What have long-term trials shown about diverse rotations?',
+        GRADUATE: 'What have long term trials shown about diverse rotations?',
         PHD: 'Why do rotations sometimes weaken specific disease suppression?',
       },
       options: {
@@ -341,7 +341,7 @@ const expansion: ModuleExpansion = {
         HIGH_SCHOOL: ['By using more of the same herbicide', 'By planting at the same time every year', 'By leaving fields bare', 'By changing when soil is disturbed and shaded'],
         UNDERGRADUATE: ['Too many markets for the added crops', 'Too little sunlight', 'Rotations never work', 'No local buyers for the added crops'],
         GRADUATE: ['Benefits appear in the first month', 'They always reduce yields', 'They have no effect on soil', 'They tend to raise organic matter and improve yield stability over years'],
-        PHD: ['Rotation adds more of the pathogen', 'Suppression never exists', 'Diversity always kills antagonists', 'Interrupting the host can stop build-up of specific antagonists'],
+        PHD: ['Rotation adds more of the pathogen', 'Suppression never exists', 'Diversity always kills antagonists', 'Interrupting the host can stop build up of specific antagonists'],
       },
       correctIndex: 3,
       explanation: {
@@ -349,7 +349,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Clover is a legume that adds nitrogen, so fields no longer had to sit empty.',
         HIGH_SCHOOL: 'Mixing spring, fall and perennial crops changes the timing of disturbance and shading so no weed is always favored.',
         UNDERGRADUATE: 'Without buyers for small grains or forage, adding those crops may not pay.',
-        GRADUATE: 'Long-term trials show slow gains in organic matter, pest control and yield stability.',
+        GRADUATE: 'Long term trials show slow gains in organic matter, pest control and yield stability.',
         PHD: 'Specific antagonists may build up on a continuous host, so interrupting the host can lose that suppression.',
       },
     },
@@ -357,10 +357,10 @@ const expansion: ModuleExpansion = {
       id: 'rrtq5',
       question: {
         ELEMENTARY: 'What should you do with garden plants next year to rotate them?',
-        MIDDLE_SCHOOL: 'Which crop is a deep-rooted forage that adds nitrogen?',
+        MIDDLE_SCHOOL: 'Which crop is a deep rooted forage that adds nitrogen?',
         HIGH_SCHOOL: 'Why is keeping a written field history important?',
         UNDERGRADUATE: 'What does a nitrogen credit mean?',
-        GRADUATE: 'Why use multi-criteria evaluation for rotations?',
+        GRADUATE: 'Why use multicriteria evaluation for rotations?',
         PHD: 'What is functional redundancy?',
       },
       options: {
@@ -374,10 +374,10 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Moving plants to new spots each year is a garden rotation.',
-        MIDDLE_SCHOOL: 'Alfalfa is a deep-rooted legume forage that builds soil and adds nitrogen.',
+        MIDDLE_SCHOOL: 'Alfalfa is a deep rooted legume forage that builds soil and adds nitrogen.',
         HIGH_SCHOOL: 'Records show what grew where, so the sequence can be kept and adjusted.',
         UNDERGRADUATE: 'A nitrogen credit reduces the fertilizer needed by a crop that follows a legume.',
-        GRADUATE: 'Multi-criteria evaluation makes trade-offs between several outcomes explicit.',
+        GRADUATE: 'Multicriteria evaluation makes trade offs between several outcomes explicit.',
         PHD: 'When several taxa can do the same job, losing one may not change ecosystem function.',
       },
     },

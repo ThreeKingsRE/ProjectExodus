@@ -48,7 +48,7 @@ const expansion: ModuleExpansion = {
 <li><strong>BREEAM:</strong> a green building assessment method that started in the United Kingdom</li>
 <li><strong>Prerequisite:</strong> a required step every building must complete before earning any points</li>
 <li><strong>Credit:</strong> an optional green strategy that earns points toward certification</li>
-<li><strong>Third-party review:</strong> checking done by an independent organization, not the building owner</li>
+<li><strong>Third party review:</strong> checking done by an independent organization, not the building owner</li>
 </ul>
 
 <h3>The Scoring Idea</h3>
@@ -57,9 +57,9 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Category</th><th>Example of a credit</th></tr></thead>
 <tbody>
 <tr><td>Energy</td><td>Efficient heating, cooling and lighting, or solar panels</td></tr>
-<tr><td>Water</td><td>Low-flow fixtures and plants that need little watering</td></tr>
+<tr><td>Water</td><td>Low flow fixtures and plants that need little watering</td></tr>
 <tr><td>Materials</td><td>Recycled content or locally sourced products</td></tr>
-<tr><td>Indoor environment</td><td>Fresh air, daylight and low-emitting paints</td></tr>
+<tr><td>Indoor environment</td><td>Fresh air, daylight and low emitting paints</td></tr>
 <tr><td>Location and transport</td><td>Near public transit, with bike storage</td></tr>
 </tbody>
 </table>
@@ -81,7 +81,7 @@ const expansion: ModuleExpansion = {
 <li><strong>Credit:</strong> an optional strategy that earns points within a rating category</li>
 <li><strong>Energy modeling:</strong> computer simulation used to predict a building's energy use during design</li>
 <li><strong>Commissioning:</strong> a quality process that checks building systems are installed and working as designed</li>
-<li><strong>Design-phase rating:</strong> a certification based on plans and predictions rather than measured operation</li>
+<li><strong>Design phase rating:</strong> a certification based on plans and predictions rather than measured operation</li>
 <li><strong>Operational rating:</strong> a certification based on measured performance of an occupied building</li>
 </ul>
 
@@ -100,15 +100,15 @@ const expansion: ModuleExpansion = {
 <h3>Strengths</h3>
 <ul>
 <li>Shared language and targets for owners, designers and builders.</li>
-<li>Third-party verification reduces exaggerated green claims.</li>
+<li>Third party verification reduces exaggerated green claims.</li>
 <li>Market recognition helps buyers and tenants compare buildings.</li>
 <li>Rating systems are updated over time, raising the bar for the industry.</li>
 </ul>
 
-<h3>Criticisms and Trade-offs</h3>
+<h3>Criticisms and Trade offs</h3>
 <p>Critics point out that some points can be earned with relatively cheap or easy credits, sometimes called point chasing. A design-phase rating predicts performance but does not guarantee it; a building may use more energy than modeled if it is operated poorly. Certification costs and paperwork can be a burden for small projects. In response, newer versions put more weight on energy and carbon and add operational ratings based on real data.</p>
 
-<h3>Real-World Use</h3>
+<h3>Real World Use</h3>
 <p>Many governments require their own new buildings to reach a certain rating, and some cities offer faster permits or density bonuses for certified projects. Corporate tenants often seek certified offices to meet sustainability goals.</p>
 `,
         UNDERGRADUATE: `
@@ -159,10 +159,10 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Certification Effectiveness, Policy Integration and Market Transformation</h2>
-<p>Voluntary rating systems were designed to transform markets by rewarding leaders and pulling industry practice upward. Decades later, the questions are whether they deliver real environmental outcomes, how they interact with codes and public policy, and whether their model of voluntary, design-based labeling suits a period demanding rapid, measurable decarbonization.</p>
+<p>Voluntary rating systems were designed to transform markets by rewarding leaders and pulling industry practice upward. Decades later, the questions are whether they deliver real environmental outcomes, how they interact with codes and public policy, and whether their model of voluntary, design based labeling suits a period demanding rapid, measurable decarbonization.</p>
 
 <h3>The Market Transformation Logic</h3>
-<p>The theory holds that voluntary labels let leading firms differentiate, which builds supply chains and skills, which lowers costs, which allows codes to adopt practices that were once premium. Many strategies once found only in certified buildings, such as commissioning or low-emitting materials, now appear in codes in some places.</p>
+<p>The theory holds that voluntary labels let leading firms differentiate, which builds supply chains and skills, which lowers costs, which allows codes to adopt practices that were once premium. Many strategies once found only in certified buildings, such as commissioning or low emitting materials, now appear in codes in some places.</p>
 <ul>
 <li><strong>Market transformation:</strong> lasting change in market practices so that efficient options become the norm</li>
 <li><strong>Reach code:</strong> an optional, more stringent code that local governments can adopt above the base code</li>
@@ -173,7 +173,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Evaluating Effectiveness</h3>
-<p>Studies comparing certified buildings with uncertified peers have produced mixed results. On average, certified buildings often use somewhat less energy, but variation is large and some certified buildings perform worse than comparable conventional buildings. This led rating bodies to strengthen energy prerequisites, require metering and data sharing, and develop operational and performance-based pathways.</p>
+<p>Studies comparing certified buildings with uncertified peers have produced mixed results. On average, certified buildings often use somewhat less energy, but variation is large and some certified buildings perform worse than comparable conventional buildings. This led rating bodies to strengthen energy prerequisites, require metering and data sharing, and develop operational and performance based pathways.</p>
 
 <h3>Policy Integration</h3>
 <table>
@@ -188,11 +188,11 @@ const expansion: ModuleExpansion = {
 <p>Embedding a private standard in law raises governance questions: who controls updates, how public input occurs and whether fees create barriers.</p>
 
 <h3>Equity and Access</h3>
-<p>Certification is concentrated in high-value commercial and institutional buildings in large cities. Affordable housing projects may struggle with soft costs, although some funders require or reward certification. Health-focused ratings raise the question of whether wellbeing benefits flow mainly to premium office tenants rather than to residents of lower-quality housing.</p>
+<p>Certification is concentrated in high value commercial and institutional buildings in large cities. Affordable housing projects may struggle with soft costs, although some funders require or reward certification. Health focused ratings raise the question of whether wellbeing benefits flow mainly to premium office tenants rather than to residents of lower quality housing.</p>
 
 <h3>Institutional Barriers</h3>
 <ul>
-<li>Design-based ratings do not follow buildings into operation unless recertification is required.</li>
+<li>Design based ratings do not follow buildings into operation unless recertification is required.</li>
 <li>Proliferation of labels creates confusion and may dilute meaning.</li>
 <li>Split responsibilities between designers, contractors and operators weaken accountability.</li>
 </ul>
@@ -201,7 +201,7 @@ const expansion: ModuleExpansion = {
 <p>To judge a certification program, examine its outcome metrics, whether it requires measured data, its verification rigor, its additionality and its distributional reach across building types and communities.</p>
 `,
         PHD: `
-<h2>Research on Certification Outcomes and Next-Generation Frameworks</h2>
+<h2>Research on Certification Outcomes and Next Generation Frameworks</h2>
 <p>Certification schemes are now an object of empirical and theoretical research. Scholars ask whether certified buildings perform better, why outcomes vary, how labels affect asset prices and behavior, and what a next generation of frameworks grounded in measured carbon and health outcomes should look like. This lesson surveys methods, debates and open directions.</p>
 
 <h3>Methodological Challenges</h3>
@@ -211,8 +211,8 @@ const expansion: ModuleExpansion = {
 <li><strong>Propensity score matching:</strong> pairing certified and uncertified buildings with similar predicted likelihood of certification</li>
 <li><strong>Hedonic regression:</strong> a statistical method that estimates how individual attributes contribute to price</li>
 <li><strong>Signaling theory:</strong> the idea that labels communicate hidden quality and may be valued apart from actual performance</li>
-<li><strong>Whole-life carbon:</strong> emissions over a building's full life, including materials, construction, operation and end of life</li>
-<li><strong>Outcome-based certification:</strong> a framework that awards ratings based on measured results rather than design features</li>
+<li><strong>Whole life carbon:</strong> emissions over a building's full life, including materials, construction, operation and end of life</li>
+<li><strong>Outcome based certification:</strong> a framework that awards ratings based on measured results rather than design features</li>
 </ul>
 
 <h3>Contested Questions</h3>
@@ -227,20 +227,20 @@ const expansion: ModuleExpansion = {
 </table>
 
 <h3>Comparing Systems Rigorously</h3>
-<p>Cross-system comparison studies map credits onto common impact categories and test how the same building would score under different schemes. Such work reveals that systems weight energy, materials and health quite differently, and that a high rating in one system does not guarantee a high rating in another. Life cycle assessment offers a more consistent basis but requires data and methodological choices, such as system boundaries and biogenic carbon treatment, that are themselves debated.</p>
+<p>Cross system comparison studies map credits onto common impact categories and test how the same building would score under different schemes. Such work reveals that systems weight energy, materials and health quite differently, and that a high rating in one system does not guarantee a high rating in another. Life cycle assessment offers a more consistent basis but requires data and methodological choices, such as system boundaries and biogenic carbon treatment, that are themselves debated.</p>
 
-<h3>Next-Generation Frameworks</h3>
-<p>Emerging directions include continuous rating based on streamed meter data, whole-life carbon targets, alignment with science-based decarbonization trajectories for building types, and integration with financial disclosure. These approaches shift emphasis from what was designed to what is delivered, but they raise questions about data quality, privacy, comparability across climates and how to treat occupant behavior.</p>
+<h3>Next Generation Frameworks</h3>
+<p>Emerging directions include continuous rating based on streamed meter data, whole life carbon targets, alignment with science based decarbonization trajectories for building types, and integration with financial disclosure. These approaches shift emphasis from what was designed to what is delivered, but they raise questions about data quality, privacy, comparability across climates and how to treat occupant behavior.</p>
 
 <h3>Behavioral and Institutional Research</h3>
-<p>Research also examines how certification changes professional practice, procurement and team coordination. Qualitative studies suggest certification can structure collaboration and early goal-setting, while critics argue documentation burdens can crowd out design thinking. Institutional theory frames rating systems as private governance that gains authority through adoption by governments and investors.</p>
+<p>Research also examines how certification changes professional practice, procurement and team coordination. Qualitative studies suggest certification can structure collaboration and early goal setting, while critics argue documentation burdens can crowd out design thinking. Institutional theory frames rating systems as private governance that gains authority through adoption by governments and investors.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Longitudinal studies linking certification to measured energy, carbon and health outcomes over many years.</li>
 <li>Causal designs that separate signaling value from performance value in asset prices.</li>
-<li>Harmonized whole-life carbon methods that can underpin comparable ratings.</li>
-<li>Evaluation of continuous, data-driven ratings and their effects on operators.</li>
+<li>Harmonized whole life carbon methods that can underpin comparable ratings.</li>
+<li>Evaluation of continuous, data driven ratings and their effects on operators.</li>
 <li>Research on how certification can reach housing and smaller buildings equitably.</li>
 </ol>
 `,
@@ -281,7 +281,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: "Who checks that a building really earned its green award?",
         MIDDLE_SCHOOL: "What is a prerequisite in a rating system?",
-        HIGH_SCHOOL: "What is the difference between a design-phase rating and an operational rating?",
+        HIGH_SCHOOL: "What is the difference between a design phase rating and an operational rating?",
         UNDERGRADUATE: "Why does credit weighting matter when comparing rating systems?",
         GRADUATE: "What is a reach code?",
         PHD: "What is outcome-based certification?",
@@ -367,7 +367,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: "Where did BREEAM start?",
         HIGH_SCHOOL: "What does commissioning check?",
         UNDERGRADUATE: "What is a hedonic pricing study used for in certification research?",
-        GRADUATE: "Why is a design-based label a weak tool for long-term performance?",
+        GRADUATE: "Why is a design based label a weak tool for long term performance?",
         PHD: "What is a key challenge for continuous, data-driven ratings?",
       },
       options: {

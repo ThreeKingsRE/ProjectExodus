@@ -112,10 +112,10 @@ Notice how each step depends on the others: the justice analysis shapes governan
     references: [
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
-        relevance: 'Develops the multi-level perspective of niche, regime and landscape, a key integrating lens for analyzing transitions as wholes.',
+        relevance: 'Develops the multilevel perspective of niche, regime and landscape, a key integrating lens for analyzing transitions as wholes.',
         url: 'https://openlibrary.org/works/OL9793139W'
       },
       {

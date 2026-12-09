@@ -134,7 +134,7 @@ Finally, share the scope statement with at least one peer, and if possible with 
         title: 'Megaprojects and Risk: An Anatomy of Ambition',
         year: 2003,
         publisher: 'Cambridge University Press',
-        relevance: 'Documents how large infrastructure projects repeatedly underestimate cost and risk, a caution for scoping any large-scale transition.',
+        relevance: 'Documents how large infrastructure projects repeatedly underestimate cost and risk, a caution for scoping any large scale transition.',
         url: 'https://openlibrary.org/works/OL21373690W'
       }
     ]
@@ -150,7 +150,7 @@ Finally, share the scope statement with at least one peer, and if possible with 
     { term: 'Scope Statement', definition: 'A short document setting out a plan\'s focus, purpose, boundaries, key assumptions, success criteria and position on the response spectrum.' },
     { term: 'System Boundary', definition: 'The line an analyst draws around a system for a given question, determining which people, functions and effects are included.' },
     { term: 'Planning Fallacy', definition: 'A tendency, documented in psychology and planning research, to underestimate the time, cost and risk of planned actions.' },
-    { term: 'Success Criteria', definition: 'Pre-defined standards, with observable indicators, used to judge whether a transition plan has achieved its aims.' },
+    { term: 'Success Criteria', definition: 'Predefined standards, with observable indicators, used to judge whether a transition plan has achieved its aims.' },
     { term: 'Decision Point', definition: 'A stated condition under which a plan would move along the response spectrum, for example from reform toward exit.' }
   ]
 }

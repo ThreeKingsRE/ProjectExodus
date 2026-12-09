@@ -94,7 +94,7 @@ These questions do not forbid exit. They help turn a potentially harmful exit in
         title: 'Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States',
         year: 1970,
         publisher: 'Harvard University Press',
-        relevance: 'Shows how the exit of the most quality-conscious members can weaken an organization for those who remain.',
+        relevance: 'Shows how the exit of the most quality conscious members can weaken an organization for those who remain.',
         url: 'https://openlibrary.org/works/OL2745855W'
       },
       {

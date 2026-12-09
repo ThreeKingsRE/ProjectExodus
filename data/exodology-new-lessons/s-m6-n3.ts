@@ -2,7 +2,7 @@ import type { NewExodologyLesson } from './types'
 
 const lesson: NewExodologyLesson = {
   id: 's-m6-n3',
-  title: 'Transition-Ready Organizations',
+  title: 'Transition Ready Organizations',
   duration: '20 min',
   type: 'instruction',
   content: {
@@ -83,7 +83,7 @@ The workshop that closes this module asks you to design an exit-compatible insti
 
     keyTakeaways: [
       'Well-run organizations often fail to transition because good management of the current regime builds internal lock-in',
-      'Organizational dependency mapping reveals concentration, skill, identity and contractual lock-in that limit the ability to change course',
+      'Organizational dependency mapping reveals concentration, skill, identity and contractual lock in that limit the ability to change course',
       'Protected internal niches let organizations build parallel systems before the exit window opens',
       'Learning practices that surface mental models help organizations read warning signals early',
       'Managed organizational exit builds before leaving, preserves knowledge, supports workers and honors residual duty to communities'
@@ -111,7 +111,7 @@ The workshop that closes this module asks you to design an exit-compatible insti
         title: 'Thinking in Systems: A Primer',
         year: 2008,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'Introduces the feedback loops and resilience concepts used to analyze organizational lock-in and course correction.',
+        relevance: 'Introduces the feedback loops and resilience concepts used to analyze organizational lock in and course correction.',
         url: 'https://openlibrary.org/works/OL3737036W'
       }
     ]
@@ -124,7 +124,7 @@ The workshop that closes this module asks you to design an exit-compatible insti
     'Assess an organization\'s responsibilities to communities and partners during a change of course'
   ],
   keyTerms: [
-    { term: 'Transition-Ready Organization', definition: 'An organization able to recognize when its current course is failing and to change direction without collapse.' },
+    { term: 'Transition Ready Organization', definition: 'An organization able to recognize when its current course is failing and to change direction without collapse.' },
     { term: 'Niche', definition: 'Protected space where alternative configurations can develop.' },
     { term: 'Learning Organization', definition: 'In Senge\'s usage, an organization that continually expands its capacity to learn and adapt.' },
     { term: 'Concentration Risk', definition: 'Dependence of multiple functions on a single source, creating critical nodes.' },

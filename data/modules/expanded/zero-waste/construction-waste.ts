@@ -100,7 +100,7 @@ const expansion: ModuleExpansion = {
 <tr><td>Speed</td><td>Fast</td><td>Slower, takes more labor</td></tr>
 <tr><td>Material recovery</td><td>Mostly mixed rubble; some metal recovered</td><td>Intact doors, windows, timber, fixtures and bricks</td></tr>
 <tr><td>Jobs</td><td>Fewer workers</td><td>More local jobs and skills training</td></tr>
-<tr><td>Value</td><td>Low-value mixed waste</td><td>Higher-value reusable materials</td></tr>
+<tr><td>Value</td><td>Low value mixed waste</td><td>Higher value reusable materials</td></tr>
 </tbody>
 </table>
 <p>Deconstruction saves more materials than demolition, because it keeps components intact so they can be reused with little processing. Its main drawbacks are time and labor cost, which is why many projects combine the two: removing valuable parts first, then demolishing the rest.</p>
@@ -110,13 +110,13 @@ const expansion: ModuleExpansion = {
 <li><strong>Diversion rate:</strong> the share of waste kept out of landfill through reuse or recycling</li>
 <li><strong>Soft strip:</strong> removing fixtures, fittings and interior finishes before structural demolition</li>
 <li><strong>Selective demolition:</strong> taking a building down in stages to separate material types</li>
-<li><strong>Downcycling:</strong> recycling material into a lower-value use, such as crushing concrete into road base</li>
+<li><strong>Downcycling:</strong> recycling material into a lower value use, such as crushing concrete into road base</li>
 <li><strong>Embodied carbon:</strong> greenhouse gas emissions from making and transporting building materials</li>
 <li><strong>Salvage yard:</strong> a business that collects and resells reclaimed building materials</li>
 </ul>
 
 <h3>Material Recovery Routes</h3>
-<p>On-site source separation, with dedicated containers for wood, metal, concrete and cardboard, produces cleaner material streams that recyclers value more. Mixed loads can be sent to sorting facilities, but contamination lowers recovery rates. Concrete is commonly crushed into aggregate, a useful but downcycled outcome. Metals have strong recycling markets. Wood recovery depends on whether it is treated, painted or contaminated.</p>
+<p>On site source separation, with dedicated containers for wood, metal, concrete and cardboard, produces cleaner material streams that recyclers value more. Mixed loads can be sent to sorting facilities, but contamination lowers recovery rates. Concrete is commonly crushed into aggregate, a useful but downcycled outcome. Metals have strong recycling markets. Wood recovery depends on whether it is treated, painted or contaminated.</p>
 
 <h3>Why It Matters for Climate</h3>
 <p>Producing cement, steel and other materials creates a large share of global emissions. Reusing a steel beam or a brick avoids the emissions of making a new one. Renovating an existing building instead of replacing it often saves embodied carbon too.</p>
@@ -137,7 +137,7 @@ const expansion: ModuleExpansion = {
 <h3>Core Concepts</h3>
 <ul>
 <li><strong>Waste characterization:</strong> estimating the types and quantities of materials a project will generate, often from audits or similar projects</li>
-<li><strong>Pre-demolition audit:</strong> a survey of an existing building to identify recoverable materials and hazardous substances before work begins</li>
+<li><strong>Predemolition audit:</strong> a survey of an existing building to identify recoverable materials and hazardous substances before work begins</li>
 <li><strong>Source separation:</strong> sorting waste into material streams at the job site rather than mixing it in one container</li>
 <li><strong>Tipping fee:</strong> the price charged per tonne to dispose of waste at a landfill or processing facility</li>
 <li><strong>Secondary material market:</strong> the market for recovered materials such as recycled aggregate, scrap metal and reclaimed timber</li>
@@ -145,7 +145,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Composition and Its Implications</h3>
-<p>By weight, mineral materials such as concrete, masonry and asphalt typically dominate demolition waste. This means diversion rates measured by weight can look high simply by crushing concrete, even if lighter but more environmentally significant materials, such as plastics, insulation or engineered wood, are landfilled. Analysts should consider both weight-based rates and impact-based measures such as avoided emissions.</p>
+<p>By weight, mineral materials such as concrete, masonry and asphalt typically dominate demolition waste. This means diversion rates measured by weight can look high simply by crushing concrete, even if lighter but more environmentally significant materials, such as plastics, insulation or engineered wood, are landfilled. Analysts should consider both weight based rates and impact based measures such as avoided emissions.</p>
 <table>
 <thead><tr><th>Stream</th><th>Typical recovery route</th><th>Key barrier</th></tr></thead>
 <tbody>
@@ -162,10 +162,10 @@ const expansion: ModuleExpansion = {
 
 <h3>Applied Method: Project Waste Plan</h3>
 <ol>
-<li>Conduct a pre-demolition audit, including hazardous materials.</li>
+<li>Conduct a predemolition audit, including hazardous materials.</li>
 <li>Estimate quantities for each material stream.</li>
 <li>Identify local reuse outlets and recyclers for each stream.</li>
-<li>Compare separation on site with off-site sorting for cost and recovery.</li>
+<li>Compare separation on site with off site sorting for cost and recovery.</li>
 <li>Set targets and track actual tonnages with receipts from facilities.</li>
 <li>Review results to improve estimates on future projects.</li>
 </ol>
@@ -185,7 +185,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>The Economics of Deconstruction</h3>
-<p>Deconstruction is labor-intensive, and labor is often the largest cost. Whether it pays depends on the value of recovered components, avoided disposal costs, and the cost of project delays. In high-wage regions, deconstruction often struggles unless disposal is expensive or salvaged items are valuable. The time between dismantling and reuse creates storage and handling costs, which marketplaces and warehousing networks can reduce.</p>
+<p>Deconstruction is labor intensive, and labor is often the largest cost. Whether it pays depends on the value of recovered components, avoided disposal costs, and the cost of project delays. In high wage regions, deconstruction often struggles unless disposal is expensive or salvaged items are valuable. The time between dismantling and reuse creates storage and handling costs, which marketplaces and warehousing networks can reduce.</p>
 
 <h3>Market Barriers</h3>
 <table>
@@ -203,7 +203,7 @@ const expansion: ModuleExpansion = {
 <p>Policy options include mandatory waste management plans, diversion targets, landfill bans on specific materials, deconstruction ordinances for older buildings, and procurement requirements. Each targets different stages. Diversion targets measured by weight may encourage crushing concrete rather than reuse, so some policies add specific reuse or embodied carbon criteria. Enforcement relies on documentation from haulers and facilities, which can be inconsistent.</p>
 
 <h3>Equity and Workforce</h3>
-<p>Deconstruction can provide entry-level jobs and skills training, and some programs partner with workforce development organizations. Reuse stores can supply affordable materials to lower-income homeowners. However, worker safety, especially around hazardous materials, must be protected, and benefits do not arise automatically without deliberate program design.</p>
+<p>Deconstruction can provide entry level jobs and skills training, and some programs partner with workforce development organizations. Reuse stores can supply affordable materials to lower income homeowners. However, worker safety, especially around hazardous materials, must be protected, and benefits do not arise automatically without deliberate program design.</p>
 
 <h3>Evaluation Framework</h3>
 <ol>
@@ -216,7 +216,7 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research Frontiers: Circular Construction, Material Passports and Urban Mining</h2>
-<p>The building stock is one of the largest stores of materials in modern societies. Research on circular construction asks how this stock can be managed as a future resource rather than a future waste problem. Questions range from how to estimate what materials are in existing buildings, to how design and digital tools can enable future recovery, to how institutions can coordinate across decades-long timescales.</p>
+<p>The building stock is one of the largest stores of materials in modern societies. Research on circular construction asks how this stock can be managed as a future resource rather than a future waste problem. Questions range from how to estimate what materials are in existing buildings, to how design and digital tools can enable future recovery, to how institutions can coordinate across decades long timescales.</p>
 
 <h3>Key Research Concepts</h3>
 <ul>
@@ -232,32 +232,32 @@ const expansion: ModuleExpansion = {
 <p>Material stock studies combine building inventories, geographic data and material intensity coefficients derived from case studies. Uncertainty is substantial: coefficients vary by building age, region and construction method, and inventories may be incomplete. Remote sensing and machine learning are increasingly used to classify buildings, but validating estimates against actual demolition data remains a challenge.</p>
 
 <h3>Material Passports and Digital Tools</h3>
-<p>Material passports aim to document what a building contains to support future recovery. Open questions include who maintains these records over decades, how data remain accessible as software changes, how to update them after renovations, and whether recorded information actually influences end-of-life decisions. The value of a passport depends on interoperability and long-term governance as much as on the data recorded.</p>
+<p>Material passports aim to document what a building contains to support future recovery. Open questions include who maintains these records over decades, how data remain accessible as software changes, how to update them after renovations, and whether recorded information actually influences end of life decisions. The value of a passport depends on interoperability and long term governance as much as on the data recorded.</p>
 
 <h3>Contested Questions</h3>
 <table>
 <thead><tr><th>Question</th><th>Why it is contested</th></tr></thead>
 <tbody>
-<tr><td>Reuse versus high-quality recycling</td><td>Reuse saves more where possible, but testing and logistics costs vary</td></tr>
+<tr><td>Reuse versus high quality recycling</td><td>Reuse saves more where possible, but testing and logistics costs vary</td></tr>
 <tr><td>Retrofit versus replace</td><td>Embodied carbon savings must be weighed against operational energy performance</td></tr>
-<tr><td>Weight-based diversion metrics</td><td>They may reward downcycling of heavy minerals over higher-value recovery</td></tr>
+<tr><td>Weight based diversion metrics</td><td>They may reward downcycling of heavy minerals over higher value recovery</td></tr>
 <tr><td>Design for disassembly today</td><td>Benefits occur decades later and are uncertain to be realized</td></tr>
 </tbody>
 </table>
 
 <h3>Methodological Debates</h3>
-<p>Lifecycle assessment of reuse raises allocation questions: how should the benefits of a reused beam be split between the building that supplied it and the building that receives it? Different conventions, such as cut-off approaches versus approaches that credit future recovery, can change results. Long time horizons also make discounting and future technology assumptions influential.</p>
+<p>Lifecycle assessment of reuse raises allocation questions: how should the benefits of a reused beam be split between the building that supplied it and the building that receives it? Different conventions, such as cut off approaches versus approaches that credit future recovery, can change results. Long time horizons also make discounting and future technology assumptions influential.</p>
 
 <h3>Institutional and Temporal Coordination</h3>
-<p>Circular construction requires coordination among actors who rarely interact: the designer who specifies connections today, the owner who renovates in twenty years, and the contractor who dismantles the building decades later. Research in institutional economics and governance asks which arrangements, such as product-as-a-service models for facades, take-back agreements with manufacturers, or public registries of building materials, can carry responsibility across these long horizons. Empirical evidence on how such arrangements perform in practice is still limited.</p>
+<p>Circular construction requires coordination among actors who rarely interact: the designer who specifies connections today, the owner who renovates in twenty years, and the contractor who dismantles the building decades later. Research in institutional economics and governance asks which arrangements, such as product as a service models for facades, take back agreements with manufacturers, or public registries of building materials, can carry responsibility across these long horizons. Empirical evidence on how such arrangements perform in practice is still limited.</p>
 
 <h3>Open Research Directions</h3>
 <ol>
 <li>Validated material stock estimates linked to actual demolition flows.</li>
-<li>Long-term governance models for material passports and building data.</li>
+<li>Long term governance models for material passports and building data.</li>
 <li>Testing and certification methods that lower the cost of reusing structural components.</li>
 <li>Allocation rules in LCA that fairly credit design for disassembly and reuse.</li>
-<li>Socio-economic analysis of deconstruction labor markets and skills.</li>
+<li>Socio economic analysis of deconstruction labor markets and skills.</li>
 </ol>
 `,
       },
@@ -298,14 +298,14 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is it called when workers take a building apart carefully?',
         MIDDLE_SCHOOL: 'What can old concrete become?',
         HIGH_SCHOOL: 'What is downcycling?',
-        UNDERGRADUATE: 'Why can weight-based diversion rates be misleading?',
-        GRADUATE: 'Why does deconstruction often struggle in high-wage regions?',
+        UNDERGRADUATE: 'Why can weight based diversion rates be misleading?',
+        GRADUATE: 'Why does deconstruction often struggle in high wage regions?',
         PHD: 'What is a material intensity coefficient?',
       },
       options: {
         ELEMENTARY: ['Painting', 'Deconstruction', 'Shopping', 'Gardening'],
         MIDDLE_SCHOOL: ['New glass windows', 'Crushed gravel for roads and foundations', 'Paper', 'Food'],
-        HIGH_SCHOOL: ['Recycling material into a higher-value product', 'Recycling material into a lower-value use, like crushing concrete into road base', 'Throwing material away', 'Burning wood for heat'],
+        HIGH_SCHOOL: ['Recycling material into a higher value product', 'Recycling material into a lower value use, like crushing concrete into road base', 'Throwing material away', 'Burning wood for heat'],
         UNDERGRADUATE: ['Weight is impossible to measure', 'Heavy concrete can dominate, hiding that lighter, impactful materials were landfilled', 'Light materials always weigh more', 'Weight rates are always too low'],
         GRADUATE: ['Deconstruction needs no labor', 'Labor is often the largest cost, so it pays only if disposal is costly or salvage is valuable', 'Salvaged materials are always free', 'High wages make demolition illegal'],
         PHD: ['The price of a material per tonne', 'The amount of a material per unit of floor area or volume for a building type', 'The strength of concrete', 'The number of workers on a site'],
@@ -314,9 +314,9 @@ const expansion: ModuleExpansion = {
       explanation: {
         ELEMENTARY: 'Deconstruction means taking a building apart gently so its parts can be used again.',
         MIDDLE_SCHOOL: 'Concrete and brick can be crushed into gravel called aggregate for roads and foundations.',
-        HIGH_SCHOOL: 'Downcycling turns material into a lower-value use, which is better than landfill but not as good as reuse.',
+        HIGH_SCHOOL: 'Downcycling turns material into a lower value use, which is better than landfill but not as good as reuse.',
         UNDERGRADUATE: 'Crushing heavy concrete can make diversion look high while plastics and insulation still go to landfill.',
-        GRADUATE: 'Because dismantling is labor-intensive, its economics depend on disposal costs and resale value.',
+        GRADUATE: 'Because dismantling is labor intensive, its economics depend on disposal costs and resale value.',
         PHD: 'Material intensity coefficients scale building inventories into estimates of stored materials.',
       },
     },
@@ -354,7 +354,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'What is rubble?',
         MIDDLE_SCHOOL: 'What does diversion mean in waste management?',
         HIGH_SCHOOL: 'What is a soft strip?',
-        UNDERGRADUATE: 'What is a pre-demolition audit?',
+        UNDERGRADUATE: 'What is a predemolition audit?',
         GRADUATE: 'What does green public procurement do?',
         PHD: 'Why are allocation rules debated in LCA of reused components?',
       },
@@ -391,7 +391,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Order the right amount and design to fit standard board sizes', 'Buy twice as much as needed', 'Leave materials out in the rain', 'Cut every board in half'],
         HIGH_SCHOOL: ['It takes more time and labor', 'It recovers fewer materials', 'It creates no jobs', 'It always costs nothing'],
         UNDERGRADUATE: ['Metals', 'Mixed plastics and insulation', 'Contaminated drywall', 'Painted timber'],
-        GRADUATE: ['Weight targets alone may encourage crushing concrete rather than higher-value reuse', 'Weight cannot be measured', 'Reuse is always banned', 'Embodied carbon is not real'],
+        GRADUATE: ['Weight targets alone may encourage crushing concrete rather than higher value reuse', 'Weight cannot be measured', 'Reuse is always banned', 'Embodied carbon is not real'],
         PHD: ['Use reversible connections so components can be recovered intact later', 'Make buildings impossible to take apart', 'Glue every component permanently', 'Use as many mixed materials as possible'],
       },
       correctIndex: 0,
@@ -399,7 +399,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Leftover wood and boxes can become art, forts and fun projects instead of trash!',
         MIDDLE_SCHOOL: 'Careful ordering and designing to standard sizes means fewer offcuts and less waste.',
         HIGH_SCHOOL: 'Deconstruction is slower and needs more workers than knocking a building down.',
-        UNDERGRADUATE: 'Scrap metal has well-established markets, so metals are among the easiest streams to recover.',
+        UNDERGRADUATE: 'Scrap metal has well established markets, so metals are among the easiest streams to recover.',
         GRADUATE: 'Extra criteria push projects toward reuse and lower emissions instead of only heavy tonnage diverted.',
         PHD: 'Reversible connections let future workers take components apart without destroying them.',
       },

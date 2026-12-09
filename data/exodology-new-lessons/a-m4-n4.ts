@@ -104,9 +104,9 @@ Shared energy is ultimately a social arrangement that happens to use electrical 
     ],
 
     keyTakeaways: [
-      'Microgrids are front-loaded investments: the cost of capital and a steady replacement reserve often decide long-term viability',
+      'Microgrids are front loaded investments: the cost of capital and a steady replacement reserve often decide long term viability',
       'Every financing source carries conditions; choosing finance is also a decision about who controls a critical asset',
-      'Ownership models range from utility and municipal to cooperative, community and third-party, each with different trade-offs in control, capital and accountability',
+      'Ownership models range from utility and municipal to cooperative, community and third party, each with different trade offs in control, capital and accountability',
       'Good governance covers tariffs, allocation during scarcity, maintenance, data, disputes, and fair terms for members to leave',
       'Economic and governance design determine whether a microgrid widens exit capability for a whole community or concentrates it among the few'
     ],
@@ -125,7 +125,7 @@ Shared energy is ultimately a social arrangement that happens to use electrical 
         title: 'Understanding Institutional Diversity',
         year: 2005,
         publisher: 'Princeton University Press',
-        relevance: 'Develops the analysis of operational and collective-choice rules used to structure decision-making in shared resource systems such as microgrids.',
+        relevance: 'Develops the analysis of operational and collective choice rules used to structure decision making in shared resource systems such as microgrids.',
         url: 'https://openlibrary.org/works/OL3956154W'
       },
       {
@@ -133,14 +133,14 @@ Shared energy is ultimately a social arrangement that happens to use electrical 
         title: 'Small Is Beautiful: A Study of Economics As If People Mattered',
         year: 1973,
         publisher: 'Blond & Briggs',
-        relevance: 'Classic argument for human-scale, locally controlled economic and technical arrangements, relevant to choosing ownership and financing for community energy.',
+        relevance: 'Classic argument for human scale, locally controlled economic and technical arrangements, relevant to choosing ownership and financing for community energy.',
         url: 'https://openlibrary.org/works/OL1622912W'
       }
     ]
   },
   learningObjectives: [
-    'Explain how the front-loaded cost profile of microgrids affects financing and replacement planning',
-    'Compare grants, member equity, loans and third-party ownership in terms of cost and control',
+    'Explain how the front loaded cost profile of microgrids affects financing and replacement planning',
+    'Compare grants, member equity, loans and third party ownership in terms of cost and control',
     'Evaluate ownership models for a community microgrid against criteria of control, accountability and access',
     'Design governance rules for tariffs, allocation during scarcity, maintenance, disputes and member exit',
     'Assess whether a microgrid proposal fulfills residual duty to those who remain on the main grid'
@@ -149,7 +149,7 @@ Shared energy is ultimately a social arrangement that happens to use electrical 
     { term: 'Cost of Capital', definition: 'The price of the money used to fund a project, such as interest on loans or returns promised to investors; it strongly affects the viability of front-loaded projects.' },
     { term: 'Replacement Reserve', definition: 'Funds set aside steadily from revenue to replace components, such as batteries and inverters, that wear out before the project ends.' },
     { term: 'Power Purchase Agreement', definition: 'A contract under which an outside owner of generation equipment sells its output to a customer at agreed terms over many years.' },
-    { term: 'Collective-Choice Rules', definition: 'In institutional analysis, the rules that determine how operational rules are made and changed, and by whom.' },
+    { term: 'Collective Choice Rules', definition: 'In institutional analysis, the rules that determine how operational rules are made and changed, and by whom.' },
     { term: 'Tariff Design', definition: 'The structure of charges members pay for energy and services, which shapes fairness, cost recovery and energy use behavior.' }
   ]
 }

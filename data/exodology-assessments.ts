@@ -20,7 +20,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "a-m1": {
     "moduleId": "a-m1",
     "title": "Module 1 Knowledge Check",
-    "description": "Test your understanding of dependency mapping, lock-in mechanisms and how to prioritize exit targets.",
+    "description": "Test your understanding of dependency mapping, lock in mechanisms and how to prioritize exit targets.",
     "passingScore": 70,
     "questions": [
       {
@@ -57,7 +57,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Stopping too early means not tracing far enough upstream; the mapper still needs to ask where the grocery store gets its food."
       },
       {
-        "question": "How does Exodology frame lock-in?",
+        "question": "How does Exodology frame lock in?",
         "options": [
           "As a failure of individual willpower that people can overcome by wanting to leave badly enough",
           "As proof that the dominant system serves people best",
@@ -79,15 +79,15 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Dependencies whose value comes mainly from others' participation cannot be exited individually without loss; they call for collective exit or for keeping a bridge to the old system."
       },
       {
-        "question": "How does the lesson distinguish designed lock-in from emergent lock-in, and what response does designed lock-in add?",
+        "question": "How does the lesson distinguish designed lock in from emergent lock in, and what response does designed lock in add?",
         "options": [
-          "Designed lock-in is created deliberately to retain participants, and may also call for voice such as advocacy, regulation and collective bargaining",
-          "Designed lock-in develops without anyone intending it, and is best addressed only by building alternatives",
-          "Designed lock-in is always harmless, so it needs no response",
-          "Designed lock-in comes from infrastructure, so it can only be addressed by one household at a time"
+          "Designed lock in is created deliberately to retain participants, and may also call for voice such as advocacy, regulation and collective bargaining",
+          "Designed lock in develops without anyone intending it, and is best addressed only by building alternatives",
+          "Designed lock in is always harmless, so it needs no response",
+          "Designed lock in comes from infrastructure, so it can only be addressed by one household at a time"
         ],
         "correctAnswer": 0,
-        "explanation": "Designed lock-in is created deliberately, such as proprietary formats or punitive exit fees. While emergent lock-in is often addressed by building alternatives, designed lock-in may also call for voice."
+        "explanation": "Designed lock in is created deliberately, such as proprietary formats or punitive exit fees. While emergent lock in is often addressed by building alternatives, designed lock in may also call for voice."
       },
       {
         "question": "In the criticality and friction classification, how should a dependency that is critical and high friction usually be treated?",
@@ -95,7 +95,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "As the first priority, because it is the most important",
           "As something to defer until resources and capacity allow",
           "As an easy win that builds momentum",
-          "As the most important long-term work, with preparation begun early but rarely as the first project"
+          "As the most important long term work, with preparation begun early but rarely as the first project"
         ],
         "correctAnswer": 3,
         "explanation": "Critical and high-friction dependencies are the most important long-term work; preparation should begin early, but they are rarely the first project, since starting with the hardest problem often exhausts resources."
@@ -125,10 +125,10 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "It cuts all trade with other regions so the community is fully self-sufficient",
           "No single node or route is indispensable, even though it still trades with other regions",
           "All food is grown at household scale rather than on farms",
-          "It replaces supermarkets with a single large community-owned food hub"
+          "It replaces supermarkets with a single large community owned food hub"
         ],
         "correctAnswer": 1,
-        "explanation": "Decentralization is neither isolation nor self-sufficiency. Its distinguishing feature is that no single node or route is indispensable, so the system keeps functioning if a major node fails."
+        "explanation": "Decentralization is neither isolation nor self sufficiency. Its distinguishing feature is that no single node or route is indispensable, so the system keeps functioning if a major node fails."
       },
       {
         "question": "What is the Exodological position on going local with food?",
@@ -212,7 +212,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "a-m3": {
     "moduleId": "a-m3",
     "title": "Module 3 Knowledge Check",
-    "description": "Test your understanding of water autonomy principles, water system alternatives, rainwater harvesting, greywater and blackwater management, and commons-based water governance.",
+    "description": "Test your understanding of water autonomy principles, water system alternatives, rainwater harvesting, greywater and blackwater management, and commons based water governance.",
     "passingScore": 70,
     "questions": [
       {
@@ -231,25 +231,25 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "options": [
           "Reducing demand through efficient fixtures and fixing leaks",
           "Adding a treated potable backup supply",
-          "Building a community-scale treatment system",
+          "Building a community scale treatment system",
           "Drilling a private well"
         ],
         "correctAnswer": 0,
         "explanation": "The staged approach begins by reducing demand, which cuts the volume any alternative must supply. Emergency storage, shifting productive uses, treated potable backup and community systems follow."
       },
       {
-        "question": "According to Water System Alternatives, what is the main trade-off of rainwater as a source?",
+        "question": "According to Water System Alternatives, what is the main trade off of rainwater as a source?",
         "options": [
           "It requires groundwater to be present",
           "It needs specific geography such as a hillside spring",
           "It can only be used at community scale",
-          "It is universally applicable but volume-limited"
+          "It is universally applicable but volume limited"
         ],
         "correctAnswer": 3,
-        "explanation": "Rainwater is universally applicable but volume-limited. Wells require groundwater and springs need specific geography."
+        "explanation": "Rainwater is universally applicable but volume limited. Wells require groundwater and springs need specific geography."
       },
       {
-        "question": "Why does the module recommend a first-flush diverter in a rainwater system?",
+        "question": "Why does the module recommend a first flush diverter in a rainwater system?",
         "options": [
           "It sterilizes water so it is safe to drink without further treatment",
           "It sends the first portion of each rainfall, which carries most of the roof's dust, droppings and debris, to waste before it reaches the tank",
@@ -268,7 +268,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Because health codes require a full year of storage"
         ],
         "correctAnswer": 2,
-        "explanation": "Annual totals hide the real constraint. Sizing is a stock-and-flow problem: inflows arrive in pulses, outflows are steady, and the tank must never empty when it matters."
+        "explanation": "Annual totals hide the real constraint. Sizing is a stock and flow problem: inflows arrive in pulses, outflows are steady, and the tank must never empty when it matters."
       },
       {
         "question": "Which practice does the module give as a principle of safe greywater reuse?",
@@ -279,12 +279,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Send it promptly to subsurface irrigation, with a diversion valve back to the sewer or septic system"
         ],
         "correctAnswer": 3,
-        "explanation": "Untreated greywater should not be stored, should be kept below the surface rather than sprayed, and should not be used on raw-eaten crops. A diversion valve lets it go to the sewer or septic system when it contains bleach, the soil is saturated, or someone is ill."
+        "explanation": "Untreated greywater should not be stored, should be kept below the surface rather than sprayed, and should not be used on raw eaten crops. A diversion valve lets it go to the sewer or septic system when it contains bleach, the soil is saturated, or someone is ill."
       },
       {
         "question": "What did Elinor Ostrom's research show, in contrast to Hardin's tragedy of the commons argument?",
         "options": [
-          "User communities can govern common-pool resources sustainably for generations through rules they devise and enforce themselves",
+          "User communities can govern common pool resources sustainably for generations through rules they devise and enforce themselves",
           "Common-pool resources must always be privatized to avoid overuse",
           "Only central state control can prevent depletion of shared water",
           "Commons succeed only when every user is fully self-sufficient"
@@ -312,7 +312,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
     "passingScore": 70,
     "questions": [
       {
-        "question": "What is the defining feature that distinguishes a microgrid from a building with rooftop solar or a fully off-grid cabin?",
+        "question": "What is the defining feature that distinguishes a microgrid from a building with rooftop solar or a fully off grid cabin?",
         "options": [
           "It generates all of its electricity from renewable sources",
           "It can operate connected to the grid and also disconnect to run in island mode",
@@ -323,18 +323,18 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "The ability to connect and disconnect is the defining feature: a microgrid shares power with the main grid in normal times and can stand alone when needed."
       },
       {
-        "question": "Why is a household with standard grid-tied rooftop solar often without power during a blackout?",
+        "question": "Why is a household with standard grid tied rooftop solar often without power during a blackout?",
         "options": [
           "Solar panels cannot produce electricity when grid voltage drops",
           "Utilities remotely disconnect all solar systems during storms",
           "Rooftop panels are too small to power a home",
-          "Grid-tied systems must shut down when the grid fails, and without islanding capability they cannot run on their own"
+          "Grid tied systems must shut down when the grid fails, and without islanding capability they cannot run on their own"
         ],
         "correctAnswer": 3,
         "explanation": "Grid-tied solar is required to shut down in an outage so it does not energize lines workers believe are dead. Generation alone does not create exit capability; the ability to island safely does."
       },
       {
-        "question": "Using the reform-versus-exit test, how is a microgrid that can carry its critical loads through an extended outage while keeping its grid connection best classified?",
+        "question": "Using the reform versus exit test, how is a microgrid that can carry its critical loads through an extended outage while keeping its grid connection best classified?",
         "options": [
           "A partial exit, or soft exodus, that builds a parallel system without burning bridges",
           "Optimization, because it still uses the grid",
@@ -345,12 +345,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Such a microgrid passes the test for its critical loads, making it a partial exit: a soft exodus that keeps the grid connection while building a functional alternative."
       },
       {
-        "question": "According to the Energy System Alternatives lesson, which approach is often the most cost-effective way to improve energy independence?",
+        "question": "According to the Energy System Alternatives lesson, which approach is often the most cost effective way to improve energy independence?",
         "options": [
           "Installing pumped hydro storage",
           "Adding a larger solar array",
           "Demand reduction through efficiency, passive design and behavior change",
-          "Going completely off-grid"
+          "Going completely off grid"
         ],
         "correctAnswer": 2,
         "explanation": "The cheapest watt is the one you do not use; demand reduction is often more cost-effective than adding generation."
@@ -359,7 +359,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "question": "Why does the lesson warn against comparing generation sources by nameplate rating alone?",
         "options": [
           "Nameplate ratings are usually exaggerated by manufacturers",
-          "Rated power only matters for fuel-based generators",
+          "Rated power only matters for fuel based generators",
           "A source with large rated power may deliver little energy if its capacity factor is low or it produces at the wrong times",
           "Nameplate ratings measure energy rather than power"
         ],
@@ -389,7 +389,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Energy capacity determines how long a load can be carried, while power rating determines how much load can be carried at once, so both must be specified."
       },
       {
-        "question": "In Exodology terms, what is the main risk of financing a community microgrid through third-party ownership or a power purchase agreement?",
+        "question": "In Exodology terms, what is the main risk of financing a community microgrid through third party ownership or a power purchase agreement?",
         "options": [
           "It always raises the cost of capital above private loans",
           "A key asset sits in outside hands for many years, so a critical node may simply move from one external actor to another",
@@ -397,7 +397,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "It requires members to buy community shares"
         ],
         "correctAnswer": 1,
-        "explanation": "Third-party ownership lowers the upfront burden but places a key asset in outside hands, which can amount to a change of landlord rather than an increase in exit capability."
+        "explanation": "Third party ownership lowers the upfront burden but places a key asset in outside hands, which can amount to a change of landlord rather than an increase in exit capability."
       }
     ]
   },
@@ -419,7 +419,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Deliberate partial exit means you know which functions each system carries and why. Drift is ending up between systems without a plan; it is a planning gap, not a moral failure."
       },
       {
-        "question": "A household believes its grid-tied solar panels make it independent, but has no power during a grid outage. Which hybrid failure pattern does this illustrate?",
+        "question": "A household believes its grid tied solar panels make it independent, but has no power during a grid outage. Which hybrid failure pattern does this illustrate?",
         "options": [
           "Cost stacking",
           "Complexity overload",
@@ -427,7 +427,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Unclear roles"
         ],
         "correctAnswer": 2,
-        "explanation": "Most standard grid-tied inverters switch off when the grid goes down, so the alternative quietly relies on the same critical node as the existing system, a hidden common dependency."
+        "explanation": "Most standard grid tied inverters switch off when the grid goes down, so the alternative quietly relies on the same critical node as the existing system, a hidden common dependency."
       },
       {
         "question": "According to the lesson on managing dual dependencies, what are sunset criteria?",
@@ -449,7 +449,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Never burn bridges before alternatives are proven; identify stable intermediate states where you can pause"
         ],
         "correctAnswer": 3,
-        "explanation": "Fallback points are stable intermediate states and off-ramps where a stalled transition can pause, and you should never burn bridges before alternatives are proven."
+        "explanation": "Fallback points are stable intermediate states and off ramps where a stalled transition can pause, and you should never burn bridges before alternatives are proven."
       },
       {
         "question": "In Transition Timeline Development, what does identifying the critical path tell you?",
@@ -474,15 +474,15 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Multiple income streams reduce dependence on any single source; some income comes from exited systems during transition and some from alternatives, with the balance shifting gradually."
       },
       {
-        "question": "Which description matches commons-based production in the Alternative Economies lesson?",
+        "question": "Which description matches commons based production in the Alternative Economies lesson?",
         "options": [
           "Giving without expectation of direct return at neighborhood scale",
           "Community currencies that keep wealth local",
           "Exchanging labor directly through time banks",
-          "Producing collectively and sharing freely, as with open source, creative commons and community-owned infrastructure"
+          "Producing collectively and sharing freely, as with open source, creative commons and community owned infrastructure"
         ],
         "correctAnswer": 3,
-        "explanation": "Commons-based production means producing collectively and sharing freely, with Wikipedia and Linux given as examples."
+        "explanation": "Commons based production means producing collectively and sharing freely, with Wikipedia and Linux given as examples."
       },
       {
         "question": "In the Financial Planning for Exit exercise, what is the income bridge?",
@@ -493,14 +493,14 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "A milestone marking the end of the transition"
         ],
         "correctAnswer": 0,
-        "explanation": "Designing the income bridge means planning how income will flow during transition and from which systems, with income from existing systems sustaining the build-out of alternatives."
+        "explanation": "Designing the income bridge means planning how income will flow during transition and from which systems, with income from existing systems sustaining the build out of alternatives."
       }
     ]
   },
   "a-m6": {
     "moduleId": "a-m6",
     "title": "Module 6 Knowledge Check",
-    "description": "Test your understanding of how exit systems fail, how to manage transition risk, designing for resilience, re-entry planning and skills for exit.",
+    "description": "Test your understanding of how exit systems fail, how to manage transition risk, designing for resilience, reentry planning and skills for exit.",
     "passingScore": 70,
     "questions": [
       {
@@ -523,7 +523,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Maintenance neglect"
         ],
         "correctAnswer": 0,
-        "explanation": "Capture and co-optation, along with mission drift and exclusion, can leave an alternative running in name while the exit capability it was meant to create disappears."
+        "explanation": "Capture and cooptation, along with mission drift and exclusion, can leave an alternative running in name while the exit capability it was meant to create disappears."
       },
       {
         "question": "In Managing Transition Risk, what does the commitment curve describe?",
@@ -559,12 +559,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Graceful degradation means a system keeps providing reduced service when parts fail. Functions are sorted into essential, important and deferrable tiers, and these choices are made before the crisis through a fair process."
       },
       {
-        "question": "Why does the Re-entry Planning lesson argue that planning a way back strengthens rather than undermines exit?",
+        "question": "Why does the Reentry Planning lesson argue that planning a way back strengthens rather than undermines exit?",
         "options": [
           "Because exit is an end in itself and re-entry plans prevent it from being abandoned",
           "Because returning is always better than staying in an alternative",
           "Because a planned route back keeps the exit reversible, in line with the Principle of Precaution, so a single failure will not be catastrophic",
-          "Because re-entry plans remove the need for fallback points"
+          "Because reentry plans remove the need for fallback points"
         ],
         "correctAnswer": 2,
         "explanation": "People who know they can return are often able to take larger, more thoughtful steps. A planned route back is what makes an exit reversible, as the Principle of Precaution asks."
@@ -584,7 +584,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "question": "In the Failure Scenario Analysis exercise, which set of scenarios are you asked to write?",
         "options": [
           "One best case, one worst case and one most likely scenario",
-          "Three scenarios that all involve key-person dependence",
+          "Three scenarios that all involve key person dependence",
           "One technical, one financial and one timing scenario",
           "One sudden, one slow and one external failure scenario, each specific about timing, scale and conditions"
         ],
@@ -602,13 +602,13 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
       {
         "question": "How does Exodology define autonomy in the Autonomy Metrics Framework?",
         "options": [
-          "Total self-sufficiency, producing everything a household needs without outside help",
+          "Total self sufficiency, producing everything a household needs without outside help",
           "The degree to which a household or community can meet an essential need without being forced to remain in a particular system",
           "Isolation from all systems and from neighbors",
           "The total income a household earns outside the dominant economy"
         ],
         "correctAnswer": 1,
-        "explanation": "Autonomy is not isolation or total self-sufficiency. It is the degree to which a household or community can meet an essential need without being forced to remain in a particular system, the practical expression of exit capability."
+        "explanation": "Autonomy is not isolation or total self sufficiency. It is the degree to which a household or community can meet an essential need without being forced to remain in a particular system, the practical expression of exit capability."
       },
       {
         "question": "Why does the lesson advise against adding all autonomy scores into a single total too early?",
@@ -659,7 +659,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "options": [
           "Adaptive management",
           "Goodhart's observation that when a measure becomes a target it ceases to be a good measure",
-          "Non-linearity in transitions",
+          "Nonlinearity in transitions",
           "The commitment curve"
         ],
         "correctAnswer": 1,
@@ -670,7 +670,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "a-m8": {
     "moduleId": "a-m8",
     "title": "Module 8 Knowledge Check",
-    "description": "Test your understanding of advising community-scale exits, from community assessment and stakeholder engagement through organizing, cooperatives, commons, teams, conflict, implementation planning and documentation.",
+    "description": "Test your understanding of advising community scale exits, from community assessment and stakeholder engagement through organizing, cooperatives, commons, teams, conflict, implementation planning and documentation.",
     "passingScore": 70,
     "questions": [
       {
@@ -737,7 +737,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Select only people with the same skills and perspective to avoid disagreement"
         ],
         "correctAnswer": 2,
-        "explanation": "Team formation starts with trusted relationships, expands through shared work and vets people through small commitments before large ones, building trust before crisis. Diversity of perspective improves problem-solving."
+        "explanation": "Team formation starts with trusted relationships, expands through shared work and vets people through small commitments before large ones, building trust before crisis. Diversity of perspective improves problem solving."
       },
       {
         "question": "What is the Conflict and Resilience lesson's view of conflict in exit communities?",
@@ -762,7 +762,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Each phase should end in a stable intermediate state the community could hold if progress stalled, and the conditions for moving to the next, less reversible phase should be written down beforehand."
       },
       {
-        "question": "In the Community Food Co-op scenario, what is the best first step when several people are interested but commitments vary?",
+        "question": "In the Community Food Cooperative scenario, what is the best first step when several people are interested but commitments vary?",
         "options": [
           "Hold a public meeting and ask for founding member commitments",
           "Start a buying club with 5 to 10 committed people to test the concept",
@@ -817,7 +817,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "question": "In the capstone exit plan, which dependency should you design a parallel system for?",
         "options": [
           "Every dependency you have, all at once",
-          "The dependency that is least important to you, as a low-risk test",
+          "The dependency that is least important to you, as a low risk test",
           "Whichever dependency a peer reviewer chooses",
           "Your most critical and addressable dependency"
         ],
@@ -921,7 +921,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "The exit window is the period between reform is working and collapse is unavoidable, when exit is still possible. Exodology seeks to enable exit before collapse becomes inevitable."
       },
       {
-        "question": "A corporation is legally obligated to maximize shareholder value and so cannot prioritize long-term sustainability when it conflicts with short-term profits. Which type of reform limit is this?",
+        "question": "A corporation is legally obligated to maximize shareholder value and so cannot prioritize long term sustainability when it conflicts with short term profits. Which type of reform limit is this?",
         "options": [
           "Architectural limit",
           "Cultural limit",
@@ -929,7 +929,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Governance limit"
         ],
         "correctAnswer": 3,
-        "explanation": "Governance limits occur when decision-making structures prevent reform, as with corporations obligated to maximize shareholder value."
+        "explanation": "Governance limits occur when decision making structures prevent reform, as with corporations obligated to maximize shareholder value."
       },
       {
         "question": "In the reform exhaustion pattern, what characterizes the Reform Theater phase?",
@@ -980,11 +980,11 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "f-m3": {
     "moduleId": "f-m3",
     "title": "Module 3 Knowledge Check",
-    "description": "Test your understanding of the push-pull framework, the exit threshold, and the economic, social, cultural, and environmental drivers of system exit.",
+    "description": "Test your understanding of the push pull framework, the exit threshold, and the economic, social, cultural, and environmental drivers of system exit.",
     "passingScore": 70,
     "questions": [
       {
-        "question": "In the push-pull framework, what is the difference between push factors and pull factors?",
+        "question": "In the push pull framework, what is the difference between push factors and pull factors?",
         "options": [
           "Push factors are conditions in the current system that make staying difficult; pull factors are attractions of alternatives that make leaving appealing",
           "Push factors are attractions of alternatives; pull factors are problems in the current system",
@@ -1050,7 +1050,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Social and cultural pull factors such as authentic belonging and shared purpose often matter more than material conditions, and people accept material sacrifice for social and cultural fulfillment."
       },
       {
-        "question": "Why does the module describe environmental exit as non-negotiable and irreversible?",
+        "question": "Why does the module describe environmental exit as nonnegotiable and irreversible?",
         "options": [
           "Because environmental laws forbid people from returning to degraded places",
           "Because environmental problems are always solved quickly by reform",
@@ -1061,7 +1061,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Unlike economic or social factors, environmental limits are physical and collapse cannot be reformed away. Degraded ecosystems may not recover on human timescales, so exit windows can close permanently."
       },
       {
-        "question": "In the classification exercise, how should the statement The cooperative offers profit-sharing to all workers be categorized?",
+        "question": "In the classification exercise, how should the statement The cooperative offers profit sharing to all workers be categorized?",
         "options": [
           "Economic Push",
           "Social Pull",
@@ -1069,7 +1069,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Economic Pull"
         ],
         "correctAnswer": 3,
-        "explanation": "Profit-sharing is a financial attraction of an alternative, so it is an Economic Pull factor, matching ownership and equity as economic pull."
+        "explanation": "Profit sharing is a financial attraction of an alternative, so it is an Economic Pull factor, matching ownership and equity as economic pull."
       }
     ]
   },
@@ -1110,7 +1110,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Oil beginning to displace coal in transportation"
         ],
         "correctAnswer": 2,
-        "explanation": "The timeline places the English Enclosure Movement at about 1450 CE, before the wood-to-coal transition (about 1600), the Great Migration (1916), and oil displacing coal in transportation (about 1920)."
+        "explanation": "The timeline places the English Enclosure Movement at about 1450 CE, before the wood to coal transition (about 1600), the Great Migration (1916), and oil displacing coal in transportation (about 1920)."
       },
       {
         "question": "How does the Enclosure Movement differ from the other agricultural transitions in the module?",
@@ -1124,7 +1124,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Unlike voluntary exit, enclosure imposed system departure through legal dispossession of commons rights. The lesson is that exit can be imposed, those forced to exit often fare worse, and power determines who exits."
       },
       {
-        "question": "What key lesson does the module draw from the coal-to-oil transition?",
+        "question": "What key lesson does the module draw from the coal to oil transition?",
         "options": [
           "New energy systems don't just replace old ones; they create entirely new forms of life",
           "Energy transitions are usually centrally planned and quick",
@@ -1132,7 +1132,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Energy transitions affect the economy but not daily life or geography"
         ],
         "correctAnswer": 0,
-        "explanation": "Oil enabled automobiles, aviation, plastics, suburban sprawl, and oil-driven geopolitics. The key lesson is that new energy systems create entirely new forms of life rather than just replacing old ones."
+        "explanation": "Oil enabled automobiles, aviation, plastics, suburban sprawl, and oil driven geopolitics. The key lesson is that new energy systems create entirely new forms of life rather than just replacing old ones."
       },
       {
         "question": "Which pattern across energy transitions explains why automobiles created suburbs even though no one designed them to?",
@@ -1146,15 +1146,15 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Emergent effects mean transitions produce outcomes no one planned. Automobiles created suburbs not by design but by emergence."
       },
       {
-        "question": "What makes the current fossil-to-renewable transition especially challenging according to the module?",
+        "question": "What makes the current fossil to renewable transition especially challenging according to the module?",
         "options": [
           "Renewable costs are rising rapidly",
-          "It must happen in decades rather than centuries, against incumbent resistance and infrastructure lock-in",
+          "It must happen in decades rather than centuries, against incumbent resistance and infrastructure lock in",
           "There are no push factors driving it",
           "Previous energy transitions were faster, so this one has no precedent for speed"
         ],
         "correctAnswer": 1,
-        "explanation": "Each transition has been faster than the last, and the current one must be the fastest yet. Its challenges include the speed needed, incumbent resistance, infrastructure lock-in, uneven distribution of costs and benefits, and scale."
+        "explanation": "Each transition has been faster than the last, and the current one must be the fastest yet. Its challenges include the speed needed, incumbent resistance, infrastructure lock in, uneven distribution of costs and benefits, and scale."
       },
       {
         "question": "Which of the following does the module list as an energy exit movement that focuses on using less energy rather than just changing sources?",
@@ -1179,12 +1179,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "question": "Why does the module say industrial agriculture depends on fossil fuels at every stage?",
         "options": [
           "Because only large farms can afford fuel",
-          "Because nitrogen fertilizer comes from natural gas, pesticides are petroleum-derived, machinery burns diesel, and food travels long distances",
+          "Because nitrogen fertilizer comes from natural gas, pesticides are petroleum derived, machinery burns diesel, and food travels long distances",
           "Because fossil fuels are used mainly for packaging",
           "Because seed saving requires fossil energy"
         ],
         "correctAnswer": 1,
-        "explanation": "Nitrogen fertilizer is synthesized from natural gas, pesticides are petroleum-derived, machinery burns diesel, and food often travels long distances (a contested estimate puts it at about 1,500 miles), so when oil becomes scarce or expensive the whole system is stressed."
+        "explanation": "Nitrogen fertilizer is synthesized from natural gas, pesticides are petroleum derived, machinery burns diesel, and food often travels long distances (a contested estimate puts it at about 1,500 miles), so when oil becomes scarce or expensive the whole system is stressed."
       },
       {
         "question": "How does the seed and genetic dependency create fragility in industrial agriculture?",
@@ -1198,7 +1198,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Hybrid seeds do not breed true, GMO patents prohibit seed saving, genetic diversity has collapsed in favor of yield, and a handful of corporations control most commercial seed."
       },
       {
-        "question": "Why does the module describe soil and water depletion as a slow-motion exit crisis?",
+        "question": "Why does the module describe soil and water depletion as a slow motion exit crisis?",
         "options": [
           "Because industrial agriculture is consuming the very resource base it depends on",
           "Because farmers are slowly moving to cities",
@@ -1209,7 +1209,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Aquifer depletion, soil degradation, erosion, and salinization are mining the resource base, so industrial agriculture is consuming the foundations it depends on."
       },
       {
-        "question": "What does just-in-time delivery mean for food supply chain vulnerability?",
+        "question": "What does just in time delivery mean for food supply chain vulnerability?",
         "options": [
           "Grocery stores hold days of inventory, not weeks, so disruptions are felt quickly",
           "Stores hold weeks of reserve inventory, buffering any disruption",
@@ -1217,7 +1217,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Problems in one region stay contained to that region"
         ],
         "correctAnswer": 0,
-        "explanation": "Just-in-time delivery means stores hold only days of inventory. Combined with global sourcing and concentration, disruption anywhere can affect millions."
+        "explanation": "Just in time delivery means stores hold only days of inventory. Combined with global sourcing and concentration, disruption anywhere can affect millions."
       },
       {
         "question": "Which statement about food system failure modes matches the module?",
@@ -1239,7 +1239,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Because they are caused solely by weather"
         ],
         "correctAnswer": 1,
-        "explanation": "Cascade failures across the food-energy, financial-physical, and ecological-economic nexuses and across regions are the most dangerous because intervention points are unclear."
+        "explanation": "Cascade failures across the food energy, financial physical, and ecological economic nexuses and across regions are the most dangerous because intervention points are unclear."
       },
       {
         "question": "How does food sovereignty differ from food security?",
@@ -1272,7 +1272,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
     "passingScore": 70,
     "questions": [
       {
-        "question": "What does the module identify as the core trade-off of centralized water infrastructure?",
+        "question": "What does the module identify as the core trade off of centralized water infrastructure?",
         "options": [
           "It creates both efficiency and vulnerability",
           "It is cheap but always unsafe",
@@ -1283,7 +1283,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Centralized infrastructure creates efficiency and vulnerability, relying on limited sources, treatment with power and chemicals, aging pipes, pumps, and centralized control."
       },
       {
-        "question": "What is the energy-water nexus described in the module?",
+        "question": "What is the energy water nexus described in the module?",
         "options": [
           "Water systems generate most of the country's electricity",
           "Pumping and treating water uses electricity, power plants need water for cooling, and climate change stresses both at once",
@@ -1307,9 +1307,9 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
       {
         "question": "In the Flint case, what combination of factors produced the water crisis?",
         "options": [
-          "Multi-year drought and rising demand",
+          "Multiyear drought and rising demand",
           "Flooding that disabled the treatment plant",
-          "A cost-saving source switch to more corrosive, untreated water that leached lead from pipes, combining infrastructure failure, governance failure, and environmental racism",
+          "A cost saving source switch to more corrosive, untreated water that leached lead from pipes, combining infrastructure failure, governance failure, and environmental racism",
           "Overpumping of an aquifer requiring deeper wells"
         ],
         "correctAnswer": 2,
@@ -1346,7 +1346,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Water each household collects and keeps entirely for itself"
         ],
         "correctAnswer": 0,
-        "explanation": "Water commons are resources managed collectively by communities rather than states or markets, with community governance, user-developed rules, need-based access, and sustainability as a core value."
+        "explanation": "Water commons are resources managed collectively by communities rather than states or markets, with community governance, user developed rules, need based access, and sustainability as a core value."
       },
       {
         "question": "In the matching game, an aquifer requiring deeper and deeper wells is matched to which underlying cause?",
@@ -1425,13 +1425,13 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
       {
         "question": "What is a microgrid as defined in the module?",
         "options": [
-          "A fully off-grid system that can never connect to the main grid",
+          "A fully off grid system that can never connect to the main grid",
           "A local energy system that can operate independently or connected to the main grid",
           "A national transmission network",
           "A single solar panel on one house"
         ],
         "correctAnswer": 1,
-        "explanation": "A microgrid is a local energy system, with generation, storage, distribution, and controls, that can operate independently or connected to the main grid, a middle path between grid dependence and off-grid living."
+        "explanation": "A microgrid is a local energy system, with generation, storage, distribution, and controls, that can operate independently or connected to the main grid, a middle path between grid dependence and off grid living."
       },
       {
         "question": "Which of these is listed as a challenge facing microgrids?",
@@ -1494,7 +1494,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "An obligation to recruit everyone to exit"
         ],
         "correctAnswer": 0,
-        "explanation": "Residual duty is the set of ongoing obligations to those who remain, such as sharing knowledge, creating on-ramps, avoiding harmful extraction, and advocacy for better conditions."
+        "explanation": "Residual duty is the set of ongoing obligations to those who remain, such as sharing knowledge, creating on ramps, avoiding harmful extraction, and advocacy for better conditions."
       },
       {
         "question": "Which of the following is listed as a limit of residual duty?",
@@ -1582,12 +1582,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Normalcy bias is the assumption that current conditions will continue, one of the cognitive biases that favor staying in current systems."
       },
       {
-        "question": "Why does identity lock-in make exit psychologically difficult?",
+        "question": "Why does identity lock in make exit psychologically difficult?",
         "options": [
           "Because exit is illegal for people with strong identities",
           "Because identity has no connection to the systems people belong to",
           "Because when identity is tied to a system, exit requires becoming someone new",
-          "Because identity lock-in only affects people with debt"
+          "Because identity lock in only affects people with debt"
         ],
         "correctAnswer": 2,
         "explanation": "When identity is tied to a system, such as I am a coal miner, exit threatens that identity and requires becoming someone new, which is psychologically challenging."
@@ -1615,7 +1615,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Systems control information about alternatives, so exit options may be unknown, understated, or actively discredited. Information asymmetry favors staying."
       },
       {
-        "question": "Health insurance tied to employment and pensions requiring years of service illustrate which economic lock-in mechanism?",
+        "question": "Health insurance tied to employment and pensions requiring years of service illustrate which economic lock in mechanism?",
         "options": [
           "Credential requirements",
           "Debt and obligation",
@@ -1660,11 +1660,11 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "options": [
           "Structural barriers have fully calcified",
           "Leadership actively blocks all change",
-          "Genuine decision-making power and resources for change are available",
+          "Genuine decision making power and resources for change are available",
           "There is no time left to implement change"
         ],
         "correctAnswer": 2,
-        "explanation": "Signs reform is still viable include genuine decision-making power, resources for change, leadership open to reform, structural barriers that have not calcified, and time to implement change."
+        "explanation": "Signs reform is still viable include genuine decision making power, resources for change, leadership open to reform, structural barriers that have not calcified, and time to implement change."
       },
       {
         "question": "What does the module mean when it says alternatives are not ready?",
@@ -1748,7 +1748,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "f-m11": {
     "moduleId": "f-m11",
     "title": "Module 11 Knowledge Check",
-    "description": "Test your ability to integrate the Foundations concepts, from the response spectrum and push-pull dynamics to system analysis, exit ethics, and barriers, into one coherent framework.",
+    "description": "Test your ability to integrate the Foundations concepts, from the response spectrum and push pull dynamics to system analysis, exit ethics, and barriers, into one coherent framework.",
     "passingScore": 70,
     "questions": [
       {
@@ -1815,7 +1815,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Unplanned, chaotic disintegration of a system"
         ],
         "correctAnswer": 0,
-        "explanation": "Exit capability is the structural capacity to leave a system when needed. The other options define residual duty, psychological lock-in, and system collapse."
+        "explanation": "Exit capability is the structural capacity to leave a system when needed. The other options define residual duty, psychological lock in, and system collapse."
       },
       {
         "question": "In the coastal community case study, which question belongs to the step of applying ethical frameworks?",
@@ -1859,15 +1859,15 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Exodology principles such as dependency mapping, exit friction, parallel systems and ethical responsibility apply fractally, working at every scale with appropriate adaptation."
       },
       {
-        "question": "Which example does the Scaling Exodology lesson give of a top-down multi-scale strategy?",
+        "question": "Which example does the Scaling Exodology lesson give of a top down multiscale strategy?",
         "options": [
           "The first solar homes enabling the solar industry",
           "A regional transition spreading horizontally to other regions",
-          "Feed-in tariffs making home solar economically viable",
+          "Feed in tariffs making home solar economically viable",
           "A household using portable solar panels"
         ],
         "correctAnswer": 2,
-        "explanation": "Top-down strategy means policy changes enabling individual and community exits, such as feed-in tariffs that made home solar viable. The first solar homes enabling the solar industry is a bottom-up example."
+        "explanation": "Top down strategy means policy changes enabling individual and community exits, such as feed in tariffs that made home solar viable. The first solar homes enabling the solar industry is a bottom up example."
       },
       {
         "question": "How does the Designing Regional Transitions lesson describe the role of regional infrastructure?",
@@ -1881,7 +1881,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Regional infrastructure planning covers energy, water, food, transportation and communication systems, building what individuals and communities cannot; regional infrastructure enables local exits."
       },
       {
-        "question": "What does multi-level alignment mean in the National and Global Transitions lesson?",
+        "question": "What does multilevel alignment mean in the National and Global Transitions lesson?",
         "options": [
           "Local action is irrelevant once national policy exists",
           "Global frameworks should replace all local initiatives",
@@ -1889,7 +1889,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Local exits contribute to national and global transition, while national and global frameworks enable local exits"
         ],
         "correctAnswer": 3,
-        "explanation": "Multi-level alignment covers how local exits contribute to national and global transition and how national and global frameworks enable local exits, aligning action across scales."
+        "explanation": "Multilevel alignment covers how local exits contribute to national and global transition and how national and global frameworks enable local exits, aligning action across scales."
       },
       {
         "question": "Why does the case study describe the UK's exit from coal mining as resembling collapse rather than managed exit?",
@@ -1940,19 +1940,19 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "s-m2": {
     "moduleId": "s-m2",
     "title": "Module 2 Knowledge Check",
-    "description": "Test your understanding of policy levers, governance models, exit-compatible policy design and regulatory navigation for transition.",
+    "description": "Test your understanding of policy levers, governance models, exit compatible policy design and regulatory navigation for transition.",
     "passingScore": 70,
     "questions": [
       {
-        "question": "Which of the following is described as an exit-blocking policy?",
+        "question": "Which of the following is described as an exit blocking policy?",
         "options": [
           "Net metering",
-          "Right-to-repair laws",
+          "Right to repair laws",
           "Cooperative formation laws",
           "Utility monopolies"
         ],
         "correctAnswer": 3,
-        "explanation": "Utility monopolies block energy alternatives, just as zoning, licensing and debt policy can block other exits. Net metering, right-to-repair and cooperative formation laws are exit-enabling."
+        "explanation": "Utility monopolies block energy alternatives, just as zoning, licensing and debt policy can block other exits. Net metering, right to repair and cooperative formation laws are exit enabling."
       },
       {
         "question": "What does the principle of subsidiarity hold?",
@@ -1963,10 +1963,10 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Transition decisions should be made by a single leader for speed"
         ],
         "correctAnswer": 0,
-        "explanation": "Subsidiarity means deciding at the lowest appropriate level, and it guides nested, multi-scale governance."
+        "explanation": "Subsidiarity means deciding at the lowest appropriate level, and it guides nested, multiscale governance."
       },
       {
-        "question": "How does transition governance differ from steady-state governance?",
+        "question": "How does transition governance differ from steady state governance?",
         "options": [
           "It never requires participation",
           "It must balance speed with participation and may use temporary structures with sunset clauses",
@@ -1977,12 +1977,12 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Transition may require quick decisions during crisis, so it balances speed and participation and can use temporary structures with sunset clauses."
       },
       {
-        "question": "What is exit-compatible policy?",
+        "question": "What is exit compatible policy?",
         "options": [
           "Policy that encourages everyone to leave existing systems",
           "Policy that removes every form of exit friction, including notice periods",
           "Policy that avoids trapping people in systems that fail them while protecting those who stay",
-          "Policy that bans long-term commitments"
+          "Policy that bans long term commitments"
         ],
         "correctAnswer": 2,
         "explanation": "Exit-compatible policy is not about encouraging everyone to leave; it avoids trapping people in failing systems while protecting the people who stay. Some friction, such as notice periods, is legitimate."
@@ -2007,7 +2007,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Coalition building creates political power for systemic change"
         ],
         "correctAnswer": 3,
-        "explanation": "Building a coalition with environmental and ratepayer groups creates political power for systemic change, whereas a complaint is slow and focusing on rooftop solar avoids the community-scale problem."
+        "explanation": "Building a coalition with environmental and ratepayer groups creates political power for systemic change, whereas a complaint is slow and focusing on rooftop solar avoids the community scale problem."
       },
       {
         "question": "According to the lesson on regulatory navigation, where is the ethical line when working around a rule?",
@@ -2048,7 +2048,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "When exits draw skilled people and capital away from communities"
         ],
         "correctAnswer": 1,
-        "explanation": "The critique is less valid when exits create scalable, replicable models, include provisions for those who cannot self-exit, challenge extraction and maintain solidarity with those who remain."
+        "explanation": "The critique is less valid when exits create scalable, replicable models, include provisions for those who cannot self exit, challenge extraction and maintain solidarity with those who remain."
       },
       {
         "question": "Which justice concept concerns fair processes for making exit decisions, including voice for affected communities?",
@@ -2125,7 +2125,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Including vulnerable groups in governance and keeping the door to exit open"
         ],
         "correctAnswer": 3,
-        "explanation": "Protection should respect agency: ask rather than assume, let people define their own needs, include vulnerable groups in governance, and avoid safeguards that become a new form of lock-in."
+        "explanation": "Protection should respect agency: ask rather than assume, let people define their own needs, include vulnerable groups in governance, and avoid safeguards that become a new form of lock in."
       }
     ]
   },
@@ -2191,7 +2191,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Unravelling occurs when departures make the system more expensive or less viable for those who stay, prompting further departures. This is where a managed exit risks becoming collapse and where residual duty becomes urgent."
       },
       {
-        "question": "In a pre-mortem, what does the team do?",
+        "question": "In a premortem, what does the team do?",
         "options": [
           "Reviews a transition after it has finished to assign blame",
           "Asks a separate group to find ways people might game the plan",
@@ -2199,7 +2199,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Tests the transition in a limited area before full rollout"
         ],
         "correctAnswer": 2,
-        "explanation": "In a pre-mortem, before a decision is final, the team imagines that the transition has failed badly and writes down the reasons why, which makes it socially acceptable to raise doubts."
+        "explanation": "In a premortem, before a decision is final, the team imagines that the transition has failed badly and writes down the reasons why, which makes it socially acceptable to raise doubts."
       },
       {
         "question": "Before sharing an important transition message, the lesson recommends sorting it into which three categories?",
@@ -2207,7 +2207,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "What is known, what is uncertain, and what is not yet decided",
           "Good news, bad news, and neutral news",
           "Facts for funders, facts for workers, and facts for supporters",
-          "Short-term, medium-term, and long-term effects"
+          "Short term, medium term, and long term effects"
         ],
         "correctAnswer": 0,
         "explanation": "Honest communication separates what is known, what is uncertain (with the range of plausible outcomes), and what is not yet decided, including how and when it will be decided and who will have a say."
@@ -2240,7 +2240,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Because mass transitions always proceed at a steady, predictable pace"
         ],
         "correctAnswer": 2,
-        "explanation": "At scale, decisions are interdependent, departures feed back on the system being left, and alternatives face capacity limits. Together these make mass transitions non-linear."
+        "explanation": "At scale, decisions are interdependent, departures feed back on the system being left, and alternatives face capacity limits. Together these make mass transitions nonlinear."
       },
       {
         "question": "What does the lesson identify as often the most useful single indicator when stewarding mass dynamics?",
@@ -2295,7 +2295,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Pledges to move once a stated number of others have also committed, so no one is exposed alone"
         ],
         "correctAnswer": 3,
-        "explanation": "Conditional commitments are one response to the first-mover penalty: actors pledge to move once a stated number of others have also committed, so no one is exposed alone."
+        "explanation": "Conditional commitments are one response to the first mover penalty: actors pledge to move once a stated number of others have also committed, so no one is exposed alone."
       },
       {
         "question": "What is the utility death spiral discussed in the infrastructure lesson?",
@@ -2324,11 +2324,11 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "s-m6": {
     "moduleId": "s-m6",
     "title": "Module 6 Knowledge Check",
-    "description": "Test your understanding of institutional lock-in, exit-enabling governance, transition-ready organizations, and designing exit education and learning communities.",
+    "description": "Test your understanding of institutional lock in, exit enabling governance, transition ready organizations, and designing exit education and learning communities.",
     "passingScore": 70,
     "questions": [
       {
-        "question": "According to the lesson, how does institutional lock-in usually come about?",
+        "question": "According to the lesson, how does institutional lock in usually come about?",
         "options": [
           "Through a single bad decision by incumbents",
           "Through the deliberate plotting of a few powerful actors",
@@ -2350,7 +2350,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "When members cannot leave, the institution has little to lose by ignoring complaints, and dissatisfaction can be pushed underground until it surfaces as crisis."
       },
       {
-        "question": "How do exit and voice relate in exit-compatible governance?",
+        "question": "How do exit and voice relate in exit compatible governance?",
         "options": [
           "They work best together: credible exit makes leaders take voice seriously, and effective voice gives members reason to stay",
           "Voice should replace exit wherever possible",
@@ -2372,18 +2372,18 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Polycentric and nested structures have many centers with real authority linked by shared rules, allowing partial exit at the local level without the whole system breaking apart."
       },
       {
-        "question": "According to the lesson on transition-ready organizations, why do well-managed organizations often fail to change course?",
+        "question": "According to the lesson on transition ready organizations, why do well managed organizations often fail to change course?",
         "options": [
-          "Their leaders are always short-sighted",
-          "Good management of the current regime builds internal lock-in and makes small new approaches look unattractive",
+          "Their leaders are always short sighted",
+          "Good management of the current regime builds internal lock in and makes small new approaches look unattractive",
           "They lack any assets or skills",
           "They change course too often"
         ],
         "correctAnswer": 1,
-        "explanation": "Drawing on Christensen, well-managed firms often fail because they do what good management recommends, building assets, skills and revenue around the current regime and undervaluing new approaches."
+        "explanation": "Drawing on Christensen, well managed firms often fail because they do what good management recommends, building assets, skills and revenue around the current regime and undervaluing new approaches."
       },
       {
-        "question": "What role do protected internal niches play in a transition-ready organization?",
+        "question": "What role do protected internal niches play in a transition ready organization?",
         "options": [
           "They let alternatives be tested before competing on established terms, building parallel systems before the exit window opens",
           "They should be protected permanently regardless of results",
@@ -2420,7 +2420,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
   "s-m7": {
     "moduleId": "s-m7",
     "title": "Module 7 Knowledge Check",
-    "description": "Test your understanding of exit stewardship, facilitation and coaching, generational thinking, resilience across time, long-term evaluation and adaptive management.",
+    "description": "Test your understanding of exit stewardship, facilitation and coaching, generational thinking, resilience across time, long term evaluation and adaptive management.",
     "passingScore": 70,
     "questions": [
       {
@@ -2451,7 +2451,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "By locking in today's solutions so future generations cannot undo them",
           "By focusing only on what can be achieved within one lifetime",
           "With humility about future needs, avoiding binding future generations to our solutions",
-          "By prioritizing urgency over any long-term patience"
+          "By prioritizing urgency over any long term patience"
         ],
         "correctAnswer": 2,
         "explanation": "Legacy requires humility about future needs; we ask what we owe future generations and how to avoid binding them to our solutions, while balancing strategic patience with tactical urgency."
@@ -2468,10 +2468,10 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Resilience comes from diversity, redundancy and modularity: multiple ways to meet each need and parts that can fail without system collapse."
       },
       {
-        "question": "Why can short-term measures mislead judgments about whether an exit succeeded?",
+        "question": "Why can short term measures mislead judgments about whether an exit succeeded?",
         "options": [
           "Early success can hide fragility and early difficulty can hide success",
-          "Short-term measures always overstate costs",
+          "Short term measures always overstate costs",
           "Baselines never change over time",
           "Costs always appear immediately"
         ],
@@ -2490,7 +2490,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Stewards use coaching to help others navigate exit without imposing solutions: helping clients identify their own motivations, facilitating dependency mapping and providing accountability without judgment."
       },
       {
-        "question": "What distinguishes double-loop learning from single-loop learning?",
+        "question": "What distinguishes double loop learning from single loop learning?",
         "options": [
           "It adjusts actions to reach a goal more efficiently",
           "It repeats the same review cycle twice",
@@ -2505,7 +2505,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "options": [
           "Stating assumptions explicitly before acting",
           "Agreeing decision points in advance",
-          "Sequencing reversible steps before harder-to-reverse commitments",
+          "Sequencing reversible steps before harder to reverse commitments",
           "Using \"we will adapt as we go\" to avoid committing to clear goals, protections or timelines"
         ],
         "correctAnswer": 3,
@@ -2539,7 +2539,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Should we leave, and from what?"
         ],
         "correctAnswer": 3,
-        "explanation": "The sequence begins with diagnosis: should we leave, and from what, using dependency mapping, the response spectrum, the signals and analysis of regime, niches, landscape and lock-in."
+        "explanation": "The sequence begins with diagnosis: should we leave, and from what, using dependency mapping, the response spectrum, the signals and analysis of regime, niches, landscape and lock in."
       },
       {
         "question": "Why does the lesson say justice and stability reinforce each other?",
@@ -2556,7 +2556,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "question": "The tension the lesson calls \"exit versus voice\" refers to what problem?",
         "options": [
           "Narratives that overpromise recruit people quickly but then lose their trust",
-          "Larger-scale strategies risk imposing uniform solutions on different places",
+          "Larger scale strategies risk imposing uniform solutions on different places",
           "Building alternatives outside a system can weaken pressure for reform inside it",
           "People need predictable commitments while adaptive management needs freedom to change course"
         ],
@@ -2575,7 +2575,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Movement strategy asks how change happens (theory of change), who can deliver it (target analysis), what actions advance the goal (tactic selection) and how to build power over time (escalation)."
       },
       {
-        "question": "How do counter-narratives, as described in the narrative and framing lesson, respond to dominant narratives about exit?",
+        "question": "How do counter narratives, as described in the narrative and framing lesson, respond to dominant narratives about exit?",
         "options": [
           "They accept that exit is failure but argue it is sometimes necessary",
           "They avoid framing altogether and present only data",
@@ -2602,7 +2602,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "A single correct answer agreed with the regional council",
           "At least two tensions between frameworks and how the plan resolves or manages them",
           "A decision to exit the groundwater system immediately",
-          "A list of every framework mentioned without cross-references"
+          "A list of every framework mentioned without cross references"
         ],
         "correctAnswer": 1,
         "explanation": "The final step must name at least two tensions between frameworks, explain how the plan handles each and who is prioritized in unavoidable trade-offs; there is no single correct answer."
@@ -2716,7 +2716,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "options": [
           "A personal household exit plan",
           "A stewardship portfolio documenting your practice",
-          "A single-technology adoption proposal",
+          "A single technology adoption proposal",
           "A literature review of all transition research"
         ],
         "correctAnswer": 1,
@@ -2761,7 +2761,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Each audience should receive only the parts of the plan that favor it",
           "A single identical version must be used for every audience",
           "Different versions are acceptable, but every version must tell the same truth",
-          "Community members should receive a simplified version without trade-offs"
+          "Community members should receive a simplified version without trade offs"
         ],
         "correctAnswer": 2,
         "explanation": "You may need different versions for peers, community members and policymakers, but every version must tell the same truth."
@@ -2789,7 +2789,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
         "explanation": "Communities should be described by their dependence and constraints but also by their knowledge, capacities and existing alternatives; people with little exit capability are not without agency."
       },
       {
-        "question": "The final reflection asks \"What is your vision for a post-exit world?\" What emphasis does the lesson attach to this question?",
+        "question": "The final reflection asks \"What is your vision for a postexit world?\" What emphasis does the lesson attach to this question?",
         "options": [
           "What we are exiting toward, not just from",
           "Which systems should be allowed to collapse",
@@ -2797,7 +2797,7 @@ export const additionalAssessments: Record<string, SimpleAssessment> = {
           "Which individual will lead the post-exit world"
         ],
         "correctAnswer": 0,
-        "explanation": "The reflection asks what we are exiting toward, not just from, as part of envisioning a post-exit world."
+        "explanation": "The reflection asks what we are exiting toward, not just from, as part of envisioning a postexit world."
       }
     ]
   }

@@ -2,7 +2,7 @@ import type { ExpandedExodologyLesson } from './types'
 
 const lesson: ExpandedExodologyLesson = {
   id: 'f-m9-l3',
-  title: 'Economic Lock-in Mechanisms',
+  title: 'Economic Lock in Mechanisms',
   duration: '18 min',
   type: 'instruction',
   content: {
@@ -103,7 +103,7 @@ Three conclusions follow for Exodological practice:
         title: 'Debt: The First 5,000 Years',
         year: 2011,
         publisher: 'Melville House',
-        relevance: 'Anthropological history of debt as a relationship of obligation and power, relevant to debt as a lock-in mechanism.',
+        relevance: 'Anthropological history of debt as a relationship of obligation and power, relevant to debt as a lock in mechanism.',
         url: 'https://openlibrary.org/works/OL14909099W'
       },
       {
@@ -111,7 +111,7 @@ Three conclusions follow for Exodological practice:
         title: 'The Great Risk Shift: The Assault on American Jobs, Families, Health Care, and Retirement and How You Can Fight Back',
         year: 2006,
         publisher: 'Oxford University Press',
-        relevance: 'Documents how economic risk shifted from employers and government to households, showing why participation-linked benefits matter so much.',
+        relevance: 'Documents how economic risk shifted from employers and government to households, showing why participation linked benefits matter so much.',
         url: 'https://openlibrary.org/works/OL3245173W'
       },
       {
@@ -125,7 +125,7 @@ Three conclusions follow for Exodological practice:
     ]
   },
   learningObjectives: [
-    'Identify economic lock-in mechanisms',
+    'Identify economic lock in mechanisms',
     'Understand how benefits become barriers',
     'Recognize intentional exit cost creation',
     'Plan steps that build exit capability before an exit decision is made'
@@ -135,7 +135,7 @@ Three conclusions follow for Exodological practice:
     { term: 'Exit Friction', definition: 'The resistance, costs, and barriers that make leaving a system difficult or costly.' },
     { term: 'Job Lock', definition: 'Remaining in a job one would otherwise leave in order to keep benefits tied to it, especially health insurance (a term from economics).' },
     { term: 'Switching Costs', definition: 'The costs a person bears when changing from one supplier or system to another (a term from economics).' },
-    { term: 'Post-Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
+    { term: 'Post Exit Precarity', definition: 'The vulnerability and instability experienced after leaving an established system.' },
     { term: 'Exit Capability', definition: 'The structural capacity of individuals or communities to leave a system when needed without catastrophic loss.' }
   ]
 }

@@ -83,7 +83,7 @@ const foundationsPath: ExodologyPath = {
   id: 'foundations',
   title: 'FOUNDATIONS OF EXODOLOGY',
   subtitle: 'Exodological Literacy',
-  description: 'Understanding exit as a social, ethical, and systems-level phenomenon, especially where sustainability efforts reach structural limits.',
+  description: 'Understanding exit as a social, ethical, and systems level phenomenon, especially where sustainability efforts reach structural limits.',
   level: 'Beginner',
   duration: '6 weeks',
   heroEmoji: '🧭',
@@ -192,7 +192,7 @@ const foundationsPath: ExodologyPath = {
           learningObjectives: [
             'Define each response type on the spectrum',
             'Identify indicators for each response type',
-            'Analyze real-world examples of each'
+            'Analyze real world examples of each'
           ],
           keyTerms: [
             { term: 'System Reform', definition: 'Efforts to improve a system while remaining within its fundamental structure.' },
@@ -240,7 +240,7 @@ const foundationsPath: ExodologyPath = {
           title: 'Scenario Analysis: Exit or Reform?',
           duration: '15 min',
           type: 'interactive',
-          description: 'Analyze real-world scenarios and determine the appropriate response type.',
+          description: 'Analyze real world scenarios and determine the appropriate response type.',
           available: true
         }
       ],
@@ -289,7 +289,7 @@ const foundationsPath: ExodologyPath = {
           title: 'Social and Cultural Exit Drivers',
           duration: '18 min',
           type: 'instruction',
-          description: 'Explore social, cultural, and identity-based motivations for exit.',
+          description: 'Explore social, cultural, and identity based motivations for exit.',
           available: true
         },
         {
@@ -302,7 +302,7 @@ const foundationsPath: ExodologyPath = {
         },
         {
           id: 'f-m3-l5',
-          title: 'Drag-and-Drop: Mapping Exit Motivations',
+          title: 'Drag and Drop: Mapping Exit Motivations',
           duration: '12 min',
           type: 'game',
           description: 'Categorize various exit motivations into their proper frameworks.',
@@ -451,7 +451,7 @@ const foundationsPath: ExodologyPath = {
           title: 'Water Commons and Exit Alternatives',
           duration: '18 min',
           type: 'instruction',
-          description: 'Explore community-controlled water systems as exit destinations.',
+          description: 'Explore community controlled water systems as exit destinations.',
           available: true
         },
         {
@@ -585,13 +585,13 @@ const foundationsPath: ExodologyPath = {
       id: 'f-m9',
       week: 5,
       title: 'Barriers to Exit',
-      subtitle: 'Psychological and Cultural Lock-in',
+      subtitle: 'Psychological and Cultural Lock in',
       description: 'Understand the psychological, social, and cultural factors that prevent system departure.',
       icon: Lock,
       lessons: [
         {
           id: 'f-m9-l1',
-          title: 'Psychological Lock-in',
+          title: 'Psychological Lock in',
           duration: '20 min',
           type: 'instruction',
           description: 'Explore cognitive biases and psychological patterns that prevent exit.',
@@ -607,7 +607,7 @@ const foundationsPath: ExodologyPath = {
         },
         {
           id: 'f-m9-l3',
-          title: 'Economic Lock-in Mechanisms',
+          title: 'Economic Lock in Mechanisms',
           duration: '18 min',
           type: 'instruction',
           description: 'Analyze how economic dependencies create exit barriers.',
@@ -654,7 +654,7 @@ const foundationsPath: ExodologyPath = {
         },
         {
           id: 'f-m10-l3',
-          title: 'The Stay-and-Fight Option',
+          title: 'The Stay and Fight Option',
           duration: '15 min',
           type: 'instruction',
           description: 'Understand when staying to reform is the ethical choice.',
@@ -704,7 +704,7 @@ const foundationsPath: ExodologyPath = {
           title: 'Final Case Study Analysis',
           duration: '30 min',
           type: 'interactive',
-          description: 'Apply all frameworks to a comprehensive real-world case.',
+          description: 'Apply all frameworks to a comprehensive real world case.',
           available: true
         },
         {
@@ -741,19 +741,19 @@ const appliedPath: ExodologyPath = {
   id: 'applied',
   title: 'APPLIED EXODOLOGY',
   subtitle: 'Exodological Application',
-  description: 'Designing and evaluating exit-capable systems, with emphasis on decentralized food, water, and energy solutions.',
+  description: 'Designing and evaluating exit capable systems, with emphasis on decentralized food, water, and energy solutions.',
   level: 'Intermediate',
   duration: '8 weeks',
   heroEmoji: '🗺️',
   color: 'teal',
   gradient: 'from-teal-500 to-cyan-600',
-  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit-capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
-  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced—through design, building, and supporting communities in transition.',
+  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
+  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced, through design, building, and supporting communities in transition.',
   whatYoullLearn: [
     'Map system dependencies and identify exit leverage points',
     'Design decentralized food production and distribution systems',
     'Develop water autonomy strategies for communities',
-    'Plan energy microgrids and off-grid solutions',
+    'Plan energy microgrids and off grid solutions',
     'Navigate partial exits and hybrid system arrangements',
     'Measure and improve system autonomy and resilience'
   ],
@@ -786,10 +786,10 @@ const appliedPath: ExodologyPath = {
         },
         {
           id: 'a-m1-l2',
-          title: 'Identifying Lock-in Mechanisms',
+          title: 'Identifying Lock in Mechanisms',
           duration: '20 min',
           type: 'instruction',
-          description: 'Recognize structural features that create dependency lock-in.',
+          description: 'Recognize structural features that create dependency lock in.',
           available: true
         },
         {
@@ -810,7 +810,7 @@ const appliedPath: ExodologyPath = {
         },
         {
           id: 'a-m1-l5',
-          title: 'Drag-and-Drop: Dependency Classification',
+          title: 'Drag and Drop: Dependency Classification',
           duration: '12 min',
           type: 'game',
           description: 'Classify dependencies by type, criticality, and addressability.',
@@ -912,7 +912,7 @@ const appliedPath: ExodologyPath = {
         },
         {
           id: 'a-m3-l4',
-          title: 'Commons-Based Water Governance',
+          title: 'Commons Based Water Governance',
           duration: '20 min',
           type: 'instruction',
           description: 'Design governance structures for shared water resources.',
@@ -1061,7 +1061,7 @@ const appliedPath: ExodologyPath = {
           title: 'Common Exit System Failures',
           duration: '22 min',
           type: 'instruction',
-          description: 'Study common failure patterns in exit-oriented systems.',
+          description: 'Study common failure patterns in exit oriented systems.',
           available: true
         },
         {
@@ -1074,10 +1074,10 @@ const appliedPath: ExodologyPath = {
         },
         {
           id: 'a-m6-l3',
-          title: 'Re-entry Planning',
+          title: 'Reentry Planning',
           duration: '18 min',
           type: 'instruction',
-          description: 'Plan for the possibility of needing to re-enter the original system.',
+          description: 'Plan for the possibility of needing to reenter the original system.',
           available: true
         },
         {
@@ -1150,9 +1150,9 @@ const appliedPath: ExodologyPath = {
     {
       id: 'a-m8',
       week: 7,
-      title: 'Community-Scale Application',
+      title: 'Community Scale Application',
       subtitle: 'Advising Real Projects',
-      description: 'Apply all skills to community-scale exit projects.',
+      description: 'Apply all skills to community scale exit projects.',
       icon: Users,
       lessons: [
         {
@@ -1215,7 +1215,7 @@ const appliedPath: ExodologyPath = {
           title: 'Comprehensive Design Challenge',
           duration: '40 min',
           type: 'interactive',
-          description: 'Design a complete multi-system exit plan for a community.',
+          description: 'Design a complete multisystem exit plan for a community.',
           available: true
         },
         {
@@ -1261,20 +1261,20 @@ const strategicPath: ExodologyPath = {
   id: 'strategic',
   title: 'STRATEGIC EXODOLOGY',
   subtitle: 'Exodological Stewardship',
-  description: 'Guiding large-scale, ethical transitions and policy-aware exits without causing instability or harm.',
+  description: 'Guiding large scale, ethical transitions and policy aware exits without causing instability or harm.',
   level: 'Advanced',
   duration: '10 weeks',
   heroEmoji: '🎯',
   color: 'purple',
   gradient: 'from-purple-500 to-indigo-600',
-  overview: 'This advanced path prepares you to guide large-scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit-compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
-  philosophy: 'Strategic Exodology is about stewardship—guiding transitions that protect the vulnerable, maintain stability, and create lasting alternatives.',
+  overview: 'This advanced path prepares you to guide large scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
+  philosophy: 'Strategic Exodology is about stewardship, guiding transitions that protect the vulnerable, maintain stability, and create lasting alternatives.',
   whatYoullLearn: [
     'Apply Exodology at regional and national scales',
     'Navigate policy and governance considerations',
     'Address equity, justice, and access in transitions',
     'Manage risks, backlash, and unintended consequences',
-    'Design exit-compatible institutions and governance',
+    'Design exit compatible institutions and governance',
     'Guide mass transitions without causing collapse'
   ],
   modules: [
@@ -1283,7 +1283,7 @@ const strategicPath: ExodologyPath = {
       week: 1,
       title: 'Exodology at Scale',
       subtitle: 'Regional and National Transitions',
-      description: 'Apply Exodology principles to large-scale system transitions.',
+      description: 'Apply Exodology principles to large scale system transitions.',
       icon: Globe,
       lessons: [
         {
@@ -1304,15 +1304,15 @@ const strategicPath: ExodologyPath = {
           title: 'Regional Transition Dynamics',
           duration: '22 min',
           type: 'instruction',
-          description: 'Understand the unique dynamics of regional-scale transitions.',
+          description: 'Understand the unique dynamics of regional scale transitions.',
           available: true
         },
         {
           id: 's-m1-l3',
-          title: 'National-Scale Considerations',
+          title: 'National Scale Considerations',
           duration: '25 min',
           type: 'instruction',
-          description: 'Navigate the complexities of national-level system transitions.',
+          description: 'Navigate the complexities of national level system transitions.',
           available: true
         },
         {
@@ -1343,7 +1343,7 @@ const strategicPath: ExodologyPath = {
       week: 2,
       title: 'Policy and Governance',
       subtitle: 'Working Within and Beyond Systems',
-      description: 'Navigate policy considerations and governance structures in large-scale transitions.',
+      description: 'Navigate policy considerations and governance structures in large scale transitions.',
       icon: Building,
       lessons: [
         {
@@ -1364,7 +1364,7 @@ const strategicPath: ExodologyPath = {
         },
         {
           id: 's-m2-l3',
-          title: 'Exit-Compatible Policy Design',
+          title: 'Exit Compatible Policy Design',
           duration: '22 min',
           type: 'instruction',
           description: 'Design policies that enable rather than prevent exit.',
@@ -1390,7 +1390,7 @@ const strategicPath: ExodologyPath = {
       assessment: {
         type: 'project',
         title: 'Policy Brief',
-        description: 'Write a policy brief for an exit-enabling policy proposal.'
+        description: 'Write a policy brief for an exit enabling policy proposal.'
       }
     },
     {
@@ -1398,7 +1398,7 @@ const strategicPath: ExodologyPath = {
       week: 3,
       title: 'Equity and Justice',
       subtitle: 'Fair Transitions',
-      description: 'Ensure equity, justice, and access in large-scale transitions.',
+      description: 'Ensure equity, justice, and access in large scale transitions.',
       icon: Scale,
       lessons: [
         {
@@ -1466,7 +1466,7 @@ const strategicPath: ExodologyPath = {
           title: 'Risk Typology for Transitions',
           duration: '25 min',
           type: 'instruction',
-          description: 'Understand the types of risks inherent in large-scale transitions.',
+          description: 'Understand the types of risks inherent in large scale transitions.',
           available: true
         },
         {
@@ -1566,22 +1566,22 @@ const strategicPath: ExodologyPath = {
     {
       id: 's-m6',
       week: 6,
-      title: 'Exit-Compatible Institutions',
+      title: 'Exit Compatible Institutions',
       subtitle: 'Designing for Departure',
       description: 'Design institutions and governance structures that enable rather than prevent exit.',
       icon: Building,
       lessons: [
         {
           id: 's-m6-l1',
-          title: 'Institutional Lock-in Analysis',
+          title: 'Institutional Lock in Analysis',
           duration: '22 min',
           type: 'instruction',
-          description: 'Analyze how institutions create dependency and lock-in.',
+          description: 'Analyze how institutions create dependency and lock in.',
           available: true
         },
         {
           id: 's-m6-l2',
-          title: 'Exit-Enabling Governance',
+          title: 'Exit Enabling Governance',
           duration: '25 min',
           type: 'instruction',
           description: 'Design governance that supports rather than prevents transition.',
@@ -1589,7 +1589,7 @@ const strategicPath: ExodologyPath = {
         },
         {
           id: 's-m6-l3',
-          title: 'Transition-Ready Organizations',
+          title: 'Transition Ready Organizations',
           duration: '22 min',
           type: 'instruction',
           description: 'Build organizations that can evolve and transition.',
@@ -1600,22 +1600,22 @@ const strategicPath: ExodologyPath = {
           title: 'Institutional Design Workshop',
           duration: '30 min',
           type: 'interactive',
-          description: 'Design an exit-compatible institutional structure.',
+          description: 'Design an exit compatible institutional structure.',
           available: true
         }
       ],
       assessment: {
         type: 'project',
         title: 'Institutional Design',
-        description: 'Design an exit-compatible institution for a given context.'
+        description: 'Design an exit compatible institution for a given context.'
       }
     },
     {
       id: 's-m7',
       week: 7,
-      title: 'Long-term Stewardship',
+      title: 'Long term Stewardship',
       subtitle: 'Sustaining Transitions',
-      description: 'Ensure long-term success and sustainability of transitions.',
+      description: 'Ensure long term success and sustainability of transitions.',
       icon: Heart,
       lessons: [
         {
@@ -1623,7 +1623,7 @@ const strategicPath: ExodologyPath = {
           title: 'Stewardship Principles',
           duration: '22 min',
           type: 'instruction',
-          description: 'Understand the principles of long-term transition stewardship.',
+          description: 'Understand the principles of long term transition stewardship.',
           available: true
         },
         {
@@ -1636,7 +1636,7 @@ const strategicPath: ExodologyPath = {
         },
         {
           id: 's-m7-l3',
-          title: 'Measuring Long-term Success',
+          title: 'Measuring Long term Success',
           duration: '20 min',
           type: 'instruction',
           description: 'Define and measure success over extended timeframes.',
@@ -1655,7 +1655,7 @@ const strategicPath: ExodologyPath = {
           title: 'Stewardship Planning',
           duration: '25 min',
           type: 'interactive',
-          description: 'Develop a long-term stewardship plan.',
+          description: 'Develop a long term stewardship plan.',
           available: true
         }
       ],
@@ -1826,7 +1826,7 @@ const strategicPath: ExodologyPath = {
       'Governance and institutional framework',
       'Equity impact assessment and mitigation plan',
       'Risk analysis and management strategy',
-      'Long-term stewardship plan',
+      'Long term stewardship plan',
       'Executive summary and presentation'
     ]
   }

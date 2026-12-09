@@ -103,7 +103,7 @@ Finally, use what emerges to prepare for the reflection that closes the curricul
       'The final presentation integrates the plan, opens it to accountability and makes it usable by diverse audiences',
       'Structure follows the plan\'s logic, with proportionate time for justice, risk and governance',
       'Honest presentation labels claims by strength, shows uncertainty and uses visuals that do not mislead',
-      'Framing should clarify rather than conceal, naming trade-offs and representing opposing views fairly',
+      'Framing should clarify rather than conceal, naming trade offs and representing opposing views fairly',
       'Affected people should be represented accurately, with consent, and treated as having agency'
     ],
 
@@ -129,7 +129,7 @@ Finally, use what emerges to prepare for the reflection that closes the curricul
         title: 'Made to Stick: Why Some Ideas Survive and Others Die',
         year: 2007,
         publisher: 'Random House',
-        relevance: 'Examines what makes ideas understandable and memorable, useful for communicating complex transition dynamics to non-specialist audiences.',
+        relevance: 'Examines what makes ideas understandable and memorable, useful for communicating complex transition dynamics to nonspecialist audiences.',
         url: 'https://openlibrary.org/works/OL8423528W'
       }
     ]
@@ -138,7 +138,7 @@ Finally, use what emerges to prepare for the reflection that closes the curricul
     'Structure a presentation that integrates diagnosis, strategy, justice analysis and governance into a coherent plan',
     'Adapt the presentation of a transition plan to different audiences without changing its substance',
     'Present evidence and uncertainty honestly, distinguishing established findings from inference and assumption',
-    'Evaluate framing choices for teleology, hero narratives and omitted trade-offs',
+    'Evaluate framing choices for teleology, hero narratives and omitted trade offs',
     'Prepare honest responses to critical questions and document lessons for revision'
   ],
   keyTerms: [

@@ -16,7 +16,7 @@ const expansion: ModuleExpansion = {
 <p>Packaging has real jobs to do. It keeps food fresh, stops things from breaking and tells us what is inside. The problem is that a lot of packaging is used for just a few minutes and then lives in the trash for a very long time.</p>
 <ul>
 <li><strong>Packaging:</strong> the box, bag, bottle or wrapper that holds something we buy</li>
-<li><strong>Single-use:</strong> something used one time and then thrown away</li>
+<li><strong>Single use:</strong> something used one time and then thrown away</li>
 <li><strong>Reusable:</strong> something we can wash and use again and again</li>
 </ul>
 
@@ -37,7 +37,7 @@ const expansion: ModuleExpansion = {
 <li>Bring a reusable bag when you go shopping with your family.</li>
 <li>Pack your lunch in a lunch box instead of plastic bags.</li>
 <li>Choose fruit without plastic wrapping when you can.</li>
-<li>Ask a grown-up if there is a refill shop nearby.</li>
+<li>Ask a grown up if there is a refill shop nearby.</li>
 <li>Rinse and sort packaging so it can be recycled.</li>
 </ol>
 
@@ -97,9 +97,9 @@ const expansion: ModuleExpansion = {
 <li><strong>Eliminate:</strong> remove unnecessary layers, oversized boxes and decorative elements</li>
 <li><strong>Reduce:</strong> use thinner walls or concentrated products so less material is needed</li>
 <li><strong>Reuse:</strong> design durable containers that return for cleaning and refilling</li>
-<li><strong>Mono-material design:</strong> making a package from a single material so it is easier to recycle</li>
+<li><strong>Mono material design:</strong> making a package from a single material so it is easier to recycle</li>
 <li><strong>Design for recycling:</strong> choosing materials, inks and labels that sorting facilities can handle</li>
-<li><strong>Compostable design:</strong> using materials that break down in composting systems, best for food-soiled items</li>
+<li><strong>Compostable design:</strong> using materials that break down in composting systems, best for food soiled items</li>
 </ul>
 
 <h3>Comparing Packaging Materials</h3>
@@ -107,23 +107,23 @@ const expansion: ModuleExpansion = {
 <thead><tr><th>Material</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
 <tbody>
 <tr><td>Glass</td><td>Inert, refillable many times, widely recyclable</td><td>Heavy, so transport uses more fuel; breakable</td></tr>
-<tr><td>Aluminum</td><td>Lightweight, recycles repeatedly without major loss of quality</td><td>Producing new aluminum is very energy-intensive</td></tr>
+<tr><td>Aluminum</td><td>Lightweight, recycles repeatedly without major loss of quality</td><td>Producing new aluminum is very energy intensive</td></tr>
 <tr><td>Paper and cardboard</td><td>Renewable fiber, widely recycled</td><td>Weak when wet; often needs plastic coatings for food</td></tr>
-<tr><td>Conventional plastic</td><td>Light, cheap, excellent barrier against air and moisture</td><td>Fossil-based, often single-use, low recycling rates for many types</td></tr>
+<tr><td>Conventional plastic</td><td>Light, cheap, excellent barrier against air and moisture</td><td>Fossil based, often single use, low recycling rates for many types</td></tr>
 <tr><td>Compostable bioplastic</td><td>Can break down in industrial composting</td><td>Needs proper facilities; can contaminate plastic recycling</td></tr>
 </tbody>
 </table>
 
 <h3>Refill and Reuse Systems</h3>
-<p>Reuse systems come in two main types. In <em>refill at home</em>, customers buy a durable container once and refill it with concentrate or pouches. In <em>return from home or store</em>, a company collects empty containers, washes them and refills them, much like old milk-bottle delivery. Reuse usually beats recycling because the whole package keeps its value, while recycling requires collecting, sorting, melting and remanufacturing, and plastics often lose quality each time.</p>
-<p>Reuse only pays off environmentally if containers actually make enough trips. A heavy reusable container that is used once or twice can be worse than a light single-use one. Return rates, washing energy and transport distances all matter.</p>
+<p>Reuse systems come in two main types. In <em>refill at home</em>, customers buy a durable container once and refill it with concentrate or pouches. In <em>return from home or store</em>, a company collects empty containers, washes them and refills them, much like old milk bottle delivery. Reuse usually beats recycling because the whole package keeps its value, while recycling requires collecting, sorting, melting and remanufacturing, and plastics often lose quality each time.</p>
+<p>Reuse only pays off environmentally if containers actually make enough trips. A heavy reusable container that is used once or twice can be worse than a light single use one. Return rates, washing energy and transport distances all matter.</p>
 
 <h3>Trade-offs to Watch</h3>
 <p>Switching from plastic to glass can raise transport emissions. Paper bags may need more material by weight than plastic ones. Compostable packaging does little good if it ends up in a landfill. Good decisions look at the full lifecycle and the local waste system.</p>
 
 <h3>Solutions in Action</h3>
 <ol>
-<li>Deposit-return schemes that raise bottle collection rates.</li>
+<li>Deposit return schemes that raise bottle collection rates.</li>
 <li>Refill stations for cleaning products, grains and personal care items.</li>
 <li>Shipping boxes sized to fit products, eliminating void fill.</li>
 <li>Clear labels that tell people exactly which bin to use.</li>
@@ -137,23 +137,23 @@ const expansion: ModuleExpansion = {
 <ul>
 <li><strong>Functional unit:</strong> the defined service a package delivers, such as containing and protecting one liter of beverage, used to compare options fairly</li>
 <li><strong>System boundary:</strong> the set of lifecycle stages and processes included in an assessment</li>
-<li><strong>Product-to-package ratio:</strong> the relationship between the impact of the product and the impact of its packaging</li>
+<li><strong>Product to package ratio:</strong> the relationship between the impact of the product and the impact of its packaging</li>
 <li><strong>Trip rate:</strong> the average number of times a reusable container is used before it is lost or retired</li>
 <li><strong>Recycled content:</strong> the share of a package made from recovered material rather than virgin feedstock</li>
 <li><strong>Barrier properties:</strong> a material's ability to block oxygen, moisture and light to protect contents</li>
 </ul>
 
 <h3>Why the Product Matters</h3>
-<p>For many foods, the environmental impact of producing the food is far larger than that of its packaging. If a slightly heavier package extends shelf life and prevents spoilage, the overall system impact can fall. This is why packaging LCAs should include the product loss associated with each design, not just the package itself. Under-packaging can be as harmful as over-packaging.</p>
+<p>For many foods, the environmental impact of producing the food is far larger than that of its packaging. If a slightly heavier package extends shelf life and prevents spoilage, the overall system impact can fall. This is why packaging LCAs should include the product loss associated with each design, not just the package itself. Under packaging can be as harmful as over packaging.</p>
 
-<h3>Single-Use Versus Reusable: Break-Even Reasoning</h3>
-<p>A reusable container usually has a higher production impact than a single-use alternative, plus impacts from washing and return transport on each cycle. Its per-use impact falls as the trip rate rises. The break-even point is the number of uses at which the reusable option's total impact per functional unit drops below the single-use one. That point depends heavily on transport distance, washing efficiency and the electricity mix.</p>
+<h3>Single Use Versus Reusable: Break Even Reasoning</h3>
+<p>A reusable container usually has a higher production impact than a single use alternative, plus impacts from washing and return transport on each cycle. Its per use impact falls as the trip rate rises. The break even point is the number of uses at which the reusable option's total impact per functional unit drops below the single use one. That point depends heavily on transport distance, washing efficiency and the electricity mix.</p>
 <table>
-<thead><tr><th>Factor</th><th>Favors reuse when</th><th>Favors single-use when</th></tr></thead>
+<thead><tr><th>Factor</th><th>Favors reuse when</th><th>Favors single use when</th></tr></thead>
 <tbody>
 <tr><td>Trip rate</td><td>Containers return many times</td><td>Loss rates are high</td></tr>
-<tr><td>Distribution distance</td><td>Local or regional loops</td><td>Long-distance shipping of heavy containers</td></tr>
-<tr><td>Washing</td><td>Efficient centralized washing on a clean grid</td><td>Energy-intensive or water-intensive cleaning</td></tr>
+<tr><td>Distribution distance</td><td>Local or regional loops</td><td>Long distance shipping of heavy containers</td></tr>
+<tr><td>Washing</td><td>Efficient centralized washing on a clean grid</td><td>Energy intensive or water intensive cleaning</td></tr>
 <tr><td>Container mass</td><td>Durable but not excessively heavy</td><td>Very heavy reusable designs</td></tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@ const expansion: ModuleExpansion = {
 <li>Define the functional unit, including product protection and shelf life.</li>
 <li>Ask whether the package can be eliminated or the product reformulated.</li>
 <li>Assess reuse feasibility, including realistic trip rates and logistics.</li>
-<li>Prefer mono-materials and compatible components for recycling.</li>
+<li>Prefer mono materials and compatible components for recycling.</li>
 <li>Maximize recycled content where safety rules allow.</li>
 <li>Check that labels and disposal instructions match local collection systems.</li>
 <li>Run a sensitivity analysis on the assumptions that drive the result.</li>
@@ -174,14 +174,14 @@ const expansion: ModuleExpansion = {
 `,
         GRADUATE: `
 <h2>Packaging Policy, Producer Responsibility and System Innovation</h2>
-<p>Packaging waste is a classic externality problem: producers choose designs, while municipalities and taxpayers have historically paid for collection and disposal. Policy has increasingly sought to shift those costs and to drive system-level change, from reuse infrastructure to recyclability standards. This lesson examines the main policy instruments, their economics and governance, and why individual product innovation rarely scales without system change.</p>
+<p>Packaging waste is a classic externality problem: producers choose designs, while municipalities and taxpayers have historically paid for collection and disposal. Policy has increasingly sought to shift those costs and to drive system level change, from reuse infrastructure to recyclability standards. This lesson examines the main policy instruments, their economics and governance, and why individual product innovation rarely scales without system change.</p>
 
 <h3>Key Policy Concepts</h3>
 <ul>
-<li><strong>Extended producer responsibility:</strong> a policy approach that makes producers financially or operationally responsible for the end-of-life management of their packaging</li>
+<li><strong>Extended producer responsibility:</strong> a policy approach that makes producers financially or operationally responsible for the end of life management of their packaging</li>
 <li><strong>Producer responsibility organization:</strong> a collective body, funded by producer fees, that organizes collection and recycling on behalf of its members</li>
-<li><strong>Eco-modulated fees:</strong> producer fees that vary with design, charging more for hard-to-recycle packaging and less for better designs</li>
-<li><strong>Deposit-return scheme:</strong> a system in which consumers pay a refundable deposit on beverage containers to raise return rates</li>
+<li><strong>Eco modulated fees:</strong> producer fees that vary with design, charging more for hard to recycle packaging and less for better designs</li>
+<li><strong>Deposit return scheme:</strong> a system in which consumers pay a refundable deposit on beverage containers to raise return rates</li>
 <li><strong>Recycled content mandate:</strong> a legal minimum share of recovered material in new packaging</li>
 <li><strong>Reuse target:</strong> a requirement that a share of products be sold in reusable packaging systems</li>
 </ul>
@@ -194,10 +194,10 @@ const expansion: ModuleExpansion = {
 <table>
 <thead><tr><th>Instrument</th><th>Main target</th><th>Typical limitation</th></tr></thead>
 <tbody>
-<tr><td>Bans on specific single-use items</td><td>Litter-prone products</td><td>Can shift demand to substitutes with other impacts</td></tr>
-<tr><td>Eco-modulated EPR fees</td><td>Design for recyclability</td><td>Fee differences may be too small to change decisions</td></tr>
-<tr><td>Deposit-return schemes</td><td>Collection rates and material quality</td><td>Setup costs and retailer resistance</td></tr>
-<tr><td>Recycled content mandates</td><td>Demand for secondary material</td><td>Food-contact supply constraints</td></tr>
+<tr><td>Bans on specific single-use items</td><td>Litter prone products</td><td>Can shift demand to substitutes with other impacts</td></tr>
+<tr><td>Eco modulated EPR fees</td><td>Design for recyclability</td><td>Fee differences may be too small to change decisions</td></tr>
+<tr><td>Deposit return schemes</td><td>Collection rates and material quality</td><td>Setup costs and retailer resistance</td></tr>
+<tr><td>Recycled content mandates</td><td>Demand for secondary material</td><td>Food contact supply constraints</td></tr>
 <tr><td>Reuse targets</td><td>Shift away from single-use</td><td>Requires infrastructure that may not yet exist</td></tr>
 </tbody>
 </table>
@@ -212,40 +212,40 @@ const expansion: ModuleExpansion = {
 <li>Assess design incentives created by fee structures.</li>
 <li>Test for substitution effects and unintended consequences.</li>
 <li>Check enforcement capacity, including for online and imported goods.</li>
-<li>Evaluate impacts on informal workers and low-income consumers.</li>
+<li>Evaluate impacts on informal workers and low income consumers.</li>
 </ol>
 `,
         PHD: `
-<h2>Research Frontiers in Packaging Materials, End-of-Life and Behavior</h2>
-<p>Packaging research spans polymer science, systems modeling and behavioral science. The central difficulty is that packaging performance, recyclability and user behavior interact: a material that is ideal in the lab may fail in mixed collection systems, and a well-designed reuse scheme may fail if people do not return containers. This lesson surveys methods, contested questions and open research directions.</p>
+<h2>Research Frontiers in Packaging Materials, End of Life and Behavior</h2>
+<p>Packaging research spans polymer science, systems modeling and behavioral science. The central difficulty is that packaging performance, recyclability and user behavior interact: a material that is ideal in the lab may fail in mixed collection systems, and a well designed reuse scheme may fail if people do not return containers. This lesson surveys methods, contested questions and open research directions.</p>
 
 <h3>Material Science Frontiers</h3>
 <ul>
 <li><strong>Chemical recycling:</strong> processes that break polymers into monomers or other chemical building blocks that can be made into new materials</li>
 <li><strong>Depolymerization:</strong> reversing polymerization to recover monomers, more feasible for some polymers such as polyesters than for others</li>
 <li><strong>Pyrolysis:</strong> heating plastics without oxygen to produce oils and gases, which may become fuels or chemical feedstock</li>
-<li><strong>High-barrier mono-materials:</strong> single-polymer structures engineered to match the barrier performance of multilayer laminates</li>
+<li><strong>High barrier mono materials:</strong> single-polymer structures engineered to match the barrier performance of multilayer laminates</li>
 <li><strong>Compatibilizers:</strong> additives that help mixed polymers blend, potentially improving the quality of recycled mixtures</li>
 <li><strong>Design for disassembly:</strong> structuring packages so components separate cleanly during sorting</li>
 </ul>
 
 <h3>The Chemical Recycling Debate</h3>
-<p>Chemical recycling is promoted as a way to handle plastics that mechanical recycling cannot. Critics question its energy demand, yields, scale and whether outputs become new plastic or fuel. A key methodological question is how to account for recycled content when feedstock is mixed with fossil inputs in a process, often handled through mass-balance accounting, whose credibility depends on rules for allocation and verification. Research is needed on actual material yields, emissions and comparative performance against mechanical recycling and reuse.</p>
+<p>Chemical recycling is promoted as a way to handle plastics that mechanical recycling cannot. Critics question its energy demand, yields, scale and whether outputs become new plastic or fuel. A key methodological question is how to account for recycled content when feedstock is mixed with fossil inputs in a process, often handled through mass balance accounting, whose credibility depends on rules for allocation and verification. Research is needed on actual material yields, emissions and comparative performance against mechanical recycling and reuse.</p>
 
-<h3>End-of-Life System Modeling</h3>
-<p>Material flow analysis tracks packaging from market placement through collection, sorting, reprocessing and losses. Results are sensitive to sorting efficiencies, contamination rates and export flows, which are often poorly measured. Coupling material flow analysis with LCA and economic models allows study of how policies such as eco-modulated fees shift material choices and system outcomes.</p>
+<h3>End of Life System Modeling</h3>
+<p>Material flow analysis tracks packaging from market placement through collection, sorting, reprocessing and losses. Results are sensitive to sorting efficiencies, contamination rates and export flows, which are often poorly measured. Coupling material flow analysis with LCA and economic models allows study of how policies such as eco modulated fees shift material choices and system outcomes.</p>
 <table>
 <thead><tr><th>Contested question</th><th>Why it is contested</th></tr></thead>
 <tbody>
 <tr><td>Is chemical recycling true recycling?</td><td>Outputs may be fuels; yields and energy balances vary widely</td></tr>
 <tr><td>Compostable versus recyclable for food packaging</td><td>Depends on composting access, contamination and food residue</td></tr>
-<tr><td>Reuse versus lightweight single-use</td><td>Results hinge on trip rates, logistics and washing assumptions</td></tr>
-<tr><td>Allocation in recycled content claims</td><td>Mass-balance rules can be strict or permissive</td></tr>
+<tr><td>Reuse versus lightweight single use</td><td>Results hinge on trip rates, logistics and washing assumptions</td></tr>
+<tr><td>Allocation in recycled content claims</td><td>Mass balance rules can be strict or permissive</td></tr>
 </tbody>
 </table>
 
 <h3>Behavior Change Research</h3>
-<p>Reuse and recycling depend on behavior: returning containers, sorting correctly, accepting refill formats. Behavioral research examines defaults, convenience, deposits, social norms and labeling. Field experiments can test whether interventions change real return or sorting rates, but effects often fade or vary across contexts. Methodologically, separating stated intentions from observed behavior is critical, as surveys tend to overstate pro-environmental actions.</p>
+<p>Reuse and recycling depend on behavior: returning containers, sorting correctly, accepting refill formats. Behavioral research examines defaults, convenience, deposits, social norms and labeling. Field experiments can test whether interventions change real return or sorting rates, but effects often fade or vary across contexts. Methodologically, separating stated intentions from observed behavior is critical, as surveys tend to overstate pro environmental actions.</p>
 
 <h3>Systemic Perspectives</h3>
 <p>Researchers increasingly argue that packaging cannot be optimized one item at a time. Standardized reusable formats, shared logistics, digital tracking of containers and policy coordination may matter more than any single material breakthrough. This raises questions about the governance of shared infrastructure and the data needed to track containers while protecting privacy.</p>
@@ -253,8 +253,8 @@ const expansion: ModuleExpansion = {
 <h3>Open Research Directions</h3>
 <ol>
 <li>Transparent, comparable assessments of chemical recycling yields and emissions.</li>
-<li>Field evidence on trip rates and losses in large-scale reuse systems.</li>
-<li>Barrier materials that enable recyclable mono-material food packaging.</li>
+<li>Field evidence on trip rates and losses in large scale reuse systems.</li>
+<li>Barrier materials that enable recyclable mono material food packaging.</li>
 <li>Integrated models linking policy instruments to material choices and flows.</li>
 <li>Behavioral interventions that produce durable changes in return and sorting.</li>
 </ol>
@@ -278,7 +278,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Bringing containers back to be filled again', 'Throwing packages away and buying new ones', 'Using a container only once', 'Wrapping products in extra layers'],
         HIGH_SCHOOL: ['The whole package keeps its value without melting and remanufacturing', 'Reuse always makes more waste', 'Recycling needs no energy at all', 'Reused containers never need washing'],
         UNDERGRADUATE: ['Impacts across the whole lifecycle, from raw materials to end of life', 'Only the weight of the package', 'Only the factory stage', 'Only what happens in the landfill'],
-        GRADUATE: ['Makes producers responsible for end-of-life management of their packaging', 'Requires consumers to burn their packaging', 'Bans all packaging immediately', 'Lets municipalities ignore waste collection'],
+        GRADUATE: ['Makes producers responsible for end of life management of their packaging', 'Requires consumers to burn their packaging', 'Bans all packaging immediately', 'Lets municipalities ignore waste collection'],
         PHD: ['Breaking polymers into monomers or chemical building blocks', 'Melting and remolding plastic pellets', 'Burying plastic in landfills', 'Washing containers for reuse'],
       },
       correctIndex: 0,
@@ -287,7 +287,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Refill systems let you bring your container back to fill it again instead of buying new packaging.',
         HIGH_SCHOOL: 'Reuse keeps the whole package, while recycling requires collection, melting and remanufacturing that use energy and often degrade quality.',
         UNDERGRADUATE: 'Packaging LCA evaluates impacts from raw material extraction through manufacturing, distribution, use and disposal.',
-        GRADUATE: 'EPR shifts end-of-life costs and duties to producers, creating an incentive for better design.',
+        GRADUATE: 'EPR shifts end of life costs and duties to producers, creating an incentive for better design.',
         PHD: 'Chemical recycling breaks plastics back into chemical building blocks that can be made into new materials.',
       },
     },
@@ -296,9 +296,9 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'Which fruit already has its own natural wrapper?',
         MIDDLE_SCHOOL: 'In the packaging waste hierarchy, which option is best?',
-        HIGH_SCHOOL: 'What is mono-material design?',
+        HIGH_SCHOOL: 'What is mono material design?',
         UNDERGRADUATE: 'What is a functional unit in a packaging LCA?',
-        GRADUATE: 'What are eco-modulated fees?',
+        GRADUATE: 'What are eco modulated fees?',
         PHD: 'What does material flow analysis track?',
       },
       options: {
@@ -306,7 +306,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Recycling', 'Avoiding packaging altogether', 'Throwing it away', 'Burning it'],
         HIGH_SCHOOL: ['Making a package from many glued layers', 'Making a package from a single material so it is easier to recycle', 'Using only one color of ink', 'Selling only one product per store'],
         UNDERGRADUATE: ['The price of the package', 'The defined service a package delivers, used to compare options fairly', 'The number of factories involved', 'The color of the label'],
-        GRADUATE: ['Fees that are the same for every package', 'Producer fees that vary with design, charging more for hard-to-recycle packaging', 'Taxes paid by consumers at checkout', 'Fines for littering'],
+        GRADUATE: ['Fees that are the same for every package', 'Producer fees that vary with design, charging more for hard to recycle packaging', 'Taxes paid by consumers at checkout', 'Fines for littering'],
         PHD: ['Only the chemistry of a single polymer', 'Packaging from market placement through collection, sorting, reprocessing and losses', 'Consumer opinions about packaging', 'The color of recycled pellets'],
       },
       correctIndex: 1,
@@ -315,7 +315,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Avoiding packaging comes first, then reducing, reusing, recycling and finally disposal.',
         HIGH_SCHOOL: 'A single material is much easier for sorting and recycling facilities to handle than glued layers.',
         UNDERGRADUATE: 'The functional unit, such as protecting one liter of beverage, makes different packaging options comparable.',
-        GRADUATE: 'Eco-modulation varies fees by design to reward recyclable packaging and penalize problem formats.',
+        GRADUATE: 'Eco modulation varies fees by design to reward recyclable packaging and penalize problem formats.',
         PHD: 'Material flow analysis follows packaging through the system, including losses and exports.',
       },
     },
@@ -332,7 +332,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Lots of plastic bags', 'Paper towels', 'A reusable lunch box', 'Plastic wrap'],
         MIDDLE_SCHOOL: ['They are too small', 'They are made of only one material', 'They are made of several layers glued together', 'They are always clean'],
-        HIGH_SCHOOL: ['Glass cannot be recycled', 'Glass is heavy, so transport uses more fuel', 'Glass reacts with every drink', 'Glass is always single-use'],
+        HIGH_SCHOOL: ['Glass cannot be recycled', 'Glass is heavy, so transport uses more fuel', 'Glass reacts with every drink', 'Glass is always single use'],
         UNDERGRADUATE: ['Heavier packages always look better', 'It can extend shelf life and prevent food waste, whose impact is often larger', 'Weight never affects impact', 'Heavier packages need no transport'],
         GRADUATE: ['Reuse is illegal without government ownership', 'Single brands struggle to justify reverse logistics, while pooled containers gain economies of scale', 'Reuse requires no logistics', 'Consumers refuse all reusable containers'],
         PHD: ['It is never used in practice', 'Its credibility depends on allocation and verification rules when recycled and fossil feedstocks are mixed', 'It measures only the mass of landfills', 'It ignores all inputs'],
@@ -362,7 +362,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['A type of plastic', 'A fine for littering', 'A brand of bottle', 'A small extra charge you get back when you return a container'],
         HIGH_SCHOOL: ['It is always heavier than glass', 'It cannot touch food', 'It is always recyclable with plastic', 'It needs proper composting facilities and does little good in landfill'],
         UNDERGRADUATE: ['The distance a truck drives', 'The speed of a washing machine', 'The cost of one container', 'The average number of uses before a container is lost or retired'],
-        GRADUATE: ['Producers paying too much', 'Too many recyclers', 'Overly strict labels', 'Free-riding by unregistered sellers such as some online marketplaces and importers'],
+        GRADUATE: ['Producers paying too much', 'Too many recyclers', 'Overly strict labels', 'Free riding by unregistered sellers such as some online marketplaces and importers'],
         PHD: ['Intentions are always lower than behavior', 'Observed behavior cannot be measured', 'Both are always identical', 'Surveys tend to overstate pro-environmental actions'],
       },
       correctIndex: 3,
@@ -380,7 +380,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What does packaging help do?',
         MIDDLE_SCHOOL: 'What is lightweighting?',
-        HIGH_SCHOOL: 'What does a deposit-return scheme mainly improve?',
+        HIGH_SCHOOL: 'What does a deposit return scheme mainly improve?',
         UNDERGRADUATE: 'What are barrier properties?',
         GRADUATE: 'Why can formal packaging schemes affect informal waste pickers?',
         PHD: 'What is a goal of high-barrier mono-material research?',

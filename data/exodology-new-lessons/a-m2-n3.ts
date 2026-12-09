@@ -89,7 +89,7 @@ Finally, remember **residual duty**. In every case, people continued to depend o
 
     keyTakeaways: [
       'Read food network cases with the Style Guide structure in mind, and beware hero narratives, teleological framing and survivorship bias',
-      'Teikei and CSA show how advance commitment and shared risk make small producer-consumer systems viable, but also how easily they exclude households without savings or time',
+      'Teikei and CSA show how advance commitment and shared risk make small producer consumer systems viable, but also how easily they exclude households without savings or time',
       'The Seikatsu Club and Belo Horizonte show that decentralized food networks can scale through federation and public coordination without recreating a narrow waist of control',
       'Cuba after 1990 shows decentralized capacity built under collapse, underlining why exit capability should be built while the dominant system still functions',
       'Hidden labor, political continuity and local context are recurring limits that every design should make visible and plan for'
@@ -101,7 +101,7 @@ Finally, remember **residual duty**. In every case, people continued to depend o
         title: 'Sharing the Harvest: A Citizen\'s Guide to Community Supported Agriculture',
         year: 1999,
         publisher: 'Chelsea Green Publishing',
-        relevance: 'A practitioner account of community supported agriculture by a farmer and a co-founder of one of the first US CSAs, covering its origins, design and challenges.',
+        relevance: 'A practitioner account of community supported agriculture by a farmer and a cofounder of one of the first US CSAs, covering its origins, design and challenges.',
         url: 'https://openlibrary.org/works/OL12294614W'
       },
       {
@@ -117,14 +117,14 @@ Finally, remember **residual duty**. In every case, people continued to depend o
         title: 'Civic Agriculture: Reconnecting Farm, Food, and Community',
         year: 2004,
         publisher: 'Tufts University Press',
-        relevance: 'A rural sociologist\'s account of community-based food production and distribution, such as CSAs and farmers markets, as an alternative to concentrated agribusiness.',
+        relevance: 'A rural sociologist\'s account of community based food production and distribution, such as CSAs and farmers markets, as an alternative to concentrated agribusiness.',
         url: 'https://openlibrary.org/works/OL4643230W'
       }
     ]
   },
   learningObjectives: [
     'Analyze a community food network using the context, stakeholder, outcome and lessons structure of the Academic Style Guide',
-    'Compare grassroots, public and crisis-driven routes to decentralized food capacity and their trade-offs',
+    'Compare grassroots, public and crisis driven routes to decentralized food capacity and their trade offs',
     'Locate each case on the response spectrum, distinguishing managed exit from response to collapse',
     'Identify hidden dependencies such as unpaid labor and political continuity in food network designs',
     'Evaluate which lessons from documented cases can transfer to a new context and which cannot'

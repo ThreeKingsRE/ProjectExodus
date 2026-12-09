@@ -43,7 +43,7 @@ const expansion: ModuleExpansion = {
 <h2>Choosing a Composting Method</h2>
 <p>Composting turns food scraps and yard waste into a valuable soil amendment instead of trash. Food waste in landfills rots without air and releases methane, a powerful greenhouse gas, so composting it helps the climate. But not everyone has a big backyard. Luckily, there are composting methods for apartments, schools, gardens and whole cities. This chapter compares them.</p>
 
-<h3>Indoor and Small-Space Methods</h3>
+<h3>Indoor and Small Space Methods</h3>
 <p>Vermicomposting uses red wiggler worms in a bin. The worms eat fruit and vegetable scraps and produce castings rich in nutrients. Bins fit indoors and do not smell when managed well. Bokashi, from Japan, ferments food scraps in an airtight bucket using bran inoculated with microbes. It can take meat and dairy, which worm bins cannot, but the fermented scraps must then be buried or added to a compost pile to finish breaking down.</p>
 <ul>
 <li><strong>Vermicomposting:</strong> composting with worms</li>
@@ -64,29 +64,29 @@ const expansion: ModuleExpansion = {
 <p>About a third of food produced worldwide is lost or wasted, and much of it ends up in landfills, where it decomposes without oxygen and releases methane. Composting diverts that material and turns it into a soil amendment that improves structure, water holding and fertility. The right method depends on space, volume, the types of scraps and the people involved. This chapter compares common methods across scales.</p>
 
 <h3>Household Methods</h3>
-<p>Vermicomposting relies on epigeic worms such as red wigglers, which live in the top layer of organic matter. Bins kept moist, with bedding of shredded paper or leaves, handle fruit and vegetable scraps and produce castings and liquid "leachate." Bokashi is an anaerobic fermentation method: scraps, including meat and dairy, are layered with inoculated bran in a sealed bucket. After about two weeks the acidic, pickled material is buried or added to a pile, where it breaks down rapidly. Backyard hot composting requires a balanced carbon-to-nitrogen ratio, moisture like a wrung-out sponge, and regular turning to reach temperatures of 55 to 65 °C.</p>
+<p>Vermicomposting relies on epigeic worms such as red wigglers, which live in the top layer of organic matter. Bins kept moist, with bedding of shredded paper or leaves, handle fruit and vegetable scraps and produce castings and liquid "leachate." Bokashi is an anaerobic fermentation method: scraps, including meat and dairy, are layered with inoculated bran in a sealed bucket. After about two weeks the acidic, pickled material is buried or added to a pile, where it breaks down rapidly. Backyard hot composting requires a balanced carbon to nitrogen ratio, moisture like a wrung out sponge, and regular turning to reach temperatures of 55 to 65 °C.</p>
 <ul>
-<li><strong>Carbon-to-nitrogen ratio:</strong> the balance of carbon-rich browns and nitrogen-rich greens, ideally around 25–30 to 1</li>
+<li><strong>Carbon to nitrogen ratio:</strong> the balance of carbon rich browns and nitrogen rich greens, ideally around 25 to 30 to 1</li>
 <li><strong>Epigeic worm:</strong> a worm species living in surface organic matter, suited to composting</li>
 <li><strong>Anaerobic:</strong> happening without oxygen, as in a sealed bokashi bucket or a landfill</li>
 <li><strong>Windrow:</strong> a long pile of composting material turned by machines at large sites</li>
 <li><strong>Anaerobic digestion:</strong> breaking down organic material without oxygen in a sealed tank to make biogas</li>
 </ul>
 
-<h3>Community-Scale Composting</h3>
-<p>Schools, community gardens and urban farms run shared systems such as three-bin setups or in-vessel composters. These build local skills, keep material and value in the neighbourhood and produce compost for local growing. They require volunteer coordination, training to keep out contaminants and attention to pests and odours.</p>
+<h3>Community Scale Composting</h3>
+<p>Schools, community gardens and urban farms run shared systems such as three bin setups or in vessel composters. These build local skills, keep material and value in the neighbourhood and produce compost for local growing. They require volunteer coordination, training to keep out contaminants and attention to pests and odours.</p>
 
 <h3>Municipal Systems</h3>
 <p>Cities with curbside organics collection send material to large facilities. Windrow composting forms long piles turned by machines; aerated static piles force air through piles; in-vessel systems compost in enclosed containers. Anaerobic digestion produces biogas for energy plus digestate that can be composted. Contamination, especially plastic, is the biggest challenge, so clear guidance and compostable bag rules matter.</p>
 `,
         UNDERGRADUATE: `
 <h2>Composting Systems Compared</h2>
-<p>Composting is the controlled aerobic decomposition of organic material by successive microbial communities, producing a stabilised, humus-like product. Its performance depends on feedstock composition, moisture, oxygen supply, particle size and temperature. Systems range from household vermicomposting to municipal facilities processing hundreds of thousands of tonnes per year. This chapter compares process conditions, inputs, outputs and scale considerations across systems.</p>
+<p>Composting is the controlled aerobic decomposition of organic material by successive microbial communities, producing a stabilised, humus like product. Its performance depends on feedstock composition, moisture, oxygen supply, particle size and temperature. Systems range from household vermicomposting to municipal facilities processing hundreds of thousands of tonnes per year. This chapter compares process conditions, inputs, outputs and scale considerations across systems.</p>
 
 <h3>Process Fundamentals</h3>
-<p>Thermophilic composting passes through mesophilic, thermophilic (above about 45 °C) and maturation phases. Sustained temperatures of 55 °C or more for several days achieve pathogen and weed seed reduction, a basis for regulatory process standards. Optimal conditions include a C:N ratio of about 25–30:1, moisture of 50–60 percent, oxygen above about 5 percent in pore space and adequate porosity. Imbalances cause odours, slow decomposition or ammonia loss.</p>
+<p>Thermophilic composting passes through mesophilic, thermophilic (above about 45 °C) and maturation phases. Sustained temperatures of 55 °C or more for several days achieve pathogen and weed seed reduction, a basis for regulatory process standards. Optimal conditions include a C:N ratio of about 25 to 30:1, moisture of 50 to 60 percent, oxygen above about 5 percent in pore space and adequate porosity. Imbalances cause odours, slow decomposition or ammonia loss.</p>
 <ul>
-<li><strong>Thermophilic phase:</strong> the high-temperature stage of composting dominated by heat-loving microbes</li>
+<li><strong>Thermophilic phase:</strong> the high temperature stage of composting dominated by heat loving microbes</li>
 <li><strong>Process to further reduce pathogens:</strong> a time-temperature standard ensuring compost is safe to use</li>
 <li><strong>Maturity:</strong> the degree to which compost is stable and will not harm plants</li>
 <li><strong>Aerated static pile:</strong> a composting method that forces air through an unturned pile</li>
@@ -94,7 +94,7 @@ const expansion: ModuleExpansion = {
 </ul>
 
 <h3>Household and Community Systems</h3>
-<p>Vermicomposting operates below thermophilic temperatures (worms die above about 35 °C), so it does not reliably kill pathogens or weed seeds, but it produces castings with high microbial activity and plant-available nutrients. Bokashi lactic acid fermentation preserves nutrients and accepts broader feedstocks but requires a secondary step for decomposition. Community systems trade economies of scale for local engagement and require management plans for odours, pests and contamination.</p>
+<p>Vermicomposting operates below thermophilic temperatures (worms die above about 35 °C), so it does not reliably kill pathogens or weed seeds, but it produces castings with high microbial activity and plant available nutrients. Bokashi lactic acid fermentation preserves nutrients and accepts broader feedstocks but requires a secondary step for decomposition. Community systems trade economies of scale for local engagement and require management plans for odours, pests and contamination.</p>
 
 <h3>Municipal Systems</h3>
 <p>Turned windrows are low-cost but need space and generate odours; aerated static piles and in-vessel systems allow process control and smaller footprints at higher capital cost. Anaerobic digestion recovers energy as biogas and is suited to wet food waste, with digestate requiring further treatment. System choice depends on feedstock mix, available land, proximity to neighbours, energy prices and end markets.</p>
@@ -107,17 +107,17 @@ const expansion: ModuleExpansion = {
 <p>Organic waste typically makes up a large share of municipal solid waste, and diverting it from landfill is among the most effective municipal climate actions because landfills are major sources of methane. Planning organics recovery involves choosing processing technologies, designing collection systems, ensuring product quality and setting supporting policy. This chapter examines these decisions and their trade-offs.</p>
 
 <h3>Technology Choices</h3>
-<p>Composting technologies (windrows, aerated static piles, in-vessel systems) and anaerobic digestion differ in capital and operating costs, footprint, odour control, energy balance and suitability for feedstocks. Digestion recovers energy from wet food waste and can co-digest with wastewater sludge, while composting suits woody yard trimmings and produces a soil amendment directly. Many systems combine them: digestion for food waste followed by composting of digestate. Decentralised options, including community composting and on-site systems at institutions, complement centralised facilities and reduce transport.</p>
+<p>Composting technologies (windrows, aerated static piles, in vessel systems) and anaerobic digestion differ in capital and operating costs, footprint, odour control, energy balance and suitability for feedstocks. Digestion recovers energy from wet food waste and can codigest with wastewater sludge, while composting suits woody yard trimmings and produces a soil amendment directly. Many systems combine them: digestion for food waste followed by composting of digestate. Decentralised options, including community composting and on site systems at institutions, complement centralised facilities and reduce transport.</p>
 <ul>
 <li><strong>Source separation:</strong> separating organics from other waste where it is generated, before collection</li>
-<li><strong>Contamination rate:</strong> the share of non-compostable material in collected organics</li>
+<li><strong>Contamination rate:</strong> the share of noncompostable material in collected organics</li>
 <li><strong>Digestate:</strong> the material remaining after anaerobic digestion, often composted or applied to land</li>
 <li><strong>Organics disposal ban:</strong> a rule prohibiting organic waste from being landfilled</li>
 <li><strong>End market:</strong> the buyers and uses for finished compost or digestate</li>
 </ul>
 
 <h3>Collection System Design</h3>
-<p>Source-separated collection produces cleaner feedstock than mixed-waste processing. Design variables include container types, collection frequency, whether compostable bags are allowed, and pricing such as pay-as-you-throw. Contamination rates depend heavily on outreach, feedback (for example, bin tagging) and simple, consistent rules. Multi-family buildings have lower participation and higher contamination, requiring targeted strategies.</p>
+<p>Source separated collection produces cleaner feedstock than mixed waste processing. Design variables include container types, collection frequency, whether compostable bags are allowed, and pricing such as pay as you throw. Contamination rates depend heavily on outreach, feedback (for example, bin tagging) and simple, consistent rules. Multifamily buildings have lower participation and higher contamination, requiring targeted strategies.</p>
 
 <h3>Quality Standards and Markets</h3>
 <p>Product standards for pathogens, heavy metals, physical contaminants and maturity protect end users and build markets. Concerns about microplastics and persistent chemicals such as PFAS in compost have prompted stricter feedstock controls and testing. Developing end markets through public procurement, agricultural outreach and specifications for landscaping and road projects stabilises facility revenues.</p>
@@ -130,26 +130,26 @@ const expansion: ModuleExpansion = {
 `,
         PHD: `
 <h2>Research on Composting Systems</h2>
-<p>Composting is often portrayed as a simple, benign process, but research reveals complex trade-offs in greenhouse gas emissions, contaminant fate, microbial ecology and policy effectiveness. As organics diversion expands, these questions shape technology choices, standards and climate accounting. This chapter surveys current research frontiers.</p>
+<p>Composting is often portrayed as a simple, benign process, but research reveals complex trade offs in greenhouse gas emissions, contaminant fate, microbial ecology and policy effectiveness. As organics diversion expands, these questions shape technology choices, standards and climate accounting. This chapter surveys current research frontiers.</p>
 
 <h3>Emissions and Climate Accounting</h3>
-<p>Although composting avoids landfill methane, it emits methane and nitrous oxide from anaerobic microsites and nitrogen transformations, as well as ammonia. Emission factors vary widely with technology, feedstock and management, complicating lifecycle assessments that compare composting, anaerobic digestion and landfill gas capture. Research quantifies emissions with chamber and micrometeorological methods, models them as functions of aeration and moisture, and evaluates mitigation through biofilters, covers and process control. Accounting for soil carbon effects of compost application, including priming and long-term stabilisation, is a further source of uncertainty.</p>
+<p>Although composting avoids landfill methane, it emits methane and nitrous oxide from anaerobic microsites and nitrogen transformations, as well as ammonia. Emission factors vary widely with technology, feedstock and management, complicating lifecycle assessments that compare composting, anaerobic digestion and landfill gas capture. Research quantifies emissions with chamber and micrometeorological methods, models them as functions of aeration and moisture, and evaluates mitigation through biofilters, covers and process control. Accounting for soil carbon effects of compost application, including priming and long term stabilisation, is a further source of uncertainty.</p>
 <ul>
 <li><strong>Emission factor:</strong> the quantity of a gas emitted per unit of material processed</li>
 <li><strong>Microplastics:</strong> plastic particles smaller than 5 millimetres, which can enter compost from contaminated feedstock</li>
 <li><strong>PFAS:</strong> persistent synthetic chemicals that can accumulate in compost from packaging and other sources</li>
 <li><strong>Microbial succession:</strong> the sequence of microbial communities that dominate as conditions change</li>
-<li><strong>Antibiotic resistance genes:</strong> genes enabling bacteria to survive antibiotics, studied in manure-based composts</li>
+<li><strong>Antibiotic resistance genes:</strong> genes enabling bacteria to survive antibiotics, studied in manure based composts</li>
 </ul>
 
 <h3>Contaminants</h3>
 <p>Microplastics from packaging and imperfect sorting, and "compostable" plastics that do not fully degrade under real conditions, raise concerns about soil contamination. PFAS from food packaging and other sources can persist through composting. Research addresses detection methods, fate during processing, plant uptake and the effectiveness of feedstock restrictions. Composting's ability to degrade some pharmaceuticals and reduce antibiotic resistance genes in manure is another active area.</p>
 
 <h3>Microbial Ecology</h3>
-<p>High-throughput sequencing has characterised microbial succession across composting phases, revealing functional groups responsible for lignocellulose degradation and nitrogen transformations. Research aims to link community composition to process performance and to design inocula or conditions that accelerate composting or reduce emissions, though the benefits of commercial inoculants remain debated.</p>
+<p>High throughput sequencing has characterised microbial succession across composting phases, revealing functional groups responsible for lignocellulose degradation and nitrogen transformations. Research aims to link community composition to process performance and to design inocula or conditions that accelerate composting or reduce emissions, though the benefits of commercial inoculants remain debated.</p>
 
 <h3>Policy and Systems</h3>
-<p>Evaluations of disposal bans, pay-as-you-throw and community composting programmes examine participation, contamination and diversion outcomes. Systems research compares centralised and decentralised configurations, transport emissions and the circularity of nutrient flows between cities and farms.</p>
+<p>Evaluations of disposal bans, pay as you throw and community composting programmes examine participation, contamination and diversion outcomes. Systems research compares centralised and decentralised configurations, transport emissions and the circularity of nutrient flows between cities and farms.</p>
 
 <h3>Integrating Evidence</h3>
 <p>Combining emission measurements, contaminant monitoring and lifecycle assessment with field trials of compost use would clarify the net environmental benefit of organics recovery pathways and guide standards and incentives.</p>
@@ -168,13 +168,13 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Why is food waste in landfills bad for the climate?',
         HIGH_SCHOOL: 'What kind of worms are used in vermicomposting?',
         UNDERGRADUATE: 'What temperature range defines the thermophilic phase?',
-        GRADUATE: 'Why does source-separated collection matter?',
+        GRADUATE: 'Why does source separated collection matter?',
         PHD: 'Which gases can composting emit despite avoiding landfill methane?',
       },
       options: {
         ELEMENTARY: ['Plastic', 'Candy', 'Worm castings, a rich plant food', 'Rocks'],
         MIDDLE_SCHOOL: ['It turns into gold', 'It freezes', 'It rots without air and releases methane', 'It disappears instantly'],
-        HIGH_SCHOOL: ['Deep-burrowing earthworms', 'Ocean worms', 'Epigeic worms like red wigglers', 'Silkworms'],
+        HIGH_SCHOOL: ['Deep burrowing earthworms', 'Ocean worms', 'Epigeic worms like red wigglers', 'Silkworms'],
         UNDERGRADUATE: ['Below 10 °C', 'About 20 °C', 'Above about 45 °C', 'Exactly 100 °C'],
         GRADUATE: ['It costs nothing', 'It removes the need for facilities', 'It produces cleaner feedstock', 'It is required everywhere'],
         PHD: ['Only oxygen', 'Only helium', 'Methane, nitrous oxide and ammonia', 'None at all'],
@@ -194,7 +194,7 @@ const expansion: ModuleExpansion = {
       question: {
         ELEMENTARY: 'What is bokashi?',
         MIDDLE_SCHOOL: 'What can bokashi take that worm bins cannot?',
-        HIGH_SCHOOL: 'What carbon-to-nitrogen ratio is ideal for composting?',
+        HIGH_SCHOOL: 'What carbon to nitrogen ratio is ideal for composting?',
         UNDERGRADUATE: 'Why doesn\'t vermicomposting reliably kill pathogens?',
         GRADUATE: 'What is digestate?',
         PHD: 'What concern has prompted stricter compost feedstock controls?',
@@ -212,7 +212,7 @@ const expansion: ModuleExpansion = {
         ELEMENTARY: 'Bokashi pickles food scraps in a sealed bucket with helpful microbes.',
         MIDDLE_SCHOOL: 'Bokashi can handle meat and dairy because it ferments them.',
         HIGH_SCHOOL: 'A C:N ratio around 25 to 30 to 1 works best.',
-        UNDERGRADUATE: 'Worms die above about 35 °C, so piles never reach pathogen-killing heat.',
+        UNDERGRADUATE: 'Worms die above about 35 °C, so piles never reach pathogen killing heat.',
         GRADUATE: 'Digestate is what remains after anaerobic digestion.',
         PHD: 'Microplastics and PFAS in compost have led to tighter feedstock rules.',
       },
@@ -232,7 +232,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: ['Cooking food scraps', 'Burning leaves', 'Composting in summer only', 'A managed pile that heats up enough to kill weed seeds and germs'],
         HIGH_SCHOOL: ['Too much compost', 'Too many worms', 'Lack of leaves', 'Contamination, especially plastic'],
         UNDERGRADUATE: ['A pile turned daily', 'A worm bin', 'A frozen pile', 'A method forcing air through an unturned pile'],
-        GRADUATE: ['Rural farms', 'Restaurants', 'Single-family homes with gardens', 'Multi-family buildings'],
+        GRADUATE: ['Rural farms', 'Restaurants', 'Single family homes with gardens', 'Multifamily buildings'],
         PHD: ['Compost colour', 'Pile height', 'Weather patterns', 'Microbial succession across composting phases'],
       },
       correctIndex: 3,
@@ -241,7 +241,7 @@ const expansion: ModuleExpansion = {
         MIDDLE_SCHOOL: 'Hot composting balances materials so the pile heats up and works fast.',
         HIGH_SCHOOL: 'Plastic and other contaminants are the biggest problem for large facilities.',
         UNDERGRADUATE: 'Aerated static piles push air through instead of turning.',
-        GRADUATE: 'Apartments and other multi-family buildings need targeted strategies.',
+        GRADUATE: 'Apartments and other multifamily buildings need targeted strategies.',
         PHD: 'Sequencing shows how microbial communities change through the phases.',
       },
     },
@@ -258,7 +258,7 @@ const expansion: ModuleExpansion = {
       options: {
         ELEMENTARY: ['Rich soil made from rotted food scraps and leaves', 'A kind of candy', 'A plastic toy', 'A type of rock'],
         MIDDLE_SCHOOL: ['Food scraps and grass clippings', 'Dry leaves', 'Rocks', 'Plastic bottles'],
-        HIGH_SCHOOL: ['Like a wrung-out sponge', 'Completely dry', 'Flooded with water', 'Frozen solid'],
+        HIGH_SCHOOL: ['Like a wrung out sponge', 'Completely dry', 'Flooded with water', 'Frozen solid'],
         UNDERGRADUATE: ['How stable compost is and whether it will harm plants', 'Its colour', 'Its price', 'Its age in days only'],
         GRADUATE: ['An organics disposal ban', 'A recycling rebate', 'A plastic tax', 'A fuel subsidy'],
         PHD: ['Priming and long-term stabilisation are hard to quantify', 'Compost contains no carbon', 'Soil never changes', 'Carbon is easy to see'],
@@ -266,8 +266,8 @@ const expansion: ModuleExpansion = {
       correctIndex: 0,
       explanation: {
         ELEMENTARY: 'Compost is rich soil made from rotted scraps and leaves.',
-        MIDDLE_SCHOOL: 'Greens are nitrogen-rich, like food scraps and grass.',
-        HIGH_SCHOOL: 'Moisture like a wrung-out sponge keeps microbes working.',
+        MIDDLE_SCHOOL: 'Greens are nitrogen rich, like food scraps and grass.',
+        HIGH_SCHOOL: 'Moisture like a wrung out sponge keeps microbes working.',
         UNDERGRADUATE: 'Mature compost is stable and safe for plants.',
         GRADUATE: 'Organics disposal bans keep food and yard waste out of landfills.',
         PHD: 'Effects like priming and long-term stabilisation make carbon accounting uncertain.',

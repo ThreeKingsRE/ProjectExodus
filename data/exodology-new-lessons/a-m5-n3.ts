@@ -115,7 +115,7 @@ Residual duty does not begin only once exit is complete. It applies throughout t
         title: 'Managing Transitions: Making the Most of Change',
         year: 1991,
         publisher: 'Addison-Wesley',
-        relevance: 'Describes the in-between neutral zone of change and how people and organisations can be supported through it.',
+        relevance: 'Describes the in between neutral zone of change and how people and organisations can be supported through it.',
         url: 'https://openlibrary.org/works/OL2038454W'
       },
       {
@@ -138,7 +138,7 @@ Residual duty does not begin only once exit is complete. It applies throughout t
   keyTerms: [
     { term: 'Dual Dependency', definition: 'The condition of relying on both an existing system and an alternative at the same time during a staged exit.' },
     { term: 'Cost Stacking', definition: 'Paying the costs of two systems at once, which can erode the transition capital an exit depends on.' },
-    { term: 'Neutral Zone', definition: 'William Bridges\' term for the in-between period of change, when the old is ending and the new is not yet established.' },
+    { term: 'Neutral Zone', definition: 'William Bridges\' term for the in between period of change, when the old is ending and the new is not yet established.' },
     { term: 'Sunset Criteria', definition: 'Conditions defined in advance that would allow reliance on the existing system for a function to be reduced or ended.' },
     { term: 'Transition Burden', definition: 'The costs, difficulties, and risks borne by those undergoing system transition.' }
   ]
