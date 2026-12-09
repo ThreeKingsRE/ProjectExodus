@@ -54,8 +54,11 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
+  const coverClass = project.slug === 'riverknoll-renewal'
+    ? 'block h-auto w-full'
+    : 'aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover'
   return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover" />}
+    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />}
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/community/projects" className="text-sm font-semibold">← Community initiatives</Link>
