@@ -1046,7 +1046,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
 
                 {/* Main Content Area - Newspaper Style */}
                 <div className="flex-1 min-w-0 space-y-6">
-                  {project.layoutConfig?.publicStory && <Card className="border-2 border-theme-primary"><CardContent className="p-3 sm:p-6"><h2 className="mb-3 sm:mb-5 text-base sm:text-xl font-black">INITIATIVE STORY</h2><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} /></CardContent></Card>}
+                  {project.layoutConfig?.publicStory && <Card className="border-2 border-theme-primary"><CardContent className="p-3 sm:p-6"><h2 className="mb-3 sm:mb-5 text-base sm:text-xl font-black">INITIATIVE STORY</h2><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} /></CardContent></Card>}
                   {/* Goal Section - Editable */}
                   {(project.goal || isCreator) && (
                     <Card className="border-2 border-theme-accent">

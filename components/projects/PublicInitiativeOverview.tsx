@@ -1,10 +1,12 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ClipboardList, Eye, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
+import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 
@@ -13,10 +15,15 @@ import type { PreviewItem } from '@/lib/projects/public-previews'
  * spreadsheet: `tables` supplies its rows (public page), or with `projectId` the
  * workspace loads them for members, who can also refresh it.
  */
-export function InitiativeStory({ text, tables, projectId, canRefresh = false }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean }) {
+export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string }) {
   const inline = (value: string) => <LinkedText text={value} />
-  return <div className="space-y-4 sm:space-y-5 text-sm leading-7 sm:text-base sm:leading-8 text-[var(--foreground)]">
-    {text.split(/\n\s*\n/).filter(Boolean).map((paragraph, index) => {
+  const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
+  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
+  const renderIllustrations = (index: number) => illustrations
+    .filter(illustration => illustration.index === index)
+    .map(({ id }) => <RiverknollConceptRenders key={id} id={id} />)
+
+  function renderParagraph(paragraph: string, index: number) {
       const lines = paragraph.trim().split('\n')
       const live = lines.length === 1 ? lines[0].trim().match(/^\{\{table:([a-z0-9]{8,40})\}\}$/) : null
       if (live) {
@@ -31,7 +38,14 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false }:
       if (lines.length === 1 && paragraph.startsWith('## ')) return <h2 key={index} className="pt-2 sm:pt-4 text-lg sm:text-2xl font-black leading-tight">{inline(paragraph.slice(3))}</h2>
       if (lines.length === 1 && paragraph.startsWith('### ')) return <h3 key={index} className="pt-1 sm:pt-2 text-base sm:text-lg font-bold">{inline(paragraph.slice(4))}</h3>
       return <p key={index} className="whitespace-pre-wrap break-words">{inline(paragraph)}</p>
-    })}
+  }
+
+  return <div className="space-y-4 sm:space-y-5 text-sm leading-7 sm:text-base sm:leading-8 text-[var(--foreground)]">
+    {paragraphs.map((paragraph, index) => <Fragment key={index}>
+      {renderIllustrations(index)}
+      {renderParagraph(paragraph, index)}
+    </Fragment>)}
+    {renderIllustrations(paragraphs.length)}
   </div>
 }
 
@@ -60,7 +74,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     <div className="mx-auto max-w-6xl space-y-4 sm:space-y-8 px-4 py-4 sm:px-8 sm:py-10 text-sm sm:text-base">
       {project.mission && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
       {project.goal && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
-      {project.story && <section aria-label="Public initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} /></section>}
+      {project.story && <section aria-label="Public initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} /></section>}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
