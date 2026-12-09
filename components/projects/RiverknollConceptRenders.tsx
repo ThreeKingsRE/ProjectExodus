@@ -41,12 +41,12 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
   if (!stop) return null
 
   return (
-    <section aria-labelledby={`riverknoll-tour-${id}`} className="my-6 rounded-xl border border-[var(--border)] bg-[var(--muted)]/25 p-3 sm:my-8 sm:p-5">
+    <section aria-labelledby={`riverknoll-tour-${id}`} className="my-5 sm:my-6">
       <h3 id={`riverknoll-tour-${id}`} className="text-base font-bold leading-tight sm:text-xl">{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">{stop.note}</p>
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 lg:grid-cols-4">
         {stop.renders.map(({ file, title, alt }) => (
-          <figure key={file} className="min-w-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
+          <figure key={file} className="min-w-0 overflow-hidden rounded-md border border-[var(--border)]">
             <a href={`${renderDirectory}/${file}-tour.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
               <Image
                 src={`${renderDirectory}/${file}-tour-small.webp`}
@@ -58,7 +58,7 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
               />
               <span className="sr-only">Open full-size rendering</span>
             </a>
-            <figcaption className="px-2 py-2 text-xs font-semibold leading-4 sm:px-3 sm:text-sm sm:leading-5">{title}</figcaption>
+            <figcaption className="px-2 py-1.5 text-xs font-semibold leading-4 sm:text-sm sm:leading-5">{title}</figcaption>
           </figure>
         ))}
       </div>
