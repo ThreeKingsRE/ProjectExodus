@@ -54,8 +54,12 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
+  const isRiverknoll = project.slug === 'riverknoll-renewal'
+  const coverClass = isRiverknoll
+    ? 'block h-auto w-full'
+    : 'aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover'
   return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover" />}
+    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />}
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/community/projects" className="text-sm font-semibold">← Community initiatives</Link>
@@ -73,10 +77,11 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </div>
     </section>
     <div className="mx-auto max-w-6xl space-y-4 sm:space-y-8 px-4 py-4 sm:px-8 sm:py-10 text-sm sm:text-base">
-      <LatestVersions slug={project.slug} items={previews} />
+      {!isRiverknoll && <LatestVersions slug={project.slug} items={previews} />}
       {project.mission && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
       {project.goal && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
       {project.story && <section aria-label="Public initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} /></section>}
+      {isRiverknoll && <LatestVersions slug={project.slug} items={previews} />}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
