@@ -2,7 +2,7 @@
 
 Draft for review, November 26 2026. Concept research by the initiative organizer and collaborators. Not an approved RIT project, bid or permit set. Every figure is an estimate from the feasibility model unless it says otherwise, and each section names where to check it.
 
-Latest working files: feasibility model v24.5 (the Riverknoll tenants' demands built in, on v24.4's System 3E plan with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2, pitch deck v30 and the study for model v24.5 (December 7 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from the newest model, now v24.5 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
+Latest (Dec 10 2026): the 497-bed audit model v25 (riverknoll-497-audit.xlsx): $88.9M all in, about $179k a bed, see section 4c. Sections below that quote 744 beds describe the earlier v24.x plan. Earlier working files: feasibility model v24.5 (the Riverknoll tenants' demands built in, on v24.4's System 3E plan with the approvals budget and phase-by-phase timeline), its wood-frame and prefab comparisons, material list v2, pitch deck v30 and the study for model v24.5 (December 7 2026). Every earlier version is listed in version-history.md. From November 29 2026 the public page shows the plan, timeline, walls and options as live tables read from the newest model, now v24.5 (Page_Tables tab); history, zoning, walls detail and sources sit in the initiative's Research notes; each version has its own update post; the first approval steps are on the initiative calendar.
 
 ## 1. What happens to Riverknoll
 
@@ -42,6 +42,18 @@ The plan is demand-led at 744 new beds, with a sourced range of 444 to 871 from 
 - Utilities: inspect and line old sewer mains, replace what fails; new laterals, water services and electric service are needed either way. Flow rises about 45% at 744 beds, so the sewer and electric capacity must be checked with RIT Facilities, MCWA, Henrietta Sewer District and RG&E.
 - Asbestos: certified survey before demolition and licensed abatement under NY Industrial Code Rule 56 (https://www.law.cornell.edu/regulations/new-york/title-12/chapter-I/subchapter-A/part-56; NYS DOL P231: https://dol.ny.gov/new-york-state-asbestos-survey-requirements-building-permit-applicants-p231).
 - Salvage saves almost nothing once removal labor is counted; donating to the Habitat ReStore in Henrietta is an option.
+
+## 4c. Cost at 497 beds and nearby case studies (checked December 10, 2026; audit model v25)
+
+**Plan:** 497 beds in 271 homes (45 one-bedroom, 176 two-bedroom, 50 accessible), timber base, metal roofs; $88.9M all in (range $85.1M to $94.4M), $178,869 a bed; buildings $48.5M ($285 a gross sq ft); hard cost plus fees $77.2M; soft costs $11.7M. All soft costs (design 6-10% of construction, furniture $3,000-5,500 a bed, owner's rep 2-4%, insurance/bonds/testing 1-2%, relocation $1,000-4,000 a bed, utilities $0.5-2.5M, legal 0.5-1.5%) are basic average rough estimates. System 3E hybrid (outside and party walls): $95.5M at 497-file prices, $88.1M at v24.4 prices.
+
+**Case studies (Henrietta, near RIT), escalated to mid-2026 with the Turner Building Cost Index (2017=1038, 2019=1156, 2020=1177, 2021=1199, Q2 2026=1552):**
+
+- **The Lodge (Riverwood), 2017:** 687 beds, 78 two-story wood-frame cottages and townhouses (600-1,800 sf, 1-5 BR, furnished), 300,000 sf on 50 acres; owner University Student Living, architect Passero. Contractor-reported $44.0M (about $95,800 a bed escalated). Developer-reported $72M via RBJ (about $156,700 a bed; not re-verified). Source: https://christa.com/project/riverwood-student-housing-the-lodge/
+- **APEX, 380 John St, 2021:** 382 units, 1,250 beds, 725,000 sf, mid-rise; same owner and architect. Contractor-reported $92.0M (about $95,300 a bed escalated). RBJ 2019 plan: about $93M for 938 beds (about $133,100 a bed). Sold 2022 for $161M (RBJ). Source: https://christa.com/project/apex-apartments
+- **SUNY new residence hall average, 2020:** $123k a bed, about $162,200 escalated. APX Construction Group 2025 range: $90-140k standard, $140-200k+ premium.
+
+**Read:** our construction-only $116k a bed is about 20% above the Lodge and APEX contractor figures; our all-in $179k is about 10% above the top of the escalated $133-162k range. Conservative, not low. Earlier "$105k and $107k a bed" comparisons used unescalated figures and were wrong. The 2019 DASNY renovation ($28M, about $56k a bed) is a renovation and not comparable. Caveats: unit mix and the 1.45 gross-to-room-area factor are placeholders; no Rochester contractor has priced this.
 
 ## 4a. System 3E vs wood frame: does System 3E pay for itself?
 

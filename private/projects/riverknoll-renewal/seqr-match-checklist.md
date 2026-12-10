@@ -9,8 +9,8 @@ Source: DASNY SEQR review and Negative Declaration for RIT's 2019 financing (Sep
 | Topic | What DASNY relied on in 2019 | Does our plan match? | What to do |
 | --- | --- | --- | --- |
 | Land use and zoning | Site already student housing; institutional campus; all work inside the campus | Yes: same site, same use | Keep "campus housing on an existing housing site" as the framing |
-| Beds and community facilities | 513 beds became 497; 16 made up elsewhere; "no increase in students" | **No: 744 beds, +45% over 513** | State the demand evidence for 744; show the extra beds replace off-campus or waitlisted demand, not new enrollment (RIT's own enrollment and housing data) |
-| Sewer and water | "Stay about the same"; no extra burden | **No: flow rises about 45%** | Get capacity letters from MCWA, Henrietta Sewer District and RG&E before submission; size laterals to the new load |
+| Beds and community facilities | 513 beds became 497; 16 made up elsewhere; "no increase in students" | **Yes: 497 beds, the same as DASNY's post-renovation count** (updated for model v25) | Say so plainly; show the 16 displaced beds are already made up elsewhere on campus |
+| Sewer and water | "Stay about the same"; no extra burden | **Likely yes: same bed count** (new all-electric homes with low-flow fixtures may cut use; unconfirmed) | Still get capacity letters from MCWA, Henrietta Sewer District and RG&E; size laterals to the new load |
 | Stormwater | No net change in impervious cover; DEC-standard treatment; SWPPP and SPDES construction permit (over 1 acre) | Partly: we reuse roads and parking; 14.5 acres disturbed | Keep impervious area at or below today's; budget the SWPPP and SPDES permit |
 | Wetlands, floodplain, ecology | Sites outside the 100-year floodplain; no rare species; DEC wetland BR-5 buffer noted for two sites | Same site, so likely the same | Re-run the DEC wetland, floodplain and species checks on our footprint |
 | Visual | Look matched nearby Global Village housing; heights similar to campus | Partly: 3-story rows need a Town height permit | Show heights against Global Village and campus buildings; match the facade language |
@@ -23,7 +23,7 @@ Source: DASNY SEQR review and Negative Declaration for RIT's 2019 financing (Sep
 
 ## Where we cannot match, and must make our own case
 1. Demolition and new construction, not renovation. Expect a fuller review than a renovation got.
-2. +45% beds and +45% sewer and water flow. "Stays the same" is not available to us.
+2. Updated for model v25 (497 beds): the bed count and, likely, sewer and water flow now match DASNY's 2019 numbers, so the +45% problem of the 744-bed plan is gone. Unit count differs (271 homes against 169) and still needs checking.
 3. Who the lead agency is. DASNY led because it was issuing bonds. If a nonprofit or developer borrows instead, the lead agency is likely the Town of Henrietta; if RIT borrows through DASNY again, it is DASNY. Treat as undecided and confirm.
 4. Our own 180-unit "likely Unlisted" reading is not DASNY's. Until a lead agency says so, plan for Type I.
 
