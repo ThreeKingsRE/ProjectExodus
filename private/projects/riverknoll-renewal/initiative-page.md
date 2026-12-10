@@ -33,7 +33,7 @@ We keep every model, deck and study, from the first 513-bed concept (v11, about 
 
 ### What RIT said in 2019
 
-RIT's own 2019 financing filing (DASNY) planned to renovate Riverknoll, not close it: 24 buildings, 513 beds, a $28M budget (about $56k a bed) over three phases to fall 2022, and "beyond its service life." How much was done, and why RIT now calls more investment infeasible, are still to confirm. Source: the DASNY filing, PDF page 59.
+RIT's own 2019 financing filing (DASNY) planned to renovate Riverknoll, not close it: 24 buildings, 513 beds, a $28M budget (about $56k a bed) over three phases to fall 2022, and "beyond its service life." The bond statement financed about $17M for it. Only one prototype building is confirmed renovated (2019); in Feb 2020 RIT's president said a decision on how to proceed was still underway, and we found no record of the rest. RIT has published no cost or condition report behind its 2026 "neither feasible nor sustainable" statement. We are asking for the records. Source: the DASNY filing, PDF page 59.
 
 ### Still to confirm
 

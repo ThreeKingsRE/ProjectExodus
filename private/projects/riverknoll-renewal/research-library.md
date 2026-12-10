@@ -43,6 +43,10 @@ The plan is demand-led at 744 new beds, with a sourced range of 444 to 871 from 
 - Asbestos: certified survey before demolition and licensed abatement under NY Industrial Code Rule 56 (https://www.law.cornell.edu/regulations/new-york/title-12/chapter-I/subchapter-A/part-56; NYS DOL P231: https://dol.ny.gov/new-york-state-asbestos-survey-requirements-building-permit-applicants-p231).
 - Salvage saves almost nothing once removal labor is counted; donating to the Habitat ReStore in Henrietta is an option.
 
+## 1a. What RIT has spent on Riverknoll (checked December 10, 2026)
+
+Full timeline, sources and how to get the real numbers: see `riverknoll-spending-investigation.md`. Summary: the 2019 bond statement financed about $17M for a 497-bed renovation (environmental review budget about $28M); one prototype building was renovated in summer 2019; in Feb 2020 RIT's president said a decision on how to proceed was still underway; no public record shows the other buildings were renovated; 2024 work was repairs on a few apartments; RIT has published no condition report, spending history or annual operating cost. Annual overhead is not public (RIT is private; DASNY and the Town of Henrietta are the public record holders).
+
 ## 4c. Cost at 497 beds and nearby case studies (checked December 10, 2026; audit model v25)
 
 **Plan:** 497 beds in 271 homes (45 one-bedroom, 176 two-bedroom, 50 accessible), timber base, metal roofs; $71.1M all in (range $67.7M to $76.2M), $143,052 a bed; buildings $40.9M ($241 a gross sq ft); hard cost plus fees $60.7M; soft costs $10.4M. Systems are priced for small apartments (about 340 sq ft a bed). All soft costs (design 6-10% of construction, furniture $3,000-5,500 a bed, owner's rep 2-4%, insurance/bonds/testing 1-2%, relocation $1,000-4,000 a bed, utilities $0.5-2.5M, legal 0.5-1.5%) are basic average rough estimates. System 3E hybrid (outside and party walls): $77.2M at 497-file prices, $70.3M at v24.4 prices.
