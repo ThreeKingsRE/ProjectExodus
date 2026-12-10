@@ -12,6 +12,7 @@ import {
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { JoinProjectButton } from '@/components/projects/JoinProjectButton'
+import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 
@@ -938,6 +939,7 @@ function GhostCard({ index = 0 }: { index?: number }) {
 
 function ProjectCard({ project, index }: { project: any; index: number }) {
   const status = STATUS_CONFIG[project.status] || STATUS_CONFIG.ACTIVE
+  const coverImage = initiativeCoverImage(project.slug, project.coverImage)
 
   return (
     <div className="flex-shrink-0 w-[260px] sm:w-[300px] group relative">
@@ -945,9 +947,9 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
         style={{ boxShadow: `0 0 0 0 ${status.glow}` }}
       >
         {/* Background */}
-        {project.coverImage ? (
+        {coverImage ? (
           <img
-            src={project.coverImage}
+            src={coverImage}
             alt={project.name}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
