@@ -32,6 +32,10 @@ We costed 32 titled options across design, phasing, cost cases and funding, each
 
 We keep every model, deck and study we have made, from the first 513-bed concept (v11, about $159M) through the 744-bed rows of townhomes (v21.1, about $168M). The version history lists each one with its date, what changed and its headline numbers, so you can follow how the plan moved and check our work. The current files are model v21.1 and deck v24.
 
+### What RIT said in 2019
+
+RIT's own 2019 financing filing (DASNY) planned to renovate Riverknoll, not close it: 24 buildings, 513 beds, a $28M budget (about $56k a bed) over three phases to fall 2022, and "beyond its service life." How much was done, and why RIT now calls more investment infeasible, are still to confirm. Source: the DASNY filing, PDF page 59.
+
 ### Still to confirm
 
 RIT's decommissioning plan and asbestos survey, the current bed count, utility capacity, zoning and contractor pricing.

@@ -90,9 +90,24 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 
 Decks v19 to v30 track the models. Material list v2 matches the design. The written Feasibility and Viability Study is brought up to v24.5, with a section on the tenants' demands; study v16 covers v16 and v17. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
+## What RIT's own 2019 filing said about Riverknoll
+
+In September 2019 RIT financed a package of campus projects through the Dormitory Authority of the State of New York (DASNY). The environmental review for it, filed by DASNY, describes Riverknoll in RIT's own words. It is the best public record of what the complex was and what RIT planned for it seven years before announcing the closure.
+
+- **What it was:** built in 1970, 24 two-story modular wood-frame buildings, 177 units and 513 beds on about 14.5 acres, with 328 parking spaces. RIT called it "now beyond its service life."
+- **What RIT planned then:** not closure but a rehabilitation, in three phases from summer 2020 to fall 2022. One building would come down for parking, leaving 23 buildings, 169 units and 497 beds (16 fewer, made up elsewhere on campus). Every building would become accessible, new windows, doors, porches, roofs, siding, interiors and fire alarms, with the look of the nearby Global Village housing. Students would be moved to other campus housing during each phase.
+- **What it would have cost:** a $28M project budget: about $20M for the buildings, $6M for the site and $2M for furniture and equipment. That is about $56,000 a bed, against about $232,000 a bed for the new townhomes proposed here. The two are not like for like (2019 dollars, renovation against new construction), but the gap shows what RIT once judged worth spending on Riverknoll.
+- **What it said about hazards:** the review noted possible asbestos-containing materials and lead-based paint because of the buildings' age, and said RIT's Environmental Health and Safety office had assessed the units. That assessment is not in the public filing, which is why this plan still asks RIT for its asbestos survey.
+- **Utilities and the site:** sewer and water demand were expected to stay about the same, and the site lies outside the 100-year floodplain.
+- **The decision:** DASNY issued a negative declaration (a finding of no significant environmental impact) for the whole financing.
+
+The 2026 closure announcement does not say how much of that renovation was finished. The filing names one prototype building (RKA 516-536) as already being renovated. Which buildings were done, what was spent and why RIT now calls further investment infeasible are on our list to confirm.
+
+Source: [DASNY SEQR review, RIT 2019 Financing for Multi-Facility Construction and Improvements (September 2019); the Riverknoll renovation concept sketch is Figure 3, on PDF page 59](https://www.dasny.org/sites/default/files/inline-files/RIT%202019%20Financing%20Type%20I%2009.10.19%20SES.pdf#page=59)
+
 ## Still to confirm
 
-RIT's response to the tenants' demands and the real tenant figures, RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
+RIT's response to the tenants' demands and the real tenant figures, RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, how much of RIT's 2019 renovation was finished and what it cost, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
 
 ## How to help
 
@@ -109,6 +124,8 @@ This is also a worked example of Exodology: housing, food, water and energy are 
 [RIT Housing: Riverknoll](https://www.rit.edu/housing/riverknoll)
 
 [Reporter: November 9, 2026 closure reporting](https://reporter.rit.edu/8904/showcase/riverknoll-to-be-permanently-closed-after-2027-academic-year/)
+
+[DASNY SEQR review of RIT's 2019 financing, including the Riverknoll renovation (PDF page 59)](https://www.dasny.org/sites/default/files/inline-files/RIT%202019%20Financing%20Type%20I%2009.10.19%20SES.pdf#page=59)
 
 [RIT 2022 Campus Plan](https://www.rit.edu/sites/rit.edu/files/docs/campus-plan/2022%20RIT%20Campus%20Plan%20Final.pdf)
 
