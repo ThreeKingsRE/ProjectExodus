@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Users } from 'lucide-react'
 import { prisma } from '@/lib/db'
 import { publicProjectFields } from '@/lib/projects/public-view'
+import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 
 /** Public initiatives anyone can browse without an account. */
 export async function PublicInitiativesGrid() {
@@ -30,12 +31,14 @@ export async function PublicInitiativesGrid() {
         <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted-foreground)]">No public initiatives yet.</p>
       ) : (
         <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
-          {projects.map((p: PublicFields) => (
+          {projects.map((p: PublicFields) => {
+            const coverImage = initiativeCoverImage(p.slug, p.coverImage)
+            return (
             <li key={p.id} className="min-w-0">
               <Link href={`/community/projects/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
-                {p.coverImage
+                {coverImage
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={p.coverImage} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                  ? <img src={coverImage} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                   : <div aria-hidden className="aspect-[16/9] w-full bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_25%,var(--card))] to-[color-mix(in_srgb,var(--accent)_20%,var(--card))]" />}
                 <div className="flex flex-1 flex-col gap-1 sm:gap-2 p-2.5 sm:p-4">
                   <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--primary)]">{p.status.toLowerCase().replaceAll('_', ' ')}</span>
@@ -48,7 +51,8 @@ export async function PublicInitiativesGrid() {
                 </div>
               </Link>
             </li>
-          ))}
+            )
+          })}
         </ul>
       )}
     </section>
