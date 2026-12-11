@@ -13,10 +13,10 @@ RIT has not approved, funded or reviewed it. Every figure is our own rough estim
 
 We rebuilt the numbers from scratch in one plain workbook so anyone can audit them line by line. Every line is quantity x unit x price, grouped by trade, with a low and high case and a note on where the price came from. It replaces all earlier larger plans. The site would carry no more people than RIT planned to keep in 2019, which eases sewer, water and parking questions.
 
-- **Total, timber frame, middle case:** $71.5M all in (range $68.1M to $76.6M), about $144,000 a bed.
+- **Total, timber frame, middle case:** $71.6M all in (range $68.2M to $76.8M), about $144,000 a bed.
 - **Buildings only:** $41.1M, about $242 a gross sq ft, 169,853 sq ft (342 sq ft a bed), metal roofs.
 - **Hard cost plus fees, before soft costs:** $61.0M. **Soft costs** (design, furniture, owner's rep, insurance and testing, moving tenants, utilities, legal) add $10.4M ($7.0M to $15.6M). These soft-cost figures are basic average rough estimates, not quotes.
-- **System 3E hybrid** (System 3E for outside and party walls only, no interior block walls): $77.6M at the prices in the 497-bed file, or $70.7M at the earlier v24.4 prices. Timber is the base; the hybrid sits beside it because System 3E has real benefits if RIT becomes its US partner.
+- **System 3E hybrid** (System 3E for outside and party walls only, no interior block walls): $77.8M at the prices in the 497-bed file, or $70.8M at the earlier v24.4 prices. Timber is the base; the hybrid sits beside it because System 3E has real benefits if RIT becomes its US partner.
 - **Who pays:** today's-level rents can carry about $24.5M of debt, roughly 34% of the cost. The other $47.0M would have to come from RIT, gifts, grants or other owners. One-bedroom apartments rent for more per bed at RIT today, so this may be low.
 
 **Unit mix, built from RIT's own numbers:** 45 one-bedroom homes, 176 two-bedroom homes and 50 accessible single-level two-bedroom homes (271 homes, 497 beds). RIT publishes room sizes (for example a 1-bedroom living room 11x13, bedroom 11x11) but not how many of each unit exist, so the 45 one-bedrooms is our placeholder from RIT's 177 units and 513 beds in the 2019 filing. The first thing to replace is this mix, once RIT gives the real one.
@@ -35,7 +35,7 @@ Two Henrietta projects near RIT are the best local yardsticks. Costs are moved t
 | APEX plan, 2019 | 938 | $93M (RBJ; not re-verified) | about $133,100 |
 | SUNY new residence hall average, 2020 | n/a | published average | about $162,200 |
 | **Our plan, construction only** | 497 | $48.2M | **about $97,000** |
-| **Our plan, all in** | 497 | $71.5M | **about $143,800** |
+| **Our plan, all in** | 497 | $71.6M | **about $144,100** |
 
 The honest read: our construction cost, about $97,000 a bed, is within 1% of what contractors reported for the Lodge and APEX (about $95,500). Our all-in figure is below the developer-reported totals because those likely include land and heavier soft costs, and our soft costs are rough estimates that could run higher. A contractor bid is the way to find out. Sources: [The Lodge at Riverwood](https://christa.com/project/riverwood-student-housing-the-lodge/), [APEX Apartments](https://christa.com/project/apex-apartments).
 
@@ -59,8 +59,8 @@ What only RIT can do: keep Riverknoll open and maintained for 2027-28, fund the 
 | Homes | 271: 45 one-bedroom flats stacked in pairs, 176 two-bedroom townhomes, 50 fully accessible single-level. Every row slab on grade, stepped with the terrain; metal roofs |
 | Frame | Timber base; System 3E hybrid (outside and party walls only) as an option |
 | Current tenants | Stay through 2027-28, keep the 2026-27 rate until they graduate, first right to new homes |
-| Total cost | $71.5M all in, $68.1M to $76.6M, about $144,000 a bed |
-| Hybrid System 3E | $77.6M at 497-file prices, $70.7M at v24.4 prices |
+| Total cost | $71.6M all in, $68.2M to $76.8M, about $144,000 a bed |
+| Hybrid System 3E | $77.8M at 497-file prices, $70.8M at v24.4 prices |
 | Old buildings | Cleared by RIT's decommissioning (our earlier estimate about $22.6M, not in the total) |
 
 ## Timeline: approve once, build in phases
@@ -90,13 +90,13 @@ A note on the 2019 plan: RIT's renovation budget was $28M in 2019 dollars, but r
 
 ## Accessible by design: slab on grade, water kept away
 
-Every row is a slab on grade. Ground-floor homes have their front door at grade with no steps. One-bedroom homes are stacked flats, a ground-floor home with another above it (reached by an outside stair), each with its own kitchen; two-bedroom homes are townhomes. We match the existing topography, step the foundations to keep ground-floor doors at grade, and shape the ground and drains so water never pools against a foundation.
+Every row is a slab on grade. Ground-floor homes have their front door at grade with no steps. One-bedroom homes are stacked flats, a ground-floor home with another above it (reached by an outside stair), each with its own kitchen; two-bedroom homes are townhomes. We match the existing topography, step the foundations to keep ground-floor doors at grade, and shape the ground and drains so water never pools against a foundation. Courtyard ponds can step downhill into a lower pond, and a small micro-hydro could light the courtyards (concept only; it cannot power homes).
 
 ## Zoning and history, in short
 
 Riverknoll sits in the campus's R-1-15 zone, which allows colleges but not apartment complexes, so the new rows work as RIT's own campus housing. 3-story rows, if any, would likely need a Town Board height permit. Still to confirm: that the Town counts student housing as a college use.
 
-RIT opened its Henrietta campus in 1968 and built Riverknoll (275 apartments and townhouses) then "because of demand for on campus housing for married students and staff." RIT now says further investment "is neither feasible nor sustainable." We found no record of the 1960s Town approval, so we are asking.
+RIT opened its Henrietta campus in 1968 and built Riverknoll (275 apartments and townhouses) then "because of demand for on campus housing for married students and staff." RIT now says further investment "is neither feasible nor sustainable."
 
 ## Every version, side by side
 
@@ -106,7 +106,7 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | --- | --- | --- |
 | v11-v17 | Concept cost plans, audit, 2027 closure, payback | 513 beds, $158.9M to $221.7M |
 | v18-v24.5 | Earlier larger-scale plans, now archived and superseded because they do not fit RIT's 2019 filing | Archived |
-| v25 (latest) | Rebuilt from scratch at 497 beds: itemized, timber base, System 3E hybrid, case studies | 497 beds, $71.5M, $143,798 a bed |
+| v25 (latest) | Rebuilt from scratch at 497 beds: itemized, timber base, System 3E hybrid, case studies | 497 beds, $71.6M, $144,112 a bed |
 
 Decks v19 to v30 track the models. Material list v2 matches the design. The written study awaits a 497-bed update. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
