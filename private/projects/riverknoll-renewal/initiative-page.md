@@ -11,18 +11,18 @@ RIT is closing Riverknoll after the 2026–27 year. This initiative asks what it
 ### What we propose
 
 - **497 new beds:** the same count RIT planned to keep in its own 2019 filing. 271 townhomes: 45 one-bedroom, 176 two-bedroom, 50 accessible single-level. The mix is built from RIT's published room sizes; the 45 one-bedrooms is our placeholder until RIT shares the real mix.
-- **Every row slab on grade, every front door at grade, no entry steps** (slab elevations follow the terrain), for accessibility.
+- **Every row slab on grade**, stepped to match the existing topography. Ground-floor homes have doors at grade with no steps; one-bedroom homes are stacked flats (ground floor plus an upper flat by outside stair, two kitchens); two-bedroom homes are townhomes. Grading keeps water from pooling against foundations.
 - **Timber frame, metal roofs, all-electric**, with a System 3E hybrid (outside and party walls only) priced side by side.
 - **Built in phases:** approvals and preconstruction to mid-2028, a pilot opening fall 2029, last phase fall 2031.
-- **About $71.1M all in (range $68M to $76M), or about $143k a bed**, assuming RIT's decommissioning clears the old buildings. Hybrid System 3E: $77.2M at 497-file prices, $70.3M at v24.4 prices. These are rough screening estimates, not bids; soft costs are basic average rough estimates.
+- **About $71.5M all in (range $68M to $77M), or about $144k a bed**, assuming RIT's decommissioning clears the old buildings. Hybrid System 3E: $77.6M at 497-file prices, $70.7M at v24.4 prices. These are rough screening estimates, not bids; soft costs are basic average rough estimates.
 
 ### How it compares with nearby housing
 
-In mid-2026 dollars (Turner index), the Lodge (687 beds, 2017) cost about $96k a bed and APEX (1,250 beds, 2021) about $95k a bed as reported by the builder, construction only; developer-reported totals and the SUNY average run $133k to $162k a bed all in. Our construction-only figure is about $96k a bed, within 1% of the Lodge and APEX, and our all-in about $143k, inside the developer-reported range. A contractor bid is the first thing to test it. Sources: christa.com project pages for [the Lodge](https://christa.com/project/riverwood-student-housing-the-lodge/) and [APEX](https://christa.com/project/apex-apartments); RBJ figures are as recorded earlier and not re-verified.
+In mid-2026 dollars (Turner index), the Lodge (687 beds, 2017) cost about $97k a bed and APEX (1,250 beds, 2021) about $95k a bed as reported by the builder, construction only; developer-reported totals and the SUNY average run $133k to $162k a bed all in. Our construction-only figure is about $97k a bed, within 1% of the Lodge and APEX, and our all-in about $144k, inside the developer-reported range. A contractor bid is the first thing to test it. Sources: christa.com project pages for [the Lodge](https://christa.com/project/riverwood-student-housing-the-lodge/) and [APEX](https://christa.com/project/apex-apartments); RBJ figures are as recorded earlier and not re-verified.
 
 ### Who could pay for it
 
-Rents at today's level can carry about $24.5M of debt, roughly 34% of the cost, whoever borrows. The remaining $46.6M would have to come from RIT, other owners, gifts or grants. Low-income housing tax credits and HUD college loans do not apply to student housing. Funding runs will be re-run at 497 beds.
+Rents at today's level can carry about $24.5M of debt, roughly 34% of the cost, whoever borrows. The remaining $47.0M would have to come from RIT, other owners, gifts or grants. Low-income housing tax credits and HUD college loans do not apply to student housing. Funding runs will be re-run at 497 beds.
 
 ### Every option, side by side
 
@@ -30,7 +30,7 @@ The 497-bed audit workbook (riverknoll-497-audit.xlsx) has an Itemized Expenses 
 
 ### Every version, not just the latest
 
-We keep every model, deck and study, from the first 513-bed concept (v11, about $159M) to the 497-bed audit model (v25, $71.1M); larger earlier plans are archived. The version history lists each with its date and headline.
+We keep every model, deck and study, from the first 513-bed concept (v11, about $159M) to the 497-bed audit model (v25, $71.5M); larger earlier plans are archived. The version history lists each with its date and headline.
 
 ### What RIT said in 2019
 
