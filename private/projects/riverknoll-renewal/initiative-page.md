@@ -8,6 +8,23 @@ Initiative page text, updated Dec 10, 2026 for the 497-bed audit model (v25).
 
 RIT is closing Riverknoll after the 2026–27 year. This initiative asks what it would take to rebuild it as affordable, all-electric townhomes, and shows the work so anyone can check it.
 
+### A note to my neighbors
+
+Hey neighbor. I'm the one who's been walking Riverknoll with a stack of flyers, peeking at how the buildings are actually laid out: the downstairs flats with another one right on top, the little stoops, the way the whole place sits on the land. It's a funny, scrappy, one-of-a-kind spot, and for a lot of people it's the only way to afford living near campus without the roommate lottery.
+
+So when RIT said it's closing after this year, I couldn't just shrug. I'm not RIT, I'm not a developer, and nobody has hired me. I'm just someone who thinks places like this are worth fighting for, and who figured the best way to argue is to do the homework and show it.
+
+So that's what this page is. I rebuilt the whole plan from scratch so you can check every line: 497 homes' worth of beds, the same number RIT itself planned to keep back in 2019, all-electric, every ground-floor door at grade with no steps, and rents that stay in Riverknoll territory. The rough price tag is about $71.6M, around $144k a bed, and I'll be straight with you: that's a screening estimate, not a bid. No contractor has priced it yet, and rent alone only covers about a third of it, so it needs a partner who believes in the idea. RIT hasn't signed on. This is my pitch to them as much as to you.
+
+Here's what I'd love from you:
+- **Tell me what's real.** Take the survey and say what you'd keep, change or never want to lose.
+- **Poke holes.** Residents know things no spreadsheet does. If a number or a design choice looks off, say so.
+- **Pass it on.** Send it to a neighbor, a classmate, an alum, anyone who ever called Riverknoll home.
+
+I'd rather be honest and a little scrappy than polished and wrong. Let's make this thing real, together.
+
+[Your name or "Mr. Nobody"], organizer, Riverknoll Renewal
+
 ### What we propose
 
 - **497 new beds:** the same count RIT planned to keep in its own 2019 filing. 271 townhomes: 45 one-bedroom, 176 two-bedroom, 50 accessible single-level. The mix is built from RIT's published room sizes; the 45 one-bedrooms is our placeholder until RIT shares the real mix.
