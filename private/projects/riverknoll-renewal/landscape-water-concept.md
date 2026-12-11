@@ -1,3 +1,5 @@
+**PARKED (Dec 2026): the organizer put ponds and micro-hydro on hold. Not in the plan, the page or any total. Kept for later.**
+
 # Courtyard ponds and micro-hydro: concept and reality check
 
 Concept sketch: `site-plan-water-concept.png` (illustrative only, not to scale, not engineered).

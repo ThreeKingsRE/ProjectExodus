@@ -11,7 +11,7 @@ RIT is closing Riverknoll after the 2026–27 year. This initiative asks what it
 ### What we propose
 
 - **497 new beds:** the same count RIT planned to keep in its own 2019 filing. 271 townhomes: 45 one-bedroom, 176 two-bedroom, 50 accessible single-level. The mix is built from RIT's published room sizes; the 45 one-bedrooms is our placeholder until RIT shares the real mix.
-- **Every row slab on grade**, stepped to match the existing topography. Ground-floor homes have doors at grade with no steps; one-bedroom homes are stacked flats (ground floor plus an upper flat by outside stair, two kitchens); two-bedroom homes are townhomes. Grading keeps water from pooling against foundations. Concept: courtyard ponds step downhill into a lower pond, with a small micro-hydro for courtyard lights (see site-plan-water-concept.png; it cannot power homes).
+- **Every row slab on grade**, stepped to match the existing topography. Ground-floor homes have doors at grade with no steps; one-bedroom homes are stacked flats (ground floor plus an upper flat by outside stair, two kitchens); two-bedroom homes are townhomes. Grading keeps water from pooling against foundations.
 - **Timber frame, metal roofs, all-electric**, with a System 3E hybrid (outside and party walls only) priced side by side.
 - **Built in phases:** approvals and preconstruction to mid-2028, a pilot opening fall 2029, last phase fall 2031.
 - **About $71.6M all in (range $68M to $77M), or about $144k a bed**, assuming RIT's decommissioning clears the old buildings. Hybrid System 3E: $77.8M at 497-file prices, $70.8M at v24.4 prices. These are rough screening estimates, not bids; soft costs are basic average rough estimates.
