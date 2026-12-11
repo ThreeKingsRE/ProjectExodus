@@ -32,6 +32,10 @@ The 497-bed audit workbook (riverknoll-497-audit.xlsx) has an Itemized Expenses 
 
 We keep every model, deck and study, from the first 513-bed concept (v11, about $159M) to the 497-bed audit model (v25, $71.6M); larger earlier plans are archived. The version history lists each with its date and headline.
 
+### Learning from work-for-housing programs
+
+Students have long traded labor for cheaper housing. Work colleges such as Berea, College of the Ozarks and Warren Wilson require every student to work each semester, and the Berkeley Student Cooperative (more than 1,300 members) uses work shifts to keep rent low, with extra shifts earning $22-an-hour rent credit. Dax student housing and the Southern Scholarship Foundation do similar things for students in need. A work-shift model for Riverknoll's upkeep is an idea to study, not part of the cost estimate. Sources: Work Colleges Consortium, EdSource (2025), Berkeley Student Cooperative, Next City.
+
 ### What RIT said in 2019
 
 RIT's own 2019 financing filing (DASNY) planned to renovate Riverknoll, not close it: 24 buildings, 513 beds, a $28M budget (about $56k a bed) over three phases to fall 2022, and "beyond its service life." The bond statement financed about $17M for it. Only one prototype building is confirmed renovated (2019); in Feb 2020 RIT's president said a decision on how to proceed was still underway, and we found no record of the rest. RIT has published no cost or condition report behind its 2026 "neither feasible nor sustainable" statement. We are asking for the records. Source: the DASNY filing, PDF page 59.

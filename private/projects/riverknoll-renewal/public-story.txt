@@ -92,6 +92,10 @@ A note on the 2019 plan: RIT's renovation budget was $28M in 2019 dollars, but r
 
 Every row is a slab on grade. Ground-floor homes have their front door at grade with no steps. One-bedroom homes are stacked flats, a ground-floor home with another above it (reached by an outside stair), each with its own kitchen; two-bedroom homes are townhomes. We match the existing topography, step the foundations to keep ground-floor doors at grade, and shape the ground and drains so water never pools against a foundation.
 
+## Learning from work-for-housing programs
+
+Work colleges (Berea, Warren Wilson) and the Berkeley Student Cooperative (work shifts earn rent credit) show students trading labor for cheaper housing. We are studying it for Riverknoll's upkeep; it is not in the cost.
+
 ## Zoning and history, in short
 
 Riverknoll sits in the campus's R-1-15 zone, which allows colleges but not apartment complexes, so the new rows work as RIT's own campus housing. 3-story rows, if any, would likely need a Town Board height permit. Still to confirm: that the Town counts student housing as a college use.
@@ -108,7 +112,7 @@ We keep every model, deck and study, so you can follow how the plan moved and ch
 | v18-v24.5 | Earlier larger-scale plans, now archived and superseded because they do not fit RIT's 2019 filing | Archived |
 | v25 (latest) | Rebuilt from scratch at 497 beds: itemized, timber base, System 3E hybrid, case studies | 497 beds, $71.6M, $144,112 a bed |
 
-Decks v19 to v30 track the models. Material list v2 matches the design. The written study awaits a 497-bed update. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
+The written study awaits a 497-bed update. Anyone can preview every file here; signed-in team members get the originals from the Workspace.
 
 ## What RIT's own 2019 filing said about Riverknoll
 
@@ -123,8 +127,6 @@ In September 2019 RIT financed a package of campus projects through the Dormitor
 
 What happened next: in February 2020 RIT's president said one Riverknoll building had been renovated the summer before and that "an assessment is complete and a determination on how to proceed with Riverknoll is underway." We found no public record of further buildings being renovated; RIT's 2022 bond lists residence hall work but not Riverknoll; 2024 work was repairs on a few apartments. In November 2026 RIT said continued investment is "neither feasible nor sustainable" but published no cost or condition report. How much was spent and why are on our list to confirm.
 
-Source: [DASNY SEQR review, RIT 2019 Financing for Multi-Facility Construction and Improvements (September 2019); the Riverknoll renovation concept sketch is Figure 3, on PDF page 59](https://www.dasny.org/sites/default/files/inline-files/RIT%202019%20Financing%20Type%20I%2009.10.19%20SES.pdf#page=59)
-
 ## Still to confirm
 
 RIT's response to the tenants' demands and the real tenant figures, RIT's sign-on as applicant, the Town's reading of campus housing and its fees, that the pilot keeps the whole site plan valid, RIT's decommissioning plan and asbestos survey, utility condition, Riverknoll's 1960s approval, how much of RIT's 2019 renovation was finished and what it cost, the real unit mix and sizes, contractor bids, a System 3E US price and plant, code acceptance of the European fire test, and local supplier prices. As each answer comes in we add a new version and never overwrite an old one.
@@ -138,6 +140,8 @@ Residents, designers, builders, researchers and alumni are invited to check the 
 This is also a worked example of Exodology: housing, food, water and energy are planned together, which is why the FoodShare West pantry is part of the plan.
 
 ## Sources
+
+[Work colleges](https://www.workcolleges.org/about/brief-history) and [Berkeley co-ops](https://edsource.org/2025/uc-berkeley-co-op-community/737745)
 
 [Riverknoll Tenants United: Meet the Demands of Riverknoll Tenants (petition)](https://actionnetwork.org/petitions/meet-the-demands-of-riverknoll-tenants/)
 
