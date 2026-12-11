@@ -14,7 +14,7 @@ Hey neighbor. I'm the one who's been walking Riverknoll with a stack of flyers, 
 
 So when RIT said it's closing after this year, I couldn't just shrug. I'm not RIT, I'm not a developer, and nobody has hired me. I'm just someone who thinks places like this are worth fighting for, and who figured the best way to argue is to do the homework and show it.
 
-So that's what this page is. I rebuilt the whole plan from scratch so you can check every line: 497 homes' worth of beds, the same number RIT itself planned to keep back in 2019, all-electric, every ground-floor door at grade with no steps, and rents that stay in Riverknoll territory. The rough price tag is about $71.6M, around $144k a bed, and I'll be straight with you: that's a screening estimate, not a bid. No contractor has priced it yet, and rent alone only covers about a third of it, so it needs a partner who believes in the idea. RIT hasn't signed on. This is my pitch to them as much as to you.
+So that's what this page is. I rebuilt the whole plan from scratch so you can check every line: 497 beds, the same number RIT itself planned to keep back in 2019, all-electric, every ground-floor door at grade with no steps, and rents that stay in Riverknoll territory. The rough price tag is about $71.6M, around $144k a bed, and I'll be straight with you: that's a screening estimate, not a bid. No contractor has priced it yet, and rent alone only covers about a third of it, so it needs a partner who believes in the idea. RIT hasn't signed on. This is my pitch to them as much as to you.
 
 Here's what I'd love from you:
 - **Tell me what's real.** Take the survey and say what you'd keep, change or never want to lose.
