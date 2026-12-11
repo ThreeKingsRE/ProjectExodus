@@ -41,7 +41,7 @@ The honest read: our construction cost, about $97,000 a bed, is within 1% of wha
 
 ## Why the number is lower than earlier versions
 
-Homes follow RIT's real room sizes (small apartments, 342 sq ft a bed) instead of 1,200 sq ft for two beds, systems are priced for small apartments, and the frame is timber with metal roofs. Earlier files also mixed two price bases and carried stale tabs.
+Homes follow RIT's real room sizes (small apartments, 342 sq ft a bed) instead of 1,200 sq ft for two beds, systems are priced for small apartments, and the frame is timber with metal roofs. 
 
 ## The tenants' demands and how the plan meets them
 
@@ -90,7 +90,7 @@ A note on the 2019 plan: RIT's renovation budget was $28M in 2019 dollars, but r
 
 ## Accessible by design: slab on grade, water kept away
 
-Every row is a slab on grade. Ground-floor homes have their front door at grade with no steps. One-bedroom homes are stacked flats, a ground-floor home with another above it (reached by an outside stair), each with its own kitchen; two-bedroom homes are townhomes. We match the existing topography, step the foundations to keep ground-floor doors at grade, and shape the ground and drains so water never pools against a foundation. Courtyard ponds can step downhill into a lower pond, and a small micro-hydro could light the courtyards (concept only; it cannot power homes).
+Every row is a slab on grade. Ground-floor homes have their front door at grade with no steps. One-bedroom homes are stacked flats, a ground-floor home with another above it (reached by an outside stair), each with its own kitchen; two-bedroom homes are townhomes. We match the existing topography, step the foundations to keep ground-floor doors at grade, and shape the ground and drains so water never pools against a foundation. Courtyard ponds can step downhill into a lower pond, and a small micro-hydro could light the courtyards (concept only).
 
 ## Zoning and history, in short
 
