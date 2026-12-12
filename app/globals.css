@@ -2753,8 +2753,33 @@ body[data-menu-open] .sage-fab { display: none; }
 
 /* Initiative pages: shared layout styling. Colors come from lib/projects/initiative-theme.ts */
 .initiative-scope {
-  background: var(--init-bg);
+  background-color: var(--init-bg);
   color: var(--init-ink);
+}
+/* Inside Riverknoll's page, the site's primary color (buttons, chips, links) becomes its orange */
+.initiative-scope[data-initiative-theme="riverknoll"] {
+  --primary: var(--init-acc);
+  --primary-foreground: var(--init-on-acc);
+  --foreground: var(--init-ink);
+  --muted-foreground: var(--init-mut);
+  --border: var(--init-line);
+  --muted: var(--init-tint);
+  --background: var(--init-bg);
+  --card: var(--init-bg);
+}
+/* Riverknoll Renewal's own dark palette, used whenever the site is in its night theme */
+:is(html.night, html.dark, html.midnight) .initiative-scope[data-initiative-theme="riverknoll"] {
+  --init-bg: #17130f !important;
+  --init-ink: #f3ece2 !important;
+  --init-mut: #b5aa99 !important;
+  --init-line: #332b22 !important;
+  --init-tint: #1f1a15 !important;
+  --init-acc: #e0701e !important;
+  --init-accink: #f0a063 !important;
+  --init-pill: #3a2616 !important;
+  --init-on-acc: #1a1209 !important;
+  --init-dark: #2a2018 !important;
+  --init-on-dark: #f3ece2 !important;
 }
 .initiative-scope :is(h1, h2, h3) {
   color: var(--init-ink);

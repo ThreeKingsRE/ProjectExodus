@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { initiativeThemeStyle } from '@/lib/projects/initiative-theme'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
@@ -129,7 +129,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
     </ul>
   }
 
-  return <div className="initiative-scope" style={initiativeThemeStyle(slug)}>
+  return <div className="initiative-scope" {...initiativeThemeProps(slug)}>
     {chapters.map((chapter, c) => {
       const indexes = Array.from({ length: chapter.to - chapter.from + 1 }, (_, i) => chapter.from + i)
         .filter(i => kinds[i] !== 'heading')

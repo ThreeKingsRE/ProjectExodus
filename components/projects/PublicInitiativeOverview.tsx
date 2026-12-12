@@ -9,7 +9,7 @@ import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
-import { initiativeThemeStyle } from '@/lib/projects/initiative-theme'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 
@@ -66,7 +66,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const hasCover = Boolean(coverImage)
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
-  return <main className="initiative-scope min-h-screen" style={initiativeThemeStyle(project.slug)}>
+  return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
     <InitiativeStickyBar>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
       <span className="flex shrink-0 gap-2">
@@ -154,7 +154,7 @@ export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
-  return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" style={initiativeThemeStyle(slug)}>
+  return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" {...initiativeThemeProps(slug)}>
     <h2 className="flex items-center gap-2"><Eye size={22} aria-hidden="true" /> Files you can preview</h2>
     <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
     <div className="mt-4 space-y-5 sm:mt-6 sm:space-y-7">

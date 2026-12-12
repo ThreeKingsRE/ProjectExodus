@@ -35,3 +35,14 @@ const siteTheme = {
 export function initiativeThemeStyle(slug: string | undefined): CSSProperties {
   return (slug === 'riverknoll-renewal' ? riverknoll : siteTheme) as CSSProperties
 }
+
+/**
+ * Props for the element that carries an initiative's colors. Riverknoll also gets a marker so
+ * app/globals.css can swap in its dark palette when the site is in its night theme.
+ */
+export function initiativeThemeProps(slug: string | undefined) {
+  return {
+    style: initiativeThemeStyle(slug),
+    ...(slug === 'riverknoll-renewal' ? { 'data-initiative-theme': 'riverknoll' } : {}),
+  }
+}
