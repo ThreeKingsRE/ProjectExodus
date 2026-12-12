@@ -16,10 +16,12 @@ export async function PublicInitiativesGrid() {
       creator: { select: { id: true, name: true } },
       _count: { select: { members: true } },
     },
-  }).catch(() => [])
+  }).catch(() => null)
+  // null means the database didn't answer: say so instead of showing an empty list
+  const unavailable = rows === null
   // publicProjectFields drops owner-hidden initiatives and never exposes private fields
   type PublicFields = NonNullable<ReturnType<typeof publicProjectFields>>
-  const projects: PublicFields[] = (rows as Parameters<typeof publicProjectFields>[0][]).map(publicProjectFields).filter((p): p is PublicFields => p !== null)
+  const projects: PublicFields[] = ((rows ?? []) as Parameters<typeof publicProjectFields>[0][]).map(publicProjectFields).filter((p): p is PublicFields => p !== null)
 
   return (
     <section aria-labelledby="public-initiatives" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-6 sm:px-6 sm:pt-12">
@@ -27,7 +29,9 @@ export async function PublicInitiativesGrid() {
         <h2 id="public-initiatives" style={{ fontSize: 'clamp(1.35rem, 4vw, 1.9rem)', lineHeight: 1.2 }} className="font-black">Initiatives</h2>
         <p className="text-right text-[10px] sm:text-sm text-[var(--muted-foreground)]">Open to everyone · no account needed to read</p>
       </div>
-      {projects.length === 0 ? (
+      {unavailable ? (
+        <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted-foreground)]">Initiatives can&apos;t load right now. Please check back in a few minutes.</p>
+      ) : projects.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[var(--border)] p-8 text-center text-[var(--muted-foreground)]">No public initiatives yet.</p>
       ) : (
         <ul className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
