@@ -3,7 +3,11 @@ import Image from 'next/image'
 const renderDirectory = '/images/riverknoll-renewal'
 const refinedRenders = new Set([
   'townhouse-street',
-  'townhouse-courtyard',
+  'accessible-front-door',
+  'courtyard-rain-garden',
+  'accessible-furnished-interior',
+  'private-bedroom',
+  'bathroom',
   'foodshare-west',
   'foodshare-community-kitchen',
   'option-one-bedroom-furnished',
@@ -59,28 +63,48 @@ const stops = [
   {
     id: 'arrival',
     before: /^## Latest version\b/i,
-    heading: 'From the street to FoodShare West',
-    note: 'Follow the sidewalk past the townhouses, through the courtyard, and into the campus pantry and community kitchen.',
+    heading: 'Arrive at Riverknoll',
+    note: 'Start on the sidewalk, roll or walk right up to a front door with no steps, then head around back to the courtyard, where rain runs through a garden.',
     renders: [
       { file: 'townhouse-street', title: 'Townhouses from the street', alt: 'Two-story orange townhouses with black metal roofs, benches, and a bike rack along the sidewalk' },
-      { file: 'townhouse-courtyard', title: 'Backyard patios and courtyard', alt: 'Townhouse patios beside a winding path, raised vegetable beds, a planted pond, and a shared outdoor table' },
+      { file: 'accessible-front-door', title: 'A front door at grade', alt: 'Two students on a concrete walk, one walking and one using a wheelchair, approaching a step-free dark front door under a small metal awning on an orange townhouse, with flowering trees and daffodils' },
+      { file: 'courtyard-rain-garden', title: 'Courtyard, patios and rain garden', alt: 'Evening courtyard with a small patio, raised vegetable beds and apple trees, a stepped stone rain garden channel flowing into a lily pond, and students working at a shared outdoor table' },
+    ],
+  },
+  {
+    id: 'foodshare',
+    before: /^## The tenants' demands\b/i,
+    heading: 'FoodShare West, the pantry that stays',
+    note: 'The tenants asked that FoodShare West keep serving the community. The plan gives it a permanent home with a pantry and a community kitchen.',
+    renders: [
       { file: 'foodshare-west', title: 'FoodShare West entrance', alt: 'Step-free paved approach to the glazed FoodShare West entry' },
       { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter' },
     ],
   },
   {
-    id: 'homes-unfurnished',
+    id: 'homes-featured',
     before: /^## Timeline\b/i,
-    heading: 'Inside the homes · unfurnished',
-    note: 'Explore the townhouse with two private bedrooms and two alternative layouts with the rooms empty. Each kitchen includes a dishwasher, dark wood cabinets, and a light ceiling.',
-    renders: homeRenders('unfurnished'),
+    heading: 'Inside a home',
+    note: 'Step into a ground floor accessible home, then see a private bedroom and a bathroom, lit warm for an evening in.',
+    renders: [
+      { file: 'accessible-furnished-interior', title: 'Accessible kitchen and living room', alt: 'Furnished open kitchen and living room in the evening with dark wood cabinets, stainless appliances, a roll-under counter section where a resident in a wheelchair pours tea, and a friend on the sofa' },
+      { file: 'private-bedroom', title: 'A private bedroom', alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed with rust-colored throw, a bookshelf and a wall lamp' },
+      { file: 'bathroom', title: 'Bathroom', alt: 'Bathroom with a tub and shower curtain, wood vanity with a mirror and wall lights, a night light by the floor, and a view through the mirror into the bedroom' },
+    ],
   },
   {
     id: 'homes-furnished',
     before: /^## Timeline\b/i,
-    heading: 'Inside the homes · furnished',
-    note: 'See the same rooms with example furniture for sleeping, studying, cooking, and spending time together.',
+    heading: 'More layouts · furnished',
+    note: 'See other rooms and layouts with example furniture for sleeping, studying, cooking, and spending time together.',
     renders: homeRenders('furnished'),
+  },
+  {
+    id: 'homes-unfurnished',
+    before: /^## Timeline\b/i,
+    heading: 'The same layouts · unfurnished',
+    note: 'Prefer to bring your own? Here are the rooms empty. Each kitchen includes a dishwasher, dark wood cabinets, and a light ceiling.',
+    renders: homeRenders('unfurnished'),
   },
 ] as const
 
@@ -99,11 +123,11 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
     <section aria-labelledby={`riverknoll-tour-${id}`} className="my-5 sm:my-6">
       <h3 id={`riverknoll-tour-${id}`} className="text-base font-bold leading-tight sm:text-xl">{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">{stop.note}</p>
-      <div className="mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 lg:grid-cols-4">
-        {stop.renders.map(({ file, title, alt }) => {
+      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${stop.renders.length === 3 ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
+        {stop.renders.map(({ file, title, alt }, position) => {
           const imagePath = `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
           return (
-            <figure key={file} className="min-w-0 overflow-hidden rounded-md border border-[var(--border)]">
+            <figure key={file} className={`min-w-0 overflow-hidden rounded-md border border-[var(--border)] ${stop.renders.length === 3 && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
               <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
                 <Image
                   src={`${imagePath}-small.webp`}
@@ -111,7 +135,7 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
                   alt={alt}
                   width={768}
                   height={512}
-                  className="aspect-[3/2] h-auto w-full"
+                  className="aspect-[3/2] h-auto w-full object-cover"
                 />
                 <span className="sr-only">Open full-size rendering</span>
               </a>
