@@ -119,7 +119,7 @@
     },
     {
       "id": "feasibility-v25",
-      "title": "Feasibility model v25 (current): 497 beds, every cost on its own line",
+      "title": "Financial Model v25 (current): 497 beds, every cost on its own line",
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v25.json",
@@ -163,11 +163,11 @@
       "current": false
     },
     {
-      "id": "feasibility-v24.2-wood frame",
+      "id": "feasibility-v24.2-wood-frame",
       "title": "Feasibility model v24.2, wood frame plan (for comparison)",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.2-wood frame.json",
+      "source": "models/feasibility-v24.2-wood-frame.json",
       "summary": "The same model with 2x6 wood frame walls plus R5 outside insulation (needed for NY's energy code) and wood floor joists: $168,105,079, $225,948 a bed, $285 a sq ft to build, $557 all in.",
       "current": false
     },
@@ -181,11 +181,11 @@
       "current": false
     },
     {
-      "id": "feasibility-v24.1-wood frame",
+      "id": "feasibility-v24.1-wood-frame",
       "title": "Feasibility model v24.1, wood frame plan",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.1-wood frame.json",
+      "source": "models/feasibility-v24.1-wood-frame.json",
       "summary": "Wood frame comparison without outside wall insulation: $167,578,545, $225,240 a bed. Replaced by the v24.2 wood frame plan, which meets NY's energy code.",
       "current": false
     },
@@ -390,7 +390,7 @@
     {
       "id": "wall-comparison-v1",
       "title": "Walls compared: System 3E, wood stick, prefab panels v1",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-comparison-v1.json",
       "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50 year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
@@ -399,7 +399,7 @@
     {
       "id": "wall-lifecycle-v2",
       "title": "System 3E vs wood frame, 30 and 50 year life cycle v2",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-lifecycle-v2.json",
       "summary": "Blocks at the maker's speed, wood with advanced framing: System 3E walls cost about $2,600 a bed more, save about $133 a bed a year and pay back in about year 28.",
@@ -408,7 +408,7 @@
     {
       "id": "wall-lifecycle-v1",
       "title": "System 3E vs wood frame life cycle v1",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-lifecycle-v1.json",
       "summary": "First run, at ordinary block laying speed and without advanced framing on the wood side. Replaced by v2.",

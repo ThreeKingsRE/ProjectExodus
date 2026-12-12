@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: { title: project.name, description: project.description, url, type: 'website', siteName: 'Project Exodus', images: [{ url: image, width: 1200, height: 630, alt: `${project.name} · Project Exodus initiative` }] },
     twitter: { card: 'summary_large_image', title: project.name, description: project.description, images: [image] },
+    // The site wide keyword list (solar, water systems and so on) has nothing to do with a single initiative, so leave it off here.
+    keywords: null,
   }
 }
 
