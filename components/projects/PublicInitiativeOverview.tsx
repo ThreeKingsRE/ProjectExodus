@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
+import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
@@ -157,20 +158,6 @@ export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem
   return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" {...initiativeThemeProps(slug)}>
     <h2 className="flex items-center gap-2"><Eye size={22} aria-hidden="true" /> Files you can preview</h2>
     <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
-    <div className="mt-4 space-y-5 sm:mt-6 sm:space-y-7">
-      {Object.entries(groups).map(([group, list]) => <div key={group}>
-        <h3 className="mb-2 text-[var(--init-mut)] sm:mb-3">{group}</h3>
-        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
-          {list.map((item) => <li key={item.id}>
-            <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className={`flex h-full flex-col gap-1 rounded-xl border p-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)] sm:p-4 ${item.current ? 'border-[var(--init-acc)] bg-[var(--init-tint)]' : 'border-[var(--init-line)] bg-[var(--init-bg)]'}`}>
-              {item.current && <span className="self-start rounded-full bg-[var(--init-acc)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--init-on-acc)] sm:text-xs">Latest version</span>}
-              <span className="font-semibold">{item.title}</span>
-              {item.summary && <span className="text-xs leading-5 text-[var(--init-mut)] sm:text-sm">{item.summary}</span>}
-              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold">Preview <ArrowRight size={14} aria-hidden="true" /></span>
-            </Link>
-          </li>)}
-        </ul>
-      </div>)}
-    </div>
+    <FilePreviewList slug={slug} groups={Object.entries(groups).map(([group, list]) => [group, list.map(({ id, title, summary, current }) => ({ id, title, summary, current }))])} />
   </section>
 }
