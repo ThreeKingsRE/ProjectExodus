@@ -2,12 +2,12 @@
   "items": [
     {
       "id": "pitch-v30",
-      "title": "Pitch deck v30 (current): the tenants' demands built in",
+      "title": "Pitch deck v30: the tenants' demands built in",
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 34,
-      "summary": "Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
-      "current": true
+      "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
+      "current": false
     },
     {
       "id": "pitch-v29",
@@ -335,12 +335,12 @@
     },
     {
       "id": "material-list-v2",
-      "title": "Material list v2 (current): matched to the design",
+      "title": "Material list v2: matched to the design",
       "group": "Material lists",
       "kind": "sheets",
       "source": "models/material-list-v2.json",
-      "summary": "Every material the design needs, nothing more: two and three story townhomes, end units and whole rows. About $162 a sq ft to build and $320 all in from list prices, against model v24's $300 and $586 (v24.2: $294 and $575).",
-      "current": true
+      "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Every material the design needs, nothing more: two and three story townhomes, end units and whole rows. About $162 a sq ft to build and $320 all in from list prices, against model v24's $300 and $586 (v24.2: $294 and $575).",
+      "current": false
     },
     {
       "id": "material-list-v1",
@@ -353,12 +353,12 @@
     },
     {
       "id": "feasibility-study-v24.5",
-      "title": "Feasibility and Viability Study, model v24.5 (current)",
+      "title": "Feasibility and Viability Study, model v24.5",
       "group": "Study and notes",
       "kind": "pages",
       "pages": 8,
-      "summary": "Dec 7 2026. The written study brought up to model v24.5, with a new section on the Riverknoll tenants' seven demands (theirs, paraphrased) and how the plan meets each: $172.8M, $232k a bed, $288 a sq ft for the buildings and $572 all in; meeting every demand about $2.0M ($3.2M high); tenants stay to May 2028 and the pilot still opens fall 2029.",
-      "current": true
+      "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Dec 7 2026. The written study brought up to model v24.5, with a new section on the Riverknoll tenants' seven demands (theirs, paraphrased) and how the plan meets each: $172.8M, $232k a bed, $288 a sq ft for the buildings and $572 all in; meeting every demand about $2.0M ($3.2M high); tenants stay to May 2028 and the pilot still opens fall 2029.",
+      "current": false
     },
     {
       "id": "feasibility-study-v24.4",
@@ -380,12 +380,12 @@
     },
     {
       "id": "wall-comparison-v1",
-      "title": "Walls compared: System 3E, wood stick, prefab panels v1 (current)",
+      "title": "Walls compared: System 3E, wood stick, prefab panels v1",
       "group": "System 3E vs wood frame",
       "kind": "sheets",
       "source": "models/wall-comparison-v1.json",
-      "summary": "Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50 year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
-      "current": true
+      "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50 year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
+      "current": false
     },
     {
       "id": "wall-lifecycle-v2",

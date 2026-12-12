@@ -47,7 +47,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     const survey = await prisma.projectSurvey.findFirst({
       where: { id: surveyId, projectId },
       include: {
-        project: { select: { title: true } },
+        project: { select: { name: true } },
         responses: {
           select: { answers: true, createdAt: true, user: { select: { name: true } } },
           orderBy: { createdAt: 'asc' },
@@ -63,7 +63,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       if (!imported) return NextResponse.json({ success: false, error: 'No results have been brought in for this survey yet.' }, { status: 404 })
       data = {
         title: survey.title,
-        initiative: survey.project?.title ?? '',
+        initiative: survey.project?.name ?? '',
         description: survey.description,
         generatedAt: new Date(),
         responseCount: imported.rows.length,
@@ -76,7 +76,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       const responses = survey.responses as { answers: unknown; createdAt: Date; user: { name: string | null } | null }[]
       data = {
         title: survey.title,
-        initiative: survey.project?.title ?? '',
+        initiative: survey.project?.name ?? '',
         description: survey.description,
         generatedAt: new Date(),
         responseCount: responses.length,
