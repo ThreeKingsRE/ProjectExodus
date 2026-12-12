@@ -113,19 +113,19 @@ export function placeRiverknollRenders(paragraphs: string[]) {
   })
 }
 
-export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['id'] }) {
+export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof stops)[number]['id']; compact?: boolean }) {
   const stop = stops.find(candidate => candidate.id === id)
   if (!stop) return null
 
   return (
-    <section aria-labelledby={`riverknoll-tour-${id}`} className="my-5 sm:my-6">
-      <h3 id={`riverknoll-tour-${id}`} className="text-base font-bold leading-tight sm:text-xl">{stop.heading}</h3>
-      <p className="mt-1 text-sm leading-6 text-[var(--muted-foreground)]">{stop.note}</p>
+    <section aria-labelledby={`riverknoll-tour-${id}`} className={compact ? '' : 'my-5 sm:my-6'}>
+      <h3 id={`riverknoll-tour-${id}`} className={compact ? 'text-sm font-semibold leading-tight' : 'text-base font-semibold leading-tight sm:text-xl'}>{stop.heading}</h3>
+      <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
       <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${stop.renders.length === 3 ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
         {stop.renders.map(({ file, title, alt }, position) => {
           const imagePath = `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
           return (
-            <figure key={file} className={`min-w-0 overflow-hidden rounded-md border border-[var(--border)] ${stop.renders.length === 3 && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${stop.renders.length === 3 && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
               <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
                 <Image
                   src={`${imagePath}-small.webp`}
@@ -137,7 +137,7 @@ export function RiverknollConceptRenders({ id }: { id: (typeof stops)[number]['i
                 />
                 <span className="sr-only">Open full-size rendering</span>
               </a>
-              <figcaption className="px-2 py-1.5 text-xs font-semibold leading-4 sm:text-sm sm:leading-5">{title}</figcaption>
+              <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">{title}</figcaption>
             </figure>
           )
         })}

@@ -51,10 +51,12 @@ import {
   Minimize2,
   Edit,
   Zap,
+  ArrowRight,
 } from 'lucide-react'
 import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
 import { FilePreviews, InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
@@ -707,26 +709,17 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
   const completedModules = learningModules.filter((m: LearningModule) => m.userProgress?.completedAt).length
   const totalModules = learningModules.length
   const coverImage = initiativeCoverImage(slug, project.coverImage)
-  const coverClass = slug === 'riverknoll-renewal'
-    ? 'block h-auto w-full'
-    : 'aspect-[21/9] max-h-[460px] w-full object-cover'
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
       {/* Header */}
-      <section className="py-4 sm:py-8 bg-gradient-to-br from-[color-mix(in_srgb,var(--secondary)_15%,var(--background))] via-[color-mix(in_srgb,var(--primary)_15%,var(--background))] to-[color-mix(in_srgb,var(--accent)_15%,var(--background))]">
+      <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-2 sm:mb-4">
             <BackButton label="Back to Projects" fallbackUrl="/community/projects" className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
           </div>
           <div className="max-w-6xl mx-auto">
-            {/* Cover image first: it's what people recognize the initiative by */}
-            {coverImage && (
-              <figure className="mb-3 sm:mb-6 overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--muted)]">
-                <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />
-              </figure>
-            )}
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_18rem] gap-3 sm:gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 sm:gap-6 lg:gap-8">
               {/* Project Info */}
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-3 mb-2 sm:mb-3 flex-wrap">
@@ -741,7 +734,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                       <option value="COMPLETED">COMPLETED</option>
                     </select>
                   ) : (
-                    <div className={`px-2.5 py-1 sm:px-4 sm:py-2 rounded-full ${colors.bg} ${colors.text} font-black text-[10px] sm:text-sm uppercase`}>
+                    <div className="px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-[var(--init-pill)] text-[var(--init-accink)] font-black text-[10px] sm:text-sm uppercase">
                       {project.status}
                     </div>
                   )}
@@ -804,7 +797,8 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                 </div>
 
                 {isCreator && !isEditing && (
-                  <div className="mb-3 sm:mb-4 flex flex-wrap gap-1.5 sm:gap-2 [&>button]:!h-7 [&>button]:!px-2.5 [&>button]:!text-[11px] sm:[&>button]:!h-9 sm:[&>button]:!px-3 sm:[&>button]:!text-sm" role="toolbar" aria-label="Owner tools">
+                  <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl border border-dashed border-[var(--init-line)] p-1.5 sm:p-2 [&>button]:!h-7 [&>button]:!px-2.5 [&>button]:!text-[11px] sm:[&>button]:!h-9 sm:[&>button]:!px-3 sm:[&>button]:!text-sm" role="toolbar" aria-label="Owner tools">
+                    <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--init-mut)]">Manage</span>
                     <Button variant="outline" size="sm" onClick={startEditing} className="font-bold min-w-0 px-2 sm:px-3">
                       <Pencil className="w-4 h-4 mr-1 shrink-0" />EDIT
                     </Button>
@@ -919,10 +913,23 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                 )}
               </div>
 
+              {/* Cover image: it's what people recognize the initiative by */}
+              {coverImage && (
+                <figure className="min-w-0 lg:order-none lg:self-center">
+                  <img src={coverImage} alt={`${project.name} initiative cover`} className={slug === 'riverknoll-renewal' ? 'aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)]' : 'aspect-[3/2] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(0,0,0,0.5)]'} />
+                </figure>
+              )}
+
               {/* Quick Actions Card */}
-              <Card className="min-w-0 border-2 border-theme-primary h-fit">
+              <Card className="min-w-0 lg:col-span-2 border border-[var(--init-line)] bg-[var(--init-bg)] shadow-none h-fit">
                 <CardContent className="p-2 sm:p-4">
-                  <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 sm:gap-3 [&_button]:!h-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs sm:[&_button]:!h-10 sm:[&_button]:!px-4 sm:[&_button]:!text-sm [&>*:only-child]:col-span-2">
+                  <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 sm:gap-3 [&_button]:!h-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs sm:[&_button]:!h-10 sm:[&_button]:!px-4 sm:[&_button]:!text-sm [&>*:only-child]:col-span-2">
+                    {publicDownloads.filter(d => d.current).map(d => (
+                      <Link key={d.id} href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(d.id)}`} className="col-span-2 flex items-center justify-between gap-2 rounded-lg border border-[var(--init-line)] bg-[var(--init-bg)] px-3 py-2 text-[var(--init-ink)] transition hover:border-[var(--init-acc)] lg:col-span-1">
+                        <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {d.group.replace(/s$/i, '').toLowerCase()}</span><span className="block truncate text-sm font-semibold">{d.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+                      </Link>
+                    ))}
                     {project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <InitiativeShare slug={project.slug} name={project.name} block />}
                     {isTeam && !isCreator && (
                       <Button
@@ -968,7 +975,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
       </section>
 
       {/* Tab Navigation */}
-      <section ref={tabBarRef} className="border-b-2 border-[var(--border)] bg-[var(--background)] sticky top-0 z-10">
+      <section ref={tabBarRef} className="initiative-scope border-b border-[var(--init-line)] sticky top-0 z-10" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-0 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto relative">
             <div role="tablist" aria-label="Initiative sections" className="flex gap-1 overflow-x-auto py-2 px-4 sm:px-0 scroll-px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -987,10 +994,10 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                     disabled={isDisabled}
                     className={`flex shrink-0 items-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg font-bold text-sm whitespace-nowrap transition-all ${
                       isActive
-                        ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                        ? 'bg-[var(--init-acc)] text-[var(--init-on-acc)]'
                         : isDisabled
-                        ? 'text-theme-muted opacity-50 cursor-not-allowed'
-                        : 'text-theme-muted hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
+                        ? 'text-[var(--init-mut)] opacity-50 cursor-not-allowed'
+                        : 'text-[var(--init-mut)] hover:bg-[var(--init-tint)] hover:text-[var(--init-ink)]'
                     }`}
                   >
                     {isDisabled ? <Lock className="w-4 h-4" /> : <Icon className="w-4 h-4" />}
@@ -1062,7 +1069,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
 
                 {/* Main Content Area - Newspaper Style */}
                 <div className="flex-1 min-w-0 space-y-6">
-                  {project.layoutConfig?.publicStory && <Card className="border-2 border-theme-primary"><CardContent className="p-3 sm:p-6"><h2 className="mb-3 sm:mb-5 text-base sm:text-xl font-black">INITIATIVE STORY</h2><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} /></CardContent></Card>}
+                  {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact /></section>}
                   {publicDownloads.length > 0 && <FilePreviews slug={slug} items={publicDownloads} />}
                   {/* Goal Section - Editable */}
                   {(project.goal || isCreator) && (

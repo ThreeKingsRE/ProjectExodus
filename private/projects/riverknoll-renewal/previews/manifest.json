@@ -2,12 +2,12 @@
   "items": [
     {
       "id": "pitch-v30",
-      "title": "Pitch deck v30: the tenants' demands built in",
+      "title": "Pitch deck v30 (latest): the tenants' demands built in",
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 34,
-      "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
-      "current": false
+      "summary": "Latest pitch deck. It was built on the earlier, larger plan (model v24.5), not the current 497 bed plan in model v25; a 497 bed deck is still to come. Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
+      "current": true
     },
     {
       "id": "pitch-v29",

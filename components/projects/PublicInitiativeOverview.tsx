@@ -7,6 +7,9 @@ import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
+import { InitiativeChapters, storyOutline } from './InitiativeChapters'
+import { InitiativeStickyBar } from './InitiativeStickyBar'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 
@@ -15,7 +18,8 @@ import type { PreviewItem } from '@/lib/projects/public-previews'
  * spreadsheet: `tables` supplies its rows (public page), or with `projectId` the
  * workspace loads them for members, who can also refresh it.
  */
-export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string }) {
+export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug, layout = 'plain', compact = false }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string; layout?: 'plain' | 'chapters'; compact?: boolean }) {
+  if (layout === 'chapters') return <InitiativeChapters text={text} tables={tables} projectId={projectId} canRefresh={canRefresh} slug={slug} compact={compact} />
   const inline = (value: string) => <LinkedText text={value} />
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
@@ -55,101 +59,114 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const contact = `/messages/${project.organizer.id}`
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const isRiverknoll = project.slug === 'riverknoll-renewal'
-  const coverClass = isRiverknoll
-    ? 'mx-auto block h-auto w-auto max-w-full max-h-[42vh] sm:max-h-[55vh]'
-    : 'aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover'
-  return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    {coverImage && (isRiverknoll
-      ? <div className="bg-[var(--card)] px-3 pt-3 sm:px-8 sm:pt-6"><img src={coverImage} alt={`${project.name} initiative cover`} className={`${coverClass} rounded-xl shadow-md`} /></div>
-      : <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />)}
-    <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-        <Link href="/community/projects" className="text-sm font-semibold">← Community initiatives</Link>
-        <div className="mt-3 sm:mt-6 flex flex-wrap items-center gap-3 text-[10px] sm:text-xs font-bold uppercase tracking-wider"><span className="inline-flex items-center gap-2"><Globe2 size={15} />Public overview</span><span>{project.status.toLowerCase().replaceAll('_', ' ')}</span>{project.ventureType && <span>{project.ventureType}</span>}</div>
-        <h1 className="mt-2 sm:mt-4 text-2xl leading-tight font-black break-words sm:text-5xl">{project.name}</h1>
-        {project.tagline && <p className="mt-2 sm:mt-4 text-sm sm:text-xl font-semibold">{project.tagline}</p>}
-        <p className="mt-3 sm:mt-5 max-w-4xl text-sm leading-6 sm:text-lg sm:leading-8 text-[var(--muted-foreground)] break-words"><LinkedText text={project.description} linkClassName="font-semibold text-[var(--foreground)] underline underline-offset-4 break-all" /></p>
-        <p className="mt-3 sm:mt-5 text-xs sm:text-sm">Organized by {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</p>
-        <div className="mt-4 sm:mt-7 flex flex-wrap gap-2 sm:gap-3 [&>:not(dialog)]:!px-3 [&>:not(dialog)]:!py-2 [&>:not(dialog)]:!text-xs [&>:not(dialog)]:!rounded-lg sm:[&>:not(dialog)]:!px-5 sm:[&>:not(dialog)]:!py-3 sm:[&>:not(dialog)]:!text-base sm:[&>:not(dialog)]:!rounded-xl [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-[17px] sm:[&_svg]:!h-[17px]">
-          {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary-foreground)' }} className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold"><ClipboardList size={17} /> Take the survey</a>}
-          <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--primary-foreground)' }} className={project.surveyUrl ? 'inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold' : 'inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 font-bold'}><Users size={17} /> Follow this initiative <ArrowRight size={17} /></SignInLink>
-          <SignInLink callbackUrl={contact} className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 font-bold"><MessageSquare size={17} /> Message the organizer</SignInLink>
-          <InitiativeShare slug={project.slug} name={project.name} />
+  const status = project.status.toLowerCase().replaceAll('_', ' ')
+  const outline = project.story ? storyOutline(project.story) : []
+  const latest = previews.filter(item => item.current)
+  const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
+  const hasCover = Boolean(coverImage)
+  const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
+  const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
+  return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
+    <InitiativeStickyBar>
+      <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
+      <span className="flex shrink-0 gap-2">
+        <SignInLink callbackUrl={path} className={`${button} !min-h-9 !px-3 max-sm:hidden`}>Follow</SignInLink>
+        {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={`${primary} !min-h-9 !px-3`}>Take the survey</a>}
+      </span>
+    </InitiativeStickyBar>
+    <header className="bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]">
+      <div className={`mx-auto grid max-w-6xl gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
+        <div className="min-w-0">
+          <Link href="/community/projects" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Community initiatives</Link>
+          <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
+            <span className="rounded-full bg-[var(--init-pill)] px-2.5 py-0.5 capitalize text-[var(--init-accink)]">{status}</span>
+            <span>Community initiative{project.ventureType ? ` · ${project.ventureType}` : ''} · {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</span>
+          </div>
+          <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
+          {project.tagline && <p className="mt-2 text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
+          <p className={`mt-3 max-w-xl break-words text-sm leading-6 text-[var(--init-mut)] sm:text-lg sm:leading-8 ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
+          <div className={`mt-4 flex flex-wrap gap-2 sm:mt-6 [&>:not(dialog)]:min-h-10 ${hasCover ? '' : 'justify-center'}`}>
+            {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={primary}><ClipboardList size={16} /> Take the survey</a>}
+            <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> Follow this initiative</SignInLink>
+            <SignInLink callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</SignInLink>
+            <InitiativeShare slug={project.slug} name={project.name} />
+          </div>
         </div>
+        {coverImage && <figure className="min-w-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={coverImage} alt={`${project.name} initiative cover`} className={`w-full rounded-2xl shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] ${isRiverknoll ? 'aspect-[3/2] max-h-[44vh] object-cover' : 'aspect-[3/2] object-cover'}`} />
+        </figure>}
       </div>
-    </section>
-    <div className="mx-auto max-w-6xl space-y-4 sm:space-y-8 px-4 py-4 sm:px-8 sm:py-10 text-sm sm:text-base">
-      {!isRiverknoll && <LatestVersions slug={project.slug} items={previews} />}
-      {project.mission && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
-      {project.goal && <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6"><h2 className="mb-2 sm:mb-4 text-base sm:text-xl font-black">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
-      {project.story && <section aria-label="Public initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} /></section>}
-      {isRiverknoll && <LatestVersions slug={project.slug} items={previews} />}
+    </header>
+    <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
+      {(latest.length > 0 || project.surveyUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+        {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+          <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {item.group.replace(/s$/i, '').toLowerCase()}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
+          <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+        </Link></li>)}
+        {project.surveyUrl && <li><a href={project.surveyUrl} target="_blank" rel="noreferrer" className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+          <span><span className="block text-xs text-[var(--init-mut)]">Housing survey</span><span className="block text-sm font-semibold sm:text-base">Take the survey</span></span>
+          <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+        </a></li>}
+      </ul>}
+      {outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
+        {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
+      </nav>}
+      {(project.mission || project.goal) && <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
+        {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
+        {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
+      </div>}
+      {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" /></section>}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
       {project.updates && project.updates.length > 0 && (
-        <section aria-label="Latest updates" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
-          <h2 className="mb-4 flex items-center gap-2 text-xl font-black"><Megaphone size={20} /> Latest updates</h2>
-          <ul className="space-y-5">
+        <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">
+          <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
             {project.updates.map(u => (
-              <li key={u.id} className="space-y-2 border-b border-[var(--border)] pb-5 last:border-0 last:pb-0">
+              <li key={u.id} className="min-w-0 space-y-2 [overflow-wrap:anywhere] rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {u.image && <img src={u.image} alt="" className="max-h-72 w-full rounded-xl object-cover" loading="lazy" />}
-                {u.title && <h3 className="text-lg font-black">{u.title}</h3>}
-                <p className="whitespace-pre-wrap leading-7">{u.excerpt}</p>
-                <p className="text-xs text-[var(--muted-foreground)]">
+                {u.image && <img src={u.image} alt="" className="max-h-56 w-full rounded-xl object-cover" loading="lazy" />}
+                {u.title && <h3>{u.title}</h3>}
+                <p className="whitespace-pre-wrap text-sm leading-6">{u.excerpt}</p>
+                <p className="text-xs text-[var(--init-mut)]">
                   {u.author ? `${u.author} · ` : ''}{new Date(u.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {u.likes} likes · {u.comments} comments
                 </p>
               </li>
             ))}
           </ul>
-          <SignInLink callbackUrl={path} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to like, comment, and follow <ArrowRight size={17} /></SignInLink>
+          <SignInLink callbackUrl={path} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">Sign in to like, comment, and follow <ArrowRight size={16} /></SignInLink>
         </section>
       )}
-      <aside className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-xl font-black"><Lock size={20} /> Join the conversation</h2>
-        <p className="mt-4 leading-7 text-[var(--muted-foreground)]">This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team's workspace is for collaborators the organizer invites; followers can ask to join.</p>
-        <SignInLink callbackUrl={path} className="mt-5 inline-flex items-center gap-2 font-bold">Sign in to get involved <ArrowRight size={17} /></SignInLink>
+      <aside className="flex flex-col gap-4 rounded-2xl bg-[var(--init-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div>
+          <h2 className="flex items-center gap-2"><Lock size={18} aria-hidden="true" /> Join the conversation</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team's workspace is for collaborators the organizer invites; followers can ask to join.</p>
+        </div>
+        <SignInLink callbackUrl={path} style={{ color: 'var(--init-on-acc)' }} className={`${primary} shrink-0`}>Sign in to get involved <ArrowRight size={16} /></SignInLink>
       </aside>
     </div>
   </main>
 }
 
 
-/** The current version of each file, at the top of the page so readers start with what is current. */
-function LatestVersions({ slug, items }: { slug: string; items: PreviewItem[] }) {
-  const latest = items.filter((item) => item.current)
-  if (latest.length === 0) return null
-  return <section aria-label="Latest versions" className="rounded-2xl border-2 border-[var(--primary)] bg-[var(--card)] p-4 sm:p-6">
-    <h2 className="flex items-center gap-2 text-base sm:text-xl font-black"><FileText size={20} /> Latest versions</h2>
-    <p className="mt-1 text-xs sm:text-sm text-[var(--muted-foreground)]">The newest pitch deck and financial model, open to read without an account. <a href="#files" className="font-semibold underline underline-offset-4">Earlier versions</a> are further down.</p>
-    <ul className="mt-3 sm:mt-4 grid gap-2 sm:gap-3 sm:grid-cols-2">
-      {latest.map((item) => <li key={item.id}>
-        <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] p-3 sm:p-4 font-bold transition hover:border-[var(--primary)]">
-          <span><span className="block text-[10px] sm:text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">{item.group}</span>{item.title}</span>
-          <ArrowRight size={16} className="shrink-0" />
-        </Link>
-      </li>)}
-    </ul>
-  </section>
-}
-
 /** Read only previews of the team's files, grouped as the organizer listed them. */
 export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem[] }) {
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
-  return <section id="files" aria-label="Files you can preview" className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-8">
-    <h2 className="flex items-center gap-2 text-lg sm:text-2xl font-black"><Eye size={22} /> Files you can preview</h2>
-    <p className="mt-2 text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
-    <div className="mt-4 sm:mt-6 space-y-5 sm:space-y-7">
+  return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" {...initiativeThemeProps(slug)}>
+    <h2 className="flex items-center gap-2"><Eye size={22} aria-hidden="true" /> Files you can preview</h2>
+    <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
+    <div className="mt-4 space-y-5 sm:mt-6 sm:space-y-7">
       {Object.entries(groups).map(([group, list]) => <div key={group}>
-        <h3 className="mb-2 sm:mb-3 text-base sm:text-lg font-bold">{group}</h3>
-        <ul className="grid gap-2 sm:gap-3 sm:grid-cols-2">
+        <h3 className="mb-2 text-[var(--init-mut)] sm:mb-3">{group}</h3>
+        <ul className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
           {list.map((item) => <li key={item.id}>
-            <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className={`flex h-full flex-col gap-1 rounded-xl border p-3 sm:p-4 transition hover:border-[var(--primary)] ${item.current ? 'border-2 border-[var(--primary)] bg-[var(--primary)]/5' : 'border-[var(--border)]'}`}>
-              {item.current && <span className="self-start rounded-full bg-[var(--primary)] px-2 py-0.5 text-[10px] sm:text-xs font-black uppercase tracking-wider text-[var(--primary-foreground)]">Latest version</span>}
-              <span className="font-bold">{item.title}</span>
-              {item.summary && <span className="text-xs sm:text-sm leading-5 text-[var(--muted-foreground)]">{item.summary}</span>}
-              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold">Preview <ArrowRight size={14} /></span>
+            <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className={`flex h-full flex-col gap-1 rounded-xl border p-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)] sm:p-4 ${item.current ? 'border-[var(--init-acc)] bg-[var(--init-tint)]' : 'border-[var(--init-line)] bg-[var(--init-bg)]'}`}>
+              {item.current && <span className="self-start rounded-full bg-[var(--init-acc)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--init-on-acc)] sm:text-xs">Latest version</span>}
+              <span className="font-semibold">{item.title}</span>
+              {item.summary && <span className="text-xs leading-5 text-[var(--init-mut)] sm:text-sm">{item.summary}</span>}
+              <span className="mt-auto inline-flex items-center gap-1 pt-1 text-xs font-bold">Preview <ArrowRight size={14} aria-hidden="true" /></span>
             </Link>
           </li>)}
         </ul>

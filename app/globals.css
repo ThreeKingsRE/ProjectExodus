@@ -2750,3 +2750,57 @@ body[data-menu-open] .sage-fab { display: none; }
   80% { opacity: 0.45; }
   100% { transform: translate(var(--drift, 0px), -110vh); opacity: 0; }
 }
+
+/* Initiative pages: shared layout styling. Colors come from lib/projects/initiative-theme.ts */
+.initiative-scope {
+  background-color: var(--init-bg);
+  color: var(--init-ink);
+}
+/* Inside Riverknoll's page, the site's primary color (buttons, chips, links) becomes its orange */
+.initiative-scope[data-initiative-theme="riverknoll"] {
+  --primary: var(--init-acc);
+  --primary-foreground: var(--init-on-acc);
+  --foreground: var(--init-ink);
+  --muted-foreground: var(--init-mut);
+  --border: var(--init-line);
+  --muted: var(--init-tint);
+  --background: var(--init-bg);
+  --card: var(--init-bg);
+  --card-foreground: var(--init-ink);
+  --popover: var(--init-bg);
+  --popover-foreground: var(--init-ink);
+  --secondary: var(--init-accink);
+  --secondary-foreground: var(--init-on-acc);
+  --accent: var(--init-acc);
+  --accent-foreground: var(--init-on-acc);
+  --input: var(--init-line);
+  --ring: var(--init-acc);
+}
+/* Riverknoll Renewal's own dark palette, used whenever the site is in its night theme */
+:is(html.night, html.dark, html.midnight) .initiative-scope[data-initiative-theme="riverknoll"] {
+  --init-bg: #17130f !important;
+  --init-ink: #f3ece2 !important;
+  --init-mut: #b5aa99 !important;
+  --init-line: #332b22 !important;
+  --init-tint: #1f1a15 !important;
+  --init-acc: #e0701e !important;
+  --init-accink: #f0a063 !important;
+  --init-pill: #3a2616 !important;
+  --init-on-acc: #1a1209 !important;
+  --init-dark: #2a2018 !important;
+  --init-on-dark: #f3ece2 !important;
+}
+.initiative-scope :is(h1, h2, h3) {
+  color: var(--init-ink);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.initiative-scope h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.04; letter-spacing: -0.04em; }
+.initiative-scope h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.15; }
+.initiative-scope h3 { font-size: 1.05rem; line-height: 1.3; }
+.initiative-scope a:focus-visible,
+.initiative-scope button:focus-visible {
+  outline: 3px solid var(--init-acc);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
