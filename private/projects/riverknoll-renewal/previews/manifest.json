@@ -109,13 +109,22 @@
       "current": false
     },
     {
+      "id": "feasibility-v25",
+      "title": "Feasibility model v25 (current): 497 beds, every cost on its own line",
+      "group": "Feasibility models",
+      "kind": "sheets",
+      "source": "models/feasibility-v25.json",
+      "summary": "Dec 10 2026. Rebuilt from scratch at 497 beds, the count RIT planned to keep in its 2019 filing: 271 homes (45 one bedroom, 176 two bedroom and 50 accessible single level), timber frame, metal roofs, all electric, every row slab on grade. About $71.6M all in ($68.2M to $76.8M), $144,112 a bed; construction alone about $97k a bed, in line with the Lodge and APEX. Rents carry about $24.5M (34%). Tabs: Summary, Itemized Expenses, Case studies, Walls compare, Takeoff, Inputs, Notes.",
+      "current": true
+    },
+    {
       "id": "feasibility-v24.5",
-      "title": "Feasibility model v24.5 (current): the Riverknoll tenants' demands built in",
+      "title": "Feasibility model v24.5: the Riverknoll tenants' demands built in",
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v24.5.json",
-      "summary": "Dec 7 2026. Accepts all seven demands of the Riverknoll tenants (their petition, credited in the new Tenant_Demands tab) as requirements of the plan: current tenants stay in their own buildings through 2027 to 2028, keep the 2026 to 2027 rate until they graduate, get first pick in RIT housing and first right to the new homes, and FoodShare West gets a permanent room in the pilot. Meeting every demand costs about $2.0M ($3.2M high). $172.8M, $232,204 a bed, $288 a sq ft for the buildings and $572 all in; 744 beds and the fall 2029 pilot unchanged.",
-      "current": true
+      "summary": "Dec 7 2026. Accepts all seven demands of the Riverknoll tenants (their petition, credited in the new Tenant_Demands tab) as requirements of the plan: current tenants stay in their own buildings through 2027 to 2028, keep the 2026 to 2027 rate until they graduate, get first pick in RIT housing and first right to the new homes, and FoodShare West gets a permanent room in the pilot. Meeting every demand costs about $2.0M ($3.2M high). $172.8M, $232,204 a bed, $288 a sq ft for the buildings and $572 all in; 744 beds and the fall 2029 pilot unchanged. Replaced by v25.",
+      "current": false
     },
     {
       "id": "feasibility-v24.4",
