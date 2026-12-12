@@ -55,6 +55,15 @@ export function BirdFlightCanvas() {
     const container = containerRef.current
     if (!container) return
 
+    // Some browsers have hardware acceleration off or block WebGL. The sky is
+    // only decoration, so skip it quietly instead of crashing the page.
+    try {
+      const probe = document.createElement('canvas')
+      if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return
+    } catch {
+      return
+    }
+
     // ── Scene ─────────────────────────────────────────────────────────────
 
     const scene = new THREE.Scene()

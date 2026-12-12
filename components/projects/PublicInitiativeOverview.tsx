@@ -56,10 +56,12 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const isRiverknoll = project.slug === 'riverknoll-renewal'
   const coverClass = isRiverknoll
-    ? 'block h-auto w-full'
+    ? 'mx-auto block h-auto w-auto max-w-full max-h-[42vh] sm:max-h-[55vh]'
     : 'aspect-[21/9] sm:aspect-auto max-h-[460px] w-full object-cover'
   return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    {coverImage && <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />}
+    {coverImage && (isRiverknoll
+      ? <div className="bg-[var(--card)] px-3 pt-3 sm:px-8 sm:pt-6"><img src={coverImage} alt={`${project.name} initiative cover`} className={`${coverClass} rounded-xl shadow-md`} /></div>
+      : <img src={coverImage} alt={`${project.name} initiative cover`} className={coverClass} />)}
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/community/projects" className="text-sm font-semibold">← Community initiatives</Link>

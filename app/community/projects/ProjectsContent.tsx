@@ -12,6 +12,7 @@ import {
 import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { JoinProjectButton } from '@/components/projects/JoinProjectButton'
+import { SafeDecoration } from '@/components/community/SafeDecoration'
 import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import dynamic from 'next/dynamic'
@@ -1217,7 +1218,7 @@ function ProjectsPhilosophy() {
         </div>
 
       {/* Bird flight — first-person soaring POV */}
-      <BirdFlightCanvas />
+      <SafeDecoration><BirdFlightCanvas /></SafeDecoration>
 
       {/* Gradient veils — blend canvas into page while preserving illusion */}
       <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/30 to-transparent" />
