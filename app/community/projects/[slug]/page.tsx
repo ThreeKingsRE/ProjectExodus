@@ -29,9 +29,9 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const session = await auth()
   if (session?.user?.id) {
-    const downloads = (await getPreviewItems(slug)).filter(item => item.publicDownload)
-    const publicDownloads = downloads.length > 0 && await isPublicSlug(slug) ? downloads : []
-    return <ProjectWorkspace params={Promise.resolve({ slug })} publicDownloads={publicDownloads} />
+    // Signed-in visitors see the same public previews as everyone else; team files stay in the Workspace.
+    const publicPreviews = await isPublicSlug(slug) ? await getPreviewItems(slug) : []
+    return <ProjectWorkspace params={Promise.resolve({ slug })} publicPreviews={publicPreviews} />
   }
   const project = await getPublicProject(slug)
   if (!project) redirect(`/auth/signin?callbackUrl=${encodeURIComponent(`/community/projects/${slug}`)}`)
