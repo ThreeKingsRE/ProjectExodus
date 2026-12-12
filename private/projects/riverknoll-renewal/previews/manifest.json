@@ -1,13 +1,22 @@
 {
   "items": [
     {
+      "id": "pitch-v31",
+      "title": "Pitch deck v31 (latest): the 497 bed plan, told as a story",
+      "group": "Pitch decks",
+      "kind": "pages",
+      "pages": 17,
+      "summary": "A brand-new pitch built on the current 497 bed plan (model v25): 271 homes (176 two-story two-bedroom townhouses, 50 single-level accessible homes, 45 one-bedroom flats), about $71.6M all in (range $68.2M to $76.8M), $144k a bed, about $97k a bed to build, $243 a sq ft to build and about $422 all in. With System 3E on the load-bearing outside and party walls: $70.8M to $77.8M, depending on the block price. Rent at today's levels carries about $24.5M; about $47.0M needs RIT, alumni, gifts or grants. Every tenants' demand met, FoodShare West's permanent home, step-free doors, pilot fall 2029, last homes fall 2031. Screening estimates, not bids.",
+      "current": true
+    },
+    {
       "id": "pitch-v30",
-      "title": "Pitch deck v30 (latest): the tenants' demands built in",
+      "title": "Pitch deck v30",
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 34,
-      "summary": "Latest pitch deck. It was built on the earlier, larger plan (model v24.5), not the current 497 bed plan in model v25; a 497 bed deck is still to come. Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
-      "current": true
+      "summary": "Built on the earlier, larger plan (model v24.5): about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. Slide 21: meeting all 7 demands costs about $2.0M ($3.2M high). Replaced by v31.",
+      "current": false
     },
     {
       "id": "pitch-v29",
