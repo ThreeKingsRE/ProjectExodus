@@ -1062,7 +1062,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
 
                 {/* Main Content Area - Newspaper Style */}
                 <div className="flex-1 min-w-0 space-y-6">
-                  {project.layoutConfig?.publicStory && <Card className="border-2 border-theme-primary"><CardContent className="p-3 sm:p-6"><h2 className="mb-3 sm:mb-5 text-base sm:text-xl font-black">INITIATIVE STORY</h2><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} /></CardContent></Card>}
+                  {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact /></section>}
                   {publicDownloads.length > 0 && <FilePreviews slug={slug} items={publicDownloads} />}
                   {/* Goal Section - Editable */}
                   {(project.goal || isCreator) && (
