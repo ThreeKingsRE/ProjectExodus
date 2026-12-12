@@ -119,7 +119,7 @@
     },
     {
       "id": "feasibility-v25",
-      "title": "Feasibility model v25 (current): 497 beds, every cost on its own line",
+      "title": "Financial Model v25 (current): 497 beds, every cost on its own line",
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v25.json",
