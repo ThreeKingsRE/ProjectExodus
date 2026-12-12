@@ -2,7 +2,6 @@ import Image from 'next/image'
 
 const renderDirectory = '/images/riverknoll-renewal'
 const refinedRenders = new Set([
-  'townhouse-street',
   'accessible-front-door',
   'courtyard-rain-garden',
   'accessible-furnished-interior',
@@ -64,9 +63,8 @@ const stops = [
     id: 'arrival',
     before: /^## Latest version\b/i,
     heading: 'Arrive at Riverknoll',
-    note: 'Start on the sidewalk, roll or walk right up to a front door with no steps, then head around back to the courtyard, where rain runs through a garden.',
+    note: 'Roll or walk right up to a front door with no steps, then head around back to the courtyard, where rain runs through a garden.',
     renders: [
-      { file: 'townhouse-street', title: 'Townhouses from the street', alt: 'Two-story orange townhouses with black metal roofs, benches, and a bike rack along the sidewalk' },
       { file: 'accessible-front-door', title: 'A front door at grade', alt: 'Two students on a concrete walk, one walking and one using a wheelchair, approaching a step-free dark front door under a small metal awning on an orange townhouse, with flowering trees and daffodils' },
       { file: 'courtyard-rain-garden', title: 'Courtyard, patios and rain garden', alt: 'Evening courtyard with a small patio, raised vegetable beds and apple trees, a stepped stone rain garden channel flowing into a lily pond, and students working at a shared outdoor table' },
     ],
