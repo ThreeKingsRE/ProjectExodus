@@ -139,7 +139,7 @@ interface MemberWithBadges {
   recognitions: Array<{ badge: string }>
 }
 
-export default function ProjectPage({ params, publicDownloads = [] }: { params: Promise<{ slug: string }>; publicDownloads?: PreviewItem[] }) {
+export default function ProjectPage({ params, publicPreviews = [] }: { params: Promise<{ slug: string }>; publicPreviews?: PreviewItem[] }) {
   const { slug } = use(params)
   const { data: session } = useSession()
   const router = useRouter()
@@ -924,7 +924,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
               <Card className="min-w-0 lg:col-span-2 border border-[var(--init-line)] bg-[var(--init-bg)] shadow-none h-fit">
                 <CardContent className="p-2 sm:p-4">
                   <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 sm:gap-3 [&_button]:!h-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs sm:[&_button]:!h-10 sm:[&_button]:!px-4 sm:[&_button]:!text-sm [&>*:only-child]:col-span-2">
-                    {publicDownloads.filter(d => d.current).map(d => (
+                    {publicPreviews.filter(d => d.current).map(d => (
                       <Link key={d.id} href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(d.id)}`} className="col-span-2 flex items-center justify-between gap-2 rounded-lg border border-[var(--init-line)] bg-[var(--init-bg)] px-3 py-2 text-[var(--init-ink)] transition hover:border-[var(--init-acc)] lg:col-span-1">
                         <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {d.group.replace(/s$/i, '').toLowerCase()}</span><span className="block truncate text-sm font-semibold">{d.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
                         <ArrowRight className="h-4 w-4 shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
@@ -1070,7 +1070,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
                 {/* Main Content Area - Newspaper Style */}
                 <div className="flex-1 min-w-0 space-y-6">
                   {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact /></section>}
-                  {publicDownloads.length > 0 && <FilePreviews slug={slug} items={publicDownloads} />}
+                  {publicPreviews.length > 0 && <FilePreviews slug={slug} items={publicPreviews} />}
                   {/* Goal Section - Editable */}
                   {(project.goal || isCreator) && (
                     <Card className="border-2 border-theme-accent">
