@@ -123,7 +123,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {project.updates.map(u => (
-              <li key={u.id} className="space-y-2 rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-4">
+              <li key={u.id} className="min-w-0 space-y-2 [overflow-wrap:anywhere] rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {u.image && <img src={u.image} alt="" className="max-h-56 w-full rounded-xl object-cover" loading="lazy" />}
                 {u.title && <h3>{u.title}</h3>}

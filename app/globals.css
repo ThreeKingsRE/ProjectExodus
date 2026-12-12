@@ -2766,6 +2766,15 @@ body[data-menu-open] .sage-fab { display: none; }
   --muted: var(--init-tint);
   --background: var(--init-bg);
   --card: var(--init-bg);
+  --card-foreground: var(--init-ink);
+  --popover: var(--init-bg);
+  --popover-foreground: var(--init-ink);
+  --secondary: var(--init-accink);
+  --secondary-foreground: var(--init-on-acc);
+  --accent: var(--init-acc);
+  --accent-foreground: var(--init-on-acc);
+  --input: var(--init-line);
+  --ring: var(--init-acc);
 }
 /* Riverknoll Renewal's own dark palette, used whenever the site is in its night theme */
 :is(html.night, html.dark, html.midnight) .initiative-scope[data-initiative-theme="riverknoll"] {

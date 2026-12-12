@@ -51,6 +51,7 @@ import {
   Minimize2,
   Edit,
   Zap,
+  ArrowRight,
 } from 'lucide-react'
 import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
@@ -710,7 +711,7 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
       {/* Header */}
       <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -923,6 +924,12 @@ export default function ProjectPage({ params, publicDownloads = [] }: { params: 
               <Card className="min-w-0 lg:col-span-2 border border-[var(--init-line)] bg-[var(--init-bg)] shadow-none h-fit">
                 <CardContent className="p-2 sm:p-4">
                   <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 sm:gap-3 [&_button]:!h-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs sm:[&_button]:!h-10 sm:[&_button]:!px-4 sm:[&_button]:!text-sm [&>*:only-child]:col-span-2">
+                    {publicDownloads.filter(d => d.current).map(d => (
+                      <Link key={d.id} href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(d.id)}`} className="col-span-2 flex items-center justify-between gap-2 rounded-lg border border-[var(--init-line)] bg-[var(--init-bg)] px-3 py-2 text-[var(--init-ink)] transition hover:border-[var(--init-acc)] lg:col-span-1">
+                        <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {d.group.replace(/s$/i, '').toLowerCase()}</span><span className="block truncate text-sm font-semibold">{d.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
+                        <ArrowRight className="h-4 w-4 shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+                      </Link>
+                    ))}
                     {project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <InitiativeShare slug={project.slug} name={project.name} block />}
                     {isTeam && !isCreator && (
                       <Button
