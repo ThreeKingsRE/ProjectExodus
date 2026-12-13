@@ -137,7 +137,14 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                 />
                 <span className="sr-only">Open full-size rendering</span>
               </a>
-              <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">{title}</figcaption>
+              <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">
+                {title}
+                {file === 'courtyard-rain-garden' && (
+                  <span className="mt-1 block text-xs font-normal leading-5">
+                    The pond and micro-hydro are on hold and are excluded from the current cost estimate.
+                  </span>
+                )}
+              </figcaption>
             </figure>
           )
         })}
