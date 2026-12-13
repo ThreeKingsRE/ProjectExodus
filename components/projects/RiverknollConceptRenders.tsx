@@ -38,9 +38,9 @@ const homeViews = [
   },
   {
     file: 'option-one-bedroom',
-    title: 'Option · one bedroom',
-    unfurnished: 'Empty one-bedroom apartment beside its open kitchen and living area',
-    furnished: 'One-student layout with a furnished private bedroom and open kitchen and living area',
+    title: 'Stacked one-bedroom flats',
+    unfurnished: 'Unfurnished cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
+    furnished: 'Furnished cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
   },
   {
     file: 'option-single-and-double',
