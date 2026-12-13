@@ -7,7 +7,7 @@ const refinedRenders = new Set([
   'accessible-furnished-interior',
   'private-bedroom',
   'bathroom',
-  'accessible-bathroom',
+  'accessible-bathroom-large-shower',
   'foodshare-west',
   'foodshare-community-kitchen',
   'option-one-bedroom-furnished',
@@ -89,7 +89,7 @@ const stops = [
       { file: 'accessible-furnished-interior', title: 'Accessible kitchen and living room', alt: 'Furnished open kitchen and living room in the evening with dark wood cabinets, stainless appliances, a roll-under counter section where a resident in a wheelchair pours tea, and a friend on the sofa' },
       { file: 'private-bedroom', title: 'A private bedroom', alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed with rust-colored throw, a bookshelf and a wall lamp' },
       { file: 'bathroom', title: 'Bathroom', alt: 'Bathroom with a tub and shower curtain, wood vanity with a mirror and wall lights, a night light by the floor, and a view through the mirror into the bedroom' },
-      { file: 'accessible-bathroom', title: 'Accessible bathroom', alt: 'Bathroom with a roll-under sink, clear space beside the toilet, and a curbless roll-in shower with grab bars and a folding seat' },
+      { file: 'accessible-bathroom-large-shower', title: 'Accessible bathroom', alt: 'Bathroom with a wall-mounted sink and a wide curbless shower with grab bars and a folding seat' },
     ],
   },
   {
