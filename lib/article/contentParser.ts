@@ -556,11 +556,20 @@ function normalizePdfText(text: string): string {
 /**
  * Convert plain text to basic HTML
  */
+const KNOWN_HTML_TAG = /<\/?(?:p|div|span|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tr|td|th|sup|sub|a|strong|em|b|i|u|blockquote|img|figure|figcaption|pre|code)\b[^<>]*>/i
+
 function textToHtml(text: string): string {
-  // Already has HTML? Return as-is
-  if (/<[^>]+>/.test(text)) {
+  // Already has HTML? Return as-is. Only real tags count: the old test
+  // (any "<" followed later by any ">") fired on prose like "rents rose
+  // <5% while costs rose >20%", returned the whole essay unformatted, and
+  // the text between the two signs then vanished when tags were stripped.
+  if (KNOWN_HTML_TAG.test(text)) {
     return text
   }
+
+  // Plain text: a "<" here is always prose, so escape it before it is
+  // wrapped in HTML, or browsers and sanitizers read it as a tag opening.
+  text = text.replace(/&(?![a-zA-Z]+;|#\d+;|#x[0-9a-fA-F]+;)/g, '&amp;').replace(/</g, '&lt;')
 
   // Convert line breaks to paragraphs
   const paragraphs = text.split(/\n\s*\n/)
@@ -651,7 +660,9 @@ export function parseContent(rawContent: string): ParsedContent {
   const excerpt = generateExcerpt(bodyWithoutTitle)
 
   // Calculate word count
-  const plainText = bodyWithoutTitle.replace(/<[^>]*>/g, '')
+  const plainText = KNOWN_HTML_TAG.test(bodyWithoutTitle)
+    ? bodyWithoutTitle.replace(/<[^>]*>/g, ' ')
+    : bodyWithoutTitle
   const wordCount = plainText.split(/\s+/).filter(Boolean).length
 
   // Estimate read time (average 200 words per minute)

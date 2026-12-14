@@ -11,14 +11,12 @@ import {
   isValidUrl,
   CONTENT_LIMITS,
 } from '@/lib/article/contentSecurity'
-import {
-  isCloudStorageAvailable,
-  uploadArticleContent,
-} from '@/lib/article/contentStorage'
 
 /** Strip HTML tags from plain-text fields to prevent stored XSS */
 function stripHtml(text: string): string {
-  return text.replace(/<[^>]*>/g, '').trim()
+  // Only real tags: a "<" followed by a letter, "/" or "!". Prose such as
+  // "rents rose <5% while costs rose >20%" must survive intact.
+  return text.replace(/<\/?[a-zA-Z!][^>]*>/g, '').trim()
 }
 
 /** Sanitize a URL to only allow safe protocols, returns empty string for dangerous ones */
@@ -284,7 +282,17 @@ export async function POST(request: NextRequest) {
     // Enforce length limits and strip HTML from plain-text fields
     const title = stripHtml(body.title.slice(0, CONTENT_LIMITS.MAX_TITLE_LENGTH))
     const excerpt = stripHtml((body.excerpt || '').slice(0, CONTENT_LIMITS.MAX_EXCERPT_LENGTH))
-    const content = body.content.slice(0, CONTENT_LIMITS.MAX_CONTENT_LENGTH)
+    // Never cut an article silently: say it is too long instead.
+    if (body.content.length > CONTENT_LIMITS.MAX_CONTENT_LENGTH) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `This article is too long to save (${body.content.length.toLocaleString()} characters, the limit is ${CONTENT_LIMITS.MAX_CONTENT_LENGTH.toLocaleString()}). Try removing images or splitting it into parts.`,
+        },
+        { status: 413 }
+      )
+    }
+    const content = body.content
 
     // Full content validation
     const validation = validateArticleContent({
@@ -417,24 +425,10 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Upload content to cloud storage if available, otherwise store in DB
-    let contentUrl: string | null = null
-    let contentPublicId: string | null = null
-    let dbContent = sanitizedContent // Fallback: full content in DB
-
-    if (isCloudStorageAvailable()) {
-      try {
-        const cloudResult = await uploadArticleContent(slug, sanitizedContent)
-        contentUrl = cloudResult.contentUrl
-        contentPublicId = cloudResult.publicId
-        // Store a truncated preview in DB (first 500 chars) for search/SEO,
-        // full content lives in cloud
-        dbContent = sanitizedContent.slice(0, 500)
-      } catch (cloudErr) {
-        console.warn('Cloud storage upload failed, falling back to DB:', cloudErr)
-        // Fallback: store full content in DB
-      }
-    }
+    // The full article always lives in the database. It used to go to
+    // Cloudinary with only the first 500 characters kept here, so any
+    // article whose cloud copy went missing showed up cut off.
+    const dbContent = sanitizedContent
 
     const article = await prisma.article.create({
       data: {
@@ -442,8 +436,6 @@ export async function POST(request: NextRequest) {
         slug,
         excerpt: excerpt || sanitizedContent.replace(/<[^>]*>/g, '').substring(0, 200) + '...',
         content: dbContent,
-        contentUrl,
-        contentPublicId,
         coverImage: body.coverImage ? sanitizeUrl(String(body.coverImage)) || null : null,
         readTime,
         status: body.status || 'PUBLISHED',
