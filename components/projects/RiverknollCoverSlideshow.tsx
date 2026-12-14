@@ -2,38 +2,105 @@
 
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
-import { createContext, useContext, useId, useRef, useState } from 'react'
-import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
+import type { KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
 
 type Slide = { src: string; title: string; alt: string; note?: string }
 
 const OpenGallery = createContext<((src: string, opener: HTMLElement) => boolean) | null>(null)
+const GallerySlides = createContext<Slide[]>([])
 
 const controlClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
+// Arrows on the cover fade in on hover (and show all the time on touch screens,
+// which also take a swipe), so visitors can see there are more renders and step
+// through them in place. Clicking the picture opens the full viewer at that render.
+const coverArrowClass = 'absolute top-1/2 z-10 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-950/75 text-white shadow-lg transition-opacity duration-200 hover:bg-neutral-950/90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-11 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100'
+
 export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: string; count: number }) {
   const openGallery = useContext(OpenGallery)
+  const slides = useContext(GallerySlides)
+  const [index, setIndex] = useState(() => Math.max(0, slides.findIndex(slide => slide.src === coverImage)))
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
+  const current = slides[index] ?? { src: coverImage, title: 'Riverknoll courtyard' }
+  const canStep = slides.length > 1
+
+  useEffect(() => {
+    // Load the neighbouring renders ahead of time so each step shows at once.
+    if (!canStep) return
+    for (const offset of [1, -1]) {
+      const image = new window.Image()
+      image.src = slides[(index + offset + slides.length) % slides.length].src
+    }
+  }, [index, slides, canStep])
+
+  function step(offset: number) {
+    setIndex(previous => (previous + offset + slides.length) % slides.length)
+  }
+
+  function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
+    const touch = event.touches[0]
+    touchStart.current = { x: touch.clientX, y: touch.clientY }
+    swiped.current = false
+  }
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start || !canStep) return
+    const touch = event.changedTouches[0]
+    const dx = touch.clientX - start.x
+    const dy = touch.clientY - start.y
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return
+    swiped.current = true
+    step(dx < 0 ? 1 : -1)
+  }
 
   return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      aria-label={`View all ${count} Riverknoll renders`}
-      onClick={event => openGallery?.(coverImage, event.currentTarget)}
-      className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
-    >
-      <Image
-        src={coverImage}
-        alt=""
-        width={1536}
-        height={1024}
-        unoptimized
-        className="aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover"
-      />
-      <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
-        <Images size={16} aria-hidden="true" /> View {count} renders
-      </span>
-    </button>
+    <div className="group relative" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`View all ${count} Riverknoll renders, starting with ${current.title}`}
+        onClick={event => {
+          if (swiped.current) {
+            swiped.current = false
+            return
+          }
+          openGallery?.(current.src, event.currentTarget)
+        }}
+        className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        <Image
+          key={current.src}
+          src={current.src}
+          alt=""
+          width={1536}
+          height={1024}
+          unoptimized
+          className="aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover"
+        />
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
+          <Images size={16} aria-hidden="true" /> View {count} renders
+        </span>
+        {canStep && (
+          <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-neutral-950/75 px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:left-4 sm:top-4">
+            {index + 1} / {slides.length}
+          </span>
+        )}
+      </button>
+      {canStep && (
+        <>
+          <button type="button" aria-label="Show previous render" onClick={() => step(-1)} className={`${coverArrowClass} left-2 sm:left-3`}>
+            <ChevronLeft size={22} aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="Show next render" onClick={() => step(1)} className={`${coverArrowClass} right-2 sm:right-3`}>
+            <ChevronRight size={22} aria-hidden="true" />
+          </button>
+        </>
+      )}
+    </div>
   )
 }
 
@@ -96,7 +163,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
 
   return (
     <OpenGallery.Provider value={openGallery}>
-      {children}
+      <GallerySlides.Provider value={slides}>{children}</GallerySlides.Provider>
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
