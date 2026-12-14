@@ -2648,14 +2648,23 @@ body.textbook-fullscreen .fixed.inset-0.z-50 {
  * Mirrors the editor preview so what you write is what you publish.
  * ────────────────────────────────────────────────────────────────── */
 .article-content figure {
-  margin: 1.75em 0;
+  margin: 1.75em auto;
+  text-align: center;
 }
-.article-content figure img {
+/* Pictures sit centered between paragraphs at their own size, never
+ * stretched past it, and shrink to fit a phone screen. A picture on its
+ * own line in a Word file (<p><img></p>) gets the same treatment. */
+.article-content figure img,
+.article-content p > img:only-child {
   display: block;
-  width: 100%;
+  max-width: 100%;
+  width: auto;
   height: auto;
   border-radius: 8px;
-  margin: 0;
+  margin: 0 auto;
+}
+.article-content p:has(> img:only-child) {
+  margin: 1.75em 0;
 }
 .article-content figcaption {
   margin-top: 0.65em;
@@ -2663,7 +2672,7 @@ body.textbook-fullscreen .fixed.inset-0.z-50 {
   font-size: 0.9em;
   color: var(--muted-foreground);
   line-height: 1.55;
-  text-align: left;
+  text-align: center;
 }
 .article-content figcaption em {
   font-style: italic;

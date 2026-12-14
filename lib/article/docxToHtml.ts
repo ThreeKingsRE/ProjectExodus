@@ -23,7 +23,7 @@ export interface DocxConversion {
   imagesDropped: number
 }
 
-function cloudinaryConfigured(): boolean {
+export function cloudinaryConfigured(): boolean {
   return !!(
     process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME &&
     process.env.CLOUDINARY_API_KEY &&
@@ -31,20 +31,27 @@ function cloudinaryConfigured(): boolean {
   )
 }
 
-async function uploadFigure(dataUri: string): Promise<string> {
+export async function uploadFigure(dataUri: string): Promise<string> {
   cloudinary.config({
     cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
   })
-  const result = await cloudinary.uploader.upload(dataUri, {
-    folder: FIGURE_FOLDER,
-    resource_type: 'image',
+  const options = { folder: FIGURE_FOLDER, resource_type: 'image' as const }
+  try {
     // Never crop a figure: only shrink very large ones and let
-    // Cloudinary pick the format and quality.
-    transformation: [{ width: 1600, crop: 'limit', quality: 'auto', fetch_format: 'auto' }],
-  })
-  return result.secure_url
+    // Cloudinary pick the quality. The picture keeps its own format.
+    const result = await cloudinary.uploader.upload(dataUri, {
+      ...options,
+      transformation: [{ width: 1600, crop: 'limit', quality: 'auto' }],
+    })
+    return result.secure_url
+  } catch (err) {
+    // If the account refuses the resize on upload, keep the picture as is
+    console.warn('[figures] upload with resize failed, retrying plain:', (err as Error)?.message)
+    const result = await cloudinary.uploader.upload(dataUri, options)
+    return result.secure_url
+  }
 }
 
 /** True when the buffer starts with the ZIP signature every .docx has. */

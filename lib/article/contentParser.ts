@@ -410,7 +410,8 @@ function extractTitle(content: string): { title: string; bodyWithoutTitle: strin
   // Find first non-empty line - that's the title
   let titleIndex = -1
   for (let i = 0; i < lines.length; i++) {
-    if (lines[i].trim()) {
+    const line = lines[i].trim()
+    if (line && !PICTURE_MARKER.test(line)) {
       titleIndex = i
       break
     }
@@ -434,8 +435,8 @@ function extractTitle(content: string): { title: string; bodyWithoutTitle: strin
     title = title.slice(0, 100) + '...'
   }
 
-  // Body = everything after the title line
-  const bodyWithoutTitle = lines.slice(titleIndex + 1).join('\n').trim()
+  // Body = everything but the title line (a picture above the title stays)
+  const bodyWithoutTitle = [...lines.slice(0, titleIndex), ...lines.slice(titleIndex + 1)].join('\n').trim()
 
   return { title, bodyWithoutTitle }
 }
@@ -554,6 +555,22 @@ function normalizePdfText(text: string): string {
 }
 
 /**
+ * A picture kept from an uploaded PDF: the server puts the line
+ *   [[Picture: https://res.cloudinary.com/...]]
+ * where the picture sat between paragraphs (lib/article/pdfFigures.ts).
+ * It becomes a centered <figure>; a caption line right after it
+ * ("Figure 2: ...") becomes the figure's caption.
+ */
+export const PICTURE_MARKER = /^\[\[(?:Picture|Figure):\s*(https:\/\/res\.cloudinary\.com\/[A-Za-z0-9_\-./%~]+)\s*\]\]$/i
+const PICTURE_MARKER_LINE = /^\[\[(?:Picture|Figure):\s*https:\/\/res\.cloudinary\.com\/[^\]\s]*\s*\]\]$/gim
+const CAPTION_LINE = /^(?:Figure|Fig\.|Image|Photo|Photograph|Picture|Chart|Graph|Map|Diagram|Exhibit|Plate|Illustration|Source)\b/i
+
+/** Text with picture markers removed, for word counts and excerpts. */
+export function stripPictureMarkers(text: string): string {
+  return text.replace(PICTURE_MARKER_LINE, '').replace(/\n{3,}/g, '\n\n')
+}
+
+/**
  * Convert plain text to basic HTML
  */
 const KNOWN_HTML_TAG = /<\/?(?:p|div|span|br|hr|h[1-6]|ul|ol|li|table|thead|tbody|tr|td|th|sup|sub|a|strong|em|b|i|u|blockquote|img|figure|figcaption|pre|code)\b[^<>]*>/i
@@ -573,11 +590,26 @@ function textToHtml(text: string): string {
 
   // Convert line breaks to paragraphs
   const paragraphs = text.split(/\n\s*\n/)
+  const captionTaken = new Set<number>()
 
   return paragraphs
     .map((p, index) => {
+      if (captionTaken.has(index)) return ''
       const trimmed = p.trim()
       if (!trimmed) return ''
+
+      // A picture from the original document, centered between paragraphs
+      const picture = trimmed.match(PICTURE_MARKER)
+      if (picture) {
+        const next = (paragraphs[index + 1] || '').trim()
+        let caption = ''
+        if (next && CAPTION_LINE.test(next) && !next.includes('\n') && next.length <= 300 && !PICTURE_MARKER.test(next)) {
+          caption = `<figcaption>${next}</figcaption>`
+          captionTaken.add(index + 1)
+        }
+        const alt = caption ? next.replace(/"/g, '&quot;').slice(0, 200) : 'Picture from the original document'
+        return `<figure><img src="${picture[1]}" alt="${alt}">${caption}</figure>`
+      }
 
       // Only treat as heading if it looks like an actual heading:
       // - Single line (no line breaks within the block)
@@ -657,12 +689,13 @@ export function parseContent(rawContent: string): ParsedContent {
   const htmlBody = textToHtml(bodyWithoutTitle)
 
   // Generate excerpt
-  const excerpt = generateExcerpt(bodyWithoutTitle)
+  const bodyText = stripPictureMarkers(bodyWithoutTitle).trim()
+  const excerpt = generateExcerpt(bodyText)
 
   // Calculate word count
-  const plainText = KNOWN_HTML_TAG.test(bodyWithoutTitle)
-    ? bodyWithoutTitle.replace(/<[^>]*>/g, ' ')
-    : bodyWithoutTitle
+  const plainText = KNOWN_HTML_TAG.test(bodyText)
+    ? bodyText.replace(/<[^>]*>/g, ' ')
+    : bodyText
   const wordCount = plainText.split(/\s+/).filter(Boolean).length
 
   // Estimate read time (average 200 words per minute)

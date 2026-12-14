@@ -63,14 +63,14 @@ export async function POST(request: NextRequest) {
       if (!looksLikePdf(buffer)) {
         return NextResponse.json({ success: false, error: 'File does not appear to be a valid PDF' }, { status: 400 })
       }
-      const { text, numPages, info } = await extractPdf(buffer)
+      const { text, numPages, info, warnings } = await extractPdf(buffer)
       if (!text.trim()) {
         return NextResponse.json(
           { success: false, error: 'Could not extract text from this PDF. It looks like a scanned or image-only PDF. Try copying the text and pasting it instead.' },
           { status: 400 }
         )
       }
-      return NextResponse.json({ success: true, data: { text, numPages, info } })
+      return NextResponse.json({ success: true, data: { text, numPages, info, warnings } })
     }
 
     if (lowerName.endsWith('.docx')) {
