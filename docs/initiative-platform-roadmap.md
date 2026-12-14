@@ -1,0 +1,39 @@
+# Initiative platform roadmap
+
+Status: planning draft. Nothing here is built yet. Mockups were shown to the owner for approval.
+
+## Vision
+
+A flexible open workshop for any initiative: a community project, a campaign, a startup, a nonprofit. Owners decide what the public sees. The public can follow, comment, criticize, vote, volunteer and donate, then continue to the owner's socials. The page is a revolving door, not a stop.
+
+## Decisions so far
+
+- Audience: all of them, one flexible platform, with templates per type.
+- Naming: keep "Initiative".
+- Visibility: per item, with levels Draft, Team, Followers, Public.
+- Launch mode: owner chooses per initiative (private until published, or public from day one).
+- Donations: link out only. The owner pastes their own donation link. The platform holds no money.
+- Safety: light touch (report button, basic moderation, owners responsible for their content).
+- Voting: followers only. Owners can choose per poll.
+- Followers earn standing by contributing (work, design, feedback, discussion, interaction, donation). Shown as a level, never as a dollar amount.
+- Review: items can be reviewed with approve, request changes and comment. Owner sets how many approvals an item needs before it can be Public.
+- Starting an initiative: templates (Campaign, Community Project, Startup, Nonprofit), a short guided setup, or a blank page.
+- Optional features hidden by default: Learning modules, Ask Sage, Subgroups (reframed as internal Teams).
+
+## Build order
+
+1. Visibility levels on every item, followers, and the social links bar.
+2. Share cards, polls (followers only), section comments, volunteer sign-up, pledges and RSVPs.
+3. Review and approval flow, change log, decisions page, contribution levels.
+4. Templates and guided setup.
+
+## Open questions
+
+- Which contributions earn points, and how many (owner configurable defaults).
+- Level names and thresholds (Visitor, Follower, Contributor, Stakeholder are placeholders).
+- Whether a donation counts toward a level, and how the owner confirms it.
+- Campaigns: optional "paid for by" line and terms note. Needs a lawyer's review before real campaigns launch. This is not legal advice.
+
+## Keep unchanged
+
+Privacy rules stay as they are: public visitors see only what is Public, members unlock team items, team only items stay locked for everyone else.
