@@ -1,5 +1,8 @@
 'use client'
 
+import { FileReview } from '@/components/projects/transparency/FileReview'
+import { Hint } from '@/components/ui/Hint'
+import { useEditMode } from '@/components/projects/EditMode'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -33,7 +36,9 @@ export function ProjectFiles({ projectId, initialSection = 'ALL' }: Props) {
   const [files, setFiles] = useState<FileForViewer[]>([])
   // Comment counts for the file cards
   useEffect(() => { if (files.length) fetchCommentCounts(projectId, 'FILE', files.map(f => f.id)).then(setCommentCounts) }, [projectId, files])
-  const [canManage, setCanManage] = useState(false)
+  const [canManageFiles, setCanManage] = useState(false)
+  const editMode = useEditMode()
+  const canManage = canManageFiles && editMode
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState<FileForViewer | 'new' | null>(null)
@@ -209,6 +214,7 @@ function FileCard({ projectId, commentCount, file, canManage, onEdit, onRemove, 
   projectId: string; commentCount: number; file: FileForViewer; canManage: boolean; onEdit: () => void; onRemove: () => void; onPin: () => void; onExpand: () => void
 }) {
   const Icon = KIND_ICON[file.kind] ?? FileIcon
+  const [reviewing, setReviewing] = useState(false)
   return (
     <Card className={`border-2 overflow-hidden ${file.isPinned ? 'border-theme-primary' : ''}`}>
       {file.previewUrl ? (
@@ -259,6 +265,12 @@ function FileCard({ projectId, commentCount, file, canManage, onEdit, onRemove, 
             </div>
           )}
         </div>
+        {file.canReview && (
+          <div className="mt-2">
+            <Hint align="start" label="Approve this file, ask for changes, or leave a note"><button type="button" aria-expanded={reviewing} onClick={() => setReviewing(!reviewing)} className="text-xs font-bold underline">{reviewing ? 'Hide review' : 'Review'}</button></Hint>
+            {reviewing && <FileReview projectId={projectId} fileId={file.id} />}
+          </div>
+        )}
         <div className="mt-2"><ItemComments projectId={projectId} type="FILE" id={file.id} count={commentCount} /></div>
       </CardContent>
     </Card>
@@ -277,6 +289,7 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
     viewAccess: file?.manage?.viewAccess ?? 'TEAM',
     editAccess: file?.manage?.editAccess ?? 'OWNERS',
     editorIds: file?.manage?.editorIds ?? [] as string[],
+    reason: '',
   })
   const [members, setMembers] = useState<Member[]>([])
   const [saving, setSaving] = useState(false)
@@ -299,7 +312,7 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
       const res = await fetch(file ? `/api/projects/${projectId}/files/${file.id}` : `/api/projects/${projectId}/files`, {
         method: file ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, editUrl: form.editUrl.trim() || null }),
+        body: JSON.stringify({ ...form, editUrl: form.editUrl.trim() || null, reason: form.reason.trim() }),
       })
       const data = await res.json()
       if (!res.ok || !data.success) throw new Error(data.error || 'Could not save.')
@@ -352,9 +365,23 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
 
         <fieldset className="space-y-1">
           <legend className="text-xs font-bold">Who can see it</legend>
-          <label className="flex items-center gap-2 text-sm"><input type="radio" checked={form.viewAccess === 'TEAM'} onChange={() => set('viewAccess', 'TEAM')} />Team only (collaborators)</label>
-          <label className="flex items-center gap-2 text-sm"><input type="radio" checked={form.viewAccess === 'MEMBERS'} onChange={() => set('viewAccess', 'MEMBERS')} />Share with followers too (view and comment)</label>
+          {([
+            ['DRAFT', 'Draft', 'Only you and admins'],
+            ['TEAM', 'Team', 'Collaborators'],
+            ['MEMBERS', 'Followers', 'Followers can view and comment'],
+            ['PUBLIC', 'Public', 'Anyone, even without an account'],
+          ] as const).map(([value, label, hint]) => (
+            <label key={value} className="flex items-center gap-2 text-sm"><input type="radio" name="file-visibility" checked={form.viewAccess === value} onChange={() => set('viewAccess', value)} /><span><b>{label}</b> <span className="text-theme-muted">· {hint}</span></span></label>
+          ))}
         </fieldset>
+
+        {form.viewAccess === 'PUBLIC' && (
+          <label className="block space-y-1">
+            <span className="text-xs font-bold">Why is this public, or what changed?</span>
+            <input value={form.reason} maxLength={500} onChange={e => set('reason', e.target.value)} placeholder="One line. It goes in the public change log." className={input} />
+            <span className="block text-xs text-theme-muted">Followers are told when a Public file is added or changed. If your initiative asks for approvals, teammates must approve it first.</span>
+          </label>
+        )}
 
         <fieldset className="space-y-1">
           <legend className="text-xs font-bold">Who gets the edit link</legend>

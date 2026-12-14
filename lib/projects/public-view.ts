@@ -34,11 +34,13 @@ export function publicProjectFields(project: {
     coverImage: project.coverImage, tagline: text('tagline', 200),
     mission: text('mission', 1000), story: text('publicStory', 40000),
     surveyUrl: normalizeSurveyUrl(layout.surveyUrl) || null,
+    donateUrl: normalizeSurveyUrl(layout.donateUrl) || null,
     socialLinks: readSocialLinks(layout),
     organizer: { id: project.creator.id, name: project.creator.name || 'Initiative organizer' },
     participants: project._count.members,
   }
 }
 
+export interface PublicFile { id: string; title: string; description: string | null; section: string; kind: string; url: string }
 export interface PublicUpdate { id: string; title: string | null; excerpt: string; createdAt: string; author: string | null; image: string | null; likes: number; comments: number }
-export type PublicProject = NonNullable<ReturnType<typeof publicProjectFields>> & { ventureType?: string | null; updates?: PublicUpdate[]; liveTables?: Record<string, import('./live-tables').LiveTableView> }
+export type PublicProject = NonNullable<ReturnType<typeof publicProjectFields>> & { ventureType?: string | null; updates?: PublicUpdate[]; publicFiles?: PublicFile[]; liveTables?: Record<string, import('./live-tables').LiveTableView> }

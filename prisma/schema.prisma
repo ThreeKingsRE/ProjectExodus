@@ -168,6 +168,11 @@ model User {
   projectWaivers            ProjectPrerequisiteWaiver[] @relation("ProjectWaivers")
   projectWaiversApproved    ProjectPrerequisiteWaiver[] @relation("ProjectWaiversApproved")
   projectContributions      ProjectContribution[]       @relation("ProjectContributions")
+  projectTimelineRsvps      ProjectTimelineRsvp[]       @relation("ProjectTimelineRsvps")
+  projectPollVotes          ProjectPollVote[]           @relation("ProjectPollVotes")
+  projectChanges            ProjectChange[]             @relation("ProjectChanges")
+  projectReviews            ProjectReview[]             @relation("ProjectReviews")
+  projectVolunteerSignups   ProjectVolunteerSignup[]    @relation("ProjectVolunteerSignups")
   projectNotifications      ProjectNotification[]       @relation("ProjectNotifications")
 
   // Exodology learning progress
@@ -1304,6 +1309,10 @@ model Project {
   liveTables           ProjectLiveTable[]
   surveys              ProjectSurvey[]
   timelineItems        ProjectTimelineItem[]
+  polls                ProjectPoll[]
+  changes              ProjectChange[]
+  decisions            ProjectDecision[]
+  volunteerNeeds       ProjectVolunteerNeed[]
   invites              ProjectInvite[]
   updates              SocialPost[]
   joinRequests         ProjectJoinRequest[]
@@ -1349,6 +1358,7 @@ model ProjectFile {
 
   createdById String
   createdBy   User   @relation("ProjectFileCreator", fields: [createdById], references: [id])
+  reviews     ProjectReview[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1541,6 +1551,9 @@ model ProjectTimelineItem {
   milestoneId String? // Task or event that counts toward a milestone
   color       String?
   isPublic    Boolean               @default(false) // Shown to followers
+  joinUrl     String? // Zoom, Meet, Teams, Discord or Slack link for a meeting
+  isOpen      Boolean               @default(false) // Meeting listed on the public page; anyone signed in can RSVP
+  rsvps       ProjectTimelineRsvp[]
 
   // Imported from an .ics file
   externalUid String?
@@ -1554,6 +1567,125 @@ model ProjectTimelineItem {
   @@index([projectId, startAt])
   @@index([projectId, endAt])
   @@index([projectId, externalUid])
+}
+
+/// The public record of what changed, who changed it and why. Before and after are kept so anyone can compare.
+model ProjectChange {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation("ProjectChanges", fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // STORY, FILE, DECISION, SETTING
+  summary   String
+  reason    String?
+  before    String?  @db.Text
+  after     String?  @db.Text
+  isPublic  Boolean  @default(false) // Shown to visitors; otherwise team only
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+/// A decision the team made, with the reasoning, in the open if the owner chooses
+model ProjectDecision {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  outcome     String   @db.Text
+  rationale   String?  @db.Text
+  status      String   @default("DECIDED") // PROPOSED, DECIDED, REVERSED
+  isPublic    Boolean  @default(false)
+  createdById String
+  decidedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId, decidedAt])
+}
+
+/// A teammate's verdict on a file before it goes Public: approve, request changes, or comment
+model ProjectReview {
+  id        String      @id @default(cuid())
+  fileId    String
+  file      ProjectFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User        @relation("ProjectReviews", fields: [userId], references: [id], onDelete: Cascade)
+  verdict   String // APPROVE, CHANGES, COMMENT
+  comment   String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([fileId, userId])
+}
+
+/// A question the team puts to followers (or the team). Everyone can see the results.
+model ProjectPoll {
+  id        String           @id @default(cuid())
+  projectId String
+  project   Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  question  String
+  options   String[]
+  audience  String           @default("FOLLOWERS") // FOLLOWERS or TEAM: who may vote
+  closed    Boolean          @default(false)
+  createdById String
+  votes     ProjectPollVote[]
+  createdAt DateTime         @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model ProjectPollVote {
+  id          String      @id @default(cuid())
+  pollId      String
+  poll        ProjectPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User        @relation("ProjectPollVotes", fields: [userId], references: [id], onDelete: Cascade)
+  optionIndex Int
+  createdAt   DateTime    @default(now())
+
+  @@unique([pollId, userId])
+}
+
+/// Something the team needs help with. Signed-in people sign up; managers mark the work done.
+model ProjectVolunteerNeed {
+  id          String                   @id @default(cuid())
+  projectId   String
+  project     Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  spots       Int? // null = unlimited
+  closed      Boolean                  @default(false)
+  createdById String
+  signups     ProjectVolunteerSignup[]
+  createdAt   DateTime                 @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model ProjectVolunteerSignup {
+  id        String               @id @default(cuid())
+  needId    String
+  need      ProjectVolunteerNeed @relation(fields: [needId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User                 @relation("ProjectVolunteerSignups", fields: [userId], references: [id], onDelete: Cascade)
+  done      Boolean              @default(false)
+  createdAt DateTime             @default(now())
+
+  @@unique([needId, userId])
+}
+
+/// A signed-in person saying they will attend an open meeting
+model ProjectTimelineRsvp {
+  id        String              @id @default(cuid())
+  itemId    String
+  item      ProjectTimelineItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User                @relation("ProjectTimelineRsvps", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime            @default(now())
+
+  @@unique([itemId, userId])
+  @@index([userId, createdAt])
 }
 
 enum ProjectTimelineKind {
@@ -1623,6 +1755,8 @@ enum ProjectFileSection {
 enum ProjectFileViewAccess {
   MEMBERS // Shared with followers as well as the team
   TEAM // Contributors, moderators, admins, and owners
+  DRAFT // Owner and admins only
+  PUBLIC // Anyone, including visitors who are not signed in
 }
 
 enum ProjectFileEditAccess {
@@ -2303,6 +2437,10 @@ enum ProjectContributionType {
   SUBGROUP_CREATED
   MEMBER_MENTORED
   RESOURCE_SHARED
+  MEETING_ATTENDED
+  POLL_VOTED
+  VOLUNTEER_COMPLETED
+  DONATION_CONFIRMED
 }
 
 // ============================================

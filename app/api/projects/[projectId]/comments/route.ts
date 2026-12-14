@@ -20,7 +20,7 @@ async function itemVisibility(projectId: string, type: CommentTarget, ids: strin
   const map = new Map<string, { sharedWithFollowers: boolean }>()
   if (type === 'FILE') {
     const rows = await prisma.projectFile.findMany({ where: { projectId, id: { in: ids } }, select: { id: true, viewAccess: true } })
-    rows.forEach((r: { id: string; viewAccess: string }) => map.set(r.id, { sharedWithFollowers: r.viewAccess === "MEMBERS" }))
+    rows.forEach((r: { id: string; viewAccess: string }) => map.set(r.id, { sharedWithFollowers: r.viewAccess === "MEMBERS" || r.viewAccess === "PUBLIC" }))
   } else {
     const rows = await prisma.projectTimelineItem.findMany({ where: { projectId, id: { in: ids } }, select: { id: true, isPublic: true } })
     rows.forEach((r: { id: string; isPublic: boolean }) => map.set(r.id, { sharedWithFollowers: r.isPublic }))

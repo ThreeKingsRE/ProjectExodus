@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { parseVentureType } from '@/lib/projects/ventureType'
 import { prisma } from '@/lib/db'
+import { INITIATIVE_STARTERS } from '@/data/initiative-starters'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { projectPublication } from '@/lib/projects/public-view'
@@ -140,6 +141,23 @@ export async function POST(request: NextRequest) {
         },
       },
     })
+
+    // A starter template adds its story outline, a first poll and a few ways to help.
+    // The owner's own story, if they wrote one, is never replaced.
+    const starter = typeof body.templateId === 'string' ? INITIATIVE_STARTERS[body.templateId] : undefined
+    // Placeholder text must never appear on a public page, so the story, poll and help-wanted starters
+    // are added only when the initiative starts private. The initiative type is always applied.
+    const startsPrivate = publication.hideFromPublic === true
+    if (starter) {
+      const layout = (project.layoutConfig ?? {}) as Record<string, unknown>
+      const hasStory = typeof layout.publicStory === 'string' && layout.publicStory.trim().length > 0
+      await prisma.project.update({
+        where: { id: project.id },
+        data: { layoutConfig: { ...layout, ...(hasStory || !startsPrivate ? {} : { publicStory: starter.story }), ventureType: starter.ventureType, ventureTypeOther: starter.ventureTypeOther ?? '' } },
+      }).catch((e: unknown) => console.error('Could not apply the starter story:', e))
+      if (startsPrivate) await prisma.projectPoll.createMany({ data: starter.polls.map(p => ({ projectId: project.id, createdById: session.user.id, ...p })) }).catch((e: unknown) => console.error('Could not add starter polls:', e))
+      if (startsPrivate) await prisma.projectVolunteerNeed.createMany({ data: starter.needs.map(n => ({ projectId: project.id, createdById: session.user.id, ...n })) }).catch((e: unknown) => console.error('Could not add starter help wanted:', e))
+    }
 
     // Automatically add creator as ADMIN member
     await prisma.projectMember.create({
