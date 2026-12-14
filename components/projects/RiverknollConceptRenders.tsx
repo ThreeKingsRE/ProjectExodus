@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { RiverknollRenderLink } from './RiverknollCoverSlideshow'
 
 const renderDirectory = '/images/riverknoll-renewal'
 const refinedRenders = new Set([
@@ -7,6 +8,7 @@ const refinedRenders = new Set([
   'accessible-furnished-interior',
   'private-bedroom',
   'bathroom',
+  'accessible-bathroom-large-shower',
   'foodshare-west',
   'foodshare-community-kitchen',
   'option-one-bedroom-furnished',
@@ -38,9 +40,9 @@ const homeViews = [
   },
   {
     file: 'option-one-bedroom',
-    title: 'Option · one bedroom',
-    unfurnished: 'Empty one-bedroom apartment beside its open kitchen and living area',
-    furnished: 'One-student layout with a furnished private bedroom and open kitchen and living area',
+    title: 'Stacked one-bedroom flats',
+    unfurnished: 'Unfurnished cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
+    furnished: 'Furnished cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
   },
   {
     file: 'option-single-and-double',
@@ -88,6 +90,7 @@ const stops = [
       { file: 'accessible-furnished-interior', title: 'Accessible kitchen and living room', alt: 'Furnished open kitchen and living room in the evening with dark wood cabinets, stainless appliances, a roll-under counter section where a resident in a wheelchair pours tea, and a friend on the sofa' },
       { file: 'private-bedroom', title: 'A private bedroom', alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed with rust-colored throw, a bookshelf and a wall lamp' },
       { file: 'bathroom', title: 'Bathroom', alt: 'Bathroom with a tub and shower curtain, wood vanity with a mirror and wall lights, a night light by the floor, and a view through the mirror into the bedroom' },
+      { file: 'accessible-bathroom-large-shower', title: 'Accessible bathroom', alt: 'Bathroom with a wall-mounted sink and a wide curbless shower with grab bars and a folding seat' },
     ],
   },
   {
@@ -106,6 +109,24 @@ const stops = [
   },
 ] as const
 
+const waterFeatureNote = 'The pond and micro-hydro are on hold and are excluded from the current cost estimate.'
+
+function renderImageStem(file: string) {
+  return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+}
+
+export function riverknollGallerySlides(coverImage: string | null | undefined) {
+  return [
+    ...(coverImage ? [{ src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote }] : []),
+    ...stops.flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
+      src: `${renderImageStem(file)}.webp`,
+      title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
+      alt,
+      note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
+    }))),
+  ]
+}
+
 export function placeRiverknollRenders(paragraphs: string[]) {
   return stops.map(({ before, id }) => {
     const index = paragraphs.findIndex(paragraph => before.test(paragraph.trim()))
@@ -121,12 +142,12 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
     <section aria-labelledby={`riverknoll-tour-${id}`} className={compact ? '' : 'my-5 sm:my-6'}>
       <h3 id={`riverknoll-tour-${id}`} className={compact ? 'text-sm font-semibold leading-tight' : 'text-base font-semibold leading-tight sm:text-xl'}>{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
-      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${stop.renders.length === 3 ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
+      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
         {stop.renders.map(({ file, title, alt }, position) => {
-          const imagePath = `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+          const imagePath = renderImageStem(file)
           return (
-            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${stop.renders.length === 3 && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${id === 'homes-featured' && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+              <RiverknollRenderLink href={`${imagePath}.webp`}>
                 <Image
                   src={`${imagePath}-small.webp`}
                   unoptimized
@@ -135,14 +156,20 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                   height={512}
                   className="aspect-[3/2] h-auto w-full object-cover"
                 />
-                <span className="sr-only">Open full-size rendering</span>
-              </a>
-              <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">{title}</figcaption>
+              </RiverknollRenderLink>
+              <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">
+                {title}
+                {file === 'courtyard-rain-garden' && (
+                  <span className="mt-1 block text-xs font-normal leading-5">
+                    {waterFeatureNote}
+                  </span>
+                )}
+              </figcaption>
             </figure>
           )
         })}
       </div>
-      {id === 'arrival' && <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">AI-generated concept illustrations. Select any image to see it full size.</p>}
+      {id === 'arrival' && <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">AI-generated concept illustrations. Select any image to open the slideshow.</p>}
     </section>
   )
 }

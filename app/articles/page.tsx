@@ -36,7 +36,6 @@ import {
   Loader2,
   ScrollText,
   Flame,
-  Star,
   Leaf,
   Heart,
   GraduationCap,
@@ -48,10 +47,8 @@ import {
   Recycle,
   TreePine,
   Home,
-  Lock,
   Feather,
   ArrowUpDown,
-  UserPlus,
 } from 'lucide-react'
 import { useTimeTheme } from '@/components/providers/TimeThemeProvider'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
@@ -4288,83 +4285,6 @@ export default function ArticlesPage() {
       {/* Search, Categories, and more              */}
       {/* ========================================== */}
 
-      {/* Non-authenticated users see locked content message */}
-      {!session ? (
-        <div className="relative bg-gradient-to-b from-amber-950 via-stone-900 to-stone-950 min-h-[60vh]">
-          {/* Decorative overlay */}
-          <div className="absolute inset-0 opacity-20" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q100 45 200 50' fill='none' stroke='%23fff' stroke-width='0.3'/%3E%3Cpath d='M0 100 Q100 95 200 100' fill='none' stroke='%23fff' stroke-width='0.3'/%3E%3Cpath d='M0 150 Q100 145 200 150' fill='none' stroke='%23fff' stroke-width='0.3'/%3E%3C/svg%3E")`,
-          }} />
-
-          {/* Locked content message */}
-          <div className="relative z-10 flex flex-col items-center justify-center py-12 sm:py-20 px-4">
-            {/* Lock icon with glow */}
-            <div className="relative mb-4 sm:mb-6">
-              <div className="absolute inset-0 bg-amber-500/20 rounded-full blur-xl animate-pulse" />
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-amber-700 to-amber-900 rounded-full flex items-center justify-center shadow-2xl border-4 border-amber-600/50">
-                <Lock className="w-8 h-8 sm:w-10 sm:h-10 text-amber-200" />
-              </div>
-            </div>
-
-            {/* Title */}
-            <h2
-              className="font-bold text-amber-100 text-center mb-3"
-              style={{
-                fontFamily: 'Georgia, serif',
-                fontSize: 'clamp(1.25rem, 5vw, 1.875rem)',
-                lineHeight: 1.15,
-              }}
-            >
-              Sign in to read more
-            </h2>
-
-            {/* Description */}
-            <p
-              className="text-amber-300/80 text-center max-w-md mb-6 sm:mb-8 leading-relaxed px-2"
-              style={{ fontSize: 'clamp(0.8125rem, 2.5vw, 1rem)' }}
-            >
-              Create a free account to read every article, write your own,
-              and keep track of what you have read.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full max-w-sm sm:max-w-none sm:w-auto">
-              <Link
-                href="/auth/signup"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-sm sm:text-base rounded-xl shadow-lg transition-all transform hover:scale-105 border-2 border-amber-500/50"
-              >
-                <UserPlus className="w-4 h-4 sm:w-5 sm:h-5" />
-                Join Free
-              </Link>
-              <Link
-                href="/auth/signin"
-                className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 bg-transparent hover:bg-amber-800/30 text-amber-200 font-bold text-sm sm:text-base rounded-xl transition-all border-2 border-amber-600/50"
-              >
-                Sign In
-              </Link>
-            </div>
-
-            {/* Features preview */}
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-2xl">
-              <div className="flex flex-col items-center text-center p-4">
-                <BookOpen className="w-8 h-8 text-amber-500 mb-2" />
-                <p className="text-sm font-semibold text-amber-200">Browse All Articles</p>
-                <p className="text-xs text-amber-400/70 mt-1">Read every article</p>
-              </div>
-              <div className="flex flex-col items-center text-center p-4">
-                <PenSquare className="w-8 h-8 text-amber-500 mb-2" />
-                <p className="text-sm font-semibold text-amber-200">Write & Share</p>
-                <p className="text-xs text-amber-400/70 mt-1">Publish your own article</p>
-              </div>
-              <div className="flex flex-col items-center text-center p-4">
-                <TrendingUp className="w-8 h-8 text-amber-500 mb-2" />
-                <p className="text-sm font-semibold text-amber-200">Track Progress</p>
-                <p className="text-xs text-amber-400/70 mt-1">See what you have read</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
       <div className="relative bg-gradient-to-b from-amber-950 via-stone-900 to-amber-950">
         <div className="container mx-auto px-4 pt-10 pb-8 sm:pt-8 relative z-10 lg:px-[20%] lg:pt-8">
           <div className="max-w-6xl mx-auto">
@@ -4481,35 +4401,14 @@ export default function ArticlesPage() {
                         </div>
                       </div>
 
-                      {/* Read button - conditional for authenticated users */}
-                      {session ? (
-                        <Link href={`/articles/${article.slug}`} className="block">
-                          <button className="w-full py-3 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 hover:from-amber-600 hover:via-amber-500 hover:to-amber-600 text-white font-bold rounded-lg shadow-lg border-2 border-amber-500/40 transition-all flex items-center justify-center gap-2">
-                            <BookOpen className="w-5 h-5" />
-                            <span>Read Article Scroll</span>
-                            <ArrowRight className="w-5 h-5" />
-                          </button>
-                        </Link>
-                      ) : (
-                        <div className="space-y-2">
-                          <p className="text-center text-sm text-amber-800 italic" style={{ fontFamily: 'Georgia, serif' }}>
-                            Join to read this scroll
-                          </p>
-                          <div className="flex gap-2">
-                            <Link href="/auth/signup" className="flex-1">
-                              <button className="w-full py-2.5 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 hover:from-amber-600 hover:via-amber-500 hover:to-amber-600 text-white font-bold rounded-lg shadow-lg border-2 border-amber-500/40 transition-all flex items-center justify-center gap-2">
-                                <Star className="w-4 h-4" />
-                                <span>Join Free</span>
-                              </button>
-                            </Link>
-                            <Link href="/auth/signin" className="flex-1">
-                              <button className="w-full py-2.5 bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold rounded-lg shadow border-2 border-amber-500/40 transition-all flex items-center justify-center gap-2">
-                                <span>Sign In</span>
-                              </button>
-                            </Link>
-                          </div>
-                        </div>
-                      )}
+                      {/* Read button: open to everyone, no account needed to read */}
+                      <Link href={`/articles/${article.slug}`} className="block">
+                        <button className="w-full py-3 bg-gradient-to-r from-amber-700 via-amber-600 to-amber-700 hover:from-amber-600 hover:via-amber-500 hover:to-amber-600 text-white font-bold rounded-lg shadow-lg border-2 border-amber-500/40 transition-all flex items-center justify-center gap-2">
+                          <BookOpen className="w-5 h-5" />
+                          <span>Read Article Scroll</span>
+                          <ArrowRight className="w-5 h-5" />
+                        </button>
+                      </Link>
                     </div>
 
                     {/* Bottom scroll rod */}
@@ -4577,7 +4476,6 @@ export default function ArticlesPage() {
         {/* Bottom fade to content area */}
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[var(--background)] to-transparent" />
       </div>
-      )}
 
       {/* ========================================== */}
       {/* 75% OVERLAY PREVIEW - Scroll Unfurling    */}
@@ -4759,15 +4657,16 @@ export default function ArticlesPage() {
 
                     {/* Action buttons - brass/wood style */}
                     <div className="flex flex-col items-center gap-4">
-                      {session ? (
-                        /* Authenticated user - show read and save buttons */
-                        <div className="flex items-center justify-center gap-4">
-                          <Link href={`/articles/${previewArticle.slug}`} onClick={closePreview}>
-                            <Button className="bg-gradient-to-b from-amber-200 via-amber-300 to-amber-400 hover:from-amber-300 hover:via-amber-400 hover:to-amber-500 text-amber-950 font-bold px-8 py-3 rounded-sm shadow-lg border border-amber-600/60" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
-                              <BookOpen className="w-4 h-4 mr-2" />
-                              Read Article Scroll
-                            </Button>
-                          </Link>
+                      {/* Read is open to everyone; save shows only when signed in */}
+                      <div className="flex items-center justify-center gap-4">
+                        <Link href={`/articles/${previewArticle.slug}`} onClick={closePreview}>
+                          <Button className="bg-gradient-to-b from-amber-200 via-amber-300 to-amber-400 hover:from-amber-300 hover:via-amber-400 hover:to-amber-500 text-amber-950 font-bold px-8 py-3 rounded-sm shadow-lg border border-amber-600/60" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
+                            <BookOpen className="w-4 h-4 mr-2" />
+                            Read Article Scroll
+                          </Button>
+                        </Link>
+                        {/* Saving needs an account; reading does not */}
+                        {session && (
                           <button
                             onClick={(e) => {
                               e.stopPropagation()
@@ -4781,28 +4680,8 @@ export default function ArticlesPage() {
                           >
                             <Bookmark className={`w-5 h-5 ${savedArticles.includes(previewArticle.id) ? 'fill-current' : ''}`} />
                           </button>
-                        </div>
-                      ) : (
-                        /* Non-authenticated user - show sign-up CTA */
-                        <div className="text-center">
-                          <p className="text-sm text-black mb-3 italic" style={{ fontFamily: 'Georgia, serif', color: '#000' }}>
-                            Join our community to unlock this scroll
-                          </p>
-                          <div className="flex items-center justify-center gap-3">
-                            <Link href="/auth/signup" onClick={closePreview}>
-                              <Button className="bg-gradient-to-b from-amber-200 via-amber-300 to-amber-400 hover:from-amber-300 hover:via-amber-400 hover:to-amber-500 text-amber-950 font-bold px-6 py-3 rounded-sm shadow-lg border border-amber-600/60" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
-                                <Star className="w-4 h-4 mr-2" />
-                                Join Free
-                              </Button>
-                            </Link>
-                            <Link href="/auth/signin" onClick={closePreview}>
-                              <Button variant="outline" className="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-6 py-3 rounded-sm shadow-md border-2 border-amber-600/50" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.05em' }}>
-                                Sign In
-                              </Button>
-                            </Link>
-                          </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

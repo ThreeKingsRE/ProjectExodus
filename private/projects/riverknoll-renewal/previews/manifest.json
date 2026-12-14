@@ -1,13 +1,22 @@
 {
   "items": [
     {
+      "id": "pitch-v31",
+      "title": "Pitch deck v31 (latest): the 497 bed plan, told as a story",
+      "group": "Pitch decks",
+      "kind": "pages",
+      "pages": 17,
+      "summary": "A brand-new pitch built on the current 497 bed plan (model v25): 271 homes (176 two-story two-bedroom townhouses, 50 single-level accessible homes, 45 one-bedroom flats), about $71.6M all in (range $68.2M to $76.8M), $144k a bed, about $97k a bed to build, $243 a sq ft to build and about $422 all in. With System 3E on the load-bearing outside and party walls: $70.8M to $77.8M, depending on the block price. Rent at today's levels carries about $24.5M; about $47.0M needs RIT, alumni, gifts or grants. Every tenants' demand met, FoodShare West's permanent home, step-free doors, pilot fall 2029, last homes fall 2031. Screening estimates, not bids.",
+      "current": true
+    },
+    {
       "id": "pitch-v30",
-      "title": "Pitch deck v30 (latest): the tenants' demands built in",
+      "title": "Pitch deck v30",
       "group": "Pitch decks",
       "kind": "pages",
       "pages": 34,
-      "summary": "Latest pitch deck. It was built on the earlier, larger plan (model v24.5), not the current 497 bed plan in model v25; a 497 bed deck is still to come. Matches model v24.5: about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. New slide 21: meeting all 7 demands costs about $2.0M ($3.2M high), current tenants stay to May 2028, the 2026 to 2027 rate is kept until each tenant graduates, and the pilot still opens fall 2029.",
-      "current": true
+      "summary": "Built on the earlier, larger plan (model v24.5): about $173M for 744 beds with every demand of the Riverknoll tenants met, $232k a bed, $288 a sq ft for the buildings and $572 all in. Slide 21: meeting all 7 demands costs about $2.0M ($3.2M high). Replaced by v31.",
+      "current": false
     },
     {
       "id": "pitch-v29",
@@ -110,11 +119,11 @@
     },
     {
       "id": "feasibility-v25",
-      "title": "Feasibility model v25 (current): 497 beds, every cost on its own line",
+      "title": "Financial Model v25 (current): 497 beds, every cost on its own line",
       "group": "Feasibility models",
       "kind": "sheets",
       "source": "models/feasibility-v25.json",
-      "summary": "Dec 10 2026. Rebuilt from scratch at 497 beds, the count RIT planned to keep in its 2019 filing: 271 homes (45 one bedroom, 176 two bedroom and 50 accessible single level), timber frame, metal roofs, all electric, every row slab on grade. About $71.6M all in ($68.2M to $76.8M), $144,112 a bed; construction alone about $97k a bed, in line with the Lodge and APEX. Rents carry about $24.5M (34%). Tabs: Summary, Itemized Expenses, Case studies, Walls compare, Takeoff, Inputs, Notes.",
+      "summary": "Dec 10 2026. Rebuilt from scratch at 497 beds, the count RIT planned to keep in its 2019 filing: 271 homes (45 one bedroom, 176 two bedroom and 50 accessible single level two bedroom homes), metal roofs, all electric, every row slab on grade. The plan is a hybrid: System 3E perlite blocks only on the load bearing outside walls and the shared walls between homes, where fire safety matters most, and timber for every other wall and the upper floors. This workbook still prices an all timber base: about $71.6M all in ($68.2M to $76.8M), $144,112 a bed; construction alone about $97k a bed, in line with the Lodge and APEX. With the System 3E walls the total lands between $70.8M and $77.8M depending on the block price, which still needs a quote (see pitch deck v31). Rents carry about $24.5M (34%). Tabs: Summary, Itemized Expenses, Case studies, Walls compare, Takeoff, Inputs, Notes.",
       "current": true
     },
     {
@@ -154,11 +163,11 @@
       "current": false
     },
     {
-      "id": "feasibility-v24.2-wood frame",
+      "id": "feasibility-v24.2-wood-frame",
       "title": "Feasibility model v24.2, wood frame plan (for comparison)",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.2-wood frame.json",
+      "source": "models/feasibility-v24.2-wood-frame.json",
       "summary": "The same model with 2x6 wood frame walls plus R5 outside insulation (needed for NY's energy code) and wood floor joists: $168,105,079, $225,948 a bed, $285 a sq ft to build, $557 all in.",
       "current": false
     },
@@ -172,11 +181,11 @@
       "current": false
     },
     {
-      "id": "feasibility-v24.1-wood frame",
+      "id": "feasibility-v24.1-wood-frame",
       "title": "Feasibility model v24.1, wood frame plan",
       "group": "Feasibility models",
       "kind": "sheets",
-      "source": "models/feasibility-v24.1-wood frame.json",
+      "source": "models/feasibility-v24.1-wood-frame.json",
       "summary": "Wood frame comparison without outside wall insulation: $167,578,545, $225,240 a bed. Replaced by the v24.2 wood frame plan, which meets NY's energy code.",
       "current": false
     },
@@ -381,7 +390,7 @@
     {
       "id": "wall-comparison-v1",
       "title": "Walls compared: System 3E, wood stick, prefab panels v1",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-comparison-v1.json",
       "summary": "Earlier, larger plan, archived and superseded by model v25 (497 beds). Nov 26 2026. Exterior walls alone, line by line per sq ft of wall (blocks or framing, shipping, tariff, install, insulation, finish), per bed and for the project, with payback and 50 year totals; then the whole building with timber floors. Replaces the payback figures in life cycle v2.",
@@ -390,7 +399,7 @@
     {
       "id": "wall-lifecycle-v2",
       "title": "System 3E vs wood frame, 30 and 50 year life cycle v2",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-lifecycle-v2.json",
       "summary": "Blocks at the maker's speed, wood with advanced framing: System 3E walls cost about $2,600 a bed more, save about $133 a bed a year and pay back in about year 28.",
@@ -399,7 +408,7 @@
     {
       "id": "wall-lifecycle-v1",
       "title": "System 3E vs wood frame life cycle v1",
-      "group": "System 3E vs wood frame",
+      "group": "System 3E vs wood-frame",
       "kind": "sheets",
       "source": "models/wall-lifecycle-v1.json",
       "summary": "First run, at ordinary block laying speed and without advanced framing on the wood side. Replaced by v2.",

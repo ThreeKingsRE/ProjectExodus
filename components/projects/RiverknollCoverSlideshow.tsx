@@ -1,0 +1,149 @@
+'use client'
+
+import Image from 'next/image'
+import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
+import { createContext, useContext, useId, useRef, useState } from 'react'
+import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
+
+type Slide = { src: string; title: string; alt: string; note?: string }
+
+const OpenGallery = createContext<((src: string, opener: HTMLElement) => boolean) | null>(null)
+
+const controlClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+
+export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: string; count: number }) {
+  const openGallery = useContext(OpenGallery)
+
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-label={`View all ${count} Riverknoll renders`}
+      onClick={event => openGallery?.(coverImage, event.currentTarget)}
+      className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
+    >
+      <Image
+        src={coverImage}
+        alt=""
+        width={1536}
+        height={1024}
+        unoptimized
+        className="aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover"
+      />
+      <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
+        <Images size={16} aria-hidden="true" /> View {count} renders
+      </span>
+    </button>
+  )
+}
+
+export function RiverknollRenderLink({ href, children }: { href: string; children: ReactNode }) {
+  const openGallery = useContext(OpenGallery)
+
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (openGallery?.(href, event.currentTarget)) event.preventDefault()
+  }
+
+  return (
+    <a
+      href={href}
+      aria-haspopup={openGallery ? 'dialog' : undefined}
+      onClick={handleClick}
+      className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+    >
+      {children}
+    </a>
+  )
+}
+
+export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[]; children: ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const opener = useRef<HTMLElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const titleId = useId()
+  const [index, setIndex] = useState<number | null>(null)
+  const current = index === null ? null : slides[index]
+
+  function openGallery(src: string, clicked: HTMLElement) {
+    const element = dialog.current
+    const start = slides.findIndex(slide => slide.src === src)
+    if (!element || element.open || start < 0) return false
+    opener.current = clicked
+    setIndex(start)
+    element.showModal()
+    closeButton.current?.focus()
+    return true
+  }
+
+  function closeGallery() {
+    dialog.current?.close()
+  }
+
+  function moveSlide(offset: number) {
+    setIndex(previous => previous === null ? null : (previous + offset + slides.length) % slides.length)
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    moveSlide(event.key === 'ArrowLeft' ? -1 : 1)
+  }
+
+  function closeOnBackdrop(event: MouseEvent<HTMLElement>) {
+    if (event.target === event.currentTarget) closeGallery()
+  }
+
+  return (
+    <OpenGallery.Provider value={openGallery}>
+      {children}
+      <dialog
+        ref={dialog}
+        aria-labelledby={titleId}
+        onKeyDown={handleKeys}
+        onClick={closeOnBackdrop}
+        onClose={() => {
+          setIndex(null)
+          opener.current?.focus()
+        }}
+        className="m-auto max-h-[94dvh] w-[96vw] max-w-6xl overflow-y-auto rounded-2xl border border-white/15 bg-neutral-950 p-0 text-white shadow-2xl backdrop:bg-black/80"
+      >
+        <header className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5">
+          <h2 id={titleId} className="text-base font-semibold">Riverknoll concept renders</h2>
+          <button ref={closeButton} type="button" aria-label="Close slideshow" className={controlClass} onClick={closeGallery}>
+            <X size={21} aria-hidden="true" />
+          </button>
+        </header>
+        {current && (
+          <div className="flex min-h-32 items-center justify-center bg-black" onClick={closeOnBackdrop}>
+            <Image
+              key={current.src}
+              src={current.src}
+              alt={current.alt}
+              width={1536}
+              height={1024}
+              unoptimized
+              loading="eager"
+              className="max-h-[68dvh] max-w-full h-auto w-auto object-contain"
+            />
+          </div>
+        )}
+        {current && index !== null && (
+          <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5 sm:py-3">
+            <button type="button" aria-label="Previous render" className={controlClass} onClick={() => moveSlide(-1)}>
+              <ChevronLeft size={24} aria-hidden="true" />
+            </button>
+            <div aria-live="polite" aria-atomic="true" className="min-w-0 text-center">
+              <p className="text-sm font-semibold">{current.title}</p>
+              <p className="mt-0.5 text-xs text-neutral-300">{index + 1} of {slides.length}</p>
+              {current.note && <p className="mt-1 text-xs leading-4 text-neutral-300">{current.note}</p>}
+            </div>
+            <button type="button" aria-label="Next render" className={controlClass} onClick={() => moveSlide(1)}>
+              <ChevronRight size={24} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </dialog>
+    </OpenGallery.Provider>
+  )
+}
