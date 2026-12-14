@@ -3,6 +3,7 @@ import { after } from 'next/server'
 import { prisma } from '@/lib/db'
 import { sendEmail, siteUrl } from '@/lib/email/send'
 import { buildNotifyEmail, cleanLine, inAudience, type Audience, type NotifyKind } from './notify-email'
+import { wantsEmail } from './email-prefs'
 
 const MAX_RECIPIENTS = 200
 
@@ -43,9 +44,9 @@ export function notifyInitiative(input: NotifyInput): void {
     try {
       const project = await prisma.project.findUnique({ where: { id: input.projectId }, select: { id: true, name: true, slug: true } })
       if (!project) return
-      const members: { userId: string; role: string; emailMuted: boolean; user: { email: string | null } | null }[] = await prisma.projectMember.findMany({
+      const members: { userId: string; role: string; emailMuted: boolean; emailPrefs: unknown; user: { email: string | null; notificationPreferences: unknown } | null }[] = await prisma.projectMember.findMany({
         where: { projectId: input.projectId, userId: { not: input.actorId } },
-        select: { userId: true, role: true, emailMuted: true, user: { select: { email: true } } },
+        select: { userId: true, role: true, emailMuted: true, emailPrefs: true, user: { select: { email: true, notificationPreferences: true } } },
         take: 1000,
       })
       const people = members.filter(m => inAudience(input.audience, m.role)).slice(0, MAX_RECIPIENTS)
@@ -56,7 +57,7 @@ export function notifyInitiative(input: NotifyInput): void {
       })
       const base = siteUrl()
       const link = `${base}/community/projects/${encodeURIComponent(project.slug)}${input.anchor ?? ''}`
-      const emailable = people.filter(m => !m.emailMuted && m.user?.email)
+      const emailable = people.filter(m => m.user?.email && wantsEmail(input.kind, m, m.user.notificationPreferences))
       // A few at a time, so a big initiative does not open hundreds of connections at once.
       for (let i = 0; i < emailable.length; i += 10) {
         await Promise.allSettled(emailable.slice(i, i + 10).map(m => {

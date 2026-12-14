@@ -1,0 +1,35 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+const m = await import('../lib/projects/email-prefs.ts')
+const { readPrefs, parsePrefsUpdate, accountEmailOn, wantsEmail, emailTypeFor } = m.default || m
+
+test('everything is on until someone switches it off', () => {
+  assert.deepEqual(readPrefs(null), { meetings: true, polls: true, helpWanted: true, volunteers: true })
+  assert.deepEqual(readPrefs({ polls: false, junk: 1 }), { meetings: true, polls: false, helpWanted: true, volunteers: true })
+  assert.equal(readPrefs('nonsense').meetings, true)
+})
+
+test('updates keep only known switches and reject bad values', () => {
+  assert.deepEqual(parsePrefsUpdate({ polls: false, evil: true }), { polls: false })
+  assert.equal(parsePrefsUpdate({ polls: 'no' }), null)
+  assert.equal(parsePrefsUpdate(null), null)
+  assert.deepEqual(parsePrefsUpdate({}), {})
+})
+
+test('each kind of email maps to its own switch', () => {
+  assert.equal(emailTypeFor('MEETING'), 'meetings')
+  assert.equal(emailTypeFor('POLL'), 'polls')
+  assert.equal(emailTypeFor('HELP_WANTED'), 'helpWanted')
+  assert.equal(emailTypeFor('VOLUNTEER_SIGNUP'), 'volunteers')
+})
+
+test('the account-wide switch, the initiative mute and the kind switch all apply', () => {
+  const member = { emailMuted: false, emailPrefs: null }
+  assert.equal(wantsEmail('POLL', member, null), true)
+  assert.equal(wantsEmail('POLL', member, { email: true }), true)
+  assert.equal(wantsEmail('POLL', member, { email: false }), false)
+  assert.equal(accountEmailOn({ newsletter: false }), true)
+  assert.equal(wantsEmail('POLL', { ...member, emailMuted: true }, null), false)
+  assert.equal(wantsEmail('POLL', { ...member, emailPrefs: { polls: false } }, null), false)
+  assert.equal(wantsEmail('MEETING', { ...member, emailPrefs: { polls: false } }, null), true)
+})
