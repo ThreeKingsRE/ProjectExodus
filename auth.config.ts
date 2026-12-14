@@ -44,7 +44,7 @@ export const authConfig = {
       }
       return session
     },
-    authorized({ auth, request: { nextUrl } }) {
+    authorized({ auth, request: { nextUrl, method } }) {
       const isLoggedIn = !!auth?.user
       const isOnAdmin = nextUrl.pathname.startsWith('/admin')
       const isOnAuth = nextUrl.pathname.startsWith('/auth')
@@ -85,6 +85,17 @@ export const authConfig = {
       if (/^\/community\/projects\/[^/]+\/preview\/[^/]+(\/[^/]+)?$/.test(pathname)) return true
       // Survey pages check the survey's own audience (members, signed in, or anyone).
       if (/^\/community\/projects\/[^/]+\/surveys\/[^/]+$/.test(pathname)) return true
+
+      // Read-only data behind the public initiative page. Each route checks that the initiative
+      // is public (or that the caller is a member) before it returns anything, so a signed-out
+      // visitor sees only what the owner chose to share. Writes and everything else stay gated.
+      if (method === 'GET' || method === 'HEAD') {
+        if (/^\/api\/projects\/[^/]+\/(meetings|polls|volunteers|decisions|changes)$/.test(pathname)) return true
+        // The anonymous calendar file of an open meeting, and the one-click "stop these emails" link
+        // (it carries its own signed token).
+        if (/^\/api\/projects\/[^/]+\/timeline\/[^/]+\/ics$/.test(pathname)) return true
+        if (/^\/api\/projects\/[^/]+\/unsubscribe$/.test(pathname)) return true
+      }
 
       // API callers receive a clear denial, never a sign-in HTML response.
       if (!isLoggedIn && pathname.startsWith('/api/')) {
