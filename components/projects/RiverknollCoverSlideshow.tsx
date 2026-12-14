@@ -26,14 +26,13 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
   const current = slides[index] ?? { src: coverImage, title: 'Riverknoll courtyard' }
   const canStep = slides.length > 1
 
+  // Renders to keep mounted: everything visited, plus the next and previous.
+  const [visited, setVisited] = useState<number[]>([])
+  const seen = new Set<number>(visited)
+  if (canStep) for (const offset of [1, -1]) seen.add((index + offset + slides.length) % slides.length)
   useEffect(() => {
-    // Load the neighbouring renders ahead of time so each step shows at once.
-    if (!canStep) return
-    for (const offset of [1, -1]) {
-      const image = new window.Image()
-      image.src = slides[(index + offset + slides.length) % slides.length].src
-    }
-  }, [index, slides, canStep])
+    setVisited(previous => (previous.includes(index) ? previous : [...previous, index]))
+  }, [index])
 
   function step(offset: number) {
     setIndex(previous => (previous + offset + slides.length) % slides.length)
@@ -72,15 +71,25 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         }}
         className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <Image
-          key={current.src}
-          src={current.src}
-          alt=""
-          width={1536}
-          height={1024}
-          unoptimized
-          className="aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover"
-        />
+        {/* Every render already seen (plus the next and previous) stays mounted and the
+            current one fades in over the rest, so stepping never flashes blank. The whole
+            picture is shown (contain), never cropped. */}
+        <span className="relative block aspect-[3/2] max-h-[44vh] w-full overflow-hidden rounded-2xl bg-neutral-900">
+          {slides.length > 0 ? slides.map((slide, i) => (seen.has(i) || i === index) && (
+            <Image
+              key={slide.src}
+              src={slide.src}
+              alt=""
+              width={1536}
+              height={1024}
+              unoptimized
+              loading="eager"
+              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${i === index ? 'opacity-100' : 'opacity-0'}`}
+            />
+          )) : (
+            <Image src={coverImage} alt="" width={1536} height={1024} unoptimized className="absolute inset-0 h-full w-full object-contain" />
+          )}
+        </span>
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
           <Images size={16} aria-hidden="true" /> View {count} renders
         </span>
