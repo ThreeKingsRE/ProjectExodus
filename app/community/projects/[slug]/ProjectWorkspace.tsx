@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
-import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
+import { TeamWidget } from '@/components/projects/people/TeamWidget'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
 import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
 import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
@@ -209,19 +209,6 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const [editedTagline, setEditedTagline] = useState('')
   const [editedMission, setEditedMission] = useState('')
   const [isSaving, setIsSaving] = useState(false)
-
-  // New: Sidebar and live features state
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
-  // Below lg the team network sits under the content; start it closed on phones
-  const [isPhone, setIsPhone] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 1023px)')
-    const sync = () => setIsPhone(mq.matches)
-    sync()
-    if (mq.matches) setIsSidebarCollapsed(true)
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
 
   // Tabs: keep the chosen tab visible in the scrolling row, and on phones bring
   // the tab's content up (the header can be taller than the screen)
@@ -1078,48 +1065,17 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
               <div className="flex flex-col lg:flex-row gap-6">
                 {/* Collapsible Sidebar - Team Graph */}
                 {isMember && (
-                  <div className={`order-last lg:order-first w-full min-w-0 transition-all duration-300 ${isSidebarCollapsed ? 'lg:w-12' : 'lg:w-80'} lg:flex-shrink-0`}>
-                    <Card className="border-2 border-theme-primary lg:sticky lg:top-20 h-fit">
-                      <CardHeader className="pb-3">
-                        <div className="flex items-center justify-between">
-                          {(!isSidebarCollapsed || isPhone) && (
-                            <h2 style={{ fontSize: '0.875rem', lineHeight: '1.25rem' }} className="text-sm font-black tracking-wide flex items-center gap-2">
-                              <Network className="w-4 h-4" />
-                              TEAM NETWORK
-                            </h2>
-                          )}
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-                            className="p-1 h-8 w-8"
-                          >
-                            {isPhone ? <ChevronRight className={`w-4 h-4 transition-transform ${isSidebarCollapsed ? '' : 'rotate-90'}`} /> : isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-                          </Button>
-                        </div>
-                      </CardHeader>
-                      {!isSidebarCollapsed && (
-                        <CardContent className="pt-0">
-                          <div className="h-80 sm:h-96 w-full overflow-hidden rounded-lg">
-                            <TeamCollaborationVisualization
-                              projectId={project.id}
-                              projectName={project.name}
-                              members={project.members?.map((m: any) => ({
-                                id: m.id,
-                                userId: m.userId,
-                                name: m.user.name || 'Anonymous',
-                                image: m.user.image,
-                                role: m.role,
-                                isCreator: m.userId === project.creatorId,
-                                messageCount: messages.filter((msg: any) => msg.userId === m.userId).length,
-                              })) || []}
-                              currentUserId={session?.user?.id || null}
-                              messages={messages}
-                            />
-                          </div>
-                        </CardContent>
-                      )}
-                    </Card>
+                  <div className={`order-last lg:order-first w-full min-w-0 lg:w-80 lg:flex-shrink-0`}>
+                    <div className="lg:sticky lg:top-20 h-fit">
+                      <TeamWidget
+                        projectId={project.id}
+                        members={project.members || []}
+                        creatorId={project.creatorId}
+                        viewer={{ userId: session?.user?.id ?? null, isCreator, role: userMembership?.role ?? null }}
+                        canEdit={isCreator || userMembership?.role === 'ADMIN' || userMembership?.role === 'OWNER'}
+                        onOpenSettings={isCreator ? () => setActiveTab('settings') : undefined}
+                      />
+                    </div>
                   </div>
                 )}
 

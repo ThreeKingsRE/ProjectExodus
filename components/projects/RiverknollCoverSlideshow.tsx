@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
-import { createContext, useContext, useEffect, useId, useRef, useState } from 'react'
+import { createContext, useContext, useId, useRef, useState } from 'react'
 import type { KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
 
 type Slide = { src: string; title: string; alt: string; note?: string }
@@ -17,6 +17,43 @@ const controlClass = 'inline-flex size-11 shrink-0 items-center justify-center r
 // through them in place. Clicking the picture opens the full viewer at that render.
 const coverArrowClass = 'absolute top-1/2 z-10 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-neutral-950/75 text-white shadow-lg transition-opacity duration-200 hover:bg-neutral-950/90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:size-11 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100'
 
+// One stage for both the cover and the full-screen viewer. Pictures sit side by side and
+// the row slides, so stepping is a smooth swipe. The stage never changes size, only the
+// pictures move inside it. The next and previous renders (and any already seen) stay
+// mounted so nothing flashes blank. Every picture is shown whole (contain), never cropped.
+function SlideStage({ slides, index, labelled = false, className }: { slides: Slide[]; index: number; labelled?: boolean; className: string }) {
+  const n = slides.length
+  const [visited, setVisited] = useState<number[]>([])
+  if (!visited.includes(index)) setVisited([...visited, index])
+  const mounted = new Set<number>([index, ...visited])
+  if (n > 1) for (const offset of [1, -1]) mounted.add((index + offset + n) % n)
+  return (
+    <div className={`relative overflow-hidden bg-neutral-900 ${className}`}>
+      {slides.map((slide, i) => {
+        if (!mounted.has(i)) return null
+        let d = (i - index + n) % n
+        if (d > n / 2) d -= n
+        const current = d === 0
+        return (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={labelled && current ? slide.alt : ''}
+            aria-hidden={current ? undefined : true}
+            width={1536}
+            height={1024}
+            unoptimized
+            loading="eager"
+            draggable={false}
+            style={{ transform: `translateX(${Math.max(-1, Math.min(1, d)) * 100}%)` }}
+            className={`absolute inset-0 h-full w-full select-none object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${Math.abs(d) <= 1 ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
 export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: string; count: number }) {
   const openGallery = useContext(OpenGallery)
   const slides = useContext(GallerySlides)
@@ -25,14 +62,6 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
   const swiped = useRef(false)
   const current = slides[index] ?? { src: coverImage, title: 'Riverknoll courtyard' }
   const canStep = slides.length > 1
-
-  // Renders to keep mounted: everything visited, plus the next and previous.
-  const [visited, setVisited] = useState<number[]>([])
-  const seen = new Set<number>(visited)
-  if (canStep) for (const offset of [1, -1]) seen.add((index + offset + slides.length) % slides.length)
-  useEffect(() => {
-    setVisited(previous => (previous.includes(index) ? previous : [...previous, index]))
-  }, [index])
 
   function step(offset: number) {
     setIndex(previous => (previous + offset + slides.length) % slides.length)
@@ -71,25 +100,7 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         }}
         className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        {/* Every render already seen (plus the next and previous) stays mounted and the
-            current one fades in over the rest, so stepping never flashes blank. The whole
-            picture is shown (contain), never cropped. */}
-        <span className="relative block aspect-[3/2] max-h-[44vh] w-full overflow-hidden rounded-2xl bg-neutral-900">
-          {slides.length > 0 ? slides.map((slide, i) => (seen.has(i) || i === index) && (
-            <Image
-              key={slide.src}
-              src={slide.src}
-              alt=""
-              width={1536}
-              height={1024}
-              unoptimized
-              loading="eager"
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${i === index ? 'opacity-100' : 'opacity-0'}`}
-            />
-          )) : (
-            <Image src={coverImage} alt="" width={1536} height={1024} unoptimized className="absolute inset-0 h-full w-full object-contain" />
-          )}
-        </span>
+        <SlideStage slides={slides.length > 0 ? slides : [{ src: coverImage, title: current.title, alt: '' }]} index={slides.length > 0 ? index : 0} className="aspect-[3/2] max-h-[62vh] w-full rounded-2xl" />
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
           <Images size={16} aria-hidden="true" /> View {count} renders
         </span>
@@ -137,6 +148,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
+  const swipeStart = useRef<number | null>(null)
   const titleId = useId()
   const [index, setIndex] = useState<number | null>(null)
   const current = index === null ? null : slides[index]
@@ -182,30 +194,27 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
           setIndex(null)
           opener.current?.focus()
         }}
-        className="m-auto max-h-[94dvh] w-[96vw] max-w-6xl overflow-y-auto rounded-2xl border border-white/15 bg-neutral-950 p-0 text-white shadow-2xl backdrop:bg-black/80"
+        className="m-auto max-h-[94dvh] w-[96vw] max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-neutral-950 p-0 text-white shadow-2xl backdrop:bg-black/80 open:flex"
       >
-        <header className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5">
+        <header className="flex shrink-0 items-center justify-between gap-3 px-3 py-2 sm:px-5">
           <h2 id={titleId} className="text-base font-semibold">Riverknoll concept renders</h2>
           <button ref={closeButton} type="button" aria-label="Close slideshow" className={controlClass} onClick={closeGallery}>
             <X size={21} aria-hidden="true" />
           </button>
         </header>
-        {current && (
-          <div className="flex min-h-32 items-center justify-center bg-black" onClick={closeOnBackdrop}>
-            <Image
-              key={current.src}
-              src={current.src}
-              alt={current.alt}
-              width={1536}
-              height={1024}
-              unoptimized
-              loading="eager"
-              className="max-h-[68dvh] max-w-full h-auto w-auto object-contain"
-            />
+        {current && index !== null && (
+          <div className="shrink-0 touch-pan-y" onClick={closeOnBackdrop} onTouchStart={event => { swipeStart.current = event.touches[0].clientX }} onTouchEnd={event => {
+            const start = swipeStart.current
+            swipeStart.current = null
+            if (start === null) return
+            const dx = event.changedTouches[0].clientX - start
+            if (Math.abs(dx) > 50) moveSlide(dx < 0 ? 1 : -1)
+          }}>
+            <SlideStage slides={slides} index={index} labelled className="aspect-[3/2] max-h-[70dvh] w-full" />
           </div>
         )}
         {current && index !== null && (
-          <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-5 sm:py-3">
+          <div className="flex min-h-24 shrink-0 items-center justify-between gap-3 px-3 py-2 sm:px-5 sm:py-3">
             <button type="button" aria-label="Previous render" className={controlClass} onClick={() => moveSlide(-1)}>
               <ChevronLeft size={24} aria-hidden="true" />
             </button>

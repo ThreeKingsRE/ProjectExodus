@@ -136,15 +136,39 @@ function renderImageStem(file: string) {
   return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}${revisedRenders.has(file) ? '-20261214' : ''}`
 }
 
+// Best pictures first: the flip-through opens with the strongest exteriors and rooms,
+// then follows the story order for everything else.
+const galleryPriority = [
+  'courtyard-rain-garden',
+  'accessible-front-door',
+  'accessible-furnished-interior',
+  'townhouse-kitchen-living-furnished',
+  'foodshare-community-kitchen',
+  'private-bedroom',
+  'courtyard-site-plan',
+  'foodshare-west',
+  'townhouse-cutaway-furnished',
+  'accessible-bathroom-large-shower',
+]
+
 export function riverknollGallerySlides(coverImage: string | null | undefined) {
-  return [
-    ...(coverImage ? [{ src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote }] : []),
-    ...stops.flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
+  const rank = (file: string) => {
+    const at = galleryPriority.indexOf(file)
+    return at === -1 ? galleryPriority.length : at
+  }
+  const rest = stops
+    .flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
+      file,
       src: `${renderImageStem(file)}.webp`,
       title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
       alt,
       note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
-    }))),
+    })))
+    .sort((a, b) => rank(a.file) - rank(b.file)) // stable: unranked keep story order
+    .map(({ src, title, alt, note }) => ({ src, title, alt, note }))
+  return [
+    ...(coverImage ? [{ src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote }] : []),
+    ...rest,
   ]
 }
 
@@ -175,7 +199,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                   alt={alt}
                   width={768}
                   height={512}
-                  className="aspect-[3/2] h-auto w-full object-cover"
+                  className="aspect-[3/2] h-auto w-full bg-neutral-900/90 object-contain"
                 />
               </RiverknollRenderLink>
               <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">
