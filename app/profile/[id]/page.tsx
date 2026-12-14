@@ -34,6 +34,8 @@ import {
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
 import { loadProfile } from '@/lib/profile/loadProfile'
+import { loadProfileInvolvement } from '@/lib/profile/involvement'
+import { InvolvementCard } from '@/components/profile/InvolvementCard'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
 
@@ -103,6 +105,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
   const { id } = await params
   const session = await auth()
   const { user, isOwnProfile } = await loadProfile(id, session?.user?.id)
+  const involvement = user ? await loadProfileInvolvement((user as { id: string }).id, isOwnProfile).catch(() => null) : null
   if (!user) notFound()
 
   const { articles, projects } = await getRecentActivity(user.id as string)
@@ -477,6 +480,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 </CardContent>
               </Card>
             )}
+
+            {involvement && <InvolvementCard data={involvement} isOwnProfile={isOwnProfile} />}
 
             {expertise.length > 0 && (
               <EndorsementsWidget userId={u.id as string} isOwnProfile={isOwnProfile} />
