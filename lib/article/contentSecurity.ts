@@ -17,18 +17,26 @@ export const CONTENT_LIMITS = {
   // Character limits
   MAX_TITLE_LENGTH: 200,
   MAX_EXCERPT_LENGTH: 500,
-  MAX_CONTENT_LENGTH: 5000000,  // ~5MB of text (supports long papers with embedded image links)
+  // ~4 million characters, about 600,000 words. Kept under Vercel's 4.5MB
+  // request-body cap so a saved article always fits in one request.
+  MAX_CONTENT_LENGTH: 4_000_000,
+  // Largest JSON body the browser sends when saving (Vercel rejects > 4.5MB).
+  MAX_SAVE_REQUEST_BYTES: 4_300_000,
   MAX_REFERENCE_TITLE: 300,
   MAX_REFERENCE_URL: 2000,
-  MAX_REFERENCES: 100,
+  // Long papers easily carry 100+ footnotes plus a works-cited list
+  MAX_REFERENCES: 500,
 
   // File upload limits
   MAX_TEXT_FILE_SIZE: 10 * 1024 * 1024,   // 10MB for .txt/.md/.rtf/.html/.tex
   MAX_PDF_FILE_SIZE: 20 * 1024 * 1024,    // 20MB for .pdf
   MAX_DOCX_FILE_SIZE: 20 * 1024 * 1024,   // 20MB for .docx
 
-  // Chunked upload threshold — files above this use chunked upload
-  CHUNKED_UPLOAD_THRESHOLD: 4 * 1024 * 1024, // 4MB
+  // Files above this size are sent in pieces. Vercel rejects any single
+  // request over 4.5MB, so both the threshold and the piece size stay
+  // safely under that (multipart form overhead included).
+  CHUNKED_UPLOAD_THRESHOLD: 3.5 * 1024 * 1024,
+  UPLOAD_CHUNK_SIZE: 3.5 * 1024 * 1024,
 
   // Rate limiting hints (implement in API)
   MAX_ARTICLES_PER_DAY: 10,
@@ -267,15 +275,33 @@ export interface ValidationResult {
 function containsDangerousPatterns(content: string): string[] {
   const found: string[] = []
 
+  // Script can only run from markup (a tag or one of its attributes), so
+  // only markup is checked. Checking the prose too blocked whole essays
+  // for ordinary sentences such as "the expression (a + b)" or a paper
+  // that mentions "javascript:" links.
+  const markup = extractMarkup(content)
+
   for (const pattern of DANGEROUS_PATTERNS) {
-    if (pattern.test(content)) {
+    pattern.lastIndex = 0
+    const target = pattern.source === '\\x00' ? content : markup
+    if (pattern.test(target)) {
       found.push(`Dangerous pattern detected: ${pattern.source.slice(0, 30)}...`)
-      // Reset lastIndex for global patterns
-      pattern.lastIndex = 0
     }
+    pattern.lastIndex = 0
   }
 
   return found
+}
+
+/**
+ * Every tag-like piece of markup in the content: real tags (<a ...>,
+ * </p>), processing instructions (<?php), server templates (<% %>) and
+ * comments. A "<" that is followed by a digit or a space ("rose <5%",
+ * "a < b") is prose, not markup, and is left out.
+ */
+function extractMarkup(content: string): string {
+  const pieces = content.match(/<(?:[a-zA-Z/!?%])[^>]*>?/g)
+  return pieces ? pieces.join('\n') : ''
 }
 
 /**

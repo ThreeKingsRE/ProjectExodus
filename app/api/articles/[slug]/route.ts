@@ -3,17 +3,13 @@ import { prisma } from '@/lib/db'
 import { revalidateArticle } from '@/lib/articles/revalidate'
 import { auth } from '@/auth'
 import { loadArticle, shapeArticle } from '@/lib/articles/load-article'
-import { sanitizeHtml, isValidUrl } from '@/lib/article/contentSecurity'
-import {
-  resolveArticleContent,
-  isCloudStorageAvailable,
-  updateArticleContent,
-  deleteArticleContent,
-} from '@/lib/article/contentStorage'
+import { sanitizeHtml, isValidUrl, CONTENT_LIMITS } from '@/lib/article/contentSecurity'
+import { deleteArticleContent } from '@/lib/article/contentStorage'
 
 /** Strip HTML tags from plain-text fields */
 function stripHtml(text: string): string {
-  return text.replace(/<[^>]*>/g, '').trim()
+  // Only real tags, so prose like "<5%" survives
+  return text.replace(/<\/?[a-zA-Z!][^>]*>/g, '').trim()
 }
 
 // Type for peer review with like count
@@ -144,29 +140,20 @@ export async function PUT(
       readTime = Math.max(1, Math.ceil(wordCount / 200))
     }
 
-    // If content changed, update cloud storage
-    let contentUrl: string | undefined
-    let contentPublicId: string | undefined
+    // The full article always lives in the database. A saved edit used to
+    // keep only its first 500 characters here and the rest in Cloudinary.
     let dbContent: string | undefined
+    let dropCloudCopy = false
 
     if (body.content) {
-      const sanitized = sanitizeHtml(body.content)
-      if (isCloudStorageAvailable()) {
-        try {
-          const cloudResult = await updateArticleContent(
-            article.slug,
-            sanitized,
-            article.contentPublicId
-          )
-          contentUrl = cloudResult.contentUrl
-          contentPublicId = cloudResult.publicId
-          dbContent = sanitized.slice(0, 500) // Truncated preview in DB
-        } catch {
-          dbContent = sanitized // Fallback to DB
-        }
-      } else {
-        dbContent = sanitized
+      if (typeof body.content !== 'string' || body.content.length > CONTENT_LIMITS.MAX_CONTENT_LENGTH) {
+        return NextResponse.json(
+          { success: false, error: 'This article is too long to save. Try removing images or splitting it into parts.' },
+          { status: 413 }
+        )
       }
+      dbContent = sanitizeHtml(body.content)
+      dropCloudCopy = !!article.contentPublicId
     }
 
     const updatedArticle = await prisma.article.update({
@@ -175,8 +162,8 @@ export async function PUT(
         title: body.title ? stripHtml(body.title) : undefined,
         excerpt: body.excerpt ? stripHtml(body.excerpt) : undefined,
         content: dbContent,
-        contentUrl,
-        contentPublicId,
+        // An old cloud copy would now be out of date, so stop pointing at it
+        ...(dbContent !== undefined ? { contentUrl: null, contentPublicId: null } : {}),
         coverImage: body.coverImage ? (isValidUrl(body.coverImage) ? body.coverImage : null) : undefined,
         readTime,
         status: body.status,
@@ -207,6 +194,12 @@ export async function PUT(
       },
     })
     revalidateArticle(article.slug)
+
+    if (dropCloudCopy && article.contentPublicId) {
+      deleteArticleContent(article.contentPublicId).catch((err) => {
+        console.warn('Failed to delete old cloud content:', err?.message)
+      })
+    }
 
     return NextResponse.json({
       success: true,

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { CONTENT_LIMITS } from '@/lib/article/contentSecurity'
-import mammoth from 'mammoth'
+import { convertDocx, looksLikeDocx } from '@/lib/article/docxToHtml'
 
 export const runtime = 'nodejs'
 export const maxDuration = 120 // 2 minutes for large documents
@@ -47,20 +47,15 @@ export async function POST(request: NextRequest) {
     const buffer = Buffer.from(arrayBuffer)
 
     // Validate DOCX magic bytes (ZIP/PK signature)
-    if (buffer.length < 4 || buffer[0] !== 0x50 || buffer[1] !== 0x4B || buffer[2] !== 0x03 || buffer[3] !== 0x04) {
+    if (!looksLikeDocx(buffer)) {
       return NextResponse.json(
         { success: false, error: 'File does not appear to be a valid .docx document' },
         { status: 400 }
       )
     }
 
-    // Extract HTML from docx using mammoth
-    const result = await mammoth.convertToHtml({ buffer })
-    const html = result.value || ''
-
-    // Also extract plain text for the paste area fallback
-    const textResult = await mammoth.extractRawText({ buffer })
-    const text = textResult.value || ''
+    // Pictures go to Cloudinary so the HTML stays small (see docxToHtml)
+    const { text, html, warnings } = await convertDocx(buffer)
 
     if (!text.trim()) {
       return NextResponse.json(
@@ -68,12 +63,6 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       )
     }
-
-    // Collect any conversion warnings
-    const warnings = result.messages
-      .filter(m => m.type === 'warning')
-      .map(m => m.message)
-      .slice(0, 10)
 
     return NextResponse.json({
       success: true,

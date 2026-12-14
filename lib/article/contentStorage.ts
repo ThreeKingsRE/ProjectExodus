@@ -164,13 +164,15 @@ export async function resolveArticleContent(article: {
   content: string | null
   contentUrl?: string | null
 }): Promise<string> {
-  // If there's a cloud URL, fetch from CDN
+  const dbContent = article.content || ''
+
+  // New saves keep the full article in the database. Older ones may keep
+  // only a 500-character preview there with the full text in the cloud,
+  // so use whichever copy is longer.
   if (article.contentUrl) {
     const cloudContent = await fetchArticleContent(article.contentUrl)
-    if (cloudContent) return cloudContent
-    // Fall through to DB content if cloud fetch fails
+    if (cloudContent && cloudContent.length > dbContent.length) return cloudContent
   }
 
-  // Fallback: return DB content
-  return article.content || ''
+  return dbContent
 }

@@ -490,6 +490,25 @@ model SavedProduct {
   @@index([productId])
 }
 
+// Pieces of a large article file (PDF / Word) while it is being uploaded.
+// Vercel functions don't share a disk and cap request bodies at 4.5MB,
+// so big files arrive in ~3.5MB pieces that are kept here until the
+// finalize step reads them back in order and deletes them.
+model ArticleUploadChunk {
+  id        String   @id @default(cuid())
+  uploadId  String
+  userId    String
+  index     Int
+  total     Int
+  fileName  String
+  data      Bytes
+  createdAt DateTime @default(now())
+
+  @@unique([uploadId, index])
+  @@index([userId, uploadId])
+  @@index([createdAt])
+}
+
 // ============================================
 // EDUCATIONAL CONTENT MODELS
 // ============================================
