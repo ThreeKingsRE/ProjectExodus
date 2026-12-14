@@ -108,6 +108,24 @@ const stops = [
   },
 ] as const
 
+const waterFeatureNote = 'The pond and micro-hydro are on hold and are excluded from the current cost estimate.'
+
+function renderImageStem(file: string) {
+  return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+}
+
+export function riverknollGallerySlides(coverImage: string) {
+  return [
+    { src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote },
+    ...stops.flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
+      src: `${renderImageStem(file)}.webp`,
+      title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
+      alt,
+      note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
+    }))),
+  ]
+}
+
 export function placeRiverknollRenders(paragraphs: string[]) {
   return stops.map(({ before, id }) => {
     const index = paragraphs.findIndex(paragraph => before.test(paragraph.trim()))
@@ -125,7 +143,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
       <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
       <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
         {stop.renders.map(({ file, title, alt }, position) => {
-          const imagePath = `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+          const imagePath = renderImageStem(file)
           return (
             <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${id === 'homes-featured' && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
               <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
@@ -143,7 +161,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                 {title}
                 {file === 'courtyard-rain-garden' && (
                   <span className="mt-1 block text-xs font-normal leading-5">
-                    The pond and micro-hydro are on hold and are excluded from the current cost estimate.
+                    {waterFeatureNote}
                   </span>
                 )}
               </figcaption>

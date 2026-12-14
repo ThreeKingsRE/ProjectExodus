@@ -57,6 +57,7 @@ import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
 import { FilePreviews, InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
+import { RiverknollCoverSlideshow } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
@@ -916,7 +917,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
               {/* Cover image: it's what people recognize the initiative by */}
               {coverImage && (
                 <figure className="min-w-0 lg:order-none lg:self-center">
-                  <img src={coverImage} alt={`${project.name} initiative cover`} className={slug === 'riverknoll-renewal' ? 'aspect-[3/2] max-h-[44vh] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)]' : 'aspect-[3/2] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(0,0,0,0.5)]'} />
+                  {slug === 'riverknoll-renewal' ? (
+                    <RiverknollCoverSlideshow coverImage={coverImage} />
+                  ) : (
+                    <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[3/2] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(0,0,0,0.5)]" />
+                  )}
                 </figure>
               )}
 
