@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
-import { Mail, Maximize2, Settings, Users, X } from 'lucide-react'
+import { useId, useRef } from 'react'
+import { Maximize2, Settings, Users, X } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
+import { InitiativeEmailPanel } from '@/components/projects/people/EmailChoices'
 import { ROLE_INFO, roleLabel, sortByRole } from '@/lib/projects/roles'
 import type { MemberRole } from '@/lib/projects/files'
 
@@ -23,34 +24,6 @@ function Person({ member, creatorId }: { member: Member; creatorId: string }) {
       <span className="min-w-0 flex-1 truncate text-sm font-semibold">{name}{member.userId === creatorId && <span className="ml-1 text-xs font-normal text-theme-muted">(creator)</span>}</span>
       <Hint label={ROLE_INFO[member.role as MemberRole]?.summary ?? ''}><span className="shrink-0 rounded-full border border-theme px-2.5 py-0.5 text-xs font-semibold">{roleLabel(member.role)}</span></Hint>
     </li>
-  )
-}
-
-/** Each member's own switch for the emails about meetings, polls and help wanted. */
-function EmailSwitch({ projectId }: { projectId: string }) {
-  const [muted, setMuted] = useState<boolean | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  useEffect(() => {
-    fetch(`/api/projects/${projectId}/email-preference`).then(r => r.json()).then(d => setMuted(d.success ? d.data.emailMuted : null)).catch(() => setMuted(null))
-  }, [projectId])
-  if (muted === null) return null
-  async function flip() {
-    const next = !muted
-    setMuted(next); setError(null)
-    const res = await fetch(`/api/projects/${projectId}/email-preference`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ emailMuted: next }) })
-    if (!res.ok) { setMuted(!next); setError('Could not save that. Try again.') }
-  }
-  return (
-    <div className="mt-4 flex items-start justify-between gap-3 rounded-xl border border-theme p-3">
-      <div className="min-w-0">
-        <p className="flex items-center gap-2 text-sm font-semibold"><Mail className="size-4" aria-hidden="true" /> Email me about this initiative</p>
-        <p className="mt-0.5 text-xs text-theme-muted">New public meetings, polls and help wanted. Managers also hear when someone offers to help.</p>
-        {error && <p role="alert" className="mt-1 text-xs text-red-600">{error}</p>}
-      </div>
-      <button type="button" role="switch" aria-checked={!muted} aria-label="Email me about this initiative" onClick={flip} className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors ${muted ? 'bg-neutral-400' : 'bg-green-600'}`}>
-        <span aria-hidden="true" className={`absolute top-0.5 size-5 rounded-full bg-white transition-all ${muted ? 'left-0.5' : 'left-[22px]'}`} />
-      </button>
-    </div>
   )
 }
 
@@ -98,7 +71,7 @@ export function TeamWidget({ projectId, members, creatorId, viewer, canEdit, onO
             <ul className="mt-3 divide-y divide-[var(--border)]">{people.map(m => <Person key={m.id} member={m} creatorId={creatorId} />)}</ul>
           </>
         )}
-        {viewer.userId && <EmailSwitch projectId={projectId} />}
+        {viewer.userId && <InitiativeEmailPanel projectId={projectId} />}
         {onOpenSettings && (
           <button type="button" onClick={() => { dialog.current?.close(); onOpenSettings() }} className="mt-4 inline-flex items-center gap-2 rounded-full border border-theme px-4 py-2 text-sm font-semibold"><Settings className="size-4" aria-hidden="true" /> Notification and project settings</button>
         )}

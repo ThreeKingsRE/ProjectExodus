@@ -1844,6 +1844,8 @@ model ProjectMember {
   notifyMentions    Boolean @default(true)
   // Mutes the emails about meetings, polls and help wanted for this initiative
   emailMuted        Boolean @default(false)
+  // Which kinds of initiative emails this person wants: { meetings, polls, helpWanted, volunteers } (missing = on)
+  emailPrefs        Json?
 
   // Contribution tracking
   contributionScore Int @default(0)
