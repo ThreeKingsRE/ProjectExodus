@@ -348,7 +348,9 @@ export default function WriteArticlePage() {
     setPastedContent(data.text)
     setPastedHtml(data.html ?? null)
     const pages = data.numPages ? ` ${data.numPages} page(s) extracted.` : ''
-    toast.success(`${label} loaded!${pages} Click "Parse & Preview" to continue.`)
+    const pictureCount = (data.text.match(/^\[\[Picture: /gm) || []).length
+    const pictures = pictureCount ? ` ${pictureCount} picture${pictureCount === 1 ? '' : 's'} kept in place.` : ''
+    toast.success(`${label} loaded!${pages}${pictures} Click "Parse & Preview" to continue.`)
     const pictureWarning = data.warnings?.find((w) => /picture/i.test(w))
     if (pictureWarning) toast(pictureWarning, { icon: '⚠️', duration: 8000 })
   }

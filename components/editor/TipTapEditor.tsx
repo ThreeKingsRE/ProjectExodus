@@ -1115,18 +1115,20 @@ export default function TipTapEditor({
         }
 
         .editor-content .ProseMirror img {
+          display: block;
           max-width: 100%;
           height: auto;
           border-radius: 8px;
-          margin: 1em 0;
+          margin: 1em auto;
         }
 
         .editor-content .ProseMirror figure {
           margin: 1.5em 0;
+          text-align: center;
         }
 
         .editor-content .ProseMirror figure img {
-          margin: 0;
+          margin: 0 auto;
         }
 
         .editor-content .ProseMirror figcaption {
@@ -1136,6 +1138,7 @@ export default function TipTapEditor({
           color: var(--muted-foreground);
           font-style: normal;
           line-height: 1.5;
+          text-align: center;
         }
 
         .editor-content .ProseMirror figcaption em {
