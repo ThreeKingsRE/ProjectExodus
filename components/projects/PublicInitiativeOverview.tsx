@@ -120,6 +120,17 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
       </div>}
       {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" /></section>}
+      {project.publicFiles && project.publicFiles.length > 0 && <section id="public-files" aria-label="Public files" className="scroll-mt-24 border-t border-[var(--init-line)] pt-5">
+        <h2 className="mb-2 flex items-center gap-2"><FileText size={22} aria-hidden="true" /> Open files</h2>
+        <p className="mb-3 max-w-3xl text-sm text-[var(--init-mut)]">The team shared these publicly. Click a title to open the real file.</p>
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {project.publicFiles.map(file => <li key={file.id}><a href={file.url} target="_blank" rel="noreferrer" className="flex h-full flex-col rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+            <span className="text-xs text-[var(--init-mut)]">{file.section} · {file.kind}</span>
+            <span className="text-sm font-semibold sm:text-base">{file.title}</span>
+            {file.description && <span className="mt-1 text-xs text-[var(--init-mut)]">{file.description}</span>}
+          </a></li>)}
+        </ul>
+      </section>}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">

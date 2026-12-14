@@ -352,8 +352,14 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
 
         <fieldset className="space-y-1">
           <legend className="text-xs font-bold">Who can see it</legend>
-          <label className="flex items-center gap-2 text-sm"><input type="radio" checked={form.viewAccess === 'TEAM'} onChange={() => set('viewAccess', 'TEAM')} />Team only (collaborators)</label>
-          <label className="flex items-center gap-2 text-sm"><input type="radio" checked={form.viewAccess === 'MEMBERS'} onChange={() => set('viewAccess', 'MEMBERS')} />Share with followers too (view and comment)</label>
+          {([
+            ['DRAFT', 'Draft', 'Only you and admins'],
+            ['TEAM', 'Team', 'Collaborators'],
+            ['MEMBERS', 'Followers', 'Followers can view and comment'],
+            ['PUBLIC', 'Public', 'Anyone, even without an account'],
+          ] as const).map(([value, label, hint]) => (
+            <label key={value} className="flex items-center gap-2 text-sm"><input type="radio" name="file-visibility" checked={form.viewAccess === value} onChange={() => set('viewAccess', value)} /><span><b>{label}</b> <span className="text-theme-muted">· {hint}</span></span></label>
+          ))}
         </fieldset>
 
         <fieldset className="space-y-1">

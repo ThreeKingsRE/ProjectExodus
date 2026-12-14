@@ -1604,6 +1604,8 @@ enum ProjectFileSection {
 enum ProjectFileViewAccess {
   MEMBERS // Shared with followers as well as the team
   TEAM // Contributors, moderators, admins, and owners
+  DRAFT // Owner and admins only
+  PUBLIC // Anyone, including visitors who are not signed in
 }
 
 enum ProjectFileEditAccess {
