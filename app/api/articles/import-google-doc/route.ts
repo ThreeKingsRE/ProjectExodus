@@ -32,7 +32,15 @@ export async function POST(request: NextRequest) {
 
     // Only ever this fixed Google address, with the id checked above
     const exportUrl = `https://docs.google.com/document/d/${id}/export?format=docx`
-    const res = await fetch(exportUrl, { redirect: 'follow', signal: AbortSignal.timeout(60_000) })
+    let res: Response
+    try {
+      res = await fetch(exportUrl, { redirect: 'follow', signal: AbortSignal.timeout(60_000) })
+    } catch {
+      return NextResponse.json(
+        { success: false, error: 'We couldn\'t reach Google Docs just now. Please try again, or use File → Download → Microsoft Word (.docx) and upload that file.' },
+        { status: 502 }
+      )
+    }
     if (!res.ok || !res.body) {
       return NextResponse.json({ success: false, error: NOT_SHARED }, { status: 400 })
     }
