@@ -1,5 +1,6 @@
 'use client'
 
+import { useEditMode } from '@/components/projects/EditMode'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -33,7 +34,9 @@ export function ProjectFiles({ projectId, initialSection = 'ALL' }: Props) {
   const [files, setFiles] = useState<FileForViewer[]>([])
   // Comment counts for the file cards
   useEffect(() => { if (files.length) fetchCommentCounts(projectId, 'FILE', files.map(f => f.id)).then(setCommentCounts) }, [projectId, files])
-  const [canManage, setCanManage] = useState(false)
+  const [canManageFiles, setCanManage] = useState(false)
+  const editMode = useEditMode()
+  const canManage = canManageFiles && editMode
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState<FileForViewer | 'new' | null>(null)

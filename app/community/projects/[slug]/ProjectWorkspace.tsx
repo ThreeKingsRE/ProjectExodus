@@ -9,6 +9,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
+import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
+import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
 import ProjectSage from '@/components/projects/ai/ProjectSage'
 import {
@@ -183,6 +185,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
   // Edit mode state
   const [isEditing, setIsEditing] = useState(false)
+  const [editMode, setEditModeState] = useState(true)
+  useEffect(() => { try { if (project?.id && localStorage.getItem(`initiative-edit-mode:${project.id}`) === 'off') setEditModeState(false) } catch {} }, [project?.id])
+  const setEditMode = (next: boolean) => { setEditModeState(next); try { localStorage.setItem(`initiative-edit-mode:${project.id}`, next ? 'on' : 'off') } catch {} }
   const [editedName, setEditedName] = useState('')
   const [editedDescription, setEditedDescription] = useState('')
   const [editedGoal, setEditedGoal] = useState('')
@@ -810,6 +815,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                 {isCreator && !isEditing && (
                   <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl border border-dashed border-[var(--init-line)] p-1.5 sm:p-2 [&_button:not([aria-label])]:!h-7 [&_button:not([aria-label])]:!px-2.5 [&_button:not([aria-label])]:!text-[11px] sm:[&_button:not([aria-label])]:!h-9 sm:[&_button:not([aria-label])]:!px-3 sm:[&_button:not([aria-label])]:!text-sm" role="toolbar" aria-label="Owner tools">
                     <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--init-mut)]">Manage</span>
+                    <EditModeSwitch on={editMode} onChange={setEditMode} slug={project.slug} />
                     <Hint label="Change the name, story, links and privacy"><Button variant="outline" size="sm" onClick={startEditing} className="font-bold min-w-0 px-2 sm:px-3">
                       <Pencil className="w-4 h-4 mr-1 shrink-0" />EDIT
                     </Button></Hint>
@@ -1100,7 +1106,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-2">
                               <h3 className="font-black text-lg">PROJECT GOAL</h3>
-                              {isCreator && editingSection !== 'goal' && (
+                              {isCreator && editMode && editingSection !== 'goal' && (
                                 <Button
                                   variant="ghost"
                                   size="sm"
@@ -1472,7 +1478,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Mind Maps Tab */}
             {activeTab === 'workspace' && isTeam && (
-              <ProjectFiles projectId={project.id} initialSection={workspaceSection} />
+              <EditModeContext.Provider value={!isCreator || editMode}><ProjectFiles projectId={project.id} initialSection={workspaceSection} /></EditModeContext.Provider>
             )}
 
             {activeTab === 'updates' && (
@@ -1792,6 +1798,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     </div>
                   </div>
                 )}
+
+                {(isCreator || userMembership?.role === 'ADMIN' || userMembership?.role === 'OWNER') && <PeoplePanel projectId={project.id} viewer={{ userId: session?.user?.id ?? null, isCreator, role: userMembership?.role ?? null }} />}
 
                 {/* Members List */}
                 <div>

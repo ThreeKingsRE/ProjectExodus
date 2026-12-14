@@ -6,7 +6,7 @@ import { getPreviewItems, isPublicSlug } from '@/lib/projects/public-previews'
 import { PublicInitiativeOverview } from '@/components/projects/PublicInitiativeOverview'
 import ProjectWorkspace from './ProjectWorkspace'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ preview?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -25,9 +25,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function ProjectPage({ params, searchParams }: Props) {
   const { slug } = await params
   const session = await auth()
+  if (session?.user?.id && (await searchParams)?.preview === 'public') {
+    // Owners check the page as a signed-out visitor sees it (public data only)
+    const publicView = await getPublicProject(slug)
+    const href = `/community/projects/${encodeURIComponent(slug)}`
+    return <>
+      <div role="status" className="sticky top-0 z-40 flex flex-wrap items-center justify-center gap-3 bg-[#221e19] px-4 py-2 text-sm text-white">
+        <span>{publicView ? 'Previewing as the public sees it. Nothing here is editable.' : 'This initiative is not public, so visitors must sign in to see it.'}</span>
+        <a href={href} className="rounded-full bg-white px-3 py-1 font-semibold text-[#221e19]">Exit preview</a>
+      </div>
+      {publicView && <PublicInitiativeOverview project={publicView} previews={await getPreviewItems(slug)} />}
+    </>
+  }
   if (session?.user?.id) {
     // Signed-in visitors see the same public previews as everyone else; team files stay in the Workspace.
     const publicPreviews = await isPublicSlug(slug) ? await getPreviewItems(slug) : []
