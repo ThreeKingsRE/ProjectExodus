@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { involvementContext } from '@/lib/projects/involvement-server'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 import { canManageInvolvement } from '@/lib/projects/involvement'
 
 type Ctx = { params: Promise<{ projectId: string; needId: string }> }
@@ -20,6 +21,7 @@ export async function POST(_request: NextRequest, { params }: Ctx) {
     if (!already) {
       if (need.spots !== null && need._count.signups >= need.spots) return NextResponse.json({ success: false, error: 'All the spots are taken.' }, { status: 400 })
       await prisma.projectVolunteerSignup.create({ data: { needId, userId: session.user.id } })
+      notifyInitiative({ projectId, actorId: session.user.id, kind: 'VOLUNTEER_SIGNUP', title: `${session.user.name || 'Someone'} offered to help with: ${need.title}`, audience: 'managers', anchor: '#get-involved' })
     }
     return NextResponse.json({ success: true })
   } catch (error) {

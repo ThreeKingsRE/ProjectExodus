@@ -3,6 +3,7 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { isCollaborator } from '@/lib/projects/access'
 import { involvementContext } from '@/lib/projects/involvement-server'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 import { canManageInvolvement, canVote, parsePollInput, tally } from '@/lib/projects/involvement'
 
 type Ctx = { params: Promise<{ projectId: string }> }
@@ -45,6 +46,7 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     const parsed = parsePollInput(await request.json().catch(() => null))
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
     const poll = await prisma.projectPoll.create({ data: { projectId, createdById: session.user.id, ...parsed.data } })
+    notifyInitiative({ projectId, actorId: session.user.id, kind: 'POLL', title: parsed.data.question, detail: parsed.data.audience === 'TEAM' ? 'Team members vote.' : 'Followers and the team vote.', audience: parsed.data.audience === 'TEAM' ? 'team' : 'followers_and_team', anchor: '#get-involved' })
     return NextResponse.json({ success: true, data: { id: poll.id } }, { status: 201 })
   } catch (error) {
     console.error('Error creating poll:', error)

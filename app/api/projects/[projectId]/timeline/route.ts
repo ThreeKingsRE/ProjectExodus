@@ -6,6 +6,7 @@ import { canAddItems, canViewTimeline, isManager, parseTimelineInput, rangeWhere
 import { isCollaborator } from '@/lib/projects/access'
 import { itemForViewer, itemInclude } from '@/lib/projects/timeline-server'
 import { expandEvents } from '@/lib/calendar/ics'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 import { feedEvents } from '@/lib/calendar/feeds-server'
 
 const DAY = 86400000
@@ -132,6 +133,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       },
       include: itemInclude,
     })
+    if (created.kind === 'EVENT' && created.isOpen && created.isPublic) {
+      notifyInitiative({ projectId, actorId: session.user.id, kind: 'MEETING', title: created.title, detail: created.startAt ? new Date(created.startAt).toUTCString() : null, audience: 'followers_and_team', anchor: '#meetings' })
+    }
     return NextResponse.json({ success: true, data: itemForViewer(created, viewer) }, { status: 201 })
   } catch (error) {
     console.error('Error creating timeline item:', error)
