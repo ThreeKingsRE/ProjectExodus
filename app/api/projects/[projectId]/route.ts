@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { normalizeSurveyUrl } from '@/lib/projects/linked-text'
+import { normalizeSocialLinks } from '@/lib/projects/social-links'
 import { parseVentureType } from '@/lib/projects/ventureType'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
@@ -106,6 +107,10 @@ export async function PUT(
     if (surveyUrl === null) {
       return NextResponse.json({ success: false, error: 'The survey link must be a full https:// address.' }, { status: 400 })
     }
+    const social = body.socialLinks !== undefined ? normalizeSocialLinks(body.socialLinks) : null
+    if (social && !social.ok) {
+      return NextResponse.json({ success: false, error: social.error }, { status: 400 })
+    }
     const venture = body && typeof body === 'object' ? parseVentureType(body) : null
 
     const updated = await prisma.project.update({
@@ -115,7 +120,7 @@ export async function PUT(
         description: description?.trim() || undefined,
         goal: goal?.trim() || undefined,
         status: status || undefined,
-        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || venture ? {
+        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
           layoutConfig: {
             ...previousLayout,
             ...(typeof body.hideFromPublic === 'boolean' ? { hideFromPublic: publication.hideFromPublic } : {}),
@@ -123,6 +128,7 @@ export async function PUT(
             ...(typeof body.surveyUrl === 'string' ? { surveyUrl: surveyUrl ?? '' } : {}),
             ...(typeof body.tagline === 'string' ? { tagline: body.tagline.trim().slice(0, 200) } : {}),
             ...(typeof body.mission === 'string' ? { mission: body.mission.trim().slice(0, 2000) } : {}),
+            ...(social && social.ok ? { socialLinks: social.links } : {}),
             ...(venture ?? {}),
           },
         } : {}),

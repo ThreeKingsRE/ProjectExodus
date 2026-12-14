@@ -1,3 +1,4 @@
+import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import Link from 'next/link'
 import { Fragment } from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
@@ -91,6 +92,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
             <SignInLink callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</SignInLink>
             <InitiativeShare slug={project.slug} name={project.name} />
           </div>
+          <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
         </div>
         {coverImage && <figure className="min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
