@@ -12,7 +12,7 @@ export function Hint({ label, children, side = 'top', className = '' }: { label:
       {children}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#221e19] px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover/hint:opacity-100 group-focus-within/hint:opacity-100 ${position}`}
+        className={`pointer-events-none absolute left-1/2 z-50 w-max max-w-[13rem] -translate-x-1/2 whitespace-normal text-center rounded-lg bg-[#221e19] px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover/hint:opacity-100 group-focus-within/hint:opacity-100 ${position}`}
       >
         {label}
       </span>
