@@ -6,6 +6,8 @@ import { fileCreatorSelect, filterMemberIds, getFileViewer } from '@/lib/project
 import { isSpreadsheetUrl } from '@/lib/projects/live-tables'
 import { refreshProjectTables } from '@/lib/projects/live-tables-server'
 import { withSignedLinks } from '@/lib/projects/hosted-files'
+import { cleanReason, describeFileChange, needsReason, publishGate } from '@/lib/projects/changes'
+import { approvalsNeededFrom, logChange } from '@/lib/projects/changes-server'
 
 type Params = { params: Promise<{ projectId: string; fileId: string }> }
 
@@ -17,17 +19,17 @@ async function authorize(projectId: string) {
   if (!canManageFiles(viewer)) {
     return { error: NextResponse.json({ success: false, error: 'Only the owner and admins can change files.' }, { status: 403 }) }
   }
-  return { viewer }
+  return { viewer, userId: session.user.id }
 }
 
 // PATCH - Update a file's details, links, or permissions
 export async function PATCH(request: NextRequest, { params }: Params) {
   try {
     const { projectId, fileId } = await params
-    const { viewer, error } = await authorize(projectId)
+    const { viewer, userId, error } = await authorize(projectId)
     if (error) return error
 
-    const existing = await prisma.projectFile.findFirst({ where: { id: fileId, projectId }, select: { id: true } })
+    const existing = await prisma.projectFile.findFirst({ where: { id: fileId, projectId } })
     if (!existing) return NextResponse.json({ success: false, error: 'File not found.' }, { status: 404 })
 
     const parsed = parseFileInput(await request.json().catch(() => null), true)
@@ -35,11 +37,37 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     const data = { ...parsed.data }
     if (data.editorIds) data.editorIds = await filterMemberIds(projectId, data.editorIds)
 
+    const rawBody = await request.clone().json().catch(() => ({}))
+    const reason = cleanReason(rawBody?.reason)
+    const before = { title: existing.title, viewUrl: existing.viewUrl, editUrl: existing.editUrl, viewAccess: existing.viewAccess as string, editAccess: existing.editAccess as string }
+    const after = { ...before, ...(data.title !== undefined ? { title: data.title } : {}), ...(data.viewUrl !== undefined ? { viewUrl: data.viewUrl } : {}), ...(data.editUrl !== undefined ? { editUrl: data.editUrl } : {}), ...(data.viewAccess !== undefined ? { viewAccess: data.viewAccess as string } : {}), ...(data.editAccess !== undefined ? { editAccess: data.editAccess as string } : {}) }
+
+    if (needsReason(before, after)) {
+      if (!reason) return NextResponse.json({ success: false, error: 'Say why you are making this public or changing it. It goes in the change log.' }, { status: 400 })
+    }
+    if (after.viewAccess === 'PUBLIC' && before.viewAccess !== 'PUBLIC') {
+      const project = await prisma.project.findUnique({ where: { id: projectId }, select: { layoutConfig: true } })
+      const needed = approvalsNeededFrom(project?.layoutConfig)
+      if (needed > 0) {
+        const [reviews, team] = await Promise.all([
+          prisma.projectReview.findMany({ where: { fileId }, select: { userId: true, verdict: true } }),
+          prisma.projectMember.findMany({ where: { projectId, role: { in: ['CONTRIBUTOR', 'MODERATOR', 'ADMIN', 'OWNER'] } }, select: { userId: true } }),
+        ])
+        const teamIds = new Set(team.map((m: { userId: string }) => m.userId))
+        const gate = publishGate(needed, reviews, id => teamIds.has(id) && id !== existing.createdById)
+        if (!gate.ok) return NextResponse.json({ success: false, error: gate.reason }, { status: 400 })
+      }
+    }
+    // Approvals belong to the version they were given on: pointing the file somewhere new starts review over
+    if (after.viewUrl !== before.viewUrl) await prisma.projectReview.deleteMany({ where: { fileId } })
+
     const updated = await prisma.projectFile.update({
       where: { id: fileId },
       data,
       include: { createdBy: fileCreatorSelect },
     })
+    const change = describeFileChange(before, after)
+    if (change) await logChange({ projectId, userId: userId!, kind: 'FILE', summary: change.summary, reason, before: change.before, after: change.after, isPublic: before.viewAccess === 'PUBLIC' || after.viewAccess === 'PUBLIC' })
     // A changed spreadsheet link (e.g. pointing at a newer version) updates its overview tables
     if (isSpreadsheetUrl(updated.viewUrl)) await refreshProjectTables(projectId, updated.viewUrl).catch((e) => console.error('Live table refresh failed:', e))
     return NextResponse.json({ success: true, data: withSignedLinks(fileForViewer(updated as StoredFile, viewer!)) })
@@ -53,11 +81,13 @@ export async function PATCH(request: NextRequest, { params }: Params) {
 export async function DELETE(_request: NextRequest, { params }: Params) {
   try {
     const { projectId, fileId } = await params
-    const { error } = await authorize(projectId)
+    const { userId, error } = await authorize(projectId)
     if (error) return error
 
+    const gone = await prisma.projectFile.findFirst({ where: { id: fileId, projectId }, select: { title: true, viewAccess: true, viewUrl: true } })
     const result = await prisma.projectFile.deleteMany({ where: { id: fileId, projectId } })
     if (result.count === 0) return NextResponse.json({ success: false, error: 'File not found.' }, { status: 404 })
+    if (gone) await logChange({ projectId, userId: userId!, kind: 'FILE', summary: `Removed "${gone.title}"`, before: gone.viewUrl, isPublic: gone.viewAccess === 'PUBLIC' })
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('Error deleting project file:', err)

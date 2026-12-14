@@ -41,7 +41,6 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   let allowed = verifyHostedSignature(sitePath, request.nextUrl.searchParams.get('exp'), request.nextUrl.searchParams.get('sig'))
   if (!allowed) {
     const session = await auth()
-    if (!session?.user?.id) return notFound()
     // Workspace files that point at this path (absolute or relative link)
     const candidates: { id: string; projectId: string; viewAccess: string }[] = await prisma.projectFile.findMany({
       where: { OR: [{ viewUrl: { endsWith: sitePath } }, { viewUrl: { endsWith: decodedPath } }, { editUrl: { endsWith: sitePath } }] },
@@ -49,6 +48,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       take: 20,
     })
     for (const file of candidates) {
+      // Public files are readable by anyone; every other level needs a signed-in viewer
+      if (file.viewAccess === 'PUBLIC') { allowed = true; break }
+      if (!session?.user?.id) continue
       const viewer = await getFileViewer(file.projectId, session.user.id)
       if (viewer && canViewFile(file, viewer)) { allowed = true; break }
     }

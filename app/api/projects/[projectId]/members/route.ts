@@ -3,6 +3,8 @@ import { getAccess } from '@/lib/projects/access-server'
 import { canInviteAs } from '@/lib/projects/access'
 import { createInvite, InviteError } from '@/lib/projects/invites-server'
 import { auth } from '@/auth'
+import { assignableRoles, canChangePerson } from '@/lib/projects/roles'
+import type { MemberRole } from '@/lib/projects/files'
 import { prisma } from '@/lib/db'
 
 // GET - Get all project members
@@ -263,6 +265,17 @@ export async function PUT(
         { success: false, error: 'Cannot change owner role' },
         { status: 403 }
       )
+    }
+
+    // Managers may not change other managers, appoint managers, or change themselves
+    {
+      const actor = { userId: session.user.id, isCreator: isOwner, role: (membership?.role ?? null) as MemberRole | null }
+      if (!canChangePerson(actor, { userId: memberToUpdate.userId, role: memberToUpdate.role })) {
+        return NextResponse.json({ success: false, error: 'You cannot change this person\'s role.' }, { status: 403 })
+      }
+      if (role !== 'OWNER' && !assignableRoles(actor).includes(role)) {
+        return NextResponse.json({ success: false, error: 'You cannot give that role.' }, { status: 403 })
+      }
     }
 
     // Can't make someone else an owner

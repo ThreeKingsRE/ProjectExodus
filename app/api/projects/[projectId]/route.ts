@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { normalizeSurveyUrl } from '@/lib/projects/linked-text'
+import { parseApprovalsNeeded, cleanReason } from '@/lib/projects/changes'
+import { logChange } from '@/lib/projects/changes-server'
 import { normalizeSocialLinks } from '@/lib/projects/social-links'
 import { parseVentureType } from '@/lib/projects/ventureType'
 import { auth } from '@/auth'
@@ -107,9 +109,18 @@ export async function PUT(
     if (surveyUrl === null) {
       return NextResponse.json({ success: false, error: 'The survey link must be a full https:// address.' }, { status: 400 })
     }
+    // Optional donate link: money moves outside the site. https only; '' clears it
+    const donateUrl = typeof body.donateUrl === 'string' ? normalizeSurveyUrl(body.donateUrl) : undefined
+    if (donateUrl === null) {
+      return NextResponse.json({ success: false, error: 'The donate link must be a full https:// address.' }, { status: 400 })
+    }
     const social = body.socialLinks !== undefined ? normalizeSocialLinks(body.socialLinks) : null
     if (social && !social.ok) {
       return NextResponse.json({ success: false, error: social.error }, { status: 400 })
+    }
+    const approvals = parseApprovalsNeeded(body.approvalsNeeded)
+    if (approvals !== null && Number.isNaN(approvals)) {
+      return NextResponse.json({ success: false, error: 'Approvals needed must be a whole number from 0 to 10.' }, { status: 400 })
     }
     const venture = body && typeof body === 'object' ? parseVentureType(body) : null
 
@@ -120,12 +131,14 @@ export async function PUT(
         description: description?.trim() || undefined,
         goal: goal?.trim() || undefined,
         status: status || undefined,
-        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
+        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || approvals !== null || typeof body.donateUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
           layoutConfig: {
             ...previousLayout,
             ...(typeof body.hideFromPublic === 'boolean' ? { hideFromPublic: publication.hideFromPublic } : {}),
             ...(typeof body.publicStory === 'string' ? { publicStory: body.publicStory.slice(0, 16000) } : {}),
             ...(typeof body.surveyUrl === 'string' ? { surveyUrl: surveyUrl ?? '' } : {}),
+            ...(approvals !== null ? { approvalsNeeded: approvals } : {}),
+            ...(typeof body.donateUrl === 'string' ? { donateUrl: donateUrl ?? '' } : {}),
             ...(typeof body.tagline === 'string' ? { tagline: body.tagline.trim().slice(0, 200) } : {}),
             ...(typeof body.mission === 'string' ? { mission: body.mission.trim().slice(0, 2000) } : {}),
             ...(social && social.ok ? { socialLinks: social.links } : {}),
@@ -148,6 +161,19 @@ export async function PUT(
         }
       }
     })
+
+    // Keep every version of the story: who changed it, why, and the text before and after
+    const oldStory = typeof previousLayout.publicStory === 'string' ? previousLayout.publicStory : ''
+    if (typeof body.publicStory === 'string' && body.publicStory.slice(0, 16000) !== oldStory) {
+      await logChange({
+        projectId, userId: session.user.id, kind: 'STORY', summary: 'Updated the public story',
+        reason: cleanReason(body.changeReason), before: oldStory, after: body.publicStory.slice(0, 16000),
+        isPublic: publication.hideFromPublic === false,
+      })
+    }
+    if (approvals !== null && approvals !== Number(previousLayout.approvalsNeeded ?? 0)) {
+      await logChange({ projectId, userId: session.user.id, kind: 'SETTING', summary: `Files now need ${approvals} ${approvals === 1 ? 'approval' : 'approvals'} before going Public`, isPublic: false })
+    }
 
     return NextResponse.json({
       success: true,

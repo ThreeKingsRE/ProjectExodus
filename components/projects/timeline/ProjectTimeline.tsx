@@ -33,6 +33,8 @@ interface Item {
   milestoneId: string | null
   color: string | null
   isPublic: boolean
+  joinUrl?: string | null
+  isOpen?: boolean
   imported: boolean
   createdBy: { id: string; name: string | null }
   canEdit: boolean
@@ -577,6 +579,8 @@ function ItemForm({ projectId, item, defaults, data, onClose, onSaved }: {
   const [location, setLocation] = useState(base.location ?? '')
   const [description, setDescription] = useState(base.description ?? '')
   const [isPublic, setIsPublic] = useState(base.isPublic ?? false)
+  const [joinUrl, setJoinUrl] = useState(base.joinUrl ?? '')
+  const [isOpen, setIsOpen] = useState(base.isOpen ?? false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -599,6 +603,7 @@ function ItemForm({ projectId, item, defaults, data, onClose, onSaved }: {
     try {
       const body: Record<string, unknown> = {
         kind, title, allDay, status, location, description, isPublic,
+        joinUrl: kind === 'EVENT' ? joinUrl : '', isOpen: kind === 'EVENT' && isOpen,
         startAt: toIso(start), endAt: toIso(end),
         milestoneId: kind === 'MILESTONE' ? null : milestoneId || null,
       }
@@ -696,6 +701,16 @@ function ItemForm({ projectId, item, defaults, data, onClose, onSaved }: {
         </div>
 
         <input className={input} maxLength={300} value={location} onChange={e => setLocation(e.target.value)} placeholder="Location or meeting link (optional)" aria-label="Location" />
+        {kind === 'EVENT' && (
+          <div className="space-y-2 rounded-xl border border-dashed border-[var(--border)] p-3">
+            <p className="text-sm font-bold">Meeting details</p>
+            <input className={input} maxLength={500} value={joinUrl} onChange={e => setJoinUrl(e.target.value)} placeholder="Paste a Zoom, Google Meet, Teams, Discord or Slack link" aria-label="Meeting link" />
+            <label className="flex items-start gap-2 text-sm">
+              <input type="checkbox" className="mt-1" checked={isOpen} onChange={e => setIsOpen(e.target.checked)} />
+              <span><strong>Open to the public</strong><span className="block text-xs text-theme-muted">Lists it on your public page with the link and date. Anyone with an account can RSVP, and it goes on their calendar. For an in-person meeting, put the address in the location box above.</span></span>
+            </label>
+          </div>
+        )}
         <textarea className={input} rows={3} maxLength={4000} value={description} onChange={e => setDescription(e.target.value)} placeholder="Notes (optional)" aria-label="Notes" />
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" className="mt-1" checked={isPublic} onChange={e => setIsPublic(e.target.checked)} />

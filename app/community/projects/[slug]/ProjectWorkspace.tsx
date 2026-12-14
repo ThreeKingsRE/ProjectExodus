@@ -9,6 +9,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
+import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
+import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
+import { Involvement } from '@/components/projects/involvement/Involvement'
+import { StandingChip } from '@/components/projects/involvement/StandingChip'
+import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
+import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
 import ProjectSage from '@/components/projects/ai/ProjectSage'
 import {
@@ -183,6 +189,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
   // Edit mode state
   const [isEditing, setIsEditing] = useState(false)
+  const [editMode, setEditModeState] = useState(true)
+  useEffect(() => { try { if (project?.id && localStorage.getItem(`initiative-edit-mode:${project.id}`) === 'off') setEditModeState(false) } catch {} }, [project?.id])
+  const setEditMode = (next: boolean) => { setEditModeState(next); try { localStorage.setItem(`initiative-edit-mode:${project.id}`, next ? 'on' : 'off') } catch {} }
   const [editedName, setEditedName] = useState('')
   const [editedDescription, setEditedDescription] = useState('')
   const [editedGoal, setEditedGoal] = useState('')
@@ -193,6 +202,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const [editedPublicStory, setEditedPublicStory] = useState('')
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
+  const [editedDonateUrl, setEditedDonateUrl] = useState('')
+  const [editedApprovals, setEditedApprovals] = useState('0')
+  const [changeReason, setChangeReason] = useState('')
   const [editedSocialLinks, setEditedSocialLinks] = useState<SocialLinks>({})
   const [editedTagline, setEditedTagline] = useState('')
   const [editedMission, setEditedMission] = useState('')
@@ -516,6 +528,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       setEditedVentureTypeOther(project.layoutConfig?.ventureTypeOther || '')
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
+      setEditedDonateUrl(project.layoutConfig?.donateUrl || '')
+      setEditedApprovals(String(project.layoutConfig?.approvalsNeeded ?? 0))
+      setChangeReason('')
       setEditedSocialLinks(readSocialLinks(project.layoutConfig))
       setEditedTagline(project.layoutConfig?.tagline || '')
       setEditedMission(project.layoutConfig?.mission || '')
@@ -544,6 +559,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           hideFromPublic: !editedPublicView,
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
+          donateUrl: editedDonateUrl,
+          approvalsNeeded: Number(editedApprovals) || 0,
+          changeReason,
           socialLinks: editedSocialLinks,
           tagline: editedTagline,
           mission: editedMission,
@@ -810,6 +828,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                 {isCreator && !isEditing && (
                   <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl border border-dashed border-[var(--init-line)] p-1.5 sm:p-2 [&_button:not([aria-label])]:!h-7 [&_button:not([aria-label])]:!px-2.5 [&_button:not([aria-label])]:!text-[11px] sm:[&_button:not([aria-label])]:!h-9 sm:[&_button:not([aria-label])]:!px-3 sm:[&_button:not([aria-label])]:!text-sm" role="toolbar" aria-label="Owner tools">
                     <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--init-mut)]">Manage</span>
+                    <EditModeSwitch on={editMode} onChange={setEditMode} slug={project.slug} />
                     <Hint label="Change the name, story, links and privacy"><Button variant="outline" size="sm" onClick={startEditing} className="font-bold min-w-0 px-2 sm:px-3">
                       <Pencil className="w-4 h-4 mr-1 shrink-0" />EDIT
                     </Button></Hint>
@@ -864,7 +883,13 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
                     <input id="edit-survey-url" type="url" inputMode="url" value={editedSurveyUrl} onChange={event => setEditedSurveyUrl(event.target.value)} maxLength={500} placeholder="https://forms.gle/…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>
+                    <label htmlFor="edit-donate-url" className="block font-bold">Donate link (optional)</label>
+                    <input id="edit-donate-url" type="url" inputMode="url" value={editedDonateUrl} onChange={event => setEditedDonateUrl(event.target.value)} maxLength={500} placeholder="https://…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">Adds a Donate button that opens your own page. Project Exodus never touches the money. After someone gives, confirm them in People and roles and they become a Stakeholder.</p>
                     <SocialLinksEditor value={editedSocialLinks} onChange={setEditedSocialLinks} />
+                    <label htmlFor="edit-approvals" className="block font-bold">Approvals needed before a file goes Public</label>
+                    <input id="edit-approvals" type="number" min={0} max={10} value={editedApprovals} onChange={event => setEditedApprovals(event.target.value)} className="w-24 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">0 means you can publish on your own. With 1 or more, teammates (other than whoever added the file) must approve it first.</p>
                     <label htmlFor="edit-public-story" className="block font-bold">Public story</label>
                     <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={16000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
                     <LiveTableInserter projectId={project.id} onInsert={(token) => {
@@ -876,6 +901,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       setEditedPublicStory(`${before}${before ? '\n\n' : ''}${token}${after ? '\n\n' : ''}${after}`)
                     }} />
                     <p className="text-xs text-theme-muted">A line like {'{{table:…}}'} is a live table. Delete the line to remove it from the overview.</p>
+                    <label htmlFor="edit-change-reason" className="block font-bold">Why are you changing things? (optional)</label>
+                    <input id="edit-change-reason" value={changeReason} onChange={event => setChangeReason(event.target.value)} maxLength={500} placeholder="One line for the public change log, for example: updated the budget after the new quote" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">When the public story changes, the change log keeps the old text, the new text and this reason.</p>
                   </div>
                 )}
                 {!isEditing && project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-theme-primary">Public web overview enabled · this initiative can be shared without anyone signing in.</p>}
@@ -885,6 +913,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   </a>
                 )}
                 {!isEditing && <SocialLinkRow links={readSocialLinks(project.layoutConfig)} className="mb-3" />}
+                {!isEditing && !!session?.user?.id && <div className="mb-3"><StandingChip projectId={project.id} /></div>}
                 {!isEditing && !isCreator && <div className="mb-5"><InitiativeParticipation projectId={project.id} role={userMembership?.role || (isCreator ? 'OWNER' : null)} /></div>}
 
                 {project.layoutConfig?.tagline && (
@@ -1037,6 +1066,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Overview Tab - Newspaper Style with Collapsible Sidebar */}
             {activeTab === 'overview' && (
+              <div className="space-y-6"><UpcomingMeetings projectId={project.id} className="initiative-scope" />
+              <Involvement projectId={project.id} className="initiative-scope" />
+              <Decisions projectId={project.id} className="initiative-scope" />
+              <ChangeLog projectId={project.id} className="initiative-scope" />
               <div className="flex flex-col lg:flex-row gap-6">
                 {/* Collapsible Sidebar - Team Graph */}
                 {isMember && (
@@ -1100,7 +1133,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-2">
                               <h3 className="font-black text-lg">PROJECT GOAL</h3>
-                              {isCreator && editingSection !== 'goal' && (
+                              {isCreator && editMode && editingSection !== 'goal' && (
                                 <Button
                                   variant="ghost"
                                   size="sm"
@@ -1303,6 +1336,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   )}
                 </div>
               </div>
+              </div>
             )}
 
             {/* Learning Tab */}
@@ -1472,7 +1506,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Mind Maps Tab */}
             {activeTab === 'workspace' && isTeam && (
-              <ProjectFiles projectId={project.id} initialSection={workspaceSection} />
+              <EditModeContext.Provider value={!isCreator || editMode}><ProjectFiles projectId={project.id} initialSection={workspaceSection} /></EditModeContext.Provider>
             )}
 
             {activeTab === 'updates' && (
@@ -1792,6 +1826,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     </div>
                   </div>
                 )}
+
+                {(isCreator || userMembership?.role === 'ADMIN' || userMembership?.role === 'OWNER') && <PeoplePanel projectId={project.id} viewer={{ userId: session?.user?.id ?? null, isCreator, role: userMembership?.role ?? null }} />}
 
                 {/* Members List */}
                 <div>

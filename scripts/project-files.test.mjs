@@ -85,3 +85,26 @@ test('input validation', () => {
   const partial = parseFileInput({ isPinned: true }, true)
   assert.deepEqual(partial, { ok: true, data: { isPinned: true } })
 })
+
+test('Draft is owners/admins only; Public is visible to anyone, even signed out', () => {
+  const anon = { userId: '', role: null, isCreator: false }
+  const draft = { ...base, viewAccess: 'DRAFT' }
+  assert.equal(canViewFile(draft, owner), true)
+  assert.equal(canViewFile(draft, admin), true)
+  assert.equal(canViewFile(draft, contributor), false)
+  assert.equal(canViewFile(draft, follower), false)
+  assert.equal(canViewFile(draft, anon), false)
+  const pub = { ...base, viewAccess: 'PUBLIC' }
+  assert.equal(canViewFile(pub, anon), true)
+  assert.equal(canViewFile(pub, outsider), true)
+  assert.equal(fileForViewer(pub, anon).canEdit, false)
+  assert.equal(fileForViewer(pub, anon).openUrl, base.viewUrl)
+  assert.equal(fileForViewer(pub, anon).manage, undefined)
+  assert.equal(fileForViewer(draft, follower), null)
+})
+
+test('parseFileInput accepts the four visibility levels and rejects others', () => {
+  const input = (viewAccess) => parseFileInput({ section: 'PITCH', title: 'T', viewUrl: base.viewUrl, viewAccess }, false)
+  for (const level of ['DRAFT', 'TEAM', 'MEMBERS', 'PUBLIC']) assert.equal(input(level).ok, true)
+  assert.equal(input('EVERYONE').ok, false)
+})

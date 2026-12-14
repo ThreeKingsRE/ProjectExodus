@@ -2,6 +2,7 @@
 // dates, and status. Pure validation and permission rules.
 
 import type { MemberRole } from './files'
+import { normalizeJoinUrl } from './meetings'
 
 export const TIMELINE_KINDS = ['MILESTONE', 'TASK', 'EVENT'] as const
 export type TimelineKind = (typeof TIMELINE_KINDS)[number]
@@ -57,6 +58,8 @@ export interface TimelineInput {
   milestoneId: string | null
   color: string | null
   isPublic: boolean
+  joinUrl: string | null
+  isOpen: boolean
 }
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string }
@@ -134,6 +137,12 @@ export function parseTimelineInput(
     data.milestoneId = typeof b.milestoneId === 'string' && b.milestoneId ? b.milestoneId.slice(0, 64) : null
   }
   if (b.isPublic !== undefined) data.isPublic = b.isPublic === true
+  if (b.joinUrl !== undefined) {
+    const joined = normalizeJoinUrl(b.joinUrl)
+    if (!joined.ok) return { ok: false, error: joined.error }
+    data.joinUrl = joined.url
+  }
+  if (b.isOpen !== undefined) data.isOpen = b.isOpen === true
   if (b.color !== undefined) {
     if (b.color !== null && b.color !== '' && !(typeof b.color === 'string' && COLOR.test(b.color))) return { ok: false, error: 'Invalid color.' }
     data.color = (b.color as string) || null
@@ -144,6 +153,8 @@ export function parseTimelineInput(
   const start = data.startAt !== undefined ? data.startAt : existing?.startAt ?? null
   const end = data.endAt !== undefined ? data.endAt : existing?.endAt ?? null
   if (kind === 'MILESTONE' && !end && !start) return { ok: false, error: 'Milestones need a target date.' }
+  const open = data.isOpen ?? false
+  if (open && kind !== 'EVENT') return { ok: false, error: 'Only events can be opened to the public.' }
   if (kind === 'EVENT' && !start) return { ok: false, error: 'Events need a start date.' }
   if (start && end && end.getTime() < start.getTime()) return { ok: false, error: 'The end can’t be before the start.' }
   return { ok: true, data }

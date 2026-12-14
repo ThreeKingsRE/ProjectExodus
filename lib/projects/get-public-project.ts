@@ -2,6 +2,8 @@ import { cache } from 'react'
 import { prisma } from '@/lib/db'
 import { publicProjectFields } from './public-view'
 import { ventureTypeLabel } from './ventureType'
+import { describeFileLink, SECTION_INFO, type FileSection } from './files'
+import { signHostedUrl } from './hosted-files'
 import { liveTablesForText } from './live-tables-server'
 
 export const getPublicProject = cache(async (slug: string) => {
@@ -30,9 +32,25 @@ export const getPublicProject = cache(async (slug: string) => {
   })
   // Live tables in the story: cached rows only, never the source file
   const liveTables = await liveTablesForText(project!.id, fields.story).catch(() => ({}))
+  // Files the owner marked Public: title, kind and the view link only (never the edit link)
+  const fileRows: { id: string; title: string; description: string | null; section: string; viewUrl: string }[] = await prisma.projectFile.findMany({
+    where: { projectId: project!.id, viewAccess: 'PUBLIC' },
+    orderBy: [{ isPinned: 'desc' }, { order: 'asc' }, { updatedAt: 'desc' }],
+    take: 50,
+    select: { id: true, title: true, description: true, section: true, viewUrl: true },
+  }).catch(() => [])
+  const publicFiles = fileRows.map(f => {
+    const info = describeFileLink(f.viewUrl)
+    return {
+      id: f.id, title: f.title, description: f.description,
+      section: SECTION_INFO[f.section as FileSection]?.label ?? f.section,
+      kind: info.kind, url: info.provider === 'hosted' ? signHostedUrl(f.viewUrl) : f.viewUrl,
+    }
+  })
   return {
     ...fields,
     liveTables,
+    publicFiles,
     ventureType: ventureTypeLabel(project!.layoutConfig),
     updates: updates.map((u: any) => ({
       id: u.id,

@@ -5,6 +5,9 @@ import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
+import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
+import { Involvement } from '@/components/projects/involvement/Involvement'
+import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
@@ -105,11 +108,12 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </div>
     </header>
     <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
-      {(latest.length > 0 || project.surveyUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+      {(latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
           <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {item.group.replace(/s$/i, '').toLowerCase()}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
         </Link></li>)}
+        {project.donateUrl && <li><a href={project.donateUrl} target="_blank" rel="noopener noreferrer" className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]"><span><span className="block text-xs text-[var(--init-mut)]">Opens the organizer’s own page</span><span className="block text-sm font-semibold sm:text-base">Donate</span></span><ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" /></a></li>}
         {project.surveyUrl && <li><a href={project.surveyUrl} target="_blank" rel="noreferrer" className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
           <span><span className="block text-xs text-[var(--init-mut)]">Housing survey</span><span className="block text-sm font-semibold sm:text-base">Take the survey</span></span>
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
@@ -123,7 +127,22 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
       </div>}
       {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" /></section>}
+      <UpcomingMeetings projectId={project.id} />
+      <Involvement projectId={project.id} />
+      <Decisions projectId={project.id} />
+      {project.publicFiles && project.publicFiles.length > 0 && <section id="public-files" aria-label="Public files" className="scroll-mt-24 border-t border-[var(--init-line)] pt-5">
+        <h2 className="mb-2 flex items-center gap-2"><FileText size={22} aria-hidden="true" /> Open files</h2>
+        <p className="mb-3 max-w-3xl text-sm text-[var(--init-mut)]">The team shared these publicly. Click a title to open the real file.</p>
+        <ul className="grid gap-2.5 sm:grid-cols-2">
+          {project.publicFiles.map(file => <li key={file.id}><a href={file.url} target="_blank" rel="noreferrer" className="flex h-full flex-col rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+            <span className="text-xs text-[var(--init-mut)]">{file.section} · {file.kind}</span>
+            <span className="text-sm font-semibold sm:text-base">{file.title}</span>
+            {file.description && <span className="mt-1 text-xs text-[var(--init-mut)]">{file.description}</span>}
+          </a></li>)}
+        </ul>
+      </section>}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
+      <ChangeLog projectId={project.id} />
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>

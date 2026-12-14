@@ -9,7 +9,8 @@
 export const FILE_SECTIONS = ['PITCH', 'FINANCIALS', 'DESIGNS', 'TIMELINE', 'RESOURCES'] as const
 export type FileSection = (typeof FILE_SECTIONS)[number]
 
-export const VIEW_ACCESS = ['MEMBERS', 'TEAM'] as const
+/** DRAFT = owners/admins only, TEAM = collaborators, MEMBERS = followers too, PUBLIC = anyone. */
+export const VIEW_ACCESS = ['DRAFT', 'TEAM', 'MEMBERS', 'PUBLIC'] as const
 export type ViewAccess = (typeof VIEW_ACCESS)[number]
 
 export const EDIT_ACCESS = ['OWNERS', 'TEAM', 'SELECTED'] as const
@@ -59,10 +60,15 @@ export function canManageFiles(viewer: Viewer): boolean {
 
 export function canViewFile(file: Pick<StoredFile, 'viewAccess'>, viewer: Viewer): boolean {
   if (canManageFiles(viewer)) return true
+  if (file.viewAccess === 'PUBLIC') return true
   if (!viewer.role) return false
+  if (file.viewAccess === 'DRAFT') return false
   if (file.viewAccess === 'TEAM') return TEAM_ROLES.includes(viewer.role)
   return true
 }
+
+/** Anonymous visitors: the same rules with no standing. */
+export const ANONYMOUS_VIEWER: Viewer = { userId: '', role: null, isCreator: false }
 
 export function canEditFile(file: Pick<StoredFile, 'viewAccess' | 'editAccess' | 'editorIds' | 'editUrl'>, viewer: Viewer): boolean {
   if (!file.editUrl) return false
@@ -203,6 +209,8 @@ export interface FileForViewer {
   /** The link this viewer should open: the edit link if allowed, otherwise the view link. */
   openUrl: string
   canEdit: boolean
+  /** Teammates can review a file before it goes Public */
+  canReview: boolean
   /** Shown to followers as well as the team */
   sharedWithFollowers: boolean
   isPinned: boolean
@@ -235,7 +243,8 @@ export function fileForViewer(file: StoredFile, viewer: Viewer, siteOrigin?: str
     previewIsImage: info.previewIsImage,
     openUrl: canEdit && file.editUrl ? file.editUrl : file.viewUrl,
     canEdit,
-    sharedWithFollowers: file.viewAccess === 'MEMBERS',
+    canReview: viewer.isCreator || (viewer.role !== null && TEAM_ROLES.includes(viewer.role)),
+    sharedWithFollowers: file.viewAccess === 'MEMBERS' || file.viewAccess === 'PUBLIC',
     isPinned: file.isPinned,
     order: file.order,
     createdBy: file.createdBy ?? null,

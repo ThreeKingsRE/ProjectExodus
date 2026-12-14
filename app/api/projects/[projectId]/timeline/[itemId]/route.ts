@@ -46,6 +46,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
       data.milestoneId = m?.id ?? null
     }
     if (data.kind === 'MILESTONE') data.milestoneId = null
+    if (data.kind && data.kind !== 'EVENT') data.isOpen = false
 
     const updated = await prisma.projectTimelineItem.update({ where: { id: itemId }, data, include: itemInclude })
     return NextResponse.json({ success: true, data: itemForViewer(updated, viewer!) })
