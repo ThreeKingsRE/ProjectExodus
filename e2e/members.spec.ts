@@ -51,7 +51,8 @@ test.describe('signed in', () => {
   test('a member can sign in and reach the dashboard', async ({ page }) => {
     const errors = watchPageErrors(page)
     await signIn(page, '/dashboard')
-    await expect(page).toHaveURL(/\/dashboard/)
+    // /dashboard forwards straight on to My Volition once the page loads, so either address means the member got in.
+    await expect(page).toHaveURL(/\/(dashboard|my\/volition)(\/|$|\?)/)
     expect(errors).toEqual([])
   })
 
