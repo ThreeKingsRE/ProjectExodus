@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Loader2, Trash2, Users } from 'lucide-react'
+import { HandCoins, Loader2, Trash2, Users } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { ROLE_INFO, assignableRoles, canChangePerson, roleLabel, sortByRole } from '@/lib/projects/roles'
 import type { MemberRole } from '@/lib/projects/files'
@@ -39,6 +39,16 @@ export function PeoplePanel({ projectId, viewer }: { projectId: string; viewer: 
     await load(); setBusy(null)
   }
 
+  async function confirmDonor(person: Person) {
+    const name = person.user?.name || 'this person'
+    if (!window.confirm(`Confirm that ${name} donated? They become a Stakeholder. Money moves on your own page, so only confirm what you have seen arrive.`)) return
+    setBusy(person.id); setMessage(null)
+    const res = await fetch(`/api/projects/${projectId}/donors`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userId: person.userId }) })
+    const data = await res.json().catch(() => ({}))
+    setMessage(res.ok && data.success ? { ok: true, text: `${name} is now a Stakeholder.` } : { ok: false, text: data.error || 'Could not confirm.' })
+    setBusy(null)
+  }
+
   const roles = assignableRoles(viewer)
   return (
     <section aria-label="People and roles" className="rounded-2xl border border-theme bg-theme-surface p-4 shadow-sm sm:p-6">
@@ -57,6 +67,9 @@ export function PeoplePanel({ projectId, viewer }: { projectId: string; viewer: 
                 <span className="min-w-0 truncate text-sm font-semibold">{person.user?.name || 'Anonymous'}</span>
                 {editable ? (
                   <span className="flex items-center gap-2">
+                    <Hint label="Confirm this person donated. They become a Stakeholder (asks first)." side="bottom">
+                      <button type="button" aria-label={`Confirm donor ${person.user?.name || 'this person'}`} disabled={busy === person.id} onClick={() => confirmDonor(person)} className="rounded-lg p-1.5 text-theme-muted hover:bg-black/5"><HandCoins className="h-4 w-4" aria-hidden="true" /></button>
+                    </Hint>
                     <Hint label="Change what this person can do" side="bottom">
                       <select aria-label={`Role for ${person.user?.name || 'this person'}`} value={person.role} disabled={busy === person.id} onChange={e => changeRole(person, e.target.value)} className="rounded-lg border border-theme bg-theme-surface px-2 py-1 text-sm">
                         {[...new Set<string>([person.role, ...roles])].map(r => <option key={r} value={r} disabled={!roles.includes(r as MemberRole)}>{roleLabel(r)}</option>)}

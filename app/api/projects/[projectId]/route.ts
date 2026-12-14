@@ -107,6 +107,11 @@ export async function PUT(
     if (surveyUrl === null) {
       return NextResponse.json({ success: false, error: 'The survey link must be a full https:// address.' }, { status: 400 })
     }
+    // Optional donate link: money moves outside the site. https only; '' clears it
+    const donateUrl = typeof body.donateUrl === 'string' ? normalizeSurveyUrl(body.donateUrl) : undefined
+    if (donateUrl === null) {
+      return NextResponse.json({ success: false, error: 'The donate link must be a full https:// address.' }, { status: 400 })
+    }
     const social = body.socialLinks !== undefined ? normalizeSocialLinks(body.socialLinks) : null
     if (social && !social.ok) {
       return NextResponse.json({ success: false, error: social.error }, { status: 400 })
@@ -120,12 +125,13 @@ export async function PUT(
         description: description?.trim() || undefined,
         goal: goal?.trim() || undefined,
         status: status || undefined,
-        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
+        ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || typeof body.donateUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
           layoutConfig: {
             ...previousLayout,
             ...(typeof body.hideFromPublic === 'boolean' ? { hideFromPublic: publication.hideFromPublic } : {}),
             ...(typeof body.publicStory === 'string' ? { publicStory: body.publicStory.slice(0, 16000) } : {}),
             ...(typeof body.surveyUrl === 'string' ? { surveyUrl: surveyUrl ?? '' } : {}),
+            ...(typeof body.donateUrl === 'string' ? { donateUrl: donateUrl ?? '' } : {}),
             ...(typeof body.tagline === 'string' ? { tagline: body.tagline.trim().slice(0, 200) } : {}),
             ...(typeof body.mission === 'string' ? { mission: body.mission.trim().slice(0, 2000) } : {}),
             ...(social && social.ok ? { socialLinks: social.links } : {}),

@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/Button'
 import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
 import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
+import { Involvement } from '@/components/projects/involvement/Involvement'
+import { StandingChip } from '@/components/projects/involvement/StandingChip'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
@@ -199,6 +201,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const [editedPublicStory, setEditedPublicStory] = useState('')
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
+  const [editedDonateUrl, setEditedDonateUrl] = useState('')
   const [editedSocialLinks, setEditedSocialLinks] = useState<SocialLinks>({})
   const [editedTagline, setEditedTagline] = useState('')
   const [editedMission, setEditedMission] = useState('')
@@ -522,6 +525,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       setEditedVentureTypeOther(project.layoutConfig?.ventureTypeOther || '')
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
+      setEditedDonateUrl(project.layoutConfig?.donateUrl || '')
       setEditedSocialLinks(readSocialLinks(project.layoutConfig))
       setEditedTagline(project.layoutConfig?.tagline || '')
       setEditedMission(project.layoutConfig?.mission || '')
@@ -550,6 +554,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           hideFromPublic: !editedPublicView,
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
+          donateUrl: editedDonateUrl,
           socialLinks: editedSocialLinks,
           tagline: editedTagline,
           mission: editedMission,
@@ -871,6 +876,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
                     <input id="edit-survey-url" type="url" inputMode="url" value={editedSurveyUrl} onChange={event => setEditedSurveyUrl(event.target.value)} maxLength={500} placeholder="https://forms.gle/…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>
+                    <label htmlFor="edit-donate-url" className="block font-bold">Donate link (optional)</label>
+                    <input id="edit-donate-url" type="url" inputMode="url" value={editedDonateUrl} onChange={event => setEditedDonateUrl(event.target.value)} maxLength={500} placeholder="https://…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">Adds a Donate button that opens your own page. Project Exodus never touches the money. After someone gives, confirm them in People and roles and they become a Stakeholder.</p>
                     <SocialLinksEditor value={editedSocialLinks} onChange={setEditedSocialLinks} />
                     <label htmlFor="edit-public-story" className="block font-bold">Public story</label>
                     <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={16000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
@@ -892,6 +900,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   </a>
                 )}
                 {!isEditing && <SocialLinkRow links={readSocialLinks(project.layoutConfig)} className="mb-3" />}
+                {!isEditing && !!session?.user?.id && <div className="mb-3"><StandingChip projectId={project.id} /></div>}
                 {!isEditing && !isCreator && <div className="mb-5"><InitiativeParticipation projectId={project.id} role={userMembership?.role || (isCreator ? 'OWNER' : null)} /></div>}
 
                 {project.layoutConfig?.tagline && (
@@ -1045,6 +1054,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             {/* Overview Tab - Newspaper Style with Collapsible Sidebar */}
             {activeTab === 'overview' && (
               <div className="space-y-6"><UpcomingMeetings projectId={project.id} className="initiative-scope" />
+              <Involvement projectId={project.id} className="initiative-scope" />
               <div className="flex flex-col lg:flex-row gap-6">
                 {/* Collapsible Sidebar - Team Graph */}
                 {isMember && (

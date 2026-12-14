@@ -169,6 +169,8 @@ model User {
   projectWaiversApproved    ProjectPrerequisiteWaiver[] @relation("ProjectWaiversApproved")
   projectContributions      ProjectContribution[]       @relation("ProjectContributions")
   projectTimelineRsvps      ProjectTimelineRsvp[]       @relation("ProjectTimelineRsvps")
+  projectPollVotes          ProjectPollVote[]           @relation("ProjectPollVotes")
+  projectVolunteerSignups   ProjectVolunteerSignup[]    @relation("ProjectVolunteerSignups")
   projectNotifications      ProjectNotification[]       @relation("ProjectNotifications")
 
   // Exodology learning progress
@@ -1286,6 +1288,8 @@ model Project {
   liveTables           ProjectLiveTable[]
   surveys              ProjectSurvey[]
   timelineItems        ProjectTimelineItem[]
+  polls                ProjectPoll[]
+  volunteerNeeds       ProjectVolunteerNeed[]
   invites              ProjectInvite[]
   updates              SocialPost[]
   joinRequests         ProjectJoinRequest[]
@@ -1539,6 +1543,62 @@ model ProjectTimelineItem {
   @@index([projectId, startAt])
   @@index([projectId, endAt])
   @@index([projectId, externalUid])
+}
+
+/// A question the team puts to followers (or the team). Everyone can see the results.
+model ProjectPoll {
+  id        String           @id @default(cuid())
+  projectId String
+  project   Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  question  String
+  options   String[]
+  audience  String           @default("FOLLOWERS") // FOLLOWERS or TEAM: who may vote
+  closed    Boolean          @default(false)
+  createdById String
+  votes     ProjectPollVote[]
+  createdAt DateTime         @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model ProjectPollVote {
+  id          String      @id @default(cuid())
+  pollId      String
+  poll        ProjectPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User        @relation("ProjectPollVotes", fields: [userId], references: [id], onDelete: Cascade)
+  optionIndex Int
+  createdAt   DateTime    @default(now())
+
+  @@unique([pollId, userId])
+}
+
+/// Something the team needs help with. Signed-in people sign up; managers mark the work done.
+model ProjectVolunteerNeed {
+  id          String                   @id @default(cuid())
+  projectId   String
+  project     Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  spots       Int? // null = unlimited
+  closed      Boolean                  @default(false)
+  createdById String
+  signups     ProjectVolunteerSignup[]
+  createdAt   DateTime                 @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model ProjectVolunteerSignup {
+  id        String               @id @default(cuid())
+  needId    String
+  need      ProjectVolunteerNeed @relation(fields: [needId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User                 @relation("ProjectVolunteerSignups", fields: [userId], references: [id], onDelete: Cascade)
+  done      Boolean              @default(false)
+  createdAt DateTime             @default(now())
+
+  @@unique([needId, userId])
 }
 
 /// A signed-in person saying they will attend an open meeting
@@ -2304,6 +2364,9 @@ enum ProjectContributionType {
   MEMBER_MENTORED
   RESOURCE_SHARED
   MEETING_ATTENDED
+  POLL_VOTED
+  VOLUNTEER_COMPLETED
+  DONATION_CONFIRMED
 }
 
 // ============================================

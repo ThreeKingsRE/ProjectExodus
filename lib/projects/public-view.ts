@@ -34,6 +34,7 @@ export function publicProjectFields(project: {
     coverImage: project.coverImage, tagline: text('tagline', 200),
     mission: text('mission', 1000), story: text('publicStory', 16000),
     surveyUrl: normalizeSurveyUrl(layout.surveyUrl) || null,
+    donateUrl: normalizeSurveyUrl(layout.donateUrl) || null,
     socialLinks: readSocialLinks(layout),
     organizer: { id: project.creator.id, name: project.creator.name || 'Initiative organizer' },
     participants: project._count.members,
