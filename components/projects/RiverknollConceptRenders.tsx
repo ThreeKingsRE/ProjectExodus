@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { RiverknollRenderLink } from './RiverknollCoverSlideshow'
 
 const renderDirectory = '/images/riverknoll-renewal'
 const refinedRenders = new Set([
@@ -114,9 +115,9 @@ function renderImageStem(file: string) {
   return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
 }
 
-export function riverknollGallerySlides(coverImage: string) {
+export function riverknollGallerySlides(coverImage: string | null | undefined) {
   return [
-    { src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote },
+    ...(coverImage ? [{ src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote }] : []),
     ...stops.flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
       src: `${renderImageStem(file)}.webp`,
       title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
@@ -146,7 +147,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
           const imagePath = renderImageStem(file)
           return (
             <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${id === 'homes-featured' && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <a href={`${imagePath}.webp`} className="block transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-[-2px]">
+              <RiverknollRenderLink href={`${imagePath}.webp`}>
                 <Image
                   src={`${imagePath}-small.webp`}
                   unoptimized
@@ -155,8 +156,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                   height={512}
                   className="aspect-[3/2] h-auto w-full object-cover"
                 />
-                <span className="sr-only">Open full-size rendering</span>
-              </a>
+              </RiverknollRenderLink>
               <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">
                 {title}
                 {file === 'courtyard-rain-garden' && (
@@ -169,7 +169,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
           )
         })}
       </div>
-      {id === 'arrival' && <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">AI-generated concept illustrations. Select any image to see it full size.</p>}
+      {id === 'arrival' && <p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">AI-generated concept illustrations. Select any image to open the slideshow.</p>}
     </section>
   )
 }

@@ -57,8 +57,8 @@ import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
 import { FilePreviews, InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
-import { RiverknollCoverSlideshow } from '@/components/projects/RiverknollCoverSlideshow'
-import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
+import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
+import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -711,7 +711,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const totalModules = learningModules.length
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
-  return (
+  const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
+
+  const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
       {/* Header */}
       <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
@@ -918,7 +920,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
               {coverImage && (
                 <figure className="min-w-0 lg:order-none lg:self-center">
                   {slug === 'riverknoll-renewal' ? (
-                    <RiverknollCoverSlideshow coverImage={coverImage} />
+                    <RiverknollCoverTrigger coverImage={coverImage} count={riverknollSlides.length} />
                   ) : (
                     <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[3/2] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(0,0,0,0.5)]" />
                   )}
@@ -1970,4 +1972,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       )}
     </div>
   )
+
+  return riverknollSlides.length ? (
+    <RiverknollGalleryViewer slides={riverknollSlides}>{workspace}</RiverknollGalleryViewer>
+  ) : workspace
 }
