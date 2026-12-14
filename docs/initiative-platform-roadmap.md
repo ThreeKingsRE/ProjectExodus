@@ -20,7 +20,7 @@ A flexible open workshop for any initiative: a community project, a campaign, a 
 - Files: clicking an item's title opens the real file. The owner sets, per person, View, Edit (change and replace the file) or Manage (also change visibility). Every edit and replacement is saved as a version.
 - Socials: owners just paste a link per platform (Facebook, Instagram, X, YouTube, LinkedIn, TikTok, website) and visitors see proper icons. No account connecting.
 - Tagged work: every edit, comment, uploaded design and meeting attended is tagged to the person, with the exact before and after one click away.
-- Meetings: the host pastes a Zoom, Meet, Teams, Discord or Slack link, or an address for in person, plus a date. The public sees the date. An RSVP is enough to count as taking part, adds the meeting to the person's own Project Exodus calendar and records it on their profile. Calendar file download for Google, Apple and Outlook.
+- Meetings: no cap on points, attending counts. The host pastes a Zoom, Meet, Teams, Discord or Slack link, or an address for in person, plus a date. The public sees the date. An RSVP is enough to count as taking part, adds the meeting to the person's own Project Exodus calendar and records it on their profile. Calendar file download for Google, Apple and Outlook.
 - Review: items can be reviewed with approve, request changes and comment. Owner sets how many approvals an item needs before it can be Public.
 - Starting an initiative: templates (Campaign, Community Project, Startup, Nonprofit), a short guided setup, or a blank page.
 - Optional features hidden by default: Learning modules, Ask Sage, Subgroups (reframed as internal Teams).
