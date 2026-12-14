@@ -866,7 +866,12 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>
                     <SocialLinksEditor value={editedSocialLinks} onChange={setEditedSocialLinks} />
                     <label htmlFor="edit-public-story" className="block font-bold">Public story</label>
-                    <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={16000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
+                    <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={40000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
+                    <details className="-mt-1 text-xs text-theme-muted">
+                      <summary className="cursor-pointer">Add a flip-through timeline</summary>
+                      <p className="mt-1">Write it as one block with no blank lines inside. Each card starts with “Card:”. Asked, Replied and Status lines show at the top of the card, and any other “Label: text” line becomes a labeled part. Text that starts with a quote mark shows as a quote.</p>
+                      <pre className="mt-1 overflow-x-auto whitespace-pre rounded-md bg-[var(--muted)] p-2">{':::timeline\nCard: Who we asked\nAsked: December 7\nReplied: December 8\nStatus: Replied\nWhat we asked: For a meeting.\nWhat they said: "Their reply, word for word."\n:::'}</pre>
+                    </details>
                     <LiveTableInserter projectId={project.id} onInsert={(token) => {
                       // Put the table on its own line at the cursor (or at the end)
                       const el = storyRef.current

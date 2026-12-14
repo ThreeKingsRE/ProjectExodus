@@ -5,6 +5,8 @@ import type { LiveTableView } from '@/lib/projects/live-tables'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
+import { StoryTimeline } from './StoryTimeline'
+import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 
 /**
  * The initiative story laid out as chapters: a numbered heading with its text, and the
@@ -13,10 +15,11 @@ import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollCo
  * call to action. This is the base layout for every initiative.
  */
 
-type Kind = 'heading' | 'live' | 'table' | 'links' | 'subheading' | 'text'
+type Kind = 'heading' | 'live' | 'table' | 'links' | 'subheading' | 'timeline' | 'text'
 const LINK_LINE = /^\[([^\]]+)\]\(([^)\s]+)\)$/
 
 function kindOf(paragraph: string): Kind {
+  if (isTimelineBlock(paragraph)) return 'timeline'
   const lines = paragraph.trim().split('\n')
   if (lines.length === 1 && /^\{\{table:[a-z0-9]{8,40}\}\}$/.test(lines[0].trim())) return 'live'
   if (lines.length >= 2 && lines[0].trim().startsWith('|') && /^\|?[\s:|-]+\|?$/.test(lines[1]) && lines[1].includes('---')) return 'table'
@@ -110,6 +113,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </table>
       </div>
     }
+    if (kind === 'timeline') return <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
     if (kind === 'subheading') return <h3 key={index} className="pt-1">{inline(paragraph.slice(4))}</h3>
     return <p key={index} className="max-w-[68ch] whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
   }
@@ -152,7 +156,10 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
       }
 
       const tablesAndLinks = indexes.filter(i => kinds[i] === 'table' || kinds[i] === 'live' || kinds[i] === 'links')
-      const prose = indexes.filter(i => !tablesAndLinks.includes(i))
+      // Timelines run the full width of the section, under its heading and text.
+      const timelines = indexes.filter(i => kinds[i] === 'timeline')
+      const wide = timelines.map(i => <div key={i} className="mt-5 min-w-0">{block(i)}</div>)
+      const prose = indexes.filter(i => !tablesAndLinks.includes(i) && !timelines.includes(i))
       const [firstStop, ...moreStops] = stops
       const reversed = c % 2 === 1
       const lower = (
@@ -168,6 +175,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
             <div className={`min-w-0 space-y-3 ${reversed && !compact ? 'lg:order-2' : ''}`}>{heading}{prose.map(block)}</div>
             <div className="min-w-0"><RiverknollConceptRenders id={firstStop as Parameters<typeof RiverknollConceptRenders>[0]['id']} compact /></div>
           </div>
+          {wide}
           {lower}
         </section>
       }
@@ -180,6 +188,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
             {lower}
           </div>
         </div>
+        {wide}
       </section>
     })}
   </div>
