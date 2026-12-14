@@ -15,7 +15,8 @@ A flexible open workshop for any initiative: a community project, a campaign, a 
 - Donations: link out only. The owner pastes their own donation link. The platform holds no money.
 - Safety: light touch (report button, basic moderation, owners responsible for their content).
 - Voting: followers only. Owners can choose per poll.
-- Followers earn standing by contributing (work, design, feedback, discussion, interaction, donation). Shown as a level, never as a dollar amount.
+- Followers earn standing by contributing (work, design, feedback, discussion, interaction, donation). Levels: Viewer, Follower, Builder, Stakeholder. Shown as a level, never as a dollar amount.
+- Donations count the same as work and earn points. A confirmed donor becomes a Stakeholder automatically. The owner confirms link out donations, since the platform does not hold the money.
 - Review: items can be reviewed with approve, request changes and comment. Owner sets how many approvals an item needs before it can be Public.
 - Starting an initiative: templates (Campaign, Community Project, Startup, Nonprofit), a short guided setup, or a blank page.
 - Optional features hidden by default: Learning modules, Ask Sage, Subgroups (reframed as internal Teams).
@@ -30,8 +31,8 @@ A flexible open workshop for any initiative: a community project, a campaign, a 
 ## Open questions
 
 - Which contributions earn points, and how many (owner configurable defaults).
-- Level names and thresholds (Visitor, Follower, Contributor, Stakeholder are placeholders).
-- Whether a donation counts toward a level, and how the owner confirms it.
+- Level thresholds (the names are decided).
+- How the owner confirms a link out donation, and whether a minimum amount makes someone a Stakeholder (otherwise a tiny donation buys the same influence as months of work).
 - Campaigns: optional "paid for by" line and terms note. Needs a lawyer's review before real campaigns launch. This is not legal advice.
 
 ## Keep unchanged
