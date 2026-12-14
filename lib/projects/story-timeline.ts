@@ -21,7 +21,7 @@ export interface TimelineCard { title: string; dates: { label: string; value: st
 
 const START = /^:::\s*timeline\b/i
 const DATE_LABELS = new Set(['asked', 'replied', 'sent', 'met', 'date', 'when'])
-const LABELED = /^([A-Z][A-Za-z0-9' ,/&()-]{0,40}):\s+(.+)$/
+const LABELED = /^([A-Z][A-Za-z0-9'’ ,/&()-]{0,40}):\s+(.+)$/
 
 export function isTimelineBlock(paragraph: string) {
   return START.test(paragraph.trim())
