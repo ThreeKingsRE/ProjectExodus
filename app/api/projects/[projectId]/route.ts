@@ -135,7 +135,7 @@ export async function PUT(
           layoutConfig: {
             ...previousLayout,
             ...(typeof body.hideFromPublic === 'boolean' ? { hideFromPublic: publication.hideFromPublic } : {}),
-            ...(typeof body.publicStory === 'string' ? { publicStory: body.publicStory.slice(0, 16000) } : {}),
+            ...(typeof body.publicStory === 'string' ? { publicStory: body.publicStory.slice(0, 40000) } : {}),
             ...(typeof body.surveyUrl === 'string' ? { surveyUrl: surveyUrl ?? '' } : {}),
             ...(approvals !== null ? { approvalsNeeded: approvals } : {}),
             ...(typeof body.donateUrl === 'string' ? { donateUrl: donateUrl ?? '' } : {}),

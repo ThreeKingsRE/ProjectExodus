@@ -116,7 +116,7 @@ export async function POST(request: NextRequest) {
         layoutConfig: {
           hideFromPublic: publication.hideFromPublic,
           publication: publication.publication,
-          publicStory: typeof body.publicStory === 'string' ? body.publicStory.slice(0, 16000) : '',
+          publicStory: typeof body.publicStory === 'string' ? body.publicStory.slice(0, 40000) : '',
           tagline: typeof body.tagline === 'string' ? body.tagline : '',
           mission: typeof body.mission === 'string' ? body.mission : '',
           category: typeof body.category === 'string' ? body.category : '',

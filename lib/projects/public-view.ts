@@ -32,7 +32,7 @@ export function publicProjectFields(project: {
     id: project.id, name: project.name, slug: project.slug,
     description: project.description, goal: project.goal, status: project.status,
     coverImage: project.coverImage, tagline: text('tagline', 200),
-    mission: text('mission', 1000), story: text('publicStory', 16000),
+    mission: text('mission', 1000), story: text('publicStory', 40000),
     surveyUrl: normalizeSurveyUrl(layout.surveyUrl) || null,
     donateUrl: normalizeSurveyUrl(layout.donateUrl) || null,
     socialLinks: readSocialLinks(layout),

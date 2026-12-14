@@ -1843,8 +1843,8 @@ export default function NewProjectPage() {
                           <input id="initiative-public-slug" value={publicSlug} onChange={event => setPublicSlug(event.target.value.toLowerCase())} maxLength={120} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="e.g. riverknoll-renewal" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                           <p className="text-xs text-theme-muted">Use lowercase letters, numbers, and hyphens. Your initiative opens at /community/projects/your-slug.</p>
                           <label htmlFor="initiative-public-story" className="block pt-3 text-xs font-bold">Public story (optional)</label>
-                          <textarea id="initiative-public-story" value={publicStory} onChange={event => setPublicStory(event.target.value)} maxLength={16000} rows={10} placeholder="Tell visitors why this matters, what you propose, where the evidence comes from, and how they can help. Separate paragraphs with a blank line. HTTPS source links are clickable." className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-6" />
-                          <p className="text-xs text-theme-muted">{publicStory.length}/16000 characters. This story is published only when public web view is enabled.</p>
+                          <textarea id="initiative-public-story" value={publicStory} onChange={event => setPublicStory(event.target.value)} maxLength={40000} rows={10} placeholder="Tell visitors why this matters, what you propose, where the evidence comes from, and how they can help. Separate paragraphs with a blank line. HTTPS source links are clickable." className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-6" />
+                          <p className="text-xs text-theme-muted">{publicStory.length}/40000 characters. This story is published only when public web view is enabled.</p>
                         </div>
 
                         {/* Preview */}
