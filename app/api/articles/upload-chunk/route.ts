@@ -1,30 +1,25 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import { writeFile, mkdir } from 'fs/promises'
-import { join } from 'path'
-import { tmpdir } from 'os'
-import { sanitizeFilename } from '@/lib/article/contentSecurity'
+import { prisma } from '@/lib/db'
+import { CONTENT_LIMITS } from '@/lib/article/contentSecurity'
 
-// Allow up to 12MB per chunk (10MB chunk + overhead)
+// Large PDF / Word files arrive in pieces of ~3.5MB, because Vercel caps
+// a request body at 4.5MB. Pieces are kept in the database (functions
+// don't share a disk) until /api/articles/finalize-upload reads them.
 export const runtime = 'nodejs'
 export const maxDuration = 60
 
-const UPLOAD_DIR = join(tmpdir(), 'article-uploads')
-const MAX_CHUNK_SIZE = 12 * 1024 * 1024 // 12MB
-// .doc and .odt removed: mammoth only handles .docx, so silently
-// accepting them produced "not a valid .docx document" errors at the
-// finalize step. Users are now told to re-save as .docx upfront.
-const ALLOWED_EXTENSIONS = ['.pdf', '.docx', '.rtf', '.html', '.htm', '.txt', '.md', '.tex', '.latex']
+// A piece plus form overhead must stay under Vercel's 4.5MB request cap
+const MAX_CHUNK_SIZE = 4 * 1024 * 1024
+const ALLOWED_EXTENSIONS = ['.pdf', '.docx']
 
 export async function POST(request: NextRequest) {
   try {
     const session = await auth()
     if (!session?.user?.id) {
-      return NextResponse.json(
-        { success: false, error: 'Unauthorized' },
-        { status: 401 }
-      )
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
     }
+    const userId = session.user.id
 
     const formData = await request.formData()
     const chunk = formData.get('chunk') as File | null
@@ -33,86 +28,65 @@ export async function POST(request: NextRequest) {
     const totalChunksStr = formData.get('totalChunks') as string
     const fileName = formData.get('fileName') as string
 
-    // Validate required fields
     if (!chunk || !uploadId || !chunkIndexStr || !totalChunksStr || !fileName) {
-      return NextResponse.json(
-        { success: false, error: 'Missing required fields' },
-        { status: 400 }
-      )
+      return NextResponse.json({ success: false, error: 'Missing required fields' }, { status: 400 })
     }
 
     const chunkIndex = parseInt(chunkIndexStr, 10)
     const totalChunks = parseInt(totalChunksStr, 10)
-
-    // Validate numeric values
-    if (isNaN(chunkIndex) || isNaN(totalChunks) || chunkIndex < 0 || totalChunks < 1 || chunkIndex >= totalChunks) {
-      return NextResponse.json(
-        { success: false, error: 'Invalid chunk parameters' },
-        { status: 400 }
-      )
+    const maxChunks = Math.ceil(
+      Math.max(CONTENT_LIMITS.MAX_PDF_FILE_SIZE, CONTENT_LIMITS.MAX_DOCX_FILE_SIZE) / CONTENT_LIMITS.UPLOAD_CHUNK_SIZE
+    )
+    if (
+      isNaN(chunkIndex) || isNaN(totalChunks) || chunkIndex < 0 || totalChunks < 1 ||
+      chunkIndex >= totalChunks || totalChunks > maxChunks
+    ) {
+      return NextResponse.json({ success: false, error: 'Invalid chunk parameters' }, { status: 400 })
     }
 
-    // Validate upload ID format (timestamp-random)
     if (!/^\d+-[a-z0-9]+$/.test(uploadId)) {
-      return NextResponse.json(
-        { success: false, error: 'Invalid upload ID' },
-        { status: 400 }
-      )
+      return NextResponse.json({ success: false, error: 'Invalid upload ID' }, { status: 400 })
     }
 
-    // Validate file extension
     const lowerName = fileName.toLowerCase()
-    const hasValidExtension = ALLOWED_EXTENSIONS.some(ext => lowerName.endsWith(ext))
-    if (!hasValidExtension) {
+    if (!ALLOWED_EXTENSIONS.some((ext) => lowerName.endsWith(ext))) {
       const friendly =
         lowerName.endsWith('.doc') ? 'Older .doc files aren\'t supported. Re-save as .docx, or paste the contents directly.' :
         lowerName.endsWith('.odt') ? 'OpenDocument (.odt) files aren\'t supported. Save as .docx or .pdf, or paste the contents directly.' :
-        'Unsupported file type. Supported: PDF, Word (.docx), RTF, HTML, TXT, Markdown, LaTeX.'
-      return NextResponse.json(
-        { success: false, error: friendly },
-        { status: 400 }
-      )
+        'Large uploads are supported for PDF and Word (.docx) files.'
+      return NextResponse.json({ success: false, error: friendly }, { status: 400 })
     }
 
-    // Validate chunk size
     if (chunk.size > MAX_CHUNK_SIZE) {
-      return NextResponse.json(
-        { success: false, error: 'Chunk too large' },
-        { status: 400 }
-      )
+      return NextResponse.json({ success: false, error: 'Chunk too large' }, { status: 400 })
     }
 
-    // Create upload directory: /tmp/article-uploads/{userId}/{uploadId}/
-    const safeUploadId = sanitizeFilename(uploadId)
-    const userUploadDir = join(UPLOAD_DIR, session.user.id, safeUploadId)
-    await mkdir(userUploadDir, { recursive: true })
-
-    // Write chunk to disk
-    const chunkBuffer = Buffer.from(await chunk.arrayBuffer())
-    const chunkPath = join(userUploadDir, `chunk-${String(chunkIndex).padStart(6, '0')}`)
-    await writeFile(chunkPath, chunkBuffer)
-
-    // Write metadata on first chunk
-    if (chunkIndex === 0) {
-      const metadata = JSON.stringify({
-        fileName: sanitizeFilename(fileName),
-        totalChunks,
-        userId: session.user.id,
-        createdAt: Date.now(),
-      })
-      await writeFile(join(userUploadDir, 'metadata.json'), metadata)
-    }
-
-    return NextResponse.json({
-      success: true,
-      chunkIndex,
-      received: true,
+    // Another user can't add to (or overwrite) someone else's upload
+    const foreign = await prisma.articleUploadChunk.findFirst({
+      where: { uploadId, NOT: { userId } },
+      select: { id: true },
     })
+    if (foreign) {
+      return NextResponse.json({ success: false, error: 'Invalid upload ID' }, { status: 400 })
+    }
+
+    const data = Buffer.from(await chunk.arrayBuffer())
+    await prisma.articleUploadChunk.upsert({
+      where: { uploadId_index: { uploadId, index: chunkIndex } },
+      create: { uploadId, userId, index: chunkIndex, total: totalChunks, fileName: fileName.slice(0, 255), data },
+      update: { data, total: totalChunks },
+    })
+
+    // Housekeeping: pieces of uploads abandoned over a day ago
+    if (chunkIndex === 0) {
+      prisma.articleUploadChunk
+        .deleteMany({ where: { createdAt: { lt: new Date(Date.now() - 24 * 60 * 60 * 1000) } } })
+        .catch(() => {})
+    }
+
+    return NextResponse.json({ success: true, chunkIndex, received: true })
   } catch (error) {
     console.error('Chunk upload error:', error)
-    return NextResponse.json(
-      { success: false, error: 'Failed to upload chunk' },
-      { status: 500 }
-    )
+    return NextResponse.json({ success: false, error: 'Failed to upload chunk' }, { status: 500 })
   }
 }

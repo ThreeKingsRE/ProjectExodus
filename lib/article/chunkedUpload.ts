@@ -5,7 +5,8 @@
  * with progress tracking and retry logic.
  */
 
-const DEFAULT_CHUNK_SIZE = 10 * 1024 * 1024 // 10MB per chunk
+// Each piece must stay under Vercel's 4.5MB request limit
+const DEFAULT_CHUNK_SIZE = 3.5 * 1024 * 1024
 
 export interface ChunkedUploadOptions {
   file: File
@@ -138,7 +139,12 @@ export async function chunkedUpload({
     signal,
   })
 
-  const data = await res.json()
+  const data = await res.json().catch(() => ({
+    success: false,
+    error: res.status === 504
+      ? 'The file took too long to process. Try a smaller file, or paste the text instead.'
+      : `Processing failed (${res.status}). Please try again.`,
+  }))
 
   onProgress?.({
     phase: 'processing',

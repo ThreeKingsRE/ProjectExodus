@@ -18,6 +18,7 @@ import {
   type ArticleFileType,
 } from '@/lib/article/contentSecurity'
 import { chunkedUpload, formatFileSize } from '@/lib/article/chunkedUpload'
+import { extractFromTextFile, textFileKind } from '@/lib/article/textStrippers'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -328,14 +329,38 @@ export default function WriteArticlePage() {
   // Upload progress state
   const [uploadProgress, setUploadProgress] = useState<{ phase: string; percent: number } | null>(null)
 
-  // Handle file upload — supports all document types
-  // Uses direct single-request endpoints for PDFs and DOCX (serverless-safe),
-  // falls back to chunked upload only for very large files.
+  // Read a JSON reply even when the server (or Vercel) sent an error page
+  const readJson = async (res: Response): Promise<any> => {
+    try {
+      return await res.json()
+    } catch {
+      if (res.status === 413) return { success: false, tooLarge: true, error: 'That is too large to send in one go.' }
+      if (res.status === 504) return { success: false, error: 'This took too long to process. Try a smaller file, or paste the text instead.' }
+      return { success: false, error: `Something went wrong (error ${res.status}). Please try again.` }
+    }
+  }
+
+  // Put extracted text (and structured HTML, when we have it) in the paste box
+  const applyLoadedDocument = (
+    label: string,
+    data: { text: string; html?: string | null; numPages?: number; warnings?: string[] }
+  ) => {
+    setPastedContent(data.text)
+    setPastedHtml(data.html ?? null)
+    const pages = data.numPages ? ` ${data.numPages} page(s) extracted.` : ''
+    toast.success(`${label} loaded!${pages} Click "Parse & Preview" to continue.`)
+    const pictureWarning = data.warnings?.find((w) => /picture/i.test(w))
+    if (pictureWarning) toast(pictureWarning, { icon: '⚠️', duration: 8000 })
+  }
+
+  // Handle file upload — supports all document types.
+  // Text formats (txt, md, html, rtf, tex) are read right in the browser.
+  // PDF and Word go to the server: in one request up to 3.5MB, and in
+  // 3.5MB pieces above that (Vercel caps a request at 4.5MB).
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
 
-    // Validate file before processing
     const fileValidation = validateFileUpload({
       name: file.name,
       size: file.size,
@@ -349,149 +374,94 @@ export default function WriteArticlePage() {
     }
 
     const fileType = fileValidation.fileType!
-
     const sizeStr = formatFileSize(file.size)
 
     try {
-      const useChunked = file.size > CONTENT_LIMITS.CHUNKED_UPLOAD_THRESHOLD
-
-      // ── Binary formats that need server-side parsing ──
-      if (fileType === 'pdf' || fileType === 'docx') {
-        // Small PDF/DOCX: direct single-request upload (fast, serverless-safe)
-        // Large: chunked upload
-        if (!useChunked && fileType === 'pdf') {
-          toast(`Processing ${file.name} (${sizeStr})...`, { duration: 6000 })
-          setUploadProgress({ phase: 'uploading', percent: 10 })
-
-          const formData = new FormData()
-          formData.append('pdf', file)
-          const res = await fetch('/api/articles/parse-pdf', { method: 'POST', body: formData })
-
-          if (!res.ok && res.status === 413) {
-            // Body too large for serverless — fall through to chunked
-            throw new Error('__USE_CHUNKED__')
-          }
-
-          const data = await res.json()
-          setUploadProgress(null)
-
-          if (!data.success) {
-            toast.error(data.error || 'Failed to process PDF. Try pasting your content directly.')
-            e.target.value = ''
-            return
-          }
-
-          setPastedContent(data.data.text)
-          const pages = data.data.numPages
-          const successMsg = pages
-            ? `${file.name} loaded! ${pages} page(s) extracted.`
-            : `${file.name} loaded!`
-          toast.success(`${successMsg} Click "Parse & Preview" to continue.`)
-        } else if (!useChunked && fileType === 'docx') {
-          toast(`Processing ${file.name} (${sizeStr})...`, { duration: 6000 })
-          setUploadProgress({ phase: 'uploading', percent: 10 })
-
-          const formData = new FormData()
-          formData.append('docx', file)
-          const res = await fetch('/api/articles/parse-docx', { method: 'POST', body: formData })
-
-          if (!res.ok && res.status === 413) {
-            throw new Error('__USE_CHUNKED__')
-          }
-
-          const data = await res.json()
-          setUploadProgress(null)
-
-          if (!data.success) {
-            toast.error(data.error || 'Failed to process document. Try pasting your content directly.')
-            e.target.value = ''
-            return
-          }
-
-          setPastedContent(data.data.text)
-          // Mammoth gives us structured HTML — keep it so Parse & Preview
-          // can preserve headers / footnotes / lists / formatting.
-          setPastedHtml(data.data.html ?? null)
-          toast.success(`${file.name} loaded with structure preserved! Click "Parse & Preview" to continue.`)
-        } else {
-          // Chunked upload for large files and .doc/.odt
-          throw new Error('__USE_CHUNKED__')
-        }
-      } else if (!useChunked) {
-        // Small text-based formats (txt, md, html, rtf, tex) — read client-side
-        const text = await file.text()
-
-        const contentCheck = quickValidatePastedContent(text)
-        if (!contentCheck.isValid) {
-          toast.error(contentCheck.error || 'File contains invalid content')
-          e.target.value = ''
+      if (fileType !== 'pdf' && fileType !== 'docx') {
+        const kind = textFileKind(file.name.toLowerCase()) ?? 'text'
+        const raw = await file.text()
+        const { text, html } = extractFromTextFile(kind, raw)
+        if (!text.trim()) {
+          toast.error('That file appears to be empty.')
           return
         }
-
-        setPastedContent(text)
-        toast.success(`${file.name} loaded! Click "Parse & Preview" to continue.`)
-      } else {
-        // Large text files go through chunked upload too
-        throw new Error('__USE_CHUNKED__')
+        if (text.length > CONTENT_LIMITS.MAX_CONTENT_LENGTH) {
+          toast.error(`That file has more than ${CONTENT_LIMITS.MAX_CONTENT_LENGTH.toLocaleString()} characters, which is over the article limit. Try splitting it into parts.`)
+          return
+        }
+        applyLoadedDocument(file.name, { text, html })
+        return
       }
+
+      toast(`Processing ${file.name} (${sizeStr})...`, { duration: 6000 })
+
+      let data: any = null
+      if (file.size <= CONTENT_LIMITS.CHUNKED_UPLOAD_THRESHOLD) {
+        setUploadProgress({ phase: 'uploading', percent: 10 })
+        const formData = new FormData()
+        formData.append(fileType, file)
+        const res = await fetch(`/api/articles/parse-${fileType}`, { method: 'POST', body: formData })
+        data = await readJson(res)
+      }
+
+      if (!data || data.tooLarge) {
+        setUploadProgress({ phase: 'uploading', percent: 0 })
+        data = await chunkedUpload({
+          file,
+          chunkSize: CONTENT_LIMITS.UPLOAD_CHUNK_SIZE,
+          onProgress: (progress) => {
+            setUploadProgress({ phase: progress.phase, percent: progress.percent })
+          },
+        })
+      }
+
+      setUploadProgress(null)
+
+      if (!data.success) {
+        toast.error(data.error || 'Failed to process file. Try pasting your content directly.')
+        return
+      }
+
+      applyLoadedDocument(file.name, data.data)
     } catch (error: any) {
-      // Sentinel: fall through to chunked upload for large files or 413 errors
-      if (error?.message === '__USE_CHUNKED__') {
-        try {
-          toast(`Processing ${file.name} (${sizeStr})...`, { duration: 8000 })
-          setUploadProgress({ phase: 'uploading', percent: 0 })
-
-          const result = await chunkedUpload({
-            file,
-            onProgress: (progress) => {
-              setUploadProgress({
-                phase: progress.phase,
-                percent: progress.percent,
-              })
-            },
-          })
-
-          setUploadProgress(null)
-
-          if (!result.success) {
-            toast.error(result.error || 'Failed to process file. Try pasting your content directly.')
-            e.target.value = ''
-            return
-          }
-
-          setPastedContent(result.data!.text)
-          // Chunked-DOCX path: mammoth's html survives finalize-upload too.
-          setPastedHtml(result.data!.html ?? null)
-
-          const pages = result.data!.numPages
-          const successMsg = pages
-            ? `${file.name} loaded! ${pages} page(s) extracted.`
-            : `${file.name} loaded!`
-          toast.success(`${successMsg} Click "Parse & Preview" to continue.`)
-          e.target.value = ''
-          return
-        } catch (chunkedErr: any) {
-          console.error('Chunked upload error:', chunkedErr)
-          setUploadProgress(null)
-          const msg = chunkedErr.name === 'AbortError'
-            ? 'Upload cancelled.'
-            : 'Failed to process file. Try pasting your content directly.'
-          toast.error(msg)
-          e.target.value = ''
-          return
-        }
-      }
-
       console.error('File upload error:', error)
       setUploadProgress(null)
-      const msg = error.name === 'AbortError'
-        ? 'Upload cancelled.'
-        : 'Failed to process file. Try pasting your content directly.'
-      toast.error(msg)
+      toast.error(
+        error?.name === 'AbortError'
+          ? 'Upload cancelled.'
+          : 'The upload was interrupted. Check your connection and try again, or paste the text instead.'
+      )
+    } finally {
+      // Clear the input so the same file can be chosen again
+      e.target.value = ''
     }
+  }
 
-    // Clear the input for re-upload
-    e.target.value = ''
+  // Import a Google Doc shared as "Anyone with the link"
+  const [googleDocUrl, setGoogleDocUrl] = useState('')
+  const [importingGoogleDoc, setImportingGoogleDoc] = useState(false)
+  const handleGoogleDocImport = async () => {
+    const url = googleDocUrl.trim()
+    if (!url) return
+    setImportingGoogleDoc(true)
+    try {
+      const res = await fetch('/api/articles/import-google-doc', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url }),
+      })
+      const data = await readJson(res)
+      if (!data.success) {
+        toast.error(data.error || 'Could not import that Google Doc.', { duration: 9000 })
+        return
+      }
+      applyLoadedDocument('Google Doc', data.data)
+      setGoogleDocUrl('')
+    } catch {
+      toast.error('Could not reach the server. Check your connection and try again.')
+    } finally {
+      setImportingGoogleDoc(false)
+    }
   }
 
   // Handle publish with full validation
@@ -549,33 +519,42 @@ export default function WriteArticlePage() {
       const wordCount = validation.stats.wordCount
       const readTime = Math.max(1, Math.ceil(wordCount / 200))
 
+      const requestBody = JSON.stringify({
+        title: articleData.title.slice(0, CONTENT_LIMITS.MAX_TITLE_LENGTH),
+        slug: articleData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 100),
+        excerpt: articleData.excerpt.slice(0, CONTENT_LIMITS.MAX_EXCERPT_LENGTH),
+        content: sanitizedContent, // Use sanitized content
+        coverImage: articleData.coverImage,
+        categoryId: articleData.categoryId || 'other',
+        status: publish ? 'PUBLISHED' : 'DRAFT',
+        authorId: session.user.id,
+        readTime,
+        references: articleData.references.slice(0, CONTENT_LIMITS.MAX_REFERENCES).map(r => ({
+          title: (r.title || '').slice(0, CONTENT_LIMITS.MAX_REFERENCE_TITLE),
+          url: (r.url || '').slice(0, CONTENT_LIMITS.MAX_REFERENCE_URL),
+          authors: r.authors || '',
+          year: r.year || '',
+          publisher: r.publisher || '',
+          format: r.format || '',
+        })),
+        tags: articleData.tags.split(',').map(t => t.trim()).filter(Boolean).slice(0, 20),
+        correctionsNote: articleData.correctionsNote || null,
+      })
+
+      // Vercel refuses requests over 4.5MB with a bare error page, so say
+      // it plainly here instead of a generic failure.
+      if (new Blob([requestBody]).size > CONTENT_LIMITS.MAX_SAVE_REQUEST_BYTES) {
+        toast.error('This article is too large to save in one piece. Remove some pictures, or split it into parts.', { duration: 9000 })
+        return
+      }
+
       const res = await fetch('/api/articles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: articleData.title.slice(0, CONTENT_LIMITS.MAX_TITLE_LENGTH),
-          slug: articleData.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 100),
-          excerpt: articleData.excerpt.slice(0, CONTENT_LIMITS.MAX_EXCERPT_LENGTH),
-          content: sanitizedContent, // Use sanitized content
-          coverImage: articleData.coverImage,
-          categoryId: articleData.categoryId || 'other',
-          status: publish ? 'PUBLISHED' : 'DRAFT',
-          authorId: session.user.id,
-          readTime,
-          references: articleData.references.slice(0, CONTENT_LIMITS.MAX_REFERENCES).map(r => ({
-            title: (r.title || '').slice(0, CONTENT_LIMITS.MAX_REFERENCE_TITLE),
-            url: (r.url || '').slice(0, CONTENT_LIMITS.MAX_REFERENCE_URL),
-            authors: r.authors || '',
-            year: r.year || '',
-            publisher: r.publisher || '',
-            format: r.format || '',
-          })),
-          tags: articleData.tags.split(',').map(t => t.trim()).filter(Boolean).slice(0, 20),
-          correctionsNote: articleData.correctionsNote || null,
-        }),
+        body: requestBody,
       })
 
-      const data = await res.json()
+      const data = await readJson(res)
 
       if (data.success) {
         localStorage.removeItem('article-draft-v2')
@@ -586,7 +565,7 @@ export default function WriteArticlePage() {
       }
     } catch (error) {
       console.error('Error:', error)
-      toast.error('Failed to save article')
+      toast.error('Could not reach the server to save. Your draft is kept on this device, so try again in a moment.')
     } finally {
       setSaving(false)
     }
@@ -766,6 +745,39 @@ We support MLA, APA, and Chicago citation formats."
                   className="hidden"
                 />
               </div>
+
+              {/* Import straight from a Google Doc link */}
+              <div className="mt-5 flex flex-col sm:flex-row gap-2 sm:items-center">
+                <label htmlFor="google-doc-url" className="text-sm font-medium text-[var(--foreground)] shrink-0">
+                  Or import a Google Doc:
+                </label>
+                <Input
+                  id="google-doc-url"
+                  type="url"
+                  inputMode="url"
+                  placeholder="https://docs.google.com/document/d/..."
+                  value={googleDocUrl}
+                  onChange={(e) => setGoogleDocUrl(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault()
+                      handleGoogleDocImport()
+                    }
+                  }}
+                  className="flex-1"
+                />
+                <Button
+                  variant="outline"
+                  onClick={handleGoogleDocImport}
+                  disabled={!googleDocUrl.trim() || importingGoogleDoc}
+                >
+                  {importingGoogleDoc ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <ExternalLink className="w-4 h-4 mr-2" />}
+                  Import
+                </Button>
+              </div>
+              <p className="mt-1 text-xs text-theme-muted">
+                The doc&apos;s sharing must be set to &quot;Anyone with the link&quot;. Headings, footnotes and pictures come across.
+              </p>
 
               {/* Format guidance — DOCX preserves the most structure. */}
               <details className="mt-5 rounded-xl bg-[var(--muted)]/40 border border-[var(--border)] overflow-hidden text-sm">
