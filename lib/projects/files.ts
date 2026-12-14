@@ -209,6 +209,8 @@ export interface FileForViewer {
   /** The link this viewer should open: the edit link if allowed, otherwise the view link. */
   openUrl: string
   canEdit: boolean
+  /** Teammates can review a file before it goes Public */
+  canReview: boolean
   /** Shown to followers as well as the team */
   sharedWithFollowers: boolean
   isPinned: boolean
@@ -241,6 +243,7 @@ export function fileForViewer(file: StoredFile, viewer: Viewer, siteOrigin?: str
     previewIsImage: info.previewIsImage,
     openUrl: canEdit && file.editUrl ? file.editUrl : file.viewUrl,
     canEdit,
+    canReview: viewer.isCreator || (viewer.role !== null && TEAM_ROLES.includes(viewer.role)),
     sharedWithFollowers: file.viewAccess === 'MEMBERS' || file.viewAccess === 'PUBLIC',
     isPinned: file.isPinned,
     order: file.order,

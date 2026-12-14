@@ -5,6 +5,7 @@ import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
+import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
 import { Involvement } from '@/components/projects/involvement/Involvement'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { InitiativeShare } from './InitiativeShare'
@@ -125,6 +126,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" /></section>}
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
+      <Decisions projectId={project.id} />
       {project.publicFiles && project.publicFiles.length > 0 && <section id="public-files" aria-label="Public files" className="scroll-mt-24 border-t border-[var(--init-line)] pt-5">
         <h2 className="mb-2 flex items-center gap-2"><FileText size={22} aria-hidden="true" /> Open files</h2>
         <p className="mb-3 max-w-3xl text-sm text-[var(--init-mut)]">The team shared these publicly. Click a title to open the real file.</p>
@@ -137,6 +139,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </ul>
       </section>}
       {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
+      <ChangeLog projectId={project.id} />
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>

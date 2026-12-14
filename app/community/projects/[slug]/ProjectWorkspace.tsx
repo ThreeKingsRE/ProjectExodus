@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button'
 import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
 import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
+import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
 import { Involvement } from '@/components/projects/involvement/Involvement'
 import { StandingChip } from '@/components/projects/involvement/StandingChip'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
@@ -202,6 +203,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
   const [editedDonateUrl, setEditedDonateUrl] = useState('')
+  const [editedApprovals, setEditedApprovals] = useState('0')
+  const [changeReason, setChangeReason] = useState('')
   const [editedSocialLinks, setEditedSocialLinks] = useState<SocialLinks>({})
   const [editedTagline, setEditedTagline] = useState('')
   const [editedMission, setEditedMission] = useState('')
@@ -526,6 +529,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
       setEditedDonateUrl(project.layoutConfig?.donateUrl || '')
+      setEditedApprovals(String(project.layoutConfig?.approvalsNeeded ?? 0))
+      setChangeReason('')
       setEditedSocialLinks(readSocialLinks(project.layoutConfig))
       setEditedTagline(project.layoutConfig?.tagline || '')
       setEditedMission(project.layoutConfig?.mission || '')
@@ -555,6 +560,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
           donateUrl: editedDonateUrl,
+          approvalsNeeded: Number(editedApprovals) || 0,
+          changeReason,
           socialLinks: editedSocialLinks,
           tagline: editedTagline,
           mission: editedMission,
@@ -880,6 +887,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <input id="edit-donate-url" type="url" inputMode="url" value={editedDonateUrl} onChange={event => setEditedDonateUrl(event.target.value)} maxLength={500} placeholder="https://…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Adds a Donate button that opens your own page. Project Exodus never touches the money. After someone gives, confirm them in People and roles and they become a Stakeholder.</p>
                     <SocialLinksEditor value={editedSocialLinks} onChange={setEditedSocialLinks} />
+                    <label htmlFor="edit-approvals" className="block font-bold">Approvals needed before a file goes Public</label>
+                    <input id="edit-approvals" type="number" min={0} max={10} value={editedApprovals} onChange={event => setEditedApprovals(event.target.value)} className="w-24 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">0 means you can publish on your own. With 1 or more, teammates (other than whoever added the file) must approve it first.</p>
                     <label htmlFor="edit-public-story" className="block font-bold">Public story</label>
                     <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={16000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
                     <LiveTableInserter projectId={project.id} onInsert={(token) => {
@@ -891,6 +901,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       setEditedPublicStory(`${before}${before ? '\n\n' : ''}${token}${after ? '\n\n' : ''}${after}`)
                     }} />
                     <p className="text-xs text-theme-muted">A line like {'{{table:…}}'} is a live table. Delete the line to remove it from the overview.</p>
+                    <label htmlFor="edit-change-reason" className="block font-bold">Why are you changing things? (optional)</label>
+                    <input id="edit-change-reason" value={changeReason} onChange={event => setChangeReason(event.target.value)} maxLength={500} placeholder="One line for the public change log, for example: updated the budget after the new quote" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    <p className="-mt-2 text-xs text-theme-muted">When the public story changes, the change log keeps the old text, the new text and this reason.</p>
                   </div>
                 )}
                 {!isEditing && project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true && <p className="mb-3 sm:mb-4 text-xs sm:text-sm font-semibold text-theme-primary">Public web overview enabled · this initiative can be shared without anyone signing in.</p>}
@@ -1055,6 +1068,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             {activeTab === 'overview' && (
               <div className="space-y-6"><UpcomingMeetings projectId={project.id} className="initiative-scope" />
               <Involvement projectId={project.id} className="initiative-scope" />
+              <Decisions projectId={project.id} className="initiative-scope" />
+              <ChangeLog projectId={project.id} className="initiative-scope" />
               <div className="flex flex-col lg:flex-row gap-6">
                 {/* Collapsible Sidebar - Team Graph */}
                 {isMember && (

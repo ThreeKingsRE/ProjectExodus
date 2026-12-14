@@ -170,6 +170,8 @@ model User {
   projectContributions      ProjectContribution[]       @relation("ProjectContributions")
   projectTimelineRsvps      ProjectTimelineRsvp[]       @relation("ProjectTimelineRsvps")
   projectPollVotes          ProjectPollVote[]           @relation("ProjectPollVotes")
+  projectChanges            ProjectChange[]             @relation("ProjectChanges")
+  projectReviews            ProjectReview[]             @relation("ProjectReviews")
   projectVolunteerSignups   ProjectVolunteerSignup[]    @relation("ProjectVolunteerSignups")
   projectNotifications      ProjectNotification[]       @relation("ProjectNotifications")
 
@@ -1289,6 +1291,8 @@ model Project {
   surveys              ProjectSurvey[]
   timelineItems        ProjectTimelineItem[]
   polls                ProjectPoll[]
+  changes              ProjectChange[]
+  decisions            ProjectDecision[]
   volunteerNeeds       ProjectVolunteerNeed[]
   invites              ProjectInvite[]
   updates              SocialPost[]
@@ -1335,6 +1339,7 @@ model ProjectFile {
 
   createdById String
   createdBy   User   @relation("ProjectFileCreator", fields: [createdById], references: [id])
+  reviews     ProjectReview[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1543,6 +1548,56 @@ model ProjectTimelineItem {
   @@index([projectId, startAt])
   @@index([projectId, endAt])
   @@index([projectId, externalUid])
+}
+
+/// The public record of what changed, who changed it and why. Before and after are kept so anyone can compare.
+model ProjectChange {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation("ProjectChanges", fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // STORY, FILE, DECISION, SETTING
+  summary   String
+  reason    String?
+  before    String?  @db.Text
+  after     String?  @db.Text
+  isPublic  Boolean  @default(false) // Shown to visitors; otherwise team only
+  createdAt DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+/// A decision the team made, with the reasoning, in the open if the owner chooses
+model ProjectDecision {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  outcome     String   @db.Text
+  rationale   String?  @db.Text
+  status      String   @default("DECIDED") // PROPOSED, DECIDED, REVERSED
+  isPublic    Boolean  @default(false)
+  createdById String
+  decidedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([projectId, decidedAt])
+}
+
+/// A teammate's verdict on a file before it goes Public: approve, request changes, or comment
+model ProjectReview {
+  id        String      @id @default(cuid())
+  fileId    String
+  file      ProjectFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User        @relation("ProjectReviews", fields: [userId], references: [id], onDelete: Cascade)
+  verdict   String // APPROVE, CHANGES, COMMENT
+  comment   String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@unique([fileId, userId])
 }
 
 /// A question the team puts to followers (or the team). Everyone can see the results.

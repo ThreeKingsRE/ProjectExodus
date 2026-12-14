@@ -6,6 +6,8 @@ import { fileCreatorSelect, filterMemberIds, getFileViewer } from '@/lib/project
 import { isSpreadsheetUrl } from '@/lib/projects/live-tables'
 import { refreshProjectTables } from '@/lib/projects/live-tables-server'
 import { withSignedLinks } from '@/lib/projects/hosted-files'
+import { cleanReason, needsReason } from '@/lib/projects/changes'
+import { approvalsNeededFrom, logChange } from '@/lib/projects/changes-server'
 
 // GET - Workspace files this member may see, each with the link they may open
 export async function GET(request: NextRequest, { params }: { params: Promise<{ projectId: string }> }) {
@@ -57,6 +59,18 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const input = parsed.data
     const editorIds = await filterMemberIds(projectId, input.editorIds ?? [])
 
+    // Publishing needs a reason for the public log, and teammates' approval when the owner asks for it
+    const body = await request.clone().json().catch(() => ({}))
+    const reason = cleanReason(body?.reason)
+    const viewAccess = input.viewAccess ?? 'MEMBERS'
+    if (needsReason(null, { viewAccess, viewUrl: input.viewUrl! })) {
+      if (!reason) return NextResponse.json({ success: false, error: 'Say why this is being made public. It goes in the change log.' }, { status: 400 })
+      const project = await prisma.project.findUnique({ where: { id: projectId }, select: { layoutConfig: true } })
+      if (approvalsNeededFrom(project?.layoutConfig) > 0) {
+        return NextResponse.json({ success: false, error: 'This initiative needs approvals before anything goes Public. Add the file as a Draft, ask teammates to review it, then make it Public.' }, { status: 400 })
+      }
+    }
+
     const created = await prisma.projectFile.create({
       data: {
         projectId,
@@ -73,6 +87,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       },
       include: { createdBy: fileCreatorSelect },
     })
+
+    await logChange({ projectId, userId: session.user.id, kind: 'FILE', summary: `Added "${created.title}" (${created.viewAccess === 'PUBLIC' ? 'Public' : created.viewAccess === 'MEMBERS' ? 'Followers' : created.viewAccess === 'TEAM' ? 'Team' : 'Draft'})`, reason, after: created.viewUrl, isPublic: created.viewAccess === 'PUBLIC' })
 
     // A new version of a spreadsheet (…-v13.xlsx) updates the overview tables that follow it
     if (isSpreadsheetUrl(created.viewUrl)) await refreshProjectTables(projectId, created.viewUrl).catch((e) => console.error('Live table refresh failed:', e))

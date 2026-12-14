@@ -22,6 +22,7 @@ interface ProjectTemplateGalleryProps {
 
 const CATEGORIES = [
   { value: 'all', label: 'All Templates', icon: LayoutGrid },
+  { value: 'initiative', label: 'Initiative types', icon: LayoutGrid },
   { value: 'environment', label: 'Environment', icon: Leaf },
   { value: 'agriculture', label: 'Agriculture', icon: Leaf },
   { value: 'energy', label: 'Energy', icon: Leaf },
