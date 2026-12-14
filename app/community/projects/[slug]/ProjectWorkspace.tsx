@@ -57,6 +57,11 @@ import { getPusherClient } from '@/lib/pusher-client'
 import Link from 'next/link'
 import { FilePreviews, InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
+import { readSocialLinks, type SocialLinks } from '@/lib/projects/social-links'
+import { Hint } from '@/components/ui/Hint'
+import { QuickTips } from '@/components/projects/QuickTips'
+import { SocialLinkRow } from '@/components/projects/SocialLinks'
+import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
@@ -188,6 +193,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const [editedPublicStory, setEditedPublicStory] = useState('')
   const storyRef = useRef<HTMLTextAreaElement>(null)
   const [editedSurveyUrl, setEditedSurveyUrl] = useState('')
+  const [editedSocialLinks, setEditedSocialLinks] = useState<SocialLinks>({})
   const [editedTagline, setEditedTagline] = useState('')
   const [editedMission, setEditedMission] = useState('')
   const [isSaving, setIsSaving] = useState(false)
@@ -510,6 +516,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       setEditedVentureTypeOther(project.layoutConfig?.ventureTypeOther || '')
       setEditedPublicStory(project.layoutConfig?.publicStory || '')
       setEditedSurveyUrl(project.layoutConfig?.surveyUrl || '')
+      setEditedSocialLinks(readSocialLinks(project.layoutConfig))
       setEditedTagline(project.layoutConfig?.tagline || '')
       setEditedMission(project.layoutConfig?.mission || '')
       setIsEditing(true)
@@ -537,6 +544,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           hideFromPublic: !editedPublicView,
           publicStory: editedPublicStory,
           surveyUrl: editedSurveyUrl,
+          socialLinks: editedSocialLinks,
           tagline: editedTagline,
           mission: editedMission,
           ventureType: editedVentureType || null,
@@ -800,20 +808,21 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                 </div>
 
                 {isCreator && !isEditing && (
-                  <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl border border-dashed border-[var(--init-line)] p-1.5 sm:p-2 [&>button]:!h-7 [&>button]:!px-2.5 [&>button]:!text-[11px] sm:[&>button]:!h-9 sm:[&>button]:!px-3 sm:[&>button]:!text-sm" role="toolbar" aria-label="Owner tools">
+                  <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl border border-dashed border-[var(--init-line)] p-1.5 sm:p-2 [&_button:not([aria-label])]:!h-7 [&_button:not([aria-label])]:!px-2.5 [&_button:not([aria-label])]:!text-[11px] sm:[&_button:not([aria-label])]:!h-9 sm:[&_button:not([aria-label])]:!px-3 sm:[&_button:not([aria-label])]:!text-sm" role="toolbar" aria-label="Owner tools">
                     <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--init-mut)]">Manage</span>
-                    <Button variant="outline" size="sm" onClick={startEditing} className="font-bold min-w-0 px-2 sm:px-3">
+                    <Hint label="Change the name, story, links and privacy"><Button variant="outline" size="sm" onClick={startEditing} className="font-bold min-w-0 px-2 sm:px-3">
                       <Pencil className="w-4 h-4 mr-1 shrink-0" />EDIT
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => selectTab('settings')} className="font-bold min-w-0 px-2 sm:px-3">
+                    </Button></Hint>
+                    <Hint label="Manage access and settings"><Button variant="outline" size="sm" onClick={() => selectTab('settings')} className="font-bold min-w-0 px-2 sm:px-3">
                       <SettingsIcon className="w-4 h-4 mr-1 shrink-0" />SETTINGS
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => setShowSage(true)} className="font-bold min-w-0 px-2 sm:px-3 border-green-500/40">
+                    </Button></Hint>
+                    <Hint label="Ask the AI assistant for help"><Button variant="outline" size="sm" onClick={() => setShowSage(true)} className="font-bold min-w-0 px-2 sm:px-3 border-green-500/40">
                       <Sparkles className="w-4 h-4 mr-1 shrink-0" />SAGE
-                    </Button>
-                    <Button variant="outline" size="sm" onClick={() => setShowDeleteModal(true)} className="font-bold min-w-0 px-2 sm:px-3 text-red-500 border-red-500/40 hover:bg-red-500/10">
+                    </Button></Hint>
+                    <Hint label="Delete this initiative (asks you to confirm)"><Button variant="outline" size="sm" onClick={() => setShowDeleteModal(true)} className="font-bold min-w-0 px-2 sm:px-3 text-red-500 border-red-500/40 hover:bg-red-500/10">
                       <Trash2 className="w-4 h-4 mr-1 shrink-0" />DELETE
-                    </Button>
+                    </Button></Hint>
+                    <QuickTips storageSuffix={project.id} />
                   </div>
                 )}
 
@@ -855,6 +864,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
                     <input id="edit-survey-url" type="url" inputMode="url" value={editedSurveyUrl} onChange={event => setEditedSurveyUrl(event.target.value)} maxLength={500} placeholder="https://forms.gle/…" className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
                     <p className="-mt-2 text-xs text-theme-muted">Shows a “Take the survey” button next to Follow on the initiative and its public page.</p>
+                    <SocialLinksEditor value={editedSocialLinks} onChange={setEditedSocialLinks} />
                     <label htmlFor="edit-public-story" className="block font-bold">Public story</label>
                     <textarea ref={storyRef} id="edit-public-story" value={editedPublicStory} onChange={event => setEditedPublicStory(event.target.value)} maxLength={16000} rows={12} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 leading-7" />
                     <LiveTableInserter projectId={project.id} onInsert={(token) => {
@@ -874,6 +884,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <ClipboardList className="h-4 w-4" /> TAKE THE SURVEY
                   </a>
                 )}
+                {!isEditing && <SocialLinkRow links={readSocialLinks(project.layoutConfig)} className="mb-3" />}
                 {!isEditing && !isCreator && <div className="mb-5"><InitiativeParticipation projectId={project.id} role={userMembership?.role || (isCreator ? 'OWNER' : null)} /></div>}
 
                 {project.layoutConfig?.tagline && (
