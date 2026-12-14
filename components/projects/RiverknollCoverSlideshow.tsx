@@ -71,22 +71,30 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         }}
         className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        {/* Every render already seen (plus the next and previous) stays mounted and the
-            current one fades in over the rest, so stepping never flashes blank. The whole
-            picture is shown (contain), never cropped. */}
+        {/* Pictures sit side by side and the row slides, so stepping reads as a smooth
+            swipe instead of a flip. The next and previous renders (and any already seen)
+            stay mounted so nothing flashes blank. The whole picture is shown, never cropped. */}
         <span className="relative block aspect-[3/2] max-h-[44vh] w-full overflow-hidden rounded-2xl bg-neutral-900">
-          {slides.length > 0 ? slides.map((slide, i) => (seen.has(i) || i === index) && (
-            <Image
-              key={slide.src}
-              src={slide.src}
-              alt=""
-              width={1536}
-              height={1024}
-              unoptimized
-              loading="eager"
-              className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 ${i === index ? 'opacity-100' : 'opacity-0'}`}
-            />
-          )) : (
+          {slides.length > 0 ? slides.map((slide, i) => {
+            if (!seen.has(i) && i !== index) return null
+            const n = slides.length
+            let d = (i - index + n) % n
+            if (d > n / 2) d -= n
+            const near = Math.abs(d) <= 1
+            return (
+              <Image
+                key={slide.src}
+                src={slide.src}
+                alt=""
+                width={1536}
+                height={1024}
+                unoptimized
+                loading="eager"
+                style={{ transform: `translateX(${Math.max(-1, Math.min(1, d)) * 100}%)` }}
+                className={`absolute inset-0 h-full w-full object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${near ? 'opacity-100' : 'opacity-0'}`}
+              />
+            )
+          }) : (
             <Image src={coverImage} alt="" width={1536} height={1024} unoptimized className="absolute inset-0 h-full w-full object-contain" />
           )}
         </span>

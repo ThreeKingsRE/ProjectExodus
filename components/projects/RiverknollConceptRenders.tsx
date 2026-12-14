@@ -175,7 +175,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
                   alt={alt}
                   width={768}
                   height={512}
-                  className="aspect-[3/2] h-auto w-full object-cover"
+                  className="aspect-[3/2] h-auto w-full bg-neutral-900/90 object-contain"
                 />
               </RiverknollRenderLink>
               <figcaption className="px-2.5 py-1.5 text-xs font-medium leading-4 text-[var(--init-mut,var(--muted-foreground))] sm:text-sm sm:leading-5">
