@@ -17,11 +17,30 @@ const refinedRenders = new Set([
   'option-single-and-double-unfurnished',
 ])
 
+const revisedRenders = new Set([
+  'accessible-front-door',
+  'courtyard-rain-garden',
+  'foodshare-west',
+  'foodshare-community-kitchen',
+  'accessible-furnished-interior',
+  'private-bedroom',
+  'accessible-bathroom-large-shower',
+  'townhouse-cutaway-furnished',
+  'townhouse-cutaway-unfurnished',
+  'townhouse-kitchen-living-furnished',
+  'townhouse-kitchen-living-unfurnished',
+  'option-one-bedroom-furnished',
+  'option-one-bedroom-unfurnished',
+  'option-single-and-double-furnished',
+  'option-single-and-double-unfurnished',
+  'courtyard-site-plan',
+])
+
 export function initiativeCoverImage(slug: string, savedCover: string | null | undefined) {
   // Replace the existing Riverknoll cover while honoring later organizer uploads.
   const previousCourtyard = 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij'
   return slug === 'riverknoll-renewal' && savedCover?.startsWith(previousCourtyard)
-    ? `${renderDirectory}/courtyard-patio-cover-detail.webp`
+    ? `${renderDirectory}/courtyard-patio-cover-detail-20261214.webp`
     : savedCover
 }
 
@@ -68,7 +87,8 @@ const stops = [
     note: 'Roll or walk right up to a front door with no steps, then head around back to the courtyard, where rain runs through a garden.',
     renders: [
       { file: 'accessible-front-door', title: 'A front door at grade', alt: 'Two students on a concrete walk, one walking and one using a wheelchair, approaching a step-free dark front door under a small metal awning on an orange townhouse, with flowering trees and daffodils' },
-      { file: 'courtyard-rain-garden', title: 'Courtyard, patios and rain garden', alt: 'Evening courtyard with a small patio, raised vegetable beds and apple trees, a stepped stone rain garden channel flowing into a lily pond, and students working at a shared outdoor table' },
+      { file: 'courtyard-rain-garden', title: 'Courtyard, patios and rain garden', alt: 'Rear townhome patios beside raised farm boxes and four planted rain gardens that feed a shared courtyard pond' },
+      { file: 'courtyard-site-plan', title: 'Riverknoll site perspective', alt: 'Oblique golden-hour view of proposed Riverknoll rowhomes, the Red Barn, Kimball Drive, parking and surrounding RIT campus' },
     ],
   },
   {
@@ -90,7 +110,7 @@ const stops = [
       { file: 'accessible-furnished-interior', title: 'Accessible kitchen and living room', alt: 'Furnished open kitchen and living room in the evening with dark wood cabinets, stainless appliances, a roll-under counter section where a resident in a wheelchair pours tea, and a friend on the sofa' },
       { file: 'private-bedroom', title: 'A private bedroom', alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed with rust-colored throw, a bookshelf and a wall lamp' },
       { file: 'bathroom', title: 'Bathroom', alt: 'Bathroom with a tub and shower curtain, wood vanity with a mirror and wall lights, a night light by the floor, and a view through the mirror into the bedroom' },
-      { file: 'accessible-bathroom-large-shower', title: 'Accessible bathroom', alt: 'Bathroom with a wall-mounted sink and a wide curbless shower with grab bars and a folding seat' },
+      { file: 'accessible-bathroom-large-shower', title: 'Accessible bathroom', alt: 'Bathroom with a wall-mounted sink and a wide curbless shower with an open curtain, grab bars, and a folding seat' },
     ],
   },
   {
@@ -112,7 +132,7 @@ const stops = [
 const waterFeatureNote = 'The pond and micro-hydro are on hold and are excluded from the current cost estimate.'
 
 function renderImageStem(file: string) {
-  return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}`
+  return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}${revisedRenders.has(file) ? '-20261214' : ''}`
 }
 
 export function riverknollGallerySlides(coverImage: string | null | undefined) {
@@ -142,11 +162,11 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
     <section aria-labelledby={`riverknoll-tour-${id}`} className={compact ? '' : 'my-5 sm:my-6'}>
       <h3 id={`riverknoll-tour-${id}`} className={compact ? 'text-sm font-semibold leading-tight' : 'text-base font-semibold leading-tight sm:text-xl'}>{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
-      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
+      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' || id === 'arrival' ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
         {stop.renders.map(({ file, title, alt }, position) => {
           const imagePath = renderImageStem(file)
           return (
-            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${id === 'homes-featured' && position === 0 ? 'col-span-2 sm:col-span-1' : ''}`}>
+            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${(id === 'homes-featured' && position === 0) || (id === 'arrival' && file === 'courtyard-site-plan') ? 'col-span-2 sm:col-span-1' : ''}`}>
               <RiverknollRenderLink href={`${imagePath}.webp`}>
                 <Image
                   src={`${imagePath}-small.webp`}
