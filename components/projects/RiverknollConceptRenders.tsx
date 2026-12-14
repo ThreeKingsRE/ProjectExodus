@@ -82,7 +82,8 @@ function homeRenders(style: 'unfurnished' | 'furnished') {
 const stops = [
   {
     id: 'arrival',
-    before: /^## Latest version\b/i,
+    // Stays with the opening section even when the RIT timeline section follows it.
+    before: /^## (Who we[’']ve asked|Latest version)\b/i,
     heading: 'Arrive at Riverknoll',
     note: 'Roll or walk right up to a front door with no steps, then head around back to the courtyard, where rain runs through a garden.',
     renders: [
