@@ -168,6 +168,7 @@ model User {
   projectWaivers            ProjectPrerequisiteWaiver[] @relation("ProjectWaivers")
   projectWaiversApproved    ProjectPrerequisiteWaiver[] @relation("ProjectWaiversApproved")
   projectContributions      ProjectContribution[]       @relation("ProjectContributions")
+  projectTimelineRsvps      ProjectTimelineRsvp[]       @relation("ProjectTimelineRsvps")
   projectNotifications      ProjectNotification[]       @relation("ProjectNotifications")
 
   // Exodology learning progress
@@ -1522,6 +1523,9 @@ model ProjectTimelineItem {
   milestoneId String? // Task or event that counts toward a milestone
   color       String?
   isPublic    Boolean               @default(false) // Shown to followers
+  joinUrl     String? // Zoom, Meet, Teams, Discord or Slack link for a meeting
+  isOpen      Boolean               @default(false) // Meeting listed on the public page; anyone signed in can RSVP
+  rsvps       ProjectTimelineRsvp[]
 
   // Imported from an .ics file
   externalUid String?
@@ -1535,6 +1539,19 @@ model ProjectTimelineItem {
   @@index([projectId, startAt])
   @@index([projectId, endAt])
   @@index([projectId, externalUid])
+}
+
+/// A signed-in person saying they will attend an open meeting
+model ProjectTimelineRsvp {
+  id        String              @id @default(cuid())
+  itemId    String
+  item      ProjectTimelineItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User                @relation("ProjectTimelineRsvps", fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime            @default(now())
+
+  @@unique([itemId, userId])
+  @@index([userId, createdAt])
 }
 
 enum ProjectTimelineKind {
@@ -2286,6 +2303,7 @@ enum ProjectContributionType {
   SUBGROUP_CREATED
   MEMBER_MENTORED
   RESOURCE_SHARED
+  MEETING_ATTENDED
 }
 
 // ============================================

@@ -126,6 +126,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         milestoneId,
         color: input.color ?? null,
         isPublic: input.isPublic ?? false,
+        joinUrl: input.joinUrl ?? null,
+        isOpen: input.kind === 'EVENT' ? (input.isOpen ?? false) : false,
         createdById: session.user.id,
       },
       include: itemInclude,

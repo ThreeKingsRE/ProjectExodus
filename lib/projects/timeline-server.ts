@@ -18,6 +18,8 @@ export function itemForViewer(item: any, viewer: Parameters<typeof canEditItem>[
     milestoneId: item.milestoneId,
     color: item.color,
     isPublic: item.isPublic,
+    joinUrl: item.joinUrl ?? null,
+    isOpen: item.isOpen ?? false,
     imported: !!item.externalUid,
     createdBy: item.createdBy,
     updatedAt: item.updatedAt,

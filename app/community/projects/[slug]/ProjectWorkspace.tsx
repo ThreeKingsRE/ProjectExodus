@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button'
 import TeamCollaborationVisualization from '@/components/projects/TeamCollaborationVisualization'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
 import { EditModeContext, EditModeSwitch } from '@/components/projects/EditMode'
+import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
 import ProjectSage from '@/components/projects/ai/ProjectSage'
@@ -1043,6 +1044,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Overview Tab - Newspaper Style with Collapsible Sidebar */}
             {activeTab === 'overview' && (
+              <div className="space-y-6"><UpcomingMeetings projectId={project.id} className="initiative-scope" />
               <div className="flex flex-col lg:flex-row gap-6">
                 {/* Collapsible Sidebar - Team Graph */}
                 {isMember && (
@@ -1308,6 +1310,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     </Card>
                   )}
                 </div>
+              </div>
               </div>
             )}
 
