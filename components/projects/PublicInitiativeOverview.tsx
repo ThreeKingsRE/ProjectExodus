@@ -8,7 +8,8 @@ import type { PublicProject } from '@/lib/projects/public-view'
 import { InitiativeShare } from './InitiativeShare'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
-import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
+import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
+import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
@@ -60,7 +61,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
-  const isRiverknoll = project.slug === 'riverknoll-renewal'
+  const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
   const outline = project.story ? storyOutline(project.story) : []
   const latest = previews.filter(item => item.current)
@@ -68,7 +69,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const hasCover = Boolean(coverImage)
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
-  return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
+  const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
     <InitiativeStickyBar>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
       <span className="flex shrink-0 gap-2">
@@ -96,8 +97,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
         </div>
         {coverImage && <figure className="min-w-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={coverImage} alt={`${project.name} initiative cover`} className={`w-full rounded-2xl shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] ${isRiverknoll ? 'aspect-[3/2] max-h-[44vh] object-cover' : 'aspect-[3/2] object-cover'}`} />
+          {riverknollSlides.length ? <RiverknollCoverTrigger coverImage={coverImage} count={riverknollSlides.length} /> : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={coverImage} alt={`${project.name} initiative cover`} className="aspect-[3/2] w-full rounded-2xl object-cover shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)]" />
+          )}
         </figure>}
       </div>
     </header>
@@ -149,6 +152,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </aside>
     </div>
   </main>
+
+  return riverknollSlides.length ? (
+    <RiverknollGalleryViewer slides={riverknollSlides}>{overview}</RiverknollGalleryViewer>
+  ) : overview
 }
 
 
