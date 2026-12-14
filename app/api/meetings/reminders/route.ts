@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendReminders } from '@/lib/meetings/server'
+import { sendInitiativeMeetingReminders } from '@/lib/projects/meeting-reminders-server'
 
 export const maxDuration = 300
 
@@ -10,5 +11,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, error: 'Not allowed.' }, { status: 401 })
   }
   const reminders = await sendReminders()
-  return NextResponse.json({ success: true, reminders })
+  // Initiative meetings people RSVPed to. A failure here must not hide the result above.
+  const initiatives = await sendInitiativeMeetingReminders().catch((error) => {
+    console.error('Initiative meeting reminders failed:', error)
+    return null
+  })
+  return NextResponse.json({ success: true, reminders, initiatives })
 }
