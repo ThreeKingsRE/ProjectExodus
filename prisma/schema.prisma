@@ -1842,6 +1842,8 @@ model ProjectMember {
   notifyResearch    Boolean @default(false)
   notifyUpdates     Boolean @default(false)
   notifyMentions    Boolean @default(true)
+  // Mutes the emails about meetings, polls and help wanted for this initiative
+  emailMuted        Boolean @default(false)
 
   // Contribution tracking
   contributionScore Int @default(0)

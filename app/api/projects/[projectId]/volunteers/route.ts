@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { involvementContext } from '@/lib/projects/involvement-server'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 import { canManageInvolvement, parseVolunteerInput, spotsLeft } from '@/lib/projects/involvement'
 
 type Ctx = { params: Promise<{ projectId: string }> }
@@ -44,6 +45,7 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     const parsed = parseVolunteerInput(await request.json().catch(() => null))
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
     const need = await prisma.projectVolunteerNeed.create({ data: { projectId, createdById: session.user.id, ...parsed.data } })
+    notifyInitiative({ projectId, actorId: session.user.id, kind: 'HELP_WANTED', title: parsed.data.title, detail: parsed.data.description ?? null, audience: 'followers_and_team', anchor: '#get-involved' })
     return NextResponse.json({ success: true, data: { id: need.id } }, { status: 201 })
   } catch (error) {
     console.error('Error adding volunteer need:', error)
