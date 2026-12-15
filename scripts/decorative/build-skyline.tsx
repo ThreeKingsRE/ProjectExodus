@@ -20,12 +20,37 @@ const VARIANTS = {
   night: { isNightTime: true, foreground: '#f0f0ff' },
 } as const
 
+// After dark, buildings fall into shadow while lit windows and lamps keep their glow.
+const SHADE: Record<string, number> = { day: 0, dusk: 0.35, night: 0.62 }
+const NIGHT_BLUE = [20, 28, 48]
+const WARM_LAMP = [240, 190, 112]
+function shade(svg: string, amount: number): string {
+  if (!amount) return svg
+  return svg.replace(/(fill|stroke|stop-color)(="|:)#([0-9a-fA-F]{6})/g, (_m, attr: string, sep: string, hex: string) => {
+    const n = parseInt(hex, 16)
+    const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+    const isLight = rgb[0] > 200 && rgb[1] > 120 && rgb[2] < 120
+    if (isLight) {
+      // soften saturated yellow windows into a warm lamp glow
+      const lamp = rgb.map((c, i) => Math.round((c * 0.3 + WARM_LAMP[i] * 0.7) * (1 - 0.2 * amount)))
+      return `${attr}${sep}#${lamp.map((c) => c.toString(16).padStart(2, '0')).join('')}`
+    }
+    const grey = (rgb[0] + rgb[1] + rgb[2]) / 3
+    const out = rgb.map((c, i) => {
+      const desat = c + (grey - c) * 0.25
+      return Math.round(desat * (1 - amount) + NIGHT_BLUE[i] * amount)
+    })
+    return `${attr}${sep}#${out.map((c) => c.toString(16).padStart(2, '0')).join('')}`
+  })
+}
+
 const css = SKYLINE_CSS.replace(/\s+/g, ' ').replace(/\s*([{}:;,])\s*/g, '$1').trim()
 const stale: string[] = []
 for (const [name, props] of Object.entries(VARIANTS)) {
   let svg = renderToStaticMarkup(<SkylineArt {...props} />)
   // compact numbers and inject the animation CSS (it runs inside the image too)
   svg = svg.replace(/(\d+\.\d{2})\d+/g, '$1').replace(/^<svg([^>]*)>/, `<svg$1><style>${css}</style>`)
+  svg = shade(svg, SHADE[name])
   const out = `public/decorative/skyline-${name}.svg`
   if (process.argv.includes('--check')) {
     if (!existsSync(out) || readFileSync(out, 'utf8') !== svg) stale.push(out)

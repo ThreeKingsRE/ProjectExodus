@@ -187,6 +187,22 @@ function textOn(fill: string, fg1: string, fg2: string, t: number): string {
 }
 
 /**
+ * Body text on the page background. When the two keyframes put text on opposite
+ * sides (dark text by day, light text at night), blending them passes through a
+ * mid-tone that matches the mid-tone background, so the page goes unreadable for
+ * a while each evening. Blend only when both sides agree; otherwise switch over
+ * to whichever reads better, with a 4.5:1 floor.
+ */
+function readableOn(fill: string, fg1: string, fg2: string, t: number): string {
+  const sameSide = (luminance(fg1) > 0.4) === (luminance(fg2) > 0.4)
+  const pick = sameSide
+    ? interpolateColor(fg1, fg2, t)
+    : contrast(fg1, fill) >= contrast(fg2, fill) ? fg1 : fg2
+  if (contrast(pick, fill) >= 4.5) return pick
+  return contrast('#ffffff', fill) >= contrast('#1a1a1a', fill) ? '#ffffff' : '#1a1a1a'
+}
+
+/**
  * Interpolate between two ThemeColors objects
  */
 function interpolateThemeColors(
@@ -197,9 +213,11 @@ function interpolateThemeColors(
   const primary = interpolateColor(colors1.primary, colors2.primary, t)
   const secondary = interpolateColor(colors1.secondary, colors2.secondary, t)
   const accent = interpolateColor(colors1.accent, colors2.accent, t)
+  const background = interpolateColor(colors1.background, colors2.background, t)
+  const card = interpolateColor(colors1.card, colors2.card, t)
   return {
-    background: interpolateColor(colors1.background, colors2.background, t),
-    foreground: interpolateColor(colors1.foreground, colors2.foreground, t),
+    background,
+    foreground: readableOn(background, colors1.foreground, colors2.foreground, t),
     primary,
     primaryForeground: textOn(primary, colors1.primaryForeground, colors2.primaryForeground, t),
     secondary,
@@ -207,9 +225,9 @@ function interpolateThemeColors(
     accent,
     accentForeground: textOn(accent, colors1.accentForeground, colors2.accentForeground, t),
     muted: interpolateColor(colors1.muted, colors2.muted, t),
-    mutedForeground: interpolateColor(colors1.mutedForeground, colors2.mutedForeground, t),
-    card: interpolateColor(colors1.card, colors2.card, t),
-    cardForeground: interpolateColor(colors1.cardForeground, colors2.cardForeground, t),
+    mutedForeground: textOn(background, colors1.mutedForeground, colors2.mutedForeground, t),
+    card,
+    cardForeground: readableOn(card, colors1.cardForeground, colors2.cardForeground, t),
     border: interpolateColor(colors1.border, colors2.border, t),
   }
 }
@@ -880,6 +898,18 @@ export function getCurrentThemeColors(
     phase: prevKeyframe.label,
     progress: t,
   }
+}
+
+/**
+ * True when the auto theme shows light text on a dark page at this moment, so
+ * the sky behind the page should be the night sky. Keeps the sky and the text
+ * colours in step (the night sky never sits behind dark text).
+ */
+export function isDarkPageAt(
+  date: Date = new Date(),
+  coords: { latitude: number; longitude: number } | null = null
+): boolean {
+  return luminance(getCurrentThemeColors(date, coords).colors.foreground) > 0.4
 }
 
 /**

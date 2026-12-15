@@ -67,13 +67,17 @@ export function TimeThemeProvider({ children }: { children: React.ReactNode }) {
     const prefs = loadPreferences()
     setModeState(prefs.mode)
 
-    // Use stored coordinates if available
+    // Use stored coordinates if available, otherwise Rochester, NY (where the
+    // project is based) so sunrise and sunset still track a real place.
     if (prefs.latitude !== null && prefs.longitude !== null) {
       setCoords({ latitude: prefs.latitude, longitude: prefs.longitude })
+    } else {
+      setCoords({ latitude: 43.1566, longitude: -77.6088 })
     }
 
-    // Request fresh geolocation (will update storage if successful)
-    if ('geolocation' in navigator) {
+    // Refresh the position only when the visitor has already allowed it, so a
+    // first visit never opens with a location prompt.
+    const refreshPosition = () =>
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const newCoords = {
@@ -97,6 +101,13 @@ export function TimeThemeProvider({ children }: { children: React.ReactNode }) {
           maximumAge: 300000, // Accept cached position up to 5 minutes old
         }
       )
+    if ('geolocation' in navigator && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: 'geolocation' as PermissionName })
+        .then((status) => {
+          if (status.state === 'granted') refreshPosition()
+        })
+        .catch(() => {})
     }
   }, [])
 
