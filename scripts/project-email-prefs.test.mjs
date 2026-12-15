@@ -4,8 +4,8 @@ const m = await import('../lib/projects/email-prefs.ts')
 const { readPrefs, parsePrefsUpdate, accountEmailOn, wantsEmail, emailTypeFor } = m.default || m
 
 test('everything is on until someone switches it off', () => {
-  assert.deepEqual(readPrefs(null), { meetings: true, polls: true, helpWanted: true, volunteers: true })
-  assert.deepEqual(readPrefs({ polls: false, junk: 1 }), { meetings: true, polls: false, helpWanted: true, volunteers: true })
+  assert.deepEqual(readPrefs(null), { meetings: true, reminders: true, polls: true, helpWanted: true, volunteers: true })
+  assert.deepEqual(readPrefs({ polls: false, junk: 1 }), { meetings: true, reminders: true, polls: false, helpWanted: true, volunteers: true })
   assert.equal(readPrefs('nonsense').meetings, true)
 })
 
@@ -21,6 +21,10 @@ test('each kind of email maps to its own switch', () => {
   assert.equal(emailTypeFor('POLL'), 'polls')
   assert.equal(emailTypeFor('HELP_WANTED'), 'helpWanted')
   assert.equal(emailTypeFor('VOLUNTEER_SIGNUP'), 'volunteers')
+  assert.equal(emailTypeFor('MEETING_REMINDER'), 'reminders')
+  // switching off new-meeting emails does not switch off reminders for meetings already RSVPed to
+  assert.equal(wantsEmail('MEETING_REMINDER', { emailMuted: false, emailPrefs: { meetings: false } }, null), true)
+  assert.equal(wantsEmail('MEETING_REMINDER', { emailMuted: false, emailPrefs: { reminders: false } }, null), false)
 })
 
 test('the account-wide switch, the initiative mute and the kind switch all apply', () => {

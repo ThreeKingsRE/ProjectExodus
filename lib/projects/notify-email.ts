@@ -1,6 +1,6 @@
 // Plain-language emails about what is happening on an initiative. Pure: no database, no sending.
 
-export type NotifyKind = 'MEETING' | 'POLL' | 'HELP_WANTED' | 'VOLUNTEER_SIGNUP'
+export type NotifyKind = 'MEETING' | 'POLL' | 'HELP_WANTED' | 'VOLUNTEER_SIGNUP' | 'MEETING_REMINDER'
 
 export interface NotifyContent {
   kind: NotifyKind
@@ -10,6 +10,8 @@ export interface NotifyContent {
   detail?: string | null
   link: string
   unsubscribeUrl: string
+  /** A link to join the meeting, shown in reminders. */
+  joinUrl?: string | null
 }
 
 const HEADLINE: Record<NotifyKind, string> = {
@@ -17,12 +19,14 @@ const HEADLINE: Record<NotifyKind, string> = {
   POLL: 'A new poll needs your vote',
   HELP_WANTED: 'Help wanted',
   VOLUNTEER_SIGNUP: 'Someone offered to help',
+  MEETING_REMINDER: 'A meeting you RSVPed to is coming up',
 }
 const ACTION: Record<NotifyKind, string> = {
   MEETING: 'See the meeting and RSVP',
   POLL: 'Vote',
   HELP_WANTED: 'See what is needed',
   VOLUNTEER_SIGNUP: 'Open the help board',
+  MEETING_REMINDER: 'See the meeting',
 }
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
@@ -39,6 +43,7 @@ export function buildNotifyEmail(c: NotifyContent): { subject: string; html: str
     '',
     title,
     ...(detail ? [detail] : []),
+    ...(c.joinUrl ? [`Join: ${c.joinUrl}`] : []),
     '',
     `${ACTION[c.kind]}: ${c.link}`,
     '',
@@ -50,6 +55,7 @@ export function buildNotifyEmail(c: NotifyContent): { subject: string; html: str
       <h2 style="margin:0 0 8px;">${escapeHtml(HEADLINE[c.kind])}</h2>
       <p style="font-size:16px;font-weight:bold;margin:0 0 4px;">${escapeHtml(title)}</p>
       ${detail ? `<p style="margin:0 0 12px;">${escapeHtml(detail)}</p>` : ''}
+      ${c.joinUrl ? `<p style="margin:0 0 12px;">Join: <a href="${escapeHtml(c.joinUrl)}">${escapeHtml(c.joinUrl)}</a></p>` : ''}
       <p><a href="${escapeHtml(c.link)}" style="display:inline-block;padding:10px 16px;background:#2f6b3c;color:#fff;text-decoration:none;border-radius:6px;">${escapeHtml(ACTION[c.kind])}</a></p>
       <p style="font-size:12px;color:#555;">You get this because you follow or work on ${escapeHtml(project)}. <a href="${escapeHtml(c.unsubscribeUrl)}">Stop these emails for this initiative</a>.</p>
     </div>
@@ -68,3 +74,14 @@ export function inAudience(audience: Audience, role: string): boolean {
   if (audience === 'team') return TEAM.includes(role)
   return true
 }
+
+/** "Wed, Dec 17 at 3:00 PM ET" (date only for an all-day item). Eastern time, where the team meets. */
+export function formatMeetingTime(startAt: Date, allDay: boolean): string {
+  const day = startAt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: allDay ? 'UTC' : 'America/New_York' })
+  if (allDay) return day
+  const time = startAt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
+  return `${day} at ${time} ET`
+}
+
+/** How far ahead a daily reminder run looks. A day's run covers the next 30 hours, so each meeting is caught once. */
+export const REMINDER_WINDOW_HOURS = 30

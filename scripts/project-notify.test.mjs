@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const m = await import('../lib/projects/notify-email.ts')
-const { buildNotifyEmail, inAudience, escapeHtml, cleanLine } = m.default || m
+const { buildNotifyEmail, inAudience, escapeHtml, cleanLine, formatMeetingTime } = m.default || m
 
 const base = { kind: 'POLL', projectName: 'Riverknoll Renewal', title: 'Which layout?', link: 'https://x.com/p#get-involved', unsubscribeUrl: 'https://x.com/u?t=1' }
 
@@ -30,4 +30,16 @@ test('audiences: followers and team, team only, managers only', () => {
   assert.equal(inAudience('managers', 'CONTRIBUTOR'), false)
   assert.equal(inAudience('managers', 'ADMIN'), true)
   assert.equal(inAudience('managers', 'OWNER'), true)
+})
+
+test('reminder email carries the time and the join link', () => {
+  const e = buildNotifyEmail({ ...base, kind: 'MEETING_REMINDER', title: 'Town hall', detail: 'Wed, Dec 17 at 3:00 PM ET', joinUrl: 'https://zoom.us/j/1' })
+  assert.ok(e.subject.includes('coming up'))
+  for (const part of [e.text, e.html]) assert.ok(part.includes('https://zoom.us/j/1') && part.includes('3:00 PM ET'))
+})
+
+test('meeting times read in Eastern time, dates only for all-day items', () => {
+  // 20:00 UTC in December is 3:00 PM Eastern
+  assert.equal(formatMeetingTime(new Date('2026-12-17T20:00:00Z'), false), 'Thu, Dec 17 at 3:00 PM ET')
+  assert.equal(formatMeetingTime(new Date('2026-12-17T00:00:00Z'), true), 'Thu, Dec 17')
 })
