@@ -114,6 +114,22 @@ export function PlantingBed({ x, w, y, seed = 0, flowers = true }: { x: number; 
   )
 }
 
+/**
+ * Shingle courses on a gable roof, each line running parallel to the eave and
+ * stopping just inside the two rake edges, so nothing pokes past the roof.
+ */
+export function RoofCourses({ eaveL, eaveR, eaveY, ax, ay, n = 4, color = '#1f1a16', opacity = 0.35, inset = 0.9 }: { eaveL: number; eaveR: number; eaveY: number; ax: number; ay: number; n?: number; color?: string; opacity?: number; inset?: number }) {
+  const lines: string[] = []
+  for (let k = 1; k <= n; k++) {
+    const t = k / (n + 1)
+    const y = eaveY - t * (eaveY - ay)
+    const l = eaveL + t * (ax - eaveL) + inset
+    const r = eaveR - t * (eaveR - ax) - inset
+    if (r - l > 1.5) lines.push(`M ${l.toFixed(2)},${y.toFixed(2)} H ${r.toFixed(2)}`)
+  }
+  return <path d={lines.join(' ')} stroke={color} strokeWidth="0.3" opacity={opacity} fill="none" />
+}
+
 type Box = [number, number, number, number]
 
 /**
@@ -130,7 +146,13 @@ export function BarnTrim({ body, apex, eaveL, eaveR, door, windows, isNightTime 
   const loftY = by - 1.2 - loftH
   return (
     <g>
-      <Battens x={bx} y={by} w={bw} h={bh} step={1.6} opacity={0.18} color="#5a1f1f" />
+      {/* boards stop at the door and window openings */}
+      <clipPath id={`barn-boards-${bx}`}>
+        <path clipRule="evenodd" d={`M ${bx},${by} h ${bw} v ${bh} h ${-bw} Z ${[door, ...windows].map(([x, y, w, h]) => `M ${x - 0.4},${y - 0.4} h ${w + 0.8} v ${h + 0.8} h ${-(w + 0.8)} Z`).join(' ')}`} />
+      </clipPath>
+      <g clipPath={`url(#barn-boards-${bx})`}>
+        <Battens x={bx} y={by} w={bw} h={bh} step={1.6} opacity={0.18} color="#5a1f1f" />
+      </g>
       <rect x={bx} y={by} width="1.4" height={bh} fill={TRIM} />
       <rect x={bx + bw - 1.4} y={by} width="1.4" height={bh} fill={TRIM} />
       <rect x={bx} y={by} width={bw} height="1" fill={TRIM} />
@@ -144,9 +166,9 @@ export function BarnTrim({ body, apex, eaveL, eaveR, door, windows, isNightTime 
       {windows.map(([wx, wy, ww, wh], k) => (
         <rect key={k} x={wx} y={wy} width={ww} height={wh} fill="none" stroke={TRIM} strokeWidth="0.7" />
       ))}
-      {/* gooseneck lamp */}
-      <path d={`M ${dx + dw / 2},${dy - 2.6} q 0,-1.4 1.4,-1.4`} stroke="#2f2f2f" strokeWidth="0.35" fill="none" />
-      <path d={`M ${dx + dw / 2 - 1.3},${dy - 2.2} L ${dx + dw / 2 + 1.3},${dy - 2.2} L ${dx + dw / 2 + 0.7},${dy - 3} L ${dx + dw / 2 - 0.7},${dy - 3} Z`} fill="#2f2f2f" />
+      {/* barn lamp over the door: wall bracket and a wide shade */}
+      <rect x={dx + dw / 2 - 0.15} y={dy - 4.6} width="0.3" height="1.6" fill="#2f2f2f" />
+      <path d={`M ${dx + dw / 2 - 1.4},${dy - 2.1} L ${dx + dw / 2 + 1.4},${dy - 2.1} L ${dx + dw / 2 + 0.6},${dy - 3.1} L ${dx + dw / 2 - 0.6},${dy - 3.1} Z`} fill="#2f2f2f" />
       {isNightTime && <ellipse cx={dx + dw / 2} cy={dy + 0.5} rx={dw * 0.55} ry="2.6" fill={LIT} opacity="0.25" />}
     </g>
   )

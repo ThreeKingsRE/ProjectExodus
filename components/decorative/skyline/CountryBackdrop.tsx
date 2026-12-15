@@ -6,7 +6,7 @@ void React
  *
  * CountryRidges goes behind the existing hills: a forested mountain range with
  * a solid conifer silhouette, a near ridge carrying one continuous tree line,
- * distant farms and a few wind turbines. The front hills stay plain grass.
+ * and distant farms. The front hills stay plain grass.
  *
  * Both ends are drawn from one continuous coordinate u (3800–5800, where
  * u = x + 5000 for the opening stretch), so the loop seam at x = 0 / 5000 lines up.
@@ -126,24 +126,6 @@ export function CountryRidges({ isNightTime, iteration }: { isNightTime: boolean
     )
   })
 
-  // Wind turbines on the far ridge.
-  const turbines = [4230, 4320, 5290, 5370].map((u, i) => {
-    const x = toX(u)
-    const base = farRidge(u) + 1
-    const hub = base - 26
-    return (
-      <g key={`turbine-${i}`}>
-        <path d={`M ${x - 0.7},${base} L ${x - 0.3},${hub} L ${x + 0.3},${hub} L ${x + 0.7},${base} Z`} fill="#e3e8ea" />
-        <g className="windmill-blades" style={{ transformOrigin: `${x}px ${hub}px`, animationDuration: `${7 + i * 1.3}s` }}>
-          {[0, 120, 240].map((a) => (
-            <path key={a} d={`M ${x - 0.45},${hub} L ${x},${hub - 11} L ${x + 0.45},${hub} Z`} fill="#eef2f3" transform={`rotate(${a + i * 17} ${x} ${hub})`} />
-          ))}
-        </g>
-        <circle cx={x} cy={hub} r={0.8} fill="#c9d1d4" />
-      </g>
-    )
-  })
-
   return (
     <g>
       <defs>
@@ -159,7 +141,6 @@ export function CountryRidges({ isNightTime, iteration }: { isNightTime: boolean
       {farForest.map((d, i) => (
         <path key={`far-forest-${i}`} d={d} fill="#8fac9f" />
       ))}
-      {turbines}
       {STRETCHES.map(([a, b]) => (
         <path key={`mist-${a}`} d={ridgePath(farRidge, a, b)} fill={`url(#country-mist-${iteration})`} />
       ))}

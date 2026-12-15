@@ -493,7 +493,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
     <g fill={`url(#skylineGradient-${iteration})`} style={{ color: foreground }}>
       {/* ========== PHASE 1: RURAL COUNTRYSIDE (0-800) ========== */}
 
-      {/* Misty ridges, forest line, far farms and wind turbines behind both farmland stretches */}
+      {/* Misty ridges, forest line and far farms behind both farmland stretches */}
       <CountryRidges isNightTime={isNightTime} iteration={iteration} />
 
       {/* Rolling hills - multi-layered for atmospheric depth */}
@@ -595,48 +595,28 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Red Barn #1 - Large Classic Barn with Details (1/3 LARGER) */}
       <g>
         {/* Foundation - stone base */}
-        <rect x="169" y="204" width="45" height="2" fill="#6a6a5a" opacity="0.8" />
-        <rect x="169" y="203" width="45" height="2" fill="#7a7a6a" opacity="0.5" />
+        <rect x="170" y="204" width="43" height="2" fill="#6a6a5a" opacity="0.8" />
+        <rect x="170" y="203" width="43" height="2" fill="#7a7a6a" opacity="0.5" />
         {/* Main body */}
         <rect x="170" y="178" width="43" height="27" fill="#c73e3e" opacity="1" />
         {/* Roof with shingle texture */}
         <path d="M 165,178 L 191.5,158 L 218,178 Z" fill="#a83232" opacity="1" />
-        {/* Shingle rows on roof */}
-        <path d="M 168,174 L 191.5,161 L 215,174" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 170,170 L 191.5,163 L 213,170" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 173,166 L 191.5,165 L 210,166" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.5" />
-        {/* Roof ridge cap */}
-        <path d="M 189,158 L 191.5,156 L 194,158" fill="#7a2222" opacity="0.8" />
         {/* Roof eave overhang */}
         <path d="M 165,178 L 218,178" stroke="#8a2828" strokeWidth="1.5" opacity="1" />
-        {/* Wood plank texture lines */}
-        <path d="M 172,182 L 212,182 M 172,186 L 212,186 M 172,190 L 212,190 M 172,194 L 212,194 M 172,198 L 212,198 M 172,202 L 212,202" stroke="#b03535" strokeWidth="0.3" opacity="0.5" />
-        <path d="M 172,185 L 212,185 M 172,192 L 212,192 M 172,199 L 212,199" stroke="#a83232" strokeWidth="0.7" opacity="1" />
         {/* Barn doors - open slightly showing hay inside */}
         <rect x="185" y="188" width="11" height="17" fill="#6d4428" opacity="1" />
-        {/* Hay visible through door gap */}
-        <rect x="186" y="198" width="9" height="7" fill="#d4b874" opacity="0.6" />
-        <rect x="187" y="196" width="3" height="3" fill="#c8a860" opacity="0.4" />
-        {/* Barn door cross pattern */}
-        <path d="M 190.5,193 L 190.5,205 M 185,198 L 196,198" stroke="#5a3a2a" strokeWidth="1.3" opacity="1" />
-        {/* Door hinges */}
-        <rect x="185" y="191" width="1.5" height="1" fill="#3a3a3a" opacity="0.7" />
-        <rect x="185" y="200" width="1.5" height="1" fill="#3a3a3a" opacity="0.7" />
         {/* Hayloft windows with frames */}
-        <rect x="174.5" y="182.5" width="7" height="8" fill="#5a3a2a" opacity="1" />
         <rect x="175" y="183" width="6" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 175,186.5 L 181,186.5 M 178,183 L 178,190" stroke="#5a3a2a" strokeWidth="0.5" />
-        <rect x="199.5" y="182.5" width="7" height="8" fill="#5a3a2a" opacity="1" />
         <rect x="200" y="183" width="6" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 200,186.5 L 206,186.5 M 203,183 L 203,190" stroke="#5a3a2a" strokeWidth="0.5" />
-        {/* Corner boards */}
-        <rect x="170" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
-        <rect x="211" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
         <BarnTrim body={[170, 178, 43, 27]} apex={[191.5, 158]} eaveL={165} eaveR={218} door={[185, 188, 11, 17]} windows={[[175, 183, 6, 7], [200, 183, 6, 7]]} isNightTime={isNightTime} />
-        {/* Weather vane on top */}
-        <rect x="190.5" y="155" width="1.5" height="7" fill="#4a4a4a" opacity="1" />
-        <path d="M 185,158 L 191.5,155 L 191.5,161 Z" fill="#d4af37" opacity="1" />
-        <path d="M 198,158 L 191.5,155 L 191.5,161 Z" fill="#d4af37" opacity="1" />
+        {/* Weather vane: a thin rod with an arrow and a rooster-style tail */}
+        <rect x="191.3" y="151" width="0.4" height="7" fill="#3a3a3a" />
+        <path d="M 188.3,153.4 H 194.7" stroke="#3a3a3a" strokeWidth="0.35" />
+        <path d="M 194.7,152.6 L 195.9,153.4 L 194.7,154.2 Z" fill="#3a3a3a" />
+        <path d="M 188.3,152.4 L 189.3,153.4 L 188.3,154.4 L 187.5,153.4 Z" fill="#3a3a3a" />
+        <circle cx="191.5" cy="155.2" r="0.45" fill="#3a3a3a" />
         {/* Silo next to barn - larger with detail */}
         <rect x="220" y="172" width="11" height="33" fill="#d4d4d4" opacity="1" />
         {/* Silo vertical rivet lines */}
@@ -646,14 +626,10 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <ellipse cx="225.5" cy="172" rx="5.5" ry="2.5" fill="#b8b8b8" opacity="1" />
         {/* Silo roof - conical */}
         <path d="M 220,172 L 225.5,162 L 231,172" fill="#a83232" opacity="1" />
-        <path d="M 221,170 L 225.5,163.5 L 230,170" stroke="#8a2828" strokeWidth="0.3" fill="none" opacity="0.5" />
         {/* Silo bands - reinforcement hoops */}
-        <rect x="219.5" y="178" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        <rect x="219.5" y="188" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        <rect x="219.5" y="198" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        {/* Silo chute/pipe */}
-        <rect x="218" y="180" width="2.5" height="8" fill="#9a9a9a" opacity="0.8" />
-        <rect x="217.5" y="187" width="3.5" height="2" fill="#8a8a8a" opacity="0.7" />
+        <rect x="220" y="178" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
+        <rect x="220" y="188" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
+        <rect x="220" y="198" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
         {/* Silo ladder */}
         <rect x="225" y="175" width="1" height="28" fill="#8a8a8a" opacity="1" />
         {Array.from({length: 10}).map((_, i) => (
@@ -667,69 +643,51 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Enhanced Farmhouses with porches, shutters, smoke */}
       <g>
         {/* Farmhouse #1 - larger with full detail */}
+        {/* Chimney first, so the roof covers its base */}
+        <rect x="295" y="189" width="2.5" height="6" fill="#a85757" />
+        <rect x="294.6" y="188.4" width="3.3" height="0.9" fill="#8a4a4a" />
+        <ellipse cx="296.5" cy="186" rx="1.5" ry="2" fill="#c4c4c4" opacity="0.3" />
+        <ellipse cx="297" cy="183" rx="1" ry="1.5" fill="#c4c4c4" opacity="0.2" />
         {/* Foundation - stone base */}
-        <rect x="279" y="204" width="20" height="2" fill="#8a8a7a" opacity="0.8" />
-        <rect x="278" y="204.5" width="22" height="1" fill="#7a7a6a" opacity="0.4" />
+        <rect x="280" y="204" width="18" height="2" fill="#8a8a7a" />
         {/* Main body */}
-        <rect x="280" y="195" width="18" height="10" fill="#f0e6d3" opacity="1" />
+        <rect x="280" y="195" width="18" height="10" fill="#f0e6d3" />
         {/* Clapboard siding lines */}
-        <path d="M 280,197 L 298,197 M 280,199 L 298,199 M 280,201 L 298,201 M 280,203 L 298,203" stroke="#e0d6c3" strokeWidth="0.3" opacity="0.5" />
+        <path d="M 280,197 H 298 M 280,199 H 298 M 280,201 H 298 M 280,203 H 298" stroke="#e0d6c3" strokeWidth="0.3" opacity="0.5" />
         {/* Roof with overhang */}
-        <path d="M 277,195 L 289,186 L 301,195 Z" fill="#8b5a3c" opacity="1" />
-        {/* Roof shingle lines */}
-        <path d="M 279,193 L 289,187.5 L 299,193" stroke="#7a4a2c" strokeWidth="0.3" fill="none" opacity="0.4" />
-        <path d="M 281,191 L 289,189 L 297,191" stroke="#7a4a2c" strokeWidth="0.3" fill="none" opacity="0.4" />
-        {/* Roof ridge line */}
-        <path d="M 277,195 L 289,186 L 301,195" stroke="#7a4a2c" strokeWidth="0.5" fill="none" opacity="1" />
+        <path d="M 277,195 L 289,186 L 301,195 Z" fill="#8b5a3c" />
         <Fascia x1={277} y1={195} ax={289} ay={186} x2={301} y2={195} />
         {/* Gable vent */}
         <circle cx="289" cy="191" r="1.2" fill="#4a4a4a" opacity="0.5" />
         <path d="M 287.8,191 L 290.2,191 M 289,189.8 L 289,192.2" stroke="#5a5a5a" strokeWidth="0.2" />
-        {/* Front door with frame */}
-        <rect x="284.5" y="197.5" width="4" height="7.5" fill="#5a3a2a" opacity="1" />
-        <rect x="284" y="197" width="5" height="0.8" fill="#6d4428" opacity="1" />
-        {/* Door panels */}
-        <rect x="285" y="198.5" width="1.4" height="2.5" fill="#4a2a1a" opacity="0.4" />
-        <rect x="286.8" y="198.5" width="1.4" height="2.5" fill="#4a2a1a" opacity="0.4" />
-        {/* Door knob */}
-        <circle cx="287.5" cy="201" r="0.4" fill="#d4af37" opacity="1" />
+        {/* Front door, centered, with a small hood */}
+        <path d="M 286.3,197.4 L 289,196.1 L 291.7,197.4 Z" fill="#7a4a2c" />
+        <rect x="286.6" y="197.6" width="4.8" height="7.4" fill="#f4f1ea" />
+        <rect x="287" y="198" width="4" height="7" fill="#5a3a2a" />
+        <rect x="287.5" y="198.6" width="1.3" height="2.4" fill="#4a2a1a" opacity="0.4" />
+        <rect x="289.2" y="198.6" width="1.3" height="2.4" fill="#4a2a1a" opacity="0.4" />
+        <circle cx="290.3" cy="201.6" r="0.35" fill="#d4af37" />
         {/* Windows with shutters */}
-        <rect x="282" y="197" width="2.5" height="3" fill="#6b8ea8" opacity="1" />
-        <rect x="281.5" y="197" width="0.5" height="3" fill="#3a5a3a" opacity="1" />
-        <rect x="284.5" y="197" width="0.5" height="3" fill="#3a5a3a" opacity="0.6" />
-        <rect x="292" y="197" width="2.5" height="3" fill="#6b8ea8" opacity="1" />
-        <rect x="291.5" y="197" width="0.5" height="3" fill="#3a5a3a" opacity="0.6" />
-        <rect x="294.5" y="197" width="0.5" height="3" fill="#3a5a3a" opacity="1" />
-        {/* Window pane dividers */}
-        <path d="M 283.25,197 L 283.25,200 M 282,198.5 L 284.5,198.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        <path d="M 293.25,197 L 293.25,200 M 292,198.5 L 294.5,198.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* Window sills */}
-        <rect x="281.5" y="200" width="3.5" height="0.4" fill="#d0c8b0" opacity="0.8" />
-        <rect x="291.5" y="200" width="3.5" height="0.4" fill="#d0c8b0" opacity="0.8" />
-        {/* Porch with railing */}
-        <rect x="282" y="204.5" width="9" height="1.5" fill="#c9b18f" opacity="1" />
-        {/* Porch posts */}
-        <rect x="283" y="201" width="1" height="4" fill="#c9b18f" opacity="0.8" />
-        <rect x="289" y="201" width="1" height="4" fill="#c9b18f" opacity="0.8" />
-        {/* Porch railing */}
-        <rect x="283.5" y="203" width="6" height="0.4" fill="#c9b18f" opacity="0.7" />
-        {/* Porch steps */}
-        <rect x="285" y="205.5" width="3" height="0.5" fill="#b0a080" opacity="0.7" />
-        {/* Chimney with smoke */}
-        <rect x="295" y="189" width="2.5" height="6" fill="#a85757" opacity="1" />
-        <rect x="294.5" y="188.5" width="3.5" height="1" fill="#8a4a4a" opacity="1" />
-        {/* Chimney cap */}
-        <rect x="294.8" y="188" width="3" height="0.5" fill="#7a3a3a" opacity="0.8" />
-        <ellipse cx="296.5" cy="186" rx="1.5" ry="2" fill="#c4c4c4" opacity="0.3" />
-        <ellipse cx="297" cy="183" rx="1" ry="1.5" fill="#c4c4c4" opacity="0.2" />
+        {[281.9, 293.6].map((wx) => (
+          <g key={`fh1-win-${wx}`}>
+            <rect x={wx - 0.5} y="197.5" width="0.5" height="3" fill="#3a5a3a" />
+            <rect x={wx + 2.5} y="197.5" width="0.5" height="3" fill="#3a5a3a" />
+            <rect x={wx} y="197.5" width="2.5" height="3" fill="#6b8ea8" />
+            <path d={`M ${wx + 1.25},197.5 V 200.5 M ${wx},199 H ${wx + 2.5}`} stroke="#4a6a7a" strokeWidth="0.3" />
+            <rect x={wx - 0.3} y="200.5" width="3.1" height="0.45" fill="#d0c8b0" />
+          </g>
+        ))}
+        {/* Stoop and step */}
+        <rect x="286" y="204.4" width="6" height="1.1" fill="#c9b18f" />
+        <rect x="286.8" y="205.5" width="4.4" height="0.6" fill="#b0a080" />
 
       </g>
 
       {/* Farmhouse #1 curb appeal: planting beds and a porch light */}
-      <PlantingBed x={279.5} w={4} y={205.6} seed={1} />
-      <PlantingBed x={294} w={4.5} y={205.6} seed={2} />
-      <rect x={290.2} y={198.2} width="0.7" height="1" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
-      {isNightTime && <circle cx={290.5} cy={198.8} r="1.8" fill="#ffd36b" opacity="0.25" />}
+      <PlantingBed x={280.6} w={4.2} y={205.6} seed={1} />
+      <PlantingBed x={293.2} w={4.2} y={205.6} seed={2} />
+      <rect x={291.95} y={198.4} width="0.6" height="1" rx="0.2" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
+      {isNightTime && <circle cx={292.25} cy={198.9} r="1.6" fill="#ffd36b" opacity="0.25" />}
 
       {/* Varied trees - deciduous and evergreen mix with size variation */}
       <g>
@@ -835,29 +793,29 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Windmill tower - lattice structure */}
         <path d="M 386,205 L 389,175 L 393,175 L 396,205 Z" fill="#8a8a7a" opacity="0.9" />
         {/* Lattice cross-bracing */}
-        <path d="M 387.5,200 L 394,180 M 394.5,200 L 388,180" stroke="#6a6a5a" strokeWidth="0.5" opacity="0.7" />
+        <path d="M 387.5,200 L 393.2,180 M 394.5,200 L 388.8,180" stroke="#6a6a5a" strokeWidth="0.5" opacity="0.7" />
         <path d="M 388,195 L 394,190 M 394,195 L 388,190" stroke="#6a6a5a" strokeWidth="0.4" opacity="0.6" />
         {/* Platform at top */}
-        <rect x="387" y="174" width="8" height="1.5" fill="#6a6a5a" opacity="1" />
+        <rect x="388.3" y="174" width="5.4" height="1.5" fill="#6a6a5a" opacity="1" />
         {/* Nacelle/hub */}
         <rect x="389" y="172" width="4" height="3" rx="1" fill="#7a7a6a" opacity="1" />
         {/* Blades - 4 wide fan blades, animated spin */}
         <g className="windmill-blades" style={{transformOrigin: '391px 173px'}}>
           {/* Blade 1 - Up */}
-          <path d="M 390,172 L 389,158 L 391,155 L 393,158 L 392,172 Z" fill="#e8e0d0" opacity="0.85" />
+          <path d="M 390,172 L 389,158 L 391,155 L 393,158 L 392,172 Z" fill="#e8e0d0" />
           <path d="M 390,172 L 389,158 L 391,155" stroke="#d4ccb8" strokeWidth="0.4" fill="none" />
           <path d="M 391,165 L 392,165" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           <path d="M 391,160 L 392,160" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 2 - Down */}
-          <path d="M 392,174 L 393,188 L 391,191 L 389,188 L 390,174 Z" fill="#ddd6c4" opacity="0.8" />
+          <path d="M 392,174 L 393,188 L 391,191 L 389,188 L 390,174 Z" fill="#ddd6c4" />
           <path d="M 392,174 L 393,188 L 391,191" stroke="#ccc4b0" strokeWidth="0.4" fill="none" />
           <path d="M 391,181 L 390,181" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 3 - Left */}
-          <path d="M 390,172 L 376,171 L 374,173 L 376,175 L 390,174 Z" fill="#d8d0be" opacity="0.82" />
+          <path d="M 390,172 L 376,171 L 374,173 L 376,175 L 390,174 Z" fill="#d8d0be" />
           <path d="M 390,172 L 376,171 L 374,173" stroke="#ccc4b0" strokeWidth="0.4" fill="none" />
           <path d="M 383,173 L 383,172" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 4 - Right */}
-          <path d="M 392,174 L 406,175 L 408,173 L 406,171 L 392,172 Z" fill="#e8e0d0" opacity="0.78" />
+          <path d="M 392,174 L 406,175 L 408,173 L 406,171 L 392,172 Z" fill="#e8e0d0" />
           <path d="M 392,174 L 406,175 L 408,173" stroke="#d4ccb8" strokeWidth="0.4" fill="none" />
           <path d="M 399,173 L 399,174" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
         </g>
@@ -1042,7 +1000,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <rect x="148" y="203" width="12" height="8" fill="#8a6a4a" opacity="1" />
         {/* Roof */}
         <path d="M 146,203 L 154,197 L 162,203 Z" fill="#6a4a2a" opacity="1" />
-        <rect x="146" y="202.5" width="16" height="1" fill="#5a3a1a" opacity="1" />
+        <rect x="146.7" y="202.5" width="14.6" height="1" fill="#5a3a1a" opacity="1" />
         {/* Door opening - faces right toward barn */}
         <rect x="156" y="206" width="3.5" height="5" fill="#3a2a1a" opacity="1" />
         {/* Small window */}
@@ -2215,12 +2173,25 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
             {/* GREEN ROOF with plants */}
             <rect x={bldg.x} y={215-bldg.h-3} width={bldg.w} height="3" fill="#4a7c2f" opacity="1" />
+            {Array.from({length: Math.floor(bldg.w/8)}).map((_, plant) => (
+              <circle key={`plant-${plant}`} cx={bldg.x + 4 + plant * 8} cy={215-bldg.h-2} r="1.5" fill="#5a8a5a" opacity="1" />
+            ))}
 
             {/* (Solar panels are rendered in rooftop equipment section, above the cornice) */}
 
             {/* Decorative cornice at roofline - multi-layer detail */}
             <rect x={bldg.x - 2} y={215 - bldg.h - 1} width={bldg.w + 4} height="2" fill="#c8d8c8" opacity="1" />
             <rect x={bldg.x - 1} y={215 - bldg.h + 1} width={bldg.w + 2} height="1" fill="#b8c8b8" opacity="1" />
+            {/* Dentil molding - small decorative blocks */}
+            {Array.from({length: Math.floor(bldg.w / 6)}).map((_, d) => (
+              <rect key={`dentil-${d}`}
+                    x={bldg.x + 2 + d * 6}
+                    y={215 - bldg.h + 2}
+                    width="3"
+                    height="1.5"
+                    fill="#a8b8a8"
+                    opacity="1" />
+            ))}
 
             {/* Detailed skyscraper windows - grid pattern with balconies */}
             <g opacity="1">
@@ -2247,7 +2218,23 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                             y={windowY + 0.8}
                             width={windowWidth - 1.6}
                             height={windowHeight - 1.6}
-                            fill={isLit ? "#FFD700" : "#6b8ea8"}
+                            fill={isLit ? "#FFD701" : "#6b8ea8"}
+                            opacity="1" />
+
+                      {/* Horizontal mullion - divides window in half */}
+                      <rect x={windowX + 0.8}
+                            y={windowY + windowHeight / 2 - 0.3}
+                            width={windowWidth - 1.6}
+                            height="0.6"
+                            fill="#4a5a4a"
+                            opacity="1" />
+
+                      {/* Vertical mullion - divides window in half */}
+                      <rect x={windowX + windowWidth / 2 - 0.3}
+                            y={windowY + 0.8}
+                            width="0.6"
+                            height={windowHeight - 1.6}
+                            fill="#4a5a4a"
                             opacity="1" />
 
                       {/* Window sill - bottom ledge */}
@@ -2275,7 +2262,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                               y={windowY + 0.8}
                               width={windowWidth - 1.6}
                               height={windowHeight - 1.6}
-                              fill="#FFD700"
+                              fill="#FFD701"
                               opacity="0.3" />
                       )}
 
@@ -2289,17 +2276,39 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                                 height="1.5"
                                 fill="#7a8a7a"
                                 opacity="1" />
-                          {/* Glass railing */}
+                          {/* Balcony railing - left post */}
                           <rect x={windowX - 1.5}
-                                y={windowY + windowHeight - 3.5}
-                                width={windowWidth + 3}
-                                height="3.5"
-                                fill="#9fb4bf"
-                                opacity="0.45" />
+                                y={windowY + windowHeight - 4}
+                                width="1"
+                                height="4"
+                                fill="#6a7a6a"
+                                opacity="1" />
+                          {/* Balcony railing - right post */}
+                          <rect x={windowX + windowWidth + 0.5}
+                                y={windowY + windowHeight - 4}
+                                width="1"
+                                height="4"
+                                fill="#6a7a6a"
+                                opacity="1" />
+                          {/* Balcony railing - center post */}
+                          <rect x={windowX + windowWidth / 2 - 0.5}
+                                y={windowY + windowHeight - 4}
+                                width="1"
+                                height="4"
+                                fill="#6a7a6a"
+                                opacity="1" />
+                          {/* Balcony top rail */}
                           <rect x={windowX - 1.5}
                                 y={windowY + windowHeight - 4}
                                 width={windowWidth + 3}
-                                height="0.6"
+                                height="0.8"
+                                fill="#5a6a5a"
+                                opacity="1" />
+                          {/* Middle horizontal rail */}
+                          <rect x={windowX - 1.5}
+                                y={windowY + windowHeight - 2}
+                                width={windowWidth + 3}
+                                height="0.5"
                                 fill="#6a7a6a"
                                 opacity="1" />
                         </g>
@@ -2313,13 +2322,93 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {/* Architectural details - vertical pilasters on building edges */}
             <rect x={bldg.x} y={215 - bldg.h} width="3" height={bldg.h - 14} fill="#d0e0d0" opacity="1" />
             <rect x={bldg.x + bldg.w - 3} y={215 - bldg.h} width="3" height={bldg.h - 14} fill="#d0e0d0" opacity="1" />
-            {/* Shaded side: light comes from the left, giving each block some volume */}
-            <rect x={bldg.x + bldg.w * 0.74} y={215 - bldg.h} width={bldg.w * 0.26} height={bldg.h - 17} fill="#46564a" opacity="0.07" />
-            <rect x={bldg.x + bldg.w - 1} y={215 - bldg.h} width="1" height={bldg.h - 17} fill="#46564a" opacity="0.12" />
+            {/* Pilaster capitals at top */}
+            <rect x={bldg.x - 0.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
+            <rect x={bldg.x + bldg.w - 3.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
 
             {/* Floor band above first floor with ornamentation */}
             <rect x={bldg.x} y={198} width={bldg.w} height="2" fill="#b8c8b8" opacity="1" />
             <rect x={bldg.x} y={197} width={bldg.w} height="1" fill="#c8d8c8" opacity="1" />
+
+            {/* Decorative ornamentation band between floors */}
+            <g opacity="1">
+              {/* Dentil molding - small rectangular blocks */}
+              {Array.from({ length: Math.floor(bldg.w / 3) }).map((_, d) => (
+                <rect
+                  key={`dentil-${i}-${d}`}
+                  x={bldg.x + 1 + d * 3}
+                  y={196}
+                  width="1.5"
+                  height="1"
+                  fill="#a8b8a8"
+                  opacity="1"
+                />
+              ))}
+
+              {/* Decorative medallions/rosettes at intervals */}
+              {[0.25, 0.5, 0.75].map((pos, m) => (
+                <g key={`medallion-${i}-${m}`}>
+                  {/* Circular medallion */}
+                  <circle
+                    cx={bldg.x + bldg.w * pos}
+                    cy={193}
+                    r="2"
+                    fill="#d0dcd0"
+                    stroke="#9aaa9a"
+                    strokeWidth="0.3"
+                    opacity="1"
+                  />
+                  {/* Inner decorative circle */}
+                  <circle
+                    cx={bldg.x + bldg.w * pos}
+                    cy={193}
+                    r="1.2"
+                    fill="none"
+                    stroke="#b0c0b0"
+                    strokeWidth="0.2"
+                    opacity="1"
+                  />
+                  {/* Center dot */}
+                  <circle
+                    cx={bldg.x + bldg.w * pos}
+                    cy={193}
+                    r="0.4"
+                    fill="#8a9a8a"
+                    opacity="1"
+                  />
+                </g>
+              ))}
+
+              {/* Egg-and-dart style trim above dentils */}
+              <rect x={bldg.x} y={194.5} width={bldg.w} height="0.5" fill="#c0d0c0" opacity="1" />
+              {Array.from({ length: Math.floor(bldg.w / 4) }).map((_, e) => (
+                <ellipse
+                  key={`egg-${i}-${e}`}
+                  cx={bldg.x + 2 + e * 4}
+                  cy={195.5}
+                  rx="1"
+                  ry="0.6"
+                  fill="#d8e0d8"
+                  opacity="0.8"
+                />
+              ))}
+
+              {/* Decorative scrollwork brackets at corners */}
+              <path
+                d={`M ${bldg.x + 2},195 Q ${bldg.x + 1},193 ${bldg.x + 2},191`}
+                stroke="#9aaa9a"
+                strokeWidth="0.5"
+                fill="none"
+                opacity="0.8"
+              />
+              <path
+                d={`M ${bldg.x + bldg.w - 2},195 Q ${bldg.x + bldg.w - 1},193 ${bldg.x + bldg.w - 2},191`}
+                stroke="#9aaa9a"
+                strokeWidth="0.5"
+                fill="none"
+                opacity="0.8"
+              />
+            </g>
 
             {/* Building foundation/sidewalk - draws FIRST so storefront items layer on top */}
             <g opacity="1">
@@ -2331,7 +2420,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {(() => {
               const storefrontType = i % 4 // 0=cafe, 1=flower shop, 2=bookstore, 3=standard glass
               const cx = bldg.x + bldg.w / 2
-              const awningColors = ['#8f5a4a', '#5a7a5e', '#9a7a52', '#56687a']
+              const awningColors = ['#c84040', '#4a8a4a', '#b8860b', '#4a6a8a']
               const awningColor = awningColors[storefrontType]
               // Scale display window half-width to fit building (2px margin each side)
               const displayHW = Math.min(18, bldg.w / 2 - 4)
@@ -2346,7 +2435,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <g>
                       {/* Wide display window */}
                       <rect x={cx - displayHW} y={201} width={displayHW * 2} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW * 2 - 2} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD700" : "#6b8ea8"} opacity="1" />
+                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW * 2 - 2} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD701" : "#6b8ea8"} opacity="1" />
                       {/* Cafe door */}
                       <rect x={cx - 4} y={201} width="8" height="11" fill="#5a6a5a" opacity="1" />
                       <rect x={cx - 3} y={202} width="2.5" height="10" fill="#6b8ea8" opacity="0.9" />
@@ -2359,9 +2448,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <g>
                       {/* Display windows - two panes flanking door */}
                       <rect x={cx - displayHW} y={201} width={displayHW - 5} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW - 7} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD700" : "#6b8ea8"} opacity="1" />
+                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW - 7} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD701" : "#6b8ea8"} opacity="1" />
                       <rect x={cx + 5} y={201} width={displayHW - 5} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx + 6} y={201.5} width={displayHW - 7} height="8" fill={isNightTime && isWindowLit(bldg.x + 1001 + i) ? "#FFD700" : "#6b8ea8"} opacity="1" />
+                      <rect x={cx + 6} y={201.5} width={displayHW - 7} height="8" fill={isNightTime && isWindowLit(bldg.x + 1001 + i) ? "#FFD701" : "#6b8ea8"} opacity="1" />
                       {/* Door */}
                       <rect x={cx - 4} y={201} width="8" height="11" fill="#5a6a5a" opacity="1" />
                       <rect x={cx - 3} y={202} width="2.5" height="10" fill="#6b8ea8" opacity="0.9" />
@@ -2382,7 +2471,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <g>
                       {/* Wide display window with warm backing */}
                       <rect x={cx - displayHW} y={201} width={displayHW * 2} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW * 2 - 2} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD700" : "#8a7a6a"} opacity="1" />
+                      <rect x={cx - displayHW + 1} y={201.5} width={displayHW * 2 - 2} height="8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD701" : "#8a7a6a"} opacity="1" />
                       {/* Book display in window */}
                       {Array.from({length: Math.min(5, Math.floor(displayHW * 2 / 7))}).map((_, b) => (
                         <rect key={`book-${i}-${b}`} x={cx - displayHW + 3 + b * 6} y={204} width="4" height="5" rx="0.3"
@@ -2399,12 +2488,12 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <g>
                       {/* Left storefront window */}
                       <rect x={cx - 8 - stdWinW} y={201} width={stdWinW} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx - 7.4 - stdWinW} y={201.6} width={stdWinW - 1.2} height="7.8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD700" : "#6b8ea8"} opacity="1" />
+                      <rect x={cx - 7.4 - stdWinW} y={201.6} width={stdWinW - 1.2} height="7.8" fill={isNightTime && isWindowLit(bldg.x + 1000 + i) ? "#FFD701" : "#6b8ea8"} opacity="1" />
                       <rect x={cx - 7.4 - stdWinW} y={205.5} width={stdWinW - 1.2} height="0.5" fill="#4a5a4a" opacity="1" />
                       <rect x={cx - 8 - stdWinW / 2} y={201.6} width="0.6" height="7.8" fill="#4a5a4a" opacity="1" />
                       {/* Right storefront window */}
                       <rect x={cx + 8} y={201} width={stdWinW} height="9" fill="#4a5a4a" opacity="1" />
-                      <rect x={cx + 8.6} y={201.6} width={stdWinW - 1.2} height="7.8" fill={isNightTime && isWindowLit(bldg.x + 1001 + i) ? "#FFD700" : "#6b8ea8"} opacity="1" />
+                      <rect x={cx + 8.6} y={201.6} width={stdWinW - 1.2} height="7.8" fill={isNightTime && isWindowLit(bldg.x + 1001 + i) ? "#FFD701" : "#6b8ea8"} opacity="1" />
                       <rect x={cx + 8.6} y={205.5} width={stdWinW - 1.2} height="0.5" fill="#4a5a4a" opacity="1" />
                       <rect x={cx + 8 + stdWinW / 2} y={201.6} width="0.6" height="7.8" fill="#4a5a4a" opacity="1" />
                       {/* Door */}
@@ -2420,9 +2509,22 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
                   {/* === AWNING (renders last / in front of windows + doors) === */}
                   <rect x={bldg.x + 4} y={198} width={bldg.w - 8} height="3.5" fill={awningColor} opacity="1" />
-                  {/* Awning valance */}
-                  <rect x={bldg.x + 4} y={201.5} width={bldg.w - 8} height="1" fill={awningColor} opacity="0.75" />
-                  <rect x={bldg.x + 4} y={198} width={bldg.w - 8} height="0.6" fill="#ffffff" opacity="0.18" />
+                  {/* Awning scalloped edge */}
+                  {Array.from({length: Math.floor((bldg.w - 8) / 4)}).map((_, s) => (
+                    <path key={`scallop-${i}-${s}`}
+                          d={`M ${bldg.x + 4 + s * 4},201.5 Q ${bldg.x + 6 + s * 4},203.5 ${bldg.x + 8 + s * 4},201.5`}
+                          fill={awningColor} opacity="0.9" />
+                  ))}
+                  {/* Awning stripe pattern for cafe */}
+                  {storefrontType === 0 && Array.from({length: Math.floor((bldg.w - 8) / 3)}).map((_, s) => (
+                    s % 2 === 0 ? (
+                      <rect key={`stripe-${i}-${s}`} x={bldg.x + 4 + s * 3} y={198} width="3" height="3.5" fill="#e8e0d0" opacity="0.5" />
+                    ) : null
+                  ))}
+                  {/* Sign text area on awning */}
+                  {(storefrontType === 0 || storefrontType === 2) && (
+                    <rect x={cx - 6} y={198.5} width="12" height="2" fill="#f5e6d3" opacity="0.8" rx="0.5" />
+                  )}
 
                   {/* Entrance step */}
                   <rect x={cx - 10} y={212} width="20" height="1.5" fill="#a8a8a8" opacity="1" />
@@ -2484,6 +2586,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     {/* TYPE B: Garden roof + planters + lightning rod */}
                     {/* Lightning rod - behind parapet */}
                     <rect x={bldg.x + bldg.w - 8} y={roofY - 14} width="1" height="12" fill="#8a8a8a" opacity="1" />
+                    <circle cx={bldg.x + bldg.w - 7.5} cy={roofY - 14} r="2" fill="#8a8a8a" opacity="1" />
                     {/* Roof parapet */}
                     <rect x={bldg.x - 1} y={roofY - 2} width={bldg.w + 2} height="3" fill="#c8d8c8" opacity="1" />
                     <rect x={bldg.x} y={roofY - 2} width={bldg.w} height="0.5" fill="#b0c0b0" opacity="1" />
@@ -2497,6 +2600,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                         <rect x={bldg.x + 4 + p * 16} y={roofY - 5} width="10" height="4" fill="#8a6a4a" opacity="1" />
                         <circle cx={bldg.x + 7 + p * 16} cy={roofY - 6} r="2" fill="#4a8a4a" opacity="1" />
                         <circle cx={bldg.x + 11 + p * 16} cy={roofY - 6} r="1.8" fill="#5a9a5a" opacity="1" />
+                        <circle cx={bldg.x + 9 + p * 16} cy={roofY - 7} r="1" fill="#ff69b4" opacity="0.8" />
                       </g>
                     ))}
                   </g>
@@ -2525,16 +2629,26 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <rect x={bldg.x} y={roofY - 2} width={bldg.w} height="0.5" fill="#b0c0b0" opacity="1" />
                     {/* Green roof + plants restored above parapet */}
                     <rect x={bldg.x} y={roofY - 3} width={bldg.w} height="1.5" fill="#4a7c2f" opacity="1" />
+                    {Array.from({length: Math.floor(bldg.w/8)}).map((_, plant) => (
+                      <circle key={`plant-c-${i}-${plant}`} cx={bldg.x + 4 + plant * 8} cy={roofY - 2.5} r="1.5" fill="#5a8a5a" opacity="1" />
+                    ))}
                   </g>
                 )
               }
             })()}
 
             {/* Window flower boxes on select buildings - below 2nd row window sills */}
-            {[2, 7, 13, 19].includes(i) && (() => {
+            {[0, 2, 3, 5, 7, 9, 11, 13, 16, 19].includes(i) && (() => {
               // Position below 2nd row window sills: topMargin + 1 row + windowHeight + sill
               const boxY = 215 - bldg.h + topMargin + (windowHeight + windowGapY) + windowHeight - 7
-              const colors = ['#e8a0b0', '#f0d080', '#e8a0b0']
+              const flowerColors = [
+                ['#ff69b4', '#ffd700', '#ff69b4'],
+                ['#cc99ff', '#ff6347', '#cc99ff'],
+                ['#ffd700', '#ff69b4', '#ffd700'],
+                ['#ff6347', '#cc99ff', '#ff6347'],
+                ['#ff69b4', '#ffd700', '#9b59b6']
+              ]
+              const colors = flowerColors[i % 5]
               // Place 2 flower boxes, evenly spaced within building width
               const boxCount = Math.min(2, windowCols)
               const boxSpacing = bldg.w / (boxCount + 1)
@@ -3455,7 +3569,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Building shadows/foundations - ground all structures */}
       <g opacity="0.3">
         <ellipse cx="3995" cy="206" rx="28" ry="3" fill="#2f3f2f" />
-        <ellipse cx="4022.5" cy="206" rx="8" ry="2.5" fill="#2f3f2f" />
+        <ellipse cx="4024.5" cy="206" rx="8" ry="2.5" fill="#2f3f2f" />
         <ellipse cx="4692" cy="203" rx="22" ry="2.5" fill="#2f3f2f" />
         <ellipse cx="4717.5" cy="203" rx="6" ry="2" fill="#2f3f2f" />
         <ellipse cx="4908" cy="203" rx="18" ry="2.5" fill="#2f3f2f" />
@@ -3473,109 +3587,65 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       <g>
         {/* Barn 1 - Large (fully detailed like Phase 1 Barn 1) */}
         {/* Foundation - stone base */}
-        <rect x="3969" y="204" width="45" height="2" fill="#6a6a5a" opacity="0.8" />
-        <rect x="3969" y="203" width="45" height="2" fill="#7a7a6a" opacity="0.5" />
+        <rect x="3970" y="204" width="43" height="2" fill="#6a6a5a" opacity="0.8" />
+        <rect x="3970" y="203" width="43" height="2" fill="#7a7a6a" opacity="0.5" />
         {/* Main body */}
         <rect x="3970" y="178" width="43" height="27" fill="#c73e3e" opacity="1" />
         {/* Roof with shingle texture */}
         <path d="M 3965,178 L 3991.5,158 L 4018,178 Z" fill="#a83232" opacity="1" />
-        {/* Shingle rows on roof */}
-        <path d="M 3968,174 L 3991.5,161 L 4015,174" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 3970,170 L 3991.5,163 L 4013,170" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 3973,166 L 3991.5,165 L 4010,166" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.5" />
-        {/* Roof ridge cap */}
-        <path d="M 3989,158 L 3991.5,156 L 3994,158" fill="#7a2222" opacity="0.8" />
         {/* Roof eave overhang */}
         <path d="M 3965,178 L 4018,178" stroke="#8a2828" strokeWidth="1.5" opacity="1" />
-        {/* Wood plank texture lines */}
-        <path d="M 3972,182 L 4012,182 M 3972,186 L 4012,186 M 3972,190 L 4012,190 M 3972,194 L 4012,194 M 3972,198 L 4012,198 M 3972,202 L 4012,202" stroke="#b03535" strokeWidth="0.3" opacity="0.5" />
-        <path d="M 3972,185 L 4012,185 M 3972,192 L 4012,192 M 3972,199 L 4012,199" stroke="#a83232" strokeWidth="0.7" opacity="1" />
         {/* Barn doors - open slightly showing hay inside */}
         <rect x="3986" y="188" width="11" height="17" fill="#6d4428" opacity="1" />
-        {/* Hay visible through door gap */}
-        <rect x="3987" y="198" width="9" height="7" fill="#d4b874" opacity="0.6" />
-        <rect x="3988" y="196" width="3" height="3" fill="#c8a860" opacity="0.4" />
-        {/* Barn door cross pattern */}
-        <path d="M 3991.5,193 L 3991.5,205 M 3986,198 L 3997,198" stroke="#5a3a2a" strokeWidth="1.3" opacity="1" />
-        {/* Door hinges */}
-        <rect x="3986" y="191" width="1.5" height="1" fill="#3a3a3a" opacity="0.7" />
-        <rect x="3986" y="200" width="1.5" height="1" fill="#3a3a3a" opacity="0.7" />
         {/* Hayloft windows with frames */}
-        <rect x="3974.5" y="182.5" width="7" height="8" fill="#5a3a2a" opacity="1" />
         <rect x="3975" y="183" width="6" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 3975,186.5 L 3981,186.5 M 3978,183 L 3978,190" stroke="#5a3a2a" strokeWidth="0.5" />
-        <rect x="3999.5" y="182.5" width="7" height="8" fill="#5a3a2a" opacity="1" />
         <rect x="4000" y="183" width="6" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 4000,186.5 L 4006,186.5 M 4003,183 L 4003,190" stroke="#5a3a2a" strokeWidth="0.5" />
-        {/* Corner boards */}
-        <rect x="3970" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
-        <rect x="4011" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
         <BarnTrim body={[3970, 178, 43, 27]} apex={[3991.5, 158]} eaveL={3965} eaveR={4018} door={[3986, 188, 11, 17]} windows={[[3975, 183, 6, 7], [4000, 183, 6, 7]]} isNightTime={isNightTime} />
-        {/* Weather vane on top */}
-        <rect x="3990.5" y="155" width="1.5" height="7" fill="#4a4a4a" opacity="1" />
-        <path d="M 3985,158 L 3991.5,155 L 3991.5,161 Z" fill="#d4af37" opacity="1" />
-        <path d="M 3998,158 L 3991.5,155 L 3991.5,161 Z" fill="#d4af37" opacity="1" />
+        {/* Weather vane: a thin rod with an arrow and a rooster-style tail */}
+        <rect x="3991.3" y="151" width="0.4" height="7" fill="#3a3a3a" />
+        <path d="M 3988.3,153.4 H 3994.7" stroke="#3a3a3a" strokeWidth="0.35" />
+        <path d="M 3994.7,152.6 L 3995.9,153.4 L 3994.7,154.2 Z" fill="#3a3a3a" />
+        <path d="M 3988.3,152.4 L 3989.3,153.4 L 3988.3,154.4 L 3987.5,153.4 Z" fill="#3a3a3a" />
+        <circle cx="3991.5" cy="155.2" r="0.45" fill="#3a3a3a" />
         {/* Silo next to barn - larger with detail */}
-        <rect x="4017" y="170" width="11" height="35" fill="#d4d4d4" opacity="1" />
+        <rect x="4019" y="170" width="11" height="35" fill="#d4d4d4" opacity="1" />
         {/* Silo vertical rivet lines */}
-        <rect x="4019" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
-        <rect x="4022" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
-        <rect x="4025" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
-        <ellipse cx="4022.5" cy="170" rx="5.5" ry="2.5" fill="#b8b8b8" opacity="1" />
+        <rect x="4021" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
+        <rect x="4024" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
+        <rect x="4027" y="170" width="0.3" height="35" fill="#b8b8b8" opacity="0.6" />
+        <ellipse cx="4024.5" cy="170" rx="5.5" ry="2.5" fill="#b8b8b8" opacity="1" />
         {/* Silo roof - conical */}
-        <path d="M 4017,170 L 4022.5,161 L 4028,170" fill="#a83232" opacity="1" />
-        <path d="M 4018,168 L 4022.5,162.5 L 4027,168" stroke="#8a2828" strokeWidth="0.3" fill="none" opacity="0.5" />
+        <path d="M 4019,170 L 4024.5,161 L 4030,170" fill="#a83232" opacity="1" />
         {/* Silo bands - reinforcement hoops */}
-        <rect x="4016.5" y="178" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        <rect x="4016.5" y="188" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        <rect x="4016.5" y="198" width="12" height="1.5" fill="#a8a8a8" opacity="1" />
-        {/* Silo chute/pipe */}
-        <rect x="4015" y="180" width="2.5" height="8" fill="#9a9a9a" opacity="0.8" />
-        <rect x="4014.5" y="187" width="3.5" height="2" fill="#8a8a8a" opacity="0.7" />
+        <rect x="4019" y="178" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
+        <rect x="4019" y="188" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
+        <rect x="4019" y="198" width="11" height="1.5" fill="#a8a8a8" opacity="1" />
         {/* Silo ladder */}
-        <rect x="4022" y="175" width="1" height="28" fill="#8a8a8a" opacity="1" />
+        <rect x="4024" y="175" width="1" height="28" fill="#8a8a8a" opacity="1" />
         {Array.from({length: 10}).map((_, li) => (
-          <rect key={`ladder-end-${li}`} x="4020" y={176 + li * 2.7} width="5" height="0.5" fill="#8a8a8a" opacity="1" />
+          <rect key={`ladder-end-${li}`} x="4022" y={176 + li * 2.7} width="5" height="0.5" fill="#8a8a8a" opacity="1" />
         ))}
 
 
         {/* Barn 4 - Large (fully detailed) */}
         {/* Foundation - stone base */}
-        <rect x="4671" y="201" width="39" height="2" fill="#6a6a5a" opacity="0.8" />
-        <rect x="4671" y="200" width="39" height="2" fill="#7a7a6a" opacity="0.5" />
+        <rect x="4672" y="201" width="37" height="2" fill="#6a6a5a" opacity="0.8" />
+        <rect x="4672" y="200" width="37" height="2" fill="#7a7a6a" opacity="0.5" />
         {/* Main body */}
         <rect x="4672" y="178" width="37" height="24" fill="#c73e3e" opacity="1" />
         {/* Roof with shingle texture */}
         <path d="M 4668,178 L 4690.5,162 L 4713,178 Z" fill="#a83232" opacity="1" />
-        {/* Shingle rows on roof */}
-        <path d="M 4670,175 L 4690.5,164 L 4711,175" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 4672,172 L 4690.5,165.5 L 4709,172" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 4675,169 L 4690.5,167 L 4706,169" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.5" />
-        {/* Roof ridge cap */}
-        <path d="M 4688.5,162 L 4690.5,160 L 4692.5,162" fill="#7a2222" opacity="0.8" />
         {/* Roof eave overhang */}
         <path d="M 4668,178 L 4713,178" stroke="#8a2828" strokeWidth="1.3" opacity="1" />
-        {/* Wood plank texture lines */}
-        <path d="M 4674,182 L 4708,182 M 4674,186 L 4708,186 M 4674,190 L 4708,190 M 4674,194 L 4708,194 M 4674,198 L 4708,198" stroke="#b03535" strokeWidth="0.3" opacity="0.5" />
-        <path d="M 4674,185 L 4708,185 M 4674,192 L 4708,192 M 4674,197 L 4708,197" stroke="#a83232" strokeWidth="0.5" opacity="1" />
         {/* Barn doors with X pattern */}
         <rect x="4684" y="187" width="9" height="15" fill="#6d4428" opacity="1" />
-        {/* Hay visible through door */}
-        <rect x="4685" y="196" width="7" height="6" fill="#d4b874" opacity="0.6" />
-        <path d="M 4684,187 L 4693,202 M 4693,187 L 4684,202" stroke="#5a3a2a" strokeWidth="0.8" opacity="1" />
-        {/* Door hinges */}
-        <rect x="4684" y="190" width="1.2" height="0.8" fill="#3a3a3a" opacity="0.7" />
-        <rect x="4684" y="198" width="1.2" height="0.8" fill="#3a3a3a" opacity="0.7" />
         {/* Hayloft windows with frames */}
-        <rect x="4675.5" y="182.5" width="6" height="7" fill="#5a3a2a" opacity="1" />
         <rect x="4676" y="183" width="5" height="6" fill="#4a4a4a" opacity="1" />
         <path d="M 4676,186 L 4681,186 M 4678.5,183 L 4678.5,189" stroke="#5a3a2a" strokeWidth="0.4" />
-        <rect x="4697.5" y="182.5" width="6" height="7" fill="#5a3a2a" opacity="1" />
         <rect x="4698" y="183" width="5" height="6" fill="#4a4a4a" opacity="1" />
         <path d="M 4698,186 L 4703,186 M 4700.5,183 L 4700.5,189" stroke="#5a3a2a" strokeWidth="0.4" />
-        {/* Corner boards */}
-        <rect x="4672" y="178" width="1.5" height="24" fill="#a83232" opacity="0.8" />
-        <rect x="4707.5" y="178" width="1.5" height="24" fill="#a83232" opacity="0.8" />
         <BarnTrim body={[4672, 178, 37, 24]} apex={[4690.5, 162]} eaveL={4668} eaveR={4713} door={[4684, 187, 9, 15]} windows={[[4676, 183, 5, 6], [4698, 183, 5, 6]]} isNightTime={isNightTime} />
         {/* Silo with full details */}
         <rect x="4713" y="173" width="9" height="29" fill="#d4d4d4" opacity="1" />
@@ -3586,14 +3656,10 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <ellipse cx="4717.5" cy="173" rx="4.5" ry="2.2" fill="#b8b8b8" opacity="1" />
         {/* Silo roof - conical */}
         <path d="M 4713,173 L 4717.5,165 L 4722,173" fill="#a83232" opacity="1" />
-        <path d="M 4714,171 L 4717.5,166 L 4721,171" stroke="#8a2828" strokeWidth="0.3" fill="none" opacity="0.5" />
         {/* Silo bands - reinforcement hoops */}
-        <rect x="4712.5" y="180" width="10" height="1.2" fill="#a8a8a8" opacity="1" />
-        <rect x="4712.5" y="190" width="10" height="1.2" fill="#a8a8a8" opacity="1" />
-        <rect x="4712.5" y="197" width="10" height="1.2" fill="#a8a8a8" opacity="1" />
-        {/* Silo chute/pipe */}
-        <rect x="4711" y="182" width="2.2" height="6" fill="#9a9a9a" opacity="0.8" />
-        <rect x="4710.5" y="187.5" width="3" height="1.5" fill="#8a8a8a" opacity="0.7" />
+        <rect x="4713" y="180" width="9" height="1.2" fill="#a8a8a8" opacity="1" />
+        <rect x="4713" y="190" width="9" height="1.2" fill="#a8a8a8" opacity="1" />
+        <rect x="4713" y="197" width="9" height="1.2" fill="#a8a8a8" opacity="1" />
         {/* Silo ladder */}
         <rect x="4717" y="178" width="1" height="22" fill="#8a8a8a" opacity="1" />
         {Array.from({length: 7}).map((_, li) => (
@@ -3602,41 +3668,21 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
         {/* Barn 5 - Medium (detailed) */}
         {/* Foundation - stone base */}
-        <rect x="4891" y="201" width="31" height="2" fill="#6a6a5a" opacity="0.8" />
-        <rect x="4891" y="200" width="31" height="2" fill="#7a7a6a" opacity="0.5" />
+        <rect x="4892" y="201" width="29" height="2" fill="#6a6a5a" opacity="0.8" />
+        <rect x="4892" y="200" width="29" height="2" fill="#7a7a6a" opacity="0.5" />
         {/* Main body */}
         <rect x="4892" y="183" width="29" height="19" fill="#c73e3e" opacity="1" />
         {/* Roof with shingle texture */}
         <path d="M 4889,183 L 4906.5,170 L 4924,183 Z" fill="#a83232" opacity="1" />
-        {/* Shingle rows */}
-        <path d="M 4891,180 L 4906.5,172 L 4922,180" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 4893,177 L 4906.5,174 L 4920,177" stroke="#8a2828" strokeWidth="0.4" fill="none" opacity="0.5" />
-        {/* Roof ridge cap */}
-        <path d="M 4905,170 L 4906.5,168.5 L 4908,170" fill="#7a2222" opacity="0.8" />
         {/* Roof eave overhang */}
         <path d="M 4889,183 L 4924,183" stroke="#8a2828" strokeWidth="1" opacity="1" />
-        {/* Wood plank texture */}
-        <path d="M 4893,186 L 4920,186 M 4893,189 L 4920,189 M 4893,192 L 4920,192 M 4893,195 L 4920,195 M 4893,198 L 4920,198" stroke="#b03535" strokeWidth="0.3" opacity="0.5" />
-        <path d="M 4893,189 L 4920,189 M 4893,194 L 4920,194" stroke="#a83232" strokeWidth="0.5" opacity="1" />
         {/* Barn door with cross pattern */}
         <rect x="4901" y="189" width="8" height="13" fill="#6d4428" opacity="1" />
-        {/* Hay visible */}
-        <rect x="4902" y="197" width="6" height="5" fill="#d4b874" opacity="0.5" />
-        {/* Door cross */}
-        <path d="M 4905,193 L 4905,202 M 4901,196 L 4909,196" stroke="#5a3a2a" strokeWidth="1" opacity="1" />
-        {/* Door hinges */}
-        <rect x="4901" y="192" width="1" height="0.8" fill="#3a3a3a" opacity="0.7" />
-        <rect x="4901" y="199" width="1" height="0.8" fill="#3a3a3a" opacity="0.7" />
         {/* Windows with frames */}
-        <rect x="4894.5" y="185.5" width="5" height="6" fill="#5a3a2a" opacity="1" />
         <rect x="4895" y="186" width="4" height="5" fill="#4a4a4a" opacity="1" />
         <path d="M 4895,188.5 L 4899,188.5 M 4897,186 L 4897,191" stroke="#5a3a2a" strokeWidth="0.4" />
-        <rect x="4913.5" y="185.5" width="5" height="6" fill="#5a3a2a" opacity="1" />
         <rect x="4914" y="186" width="4" height="5" fill="#4a4a4a" opacity="1" />
         <path d="M 4914,188.5 L 4918,188.5 M 4916,186 L 4916,191" stroke="#5a3a2a" strokeWidth="0.4" />
-        {/* Corner boards */}
-        <rect x="4892" y="183" width="1.5" height="19" fill="#a83232" opacity="0.8" />
-        <rect x="4919.5" y="183" width="1.5" height="19" fill="#a83232" opacity="0.8" />
         <BarnTrim body={[4892, 183, 29, 19]} apex={[4906.5, 170]} eaveL={4889} eaveR={4924} door={[4901, 189, 8, 13]} windows={[[4895, 186, 4, 5], [4914, 186, 4, 5]]} isNightTime={isNightTime} />
       </g>
 
@@ -3685,131 +3731,103 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Enhanced Farmhouses with porches, shutters, smoke */}
       <g>
         {/* ===== AMERICAN FARMHOUSE - classic 2-story white clapboard (x=4335-4370) ===== */}
+        {/* Brick chimney first, so the roof covers its base */}
+        <rect x="4364.5" y="168" width="3.5" height="15" fill="#a85757" />
+        <rect x="4364.1" y="167.4" width="4.3" height="1.1" fill="#8a4a4a" />
+        <path d="M 4364.5,170 H 4368 M 4364.5,172 H 4368 M 4364.5,174 H 4368" stroke="#964747" strokeWidth="0.3" opacity="0.5" />
+        <ellipse cx="4366.5" cy="165" rx="2" ry="2.5" fill="#c4c4c4" opacity="0.25" />
+        <ellipse cx="4367.5" cy="161" rx="1.5" ry="2" fill="#c4c4c4" opacity="0.15" />
         {/* Foundation - stone base */}
-        <rect x="4333" y="204" width="39" height="2.5" fill="#7a7a6a" opacity="0.9" />
-        <rect x="4334" y="204.5" width="37" height="1.5" fill="#8a8a7a" opacity="0.6" />
-        {/* Stone texture on foundation */}
-        <path d="M 4337,205 L 4341,205 M 4345,204.8 L 4349,204.8 M 4353,205.2 L 4357,205.2 M 4361,205 L 4365,205" stroke="#6a6a5a" strokeWidth="0.4" opacity="0.5" />
+        <rect x="4335" y="204" width="35" height="2.5" fill="#7a7a6a" />
         {/* Main body - 2 stories, white clapboard */}
-        <rect x="4335" y="183" width="35" height="22" fill="#f5f0e8" opacity="1" />
-        {/* Clapboard siding lines - horizontal */}
-        <path d="M 4336,186 L 4369,186 M 4336,188.5 L 4369,188.5 M 4336,191 L 4369,191 M 4336,193.5 L 4369,193.5 M 4336,196 L 4369,196 M 4336,198.5 L 4369,198.5 M 4336,201 L 4369,201 M 4336,203.5 L 4369,203.5" stroke="#e8e0d0" strokeWidth="0.4" opacity="0.7" />
+        <rect x="4335" y="183" width="35" height="22" fill="#f5f0e8" />
+        <path d="M 4336,186 H 4369 M 4336,188.5 H 4369 M 4336,191 H 4369 M 4336,196 H 4369 M 4336,198.5 H 4369 M 4336,201 H 4369" stroke="#e8e0d0" strokeWidth="0.4" opacity="0.7" />
         {/* Corner boards */}
-        <rect x="4335" y="183" width="1.5" height="22" fill="#e8e0d0" opacity="1" />
-        <rect x="4368.5" y="183" width="1.5" height="22" fill="#e8e0d0" opacity="1" />
+        <rect x="4335" y="183" width="1.2" height="21" fill="#e8e0d0" />
+        <rect x="4368.8" y="183" width="1.2" height="21" fill="#e8e0d0" />
         {/* Steep gable roof - dark grey */}
-        <path d="M 4331,183 L 4352.5,165 L 4374,183 Z" fill="#4a4a4a" opacity="1" />
-        {/* Roof shingle texture */}
-        <path d="M 4334,180 L 4352.5,167 L 4371,180" stroke="#3a3a3a" strokeWidth="0.4" fill="none" opacity="0.6" />
-        <path d="M 4337,177 L 4352.5,169 L 4368,177" stroke="#3a3a3a" strokeWidth="0.4" fill="none" opacity="0.5" />
-        <path d="M 4340,174 L 4352.5,171 L 4365,174" stroke="#3a3a3a" strokeWidth="0.4" fill="none" opacity="0.4" />
-        {/* Roof ridge cap */}
-        <path d="M 4350.5,165 L 4352.5,163 L 4354.5,165" fill="#3a3a3a" opacity="0.8" />
-        {/* Roof eave overhang */}
-        <path d="M 4331,183 L 4374,183" stroke="#3a3a3a" strokeWidth="1.5" opacity="1" />
+        <path d="M 4331,183 L 4352.5,165 L 4374,183 Z" fill="#4a4a4a" />
+        <path d="M 4331,183 L 4374,183" stroke="#3a3a3a" strokeWidth="1.5" />
         <Fascia x1={4331} y1={183} ax={4352.5} ay={165} x2={4374} y2={183} />
-        {/* Dormer window - centered */}
-        <path d="M 4348,178 L 4352.5,173 L 4357,178 Z" fill="#4a4a4a" opacity="1" />
-        <rect x="4349.5" y="175" width="6" height="3.5" fill="#f5f0e8" opacity="1" />
-        <rect x="4350" y="175.5" width="5" height="2.5" fill="#6b8ea8" opacity="1" />
-        <path d="M 4352.5,175.5 L 4352.5,178 M 4350,176.8 L 4355,176.8" stroke="#e8e0d0" strokeWidth="0.3" />
-        {/* === Second floor windows (3) with shutters === */}
-        {/* Window 1 - left */}
-        <rect x="4340" y="185" width="3.5" height="5" fill="#6b8ea8" opacity="1" />
-        <rect x="4339.3" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <rect x="4343.5" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <path d="M 4341.75,185 L 4341.75,190 M 4340,187.5 L 4343.5,187.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* Window 2 - center */}
-        <rect x="4350.5" y="185" width="3.5" height="5" fill="#6b8ea8" opacity="1" />
-        <rect x="4349.8" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <rect x="4354" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <path d="M 4352.25,185 L 4352.25,190 M 4350.5,187.5 L 4354,187.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* Window 3 - right */}
-        <rect x="4361" y="185" width="3.5" height="5" fill="#6b8ea8" opacity="1" />
-        <rect x="4360.3" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <rect x="4364.5" y="185" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <path d="M 4362.75,185 L 4362.75,190 M 4361,187.5 L 4364.5,187.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* === First floor - door and 2 windows with shutters === */}
-        {/* Front door - paneled with frame */}
-        <rect x="4349" y="195" width="7" height="10" fill="#5a3a2a" opacity="1" />
-        <rect x="4348.5" y="194.5" width="8" height="1" fill="#6d4428" opacity="1" />
-        {/* Door panels */}
-        <rect x="4350" y="196" width="2" height="3.5" fill="#4a2a1a" opacity="0.6" />
-        <rect x="4353" y="196" width="2" height="3.5" fill="#4a2a1a" opacity="0.6" />
-        <rect x="4350" y="200.5" width="2" height="3.5" fill="#4a2a1a" opacity="0.6" />
-        <rect x="4353" y="200.5" width="2" height="3.5" fill="#4a2a1a" opacity="0.6" />
-        {/* Door knob */}
-        <circle cx="4355" cy="200" r="0.5" fill="#d4af37" opacity="1" />
-        {/* Transom window above door */}
-        <rect x="4349.5" y="193" width="6" height="1.5" fill="#6b8ea8" opacity="0.8" />
-        {/* Window left of door */}
-        <rect x="4339" y="196" width="4" height="5" fill="#6b8ea8" opacity="1" />
-        <rect x="4338.3" y="196" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <rect x="4343" y="196" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <path d="M 4341,196 L 4341,201 M 4339,198.5 L 4343,198.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* Window right of door */}
-        <rect x="4361" y="196" width="4" height="5" fill="#6b8ea8" opacity="1" />
-        <rect x="4360.3" y="196" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <rect x="4365" y="196" width="0.7" height="5" fill="#3a5a3a" opacity="1" />
-        <path d="M 4363,196 L 4363,201 M 4361,198.5 L 4365,198.5" stroke="#4a6a7a" strokeWidth="0.3" />
-        {/* === Full-width front porch === */}
-        {/* Porch floor */}
-        <rect x="4333" y="204" width="39" height="2" fill="#c9b18f" opacity="1" />
-        <path d="M 4335,204.5 L 4370,204.5 M 4335,205 L 4370,205" stroke="#b8a07a" strokeWidth="0.3" opacity="0.5" />
-        {/* Porch roof */}
-        <rect x="4332" y="193" width="41" height="1" fill="#5a5a5a" opacity="0.7" />
-        {/* Porch support posts (5) */}
-        {[4335, 4344, 4352.5, 4361, 4370].map((px, i) => (
-          <rect key={`porch-post-${i}`} x={px - 0.5} y="193.5" width="1" height="11" fill="#e8e0d0" opacity="0.9" />
+        {/* Attic window in the gable */}
+        <rect x="4350" y="174.6" width="5" height="3.8" fill="#f4f1ea" />
+        <rect x="4350.5" y="175.1" width="4" height="2.8" fill="#6b8ea8" />
+        <path d="M 4352.5,175.1 V 177.9 M 4350.5,176.5 H 4354.5" stroke="#f4f1ea" strokeWidth="0.3" />
+        {/* Second floor windows (3) with shutters */}
+        {[4340, 4350.75, 4361].map((wx) => (
+          <g key={`afh-up-${wx}`}>
+            <rect x={wx - 0.7} y="185" width="0.7" height="5" fill="#3a5a3a" />
+            <rect x={wx + 3.5} y="185" width="0.7" height="5" fill="#3a5a3a" />
+            <rect x={wx} y="185" width="3.5" height="5" fill="#6b8ea8" />
+            <path d={`M ${wx + 1.75},185 V 190 M ${wx},187.5 H ${wx + 3.5}`} stroke="#4a6a7a" strokeWidth="0.3" />
+            <rect x={wx - 0.3} y="190" width="4.1" height="0.5" fill="#e0d8c8" />
+          </g>
         ))}
-        {/* Porch railing between posts */}
-        <rect x="4335" y="200" width="35" height="0.8" fill="#e8e0d0" opacity="0.7" />
-        {/* Brick chimney - right side */}
-        <rect x="4365" y="168" width="3.5" height="15" fill="#a85757" opacity="1" />
-        {/* Chimney cap */}
-        <rect x="4364.5" y="167.5" width="4.5" height="1.2" fill="#8a4a4a" opacity="1" />
-        {/* Brick texture */}
-        <path d="M 4365.5,170 L 4368,170 M 4365.5,172 L 4368,172 M 4365.5,174 L 4368,174 M 4365.5,176 L 4368,176 M 4365.5,178 L 4368,178" stroke="#964747" strokeWidth="0.3" opacity="0.5" />
-        {/* Smoke wisps */}
-        <ellipse cx="4367" cy="165" rx="2" ry="2.5" fill="#c4c4c4" opacity="0.25" />
-        <ellipse cx="4368" cy="161" rx="1.5" ry="2" fill="#c4c4c4" opacity="0.15" />
+        {/* Porch roof, the width of the house */}
+        <rect x="4335" y="192.4" width="35" height="1.2" fill="#5a5a5a" />
+        <rect x="4335" y="193.6" width="35" height="0.4" fill="#f4f1ea" />
+        {/* Front door with casing and transom */}
+        <rect x="4348.5" y="194.2" width="8" height="9.8" fill="#ffffff" stroke="#bdb3a3" strokeWidth="0.2" />
+        <rect x="4349.1" y="194.5" width="6.8" height="0.8" fill="#6b8ea8" />
+        <rect x="4349" y="195.6" width="7" height="8.4" fill="#5a3a2a" />
+        <rect x="4350" y="196.4" width="2" height="3" fill="#4a2a1a" opacity="0.6" />
+        <rect x="4353" y="196.4" width="2" height="3" fill="#4a2a1a" opacity="0.6" />
+        <rect x="4350" y="200.2" width="2" height="3" fill="#4a2a1a" opacity="0.6" />
+        <rect x="4353" y="200.2" width="2" height="3" fill="#4a2a1a" opacity="0.6" />
+        <circle cx="4355" cy="200" r="0.45" fill="#d4af37" />
+        {/* First floor windows with shutters */}
+        {[4339, 4361].map((wx) => (
+          <g key={`afh-low-${wx}`}>
+            <rect x={wx - 0.7} y="196" width="0.7" height="5" fill="#3a5a3a" />
+            <rect x={wx + 4} y="196" width="0.7" height="5" fill="#3a5a3a" />
+            <rect x={wx} y="196" width="4" height="5" fill="#6b8ea8" />
+            <path d={`M ${wx + 2},196 V 201 M ${wx},198.5 H ${wx + 4}`} stroke="#4a6a7a" strokeWidth="0.3" />
+            <rect x={wx - 0.3} y="201" width="4.6" height="0.5" fill="#e0d8c8" />
+          </g>
+        ))}
+        {/* Porch posts set between the windows and the door, and a low rail */}
+        <rect x="4335" y="194" width="35" height="1.2" fill="#3d352c" opacity="0.12" />
+        {[4335.6, 4345.6, 4358.5, 4368.5].map((px) => (
+          <rect key={`porch-post-${px}`} x={px} y="194" width="0.9" height="10" fill="#ffffff" stroke="#bdb3a3" strokeWidth="0.2" />
+        ))}
+        {/* Porch floor */}
+        <rect x="4335" y="204" width="35" height="1.4" fill="#c9b18f" />
         {/* Steps at front door */}
-        <rect x="4348" y="205.5" width="9" height="1.2" fill="#8a8a7a" opacity="0.8" />
-        <rect x="4347" y="206.5" width="11" height="1.2" fill="#8a8a7a" opacity="0.7" />
-        <PlantingBed x={4334} w={12.5} y={206.8} seed={3} />
-        <PlantingBed x={4358.5} w={12.5} y={206.8} seed={5} />
+        <rect x="4348" y="205.4" width="9" height="1.1" fill="#8a8a7a" />
+        <rect x="4347.2" y="206.4" width="10.6" height="1.1" fill="#7f7f70" />
+        <PlantingBed x={4336} w={10.6} y={206.8} seed={3} />
+        <PlantingBed x={4358.4} w={10.6} y={206.8} seed={5} />
 
         {/* Farmhouse #4 - with full detail */}
+        {/* Chimney first, so the roof covers its base */}
+        <rect x="4862" y="192" width="2" height="6" fill="#a85757" />
+        <rect x="4861.7" y="191.5" width="2.6" height="0.7" fill="#8a4a4a" />
+        <ellipse cx="4863" cy="189.5" rx="1.2" ry="1.8" fill="#c4c4c4" opacity="0.25" />
+        <ellipse cx="4863.5" cy="187" rx="0.8" ry="1.3" fill="#c4c4c4" opacity="0.15" />
         {/* Foundation */}
-        <rect x="4849" y="204" width="17" height="2" fill="#8a8a7a" opacity="0.8" />
+        <rect x="4850" y="204" width="15" height="2" fill="#8a8a7a" />
         {/* Main body */}
-        <rect x="4850" y="198" width="15" height="7" fill="#e8d4b8" opacity="1" />
+        <rect x="4850" y="198" width="15" height="7" fill="#e8d4b8" />
         {/* Roof with overhang */}
-        <path d="M 4847,198 L 4857.5,191 L 4868,198 Z" fill="#6b5a45" opacity="1" />
-        {/* Roof ridge line */}
-        <path d="M 4847,198 L 4857.5,191 L 4868,198" stroke="#5a4a35" strokeWidth="0.5" fill="none" opacity="1" />
+        <path d="M 4847,198 L 4857.5,191 L 4868,198 Z" fill="#6b5a45" />
         <Fascia x1={4847} y1={198} ax={4857.5} ay={191} x2={4868} y2={198} />
-        {/* Front door */}
-        <rect x="4854.5" y="200" width="3" height="5" fill="#5a3a2a" opacity="1" />
-        <circle cx="4856.5" cy="202.5" r="0.35" fill="#d4af37" opacity="1" />
+        {/* Front door, centered, with casing */}
+        <rect x="4855.6" y="199.6" width="3.8" height="5.4" fill="#f4f1ea" />
+        <rect x="4856" y="200" width="3" height="5" fill="#5a3a2a" />
+        <circle cx="4858.4" cy="202.5" r="0.3" fill="#d4af37" />
         {/* Windows with paired shutters */}
-        <rect x="4851" y="199" width="2.5" height="2.5" fill="#6b8ea8" opacity="1" />
-        <rect x="4850.5" y="199" width="0.5" height="2.5" fill="#3a5a3a" opacity="1" />
-        <rect x="4853.5" y="199" width="0.5" height="2.5" fill="#3a5a3a" opacity="0.6" />
-        <rect x="4860" y="199" width="2.5" height="2.5" fill="#6b8ea8" opacity="1" />
-        <rect x="4859.5" y="199" width="0.5" height="2.5" fill="#3a5a3a" opacity="0.6" />
-        <rect x="4862.5" y="199" width="0.5" height="2.5" fill="#3a5a3a" opacity="1" />
-        {/* Window pane dividers */}
-        <path d="M 4852.25,199 L 4852.25,201.5 M 4851,200.25 L 4853.5,200.25" stroke="#4a6a7a" strokeWidth="0.3" />
-        <path d="M 4861.25,199 L 4861.25,201.5 M 4860,200.25 L 4862.5,200.25" stroke="#4a6a7a" strokeWidth="0.3" />
+        {[4851.3, 4861.2].map((wx) => (
+          <g key={`fh4-win-${wx}`}>
+            <rect x={wx - 0.5} y="199" width="0.5" height="2.5" fill="#3a5a3a" />
+            <rect x={wx + 2.5} y="199" width="0.5" height="2.5" fill="#3a5a3a" />
+            <rect x={wx} y="199" width="2.5" height="2.5" fill="#6b8ea8" />
+            <path d={`M ${wx + 1.25},199 V 201.5 M ${wx},200.25 H ${wx + 2.5}`} stroke="#4a6a7a" strokeWidth="0.3" />
+          </g>
+        ))}
         {/* Porch */}
-        <rect x="4852" y="204.5" width="7" height="1.5" fill="#c9b18f" opacity="1" />
-        <PlantingBed x={4849.5} w={3} y={205.6} seed={4} />
-        <PlantingBed x={4860} w={5} y={205.6} seed={6} />
-        {/* Chimney with smoke */}
-        <rect x="4862" y="194" width="2" height="4" fill="#a85757" opacity="1" />
-        <ellipse cx="4863" cy="191.5" rx="1.2" ry="1.8" fill="#c4c4c4" opacity="0.25" />
-        <ellipse cx="4863.5" cy="189" rx="0.8" ry="1.3" fill="#c4c4c4" opacity="0.15" />
+        <rect x="4854.5" y="204.5" width="6" height="1.2" fill="#c9b18f" />
+        <PlantingBed x={4850.6} w={3.4} y={205.6} seed={4} />
+        <PlantingBed x={4861} w={3.4} y={205.6} seed={6} />
       </g>
 
       {/* Varied trees - deciduous and evergreen mix */}
@@ -3874,27 +3892,27 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Windmill - iconic rural landmark, moved to x=4220 center */}
       <g>
         <path d="M 4215,205 L 4218,175 L 4222,175 L 4225,205 Z" fill="#8a8a7a" opacity="0.9" />
-        <path d="M 4216.5,200 L 4223,180 M 4223.5,200 L 4217,180" stroke="#6a6a5a" strokeWidth="0.5" opacity="0.7" />
+        <path d="M 4216.5,200 L 4222.2,180 M 4223.5,200 L 4217.8,180" stroke="#6a6a5a" strokeWidth="0.5" opacity="0.7" />
         <path d="M 4217,195 L 4223,190 M 4223,195 L 4217,190" stroke="#6a6a5a" strokeWidth="0.4" opacity="0.6" />
-        <rect x="4216" y="174" width="8" height="1.5" fill="#6a6a5a" opacity="1" />
+        <rect x="4217.3" y="174" width="5.4" height="1.5" fill="#6a6a5a" opacity="1" />
         <rect x="4218" y="172" width="4" height="3" rx="1" fill="#7a7a6a" opacity="1" />
         {/* Blades - 4 wide fan blades, animated spin (slower) */}
         <g className="windmill-blades-slow" style={{transformOrigin: '4220px 173px'}}>
           {/* Blade 1 - Up */}
-          <path d="M 4219,172 L 4218,158 L 4220,155 L 4222,158 L 4221,172 Z" fill="#e8e0d0" opacity="0.85" />
+          <path d="M 4219,172 L 4218,158 L 4220,155 L 4222,158 L 4221,172 Z" fill="#e8e0d0" />
           <path d="M 4219,172 L 4218,158 L 4220,155" stroke="#d4ccb8" strokeWidth="0.4" fill="none" />
           <path d="M 4220,165 L 4221,165" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           <path d="M 4220,160 L 4221,160" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 2 - Down */}
-          <path d="M 4221,174 L 4222,188 L 4220,191 L 4218,188 L 4219,174 Z" fill="#ddd6c4" opacity="0.8" />
+          <path d="M 4221,174 L 4222,188 L 4220,191 L 4218,188 L 4219,174 Z" fill="#ddd6c4" />
           <path d="M 4221,174 L 4222,188 L 4220,191" stroke="#ccc4b0" strokeWidth="0.4" fill="none" />
           <path d="M 4220,181 L 4219,181" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 3 - Left */}
-          <path d="M 4219,172 L 4205,171 L 4203,173 L 4205,175 L 4219,174 Z" fill="#d8d0be" opacity="0.82" />
+          <path d="M 4219,172 L 4205,171 L 4203,173 L 4205,175 L 4219,174 Z" fill="#d8d0be" />
           <path d="M 4219,172 L 4205,171 L 4203,173" stroke="#ccc4b0" strokeWidth="0.4" fill="none" />
           <path d="M 4212,173 L 4212,172" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
           {/* Blade 4 - Right */}
-          <path d="M 4221,174 L 4235,175 L 4237,173 L 4235,171 L 4221,172 Z" fill="#e8e0d0" opacity="0.78" />
+          <path d="M 4221,174 L 4235,175 L 4237,173 L 4235,171 L 4221,172 Z" fill="#e8e0d0" />
           <path d="M 4221,174 L 4235,175 L 4237,173" stroke="#d4ccb8" strokeWidth="0.4" fill="none" />
           <path d="M 4228,173 L 4228,174" stroke="#ccc4b0" strokeWidth="0.3" opacity="0.6" />
         </g>
@@ -4100,7 +4118,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <rect x="4380" y="203" width="12" height="8" fill="#8a6a4a" opacity="1" />
         {/* Roof */}
         <path d="M 4378,203 L 4386,197 L 4394,203 Z" fill="#6a4a2a" opacity="1" />
-        <rect x="4378" y="202.5" width="16" height="1" fill="#5a3a1a" opacity="1" />
+        <rect x="4378.7" y="202.5" width="14.6" height="1" fill="#5a3a1a" opacity="1" />
         {/* Door opening - faces right */}
         <rect x="4388" y="206" width="3.5" height="5" fill="#3a2a1a" opacity="1" />
         {/* Small window */}
