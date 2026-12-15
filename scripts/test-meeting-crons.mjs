@@ -9,6 +9,14 @@ const env = {}
 const server = {
   sendReminders: async () => { calls.push('reminders'); return { users: 2, sent: 3 } },
 }
+let initiativeFails = false
+const initiativeServer = {
+  sendInitiativeMeetingReminders: async () => {
+    calls.push('initiative')
+    if (initiativeFails) throw new Error('boom')
+    return { meetings: 1, sent: 4 }
+  },
+}
 function load(path) {
   const exports = {}
   const source = readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -17,6 +25,7 @@ function load(path) {
     exports, process: { env },
     require: name => {
       if (name === '@/lib/meetings/server') return server
+      if (name === '@/lib/projects/meeting-reminders-server') return initiativeServer
       if (name === 'next/server') return { NextResponse: { json: (data, options = {}) => ({ data, status: options.status ?? 200 }) } }
       throw new Error('Unexpected import: ' + name)
     },
@@ -33,8 +42,15 @@ assert.equal(calls.length, 0, 'Unauthorized requests must not send reminders')
 const delivered = await reminders.GET(request('Bearer test-only-secret'))
 assert.equal(delivered.status, 200)
 assert.equal(delivered.data.reminders.sent, 3)
-assert.equal(calls.join(','), 'reminders')
+assert.equal(delivered.data.initiatives.sent, 4)
+assert.equal(calls.join(','), 'reminders,initiative')
+// A problem with initiative reminders must not hide or undo the existing reminders.
+initiativeFails = true
+const withFailure = await reminders.GET(request('Bearer test-only-secret'))
+assert.equal(withFailure.status, 200)
+assert.equal(withFailure.data.reminders.sent, 3)
+assert.equal(withFailure.data.initiatives, null)
 assert.ok(!existsSync(new URL('../app/api/meetings/refresh/route.ts', import.meta.url)), 'the calendar import route is gone')
 const { crons } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
 assert.deepEqual(crons, [{ path: '/api/meetings/reminders', schedule: '0 12 * * *' }])
-console.log('Meeting cron checks passed: reminders need the cron secret, and they are the only scheduled job (no calendar imports).')
+console.log('Meeting cron checks passed: reminders (meetings and initiatives) need the cron secret, an initiative failure does not hide the rest, and they are the only scheduled job.')
