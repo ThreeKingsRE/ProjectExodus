@@ -8,6 +8,7 @@
 import React from 'react'
 import { CityBackdrop } from './CityBackdrop'
 import { CountryRidges } from './CountryBackdrop'
+import { Siding, Battens, CornerBoards, WindowTrim, Shingles, Fascia, DoorDetail, PlantingBed, BarnTrim } from './HouseTrim'
 import { SuburbBackdrop } from './SuburbBackdrop'
 void React
   // Helper function to determine if a window should be lit (60-70% chance)
@@ -395,6 +396,13 @@ export const SKYLINE_CSS = `
 
 // Per-house paint and roof tints, so the suburb's four-house pattern doesn't repeat identically.
 // The first entry is transparent so one copy of each house keeps its original colours.
+// Suburban garage driveways: left edge, top (at the house) and width.
+const DRIVEWAYS = [
+  ...[880, 1180, 1480, 1780].map((x) => ({ x: x + 39, top: 206, w: 7 })),
+  ...[1000, 1300, 1600, 1900].map((x) => ({ x: x - 9, top: 208, w: 6 })),
+  ...[940, 1240, 1540, 1840].map((x) => ({ x: x - 8, top: 207, w: 6 })),
+]
+
 const HOUSE_TINT = ['transparent', '#9fc59a', '#e9c98a', '#93b4d6']
 const ROOF_TINT = ['transparent', '#2f3a48', '#8a3f2a', '#3e5a3a']
 
@@ -624,6 +632,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Corner boards */}
         <rect x="170" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
         <rect x="211" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
+        <BarnTrim body={[170, 178, 43, 27]} apex={[191.5, 158]} eaveL={165} eaveR={218} door={[185, 188, 11, 17]} windows={[[175, 183, 6, 7], [200, 183, 6, 7]]} isNightTime={isNightTime} />
         {/* Weather vane on top */}
         <rect x="190.5" y="155" width="1.5" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 185,158 L 191.5,155 L 191.5,161 Z" fill="#d4af37" opacity="1" />
@@ -672,6 +681,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <path d="M 281,191 L 289,189 L 297,191" stroke="#7a4a2c" strokeWidth="0.3" fill="none" opacity="0.4" />
         {/* Roof ridge line */}
         <path d="M 277,195 L 289,186 L 301,195" stroke="#7a4a2c" strokeWidth="0.5" fill="none" opacity="1" />
+        <Fascia x1={277} y1={195} ax={289} ay={186} x2={301} y2={195} />
         {/* Gable vent */}
         <circle cx="289" cy="191" r="1.2" fill="#4a4a4a" opacity="0.5" />
         <path d="M 287.8,191 L 290.2,191 M 289,189.8 L 289,192.2" stroke="#5a5a5a" strokeWidth="0.2" />
@@ -714,6 +724,12 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <ellipse cx="297" cy="183" rx="1" ry="1.5" fill="#c4c4c4" opacity="0.2" />
 
       </g>
+
+      {/* Farmhouse #1 curb appeal: planting beds and a porch light */}
+      <PlantingBed x={279.5} w={4} y={205.6} seed={1} />
+      <PlantingBed x={294} w={4.5} y={205.6} seed={2} />
+      <rect x={290.2} y={198.2} width="0.7" height="1" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
+      {isNightTime && <circle cx={290.5} cy={198.8} r="1.8" fill="#ffd36b" opacity="0.25" />}
 
       {/* Varied trees - deciduous and evergreen mix with size variation */}
       <g>
@@ -1294,12 +1310,18 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Main house body */}
           <rect x={x} y="180" width="35" height="28" fill={`url(#victorianHouse-${iteration})`} />
           <rect x={x} y="180" width="35" height="28" fill={HOUSE_TINT[(i + 0) % 4]} opacity="0.22" />
+          <Siding x={x} y={180} w={35} h={27} />
 
           {/* Steep Victorian roof with decorative peak */}
           <path d={`M ${x-4},180 L ${x+17.5},162 L ${x+39},180 Z`} fill={`url(#victorianRoof-${iteration})`} />
           <path d={`M ${x-4},180 L ${x+17.5},162 L ${x+39},180 Z`} fill={ROOF_TINT[(i + 1) % 4]} opacity="0.35" />
+          <Shingles id={`vic-sh-${i}-${iteration}`} d={`M ${x-4},180 L ${x+17.5},162 L ${x+39},180 Z`} top={162} bottom={180} left={x-4} right={x+39} />
+          <Fascia x1={x-4} y1={180} ax={x+17.5} ay={162} x2={x+39} y2={180} />
           <rect x={x+13.5} y="162" width="8" height="18" fill={`url(#victorianHouse-${iteration})`} />
+          <Siding x={x+13.5} y={162} w={8} h={18} />
+          <CornerBoards x={x+13.5} y={162} w={8} h={18} />
           <path d={`M ${x+11},162 L ${x+17.5},153 L ${x+24},162 Z`} fill={`url(#victorianRoof-${iteration})`} />
+          <Fascia x1={x+11} y1={162} ax={x+17.5} ay={153} x2={x+24} y2={162} />
           {/* Gutters along roofline */}
           <path d={`M ${x-4},180 L ${x+39},180`} stroke="#7a6a5a" strokeWidth="0.8" opacity="0.7" />
           {/* Downspout */}
@@ -1353,11 +1375,13 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Decorative trim */}
           <rect x={x} y="207" width="35" height="1.5" fill="#d4c4a8" opacity="1" />
 
-          {/* Foundation plantings - bushes along house base */}
-          <circle cx={x+4} cy="208" r="2" fill="#4a7a4a" opacity="0.8" />
-          <circle cx={x+8} cy="208.5" r="1.5" fill="#5a8a5a" opacity="0.7" />
-          <circle cx={x+27} cy="208.5" r="1.5" fill="#5a8a5a" opacity="0.7" />
-          <circle cx={x+31} cy="208" r="2" fill="#4a7a4a" opacity="0.8" />
+          <CornerBoards x={x} y={180} w={35} h={27} />
+          <WindowTrim x={x+5} y={186} w={6} h={9} shutters="#3e4a3f" />
+          <WindowTrim x={x+24} y={186} w={6} h={9} shutters="#3e4a3f" />
+          <WindowTrim x={x+14.5} y={169} w={6} h={7} />
+          <DoorDetail x={x+15} y={196} w={5} h={12} isNightTime={isNightTime} number={false} />
+          <PlantingBed x={x+0.5} w={9.5} y={208.5} seed={i} />
+          <PlantingBed x={x+25} w={9.5} y={208.5} seed={i + 2} />
         </g>
       ))}
 
@@ -1368,6 +1392,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <rect x={x-1} y="208" width="42" height="3" fill="#8a8a7a" opacity="0.9" />
           {/* Garden shed converted from garage */}
           <rect x={x-12} y="193" width="12" height="15" fill={`url(#colonialHouse-${iteration})`} />
+          <Battens x={x-12} y={193} w={12} h={15} opacity={0.16} />
           <path d={`M ${x-14},193 L ${x-6},187 L ${x+2},193 Z`} fill={`url(#colonialRoof-${iteration})`} />
           {/* Shed window */}
           <rect x={x-9} y="198" width="4" height="4" fill="#6b8ea8" opacity="0.7" />
@@ -1377,10 +1402,13 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Main colonial structure */}
           <rect x={x} y="178" width="40" height="30" fill={`url(#colonialHouse-${iteration})`} />
           <rect x={x} y="178" width="40" height="30" fill={HOUSE_TINT[(i + 2) % 4]} opacity="0.22" />
+          <Siding x={x} y={178} w={40} h={29} />
 
           {/* Classic colonial roof */}
           <path d={`M ${x-3},178 L ${x+20},164 L ${x+43},178 Z`} fill={`url(#colonialRoof-${iteration})`} />
           <path d={`M ${x-3},178 L ${x+20},164 L ${x+43},178 Z`} fill={ROOF_TINT[(i + 3) % 4]} opacity="0.35" />
+          <Shingles id={`col-sh-${i}-${iteration}`} d={`M ${x-3},178 L ${x+20},164 L ${x+43},178 Z`} top={164} bottom={178} left={x-3} right={x+43} />
+          <Fascia x1={x-3} y1={178} ax={x+20} ay={164} x2={x+43} y2={178} />
           {/* Gutters */}
           <path d={`M ${x-3},178 L ${x+43},178`} stroke="#7a6a5a" strokeWidth="0.8" opacity="0.7" />
           {/* Downspout */}
@@ -1445,10 +1473,15 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <rect x={x+27} y="196" width="1.2" height="8" fill="#2f2f2f" opacity="1" />
           <rect x={x+35.8} y="196" width="1.2" height="8" fill="#2f2f2f" opacity="1" />
 
-          {/* Foundation plantings */}
-          <circle cx={x+4} cy="208.5" r="1.8" fill="#4a7a4a" opacity="0.7" />
-          <circle cx={x+36} cy="208.5" r="1.8" fill="#4a7a4a" opacity="0.7" />
-          <circle cx={x+39} cy="209" r="1.5" fill="#5a8a5a" opacity="0.6" />
+          <CornerBoards x={x} y={178} w={40} h={29} />
+          {[[5, 184], [29, 184], [5, 196], [29, 196]].map(([wx, wy], k) => (
+            <WindowTrim key={`col-wt-${i}-${k}`} x={x + wx} y={wy} w={6} h={8} />
+          ))}
+          <rect x={x+11} y="192.6" width="18" height="1.6" fill="#f4f1ea" />
+          <path d={`M ${x+11},192.6 L ${x+20},189 L ${x+29},192.6 Z`} fill="#f4f1ea" />
+          <DoorDetail x={x+16} y={194} w={8} h={14} isNightTime={isNightTime} />
+          <PlantingBed x={x+0.5} w={11} y={208.5} seed={i + 1} />
+          <PlantingBed x={x+28.5} w={11} y={208.5} seed={i + 3} />
         </g>
       ))}
 
@@ -1462,10 +1495,13 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Wide, low ranch house */}
           <rect x={x} y="188" width="48" height="18" fill={`url(#ranchHouse-${iteration})`} />
           <rect x={x} y="188" width="48" height="18" fill={HOUSE_TINT[(i + 1) % 4]} opacity="0.22" />
+          <Siding x={x} y={188} w={38} h={17} step={1.6} />
 
           {/* Low-pitched roof */}
           <path d={`M ${x-3},188 L ${x+24},179 L ${x+51},188 Z`} fill={`url(#ranchRoof-${iteration})`} />
           <path d={`M ${x-3},188 L ${x+24},179 L ${x+51},188 Z`} fill={ROOF_TINT[(i + 2) % 4]} opacity="0.35" />
+          <Shingles id={`ranch-sh-${i}-${iteration}`} d={`M ${x-3},188 L ${x+24},179 L ${x+51},188 Z`} top={179} bottom={188} left={x-3} right={x+51} step={1.4} />
+          <Fascia x1={x-3} y1={188} ax={x+24} ay={179} x2={x+51} y2={188} />
           {/* Gutters */}
           <path d={`M ${x-3},188 L ${x+51},188`} stroke="#7a6a5a" strokeWidth="0.6" opacity="0.6" />
           {/* Downspout */}
@@ -1502,9 +1538,15 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <rect x={x+18} y="207.5" width="7" height="1.5" fill="#a0988a" opacity="0.8" />
 
           {/* Foundation plantings - low hedge along front */}
-          {[2, 8, 14, 28, 34].map((ox, oi) => (
-            <ellipse key={`ranch-bush-${i}-${oi}`} cx={x + ox} cy="206.5" rx="2.5" ry="1.5" fill="#5a8a5a" opacity="0.7" />
-          ))}
+          <CornerBoards x={x} y={188} w={48} h={18} />
+          <WindowTrim x={x+6} y={191} w={10} h={5} shutters="#4a5560" />
+          <WindowTrim x={x+26} y={191} w={10} h={5} shutters="#4a5560" />
+          <rect x={x+38.6} y="198.4" width="7.8" height="7.6" fill="none" stroke="#f4f1ea" strokeWidth="0.7" />
+          {isNightTime && <circle cx={x+42.5} cy="197.6" r="2.2" fill="#ffd36b" opacity="0.25" />}
+          <rect x={x+42} y="197" width="1" height="1" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
+          <DoorDetail x={x+19} y={196} w={5} h={10} isNightTime={isNightTime} lightSide="left" />
+          <PlantingBed x={x+0.5} w={16} y={206.5} seed={i} />
+          <PlantingBed x={x+26} w={11} y={206.5} seed={i + 2} />
         </g>
       ))}
 
@@ -1520,10 +1562,13 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Cottage body */}
           <rect x={x} y="188" width="30" height="19" fill={`url(#cottageHouse-${iteration})`} />
           <rect x={x} y="188" width="30" height="19" fill={HOUSE_TINT[(i + 3) % 4]} opacity="0.22" />
+          <Siding x={x} y={188} w={30} h={18} step={1.5} />
 
           {/* Rounded cottage roof */}
           <path d={`M ${x-3},188 Q ${x+15},175 ${x+33},188 Z`} fill={`url(#cottageRoof-${iteration})`} />
           <path d={`M ${x-3},188 Q ${x+15},175 ${x+33},188 Z`} fill={ROOF_TINT[(i + 0) % 4]} opacity="0.35" />
+          <Shingles id={`cot-sh-${i}-${iteration}`} d={`M ${x-3},188 Q ${x+15},175 ${x+33},188 Z`} top={181} bottom={188} left={x-3} right={x+33} step={1.3} />
+          <path d={`M ${x-3},188 Q ${x+15},175 ${x+33},188`} stroke="#f4f1ea" strokeWidth="0.8" fill="none" />
           {/* Gutter along roofline */}
           <path d={`M ${x-3},188 Q ${x+15},188.5 ${x+33},188`} stroke="#7a6a5a" strokeWidth="0.6" fill="none" opacity="0.6" />
           {/* Downspout */}
@@ -1580,13 +1625,11 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <rect x={x+21} y="208.5" width="9" height="0.5" fill="#f5f5f0" opacity="0.7" />
 
           {/* Cottage garden - flowers and bushes around house */}
-          <circle cx={x+2} cy="207.5" r="2" fill="#5a8a5a" opacity="0.7" />
-          <circle cx={x+28} cy="207.5" r="2" fill="#5a8a5a" opacity="0.7" />
-          {/* Small garden flowers */}
-          <circle cx={x+1} cy="209" r="0.5" fill="#ff69b4" opacity="0.8" />
-          <circle cx={x+3} cy="209.5" r="0.5" fill="#ffd700" opacity="0.8" />
-          <circle cx={x+27} cy="209" r="0.5" fill="#ff69b4" opacity="0.8" />
-          <circle cx={x+29} cy="209.5" r="0.5" fill="#ffd700" opacity="0.8" />
+          <CornerBoards x={x} y={188} w={30} h={19} />
+          <WindowTrim x={x+3} y={191} w={5} h={5} shutters="#6d8a74" />
+          <WindowTrim x={x+22} y={191} w={5} h={5} shutters="#6d8a74" />
+          <rect x={x+20.6} y="196" width="1" height="1.6" rx="0.3" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
+          {isNightTime && <circle cx={x+21.1} cy="196.8" r="2.4" fill="#ffd36b" opacity="0.22" />}
         </g>
       ))}
 
@@ -1605,6 +1648,8 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {/* Cubic modern house */}
           <rect x={x} y="183" width="33" height="24" fill={`url(#modernHouse-${iteration})`} />
           <rect x={x} y="183" width="33" height="24" fill={HOUSE_TINT[(i + 2) % 4]} opacity="0.18" />
+          <rect x={x+13} y="183" width="7" height="24" fill="#8a7458" />
+          <Battens x={x+13} y={183} w={7} h={24} step={1.1} opacity={0.35} />
 
           {/* Flat/minimal roof with overhang */}
           <rect x={x-2} y="180" width="37" height="3" fill={`url(#modernRoof-${iteration})`} />
@@ -1638,10 +1683,16 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <rect x={x+18} y="181" width="12" height="1.5" fill="#3d5866" opacity="1" />
 
           {/* Modern landscaping - geometric trimmed shrubs + ornamental grass */}
-          <ellipse cx={x+5} cy="208.5" rx="3" ry="2" fill="#8bc34a" opacity="0.9" />
-          <ellipse cx={x+28} cy="208.5" rx="3" ry="2" fill="#8bc34a" opacity="0.9" />
-          {/* Ornamental grass */}
-          <path d={`M ${x+16},207 Q ${x+15},204 ${x+14},207 Q ${x+16},203 ${x+17},207 Q ${x+15.5},204 ${x+16.5},207`} stroke="#7aaa5a" strokeWidth="0.4" fill="none" opacity="0.6" />
+          <rect x={x+2.6} y="187.6" width="10.8" height="14.8" fill="none" stroke="#2c3238" strokeWidth="0.8" />
+          <rect x={x+19.6} y="187.6" width="10.8" height="14.8" fill="none" stroke="#2c3238" strokeWidth="0.8" />
+          <rect x={x+13.6} y="195.6" width="5.8" height="11.4" fill="none" stroke="#2c3238" strokeWidth="0.6" />
+          <rect x={x+15} y="194.2" width="3" height="0.8" fill={isNightTime ? '#ffd36b' : '#c9cdd0'} />
+          {isNightTime && <ellipse cx={x+16.5} cy="197" rx="3" ry="2.6" fill="#ffd36b" opacity="0.2" />}
+          <rect x={x+1} y="207.4" width="11" height="1.6" fill="#d9d6cf" />
+          <rect x={x+21} y="207.4" width="11" height="1.6" fill="#d9d6cf" />
+          {[3, 6.5, 10, 23, 26.5, 30].map((ox, k) => (
+            <rect key={`mod-box-${i}-${k}`} x={x + ox - 1.2} y="204.6" width="2.4" height="2.8" rx="0.4" fill={k % 2 === 0 ? '#4d7b48' : '#5f8f56'} />
+          ))}
         </g>
       ))}
 
@@ -1974,29 +2025,27 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               );
             })}
           </g>
-          {/* Garage driveways - square-ended, extend halfway into sidewalk */}
+          {/* Garage driveways - run all the way down to the street, with a flared apron at the curb */}
           <g>
-            {/* Ranch garage driveways */}
-            {[880, 1180, 1480, 1780].map((x, wi) => {
-              const swY = sidewalkY(x + 42);
-              return (
-                <rect key={`ranch-gdw-${wi}`} x={x+39} y={206} width="7" height={swY - 206} fill="#d4d0c8" opacity="0.85" />
-              );
-            })}
-            {/* Colonial driveways */}
-            {[1000, 1300, 1600, 1900].map((x, wi) => {
-              const swY = sidewalkY(x - 6);
-              return (
-                <rect key={`col-gdw-${wi}`} x={x-9} y={208} width="6" height={swY - 208} fill="#d4d0c8" opacity="0.85" />
-              );
-            })}
-            {/* Modern driveways */}
-            {[940, 1240, 1540, 1840].map((x, wi) => {
-              const swY = sidewalkY(x - 5);
-              return (
-                <rect key={`mod-gdw-${wi}`} x={x-8} y={207} width="6" height={swY - 207} fill="#d4d0c8" opacity="0.85" />
-              );
-            })}
+            {DRIVEWAYS.map((d, di) => (
+              <g key={`driveway-${di}`}>
+                <path d={`M ${d.x},${d.top} L ${d.x + d.w},${d.top} L ${d.x + d.w},235.5 L ${d.x + d.w + 1.6},238 L ${d.x - 1.6},238 L ${d.x},235.5 Z`} fill="#c9c4b9" />
+                <path d={`M ${d.x},${d.top} V 235.5 M ${d.x + d.w},${d.top} V 235.5`} stroke="#a9a397" strokeWidth="0.35" />
+                {[0.33, 0.66].map((f) => (
+                  <path key={f} d={`M ${d.x},${(d.top + (235.5 - d.top) * f).toFixed(1)} H ${d.x + d.w}`} stroke="#b3ada2" strokeWidth="0.25" opacity="0.8" />
+                ))}
+              </g>
+            ))}
+          </g>
+          {/* Sidewalk drawn again on top of the driveways only, so it runs across them */}
+          <clipPath id={`driveway-clip-${iteration}`}>
+            {DRIVEWAYS.map((d, di) => (
+              <rect key={`dc-${di}`} x={d.x - 2} y={215} width={d.w + 4} height={23} />
+            ))}
+          </clipPath>
+          <g clipPath={`url(#driveway-clip-${iteration})`}>
+          <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1990,226 2000,228" stroke="#d4d0c8" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M 800,231.6 Q 850,226.6 900,229.6 Q 960,233.6 1020,227.6 Q 1100,223.6 1180,229.6 Q 1260,235.6 1340,227.6 Q 1420,221.6 1500,229.6 Q 1580,236.6 1660,228.6 Q 1740,223.6 1820,229.6 Q 1900,235.6 1960,229.6 Q 1990,227.6 2000,229.6" stroke="#b9b5ac" strokeWidth="0.5" fill="none" />
           </g>
           </>
         );
@@ -3461,6 +3510,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Corner boards */}
         <rect x="3970" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
         <rect x="4011" y="178" width="2" height="27" fill="#a83232" opacity="0.8" />
+        <BarnTrim body={[3970, 178, 43, 27]} apex={[3991.5, 158]} eaveL={3965} eaveR={4018} door={[3986, 188, 11, 17]} windows={[[3975, 183, 6, 7], [4000, 183, 6, 7]]} isNightTime={isNightTime} />
         {/* Weather vane on top */}
         <rect x="3990.5" y="155" width="1.5" height="7" fill="#4a4a4a" opacity="1" />
         <path d="M 3985,158 L 3991.5,155 L 3991.5,161 Z" fill="#d4af37" opacity="1" />
@@ -3526,6 +3576,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Corner boards */}
         <rect x="4672" y="178" width="1.5" height="24" fill="#a83232" opacity="0.8" />
         <rect x="4707.5" y="178" width="1.5" height="24" fill="#a83232" opacity="0.8" />
+        <BarnTrim body={[4672, 178, 37, 24]} apex={[4690.5, 162]} eaveL={4668} eaveR={4713} door={[4684, 187, 9, 15]} windows={[[4676, 183, 5, 6], [4698, 183, 5, 6]]} isNightTime={isNightTime} />
         {/* Silo with full details */}
         <rect x="4713" y="173" width="9" height="29" fill="#d4d4d4" opacity="1" />
         {/* Silo vertical rivet lines */}
@@ -3586,6 +3637,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Corner boards */}
         <rect x="4892" y="183" width="1.5" height="19" fill="#a83232" opacity="0.8" />
         <rect x="4919.5" y="183" width="1.5" height="19" fill="#a83232" opacity="0.8" />
+        <BarnTrim body={[4892, 183, 29, 19]} apex={[4906.5, 170]} eaveL={4889} eaveR={4924} door={[4901, 189, 8, 13]} windows={[[4895, 186, 4, 5], [4914, 186, 4, 5]]} isNightTime={isNightTime} />
       </g>
 
       {/* ===== FENCED COW PASTURE - connected to left side of Barn 1 (x=3969) ===== */}
@@ -3655,6 +3707,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <path d="M 4350.5,165 L 4352.5,163 L 4354.5,165" fill="#3a3a3a" opacity="0.8" />
         {/* Roof eave overhang */}
         <path d="M 4331,183 L 4374,183" stroke="#3a3a3a" strokeWidth="1.5" opacity="1" />
+        <Fascia x1={4331} y1={183} ax={4352.5} ay={165} x2={4374} y2={183} />
         {/* Dormer window - centered */}
         <path d="M 4348,178 L 4352.5,173 L 4357,178 Z" fill="#4a4a4a" opacity="1" />
         <rect x="4349.5" y="175" width="6" height="3.5" fill="#f5f0e8" opacity="1" />
@@ -3723,6 +3776,8 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         {/* Steps at front door */}
         <rect x="4348" y="205.5" width="9" height="1.2" fill="#8a8a7a" opacity="0.8" />
         <rect x="4347" y="206.5" width="11" height="1.2" fill="#8a8a7a" opacity="0.7" />
+        <PlantingBed x={4334} w={12.5} y={206.8} seed={3} />
+        <PlantingBed x={4358.5} w={12.5} y={206.8} seed={5} />
 
         {/* Farmhouse #4 - with full detail */}
         {/* Foundation */}
@@ -3733,6 +3788,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <path d="M 4847,198 L 4857.5,191 L 4868,198 Z" fill="#6b5a45" opacity="1" />
         {/* Roof ridge line */}
         <path d="M 4847,198 L 4857.5,191 L 4868,198" stroke="#5a4a35" strokeWidth="0.5" fill="none" opacity="1" />
+        <Fascia x1={4847} y1={198} ax={4857.5} ay={191} x2={4868} y2={198} />
         {/* Front door */}
         <rect x="4854.5" y="200" width="3" height="5" fill="#5a3a2a" opacity="1" />
         <circle cx="4856.5" cy="202.5" r="0.35" fill="#d4af37" opacity="1" />
@@ -3748,6 +3804,8 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <path d="M 4861.25,199 L 4861.25,201.5 M 4860,200.25 L 4862.5,200.25" stroke="#4a6a7a" strokeWidth="0.3" />
         {/* Porch */}
         <rect x="4852" y="204.5" width="7" height="1.5" fill="#c9b18f" opacity="1" />
+        <PlantingBed x={4849.5} w={3} y={205.6} seed={4} />
+        <PlantingBed x={4860} w={5} y={205.6} seed={6} />
         {/* Chimney with smoke */}
         <rect x="4862" y="194" width="2" height="4" fill="#a85757" opacity="1" />
         <ellipse cx="4863" cy="191.5" rx="1.2" ry="1.8" fill="#c4c4c4" opacity="0.25" />

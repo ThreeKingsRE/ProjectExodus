@@ -98,7 +98,9 @@ export default function Home() {
       </Suspense>
 
       {/* Hero Section */}
-      <section className="relative min-h-[560px] h-[85vh] flex items-start justify-center overflow-hidden">
+      {/* Hero fills the first screen exactly: the street at the bottom of the skyline sits on the fold.
+          The header is sticky: 64px + 4px border on phones, 80px + 4px from sm up, plus the notch inset. */}
+      <section className="relative min-h-[540px] h-[calc(100svh-68px-env(safe-area-inset-top))] sm:h-[calc(100svh-84px-env(safe-area-inset-top))] flex items-start justify-center overflow-hidden">
         <div className="relative z-10 container mx-auto px-5 sm:px-6 lg:px-8 pt-[11vh] md:pt-[13vh]">
           <div className="max-w-6xl mx-auto">
             {/* Massive Hero Title - Ultra Bold - Fits Above Fold */}
