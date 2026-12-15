@@ -1,6 +1,9 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import { useSkyTheme } from '@/components/theme/SkyThemeProvider'
+
+const noopSubscribe = () => () => {}
 
 /**
  * ProgressiveSkyline - An animated journey through civilization's evolution
@@ -21,7 +24,10 @@ export function ProgressiveSkyline() {
     : ['dusk', 'evening'].includes(currentPhase)
       ? 'dusk'
       : 'day'
-  const src = `/decorative/skyline-${variant}.svg`
+  // The server can't know the visitor's clock or theme, and React keeps the
+  // server's img src during hydration, so pick the picture only on the client.
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false)
+  const src = isClient ? `/decorative/skyline-${variant}.svg` : undefined
 
   return (
     <div className="absolute bottom-0 left-0 right-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true">

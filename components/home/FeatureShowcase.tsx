@@ -509,7 +509,7 @@ export function FeatureShowcase() {
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
             }}>
-              What&apos;s on the site
+              WHAT&apos;S ON THE SITE
             </h2>
             <p className="mt-3 md:mt-4 text-base md:text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto font-medium">
               Learning pages, initiatives and discussions. All free to read.
@@ -653,7 +653,7 @@ export function FeatureShowcase() {
                     FOOD · WATER · ENERGY
                   </p>
                   <h3 style={{ color: '#fff' }} className="text-[1.65rem] leading-tight md:text-4xl font-semibold text-white tracking-tight">
-                    Three topics we focus on
+                    Three Topics We Focus On
                   </h3>
                   <p className="mt-3 md:mt-4 text-sm md:text-lg font-medium text-white/85 max-w-2xl mx-auto">
                     How buildings and neighborhoods can grow food, handle water and make power on site.
@@ -665,19 +665,19 @@ export function FeatureShowcase() {
                   {[
                     {
                       icon: Leaf,
-                      title: 'Food',
+                      title: 'FOOD',
                       description: 'Growing food close to where people live: permaculture, aquaponics and composting.',
                       stat: 'Grow · Harvest · Compost',
                     },
                     {
                       icon: Droplet,
-                      title: 'Water',
+                      title: 'WATER',
                       description: 'Collecting rainwater, reusing greywater, filtering and irrigating.',
                       stat: 'Capture · Clean · Reuse',
                     },
                     {
                       icon: Zap,
-                      title: 'Energy',
+                      title: 'ENERGY',
                       description: 'Solar, wind and batteries, and how they fit into a building.',
                       stat: 'Generate · Store · Use',
                     },
@@ -748,7 +748,7 @@ export function FeatureShowcase() {
                   Want to post or track lessons?
                 </span>
                 <span className="font-semibold" style={{ color: '#36763d' }}>
-                  Sign up free
+                  Sign Up Free
                 </span>
                 <ArrowRight
                   style={{ width: 16, height: 16, color: '#36763d' }}

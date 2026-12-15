@@ -30,6 +30,7 @@ function shade(svg: string, amount: number): string {
     const n = parseInt(hex, 16)
     const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
     const isLight = rgb[0] > 200 && rgb[1] > 120 && rgb[2] < 120
+    if (hex.toLowerCase() === 'ff3a2f') return `${attr}${sep}#${hex}` // aviation lights stay red
     if (isLight) {
       // soften saturated yellow windows into a warm lamp glow
       const lamp = rgb.map((c, i) => Math.round((c * 0.3 + WARM_LAMP[i] * 0.7) * (1 - 0.2 * amount)))

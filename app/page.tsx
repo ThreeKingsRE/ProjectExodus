@@ -102,7 +102,7 @@ export default function Home() {
         <div className="relative z-10 container mx-auto px-5 sm:px-6 lg:px-8 pt-[11vh] md:pt-[13vh]">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-xs md:text-sm font-medium uppercase tracking-[0.22em] text-[var(--muted-foreground)] mb-4 md:mb-5">
-              Welcome to
+              WELCOME TO
             </p>
             <h1
               className="text-[var(--foreground)] mb-5 md:mb-6"
@@ -113,25 +113,11 @@ export default function Home() {
                 letterSpacing: '-0.035em',
               }}
             >
-              Project Exodus
+              PROJECT EXODUS
             </h1>
-            <p className="max-w-2xl mx-auto text-base md:text-xl leading-relaxed text-[var(--foreground)] opacity-80 mb-8 md:mb-10">
-              A student run project on sustainable food, water, and energy.
+            <p className="max-w-2xl mx-auto text-base md:text-xl leading-relaxed text-[var(--foreground)] opacity-80">
+              A student run project on sustainable Food, Water, and Energy
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/community/projects"
-                className="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm md:text-base font-semibold bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 transition-opacity w-full sm:w-auto"
-              >
-                See the initiatives
-              </Link>
-              <Link
-                href="/learn"
-                className="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm md:text-base font-semibold border border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] transition-colors w-full sm:w-auto"
-              >
-                Start learning
-              </Link>
-            </div>
           </div>
         </div>
 
@@ -157,7 +143,7 @@ export default function Home() {
       <section className="py-16 md:py-28 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6 md:mb-10 text-[var(--foreground)]">Our mission</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6 md:mb-10 text-[var(--foreground)]">OUR MISSION</h2>
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-6 py-8 md:px-12 md:py-12">
               <Heart className="w-8 h-8 md:w-10 md:h-10 mx-auto mb-5 md:mb-6 text-theme-primary" strokeWidth={1.75} />
               <p className="text-lg md:text-2xl font-medium leading-relaxed text-[var(--foreground)]">
@@ -174,8 +160,8 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-2">
-              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-semibold tracking-tight mb-1 pt-6 md:pt-2 text-[var(--primary-foreground)]">The Commandments</h2>
-              <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] opacity-80 text-[var(--primary-foreground)]">of sustainable agriculture</p>
+              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-semibold tracking-tight mb-1 pt-6 md:pt-2 text-[var(--primary-foreground)]">THE COMMANDMENTS</h2>
+              <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] opacity-80 text-[var(--primary-foreground)]">OF SUSTAINABLE AGRICULTURE</p>
             </div>
 
             <Suspense fallback={<div className="h-96" />}>
@@ -190,7 +176,7 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-6 md:mb-14">
-              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-semibold tracking-tight mb-2 md:mb-4 text-[var(--foreground)]">Planned structure</h2>
+              <h2 className="text-[1.6rem] leading-tight md:text-4xl font-semibold tracking-tight mb-2 md:mb-4 text-[var(--foreground)]">PLANNED STRUCTURE</h2>
               <p className="text-base md:text-lg text-theme-muted">
                 How we plan to organize the project as more people join. These groups are not set up yet.
               </p>
@@ -203,7 +189,7 @@ export default function Home() {
                     <div className="w-11 h-11 md:w-14 md:h-14 shrink-0 md:mx-auto md:mb-4 rounded-full bg-[color-mix(in_srgb,var(--primary)_14%,transparent)] flex items-center justify-center">
                       <Users className="w-5 h-5 md:w-6 md:h-6 text-theme-primary" />
                     </div>
-                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">Round Table</h3>
+                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">ROUND TABLE</h3>
                   </div>
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
@@ -219,7 +205,7 @@ export default function Home() {
                     <div className="w-11 h-11 md:w-14 md:h-14 shrink-0 md:mx-auto md:mb-4 rounded-full bg-[color-mix(in_srgb,var(--accent)_14%,transparent)] flex items-center justify-center">
                       <BookOpen className="w-5 h-5 md:w-6 md:h-6 text-theme-accent" />
                     </div>
-                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">ITJ Committee</h3>
+                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">ITJ COMMITTEE</h3>
                   </div>
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
@@ -235,7 +221,7 @@ export default function Home() {
                     <div className="w-11 h-11 md:w-14 md:h-14 shrink-0 md:mx-auto md:mb-4 rounded-full bg-[color-mix(in_srgb,var(--secondary)_14%,transparent)] flex items-center justify-center">
                       <Award className="w-5 h-5 md:w-6 md:h-6 text-theme-secondary" />
                     </div>
-                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">Biz Op</h3>
+                    <h3 className="text-lg md:text-xl font-semibold text-[var(--foreground)]">BIZ OP</h3>
                   </div>
                 </CardHeader>
                 <CardContent className="md:text-center max-md:px-4 max-md:pb-4 max-md:pt-1">
@@ -260,7 +246,7 @@ export default function Home() {
               <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[var(--primary)] to-transparent" />
             </div>
 
-            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-semibold tracking-tight text-center mb-4 md:mb-8 text-[var(--foreground)]">Our philosophy</h2>
+            <h2 className="text-[1.6rem] leading-tight sm:text-4xl font-semibold tracking-tight text-center mb-4 md:mb-8 text-[var(--foreground)]">OUR PHILOSOPHY</h2>
 
             {/* Decorative framed content */}
             <div className="relative">
@@ -336,7 +322,7 @@ export default function Home() {
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
             }}>
-              Want to take part?
+              WANT TO TAKE PART?
             </h2>
             <p className="text-base md:text-xl mb-8 md:mb-10 opacity-85 text-[var(--primary-foreground)]">
               Make a free account to post in discussions, comment on initiatives and track your lessons.
@@ -346,14 +332,14 @@ export default function Home() {
                 href="/auth/signup"
                 className="inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 transition-opacity"
               >
-                Get started
+                GET STARTED →
               </Link>
               {SHOP_PAGES_LIVE && (
                 <Link
                   href="/products"
                   className="inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold border border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] transition-colors"
                 >
-                  View demo
+                  VIEW DEMO
                 </Link>
               )}
             </div>

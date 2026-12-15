@@ -6,12 +6,13 @@
  */
 /* eslint-disable */
 import React from 'react'
+import { CityBackdrop } from './CityBackdrop'
 void React
   // Helper function to determine if a window should be lit (60-70% chance)
 const isWindowLit = (seed: number) => {
   // Use a deterministic random based on seed for consistent pattern
   const random = Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1
-  return random > 0.35 // ~65% of windows lit
+  return random > 0.58 // ~40% of windows lit
 }
 
 
@@ -2075,6 +2076,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               fill="#5a8a5a" />
       </g>
 
+      {/* Distant towers behind the city, for depth */}
+      <CityBackdrop isNightTime={isNightTime} iteration={iteration} />
+
       {/* Pedestrian-friendly streets with bike lanes */}
       <g opacity="1">
         {/* Main street at bottom - aligned with suburbs road (y=218) */}
@@ -2301,6 +2305,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {/* Pilaster capitals at top */}
             <rect x={bldg.x - 0.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
             <rect x={bldg.x + bldg.w - 3.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
+            {/* Shaded side: light comes from the left, giving each block some volume */}
+            <rect x={bldg.x + bldg.w * 0.74} y={215 - bldg.h} width={bldg.w * 0.26} height={bldg.h - 17} fill="#46564a" opacity="0.07" />
+            <rect x={bldg.x + bldg.w - 1} y={215 - bldg.h} width="1" height={bldg.h - 17} fill="#46564a" opacity="0.12" />
 
             {/* Floor band above first floor with ornamentation */}
             <rect x={bldg.x} y={198} width={bldg.w} height="2" fill="#b8c8b8" opacity="1" />
