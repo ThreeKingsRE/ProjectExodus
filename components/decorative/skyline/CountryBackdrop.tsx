@@ -4,11 +4,9 @@ void React
 /**
  * Depth for the farmland at both ends of the skyline (x 0–800 and 3800–5000).
  *
- * CountryRidges goes behind the existing hills: two misty ridges, a forest
- * tree line, distant farms and a few wind turbines on the far ridge.
- * CountryFields goes on top of the front hill (clipped to it): a patchwork of
- * crop fields with rows, hedgerows, hay bales and an orchard, so the hillside
- * reads as farmland instead of one flat green band.
+ * CountryRidges goes behind the existing hills: a forested mountain range with
+ * a solid conifer silhouette, a near ridge carrying one continuous tree line,
+ * distant farms and a few wind turbines. The front hills stay plain grass.
  *
  * Both ends are drawn from one continuous coordinate u (3800–5800, where
  * u = x + 5000 for the opening stretch), so the loop seam at x = 0 / 5000 lines up.
@@ -58,22 +56,48 @@ const STRETCHES: [number, number][] = [
   [5000, U1],
 ]
 
+// A solid band of conifers riding a ridge: a jagged top line, filled down to the ground.
+// Tree height fades to nothing at the stretch ends so the seams and the hill joins stay smooth.
+function conifers(f: (u: number) => number, ua: number, ub: number, r: () => number, w: number, hMin: number, hVar: number, sink: number) {
+  const off = ua >= 5000 ? 5000 : 0
+  const pts: string[] = []
+  for (let u = ua; u < ub; u += w * (0.75 + r() * 0.5)) {
+    const e = edge(u)
+    const h = (hMin + r() * hVar) * e
+    const g = f(u) + sink
+    pts.push(`${(u - off).toFixed(1)},${(g - h * 0.3).toFixed(1)}`)
+    pts.push(`${(u - off + w * 0.5).toFixed(1)},${(g - h).toFixed(1)}`)
+  }
+  pts.push(`${(ub - off).toFixed(1)},${f(ub).toFixed(1)}`)
+  return `M ${ua - off},230 L ${pts.join(' L ')} L ${ub - off},230 Z`
+}
+
+// Rounded broadleaf crowns in front of the pines, so the tree line reads as mixed forest.
+function crowns(f: (u: number) => number, ua: number, ub: number, r: () => number) {
+  const off = ua >= 5000 ? 5000 : 0
+  let d = `M ${ua - off},230 L ${ua - off},${(f(ua) + 2).toFixed(1)}`
+  let u = ua
+  while (u < ub) {
+    const w = 3.5 + r() * 3
+    const un = Math.min(ub, u + w)
+    const e = edge(u + w / 2)
+    const h = (3 + r() * 2.5) * e
+    const y0 = f(u) + 2
+    const y1 = f(un) + 2
+    d += ` Q ${(u - off + w / 2).toFixed(1)},${(Math.min(y0, y1) - h * 1.6).toFixed(1)} ${(un - off).toFixed(1)},${y1.toFixed(1)}`
+    u = un
+  }
+  return d + ` L ${ub - off},230 Z`
+}
+
 export function CountryRidges({ isNightTime, iteration }: { isNightTime: boolean; iteration: number }) {
-  const r = rng(71)
-  const trees: React.ReactElement[] = []
-  // Forest tree line along the near ridge, in patches.
-  for (let u = U0 + 120; u < U1 - 120; u += 3.2) {
-    const patch = Math.sin(u / 57) + 0.6 * Math.sin(u / 23 + 1.7)
-    if (patch < -0.2) continue
-    const y = nearRidge(u)
-    const h = 3.5 + r() * 4.5
-    const x = toX(u) + r() * 1.5
-    if (x > 4999 || x < 0.5) continue
-    if (r() > 0.45) {
-      trees.push(<path key={`ct-${u.toFixed(1)}`} d={`M ${(x - h * 0.32).toFixed(1)},${(y + 1).toFixed(1)} L ${x.toFixed(1)},${(y - h).toFixed(1)} L ${(x + h * 0.32).toFixed(1)},${(y + 1).toFixed(1)} Z`} fill={r() > 0.5 ? '#4f7d5b' : '#5a8763'} />)
-    } else {
-      trees.push(<ellipse key={`cd-${u.toFixed(1)}`} cx={x.toFixed(1)} cy={(y - h * 0.4).toFixed(1)} rx={(1.6 + r() * 1.4).toFixed(1)} ry={(h * 0.45).toFixed(1)} fill={r() > 0.5 ? '#628f63' : '#6d9a69'} />)
-    }
+  const farForest: string[] = []
+  const nearPines: string[] = []
+  const nearCrowns: string[] = []
+  for (const [ua, ub] of STRETCHES) {
+    farForest.push(conifers(farRidge, ua, ub, rng(ua + 11), 2.4, 3.2, 2.6, -1))
+    nearPines.push(conifers(nearRidge, ua, ub, rng(ua + 23), 2.8, 5, 3.5, 1.5))
+    nearCrowns.push(crowns(nearRidge, ua, ub, rng(ua + 37)))
   }
 
   // Distant farmsteads on the near ridge (tiny barn + silo, a house).
@@ -128,137 +152,28 @@ export function CountryRidges({ isNightTime, iteration }: { isNightTime: boolean
           <stop offset="100%" stopColor="#dfe9e4" stopOpacity="0.5" />
         </linearGradient>
       </defs>
+      {/* Forested mountain range: the ridge and its conifer silhouette as one shape */}
       {STRETCHES.map(([a, b]) => (
-        <g key={`far-${a}`}>
-          <path d={ridgePath(farRidge, a, b)} fill="#a9c2b6" />
-        </g>
+        <path key={`far-${a}`} d={ridgePath(farRidge, a, b)} fill="#9bb6aa" />
+      ))}
+      {farForest.map((d, i) => (
+        <path key={`far-forest-${i}`} d={d} fill="#8fac9f" />
       ))}
       {turbines}
       {STRETCHES.map(([a, b]) => (
         <path key={`mist-${a}`} d={ridgePath(farRidge, a, b)} fill={`url(#country-mist-${iteration})`} />
       ))}
+      {/* Near ridge with one continuous tree line */}
       {STRETCHES.map(([a, b]) => (
-        <path key={`near-${a}`} d={ridgePath(nearRidge, a, b)} fill="#86a98d" />
+        <path key={`near-${a}`} d={ridgePath(nearRidge, a, b)} fill="#7fa486" />
       ))}
-      {trees}
+      {nearPines.map((d, i) => (
+        <path key={`near-pines-${i}`} d={d} fill="#557f5e" />
+      ))}
+      {nearCrowns.map((d, i) => (
+        <path key={`near-crowns-${i}`} d={d} fill="#648d67" />
+      ))}
       {farms}
-    </g>
-  )
-}
-
-type Crop = { base: string; row: string }
-const CROPS: Record<string, Crop> = {
-  wheat: { base: '#c6b06c', row: '#b09a58' },
-  young: { base: '#9cc47f', row: '#84ad6a' },
-  plowed: { base: '#a98a66', row: '#8f7253' },
-  lavender: { base: '#a89cc4', row: '#9387b2' },
-  hay: { base: '#b9c27a', row: '#a3ad67' },
-}
-
-// Field layout along u: [start, end, crop]. Gaps are left as pasture.
-const ALL_FIELDS: [number, number, keyof typeof CROPS | 'orchard'][] = [
-  [3880, 3960, 'young'],
-  [3960, 4050, 'wheat'],
-  [4120, 4200, 'plowed'],
-  [4200, 4290, 'orchard'],
-  [4290, 4360, 'lavender'],
-  [4440, 4530, 'hay'],
-  [4530, 4600, 'young'],
-  [4660, 4760, 'wheat'],
-  [4860, 4930, 'plowed'],
-  [5040, 5130, 'wheat'],
-  [5130, 5200, 'young'],
-  [5260, 5330, 'lavender'],
-  [5330, 5420, 'plowed'],
-  [5480, 5560, 'orchard'],
-  [5560, 5650, 'hay'],
-  [5700, 5760, 'young'],
-]
-
-/**
- * Crop fields on the front hill of the opening or closing farmland. `clip` is
- * that stretch's existing front-hill path, used to keep the fields on the hill.
- */
-export function CountryFields({ iteration, part, clip }: { iteration: number; part: 'open' | 'close'; clip: string }) {
-  const r = rng(part === 'open' ? 133 : 177)
-  const id = (n: string) => `cf-${part}-${n}-${iteration}`
-  const FIELDS = ALL_FIELDS.filter(([ua]) => (part === 'open' ? ua >= 5000 : ua < 5000))
-  const TOP = 176
-  const BOTTOM = 211
-
-  const patches = FIELDS.map(([ua, ub, crop], i) => {
-    const xa = toX(ua)
-    const xb = ub > 5000 && ua < 5000 ? 5000 : toX(ub)
-    const lean = (i % 2 === 0 ? 1 : -1) * 6
-    const poly = `M ${xa + lean},${TOP} L ${xb + lean},${TOP} L ${xb},${BOTTOM} L ${xa},${BOTTOM} Z`
-    if (crop === 'orchard') {
-      const trees: React.ReactElement[] = []
-      for (let row = 0; row < 4; row++) {
-        const y = 192 + row * 4.5
-        for (let x = xa + 3 + (row % 2) * 2.5; x < xb - 2; x += 6) {
-          trees.push(<g key={`o-${i}-${row}-${x.toFixed(0)}`}>
-            <rect x={x - 0.25} y={y} width={0.5} height={1.6} fill="#6b5a45" />
-            <circle cx={x} cy={y - 0.4} r={1.7 + row * 0.15} fill={r() > 0.3 ? '#5f9157' : '#6fa062'} />
-            {r() > 0.6 && <circle cx={x + 0.6} cy={y - 0.8} r={0.35} fill="#c4523f" />}
-          </g>)
-        }
-      }
-      return <g key={`f-${i}`}><path d={poly} fill="#93bd80" />{trees}</g>
-    }
-    const c = CROPS[crop]
-    const bales: React.ReactElement[] = []
-    if (crop === 'hay' || crop === 'wheat') {
-      for (let k = 0; k < 4; k++) {
-        const bx = xa + 8 + r() * (xb - xa - 16)
-        const by = 196 + r() * 10
-        bales.push(<g key={`b-${i}-${k}`}>
-          <ellipse cx={bx} cy={by + 1.3} rx={1.9} ry={0.5} fill="#6f7f4f" opacity="0.35" />
-          <circle cx={bx} cy={by} r={1.5} fill="#caa95c" />
-          <circle cx={bx} cy={by} r={0.8} fill="none" stroke="#a98c48" strokeWidth={0.35} />
-        </g>)
-      }
-    }
-    return (
-      <g key={`f-${i}`}>
-        <path d={poly} fill={`url(#${id(crop)})`} />
-        {bales}
-      </g>
-    )
-  })
-
-  // Hedgerows along field edges.
-  const hedges = FIELDS.flatMap(([ua, ub], i) => {
-    const xa = toX(ua)
-    const xb = ub > 5000 && ua < 5000 ? 5000 : toX(ub)
-    const lean = (i % 2 === 0 ? 1 : -1) * 6
-    return [xa, xb].map((x0, k) => {
-      const bumps: React.ReactElement[] = []
-      for (let t = 0; t <= 1.001; t += 0.09) {
-        const x = x0 + lean * (1 - t)
-        const y = TOP + (BOTTOM - TOP) * t
-        bumps.push(<circle key={t.toFixed(2)} cx={x} cy={y} r={0.9 + t * 0.9} fill={k === 0 ? '#557f4e' : '#4f7849'} />)
-      }
-      return <g key={`h-${i}-${k}`}>{bumps}</g>
-    })
-  })
-
-  return (
-    <g>
-      <defs>
-        {Object.entries(CROPS).map(([name, c]) => (
-          <pattern key={name} id={id(name)} width="40" height="2.6" patternUnits="userSpaceOnUse">
-            <rect width="40" height="2.6" fill={c.base} />
-            <rect y="1.6" width="40" height="0.7" fill={c.row} />
-          </pattern>
-        ))}
-        <clipPath id={id('clip')}>
-          <path d={clip} />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${id('clip')})`}>
-        {patches}
-        {hedges}
-      </g>
     </g>
   )
 }

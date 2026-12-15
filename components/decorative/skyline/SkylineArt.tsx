@@ -7,7 +7,7 @@
 /* eslint-disable */
 import React from 'react'
 import { CityBackdrop } from './CityBackdrop'
-import { CountryRidges, CountryFields } from './CountryBackdrop'
+import { CountryRidges } from './CountryBackdrop'
 import { SuburbBackdrop } from './SuburbBackdrop'
 void React
   // Helper function to determine if a window should be lit (60-70% chance)
@@ -500,8 +500,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       <path d="M 0,205 Q 80,192 160,200 Q 240,208 320,195 Q 400,185 480,195 Q 560,203 600,198 Q 650,203 700,206 Q 750,208 800,208 L 850,208 L 850,250 L 0,250 Z"
             fill="#8ab88a" opacity="1" />
 
-      {/* Crop fields, hedgerows, hay bales and an orchard on the hillside */}
-      <CountryFields iteration={iteration} part="open" clip="M 0,205 Q 80,192 160,200 Q 240,208 320,195 Q 400,185 480,195 Q 560,203 600,198 Q 650,203 700,206 Q 750,208 800,208 L 850,208 L 850,250 L 0,250 Z" />
 
       {/* Dirt paths connecting structures */}
       <path d="M 210,205 Q 240,208 260,206 Q 275,205 285,205" stroke="#b89a6a" strokeWidth="2.5" fill="none" opacity="0.6" />
@@ -2111,25 +2109,15 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
         {/* Sidewalk/pedestrian path - matches suburbs sidewalk bottom edge */}
         <rect x="2000" y="214" width="1800" height="4" fill="#d8d8d8" opacity="1" />
-        {/* Sidewalk expansion joint lines every ~30px */}
-        {Array.from({length: 60}).map((_, j) => (
-          <line key={`joint-${j}`} x1={2000 + j * 30} y1="214" x2={2000 + j * 30} y2="218"
-                stroke="#c0c0c0" strokeWidth="0.4" opacity="0.6" />
-        ))}
-        {/* Brick-pattern border strip along sidewalk edge */}
-        <rect x="2000" y="217.5" width="1800" height="0.8" fill="#b0a090" opacity="0.7" />
-        {Array.from({length: 180}).map((_, b) => (
-          <rect key={`brick-${b}`} x={2000 + b * 10} y="217.5" width="4.5" height="0.8"
-                fill={b % 2 === 0 ? "#a89080" : "#b8a898"} opacity="0.6" />
-        ))}
+        {/* Curb edge */}
+        <rect x="2000" y="217.5" width="1800" height="0.8" fill="#b4b0a8" opacity="0.8" />
 
         {/* Grass strip between road and sidewalk - sits at suburbs sidewalk level */}
         <rect x="2000" y="210" width="1800" height="4" fill="#7aa87a" opacity="1" />
 
-        {/* Bike lane markings on street */}
-        {Array.from({length: 36}).map((_, i) => (
-          <path key={`bike-${i}`} d={`M ${2010 + i * 50},225 L ${2015 + i * 50},230 L ${2010 + i * 50},235`}
-                stroke="#4a7c2f" strokeWidth="1.5" fill="none" opacity="1" />
+        {/* Bike lane edge line */}
+        {Array.from({length: 45}).map((_, i) => (
+          <rect key={`bike-${i}`} x={2005 + i * 40} y="223.5" width="24" height="0.7" fill="#f4f4f0" opacity="0.55" />
         ))}
       </g>
 
@@ -2178,25 +2166,12 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
             {/* GREEN ROOF with plants */}
             <rect x={bldg.x} y={215-bldg.h-3} width={bldg.w} height="3" fill="#4a7c2f" opacity="1" />
-            {Array.from({length: Math.floor(bldg.w/8)}).map((_, plant) => (
-              <circle key={`plant-${plant}`} cx={bldg.x + 4 + plant * 8} cy={215-bldg.h-2} r="1.5" fill="#5a8a5a" opacity="1" />
-            ))}
 
             {/* (Solar panels are rendered in rooftop equipment section, above the cornice) */}
 
             {/* Decorative cornice at roofline - multi-layer detail */}
             <rect x={bldg.x - 2} y={215 - bldg.h - 1} width={bldg.w + 4} height="2" fill="#c8d8c8" opacity="1" />
             <rect x={bldg.x - 1} y={215 - bldg.h + 1} width={bldg.w + 2} height="1" fill="#b8c8b8" opacity="1" />
-            {/* Dentil molding - small decorative blocks */}
-            {Array.from({length: Math.floor(bldg.w / 6)}).map((_, d) => (
-              <rect key={`dentil-${d}`}
-                    x={bldg.x + 2 + d * 6}
-                    y={215 - bldg.h + 2}
-                    width="3"
-                    height="1.5"
-                    fill="#a8b8a8"
-                    opacity="1" />
-            ))}
 
             {/* Detailed skyscraper windows - grid pattern with balconies */}
             <g opacity="1">
@@ -2224,22 +2199,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                             width={windowWidth - 1.6}
                             height={windowHeight - 1.6}
                             fill={isLit ? "#FFD700" : "#6b8ea8"}
-                            opacity="1" />
-
-                      {/* Horizontal mullion - divides window in half */}
-                      <rect x={windowX + 0.8}
-                            y={windowY + windowHeight / 2 - 0.3}
-                            width={windowWidth - 1.6}
-                            height="0.6"
-                            fill="#4a5a4a"
-                            opacity="1" />
-
-                      {/* Vertical mullion - divides window in half */}
-                      <rect x={windowX + windowWidth / 2 - 0.3}
-                            y={windowY + 0.8}
-                            width="0.6"
-                            height={windowHeight - 1.6}
-                            fill="#4a5a4a"
                             opacity="1" />
 
                       {/* Window sill - bottom ledge */}
@@ -2281,39 +2240,17 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                                 height="1.5"
                                 fill="#7a8a7a"
                                 opacity="1" />
-                          {/* Balcony railing - left post */}
+                          {/* Glass railing */}
                           <rect x={windowX - 1.5}
-                                y={windowY + windowHeight - 4}
-                                width="1"
-                                height="4"
-                                fill="#6a7a6a"
-                                opacity="1" />
-                          {/* Balcony railing - right post */}
-                          <rect x={windowX + windowWidth + 0.5}
-                                y={windowY + windowHeight - 4}
-                                width="1"
-                                height="4"
-                                fill="#6a7a6a"
-                                opacity="1" />
-                          {/* Balcony railing - center post */}
-                          <rect x={windowX + windowWidth / 2 - 0.5}
-                                y={windowY + windowHeight - 4}
-                                width="1"
-                                height="4"
-                                fill="#6a7a6a"
-                                opacity="1" />
-                          {/* Balcony top rail */}
+                                y={windowY + windowHeight - 3.5}
+                                width={windowWidth + 3}
+                                height="3.5"
+                                fill="#9fb4bf"
+                                opacity="0.45" />
                           <rect x={windowX - 1.5}
                                 y={windowY + windowHeight - 4}
                                 width={windowWidth + 3}
-                                height="0.8"
-                                fill="#5a6a5a"
-                                opacity="1" />
-                          {/* Middle horizontal rail */}
-                          <rect x={windowX - 1.5}
-                                y={windowY + windowHeight - 2}
-                                width={windowWidth + 3}
-                                height="0.5"
+                                height="0.6"
                                 fill="#6a7a6a"
                                 opacity="1" />
                         </g>
@@ -2327,9 +2264,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {/* Architectural details - vertical pilasters on building edges */}
             <rect x={bldg.x} y={215 - bldg.h} width="3" height={bldg.h - 14} fill="#d0e0d0" opacity="1" />
             <rect x={bldg.x + bldg.w - 3} y={215 - bldg.h} width="3" height={bldg.h - 14} fill="#d0e0d0" opacity="1" />
-            {/* Pilaster capitals at top */}
-            <rect x={bldg.x - 0.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
-            <rect x={bldg.x + bldg.w - 3.5} y={215 - bldg.h + 2} width="4" height="2" fill="#c0d0c0" opacity="1" />
             {/* Shaded side: light comes from the left, giving each block some volume */}
             <rect x={bldg.x + bldg.w * 0.74} y={215 - bldg.h} width={bldg.w * 0.26} height={bldg.h - 17} fill="#46564a" opacity="0.07" />
             <rect x={bldg.x + bldg.w - 1} y={215 - bldg.h} width="1" height={bldg.h - 17} fill="#46564a" opacity="0.12" />
@@ -2337,86 +2271,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {/* Floor band above first floor with ornamentation */}
             <rect x={bldg.x} y={198} width={bldg.w} height="2" fill="#b8c8b8" opacity="1" />
             <rect x={bldg.x} y={197} width={bldg.w} height="1" fill="#c8d8c8" opacity="1" />
-
-            {/* Decorative ornamentation band between floors */}
-            <g opacity="1">
-              {/* Dentil molding - small rectangular blocks */}
-              {Array.from({ length: Math.floor(bldg.w / 3) }).map((_, d) => (
-                <rect
-                  key={`dentil-${i}-${d}`}
-                  x={bldg.x + 1 + d * 3}
-                  y={196}
-                  width="1.5"
-                  height="1"
-                  fill="#a8b8a8"
-                  opacity="1"
-                />
-              ))}
-
-              {/* Decorative medallions/rosettes at intervals */}
-              {[0.25, 0.5, 0.75].map((pos, m) => (
-                <g key={`medallion-${i}-${m}`}>
-                  {/* Circular medallion */}
-                  <circle
-                    cx={bldg.x + bldg.w * pos}
-                    cy={193}
-                    r="2"
-                    fill="#d0dcd0"
-                    stroke="#9aaa9a"
-                    strokeWidth="0.3"
-                    opacity="1"
-                  />
-                  {/* Inner decorative circle */}
-                  <circle
-                    cx={bldg.x + bldg.w * pos}
-                    cy={193}
-                    r="1.2"
-                    fill="none"
-                    stroke="#b0c0b0"
-                    strokeWidth="0.2"
-                    opacity="1"
-                  />
-                  {/* Center dot */}
-                  <circle
-                    cx={bldg.x + bldg.w * pos}
-                    cy={193}
-                    r="0.4"
-                    fill="#8a9a8a"
-                    opacity="1"
-                  />
-                </g>
-              ))}
-
-              {/* Egg-and-dart style trim above dentils */}
-              <rect x={bldg.x} y={194.5} width={bldg.w} height="0.5" fill="#c0d0c0" opacity="1" />
-              {Array.from({ length: Math.floor(bldg.w / 4) }).map((_, e) => (
-                <ellipse
-                  key={`egg-${i}-${e}`}
-                  cx={bldg.x + 2 + e * 4}
-                  cy={195.5}
-                  rx="1"
-                  ry="0.6"
-                  fill="#d8e0d8"
-                  opacity="0.8"
-                />
-              ))}
-
-              {/* Decorative scrollwork brackets at corners */}
-              <path
-                d={`M ${bldg.x + 2},195 Q ${bldg.x + 1},193 ${bldg.x + 2},191`}
-                stroke="#9aaa9a"
-                strokeWidth="0.5"
-                fill="none"
-                opacity="0.8"
-              />
-              <path
-                d={`M ${bldg.x + bldg.w - 2},195 Q ${bldg.x + bldg.w - 1},193 ${bldg.x + bldg.w - 2},191`}
-                stroke="#9aaa9a"
-                strokeWidth="0.5"
-                fill="none"
-                opacity="0.8"
-              />
-            </g>
 
             {/* Building foundation/sidewalk - draws FIRST so storefront items layer on top */}
             <g opacity="1">
@@ -2428,7 +2282,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             {(() => {
               const storefrontType = i % 4 // 0=cafe, 1=flower shop, 2=bookstore, 3=standard glass
               const cx = bldg.x + bldg.w / 2
-              const awningColors = ['#c84040', '#4a8a4a', '#b8860b', '#4a6a8a']
+              const awningColors = ['#8f5a4a', '#5a7a5e', '#9a7a52', '#56687a']
               const awningColor = awningColors[storefrontType]
               // Scale display window half-width to fit building (2px margin each side)
               const displayHW = Math.min(18, bldg.w / 2 - 4)
@@ -2450,12 +2304,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                       <rect x={cx + 0.5} y={202} width="2.5" height="10" fill="#6b8ea8" opacity="0.9" />
                       <circle cx={cx - 0.5} cy={207} r="0.5" fill="#d4af37" opacity="1" />
                       <circle cx={cx + 0.5} cy={207} r="0.5" fill="#d4af37" opacity="1" />
-                      {/* Bistro table outside (on sidewalk) */}
-                      <rect x={cx + 14} y={212} width="0.8" height="4" fill="#5a5a5a" opacity="1" />
-                      <ellipse cx={cx + 14.4} cy={212} rx="3" ry="1" fill="#6a6a6a" opacity="1" />
-                      {/* Tiny chairs */}
-                      <rect x={cx + 10} y={213} width="2" height="3" rx="0.3" fill="#8a6a4a" opacity="0.8" />
-                      <rect x={cx + 17} y={213} width="2" height="3" rx="0.3" fill="#8a6a4a" opacity="0.8" />
                     </g>
                   ) : storefrontType === 1 ? (
                     /* FLOWER SHOP: window boxes, green awning */
@@ -2479,9 +2327,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                       <circle cx={cx + 9} cy={208.5} r="1.2" fill="#cc99ff" opacity="1" />
                       <circle cx={cx + 12} cy={208} r="1.4" fill="#ff6347" opacity="1" />
                       <circle cx={cx + 15} cy={208.5} r="1.2" fill="#cc99ff" opacity="1" />
-                      {/* Potted plant by door */}
-                      <rect x={cx + 5} y={213} width="2" height="3" fill="#7a5a3a" opacity="1" />
-                      <circle cx={cx + 6} cy={212} r="2" fill="#4a8a4a" opacity="1" />
                     </g>
                   ) : storefrontType === 2 ? (
                     /* BOOKSTORE: wide display, warm awning */
@@ -2526,22 +2371,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
                   {/* === AWNING (renders last / in front of windows + doors) === */}
                   <rect x={bldg.x + 4} y={198} width={bldg.w - 8} height="3.5" fill={awningColor} opacity="1" />
-                  {/* Awning scalloped edge */}
-                  {Array.from({length: Math.floor((bldg.w - 8) / 4)}).map((_, s) => (
-                    <path key={`scallop-${i}-${s}`}
-                          d={`M ${bldg.x + 4 + s * 4},201.5 Q ${bldg.x + 6 + s * 4},203.5 ${bldg.x + 8 + s * 4},201.5`}
-                          fill={awningColor} opacity="0.9" />
-                  ))}
-                  {/* Awning stripe pattern for cafe */}
-                  {storefrontType === 0 && Array.from({length: Math.floor((bldg.w - 8) / 3)}).map((_, s) => (
-                    s % 2 === 0 ? (
-                      <rect key={`stripe-${i}-${s}`} x={bldg.x + 4 + s * 3} y={198} width="3" height="3.5" fill="#e8e0d0" opacity="0.5" />
-                    ) : null
-                  ))}
-                  {/* Sign text area on awning */}
-                  {(storefrontType === 0 || storefrontType === 2) && (
-                    <rect x={cx - 6} y={198.5} width="12" height="2" fill="#f5e6d3" opacity="0.8" rx="0.5" />
-                  )}
+                  {/* Awning valance */}
+                  <rect x={bldg.x + 4} y={201.5} width={bldg.w - 8} height="1" fill={awningColor} opacity="0.75" />
+                  <rect x={bldg.x + 4} y={198} width={bldg.w - 8} height="0.6" fill="#ffffff" opacity="0.18" />
 
                   {/* Entrance step */}
                   <rect x={cx - 10} y={212} width="20" height="1.5" fill="#a8a8a8" opacity="1" />
@@ -2603,7 +2435,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     {/* TYPE B: Garden roof + planters + lightning rod */}
                     {/* Lightning rod - behind parapet */}
                     <rect x={bldg.x + bldg.w - 8} y={roofY - 14} width="1" height="12" fill="#8a8a8a" opacity="1" />
-                    <circle cx={bldg.x + bldg.w - 7.5} cy={roofY - 14} r="2" fill="#8a8a8a" opacity="1" />
                     {/* Roof parapet */}
                     <rect x={bldg.x - 1} y={roofY - 2} width={bldg.w + 2} height="3" fill="#c8d8c8" opacity="1" />
                     <rect x={bldg.x} y={roofY - 2} width={bldg.w} height="0.5" fill="#b0c0b0" opacity="1" />
@@ -2617,7 +2448,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                         <rect x={bldg.x + 4 + p * 16} y={roofY - 5} width="10" height="4" fill="#8a6a4a" opacity="1" />
                         <circle cx={bldg.x + 7 + p * 16} cy={roofY - 6} r="2" fill="#4a8a4a" opacity="1" />
                         <circle cx={bldg.x + 11 + p * 16} cy={roofY - 6} r="1.8" fill="#5a9a5a" opacity="1" />
-                        <circle cx={bldg.x + 9 + p * 16} cy={roofY - 7} r="1" fill="#ff69b4" opacity="0.8" />
                       </g>
                     ))}
                   </g>
@@ -2646,26 +2476,16 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                     <rect x={bldg.x} y={roofY - 2} width={bldg.w} height="0.5" fill="#b0c0b0" opacity="1" />
                     {/* Green roof + plants restored above parapet */}
                     <rect x={bldg.x} y={roofY - 3} width={bldg.w} height="1.5" fill="#4a7c2f" opacity="1" />
-                    {Array.from({length: Math.floor(bldg.w/8)}).map((_, plant) => (
-                      <circle key={`plant-c-${i}-${plant}`} cx={bldg.x + 4 + plant * 8} cy={roofY - 2.5} r="1.5" fill="#5a8a5a" opacity="1" />
-                    ))}
                   </g>
                 )
               }
             })()}
 
             {/* Window flower boxes on select buildings - below 2nd row window sills */}
-            {[0, 2, 3, 5, 7, 9, 11, 13, 16, 19].includes(i) && (() => {
+            {[2, 7, 13, 19].includes(i) && (() => {
               // Position below 2nd row window sills: topMargin + 1 row + windowHeight + sill
               const boxY = 215 - bldg.h + topMargin + (windowHeight + windowGapY) + windowHeight - 7
-              const flowerColors = [
-                ['#ff69b4', '#ffd700', '#ff69b4'],
-                ['#cc99ff', '#ff6347', '#cc99ff'],
-                ['#ffd700', '#ff69b4', '#ffd700'],
-                ['#ff6347', '#cc99ff', '#ff6347'],
-                ['#ff69b4', '#ffd700', '#9b59b6']
-              ]
-              const colors = flowerColors[i % 5]
+              const colors = ['#e8a0b0', '#f0d080', '#e8a0b0']
               // Place 2 flower boxes, evenly spaced within building width
               const boxCount = Math.min(2, windowCols)
               const boxSpacing = bldg.w / (boxCount + 1)
@@ -3390,75 +3210,20 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         </g>
       </g>
 
-      {/* Variety of trees and bushes along the roadway in the grass */}
-      {/* Skip vegetation in park areas: Park 1 (2268-2338), Park 2 (2736-2822), Park 3 (3362-3436) */}
+      {/* Parked electric cars along the bike lane */}
       <g opacity="1">
-        {Array.from({length: 50}).map((_, i) => {
-          const x = 2025 + i * 36;
-
-          // Skip areas that would overlap with parks
-          if ((x >= 2260 && x <= 2345) || (x >= 2728 && x <= 2830) || (x >= 3355 && x <= 3445)) {
-            return null;
-          }
-
-          // Variety pattern: 0=tall tree, 1=medium tree, 2=round bush, 3=small bush
-          const plantType = [0, 2, 1, 3, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2, 1, 3, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2, 1, 3, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2, 1, 3, 0, 3, 2, 1, 0, 2, 3, 1, 0, 2][i % 50];
-          // Position in grass area (y=214-218 is grass by street)
-          const baseY = 214;
-
-          if (plantType === 0) {
-            // Tall tree (scaled to ~28%)
-            return (
-              <g key={`plant-${i}`}>
-                <rect x={x} y={baseY - 3.5} width="0.7" height="3.5" fill="#6b5a45" opacity="1" />
-                <circle cx={x+0.4} cy={baseY - 3.5} r="1.4" fill="#4a7c2f" opacity="1" />
-                <circle cx={x-0.5} cy={baseY - 2.8} r="1.1" fill="#5a8a5a" opacity="1" />
-                <circle cx={x+1.3} cy={baseY - 2.8} r="1.1" fill="#5a8a5a" opacity="1" />
-                <circle cx={x+0.4} cy={baseY - 4.5} r="0.9" fill="#6a9a6a" opacity="1" />
-              </g>
-            );
-          } else if (plantType === 1) {
-            // Medium tree (scaled to ~28%)
-            return (
-              <g key={`plant-${i}`}>
-                <rect x={x} y={baseY - 2.5} width="0.6" height="2.5" fill="#6b5a45" opacity="1" />
-                <circle cx={x+0.3} cy={baseY - 2.5} r="1.1" fill="#4a7c2f" opacity="1" />
-                <circle cx={x-0.4} cy={baseY - 2} r="0.9" fill="#5a8a5a" opacity="1" />
-                <circle cx={x+1} cy={baseY - 2} r="0.9" fill="#5a8a5a" opacity="1" />
-              </g>
-            );
-          } else if (plantType === 2) {
-            // Round bush (scaled to ~28%)
-            return (
-              <g key={`plant-${i}`}>
-                <circle cx={x+0.3} cy={baseY - 0.6} r="1.1" fill="#3a7a3a" opacity="1" />
-                <circle cx={x-0.3} cy={baseY - 0.3} r="0.9" fill="#4a8a4a" opacity="1" />
-                <circle cx={x+0.9} cy={baseY - 0.3} r="0.9" fill="#4a8a4a" opacity="1" />
-                <circle cx={x+0.3} cy={baseY - 1.1} r="0.7" fill="#5a9a5a" opacity="1" />
-              </g>
-            );
-          } else {
-            // Small bush/shrub (scaled to ~28%)
-            return (
-              <g key={`plant-${i}`}>
-                <ellipse cx={x+0.3} cy={baseY - 0.3} rx="0.9" ry="0.6" fill="#3a6a3a" opacity="1" />
-                <circle cx={x-0.1} cy={baseY - 0.6} r="0.6" fill="#4a7a4a" opacity="1" />
-                <circle cx={x+0.7} cy={baseY - 0.6} r="0.6" fill="#4a7a4a" opacity="1" />
-              </g>
-            );
-          }
+        {[2110, 2390, 2585, 2925, 3120, 3290, 3545, 3700].map((cx, i) => {
+          const body = ['#7d8a96', '#9a8070', '#6f8577', '#b5b0a6'][i % 4]
+          return (
+            <g key={`e-vehicle-${i}`}>
+              <rect x={cx} y="226" width="12" height="3.5" rx="1.2" fill={body} />
+              <path d={`M ${cx + 2.5},226 L ${cx + 4},223.6 L ${cx + 8.5},223.6 L ${cx + 10},226 Z`} fill={body} />
+              <path d={`M ${cx + 3.6},225.8 L ${cx + 4.6},224.3 L ${cx + 8},224.3 L ${cx + 9},225.8 Z`} fill="#3d4a56" opacity="0.8" />
+              <circle cx={cx + 3} cy="229.6" r="1.2" fill="#2f2f2f" />
+              <circle cx={cx + 9} cy="229.6" r="1.2" fill="#2f2f2f" />
+            </g>
+          )
         })}
-      </g>
-
-      {/* Electric cars/bikes on streets - cleaner design */}
-      <g opacity="1">
-        {Array.from({length: 20}).map((_, i) => (
-          <g key={`e-vehicle-${i}`}>
-            {/* Simple car shape */}
-            <rect x={2095 + i * 90} y="225" width="10" height="4" rx="1" fill="#5a8a5a" />
-            <rect x={2097 + i * 90} y="223" width="6" height="3" rx="1" fill="#5a8a5a" />
-          </g>
-        ))}
       </g>
 
       {/* Street furniture: Benches - positioned in gaps between buildings */}
@@ -3484,36 +3249,15 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       <g opacity="1">
         {/* Alternate gap positions: 2132-2142, 2400-2410, 2536-2546, 2672-2682, 2942-2952, 3076-3086, 3214-3224, 3502-3512, 3650-3660 */}
         {[2133, 2401, 2537, 2673, 2943, 3077, 3215, 3503, 3651].map((x, i) => {
-          const flowerData = [
-            {dx: 1.5, color: '#ff69b4'}, {dx: 3.5, color: '#ffd700'},
-            {dx: 5.5, color: '#9b59b6'}, {dx: 7.5, color: '#ff6347'}
-          ];
           return (
           <g key={`planter-${i}`}>
             {/* Planter box */}
             <rect x={x} y="212" width="9" height="5.5" rx="0.5" fill="#8b7355" opacity="1" />
             {/* Soil visible at top */}
             <rect x={x+0.5} y="211.5" width="8" height="1.5" rx="0.3" fill="#5a4a3a" opacity="0.8" />
-            {/* Petal flowers with stems */}
-            {flowerData.map((f, fi) => (
-              <g key={`planter-flower-${i}-${fi}`}>
-                {/* Stem */}
-                <rect x={x + f.dx - 0.1} y="209.5" width="0.2" height="2.5" fill="#4a7a3a" opacity="0.8" />
-                {/* Petals */}
-                {[0, 72, 144, 216, 288].map((angle, pi) => (
-                  <ellipse key={pi}
-                    cx={x + f.dx + Math.cos(angle * Math.PI / 180) * 0.6}
-                    cy={209 + Math.sin(angle * Math.PI / 180) * 0.6}
-                    rx="0.4" ry="0.25" fill={f.color}
-                    transform={`rotate(${angle}, ${x + f.dx + Math.cos(angle * Math.PI / 180) * 0.6}, ${209 + Math.sin(angle * Math.PI / 180) * 0.6})`} />
-                ))}
-                {/* Center */}
-                <circle cx={x + f.dx} cy="209" r="0.25" fill="#ffd700" opacity="0.9" />
-              </g>
-            ))}
             {/* Greenery leaves */}
-            <ellipse cx={x + 2.5} cy="211.5" rx="1.2" ry="0.6" fill="#4a7c2f" opacity="0.7" />
-            <ellipse cx={x + 6.5} cy="211.5" rx="1.2" ry="0.6" fill="#5a8a3a" opacity="0.7" />
+            <ellipse cx={x + 4.5} cy="210.6" rx="4" ry="2" fill="#4f7f45" opacity="1" />
+            <ellipse cx={x + 3.6} cy="209.9" rx="2" ry="1.2" fill="#62925a" opacity="1" />
           </g>
           );
         })}
@@ -3597,8 +3341,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       <path d="M 3800,207 Q 3850,205 3900,202 Q 3950,200 4000,200 Q 4100,208 4200,197 Q 4300,187 4400,197 Q 4500,203 4600,192 Q 4700,187 4800,194 Q 4900,190 5000,205 L 5000,250 L 3800,250 Z"
             fill="#8ab88a" opacity="1" />
 
-      {/* Crop fields, hedgerows, hay bales and an orchard on the hillside */}
-      <CountryFields iteration={iteration} part="close" clip="M 3800,207 Q 3850,205 3900,202 Q 3950,200 4000,200 Q 4100,208 4200,197 Q 4300,187 4400,197 Q 4500,203 4600,192 Q 4700,187 4800,194 Q 4900,190 5000,205 L 5000,250 L 3800,250 Z" />
 
       {/* Dirt paths connecting structures */}
       <path d="M 4013,205 Q 4040,208 4060,206 Q 4075,205 4085,205" stroke="#b89a6a" strokeWidth="2.5" fill="none" opacity="0.6" />
@@ -4493,56 +4235,19 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Grass strip at foreground where street meets landscape - GREEN CITY SECTION ONLY */}
       <rect x="2000" y="232" width="1800" height="6" fill="#7aa87a" opacity="1" />
 
-      {/* VARIETY TREES - Bonsai-scaled evergreen and deciduous mix along foreground - GREEN CITY ONLY (x=2000-3800) */}
+      {/* Street trees - one planted row, evenly spaced, gentle size variation */}
       <g opacity="1">
-        {Array.from({length: 45}).map((_, i) => {
-          const x = 2010 + i * 40;
-          // Tree pattern: 0=tall evergreen (pine), 1=deciduous (oak), 2=small evergreen (cypress), 3=deciduous (maple)
-          const treeType = [0, 1, 2, 3, 1, 0, 3, 2, 1, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 0, 2, 1, 3, 0, 1, 2, 0, 3, 1, 0, 2, 1, 3, 0, 1, 0, 1, 2, 3, 1][i % 50];
-          const baseY = 235;
-
-          if (treeType === 0) {
-            // Bonsai Pine - tiny triangular conifer
-            return (
-              <g key={`fg-tree-${i}`}>
-                <rect x={x+1.5} y={baseY-1} width="1.5" height="2.5" fill="#5a4a3a" opacity="1" />
-                <polygon points={`${x+2.2},${baseY-9.5} ${x-0.5},${baseY-2} ${x+5},${baseY-2}`} fill="#2d5a3d" opacity="1" />
-                <polygon points={`${x+2.2},${baseY-7.5} ${x+0.3},${baseY-2.8} ${x+4.2},${baseY-2.8}`} fill="#3d6a4d" opacity="1" />
-                <polygon points={`${x+2.2},${baseY-5.5} ${x+0.8},${baseY-1.8} ${x+3.7},${baseY-1.8}`} fill="#2d5a3d" opacity="1" />
-              </g>
-            );
-          } else if (treeType === 1) {
-            // Bonsai Oak - tiny round canopy
-            return (
-              <g key={`fg-tree-${i}`}>
-                <rect x={x+1.5} y={baseY-1} width="1.8" height="2.5" fill="#6b5a45" opacity="1" />
-                <circle cx={x+2.2} cy={baseY-5.5} r="3.5" fill="#5a8a4a" opacity="1" />
-                <circle cx={x-0.3} cy={baseY-4} r="2" fill="#6a9a5a" opacity="1" />
-                <circle cx={x+4.8} cy={baseY-4} r="2" fill="#6a9a5a" opacity="1" />
-                <circle cx={x+2.2} cy={baseY-7.5} r="1.8" fill="#7aaa6a" opacity="1" />
-              </g>
-            );
-          } else if (treeType === 2) {
-            // Bonsai Cypress - tiny columnar shape
-            return (
-              <g key={`fg-tree-${i}`}>
-                <rect x={x+1.5} y={baseY-1} width="1" height="2" fill="#5a4a3a" opacity="1" />
-                <ellipse cx={x+2} cy={baseY-5} rx="1.8" ry="5" fill="#2d5a3d" opacity="1" />
-                <ellipse cx={x+2} cy={baseY-5.5} rx="1.4" ry="4" fill="#3d6a4d" opacity="1" />
-              </g>
-            );
-          } else {
-            // Bonsai Maple - tiny spreading canopy
-            return (
-              <g key={`fg-tree-${i}`}>
-                <rect x={x+1.5} y={baseY-1} width="1.5" height="2.5" fill="#6b5a45" opacity="1" />
-                <ellipse cx={x+2} cy={baseY-5} rx="3.8" ry="3" fill="#5a9a4a" opacity="1" />
-                <ellipse cx={x-0.5} cy={baseY-4} rx="1.8" ry="1.8" fill="#6aaa5a" opacity="1" />
-                <ellipse cx={x+4.5} cy={baseY-4} rx="1.8" ry="1.8" fill="#6aaa5a" opacity="1" />
-                <ellipse cx={x+2} cy={baseY-7} rx="2.2" ry="1.8" fill="#7aba6a" opacity="1" />
-              </g>
-            );
-          }
+        {Array.from({length: 36}).map((_, i) => {
+          const x = 2025 + i * 50
+          const r = 3.4 + ((i * 37) % 7) * 0.12
+          const baseY = 236
+          return (
+            <g key={`fg-tree-${i}`}>
+              <rect x={x - 0.6} y={baseY - 4} width="1.2" height="4.5" fill="#6b5a45" opacity="1" />
+              <circle cx={x} cy={baseY - 4 - r} r={r} fill="#4f7f45" opacity="1" />
+              <circle cx={x - r * 0.3} cy={baseY - 4.6 - r * 1.25} r={r * 0.55} fill="#64945a" opacity="1" />
+            </g>
+          )
         })}
       </g>
 

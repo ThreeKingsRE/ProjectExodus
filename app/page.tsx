@@ -129,7 +129,7 @@ export default function Home() {
               fontWeight: 600,
               lineHeight: 1.3
             }}>
-              A student run project on sustainable <span style={{
+              Building sustainable infrastructure for <span style={{
                 background: 'linear-gradient(135deg, #36763d, #357777)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
