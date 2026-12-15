@@ -99,8 +99,8 @@ function Roof({ t, accent }: { t: Tower; accent: string }) {
 
 export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: boolean; iteration?: number }) {
   const id = (n: string) => `cb-${n}-${iteration}`
-  const far = makeRow(11, 20, 42, 95, 150, 3, 16, ['#cdd8e0', '#c6d2db', '#d3dce3', '#c2cfd9'])
-  const mid = makeRow(23, 26, 52, 70, 118, 2, 12, ['#b6c5d0', '#bccad3', '#aebfcb', '#c1ccd3'])
+  const far = makeRow(11, 20, 42, 95, 150, 3, 16, ['#a4acb6', '#9ea8b2', '#a8b0b9', '#9ba5b1'])
+  const mid = makeRow(23, 26, 52, 70, 118, 2, 12, ['#919da9', '#96a1ac', '#8b98a5', '#9aa3ac'])
 
   // Landmarks in the far row (drawn on top of the generated towers there).
   const forest = { x: 2585, w: 30, h: 172 }
@@ -113,10 +113,10 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
     <g>
       <defs>
         <pattern id={id('farWin')} width="5" height="6" patternUnits="userSpaceOnUse">
-          <rect x="1.2" y="1" width="2.6" height="3.2" fill="#b3c1cc" />
+          <rect x="1.2" y="1" width="2.6" height="3.2" fill="#8f9aa6" />
         </pattern>
         <pattern id={id('midWin')} width="6" height="7" patternUnits="userSpaceOnUse">
-          <rect x="1.3" y="1.2" width="3.4" height="3.8" fill="#97a9b6" />
+          <rect x="1.3" y="1.2" width="3.4" height="3.8" fill="#788794" />
         </pattern>
         <pattern id={id('farLit')} width="45" height="48" patternUnits="userSpaceOnUse">
           {litCells(5, 9, 8, 5, 6, 2.6, 3.2, 0.2)}
@@ -125,14 +125,14 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
           {litCells(9, 9, 8, 6, 7, 3.4, 3.8, 0.26)}
         </pattern>
         <pattern id={id('solarGlass')} width="6" height="5" patternUnits="userSpaceOnUse">
-          <rect width="6" height="5" fill="#7f9db6" />
-          <rect x="0" y="0" width="6" height="0.6" fill="#a9c1d4" />
-          <rect x="0" y="0" width="0.6" height="5" fill="#a9c1d4" />
+          <rect width="6" height="5" fill="#657d94" />
+          <rect x="0" y="0" width="6" height="0.6" fill="#879aac" />
+          <rect x="0" y="0" width="0.6" height="5" fill="#879aac" />
         </pattern>
         <linearGradient id={id('haze')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#e6edf2" stopOpacity="0" />
-          <stop offset="70%" stopColor="#e6edf2" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#e6edf2" stopOpacity="0.85" />
+          <stop offset="70%" stopColor="#e6edf2" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#e6edf2" stopOpacity="0.6" />
         </linearGradient>
         <linearGradient id={id('hazeX')} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
@@ -149,18 +149,18 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
       <g>
         {far.map((t, i) => (
           <g key={`far-${i}`}>
-            <Roof t={t} accent="#b9c6d0" />
+            <Roof t={t} accent="#949ea9" />
             <rect x={t.x} y={GROUND - t.h} width={t.w} height={t.h} fill={t.tone} />
             <rect x={t.x + 2} y={GROUND - t.h + 4} width={t.w - 4} height={t.h - 4} fill={`url(#${id('farWin')})`} />
             {isNightTime && <rect x={t.x + 2} y={GROUND - t.h + 4} width={t.w - 4} height={t.h - 4} fill={`url(#${id('farLit')})`} />}
             {/* shaded side */}
-            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#8796a3" opacity="0.18" />
+            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#6c7885" opacity="0.18" />
           </g>
         ))}
 
         {/* Vertical forest tower: planted terraces on every few floors */}
         <g>
-          <rect x={forest.x} y={GROUND - forest.h} width={forest.w} height={forest.h} fill="#d0d9df" />
+          <rect x={forest.x} y={GROUND - forest.h} width={forest.w} height={forest.h} fill="#a6adb5" />
           <rect x={forest.x + 2} y={GROUND - forest.h + 4} width={forest.w - 4} height={forest.h - 4} fill={`url(#${id('farWin')})`} />
           {isNightTime && <rect x={forest.x + 2} y={GROUND - forest.h + 4} width={forest.w - 4} height={forest.h - 4} fill={`url(#${id('farLit')})`} />}
           {Array.from({ length: Math.floor(forest.h / 9) }).map((_, k) => {
@@ -168,27 +168,27 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
             const r = rng(100 + k)
             return (
               <g key={`vf-${k}`}>
-                <rect x={forest.x - 1.5} y={y} width={forest.w + 3} height={1.2} fill="#a9b6bf" />
+                <rect x={forest.x - 1.5} y={y} width={forest.w + 3} height={1.2} fill="#87919b" />
                 {Array.from({ length: 7 }).map((__, j) => (
                   <circle key={j} cx={forest.x - 1 + j * (forest.w + 2) / 6} cy={y - 0.6} r={1.2 + r() * 1.3} fill={r() > 0.5 ? '#7ea57a' : '#8fb487'} />
                 ))}
               </g>
             )
           })}
-          <rect x={forest.x + forest.w * 0.7} y={GROUND - forest.h} width={forest.w * 0.3} height={forest.h} fill="#8796a3" opacity="0.15" />
+          <rect x={forest.x + forest.w * 0.7} y={GROUND - forest.h} width={forest.w * 0.3} height={forest.h} fill="#6c7885" opacity="0.15" />
         </g>
 
         {/* Twin towers joined by a planted sky bridge */}
         {[twinA, twinB].map((t, k) => (
           <g key={`twin-${k}`}>
-            <rect x={t.x} y={GROUND - t.h} width={t.w} height={t.h} fill="#c9d4dc" />
+            <rect x={t.x} y={GROUND - t.h} width={t.w} height={t.h} fill="#a0a9b3" />
             <rect x={t.x + 2} y={GROUND - t.h + 4} width={t.w - 4} height={t.h - 4} fill={`url(#${id('farWin')})`} />
             {isNightTime && <rect x={t.x + 2} y={GROUND - t.h + 4} width={t.w - 4} height={t.h - 4} fill={`url(#${id('farLit')})`} />}
-            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#8796a3" opacity="0.16" />
-            <rect x={t.x + 2} y={GROUND - t.h - 3} width={t.w - 4} height={3.5} fill="#bcc8d1" />
+            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#6c7885" opacity="0.16" />
+            <rect x={t.x + 2} y={GROUND - t.h - 3} width={t.w - 4} height={3.5} fill="#96a0aa" />
           </g>
         ))}
-        <rect x={twinA.x + twinA.w} y={GROUND - 112} width={twinB.x - twinA.x - twinA.w} height={6} fill="#b4c3ce" />
+        <rect x={twinA.x + twinA.w} y={GROUND - 112} width={twinB.x - twinA.x - twinA.w} height={6} fill="#909ca8" />
         {Array.from({ length: 4 }).map((_, k) => (
           <circle key={`bridge-${k}`} cx={twinA.x + twinA.w + 2 + k * 3} cy={GROUND - 112.5} r={1.4} fill="#7ea57a" />
         ))}
@@ -200,26 +200,26 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
             <path d={`M ${solar.x},${GROUND - solar.h + 10} L ${solar.x + solar.w},${GROUND - solar.h - 6} L ${solar.x + solar.w},${GROUND} L ${solar.x},${GROUND} Z`} fill={`url(#${id('farLit')})`} />
           )}
           <path d={`M ${solar.x - 1},${GROUND - solar.h + 10} L ${solar.x + solar.w + 1},${GROUND - solar.h - 6.5} L ${solar.x + solar.w + 1},${GROUND - solar.h - 4} L ${solar.x - 1},${GROUND - solar.h + 12.5} Z`} fill="#3f5f86" />
-          <rect x={solar.x + solar.w * 0.7} y={GROUND - solar.h} width={solar.w * 0.3} height={solar.h} fill="#5f7286" opacity="0.15" />
+          <rect x={solar.x + solar.w * 0.7} y={GROUND - solar.h} width={solar.w * 0.3} height={solar.h} fill="#4c5b6d" opacity="0.15" />
           {/* vertical fins */}
           {Array.from({ length: 5 }).map((_, k) => (
-            <rect key={`fin-${k}`} x={solar.x + 3 + k * 7.5} y={GROUND - solar.h + 12 - k * 3.2} width={0.8} height={solar.h - 12 + k * 3.2} fill="#9fb4c6" opacity="0.8" />
+            <rect key={`fin-${k}`} x={solar.x + 3 + k * 7.5} y={GROUND - solar.h + 12 - k * 3.2} width={0.8} height={solar.h - 12 + k * 3.2} fill="#7f90a1" opacity="0.8" />
           ))}
         </g>
 
         {/* Spire tower */}
         <g>
-          <rect x={spire.x} y={GROUND - spire.h} width={spire.w} height={spire.h} fill="#c8d3db" />
+          <rect x={spire.x} y={GROUND - spire.h} width={spire.w} height={spire.h} fill="#a0a8b2" />
           <rect x={spire.x + 2} y={GROUND - spire.h + 4} width={spire.w - 4} height={spire.h - 4} fill={`url(#${id('farWin')})`} />
           {isNightTime && <rect x={spire.x + 2} y={GROUND - spire.h + 4} width={spire.w - 4} height={spire.h - 4} fill={`url(#${id('farLit')})`} />}
-          <rect x={spire.x + 4} y={GROUND - spire.h - 8} width={spire.w - 8} height={8.5} fill="#c0ccd5" />
-          <rect x={spire.x + 8} y={GROUND - spire.h - 15} width={spire.w - 16} height={7.5} fill="#b8c5cf" />
-          <path d={`M ${spire.x + spire.w / 2 - 1.2},${GROUND - spire.h - 15} L ${spire.x + spire.w / 2},${GROUND - spire.h - 40} L ${spire.x + spire.w / 2 + 1.2},${GROUND - spire.h - 15} Z`} fill="#aebcc7" />
-          <rect x={spire.x + spire.w * 0.7} y={GROUND - spire.h} width={spire.w * 0.3} height={spire.h} fill="#8796a3" opacity="0.16" />
+          <rect x={spire.x + 4} y={GROUND - spire.h - 8} width={spire.w - 8} height={8.5} fill="#99a3ad" />
+          <rect x={spire.x + 8} y={GROUND - spire.h - 15} width={spire.w - 16} height={7.5} fill="#939da8" />
+          <path d={`M ${spire.x + spire.w / 2 - 1.2},${GROUND - spire.h - 15} L ${spire.x + spire.w / 2},${GROUND - spire.h - 40} L ${spire.x + spire.w / 2 + 1.2},${GROUND - spire.h - 15} Z`} fill="#8b96a2" />
+          <rect x={spire.x + spire.w * 0.7} y={GROUND - spire.h} width={spire.w * 0.3} height={spire.h} fill="#6c7885" opacity="0.16" />
         </g>
 
         {/* Tower crane over a timber build */}
-        <g stroke="#a7b4be" strokeWidth="0.7" fill="none">
+        <g stroke="#85909b" strokeWidth="0.7" fill="none">
           <path d={`M 2790,${GROUND} L 2790,${GROUND - 150} M 2794,${GROUND} L 2794,${GROUND - 150}`} />
           {Array.from({ length: 18 }).map((_, k) => (
             <path key={`crane-${k}`} d={`M 2790,${GROUND - k * 8.3} L 2794,${GROUND - (k + 1) * 8.3}`} />
@@ -227,7 +227,7 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
           <path d={`M 2760,${GROUND - 150} L 2842,${GROUND - 150} M 2770,${GROUND - 154} L 2842,${GROUND - 150} M 2792,${GROUND - 162} L 2760,${GROUND - 150} M 2792,${GROUND - 162} L 2842,${GROUND - 150} M 2792,${GROUND - 150} L 2792,${GROUND - 162}`} />
           <path d={`M 2826,${GROUND - 150} L 2826,${GROUND - 128}`} strokeWidth="0.4" />
         </g>
-        <rect x="2762" y={GROUND - 153} width="7" height="4" fill="#a7b4be" />
+        <rect x="2762" y={GROUND - 153} width="7" height="4" fill="#85909b" />
         <rect x="2823.5" y={GROUND - 128} width="5" height="3" fill="#b89a6e" />
 
         {/* Aviation lights on the tallest roofs */}
@@ -248,11 +248,11 @@ export function CityBackdrop({ isNightTime, iteration = 0 }: { isNightTime: bool
       <g>
         {mid.map((t, i) => (
           <g key={`mid-${i}`}>
-            <Roof t={t} accent="#a3b3bf" />
+            <Roof t={t} accent="#828f9b" />
             <rect x={t.x} y={GROUND - t.h} width={t.w} height={t.h} fill={t.tone} />
             <rect x={t.x + 2.5} y={GROUND - t.h + 4} width={t.w - 5} height={t.h - 4} fill={`url(#${id('midWin')})`} />
             {isNightTime && <rect x={t.x + 2.5} y={GROUND - t.h + 4} width={t.w - 5} height={t.h - 4} fill={`url(#${id('midLit')})`} />}
-            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#6f8191" opacity="0.2" />
+            <rect x={t.x + t.w * 0.7} y={GROUND - t.h} width={t.w * 0.3} height={t.h} fill="#586776" opacity="0.2" />
           </g>
         ))}
       </g>

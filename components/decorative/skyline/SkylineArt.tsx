@@ -7,6 +7,8 @@
 /* eslint-disable */
 import React from 'react'
 import { CityBackdrop } from './CityBackdrop'
+import { CountryRidges, CountryFields } from './CountryBackdrop'
+import { SuburbBackdrop } from './SuburbBackdrop'
 void React
   // Helper function to determine if a window should be lit (60-70% chance)
 const isWindowLit = (seed: number) => {
@@ -391,6 +393,11 @@ export const SKYLINE_CSS = `
 
       `
 
+// Per-house paint and roof tints, so the suburb's four-house pattern doesn't repeat identically.
+// The first entry is transparent so one copy of each house keeps its original colours.
+const HOUSE_TINT = ['transparent', '#9fc59a', '#e9c98a', '#93b4d6']
+const ROOF_TINT = ['transparent', '#2f3a48', '#8a3f2a', '#3e5a3a']
+
 export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNightTime: boolean; foreground: string; iteration?: number }) {
   return (
   <svg
@@ -478,6 +485,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
     <g fill={`url(#skylineGradient-${iteration})`} style={{ color: foreground }}>
       {/* ========== PHASE 1: RURAL COUNTRYSIDE (0-800) ========== */}
 
+      {/* Misty ridges, forest line, far farms and wind turbines behind both farmland stretches */}
+      <CountryRidges isNightTime={isNightTime} iteration={iteration} />
+
       {/* Rolling hills - multi-layered for atmospheric depth */}
       {/* Distant background hills - dark, misty - extend to x=850 to overlap with suburbs */}
       <path d="M 0,200 Q 80,190 160,195 Q 250,185 350,192 Q 450,188 550,193 Q 650,185 750,190 Q 800,193 850,195 L 850,250 L 0,250 Z"
@@ -489,6 +499,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             fill="#7aa87a" opacity="1" />
       <path d="M 0,205 Q 80,192 160,200 Q 240,208 320,195 Q 400,185 480,195 Q 560,203 600,198 Q 650,203 700,206 Q 750,208 800,208 L 850,208 L 850,250 L 0,250 Z"
             fill="#8ab88a" opacity="1" />
+
+      {/* Crop fields, hedgerows, hay bales and an orchard on the hillside */}
+      <CountryFields iteration={iteration} part="open" clip="M 0,205 Q 80,192 160,200 Q 240,208 320,195 Q 400,185 480,195 Q 560,203 600,198 Q 650,203 700,206 Q 750,208 800,208 L 850,208 L 850,250 L 0,250 Z" />
 
       {/* Dirt paths connecting structures */}
       <path d="M 210,205 Q 240,208 260,206 Q 275,205 285,205" stroke="#b89a6a" strokeWidth="2.5" fill="none" opacity="0.6" />
@@ -1221,6 +1234,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               fill="#3a6a3a" />
       </g>
 
+      {/* Back row of houses, mature trees, a church, a water tower and a school behind the street */}
+      <SuburbBackdrop isNightTime={isNightTime} iteration={iteration} />
+
       {/* Full green ground - no road, grass everywhere */}
       <g opacity="1">
         {/* Lush grass covering entire ground area */}
@@ -1279,9 +1295,11 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <circle cx={x+35} cy="208.5" r="0.6" fill="#ffd700" opacity="0.9" />
           {/* Main house body */}
           <rect x={x} y="180" width="35" height="28" fill={`url(#victorianHouse-${iteration})`} />
+          <rect x={x} y="180" width="35" height="28" fill={HOUSE_TINT[(i + 0) % 4]} opacity="0.22" />
 
           {/* Steep Victorian roof with decorative peak */}
           <path d={`M ${x-4},180 L ${x+17.5},162 L ${x+39},180 Z`} fill={`url(#victorianRoof-${iteration})`} />
+          <path d={`M ${x-4},180 L ${x+17.5},162 L ${x+39},180 Z`} fill={ROOF_TINT[(i + 1) % 4]} opacity="0.35" />
           <rect x={x+13.5} y="162" width="8" height="18" fill={`url(#victorianHouse-${iteration})`} />
           <path d={`M ${x+11},162 L ${x+17.5},153 L ${x+24},162 Z`} fill={`url(#victorianRoof-${iteration})`} />
           {/* Gutters along roofline */}
@@ -1360,9 +1378,11 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <ellipse cx={x-8} cy="210" rx="1.5" ry="0.8" fill="#b8b0a0" opacity="0.4" />
           {/* Main colonial structure */}
           <rect x={x} y="178" width="40" height="30" fill={`url(#colonialHouse-${iteration})`} />
+          <rect x={x} y="178" width="40" height="30" fill={HOUSE_TINT[(i + 2) % 4]} opacity="0.22" />
 
           {/* Classic colonial roof */}
           <path d={`M ${x-3},178 L ${x+20},164 L ${x+43},178 Z`} fill={`url(#colonialRoof-${iteration})`} />
+          <path d={`M ${x-3},178 L ${x+20},164 L ${x+43},178 Z`} fill={ROOF_TINT[(i + 3) % 4]} opacity="0.35" />
           {/* Gutters */}
           <path d={`M ${x-3},178 L ${x+43},178`} stroke="#7a6a5a" strokeWidth="0.8" opacity="0.7" />
           {/* Downspout */}
@@ -1443,9 +1463,11 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <ellipse cx={x+43} cy="208" rx="5" ry="2.5" fill="#6a9a6a" opacity="0.7" />
           {/* Wide, low ranch house */}
           <rect x={x} y="188" width="48" height="18" fill={`url(#ranchHouse-${iteration})`} />
+          <rect x={x} y="188" width="48" height="18" fill={HOUSE_TINT[(i + 1) % 4]} opacity="0.22" />
 
           {/* Low-pitched roof */}
           <path d={`M ${x-3},188 L ${x+24},179 L ${x+51},188 Z`} fill={`url(#ranchRoof-${iteration})`} />
+          <path d={`M ${x-3},188 L ${x+24},179 L ${x+51},188 Z`} fill={ROOF_TINT[(i + 2) % 4]} opacity="0.35" />
           {/* Gutters */}
           <path d={`M ${x-3},188 L ${x+51},188`} stroke="#7a6a5a" strokeWidth="0.6" opacity="0.6" />
           {/* Downspout */}
@@ -1499,9 +1521,11 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           ))}
           {/* Cottage body */}
           <rect x={x} y="188" width="30" height="19" fill={`url(#cottageHouse-${iteration})`} />
+          <rect x={x} y="188" width="30" height="19" fill={HOUSE_TINT[(i + 3) % 4]} opacity="0.22" />
 
           {/* Rounded cottage roof */}
           <path d={`M ${x-3},188 Q ${x+15},175 ${x+33},188 Z`} fill={`url(#cottageRoof-${iteration})`} />
+          <path d={`M ${x-3},188 Q ${x+15},175 ${x+33},188 Z`} fill={ROOF_TINT[(i + 0) % 4]} opacity="0.35" />
           {/* Gutter along roofline */}
           <path d={`M ${x-3},188 Q ${x+15},188.5 ${x+33},188`} stroke="#7a6a5a" strokeWidth="0.6" fill="none" opacity="0.6" />
           {/* Downspout */}
@@ -1582,6 +1606,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           <ellipse cx={x-5} cy="208.5" rx="5" ry="2" fill="#6a9a6a" opacity="0.6" />
           {/* Cubic modern house */}
           <rect x={x} y="183" width="33" height="24" fill={`url(#modernHouse-${iteration})`} />
+          <rect x={x} y="183" width="33" height="24" fill={HOUSE_TINT[(i + 2) % 4]} opacity="0.18" />
 
           {/* Flat/minimal roof with overhang */}
           <rect x={x-2} y="180" width="37" height="3" fill={`url(#modernRoof-${iteration})`} />
@@ -3571,6 +3596,9 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             fill="#7aa87a" opacity="1" />
       <path d="M 3800,207 Q 3850,205 3900,202 Q 3950,200 4000,200 Q 4100,208 4200,197 Q 4300,187 4400,197 Q 4500,203 4600,192 Q 4700,187 4800,194 Q 4900,190 5000,205 L 5000,250 L 3800,250 Z"
             fill="#8ab88a" opacity="1" />
+
+      {/* Crop fields, hedgerows, hay bales and an orchard on the hillside */}
+      <CountryFields iteration={iteration} part="close" clip="M 3800,207 Q 3850,205 3900,202 Q 3950,200 4000,200 Q 4100,208 4200,197 Q 4300,187 4400,197 Q 4500,203 4600,192 Q 4700,187 4800,194 Q 4900,190 5000,205 L 5000,250 L 3800,250 Z" />
 
       {/* Dirt paths connecting structures */}
       <path d="M 4013,205 Q 4040,208 4060,206 Q 4075,205 4085,205" stroke="#b89a6a" strokeWidth="2.5" fill="none" opacity="0.6" />

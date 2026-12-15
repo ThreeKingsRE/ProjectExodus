@@ -100,23 +100,51 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[560px] h-[85vh] flex items-start justify-center overflow-hidden">
         <div className="relative z-10 container mx-auto px-5 sm:px-6 lg:px-8 pt-[11vh] md:pt-[13vh]">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="text-xs md:text-sm font-medium uppercase tracking-[0.22em] text-[var(--muted-foreground)] mb-4 md:mb-5">
-              WELCOME TO
-            </p>
-            <h1
-              className="text-[var(--foreground)] mb-5 md:mb-6"
-              style={{
-                fontSize: 'clamp(2.5rem, 7vw, 5.25rem)',
-                fontWeight: 650,
-                lineHeight: 1,
-                letterSpacing: '-0.035em',
-              }}
-            >
-              PROJECT EXODUS
+          <div className="max-w-6xl mx-auto">
+            {/* Massive Hero Title - Ultra Bold - Fits Above Fold */}
+            <h1 className="text-center mb-4 md:mb-6" style={{
+              fontSize: 'clamp(1.75rem, 6vw, 5rem)',
+              fontWeight: 900,
+              lineHeight: 0.95,
+              letterSpacing: '-0.02em'
+            }}>
+              <div className="text-[var(--foreground)]" style={{ marginBottom: '0.2em' }}>
+                WELCOME TO
+              </div>
+              <div style={{
+                background: 'linear-gradient(135deg, #36763d 0%, #357777 50%, #c24f31 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                textShadow: '0 0 40px rgba(54, 118, 61, 0.3)',
+                filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1))'
+              }}>
+                PROJECT EXODUS
+              </div>
             </h1>
-            <p className="max-w-2xl mx-auto text-base md:text-xl leading-relaxed text-[var(--foreground)] opacity-80">
-              A student run project on sustainable Food, Water, and Energy
+
+            {/* Subtitle - Large & Bold */}
+            <p className="text-center max-w-4xl mx-auto mb-6 md:mb-8 text-[var(--foreground)]" style={{
+              fontSize: 'clamp(0.9rem, 2vw, 1.5rem)',
+              fontWeight: 600,
+              lineHeight: 1.3
+            }}>
+              A student run project on sustainable <span style={{
+                background: 'linear-gradient(135deg, #36763d, #357777)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 800
+              }}>Food</span>, <span style={{
+                background: 'linear-gradient(135deg, #357777, #c24f31)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 800
+              }}>Water</span>, and <span style={{
+                background: 'linear-gradient(135deg, #c24f31, #36763d)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontWeight: 800
+              }}>Energy</span>
             </p>
           </div>
         </div>
