@@ -46,13 +46,35 @@ function shade(svg: string, amount: number): string {
   })
 }
 
+// The distant city towers (wrapped in <g data-depth="back">) are always shaded
+// deeper than the street buildings, so the back row never blends into the front row.
+const BACK_SHADE: Record<string, number> = { day: 0.24, dusk: 0.62, night: 0.8 }
+function shadeLayers(svg: string, name: string): string {
+  const open = '<g data-depth="back">'
+  const start = svg.indexOf(open)
+  if (start < 0) return shade(svg, SHADE[name])
+  // find the matching </g>
+  let depth = 0
+  const tag = /<g[\s>]|<\/g>/g
+  tag.lastIndex = start
+  let m: RegExpExecArray | null
+  let end = -1
+  while ((m = tag.exec(svg))) {
+    if (m[0].startsWith('</')) depth--
+    else depth++
+    if (depth === 0) { end = m.index + 4; break }
+  }
+  if (end < 0) throw new Error('unbalanced back layer')
+  return shade(svg.slice(0, start), SHADE[name]) + shade(svg.slice(start, end), BACK_SHADE[name]) + shade(svg.slice(end), SHADE[name])
+}
+
 const css = SKYLINE_CSS.replace(/\s+/g, ' ').replace(/\s*([{}:;,])\s*/g, '$1').trim()
 const stale: string[] = []
 for (const [name, props] of Object.entries(VARIANTS)) {
   let svg = renderToStaticMarkup(<SkylineArt {...props} />)
   // compact numbers and inject the animation CSS (it runs inside the image too)
   svg = svg.replace(/(\d+\.\d{2})\d+/g, '$1').replace(/^<svg([^>]*)>/, `<svg$1><style>${css}</style>`)
-  svg = shade(svg, SHADE[name])
+  svg = shadeLayers(svg, name)
   const out = `public/decorative/skyline-${name}.svg`
   if (process.argv.includes('--check')) {
     if (!existsSync(out) || readFileSync(out, 'utf8') !== svg) stale.push(out)

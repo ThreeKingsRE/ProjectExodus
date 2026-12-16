@@ -2094,8 +2094,12 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               fill="#5a8a5a" />
       </g>
 
-      {/* Distant towers behind the city, for depth */}
-      <CityBackdrop isNightTime={isNightTime} iteration={iteration} />
+      {/* Distant towers behind the city, for depth. data-depth="back" tells the
+          build script to shade this group deeper than the street buildings, so the
+          back row always reads darker than the front row, day and night. */}
+      <g data-depth="back">
+        <CityBackdrop isNightTime={isNightTime} iteration={iteration} />
+      </g>
 
       {/* Pedestrian-friendly streets with bike lanes */}
       <g opacity="1">
@@ -2116,24 +2120,25 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         ))}
       </g>
 
-      {/* Modern eco-buildings with varied sizes and detailed architecture - MINIATURE */}
+      {/* Modern eco-buildings with varied sizes and detailed architecture - MINIATURE.
+          Facades are soft painted colours (terracotta, butter, sage, blue...) so the street has a little colour. */}
       <g>
         {[
-          {x: 2020, h: 60, w: 45, color: "#e8f4e8"}, {x: 2074, h: 80, w: 58, color: "#f5ede0"},
-          {x: 2142, h: 68, w: 52, color: "#e0ecf4"}, {x: 2204, h: 90, w: 64, color: "#e8d0c0"},
-          {x: 2338, h: 88, w: 62, color: "#f0f8f0"},
-          {x: 2410, h: 65, w: 48, color: "#f0e6d6"},
-          {x: 2468, h: 98, w: 68, color: "#e8f4e8"},
-          {x: 2546, h: 78, w: 56, color: "#e8e4e0"}, {x: 2612, h: 85, w: 60, color: "#e0f2e0"},
-          {x: 2682, h: 72, w: 54, color: "#d8e8f0"},
-          {x: 2822, h: 82, w: 58, color: "#e0c8b8"}, {x: 2890, h: 75, w: 52, color: "#e8f4e8"},
-          {x: 2952, h: 92, w: 64, color: "#ede0cf"}, {x: 3026, h: 68, w: 50, color: "#e0dcd8"},
-          {x: 3086, h: 88, w: 62, color: "#e0f2e0"}, {x: 3158, h: 78, w: 56, color: "#d8c0b0"},
-          {x: 3224, h: 98, w: 68, color: "#e4f0f8"}, {x: 3302, h: 85, w: 60, color: "#f0f8f0"},
+          {x: 2020, h: 60, w: 45, color: "#e9b597"}, {x: 2074, h: 80, w: 58, color: "#f1dc9e"},
+          {x: 2142, h: 68, w: 52, color: "#bfd6b1"}, {x: 2204, h: 90, w: 64, color: "#b4cbe0"},
+          {x: 2338, h: 88, w: 62, color: "#efc6b8"},
+          {x: 2410, h: 65, w: 48, color: "#f3e7cb"},
+          {x: 2468, h: 98, w: 68, color: "#c3e0cf"},
+          {x: 2546, h: 78, w: 56, color: "#d9a28a"}, {x: 2612, h: 85, w: 60, color: "#d0c8e2"},
+          {x: 2682, h: 72, w: 54, color: "#e8c98c"},
+          {x: 2822, h: 82, w: 58, color: "#e9b597"}, {x: 2890, h: 75, w: 52, color: "#f1dc9e"},
+          {x: 2952, h: 92, w: 64, color: "#bfd6b1"}, {x: 3026, h: 68, w: 50, color: "#b4cbe0"},
+          {x: 3086, h: 88, w: 62, color: "#efc6b8"}, {x: 3158, h: 78, w: 56, color: "#f3e7cb"},
+          {x: 3224, h: 98, w: 68, color: "#c3e0cf"}, {x: 3302, h: 85, w: 60, color: "#d9a28a"},
           /* Park 3 replaces building at x=3372 */
-          {x: 3436, h: 95, w: 66, color: "#e8d0c0"},
-          {x: 3512, h: 82, w: 58, color: "#e8f4e8"}, {x: 3580, h: 100, w: 70, color: "#d8d4d0"},
-          {x: 3660, h: 88, w: 62, color: "#f0f8f0"}, {x: 3732, h: 75, w: 54, color: "#f5ede0"}
+          {x: 3436, h: 95, w: 66, color: "#d0c8e2"},
+          {x: 3512, h: 82, w: 58, color: "#e8c98c"}, {x: 3580, h: 100, w: 70, color: "#e9b597"},
+          {x: 3660, h: 88, w: 62, color: "#f1dc9e"}, {x: 3732, h: 75, w: 54, color: "#bfd6b1"}
         ].map((bldg, i) => {
           // Calculate skyscraper window layout - detailed windows with tight spacing
           const windowWidth = 8
@@ -2415,8 +2420,15 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               // Standard type: window width fits within building with door gap
               const stdWinW = Math.max(10, (bldg.w - 20) / 2)
 
+              // Painted shopfront below the awning: a deeper colour per shop, so the ground floor pops.
+              const shopPaint = ['#2f5d52', '#7a3a52', '#26496e', '#b0532f'][storefrontType]
+
               return (
                 <g opacity="1">
+                  {/* === PAINTED SHOPFRONT (behind windows, doors and awning) === */}
+                  <rect x={bldg.x + 3} y={200} width={bldg.w - 6} height={12} fill={shopPaint} opacity="1" />
+                  <rect x={bldg.x + 3} y={200} width={bldg.w - 6} height="0.6" fill="#f1ebdd" opacity="1" />
+                  <rect x={bldg.x + 3} y={211.2} width={bldg.w - 6} height="0.8" fill="#f1ebdd" opacity="0.9" />
                   {/* === STOREFRONT CONTENT (renders first / behind awning) === */}
                   {storefrontType === 0 ? (
                     /* CAFE: striped awning + bistro table */
