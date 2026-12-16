@@ -4,7 +4,7 @@ void React
 /**
  * Depth for the suburbs (x 800–2000): a back street of houses with varied
  * roofs, mature street trees between them, a tree line on the far hill, and a
- * few neighbourhood landmarks (a church steeple, a water tower, a school with a
+ * few neighbourhood landmarks (a water tower, a school with a
  * flagpole). Drawn behind the front row of houses. Sparse warm windows after
  * dark. Deterministic, so the pre-rendered files stay stable.
  */
@@ -110,23 +110,6 @@ export function SuburbBackdrop({ isNightTime, iteration }: { isNightTime: boolea
     n++
   }
 
-  // Church with a steeple.
-  const cx = 1236
-  const church = (
-    <g>
-      <rect x={cx} y={BASE - 18} width={24} height={18} fill="#e3dfd6" />
-      <path d={`M ${cx - 1.5},${BASE - 18} L ${cx + 12},${BASE - 27} L ${cx + 25.5},${BASE - 18} Z`} fill="#5d6470" />
-      <rect x={cx + 18} y={BASE - 40} width={8} height={40} fill="#e8e4dc" />
-      <rect x={cx + 19.5} y={BASE - 36} width={5} height={7} fill="#7d93a4" />
-      <path d={`M ${cx + 17.5},${BASE - 40} L ${cx + 22},${BASE - 60} L ${cx + 26.5},${BASE - 40} Z`} fill="#5d6470" />
-      <rect x={cx + 21.7} y={BASE - 65} width={0.6} height={6} fill="#8a8f96" />
-      <rect x={cx + 20.2} y={BASE - 63} width={3.6} height={0.6} fill="#8a8f96" />
-      {[0, 1, 2].map((k) => (
-        <path key={k} d={`M ${cx + 3 + k * 6},${BASE - 6} L ${cx + 3 + k * 6},${BASE - 12} Q ${cx + 4.5 + k * 6},${BASE - 14} ${cx + 6 + k * 6},${BASE - 12} L ${cx + 6 + k * 6},${BASE - 6} Z`} fill={isNightTime ? LIT : '#8ea3b3'} opacity={isNightTime ? 0.85 : 1} />
-      ))}
-    </g>
-  )
-
   // Water tower.
   const wx = 1557
   const tower = (
@@ -161,7 +144,6 @@ export function SuburbBackdrop({ isNightTime, iteration }: { isNightTime: boolea
   return (
     <g>
       {farTrees}
-      {church}
       {tower}
       {school}
       {houses}

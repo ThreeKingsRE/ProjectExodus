@@ -10,6 +10,7 @@ import { CityBackdrop } from './CityBackdrop'
 import { CountryRidges } from './CountryBackdrop'
 import { Siding, Battens, CornerBoards, WindowTrim, Shingles, Fascia, DoorDetail, PlantingBed, BarnTrim } from './HouseTrim'
 import { SuburbBackdrop } from './SuburbBackdrop'
+import { ShadeDefs, FormShade, CylShade, CastShadow } from './Shading'
 void React
   // Helper function to determine if a window should be lit (60-70% chance)
 const isWindowLit = (seed: number) => {
@@ -400,7 +401,7 @@ export const SKYLINE_CSS = `
 const DRIVEWAYS = [
   ...[880, 1180, 1480, 1780].map((x) => ({ x: x + 39, top: 206, w: 7 })),
   ...[1000, 1300, 1600, 1900].map((x) => ({ x: x - 9, top: 208, w: 6 })),
-  ...[940, 1240, 1540, 1840].map((x) => ({ x: x - 8, top: 207, w: 6 })),
+  ...[940, 1540, 1840].map((x) => ({ x: x - 8, top: 207, w: 6 })),
 ]
 
 const HOUSE_TINT = ['transparent', '#9fc59a', '#e9c98a', '#93b4d6']
@@ -491,6 +492,32 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
     </defs>
 
     <g fill={`url(#skylineGradient-${iteration})`} style={{ color: foreground }}>
+      <ShadeDefs iteration={iteration} />
+      {/* Feathered edges where one zone hands over to the next, so the farmland,
+          suburbs and city read as one continuous landscape with no hard seams. */}
+      <defs>
+        {([
+          ['rural-hills-a', 0, 0, 740, 850],
+          ['suburb-hills', 800, 910, 1880, 2000],
+          ['suburb-lawn', 800, 960, 1915, 2000],
+          ['rural-hills-b', 3770, 3900, 5000, 5000],
+          ['city-road', 1992, 2060, 3740, 3812],
+          ['city-walk', 1998, 2014, 3786, 3804],
+        ] as const).map(([n, a, b, c, d]) => (
+          <React.Fragment key={n}>
+            <linearGradient id={`feather-${n}-g-${iteration}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="5000" y2="0">
+              <stop offset={a / 5000} stopColor="#fff" stopOpacity={a === b ? 1 : 0} />
+              <stop offset={b / 5000} stopColor="#fff" stopOpacity="1" />
+              <stop offset={c / 5000} stopColor="#fff" stopOpacity="1" />
+              <stop offset={d / 5000} stopColor="#fff" stopOpacity={c === d ? 1 : 0} />
+            </linearGradient>
+            <mask id={`feather-${n}-${iteration}`} maskUnits="userSpaceOnUse" x="0" y="0" width="5000" height="250">
+              <rect x="0" y="0" width="5000" height="250" fill={`url(#feather-${n}-g-${iteration})`} />
+            </mask>
+          </React.Fragment>
+        ))}
+      </defs>
+
       {/* ========== PHASE 1: RURAL COUNTRYSIDE (0-800) ========== */}
 
       {/* Misty ridges, forest line and far farms behind both farmland stretches */}
@@ -498,10 +525,13 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
       {/* Rolling hills - multi-layered for atmospheric depth */}
       {/* Distant background hills - dark, misty - extend to x=850 to overlap with suburbs */}
+      <g mask={`url(#feather-rural-hills-a-${iteration})`}>
       <path d="M 0,200 Q 80,190 160,195 Q 250,185 350,192 Q 450,188 550,193 Q 650,185 750,190 Q 800,193 850,195 L 850,250 L 0,250 Z"
             fill="#4a7a4a" opacity="0.5" />
       <path d="M 0,197 Q 100,188 200,193 Q 300,183 400,190 Q 500,195 600,187 Q 700,183 800,190 Q 850,193 850,195 L 850,250 L 0,250 Z"
             fill="#5a8a5a" opacity="0.45" />
+      
+      </g>
       {/* Mid-ground hills - primary terrain - flatten at x=800 to merge with suburb ground */}
       <path d="M 0,210 Q 100,195 200,205 Q 300,215 400,200 Q 500,190 600,200 Q 650,205 700,208 Q 750,209 800,210 L 850,210 L 850,250 L 0,250 Z"
             fill="#7aa87a" opacity="1" />
@@ -688,6 +718,31 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       <PlantingBed x={293.2} w={4.2} y={205.6} seed={2} />
       <rect x={291.95} y={198.4} width="0.6" height="1" rx="0.2" fill={isNightTime ? '#ffd36b' : '#3a3530'} />
       {isNightTime && <circle cx={292.25} cy={198.9} r="1.6" fill="#ffd36b" opacity="0.25" />}
+
+      {/* Light and shade on the farm: barn and house walls darken to the right, silos
+          read round, and buildings and trees cast soft shadows onto the grass. */}
+      <g>
+        {[
+          {x: 170, y: 178, w: 43, h: 27},
+          {x: 280, y: 195, w: 18, h: 10}
+        ].map((b, k) => (
+          <g key={`r1-fs-${k}`}>
+            <FormShade x={b.x} y={b.y} w={b.w} h={b.h} iteration={iteration} />
+            <CastShadow x={b.x} w={b.w} base={b.y + b.h} iteration={iteration} depth={2.6} reach={0.2} />
+          </g>
+        ))}
+        {[
+          {x: 220, y: 172, w: 11, h: 33}
+        ].map((b, k) => (
+          <g key={`r1-cyl-${k}`}>
+            <CylShade x={b.x} y={b.y} w={b.w} h={b.h} iteration={iteration} />
+            <CastShadow x={b.x} w={b.w} base={b.y + b.h} iteration={iteration} depth={2} reach={0.6} />
+          </g>
+        ))}
+        {([[61.0, 205.0, 18.0], [111.25, 206, 16.5], [31.0, 205.0, 8.0], [321.0, 205.0, 16.0], [356.25, 206, 16.5], [506.5, 205.0, 13.0], [611.0, 206, 12.0], [691.0, 205.0, 16.0]] as const).map(([x, base, cw], k) => (
+          <CastShadow key={`r1-tree-cast-${k}`} x={x - cw / 2} w={cw} base={base} iteration={iteration} depth={1.8} reach={0.3} />
+        ))}
+      </g>
 
       {/* Varied trees - deciduous and evergreen mix with size variation */}
       <g>
@@ -1134,22 +1189,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         ))}
       </g>
 
-      {/* ========== VERTICAL BOUNDARY: Rural → Suburbs (x=800) ========== */}
-      <g opacity="1">
-        {/* White picket fence border */}
-        {Array.from({length: 20}).map((_, i) => (
-          <g key={`boundary-fence-1-${i}`}>
-            {/* Picket */}
-            <rect x="798" y={195 + i * 3} width="4" height="10" fill="#f5f5f5" />
-            {/* Pointed top */}
-            <path d={`M 798,${195 + i * 3} L 800,${192 + i * 3} L 802,${195 + i * 3} Z`} fill="#f5f5f5" />
-          </g>
-        ))}
-        {/* Horizontal rails */}
-        <rect x="798" y="200" width="4" height="2" fill="#f5f5f5" />
-        <rect x="798" y="210" width="4" height="2" fill="#f5f5f5" />
-        <rect x="798" y="220" width="4" height="2" fill="#f5f5f5" />
-      </g>
+      {/* (No boundary fence here: the zones run into each other as one landscape) */}
 
       {/* ========== PHASE 2: DEVELOPING SUBURBS (800-2000) ========== */}
 
@@ -1162,6 +1202,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* Background landscape - rolling hills with depth and house silhouettes */}
       {/* Rendered FIRST so foreground houses, roads, and cars appear in front */}
 
+      <g mask={`url(#feather-suburb-hills-${iteration})`}>
       {/* === LAYER 1: Farthest hills - starts matching rural distant hills at x=800, then rises === */}
       <g opacity="0.55">
         <path d="M 800,195 Q 870,190 950,186 Q 1050,178 1150,174 Q 1250,168 1350,165 Q 1450,162 1550,164 Q 1650,162 1750,166 Q 1850,172 1950,180 Q 2000,188 2000,210 L 800,210 Z"
@@ -1206,22 +1247,26 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               fill="#3a6a3a" />
       </g>
 
+      
+      </g>
       {/* Back row of houses, mature trees, a church, a water tower and a school behind the street */}
       <SuburbBackdrop isNightTime={isNightTime} iteration={iteration} />
 
       {/* Full green ground - no road, grass everywhere */}
       <g opacity="1">
         {/* Lush grass covering entire ground area */}
-        <rect x="800" y="210" width="1200" height="40" fill="#7aa87a" opacity="1" />
+        <rect x="800" y="210" width="1200" height="40" fill="#7aa87a" opacity="1" mask={`url(#feather-suburb-lawn-${iteration})`} />
+        <g mask={`url(#feather-suburb-lawn-${iteration})`}>
         <rect x="800" y="215" width="1200" height="35" fill="#6a9a6a" opacity="0.8" />
         <rect x="800" y="225" width="1200" height="25" fill="#5a8a5a" opacity="0.6" />
         {/* Grass texture - subtle variation patches */}
         {[830, 870, 920, 960, 1010, 1060, 1110, 1160, 1210, 1260, 1310, 1360, 1410, 1460, 1510, 1560, 1610, 1660, 1710, 1760, 1810, 1860, 1910, 1950].map((gx, gi) => (
           <ellipse key={`grass-patch-${gi}`} cx={gx} cy={218 + (gi % 5) * 6} rx={8 + (gi % 3) * 3} ry={3 + (gi % 2) * 2} fill={gi % 2 === 0 ? "#8ab88a" : "#7aaa7a"} opacity="0.4" />
         ))}
+        </g>
         {/* Suburban sidewalk - concrete walkway winding through the neighborhood */}
-        <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1990,226 2000,228" stroke="#d4d0c8" strokeWidth="4" fill="none" opacity="0.85" strokeLinecap="round" />
-        <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1990,226 2000,228" stroke="#c8c4bc" strokeWidth="1.5" fill="none" opacity="0.3" strokeLinecap="round" />
+        <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1985,226 2000,222 Q 2008,218 2016,216" stroke="#d4d0c8" strokeWidth="4" fill="none" opacity="0.85" strokeLinecap="round" />
+        <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1985,226 2000,222 Q 2008,218 2016,216" stroke="#c8c4bc" strokeWidth="1.5" fill="none" opacity="0.3" strokeLinecap="round" />
         {/* Sidewalk expansion joints */}
         {Array.from({length: 40}).map((_, ji) => {
           const jx = 810 + ji * 30;
@@ -1255,6 +1300,85 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         })}
       </g>
 
+
+      {/* Soft shadows on the lawns: every house, the church and the yard trees
+          cast one to the right, so the front yards have depth. */}
+      <g>
+        {[
+          ...[820, 1120, 1420, 1720].map((x) => ({ x, w: 35, b: 208 })),
+          ...[1000, 1300, 1600, 1900].map((x) => ({ x, w: 40, b: 208 })),
+          ...[880, 1180, 1480, 1780].map((x) => ({ x, w: 48, b: 206.5 })),
+          ...[1060, 1360, 1660, 1960].map((x) => ({ x, w: 30, b: 207.5 })),
+          ...[940, 1540, 1840].map((x) => ({ x: x - 10, w: 43, b: 208 })),
+          { x: 1231, w: 36, b: 208.5 },
+        ].map((h, k) => (
+          <CastShadow key={`house-cast-${k}`} x={h.x} w={h.w} base={h.b} iteration={iteration} depth={2.6} reach={0.18} />
+        ))}
+        {[868, 986, 1050, 1105, 1168, 1286, 1350, 1405, 1468, 1586, 1650, 1705, 1768, 1886].map((x, i) => {
+          if ([868, 1286, 1468, 1650].includes(x)) return null;
+          const r = i % 3 === 0 ? 6 : i % 3 === 1 ? 4.5 : 3;
+          return <CastShadow key={`yard-tree-cast-${i}`} x={x + 1 - r} w={r * 2} base={209.5} iteration={iteration} depth={1.5} reach={0.35} />;
+        })}
+      </g>
+
+      {/* ===== CHURCH - a white clapboard church with a steeple, in the front row ===== */}
+      {(() => {
+        const cx = 1231 // left wall of the nave
+        const lit = isNightTime
+        return (
+          <g>
+            {/* Foundation and steps */}
+            <rect x={cx - 1} y="206" width="38" height="2.6" fill="#9a958a" />
+            {/* Nave */}
+            <rect x={cx} y="186" width="36" height="21" fill="#f3efe6" />
+            <Siding x={cx} y={186} w={36} h={21} step={1.5} />
+            <path d={`M ${cx - 2},186.4 L ${cx + 18},175 L ${cx + 38},186.4 Z`} fill="#4f5763" />
+            <path d={`M ${cx - 2},186.4 L ${cx + 18},175 L ${cx + 38},186.4`} fill="none" stroke="#f3efe6" strokeWidth="0.7" />
+            {/* Tall arched windows, two each side of the tower */}
+            {[3.5, 9.5, 24, 30].map((ox, k) => (
+              <g key={`church-win-${k}`}>
+                <path d={`M ${cx + ox},202 L ${cx + ox},192.5 Q ${cx + ox + 1.6},189.6 ${cx + ox + 3.2},192.5 L ${cx + ox + 3.2},202 Z`} fill={lit ? '#ffcc66' : '#7d93a4'} />
+                <path d={`M ${cx + ox + 1.6},190.6 L ${cx + ox + 1.6},202 M ${cx + ox},196.5 L ${cx + ox + 3.2},196.5`} stroke="#f3efe6" strokeWidth="0.35" />
+                <rect x={cx + ox - 0.4} y="202" width="4" height="0.8" fill="#e2ddd2" />
+              </g>
+            ))}
+            {/* Bell tower */}
+            <rect x={cx + 13} y="170" width="10" height="37" fill="#f6f3ec" />
+            <Siding x={cx + 13} y={170} w={10} h={37} step={1.5} />
+            <rect x={cx + 12.4} y="169.2" width="11.2" height="1.2" fill="#e2ddd2" />
+            {/* Belfry with louvres */}
+            <rect x={cx + 12.6} y="160" width="10.8" height="9.4" fill="#f6f3ec" />
+            <path d={`M ${cx + 15},168 L ${cx + 15},163 Q ${cx + 18},160.6 ${cx + 21},163 L ${cx + 21},168 Z`} fill="#3d434c" />
+            {[0, 1, 2, 3].map((k) => (
+              <rect key={`louvre-${k}`} x={cx + 15.3} y={163.6 + k * 1.1} width="5.4" height="0.45" fill="#8d939b" />
+            ))}
+            <rect x={cx + 12} y="159.2" width="12" height="1.2" fill="#e2ddd2" />
+            {/* Spire and cross */}
+            <path d={`M ${cx + 12.6},159.4 L ${cx + 18},140 L ${cx + 23.4},159.4 Z`} fill="#4f5763" />
+            <path d={`M ${cx + 18},140 L ${cx + 23.4},159.4 L ${cx + 18},159.4 Z`} fill="#22382a" opacity="0.18" />
+            <rect x={cx + 17.7} y="134.5" width="0.6" height="5.6" fill="#b9a46a" />
+            <rect x={cx + 16.4} y="136.1" width="3.2" height="0.6" fill="#b9a46a" />
+            {/* Round window over the doors */}
+            <circle cx={cx + 18} cy="176" r="1.9" fill={lit ? '#ffcc66' : '#7d93a4'} stroke="#e2ddd2" strokeWidth="0.5" />
+            {/* Arched double doors */}
+            <path d={`M ${cx + 15},207 L ${cx + 15},199.5 Q ${cx + 18},196.2 ${cx + 21},199.5 L ${cx + 21},207 Z`} fill="#7a2f2f" />
+            <rect x={cx + 17.85} y="198.4" width="0.3" height="8.6" fill="#5a2222" />
+            <circle cx={cx + 17.3} cy="203" r="0.3" fill="#d4af37" />
+            <circle cx={cx + 18.7} cy="203" r="0.3" fill="#d4af37" />
+            <path d={`M ${cx + 14.4},199.6 Q ${cx + 18},195.4 ${cx + 21.6},199.6`} fill="none" stroke="#e2ddd2" strokeWidth="0.6" />
+            {lit && <ellipse cx={cx + 18} cy="202" rx="4" ry="3.4" fill="#ffd36b" opacity="0.22" />}
+            {/* Steps */}
+            <rect x={cx + 14} y="207" width="8" height="1.2" fill="#c9c4b9" />
+            <rect x={cx + 13.4} y="208.1" width="9.2" height="1.2" fill="#bdb8ad" />
+            {/* Light and shade on the walls */}
+            <FormShade x={cx} y={186} w={36} h={21} iteration={iteration} />
+            <FormShade x={cx + 13} y={170} w={10} h={37} iteration={iteration} eave={false} />
+            {/* Flower beds either side of the steps */}
+            <PlantingBed x={cx + 1} w={11} y={206.4} seed={71} />
+            <PlantingBed x={cx + 24} w={11} y={206.4} seed={73} />
+          </g>
+        )
+      })()}
 
       {/* Ultra-detailed miniature houses - Victorian style (1/4 LARGER) */}
       {[820, 1120, 1420, 1720].map((x, i) => (
@@ -1574,8 +1698,8 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         </g>
       ))}
 
-      {/* Modern style houses - clean lines (1/4 LARGER) */}
-      {[940, 1240, 1540, 1840].map((x, i) => (
+      {/* Modern style houses - clean lines (1/4 LARGER). The lot at x=1240 holds the church. */}
+      {[940, 1540, 1840].map((x, i) => (
         <g key={`modern-${i}`}>
           {/* Foundation - modern concrete */}
           <rect x={x-1} y="207" width="35" height="2.5" fill="#9a9a92" opacity="0.9" />
@@ -1636,6 +1760,16 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           ))}
         </g>
       ))}
+
+      {/* Light and shade on every house front: walls darken toward the right and
+          the eaves throw a soft shadow, so the trim and porches stand out. */}
+      <g>
+        {[820, 1120, 1420, 1720].map((x) => <FormShade key={`vic-fs-${x}`} x={x} y={180} w={35} h={28} iteration={iteration} />)}
+        {[1000, 1300, 1600, 1900].map((x) => <FormShade key={`col-fs-${x}`} x={x} y={178} w={40} h={30} iteration={iteration} />)}
+        {[880, 1180, 1480, 1780].map((x) => <FormShade key={`ranch-fs-${x}`} x={x} y={188} w={48} h={18} iteration={iteration} />)}
+        {[1060, 1360, 1660, 1960].map((x) => <FormShade key={`cot-fs-${x}`} x={x} y={188} w={30} h={19} iteration={iteration} />)}
+        {[940, 1540, 1840].map((x) => <FormShade key={`mod-fs-${x}`} x={x} y={183} w={33} h={24} iteration={iteration} />)}
+      </g>
 
       {/* Yard trees and landscaping - varied sizes, between houses */}
       <g opacity="1">
@@ -1899,7 +2033,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* sidewalkY approximates the actual bezier curve; -2 = top edge of strokeWidth=4 sidewalk */}
       {(() => {
         // Sidewalk curve keypoints from the actual path definition
-        const swPoints: [number,number][] = [[800,230],[850,225],[900,228],[960,232],[1020,226],[1100,222],[1180,228],[1260,234],[1340,226],[1420,220],[1500,228],[1580,235],[1660,227],[1740,222],[1820,228],[1900,234],[1960,228],[2000,228]];
+        const swPoints: [number,number][] = [[800,230],[850,225],[900,228],[960,232],[1020,226],[1100,222],[1180,228],[1260,234],[1340,226],[1420,220],[1500,228],[1580,235],[1660,227],[1740,222],[1820,228],[1900,234],[1960,228],[1985,226],[2000,222],[2016,216]];
         const sidewalkY = (px: number): number => {
           // Find surrounding keypoints and linearly interpolate
           if (px <= swPoints[0][0]) return swPoints[0][1] - 2;
@@ -1964,7 +2098,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
               );
             })}
             {/* Modern walkways - straight rects */}
-            {[940, 1240, 1540, 1840].map((x, wi) => {
+            {[940, 1540, 1840, 1233].map((x, wi) => {
               const swY = sidewalkY(x + 16.5);
               return (
                 <rect key={`mod-dw-${wi}`} x={x+15} y={210} width="3" height={swY - 210} fill="#d4d0c8" opacity="0.85" />
@@ -1990,8 +2124,8 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
             ))}
           </clipPath>
           <g clipPath={`url(#driveway-clip-${iteration})`}>
-          <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1990,226 2000,228" stroke="#d4d0c8" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M 800,231.6 Q 850,226.6 900,229.6 Q 960,233.6 1020,227.6 Q 1100,223.6 1180,229.6 Q 1260,235.6 1340,227.6 Q 1420,221.6 1500,229.6 Q 1580,236.6 1660,228.6 Q 1740,223.6 1820,229.6 Q 1900,235.6 1960,229.6 Q 1990,227.6 2000,229.6" stroke="#b9b5ac" strokeWidth="0.5" fill="none" />
+          <path d="M 800,230 Q 850,225 900,228 Q 960,232 1020,226 Q 1100,222 1180,228 Q 1260,234 1340,226 Q 1420,220 1500,228 Q 1580,235 1660,227 Q 1740,222 1820,228 Q 1900,234 1960,228 Q 1985,226 2000,222 Q 2008,218 2016,216" stroke="#d4d0c8" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M 800,231.6 Q 850,226.6 900,229.6 Q 960,233.6 1020,227.6 Q 1100,223.6 1180,229.6 Q 1260,235.6 1340,227.6 Q 1420,221.6 1500,229.6 Q 1580,236.6 1660,228.6 Q 1740,223.6 1820,229.6 Q 1900,235.6 1960,229.6 Q 1985,227.6 2000,223.6 Q 2008,219.6 2016,217.6" stroke="#b9b5ac" strokeWidth="0.5" fill="none" />
           </g>
           </>
         );
@@ -2000,7 +2134,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
       {/* ===== MAILBOXES + FIRE HYDRANTS - positioned relative to sidewalk curve ===== */}
       {(() => {
         // Sidewalk curve keypoints (same as walkway section)
-        const swPts: [number,number][] = [[800,230],[850,225],[900,228],[960,232],[1020,226],[1100,222],[1180,228],[1260,234],[1340,226],[1420,220],[1500,228],[1580,235],[1660,227],[1740,222],[1820,228],[1900,234],[1960,228],[2000,228]];
+        const swPts: [number,number][] = [[800,230],[850,225],[900,228],[960,232],[1020,226],[1100,222],[1180,228],[1260,234],[1340,226],[1420,220],[1500,228],[1580,235],[1660,227],[1740,222],[1820,228],[1900,234],[1960,228],[1985,226],[2000,222],[2016,216]];
         const swAt = (px: number): number => {
           if (px <= swPts[0][0]) return swPts[0][1];
           if (px >= swPts[swPts.length-1][0]) return swPts[swPts.length-1][1];
@@ -2019,7 +2153,6 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
           {hx: 880, wx: 880+20.5},  // Ranch
           {hx: 1000, wx: 1000+20},  // Colonial
           {hx: 1120, wx: 1120+17.5}, // Victorian
-          {hx: 1240, wx: 1240+16.5}, // Modern
           {hx: 1360, wx: 1360+15},  // Cottage
           {hx: 1420, wx: 1420+17.5}, // Victorian
           {hx: 1540, wx: 1540+16.5}, // Modern
@@ -2103,21 +2236,23 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
       {/* Pedestrian-friendly streets with bike lanes */}
       <g opacity="1">
-        {/* Main street at bottom - aligned with suburbs road (y=218) */}
-        <rect x="2000" y="218" width="1800" height="32" fill={`url(#roadGradient-${iteration})`} />
-
-        {/* Sidewalk/pedestrian path - matches suburbs sidewalk bottom edge */}
-        <rect x="2000" y="214" width="1800" height="4" fill="#d8d8d8" opacity="1" />
-        {/* Curb edge */}
-        <rect x="2000" y="217.5" width="1800" height="0.8" fill="#b4b0a8" opacity="0.8" />
-
-        {/* Grass strip between road and sidewalk - sits at suburbs sidewalk level */}
-        <rect x="2000" y="210" width="1800" height="4" fill="#7aa87a" opacity="1" />
-
-        {/* Bike lane edge line */}
-        {Array.from({length: 45}).map((_, i) => (
-          <rect key={`bike-${i}`} x={2005 + i * 40} y="223.5" width="24" height="0.7" fill="#f4f4f0" opacity="0.55" />
-        ))}
+        {/* Main street at bottom - aligned with suburbs road (y=218). Its ends feather
+            into the lawns, and the suburban sidewalk rises to meet the city sidewalk. */}
+        <g mask={`url(#feather-city-road-${iteration})`}>
+          <rect x="1990" y="218" width="1830" height="32" fill={`url(#roadGradient-${iteration})`} />
+          {/* Grass strip between road and sidewalk - sits at suburbs sidewalk level */}
+          <rect x="1990" y="210" width="1830" height="4" fill="#7aa87a" opacity="1" />
+          {/* Bike lane edge line */}
+          {Array.from({length: 45}).map((_, i) => (
+            <rect key={`bike-${i}`} x={2005 + i * 40} y="223.5" width="24" height="0.7" fill="#f4f4f0" opacity="0.55" />
+          ))}
+        </g>
+        <g mask={`url(#feather-city-walk-${iteration})`}>
+          {/* Sidewalk/pedestrian path - matches suburbs sidewalk bottom edge */}
+          <rect x="1996" y="214" width="1810" height="4" fill="#d8d8d8" opacity="1" />
+          {/* Curb edge */}
+          <rect x="1996" y="217.5" width="1810" height="0.8" fill="#b4b0a8" opacity="0.8" />
+        </g>
       </g>
 
       {/* Modern eco-buildings with varied sizes and detailed architecture - MINIATURE.
@@ -3472,33 +3607,20 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         ))}
       </g>
 
-      {/* ========== VERTICAL BOUNDARY: Green City → Rural (x=3800) ========== */}
-      <g opacity="1">
-        {/* White picket fence border */}
-        {Array.from({length: 20}).map((_, i) => (
-          <g key={`boundary-fence-3-${i}`}>
-            {/* Picket */}
-            <rect x="3798" y={195 + i * 3} width="4" height="10" fill="#f5f5f5" />
-            {/* Pointed top */}
-            <path d={`M 3798,${195 + i * 3} L 3800,${192 + i * 3} L 3802,${195 + i * 3} Z`} fill="#f5f5f5" />
-          </g>
-        ))}
-        {/* Horizontal rails */}
-        <rect x="3798" y="200" width="4" height="2" fill="#f5f5f5" />
-        <rect x="3798" y="210" width="4" height="2" fill="#f5f5f5" />
-        <rect x="3798" y="220" width="4" height="2" fill="#f5f5f5" />
-      </g>
+      {/* (No boundary fence here: the zones run into each other as one landscape) */}
 
       {/* ========== PHASE 4: RETURN TO RURAL - IDENTICAL TO OPENING (3800-5000) ========== */}
       {/* This creates a SEAMLESS LOOP back to the start */}
 
       {/* Rolling hills - multi-layered for atmospheric depth */}
       {/* Distant background hills - ramp up from city transition */}
-      <path d="M 3800,205 Q 3850,202 3900,198 Q 3950,194 4000,195 Q 4150,186 4300,192 Q 4450,188 4600,193 Q 4750,185 4900,192 Q 5000,197 5000,200 L 5000,250 L 3800,250 Z"
+      <g mask={`url(#feather-rural-hills-b-${iteration})`}>
+        <path d="M 3800,205 Q 3850,202 3900,198 Q 3950,194 4000,195 Q 4150,186 4300,192 Q 4450,188 4600,193 Q 4750,185 4900,192 Q 5000,197 5000,200 L 5000,250 L 3800,250 Z"
             fill="#4a7a4a" opacity="0.5" />
       <path d="M 3800,204 Q 3850,200 3900,196 Q 3950,192 4050,193 Q 4200,183 4350,190 Q 4500,195 4650,187 Q 4800,183 4950,192 Q 5000,195 5000,197 L 5000,250 L 3800,250 Z"
             fill="#5a8a5a" opacity="0.45" />
-      {/* Mid-ground hills - start flat near city boundary, then undulate */}
+        </g>
+        {/* Mid-ground hills - start flat near city boundary, then undulate */}
       <path d="M 3800,208 Q 3850,207 3900,204 Q 3950,202 4000,202 Q 4100,215 4200,200 Q 4300,192 4400,202 Q 4500,205 4600,197 Q 4700,202 4800,205 Q 4900,197 5000,210 L 5000,250 L 3800,250 Z"
             fill="#7aa87a" opacity="1" />
       <path d="M 3800,207 Q 3850,205 3900,202 Q 3950,200 4000,200 Q 4100,208 4200,197 Q 4300,187 4400,197 Q 4500,203 4600,192 Q 4700,187 4800,194 Q 4900,190 5000,205 L 5000,250 L 3800,250 Z"
@@ -3828,6 +3950,35 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
         <rect x="4854.5" y="204.5" width="6" height="1.2" fill="#c9b18f" />
         <PlantingBed x={4850.6} w={3.4} y={205.6} seed={4} />
         <PlantingBed x={4861} w={3.4} y={205.6} seed={6} />
+      </g>
+
+      {/* Light and shade on the farm: barn and house walls darken to the right, silos
+          read round, and buildings and trees cast soft shadows onto the grass. */}
+      <g>
+        {[
+          {x: 3970, y: 178, w: 43, h: 27},
+          {x: 4672, y: 178, w: 37, h: 24},
+          {x: 4892, y: 183, w: 29, h: 19},
+          {x: 4335, y: 183, w: 35, h: 22},
+          {x: 4850, y: 198, w: 15, h: 7}
+        ].map((b, k) => (
+          <g key={`r4-fs-${k}`}>
+            <FormShade x={b.x} y={b.y} w={b.w} h={b.h} iteration={iteration} />
+            <CastShadow x={b.x} w={b.w} base={b.y + b.h} iteration={iteration} depth={2.6} reach={0.2} />
+          </g>
+        ))}
+        {[
+          {x: 4019, y: 170, w: 11, h: 35},
+          {x: 4713, y: 173, w: 9, h: 29}
+        ].map((b, k) => (
+          <g key={`r4-cyl-${k}`}>
+            <CylShade x={b.x} y={b.y} w={b.w} h={b.h} iteration={iteration} />
+            <CastShadow x={b.x} w={b.w} base={b.y + b.h} iteration={iteration} depth={2} reach={0.6} />
+          </g>
+        ))}
+        {([[3819.25, 206, 16.5], [3843.0, 205.0, 8.0], [3861.0, 205.0, 18.0], [4123.5, 205.0, 22.0], [4211.5, 205.0, 20.0], [4426.25, 206, 16.5], [4411.0, 206, 12.0], [4491.0, 205.0, 16.0], [4641.5, 205.0, 14.0], [4746.25, 206, 14.5], [4791.0, 205.0, 16.0], [4881.0, 205.0, 9.0], [4961.25, 206, 14.5]] as const).map(([x, base, cw], k) => (
+          <CastShadow key={`r4-tree-cast-${k}`} x={x - cw / 2} w={cw} base={base} iteration={iteration} depth={1.8} reach={0.3} />
+        ))}
       </g>
 
       {/* Varied trees - deciduous and evergreen mix */}
@@ -4309,7 +4460,7 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
 
       {/* ========== FOREGROUND: GRASS STRIP WITH VARIETY TREES ========== */}
       {/* Grass strip at foreground where street meets landscape - GREEN CITY SECTION ONLY */}
-      <rect x="2000" y="232" width="1800" height="6" fill="#7aa87a" opacity="1" />
+      <rect x="1990" y="232" width="1830" height="6" fill="#7aa87a" opacity="1" mask={`url(#feather-city-road-${iteration})`} />
 
       {/* Street trees - one planted row, evenly spaced, gentle size variation */}
       <g opacity="1">
