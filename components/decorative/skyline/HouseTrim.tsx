@@ -38,20 +38,25 @@ export function CornerBoards({ x, y, w, h, color = TRIM }: { x: number; y: numbe
   )
 }
 
-/** Window casing: frame, header with a small cap, and a sill. Drawn over an existing window. */
-export function WindowTrim({ x, y, w, h, color = TRIM, shutters }: { x: number; y: number; w: number; h: number; color?: string; shutters?: string }) {
+/**
+ * Window casing: frame, header with a small cap, and a sill. Drawn over an existing window.
+ * Shutters (shutterW wide) sit flush against the outside of the casing, never under it.
+ */
+export function WindowTrim({ x, y, w, h, color = TRIM, shutters, shutterW = 1.6 }: { x: number; y: number; w: number; h: number; color?: string; shutters?: string; shutterW?: number }) {
+  const ext = 1
+  const sillExt = 1.2
   return (
     <g>
       {shutters && (
         <>
-          <rect x={x - 2.1} y={y} width="1.6" height={h} fill={shutters} />
-          <rect x={x + w + 0.5} y={y} width="1.6" height={h} fill={shutters} />
+          <rect x={x - 0.7 - shutterW} y={y} width={shutterW} height={h} fill={shutters} />
+          <rect x={x + w + 0.7} y={y} width={shutterW} height={h} fill={shutters} />
         </>
       )}
       <rect x={x - 0.35} y={y - 0.35} width={w + 0.7} height={h + 0.7} fill="none" stroke={color} strokeWidth="0.7" />
-      <rect x={x - 1} y={y - 1.5} width={w + 2} height="1" fill={color} />
-      <rect x={x - 1.2} y={y + h + 0.2} width={w + 2.4} height="0.9" fill={color} />
-      <rect x={x - 1.2} y={y + h + 1.1} width={w + 2.4} height="0.3" fill={LINE} opacity="0.25" />
+      <rect x={x - ext} y={y - 1.5} width={w + ext * 2} height="1" fill={color} />
+      <rect x={x - sillExt} y={y + h + 0.2} width={w + sillExt * 2} height="0.9" fill={color} />
+      <rect x={x - sillExt} y={y + h + 1.1} width={w + sillExt * 2} height="0.3" fill={LINE} opacity="0.25" />
     </g>
   )
 }
@@ -85,7 +90,7 @@ export function DoorDetail({ x, y, w, h, isNightTime, lightSide = 'right', numbe
       <rect x={x + w * 0.18} y={y + h * 0.52} width={w * 0.64} height={h * 0.34} fill="none" stroke="#000" strokeWidth="0.3" opacity="0.28" />
       <rect x={px} y={y + 1.5} width="1" height="1.6" rx="0.3" fill={isNightTime ? LIT : '#3a3530'} />
       {isNightTime && <circle cx={px + 0.5} cy={y + 2.3} r="2.6" fill={LIT} opacity="0.22" />}
-      {number && <rect x={lightSide === 'right' ? x - 2.6 : x + w + 0.9} y={y + 2} width="1.7" height="1.1" fill={TRIM} stroke={LINE} strokeWidth="0.15" />}
+      {number && <rect x={lightSide === 'right' ? x - 2.9 : x + w + 1.2} y={y + 2} width="1.7" height="1.1" fill={TRIM} stroke={LINE} strokeWidth="0.15" />}
     </g>
   )
 }
