@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pageFolders, routeOf } from './link-previews/write-image-routes.mjs'
-import { isScreenshotPath, normalisePath, previewKey, screenshotUrl } from '../lib/link-previews/key.ts'
+// Same pattern as the other tests: under tsx a .ts module can load as CommonJS
+const keyModule = await import('../lib/link-previews/key.ts')
+const { isScreenshotPath, normalisePath, previewKey, screenshotUrl } = keyModule.default || keyModule
 
 test('every page has its own link-preview picture route', () => {
   const missing = [join(process.cwd(), 'app'), ...pageFolders()]
