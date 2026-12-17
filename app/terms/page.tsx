@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function TermsPage() {
   const SHOP = SHOP_PAGES_LIVE
-  const lastUpdated = SHOP ? 'November 20, 2025' : 'November 25, 2026'
+  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 17, 2026'
 
   const sections = [
     {
@@ -126,6 +126,33 @@ export default function TermsPage() {
         {
           subtitle: 'Restrictions',
           text: 'You may not copy, modify, distribute, sell, or lease any part of our Platform or its content without our express written permission.'
+        }
+      ]
+    },
+    {
+      id: 'initiatives',
+      icon: Users,
+      title: 'Initiatives, Donations and Information',
+      content: [
+        {
+          subtitle: 'Initiatives are run by their organizers',
+          text: 'Anyone can start an initiative on Project Exodus. Each initiative is the work and responsibility of the people who run it. Project Exodus does not review, endorse or guarantee any initiative, its plans, claims, results or the people involved, and is not a party to anything between you and an organizer.'
+        },
+        {
+          subtitle: 'Donations',
+          text: 'Project Exodus does not accept, hold or process donations or payments. Donate links go to outside sites. Any gift is between you and that site or organizer, and we are not responsible for how money is used or for refunds. Donations may not be tax deductible. Ask the organizer.'
+        },
+        {
+          subtitle: 'Not professional advice',
+          text: 'Content on the platform, including lessons, initiative plans, concept renders, sustainability claims and replies from AI tools such as Sage, is for information and discussion. It is not legal, financial, engineering, medical or other professional advice. Renders and concepts are illustrations, not promises that something will be built. Check important facts yourself.'
+        },
+        {
+          subtitle: 'Volunteering and meetings',
+          text: 'You take part in volunteer work and in-person meetings at your own risk. Organizers, not Project Exodus, are responsible for the activities they run.'
+        },
+        {
+          subtitle: 'Reporting problems',
+          text: 'To report an initiative or comment that breaks these Terms, use our contact form. We may hide or remove content or accounts at our discretion.'
         }
       ]
     },
