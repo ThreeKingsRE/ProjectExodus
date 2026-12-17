@@ -8,7 +8,8 @@ import { motion } from 'framer-motion'
 import {
   Compass, Map, Target, BookOpen, Droplet, Zap, Wheat,
   ChevronRight, Award, CheckCircle2, Lock, ArrowRight,
-  Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle
+  Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle,
+  PencilRuler, Briefcase, HeartHandshake, Home
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -327,8 +328,93 @@ export default function ExodologyPage() {
               viewport={{ once: true }}
               className="text-center text-[var(--muted-foreground)] mt-8"
             >
-              <strong className="text-[var(--foreground)]">Exodology complements sustainability</strong> by providing frameworks for when reform is no longer viable.
+              <strong className="text-[var(--foreground)]">Exodology picks up where reform runs out.</strong> It plans the way out and builds what comes next.
             </motion.p>
+          </div>
+        </div>
+      </section>
+
+      {/* What an Exodologist does */}
+      <section className="py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
+              >
+                WHAT AN EXODOLOGIST DOES
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
+              >
+                Leaving is only half the work. The other half is building something better, paying for it honestly, and keeping it within reach of the people it is for.
+              </motion.p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 mb-10">
+              {[
+                { icon: PencilRuler, name: 'Design', color: 'text-amber-500', ring: 'bg-amber-500/15', text: 'Draw the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
+                { icon: Briefcase, name: 'Enterprise', color: 'text-teal-500', ring: 'bg-teal-500/15', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
+                { icon: HeartHandshake, name: 'Philanthropy', color: 'text-purple-500', ring: 'bg-purple-500/15', text: 'Keep it affordable with volunteer labor, rescued and donated materials, community fundraising and nonprofit ownership where they fit.' }
+              ].map(({ icon: Icon, name, color, ring, text }, i) => (
+                <motion.div
+                  key={name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 * i }}
+                  className="p-6 rounded-2xl bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm"
+                >
+                  <div className={`w-12 h-12 rounded-xl ${ring} flex items-center justify-center mb-4`}>
+                    <Icon className={`w-6 h-6 ${color}`} />
+                  </div>
+                  <h3 className="text-xl font-black text-[var(--foreground)] mb-2">{name}</h3>
+                  <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">{text}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="p-6 sm:p-8 rounded-2xl bg-[var(--card)] border-2 border-amber-500/30"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center flex-shrink-0">
+                  <Home className="w-7 h-7 text-white" />
+                </div>
+                <div className="flex-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-amber-500 mb-1">A worked case from Projxodus</p>
+                  <h3 className="text-2xl font-black text-[var(--foreground)] mb-2">Riverknoll Renewal</h3>
+                  <p className="text-[var(--muted-foreground)] leading-relaxed mb-4">
+                    RIT plans to close Riverknoll, its lowest cost upperclass apartments, after the 2026 to 2027 school year. This student proposal asks what it would take to rebuild them as 497 beds of all electric townhomes, accepts every demand of the tenants as a requirement, and publishes every cost and every earlier version so anyone can check the work. It is not an RIT project.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href="/exodology/research/case-studies/riverknoll-renewal"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--foreground)] text-[var(--background)] font-bold text-sm hover:opacity-90 transition-opacity"
+                    >
+                      Read the case study
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                    <Link
+                      href="/community/projects/riverknoll-renewal"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)] font-bold text-sm hover:bg-[var(--muted)] transition-colors"
+                    >
+                      See the initiative
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

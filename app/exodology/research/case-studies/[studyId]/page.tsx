@@ -23,45 +23,43 @@ export default function CaseStudyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="exo-classroom min-h-screen">
+      {/* Header: the sky shows through, then fades into the page */}
+      <header className="relative overflow-hidden">
+        <div className="absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
           <div className="max-w-4xl mx-auto">
             <Link
               href="/exodology/research/case-studies"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Case Studies
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-1 rounded">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-500">
                 {study.category}
               </span>
-              <span className="text-xs bg-white/10 px-2 py-1 rounded">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
                 {study.scale}
               </span>
-              <span className={`text-xs px-2 py-1 rounded ${
-                study.status === 'completed' ? 'bg-green-500/30' :
-                study.status === 'ongoing' ? 'bg-amber-500/30' :
-                'bg-blue-500/30'
-              }`}>
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
                 {study.status}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black mb-2">{study.title}</h1>
-            <p className="text-xl text-white/90 mb-4">{study.subtitle}</p>
+            <h1 className="text-3xl sm:text-5xl font-black text-[var(--foreground)] mb-2">{study.title}</h1>
+            <p className="text-xl font-semibold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent mb-4">{study.subtitle}</p>
 
-            <div className="flex flex-wrap items-center gap-6 text-sm">
-              <span className="flex items-center gap-1">
-                <Globe className="w-4 h-4" />
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+                <Globe className="w-4 h-4 text-amber-500" />
                 {study.location}
               </span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+                <Clock className="w-4 h-4 text-amber-500" />
                 {study.duration}
               </span>
             </div>
@@ -69,6 +67,7 @@ export default function CaseStudyPage() {
         </div>
       </header>
 
+      <div className="bg-[var(--background)]">
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-4xl mx-auto">
           {/* Summary */}
@@ -379,7 +378,11 @@ export default function CaseStudyPage() {
                   {study.references.map((ref, i) => (
                     <li key={i} className="text-sm text-[var(--muted-foreground)]">
                       <span className="text-[var(--foreground)]">{ref.author}</span> ({ref.year}).{' '}
-                      <em>{ref.title}</em>.{' '}
+                      {ref.url ? (
+                        <a href={ref.url} target="_blank" rel="noopener noreferrer" className="italic underline decoration-dotted hover:text-[var(--foreground)]">{ref.title}</a>
+                      ) : (
+                        <em>{ref.title}</em>
+                      )}.{' '}
                       <span className="text-xs text-[var(--muted-foreground)]">[{ref.type}]</span>
                     </li>
                   ))}
@@ -391,11 +394,12 @@ export default function CaseStudyPage() {
           {/* About this summary */}
           <Card className="border border-[var(--border)]">
             <CardContent className="p-6 text-sm text-[var(--muted-foreground)]">
-              Summary written for Projxodus from the published sources listed above. It is not peer reviewed.
+              {study.note ?? 'Summary written for Projxodus from the published sources listed above. It is not peer reviewed.'}
             </CardContent>
           </Card>
         </div>
       </main>
+      </div>
     </div>
   )
 }

@@ -83,7 +83,9 @@ export default function CharterPage() {
                         <div className="text-[var(--muted-foreground)] leading-relaxed prose prose-sm max-w-none">
                           {article.content.split('\n\n').map((paragraph, pi) => (
                             <p key={pi} className="mb-3 last:mb-0 whitespace-pre-line">
-                              {paragraph}
+                              {paragraph.split(/\*\*(.+?)\*\*/g).map((part, k) =>
+                                k % 2 === 1 ? <strong key={k} className="text-[var(--foreground)]">{part}</strong> : part
+                              )}
                             </p>
                           ))}
                         </div>

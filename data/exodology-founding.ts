@@ -12,13 +12,13 @@ export const exodologyCharter = {
 
 Older fields study how systems change and how they fail. Fewer ask when leaving a system is the right choice, and how to leave without harming the people who stay.
 
-This charter is a working draft written for Projxodus. It proposes Exodology as a field of its own: the study and practice of exit, meaning leaving, and helping others leave, systems that no longer serve people or the planet. It is not adopted by any university or professional body.`,
+This charter is a working draft written for Projxodus. It proposes Exodology as a field of its own: the study and practice of leaving, and helping others leave, systems that no longer serve people or the planet, and of building what they can move into instead. It is not adopted by any university or professional body.`,
 
   articles: [
     {
       number: 1,
       title: 'Definition and Scope',
-      content: `Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet.
+      content: `Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. It brings architecture and design, entrepreneurship and philanthropy together: plan a fair way out, then build the better alternative with the people it serves, and find a way to pay for it that keeps it within their reach.
 
 Where reform asks how a system can be improved from within, and collapse studies ask how systems fail, Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It draws on transition studies and on Albert Hirschman's analysis of exit and voice, but its object is narrower: the deliberate departure of people and communities from a system, and the alternatives that make that departure safe.
 
@@ -31,6 +31,21 @@ The scope of Exodology encompasses:
     },
     {
       number: 2,
+      title: 'What Exodologists Do',
+      content: `Exodology is learned by doing. An Exodologist works in three ways at once, and the field asks for all three.
+
+**Design**: Drawing the alternative, from a home to a water system, for the people who will live with it, not for ego or profit. Design follows real demand, checked with research and with the people affected, not the other way around.
+
+**Enterprise**: Working out what it costs, who pays and how it keeps running. A plan with no honest budget and no one willing to fund it is still only an idea.
+
+**Philanthropy**: Keeping what you build within reach of the people who need it most, through volunteer labor, donated or rescued materials, community fundraising and nonprofit ownership where they fit.
+
+The work starts with what people need to live: food, water, energy and shelter. It is done in the open. Plans, numbers and every earlier version are published so anyone can check them, because the trust of people who hold land, money and power is earned through careful stewardship, not asked for. Many alternatives worth building are older, more communal ways of living that were set aside, so Exodology looks back as well as forward. And it is meant to outlast the people doing it, as a legacy the next generation can use and improve.
+
+The first worked case on Projxodus is Riverknoll Renewal, a student proposal to rebuild the low cost RIT apartments that the university plans to close. Its case study is in the Research Hub.`
+    },
+    {
+      number: 3,
       title: 'Core Commitments',
       content: `Exodology commits to:
 
@@ -45,7 +60,7 @@ The scope of Exodology encompasses:
 **Justice**: Paying attention to who is included, who pays the costs, and the concerns of marginalized communities.`
     },
     {
-      number: 3,
+      number: 4,
       title: 'Theoretical Foundations',
       content: `Exodology builds upon insights from:
 • Systems theory and complexity science
@@ -59,7 +74,7 @@ The scope of Exodology encompasses:
 Exodology uses these fields to answer three narrower questions: when to leave a system, how to leave it well, and what to build in its place.`
     },
     {
-      number: 4,
+      number: 5,
       title: 'Methodological Principles',
       content: `Exodological inquiry adheres to the following methodological principles:
 
@@ -76,7 +91,7 @@ Exodology uses these fields to answer three narrower questions: when to leave a 
 **Participation**: Asking the people affected what they know and what they want.`
     },
     {
-      number: 5,
+      number: 6,
       title: 'Ethical Obligations',
       content: `Exodologists accept the following ethical obligations:
 
@@ -93,7 +108,7 @@ Exodology uses these fields to answer three narrower questions: when to leave a 
 **Accountability**: Owning the results of the advice you give.`
     },
     {
-      number: 6,
+      number: 7,
       title: 'Educational Standards',
       content: `Exodology courses aim to teach learners to:
 • Analyze how a system works and where it can be changed
@@ -106,7 +121,7 @@ Exodology uses these fields to answer three narrower questions: when to leave a 
 The Projxodus course certificates (Literacy, Application, Stewardship, and Master once its course is written) show that a learner finished a course on Projxodus. They are not college credit or a professional license.`
     },
     {
-      number: 7,
+      number: 8,
       title: 'Contribution to Knowledge',
       content: `People who study Exodology on Projxodus are asked to:
 • Write up transition cases carefully and cite their sources
@@ -117,7 +132,7 @@ The Projxodus course certificates (Literacy, Application, Stewardship, and Maste
 • Criticize and improve the field's own frameworks`
     },
     {
-      number: 8,
+      number: 9,
       title: 'Governance and Evolution',
       content: `This charter is a draft and will change. It can be revised through:
 • Criticism from readers and scholars
