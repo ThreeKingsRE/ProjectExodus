@@ -21,7 +21,7 @@ export default function RiverknollWalkthroughPrototype() {
     <header className="mx-auto max-w-3xl px-4 pb-4 pt-6 text-center sm:px-8 sm:pt-10">
       <Link href="/community/projects/riverknoll-renewal" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Riverknoll Renewal</Link>
       <h1 className="mt-2 break-words">Riverknoll Renewal</h1>
-      <p className="mt-2 text-sm leading-6 text-[var(--init-mut)] sm:text-base">Motion prototype. Scroll to walk through the site, then open up a home below.</p>
+      <p className="mt-2 text-sm leading-6 text-[var(--init-mut)] sm:text-base">Motion prototype. On the initiative page this sits under the title and cover, and everything already on the page stays below it.</p>
     </header>
     <RiverknollWalkthrough />
     <div className="h-24" />

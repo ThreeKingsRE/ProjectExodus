@@ -15,10 +15,12 @@
  * while the section is on screen, absolute before and after), like InitiativeStickyBar.
  */
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type TouchEvent as ReactTouchEvent } from 'react'
 
 const dir = '/images/riverknoll-renewal'
 const img = (stem: string) => `${dir}/${stem}.webp`
+/** A tiny pre-blurred copy of a walk render, used as a soft wash behind it on tall phone screens. */
+const wash = (src: string) => src.replace(`${dir}/`, `${dir}/bg/`).replace('.webp', '.jpg')
 
 type Scene = {
   src: string
@@ -210,6 +212,8 @@ function ScrollWalk() {
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     draw()
+    // Load every render early so no scene pops in late during a dive.
+    scenes.forEach(scene => { const preload = new Image(); preload.src = scene.src })
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request)
     return () => {
@@ -218,6 +222,11 @@ function ScrollWalk() {
       window.removeEventListener('resize', request)
     }
   }, [count, reduced])
+
+  const skip = () => {
+    const next = document.getElementById('riverknoll-explore')
+    if (next) window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY, behavior: reduced ? 'auto' : 'smooth' })
+  }
 
   const jump = useCallback((i: number) => {
     const node = section.current
@@ -228,7 +237,8 @@ function ScrollWalk() {
   }, [count, reduced])
 
   return (
-    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: `${count * 115}vh` }}>
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: `${count * 95}svh` }}>
+      <style>{walkStyles}</style>
       <div ref={stage} className="absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b]">
         {scenes.map((scene, i) => (
           <div
@@ -238,7 +248,8 @@ function ScrollWalk() {
             style={{ transformOrigin: `${scene.focus[0]}% ${scene.focus[1]}%`, opacity: i === 0 ? 1 : 0 }}
             aria-hidden={i !== active}
           >
-            <img src={scene.src} alt={scene.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" style={{ objectPosition: `${scene.focus[0]}% ${scene.focus[1]}%` }} />
+            <img src={wash(scene.src)} alt="" aria-hidden className="rk-wash absolute inset-0 h-full w-full object-cover" />
+            <img src={scene.src} alt={scene.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" className="rk-shot absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${scene.focus[0]}% ${scene.focus[1]}%` }} />
           </div>
         ))}
 
@@ -247,7 +258,10 @@ function ScrollWalk() {
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between px-5 pt-20 sm:px-10 sm:pt-24">
           <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:text-xs">Walk through Riverknoll</div>
-          <div className="text-[11px] font-semibold tabular-nums tracking-[0.18em] text-white/80 sm:text-xs"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</div>
+          <div className="flex items-center gap-3">
+            <div className="text-[11px] font-semibold tabular-nums tracking-[0.18em] text-white/80 sm:text-xs"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</div>
+            <button type="button" onClick={skip} className="pointer-events-auto min-h-8 rounded-full border border-white/35 bg-black/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur">Skip the walk</button>
+          </div>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
@@ -369,7 +383,7 @@ type View =
   | { level: 'home'; layout: string }
   | { level: 'room'; layout: string; room: string }
 
-type Motion = 'dive' | 'pull' | 'slide' | 'fade'
+type Motion = 'dive' | 'pull' | 'slide' | 'slideback' | 'fade'
 type Shot = { key: string; src: string; alt: string; fit: 'cover' | 'contain'; origin: string }
 
 function roomShot(room: Room, furnished: boolean, origin: string): Shot {
@@ -422,6 +436,24 @@ function Explorer() {
     }
   }
 
+  const step = (direction: number) => {
+    if (view.level !== 'room' || !layout) return
+    const ids = layout.rooms.map(candidate => candidate.id)
+    const at = ids.indexOf(view.room)
+    const next = ids[(at + direction + ids.length) % ids.length]
+    go({ level: 'room', layout: layout.id, room: next }, direction > 0 ? 'slide' : 'slideback')
+  }
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const onTouchStart = (event: ReactTouchEvent) => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }
+  const onTouchEnd = (event: ReactTouchEvent) => {
+    const start = touch.current
+    touch.current = null
+    if (!start) return
+    const dx = event.changedTouches[0].clientX - start.x
+    const dy = event.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1)
+  }
+
   const leaving = previous ? `rk-out-${reduced ? 'fade' : previous.motion}` : ''
   const entering = `rk-in-${reduced ? 'fade' : motion}`
   const spots = view.level === 'site' ? site.spots : view.level === 'home' && layout ? layout.spots : []
@@ -433,7 +465,7 @@ function Explorer() {
   ]
 
   return (
-    <section aria-labelledby="riverknoll-explorer" className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
+    <section id="riverknoll-explore" aria-labelledby="riverknoll-explorer" className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
       <style>{explorerKeyframes}</style>
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -456,20 +488,13 @@ function Explorer() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
-          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#17130f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+          <div>
+          <div className="relative aspect-[3/2] touch-pan-y overflow-hidden rounded-2xl bg-[#17130f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {previous && (
               <img key={`out-${previous.shot.key}`} src={previous.shot.src} alt="" aria-hidden className={`absolute inset-0 h-full w-full ${previous.shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${leaving}`} style={{ transformOrigin: previous.shot.origin }} />
             )}
             <img key={`in-${shot.key}`} src={shot.src} alt={shot.alt} className={`absolute inset-0 h-full w-full ${shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${entering}`} style={{ transformOrigin: origin } as CSSProperties} />
 
-            <nav aria-label="Where you are" className="absolute left-3 top-3 flex flex-wrap items-center gap-1 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-medium backdrop-blur sm:left-4 sm:top-4 sm:text-xs">
-              {crumbs.map((crumb, i) => (
-                <span key={crumb.label + i} className="flex items-center gap-1">
-                  {i > 0 && <span className="text-white/40">/</span>}
-                  {crumb.onClick ? <button type="button" onClick={crumb.onClick} className="text-white/75 underline-offset-2 hover:text-white hover:underline">{crumb.label}</button> : <span className="text-white">{crumb.label}</span>}
-                </span>
-              ))}
-            </nav>
 
             {spots.map(spot => {
               const { layout: toLayout, room: toRoom } = spot
@@ -495,11 +520,6 @@ function Explorer() {
               )
             })}
 
-            {view.level !== 'site' && (
-              <button type="button" onClick={back} className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#1f1b16] shadow hover:bg-white sm:bottom-4 sm:left-4 sm:text-sm">
-                ← {view.level === 'room' ? 'Back to the cutaway' : 'Back to the site'}
-              </button>
-            )}
 
             {note && (
               <div role="status" className="absolute bottom-3 right-3 max-w-[16rem] rounded-xl bg-black/70 p-3 text-xs leading-5 text-white/90 backdrop-blur sm:bottom-4 sm:right-4 sm:text-sm">
@@ -507,6 +527,22 @@ function Explorer() {
                 <button type="button" onClick={() => setNote(null)} className="ml-2 text-white/60 hover:text-white" aria-label="Close note">×</button>
               </div>
             )}
+          </div>
+          <div className="flex min-h-12 flex-wrap items-center gap-3 pt-3">
+              {view.level !== 'site' && (
+              <button type="button" onClick={back} className="min-h-9 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#1f1b16] shadow hover:bg-white sm:text-sm">
+                ← {view.level === 'room' ? 'Back to the cutaway' : 'Back to the site'}
+              </button>
+            )}
+            <nav aria-label="Where you are" className="flex flex-wrap items-center gap-1 text-xs font-medium text-white/70 sm:text-sm">
+              {crumbs.map((crumb, i) => (
+                <span key={crumb.label + i} className="flex items-center gap-1">
+                  {i > 0 && <span className="text-white/40">/</span>}
+                  {crumb.onClick ? <button type="button" onClick={crumb.onClick} className="text-white/75 underline-offset-2 hover:text-white hover:underline">{crumb.label}</button> : <span className="text-white">{crumb.label}</span>}
+                </span>
+              ))}
+            </nav>
+          </div>
           </div>
 
           <aside className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
@@ -539,7 +575,8 @@ function Explorer() {
                       onClick={() => {
                         if (room?.id === candidate.id) return
                         const spot = layout.spots.find(s => s.room === candidate.id)
-                        go({ level: 'room', layout: layout.id, room: candidate.id }, room ? 'slide' : 'dive', spot)
+                        const order = layout.rooms.map(r => r.id)
+                        go({ level: 'room', layout: layout.id, room: candidate.id }, room ? (order.indexOf(candidate.id) < order.indexOf(room.id) ? 'slideback' : 'slide') : 'dive', spot)
                       }}
                       className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${room?.id === candidate.id ? 'border-[#f2a36b] bg-[#f2a36b] text-[#1f1b16]' : 'border-white/20 text-white/80 hover:border-white/60'}`}
                     >
@@ -547,6 +584,7 @@ function Explorer() {
                     </button>
                   ))}
                 </div>
+                {room && <p className="mt-3 text-xs text-white/50">Swipe the picture for the next room.</p>}
                 <div className="mt-4 border-t border-white/10 pt-3">
                   <div className="text-xs text-white/50">Other homes</div>
                   {layouts.filter(candidate => candidate.id !== layout.id).map(candidate => (
@@ -579,8 +617,21 @@ const explorerKeyframes = `
 .rk-in-slide { animation: rk-in-slide 700ms cubic-bezier(.2,.7,.1,1) both }
 .rk-out-slide { animation: rk-out-slide 600ms ease-in both }
 .rk-in-fade { animation: rk-in-fade 500ms ease-out both }
+@keyframes rk-in-slideback { from { opacity: 0; transform: translateX(-14%) scale(1.04) } to { opacity: 1; transform: none } }
+@keyframes rk-out-slideback { from { opacity: 1; transform: none } to { opacity: 0; transform: translateX(14%) scale(0.96) } }
+.rk-in-slideback { animation: rk-in-slideback 700ms cubic-bezier(.2,.7,.1,1) both }
+.rk-out-slideback { animation: rk-out-slideback 600ms ease-in both }
 .rk-out-fade { animation: rk-out-fade 500ms ease-out both }
 .rk-spot { animation: rk-in-fade 500ms 450ms ease-out both }
+`
+
+const walkStyles = `
+.rk-wash { display: none; transform: scale(1.2); filter: brightness(.55) saturate(1.1) }
+/* Tall screens: show the whole render over a soft wash of itself, so nothing is cut off at the sides. */
+@media (max-aspect-ratio: 1/1) {
+  .rk-wash { display: block }
+  .rk-shot { object-fit: contain !important; object-position: 50% 36% !important }
+}
 `
 
 /** Both studies, stacked: the scroll walk first, then the explorer. */
