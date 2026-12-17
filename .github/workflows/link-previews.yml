@@ -8,10 +8,6 @@ name: Link previews
 on:
   schedule:
     - cron: '17 5,17 * * *'
-  # TEMPORARY: lets the first run happen from this branch before it is merged. Remove before merging.
-  push:
-    branches:
-      - claude/link-previews-real-pages
   workflow_dispatch:
     inputs:
       paths:
