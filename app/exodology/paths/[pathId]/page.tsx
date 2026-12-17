@@ -90,7 +90,7 @@ const foundationsPath: ExodologyPath = {
   heroEmoji: '🧭',
   color: 'amber',
   gradient: 'from-amber-500 to-orange-600',
-  overview: 'This foundational path builds your conceptual fluency in Exodology, the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, and energy systems, you will build the systems literacy essential for advanced Exodology practice.',
+  overview: 'This foundational path builds your conceptual fluency in Exodology, the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, energy and housing, you will learn to read a system well enough to know when to fix it, when to leave it and what to build instead.',
   philosophy: 'Before you can design exits, you must understand why people leave, what they leave behind, and what ethical responsibilities departure entails.',
   whatYoullLearn: [
     'Define Exodology and distinguish it from sustainability and collapse studies',
@@ -748,8 +748,8 @@ const appliedPath: ExodologyPath = {
   heroEmoji: '🗺️',
   color: 'teal',
   gradient: 'from-teal-500 to-cyan-600',
-  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
-  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced, through design, building, and supporting communities in transition.',
+  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. You will also work out what your designs cost and who pays for them, with real plans such as the Riverknoll Renewal housing proposal as worked examples. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
+  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced: designing the alternative, finding the money and the people to build it, and supporting communities through the change.',
   whatYoullLearn: [
     'Map system dependencies and identify exit leverage points',
     'Design decentralized food production and distribution systems',
@@ -1268,7 +1268,7 @@ const strategicPath: ExodologyPath = {
   heroEmoji: '🎯',
   color: 'purple',
   gradient: 'from-purple-500 to-indigo-600',
-  overview: 'This advanced path prepares you to guide large scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
+  overview: 'This advanced path prepares you to guide large scale, ethical transitions at the regional, national, and sector levels. You will learn to work with policy and the people who hold power, earn their trust through careful stewardship, address equity and justice concerns, manage risks and backlash, and design exit compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
   philosophy: 'Strategic Exodology is about stewardship, guiding transitions that protect the vulnerable, maintain stability, and create lasting alternatives.',
   whatYoullLearn: [
     'Apply Exodology at regional and national scales',
