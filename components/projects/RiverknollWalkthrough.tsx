@@ -89,6 +89,15 @@ const scenes: Scene[] = [
     focus: [55, 55],
   },
   {
+    src: img('bathroom-tour-detail'),
+    alt: 'Bathroom with a tub and shower curtain, a wood vanity and a mirror, with a bedroom desk seen through the open door',
+    chapter: 'Bathroom',
+    lead: 'A bathroom',
+    accent: 'upstairs.',
+    note: 'Upstairs beside the bedrooms, with a tub and shower. Accessible homes get a curbless shower with grab bars.',
+    focus: [42, 55],
+  },
+  {
     src: img('private-bedroom-tour-detail-20261214'),
     alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed, a bookshelf and a wall lamp',
     chapter: 'Bedroom',
@@ -369,7 +378,7 @@ const layouts: Layout[] = [
   },
 ]
 
-// The walking route through each home, as marker positions in order: in the front door, then through the rooms.
+// The order the tour visits each home's rooms, as marker positions: in the front door, then through the rooms.
 const routes: Record<string, number[]> = { townhouse: [5, 4, 3, 1, 0], flats: [5, 3, 2, 4, 1] }
 const routeSpots = (layout: Layout) => (routes[layout.id] ?? []).map(i => layout.spots[i]).filter(Boolean)
 /** Rooms in walking order, then any the route does not pass. */
@@ -387,7 +396,6 @@ const site: { src: string; alt: string; spots: Spot[] } = {
   spots: [
     { label: 'Townhome rows', x: 47, y: 71, layout: 'townhouse' },
     { label: 'Stacked flats', x: 26, y: 50, layout: 'flats' },
-    { label: 'The Red Barn', x: 15, y: 21, note: 'The Red Barn, a Riverknoll landmark beside Kimball Drive.' },
   ],
 }
 
@@ -575,7 +583,7 @@ function Explorer() {
             <h2 id="riverknoll-explorer" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
               Open up <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>a home.</em>
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Pick a place above, tap a home to look inside, then tap a numbered room to open it, or play the tour along the walking route.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Pick a place above, tap a home to look inside, then tap a numbered room to open it, or play the tour.</p>
           </div>
           {view.level !== 'site' && (
             <div role="group" aria-label="Show furniture" className="flex rounded-full border border-white/20 p-1 text-xs font-semibold sm:text-sm">
@@ -648,12 +656,6 @@ function Explorer() {
             )}
 
 
-            {view.level === 'home' && layout && !compare && routeSpots(layout).length > 0 && (
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-visible">
-                <polyline className="rk-route-base" pathLength={100} points={routeSpots(layout).map(spot => `${spot.x},${spot.y}`).join(' ')} />
-                <polyline className="rk-route-comet" pathLength={100} points={routeSpots(layout).map(spot => `${spot.x},${spot.y}`).join(' ')} />
-              </svg>
-            )}
             {touring && room && <div key={`bar-${room.id}`} className="rk-tourbar pointer-events-none absolute bottom-[calc(5%+4px)] left-[calc(5%+12px)] right-[calc(5%+12px)] z-[3] h-[3px] overflow-hidden rounded bg-white/25" />}
 
             {spots.map(spot => {
@@ -761,13 +763,8 @@ function Explorer() {
 }
 
 const explorerKeyframes = `
-.rk-route-base { fill: none; stroke: rgba(242,163,107,.9); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rk-draw 1.4s .5s ease-out forwards }
-.rk-route-comet { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 4 96; stroke-dashoffset: 100; opacity: 0; animation: rk-comet 3.2s 1.9s linear infinite }
-@keyframes rk-draw { to { stroke-dashoffset: 0 } }
-@keyframes rk-comet { 0% { stroke-dashoffset: 100; opacity: 1 } 90% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
 .rk-tourbar::after { content: ''; position: absolute; inset: 0; background: #f2a36b; transform-origin: left; animation: rk-fill ${TOUR_MS}ms linear both }
 @keyframes rk-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-@media (prefers-reduced-motion: reduce) { .rk-route-base { animation: none; stroke-dashoffset: 0 } .rk-route-comet { display: none } }
 @keyframes rk-in-dive { from { opacity: 0; transform: scale(1.35); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
 @keyframes rk-out-dive { from { opacity: 1; transform: none; filter: none } to { opacity: 0; transform: scale(2.8); filter: blur(8px) } }
 @keyframes rk-in-pull { from { opacity: 0; transform: scale(2.4); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
