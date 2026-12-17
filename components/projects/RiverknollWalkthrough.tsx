@@ -255,7 +255,7 @@ function ScrollWalk() {
             {scenes.map((scene, i) => (
               <div key={scene.src} ref={node => { captions.current[i] = node }} className="absolute inset-x-0 bottom-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }} aria-hidden={i !== active}>
                 <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2a36b] sm:text-xs">{String(i + 1).padStart(2, '0')} · {scene.chapter}</div>
-                <h3 className="text-[2.1rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
+                <h3 className="font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(2rem, 5.2vw, 4rem)', lineHeight: 1.05, color: '#fff' }}>
                   {scene.lead} <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{scene.accent}</em>
                 </h3>
                 <p className="mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">{scene.note}</p>
@@ -439,7 +439,7 @@ function Explorer() {
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2a36b] sm:text-xs">Explore</div>
-            <h2 id="riverknoll-explorer" className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+            <h2 id="riverknoll-explorer" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
               Open up <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>a home.</em>
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Tap the homes to look inside, then tap a room to step into it.</p>
@@ -513,7 +513,7 @@ function Explorer() {
             {view.level === 'site' ? (
               <>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">Riverknoll Renewal</div>
-                <h3 className="mt-2 text-xl font-semibold">Pick a home</h3>
+                <h3 className="mt-2 font-semibold text-white" style={{ fontSize: '1.25rem', lineHeight: 1.3, color: '#fff' }}>Pick a home</h3>
                 <ul className="mt-3 space-y-2">
                   {layouts.map(candidate => (
                     <li key={candidate.id}>
@@ -528,7 +528,7 @@ function Explorer() {
             ) : layout && (
               <>
                 <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">{layout.tag}</div>
-                <h3 className="mt-2 text-xl font-semibold">{room ? room.label : layout.name}</h3>
+                <h3 className="mt-2 font-semibold text-white" style={{ fontSize: '1.25rem', lineHeight: 1.3, color: '#fff' }}>{room ? room.label : layout.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-white/70">{room ? room.alt + '.' : layout.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {layout.rooms.map(candidate => (
