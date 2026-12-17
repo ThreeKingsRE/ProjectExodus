@@ -1,0 +1,103 @@
+name: Link previews
+
+# Takes a screenshot of every public page of projxodus.com, so a shared link
+# (iMessage, Slack, Facebook, X ...) previews the page it opens instead of a
+# generic card. Pictures go to the `link-previews` branch, which never deploys;
+# each page's opengraph-image route reads its own picture from there.
+# Runs on GitHub's machines twice a day; run it by hand after a big change.
+on:
+  schedule:
+    - cron: '17 5,17 * * *'
+  # TEMPORARY: lets the first run happen from this branch before it is merged. Remove before merging.
+  push:
+    branches:
+      - claude/link-previews-real-pages
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Only these pages, comma-separated (e.g. /community,/learn). Empty = the whole site.'
+        required: false
+        default: ''
+
+concurrency:
+  group: link-previews
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Get the Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      # A run for a few pages keeps everyone else's pictures
+      - name: Start from the current pictures
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.paths != '' }}
+        run: |
+          if git fetch --depth=1 origin link-previews; then
+            mkdir -p "$RUNNER_TEMP/out"
+            git --work-tree="$RUNNER_TEMP/out" checkout FETCH_HEAD -- shots manifest.json || true
+            git reset -q
+          fi
+
+      - name: Take the screenshots
+        env:
+          ONLY_PATHS: ${{ inputs.paths }}
+        run: npx tsx scripts/link-previews/capture.ts "$RUNNER_TEMP/new"
+
+      - name: Publish them to the link-previews branch
+        env:
+          ONLY_PATHS: ${{ inputs.paths }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          mkdir -p "$OUT/shots"
+          if [ -n "$ONLY_PATHS" ] && [ -f "$OUT/manifest.json" ]; then
+            cp "$RUNNER_TEMP"/new/shots/* "$OUT/shots/"
+            node -e '
+              const fs = require("fs");
+              const [a, b, out] = process.argv.slice(1);
+              const old = JSON.parse(fs.readFileSync(a, "utf8")), cur = JSON.parse(fs.readFileSync(b, "utf8"));
+              fs.writeFileSync(out, JSON.stringify({ site: cur.site, pages: { ...old.pages, ...cur.pages } }, null, 2));
+            ' "$OUT/manifest.json" "$RUNNER_TEMP/new/manifest.json" "$OUT/manifest.json"
+          else
+            rm -rf "$OUT" && cp -r "$RUNNER_TEMP/new" "$OUT"
+          fi
+          # Never deploy this branch (to either Vercel project linked to the repo)
+          echo '{ "git": { "deploymentEnabled": false } }' > "$OUT/vercel.json"
+          printf '# Link-preview screenshots\n\nWritten by .github/workflows/link-previews.yml. Do not edit by hand.\n' > "$OUT/README.md"
+          cd "$OUT"
+          git init -q -b link-previews
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Link-preview screenshots $(date -u +%Y-%m-%dT%H:%MZ)"
+          # One commit, replaced each run, so old pictures don't pile up in the repo
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" link-previews
