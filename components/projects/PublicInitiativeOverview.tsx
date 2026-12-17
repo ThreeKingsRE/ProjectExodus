@@ -14,6 +14,7 @@ import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
+import { RiverknollWalkthrough } from './RiverknollWalkthrough'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
@@ -70,6 +71,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const latest = previews.filter(item => item.current)
   const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
   const hasCover = Boolean(coverImage)
+  // Prototype motion study: preview deployments and local dev only, never the live site.
+  const showWalkthrough = project.slug === 'riverknoll-renewal' && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
   const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
@@ -107,6 +110,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </figure>}
       </div>
     </header>
+    {showWalkthrough && <RiverknollWalkthrough />}
     <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
       {(latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">

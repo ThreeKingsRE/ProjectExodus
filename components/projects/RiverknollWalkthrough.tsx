@@ -1,0 +1,595 @@
+'use client'
+
+/* eslint-disable @next/next/no-img-element -- full-bleed scenes are layered and transformed by hand */
+
+/**
+ * PROTOTYPE (preview deployments only, not on the live site until Stef approves).
+ *
+ * Two motion studies for the Riverknoll renders:
+ * 1. "Walk through Riverknoll": a pinned, full-screen stage. Scrolling pushes the camera slowly
+ *    into each render, then dives through it into the next one while a serif caption rises in.
+ * 2. "Open up a home": start above the site, tap the homes to dive into a cutaway, then tap a
+ *    room to dive into that room. Back pulls the camera out to where you came in.
+ *
+ * The site's hidden page overflow breaks CSS "sticky", so the stage is pinned by hand (fixed
+ * while the section is on screen, absolute before and after), like InitiativeStickyBar.
+ */
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+
+const dir = '/images/riverknoll-renewal'
+const img = (stem: string) => `${dir}/${stem}.webp`
+
+type Scene = {
+  src: string
+  alt: string
+  chapter: string
+  lead: string
+  accent: string
+  note: string
+  /** Where the camera pushes toward, in percent of the picture. */
+  focus: [number, number]
+}
+
+const scenes: Scene[] = [
+  {
+    src: img('courtyard-site-plan-tour-20261214'),
+    alt: 'Oblique golden-hour view of proposed Riverknoll rowhomes, the Red Barn, Kimball Drive, parking and surrounding RIT campus',
+    chapter: 'The site',
+    lead: 'Riverknoll,',
+    accent: 'from above.',
+    note: 'Proposed townhome rows beside the Red Barn and Kimball Drive, on the RIT campus.',
+    focus: [44, 62],
+  },
+  {
+    src: img('courtyard-patio-cover-detail-20261214'),
+    alt: 'Riverknoll townhomes and courtyard gardens',
+    chapter: 'The courtyard',
+    lead: 'Homes that',
+    accent: 'face each other.',
+    note: 'Back patios open onto a shared courtyard with farm boxes, paths and gardens.',
+    focus: [52, 62],
+  },
+  {
+    src: img('courtyard-rain-garden-tour-detail-20261214'),
+    alt: 'Rear townhome patios beside raised farm boxes and four planted rain gardens that feed a shared courtyard pond',
+    chapter: 'Rain gardens',
+    lead: 'Rain finds',
+    accent: 'a garden.',
+    note: 'Rain runs from the roofs into planted gardens. The pond is on hold and is not in the current cost estimate.',
+    focus: [50, 72],
+  },
+  {
+    src: img('accessible-front-door-tour-detail-20261214'),
+    alt: 'Two students on a concrete walk, one walking and one using a wheelchair, approaching a step-free dark front door under a small metal awning on an orange townhouse',
+    chapter: 'Arrival',
+    lead: 'A front door',
+    accent: 'with no steps.',
+    note: 'Roll or walk right up to the door at grade.',
+    focus: [70, 52],
+  },
+  {
+    src: img('townhouse-cutaway-furnished-tour-20261214'),
+    alt: 'Section through an attached townhouse row showing the shared walls, separate stairs, and furnished central two-bedroom home',
+    chapter: 'Inside the row',
+    lead: 'Open',
+    accent: 'the walls.',
+    note: 'Attached homes share their walls. Each has its own stair and two private bedrooms upstairs.',
+    focus: [58, 62],
+  },
+  {
+    src: img('townhouse-kitchen-living-furnished-tour-20261214'),
+    alt: 'Townhouse living room with a sofa and dining table beside a dark walnut kitchen with a built-in dishwasher',
+    chapter: 'Kitchen and living',
+    lead: 'A kitchen',
+    accent: 'to share.',
+    note: 'Dark walnut cabinets, a built-in dishwasher and room at the table.',
+    focus: [55, 55],
+  },
+  {
+    src: img('private-bedroom-tour-detail-20261214'),
+    alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed, a bookshelf and a wall lamp',
+    chapter: 'Bedroom',
+    lead: 'A room',
+    accent: 'of your own.',
+    note: 'A private bedroom, lit warm for an evening of study.',
+    focus: [38, 50],
+  },
+  {
+    src: img('foodshare-community-kitchen-tour-detail-20261214'),
+    alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter',
+    chapter: 'FoodShare West',
+    lead: 'The pantry',
+    accent: 'that stays.',
+    note: 'FoodShare West keeps serving the community, with a pantry and a community kitchen.',
+    focus: [50, 55],
+  },
+]
+
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+const smooth = (edge0: number, edge1: number, value: number) => {
+  const t = clamp((value - edge0) / (edge1 - edge0))
+  return t * t * (3 - 2 * t)
+}
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return reduced
+}
+
+/* ------------------------------------------------------------------ */
+/* 1. Walk through Riverknoll (scroll-driven)                          */
+/* ------------------------------------------------------------------ */
+
+function ScrollWalk() {
+  const section = useRef<HTMLElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const layers = useRef<(HTMLDivElement | null)[]>([])
+  const captions = useRef<(HTMLDivElement | null)[]>([])
+  const bar = useRef<HTMLDivElement>(null)
+  const counter = useRef<HTMLSpanElement>(null)
+  const hint = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const reduced = useReducedMotion()
+  const count = scenes.length
+
+  useEffect(() => {
+    let frame = 0
+    let lastActive = -1
+    const draw = () => {
+      frame = 0
+      const node = section.current
+      const pinned = stage.current
+      if (!node || !pinned) return
+      const viewport = window.innerHeight
+      const rect = node.getBoundingClientRect()
+      const travel = Math.max(1, rect.height - viewport)
+
+      // Pin the stage by hand: fixed while the section fills the screen.
+      pinned.style.height = `${viewport}px`
+      if (rect.top > 0) {
+        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px', width: '100%' })
+      } else if (rect.bottom < viewport) {
+        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px', width: '100%' })
+      } else {
+        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px`, width: `${rect.width}px` })
+      }
+
+      // Overall progress through the scenes, 0 to count - 1.
+      const raw = clamp(-rect.top / travel) * (count - 1)
+      const index = Math.min(count - 1, Math.floor(raw))
+      const local = raw - index
+      // Hold each scene for the first part of its stretch, then dive into the next.
+      const dive = index === count - 1 ? 0 : smooth(0.5, 1, local)
+
+      layers.current.forEach((layer, i) => {
+        if (!layer) return
+        let opacity = 0
+        let scale = 1
+        let blur = 0
+        if (i === index) {
+          opacity = 1 - dive
+          scale = reduced ? 1 : 1.04 + 0.06 * local + 0.9 * dive * dive
+          blur = reduced ? 0 : dive * 6
+        } else if (i === index + 1) {
+          opacity = dive
+          scale = reduced ? 1 : 1.22 - 0.18 * dive
+          blur = reduced ? 0 : (1 - dive) * 8
+        }
+        layer.style.opacity = opacity.toFixed(3)
+        layer.style.visibility = opacity > 0.001 ? 'visible' : 'hidden'
+        layer.style.transform = `scale(${scale.toFixed(4)})`
+        layer.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'
+      })
+
+      captions.current.forEach((caption, i) => {
+        if (!caption) return
+        const presence = i === index ? 1 - dive : i === index + 1 ? dive : 0
+        const shown = smooth(0.35, 1, presence)
+        caption.style.opacity = shown.toFixed(3)
+        caption.style.transform = `translateY(${((1 - shown) * (i === index ? -18 : 28)).toFixed(1)}px)`
+        caption.style.filter = shown < 0.98 ? `blur(${((1 - shown) * 6).toFixed(2)}px)` : 'none'
+        caption.style.visibility = shown > 0.001 ? 'visible' : 'hidden'
+      })
+
+      if (bar.current) bar.current.style.transform = `scaleX(${(raw / (count - 1)).toFixed(4)})`
+      const current = dive > 0.5 ? index + 1 : index
+      if (counter.current) counter.current.textContent = String(current + 1).padStart(2, '0')
+      if (hint.current) hint.current.style.opacity = String(1 - smooth(0, 0.25, raw))
+      if (current !== lastActive) {
+        lastActive = current
+        setActive(current)
+      }
+    }
+    const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
+    draw()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+    }
+  }, [count, reduced])
+
+  const jump = useCallback((i: number) => {
+    const node = section.current
+    if (!node) return
+    const travel = node.offsetHeight - window.innerHeight
+    const top = node.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior: reduced ? 'auto' : 'smooth' })
+  }, [count, reduced])
+
+  return (
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: `${count * 115}vh` }}>
+      <div ref={stage} className="absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b]">
+        {scenes.map((scene, i) => (
+          <div
+            key={scene.src}
+            ref={node => { layers.current[i] = node }}
+            className="absolute inset-0 will-change-transform"
+            style={{ transformOrigin: `${scene.focus[0]}% ${scene.focus[1]}%`, opacity: i === 0 ? 1 : 0 }}
+            aria-hidden={i !== active}
+          >
+            <img src={scene.src} alt={scene.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" style={{ objectPosition: `${scene.focus[0]}% ${scene.focus[1]}%` }} />
+          </div>
+        ))}
+
+        {/* Shade so the caption reads on any render. */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,8,6,0.82)_0%,rgba(10,8,6,0.35)_38%,rgba(10,8,6,0)_62%),linear-gradient(to_bottom,rgba(10,8,6,0.55)_0%,rgba(10,8,6,0)_22%)]" />
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between px-5 pt-20 sm:px-10 sm:pt-24">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:text-xs">Walk through Riverknoll</div>
+          <div className="text-[11px] font-semibold tabular-nums tracking-[0.18em] text-white/80 sm:text-xs"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
+          <div className="relative min-h-[9.5rem] max-w-2xl sm:min-h-[11rem]">
+            {scenes.map((scene, i) => (
+              <div key={scene.src} ref={node => { captions.current[i] = node }} className="absolute inset-x-0 bottom-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }} aria-hidden={i !== active}>
+                <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2a36b] sm:text-xs">{String(i + 1).padStart(2, '0')} · {scene.chapter}</div>
+                <h3 className="text-[2.1rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
+                  {scene.lead} <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{scene.accent}</em>
+                </h3>
+                <p className="mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">{scene.note}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 h-px w-full max-w-2xl bg-white/20">
+            <div ref={bar} className="h-px origin-left bg-[#f2a36b]" style={{ transform: 'scaleX(0)' }} />
+          </div>
+        </div>
+
+        <nav aria-label="Scenes" className="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-2.5 sm:flex">
+          {scenes.map((scene, i) => (
+            <button
+              key={scene.src}
+              type="button"
+              onClick={() => jump(i)}
+              aria-label={`Go to ${scene.chapter}`}
+              aria-current={i === active ? 'step' : undefined}
+              className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#f2a36b]' : 'w-2 bg-white/45 hover:bg-white/80'}`}
+            />
+          ))}
+        </nav>
+
+        <div ref={hint} className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/70">Scroll</div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Open up a home (tap to dive in, back to pull out)                */
+/* ------------------------------------------------------------------ */
+
+type Room = { id: string; label: string; furnished: string; unfurnished?: string; alt: string }
+type Spot = { label: string; x: number; y: number; room?: string; layout?: string; note?: string }
+type Layout = {
+  id: string
+  name: string
+  tag: string
+  summary: string
+  furnished: string
+  unfurnished: string
+  alt: string
+  spots: Spot[]
+  rooms: Room[]
+}
+
+const rooms: Record<string, Room> = {
+  kitchen: { id: 'kitchen', label: 'Kitchen and living', furnished: img('townhouse-kitchen-living-furnished-tour-20261214'), unfurnished: img('townhouse-kitchen-living-unfurnished-tour-20261214'), alt: 'Townhouse living room beside a dark walnut kitchen with a built-in dishwasher' },
+  accessibleKitchen: { id: 'accessibleKitchen', label: 'Kitchen and living', furnished: img('accessible-furnished-interior-tour-detail-20261214'), alt: 'Open kitchen and living room with a roll-under counter section and a sofa' },
+  bedroom: { id: 'bedroom', label: 'Bedroom', furnished: img('private-bedroom-tour-detail-20261214'), alt: 'Private bedroom with a desk by the window, a single bed and a bookshelf' },
+  bathroom: { id: 'bathroom', label: 'Bathroom', furnished: img('bathroom-tour-detail'), alt: 'Bathroom with a tub and shower curtain, a wood vanity and a mirror' },
+  accessibleBathroom: { id: 'accessibleBathroom', label: 'Accessible bathroom', furnished: img('accessible-bathroom-large-shower-tour-detail-20261214'), alt: 'Bathroom with a wall-mounted sink and a wide curbless shower with grab bars and a folding seat' },
+  door: { id: 'door', label: 'Front door', furnished: img('accessible-front-door-tour-detail-20261214'), alt: 'Step-free dark front door under a small metal awning on an orange townhouse' },
+}
+
+const layouts: Layout[] = [
+  {
+    id: 'townhouse',
+    name: 'Attached townhouse',
+    tag: 'Two private bedrooms',
+    summary: 'Homes in a row share their side walls. Each has its own front door and stair, a kitchen and living room below, and two bedrooms and a bathroom above.',
+    furnished: img('townhouse-cutaway-furnished-tour-20261214'),
+    unfurnished: img('townhouse-cutaway-unfurnished-tour-20261214'),
+    alt: 'Section through attached townhouses with separate stairs beside their shared walls and two private bedrooms in the central unit',
+    spots: [
+      { label: 'Bedroom', x: 29, y: 36, room: 'bedroom' },
+      { label: 'Bathroom', x: 49, y: 31, room: 'bathroom' },
+      { label: 'Bedroom', x: 69, y: 36, room: 'bedroom' },
+      { label: 'Kitchen', x: 58, y: 62, room: 'kitchen' },
+      { label: 'Living room', x: 67, y: 81, room: 'kitchen' },
+      { label: 'Front door', x: 25, y: 80, room: 'door' },
+      { label: 'Shared wall', x: 79, y: 52, note: 'The wall between two homes. Shared walls are built for fire safety.' },
+    ],
+    rooms: [rooms.kitchen, rooms.bedroom, rooms.bathroom, rooms.door],
+  },
+  {
+    id: 'flats',
+    name: 'Stacked one-bedroom flats',
+    tag: 'One bedroom each',
+    summary: 'Two flats, one above the other, each with its own entrance and electric kitchen. An indoor stair leads to the upper flat.',
+    furnished: img('option-one-bedroom-furnished-tour-detail-20261214'),
+    unfurnished: img('option-one-bedroom-unfurnished-tour-detail-20261214'),
+    alt: 'Cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
+    spots: [
+      { label: 'Bedroom', x: 19, y: 33, room: 'bedroom' },
+      { label: 'Bathroom', x: 37, y: 28, room: 'bathroom' },
+      { label: 'Kitchen', x: 40, y: 64, room: 'accessibleKitchen' },
+      { label: 'Living room', x: 18, y: 66, room: 'accessibleKitchen' },
+      { label: 'Bedroom', x: 59, y: 67, room: 'bedroom' },
+      { label: 'Front door', x: 11, y: 80, room: 'door' },
+      { label: 'Stair to the upper flat', x: 83, y: 58, note: 'The upper flat has its own entrance and an indoor stair.' },
+    ],
+    rooms: [rooms.accessibleKitchen, rooms.bedroom, rooms.bathroom, rooms.accessibleBathroom, rooms.door],
+  },
+]
+
+const site: { src: string; alt: string; spots: Spot[] } = {
+  src: img('courtyard-site-plan-tour-20261214'),
+  alt: 'Oblique golden-hour view of proposed Riverknoll rowhomes, the Red Barn, Kimball Drive, parking and surrounding RIT campus',
+  spots: [
+    { label: 'Townhome rows', x: 47, y: 71, layout: 'townhouse' },
+    { label: 'Stacked flats', x: 26, y: 50, layout: 'flats' },
+    { label: 'The Red Barn', x: 15, y: 21, note: 'The Red Barn, a Riverknoll landmark beside Kimball Drive.' },
+  ],
+}
+
+type View =
+  | { level: 'site' }
+  | { level: 'home'; layout: string }
+  | { level: 'room'; layout: string; room: string }
+
+type Motion = 'dive' | 'pull' | 'slide' | 'fade'
+type Shot = { key: string; src: string; alt: string; fit: 'cover' | 'contain'; origin: string }
+
+function roomShot(room: Room, furnished: boolean, origin: string): Shot {
+  const bare = !furnished && room.unfurnished
+  return { key: `${room.id}-${bare ? 'u' : 'f'}`, src: bare ? room.unfurnished! : room.furnished, alt: room.alt, fit: 'cover', origin }
+}
+
+function Explorer() {
+  const [view, setView] = useState<View>({ level: 'site' })
+  const [furnished, setFurnished] = useState(true)
+  const [note, setNote] = useState<string | null>(null)
+  const [previous, setPrevious] = useState<{ shot: Shot; motion: Motion } | null>(null)
+  const [motion, setMotion] = useState<Motion>('fade')
+  const [origin, setOrigin] = useState('50% 50%')
+  const reduced = useReducedMotion()
+  const timer = useRef<number>(0)
+
+  const layout = view.level === 'site' ? null : layouts.find(candidate => candidate.id === view.layout) ?? layouts[0]
+  const room = view.level === 'room' && layout ? layout.rooms.find(candidate => candidate.id === view.room) ?? layout.rooms[0] : null
+
+  const shot: Shot = view.level === 'site'
+    ? { key: 'site', src: site.src, alt: site.alt, fit: 'cover', origin }
+    : view.level === 'home' && layout
+      ? { key: `${layout.id}-${furnished}`, src: furnished ? layout.furnished : layout.unfurnished, alt: layout.alt, fit: 'contain', origin }
+      : roomShot(room ?? layouts[0].rooms[0], furnished, origin)
+
+  const current = useRef(shot)
+  current.current = shot
+
+  const go = useCallback((next: View, how: Motion, at?: { x: number; y: number }) => {
+    const point = at ? `${at.x}% ${at.y}%` : '50% 50%'
+    setPrevious({ shot: { ...current.current, origin: point }, motion: how })
+    setOrigin(point)
+    setMotion(how)
+    setNote(null)
+    setView(next)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setPrevious(null), 1000)
+  }, [])
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const back = () => {
+    if (view.level === 'room') {
+      const spot = layout?.spots.find(candidate => candidate.room === view.room)
+      go({ level: 'home', layout: view.layout }, 'pull', spot)
+    } else if (view.level === 'home') {
+      const spot = site.spots.find(candidate => candidate.layout === view.layout)
+      go({ level: 'site' }, 'pull', spot)
+    }
+  }
+
+  const leaving = previous ? `rk-out-${reduced ? 'fade' : previous.motion}` : ''
+  const entering = `rk-in-${reduced ? 'fade' : motion}`
+  const spots = view.level === 'site' ? site.spots : view.level === 'home' && layout ? layout.spots : []
+
+  const crumbs = [
+    { label: 'Riverknoll', onClick: view.level === 'site' ? undefined : () => go({ level: 'site' }, 'pull', site.spots.find(candidate => candidate.layout === layout?.id)) },
+    ...(layout ? [{ label: layout.name, onClick: view.level === 'room' ? back : undefined }] : []),
+    ...(room ? [{ label: room.label, onClick: undefined }] : []),
+  ]
+
+  return (
+    <section aria-labelledby="riverknoll-explorer" className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
+      <style>{explorerKeyframes}</style>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2a36b] sm:text-xs">Explore</div>
+            <h2 id="riverknoll-explorer" className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+              Open up <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>a home.</em>
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Tap the homes to look inside, then tap a room to step into it.</p>
+          </div>
+          {view.level !== 'site' && (
+            <div role="group" aria-label="Show furniture" className="flex rounded-full border border-white/20 p-1 text-xs font-semibold sm:text-sm">
+              {[true, false].map(value => (
+                <button key={String(value)} type="button" aria-pressed={furnished === value} onClick={() => { if (furnished !== value) { go(view, 'fade'); setFurnished(value) } }} className={`rounded-full px-3 py-1.5 transition ${furnished === value ? 'bg-white text-[#1f1b16]' : 'text-white/75 hover:text-white'}`}>
+                  {value ? 'Furnished' : 'Unfurnished'}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#17130f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]">
+            {previous && (
+              <img key={`out-${previous.shot.key}`} src={previous.shot.src} alt="" aria-hidden className={`absolute inset-0 h-full w-full ${previous.shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${leaving}`} style={{ transformOrigin: previous.shot.origin }} />
+            )}
+            <img key={`in-${shot.key}`} src={shot.src} alt={shot.alt} className={`absolute inset-0 h-full w-full ${shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${entering}`} style={{ transformOrigin: origin } as CSSProperties} />
+
+            <nav aria-label="Where you are" className="absolute left-3 top-3 flex flex-wrap items-center gap-1 rounded-full bg-black/45 px-3 py-1.5 text-[11px] font-medium backdrop-blur sm:left-4 sm:top-4 sm:text-xs">
+              {crumbs.map((crumb, i) => (
+                <span key={crumb.label + i} className="flex items-center gap-1">
+                  {i > 0 && <span className="text-white/40">/</span>}
+                  {crumb.onClick ? <button type="button" onClick={crumb.onClick} className="text-white/75 underline-offset-2 hover:text-white hover:underline">{crumb.label}</button> : <span className="text-white">{crumb.label}</span>}
+                </span>
+              ))}
+            </nav>
+
+            {spots.map(spot => {
+              const { layout: toLayout, room: toRoom } = spot
+              const open = toLayout
+                ? () => go({ level: 'home', layout: toLayout }, 'dive', spot)
+                : toRoom && layout
+                  ? () => go({ level: 'room', layout: layout.id, room: toRoom }, 'dive', spot)
+                  : () => setNote(spot.note ?? null)
+              return (
+                <button
+                  key={`${view.level}-${spot.label}-${spot.x}`}
+                  type="button"
+                  onClick={open}
+                  className="rk-spot group absolute -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                >
+                  <span className="relative flex h-4 w-4 items-center justify-center">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-[#f2a36b]/70 motion-reduce:hidden" />
+                    <span className="relative h-3 w-3 rounded-full border-2 border-white bg-[#b8500c] shadow" />
+                  </span>
+                  <span className="pointer-events-none absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white opacity-90 backdrop-blur transition group-hover:bg-[#b8500c] group-focus-visible:bg-[#b8500c] sm:text-xs">{spot.label}</span>
+                </button>
+              )
+            })}
+
+            {view.level !== 'site' && (
+              <button type="button" onClick={back} className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#1f1b16] shadow hover:bg-white sm:bottom-4 sm:left-4 sm:text-sm">
+                ← {view.level === 'room' ? 'Back to the cutaway' : 'Back to the site'}
+              </button>
+            )}
+
+            {note && (
+              <div role="status" className="absolute bottom-3 right-3 max-w-[16rem] rounded-xl bg-black/70 p-3 text-xs leading-5 text-white/90 backdrop-blur sm:bottom-4 sm:right-4 sm:text-sm">
+                {note}
+                <button type="button" onClick={() => setNote(null)} className="ml-2 text-white/60 hover:text-white" aria-label="Close note">×</button>
+              </div>
+            )}
+          </div>
+
+          <aside className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            {view.level === 'site' ? (
+              <>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">Riverknoll Renewal</div>
+                <h3 className="mt-2 text-xl font-semibold">Pick a home</h3>
+                <ul className="mt-3 space-y-2">
+                  {layouts.map(candidate => (
+                    <li key={candidate.id}>
+                      <button type="button" onClick={() => go({ level: 'home', layout: candidate.id }, 'dive', site.spots.find(spot => spot.layout === candidate.id))} className="flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 px-3 py-2.5 text-left text-sm transition hover:border-[#f2a36b]">
+                        <span><span className="block font-semibold">{candidate.name}</span><span className="block text-xs text-white/60">{candidate.tag}</span></span>
+                        <span aria-hidden className="text-[#f2a36b]">→</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ) : layout && (
+              <>
+                <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">{layout.tag}</div>
+                <h3 className="mt-2 text-xl font-semibold">{room ? room.label : layout.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-white/70">{room ? room.alt + '.' : layout.summary}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {layout.rooms.map(candidate => (
+                    <button
+                      key={candidate.id}
+                      type="button"
+                      aria-pressed={room?.id === candidate.id}
+                      onClick={() => {
+                        if (room?.id === candidate.id) return
+                        const spot = layout.spots.find(s => s.room === candidate.id)
+                        go({ level: 'room', layout: layout.id, room: candidate.id }, room ? 'slide' : 'dive', spot)
+                      }}
+                      className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${room?.id === candidate.id ? 'border-[#f2a36b] bg-[#f2a36b] text-[#1f1b16]' : 'border-white/20 text-white/80 hover:border-white/60'}`}
+                    >
+                      {candidate.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 border-t border-white/10 pt-3">
+                  <div className="text-xs text-white/50">Other homes</div>
+                  {layouts.filter(candidate => candidate.id !== layout.id).map(candidate => (
+                    <button key={candidate.id} type="button" onClick={() => go({ level: 'home', layout: candidate.id }, 'slide')} className="mt-1 text-sm font-semibold text-[#f2a36b] hover:underline">{candidate.name} →</button>
+                  ))}
+                </div>
+              </>
+            )}
+          </aside>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-white/50">AI-generated concept illustrations.</p>
+      </div>
+    </section>
+  )
+}
+
+const explorerKeyframes = `
+@keyframes rk-in-dive { from { opacity: 0; transform: scale(1.35); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes rk-out-dive { from { opacity: 1; transform: none; filter: none } to { opacity: 0; transform: scale(2.8); filter: blur(8px) } }
+@keyframes rk-in-pull { from { opacity: 0; transform: scale(2.4); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes rk-out-pull { from { opacity: 1; transform: none; filter: none } to { opacity: 0; transform: scale(0.82); filter: blur(6px) } }
+@keyframes rk-in-slide { from { opacity: 0; transform: translateX(14%) scale(1.04) } to { opacity: 1; transform: none } }
+@keyframes rk-out-slide { from { opacity: 1; transform: none } to { opacity: 0; transform: translateX(-14%) scale(0.96) } }
+@keyframes rk-in-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rk-out-fade { from { opacity: 1 } to { opacity: 0 } }
+.rk-in-dive { animation: rk-in-dive 900ms cubic-bezier(.2,.7,.1,1) both }
+.rk-out-dive { animation: rk-out-dive 750ms cubic-bezier(.55,0,.8,.3) both }
+.rk-in-pull { animation: rk-in-pull 850ms cubic-bezier(.2,.7,.1,1) both }
+.rk-out-pull { animation: rk-out-pull 700ms ease-in both }
+.rk-in-slide { animation: rk-in-slide 700ms cubic-bezier(.2,.7,.1,1) both }
+.rk-out-slide { animation: rk-out-slide 600ms ease-in both }
+.rk-in-fade { animation: rk-in-fade 500ms ease-out both }
+.rk-out-fade { animation: rk-out-fade 500ms ease-out both }
+.rk-spot { animation: rk-in-fade 500ms 450ms ease-out both }
+`
+
+/** Both studies, stacked: the scroll walk first, then the explorer. */
+export function RiverknollWalkthrough() {
+  return (
+    <div className="relative bg-[#0f0d0b]">
+      <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 rounded-full bg-[#b8500c] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow">Prototype · preview only</div>
+      <ScrollWalk />
+      <Explorer />
+    </div>
+  )
+}
