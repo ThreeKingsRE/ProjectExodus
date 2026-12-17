@@ -385,15 +385,19 @@ type View =
   | { level: 'room'; layout: string; room: string }
 
 type Motion = 'dive' | 'pull' | 'slide' | 'slideback' | 'fade'
-type Shot = { key: string; src: string; alt: string; fit: 'cover' | 'contain'; origin: string }
+type Shot = { key: string; src: string; alt: string; fit: 'cover' | 'contain'; origin: string; pop?: boolean }
 type Show = 'furnished' | 'unfurnished' | 'compare'
 
 /** The site's existing small copy of a render, used for the room cards. */
 const thumb = (src: string) => src.replace(/\.webp$/, '-small.webp')
+/** Room numbers follow the room order of each home: 01, 02, ... */
+const numberOf = (layout: Layout, id: string) => String(layout.rooms.findIndex(candidate => candidate.id === id) + 1).padStart(2, '0')
+/** A room opens as a card inset over a blurred copy of its cutaway. */
+const popBox = 'inset-[5%] h-[90%] w-[90%] rounded-xl'
 
 function roomShot(room: Room, furnished: boolean, origin: string): Shot {
   const bare = !furnished && room.unfurnished
-  return { key: `${room.id}-${bare ? 'u' : 'f'}`, src: bare ? room.unfurnished! : room.furnished, alt: room.alt, fit: 'cover', origin }
+  return { key: `${room.id}-${bare ? 'u' : 'f'}`, src: bare ? room.unfurnished! : room.furnished, alt: room.alt, fit: 'cover', origin, pop: true }
 }
 
 function Explorer() {
@@ -419,7 +423,7 @@ function Explorer() {
   const show: Show = compare ? 'compare' : furnished ? 'furnished' : 'unfurnished'
 
   const shot: Shot = compare && pair
-    ? { key: `${view.level}-${room?.id ?? layout?.id}-cmp`, src: pair.unfurnished, alt: `${pair.alt}, unfurnished`, fit: pair.fit, origin }
+    ? { key: `${view.level}-${room?.id ?? layout?.id}-cmp`, src: pair.unfurnished, alt: `${pair.alt}, unfurnished`, fit: pair.fit, origin, pop: !!room }
     : view.level === 'site'
     ? { key: 'site', src: site.src, alt: site.alt, fit: 'cover', origin }
     : view.level === 'home' && layout
@@ -484,6 +488,23 @@ function Explorer() {
     setSplit(Math.min(100, Math.max(0, ((event.clientX - box.left) / box.width) * 100)))
   }
 
+  useEffect(() => {
+    if (view.level !== 'room') return
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') back() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+
+  const tabs = [{ id: 'site', label: 'Site' }, ...layouts.map(candidate => ({ id: candidate.id, label: candidate.id === 'townhouse' ? 'Townhouse' : 'Flats' }))]
+  const here = view.level === 'site' ? 'site' : view.layout
+  const openTab = (id: string) => {
+    if (id === 'site') { if (view.level !== 'site') go({ level: 'site' }, 'pull', site.spots.find(spot => spot.layout === layout?.id)); return }
+    if (view.level === 'site') { go({ level: 'home', layout: id }, 'dive', site.spots.find(spot => spot.layout === id)); return }
+    if (id === view.layout) { if (view.level === 'room') back(); return }
+    const order = layouts.map(candidate => candidate.id)
+    go({ level: 'home', layout: id }, order.indexOf(id) < order.indexOf(view.layout) ? 'slideback' : 'slide')
+  }
+
   const cards = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const card = cards.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
@@ -494,11 +515,6 @@ function Explorer() {
   const entering = `rk-in-${reduced ? 'fade' : motion}`
   const spots = view.level === 'site' ? site.spots : view.level === 'home' && layout ? layout.spots : []
 
-  const crumbs = [
-    { label: 'Riverknoll', onClick: view.level === 'site' ? undefined : () => go({ level: 'site' }, 'pull', site.spots.find(candidate => candidate.layout === layout?.id)) },
-    ...(layout ? [{ label: layout.name, onClick: view.level === 'room' ? back : undefined }] : []),
-    ...(room ? [{ label: room.label, onClick: undefined }] : []),
-  ]
 
   return (
     <section id="riverknoll-explore" aria-labelledby="riverknoll-explorer" className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
@@ -510,7 +526,7 @@ function Explorer() {
             <h2 id="riverknoll-explorer" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
               Open up <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>a home.</em>
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Tap the homes to look inside, then tap a room to step into it.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Pick a place above, tap a home to look inside, then tap a numbered room to open it.</p>
           </div>
           {view.level !== 'site' && (
             <div role="group" aria-label="Show furniture" className="flex rounded-full border border-white/20 p-1 text-xs font-semibold sm:text-sm">
@@ -525,21 +541,31 @@ function Explorer() {
 
         <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
           <div>
-          <div className="relative aspect-[3/2] touch-pan-y overflow-hidden rounded-2xl bg-[#17130f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            {previous && (
-              <img key={`out-${previous.shot.key}`} src={previous.shot.src} alt="" aria-hidden className={`absolute inset-0 h-full w-full ${previous.shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${leaving}`} style={{ transformOrigin: previous.shot.origin }} />
+          <div role="group" aria-label="Choose a place" className="mb-3 flex w-max max-w-full gap-1 overflow-x-auto rounded-full border border-white/15 bg-white/[0.04] p-1 [scrollbar-width:none]">
+            {tabs.map(tab => (
+              <button key={tab.id} type="button" aria-pressed={here === tab.id} onClick={() => openTab(tab.id)} className={`min-h-9 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${here === tab.id ? 'bg-white text-[#1f1b16]' : 'text-white/75 hover:text-white'}`}>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className="relative isolate aspect-[3/2] touch-pan-y overflow-hidden rounded-2xl bg-[#17130f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            {room && layout && (
+              <img key={`backdrop-${layout.id}`} src={layout.furnished} alt="" aria-hidden className="rk-in-fade absolute inset-0 -z-10 h-full w-full scale-110 object-cover blur-[14px] brightness-50" />
             )}
-            <img key={`in-${shot.key}`} src={shot.src} alt={shot.alt} className={`absolute inset-0 h-full w-full ${shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${entering}`} style={{ transformOrigin: origin } as CSSProperties} />
+            {previous && (
+              <img key={`out-${previous.shot.key}`} src={previous.shot.src} alt="" aria-hidden className={`absolute ${previous.shot.pop ? popBox : 'inset-0 h-full w-full'} ${previous.shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${leaving}`} style={{ transformOrigin: previous.shot.origin }} />
+            )}
+            <img key={`in-${shot.key}`} src={shot.src} alt={shot.alt} className={`absolute ${shot.pop ? `${popBox} shadow-[0_18px_40px_-10px_rgba(0,0,0,0.75)]` : 'inset-0 h-full w-full'} ${shot.fit === 'cover' ? 'object-cover' : 'object-contain'} ${entering}`} style={{ transformOrigin: origin } as CSSProperties} />
 
             {compare && pair && (
               <>
-                <div className="pointer-events-none absolute inset-0 z-[1]">
+                <div className={`pointer-events-none absolute z-[1] overflow-hidden ${room ? popBox : 'inset-0'}`}>
                   <img src={pair.furnished} alt="" aria-hidden className={`absolute inset-0 h-full w-full ${pair.fit === 'cover' ? 'object-cover' : 'object-contain'}`} style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
                   <span className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(0,0,0,0.5)]" style={{ left: `${split}%` }}>
                     <span className="absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-lg" />
                   </span>
                   <span className="absolute left-2.5 top-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold">Furnished</span>
-                  <span className="absolute right-2.5 top-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold">Unfurnished</span>
+                  <span className={`absolute ${room ? 'right-12' : 'right-2.5'} top-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold`}>Unfurnished</span>
                 </div>
                 <div
                   role="slider"
@@ -548,7 +574,7 @@ function Explorer() {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.round(split)}
-                  className="absolute inset-0 z-[1] cursor-ew-resize touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f2a36b]"
+                  className={`absolute z-[1] ${room ? popBox : 'inset-0'} cursor-ew-resize touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f2a36b]`}
                   onPointerDown={event => { dragging.current = true; event.currentTarget.setPointerCapture(event.pointerId); slideTo(event) }}
                   onPointerMove={event => { if (dragging.current) slideTo(event) }}
                   onPointerUp={() => { dragging.current = false }}
@@ -558,6 +584,17 @@ function Explorer() {
                     if (event.key === 'ArrowRight') { setSplit(value => Math.min(100, value + 5)); event.preventDefault() }
                   }}
                 />
+              </>
+            )}
+
+            {room && layout && (
+              <>
+                <button type="button" onClick={back} aria-label={`Close ${room.label}`} className="absolute right-[calc(5%+6px)] top-[calc(5%+6px)] z-[3] flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-xl leading-none text-white backdrop-blur hover:bg-black/80">×</button>
+                {!compare && (
+                  <div className="rk-spot pointer-events-none absolute bottom-[5%] left-[5%] right-[5%] z-[2] rounded-b-xl bg-gradient-to-t from-black/70 to-transparent px-3 pb-2.5 pt-6 text-sm font-semibold">
+                    <span className="mr-1.5 tabular-nums text-[#f2a36b]">{numberOf(layout, room.id)}</span>{room.label}
+                  </div>
+                )}
               </>
             )}
 
@@ -577,11 +614,18 @@ function Explorer() {
                   className="rk-spot group absolute z-[2] -translate-x-1/2 -translate-y-1/2"
                   style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                 >
-                  <span className="relative flex h-4 w-4 items-center justify-center">
-                    <span className="absolute inset-0 animate-ping rounded-full bg-[#f2a36b]/70 motion-reduce:hidden" />
-                    <span className="relative h-3 w-3 rounded-full border-2 border-white bg-[#b8500c] shadow" />
-                  </span>
-                  <span className="pointer-events-none absolute left-1/2 top-5 -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white opacity-90 backdrop-blur transition group-hover:bg-[#b8500c] group-focus-visible:bg-[#b8500c] sm:text-xs">{spot.label}</span>
+                  {toRoom && layout ? (
+                    <span className="relative flex h-6 min-w-6 items-center justify-center rounded-full border-[1.5px] border-white bg-[#14100c]/85 px-1 text-[11px] font-bold tabular-nums shadow transition group-hover:bg-[#b8500c] group-focus-visible:bg-[#b8500c]">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-[#f2a36b]/40 motion-reduce:hidden" />
+                      <span className="relative">{numberOf(layout, toRoom)}</span>
+                    </span>
+                  ) : (
+                    <span className="relative flex h-4 w-4 items-center justify-center">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-[#f2a36b]/70 motion-reduce:hidden" />
+                      <span className="relative h-3 w-3 rounded-full border-2 border-white bg-[#b8500c] shadow" />
+                    </span>
+                  )}
+                  <span className={`pointer-events-none absolute left-1/2 ${toRoom ? 'top-7' : 'top-5'} -translate-x-1/2 whitespace-nowrap rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white opacity-90 backdrop-blur transition group-hover:bg-[#b8500c] group-focus-visible:bg-[#b8500c] sm:text-xs`}>{spot.label}</span>
                 </button>
               )
             })}
@@ -594,20 +638,12 @@ function Explorer() {
               </div>
             )}
           </div>
-          <div className="flex min-h-12 flex-wrap items-center gap-3 pt-3">
+          <div className="flex flex-wrap items-center gap-3 pt-3 empty:hidden">
               {view.level !== 'site' && (
               <button type="button" onClick={back} className="min-h-9 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-[#1f1b16] shadow hover:bg-white sm:text-sm">
                 ← {view.level === 'room' ? 'Back to the cutaway' : 'Back to the site'}
               </button>
             )}
-            <nav aria-label="Where you are" className="flex flex-wrap items-center gap-1 text-xs font-medium text-white/70 sm:text-sm">
-              {crumbs.map((crumb, i) => (
-                <span key={crumb.label + i} className="flex items-center gap-1">
-                  {i > 0 && <span className="text-white/40">/</span>}
-                  {crumb.onClick ? <button type="button" onClick={crumb.onClick} className="text-white/75 underline-offset-2 hover:text-white hover:underline">{crumb.label}</button> : <span className="text-white">{crumb.label}</span>}
-                </span>
-              ))}
-            </nav>
           </div>
           </div>
 
@@ -647,19 +683,13 @@ function Explorer() {
                       className={`w-32 flex-none snap-start overflow-hidden rounded-xl border bg-white/[0.03] text-left transition lg:w-auto ${room?.id === candidate.id ? 'border-[#f2a36b] ring-1 ring-[#f2a36b]' : 'border-white/15 hover:border-white/50'}`}
                     >
                       <img src={thumb(candidate.furnished)} alt="" aria-hidden loading="lazy" className="block aspect-[4/3] w-full object-cover" />
-                      <span className={`block px-2.5 py-2 text-xs font-semibold ${room?.id === candidate.id ? 'text-[#f2a36b]' : 'text-white/85'}`}>{candidate.label}</span>
+                      <span className={`block px-2.5 py-2 text-xs font-semibold ${room?.id === candidate.id ? 'text-[#f2a36b]' : 'text-white/85'}`}><span className="mr-1 tabular-nums text-[#f2a36b]">{numberOf(layout, candidate.id)}</span>{candidate.label}</span>
                     </button>
                   ))}
                 </div>
                 {compare
                   ? <p className="mt-3 text-xs text-white/50">Drag across the picture to compare.</p>
                   : room && <p className="mt-3 text-xs text-white/50">Swipe the picture for the next room, or scroll the cards.</p>}
-                <div className="mt-4 border-t border-white/10 pt-3">
-                  <div className="text-xs text-white/50">Other homes</div>
-                  {layouts.filter(candidate => candidate.id !== layout.id).map(candidate => (
-                    <button key={candidate.id} type="button" onClick={() => go({ level: 'home', layout: candidate.id }, 'slide')} className="mt-1 text-sm font-semibold text-[#f2a36b] hover:underline">{candidate.name} →</button>
-                  ))}
-                </div>
               </>
             )}
           </aside>
