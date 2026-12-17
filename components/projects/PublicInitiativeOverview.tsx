@@ -75,6 +75,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const showWalkthrough = project.slug === 'riverknoll-renewal' && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
+  const missionGoal = (project.mission || project.goal) ? <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
+    {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
+    {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
+  </div> : null
   const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
     <InitiativeStickyBar>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
@@ -110,6 +114,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </figure>}
       </div>
     </header>
+    {/* Prototype order: cover, then mission and goal, then the walkthrough */}
+    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
     <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
       {(latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
@@ -126,10 +132,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
         {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
       </nav>}
-      {(project.mission || project.goal) && <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
-        {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
-        {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
-      </div>}
+      {!showWalkthrough && missionGoal}
       {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
