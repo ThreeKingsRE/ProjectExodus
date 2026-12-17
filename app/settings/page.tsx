@@ -22,6 +22,7 @@ import {
 import Link from 'next/link'
 import { MenuLayoutEditor } from '@/components/settings/MenuLayoutEditor'
 import { ProfileBusinessCard } from '@/components/profile/ProfileBusinessCard'
+import { YourDataPanel } from '@/components/settings/YourDataPanel'
 import { AllInitiativeEmails } from '@/components/projects/people/EmailChoices'
 
 export default function SettingsPage() {
@@ -738,6 +739,7 @@ export default function SettingsPage() {
                   </CardContent>
                 </Card>
               )}
+              {activeTab === 'privacy' && <YourDataPanel />}
             </div>
           </div>
         </div>

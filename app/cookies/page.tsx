@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 
 export default function CookiesPage() {
-  const lastUpdated = 'December 7, 2026'
+  const lastUpdated = 'December 17, 2026'
 
   const cookieTypes = [
     {
@@ -291,6 +291,14 @@ export default function CookiesPage() {
                       <p className="text-base font-medium text-theme-muted mb-6">
                         The site only sets necessary and functional cookies, so there is no cookie settings tool.
                         You can clear or block cookies in your browser, as shown below.
+                      </p>
+                      <p className="text-base font-medium text-theme-muted mb-6">
+                        <strong>Browser storage.</strong> Besides cookies, the site saves small items in your
+                        browser&apos;s local storage: your theme choice and approximate location for the day and night
+                        theme (never sent to us), article drafts, saved articles, quiz progress, tips you have
+                        dismissed, and layout choices. These stay on your device and are cleared when you clear
+                        your site data. If we ever add analytics or advertising tools, we will add a consent
+                        banner first and update this page.
                       </p>
                     </div>
                   </div>
