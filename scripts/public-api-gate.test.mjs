@@ -11,13 +11,13 @@ function call(method, path, loggedIn = false) {
 }
 
 test('signed-out visitors can read the public initiative data', () => {
-  for (const name of ['meetings', 'polls', 'volunteers', 'decisions', 'changes']) assert.equal(call('GET', `/api/projects/p1/${name}`), 'allow', name)
+  for (const name of ['meetings', 'polls', 'volunteers', 'decisions', 'changes', 'section-comments']) assert.equal(call('GET', `/api/projects/p1/${name}`), 'allow', name)
   assert.equal(call('GET', '/api/projects/p1/timeline/t1/ics'), 'allow')
   assert.equal(call('GET', '/api/projects/p1/unsubscribe'), 'allow')
 })
 
 test('writes and other project data stay behind sign-in', () => {
-  for (const name of ['polls', 'volunteers', 'decisions']) assert.equal(call('POST', `/api/projects/p1/${name}`), 401, name)
+  for (const name of ['polls', 'volunteers', 'decisions', 'section-comments']) assert.equal(call('POST', `/api/projects/p1/${name}`), 401, name)
   assert.equal(call('GET', '/api/projects/p1/members'), 401)
   assert.equal(call('GET', '/api/projects/p1/files'), 401)
   assert.equal(call('GET', '/api/projects/p1/timeline'), 401)
