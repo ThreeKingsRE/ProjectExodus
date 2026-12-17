@@ -369,6 +369,18 @@ const layouts: Layout[] = [
   },
 ]
 
+// The walking route through each home, as marker positions in order: in the front door, then through the rooms.
+const routes: Record<string, number[]> = { townhouse: [5, 4, 3, 1, 0], flats: [5, 3, 2, 4, 1] }
+const routeSpots = (layout: Layout) => (routes[layout.id] ?? []).map(i => layout.spots[i]).filter(Boolean)
+/** Rooms in walking order, then any the route does not pass. */
+function tourRooms(layout: Layout) {
+  const seen: string[] = []
+  routeSpots(layout).forEach(spot => { if (spot.room && !seen.includes(spot.room)) seen.push(spot.room) })
+  layout.rooms.forEach(room => { if (!seen.includes(room.id)) seen.push(room.id) })
+  return seen
+}
+const TOUR_MS = 3400
+
 const site: { src: string; alt: string; spots: Spot[] } = {
   src: img('courtyard-site-plan-tour-20261214'),
   alt: 'Oblique golden-hour view of proposed Riverknoll rowhomes, the Red Barn, Kimball Drive, parking and surrounding RIT campus',
@@ -446,6 +458,43 @@ function Explorer() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
+  // Guided tour: plays through the rooms in walking order, then returns to the cutaway.
+  const [touring, setTouring] = useState(false)
+  const tourTimer = useRef(0)
+  const tourIndex = useRef(0)
+  const viewRef = useRef(view)
+  viewRef.current = view
+  const stopTour = useCallback(() => { window.clearTimeout(tourTimer.current); setTouring(false) }, [])
+  const tourStep = useCallback(() => {
+    const now = viewRef.current
+    if (now.level === 'site') { setTouring(false); return }
+    const home = layouts.find(candidate => candidate.id === now.layout) ?? layouts[0]
+    const list = tourRooms(home)
+    if (tourIndex.current >= list.length) {
+      setTouring(false)
+      go({ level: 'home', layout: home.id }, 'pull', now.level === 'room' ? home.spots.find(spot => spot.room === now.room) : undefined)
+      return
+    }
+    const id = list[tourIndex.current++]
+    const how: Motion = now.level === 'room' ? 'slide' : 'dive'
+    go({ level: 'room', layout: home.id, room: id }, how, how === 'dive' ? home.spots.find(spot => spot.room === id) : undefined)
+    tourTimer.current = window.setTimeout(tourStep, TOUR_MS)
+  }, [go])
+  const startTour = () => {
+    if (view.level === 'site') return
+    setCompareOn(false)
+    tourIndex.current = 0
+    setTouring(true)
+    tourStep()
+  }
+  useEffect(() => () => window.clearTimeout(tourTimer.current), [])
+  useEffect(() => {
+    if (!touring) return
+    const onKey = (event: KeyboardEvent) => { if (event.key !== 'Tab') stopTour() }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [touring, stopTour])
+
   const back = () => {
     if (view.level === 'room') {
       const spot = layout?.spots.find(candidate => candidate.room === view.room)
@@ -517,7 +566,7 @@ function Explorer() {
 
 
   return (
-    <section id="riverknoll-explore" aria-labelledby="riverknoll-explorer" className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
+    <section id="riverknoll-explore" aria-labelledby="riverknoll-explorer" onPointerDownCapture={event => { if (touring && !(event.target as HTMLElement).closest('[data-tour]')) stopTour() }} className="bg-[#0f0d0b] px-4 pb-12 pt-12 text-white sm:px-8 sm:pb-16 sm:pt-16">
       <style>{explorerKeyframes}</style>
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -526,7 +575,7 @@ function Explorer() {
             <h2 id="riverknoll-explorer" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
               Open up <em className="font-normal italic text-white/90" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>a home.</em>
             </h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Pick a place above, tap a home to look inside, then tap a numbered room to open it.</p>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base">Pick a place above, tap a home to look inside, then tap a numbered room to open it, or play the tour along the walking route.</p>
           </div>
           {view.level !== 'site' && (
             <div role="group" aria-label="Show furniture" className="flex rounded-full border border-white/20 p-1 text-xs font-semibold sm:text-sm">
@@ -599,6 +648,14 @@ function Explorer() {
             )}
 
 
+            {view.level === 'home' && layout && !compare && routeSpots(layout).length > 0 && (
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-visible">
+                <polyline className="rk-route-base" pathLength={100} points={routeSpots(layout).map(spot => `${spot.x},${spot.y}`).join(' ')} />
+                <polyline className="rk-route-comet" pathLength={100} points={routeSpots(layout).map(spot => `${spot.x},${spot.y}`).join(' ')} />
+              </svg>
+            )}
+            {touring && room && <div key={`bar-${room.id}`} className="rk-tourbar pointer-events-none absolute bottom-[calc(5%+4px)] left-[calc(5%+12px)] right-[calc(5%+12px)] z-[3] h-[3px] overflow-hidden rounded bg-white/25" />}
+
             {spots.map(spot => {
               const { layout: toLayout, room: toRoom } = spot
               const open = toLayout
@@ -668,6 +725,9 @@ function Explorer() {
                 <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/60">{layout.tag}</div>
                 <h3 className="mt-2 font-semibold text-white" style={{ fontSize: '1.25rem', lineHeight: 1.3, color: '#fff' }}>{room ? room.label : layout.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-white/70">{room ? room.alt + '.' : layout.summary}</p>
+                <button type="button" data-tour aria-pressed={touring} onClick={() => (touring ? stopTour() : startTour())} className={`mt-4 flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-[#1f1b16] transition ${touring ? 'bg-white' : 'bg-[#f2a36b] hover:bg-[#f5b584]'}`}>
+                  {touring ? '■ Stop the tour' : '▶ Play the tour'}
+                </button>
                 <div ref={cards} role="group" aria-label="Rooms" className="-mx-5 mt-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
                   {layout.rooms.map(candidate => (
                     <button
@@ -701,6 +761,13 @@ function Explorer() {
 }
 
 const explorerKeyframes = `
+.rk-route-base { fill: none; stroke: rgba(242,163,107,.9); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rk-draw 1.4s .5s ease-out forwards }
+.rk-route-comet { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 4 96; stroke-dashoffset: 100; opacity: 0; animation: rk-comet 3.2s 1.9s linear infinite }
+@keyframes rk-draw { to { stroke-dashoffset: 0 } }
+@keyframes rk-comet { 0% { stroke-dashoffset: 100; opacity: 1 } 90% { opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+.rk-tourbar::after { content: ''; position: absolute; inset: 0; background: #f2a36b; transform-origin: left; animation: rk-fill ${TOUR_MS}ms linear both }
+@keyframes rk-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { .rk-route-base { animation: none; stroke-dashoffset: 0 } .rk-route-comet { display: none } }
 @keyframes rk-in-dive { from { opacity: 0; transform: scale(1.35); filter: blur(10px) } to { opacity: 1; transform: none; filter: none } }
 @keyframes rk-out-dive { from { opacity: 1; transform: none; filter: none } to { opacity: 0; transform: scale(2.8); filter: blur(8px) } }
 @keyframes rk-in-pull { from { opacity: 0; transform: scale(2.4); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
