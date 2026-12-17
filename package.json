@@ -11,7 +11,7 @@
     "e2e:seed": "tsx e2e/seed.ts",
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "prisma db push && prisma generate && next build",
+    "vercel-build": "if [ \"$VERCEL_ENV\" = production ]; then prisma db push; fi && prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
