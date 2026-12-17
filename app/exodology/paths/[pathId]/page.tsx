@@ -18,6 +18,7 @@ import type { CertPathId } from '@/lib/exodology/requirements'
 import { getCourseByPath, CREDIT_NOTE } from '@/data/exodology-courses'
 import Link from 'next/link'
 import { notFound, useParams } from 'next/navigation'
+import { ExodusHorizon } from '@/components/exodology/ExodusHorizon'
 
 // ============================================================================
 // COMPREHENSIVE EXODOLOGY CURRICULUM DATA
@@ -89,7 +90,7 @@ const foundationsPath: ExodologyPath = {
   heroEmoji: '🧭',
   color: 'amber',
   gradient: 'from-amber-500 to-orange-600',
-  overview: 'This foundational path builds your conceptual fluency in Exodology—the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, and energy systems, you will build the systems literacy essential for advanced Exodology practice.',
+  overview: 'This foundational path builds your conceptual fluency in Exodology, the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, and energy systems, you will build the systems literacy essential for advanced Exodology practice.',
   philosophy: 'Before you can design exits, you must understand why people leave, what they leave behind, and what ethical responsibilities departure entails.',
   whatYoullLearn: [
     'Define Exodology and distinguish it from sustainability and collapse studies',
@@ -1847,10 +1848,10 @@ const pathsData: Record<string, ExodologyPath> = {
 // ============================================================================
 
 // Static class names per path color: Tailwind only generates classes it can read in full
-const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string }> = {
-  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30' },
-  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30' },
-  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30' },
+const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string; hex: string; glow: string; title: string; Icon: typeof Compass }> = {
+  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30', hex: '#f5b041', glow: 'bg-amber-500/15', title: 'from-amber-300 to-orange-400', Icon: Compass },
+  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30', hex: '#2dd4bf', glow: 'bg-teal-500/15', title: 'from-teal-300 to-cyan-400', Icon: Map },
+  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30', hex: '#c084fc', glow: 'bg-purple-500/15', title: 'from-purple-300 to-indigo-400', Icon: Target },
 }
 
 // Type for progress data
@@ -2035,35 +2036,34 @@ export default function ExodologyPathPage() {
   }
 
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
-      {/* Hero Section */}
-      <section className={`py-12 sm:py-16 lg:py-20 bg-gradient-to-br ${path.gradient} text-white relative overflow-hidden`}>
-        <div className="pointer-events-none absolute inset-0 opacity-15" aria-hidden="true">
-          <div className="absolute -top-16 right-0 w-80 h-80 bg-white rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 left-10 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
+    <div className="exo-classroom min-h-screen">
+      {/* Hero Section: the site's sky shows through, with the Exodus landscape along
+          the bottom and the lanterns in this course's colour. */}
+      <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-[150px] sm:pb-[200px] lg:pb-[250px]">
+        <div className={`pointer-events-none absolute -top-10 left-0 w-[40rem] max-w-[100vw] h-80 rounded-full ${accent.glow} blur-3xl`} aria-hidden="true" />
+        <ExodusHorizon className="h-[140px] sm:h-[200px] lg:h-[250px]" accent={accent.hex} />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-6xl mx-auto">
-            <Link href="/exodology" className="no-min-size inline-flex items-center gap-2 text-sm text-white/80 hover:text-white mb-8 font-semibold">
+            <Link href="/exodology" className="no-min-size inline-flex items-center gap-2 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-8 font-semibold">
               <ArrowLeft className="w-4 h-4" />
               Back to Exodology
             </Link>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-3xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-5xl sm:text-6xl shadow-lg" aria-hidden="true">
-                {path.heroEmoji}
+              <div className={`w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-2xl bg-gradient-to-br ${path.gradient} flex items-center justify-center shadow-lg ring-1 ring-white/20`} aria-hidden="true">
+                <accent.Icon className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
               </div>
               <div className="min-w-0">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-white/20 mb-3">
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider border ${accent.border} bg-[var(--card)]/60 backdrop-blur-sm ${accent.icon} mb-3`}>
                   {course ? `${course.code} · ` : ''}{path.level.toUpperCase()}
                 </span>
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl leading-tight font-black tracking-tight text-white">{path.title}</h1>
-                <p className="mt-1 text-lg sm:text-xl font-medium text-white/90">{path.subtitle}</p>
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl leading-tight font-black tracking-tight text-[var(--foreground)]">{path.title}</h1>
+                <p className={`mt-1 text-lg sm:text-xl font-semibold bg-gradient-to-r ${accent.title} bg-clip-text text-transparent`}>{path.subtitle}</p>
               </div>
             </div>
 
-            <p className="text-base sm:text-lg text-white/90 mb-8 max-w-2xl leading-relaxed">{path.description}</p>
+            <p className="text-base sm:text-lg text-[var(--foreground)]/85 mb-8 max-w-2xl leading-relaxed">{path.description}</p>
 
             <div className="flex flex-wrap gap-2 sm:gap-3">
               {[
@@ -2073,8 +2073,8 @@ export default function ExodologyPathPage() {
                 { icon: Target, label: `${totalLessons} Lessons` },
                 { icon: Award, label: 'Certificate of completion' },
               ].map(({ icon: ChipIcon, label }) => (
-                <div key={label} className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-sm font-semibold">
-                  <ChipIcon className="w-4 h-4" />
+                <div key={label} className="flex items-center gap-2 border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-sm font-semibold text-[var(--foreground)]">
+                  <ChipIcon className={`w-4 h-4 ${accent.icon}`} />
                   {label}
                 </div>
               ))}
@@ -2082,24 +2082,24 @@ export default function ExodologyPathPage() {
 
             {/* Path progress */}
             {session && (
-              <div className="mt-8 max-w-xl rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="mt-8 max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-sm shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-baseline justify-between gap-3 text-sm mb-2">
+                  <div className="flex items-baseline justify-between gap-3 text-sm mb-2 text-[var(--foreground)]">
                     <span className="font-semibold">Your progress</span>
-                    <span className="text-white/90">{completedCount} of {totalLessons} lessons</span>
+                    <span className="text-[var(--muted-foreground)]">{completedCount} of {totalLessons} lessons</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/25 overflow-hidden">
+                  <div className="h-2 rounded-full bg-[var(--muted)] overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${totalLessons ? (completedCount / totalLessons) * 100 : 0}%` }}
                       transition={{ duration: 0.6 }}
-                      className="h-full rounded-full bg-white"
+                      className={`h-full rounded-full bg-gradient-to-r ${path.gradient}`}
                     />
                   </div>
                 </div>
                 <Link
                   href={`/exodology/paths/${pathId}/lessons/${hasProgress ? getNextLesson() : (path.modules[0]?.lessons[0]?.id || 'f-m1-l1')}`}
-                  className="no-min-size inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[var(--earth-900)] hover:bg-white/90 transition-colors"
+                  className="no-min-size inline-flex items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-5 py-2.5 text-sm font-bold text-[var(--background)] hover:opacity-90 transition-opacity"
                 >
                   {hasProgress ? 'Continue' : 'Begin'} <ChevronRight className="w-4 h-4" />
                 </Link>
@@ -2109,6 +2109,7 @@ export default function ExodologyPathPage() {
         </div>
       </section>
 
+      <div className="relative bg-[var(--background)]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-3 gap-10 lg:gap-12">
@@ -2409,7 +2410,9 @@ export default function ExodologyPathPage() {
               ) : (
                 <Card className={`border-2 ${accent.border} bg-[var(--card)]`}>
                   <CardContent className="p-6 text-center">
-                    <div className="text-5xl mb-4">{path.heroEmoji}</div>
+                    <div className={`w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${path.gradient} flex items-center justify-center shadow-md`} aria-hidden="true">
+                      <accent.Icon className="w-7 h-7 text-white" />
+                    </div>
                     <h3 className="text-xl font-black mb-2 text-[var(--foreground)]">
                       {hasProgress ? 'Continue Learning' : 'Start This Path'}
                     </h3>
@@ -2503,6 +2506,7 @@ export default function ExodologyPathPage() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )

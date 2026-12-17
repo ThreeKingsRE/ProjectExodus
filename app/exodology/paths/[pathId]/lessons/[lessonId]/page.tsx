@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useParams, useRouter } from 'next/navigation'
+import { ExodusHorizon } from '@/components/exodology/ExodusHorizon'
 import { exodologyGlossary } from '@/data/exodology-curriculum'
 import { getExodologyLesson, getPathLessonOrder } from '@/lib/exodology/lessons'
 
@@ -253,6 +254,7 @@ const pathMeta = {
     title: 'Foundations of Exodology',
     color: 'amber',
     gradient: 'from-amber-500 to-orange-600',
+    hex: '#f5b041',
     // Static class names: Tailwind only generates classes it can read in full
     accentText: 'text-amber-600',
     accentIcon: 'text-amber-500',
@@ -264,6 +266,7 @@ const pathMeta = {
     title: 'Applied Exodology',
     color: 'teal',
     gradient: 'from-teal-500 to-cyan-600',
+    hex: '#2dd4bf',
     accentText: 'text-teal-600',
     accentIcon: 'text-teal-500',
     accentSoft: 'bg-teal-500/10',
@@ -274,6 +277,7 @@ const pathMeta = {
     title: 'Strategic Exodology',
     color: 'purple',
     gradient: 'from-purple-500 to-indigo-600',
+    hex: '#c084fc',
     accentText: 'text-purple-600',
     accentIcon: 'text-purple-500',
     accentSoft: 'bg-purple-500/10',
@@ -1696,56 +1700,55 @@ export default function LessonPage() {
 
   // Shared lesson header: breadcrumb, lesson facts and title
   const lessonHeader = (locked: boolean) => (
-    <header className={`relative overflow-hidden bg-gradient-to-br ${meta.gradient} text-white`}>
-      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
-        <div className="absolute -top-24 -right-20 w-96 h-96 rounded-full bg-white blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 w-80 h-80 rounded-full bg-white/70 blur-3xl" />
-      </div>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-6xl mx-auto pt-6 pb-8 sm:pt-8 sm:pb-12">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-white/80 mb-6 sm:mb-8">
-            <Link href="/exodology" className="no-min-size text-white/80 hover:text-white">Exodology</Link>
+    <header className="relative overflow-hidden">
+      {/* The site's sky shows through, with a slim line of hills and trees along the bottom */}
+      <div className={`pointer-events-none absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full ${meta.accentSoft} blur-3xl`} aria-hidden="true" />
+      <ExodusHorizon variant="ridge" className="h-[64px] sm:h-[84px]" accent={meta.hex} />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto pt-6 pb-[84px] sm:pt-8 sm:pb-[112px]">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
+            <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />
-            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-white/80 hover:text-white">{meta.title}</Link>
+            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{meta.title}</Link>
             {moduleNumber && (
               <>
                 <ChevronRight className="w-4 h-4 opacity-60" />
-                <span className="text-white">Module {moduleNumber}</span>
+                <span className="text-[var(--foreground)]">Module {moduleNumber}</span>
               </>
             )}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mb-4 text-sm font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
-              {locked ? <Lock className="w-4 h-4" /> : <TypeIcon className="w-4 h-4" />}
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-sm font-semibold text-[var(--foreground)]">
+            <span className={`inline-flex items-center gap-1.5 rounded-full border ${meta.accentBorder} bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1`}>
+              {locked ? <Lock className={`w-4 h-4 ${meta.accentIcon}`} /> : <TypeIcon className={`w-4 h-4 ${meta.accentIcon}`} />}
               {locked ? 'Sign in to open' : getLessonTypeLabel(lessonData.type)}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
-              <Clock className="w-4 h-4" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1">
+              <Clock className={`w-4 h-4 ${meta.accentIcon}`} />
               {lessonData.duration}
             </span>
             {currentIndex !== -1 && (
-              <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
+              <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1">
                 Lesson {currentIndex + 1} of {totalLessons}
               </span>
             )}
             {!locked && progress?.status === 'COMPLETED' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-green-700 px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/40 bg-green-500/15 text-green-500 px-3 py-1">
                 <CheckCircle2 className="w-4 h-4" />
                 Completed
               </span>
             )}
           </div>
 
-          <h1 className="max-w-4xl text-3xl sm:text-4xl lg:text-5xl leading-tight font-black tracking-tight text-white">
+          <h1 className="max-w-4xl text-3xl sm:text-4xl lg:text-5xl leading-tight font-black tracking-tight text-[var(--foreground)]">
             {lessonData.title}
           </h1>
 
           {currentIndex !== -1 && (
             <div className="mt-8 max-w-md" aria-hidden="true">
-              <div className="h-1.5 rounded-full bg-white/25 overflow-hidden">
+              <div className="h-1.5 rounded-full bg-[var(--muted)] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-white"
+                  className={`h-full rounded-full bg-gradient-to-r ${meta.gradient}`}
                   style={{ width: `${((currentIndex + 1) / totalLessons) * 100}%` }}
                 />
               </div>
@@ -1759,9 +1762,10 @@ export default function LessonPage() {
   // Show sign-in prompt for unauthenticated users
   if (!session) {
     return (
-      <div className="exo-classroom min-h-screen bg-[var(--background)]">
+      <div className="exo-classroom min-h-screen">
         {lessonHeader(true)}
 
+        <div className="bg-[var(--background)]">
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="max-w-2xl mx-auto">
             <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
@@ -1821,6 +1825,7 @@ export default function LessonPage() {
             </div>
           </div>
         </main>
+        </div>
       </div>
     )
   }
@@ -1831,7 +1836,7 @@ export default function LessonPage() {
   const isCompleted = progress?.status === 'COMPLETED'
 
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen">
       {/* Reading progress */}
       <div className="fixed top-0 inset-x-0 z-[60] h-1 pointer-events-none" aria-hidden="true">
         <div
@@ -1873,6 +1878,7 @@ export default function LessonPage() {
       {lessonHeader(false)}
 
       {/* Main Content */}
+      <div className="bg-[var(--background)]">
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
           {/* Lesson */}
@@ -2112,6 +2118,7 @@ export default function LessonPage() {
           </aside>
         </div>
       </main>
+      </div>
     </div>
   )
 }

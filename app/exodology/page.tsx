@@ -4,7 +4,6 @@ import { getCourseByPath } from '@/data/exodology-courses'
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { Card, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
 import { motion } from 'framer-motion'
 import {
   Compass, Map, Target, BookOpen, Droplet, Zap, Wheat,
@@ -12,6 +11,7 @@ import {
   Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle
 } from 'lucide-react'
 import Link from 'next/link'
+import { ExodusHorizon } from '@/components/exodology/ExodusHorizon'
 
 // Exodology learning paths data
 const exodologyPaths = [
@@ -93,16 +93,14 @@ export default function ExodologyPage() {
   const [hoveredPath, setHoveredPath] = useState<string | null>(null)
 
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-900/20 via-[var(--background)] to-purple-900/20" />
+    <div className="exo-classroom min-h-screen">
+      {/* Hero Section: the site's own sky shows through, like the homepage, with the
+          Exodus landscape (old city, road, new settlement) along the bottom. */}
+      <section className="relative overflow-hidden pt-14 sm:pt-20 lg:pt-24 pb-[170px] sm:pb-[230px] md:pb-[250px] lg:pb-[290px]">
+        {/* A faint warm glow behind the title so it reads over any sky */}
+        <div className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[46rem] max-w-[100vw] h-72 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
 
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-3xl" />
+        <ExodusHorizon className="h-[150px] sm:h-[220px] md:h-[240px] lg:h-[280px]" accent="#f5b041" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -110,7 +108,7 @@ export default function ExodologyPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--muted)] border border-[var(--border)] mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm mb-6"
             >
               <GitBranch className="w-4 h-4 text-amber-500" />
               <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
@@ -121,7 +119,8 @@ export default function ExodologyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight font-black mb-6 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text text-transparent"
+              className="text-5xl sm:text-7xl lg:text-8xl leading-none tracking-tight font-black mb-5 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-transparent"
+              style={{ filter: 'drop-shadow(0 0 28px rgba(45, 212, 191, 0.22))' }}
             >
               EXODOLOGY
             </motion.h1>
@@ -131,9 +130,9 @@ export default function ExodologyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl sm:text-2xl font-semibold text-[var(--muted-foreground)] mb-8"
+              className="text-xl sm:text-2xl font-semibold text-[var(--foreground)] mb-8"
             >
-              Exodology, the study of ethical exits.
+              The study of ethical exits
             </motion.p>
 
             {/* Philosophy statement */}
@@ -141,9 +140,9 @@ export default function ExodologyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="max-w-[42rem] mx-auto mb-12"
+              className="max-w-[42rem] mx-auto mb-10"
             >
-              <blockquote className="font-body-serif text-lg sm:text-xl italic leading-relaxed text-[var(--foreground)]">
+              <blockquote className="font-body-serif text-lg sm:text-xl italic leading-relaxed text-[var(--foreground)]/90">
                 <span className="text-amber-500" aria-hidden="true">&ldquo;</span>Sustainability focuses on improving systems. Exodology focuses on designing ethical exits from systems that no longer serve people or the planet.<span className="text-purple-500" aria-hidden="true">&rdquo;</span>
               </blockquote>
             </motion.div>
@@ -160,7 +159,7 @@ export default function ExodologyPage() {
                 { icon: Droplet, label: 'Water Systems', color: 'text-teal-500' },
                 { icon: Zap, label: 'Energy Systems', color: 'text-purple-500' }
               ].map(({ icon: Icon, label, color }) => (
-                <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)]">
+                <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm">
                   <Icon className={`w-5 h-5 ${color}`} />
                   <span className="font-semibold text-[var(--foreground)]">{label}</span>
                 </div>
@@ -174,23 +173,27 @@ export default function ExodologyPage() {
               transition={{ delay: 0.5 }}
               className="flex flex-wrap justify-center gap-4"
             >
-              <Link href="/exodology/start">
-                <Button size="lg" className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 text-white border-0 font-bold">
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Find My Path
-                </Button>
+              <Link
+                href="/exodology/start"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold bg-[var(--foreground)] text-[var(--background)] shadow-lg hover:opacity-90 transition-opacity"
+              >
+                <Sparkles className="w-5 h-5" />
+                Find My Path
               </Link>
-              <Link href="/exodology/preview">
-                <Button size="lg" variant="outline" className="font-bold">
-                  <Play className="w-5 h-5 mr-2" />
-                  Try Sample Lesson
-                </Button>
+              <Link
+                href="/exodology/preview"
+                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)] hover:bg-[var(--card)] transition-colors"
+              >
+                <Play className="w-5 h-5" />
+                Try Sample Lesson
               </Link>
             </motion.div>
           </div>
         </div>
       </section>
 
+      {/* Everything below the hero sits on the page colour, as on the homepage */}
+      <div className="relative bg-[var(--background)]">
       {/* Getting Started Section */}
       <section className="py-12 bg-gradient-to-r from-amber-500/5 via-teal-500/5 to-purple-500/5 border-y border-[var(--border)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -584,18 +587,20 @@ export default function ExodologyPage() {
                 </p>
 
                 {isAuthenticated ? (
-                  <Link href="/exodology/paths/foundations">
-                    <Button size="lg" className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-amber-500 to-purple-500 hover:from-amber-600 hover:to-purple-600">
-                      Start EXO 101
-                      <ChevronRight className="w-5 h-5 ml-2" />
-                    </Button>
+                  <Link
+                    href="/exodology/paths/foundations"
+                    className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-lg font-bold bg-[var(--foreground)] text-[var(--background)] shadow-lg hover:opacity-90 transition-opacity"
+                  >
+                    Start EXO 101
+                    <ChevronRight className="w-5 h-5" />
                   </Link>
                 ) : (
-                  <Link href="/auth/signin">
-                    <Button size="lg" className="font-bold text-lg px-8 py-6">
-                      Sign In to Start
-                      <ChevronRight className="w-5 h-5 ml-2" />
-                    </Button>
+                  <Link
+                    href="/auth/signin"
+                    className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-lg font-bold bg-[var(--foreground)] text-[var(--background)] shadow-lg hover:opacity-90 transition-opacity"
+                  >
+                    Sign In to Start
+                    <ChevronRight className="w-5 h-5" />
                   </Link>
                 )}
               </CardContent>
@@ -716,6 +721,7 @@ export default function ExodologyPage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   )
 }
