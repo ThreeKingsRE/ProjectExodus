@@ -13,9 +13,13 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useParams, useRouter } from 'next/navigation'
-import { ExodusHorizon } from '@/components/exodology/ExodusHorizon'
+import dynamic from 'next/dynamic'
 import { exodologyGlossary } from '@/data/exodology-curriculum'
 import { getExodologyLesson, getPathLessonOrder } from '@/lib/exodology/lessons'
+
+// The homepage's own skyline, so the course reads as the same world and
+// picks up every change made to it.
+const ProgressiveSkyline = dynamic(() => import('@/components/decorative/ProgressiveSkyline').then(mod => ({ default: mod.ProgressiveSkyline })), { ssr: false })
 
 // ============================================================================
 // PROGRESS HOOK
@@ -254,7 +258,7 @@ const pathMeta = {
     title: 'Foundations of Exodology',
     color: 'amber',
     gradient: 'from-amber-500 to-orange-600',
-    hex: '#f5b041',
+    skylineStart: 600,
     // Static class names: Tailwind only generates classes it can read in full
     accentText: 'text-amber-600',
     accentIcon: 'text-amber-500',
@@ -266,7 +270,7 @@ const pathMeta = {
     title: 'Applied Exodology',
     color: 'teal',
     gradient: 'from-teal-500 to-cyan-600',
-    hex: '#2dd4bf',
+    skylineStart: 1500,
     accentText: 'text-teal-600',
     accentIcon: 'text-teal-500',
     accentSoft: 'bg-teal-500/10',
@@ -277,7 +281,7 @@ const pathMeta = {
     title: 'Strategic Exodology',
     color: 'purple',
     gradient: 'from-purple-500 to-indigo-600',
-    hex: '#c084fc',
+    skylineStart: 2900,
     accentText: 'text-purple-600',
     accentIcon: 'text-purple-500',
     accentSoft: 'bg-purple-500/10',
@@ -1701,11 +1705,11 @@ export default function LessonPage() {
   // Shared lesson header: breadcrumb, lesson facts and title
   const lessonHeader = (locked: boolean) => (
     <header className="relative overflow-hidden">
-      {/* The site's sky shows through, with a slim line of hills and trees along the bottom */}
+      {/* The site's sky shows through, with the homepage's skyline at half size along the bottom */}
       <div className={`pointer-events-none absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full ${meta.accentSoft} blur-3xl`} aria-hidden="true" />
-      <ExodusHorizon variant="ridge" className="h-[64px] sm:h-[84px]" accent={meta.hex} />
+      <ProgressiveSkyline start={meta.skylineStart} scale={0.5} />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-6xl mx-auto pt-6 pb-[84px] sm:pt-8 sm:pb-[112px]">
+        <div className="max-w-6xl mx-auto pt-6 pb-[140px] sm:pt-8 sm:pb-[148px]">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
             <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />

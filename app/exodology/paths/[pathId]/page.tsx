@@ -18,7 +18,11 @@ import type { CertPathId } from '@/lib/exodology/requirements'
 import { getCourseByPath, CREDIT_NOTE } from '@/data/exodology-courses'
 import Link from 'next/link'
 import { notFound, useParams } from 'next/navigation'
-import { ExodusHorizon } from '@/components/exodology/ExodusHorizon'
+import dynamic from 'next/dynamic'
+
+// The homepage's own skyline, so the course reads as the same world and
+// picks up every change made to it.
+const ProgressiveSkyline = dynamic(() => import('@/components/decorative/ProgressiveSkyline').then(mod => ({ default: mod.ProgressiveSkyline })), { ssr: false })
 
 // ============================================================================
 // COMPREHENSIVE EXODOLOGY CURRICULUM DATA
@@ -1848,10 +1852,10 @@ const pathsData: Record<string, ExodologyPath> = {
 // ============================================================================
 
 // Static class names per path color: Tailwind only generates classes it can read in full
-const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string; hex: string; glow: string; title: string; Icon: typeof Compass }> = {
-  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30', hex: '#f5b041', glow: 'bg-amber-500/15', title: 'from-amber-300 to-orange-400', Icon: Compass },
-  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30', hex: '#2dd4bf', glow: 'bg-teal-500/15', title: 'from-teal-300 to-cyan-400', Icon: Map },
-  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30', hex: '#c084fc', glow: 'bg-purple-500/15', title: 'from-purple-300 to-indigo-400', Icon: Target },
+const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string; skylineStart: number; glow: string; title: string; Icon: typeof Compass }> = {
+  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30', skylineStart: 600, glow: 'bg-amber-500/15', title: 'from-amber-300 to-orange-400', Icon: Compass },
+  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30', skylineStart: 1500, glow: 'bg-teal-500/15', title: 'from-teal-300 to-cyan-400', Icon: Map },
+  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30', skylineStart: 2900, glow: 'bg-purple-500/15', title: 'from-purple-300 to-indigo-400', Icon: Target },
 }
 
 // Type for progress data
@@ -2037,11 +2041,11 @@ export default function ExodologyPathPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
-      {/* Hero Section: the site's sky shows through, with the Exodus landscape along
-          the bottom and the lanterns in this course's colour. */}
-      <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-[150px] sm:pb-[200px] lg:pb-[250px]">
+      {/* Hero Section: the site's sky shows through, with the homepage's skyline along
+          the bottom. Each course starts on its own stretch of the same landscape. */}
+      <section className="relative overflow-hidden pt-8 sm:pt-12 lg:pt-14 pb-[262px]">
         <div className={`pointer-events-none absolute -top-10 left-0 w-[40rem] max-w-[100vw] h-80 rounded-full ${accent.glow} blur-3xl`} aria-hidden="true" />
-        <ExodusHorizon className="h-[140px] sm:h-[200px] lg:h-[250px]" accent={accent.hex} />
+        <ProgressiveSkyline start={accent.skylineStart} />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-6xl mx-auto">
