@@ -18,7 +18,7 @@ This charter is a working draft written for Projxodus. It proposes Exodology as 
     {
       number: 1,
       title: 'Definition and Scope',
-      content: `Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. It brings architecture and design, entrepreneurship and philanthropy together: plan a fair way out, then build the better alternative with the people it serves, and find a way to pay for it that keeps it within their reach.
+      content: `Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. It blends architecture, entrepreneurship and philanthropy: plan a fair way out, then build the better alternative with the people it serves, and find a way to pay for it that keeps it within their reach.
 
 Where reform asks how a system can be improved from within, and collapse studies ask how systems fail, Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It draws on transition studies and on Albert Hirschman's analysis of exit and voice, but its object is narrower: the deliberate departure of people and communities from a system, and the alternatives that make that departure safe.
 
@@ -34,9 +34,9 @@ The scope of Exodology encompasses:
       title: 'What Exodologists Do',
       content: `Exodology is learned by doing. An Exodologist works in three ways at once, and the field asks for all three.
 
-**Design**: Drawing the alternative, from a home to a water system, for the people who will live with it, not for ego or profit. Design follows real demand, checked with research and with the people affected, not the other way around.
+**Architecture**: Designing the alternative, from a home to a water system, for the people who will live with it, not for ego or profit. Design follows real demand, checked with research and with the people affected, not the other way around.
 
-**Enterprise**: Working out what it costs, who pays and how it keeps running. A plan with no honest budget and no one willing to fund it is still only an idea.
+**Entrepreneurship**: Working out what it costs, who pays and how it keeps running. A plan with no honest budget and no one willing to fund it is still only an idea.
 
 **Philanthropy**: Keeping what you build within reach of the people who need it most, through volunteer labor, donated or rescued materials, community fundraising and nonprofit ownership where they fit.
 

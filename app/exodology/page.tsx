@@ -360,8 +360,8 @@ export default function ExodologyPage() {
 
             <div className="grid md:grid-cols-3 gap-6 mb-10">
               {[
-                { icon: PencilRuler, name: 'Design', color: 'text-amber-500', ring: 'bg-amber-500/15', text: 'Draw the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
-                { icon: Briefcase, name: 'Enterprise', color: 'text-teal-500', ring: 'bg-teal-500/15', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
+                { icon: PencilRuler, name: 'Architecture', color: 'text-amber-500', ring: 'bg-amber-500/15', text: 'Design the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
+                { icon: Briefcase, name: 'Entrepreneurship', color: 'text-teal-500', ring: 'bg-teal-500/15', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
                 { icon: HeartHandshake, name: 'Philanthropy', color: 'text-purple-500', ring: 'bg-purple-500/15', text: 'Keep it affordable with volunteer labor, rescued and donated materials, community fundraising and nonprofit ownership where they fit.' }
               ].map(({ icon: Icon, name, color, ring, text }, i) => (
                 <motion.div

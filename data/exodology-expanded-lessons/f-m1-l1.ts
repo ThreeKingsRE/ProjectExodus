@@ -115,20 +115,20 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
 **Apply it.** Think back to the system you chose in the first section. Write down one Literacy question, one Application question and one Stewardship question about it. You will return to these in later lessons.`
       },
       {
-        title: 'Design, Enterprise and Philanthropy',
-        content: `Most problems worth solving need a designer, a founder and someone who gives back, all at once. That is why Exodology asks every practitioner to work in three ways together.
+        title: 'Architecture, Entrepreneurship and Philanthropy',
+        content: `Most problems worth solving need architecture, entrepreneurship and philanthropy all at once. That is why Exodology asks every practitioner to work in three ways together. You do not have to be an architect to practice Exodology; you have to think like one about the places and systems people depend on.
 
-**Design** means drawing the alternative for the people who will live with it, not for ego or profit. A good design starts from real demand: how many people, what they actually need, what they already have.
+**Architecture** means designing the alternative for the people who will live with it, not for ego or profit. A good design starts from real demand: how many people, what they actually need, what they already have.
 
-**Enterprise** means working out what the alternative costs, who pays and how it keeps running. A beautiful plan with no honest budget is still only an idea.
+**Entrepreneurship** means working out what the alternative costs, who pays and how it keeps running. A beautiful plan with no honest budget is still only an idea.
 
 **Philanthropy** means keeping the alternative within reach of the people who need it most: volunteer labor, rescued or donated materials, community fundraising and nonprofit ownership where they fit.
 
-Leave out any one of the three and the work falls short. Design without enterprise never gets built. Enterprise without philanthropy prices out the people it was meant for. Philanthropy without design gives people something that does not fit their lives.
+Leave out any one of the three and the work falls short. Architecture without entrepreneurship never gets built. Entrepreneurship without philanthropy prices out the people it was meant for. Philanthropy without architecture gives people something that does not fit their lives.
 
 The Riverknoll Renewal case study in the Research Hub shows all three on one real project: homes sized from the owner's own numbers, a cost checked against nearby builds with the funding gap stated openly, and the current tenants' demands written in as requirements.
 
-**Apply it.** For the system you chose earlier, write one sentence each: what you would design, how it would be paid for, and how you would keep it affordable for the people who need it most.`
+**Apply it.** For the system you chose earlier, write one sentence each: what you would design and build, how it would be paid for, and how you would keep it affordable for the people who need it most.`
       }
     ],
 
@@ -140,7 +140,7 @@ The Riverknoll Renewal case study in the Research Hub shows all three on one rea
       'Exodology is a new discipline being established now; it draws on older fields such as exit-voice-loyalty theory, migration studies, transition studies, resilience thinking and collapse studies',
       'Exit and voice can work against each other: leaving can remove the people most likely to push for reform, so reform deserves a fair hearing first',
       'Historical exits were usually slow, partial and shaped by who could afford to leave',
-      'An Exodologist works through design, enterprise and philanthropy at once: drawing the alternative, paying for it honestly and keeping it within reach'
+      'An Exodologist works through architecture, entrepreneurship and philanthropy at once: drawing the alternative, paying for it honestly and keeping it within reach'
     ],
 
     references: [
