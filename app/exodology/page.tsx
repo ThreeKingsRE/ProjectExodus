@@ -11,11 +11,7 @@ import {
   Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle
 } from 'lucide-react'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 
-// The homepage's own skyline, so the course reads as the same world and
-// picks up every change made to it.
-const ProgressiveSkyline = dynamic(() => import('@/components/decorative/ProgressiveSkyline').then(mod => ({ default: mod.ProgressiveSkyline })), { ssr: false })
 
 // Exodology learning paths data
 const exodologyPaths = [
@@ -98,13 +94,13 @@ export default function ExodologyPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
-      {/* Hero Section: the site's own sky shows through, with the homepage's skyline
-          along the bottom, starting where the homepage does. */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 lg:pt-24 pb-[270px] lg:pb-[290px]">
+      {/* Hero Section: the site's own sky shows through, as on the homepage, and
+          eases into the page colour at the bottom. */}
+      <section className="relative overflow-hidden pt-14 sm:pt-20 lg:pt-24 pb-24 sm:pb-28 lg:pb-32">
         {/* A faint warm glow behind the title so it reads over any sky */}
         <div className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[46rem] max-w-[100vw] h-72 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
 
-        <ProgressiveSkyline />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
