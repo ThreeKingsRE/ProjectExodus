@@ -1,7 +1,7 @@
 'use client'
 
 import { useSkyTheme } from './SkyThemeProvider'
-import { NightSkyConstellations } from './NightSkyConstellations'
+import { NightSky } from './NightSky'
 
 export function SkyBackground() {
   const { theme, currentPhase } = useSkyTheme()
@@ -20,10 +20,10 @@ export function SkyBackground() {
         />
       )}
 
-      {/* Night Sky with Constellations - fixed position for all pages */}
+      {/* Real night sky - fixed behind every page */}
       {isNightTime && (
         <div className="fixed inset-0 z-0">
-          <NightSkyConstellations />
+          <NightSky />
         </div>
       )}
 

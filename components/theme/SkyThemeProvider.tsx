@@ -1,6 +1,8 @@
 'use client'
 
 import { createContext, useContext, useEffect, useState, useMemo, useCallback, ReactNode } from 'react'
+import { useTimeTheme } from '@/components/providers/TimeThemeProvider'
+import { isDarkPageAt } from '@/lib/smoothThemeEngine'
 
 type SkyPhase = 'dawn' | 'morning' | 'day' | 'afternoon' | 'dusk' | 'evening' | 'night' | 'midnight'
 
@@ -108,6 +110,23 @@ function getPhaseFromTime(hour: number): SkyPhase {
   return 'midnight'
 }
 
+const NIGHT_PHASES: SkyPhase[] = ['dusk', 'evening', 'night', 'midnight']
+
+/**
+ * Phase for auto mode. The clock picks the flavour, but whether it's a night
+ * phase follows the page colours (which track real sunrise and sunset), so
+ * the night sky never sits behind dark text and the day sky never behind light text.
+ */
+function getAutoPhase(now: Date, coords: { latitude: number; longitude: number } | null): SkyPhase {
+  const hour = now.getHours()
+  const clock = getPhaseFromTime(hour)
+  const darkPage = isDarkPageAt(now, coords)
+  const nightish = NIGHT_PHASES.includes(clock)
+  if (darkPage && !nightish) return hour < 12 ? 'midnight' : 'dusk'
+  if (!darkPage && nightish) return hour < 12 ? 'dawn' : 'afternoon'
+  return clock
+}
+
 // Map ThemeMode values to sky phases
 const modeToPhase: Record<string, SkyPhase> = {
   light: 'day',
@@ -127,10 +146,11 @@ function getInitialPhaseFromStorage(): { phase: SkyPhase; mode: string | null } 
       }
     } catch {}
   }
-  return { phase: getPhaseFromTime(new Date().getHours()), mode: null }
+  return { phase: getAutoPhase(new Date(), null), mode: null }
 }
 
 export function SkyThemeProvider({ children }: { children: ReactNode }) {
+  const { coords } = useTimeTheme()
   const [initialState] = useState(getInitialPhaseFromStorage)
   const [currentPhase, setCurrentPhase] = useState<SkyPhase>(initialState.phase)
   const [theme, setTheme] = useState<SkyTheme>(skyThemes[initialState.phase])
@@ -143,9 +163,7 @@ export function SkyThemeProvider({ children }: { children: ReactNode }) {
 
       if (mode === 'auto') {
         setManualMode(null)
-        const now = new Date()
-        const hour = now.getHours()
-        const phase = getPhaseFromTime(hour)
+        const phase = getAutoPhase(new Date(), coords)
         setCurrentPhase(phase)
         setTheme(skyThemes[phase])
       } else if (modeToPhase[mode]) {
@@ -161,7 +179,7 @@ export function SkyThemeProvider({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener('theme-mode-change', handleModeChange as EventListener)
     }
-  }, [])
+  }, [coords])
 
   // Time-based phase calculation (only runs when in auto mode)
   useEffect(() => {
@@ -170,18 +188,14 @@ export function SkyThemeProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    // Set initial phase based on current time
-    const now = new Date()
-    const hour = now.getHours()
-    const phase = getPhaseFromTime(hour)
+    // Set initial phase based on the current time and the page colours
+    const phase = getAutoPhase(new Date(), coords)
     setCurrentPhase(phase)
     setTheme(skyThemes[phase])
 
     // Update every minute to check if phase should change
     const interval = setInterval(() => {
-      const now = new Date()
-      const hour = now.getHours()
-      const newPhase = getPhaseFromTime(hour)
+      const newPhase = getAutoPhase(new Date(), coords)
       if (newPhase !== currentPhase) {
         setCurrentPhase(newPhase)
         setTheme(skyThemes[newPhase])
@@ -189,7 +203,7 @@ export function SkyThemeProvider({ children }: { children: ReactNode }) {
     }, 60000) // Check every minute
 
     return () => clearInterval(interval)
-  }, [currentPhase, manualMode])
+  }, [currentPhase, manualMode, coords])
 
   // Apply sky gradient CSS variable
   useEffect(() => {

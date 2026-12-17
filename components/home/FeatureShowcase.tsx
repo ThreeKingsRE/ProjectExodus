@@ -504,9 +504,10 @@ export function FeatureShowcase() {
               THE PLATFORM
             </span>
             <h2 className="text-[var(--foreground)]" style={{
-              fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-              fontWeight: 900,
+              fontSize: 'clamp(1.9rem, 4.5vw, 3rem)',
+              fontWeight: 650,
               lineHeight: 1.1,
+              letterSpacing: '-0.03em',
             }}>
               WHAT&apos;S ON THE SITE
             </h2>
@@ -575,7 +576,7 @@ export function FeatureShowcase() {
 
                       {/* Title */}
                       <h3 className={cn(
-                        'font-black text-[var(--foreground)] mb-1',
+                        'font-semibold tracking-tight text-[var(--foreground)] mb-1',
                         feature.hero ? 'text-xl md:text-2xl' : 'text-[15px] leading-tight md:text-lg',
                       )}>
                         {feature.title}
@@ -642,16 +643,8 @@ export function FeatureShowcase() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="relative rounded-3xl overflow-hidden py-8 md:py-20 px-4 md:px-10">
-              {/* Gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#36763d] via-[#357777] to-[#c24f31]" />
-              {/* Diagonal pattern */}
-              <div className="absolute inset-0 opacity-[0.06]" style={{
-                backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.08) 20px, rgba(255,255,255,0.08) 40px)',
-              }} />
-              {/* Top highlight */}
-              <div className="absolute inset-0" style={{
-                background: 'radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.14) 0%, transparent 60%)',
-              }} />
+              {/* Background */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#2f6a37] to-[#24502b]" />
 
               <div className="relative z-10">
                 {/* Heading */}
@@ -659,7 +652,7 @@ export function FeatureShowcase() {
                   <p className="text-[10px] md:text-xs font-bold tracking-[0.3em] mb-3 text-white/70">
                     FOOD · WATER · ENERGY
                   </p>
-                  <h3 style={{ color: '#fff' }} className="text-[1.65rem] leading-tight md:text-5xl font-black text-white tracking-tight">
+                  <h3 style={{ color: '#fff' }} className="text-[1.65rem] leading-tight md:text-4xl font-semibold text-white tracking-tight">
                     Three Topics We Focus On
                   </h3>
                   <p className="mt-3 md:mt-4 text-sm md:text-lg font-medium text-white/85 max-w-2xl mx-auto">
@@ -702,33 +695,19 @@ export function FeatureShowcase() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.3 + i * 0.12 }}
-                        whileHover={{ y: -4, transition: { duration: 0.25 } }}
                       >
-                        {/* Hover shine */}
                         <div
-                          className="absolute inset-0 opacity-0 group-hover/pillar:opacity-100 transition-opacity duration-500 pointer-events-none"
-                          style={{
-                            background: 'radial-gradient(circle at 50% 0%, rgba(255,255,255,0.16) 0%, transparent 60%)',
-                          }}
-                        />
-
-                        <div
-                          className="relative w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-xl md:rounded-2xl flex items-center justify-center md:mb-4 group-hover/pillar:scale-110 transition-transform duration-300"
+                          className="relative w-11 h-11 md:w-14 md:h-14 shrink-0 rounded-xl md:rounded-2xl flex items-center justify-center md:mb-4"
                           style={{
                             backgroundColor: 'rgba(255,255,255,0.15)',
                             border: '1px solid rgba(255,255,255,0.22)',
                           }}
                         >
-                          <PillarIcon
-                            className="w-5 h-5 md:w-7 md:h-7 text-white"
-                            style={{
-                              animation: `feat-float ${3.2 + i * 0.4}s ease-in-out infinite ${i * 0.3}s`,
-                            }}
-                          />
+                          <PillarIcon className="w-5 h-5 md:w-6 md:h-6 text-white" strokeWidth={1.75} />
                         </div>
 
                         <div className="relative min-w-0">
-                        <h4 style={{ color: '#fff' }} className="relative text-xl md:text-3xl font-black text-white mb-1 md:mb-2 tracking-tight">
+                        <h4 style={{ color: '#fff' }} className="relative text-xl md:text-2xl font-semibold text-white mb-1 md:mb-2 tracking-tight">
                           {pillar.title}
                         </h4>
                         <p className="relative text-[13px] md:text-sm text-white/85 leading-snug md:leading-relaxed mb-2 md:mb-4">
@@ -759,17 +738,16 @@ export function FeatureShowcase() {
             >
               <Link
                 href="/auth/signup"
-                className="group/cta inline-flex items-center gap-3 px-8 py-4 rounded-2xl border-2 transition-all duration-300 hover:scale-105"
+                className="group/cta inline-flex items-center gap-3 px-6 py-3 rounded-full border transition-colors duration-300 hover:bg-[rgba(54,118,61,0.08)]"
                 style={{
                   borderColor: '#36763d',
-                  background: 'linear-gradient(135deg, rgba(54,118,61,0.08), rgba(53,119,119,0.08))',
                 }}
               >
                 <UserPlus style={{ width: 18, height: 18, color: '#36763d' }} />
-                <span className="text-base font-bold text-[var(--foreground)]">
+                <span className="text-base font-medium text-[var(--foreground)]">
                   Want to post or track lessons?
                 </span>
-                <span className="font-black" style={{ color: '#36763d' }}>
+                <span className="font-semibold" style={{ color: '#36763d' }}>
                   Sign Up Free
                 </span>
                 <ArrowRight
