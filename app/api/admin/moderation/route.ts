@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
         id: r.id,
         type: 'report' as const,
         title: `${r.contentType.charAt(0).toUpperCase() + r.contentType.slice(1)} Report`,
-        description: r.reason.substring(0, 200) + (r.reason.length > 200 ? '...' : ''),
+        description: r.reason.substring(0, 700) + (r.reason.length > 700 ? '...' : ''),
         image: null,
         author: r.reporter,
         createdAt: r.createdAt,

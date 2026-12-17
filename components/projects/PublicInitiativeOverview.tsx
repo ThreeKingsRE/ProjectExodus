@@ -9,6 +9,7 @@ import { ChangeLog, Decisions } from '@/components/projects/transparency/Transpa
 import { Involvement } from '@/components/projects/involvement/Involvement'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { InitiativeShare } from './InitiativeShare'
+import { ReportButton } from './reports/ReportButton'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
@@ -169,6 +170,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </div>
         <SignInLink callbackUrl={path} style={{ color: 'var(--init-on-acc)' }} className={`${primary} shrink-0`}>Sign in to get involved <ArrowRight size={16} /></SignInLink>
       </aside>
+      <p className="border-t border-[var(--init-line)] pt-3 text-xs text-[var(--init-mut)]">Something here break the <Link href="/terms" className="underline underline-offset-4">Terms</Link>? <ReportButton target="initiative" contentId={project.id} what={`initiative ${project.name}`} /></p>
     </div>
   </main>
 

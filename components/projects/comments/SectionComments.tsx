@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { MessageCircle, Trash2 } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { COMMENT_MAX } from '@/lib/projects/section-comments'
+import { ReportButton } from '@/components/projects/reports/ReportButton'
 
-interface Comment { id: string; body: string; createdAt: string; author: string; canDelete: boolean }
+interface Comment { id: string; body: string; createdAt: string; author: string; canDelete: boolean; mine: boolean }
 interface Counts { counts: Record<string, number>; canComment: boolean }
 
 // One request for every section's count, shared by all the sections on the page.
@@ -81,7 +82,10 @@ export function SectionComments({ projectId, sectionKey, title }: { projectId: s
                 <li key={c.id} className="py-2.5 first:pt-0">
                   <p className="text-xs text-[var(--init-mut)]"><span className="font-semibold text-[var(--init-ink)]">{c.author}</span> · {when(c.createdAt)}</p>
                   <p className="mt-0.5 whitespace-pre-wrap break-words text-sm">{c.body}</p>
-                  {c.canDelete && <button type="button" aria-label={`Remove comment by ${c.author}`} onClick={() => remove(c)} className="mt-1 inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={12} aria-hidden="true" />Remove</button>}
+                  <div className="mt-1 flex flex-wrap items-center gap-3">
+                    {c.canDelete && <button type="button" aria-label={`Remove comment by ${c.author}`} onClick={() => remove(c)} className="inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={12} aria-hidden="true" />Remove</button>}
+                    {canComment && !c.mine && <ReportButton target="initiative_comment" contentId={c.id} what={`comment by ${c.author}`} />}
+                  </div>
                 </li>
               ))}
             </ul>
