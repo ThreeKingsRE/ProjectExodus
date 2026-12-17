@@ -508,6 +508,13 @@ h1, h2, h3, h4, h5, h6 {
   color: revert-layer;
 }
 
+/* The site wide "div { max-width: 100% }" rule further down is unlayered, so it beats
+   every Tailwind max-w-* class on a div. Inside the Exodology classroom, let a
+   div that asks for a max width keep it (reading column, containers, quote). */
+.exo-classroom div[class*="max-w-"] {
+  max-width: revert-layer;
+}
+
 /* Links - growing interaction. In the base layer so a link's own text-* utility
    (e.g. a button-styled link) wins; unlayered, this beat every Tailwind color. */
 @layer base {

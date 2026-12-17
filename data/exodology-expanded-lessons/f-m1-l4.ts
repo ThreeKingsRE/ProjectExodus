@@ -143,7 +143,7 @@ The pattern across all five is that most successful movements combine exit with 
       },
       {
         author: 'Raworth, Kate',
-        title: 'Doughnut Economics: Seven Ways to Think Like a 21st Century Economist',
+        title: 'Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist',
         year: 2017,
         publisher: 'Chelsea Green Publishing',
         relevance: 'Offers a framework for meeting human needs within ecological limits, central to the debate over growth imperatives.',
@@ -151,7 +151,7 @@ The pattern across all five is that most successful movements combine exit with 
       },
       {
         author: 'Krznaric, Roman',
-        title: 'The Good Ancestor: How to Think Long Term in a Short Term World',
+        title: 'The Good Ancestor: How to Think Long Term in a Short-Term World',
         year: 2020,
         publisher: 'WH Allen',
         relevance: 'Examines short termism in politics and describes institutions designed to represent future generations.',

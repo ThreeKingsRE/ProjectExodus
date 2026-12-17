@@ -109,7 +109,7 @@ Three habits keep measurement aligned with the discipline's commitments.
       },
       {
         author: 'Raworth, Kate',
-        title: 'Doughnut Economics: Seven Ways to Think Like a 21st Century Economist',
+        title: 'Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist',
         year: 2017,
         publisher: 'Chelsea Green Publishing',
         relevance: 'Frames wellbeing around meeting essential needs within limits, a useful counterweight to measuring progress by income or output alone.',

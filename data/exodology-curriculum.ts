@@ -519,7 +519,7 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
         },
         {
           author: 'Meadows, Donella et al.',
-          title: 'Limits to Growth: The 30 Year Update',
+          title: 'Limits to Growth: The 30-Year Update',
           year: 2004,
           relevance: 'Systems analysis of overshoot and collapse dynamics'
         }

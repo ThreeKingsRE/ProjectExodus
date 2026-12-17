@@ -148,7 +148,7 @@ A few further mistakes are common among people who have already done some mappin
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High Risk Technologies',
+        title: 'Normal Accidents: Living with High-Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains how tight coupling and complex interactions let small failures cascade, which is what critical node analysis tries to anticipate.',
