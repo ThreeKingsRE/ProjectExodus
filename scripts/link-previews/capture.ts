@@ -6,7 +6,7 @@
 //   <out>/manifest.json     which path each picture shows and when it was taken
 // Usage: npx tsx scripts/link-previews/capture.ts [outDir]
 //   SITE_URL     site to capture (default https://www.projxodus.com)
-//   MAX_PAGES    stop after this many pages (default 300)
+//   MAX_PAGES    stop after this many pages (default 600)
 //   ONLY_PATHS   comma-separated paths to capture instead of crawling
 import { chromium, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -15,7 +15,7 @@ import { isScreenshotPath, normalisePath, PREVIEW_SIZE, previewKey } from '../..
 
 const SITE = (process.env.SITE_URL || 'https://www.projxodus.com').replace(/\/$/, '')
 const OUT = process.argv[2] || 'link-previews-out'
-const MAX_PAGES = Number(process.env.MAX_PAGES || 300)
+const MAX_PAGES = Number(process.env.MAX_PAGES || 600)
 const ONLY = (process.env.ONLY_PATHS || '').split(',').map((s) => s.trim()).filter(Boolean)
 
 // Where the crawl starts; every same-site public link found on these pages is followed too.
@@ -49,6 +49,10 @@ async function settle(page: Page) {
   // Pictures below the fold don't matter; give the ones in view, animations and the sky a moment
   await page.waitForTimeout(2500)
   await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {})
+  // Sage's floating button sits over every page; leave it out of the picture
+  await page
+    .addStyleTag({ content: 'button[aria-label="Open Sage"]{visibility:hidden!important}' })
+    .catch(() => {})
 }
 
 async function main() {
