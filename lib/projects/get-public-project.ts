@@ -1,12 +1,15 @@
 import { cache } from 'react'
+import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/db'
 import { publicProjectFields } from './public-view'
 import { ventureTypeLabel } from './ventureType'
 import { describeFileLink, SECTION_INFO, type FileSection } from './files'
 import { signHostedUrl } from './hosted-files'
 import { liveTablesForText } from './live-tables-server'
+import { publicSummaryTag } from './public-previews'
 
-export const getPublicProject = cache(async (slug: string) => {
+/** Reads the public page's data from the database (uncached). */
+async function loadPublicProject(slug: string) {
   const project = await prisma.project.findUnique({
     where: { slug },
     select: {
@@ -44,7 +47,7 @@ export const getPublicProject = cache(async (slug: string) => {
     return {
       id: f.id, title: f.title, description: f.description,
       section: SECTION_INFO[f.section as FileSection]?.label ?? f.section,
-      kind: info.kind, url: info.provider === 'hosted' ? signHostedUrl(f.viewUrl) : f.viewUrl,
+      kind: info.kind, url: f.viewUrl, hosted: info.provider === 'hosted',
     }
   })
   return {
@@ -63,4 +66,19 @@ export const getPublicProject = cache(async (slug: string) => {
       comments: u._count.comments,
     })),
   }
+}
+
+/**
+ * The public page of an initiative, cached for 5 minutes so bots and visitors don't
+ * each read the whole initiative (story, cover image, posts, files) from the database.
+ * Saving the initiative clears the cache at once; new posts and file changes show
+ * within 5 minutes. Pass fresh: true to skip the cache (owners checking their page).
+ */
+export const getPublicProject = cache(async (slug: string, fresh = false) => {
+  const data = fresh
+    ? await loadPublicProject(slug)
+    : await unstable_cache(() => loadPublicProject(slug), ['public-project', slug], { tags: [publicSummaryTag(slug)], revalidate: 300 })()
+  if (!data) return null
+  // Hosted file links are signed per request, so a cached copy never hands out an expired link
+  return { ...data, publicFiles: data.publicFiles.map(({ hosted, ...f }) => ({ ...f, url: hosted ? signHostedUrl(f.url) : f.url })) }
 })
