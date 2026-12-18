@@ -27,7 +27,7 @@ export async function GET(request: NextRequest, { params }: Ctx) {
       select: { id: true, body: true, createdAt: true, userId: true, user: { select: { name: true } } },
     })
     const viewer = { userId: session?.user?.id ?? null, isManager: canManageInvolvement(ctx.access) }
-    const comments = rows.map((c: any) => ({ id: c.id, body: c.body, createdAt: c.createdAt, author: c.user?.name || 'Member', canDelete: canDeleteComment(c, viewer) }))
+    const comments = rows.map((c: any) => ({ id: c.id, body: c.body, createdAt: c.createdAt, author: c.user?.name || 'Member', canDelete: canDeleteComment(c, viewer), mine: !!viewer.userId && c.userId === viewer.userId }))
     return NextResponse.json({ success: true, data: { comments, canComment } }, { headers: { 'Cache-Control': 'no-store' } })
   } catch (error) {
     console.error('Error loading section comments:', error)
