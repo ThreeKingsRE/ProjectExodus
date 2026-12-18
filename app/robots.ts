@@ -7,6 +7,11 @@ const privateAreas = ['/api/', '/admin', '/dashboard', '/messages', '/notificati
 // Member-only pages that only redirect a signed-out visitor to sign in
 const memberOnly = ['/community/forum', '/community/feed', '/community/users', '/community/leaderboard', '/fishbowl/personal', '/network/']
 
+// File previews (page images and sheet tabs) of public initiatives. Bots opened them
+// about 4,200 times in Dec 10-17, and every visit read the database. People still
+// reach them from the initiative page, which stays open to search engines.
+const filePreviews = ['/community/projects/*/preview/']
+
 // AI and SEO crawlers that made most of the site's traffic (Vercel logs, Nov 24-30;
 // MJ12bot, SemrushBot and Lightpanda added after the Dec 1-8 logs).
 // They may still read the rest of the site; only the ~39,000 Meetings place pages
@@ -18,8 +23,8 @@ const heavyCrawlers = ['meta-externalagent', 'GPTBot', 'ClaudeBot', 'Amazonbot',
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: [...privateAreas, ...memberOnly] },
-      { userAgent: heavyCrawlers, allow: '/', disallow: [...privateAreas, ...memberOnly, '/meetings/'] },
+      { userAgent: '*', allow: '/', disallow: [...privateAreas, ...memberOnly, ...filePreviews] },
+      { userAgent: heavyCrawlers, allow: '/', disallow: [...privateAreas, ...memberOnly, ...filePreviews, '/meetings/'] },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,

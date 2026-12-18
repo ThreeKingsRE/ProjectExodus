@@ -84,4 +84,4 @@ Then set `main` as production branch in Vercel settings.
 npm run vercel-build
 ```
 
-This runs: `prisma db push --accept-data-loss && prisma generate && next build`
+This runs `prisma generate && next build`, plus `prisma db push` first on production builds only. Preview builds skip it so a branch never changes the live database's schema before it is merged.

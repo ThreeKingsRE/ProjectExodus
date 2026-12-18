@@ -7,6 +7,8 @@ import { parseVentureType } from '@/lib/projects/ventureType'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { projectPublication } from '@/lib/projects/public-view'
+import { revalidateTag } from 'next/cache'
+import { publicSummaryTag } from '@/lib/projects/public-previews'
 
 export async function GET(
   request: Request,
@@ -161,6 +163,8 @@ export async function PUT(
         }
       }
     })
+    // File previews cache the name and visibility; show changes right away
+    revalidateTag(publicSummaryTag(updated.slug), { expire: 0 })
 
     // Keep every version of the story: who changed it, why, and the text before and after
     const oldStory = typeof previousLayout.publicStory === 'string' ? previousLayout.publicStory : ''
@@ -206,7 +210,7 @@ export async function DELETE(
     // Check if user is the creator
     const project = await prisma.project.findUnique({
       where: { id: projectId },
-      select: { creatorId: true }
+      select: { creatorId: true, slug: true }
     })
 
     if (!project) {
@@ -227,6 +231,7 @@ export async function DELETE(
     await prisma.project.delete({
       where: { id: projectId }
     })
+    revalidateTag(publicSummaryTag(project.slug), { expire: 0 })
 
     return NextResponse.json({
       success: true,
