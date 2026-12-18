@@ -43,3 +43,14 @@ test('meeting times read in Eastern time, dates only for all-day items', () => {
   assert.equal(formatMeetingTime(new Date('2026-12-17T20:00:00Z'), false), 'Thu, Dec 17 at 3:00 PM ET')
   assert.equal(formatMeetingTime(new Date('2026-12-17T00:00:00Z'), true), 'Thu, Dec 17')
 })
+
+test('decision and plan update emails read clearly', () => {
+  const base = { projectName: 'Riverknoll', link: 'https://x/y', unsubscribeUrl: 'https://x/u' }
+  const d = buildNotifyEmail({ ...base, kind: 'DECISION', title: 'Decided: Use native plants', detail: 'Lower water use.' })
+  assert.match(d.subject, /A decision was made/)
+  assert.match(d.text, /Read the decision: https:\/\/x\/y/)
+  const c = buildNotifyEmail({ ...base, kind: 'CHANGE', title: 'Updated the budget section' })
+  assert.match(c.subject, /The plan was updated/)
+  assert.match(c.html, /See what changed/)
+  assert.match(c.text, /Stop these emails/)
+})
