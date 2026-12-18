@@ -63,13 +63,16 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       const travel = Math.max(1, rect.height - viewport)
 
       // Pin the stage by hand, as the walk does: the page's overflow rules break sticky.
+      // The story sits in a narrow column, so the stage reaches out to the screen's edges itself.
+      const screenWidth = document.documentElement.clientWidth
       pinned.style.height = `${viewport}px`
+      pinned.style.width = `${screenWidth}px`
       if (rect.top > 0) {
-        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px', width: '100%' })
+        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: `${-rect.left}px` })
       } else if (rect.bottom < viewport) {
-        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px', width: '100%' })
+        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: `${-rect.left}px` })
       } else {
-        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px`, width: `${rect.width}px` })
+        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: '0px' })
       }
 
       const raw = count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
@@ -147,7 +150,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
     <section
       ref={section}
       aria-label={title}
-      className="relative my-6 ml-[calc(50%-50vw)] w-screen bg-[#0f0d0b] text-white"
+      className="relative my-6 text-white"
       style={{ height: `${count * 95}svh` }}
     >
       <div
