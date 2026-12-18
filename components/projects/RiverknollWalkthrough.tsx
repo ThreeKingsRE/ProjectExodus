@@ -857,12 +857,24 @@ const walkStyles = `
 }
 `
 
-/** Both studies, stacked: the scroll walk first, then the explorer. */
+const prototypePill = <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#b8500c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow sm:text-[11px] sm:tracking-[0.18em]">Prototype · preview only</div>
+
+/** The scroll walk, shown near the top of the page. */
 export function RiverknollWalkthrough() {
   return (
     <div data-rk className="relative bg-[#0f0d0b]">
-      <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#b8500c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow sm:text-[11px] sm:tracking-[0.18em]">Prototype · preview only</div>
+      {prototypePill}
       <ScrollWalk />
+    </div>
+  )
+}
+
+/** "Open up a home", shown at the end of the story for now (Stef, Dec 18). */
+export function RiverknollExplorer() {
+  return (
+    <div data-rk className="relative bg-[#0f0d0b]">
+      <style>{walkStyles}</style>
+      {prototypePill}
       <Explorer />
     </div>
   )

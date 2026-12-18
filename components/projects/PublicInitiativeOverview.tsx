@@ -15,7 +15,7 @@ import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
-import { RiverknollWalkthrough } from './RiverknollWalkthrough'
+import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrough'
 import { riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
@@ -140,6 +140,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </nav>}
       {!showWalkthrough && missionGoal}
       {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
+    </div>
+    {/* Prototype order: "Open up a home" comes after the story and the RIT conversations */}
+    {showWalkthrough && <RiverknollExplorer />}
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />
