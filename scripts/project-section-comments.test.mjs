@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const m = await import('../lib/projects/section-comments.ts')
-const { sectionKeyFor, parseCommentInput, canDeleteComment, COMMENT_MAX } = m.default || m
+const { sectionKeyFor, parseCommentInput, canDeleteComment, replyTargetError, excerpt, COMMENT_MAX } = m.default || m
 
 test('a section key comes from its title and survives bold and links', () => {
   assert.equal(sectionKeyFor('The tenants’ demands'), 'the-tenants-demands')
@@ -24,4 +24,23 @@ test('authors remove their own comments and managers remove any', () => {
   assert.equal(canDeleteComment(c, { userId: 'u2', isManager: false }), false)
   assert.equal(canDeleteComment(c, { userId: 'u2', isManager: true }), true)
   assert.equal(canDeleteComment(c, { userId: null, isManager: false }), false)
+})
+
+test('replies go under a top-level comment in the same section and project', () => {
+  const top = { projectId: 'p1', sectionKey: 'plan', parentId: null }
+  assert.equal(replyTargetError(top, 'p1', 'plan'), null)
+  assert.match(replyTargetError(null, 'p1', 'plan'), /gone/)
+  assert.match(replyTargetError({ ...top, projectId: 'p2' }, 'p1', 'plan'), /gone/)
+  assert.match(replyTargetError({ ...top, parentId: 'c1' }, 'p1', 'plan'), /original/)
+  assert.match(replyTargetError(top, 'p1', 'other'), /another section/)
+})
+
+test('a reply carries its parent id; a normal comment has none', () => {
+  assert.equal(parseCommentInput({ sectionKey: 'plan', body: 'hi', parentId: ' c9 ' }).data.parentId, 'c9')
+  assert.equal(parseCommentInput({ sectionKey: 'plan', body: 'hi' }).data.parentId, null)
+})
+
+test('excerpts are short and single line', () => {
+  assert.equal(excerpt('a\n\n b'), 'a b')
+  assert.ok(excerpt('x'.repeat(500)).length <= 140)
 })

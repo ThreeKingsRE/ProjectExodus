@@ -7,7 +7,7 @@ import { wantsEmail } from './email-prefs'
 
 const MAX_RECIPIENTS = 200
 /** In-app notes start with this, so frequent kinds can be told apart (and the email limited to one a day). */
-const KIND_PREFIX: Partial<Record<NotifyKind, string>> = { CHANGE: 'Plan update: ', DECISION: 'Decision: ' }
+const KIND_PREFIX: Partial<Record<NotifyKind, string>> = { CHANGE: 'Plan update: ', DECISION: 'Decision: ', COMMENT: 'New comment: ', REPLY: 'Reply: ' }
 
 function secret() {
   return process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || ''
@@ -37,6 +37,8 @@ interface NotifyInput {
   anchor?: string
   /** For frequent kinds: skip the email for anyone already told about this kind of thing within this many hours. */
   emailOncePerHours?: number
+  /** Tell only these people (who must be members), instead of everyone in the audience. */
+  onlyUserIds?: string[]
 }
 
 /**
@@ -53,7 +55,7 @@ export function notifyInitiative(input: NotifyInput): void {
         select: { userId: true, role: true, emailMuted: true, emailPrefs: true, user: { select: { email: true, notificationPreferences: true } } },
         take: 1000,
       })
-      const people = members.filter(m => inAudience(input.audience, m.role)).slice(0, MAX_RECIPIENTS)
+      const people = members.filter(m => (input.onlyUserIds ? input.onlyUserIds.includes(m.userId) : inAudience(input.audience, m.role))).slice(0, MAX_RECIPIENTS)
       if (people.length === 0) return
       const title = cleanLine(input.title, 160)
       // Frequent kinds email once per window: anyone already given a note of this kind recently gets the in-app note only.

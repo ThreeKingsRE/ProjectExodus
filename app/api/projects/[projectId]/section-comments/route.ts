@@ -3,7 +3,8 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { involvementContext } from '@/lib/projects/involvement-server'
 import { canManageInvolvement } from '@/lib/projects/involvement'
-import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, parseCommentInput } from '@/lib/projects/section-comments'
+import { notifyInitiative } from '@/lib/projects/notify-server'
+import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, excerpt, parseCommentInput, replyTargetError } from '@/lib/projects/section-comments'
 
 type Ctx = { params: Promise<{ projectId: string }> }
 
@@ -24,10 +25,10 @@ export async function GET(request: NextRequest, { params }: Ctx) {
     if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(section)) return NextResponse.json({ success: false, error: 'Unknown section.' }, { status: 400 })
     const rows = await prisma.projectSectionComment.findMany({
       where: { projectId, sectionKey: section }, orderBy: { createdAt: 'asc' }, take: 100,
-      select: { id: true, body: true, createdAt: true, userId: true, user: { select: { name: true } } },
+      select: { id: true, body: true, createdAt: true, userId: true, parentId: true, user: { select: { name: true } } },
     })
     const viewer = { userId: session?.user?.id ?? null, isManager: canManageInvolvement(ctx.access) }
-    const comments = rows.map((c: any) => ({ id: c.id, body: c.body, createdAt: c.createdAt, author: c.user?.name || 'Member', canDelete: canDeleteComment(c, viewer), mine: !!viewer.userId && c.userId === viewer.userId }))
+    const comments = rows.map((c: any) => ({ id: c.id, body: c.body, createdAt: c.createdAt, author: c.user?.name || 'Member', parentId: c.parentId, canDelete: canDeleteComment(c, viewer), mine: !!viewer.userId && c.userId === viewer.userId }))
     return NextResponse.json({ success: true, data: { comments, canComment } }, { headers: { 'Cache-Control': 'no-store' } })
   } catch (error) {
     console.error('Error loading section comments:', error)
@@ -47,10 +48,29 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
     const recent = await prisma.projectSectionComment.count({ where: { projectId, userId: session.user.id, createdAt: { gte: new Date(Date.now() - 3600000) } } })
     if (recent >= COMMENTS_PER_HOUR) return NextResponse.json({ success: false, error: 'You are commenting quickly. Try again in a little while.' }, { status: 429 })
+    let parent: { userId: string } | null = null
+    if (parsed.data.parentId) {
+      const found = await prisma.projectSectionComment.findUnique({ where: { id: parsed.data.parentId }, select: { projectId: true, sectionKey: true, parentId: true, userId: true } })
+      const problem = replyTargetError(found, projectId, parsed.data.sectionKey)
+      if (problem || !found) return NextResponse.json({ success: false, error: problem ?? 'That comment is gone.' }, { status: 400 })
+      parent = found
+    }
     const comment = await prisma.projectSectionComment.create({ data: { projectId, userId: session.user.id, ...parsed.data } })
     // Feedback earns a point each, up to a cap, so it counts toward a level without being farmable.
     const earned = await prisma.projectContribution.count({ where: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED' } })
     if (earned < COMMENT_POINT_CAP) await prisma.projectContribution.create({ data: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED', referenceId: comment.id, points: 1 } }).catch(() => null)
+    // Tell the right people: the original commenter about a reply, the owners and managers about new feedback.
+    const who = session.user.name || 'Someone'
+    const quote = excerpt(parsed.data.body)
+    if (parent) {
+      if (parent.userId !== session.user.id) {
+        const asMember = await prisma.projectMember.findFirst({ where: { projectId, userId: parent.userId }, select: { id: true } })
+        if (asMember) notifyInitiative({ projectId, actorId: session.user.id, kind: 'REPLY', title: `${who} replied on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'followers_and_team', anchor: '', onlyUserIds: [parent.userId] })
+        else await prisma.projectNotification.create({ data: { projectId, userId: parent.userId, type: 'PROJECT_ANNOUNCEMENT', title: `Reply: ${who} replied on "${parsed.data.sectionTitle}"`.slice(0, 120), content: quote } }).catch(() => null)
+      }
+    } else {
+      notifyInitiative({ projectId, actorId: session.user.id, kind: 'COMMENT', title: `${who} commented on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'managers', emailOncePerHours: 24 })
+    }
     return NextResponse.json({ success: true, data: { id: comment.id } }, { status: 201 })
   } catch (error) {
     console.error('Error adding section comment:', error)
@@ -69,9 +89,12 @@ export async function DELETE(request: NextRequest, { params }: Ctx) {
     const comment = ctx && id ? await prisma.projectSectionComment.findFirst({ where: { id, projectId }, select: { id: true, userId: true } }) : null
     if (!ctx || !comment) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
     if (!canDeleteComment(comment, { userId: session.user.id, isManager: canManageInvolvement(ctx.access) })) return NextResponse.json({ success: false, error: 'Only the author or a manager can remove this.' }, { status: 403 })
+    // Removing a comment removes the replies under it, along with the points they earned.
+    const replies: { id: string }[] = await prisma.projectSectionComment.findMany({ where: { parentId: comment.id }, select: { id: true }, take: 500 })
+    const gone = [comment.id, ...replies.map(r => r.id)]
     await prisma.$transaction([
       prisma.projectSectionComment.delete({ where: { id: comment.id } }),
-      prisma.projectContribution.deleteMany({ where: { projectId, userId: comment.userId, type: 'SECTION_COMMENTED', referenceId: comment.id } }),
+      prisma.projectContribution.deleteMany({ where: { projectId, type: 'SECTION_COMMENTED', referenceId: { in: gone } } }),
     ])
     return NextResponse.json({ success: true })
   } catch (error) {

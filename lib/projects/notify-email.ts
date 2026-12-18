@@ -1,6 +1,6 @@
 // Plain-language emails about what is happening on an initiative. Pure: no database, no sending.
 
-export type NotifyKind = 'MEETING' | 'POLL' | 'HELP_WANTED' | 'VOLUNTEER_SIGNUP' | 'MEETING_REMINDER' | 'DECISION' | 'CHANGE'
+export type NotifyKind = 'MEETING' | 'POLL' | 'HELP_WANTED' | 'VOLUNTEER_SIGNUP' | 'MEETING_REMINDER' | 'DECISION' | 'CHANGE' | 'COMMENT' | 'REPLY'
 
 export interface NotifyContent {
   kind: NotifyKind
@@ -22,6 +22,8 @@ const HEADLINE: Record<NotifyKind, string> = {
   MEETING_REMINDER: 'A meeting you RSVPed to is coming up',
   DECISION: 'A decision was made',
   CHANGE: 'The plan was updated',
+  COMMENT: 'New feedback on your plan',
+  REPLY: 'Someone replied to your comment',
 }
 const ACTION: Record<NotifyKind, string> = {
   MEETING: 'See the meeting and RSVP',
@@ -31,6 +33,8 @@ const ACTION: Record<NotifyKind, string> = {
   MEETING_REMINDER: 'See the meeting',
   DECISION: 'Read the decision',
   CHANGE: 'See what changed',
+  COMMENT: 'Read the comment',
+  REPLY: 'Read the reply',
 }
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
