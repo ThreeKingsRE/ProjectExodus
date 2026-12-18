@@ -320,12 +320,14 @@ function ScrollWalk() {
         {/* Shade so the caption reads on any render. */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,8,6,0.82)_0%,rgba(10,8,6,0.35)_38%,rgba(10,8,6,0)_62%),linear-gradient(to_bottom,rgba(10,8,6,0.55)_0%,rgba(10,8,6,0)_22%)]" />
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between px-5 pt-20 sm:px-10 sm:pt-24">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80 sm:text-xs">Walk through Riverknoll</div>
-          <div className="flex items-center gap-3">
-            <div className="text-[11px] font-semibold tabular-nums tracking-[0.18em] text-white/80 sm:text-xs"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</div>
-            <button type="button" onClick={skip} className="pointer-events-auto min-h-8 rounded-full border border-white/35 bg-black/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur">Skip the walk</button>
-          </div>
+        {/* One centered line: title, counter, skip. Nothing wraps, even on a narrow phone. */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center gap-2.5 whitespace-nowrap px-4 pt-20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 sm:gap-4 sm:pt-24 sm:text-xs sm:tracking-[0.22em]">
+          <span>Walk through Riverknoll</span>
+          <span aria-hidden="true" className="text-white/40">·</span>
+          <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
+          <button type="button" onClick={skip} aria-label="Skip the walk" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
+            <span className="sm:hidden">Skip</span><span className="hidden sm:inline">Skip the walk</span>
+          </button>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
@@ -859,7 +861,7 @@ const walkStyles = `
 export function RiverknollWalkthrough() {
   return (
     <div data-rk className="relative bg-[#0f0d0b]">
-      <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 rounded-full bg-[#b8500c] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow">Prototype · preview only</div>
+      <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#b8500c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow sm:text-[11px] sm:tracking-[0.18em]">Prototype · preview only</div>
       <ScrollWalk />
       <Explorer />
     </div>
