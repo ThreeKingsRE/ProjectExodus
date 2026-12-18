@@ -46,7 +46,7 @@ function SlideStage({ slides, index, labelled = false, className }: { slides: Sl
             loading="eager"
             draggable={false}
             style={{ transform: `translateX(${Math.max(-1, Math.min(1, d)) * 100}%)` }}
-            className={`absolute inset-0 h-full w-full select-none object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${Math.abs(d) <= 1 ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full! w-full select-none object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${Math.abs(d) <= 1 ? 'opacity-100' : 'opacity-0'}`}
           />
         )
       })}
@@ -101,9 +101,6 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <SlideStage slides={slides.length > 0 ? slides : [{ src: coverImage, title: current.title, alt: '' }]} index={slides.length > 0 ? index : 0} className="aspect-[3/2] max-h-[62vh] w-full rounded-2xl" />
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
-          <Images size={16} aria-hidden="true" /> View {count} renders
-        </span>
         {canStep && (
           <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-neutral-950/75 px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:left-4 sm:top-4">
             {index + 1} / {slides.length}
@@ -120,6 +117,17 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
           </button>
         </>
       )}
+      {/* Sits under the picture, not on it, so the whole render stays in view. */}
+      <div className="mt-2 flex justify-end">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={event => openGallery?.(current.src, event.currentTarget)}
+          className="no-min-size inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-[var(--foreground)] opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <Images size={14} aria-hidden="true" /> View all {count} renders
+        </button>
+      </div>
     </div>
   )
 }
