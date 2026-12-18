@@ -13,7 +13,7 @@ export function sectionKeyFor(headingMarkdown: string): string {
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string }
 
-export function parseCommentInput(body: unknown): Result<{ sectionKey: string; sectionTitle: string; body: string }> {
+export function parseCommentInput(body: unknown): Result<{ sectionKey: string; sectionTitle: string; body: string; parentId: string | null }> {
   const b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
   const text = typeof b.body === 'string' ? b.body.replace(/\r\n/g, '\n').trim() : ''
   if (!text) return { ok: false, error: 'Write something first.' }
@@ -21,9 +21,21 @@ export function parseCommentInput(body: unknown): Result<{ sectionKey: string; s
   const key = typeof b.sectionKey === 'string' ? b.sectionKey : ''
   if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(key)) return { ok: false, error: 'Unknown section.' }
   const title = typeof b.sectionTitle === 'string' ? b.sectionTitle.replace(/\s+/g, ' ').trim().slice(0, 120) : ''
-  return { ok: true, data: { sectionKey: key, sectionTitle: title || key, body: text } }
+  const parentId = typeof b.parentId === 'string' && b.parentId.trim() ? b.parentId.trim().slice(0, 60) : null
+  return { ok: true, data: { sectionKey: key, sectionTitle: title || key, body: text, parentId } }
 }
 
 /** Authors remove their own comments; owners and managers can remove any. */
 export const canDeleteComment = (comment: { userId: string }, viewer: { userId: string | null; isManager: boolean }): boolean =>
   viewer.isManager || (!!viewer.userId && comment.userId === viewer.userId)
+
+/** A reply goes under a top-level comment from the same section. Replies to replies are not allowed. */
+export function replyTargetError(parent: { projectId: string; sectionKey: string; parentId: string | null } | null, projectId: string, sectionKey: string): string | null {
+  if (!parent || parent.projectId !== projectId) return 'That comment is gone.'
+  if (parent.parentId) return 'Reply to the original comment instead.'
+  if (parent.sectionKey !== sectionKey) return 'That comment is in another section.'
+  return null
+}
+
+/** A short quote for notifications and emails. */
+export const excerpt = (body: string, max = 140): string => { const t = body.replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t }

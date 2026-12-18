@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { MessageCircle, Trash2 } from 'lucide-react'
+import { CornerDownRight, MessageCircle, Trash2 } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { COMMENT_MAX } from '@/lib/projects/section-comments'
 import { ReportButton } from '@/components/projects/reports/ReportButton'
 
-interface Comment { id: string; body: string; createdAt: string; author: string; canDelete: boolean; mine: boolean }
+interface Comment { id: string; body: string; createdAt: string; author: string; canDelete: boolean; mine: boolean; parentId: string | null }
 interface Counts { counts: Record<string, number>; canComment: boolean }
 
 // One request for every section's count, shared by all the sections on the page.
@@ -30,6 +30,8 @@ export function SectionComments({ projectId, sectionKey, title }: { projectId: s
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [replyTo, setReplyTo] = useState<string | null>(null)
+  const [replyText, setReplyText] = useState('')
   const field = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => { loadCounts(projectId).then(d => { setCount(d.counts[sectionKey] ?? 0); setCanComment(d.canComment) }) }, [projectId, sectionKey])
@@ -52,6 +54,15 @@ export function SectionComments({ projectId, sectionKey, title }: { projectId: s
     const res = await fetch(`/api/projects/${projectId}/section-comments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sectionKey, sectionTitle: title, body: text }) })
     const data = await res.json().catch(() => ({}))
     if (res.ok && data.success) { setText(''); await load(); loadCounts(projectId, true) } else setError(data.error || 'Could not post your comment.')
+    setBusy(false)
+  }
+
+  async function sendReply(event: React.FormEvent, parent: Comment) {
+    event.preventDefault()
+    setBusy(true); setError(null)
+    const res = await fetch(`/api/projects/${projectId}/section-comments`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sectionKey, sectionTitle: title, body: replyText, parentId: parent.id }) })
+    const data = await res.json().catch(() => ({}))
+    if (res.ok && data.success) { setReplyText(''); setReplyTo(null); await load(); loadCounts(projectId, true) } else setError(data.error || 'Could not post your reply.')
     setBusy(false)
   }
 
@@ -78,16 +89,35 @@ export function SectionComments({ projectId, sectionKey, title }: { projectId: s
         <div className="mt-3 max-w-2xl rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-3 sm:p-4">
           {comments === null ? <p className="text-sm">Loading…</p> : comments.length === 0 ? <p className="text-sm text-[var(--init-mut)]">No comments yet. Be the first.</p> : (
             <ul className="divide-y divide-[var(--init-line)]">
-              {comments.map(c => (
-                <li key={c.id} className="py-2.5 first:pt-0">
-                  <p className="text-xs text-[var(--init-mut)]"><span className="font-semibold text-[var(--init-ink)]">{c.author}</span> · {when(c.createdAt)}</p>
-                  <p className="mt-0.5 whitespace-pre-wrap break-words text-sm">{c.body}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-3">
-                    {c.canDelete && <button type="button" aria-label={`Remove comment by ${c.author}`} onClick={() => remove(c)} className="inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={12} aria-hidden="true" />Remove</button>}
-                    {canComment && !c.mine && <ReportButton target="initiative_comment" contentId={c.id} what={`comment by ${c.author}`} />}
+              {comments.filter(c => !c.parentId).map(c => {
+                const replies = comments.filter(r => r.parentId === c.id)
+                const line = (x: Comment, nested: boolean) => (
+                  <div className={nested ? 'mt-2 border-l-2 border-[var(--init-line)] pl-3' : ''}>
+                    <p className="text-xs text-[var(--init-mut)]"><span className="font-semibold text-[var(--init-ink)]">{x.author}</span> · {when(x.createdAt)}</p>
+                    <p className="mt-0.5 whitespace-pre-wrap break-words text-sm">{x.body}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-3">
+                      {!nested && canComment && <button type="button" aria-expanded={replyTo === x.id} aria-label={`Reply to ${x.author}`} onClick={() => { setReplyTo(replyTo === x.id ? null : x.id); setReplyText(''); setError(null) }} className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--init-ink)] underline-offset-4 hover:underline"><CornerDownRight size={12} aria-hidden="true" />Reply</button>}
+                      {x.canDelete && <button type="button" aria-label={`Remove comment by ${x.author}`} onClick={() => remove(x)} className="inline-flex items-center gap-1 text-xs text-red-600"><Trash2 size={12} aria-hidden="true" />Remove</button>}
+                      {canComment && !x.mine && <ReportButton target="initiative_comment" contentId={x.id} what={`comment by ${x.author}`} />}
+                    </div>
                   </div>
-                </li>
-              ))}
+                )
+                return (
+                  <li key={c.id} className="py-2.5 first:pt-0">
+                    {line(c, false)}
+                    {replies.map(r => <div key={r.id}>{line(r, true)}</div>)}
+                    {replyTo === c.id && (
+                      <form onSubmit={e => sendReply(e, c)} aria-label={`Reply to ${c.author}`} className="mt-2 space-y-2 border-l-2 border-[var(--init-line)] pl-3">
+                        <textarea value={replyText} onChange={e => setReplyText(e.target.value)} rows={2} maxLength={COMMENT_MAX} autoFocus placeholder={`Reply to ${c.author}`} aria-label={`Your reply to ${c.author}`} className="w-full rounded-lg border border-[var(--init-line)] bg-transparent px-3 py-2 text-sm" />
+                        <div className="flex gap-2">
+                          <button type="submit" disabled={busy || !replyText.trim()} className="rounded-full bg-[var(--init-acc)] px-3 py-1 text-xs font-semibold text-[var(--init-on-acc)] disabled:opacity-50">Reply</button>
+                          <button type="button" onClick={() => setReplyTo(null)} className="text-xs underline underline-offset-4">Cancel</button>
+                        </div>
+                      </form>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           )}
           {canComment ? (

@@ -54,3 +54,13 @@ test('decision and plan update emails read clearly', () => {
   assert.match(c.html, /See what changed/)
   assert.match(c.text, /Stop these emails/)
 })
+
+test('comment and reply emails say who and what', () => {
+  const base = { projectName: 'Riverknoll', link: 'https://x/y', unsubscribeUrl: 'https://x/u' }
+  const c = buildNotifyEmail({ ...base, kind: 'COMMENT', title: 'Ann commented on "Budget"', detail: 'Where does the money come from?' })
+  assert.match(c.subject, /New feedback on your plan/)
+  assert.match(c.text, /Read the comment: https:\/\/x\/y/)
+  const r = buildNotifyEmail({ ...base, kind: 'REPLY', title: 'Ben replied on "Budget"', detail: 'Grants.' })
+  assert.match(r.subject, /Someone replied to your comment/)
+  assert.match(r.html, /Read the reply/)
+})

@@ -1616,10 +1616,15 @@ model ProjectSectionComment {
   userId       String
   user         User     @relation("ProjectSectionComments", fields: [userId], references: [id], onDelete: Cascade)
   body         String   @db.Text
+  /// Set on a reply; replies go one level deep under a top-level comment
+  parentId     String?
+  parent       ProjectSectionComment?  @relation("SectionCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies      ProjectSectionComment[] @relation("SectionCommentReplies")
   createdAt    DateTime @default(now())
 
   @@index([projectId, sectionKey, createdAt])
   @@index([userId, createdAt])
+  @@index([parentId])
 }
 
 /// A teammate's verdict on a file before it goes Public: approve, request changes, or comment
