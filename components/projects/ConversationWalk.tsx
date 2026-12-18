@@ -63,16 +63,17 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       const travel = Math.max(1, rect.height - viewport)
 
       // Pin the stage by hand, as the walk does: the page's overflow rules break sticky.
-      // The story sits in a narrow column, so the stage reaches out to the screen's edges itself.
-      const screenWidth = document.documentElement.clientWidth
+      // The story sits in a narrow column, so the stage reaches out to the page's full width
+      // (the same width the Riverknoll walk fills) by measuring the page's main area.
+      const page = (node.closest('main') ?? document.body).getBoundingClientRect()
       pinned.style.height = `${viewport}px`
-      pinned.style.width = `${screenWidth}px`
+      pinned.style.width = `${page.width}px`
       if (rect.top > 0) {
-        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: `${-rect.left}px` })
+        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: `${page.left - rect.left}px` })
       } else if (rect.bottom < viewport) {
-        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: `${-rect.left}px` })
+        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: `${page.left - rect.left}px` })
       } else {
-        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: '0px' })
+        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${page.left}px` })
       }
 
       const raw = count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
