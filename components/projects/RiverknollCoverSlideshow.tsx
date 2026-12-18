@@ -118,7 +118,7 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         </>
       )}
       {/* Sits under the picture, not on it, so the whole render stays in view. */}
-      <div className="mt-2 flex justify-end">
+      <div className="mt-2 flex justify-start">
         <button
           type="button"
           aria-haspopup="dialog"
