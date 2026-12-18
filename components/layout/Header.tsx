@@ -229,8 +229,10 @@ export function Header() {
             </div>
 
             {/* PROJECT EXODUS text - links to home */}
-            <Link href="/" className="group">
-              <span className="text-base sm:text-2xl font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
+            {/* flex + items-center: phones give every link a 44px min height, which
+                left the wordmark sitting at the top of that box, above the leaf */}
+            <Link href="/" className="group flex items-center">
+              <span className="block leading-none text-base sm:text-2xl font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
                 PROJECT EXODUS
               </span>
             </Link>
