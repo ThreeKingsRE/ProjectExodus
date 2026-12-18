@@ -70,6 +70,8 @@ import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
+
+const RIVERKNOLL_MISSION_PREVIEW = 'We are here to design not what I think is the best for a new Riverknoll, but what you, the student, want kept, remembered. New ideas from your lived experience. Who better to design housing at RIT than the housed at RIT? Riverknoll Renewal is for you to make ours. It goes nowhere with just me.'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -725,6 +727,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
+  // Preview only: Stef's new Riverknoll mission (Dec 18). The live text stays in the initiative's
+  // data until Stef approves; copy it there and drop this override before this branch goes live.
+  const missionText = slug === 'riverknoll-renewal' ? RIVERKNOLL_MISSION_PREVIEW : project?.layoutConfig?.mission
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
@@ -913,11 +918,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     {project.layoutConfig.tagline}
                   </p>
                 )}
-                {project.layoutConfig?.mission && (
+                {missionText && (
                   <Card className="mb-3 sm:mb-5 border border-theme-primary/30 bg-[var(--card)]/70">
                     <CardContent className="p-3 sm:p-5">
                       <p className="mb-1 sm:mb-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-theme-primary">Initiative &amp; invitation</p>
-                      <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-theme-muted">{project.layoutConfig.mission}</p>
+                      <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-theme-muted">{missionText}</p>
                     </CardContent>
                   </Card>
                 )}
