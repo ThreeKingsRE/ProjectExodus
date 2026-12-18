@@ -650,8 +650,8 @@ function Explorer() {
           )}
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_18rem]">
-          <div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="min-w-0">
           <div role="group" aria-label="Choose a place" className="mb-3 flex w-max max-w-full gap-1 overflow-x-auto rounded-full border border-white/15 bg-white/[0.04] p-1 [scrollbar-width:none]">
             {tabs.map(tab => (
               <button key={tab.id} type="button" aria-pressed={here === tab.id} onClick={() => openTab(tab.id)} className={`min-h-9 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${here === tab.id ? 'bg-white text-[#1f1b16]' : 'text-white/75 hover:text-white'}`}>
