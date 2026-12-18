@@ -843,6 +843,10 @@ const explorerKeyframes = `
 `
 
 const walkStyles = `
+/* The site's phone rule (img { height: auto }) sits outside Tailwind's layers and beats h-full; put the heights back here. */
+[data-rk] img.h-full { height: 100% }
+[data-rk] img.h-12 { height: 3rem }
+[data-rk] img.h-\\[90\\%\\] { height: 90% }
 .rk-wash { display: none; transform: scale(1.2); filter: brightness(.55) saturate(1.1) }
 /* Tall screens: show the whole render over a soft wash of itself, so nothing is cut off at the sides. */
 @media (max-aspect-ratio: 1/1) {
@@ -854,7 +858,7 @@ const walkStyles = `
 /** Both studies, stacked: the scroll walk first, then the explorer. */
 export function RiverknollWalkthrough() {
   return (
-    <div className="relative bg-[#0f0d0b]">
+    <div data-rk className="relative bg-[#0f0d0b]">
       <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 rounded-full bg-[#b8500c] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white shadow">Prototype · preview only</div>
       <ScrollWalk />
       <Explorer />
