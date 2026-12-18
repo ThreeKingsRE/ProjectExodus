@@ -16,6 +16,7 @@ import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders,
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { RiverknollWalkthrough } from './RiverknollWalkthrough'
+import { riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
@@ -76,9 +77,13 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const showWalkthrough = project.slug === 'riverknoll-renewal' && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
-  const missionGoal = (project.mission || project.goal) ? <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
-    {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
-    {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
+  // Prototype only: Stef's new Riverknoll mission and goal, on preview builds and local dev, never live.
+  const previewText = riverknollPreviewText(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  const mission = previewText?.mission ?? project.mission
+  const goal = previewText?.goal ?? project.goal
+  const missionGoal = (mission || goal) ? <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
+    {mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{mission}</p></section>}
+    {goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{goal}</p></section>}
   </div> : null
   const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
     <InitiativeStickyBar>

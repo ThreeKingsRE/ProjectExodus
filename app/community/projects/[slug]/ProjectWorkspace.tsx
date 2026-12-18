@@ -71,8 +71,7 @@ import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
 
-const RIVERKNOLL_GOAL_PREVIEW = 'To replace Riverknoll with the same affordability and style of living Riverknoll currently provides. It is an essential personality of campus that shouldn’t just be rebuilt but replaced by a better version of its built essence.'
-const RIVERKNOLL_MISSION_PREVIEW = 'We are here to design not what I think is the best for a new Riverknoll, but what you, the student, want kept, remembered. New ideas from your lived experience. Who better to design housing at RIT than the housed at RIT? Riverknoll Renewal is for you to make ours. It goes nowhere with just me.'
+import { riverknollPreviewText } from '@/components/projects/riverknollPreviewText'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -728,10 +727,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
-  // Preview only: Stef's new Riverknoll mission and goal (Dec 18). The live text stays in the initiative's
-  // data until Stef approves; copy it there and drop this override before this branch goes live.
-  const missionText = slug === 'riverknoll-renewal' ? RIVERKNOLL_MISSION_PREVIEW : project?.layoutConfig?.mission
-  const goalText = slug === 'riverknoll-renewal' ? RIVERKNOLL_GOAL_PREVIEW : project?.goal
+  // Prototype only: Stef's new Riverknoll mission and goal, on preview builds and local dev, never live.
+  const previewText = riverknollPreviewText(slug, process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  const missionText = previewText?.mission ?? project?.layoutConfig?.mission
+  const goalText = previewText?.goal ?? project?.goal
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
