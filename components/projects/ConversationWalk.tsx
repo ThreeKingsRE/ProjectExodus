@@ -41,6 +41,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const scenes = useRef<(HTMLDivElement | null)[]>([])
+  const fits = useRef<(HTMLDivElement | null)[]>([])
   const backdrops = useRef<(HTMLDivElement | null)[]>([])
   const bar = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
@@ -53,6 +54,33 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
     if (count === 0) return
     let frame = 0
     let lastActive = -1
+    let fitted = ''
+
+    // Every conversation has to fit on the screen it's read on, whole. When one runs long
+    // (a long quote on a short phone), its text is laid out wider and then scaled down
+    // until all of it fits, so nothing is ever cut off.
+    const fit = () => {
+      for (const inner of fits.current) {
+        const box = inner?.parentElement
+        if (!inner || !box) continue
+        inner.style.width = ''
+        inner.style.transform = ''
+        const room = box.clientHeight - 8
+        if (room <= 0) continue
+        let scale = 1
+        for (let tries = 0; tries < 6; tries++) {
+          inner.style.width = `${100 / scale}%`
+          const next = Math.min(1, room / inner.offsetHeight)
+          if (Math.abs(next - scale) < 0.005) { scale = next; break }
+          scale = next
+        }
+        inner.style.width = `${100 / scale}%`
+        scale = Math.min(scale, room / inner.offsetHeight, 1)
+        inner.style.width = scale < 1 ? `${100 / scale}%` : ''
+        inner.style.transform = scale < 1 ? `scale(${scale.toFixed(4)})` : ''
+      }
+    }
+
     const draw = () => {
       frame = 0
       const node = section.current
@@ -67,6 +95,8 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       // other dark chapter cards, so it lines up with the text above and below it.
       pinned.style.height = `${viewport}px`
       pinned.style.width = `${rect.width}px`
+      const size = `${Math.round(rect.width)}x${viewport}`
+      if (size !== fitted) { fitted = size; fit() }
       if (rect.top > 0) {
         Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px' })
       } else if (rect.bottom < viewport) {
@@ -119,6 +149,8 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     draw()
+    // The quote font arrives after first paint and changes how long each quote runs.
+    document.fonts?.ready.then(() => { fitted = ''; request() })
     window.addEventListener('scroll', request, { passive: true })
     window.addEventListener('resize', request)
     return () => {
@@ -181,7 +213,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           </button>
         </div>
 
-        <div className="absolute inset-x-0 bottom-24 top-32 sm:bottom-28 sm:top-36">
+        <div className="absolute inset-x-0 bottom-20 top-28 sm:bottom-28 sm:top-36">
           {cards.map((card, i) => {
             const quote = card.parts.find(part => part.quote)
             const others = card.parts.filter(part => part !== quote)
@@ -191,6 +223,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
             return <div key={i} ref={node => { scenes.current[i] = node }} aria-hidden={i !== active}
               className="absolute inset-0 mx-auto flex max-w-3xl flex-col justify-center px-5 will-change-transform sm:px-10"
               style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? 'visible' : 'hidden' }}>
+              <div ref={node => { fits.current[i] = node }} className="shrink-0" style={{ transformOrigin: 'left center' }}>
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f2a36b] sm:text-xs">
                 <span>{String(i + 1).padStart(2, '0')}{card.dates.map(date => ` · ${date.label} ${date.value}`).join('')}</span>
                 {card.status && <span className={`rounded-full px-2.5 py-0.5 text-[10px] tracking-[0.12em] sm:text-[11px] ${replied ? 'bg-[#f2a36b] text-[#2a1708]' : 'border border-white/40 text-white/85'}`}>{card.status}</span>}
@@ -208,6 +241,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
                   <LinkedText text={quote.text} />
                 </blockquote>
               </figure>}
+              </div>
             </div>
           })}
         </div>
