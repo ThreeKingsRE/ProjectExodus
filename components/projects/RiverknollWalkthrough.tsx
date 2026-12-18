@@ -148,7 +148,7 @@ const scenes: Scene[] = [
     chapter: 'Stacked flats',
     lead: 'One above',
     accent: 'the other.',
-    note: 'Two one-bedroom flats stacked in a pair, each with its own door and kitchen.',
+    note: 'Two one-bedroom flats stacked in a pair, each with its own door and kitchen. Every first-floor flat is built for accessibility.',
     focus: [50, 50],
   },
   {
@@ -415,7 +415,7 @@ const layouts: Layout[] = [
     id: 'flats',
     name: 'Stacked one-bedroom flats',
     tag: 'One bedroom each',
-    summary: 'Two flats, one above the other, each with its own entrance and electric kitchen. An indoor stair leads to the upper flat.',
+    summary: 'Two flats, one above the other, each with its own entrance and electric kitchen. Every first-floor flat is built for accessibility. An indoor stair leads to the upper flat.',
     furnished: img('option-one-bedroom-furnished-tour-detail-20261214'),
     unfurnished: img('option-one-bedroom-unfurnished-tour-detail-20261214'),
     alt: 'Cutaway of two stacked one-bedroom flats with separate entrances, electric kitchens, and an indoor stair to the upper flat',
