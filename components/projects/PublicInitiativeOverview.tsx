@@ -104,11 +104,11 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
           {project.tagline && <p className="mt-2 text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
           <p className={`mt-3 max-w-xl break-words text-sm leading-6 text-[var(--init-mut)] sm:text-lg sm:leading-8 ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
-          <div className={`mt-4 flex flex-wrap gap-2 sm:mt-6 [&>:not(dialog)]:min-h-10 ${hasCover ? '' : 'justify-center'}`}>
+          <div className={`mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap [&>:not(dialog)]:min-h-10 max-sm:[&>:not(dialog)]:px-3 max-sm:[&>:not(dialog)]:text-center max-sm:[&>:not(dialog)]:leading-tight ${hasCover ? '' : 'sm:justify-center'}`}>
             {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={primary}><ClipboardList size={16} /> Take the survey</a>}
             <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> Follow this initiative</SignInLink>
             <SignInLink callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</SignInLink>
-            <InitiativeShare slug={project.slug} name={project.name} />
+            <InitiativeShare slug={project.slug} name={project.name} className={button} />
           </div>
           <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
         </div>
