@@ -6,6 +6,8 @@ import { buildNotifyEmail, cleanLine, inAudience, type Audience, type NotifyKind
 import { wantsEmail } from './email-prefs'
 
 const MAX_RECIPIENTS = 200
+/** In-app notes start with this, so frequent kinds can be told apart (and the email limited to one a day). */
+const KIND_PREFIX: Partial<Record<NotifyKind, string>> = { CHANGE: 'Plan update: ', DECISION: 'Decision: ' }
 
 function secret() {
   return process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || ''
@@ -33,6 +35,8 @@ interface NotifyInput {
   audience: Audience
   /** Page to open, such as "#polls". */
   anchor?: string
+  /** For frequent kinds: skip the email for anyone already told about this kind of thing within this many hours. */
+  emailOncePerHours?: number
 }
 
 /**
@@ -52,12 +56,21 @@ export function notifyInitiative(input: NotifyInput): void {
       const people = members.filter(m => inAudience(input.audience, m.role)).slice(0, MAX_RECIPIENTS)
       if (people.length === 0) return
       const title = cleanLine(input.title, 160)
+      // Frequent kinds email once per window: anyone already given a note of this kind recently gets the in-app note only.
+      let quiet = new Set<string>()
+      if (input.emailOncePerHours) {
+        const earlier: { userId: string }[] = await prisma.projectNotification.findMany({
+          where: { projectId: input.projectId, userId: { in: people.map(m => m.userId) }, title: { startsWith: KIND_PREFIX[input.kind] ?? '\u0000' }, createdAt: { gte: new Date(Date.now() - input.emailOncePerHours * 3600000) } },
+          select: { userId: true }, take: 1000,
+        })
+        quiet = new Set(earlier.map(r => r.userId))
+      }
       await prisma.projectNotification.createMany({
-        data: people.map(m => ({ projectId: input.projectId, userId: m.userId, type: 'PROJECT_ANNOUNCEMENT' as const, title: title.slice(0, 120), content: input.detail?.slice(0, 300) ?? null })),
+        data: people.map(m => ({ projectId: input.projectId, userId: m.userId, type: 'PROJECT_ANNOUNCEMENT' as const, title: `${KIND_PREFIX[input.kind] ?? ''}${title}`.slice(0, 120), content: input.detail?.slice(0, 300) ?? null })),
       })
       const base = siteUrl()
       const link = `${base}/community/projects/${encodeURIComponent(project.slug)}${input.anchor ?? ''}`
-      const emailable = people.filter(m => m.user?.email && wantsEmail(input.kind, m, m.user.notificationPreferences))
+      const emailable = people.filter(m => m.user?.email && !quiet.has(m.userId) && wantsEmail(input.kind, m, m.user.notificationPreferences))
       // A few at a time, so a big initiative does not open hundreds of connections at once.
       for (let i = 0; i < emailable.length; i += 10) {
         await Promise.allSettled(emailable.slice(i, i + 10).map(m => {
