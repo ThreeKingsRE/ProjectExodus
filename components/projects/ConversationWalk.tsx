@@ -63,17 +63,16 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       const travel = Math.max(1, rect.height - viewport)
 
       // Pin the stage by hand, as the walk does: the page's overflow rules break sticky.
-      // The story sits in a narrow column, so the stage reaches out to the page's full width
-      // (the same width the Riverknoll walk fills) by measuring the page's main area.
-      const page = (node.closest('main') ?? document.body).getBoundingClientRect()
+      // The stage stays inside the story column as one dark rounded card, like the page's
+      // other dark chapter cards, so it lines up with the text above and below it.
       pinned.style.height = `${viewport}px`
-      pinned.style.width = `${page.width}px`
+      pinned.style.width = `${rect.width}px`
       if (rect.top > 0) {
-        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: `${page.left - rect.left}px` })
+        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px' })
       } else if (rect.bottom < viewport) {
-        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: `${page.left - rect.left}px` })
+        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px' })
       } else {
-        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${page.left}px` })
+        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px` })
       }
 
       const raw = count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
@@ -157,7 +156,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       <div
         ref={stage}
         onClick={event => { if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
-        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden bg-[#0f0d0b]"
+        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden rounded-2xl bg-[#0f0d0b]"
       >
         {cards.map((card, i) => {
           const [at, color] = glows[i % glows.length]
