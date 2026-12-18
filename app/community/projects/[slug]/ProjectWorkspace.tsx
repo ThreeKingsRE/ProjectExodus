@@ -71,6 +71,7 @@ import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
 
+const RIVERKNOLL_GOAL_PREVIEW = 'To replace Riverknoll with the same affordability and style of living Riverknoll currently provides. It is an essential personality of campus that shouldn’t just be rebuilt but replaced by a better version of its built essence.'
 const RIVERKNOLL_MISSION_PREVIEW = 'We are here to design not what I think is the best for a new Riverknoll, but what you, the student, want kept, remembered. New ideas from your lived experience. Who better to design housing at RIT than the housed at RIT? Riverknoll Renewal is for you to make ours. It goes nowhere with just me.'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
@@ -727,9 +728,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
-  // Preview only: Stef's new Riverknoll mission (Dec 18). The live text stays in the initiative's
+  // Preview only: Stef's new Riverknoll mission and goal (Dec 18). The live text stays in the initiative's
   // data until Stef approves; copy it there and drop this override before this branch goes live.
   const missionText = slug === 'riverknoll-renewal' ? RIVERKNOLL_MISSION_PREVIEW : project?.layoutConfig?.mission
+  const goalText = slug === 'riverknoll-renewal' ? RIVERKNOLL_GOAL_PREVIEW : project?.goal
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
@@ -1089,7 +1091,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact commentsProjectId={project.id} /></section>}
                   {publicPreviews.length > 0 && <FilePreviews slug={slug} items={publicPreviews} />}
                   {/* Goal Section - Editable */}
-                  {(project.goal || isCreator) && (
+                  {(goalText || isCreator) && (
                     <Card className="border-2 border-theme-accent">
                       <CardContent className="p-4 sm:p-6">
                         <div className="flex items-start gap-4">
@@ -1146,7 +1148,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                               </div>
                             ) : (
                               <p className="text-[var(--foreground)] font-semibold">
-                                {project.goal || 'Click edit to add a project goal'}
+                                {goalText || 'Click edit to add a project goal'}
                               </p>
                             )}
                           </div>
