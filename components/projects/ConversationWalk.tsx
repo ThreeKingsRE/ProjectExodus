@@ -223,7 +223,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
             return <div key={i} ref={node => { scenes.current[i] = node }} aria-hidden={i !== active}
               className="absolute inset-0 mx-auto flex max-w-3xl flex-col justify-center px-5 will-change-transform sm:px-10"
               style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? 'visible' : 'hidden' }}>
-              <div ref={node => { fits.current[i] = node }} className="shrink-0" style={{ transformOrigin: 'left center' }}>
+              <div ref={node => { fits.current[i] = node }} className="shrink-0" style={{ transformOrigin: 'left center', maxWidth: 'none' }}>
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f2a36b] sm:text-xs">
                 <span>{String(i + 1).padStart(2, '0')}{card.dates.map(date => ` · ${date.label} ${date.value}`).join('')}</span>
                 {card.status && <span className={`rounded-full px-2.5 py-0.5 text-[10px] tracking-[0.12em] sm:text-[11px] ${replied ? 'bg-[#f2a36b] text-[#2a1708]' : 'border border-white/40 text-white/85'}`}>{card.status}</span>}
