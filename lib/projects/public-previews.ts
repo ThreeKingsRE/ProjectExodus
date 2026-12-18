@@ -2,8 +2,8 @@ import 'server-only'
 import { readFile } from 'fs/promises'
 import path from 'path'
 import { cache } from 'react'
+import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/db'
-import { isPublicProject } from './public-view'
 import { PRIVATE_FILES_DIR } from './live-tables-server'
 
 // Read-only previews of an initiative's files for visitors who aren't signed in.
@@ -47,11 +47,31 @@ function validItem(item: unknown): item is PreviewItem {
   return false
 }
 
+/** Cache tag for an initiative's public name and visibility. Clear it when either changes. */
+export const publicSummaryTag = (slug: string) => `project-public:${slug}`
+
+/**
+ * Just the name and whether the overview is public, read with one small query and
+ * cached for 10 minutes. File previews and page images only need this, and bots
+ * open them thousands of times, so they must not load the whole initiative (story,
+ * cover image, posts, files) from the database on every visit.
+ */
+export const getPublicSummary = cache(async (slug: string): Promise<{ name: string; isPublic: boolean } | null> => {
+  if (!SLUG.test(slug)) return null
+  return unstable_cache(async () => {
+    const rows = await prisma.$queryRaw<{ name: string; visibility: string; hidden: string | null }[]>`
+      SELECT name, visibility::text AS visibility, "layoutConfig"->>'hideFromPublic' AS hidden
+      FROM "Project" WHERE slug = ${slug} LIMIT 1`
+    const row = rows[0]
+    if (!row) return null
+    return { name: row.name, isPublic: row.visibility === 'PUBLIC' && row.hidden !== 'true' }
+  }, ['project-public-summary', slug], { tags: [publicSummaryTag(slug)], revalidate: 600 })()
+})
+
 /** True when the initiative exists and its overview is public. */
 export const isPublicSlug = cache(async (slug: string) => {
-  if (!SLUG.test(slug)) return false
-  const project = await prisma.project.findUnique({ where: { slug }, select: { visibility: true, layoutConfig: true } }).catch(() => null)
-  return !!project && isPublicProject(project)
+  const summary = await getPublicSummary(slug).catch(() => null)
+  return !!summary?.isPublic
 })
 
 export const getPreviewItems = cache(async (slug: string): Promise<PreviewItem[]> => {
