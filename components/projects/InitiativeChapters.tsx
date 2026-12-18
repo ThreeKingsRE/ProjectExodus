@@ -6,6 +6,7 @@ import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { StoryTimeline } from './StoryTimeline'
+import { ConversationWalk } from './ConversationWalk'
 import { SectionComments } from '@/components/projects/comments/SectionComments'
 import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
@@ -84,6 +85,8 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const kinds = paragraphs.map(kindOf)
   const chapters = buildChapters(paragraphs)
   const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
+  // Prototype only: preview builds and local dev. Rendered anywhere else (or in the workspace), the cards stay as they are.
+  const conversationWalk = slug === 'riverknoll-renewal' && !compact && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const chapterOf = (index: number, id?: string) => {
     if (index >= paragraphs.length && id === 'foodshare') {
       const mention = paragraphs.findIndex(paragraph => /foodshare/i.test(paragraph) && !paragraph.startsWith('#'))
@@ -117,7 +120,10 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </table>
       </div>
     }
-    if (kind === 'timeline') return <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
+    // Prototype only: Riverknoll's timeline as a scroll-through on preview builds and local dev, never live.
+    if (kind === 'timeline') return conversationWalk
+      ? <ConversationWalk key={index} cards={parseTimeline(paragraph)} />
+      : <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
     if (kind === 'subheading') return <h3 key={index} className="pt-1">{inline(paragraph.slice(4))}</h3>
     return <p key={index} className="max-w-[68ch] whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
   }
