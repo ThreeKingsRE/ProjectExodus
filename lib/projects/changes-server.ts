@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/db'
+import { notifyInitiative } from './notify-server'
 
 interface Entry {
   projectId: string; userId: string; kind: 'STORY' | 'FILE' | 'DECISION' | 'SETTING'
@@ -12,12 +13,13 @@ export async function logChange(e: Entry): Promise<void> {
       data: { projectId: e.projectId, userId: e.userId, kind: e.kind, summary: e.summary.slice(0, 300), reason: e.reason ?? null, before: e.before?.slice(0, 20000) ?? null, after: e.after?.slice(0, 20000) ?? null, isPublic: e.isPublic },
     })
     if (e.isPublic) {
-      const followers: { userId: string }[] = await prisma.projectMember.findMany({ where: { projectId: e.projectId, role: 'VIEWER', userId: { not: e.userId } }, select: { userId: true }, take: 500 })
-      if (followers.length) {
-        await prisma.projectNotification.createMany({
-          data: followers.map(f => ({ projectId: e.projectId, userId: f.userId, type: 'PROJECT_ANNOUNCEMENT' as const, title: e.summary.slice(0, 120), content: e.reason ?? null })),
-        })
-      }
+      // Followers and the team get a note and, unless they turned it off, an email. Decisions email at once;
+      // other plan updates email at most once a day per person, so a busy day does not flood anyone.
+      notifyInitiative({
+        projectId: e.projectId, actorId: e.userId, kind: e.kind === 'DECISION' ? 'DECISION' : 'CHANGE',
+        title: e.summary, detail: e.reason, audience: 'followers_and_team',
+        anchor: e.kind === 'DECISION' ? '#decisions' : '#change-log', emailOncePerHours: e.kind === 'DECISION' ? undefined : 24,
+      })
     }
   } catch (err) {
     console.error('Could not record the change:', err)

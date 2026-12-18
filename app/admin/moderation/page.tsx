@@ -79,6 +79,7 @@ export default function ModerationPage() {
   const [affiliateLink, setAffiliateLink] = useState('')
   const [rejectionReason, setRejectionReason] = useState('')
   const [resolutionNote, setResolutionNote] = useState('')
+  const [removeComment, setRemoveComment] = useState(false)
   const [actionLoading, setActionLoading] = useState(false)
 
   const fetchQueue = useCallback(async (showRefresh = false) => {
@@ -176,6 +177,7 @@ export default function ModerationPage() {
         body: JSON.stringify({
           status: action === 'resolve' ? 'RESOLVED' : 'DISMISSED',
           resolutionNote: resolutionNote.trim() || undefined,
+          removeContent: action === 'resolve' && removeComment ? true : undefined,
         })
       })
 
@@ -183,6 +185,7 @@ export default function ModerationPage() {
         setShowReportModal(false)
         setSelectedItem(null)
         setResolutionNote('')
+        setRemoveComment(false)
         fetchQueue()
       } else {
         const data = await res.json()
@@ -475,7 +478,7 @@ export default function ModerationPage() {
             <CardContent className="space-y-4">
               <div>
                 <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
-                <p className="text-sm text-theme-muted mt-1">{selectedItem.description}</p>
+                <p className="text-sm text-theme-muted mt-1 whitespace-pre-line">{selectedItem.description}</p>
               </div>
 
               {selectedItem.image && (
@@ -560,10 +563,25 @@ export default function ModerationPage() {
             <CardContent className="space-y-4">
               <div>
                 <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
-                <p className="text-sm text-theme-muted mt-1">{selectedItem.description}</p>
+                <p className="text-sm text-theme-muted mt-1 whitespace-pre-line">{selectedItem.description}</p>
               </div>
 
-              {selectedItem.metadata?.contentType && (
+              {selectedItem.metadata?.contentType?.startsWith('initiative') && (
+                <div className="space-y-2 p-3 bg-[var(--muted)] rounded-lg text-sm text-theme-secondary">
+                  <p>
+                    Act only on conduct (threats, illegal content, harassment, scams, copyright, spam). Criticism and
+                    disagreement are allowed. If the report is only about an opinion, dismiss it.
+                  </p>
+                  {selectedItem.metadata.contentType === 'initiative_comment' && (
+                    <label className="flex items-center gap-2 font-medium text-theme-primary">
+                      <input type="checkbox" checked={removeComment} onChange={(e) => setRemoveComment(e.target.checked)} />
+                      Remove this comment when I resolve (a written note is required)
+                    </label>
+                  )}
+                </div>
+              )}
+
+              {selectedItem.metadata?.contentType && !selectedItem.metadata.contentType.startsWith('initiative') && (
                 <div className="flex items-center gap-2 p-3 bg-[var(--muted)] rounded-lg">
                   <span className="text-sm text-theme-secondary">Reported Content:</span>
                   <Link
@@ -596,6 +614,7 @@ export default function ModerationPage() {
                     setShowReportModal(false)
                     setSelectedItem(null)
                     setResolutionNote('')
+                    setRemoveComment(false)
                   }}
                   disabled={actionLoading}
                 >

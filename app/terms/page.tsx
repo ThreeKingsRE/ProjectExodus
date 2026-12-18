@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function TermsPage() {
   const SHOP = SHOP_PAGES_LIVE
-  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 17, 2026'
+  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 18, 2026'
 
   const sections = [
     {
@@ -91,6 +91,10 @@ export default function TermsPage() {
         {
           subtitle: 'Content Moderation',
           text: 'We reserve the right (but have no obligation) to monitor, review, and remove User Content that violates these Terms or is otherwise objectionable. We are not responsible for User Content posted by others.'
+        },
+        {
+          subtitle: 'Open Discussion and Reporting',
+          text: 'Project Exodus is built for open debate. Criticism of an initiative, its organizers or its ideas is welcome, even when it is harsh or unpopular, and we do not remove content because we or others disagree with it. We act only on conduct: threats or incitement to violence, clearly illegal content, targeted harassment or sharing someone\'s private information, scams and impersonation, copyright infringement, and spam. Anyone signed in can report a comment or initiative with the Report link. A person reviews each report, and we keep a written note when something is removed.'
         },
         {
           subtitle: 'Copyright Infringement',
