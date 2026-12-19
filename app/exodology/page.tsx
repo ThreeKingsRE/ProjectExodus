@@ -423,21 +423,21 @@ export default function ExodologyPage() {
               ))}
             </div>
 
-            {/* The Exodologist mindset */}
+            {/* Entrepreneurial mindset */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="mb-10 p-6 sm:p-8 rounded-2xl bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)]"
             >
-              <h3 className="text-xl font-black text-[var(--foreground)] mb-1">The Exodologist mindset</h3>
+              <h3 className="text-xl font-black text-[var(--foreground)] mb-1">Entrepreneurial mindset</h3>
               <p className="text-sm text-[var(--muted-foreground)] mb-5">How an Exodologist thinks, whatever they are working on.</p>
               <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
                 {[
                   { icon: HeartHandshake, name: 'Social entrepreneur', text: 'Starts things that do good and can keep going, not one time fixes.' },
                   { icon: Network, name: 'Systems thinker', text: 'Looks at the whole picture: who depends on what, and what breaks if one part fails.' },
                   { icon: Lightbulb, name: 'Design thinker', text: 'Starts with the people, tests ideas early and changes the plan when they push back.' },
-                  { icon: Rocket, name: 'Entrepreneurial', text: 'Takes the first step with what is on hand and finds the money, materials and help along the way.' }
+                  { icon: Rocket, name: 'Resourceful', text: 'Takes the first step with what is on hand and finds the money, materials and help along the way.' }
                 ].map(({ icon: Icon, name, text }) => (
                   <div key={name} className="flex items-start gap-3">
                     <Icon className="w-5 h-5 mt-0.5 text-teal-500 flex-shrink-0" />
