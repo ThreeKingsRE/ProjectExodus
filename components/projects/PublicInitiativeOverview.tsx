@@ -16,7 +16,7 @@ import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders,
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrough'
-import { riverknollPreviewText } from './riverknollPreviewText'
+import { riverknollPreviewStory, riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
@@ -69,7 +69,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
-  const outline = project.story ? storyOutline(project.story) : []
+  const story = riverknollPreviewStory(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development', project.story)
+  const outline = story ? storyOutline(story) : []
   const latest = previews.filter(item => item.current)
   const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
   const hasCover = Boolean(coverImage)
@@ -139,7 +140,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
       </nav>}
       {!showWalkthrough && missionGoal}
-      {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
+      {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
     </div>
     {/* Prototype order: "Open up a home" comes after the story and the RIT conversations */}
     {showWalkthrough && <RiverknollExplorer />}
