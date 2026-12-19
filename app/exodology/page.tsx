@@ -442,82 +442,61 @@ export default function ExodologyPage() {
             </motion.p>
           </div>
 
-          {/* Trinity Visual */}
+          {/* Trinity Visual: three overlapping circles that meet in Exodology */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative max-w-lg mx-auto mb-16"
+            transition={{ duration: 0.6 }}
+            className="max-w-md mx-auto"
           >
-            {/* Triangle connecting lines */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 350" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <linearGradient id="trinityGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgb(245, 158, 11)" stopOpacity="0.5" />
-                  <stop offset="50%" stopColor="rgb(20, 184, 166)" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="rgb(139, 92, 246)" stopOpacity="0.5" />
-                </linearGradient>
-              </defs>
-              {/* Triangle */}
-              <path
-                d="M200 50 L350 280 L50 280 Z"
-                fill="none"
-                stroke="url(#trinityGradient)"
-                strokeWidth="3"
-                strokeDasharray="10,5"
-              />
-              {/* Center circle */}
-              <circle cx="200" cy="190" r="40" fill="url(#trinityGradient)" opacity="0.2" />
+            <svg
+              viewBox="0 0 360 312"
+              className="w-full h-auto"
+              role="img"
+              aria-label="Three overlapping circles: Literacy, Application and Stewardship. Where all three meet is Exodology."
+            >
+              <circle cx="180" cy="105" r="100" fill="#f59e0b" fillOpacity="0.16" stroke="#f59e0b" strokeOpacity="0.6" strokeWidth="1.5" />
+              <circle cx="122" cy="205" r="100" fill="#14b8a6" fillOpacity="0.16" stroke="#14b8a6" strokeOpacity="0.6" strokeWidth="1.5" />
+              <circle cx="238" cy="205" r="100" fill="#8b5cf6" fillOpacity="0.16" stroke="#8b5cf6" strokeOpacity="0.6" strokeWidth="1.5" />
+
+              <g textAnchor="middle" fontFamily="inherit">
+                <text x="180" y="50" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 101</text>
+                <text x="180" y="72" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Literacy</text>
+                <text x="180" y="91" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Understand</text>
+
+                <text x="84" y="214" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 201</text>
+                <text x="84" y="236" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Application</text>
+                <text x="84" y="255" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Build</text>
+
+                <text x="276" y="214" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 301</text>
+                <text x="276" y="236" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Stewardship</text>
+                <text x="276" y="255" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Lead</text>
+
+                <text x="180" y="176" fontSize="13" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Exodology</text>
+              </g>
             </svg>
-
-            {/* Pillar nodes */}
-            <div className="relative h-[350px]">
-              {/* Top - Literacy */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30">
-                  <BookOpen className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-amber-500">Literacy</span>
-              </motion.div>
-
-              {/* Bottom Left - Application */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute bottom-0 left-8 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-teal-500/30">
-                  <Layers className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-teal-500">Application</span>
-              </motion.div>
-
-              {/* Bottom Right - Stewardship */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute bottom-0 right-8 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                  <Shield className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-purple-500">Stewardship</span>
-              </motion.div>
-
-              {/* Center - Certification */}
-              <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-              >
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center shadow-xl">
-                  <Award className="w-8 h-8 text-white" />
-                </div>
-                <span className="mt-2 text-sm font-bold text-[var(--foreground)]">Complete</span>
-              </motion.div>
-            </div>
           </motion.div>
+
+          <div className="max-w-3xl mx-auto mt-10 grid sm:grid-cols-3 gap-3">
+            {[
+              { step: '1', name: 'Literacy', text: 'Why systems fail, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
+              { step: '2', name: 'Application', text: 'Design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
+              { step: '3', name: 'Stewardship', text: 'Lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' }
+            ].map(({ step, name, text, dot, href }) => (
+              <Link
+                key={name}
+                href={href}
+                className="group flex items-start gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-sm hover:bg-[var(--card)] transition-colors"
+              >
+                <span className={`mt-0.5 w-7 h-7 rounded-full ${dot} text-white text-sm font-black flex items-center justify-center flex-shrink-0`}>{step}</span>
+                <span>
+                  <span className="block font-bold text-[var(--foreground)]">{name}</span>
+                  <span className="block text-sm text-[var(--muted-foreground)] leading-snug">{text}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
