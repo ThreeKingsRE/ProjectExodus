@@ -280,6 +280,16 @@ const pathMeta = {
     accentSoft: 'bg-purple-500/10',
     accentBorder: 'border-purple-500/40',
     accentDot: 'bg-purple-500',
+  },
+  mastery: {
+    title: 'Exodology Research and Capstone',
+    color: 'blue',
+    gradient: 'from-blue-500 to-indigo-600',
+    accentText: 'text-blue-600',
+    accentIcon: 'text-blue-500',
+    accentSoft: 'bg-blue-500/10',
+    accentBorder: 'border-blue-500/40',
+    accentDot: 'bg-blue-500',
   }
 }
 

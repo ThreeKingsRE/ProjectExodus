@@ -1835,12 +1835,68 @@ const strategicPath: ExodologyPath = {
 
 // ============================================================================
 // PATH LOOKUP
+const masteryPath: ExodologyPath = {
+  id: 'mastery',
+  title: 'EXODOLOGY MASTERY',
+  subtitle: 'Exodology Research and Capstone',
+  description: 'Lead a real project with the people it serves, test what you believe with evidence, and present it in public.',
+  level: 'Master',
+  duration: '15 weeks',
+  heroEmoji: '🎓',
+  color: 'blue',
+  gradient: 'from-blue-500 to-indigo-600',
+  overview: 'EXO 401 is the capstone. In a team of three to five, with a coach who meets you every week, you lead a real project on Projxodus with the people it serves. Residents and neighbors join as design partners, not as subjects. You turn what you care about into questions evidence can answer, listen in the field with consent and care, change your plan when the evidence says so, design together with residents, write a stewardship proposal, and present the work in public with them at the end.',
+  philosophy: 'Mastery is not knowing every answer. It is being honest about what you believe, testing it with the people it affects, and building with them in the open.',
+  whatYoullLearn: [
+    'Choose a real, wanted project and set up a team that works',
+    'Turn beliefs into research questions and test the riskiest ones first',
+    'Interview and survey people ethically, with informed consent',
+    'Tell evidence from claims and cite sources anyone can check',
+    'Run design sessions where residents make real choices',
+    'Write a stewardship proposal and present it in public with residents'
+  ],
+  modules: [
+    { id: 'm-m1', week: 1, title: 'Pick the Project', subtitle: 'Team, Coach and Weekly Rhythm', description: 'How the capstone runs, choosing a project worth a semester, and writing your team contract.', icon: Users, lessons: [] },
+    { id: 'm-m2', week: 2, title: 'Learning Plan', subtitle: 'Research, Not Advocacy', description: 'List the beliefs your project rests on and plan how to test the riskiest ones with residents.', icon: Lightbulb, lessons: [] },
+    { id: 'm-m3', week: 3, title: 'Listening in the Field', subtitle: 'Interviews, Surveys and Ethics', description: 'Structured conversations with residents and partners, kept in a contact sheet and a tally.', icon: Heart, lessons: [] },
+    { id: 'm-m4', week: 5, title: 'Working with Evidence', subtitle: 'Sources, Claims and Weekly Updates', description: 'Find good sources, cite them so anyone can check, and report honestly to your coach every week.', icon: FileText, lessons: [] },
+    { id: 'm-m5', week: 7, title: 'Midpoint Report', subtitle: 'What Held Up and What Changed', description: 'A table of which beliefs held up and which did not, and how the plan changed because of it.', icon: BarChart3, lessons: [] },
+    { id: 'm-m6', week: 9, title: 'Design with Residents', subtitle: 'Design Sessions', description: 'At least two design sessions where residents shape the plan, with the loop closed after each one.', icon: Puzzle, lessons: [] },
+    { id: 'm-m7', week: 11, title: 'Stewardship Proposal', subtitle: 'Need, People, Design, Budget, Governance, Risks', description: 'Build the proposal piece by piece over several weeks and check it against the rubric.', icon: Shield, lessons: [] },
+    { id: 'm-m8', week: 14, title: 'Community Showcase', subtitle: 'Present, Write and Publish', description: 'Present in public with residents, write the final paper, publish a portfolio and your own Exodology Model.', icon: Award, lessons: [] }
+  ],
+  certification: {
+    name: 'Master Exodologist',
+    description: 'A Projxodus certificate. Not college credit or a professional license.',
+    requirements: [
+      'Hold the EXO 101, EXO 201 and EXO 301 certificates',
+      'Complete every lesson in all 8 modules',
+      'Capstone review by people is not set up yet, so for now the capstone is self checked'
+    ]
+  },
+  capstone: {
+    title: 'A Real Initiative, Built with the People It Serves',
+    description: 'Your team leaves with a live Projxodus initiative others can join, a public portfolio, and each member\'s own written model of Exodology.',
+    deliverables: [
+      'Team contract and learning plan',
+      'Weekly written updates to your coach',
+      'Contact sheet and tally from field listening',
+      'Midpoint report',
+      'Notes from at least two design sessions with residents',
+      'Stewardship proposal',
+      'Community showcase presentation',
+      'Final paper, portfolio and your Exodology Model'
+    ]
+  }
+}
+
 // ============================================================================
 
 const pathsData: Record<string, ExodologyPath> = {
   'foundations': foundationsPath,
   'applied': appliedPath,
-  'strategic': strategicPath
+  'strategic': strategicPath,
+  'mastery': masteryPath
 }
 
 // ============================================================================
@@ -1852,6 +1908,7 @@ const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; bo
   amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30', glow: 'bg-amber-500/15', title: 'from-amber-300 to-orange-400', Icon: Compass },
   teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30', glow: 'bg-teal-500/15', title: 'from-teal-300 to-cyan-400', Icon: Map },
   purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30', glow: 'bg-purple-500/15', title: 'from-purple-300 to-indigo-400', Icon: Target },
+  blue: { text: 'text-blue-600', icon: 'text-blue-500', soft: 'bg-blue-500/10', border: 'border-blue-500/40', line: 'bg-blue-500/30', glow: 'bg-blue-500/15', title: 'from-blue-300 to-indigo-400', Icon: GraduationCap },
 }
 
 // Type for progress data
@@ -2479,7 +2536,7 @@ export default function ExodologyPathPage() {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-black mb-4 text-[var(--foreground)] flex items-center gap-2">
                     <GitBranch className="w-5 h-5 text-amber-500" />
-                    Exodology Trinity
+                    The Four Courses
                   </h3>
                   <div className="space-y-3">
                     <div className={`flex items-center gap-3 p-2 rounded-lg ${pathId === 'foundations' ? 'bg-amber-500/20 border border-amber-500/30' : 'opacity-60'}`}>
@@ -2497,9 +2554,14 @@ export default function ExodologyPathPage() {
                       <span className="text-sm font-medium text-[var(--foreground)]">Strategic</span>
                       {pathId === 'strategic' && <span className="ml-auto text-xs text-purple-500 font-bold">CURRENT</span>}
                     </div>
+                    <div className={`flex items-center gap-3 p-2 rounded-lg ${pathId === 'mastery' ? 'bg-blue-500/20 border border-blue-500/30' : 'opacity-60'}`}>
+                      <GraduationCap className="w-5 h-5 text-blue-500" />
+                      <span className="text-sm font-medium text-[var(--foreground)]">Mastery</span>
+                      {pathId === 'mastery' && <span className="ml-auto text-xs text-blue-500 font-bold">CURRENT</span>}
+                    </div>
                   </div>
                   <p className="text-xs text-[var(--muted-foreground)] mt-4 text-center">
-                    Complete all three to get the Master Exodologist certificate
+                    The three course certificates earn Master Exodologist, and EXO 401 is its capstone
                   </p>
                 </CardContent>
               </Card>

@@ -9,7 +9,7 @@ import {
   Compass, Map, Target, BookOpen, Droplet, Zap, Wheat,
   ChevronRight, Award, CheckCircle2, Lock, ArrowRight,
   Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle,
-  PencilRuler, Briefcase, HeartHandshake, Home, Network, Lightbulb, Rocket
+  PencilRuler, Briefcase, HeartHandshake, Home, Network, Lightbulb, Rocket, GraduationCap
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -77,6 +77,27 @@ const exodologyPaths = [
       'Managing backlash and risk',
       'Equity and access',
       'Measuring successful transitions'
+    ]
+  },
+  {
+    id: 'mastery',
+    title: 'EXODOLOGY MASTERY',
+    subtitle: 'Research and Capstone',
+    description: 'Lead a real project with the people it serves, test what you believe with evidence, and present it in public with residents.',
+    level: 'Master',
+    duration: '15 weeks',
+    modules: 8,
+    icon: GraduationCap,
+    color: 'from-blue-500 to-indigo-600',
+    bgColor: 'bg-blue-500/10',
+    borderColor: 'border-blue-500/30',
+    textColor: 'text-blue-600',
+    topics: [
+      'Research, not advocacy',
+      'Interviews and research ethics',
+      'Designing with residents',
+      'Stewardship proposal',
+      'Community showcase'
     ]
   }
 ]
@@ -567,7 +588,7 @@ export default function ExodologyPage() {
               { step: '1', code: 'EXO 101', name: 'Literacy', text: 'Who a system serves, who it leaves out, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
               { step: '2', code: 'EXO 201', name: 'Application', text: 'How to design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
               { step: '3', code: 'EXO 301', name: 'Stewardship', text: 'How to pay for it, govern it and lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' },
-              { step: '4', code: 'EXO 401', name: 'Mastery', text: 'Research your own question and defend a capstone. Opens later', dot: 'bg-blue-500', href: '/exodology/certifications' }
+              { step: '4', code: 'EXO 401', name: 'Mastery', text: 'Lead a real project with the people it serves and present it in public', dot: 'bg-blue-500', href: '/exodology/paths/mastery' }
             ].map(({ step, code, name, text, dot, href }) => (
               <Link
                 key={name}
@@ -591,7 +612,7 @@ export default function ExodologyPage() {
                 { name: 'Real cases', text: 'Riverknoll Renewal, a real housing proposal on Projxodus, shows up in the lessons and the case study library as a worked example.' },
                 { name: 'Practice in every module', text: 'Guided exercises and scenario choices, not just reading.' },
                 { name: 'Reflect as you go', text: 'Your answers save as you write, and you can download them.' },
-                { name: 'Finish with a plan', text: 'Application and Stewardship end with a capstone plan for a real system.' }
+                { name: 'Finish with a plan', text: 'Application and Stewardship end with a capstone plan, and Mastery is a real project presented in public.' }
               ].map(({ name, text }) => (
                 <div key={name} className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 mt-0.5 text-teal-500 flex-shrink-0" />
@@ -624,11 +645,11 @@ export default function ExodologyPage() {
               transition={{ delay: 0.1 }}
               className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
             >
-              Three courses are open now, each building on the last. EXO 401 opens later.
+              Four courses, each building on the last, from literacy to a capstone you lead with the people it serves.
             </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {exodologyPaths.map((path, index) => {
               const Icon = path.icon
               return (

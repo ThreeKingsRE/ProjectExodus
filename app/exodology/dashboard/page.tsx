@@ -9,7 +9,7 @@ import {
   ArrowLeft, ArrowRight, Award, BookOpen, ChevronRight, Clock,
   Compass, Crown, Flame, Map, Target, Trophy, TrendingUp,
   Calendar, CheckCircle2, Play, Zap
-} from 'lucide-react'
+, GraduationCap } from 'lucide-react'
 import Link from 'next/link'
 
 // Path data
@@ -40,6 +40,15 @@ const paths = [
     gradient: 'from-purple-500 to-indigo-600',
     totalLessons: 40,
     certName: 'Exodological Stewardship'
+  },
+  {
+    id: 'mastery',
+    name: 'Exodology Mastery',
+    icon: GraduationCap,
+    color: 'blue',
+    gradient: 'from-blue-500 to-indigo-600',
+    totalLessons: 18,
+    certName: 'All EXO 401 lessons done'
   }
 ]
 

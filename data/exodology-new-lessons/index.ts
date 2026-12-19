@@ -28,8 +28,25 @@ import l_a_m8_n2 from './a-m8-n2'
 import l_a_m8_n3 from './a-m8-n3'
 import l_a_m9_n1 from './a-m9-n1'
 import l_a_m9_n2 from './a-m9-n2'
+import l_m_m1_n1 from './m-m1-n1'
+import l_m_m1_n2 from './m-m1-n2'
+import l_m_m1_n3 from './m-m1-n3'
+import l_m_m2_n1 from './m-m2-n1'
+import l_m_m2_n2 from './m-m2-n2'
+import l_m_m3_n1 from './m-m3-n1'
+import l_m_m3_n2 from './m-m3-n2'
+import l_m_m4_n1 from './m-m4-n1'
+import l_m_m4_n2 from './m-m4-n2'
+import l_m_m5_n1 from './m-m5-n1'
+import l_m_m5_n2 from './m-m5-n2'
+import l_m_m6_n1 from './m-m6-n1'
+import l_m_m6_n2 from './m-m6-n2'
+import l_m_m7_n1 from './m-m7-n1'
+import l_m_m7_n2 from './m-m7-n2'
+import l_m_m8_n1 from './m-m8-n1'
+import l_m_m8_n2 from './m-m8-n2'
+import l_m_m8_n3 from './m-m8-n3'
 import l_s_m1_n1 from './s-m1-n1'
-import l_s_m10_n1 from './s-m10-n1'
 import l_s_m2_n1 from './s-m2-n1'
 import l_s_m2_n2 from './s-m2-n2'
 import l_s_m3_n1 from './s-m3-n1'
@@ -54,6 +71,7 @@ import l_s_m9_n1 from './s-m9-n1'
 import l_s_m9_n2 from './s-m9-n2'
 import l_s_m9_n3 from './s-m9-n3'
 import l_s_m9_n4 from './s-m9-n4'
+import l_s_m10_n1 from './s-m10-n1'
 
 export const NEW_EXODOLOGY_LESSONS: Record<string, NewExodologyLesson> = {
   'a-m1-n1': l_a_m1_n1,
@@ -84,8 +102,25 @@ export const NEW_EXODOLOGY_LESSONS: Record<string, NewExodologyLesson> = {
   'a-m8-n3': l_a_m8_n3,
   'a-m9-n1': l_a_m9_n1,
   'a-m9-n2': l_a_m9_n2,
+  'm-m1-n1': l_m_m1_n1,
+  'm-m1-n2': l_m_m1_n2,
+  'm-m1-n3': l_m_m1_n3,
+  'm-m2-n1': l_m_m2_n1,
+  'm-m2-n2': l_m_m2_n2,
+  'm-m3-n1': l_m_m3_n1,
+  'm-m3-n2': l_m_m3_n2,
+  'm-m4-n1': l_m_m4_n1,
+  'm-m4-n2': l_m_m4_n2,
+  'm-m5-n1': l_m_m5_n1,
+  'm-m5-n2': l_m_m5_n2,
+  'm-m6-n1': l_m_m6_n1,
+  'm-m6-n2': l_m_m6_n2,
+  'm-m7-n1': l_m_m7_n1,
+  'm-m7-n2': l_m_m7_n2,
+  'm-m8-n1': l_m_m8_n1,
+  'm-m8-n2': l_m_m8_n2,
+  'm-m8-n3': l_m_m8_n3,
   's-m1-n1': l_s_m1_n1,
-  's-m10-n1': l_s_m10_n1,
   's-m2-n1': l_s_m2_n1,
   's-m2-n2': l_s_m2_n2,
   's-m3-n1': l_s_m3_n1,
@@ -110,4 +145,5 @@ export const NEW_EXODOLOGY_LESSONS: Record<string, NewExodologyLesson> = {
   's-m9-n2': l_s_m9_n2,
   's-m9-n3': l_s_m9_n3,
   's-m9-n4': l_s_m9_n4,
+  's-m10-n1': l_s_m10_n1,
 }

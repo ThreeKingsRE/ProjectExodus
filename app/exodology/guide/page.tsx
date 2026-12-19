@@ -24,7 +24,7 @@ const guideSteps = [
     id: 'trinity',
     title: 'The Exodology Trinity',
     subtitle: 'Understand, build, lead',
-    content: 'Three courses are open now: Literacy (who a system serves and why it fails), Application (designing and building the alternative) and Stewardship (paying for it and leading the change). A fourth, Mastery (EXO 401), is a research capstone that opens later.',
+    content: 'Four courses are open: Literacy (who a system serves and why it fails), Application (designing and building the alternative), Stewardship (paying for it and leading the change) and Mastery (EXO 401), a capstone where your team leads a real project with the people it serves and presents it in public.',
     visual: 'trinity',
     icon: Award
   },

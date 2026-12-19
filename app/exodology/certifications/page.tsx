@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  ArrowLeft, Award, Trophy, Lock, ChevronRight, CheckCircle2,
+  ArrowLeft, ArrowRight, Award, Trophy, Lock, ChevronRight, CheckCircle2,
   Loader2, Compass, Map, Target, Crown, Star, Download
 } from 'lucide-react'
 import Link from 'next/link'
@@ -186,7 +186,7 @@ const certifications = [
       'Earn the Exodological Literacy certificate',
       'Earn the Exodological Application certificate',
       'Earn the Exodological Stewardship certificate',
-      'Once it opens: complete EXO 401, Exodology Research and Capstone, and defend the capstone before reviewers'
+      'Recommended now: EXO 401, Exodology Research and Capstone. Its capstone will be required once review by people is set up'
     ]
   }
 ]
@@ -560,31 +560,28 @@ export default function CertificationsPage() {
                 Each certificate shows that you completed one Exodology course on Projxodus: every lesson, plus a passing score on each module assessment. Projxodus issues them itself. They are not accredited, and no university or employer has agreed to recognize them.
               </p>
               <p className="text-[var(--muted-foreground)] text-sm">
-                The <strong>Master Exodologist</strong> certificate goes to learners who hold all three course certificates: Literacy, Application, and Stewardship. Once EXO 401 is written and opens, it will also require the research capstone below.
+                The <strong>Master Exodologist</strong> certificate goes to learners who hold all three course certificates: Literacy, Application, and Stewardship. EXO 401, the capstone course below, is open now. Once review by people is set up, the Master certificate will also require a reviewed capstone.
               </p>
               <p className="text-[var(--muted-foreground)] text-sm mt-4">{CREDIT_NOTE}</p>
             </CardContent>
           </Card>
 
-          {/* EXO 401 outline */}
+          {/* EXO 401 */}
           {exo401 && (
-            <Card className="mt-8 border-2 border-amber-500/30">
+            <Card className="mt-8 border-2 border-blue-500/30">
               <CardContent className="p-6">
-                <p className="text-xs font-bold uppercase tracking-wide text-amber-600 mb-1">Planned course · {exo401.level}</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-blue-600 mb-1">Open now · {exo401.level}</p>
                 <h3 className="text-lg font-black text-[var(--foreground)] mb-2">{exo401.code}: {exo401.title}</h3>
                 <p className="text-[var(--muted-foreground)] text-sm mb-4">
-                  Prerequisite: {exo401.prerequisite}. Planned study time: about {exo401.plannedHours} hours. This course is an outline and is not open yet.
+                  Prerequisite: {exo401.prerequisite}. Eight modules over about 15 weeks, in a team with a weekly coach, ending in a public showcase with residents.
                 </p>
                 <h4 className="font-bold text-[var(--foreground)] mb-2">Learning outcomes</h4>
                 <ul className="list-disc pl-5 space-y-1 text-sm text-[var(--muted-foreground)] mb-4">
                   {exo401.outcomes.map((o) => <li key={o}>{o}</li>)}
                 </ul>
-                <h4 className="font-bold text-[var(--foreground)] mb-2">Planned modules</h4>
-                <ol className="list-decimal pl-5 space-y-1 text-sm text-[var(--muted-foreground)]">
-                  {exo401.plannedModules?.map((m) => (
-                    <li key={m.title}><strong className="text-[var(--foreground)]">{m.title}:</strong> {m.summary}</li>
-                  ))}
-                </ol>
+                <Link href="/exodology/paths/mastery" className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:underline">
+                  Open EXO 401 <ArrowRight className="w-4 h-4" />
+                </Link>
               </CardContent>
             </Card>
           )}
