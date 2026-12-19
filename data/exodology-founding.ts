@@ -7,18 +7,18 @@
 
 export const exodologyCharter = {
   title: 'The Charter of Exodology',
-  subtitle: 'What Exodology Is For and the Principles It Follows',
+  subtitle: 'Architecture, Entrepreneurship, Philanthropy and People',
   preamble: `Some food, water, energy, housing and economic systems stop serving the people who depend on them, and reform from inside does not always work.
 
 Older fields study how systems change and how they fail. Fewer ask when leaving a system is the right choice, and how to leave without harming the people who stay.
 
-This charter is a working draft written for Projxodus. It proposes Exodology as a field of its own: the study and practice of leaving, and helping others leave, systems that no longer serve people or the planet, and of building what they can move into instead. It is not adopted by any university or professional body.`,
+This charter is a working draft written for Projxodus. It proposes Exodology as a field of its own: the study and practice of leaving systems that no longer serve people or the planet, and building better ones with the people they are for. It blends architecture, entrepreneurship, philanthropy and people. It is not adopted by any university or professional body.`,
 
   articles: [
     {
       number: 1,
       title: 'Definition and Scope',
-      content: `Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. It blends architecture, entrepreneurship and philanthropy: plan a fair way out, then build the better alternative with the people it serves, and find a way to pay for it that keeps it within their reach. The people it is for are partners in the work, not an audience for it.
+      content: `Exodology is the study and practice of leaving systems that no longer serve people or the planet, and building better ones with the people they are for. It blends architecture, entrepreneurship, philanthropy and people: plan a fair way out, design the better alternative, find a way to pay for it that keeps it within reach, and do all of it in the open with the people it serves. The people it is for are partners in the work, not an audience for it.
 
 Where reform asks how a system can be improved from within, and collapse studies ask how systems fail, Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It draws on transition studies and on Albert Hirschman's analysis of exit and voice, but its object is narrower: the deliberate departure of people and communities from a system, and the alternatives that make that departure safe.
 

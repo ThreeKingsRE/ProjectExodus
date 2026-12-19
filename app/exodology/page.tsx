@@ -126,28 +126,25 @@ export default function ExodologyPage() {
               EXODOLOGY
             </motion.h1>
 
-            {/* Subtitle */}
+            {/* Tagline */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl sm:text-2xl font-semibold text-[var(--foreground)] mb-8"
+              className="text-xl sm:text-2xl font-semibold text-[var(--foreground)] mb-6"
             >
-              The study of ethical exits
+              Architecture, entrepreneurship and philanthropy, built with people
             </motion.p>
 
-            {/* Philosophy statement */}
+            {/* What it is, in one breath */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
               className="max-w-[42rem] mx-auto mb-10"
             >
-              <blockquote className="font-body-serif text-lg sm:text-xl italic leading-relaxed text-[var(--foreground)]/90">
-                <span className="text-amber-500" aria-hidden="true">&ldquo;</span>Sustainability focuses on improving systems. Exodology focuses on designing ethical exits from systems that no longer serve people or the planet.<span className="text-purple-500" aria-hidden="true">&rdquo;</span>
-              </blockquote>
-              <p className="mt-4 text-base sm:text-lg font-semibold text-[var(--foreground)]">
-                Designed with the people it serves, in the open, as partners.
+              <p className="font-body-serif text-lg sm:text-xl leading-relaxed text-[var(--foreground)]/90">
+                We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
               </p>
             </motion.div>
 
@@ -306,20 +303,20 @@ export default function ExodologyPage() {
                   <h3 className="text-xl font-black text-[var(--foreground)]">Exodology</h3>
                 </div>
                 <p className="text-[var(--muted-foreground)] mb-4">
-                  Focuses on <strong className="text-[var(--foreground)]">designing ethical transitions</strong> away from systems that have reached their structural limits.
+                  Focuses on <strong className="text-[var(--foreground)]">leaving what no longer works</strong> and building something better with the people it affects.
                 </p>
                 <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Planned departure
+                    A fair way out
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Building alternatives
+                    A better alternative, built together
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Replacing what no longer works
+                    Plans and numbers in the open
                   </li>
                 </ul>
               </motion.div>
@@ -357,7 +354,7 @@ export default function ExodologyPage() {
                 transition={{ delay: 0.1 }}
                 className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
               >
-                Leaving is only half the work. The other half is building something better. Exodology is where four kinds of work meet.
+                Exodology is where four kinds of work meet. Leave one out and the work falls short.
               </motion.p>
             </div>
 

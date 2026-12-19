@@ -15,8 +15,8 @@ const guideSteps = [
   {
     id: 'welcome',
     title: 'Welcome to Exodology',
-    subtitle: 'The Study of Ethical Exit',
-    content: 'Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. While sustainability focuses on improving existing systems, Exodology asks when leaving is the right response, how to leave well, and what to build so that leaving is possible. It blends architecture, entrepreneurship and philanthropy, and it is done with the people it serves, in the open and as partners. It is learned by doing: the courses use real plans, like the Riverknoll Renewal housing proposal, as worked examples.',
+    subtitle: 'Architecture, entrepreneurship, philanthropy and people',
+    content: 'Exodology is the study and practice of leaving systems that no longer serve people or the planet, and building better ones with the people they are for. It blends architecture, entrepreneurship, philanthropy and people. While sustainability focuses on improving existing systems, Exodology asks when leaving is the right response, how to leave well, and what to build so that leaving is possible. We design with people, not for them, and we do it in the open. It is learned by doing: the courses use real plans, like the Riverknoll Renewal housing proposal, as worked examples.',
     visual: 'intro',
     icon: Compass
   },
