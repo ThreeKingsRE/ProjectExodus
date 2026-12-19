@@ -156,9 +156,10 @@ export default function ExodologyPage() {
               className="flex flex-wrap justify-center gap-4 mb-8"
             >
               {[
-                { icon: Wheat, label: 'Food Systems', color: 'text-amber-500' },
-                { icon: Droplet, label: 'Water Systems', color: 'text-teal-500' },
-                { icon: Zap, label: 'Energy Systems', color: 'text-purple-500' }
+                { icon: Home, label: 'Housing', color: 'text-rose-500' },
+                { icon: Wheat, label: 'Food', color: 'text-amber-500' },
+                { icon: Droplet, label: 'Water', color: 'text-teal-500' },
+                { icon: Zap, label: 'Energy', color: 'text-purple-500' }
               ].map(({ icon: Icon, label, color }) => (
                 <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm">
                   <Icon className={`w-5 h-5 ${color}`} />
@@ -563,9 +564,9 @@ export default function ExodologyPage() {
 
           <div className="max-w-5xl mx-auto mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { step: '1', code: 'EXO 101', name: 'Literacy', text: 'Why systems fail, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
-              { step: '2', code: 'EXO 201', name: 'Application', text: 'Design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
-              { step: '3', code: 'EXO 301', name: 'Stewardship', text: 'Lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' },
+              { step: '1', code: 'EXO 101', name: 'Literacy', text: 'Who a system serves, who it leaves out, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
+              { step: '2', code: 'EXO 201', name: 'Application', text: 'How to design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
+              { step: '3', code: 'EXO 301', name: 'Stewardship', text: 'How to pay for it, govern it and lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' },
               { step: '4', code: 'EXO 401', name: 'Mastery', text: 'Research your own question and defend a capstone. Opens later', dot: 'bg-blue-500', href: '/exodology/certifications' }
             ].map(({ step, code, name, text, dot, href }) => (
               <Link
@@ -581,6 +582,25 @@ export default function ExodologyPage() {
                 </span>
               </Link>
             ))}
+          </div>
+
+          <div className="max-w-5xl mx-auto mt-12">
+            <h3 className="text-center text-lg font-black text-[var(--foreground)] mb-5">How you learn</h3>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
+              {[
+                { name: 'Real cases', text: 'Riverknoll Renewal, a real housing proposal on Projxodus, shows up in the lessons and the case study library as a worked example.' },
+                { name: 'Practice in every module', text: 'Guided exercises and scenario choices, not just reading.' },
+                { name: 'Reflect as you go', text: 'Your answers save as you write, and you can download them.' },
+                { name: 'Finish with a plan', text: 'Application and Stewardship end with a capstone plan for a real system.' }
+              ].map(({ name, text }) => (
+                <div key={name} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 mt-0.5 text-teal-500 flex-shrink-0" />
+                  <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                    <strong className="text-[var(--foreground)]">{name}.</strong> {text}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -604,7 +624,7 @@ export default function ExodologyPage() {
               transition={{ delay: 0.1 }}
               className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
             >
-              Three structured courses that build upon each other
+              Three courses are open now, each building on the last. EXO 401 opens later.
             </motion.p>
           </div>
 
