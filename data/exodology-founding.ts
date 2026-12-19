@@ -32,7 +32,7 @@ The scope of Exodology encompasses:
     {
       number: 2,
       title: 'What Exodologists Do',
-      content: `Exodology is learned by doing. An Exodologist works in three ways at once, and the field asks for all three, always in partnership with the people the work is for.
+      content: `Exodology is learned by doing. An Exodologist works in four ways at once, and the field asks for all four.
 
 **Architecture**: Designing the alternative, from a home to a water system, for the people who will live with it, not for ego or profit. Design follows real demand, checked with research and with the people affected, not the other way around.
 
@@ -40,7 +40,7 @@ The scope of Exodology encompasses:
 
 **Philanthropy**: Keeping what you build within reach of the people who need it most, through volunteer labor, donated or rescued materials, community fundraising and nonprofit ownership where they fit.
 
-**Partnership**: Running through all three. Exodologists design with people, not for them. The people who will live with the result are in the room from the start: they see every plan and every number, their input changes the work, and they can build it alongside you. When it is someone's home, it is their say.
+**People**: Exodologists design with people, not for them. The people who will live with the result are in the room from the start: they see every plan and every number, their input changes the work, and they can build it alongside you. When it is someone's home, it is their say.
 
 The work starts with what people need to live: food, water, energy and shelter. It is done in the open. Plans, numbers and every earlier version are published so anyone can check them, because the trust of people who hold land, money and power is earned through careful stewardship, not asked for. Many alternatives worth building are older, more communal ways of living that were set aside, so Exodology looks back as well as forward. And it is meant to outlast the people doing it, as a legacy the next generation can use and improve.
 

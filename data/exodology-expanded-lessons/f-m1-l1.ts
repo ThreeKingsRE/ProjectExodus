@@ -115,8 +115,8 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
 **Apply it.** Think back to the system you chose in the first section. Write down one Literacy question, one Application question and one Stewardship question about it. You will return to these in later lessons.`
       },
       {
-        title: 'Architecture, Entrepreneurship and Philanthropy',
-        content: `Most problems worth solving need architecture, entrepreneurship and philanthropy all at once. That is why Exodology asks every practitioner to work in three ways together. You do not have to be an architect to practice Exodology; you have to think like one about the places and systems people depend on.
+        title: 'Architecture, Entrepreneurship, Philanthropy and People',
+        content: `Most problems worth solving need architecture, entrepreneurship and philanthropy all at once. That is why Exodology asks every practitioner to work in four ways together. You do not have to be an architect to practice Exodology; you have to think like one about the places and systems people depend on.
 
 **Architecture** means designing the alternative for the people who will live with it, not for ego or profit. A good design starts from real demand: how many people, what they actually need, what they already have.
 
@@ -124,9 +124,9 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
 
 **Philanthropy** means keeping the alternative within reach of the people who need it most: volunteer labor, rescued or donated materials, community fundraising and nonprofit ownership where they fit.
 
-All three are done in partnership with the people the work is for. Exodologists design with people, not for them: the people who will live with the result see every plan and every number, their input changes the work, and they can help build it. When it is someone's home, it is their say.
+**People** means doing all of this in partnership with the people the work is for. Exodologists design with people, not for them: the people who will live with the result see every plan and every number, their input changes the work, and they can help build it. When it is someone's home, it is their say.
 
-Leave out any one of the three, or the partnership, and the work falls short. Architecture without entrepreneurship never gets built. Entrepreneurship without philanthropy prices out the people it was meant for. Philanthropy without architecture gives people something that does not fit their lives.
+Leave out any one of the four and the work falls short. Architecture without entrepreneurship never gets built. Entrepreneurship without philanthropy prices out the people it was meant for. Philanthropy without architecture gives people something that does not fit their lives.
 
 The Riverknoll Renewal case study in the Research Hub shows all three on one real project: homes sized from the owner's own numbers, a cost checked against nearby builds with the funding gap stated openly, and the current tenants' demands written in as requirements.
 
@@ -142,7 +142,7 @@ The Riverknoll Renewal case study in the Research Hub shows all three on one rea
       'Exodology is a new discipline being established now; it draws on older fields such as exit-voice-loyalty theory, migration studies, transition studies, resilience thinking and collapse studies',
       'Exit and voice can work against each other: leaving can remove the people most likely to push for reform, so reform deserves a fair hearing first',
       'Historical exits were usually slow, partial and shaped by who could afford to leave',
-      'An Exodologist works through architecture, entrepreneurship and philanthropy at once: drawing the alternative, paying for it honestly and keeping it within reach'
+      'An Exodologist works through architecture, entrepreneurship, philanthropy and people at once: designing the alternative, paying for it honestly, keeping it within reach, and doing it with the people it is for'
     ],
 
     references: [

@@ -14,7 +14,7 @@ const lesson: ExpandedExodologyLesson = {
       },
       {
         "question": "What is your particular contribution to Exodology?",
-        "guidance": "Consider your skills, circumstances, calling. Think about architecture, entrepreneurship and philanthropy: which of the three comes most naturally to you, and who could cover the others?"
+        "guidance": "Consider your skills, circumstances, calling. Think about architecture, entrepreneurship, philanthropy and people: which of the four comes most naturally to you, and who could cover the others?"
       },
       {
         "question": "What exits are you personally committed to pursuing?",
