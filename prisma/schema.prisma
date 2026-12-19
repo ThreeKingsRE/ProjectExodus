@@ -207,6 +207,7 @@ model User {
   careerProfile             CareerProfile?
   careerPosts               CareerPost[]
   careerTags                CareerPostTag[]
+  careerBusinesses          CareerBusiness[]
   discussionFollows         DiscussionFollow[]
   discussionSaves           DiscussionSave[]
   forumPosts                ForumPost[]
@@ -4149,8 +4150,34 @@ model CareerProfile {
   headline    String?
   trades      String[] @default([])
   serviceArea String?
+  about       String?  @db.Text
+  /// [{ platform, url }] — see lib/career/links.ts
+  links       Json     @default("[]")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+/// A business page on My Career. One member can run several and switch between
+/// them and their own worker portfolio. Handles share one namespace with worker
+/// handles: /career/<handle>.
+model CareerBusiness {
+  id          String       @id @default(cuid())
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  handle      String       @unique
+  name        String
+  /// Hosted on Cloudinary
+  logo        String?
+  headline    String?
+  about       String?      @db.Text
+  trades      String[]     @default([])
+  serviceArea String?
+  links       Json         @default("[]")
+  posts       CareerPost[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([ownerId])
 }
 
 model CareerPost {
@@ -4174,10 +4201,14 @@ model CareerPost {
   pinned      Boolean          @default(false)
   people      CareerPostTag[]
   vouches     CareerVouch[]
+  /// Posted as a business page (shows there, not on the poster's own portfolio)
+  businessId  String?
+  business    CareerBusiness?  @relation(fields: [businessId], references: [id], onDelete: Cascade)
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 
   @@index([userId, createdAt])
+  @@index([businessId, createdAt])
 }
 
 /// A crewmate tagged on a work post (shows on their portfolio's Tagged tab)

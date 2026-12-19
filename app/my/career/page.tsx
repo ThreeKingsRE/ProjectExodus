@@ -7,6 +7,6 @@ export const metadata: Metadata = { title: 'My Career', robots: { index: false }
 
 export default async function MyCareerPage() {
   const session = await auth()
-  if (!session?.user?.id) redirect('/auth/signin?callbackUrl=/my/career')
+  if (!session?.user?.id) redirect('/auth/signup?callbackUrl=/my/career')
   return <CareerDashboard />
 }

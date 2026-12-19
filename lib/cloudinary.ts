@@ -8,6 +8,13 @@ cloudinary.config({
 
 export { cloudinary }
 
+// Article and project covers are cropped to 16:9. Work photos keep their shape
+// (a tall phone photo stays tall); logos are kept small and square-friendly.
+const TRANSFORMS: Record<string, object[]> = {
+  career: [{ width: 1600, height: 1600, crop: 'limit', quality: 'auto' }],
+  'career-logos': [{ width: 400, height: 400, crop: 'limit', quality: 'auto' }],
+}
+
 export async function uploadImage(
   file: string,
   folder: string = 'articles'
@@ -16,7 +23,7 @@ export async function uploadImage(
     const result = await cloudinary.uploader.upload(file, {
       folder: `project-exodus/${folder}`,
       resource_type: 'image',
-      transformation: [
+      transformation: TRANSFORMS[folder] ?? [
         { width: 1200, height: 675, crop: 'fill', quality: 'auto' },
       ],
     })

@@ -1,8 +1,10 @@
 // Server-only helpers for My Career (hashing, tokens, DB shapes, emails).
 import { createHash, randomBytes } from 'crypto'
 import qrcode from 'qrcode-generator'
+import { unstable_cache, revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/db/prisma'
 import { HANDLE_RE, isSealed, sealView, type CareerPhoto, type PostInput } from './career'
+import { savedLinks, type CareerLink } from './links'
 
 /**
  * Fingerprint of what a vouch vouches for. Changing photos, title, role, dates or place
@@ -29,11 +31,38 @@ export function handleFrom(name: string | null | undefined): string {
   return HANDLE_RE.test(base) ? base : `maker-${randomBytes(3).toString('hex')}`
 }
 
+export const RESERVED_HANDLES = new Set(['admin', 'api', 'new', 'edit', 'settings', 'projxodus', 'exodus', 'support', 'help', 'tag', 'business', 'start', 'my'])
+
+/** Worker and business pages share /career/<handle>, so a handle must be free in both. */
+export async function handleTaken(handle: string, except?: { profileId?: string; businessId?: string }): Promise<boolean> {
+  if (RESERVED_HANDLES.has(handle)) return true
+  const [p, b] = await Promise.all([
+    prisma.careerProfile.findUnique({ where: { handle }, select: { id: true } }),
+    prisma.careerBusiness.findUnique({ where: { handle }, select: { id: true } }),
+  ])
+  return (!!p && p.id !== except?.profileId) || (!!b && b.id !== except?.businessId)
+}
+
+/** A free handle based on a name: "jane-doe", else "jane-doe-3f2a". */
+export async function freeHandle(name: string | null | undefined): Promise<string> {
+  const base = handleFrom(name)
+  for (let i = 0; i < 6; i++) {
+    const handle = i === 0 ? base : `${base.slice(0, 24)}-${randomBytes(2).toString('hex')}`
+    if (!(await handleTaken(handle))) return handle
+  }
+  return `maker-${randomBytes(4).toString('hex')}`
+}
+
+/** Clears cached public portfolios after any change (they refresh within 5 minutes otherwise). */
+export function careerChanged() {
+  try { revalidateTag('career', { expire: 0 }) } catch { /* outside a request (tests) */ }
+}
+
 /** The user's career profile, created on first use with a free handle based on their name. */
 export async function getOrCreateProfile(userId: string, name: string | null | undefined) {
   const existing = await prisma.careerProfile.findUnique({ where: { userId } })
   if (existing) return existing
-  const base = handleFrom(name)
+  const base = await freeHandle(name)
   for (let i = 0; i < 6; i++) {
     const handle = i === 0 ? base : `${base.slice(0, 24)}-${randomBytes(2).toString('hex')}`
     try {
@@ -56,7 +85,11 @@ interface PostRow {
   vouches?: VouchRow[]
   people?: { user: PersonRow }[]
   user?: PersonRow
+  business?: BusinessRow | null
 }
+interface BusinessRow { id: string; name: string; logo: string | null; handle: string }
+/** A business shown where a person would be (post author, header) */
+const businessPerson = (b: BusinessRow) => ({ id: b.id, name: b.name, image: b.logo, handle: b.handle })
 interface PersonRow { id: string; name: string | null; image: string | null; careerProfile: { handle: string } | null }
 const person = (u: PersonRow) => ({ id: u.id, name: u.name || 'Member', image: u.image, handle: u.careerProfile?.handle ?? null })
 
@@ -75,7 +108,8 @@ export function publicPost(p: PostRow) {
     photos: (Array.isArray(p.photos) ? p.photos : []) as CareerPhoto[], visibility: p.visibility,
     createdAt: p.createdAt.toISOString(), seals, pinned: !!p.pinned,
     people: (p.people ?? []).map((t) => person(t.user)),
-    author: p.user ? person(p.user) : null,
+    author: p.business ? businessPerson(p.business) : p.user ? person(p.user) : null,
+    businessId: p.business?.id ?? null,
   }
 }
 
@@ -106,6 +140,7 @@ export const postInclude = (publicVouches = false) => ({
   vouches: { ...(publicVouches ? { where: { status: 'VERIFIED' } } : {}), select: VOUCH_SELECT, orderBy: { createdAt: 'desc' as const } },
   people: { select: { user: { select: PERSON_SELECT } }, orderBy: { createdAt: 'asc' as const } },
   user: { select: PERSON_SELECT },
+  business: { select: { id: true, name: true, logo: true, handle: true } },
 })
 
 /**
@@ -195,35 +230,87 @@ export function careerQrSvg(handle: string) {
 type Viewer = string | null | undefined
 const visibleTo = (viewerId: Viewer) => ({ in: viewerId ? ['PUBLIC', 'MEMBERS'] : ['PUBLIC'] })
 
-/** A portfolio as one viewer may see it: the owner sees everything. */
+export interface PortfolioProfile {
+  handle: string; headline: string | null; trades: string[]; serviceArea: string | null
+  about: string | null; links: CareerLink[]; kind: 'worker' | 'business'
+}
+
+/** A portfolio (a worker's or a business's) as one viewer may see it: the owner sees everything. */
 export async function loadPortfolio(handle: string, viewerId: Viewer) {
+  const h = handle.toLowerCase()
   const profile = await prisma.careerProfile.findUnique({
-    where: { handle: handle.toLowerCase() },
-    select: { handle: true, headline: true, trades: true, serviceArea: true, userId: true, user: { select: PERSON_SELECT } },
+    where: { handle: h },
+    select: { handle: true, headline: true, trades: true, serviceArea: true, about: true, links: true, userId: true, user: { select: PERSON_SELECT } },
   })
-  if (!profile) return null
+  if (!profile) return loadBusinessPortfolio(h, viewerId)
   const isOwner = viewerId === profile.userId
-  const [posts, tagged] = await Promise.all([
+  const [posts, tagged, businesses] = await Promise.all([
     prisma.careerPost.findMany({
-      where: { userId: profile.userId, ...(isOwner ? {} : { visibility: visibleTo(viewerId) }) },
+      where: { userId: profile.userId, businessId: null, ...(isOwner ? {} : { visibility: visibleTo(viewerId) }) },
       orderBy: [{ pinned: 'desc' }, { createdAt: 'desc' }], take: 200, include: postInclude(true),
     }),
     prisma.careerPost.findMany({
       where: { people: { some: { userId: profile.userId } }, visibility: visibleTo(viewerId) },
       orderBy: { createdAt: 'desc' }, take: 200, include: postInclude(true),
     }),
+    prisma.careerBusiness.findMany({ where: { ownerId: profile.userId }, select: { id: true, name: true, logo: true, handle: true }, orderBy: { createdAt: 'asc' }, take: 10 }),
   ])
   const work: PublicPost[] = posts.map(publicPost)
   const taggedPosts: PublicPost[] = tagged.map(publicPost)
+  const p: PortfolioProfile = {
+    handle: profile.handle, headline: profile.headline, trades: profile.trades, serviceArea: profile.serviceArea,
+    about: profile.about, links: savedLinks(profile.links), kind: 'worker',
+  }
   return {
     isOwner,
     person: person(profile.user),
-    profile: { handle: profile.handle as string, headline: profile.headline as string | null, trades: profile.trades as string[], serviceArea: profile.serviceArea as string | null },
+    profile: p,
+    /** A worker's own businesses, shown on their portfolio */
+    related: businesses.map(businessPerson),
     work,
     tagged: taggedPosts,
-    counts: { posts: work.length, tagged: taggedPosts.length, vouched: work.filter((p) => p.seals.length > 0).length },
+    counts: { posts: work.length, tagged: taggedPosts.length, vouched: work.filter((x) => x.seals.length > 0).length },
   }
 }
+
+async function loadBusinessPortfolio(handle: string, viewerId: Viewer) {
+  const b = await prisma.careerBusiness.findUnique({
+    where: { handle },
+    select: { id: true, ownerId: true, handle: true, name: true, logo: true, headline: true, about: true, trades: true, serviceArea: true, links: true },
+  })
+  if (!b) return null
+  const isOwner = viewerId === b.ownerId
+  const posts = await prisma.careerPost.findMany({
+    where: { businessId: b.id, ...(isOwner ? {} : { visibility: visibleTo(viewerId) }) },
+    orderBy: [{ pinned: 'desc' }, { createdAt: 'desc' }], take: 200, include: postInclude(true),
+  })
+  const work: PublicPost[] = posts.map(publicPost)
+  const p: PortfolioProfile = {
+    handle: b.handle, headline: b.headline, trades: b.trades, serviceArea: b.serviceArea,
+    about: b.about, links: savedLinks(b.links), kind: 'business',
+  }
+  return {
+    isOwner,
+    person: businessPerson(b),
+    profile: p,
+    related: [] as ReturnType<typeof businessPerson>[],
+    work,
+    tagged: [] as PublicPost[],
+    counts: { posts: work.length, tagged: 0, vouched: work.filter((x) => x.seals.length > 0).length },
+  }
+}
+
+export type Portfolio = NonNullable<Awaited<ReturnType<typeof loadPortfolio>>>
+
+/**
+ * What a signed-out visitor sees, cached for 5 minutes (cleared by careerChanged) so
+ * shared links and crawlers don't each wake the database.
+ */
+export const loadPublicPortfolio = unstable_cache(
+  async (handle: string) => loadPortfolio(handle, null),
+  ['career-public-portfolio'],
+  { revalidate: 300, tags: ['career'] },
+)
 
 /** Everyone's visible work with one #tag, newest first. */
 export async function loadTag(tag: string, viewerId: Viewer) {

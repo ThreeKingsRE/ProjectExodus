@@ -4,10 +4,48 @@
 // with an employer: link, QR, printable portfolio.
 
 import { useState } from 'react'
-import { BadgeCheck, Check, Link2, MapPin, Printer, QrCode, X } from 'lucide-react'
-import { Avatar, type Person } from './WorkCard'
+import Link from 'next/link'
+import { BadgeCheck, Check, Facebook, Github, Globe, Instagram, Link2, Linkedin, MapPin, Printer, QrCode, Star, Twitter, X, Youtube } from 'lucide-react'
+import { linkName, platformLabel, type CareerLink } from '@/lib/career/links'
+import { Avatar, personHref, type Person } from './WorkCard'
 
-export interface CareerProfileView { handle: string; headline: string | null; trades: string[]; serviceArea: string | null }
+export interface CareerProfileView {
+  handle: string; headline: string | null; trades: string[]; serviceArea: string | null
+  about?: string | null; links?: CareerLink[]; kind?: 'worker' | 'business'
+}
+
+const ICONS: Record<string, typeof Globe> = { instagram: Instagram, facebook: Facebook, youtube: Youtube, linkedin: Linkedin, github: Github, x: Twitter, google: Star, yelp: Star, website: Globe }
+
+/** Their socials and sites, as small labeled chips */
+export function LinkChips({ links }: { links: CareerLink[] }) {
+  if (!links.length) return null
+  return (
+    <ul className="flex flex-wrap gap-1.5" aria-label="Links">
+      {links.map((l) => {
+        const Icon = ICONS[l.platform] ?? Link2
+        return (
+          <li key={l.url}>
+            <a href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" title={`${platformLabel(l.platform)}: ${linkName(l)}`}
+              className="inline-flex min-h-8 max-w-[14rem] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 text-xs font-semibold hover:bg-[var(--muted)]">
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="sr-only">{platformLabel(l.platform)}: </span>
+              <span className="truncate">{l.platform === 'website' ? linkName(l) : platformLabel(l.platform)}</span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** A business logo is square with soft corners; a person is a circle */
+export function Logo({ p, size = 72, business = false }: { p: Person; size?: number; business?: boolean }) {
+  if (!business) return <Avatar p={p} size={size} />
+  return p.image
+    // eslint-disable-next-line @next/next/no-img-element
+    ? <img src={p.image} alt="" width={size} height={size} className="shrink-0 rounded-2xl border border-[var(--border)] bg-white object-contain p-1" style={{ width: size, height: size }} />
+    : <span className="grid shrink-0 place-items-center rounded-2xl bg-[var(--primary)] font-black text-[var(--primary-foreground)]" style={{ width: size, height: size, fontSize: size * 0.42 }}>{p.name[0]?.toUpperCase()}</span>
+}
 
 const pill = 'inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
 
@@ -38,22 +76,25 @@ export function ShareButtons({ handle }: { handle: string }) {
   )
 }
 
-export function ProfileHeader({ person, profile, counts, actions }: {
+export function ProfileHeader({ person, profile, counts, actions, related = [] }: {
   person: Person
   profile: CareerProfileView
   counts: { posts: number; tagged: number; vouched: number }
   actions?: React.ReactNode
+  /** Business pages a worker runs */
+  related?: Person[]
 }) {
+  const business = profile.kind === 'business'
   return (
     <header className="space-y-3">
       <div className="flex items-center gap-4 sm:gap-6">
-        <Avatar p={person} size={72} />
+        <Logo p={person} size={72} business={business} />
         <div className="min-w-0 flex-1">
           <h1 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.75rem)', lineHeight: 1.15 }} className="truncate font-black">{person.name}</h1>
           <p className="text-xs text-[var(--muted-foreground)]">@{profile.handle}</p>
           <dl className="mt-1.5 flex gap-4 text-xs sm:text-sm">
             <div><dt className="sr-only">Posts</dt><dd><strong>{counts.posts}</strong> posts</dd></div>
-            <div><dt className="sr-only">Tagged in</dt><dd><strong>{counts.tagged}</strong> tagged</dd></div>
+            {!business && <div><dt className="sr-only">Tagged in</dt><dd><strong>{counts.tagged}</strong> tagged</dd></div>}
             {counts.vouched > 0 && <div><dt className="sr-only">Vouched</dt><dd className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400"><BadgeCheck className="h-3.5 w-3.5" aria-hidden /><strong>{counts.vouched}</strong> vouched</dd></div>}
           </dl>
         </div>
@@ -64,6 +105,18 @@ export function ProfileHeader({ person, profile, counts, actions }: {
           {profile.serviceArea && <p className="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><MapPin className="h-3.5 w-3.5" aria-hidden />{profile.serviceArea}</p>}
           {profile.trades.length > 0 && <p className="text-xs">{profile.trades.map((t) => `#${t}`).join('  ')}</p>}
         </div>
+      )}
+      {profile.about && <p className="whitespace-pre-line text-sm leading-relaxed">{profile.about}</p>}
+      {profile.links && <LinkChips links={profile.links} />}
+      {related.length > 0 && (
+        <p className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="text-[var(--muted-foreground)]">Runs</span>
+          {related.map((r) => (
+            <Link key={r.id} href={personHref(r)} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[var(--border)] px-2 font-semibold hover:bg-[var(--muted)]">
+              <Logo p={r} size={20} business /> {r.name}
+            </Link>
+          ))}
+        </p>
       )}
       <div className="flex flex-wrap gap-1.5">{actions}<ShareButtons handle={profile.handle} /></div>
     </header>
