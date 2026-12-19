@@ -124,7 +124,9 @@ Each pillar on its own produces a partial answer. Literacy alone gives a good di
 
 **Philanthropy** means keeping the alternative within reach of the people who need it most: volunteer labor, rescued or donated materials, community fundraising and nonprofit ownership where they fit.
 
-Leave out any one of the three and the work falls short. Architecture without entrepreneurship never gets built. Entrepreneurship without philanthropy prices out the people it was meant for. Philanthropy without architecture gives people something that does not fit their lives.
+All three are done in partnership with the people the work is for. Exodologists design with people, not for them: the people who will live with the result see every plan and every number, their input changes the work, and they can help build it. When it is someone's home, it is their say.
+
+Leave out any one of the three, or the partnership, and the work falls short. Architecture without entrepreneurship never gets built. Entrepreneurship without philanthropy prices out the people it was meant for. Philanthropy without architecture gives people something that does not fit their lives.
 
 The Riverknoll Renewal case study in the Research Hub shows all three on one real project: homes sized from the owner's own numbers, a cost checked against nearby builds with the funding gap stated openly, and the current tenants' demands written in as requirements.
 

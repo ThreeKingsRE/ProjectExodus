@@ -146,6 +146,9 @@ export default function ExodologyPage() {
               <blockquote className="font-body-serif text-lg sm:text-xl italic leading-relaxed text-[var(--foreground)]/90">
                 <span className="text-amber-500" aria-hidden="true">&ldquo;</span>Sustainability focuses on improving systems. Exodology focuses on designing ethical exits from systems that no longer serve people or the planet.<span className="text-purple-500" aria-hidden="true">&rdquo;</span>
               </blockquote>
+              <p className="mt-4 text-base sm:text-lg font-semibold text-[var(--foreground)]">
+                Designed with the people it serves, in the open, as partners.
+              </p>
             </motion.div>
 
             {/* Key focus areas */}
@@ -354,7 +357,7 @@ export default function ExodologyPage() {
                 transition={{ delay: 0.1 }}
                 className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
               >
-                Leaving is only half the work. The other half is building something better, paying for it honestly, and keeping it within reach of the people it is for.
+                Leaving is only half the work. The other half is building something better with the people it is for, paying for it honestly, and keeping it within their reach.
               </motion.p>
             </div>
 
@@ -380,6 +383,21 @@ export default function ExodologyPage() {
                 </motion.div>
               ))}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-10 p-6 sm:p-8 rounded-2xl bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] text-center"
+            >
+              <div className="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-amber-500/20 via-teal-500/20 to-purple-500/20 flex items-center justify-center mb-4">
+                <Users className="w-6 h-6 text-teal-500" />
+              </div>
+              <h3 className="text-xl font-black text-[var(--foreground)] mb-2">With people, not for them</h3>
+              <p className="text-[var(--muted-foreground)] leading-relaxed max-w-2xl mx-auto">
+                All three are done in partnership. The people we design and build for see every plan and every number, their input changes the work, and they can help build it. When it is someone&apos;s home, it is their say.
+              </p>
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}

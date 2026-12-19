@@ -17,7 +17,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'exodology',
     term: 'Exodology',
-    definition: 'The study and practice of designing ethical exits from systems that no longer serve people or the planet. Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It blends architecture, entrepreneurship and philanthropy: designing the alternative, working out how it is paid for, and keeping it within reach of the people who need it.',
+    definition: 'The study and practice of designing ethical exits from systems that no longer serve people or the planet. Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It blends architecture, entrepreneurship and philanthropy: designing the alternative, working out how it is paid for, and keeping it within reach of the people who need it. It is done with those people, not for them: openly, with their input, as partners.',
     examples: [
       'Riverknoll Renewal, a student proposal on Projxodus to rebuild low cost apartments RIT plans to close, with every cost and version published'
     ],
