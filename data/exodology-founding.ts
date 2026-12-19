@@ -42,6 +42,8 @@ The scope of Exodology encompasses:
 
 **People**: Exodologists design with people, not for them. The people who will live with the result are in the room from the start: they see every plan and every number, their input changes the work, and they can build it alongside you. When it is someone's home, it is their say.
 
+**Mindset**: An Exodologist is a social entrepreneur and a systems thinker. They use design thinking: start with the people, test early, change the plan when it does not fit. And they have an entrepreneurial streak: take the first step with what is on hand and find the money, materials and help along the way.
+
 The work starts with what people need to live: food, water, energy and shelter. It is done in the open. Plans, numbers and every earlier version are published so anyone can check them, because the trust of people who hold land, money and power is earned through careful stewardship, not asked for. Many alternatives worth building are older, more communal ways of living that were set aside, so Exodology looks back as well as forward. And it is meant to outlast the people doing it, as a legacy the next generation can use and improve.
 
 The first worked case on Projxodus is Riverknoll Renewal, a student proposal to rebuild the low cost RIT apartments that the university plans to close. Its case study is in the Research Hub.`

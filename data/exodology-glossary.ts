@@ -26,6 +26,14 @@ export const glossaryTerms: GlossaryTerm[] = [
     level: 'foundational'
   },
   {
+    id: 'exodologist',
+    term: 'Exodologist',
+    definition: 'Someone who practices Exodology: a social entrepreneur and systems thinker who uses design thinking, has an entrepreneurial mindset, and works with the people they design and build for, not just for them.',
+    category: 'core',
+    relatedTerms: ['exodology', 'stewardship'],
+    level: 'foundational'
+  },
+  {
     id: 'transition',
     term: 'Transition',
     definition: 'A fundamental transformation of a system from one stable configuration to another. Distinguished from incremental change by its depth, affecting multiple interconnected dimensions (technological, institutional, behavioral, cultural) simultaneously.',

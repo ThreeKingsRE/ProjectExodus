@@ -295,7 +295,7 @@ export default function AboutPage() {
                     </p>
                     <p>
                       <span className="font-black text-[var(--primary)]">Exodology</span> is a field we are trying to establish.
-                      It blends architecture, entrepreneurship, philanthropy and people: we design and build with the people we serve, in the open. It is not accredited and has no university recognition.
+                      It blends architecture, entrepreneurship, philanthropy and people: we design and build with the people we serve, in the open. An Exodologist thinks like a social entrepreneur and a systems thinker, uses design thinking, and takes the first step with what is on hand. It is not accredited and has no university recognition.
                     </p>
                     <p>
                       <span className="font-black text-[var(--primary)]">Riverknoll Renewal</span> is our first public initiative:
