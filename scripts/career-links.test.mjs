@@ -28,7 +28,7 @@ test('junk, tricks and bare platform home pages are refused', () => {
 test('a pasted block keeps one link per platform, three websites, twelve in all', () => {
   const { links, skipped } = readLinks('instagram.com/a\ninstagram.com/b, facebook.com/a  a.com b.com c.com d.com nonsense')
   assert.deepEqual(links.map((x) => x.platform), ['instagram', 'facebook', 'website', 'website', 'website'])
-  assert.equal(skipped, 3)
+  assert.equal(skipped, 2)
   assert.deepEqual(savedLinks([{ platform: 'instagram', url: 'https://instagram.com/a' }, { url: 'javascript:x' }]).length, 1)
   assert.deepEqual(savedLinks(null), [])
 })

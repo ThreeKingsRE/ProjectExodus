@@ -85,8 +85,10 @@ export function readLinks(raw: unknown): { links: CareerLink[]; skipped: number 
   const links: CareerLink[] = []
   let skipped = 0
   for (const item of items.slice(0, 40)) {
-    const l = readLink(typeof item === 'object' && item ? (item as { url?: unknown }).url : item)
-    if (!l) { skipped++; continue }
+    const raw = typeof item === 'object' && item ? (item as { url?: unknown }).url : item
+    const l = readLink(raw)
+    // Stray words between links ("my insta:") aren't counted as failed links
+    if (!l) { if (typeof raw === 'string' && raw.includes('.')) skipped++; continue }
     const dupe = links.some((x) => x.url.toLowerCase() === l.url.toLowerCase())
     const taken = l.platform !== 'website' && links.some((x) => x.platform === l.platform)
     const tooManySites = l.platform === 'website' && links.filter((x) => x.platform === 'website').length >= MAX_WEBSITES
