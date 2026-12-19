@@ -286,9 +286,12 @@ function ScrollWalk() {
     }
   }, [count, reduced])
 
+  // Skip lands just past the walk, on whatever comes next on the page (the sticky title bar is about 64px).
   const skip = () => {
-    const next = document.getElementById('riverknoll-explore')
-    if (next) window.scrollTo({ top: next.getBoundingClientRect().top + window.scrollY, behavior: reduced ? 'auto' : 'smooth' })
+    const node = section.current
+    if (!node) return
+    const end = node.getBoundingClientRect().top + window.scrollY + node.offsetHeight
+    window.scrollTo({ top: end - 72, behavior: reduced ? 'auto' : 'smooth' })
   }
 
   const jump = useCallback((i: number) => {
