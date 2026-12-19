@@ -447,7 +447,7 @@ export default function ExodologyPage() {
               viewport={{ once: true }}
               className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
             >
-              THE EXODOLOGY TRINITY
+              FROM LITERACY TO MASTERY
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -456,59 +456,76 @@ export default function ExodologyPage() {
               transition={{ delay: 0.1 }}
               className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
             >
-              The three courses follow these three ideas, from understanding to doing to leading
+              Four courses, each building on the last: understand, build, lead, then research and defend your own work
             </motion.p>
           </div>
 
-          {/* Trinity Visual: three overlapping circles that meet in Exodology */}
+          {/* Course diagram: four overlapping circles around an Exodology hub */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-md mx-auto"
+            className="max-w-lg mx-auto"
           >
             <svg
-              viewBox="0 0 360 312"
+              viewBox="0 0 400 360"
               className="w-full h-auto"
               role="img"
-              aria-label="Three overlapping circles: Literacy, Application and Stewardship. Where all three meet is Exodology."
+              aria-label="Four overlapping circles around Exodology: Literacy (EXO 101), Application (EXO 201), Stewardship (EXO 301) and Mastery (EXO 401)."
             >
-              <circle cx="180" cy="105" r="100" fill="#f59e0b" fillOpacity="0.16" stroke="#f59e0b" strokeOpacity="0.6" strokeWidth="1.5" />
-              <circle cx="122" cy="205" r="100" fill="#14b8a6" fillOpacity="0.16" stroke="#14b8a6" strokeOpacity="0.6" strokeWidth="1.5" />
-              <circle cx="238" cy="205" r="100" fill="#8b5cf6" fillOpacity="0.16" stroke="#8b5cf6" strokeOpacity="0.6" strokeWidth="1.5" />
+              <circle cx="130" cy="120" r="108" fill="#f59e0b" fillOpacity="0.15" stroke="#f59e0b" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="270" cy="120" r="108" fill="#14b8a6" fillOpacity="0.15" stroke="#14b8a6" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="270" cy="240" r="108" fill="#8b5cf6" fillOpacity="0.15" stroke="#8b5cf6" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="130" cy="240" r="108" fill="#3b82f6" fillOpacity="0.15" stroke="#3b82f6" strokeOpacity="0.55" strokeWidth="1.5" />
+
+              <circle cx="200" cy="180" r="44" style={{ fill: 'var(--card)' }} stroke="url(#exoHubRing)" strokeWidth="2.5" />
+              <defs>
+                <linearGradient id="exoHubRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#f59e0b" />
+                  <stop offset="35%" stopColor="#14b8a6" />
+                  <stop offset="70%" stopColor="#8b5cf6" />
+                  <stop offset="100%" stopColor="#3b82f6" />
+                </linearGradient>
+              </defs>
 
               <g textAnchor="middle" fontFamily="inherit">
-                <text x="180" y="50" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 101</text>
-                <text x="180" y="72" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Literacy</text>
-                <text x="180" y="91" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Understand</text>
+                <text x="96" y="74" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 101</text>
+                <text x="96" y="95" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Literacy</text>
+                <text x="96" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Understand</text>
 
-                <text x="84" y="214" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 201</text>
-                <text x="84" y="236" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Application</text>
-                <text x="84" y="255" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Build</text>
+                <text x="304" y="74" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 201</text>
+                <text x="304" y="95" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Application</text>
+                <text x="304" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Build</text>
 
-                <text x="276" y="214" fontSize="11" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 301</text>
-                <text x="276" y="236" fontSize="17" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Stewardship</text>
-                <text x="276" y="255" fontSize="13" style={{ fill: 'var(--muted-foreground)' }}>Lead</text>
+                <text x="304" y="258" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 301</text>
+                <text x="304" y="279" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Stewardship</text>
+                <text x="304" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Lead</text>
 
-                <text x="180" y="176" fontSize="13" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Exodology</text>
+                <text x="96" y="258" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 401</text>
+                <text x="96" y="279" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Mastery</text>
+                <text x="96" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Research</text>
+
+                <text x="200" y="185" fontSize="13.5" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Exodology</text>
               </g>
             </svg>
           </motion.div>
 
-          <div className="max-w-3xl mx-auto mt-10 grid sm:grid-cols-3 gap-3">
+          <div className="max-w-5xl mx-auto mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              { step: '1', name: 'Literacy', text: 'Why systems fail, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
-              { step: '2', name: 'Application', text: 'Design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
-              { step: '3', name: 'Stewardship', text: 'Lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' }
-            ].map(({ step, name, text, dot, href }) => (
+              { step: '1', code: 'EXO 101', name: 'Literacy', text: 'Why systems fail, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
+              { step: '2', code: 'EXO 201', name: 'Application', text: 'Design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
+              { step: '3', code: 'EXO 301', name: 'Stewardship', text: 'Lead the change so nobody is left behind', dot: 'bg-purple-500', href: '/exodology/paths/strategic' },
+              { step: '4', code: 'EXO 401', name: 'Mastery', text: 'Research your own question and defend a capstone. Opens later', dot: 'bg-blue-500', href: '/exodology/certifications' }
+            ].map(({ step, code, name, text, dot, href }) => (
               <Link
                 key={name}
                 href={href}
-                className="group flex items-start gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-sm hover:bg-[var(--card)] transition-colors"
+                className="group flex items-start gap-3 p-4 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-sm hover:bg-[var(--card)] hover:shadow-md transition-all"
               >
                 <span className={`mt-0.5 w-7 h-7 rounded-full ${dot} text-white text-sm font-black flex items-center justify-center flex-shrink-0`}>{step}</span>
                 <span>
+                  <span className="block text-[11px] font-bold tracking-widest text-[var(--muted-foreground)]">{code}</span>
                   <span className="block font-bold text-[var(--foreground)]">{name}</span>
                   <span className="block text-sm text-[var(--muted-foreground)] leading-snug">{text}</span>
                 </span>
