@@ -97,7 +97,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     <header className="bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]">
       <div className={`mx-auto grid max-w-6xl gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
         <div className="min-w-0">
-          <Link href="/community/projects" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Community initiatives</Link>
+          <Link href="/initiatives" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← All initiatives</Link>
           <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
             <span className="rounded-full bg-[var(--init-pill)] px-2.5 py-0.5 capitalize text-[var(--init-accink)]">{status}</span>
             <span>Community initiative{project.ventureType ? ` · ${project.ventureType}` : ''} · {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</span>

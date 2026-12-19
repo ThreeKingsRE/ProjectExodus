@@ -39,7 +39,7 @@ export async function PublicInitiativesGrid() {
             const coverImage = initiativeCoverImage(p.slug, p.coverImage)
             return (
             <li key={p.id} className="min-w-0">
-              <Link href={`/community/projects/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
+              <Link href={`/initiatives/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
                 {coverImage
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={coverImage} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />

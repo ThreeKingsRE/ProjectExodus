@@ -13,7 +13,7 @@ const tabs = {
   initiatives: {
     label: 'Initiatives', title: 'Initiatives',
     description: 'Projects that members are working on in the open. Read each plan and its sources, follow updates, and ask to join the team.',
-    href: '/community/projects', icon: Rocket,
+    href: '/initiatives', icon: Rocket, eyebrow: 'Project Exodus · Initiatives',
     features: ['Read the plans', 'Follow updates', 'Ask to join a team'],
   },
   fishTank: {
@@ -34,7 +34,7 @@ export function CommunityTabLanding({ tab, children }: { tab: keyof typeof tabs;
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[var(--primary)]/10 via-transparent to-[var(--accent)]/10" />
         <div className="mx-auto max-w-4xl text-center">
           <Icon aria-hidden="true" className={`mx-auto text-[var(--primary)] ${children ? 'mb-3 h-8 w-8 sm:mb-6 sm:h-12 sm:w-12' : 'mb-6 h-12 w-12'}`} />
-          <p className="mb-3 sm:mb-4 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[var(--primary)]">The community · {content.label}</p>
+          <p className="mb-3 sm:mb-4 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[var(--primary)]">{'eyebrow' in content ? content.eyebrow : `The community · ${content.label}`}</p>
           <h1 className={`font-black tracking-tight sm:text-6xl ${children ? 'text-[1.75rem] leading-tight' : 'text-4xl'}`}>{content.title}</h1>
           <p className={`mx-auto max-w-2xl leading-relaxed text-[var(--muted-foreground)] ${children ? 'mt-3 text-sm sm:mt-6 sm:text-lg' : 'mt-6 text-lg'}`}>{content.description}</p>
           <div className={`flex flex-wrap justify-center gap-2 sm:gap-3 ${children ? 'mt-5 sm:mt-9' : 'mt-9'}`}>

@@ -77,7 +77,8 @@ export const authConfig = {
         '/community/projects',
         '/fishbowl',
       ]
-      const pathname = nextUrl.pathname.replace(/\/$/, '') || '/'
+      // /initiatives is the new address of /community/projects; the same rules apply.
+      const pathname = nextUrl.pathname.replace(/\/$/, '').replace(/^\/initiatives(?=\/|$)/, '/community/projects') || '/'
       if (publicCommunityPages.includes(pathname)) return true
       if (/^\/community\/projects\/[^/]+$/.test(pathname) && pathname !== '/community/projects/new') return true
       if (/^\/community\/projects\/[^/]+\/opengraph-image$/.test(pathname)) return true
