@@ -487,7 +487,58 @@ export default function ExodologyPage() {
             </motion.p>
           </div>
 
-          <div className="max-w-5xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {/* Course diagram: four overlapping circles around an Exodology hub */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="max-w-lg mx-auto"
+          >
+            <svg
+              viewBox="0 0 400 360"
+              className="w-full h-auto"
+              role="img"
+              aria-label="Four overlapping circles around Exodology: Literacy (EXO 101), Application (EXO 201), Stewardship (EXO 301) and Mastery (EXO 401)."
+            >
+              <circle cx="130" cy="120" r="108" fill="#f59e0b" fillOpacity="0.15" stroke="#f59e0b" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="270" cy="120" r="108" fill="#14b8a6" fillOpacity="0.15" stroke="#14b8a6" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="270" cy="240" r="108" fill="#8b5cf6" fillOpacity="0.15" stroke="#8b5cf6" strokeOpacity="0.55" strokeWidth="1.5" />
+              <circle cx="130" cy="240" r="108" fill="#3b82f6" fillOpacity="0.15" stroke="#3b82f6" strokeOpacity="0.55" strokeWidth="1.5" />
+
+              <circle cx="200" cy="180" r="44" style={{ fill: 'var(--card)' }} stroke="url(#exoCourseRing)" strokeWidth="2.5" />
+              <defs>
+                <linearGradient id="exoCourseRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#f59e0b" />
+                  <stop offset="35%" stopColor="#14b8a6" />
+                  <stop offset="70%" stopColor="#8b5cf6" />
+                  <stop offset="100%" stopColor="#3b82f6" />
+                </linearGradient>
+              </defs>
+
+              <g textAnchor="middle" fontFamily="inherit">
+                <text x="96" y="74" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 101</text>
+                <text x="96" y="95" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Literacy</text>
+                <text x="96" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Understand</text>
+
+                <text x="304" y="74" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 201</text>
+                <text x="304" y="95" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Application</text>
+                <text x="304" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Build</text>
+
+                <text x="304" y="258" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 301</text>
+                <text x="304" y="279" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Stewardship</text>
+                <text x="304" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Lead</text>
+
+                <text x="96" y="258" fontSize="10.5" fontWeight="700" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 401</text>
+                <text x="96" y="279" fontSize="16" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Mastery</text>
+                <text x="96" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Research</text>
+
+                <text x="200" y="185" fontSize="13.5" fontWeight="800" style={{ fill: 'var(--foreground)' }}>Exodology</text>
+              </g>
+            </svg>
+          </motion.div>
+
+          <div className="max-w-5xl mx-auto mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {[
               { step: '1', code: 'EXO 101', name: 'Literacy', text: 'Why systems fail, and when leaving is the right call', dot: 'bg-amber-500', href: '/exodology/paths/foundations' },
               { step: '2', code: 'EXO 201', name: 'Application', text: 'Design, cost and build the alternative', dot: 'bg-teal-500', href: '/exodology/paths/applied' },
