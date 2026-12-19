@@ -9,6 +9,7 @@ import { ChangeLog, Decisions } from '@/components/projects/transparency/Transpa
 import { Involvement } from '@/components/projects/involvement/Involvement'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { InitiativeShare } from './InitiativeShare'
+import { ReportButton } from './reports/ReportButton'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
@@ -24,8 +25,8 @@ import type { PreviewItem } from '@/lib/projects/public-previews'
  * spreadsheet: `tables` supplies its rows (public page), or with `projectId` the
  * workspace loads them for members, who can also refresh it.
  */
-export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug, layout = 'plain', compact = false }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string; layout?: 'plain' | 'chapters'; compact?: boolean }) {
-  if (layout === 'chapters') return <InitiativeChapters text={text} tables={tables} projectId={projectId} canRefresh={canRefresh} slug={slug} compact={compact} />
+export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug, layout = 'plain', compact = false, commentsProjectId }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string; layout?: 'plain' | 'chapters'; compact?: boolean; commentsProjectId?: string }) {
+  if (layout === 'chapters') return <InitiativeChapters text={text} tables={tables} projectId={projectId} canRefresh={canRefresh} slug={slug} compact={compact} commentsProjectId={commentsProjectId} />
   const inline = (value: string) => <LinkedText text={value} />
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
@@ -126,7 +127,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
         {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
       </div>}
-      {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" /></section>}
+      {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />
@@ -169,6 +170,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </div>
         <SignInLink callbackUrl={path} style={{ color: 'var(--init-on-acc)' }} className={`${primary} shrink-0`}>Sign in to get involved <ArrowRight size={16} /></SignInLink>
       </aside>
+      <p className="border-t border-[var(--init-line)] pt-3 text-xs text-[var(--init-mut)]">Something here break the <Link href="/terms" className="underline underline-offset-4">Terms</Link>? <ReportButton target="initiative" contentId={project.id} what={`initiative ${project.name}`} /></p>
     </div>
   </main>
 

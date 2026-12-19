@@ -1,6 +1,10 @@
 # Initiative platform roadmap
 
-Status: planning draft. Nothing here is built yet. Mockups were shown to the owner for approval.
+Status: build order items 1 to 4 are built and live (visibility levels, roles, meetings and RSVPs, polls, volunteering, levels, review flow, change log, decisions, templates, email notifications and preferences, meeting reminders, section comments, report button and moderation).
+
+Still open: emails for public decisions and changes, digest emails, comment replies and manager notifications for comments, share cards, and the Stakeholder donation rule below.
+
+Moderation principle: only conduct is acted on (threats, illegal content, harassment, scams, copyright, spam). Criticism and disagreement are never grounds for removal.
 
 ## Vision
 

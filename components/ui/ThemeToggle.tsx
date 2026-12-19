@@ -39,6 +39,8 @@ export function ThemeToggle() {
       <button
         className="p-2 rounded-lg border-2 border-[var(--border)] bg-[var(--card)] hover:bg-[var(--muted)] transition-all"
         aria-label="Theme selector"
+        // Placeholder until mounted: it has no click handler yet, so say so
+        disabled
       >
         <Clock className="w-5 h-5 text-[var(--foreground)]" />
       </button>

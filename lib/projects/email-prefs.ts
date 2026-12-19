@@ -2,7 +2,7 @@
 
 import type { NotifyKind } from './notify-email'
 
-export const EMAIL_TYPES = ['meetings', 'reminders', 'polls', 'helpWanted', 'volunteers'] as const
+export const EMAIL_TYPES = ['meetings', 'reminders', 'polls', 'helpWanted', 'volunteers', 'decisions', 'changes', 'comments', 'replies'] as const
 export type EmailType = (typeof EMAIL_TYPES)[number]
 export type EmailPrefs = Record<EmailType, boolean>
 
@@ -12,6 +12,10 @@ export const EMAIL_TYPE_INFO: Record<EmailType, { label: string; blurb: string; 
   polls: { label: 'New polls', blurb: 'When there is something to vote on.' },
   helpWanted: { label: 'Help wanted', blurb: 'When the team asks for volunteers.' },
   volunteers: { label: 'Offers to help', blurb: 'When someone signs up to help. Owners and managers only.', managersOnly: true },
+  decisions: { label: 'Decisions', blurb: 'When the team makes or reverses a public decision.' },
+  changes: { label: 'Plan updates', blurb: 'When the public plan changes. At most one email a day per initiative.' },
+  comments: { label: 'New feedback', blurb: 'When someone comments on the plan. At most one email a day. Owners and managers only.', managersOnly: true },
+  replies: { label: 'Replies to my comments', blurb: 'When someone replies to a comment you wrote.' },
 }
 
 const KIND_TO_TYPE: Record<NotifyKind, EmailType> = {
@@ -20,6 +24,10 @@ const KIND_TO_TYPE: Record<NotifyKind, EmailType> = {
   POLL: 'polls',
   HELP_WANTED: 'helpWanted',
   VOLUNTEER_SIGNUP: 'volunteers',
+  DECISION: 'decisions',
+  CHANGE: 'changes',
+  COMMENT: 'comments',
+  REPLY: 'replies',
 }
 
 export const emailTypeFor = (kind: NotifyKind): EmailType => KIND_TO_TYPE[kind]

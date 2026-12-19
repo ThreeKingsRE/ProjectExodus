@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function TermsPage() {
   const SHOP = SHOP_PAGES_LIVE
-  const lastUpdated = SHOP ? 'November 20, 2025' : 'November 25, 2026'
+  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 18, 2026'
 
   const sections = [
     {
@@ -93,6 +93,10 @@ export default function TermsPage() {
           text: 'We reserve the right (but have no obligation) to monitor, review, and remove User Content that violates these Terms or is otherwise objectionable. We are not responsible for User Content posted by others.'
         },
         {
+          subtitle: 'Open Discussion and Reporting',
+          text: 'Project Exodus is built for open debate. Criticism of an initiative, its organizers or its ideas is welcome, even when it is harsh or unpopular, and we do not remove content because we or others disagree with it. We act only on conduct: threats or incitement to violence, clearly illegal content, targeted harassment or sharing someone\'s private information, scams and impersonation, copyright infringement, and spam. Anyone signed in can report a comment or initiative with the Report link. A person reviews each report, and we keep a written note when something is removed.'
+        },
+        {
           subtitle: 'Copyright Infringement',
           text: 'We respect intellectual property rights. If you believe content on our Platform infringes your copyright, please contact us through our contact form (projxodus.com/contact) with detailed information.'
         }
@@ -126,6 +130,33 @@ export default function TermsPage() {
         {
           subtitle: 'Restrictions',
           text: 'You may not copy, modify, distribute, sell, or lease any part of our Platform or its content without our express written permission.'
+        }
+      ]
+    },
+    {
+      id: 'initiatives',
+      icon: Users,
+      title: 'Initiatives, Donations and Information',
+      content: [
+        {
+          subtitle: 'Initiatives are run by their organizers',
+          text: 'Anyone can start an initiative on Project Exodus. Each initiative is the work and responsibility of the people who run it. Project Exodus does not review, endorse or guarantee any initiative, its plans, claims, results or the people involved, and is not a party to anything between you and an organizer.'
+        },
+        {
+          subtitle: 'Donations',
+          text: 'Project Exodus does not accept, hold or process donations or payments. Donate links go to outside sites. Any gift is between you and that site or organizer, and we are not responsible for how money is used or for refunds. Donations may not be tax deductible. Ask the organizer.'
+        },
+        {
+          subtitle: 'Not professional advice',
+          text: 'Content on the platform, including lessons, initiative plans, concept renders, sustainability claims and replies from AI tools such as Sage, is for information and discussion. It is not legal, financial, engineering, medical or other professional advice. Renders and concepts are illustrations, not promises that something will be built. Check important facts yourself.'
+        },
+        {
+          subtitle: 'Volunteering and meetings',
+          text: 'You take part in volunteer work and in-person meetings at your own risk. Organizers, not Project Exodus, are responsible for the activities they run.'
+        },
+        {
+          subtitle: 'Reporting problems',
+          text: 'To report an initiative or comment that breaks these Terms, use our contact form. We may hide or remove content or accounts at our discretion.'
         }
       ]
     },

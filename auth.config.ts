@@ -90,7 +90,7 @@ export const authConfig = {
       // is public (or that the caller is a member) before it returns anything, so a signed-out
       // visitor sees only what the owner chose to share. Writes and everything else stay gated.
       if (method === 'GET' || method === 'HEAD') {
-        if (/^\/api\/projects\/[^/]+\/(meetings|polls|volunteers|decisions|changes)$/.test(pathname)) return true
+        if (/^\/api\/projects\/[^/]+\/(meetings|polls|volunteers|decisions|changes|section-comments)$/.test(pathname)) return true
         // The anonymous calendar file of an open meeting, and the one-click "stop these emails" link
         // (it carries its own signed token).
         if (/^\/api\/projects\/[^/]+\/timeline\/[^/]+\/ics$/.test(pathname)) return true

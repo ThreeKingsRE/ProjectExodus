@@ -1081,7 +1081,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
                 {/* Main Content Area - Newspaper Style */}
                 <div className="flex-1 min-w-0 space-y-6">
-                  {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact /></section>}
+                  {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact commentsProjectId={project.id} /></section>}
                   {publicPreviews.length > 0 && <FilePreviews slug={slug} items={publicPreviews} />}
                   {/* Goal Section - Editable */}
                   {(project.goal || isCreator) && (

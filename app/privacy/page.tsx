@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button'
 
 export default function PrivacyPage() {
   const SHOP = SHOP_PAGES_LIVE
-  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 7, 2026'
+  const lastUpdated = SHOP ? 'November 20, 2025' : 'December 17, 2026'
 
   const sections = [
     {
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
           subtitle: 'With Service Providers',
           text: SHOP
             ? 'We work with trusted third party service providers who help us operate our platform (hosting, email services, analytics, payment processing). These providers are contractually obligated to protect your information and use it only for specified purposes.'
-            : 'We work with trusted third party service providers who help us operate our platform (hosting, email services, analytics). These providers are contractually obligated to protect your information and use it only for specified purposes.'
+            : 'We work with trusted third party service providers who help us operate our platform (hosting, database, email, file storage, real-time messaging). These providers are contractually obligated to protect your information and use it only for specified purposes.'
         },
         {
           subtitle: 'For Legal Reasons',
@@ -164,6 +164,82 @@ export default function PrivacyPage() {
       ]
     },
     {
+      id: 'service-providers',
+      icon: Database,
+      title: 'Services That Handle Your Data',
+      content: [
+        {
+          subtitle: 'Who they are',
+          text: 'To run the site we use: Vercel (hosting), Neon (database), Resend (sending email), Pusher (live messaging), Cloudinary and UploadThing (image and file storage), Cloudflare PartyKit (live document editing), Upstash (rate limiting), and Groq (the AI model behind Sage and initiative drafting). If you sign in with Google, GitHub or Facebook, that provider also handles your sign-in. Each receives only what it needs to do its job.'
+        },
+        {
+          subtitle: 'AI features',
+          text: 'When you use Sage or other AI tools, the text you type into them is sent to our AI provider to produce a reply. Do not put sensitive personal information into AI prompts. AI output can be wrong and is not professional advice.'
+        },
+        {
+          subtitle: 'Location',
+          text: 'The day and night theme asks your browser for your approximate location to work out sunrise and sunset. Your browser asks your permission first. The coordinates are kept only in your own browser storage and are never sent to our servers. If you say no, the site uses a default schedule.'
+        },
+        {
+          subtitle: 'Transfers outside your country',
+          text: 'Some of these providers are based in the United States or run servers in other countries, so your data may be processed outside your country.'
+        }
+      ]
+    },
+    {
+      id: 'initiatives',
+      icon: Eye,
+      title: 'Initiatives and Public Activity',
+      content: [
+        {
+          subtitle: 'What other people can see',
+          text: 'On a public initiative, your comments, poll votes, volunteer sign-ups and member level can be seen by others and may show your name and profile photo. Meeting RSVPs are visible to the organizers. What a team sees depends on how its organizers set visibility. Check before you post something you want kept private.'
+        },
+        {
+          subtitle: 'Emails from initiatives',
+          text: 'If you follow or join an initiative we may email you about meetings, polls, help wanted and reminders. Every email has an unsubscribe link, and you can choose email types in Settings, Notifications.'
+        },
+        {
+          subtitle: 'Donations',
+          text: 'Initiatives may link to outside donation pages. Project Exodus does not take, hold or process donations or payments. Whatever you give on those sites is handled under their rules and privacy policies.'
+        }
+      ]
+    },
+    {
+      id: 'retention',
+      icon: Database,
+      title: 'How Long We Keep Data',
+      content: [
+        {
+          subtitle: 'Account data',
+          text: 'We keep your information while your account is open. When you ask us to delete your account, there is a 30-day grace period in which you can cancel, and then your personal information is removed or anonymized. Some records may be kept longer where the law requires it or to prevent abuse.'
+        },
+        {
+          subtitle: 'Posts and comments',
+          text: 'You can delete your own comments. When an account is deleted, content you posted in public places may be removed or kept without your name.'
+        }
+      ]
+    },
+    {
+      id: 'regional-rights',
+      icon: ShieldCheck,
+      title: 'Rights Under State and International Law',
+      content: [
+        {
+          subtitle: 'California and other US states',
+          text: 'Depending on where you live you may have the right to know what we collect, get a copy, correct it, delete it, and opt out of sale or sharing of personal information. We do not sell personal information and we do not share it for advertising, so there is nothing to opt out of. We will not treat you differently for using these rights.'
+        },
+        {
+          subtitle: 'European Economic Area and UK',
+          text: 'If you are in the EEA or UK, we process your data to provide the service you asked for (contract), for our legitimate interests in running and securing the site, to meet legal duties, and where you gave consent (for example, optional emails). You also have the rights to object, restrict processing, and complain to your local data protection authority.'
+        },
+        {
+          subtitle: 'How to use your rights',
+          text: 'Signed-in members can download their data or request account deletion themselves in Settings, Privacy Settings, Your Data. For anything else, use our contact form and choose a privacy topic. We reply within 30 days.'
+        }
+      ]
+    },
+    {
       id: 'children',
       icon: UserCheck,
       title: "Children's Privacy",
@@ -174,7 +250,7 @@ export default function PrivacyPage() {
         },
         {
           subtitle: 'Parental Consent',
-          text: 'Users between 13 to 18 should have parental or guardian consent before using our platform.'
+          text: 'Users under 18 should have a parent or guardian\'s permission before using our platform. If we learn that we hold information from a child under 13, we delete it.'
         }
       ]
     },

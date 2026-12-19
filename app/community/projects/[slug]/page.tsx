@@ -30,7 +30,7 @@ export default async function ProjectPage({ params, searchParams }: Props) {
   const session = await auth()
   if (session?.user?.id && (await searchParams)?.preview === 'public') {
     // Owners check the page as a signed-out visitor sees it (public data only)
-    const publicView = await getPublicProject(slug)
+    const publicView = await getPublicProject(slug, true)
     const href = `/community/projects/${encodeURIComponent(slug)}`
     return <>
       <div role="status" className="sticky top-0 z-40 flex flex-wrap items-center justify-center gap-3 bg-[#221e19] px-4 py-2 text-sm text-white">

@@ -6,6 +6,8 @@ import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { StoryTimeline } from './StoryTimeline'
+import { SectionComments } from '@/components/projects/comments/SectionComments'
+import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 
 /**
@@ -67,12 +69,14 @@ export function storyOutline(text: string) {
 
 const external = (href: string) => /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?projxodus\.com/i.test(href)
 
-export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false }: {
+export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false, commentsProjectId }: {
   text: string
   tables?: Record<string, LiveTableView>
   projectId?: string
   canRefresh?: boolean
   slug?: string
+  /** Turns on comments for each section of this initiative. */
+  commentsProjectId?: string
   /** Narrow containers (the workspace) stack pictures under the text. */
   compact?: boolean
 }) {
@@ -133,6 +137,8 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
     </ul>
   }
 
+  const comments = (chapter: Chapter) => commentsProjectId && chapter.heading ? <SectionComments projectId={commentsProjectId} sectionKey={sectionKeyFor(chapter.heading)} title={plainTitle(chapter.heading)} /> : null
+
   return <div className="initiative-scope" {...initiativeThemeProps(slug)}>
     {chapters.map((chapter, c) => {
       const indexes = Array.from({ length: chapter.to - chapter.from + 1 }, (_, i) => chapter.from + i)
@@ -177,6 +183,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
           </div>
           {wide}
           {lower}
+          {comments(chapter)}
         </section>
       }
 
@@ -189,6 +196,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
           </div>
         </div>
         {wide}
+        {comments(chapter)}
       </section>
     })}
   </div>

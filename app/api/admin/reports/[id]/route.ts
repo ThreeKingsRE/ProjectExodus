@@ -69,6 +69,12 @@ export async function GET(
             select: { id: true, content: true, author: { select: { id: true, name: true } } }
           })
           break
+        case 'initiative_comment':
+          reportedContent = await prisma.projectSectionComment.findUnique({
+            where: { id: report.contentId },
+            select: { id: true, body: true, user: { select: { id: true, name: true } } }
+          })
+          break
         case 'post':
           reportedContent = await prisma.socialPost.findUnique({
             where: { id: report.contentId },
@@ -109,7 +115,19 @@ export async function PATCH(
     }
 
     const body = await request.json()
-    const { status, assignedToId, priority, resolutionNote } = body
+    const { status, assignedToId, priority, resolutionNote, removeContent } = body
+
+    // Removing a reported initiative comment is a deliberate step: it needs a resolved report and a written reason.
+    if (removeContent === true) {
+      const target = await prisma.report.findUnique({ where: { id }, select: { contentType: true, contentId: true } })
+      if (target?.contentType !== 'initiative_comment') {
+        return NextResponse.json({ error: 'Only reported initiative comments can be removed here.' }, { status: 400 })
+      }
+      if (status !== 'RESOLVED' || typeof resolutionNote !== 'string' || !resolutionNote.trim()) {
+        return NextResponse.json({ error: 'Write the reason for removing it first.' }, { status: 400 })
+      }
+      await prisma.projectSectionComment.deleteMany({ where: { id: target.contentId } })
+    }
 
     const updateData: any = {}
 
