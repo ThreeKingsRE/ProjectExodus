@@ -4,6 +4,7 @@ import { auth } from '@/auth'
 import { normalizeTag } from '@/lib/career/career'
 import { loadTag } from '@/lib/career/server'
 import TagGrid from './TagGrid'
+import '@/components/career/career-glass.css'
 
 type Props = { params: Promise<{ tag: string }> }
 
@@ -17,9 +18,9 @@ export default async function TagPage({ params }: Props) {
   const session = await auth()
   const posts = tag ? await loadTag(tag, session?.user?.id) : []
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="cg">
       <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
-        <header>
+        <header className="cg-panel p-4 sm:p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--primary)] sm:text-xs">My Career</p>
           <h1 style={{ fontSize: 'clamp(1.35rem, 4vw, 1.9rem)', lineHeight: 1.2 }} className="font-black">#{tag}</h1>
           <p className="text-xs text-[var(--muted-foreground)] sm:text-sm">{posts.length} {posts.length === 1 ? 'post' : 'posts'} of work people are proud of.</p>

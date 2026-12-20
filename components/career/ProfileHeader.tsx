@@ -26,7 +26,7 @@ export function LinkChips({ links }: { links: CareerLink[] }) {
         return (
           <li key={l.url}>
             <a href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" title={`${platformLabel(l.platform)}: ${linkName(l)}`}
-              className="inline-flex min-h-8 max-w-[14rem] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 text-xs font-semibold hover:bg-[var(--muted)]">
+              className="cg-btn cg-btn-sm max-w-[14rem]">
               <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
               <span className="sr-only">{platformLabel(l.platform)}: </span>
               <span className="truncate">{l.platform === 'website' ? linkName(l) : platformLabel(l.platform)}</span>
@@ -43,11 +43,11 @@ export function Logo({ p, size = 72, business = false }: { p: Person; size?: num
   if (!business) return <Avatar p={p} size={size} />
   return p.image
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img src={p.image} alt="" width={size} height={size} className="shrink-0 rounded-2xl border border-[var(--border)] bg-white object-contain p-1" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center rounded-2xl bg-[var(--primary)] font-black text-[var(--primary-foreground)]" style={{ width: size, height: size, fontSize: size * 0.42 }}>{p.name[0]?.toUpperCase()}</span>
+    ? <img src={p.image} alt="" width={size} height={size} className="shrink-0 rounded-2xl border border-white/30 bg-white object-contain p-1 shadow-[inset_0_1px_0_rgba(255,255,255,.6),0_8px_22px_-10px_rgba(0,0,0,.6)]" style={{ width: size, height: size }} />
+    : <span className="grid shrink-0 place-items-center rounded-2xl font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_8px_22px_-10px_var(--primary)]" style={{ width: size, height: size, fontSize: size * 0.42, background: 'radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--primary) 80%, #fff) 0%, var(--primary) 60%, color-mix(in srgb, var(--primary) 70%, #000) 100%)' }}>{p.name[0]?.toUpperCase()}</span>
 }
 
-const pill = 'inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
+const pill = 'cg-btn cg-btn-sm'
 
 export function ShareButtons({ handle }: { handle: string }) {
   const [copied, setCopied] = useState(false)
@@ -61,8 +61,8 @@ export function ShareButtons({ handle }: { handle: string }) {
       <button type="button" className={pill} onClick={() => setQr(true)}><QrCode className="h-3.5 w-3.5" aria-hidden /> QR</button>
       <a className={pill} href={`/career/${handle}/print`}><Printer className="h-3.5 w-3.5" aria-hidden /> Print</a>
       {qr && (
-        <div role="dialog" aria-modal="true" aria-label="QR code" className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4" onClick={() => setQr(false)}>
-          <div className="w-full max-w-xs rounded-2xl bg-white p-4 text-center text-black" onClick={(e) => e.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-label="QR code" className="cg-scrim fixed inset-0 z-[100] grid place-items-center p-4" onClick={() => setQr(false)}>
+          <div className="w-full max-w-xs rounded-[22px] bg-white p-4 text-center text-black shadow-[0_24px_50px_rgba(0,0,0,.5)]" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setQr(false)} aria-label="Close" className="float-right rounded-full p-1 hover:bg-black/10"><X className="h-4 w-4" /></button>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/api/career/qr/${handle}`} alt="QR code to this portfolio" className="mx-auto w-full" />
@@ -86,7 +86,7 @@ export function ProfileHeader({ person, profile, counts, actions, related = [] }
 }) {
   const business = profile.kind === 'business'
   return (
-    <header className="space-y-3">
+    <header className="cg-panel space-y-3 p-4 sm:p-5">
       <div className="flex items-center gap-4 sm:gap-6">
         <Logo p={person} size={72} business={business} />
         <div className="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export function ProfileHeader({ person, profile, counts, actions, related = [] }
         <p className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-[var(--muted-foreground)]">Runs</span>
           {related.map((r) => (
-            <Link key={r.id} href={personHref(r)} className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-[var(--border)] px-2 font-semibold hover:bg-[var(--muted)]">
+            <Link key={r.id} href={personHref(r)} className="cg-btn cg-btn-sm !pl-1.5">
               <Logo p={r} size={20} business /> {r.name}
             </Link>
           ))}
@@ -130,12 +130,11 @@ export function Tabs({ tab, counts, hrefs, onSelect }: {
   hrefs?: { work: string; tagged: string }
   onSelect?: (t: 'work' | 'tagged') => void
 }) {
-  const cls = (on: boolean) => `flex-1 border-t-2 py-2.5 text-center text-xs font-bold uppercase tracking-wider ${on ? 'border-[var(--foreground)]' : 'border-transparent text-[var(--muted-foreground)]'}`
-  const item = (id: 'work' | 'tagged', label: string) => hrefs
-    ? <a href={hrefs[id]} aria-current={tab === id ? 'page' : undefined} className={cls(tab === id)}>{label}</a>
-    : <button type="button" onClick={() => onSelect?.(id)} aria-pressed={tab === id} className={cls(tab === id)}>{label}</button>
+    const item = (id: 'work' | 'tagged', label: string) => hrefs
+    ? <a href={hrefs[id]} aria-current={tab === id ? 'page' : undefined}>{label}</a>
+    : <button type="button" onClick={() => onSelect?.(id)} aria-pressed={tab === id}>{label}</button>
   return (
-    <nav className="flex border-t border-[var(--border)]" aria-label="Portfolio sections">
+    <nav className="cg-panel cg-seg" aria-label="Portfolio sections">
       {item('work', `Work · ${counts.posts}`)}
       {item('tagged', `Tagged · ${counts.tagged}`)}
     </nav>
