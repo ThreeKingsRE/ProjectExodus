@@ -1,6 +1,6 @@
 'use client'
 
-/* eslint-disable @next/next/no-img-element -- the Riverknoll render sits inside a hand drawn window */
+/* eslint-disable @next/next/no-img-element -- page views are plain images inside hand drawn browser frames */
 
 /**
  * "Walk the Exodology campus": the hero of /exodology.
@@ -19,21 +19,25 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, Camera, ChevronDown, Droplet, GitBranch, Home, Play, Sparkles, Wheat, Zap
+  ArrowRight, ArrowUpRight, Award, BookOpen, Briefcase, Camera, ChevronDown, ChevronRight, Droplet, Fish,
+  GitBranch, GraduationCap, HelpCircle, Home, Play, Rocket, Scale, Sparkles, Wheat, Zap, type LucideIcon
 } from 'lucide-react'
 
 type Stop = {
   chapter: string
+  icon: LucideIcon
   lead: string
   accent: string
   note: string
-  href?: string
-  linkLabel?: string
-  /** Text color for the stop number, the accent word and the link */
+  href: string
+  linkLabel: string
+  /** Text colour class for the accent word */
   tone: string
-  /** Soft glow behind the window */
-  glow: string
-  window?: ReactNode
+  /** The stop's colour, for the label's bar, icon and glow */
+  hex: string
+  /** A deeper shade of the same colour for the button, so white text stays readable */
+  deep: string
+  window: ReactNode
 }
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
@@ -60,7 +64,7 @@ function useReducedMotion() {
 
 function Frame({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+    <div className="max-h-full w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
       <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -72,17 +76,40 @@ function Frame({ label, children }: { label: string; children?: ReactNode }) {
   )
 }
 
-/** A real page of the site, captured from the preview build and shown in a browser frame. */
+/**
+ * A real page of the site, captured from the preview build and shown in a browser frame.
+ * Phones and tablets get the page as it looks on a phone, so its words are big enough to read;
+ * wide screens get the desktop page. The address bar opens the page itself.
+ */
 function Shot({ src, path, alt }: { src: string; path: string; alt: string }) {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
-      <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-3 py-2 sm:px-4">
-        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-        <span className="h-2.5 w-2.5 rounded-full bg-teal-400/80" />
-        <span className="ml-2 truncate rounded-md bg-[var(--muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]">projxodus.com{path}</span>
+    <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl lg:flex-none">
+      <div className="flex flex-none items-center gap-1.5 border-b border-[var(--border)] px-3 py-2 sm:px-4">
+        <span className="h-2.5 w-2.5 flex-none rounded-full bg-rose-400/80" />
+        <span className="h-2.5 w-2.5 flex-none rounded-full bg-amber-400/80" />
+        <span className="h-2.5 w-2.5 flex-none rounded-full bg-teal-400/80" />
+        <Link
+          href={path}
+          className="no-min-size group ml-2 flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md bg-[var(--muted)] py-0.5 pl-2 pr-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+        >
+          <span className="truncate">projxodus.com{path}</span>
+          <span className="inline-flex flex-none items-center gap-0.5 rounded bg-[var(--card)] px-1.5 py-px font-semibold text-[var(--foreground)]">
+            Open <ArrowUpRight className="h-3 w-3" />
+          </span>
+        </Link>
       </div>
-      <img src={`/images/exodology/tour/${src}.webp`} alt={alt} width={1264} height={592} loading="lazy" decoding="async" className="block aspect-[1264/592] w-full object-cover object-top" />
+      <picture className="contents">
+        <source media="(min-width: 1024px)" srcSet={`/images/exodology/tour/${src}.webp`} />
+        <img
+          src={`/images/exodology/tour/${src}-m.webp`}
+          alt={alt}
+          width={488}
+          height={712}
+          loading="lazy"
+          decoding="async"
+          className="block min-h-0 w-full flex-1 object-cover object-top lg:aspect-[1264/592] lg:flex-none"
+        />
+      </picture>
     </div>
   )
 }
@@ -108,50 +135,50 @@ const CareerWindow = (
 
 const stops: Stop[] = [
   {
-    chapter: 'Ask', lead: 'Every lesson starts', accent: 'with a question.',
+    chapter: 'Ask', icon: HelpCircle, lead: 'Every lesson starts', accent: 'with a question.',
     note: 'Not a formula to memorize. What is a system? Who does it serve? What do you see that others walk past?',
-    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'text-amber-600', glow: 'bg-amber-500/20',
+    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'text-amber-600', hex: '#d97706', deep: '#b45309',
     window: <Shot src="lesson" path="/exodology/preview" alt="The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt" />,
   },
   {
-    chapter: 'Look at every answer', lead: 'There is no', accent: 'one right answer.',
-    note: 'The grocery store is closing. Who loses most? What would it cost? Who already shares? The answer is to look at all of them, and Riverknoll kept every version in the open to do just that.',
-    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'text-rose-500', glow: 'bg-rose-500/20',
+    chapter: 'Look at every answer', icon: Scale, lead: 'There is no', accent: 'one right answer.',
+    note: 'The grocery store is closing. Who loses most? What would it cost? Who already shares? The answer is to look at all of them, the way Riverknoll did in the open.',
+    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'text-rose-500', hex: '#f43f5e', deep: '#be123c',
     window: <Shot src="casestudy" path="/exodology/research/case-studies/riverknoll-renewal" alt="The Riverknoll Renewal case study page" />,
   },
   {
-    chapter: 'Words to think with', lead: 'Name what', accent: 'you notice.',
+    chapter: 'Words to think with', icon: BookOpen, lead: 'Name what', accent: 'you notice.',
     note: 'A shared language for a new field, so you can see a thing clearly and say it plainly.',
-    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'text-teal-600', glow: 'bg-teal-500/20',
+    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'text-teal-600', hex: '#0d9488', deep: '#0f766e',
     window: <Shot src="glossary" path="/exodology/glossary" alt="The Exodology glossary page with 40 terms" />,
   },
   {
-    chapter: 'Four courses', lead: 'You become', accent: 'the answer.',
+    chapter: 'Four courses', icon: GraduationCap, lead: 'You become', accent: 'the answer.',
     note: 'Understand, build, lead, and then carry a real project into the world with the people it is for.',
-    href: '#paths', linkLabel: 'See the courses', tone: 'text-blue-600', glow: 'bg-blue-500/20',
+    href: '#paths', linkLabel: 'See the four courses', tone: 'text-blue-600', hex: '#2563eb', deep: '#1d4ed8',
     window: <Shot src="mastery" path="/exodology/paths/mastery" alt="The EXO 401 Exodology Mastery course page" />,
   },
   {
-    chapter: 'Initiatives', lead: 'Then go', accent: 'build it.',
+    chapter: 'Initiatives', icon: Rocket, lead: 'Then go', accent: 'build it.',
     note: 'A startup, a nonprofit, a project for your block. Started in the open, with a team, where anyone can read the plan.',
-    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', glow: 'bg-rose-500/20',
+    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', hex: '#f43f5e', deep: '#be123c',
     window: <Shot src="initiatives" path="/community/projects" alt="The Initiatives page listing member projects, with Riverknoll Renewal first" />,
   },
   {
-    chapter: 'Fish Tank', lead: 'You are not', accent: 'alone in this.',
+    chapter: 'Fish Tank', icon: Fish, lead: 'You are not', accent: 'alone in this.',
     note: 'Meet the members, follow the people you learn from, and find the ones you will build with.',
-    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', glow: 'bg-teal-500/20',
+    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', hex: '#0d9488', deep: '#0f766e',
     window: <Shot src="fishtank" path="/fishbowl" alt="The Fish Tank page for member profiles" />,
   },
   {
-    chapter: 'My Career', lead: 'Your work', accent: 'speaks for you.',
+    chapter: 'My Career', icon: Briefcase, lead: 'Your work', accent: 'speaks for you.',
     note: 'Every job and every build becomes part of a portfolio that shows who you are becoming.',
-    href: '/my/career', linkLabel: 'Start your page', tone: 'text-amber-600', glow: 'bg-amber-500/20', window: CareerWindow,
+    href: '/my/career', linkLabel: 'Start your page', tone: 'text-amber-600', hex: '#d97706', deep: '#b45309', window: CareerWindow,
   },
   {
-    chapter: 'Certificates', lead: 'A record of', accent: 'the journey.',
+    chapter: 'Certificates', icon: Award, lead: 'A record of', accent: 'the journey.',
     note: 'Not a grade on one right answer. Proof of the work you did to get there.',
-    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'text-purple-600', glow: 'bg-purple-500/20',
+    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'text-purple-600', hex: '#9333ea', deep: '#7e22ce',
     window: <Shot src="cert" path="/exodology/certifications" alt="The Exodology certifications page" />,
   },
 ]
@@ -248,13 +275,14 @@ export default function CampusTour() {
       const rect = node.getBoundingClientRect()
       const travel = Math.max(1, rect.height - viewport)
 
-      pinned.style.height = `${viewport}px`
+      // While pinned, the stage is tied to both edges of the screen, so a phone's address bar can
+      // grow and shrink without the stage jumping. Before and after, it sits in the page at one height.
       if (rect.top > 0) {
-        Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px', width: '100%' })
+        Object.assign(pinned.style, { position: 'absolute', top: '0px', bottom: 'auto', height: `${viewport}px`, left: '0px', width: '100%' })
       } else if (rect.bottom < viewport) {
-        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px', width: '100%' })
+        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, bottom: 'auto', height: `${viewport}px`, left: '0px', width: '100%' })
       } else {
-        Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px`, width: `${rect.width}px` })
+        Object.assign(pinned.style, { position: 'fixed', top: '0px', bottom: '0px', height: 'auto', left: `${rect.left}px`, width: `${rect.width}px` })
       }
 
       const target = clamp(-rect.top / travel) * (count - 1)
@@ -273,16 +301,18 @@ export default function CampusTour() {
         scene.style.pointerEvents = presence > 0.5 ? 'auto' : 'none'
       })
 
+      // One stop leaves before the next arrives, with the stars rushing past in between, so two
+      // stops never sit on top of each other (on a phone they share the same column).
       windows.current.forEach((win, i) => {
         if (!win) return
         let opacity = 0
         let scale = 1
         if (i === index) {
-          opacity = 1 - smooth(0, 0.85, dive)
-          scale = reduced ? 1 : 1 + 0.02 * local + 0.35 * dive * dive
+          opacity = 1 - smooth(0, 0.5, dive)
+          scale = reduced ? 1 : 1 + 0.015 * local + 0.22 * smooth(0, 0.5, dive)
         } else if (i === index + 1) {
-          opacity = smooth(0.15, 1, dive)
-          scale = reduced ? 1 : 0.86 + 0.14 * dive
+          opacity = smooth(0.5, 0.95, dive)
+          scale = reduced ? 1 : 0.92 + 0.08 * smooth(0.5, 1, dive)
         }
         win.style.opacity = opacity.toFixed(3)
         win.style.transform = `translate3d(0,0,0) scale(${scale.toFixed(4)})`
@@ -290,10 +320,17 @@ export default function CampusTour() {
 
       captions.current.forEach((caption, i) => {
         if (!caption) return
-        const presence = i === index ? 1 - dive : i === index + 1 ? dive : 0
-        const shown = smooth(0.35, 1, presence)
+        let shown = 0
+        let lift = 0
+        if (i === index) {
+          shown = 1 - smooth(0, 0.4, dive)
+          lift = -16 * (1 - shown)
+        } else if (i === index + 1) {
+          shown = smooth(0.55, 1, dive)
+          lift = 24 * (1 - shown)
+        }
         caption.style.opacity = shown.toFixed(3)
-        caption.style.transform = reduced ? 'none' : `translate3d(0, ${((1 - shown) * (i === index ? -14 : 22)).toFixed(1)}px, 0)`
+        caption.style.transform = reduced ? 'none' : `translate3d(0, ${lift.toFixed(1)}px, 0)`
       })
 
       drawStars(raw, dive)
@@ -301,10 +338,11 @@ export default function CampusTour() {
       if (bar.current) bar.current.style.transform = `scaleX(${(raw / (count - 1)).toFixed(4)})`
       const current = dive > 0.5 ? index + 1 : index
       if (counter.current) counter.current.textContent = String(Math.max(1, current)).padStart(2, '0')
-      if (hint.current) hint.current.style.opacity = String(1 - smooth(0, 0.35, raw))
+      if (hint.current) hint.current.style.opacity = String(1 - smooth(0, 0.2, raw))
       // The tour's title line and dots appear once the walk starts.
       if (chrome.current) {
-        const shown = smooth(0.35, 0.9, raw)
+        // Only after the welcome has gone, so the title line never sits over its words.
+        const shown = smooth(0.72, 0.95, raw)
         chrome.current.style.opacity = String(shown)
         chrome.current.style.visibility = shown > 0.01 ? 'visible' : 'hidden'
       }
@@ -376,30 +414,27 @@ export default function CampusTour() {
               <GitBranch className="h-4 w-4 text-amber-500" />
               <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
             </div>
-            <h1
-              className="mb-4 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:text-7xl"
-              style={{ filter: 'drop-shadow(0 0 28px rgba(45, 212, 191, 0.22))' }}
-            >
+            <h1 className="mb-3 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:mb-4 sm:text-7xl">
               EXODOLOGY
             </h1>
-            <p className="mb-4 text-lg font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
-            <p className="font-body-serif mx-auto mb-5 max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:text-lg">
+            <p className="mb-4 text-base font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
+            <p className="font-body-serif mx-auto mb-5 hidden max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:block sm:text-lg">
               We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
             </p>
-            <div className="mb-5 flex flex-wrap justify-center gap-2.5 sm:gap-3">
+            <div className="mb-4 flex flex-wrap justify-center gap-2 sm:mb-5 sm:gap-3">
               {[
                 { icon: Home, label: 'Housing', color: 'text-rose-500' },
                 { icon: Wheat, label: 'Food', color: 'text-amber-500' },
                 { icon: Droplet, label: 'Water', color: 'text-teal-500' },
                 { icon: Zap, label: 'Energy', color: 'text-purple-500' },
               ].map(({ icon: Icon, label, color }) => (
-                <div key={label} className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3.5 py-1.5 shadow-sm backdrop-blur-sm sm:px-4 sm:py-2">
+                <div key={label} className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-1 shadow-sm sm:gap-2 sm:px-4 sm:py-2">
                   <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} />
-                  <span className="text-sm font-semibold text-[var(--foreground)] sm:text-base">{label}</span>
+                  <span className="text-[13px] font-semibold text-[var(--foreground)] sm:text-base">{label}</span>
                 </div>
               ))}
             </div>
-            <p className="font-body-serif mx-auto mb-5 max-w-2xl text-base italic text-[var(--foreground)] sm:text-lg">
+            <p className="font-body-serif mx-auto mb-5 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)] sm:text-lg">
               Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
@@ -422,34 +457,93 @@ export default function CampusTour() {
           </div>
         </div>
 
-        {/* 1 to N. The stops */}
+        {/* 1 to N. The stops: a real page of the site, and its label */}
         {stops.map((stop, n) => {
           const i = n + 1
+          const Icon = stop.icon
+          const last = i === count - 1
           return (
             <div
               key={stop.chapter}
               ref={sceneRef(i)}
-              className="invisible absolute inset-0 flex flex-col items-center justify-start gap-4 px-4 pb-10 pt-32 sm:gap-5 sm:px-8 sm:pt-36 lg:flex-row lg:justify-center lg:gap-10 lg:px-12 lg:pt-28"
+              className="invisible absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 pb-[4.75rem] pt-[7.25rem] sm:gap-4 sm:px-8 sm:pt-[8rem] lg:flex-row lg:gap-12 lg:px-12 lg:pb-14 lg:pt-28"
               aria-hidden={active !== i}
             >
-              <div ref={windowRef(i)} className="relative w-full max-w-[34rem] opacity-0 will-change-transform lg:order-2 lg:max-w-[46rem] lg:flex-1">
-                <div className={`pointer-events-none absolute -inset-8 rounded-full ${stop.glow} blur-3xl`} aria-hidden="true" />
-                <div className="relative">{stop.window}</div>
+              <div
+                ref={windowRef(i)}
+                className="relative isolate flex min-h-0 w-full max-w-[34rem] flex-1 flex-col justify-center opacity-0 will-change-transform [@media(max-height:540px)]:hidden lg:order-2 lg:block lg:max-h-none lg:max-w-[46rem] lg:flex-1 sm:max-h-[36rem]"
+              >
+                <div
+                  className="pointer-events-none absolute -inset-10 -z-10"
+                  aria-hidden="true"
+                  style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${stop.hex} 26%, transparent), transparent)` }}
+                />
+                {stop.window}
               </div>
-              <div ref={captionRef(i)} className="w-full max-w-[34rem] rounded-3xl lg:max-w-sm lg:flex-none border border-[var(--border)] bg-[var(--background)]/85 p-4 opacity-0 shadow-xl will-change-transform sm:p-6 lg:order-1">
-                <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:text-xs ${stop.tone}`}>
-                  {String(i).padStart(2, '0')} · {stop.chapter}
-                </div>
-                <h2 className="font-black tracking-tight text-[var(--foreground)]" style={{ fontSize: 'clamp(1.6rem, 4.4vw, 3.4rem)', lineHeight: 1.05 }}>
-                  {stop.lead}{' '}
-                  <em className={`font-normal italic ${stop.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stop.accent}</em>
-                </h2>
-                <p className="mt-3 text-sm leading-6 text-[var(--muted-foreground)] sm:text-base sm:leading-7">{stop.note}</p>
-                {stop.href && (
-                  <Link href={stop.href} className={`mt-3 inline-flex items-center gap-1.5 text-sm font-bold ${stop.tone} hover:underline`}>
-                    {stop.linkLabel} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
+
+              <div ref={captionRef(i)} className="w-full max-w-[34rem] flex-none opacity-0 will-change-transform lg:order-1 lg:w-[24rem] lg:max-w-none">
+                <article
+                  className="relative overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/90 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                  style={{ boxShadow: `0 24px 60px -24px rgba(0,0,0,0.45), inset 0 1px 0 color-mix(in srgb, ${stop.hex} 18%, transparent)` }}
+                >
+                  {/* The stop's colour, as a bar along the top */}
+                  <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${stop.hex}, color-mix(in srgb, ${stop.hex} 15%, transparent))` }} aria-hidden="true" />
+                  {/* The stop number, large and faint, behind the words */}
+                  <span
+                    className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.09]"
+                    style={{ color: stop.hex, fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(5rem, 14vw, 8.5rem)' }}
+                    aria-hidden="true"
+                  >
+                    {String(i).padStart(2, '0')}
+                  </span>
+
+                  <div className="relative p-4 sm:p-6">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className="flex h-8 w-8 flex-none items-center justify-center rounded-xl sm:h-9 sm:w-9"
+                        style={{ background: `color-mix(in srgb, ${stop.hex} 15%, transparent)`, color: stop.hex }}
+                      >
+                        <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                      </span>
+                      <div className="min-w-0 leading-tight">
+                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+                          Stop {String(i).padStart(2, '0')} of {String(stops.length).padStart(2, '0')}
+                        </div>
+                        <div className="truncate text-sm font-bold text-[var(--foreground)]">{stop.chapter}</div>
+                      </div>
+                    </div>
+
+                    <h2
+                      className="mt-3 font-black tracking-tight text-[var(--foreground)] sm:mt-4"
+                      style={{ fontSize: 'clamp(1.45rem, 5.6vw, 2.6rem)', lineHeight: 1.06 }}
+                    >
+                      {stop.lead}{' '}
+                      <em className={`font-normal italic ${stop.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stop.accent}</em>
+                    </h2>
+
+                    <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] [@media(max-height:700px)]:line-clamp-3 sm:mt-3 sm:text-base sm:leading-7">
+                      {stop.note}
+                    </p>
+
+                    <div className="mt-3 flex items-center justify-between gap-3 sm:mt-5">
+                      <Link
+                        href={stop.href}
+                        className="no-min-size inline-flex min-w-0 items-center gap-2 rounded-full py-2 pl-4 pr-3 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5"
+                        style={{ background: stop.deep }}
+                      >
+                        <span className="truncate">{stop.linkLabel}</span>
+                        <ArrowRight className="h-4 w-4 flex-none" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => (last ? skip() : jump(i + 1))}
+                        className="no-min-size inline-flex flex-none items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)]/80 py-2 pl-3.5 pr-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+                      >
+                        {last ? 'Finish' : 'Next'} <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+                </article>
               </div>
             </div>
           )
@@ -485,7 +579,7 @@ export default function CampusTour() {
           </div>
         </div>
 
-        <div ref={hint} className="pointer-events-none absolute bottom-9 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--background)]/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--foreground)] backdrop-blur-md">
+        <div ref={hint} className="pointer-events-none absolute bottom-9 left-1/2 flex [@media(max-height:760px)]:hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--background)]/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--foreground)] backdrop-blur-md">
           Scroll to walk the campus <ChevronDown className="h-3.5 w-3.5" />
         </div>
       </div>
