@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { Suspense, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -9,10 +9,21 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import SocialLoginButtons from '@/components/auth/SocialLoginButtons'
-import { RedirectIfSignedIn } from '@/components/auth/RedirectIfSignedIn'
+import { RedirectIfSignedIn, safeCallbackUrl } from '@/components/auth/RedirectIfSignedIn'
 
 export default function SignUpPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[var(--muted)]" />}>
+      <SignUpForm />
+    </Suspense>
+  )
+}
+
+function SignUpForm() {
   const router = useRouter()
+  // Coming from My Career: go straight back there after signing up (no fish design first)
+  const callbackUrl = safeCallbackUrl(useSearchParams().get('callbackUrl'))
+  const career = callbackUrl.startsWith('/my/career')
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
@@ -100,11 +111,11 @@ export default function SignUpPage() {
       if (signInResult?.ok) {
         // New users go through the onboarding flow (fish design →
         // digital ID → welcome). Each step is skippable.
-        router.push('/onboarding/fish')
+        router.push(career ? callbackUrl : '/onboarding/fish')
         router.refresh()
       } else {
         // Registration worked but signin failed - redirect to signin page
-        router.push('/auth/signin?registered=true')
+        router.push(`/auth/signin?registered=true${callbackUrl !== '/' ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ''}`)
       }
     } catch (error) {
       console.error('Sign up error:', error)
@@ -154,7 +165,7 @@ export default function SignUpPage() {
   return (
     <div className="min-h-screen bg-[var(--muted)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-md">
-        <RedirectIfSignedIn />
+        <RedirectIfSignedIn to={career ? callbackUrl : undefined} />
         <div className="mb-8">
           <Link href="/">
             <Button variant="ghost" size="sm">
@@ -167,14 +178,16 @@ export default function SignUpPage() {
         <Card className="border-4 border-theme-primary">
           <CardHeader className="text-center">
             <CardTitle className="text-3xl font-black text-[var(--foreground)]">
-              JOIN PROJECT EXODUS
+              {career ? 'START YOUR PORTFOLIO' : 'JOIN PROJECT EXODUS'}
             </CardTitle>
             <CardDescription className="text-base font-semibold text-theme-muted">
-              A free account for posting, commenting and saving your lesson progress
+              {career
+                ? 'Free. Make an account, then add your links and your first photo. Your business can have its own page too.'
+                : 'A free account for posting, commenting and saving your lesson progress'}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <SocialLoginButtons callbackUrl="/" mode="signup" />
+            <SocialLoginButtons callbackUrl={career ? callbackUrl : '/'} mode="signup" />
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
@@ -290,7 +303,7 @@ export default function SignUpPage() {
 
               <div className="text-center text-sm text-theme-muted">
                 Already have an account?{' '}
-                <Link href="/auth/signin" className="text-theme-primary hover:opacity-80 font-bold">
+                <Link href={callbackUrl !== '/' ? `/auth/signin?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/auth/signin'} className="text-theme-primary hover:opacity-80 font-bold">
                   Sign in
                 </Link>
               </div>

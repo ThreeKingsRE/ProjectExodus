@@ -58,8 +58,12 @@ function TagPeople({ people, onChange }: { people: Person[]; onChange: (p: Perso
   )
 }
 
-export function PostComposer({ initial, sealed, onSaved, onCancel }: {
+export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, postingAs }: {
   initial?: WorkPost
+  /** Post as this business page (new posts only) */
+  businessId?: string | null
+  /** Who the post shows as, e.g. the business name */
+  postingAs?: string
   /** The post carries seals that a change of key details would remove */
   sealed?: boolean
   onSaved: (post: WorkPost & { vouches: unknown[] }) => void
@@ -98,6 +102,7 @@ export function PostComposer({ initial, sealed, onSaved, onCancel }: {
         method: initial ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           photos, story, trades: tags, people: people.map((p) => p.id), place, visibility, pinned,
+          ...(!initial && businessId ? { businessId } : {}),
           title, role, materials, startedOn: startedOn || null, endedOn: endedOn || null,
         }),
       })
@@ -177,7 +182,7 @@ export function PostComposer({ initial, sealed, onSaved, onCancel }: {
             <div className="ml-auto flex gap-2">
               {onCancel && <button type="button" onClick={onCancel} className="min-h-10 rounded-full px-4 text-sm font-semibold hover:bg-[var(--muted)]">Cancel</button>}
               <button type="submit" disabled={busy || (!story.trim() && !title.trim() && !photos.length)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-50">
-                {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {initial ? 'Save' : 'Share'}
+                {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {initial ? 'Save' : postingAs ? `Share as ${postingAs.length > 18 ? `${postingAs.slice(0, 17)}…` : postingAs}` : 'Share'}
               </button>
             </div>
           </div>

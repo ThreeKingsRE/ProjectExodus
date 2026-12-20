@@ -3,12 +3,12 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { auth } from '@/auth'
 import { cache } from 'react'
-import { loadPortfolio } from '@/lib/career/server'
+import { loadPortfolio, loadPublicPortfolio } from '@/lib/career/server'
 import PortfolioView from './PortfolioView'
 
 // One load per request and viewer: a signed-out visit used to load the portfolio twice
-// (metadata, then page)
-const getPortfolio = cache((handle: string, viewerId: string | null) => loadPortfolio(handle, viewerId))
+// (metadata, then page). Signed-out visits read a 5-minute cache shared by everyone.
+const getPortfolio = cache((handle: string, viewerId: string | null) => (viewerId ? loadPortfolio(handle, viewerId) : loadPublicPortfolio(handle.toLowerCase())))
 
 type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ tab?: string }> }
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = p.work.find((w) => w.photos[0])?.photos[0]?.url
   return {
     title: `${p.person.name} · My Career`,
-    description: p.profile.headline || `${p.person.name}'s work portfolio on Project Exodus.`,
+    description: p.profile.headline || p.profile.about?.slice(0, 160) || `${p.person.name}'s work portfolio on Project Exodus.`,
     openGraph: cover ? { images: [cover] } : undefined,
   }
 }
@@ -33,7 +33,7 @@ export default async function CareerPortfolioPage({ params, searchParams }: Prop
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
         <PortfolioView data={data} tab={tab} />
-        {!data.isOwner && <p className="pt-2 text-center text-xs text-[var(--muted-foreground)]">Proud of your work too? <Link href="/my/career" className="font-semibold text-[var(--primary)] underline">Start your own portfolio</Link></p>}
+        {!data.isOwner && <p className="pt-2 text-center text-xs text-[var(--muted-foreground)]">Proud of your work too? <Link href="/my/career" prefetch={false} className="font-semibold text-[var(--primary)] underline">Start your own portfolio</Link> or a page for your business. It&apos;s free.</p>}
       </div>
     </div>
   )

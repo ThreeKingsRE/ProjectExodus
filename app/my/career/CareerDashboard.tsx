@@ -2,17 +2,20 @@
 
 // My Career: your own portfolio of real-world work you're proud of.
 
-import { useEffect, useState } from 'react'
-import { BadgeCheck, ChevronDown, Globe, Loader2, Lock, Pencil, Pin, PinOff, Send, Trash2, Users } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { BadgeCheck, Building2, Check, ChevronDown, ChevronsUpDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
 import { PostComposer } from '@/components/career/PostComposer'
 import { PortfolioGrid } from '@/components/career/PortfolioGrid'
-import { ProfileHeader, Tabs, type CareerProfileView } from '@/components/career/ProfileHeader'
+import { Logo, ProfileHeader, Tabs, type CareerProfileView } from '@/components/career/ProfileHeader'
+import { ProfileForm, type BusinessView, type WorkerView } from '@/components/career/ProfileForm'
 import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
+import { MAX_BUSINESSES } from '@/lib/career/business'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
 type OwnerPost = WorkPost & { vouches: Vouch[] }
-type Profile = CareerProfileView & { person: Person }
+type Profile = WorkerView & CareerProfileView & { person: Person; businesses: BusinessView[] }
 
 const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
 const btn = 'inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
@@ -84,87 +87,201 @@ function Vouching({ post, onChange }: { post: OwnerPost; onChange: () => void })
   )
 }
 
-function EditProfile({ profile, onSaved, onClose }: { profile: Profile; onSaved: (p: Profile) => void; onClose: () => void }) {
-  const [handle, setHandle] = useState(profile.handle), [headline, setHeadline] = useState(profile.headline ?? '')
-  const [trades, setTrades] = useState(profile.trades.join(', ')), [area, setArea] = useState(profile.serviceArea ?? '')
-  const [error, setError] = useState<string | null>(null)
-  const save = async (e: React.FormEvent) => {
-    e.preventDefault(); setError(null)
-    const res = await fetch('/api/career/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ handle, headline, serviceArea: area, trades: trades.split(',').map((t) => t.trim().replace(/^#/, '')).filter(Boolean) }) })
-    const j = await res.json()
-    if (!j.success) { setError(j.error); return }
-    onSaved({ ...profile, ...j.data, person: { ...profile.person, handle: j.data.handle } }); onClose()
-  }
+const ACTING_KEY = 'career-acting-as'
+const START_KEY = 'career-start-dismissed'
+
+const bizPerson = (b: BusinessView): Person => ({ id: b.id, name: b.name, image: b.logo, handle: b.handle })
+
+/** Instagram-style switcher between your own portfolio and the business pages you run */
+function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
+  me: Person
+  businesses: BusinessView[]
+  active: BusinessView | null
+  onPick: (id: string | null) => void
+  onAdd: () => void
+}) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [open])
+  const current = active ? bizPerson(active) : me
+  const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-sm hover:bg-[var(--muted)]'
   return (
-    <form onSubmit={save} className="grid gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs sm:grid-cols-2 sm:p-4">
-      <label className="font-semibold">Your link: projxodus.com/career/…<input value={handle} onChange={(e) => setHandle(e.target.value.toLowerCase())} className={`${input} mt-1`} /></label>
-      <label className="font-semibold">Headline<input value={headline} onChange={(e) => setHeadline(e.target.value)} maxLength={120} placeholder="Landscaper · 8 years · Rochester" className={`${input} mt-1`} /></label>
-      <label className="font-semibold">Your trades<input value={trades} onChange={(e) => setTrades(e.target.value)} placeholder="landscaping, hardscape" className={`${input} mt-1`} /></label>
-      <label className="font-semibold">Area you work in<input value={area} onChange={(e) => setArea(e.target.value)} maxLength={80} placeholder="Greater Rochester, NY" className={`${input} mt-1`} /></label>
-      {error && <p role="alert" className="text-red-600 sm:col-span-2">{error}</p>}
-      <div className="flex gap-2 sm:col-span-2">
-        <button type="submit" className="min-h-9 rounded-full bg-[var(--primary)] px-4 font-bold text-[var(--primary-foreground)]">Save</button>
-        <button type="button" onClick={onClose} className="min-h-9 rounded-full px-3 font-semibold">Cancel</button>
+    <div ref={ref} className="relative">
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="menu"
+        className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] py-1 pl-1 pr-3 text-sm font-bold hover:bg-[var(--muted)]">
+        <Logo p={current} size={30} business={!!active} />
+        <span className="truncate">{active ? active.name : `${me.name} (you)`}</span>
+        <ChevronsUpDown className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
+      </button>
+      {open && (
+        <div role="menu" className="absolute left-0 z-40 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-xl">
+          <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Switch page</p>
+          <button type="button" role="menuitem" className={row} onClick={() => { onPick(null); setOpen(false) }}>
+            <Logo p={me} size={32} />
+            <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{me.name}</span><span className="flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><User className="h-3 w-3" aria-hidden /> Your work</span></span>
+            {!active && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
+          </button>
+          {businesses.map((b) => (
+            <button key={b.id} type="button" role="menuitem" className={row} onClick={() => { onPick(b.id); setOpen(false) }}>
+              <Logo p={bizPerson(b)} size={32} business />
+              <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{b.name}</span><span className="flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><Building2 className="h-3 w-3" aria-hidden /> Business</span></span>
+              {active?.id === b.id && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
+            </button>
+          ))}
+          {businesses.length < MAX_BUSINESSES && (
+            <button type="button" role="menuitem" className={`${row} border-t border-[var(--border)] font-semibold text-[var(--primary)]`} onClick={() => { onAdd(); setOpen(false) }}>
+              <span className="grid h-8 w-8 place-items-center rounded-2xl border-2 border-dashed border-current"><Plus className="h-4 w-4" aria-hidden /></span> Add a business page
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** First visit: pick who the page is for, then paste links */
+function StartPanel({ onWorker, onBusiness, onSkip }: { onWorker: () => void; onBusiness: () => void; onSkip: () => void }) {
+  const card = 'flex min-h-20 flex-1 items-center gap-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--background)] p-3 text-left hover:border-[var(--primary)]'
+  return (
+    <section className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4" aria-labelledby="career-start">
+      <div>
+        <h2 id="career-start" className="text-lg font-black">Show the work you do</h2>
+        <p className="text-sm text-[var(--muted-foreground)]">Snap a photo of a job, add a caption, and it lands in your portfolio. Who is this page for?</p>
       </div>
-    </form>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <button type="button" onClick={onWorker} className={card}>
+          <User className="h-7 w-7 shrink-0 text-[var(--primary)]" aria-hidden />
+          <span><span className="block font-bold">Me</span><span className="text-xs text-[var(--muted-foreground)]">A portfolio of my own work</span></span>
+        </button>
+        <button type="button" onClick={onBusiness} className={card}>
+          <Building2 className="h-7 w-7 shrink-0 text-[var(--primary)]" aria-hidden />
+          <span><span className="block font-bold">My business</span><span className="text-xs text-[var(--muted-foreground)]">A page for the company, with its own posts</span></span>
+        </button>
+      </div>
+      <p className="text-xs text-[var(--muted-foreground)]">You can have both and switch between them any time. <button type="button" onClick={onSkip} className="font-semibold underline">Skip and post first</button></p>
+    </section>
   )
 }
 
 export default function CareerDashboard() {
   const [profile, setProfile] = useState<Profile | null>(null)
+  const [activeId, setActiveId] = useState<string | null>(null)
   const [posts, setPosts] = useState<OwnerPost[] | null>(null)
   const [tagged, setTagged] = useState<WorkPost[]>([])
   const [tab, setTab] = useState<'work' | 'tagged'>('work')
   const [editing, setEditing] = useState<OwnerPost | null>(null)
-  const [editProfile, setEditProfile] = useState(false)
+  const [form, setForm] = useState<null | 'worker' | 'business-new' | 'business-edit'>(null)
+  const [startDismissed, setStartDismissed] = useState(true)
   const [note, setNote] = useState<string | null>(null)
 
-  const loadPosts = () => fetch('/api/career/posts').then((r) => r.json()).then((j) => { if (j.success) setPosts(j.data) })
-  useEffect(() => {
-    fetch('/api/career/profile').then((r) => r.json()).then((j) => { if (j.success) setProfile(j.data) })
-    fetch('/api/career/tagged').then((r) => r.json()).then((j) => { if (j.success) setTagged(j.data) })
-    loadPosts()
+  const active = profile?.businesses.find((b) => b.id === activeId) ?? null
+
+  const loadPosts = useCallback((id: string | null) => {
+    setPosts(null)
+    return fetch(`/api/career/posts${id ? `?business=${encodeURIComponent(id)}` : ''}`).then((r) => r.json()).then((j) => { if (j.success) setPosts(j.data) })
   }, [])
+
+  useEffect(() => {
+    setStartDismissed(localStorage.getItem(START_KEY) === '1')
+    fetch('/api/career/profile').then((r) => r.json()).then((j) => {
+      if (!j.success) return
+      setProfile(j.data)
+      const saved = localStorage.getItem(ACTING_KEY)
+      const id = saved && j.data.businesses.some((b: BusinessView) => b.id === saved) ? saved : null
+      setActiveId(id)
+      loadPosts(id)
+    })
+    fetch('/api/career/tagged').then((r) => r.json()).then((j) => { if (j.success) setTagged(j.data) })
+  }, [loadPosts])
+
+  const pick = (id: string | null) => {
+    if (id === activeId) return
+    setActiveId(id); setEditing(null); setForm(null); setTab('work'); setNote(null)
+    if (id) localStorage.setItem(ACTING_KEY, id); else localStorage.removeItem(ACTING_KEY)
+    loadPosts(id)
+  }
+  const reload = () => loadPosts(activeId)
+  const dismissStart = () => { localStorage.setItem(START_KEY, '1'); setStartDismissed(true) }
 
   const pin = async (p: OwnerPost) => {
     setNote(null)
     const j = await (await fetch(`/api/career/posts/${p.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pinned: !p.pinned }) })).json()
-    if (!j.success) setNote(j.error); else loadPosts()
+    if (!j.success) setNote(j.error); else reload()
   }
   const remove = async (p: OwnerPost, close: () => void) => {
     if (!confirm('Delete this post?')) return
     await fetch(`/api/career/posts/${p.id}`, { method: 'DELETE' })
-    close(); loadPosts()
+    close(); reload()
   }
   const untag = async (p: WorkPost, close: () => void) => {
     await fetch(`/api/career/tagged/${p.id}`, { method: 'DELETE' })
     close(); setTagged((t) => t.filter((x) => x.id !== p.id))
   }
 
-  const counts = { posts: posts?.length ?? 0, tagged: tagged.length, vouched: posts?.filter((p) => p.seals.length > 0).length ?? 0 }
+  const counts = { posts: posts?.length ?? 0, tagged: active ? 0 : tagged.length, vouched: posts?.filter((p) => p.seals.length > 0).length ?? 0 }
+  const empty = !!profile && !profile.headline && !profile.about && profile.links.length === 0 && profile.businesses.length === 0 && posts?.length === 0
+  const showStart = empty && !startDismissed && !form && !active
+  const btn2 = 'inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
+
+  const headerPerson: Person | null = profile ? (active ? bizPerson(active) : profile.person) : null
+  const headerProfile: CareerProfileView | null = profile ? (active ? { ...active, kind: 'business' } : { ...profile, kind: 'worker' }) : null
 
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[var(--border)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />
       <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
-        {profile
-          ? <ProfileHeader person={profile.person} profile={profile} counts={counts}
-              actions={<button type="button" onClick={() => setEditProfile((v) => !v)} className={btn}><Pencil className="h-3.5 w-3.5" aria-hidden /> Edit profile</button>} />
-          : <div className="h-32 animate-pulse rounded-2xl bg-[var(--muted)]" />}
-        {editProfile && profile && <EditProfile profile={profile} onSaved={setProfile} onClose={() => setEditProfile(false)} />}
+        {profile && (
+          <AccountSwitcher me={profile.person} businesses={profile.businesses} active={active} onPick={pick}
+            onAdd={() => { setForm('business-new'); dismissStart() }} />
+        )}
 
-        {editing
+        {showStart && <StartPanel onWorker={() => { setForm('worker'); dismissStart() }} onBusiness={() => { setForm('business-new'); dismissStart() }} onSkip={dismissStart} />}
+
+        {form === 'worker' && profile && (
+          <ProfileForm mode={{ kind: 'worker', initial: profile }} ownerName={profile.person.name} onClose={() => setForm(null)}
+            onSaved={(w) => { setProfile({ ...profile, ...(w as WorkerView), person: { ...profile.person, handle: (w as WorkerView).handle } }); setForm(null) }} />
+        )}
+        {form === 'business-new' && profile && (
+          <ProfileForm mode={{ kind: 'business' }} onClose={() => setForm(null)}
+            onSaved={(b) => {
+              const biz = b as BusinessView
+              setProfile({ ...profile, businesses: [...profile.businesses, biz] })
+              setForm(null); setActiveId(biz.id); localStorage.setItem(ACTING_KEY, biz.id); setPosts([])
+              setNote(`${biz.name} is ready. Posts you share now show on its page. Switch back to yourself at the top.`)
+            }} />
+        )}
+        {form === 'business-edit' && profile && active && (
+          <ProfileForm key={active.id} mode={{ kind: 'business', initial: active }} onClose={() => setForm(null)}
+            onSaved={(b) => { setProfile({ ...profile, businesses: profile.businesses.map((x) => (x.id === active.id ? (b as BusinessView) : x)) }); setForm(null) }}
+            onDeleted={() => { setProfile({ ...profile, businesses: profile.businesses.filter((x) => x.id !== active.id) }); setForm(null); pick(null) }} />
+        )}
+
+        {!form && (headerPerson && headerProfile
+          ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts}
+              actions={<>
+                <button type="button" onClick={() => setForm(active ? 'business-edit' : 'worker')} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> {active ? 'Edit page' : 'Edit profile'}</button>
+                <Link href={`/career/${headerProfile.handle}`} prefetch={false} className={btn2}><ExternalLink className="h-3.5 w-3.5" aria-hidden /> View page</Link>
+              </>} />
+          : <div className="h-32 animate-pulse rounded-2xl bg-[var(--muted)]" />)}
+
+        {note && <p role="status" className="rounded-lg bg-[var(--muted)] p-2 text-xs">{note}</p>}
+
+        {profile && !form && (editing
           ? <PostComposer key={editing.id} initial={editing} sealed={editing.seals.length > 0}
-              onSaved={() => { setEditing(null); loadPosts() }} onCancel={() => setEditing(null)} />
-          : <PostComposer onSaved={() => loadPosts()} />}
-        {note && <p role="alert" className="text-xs text-red-600">{note}</p>}
+              onSaved={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
+          : <PostComposer key={activeId ?? 'me'} businessId={activeId} postingAs={active?.name} onSaved={() => { setNote(null); reload() }} />)}
 
-        <Tabs tab={tab} counts={counts} onSelect={setTab} />
-        {tab === 'work' ? (
+        {active ? <div className="border-t border-[var(--border)]" /> : <Tabs tab={tab} counts={counts} onSelect={setTab} />}
+        {tab === 'work' || active ? (
           posts === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
             : <PortfolioGrid posts={posts}
-                empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.</p>}
+                empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
                 renderFooter={(p, close) => {
                   const [Icon, label] = VIS[p.visibility as keyof typeof VIS] ?? VIS.PUBLIC
                   return (
@@ -177,7 +294,7 @@ export default function CareerDashboard() {
                           <button type="button" onClick={() => remove(p, close)} aria-label="Delete post" className={btn}><Trash2 className="h-3.5 w-3.5" aria-hidden /></button>
                         </div>
                       </div>
-                      <Vouching post={p} onChange={loadPosts} />
+                      <Vouching post={p} onChange={reload} />
                     </div>
                   )
                 }} />
