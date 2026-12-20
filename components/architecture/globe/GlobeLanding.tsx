@@ -257,7 +257,8 @@ export default function GlobeLanding() {
         <div
           // The 3D canvas fills the whole stage, edge to edge, so connection arcs are never cut off.
           // Only the flat-map stand-in (no 3D support) keeps padding.
-          className={`absolute inset-0 ${flatMap ? 'px-[4vw] pt-16 pb-[calc(11.5rem+env(safe-area-inset-bottom))] md:px-[2vw] md:pt-[2vh] md:pb-[12vh]' : ''}`}
+          className={`absolute inset-0 ${flatMap ? 'px-[4vw] pt-16 md:px-[2vw] md:pt-14' : ''}`}
+          style={flatMap ? { paddingBottom: timelineHeight + 16 } : undefined}
           onPointerDown={() => setShowHints(false)}
         >
           {flatMap === null ? null : flatMap ? (

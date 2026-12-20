@@ -2,8 +2,6 @@
 
 import { useMemo } from 'react'
 import {
-  formatYear,
-  getCurrentPeriodForYear,
   getArcsForYear,
   getArcsForPeriod,
   getPointsForYear,
@@ -50,7 +48,6 @@ export default function MobileGlobeFallback({
     if (!selectedPeriod) return []
     return getBuildingPointsForPeriod(selectedPeriod.id)
   }, [selectedPeriod])
-  const period = useMemo(() => getCurrentPeriodForYear(currentYear), [currentYear])
   const eraTier = useMemo(() => getEraTier(currentYear), [currentYear])
 
   const W = 360
@@ -151,17 +148,6 @@ export default function MobileGlobeFallback({
 
       </div>
 
-      {/* Period info overlay */}
-      {period && (
-        <div className="mt-4 text-center">
-          <p className="text-sm font-medium" style={{ color: eraTier.color }}>
-            {period.name}
-          </p>
-          <p className="text-xs text-white/50">
-            {formatYear(currentYear)} · {eraTier.material} Era
-          </p>
-        </div>
-      )}
     </div>
   )
 }
