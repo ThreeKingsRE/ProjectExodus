@@ -467,7 +467,7 @@ export default function ExodologyPage() {
                     <span>{path.level}</span>
                   </div>
                   <h3 className="text-[15px] font-semibold tracking-wide text-[var(--foreground)]">
-                    <Link href={`/exodology/paths/${path.id}`} className="no-min-size hover:underline">{path.title}</Link>
+                    <Link href={`/exodology/paths/${path.id}`} className="no-min-size text-[var(--foreground)] hover:underline">{path.title}</Link>
                   </h3>
                   <p className={`mb-2 text-sm ${path.textColor}`}>{path.subtitle}</p>
                   <p className="mb-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{path.short}</p>
