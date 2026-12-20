@@ -105,7 +105,9 @@ function Shot({ src, path, alt }: { src: string; path: string; alt: string }) {
           alt={alt}
           width={488}
           height={712}
-          loading="lazy"
+          // Load every stop's picture up front (quietly), so a stop never arrives blank
+          loading="eager"
+          fetchPriority="low"
           decoding="async"
           className="block min-h-0 w-full flex-1 object-cover object-top lg:aspect-[1264/592] lg:flex-none"
         />

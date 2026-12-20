@@ -84,7 +84,7 @@ export default function ExodologyBackdrop() {
         className="absolute inset-0"
         style={{
           background: night
-            ? 'linear-gradient(180deg, rgba(2, 6, 23, 0.15) 0%, rgba(2, 6, 23, 0.35) 55%, rgba(2, 6, 23, 0.6) 100%)'
+            ? 'linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.2) 55%, rgba(2, 6, 23, 0.5) 100%)'
             : 'linear-gradient(180deg, color-mix(in srgb, #bae6fd 55%, var(--background)) 0%, color-mix(in srgb, #e0f2fe 30%, var(--background)) 38%, var(--background) 78%)',
         }}
       />
