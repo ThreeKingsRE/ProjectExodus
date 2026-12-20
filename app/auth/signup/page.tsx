@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/Input'
 import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import SocialLoginButtons from '@/components/auth/SocialLoginButtons'
 import { RedirectIfSignedIn, safeCallbackUrl } from '@/components/auth/RedirectIfSignedIn'
+import '@/components/career/career-glass.css'
 
 export default function SignUpPage() {
   return (
@@ -163,7 +164,7 @@ function SignUpForm() {
   ]
 
   return (
-    <div className="min-h-screen bg-[var(--muted)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className={career ? 'cg cg-auth flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8' : 'min-h-screen bg-[var(--muted)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8'}>
       <div className="w-full max-w-md">
         <RedirectIfSignedIn to={career ? callbackUrl : undefined} />
         <div className="mb-8">
@@ -175,7 +176,7 @@ function SignUpForm() {
           </Link>
         </div>
 
-        <Card className="border-4 border-theme-primary">
+        <Card className={career ? 'cg-panel' : 'border-4 border-theme-primary'}>
           <CardHeader className="text-center">
             <CardTitle className="text-3xl font-black text-[var(--foreground)]">
               {career ? 'START YOUR PORTFOLIO' : 'JOIN PROJECT EXODUS'}
@@ -194,7 +195,7 @@ function SignUpForm() {
                 <div className="w-full border-t border-[var(--border)]" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-[var(--card)] px-3 text-[var(--muted-foreground)] font-medium">
+                <span className={`${career ? 'rounded-full bg-[color-mix(in_srgb,var(--card)_80%,transparent)]' : 'bg-[var(--card)]'} px-3 text-[var(--muted-foreground)] font-medium`}>
                   or create account with email
                 </span>
               </div>
@@ -309,7 +310,7 @@ function SignUpForm() {
               </div>
             </form>
 
-            <div className="mt-6 p-5 bg-[color-mix(in_srgb,var(--primary)_10%,var(--background))] border-2 border-theme-primary rounded-lg">
+            <div className={career ? 'cg-tint mt-6 rounded-[18px] p-5' : 'mt-6 p-5 bg-[color-mix(in_srgb,var(--primary)_10%,var(--background))] border-2 border-theme-primary rounded-lg'}>
               <div className="space-y-3">
                 <p className="text-sm font-bold text-theme-primary flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
