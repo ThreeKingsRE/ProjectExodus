@@ -8,7 +8,9 @@
  * A pinned, full screen stage, built like the Riverknoll walkthrough: scrolling holds each stop,
  * then dives through it into the next while the caption rises in. Each stop is a real feature
  * of the site that learners can use. The stage is transparent so the site's own sky shows behind
- * it, the same as the hero it replaces.
+ * it, the same as the hero it replaces. Between stops the camera flies through a field of stars
+ * drawn on a canvas in the theme's own text colour, so it works on the night, starry and day skies.
+ * Words sit on soft glass panels so they stay readable over any sky.
  *
  * The site's hidden page overflow breaks CSS "sticky", so the stage is pinned by hand (fixed while
  * the section is on screen, absolute before and after).
@@ -213,12 +215,12 @@ const CaseWindow = (
 )
 
 const CommunityWindow = (
-  <Frame label="Community">
+  <Frame label="Fish Tank · member profiles">
     <div className="flex -space-x-2">
       {['bg-amber-500', 'bg-teal-500', 'bg-purple-500', 'bg-blue-500', 'bg-rose-500'].map((c) => (
         <span key={c} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--card)] ${c} text-white`}><Users className="h-3.5 w-3.5" /></span>
       ))}
-      <span className="flex h-8 items-center pl-4 text-[11px] font-semibold text-[var(--muted-foreground)]">Follow people in the network</span>
+      <span className="flex h-8 items-center pl-4 text-[11px] font-semibold text-[var(--muted-foreground)]">See profiles, follow people</span>
     </div>
     <div className="mt-3 space-y-2">
       <div className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] px-3 py-2 text-xs text-[var(--foreground)]">
@@ -300,9 +302,9 @@ const stops: Stop[] = [
     href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the case study', tone: 'text-rose-500', glow: 'bg-rose-500/20', window: CaseWindow,
   },
   {
-    chapter: 'Community', lead: 'Learn', accent: 'with others.',
-    note: 'Follow other members in the network and keep up with local government meetings that members add. Course discussions are coming soon.',
-    href: '/network', linkLabel: 'Open the network', tone: 'text-teal-600', glow: 'bg-teal-500/20', window: CommunityWindow,
+    chapter: 'Community and networking', lead: 'Learn', accent: 'with others.',
+    note: 'Meet other members in the Fish Tank, see their profiles and follow them, and keep up with local government meetings that members add. Course discussions are coming soon.',
+    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', glow: 'bg-teal-500/20', window: CommunityWindow,
   },
   {
     chapter: 'Career portfolio', lead: 'Show the work', accent: 'you did.',
@@ -338,6 +340,7 @@ export default function CampusTour() {
   const counter = useRef<HTMLSpanElement>(null)
   const hint = useRef<HTMLDivElement>(null)
   const chrome = useRef<HTMLDivElement>(null)
+  const starCanvas = useRef<HTMLCanvasElement>(null)
   const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
   // Scene 0 is the welcome; the stops follow it.
@@ -346,6 +349,51 @@ export default function CampusTour() {
   useEffect(() => {
     let frame = 0
     let lastActive = -1
+    // Stars for the flight between stops: x and y spread around the centre, z is depth (0 near, 1 far).
+    const stars = Array.from({ length: 180 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }))
+    const drawStars = (raw: number, dive: number) => {
+      const canvas = starCanvas.current
+      if (!canvas) return
+      const ratio = Math.min(2, window.devicePixelRatio || 1)
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+        canvas.width = Math.round(w * ratio)
+        canvas.height = Math.round(h * ratio)
+      }
+      const ctx = canvas.getContext('2d')
+      if (!ctx) return
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+      ctx.clearRect(0, 0, w, h)
+      if (reduced) return
+      const color = getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim() || '#ffffff'
+      ctx.fillStyle = color
+      ctx.strokeStyle = color
+      ctx.lineCap = 'round'
+      const cx = w / 2
+      const cy = h / 2
+      const fov = Math.max(w, h) * 0.32
+      // Speed peaks in the middle of each dive; at rest the stars only drift.
+      const rush = Math.sin(Math.PI * dive)
+      const trail = 0.012 + rush * 0.14
+      for (const star of stars) {
+        const z = ((((star.z - raw * 0.9) % 1) + 1) % 1) * 0.98 + 0.02
+        const px = cx + (star.x / z) * fov
+        const py = cy + (star.y / z) * fov
+        if (px < -40 || px > w + 40 || py < -40 || py > h + 40) continue
+        const near = 1 - z
+        ctx.globalAlpha = Math.min(0.85, (0.12 + rush * 0.6) * (0.35 + near))
+        const tz = Math.min(1, z + trail)
+        const tx = cx + (star.x / tz) * fov
+        const ty = cy + (star.y / tz) * fov
+        ctx.lineWidth = 0.6 + near * 1.8
+        ctx.beginPath()
+        ctx.moveTo(tx, ty)
+        ctx.lineTo(px, py)
+        ctx.stroke()
+      }
+      ctx.globalAlpha = 1
+    }
     const draw = () => {
       frame = 0
       const node = section.current
@@ -404,6 +452,8 @@ export default function CampusTour() {
         caption.style.filter = !reduced && shown < 0.98 ? `blur(${((1 - shown) * 5).toFixed(2)}px)` : 'none'
       })
 
+      drawStars(raw, dive)
+
       if (bar.current) bar.current.style.transform = `scaleX(${(raw / (count - 1)).toFixed(4)})`
       const current = dive > 0.5 ? index + 1 : index
       if (counter.current) counter.current.textContent = String(Math.max(1, current)).padStart(2, '0')
@@ -461,12 +511,21 @@ export default function CampusTour() {
         }}
         className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden"
       >
+        {/* The star field the camera flies through between stops */}
+        <canvas ref={starCanvas} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
+
         {/* A faint warm glow so the words read over any sky */}
         <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-[46rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
 
         {/* 0. Welcome: the brand, then an invitation to walk */}
         <div ref={sceneRef(0)} className="absolute inset-0 flex items-center justify-center px-4 pt-16" aria-hidden={active !== 0}>
-          <div ref={(node) => { windows.current[0] = node; captions.current[0] = null }} className="max-w-4xl text-center will-change-transform">
+          {/* A soft wash of the page colour behind the words, so stars never sit right under the text */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            aria-hidden="true"
+            style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 55%, color-mix(in srgb, var(--background) 82%, transparent) 0%, color-mix(in srgb, var(--background) 55%, transparent) 45%, transparent 75%)' }}
+          />
+          <div ref={(node) => { windows.current[0] = node; captions.current[0] = null }} className="relative max-w-4xl text-center will-change-transform">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
               <GitBranch className="h-4 w-4 text-amber-500" />
               <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
@@ -528,7 +587,7 @@ export default function CampusTour() {
                 <div className={`pointer-events-none absolute -inset-8 rounded-full ${stop.glow} blur-3xl`} aria-hidden="true" />
                 <div className="relative">{stop.window}</div>
               </div>
-              <div ref={captionRef(i)} className="w-full max-w-md opacity-0 will-change-transform lg:order-1">
+              <div ref={captionRef(i)} className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--background)]/75 p-5 opacity-0 shadow-xl backdrop-blur-md will-change-transform sm:p-6 lg:order-1">
                 <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:text-xs ${stop.tone}`}>
                   {String(i).padStart(2, '0')} · {stop.chapter}
                 </div>
@@ -549,11 +608,11 @@ export default function CampusTour() {
 
         {/* Title line, counter and skip, once the walk has started */}
         <div ref={chrome} className="pointer-events-none invisible absolute inset-0 opacity-0">
-          <div className="flex items-center justify-center gap-2.5 whitespace-nowrap px-4 pt-20 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)] sm:gap-4 sm:pt-24 sm:text-xs sm:tracking-[0.22em]">
+          <div className="mx-auto mt-20 flex w-fit items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)]/70 py-1.5 pl-4 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] backdrop-blur-md sm:mt-24 sm:gap-4 sm:text-xs sm:tracking-[0.22em]">
             <span>Campus tour</span>
             <span aria-hidden="true" className="opacity-50">·</span>
             <span className="tabular-nums"><span ref={counter}>01</span> / {String(stops.length).padStart(2, '0')}</span>
-            <button type="button" onClick={skip} aria-label="Skip the tour" className="no-min-size pointer-events-auto ml-1 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-[var(--foreground)] backdrop-blur sm:px-3 sm:text-xs">
+            <button type="button" onClick={skip} aria-label="Skip the tour" className="no-min-size pointer-events-auto ml-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-[var(--foreground)] backdrop-blur sm:px-3 sm:text-xs">
               <span className="sm:hidden">Skip</span><span className="hidden sm:inline">Skip the tour</span>
             </button>
           </div>
@@ -577,7 +636,7 @@ export default function CampusTour() {
           </div>
         </div>
 
-        <div ref={hint} className="pointer-events-none absolute bottom-9 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--muted-foreground)]">
+        <div ref={hint} className="pointer-events-none absolute bottom-9 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--background)]/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--foreground)] backdrop-blur-md">
           Scroll to walk the campus <ChevronDown className="h-3.5 w-3.5" />
         </div>
       </div>
