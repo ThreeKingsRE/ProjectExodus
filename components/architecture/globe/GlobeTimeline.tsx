@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   formatYear,
   ALL_ARCS,
-  getEraColor,
   ERA_TIERS,
   getEraTier,
   getArcsForYear,
@@ -18,119 +17,53 @@ interface GlobeTimelineProps {
   onChange: (year: number) => void
   selectedPeriod?: PeriodDefinition | null
   onPeriodSelect?: (period: PeriodDefinition | null) => void
-  /** Short screens (phone turned sideways): hide the era bar and label rows to leave room for the globe */
+  /** Short screens (phone turned sideways): one row of facts and no era labels */
   compact?: boolean
 }
 
-// Timeline range
-const MIN_YEAR = ALL_ARCS.length > 0 ? ALL_ARCS[0].startYear : -12000
+// =============================================================================
+// Scale. Every era (Earth, Wood, Stone, Bronze, Copper, Gold, Steel) gets an equal share of the
+// track, so the last 2,000 years (where most periods are) are as easy to scrub as the first 10,000.
+// The slider itself runs 0..1000; years are worked out from the position.
+// =============================================================================
+
+const MIN_YEAR = ALL_ARCS.length > 0 ? Math.max(ERA_TIERS[0].minYear, ALL_ARCS[0].startYear) : ERA_TIERS[0].minYear
 const MAX_YEAR = 2025
-const RANGE = MAX_YEAR - MIN_YEAR
-const STEP = 10
+const STEPS = 1000
 
-function yearToPercent(year: number): number {
-  return ((year - MIN_YEAR) / RANGE) * 100
-}
+const TIERS = ERA_TIERS.map((t, i) => ({
+  ...t,
+  lo: i === 0 ? MIN_YEAR : t.minYear,
+  hi: i === ERA_TIERS.length - 1 ? MAX_YEAR : t.maxYear,
+  label: t.material.split('/')[0],
+}))
+const N = TIERS.length
 
-function clampedLabelLeft(pct: number): string {
-  if (pct < 6) return '0%'
-  if (pct > 94) return '100%'
-  return `${pct}%`
-}
-
-function labelTransform(pct: number): string {
-  if (pct < 6) return 'translateX(0)'
-  if (pct > 94) return 'translateX(-100%)'
-  return 'translateX(-50%)'
-}
-
-// =============================================================================
-// Build chapter segments from architectural periods
-// =============================================================================
-
-interface Chapter {
-  period: PeriodDefinition
-  startPct: number
-  endPct: number
-  color: string
-}
-
-function buildChapters(): Chapter[] {
-  const sorted = [...ARCHITECTURAL_PERIODS].sort((a, b) => a.startYear - b.startYear)
-  return sorted.map((p) => ({
-    period: p,
-    startPct: yearToPercent(Math.max(p.startYear, MIN_YEAR)),
-    endPct: yearToPercent(Math.min(p.endYear, MAX_YEAR)),
-    color: getEraColor(p.startYear),
-  }))
-}
-
-// =============================================================================
-// Build period labels for above/below alternating display
-// =============================================================================
-
-interface PeriodLabel {
-  period: PeriodDefinition
-  pct: number
-  above: boolean
-  color: string
-}
-
-/** Room one label needs on its row, in pixels (names are about 40px wide) */
-const MIN_LABEL_GAP_PX = 44
-
-function buildLabels(minGapPct: number): PeriodLabel[] {
-  const sorted = [...ARCHITECTURAL_PERIODS].sort((a, b) => a.startYear - b.startYear)
-  const labels: PeriodLabel[] = []
-  let lastAbovePct = -Infinity
-  let lastBelowPct = -Infinity
-
-  for (const p of sorted) {
-    const pct = yearToPercent(p.startYear)
-    const aboveOk = pct - lastAbovePct >= minGapPct
-    const belowOk = pct - lastBelowPct >= minGapPct
-
-    if (!aboveOk && !belowOk) continue
-
-    const above = aboveOk && belowOk
-      ? (pct - lastAbovePct) >= (pct - lastBelowPct)
-      : aboveOk
-
-    labels.push({ period: p, pct, above, color: getEraColor(p.startYear) })
-
-    if (above) lastAbovePct = pct
-    else lastBelowPct = pct
-  }
-  return labels
-}
-
-// =============================================================================
-// Build era segments for the material bar
-// =============================================================================
-
-interface EraSegment {
-  name: string
-  material: string
-  color: string
-  startPct: number
-  endPct: number
-  labelPct: number
-}
-
-function buildEraSegments(): EraSegment[] {
-  return ERA_TIERS.map((t) => {
-    const startPct = yearToPercent(Math.max(t.minYear, MIN_YEAR))
-    const endPct = yearToPercent(Math.min(t.maxYear, MAX_YEAR))
-    return {
-      name: t.name,
-      material: t.material,
-      color: t.color,
-      startPct,
-      endPct,
-      labelPct: (startPct + endPct) / 2,
+function yearToPos(year: number): number {
+  const y = Math.min(MAX_YEAR, Math.max(MIN_YEAR, year))
+  for (let i = 0; i < N; i++) {
+    const t = TIERS[i]
+    if (y <= t.hi || i === N - 1) {
+      const f = t.hi === t.lo ? 0 : (y - t.lo) / (t.hi - t.lo)
+      return ((i + Math.min(1, Math.max(0, f))) / N) * STEPS
     }
-  })
+  }
+  return STEPS
 }
+
+function posToYear(pos: number): number {
+  if (pos >= STEPS) return MAX_YEAR
+  if (pos <= 0) return MIN_YEAR
+  const x = (pos / STEPS) * N
+  const i = Math.min(N - 1, Math.floor(x))
+  const t = TIERS[i]
+  const raw = t.lo + (x - i) * (t.hi - t.lo)
+  // Coarser steps deep in prehistory, finer ones near today
+  const step = t.hi - t.lo > 2000 ? 10 : 5
+  return Math.min(MAX_YEAR, Math.round(raw / step) * step)
+}
+
+const SORTED_PERIODS = [...ARCHITECTURAL_PERIODS].sort((a, b) => a.startYear - b.startYear)
 
 // =============================================================================
 // Component
@@ -144,12 +77,6 @@ export default function GlobeTimeline({
   compact = false,
 }: GlobeTimelineProps) {
   const trackRef = useRef<HTMLDivElement>(null)
-  const [hoveredChapter, setHoveredChapter] = useState<string | null>(null)
-
-  const thumbPercent = useMemo(() => yearToPercent(currentYear), [currentYear])
-  const formattedYear = useMemo(() => formatYear(currentYear), [currentYear])
-  const chapters = useMemo(() => buildChapters(), [])
-  // Labels need a fixed amount of room, so a narrow phone shows fewer of them than a wide desktop
   const [trackWidth, setTrackWidth] = useState(0)
   useEffect(() => {
     const el = trackRef.current
@@ -159,447 +86,217 @@ export default function GlobeTimeline({
     setTrackWidth(el.getBoundingClientRect().width)
     return () => ro.disconnect()
   }, [])
-  const labels = useMemo(() => buildLabels(trackWidth > 0 ? Math.max(4, (MIN_LABEL_GAP_PX / trackWidth) * 100) : 4), [trackWidth])
-  const eraSegments = useMemo(() => buildEraSegments(), [])
 
-  // Live stats for the current year
+  // The handle stays exactly under the finger: keep the raw slider position while it still maps
+  // to the current year, and only re-derive it when the year changes from elsewhere (a period
+  // jump, a panel link). Rounding the year back to a position would make the handle twitch.
+  const [rawPos, setRawPos] = useState(() => yearToPos(currentYear))
+  const pos = posToYear(rawPos) === currentYear ? rawPos : yearToPos(currentYear)
+  const pct = (pos / STEPS) * 100
   const activePeriod = useMemo(() => getCurrentPeriodForYear(currentYear), [currentYear])
-  const currentEra = useMemo(() => getEraTier(currentYear), [currentYear])
+  const shownPeriod = selectedPeriod || activePeriod
+  const era = useMemo(() => getEraTier(currentYear), [currentYear])
   const arcCount = useMemo(() => getArcsForYear(currentYear).length, [currentYear])
   const regionCount = useMemo(() => getPointsForYear(currentYear).length, [currentYear])
 
-  const handleChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      onChange(parseInt(e.target.value, 10))
-    },
-    [onChange],
-  )
+  // Period stepping: the previous and next period starts around the current year
+  const prevPeriod = useMemo(() => {
+    for (let i = SORTED_PERIODS.length - 1; i >= 0; i--) if (SORTED_PERIODS[i].startYear < currentYear) return SORTED_PERIODS[i]
+    return null
+  }, [currentYear])
+  const nextPeriod = useMemo(() => SORTED_PERIODS.find((p) => p.startYear > currentYear) ?? null, [currentYear])
 
-  const handleTouchStart = useCallback(() => {
-    try { navigator.vibrate?.(8) } catch {}
-  }, [])
+  const handleInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
+    const v = parseInt((e.target as HTMLInputElement).value, 10)
+    setRawPos(v)
+    onChange(posToYear(v))
+  }, [onChange])
 
-  const handleChapterClick = useCallback(
-    (period: PeriodDefinition) => {
-      if (!onPeriodSelect) return
-      onPeriodSelect(selectedPeriod?.id === period.id ? null : period)
-      onChange(period.startYear)
-    },
-    [onPeriodSelect, selectedPeriod, onChange],
-  )
+  const jump = useCallback((p: PeriodDefinition | null) => { if (p) onChange(p.startYear) }, [onChange])
+
+  // Highlight of the selected period on the track
+  const band = selectedPeriod
+    ? { left: (yearToPos(selectedPeriod.startYear) / STEPS) * 100, right: (yearToPos(selectedPeriod.ongoing ? MAX_YEAR : selectedPeriod.endYear) / STEPS) * 100 }
+    : null
+
+  const facts = shownPeriod
+    ? `${formatYear(shownPeriod.startYear)} to ${shownPeriod.ongoing ? 'present' : formatYear(shownPeriod.endYear)}`
+    : ''
 
   return (
-    <div className="ag-panel relative w-full px-3.5 pt-2.5 pb-2 md:px-5 select-none">
+    <div className={`ag-panel w-full select-none ${compact ? 'px-3 pt-2 pb-2' : 'px-3.5 pt-3 pb-2.5 md:px-5 md:pt-3.5 md:pb-3'}`}>
       <style jsx>{`
-        .globe-timeline-range {
+        .tl-range {
           -webkit-appearance: none;
           appearance: none;
+          position: absolute;
+          inset: 0;
           width: 100%;
-          height: 14px;
+          height: 100%;
+          margin: 0;
           background: transparent;
           cursor: pointer;
-          position: relative;
-          z-index: 15;
-          margin: 0;
           touch-action: pan-x;
+          z-index: 2;
         }
-        .globe-timeline-range::-webkit-slider-runnable-track {
-          height: 14px;
-          background: transparent;
-          border-radius: 7px;
-        }
-        .globe-timeline-range::-moz-range-track {
-          height: 14px;
-          background: transparent;
-          border-radius: 7px;
-          border: none;
-        }
-        .globe-timeline-range::-webkit-slider-thumb {
+        .tl-range:focus { outline: none; }
+        .tl-range::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+        .tl-range::-moz-range-track { height: 100%; background: transparent; border: none; }
+        .tl-range::-webkit-slider-thumb {
           -webkit-appearance: none;
           appearance: none;
-          width: 20px;
-          height: 20px;
+          width: 18px;
+          height: 18px;
+          margin-top: calc((var(--h) - 18px) / 2);
           border-radius: 50%;
-          background: radial-gradient(circle at 35% 30%, #fff3d6 0%, #e9c06a 45%, #b8862f 100%);
-          border: 1.5px solid rgba(255,255,255,0.85);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 14px rgba(212,165,74,0.75), 0 2px 8px rgba(0,0,0,0.5);
-          margin-top: -3px;
-          cursor: grab;
-          transition: box-shadow 0.2s ease, transform 0.2s ease;
+          background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #efcd84 50%, #c4923a 100%);
+          border: 1.5px solid rgba(255,255,255,0.9);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 4px rgba(212,165,74,0.18), 0 0 14px rgba(212,165,74,0.6);
+          transition: box-shadow 0.15s ease, transform 0.15s ease;
         }
-        .globe-timeline-range::-moz-range-thumb {
-          width: 20px;
-          height: 20px;
+        .tl-range::-moz-range-thumb {
+          width: 18px;
+          height: 18px;
           border-radius: 50%;
-          background: radial-gradient(circle at 35% 30%, #fff3d6 0%, #e9c06a 45%, #b8862f 100%);
-          border: 1.5px solid rgba(255,255,255,0.85);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 14px rgba(212,165,74,0.75), 0 2px 8px rgba(0,0,0,0.5);
-          cursor: grab;
-          transition: box-shadow 0.2s ease, transform 0.2s ease;
+          background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #efcd84 50%, #c4923a 100%);
+          border: 1.5px solid rgba(255,255,255,0.9);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 4px rgba(212,165,74,0.18), 0 0 14px rgba(212,165,74,0.6);
         }
-        .globe-timeline-range::-webkit-slider-thumb:hover {
-          box-shadow: 0 0 16px rgba(212,165,74,1), 0 0 30px rgba(212,165,74,0.5);
-          transform: scale(1.15);
-        }
-        .globe-timeline-range::-moz-range-thumb:hover {
-          box-shadow: 0 0 16px rgba(212,165,74,1), 0 0 30px rgba(212,165,74,0.5);
-          transform: scale(1.15);
-        }
-        .globe-timeline-range:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.05); }
-        .globe-timeline-range:active::-moz-range-thumb { cursor: grabbing; transform: scale(1.05); }
-        .globe-timeline-range:focus { outline: none; }
-        /* Touch screens: a taller hit area and a bigger thumb, so a fingertip can grab it */
+        .tl-range:active::-webkit-slider-thumb { transform: scale(1.15); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 7px rgba(212,165,74,0.2), 0 0 18px rgba(212,165,74,0.8); }
+        .tl-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 14px rgba(212,165,74,0.7); }
+        .tl-wrap { --h: 28px; }
         @media (pointer: coarse) {
-          .globe-timeline-range { height: 32px; margin: -9px 0; }
-          .globe-timeline-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -7px; }
-          .globe-timeline-range::-moz-range-thumb { width: 28px; height: 28px; }
+          .tl-wrap { --h: 36px; }
+          .tl-range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: calc((var(--h) - 24px) / 2); }
+          .tl-range::-moz-range-thumb { width: 24px; height: 24px; }
         }
-        .globe-timeline-range:focus::-webkit-slider-thumb {
-          box-shadow: 0 0 0 3px rgba(212,165,74,0.25), 0 0 10px rgba(212,165,74,0.7);
+        .tl-step {
+          display: grid; place-items: center; flex-shrink: 0;
+          width: 30px; height: 30px; border-radius: 999px;
+          color: rgba(255,255,255,0.75);
+          transition: background 0.12s, color 0.12s, transform 0.08s;
         }
-        .globe-timeline-range:focus::-moz-range-thumb {
-          box-shadow: 0 0 0 3px rgba(212,165,74,0.25), 0 0 10px rgba(212,165,74,0.7);
-        }
+        .tl-step:hover:not(:disabled) { background: rgba(255,255,255,0.08); color: #fff; }
+        .tl-step:active:not(:disabled) { transform: scale(0.92); }
+        .tl-step:disabled { opacity: 0.25; cursor: default; }
+        @media (pointer: coarse) { .tl-step { width: 36px; height: 36px; } }
       `}</style>
 
-      {/* ── ACTIVE PERIOD STRIP ── */}
-      <div className={`flex items-center justify-between gap-3 ${compact ? 'mb-1' : 'mb-2'} px-1 min-h-[24px]`}>
-        {/* Left: Active period info. Tapping it opens that period's details (the chapter segments sit
-            under the slider, so on touch screens they can't be tapped). */}
+      {/* ── Row 1: step back · period (tap for details) · step forward ........ year ── */}
+      <div className="flex items-center gap-1">
+        <button type="button" className="tl-step" onClick={() => jump(prevPeriod)} disabled={!prevPeriod}
+          aria-label={prevPeriod ? `Back to ${prevPeriod.name}` : 'No earlier period'} title={prevPeriod ? prevPeriod.name : undefined}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+
         <button
           type="button"
-          className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-xl -mx-1 px-1.5 py-1 transition-colors hover:bg-white/[0.07] active:bg-white/10 disabled:cursor-default"
-          onClick={() => activePeriod && onPeriodSelect?.(selectedPeriod?.id === activePeriod.id ? null : activePeriod)}
-          disabled={!activePeriod || !onPeriodSelect}
-          aria-label={activePeriod ? `Show details for ${activePeriod.name}` : undefined}
+          className="flex-1 min-w-0 flex items-center gap-1.5 rounded-xl px-1.5 py-1 text-left transition-colors hover:bg-white/[0.06] active:bg-white/10 disabled:cursor-default"
+          onClick={() => shownPeriod && onPeriodSelect?.(selectedPeriod?.id === shownPeriod.id ? null : shownPeriod)}
+          disabled={!shownPeriod || !onPeriodSelect}
+          aria-expanded={!!selectedPeriod}
+          aria-label={shownPeriod ? `${selectedPeriod ? 'Hide' : 'Show'} details for ${shownPeriod.name}` : undefined}
         >
-          {activePeriod ? (
-            <>
-              <span className="text-sm md:text-base flex-shrink-0">{activePeriod.icon}</span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="text-[11px] md:text-xs font-bold truncate"
-                    style={{ color: activePeriod.color }}
-                  >
-                    {activePeriod.name}
-                  </span>
-                  <span
-                    className="text-[9px] font-medium flex-shrink-0"
-                    style={{ color: 'rgba(255,255,255,0.35)' }}
-                  >
-                    {formatYear(activePeriod.startYear)} to {activePeriod.ongoing ? 'Present' : formatYear(activePeriod.endYear)}
-                  </span>
-                </div>
-                <p
-                  className="text-[9px] leading-tight truncate hidden sm:block"
-                  style={{ color: 'rgba(255,255,255,0.4)' }}
-                >
-                  {activePeriod.funFact.slice(0, 90)}{activePeriod.funFact.length > 90 ? '…' : ''}
-                </p>
-              </div>
-            </>
-          ) : (
-            <span
-              className="text-[10px] font-medium tracking-wider uppercase"
-              style={{ color: 'rgba(255,255,255,0.3)' }}
-            >
-              Slide to explore
-            </span>
-          )}
-          {activePeriod && onPeriodSelect && (
-            <svg className="flex-shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.7)" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 16v-4M12 8h.01" />
-            </svg>
+          <span className="min-w-0 truncate text-[13px] md:text-sm font-semibold tracking-tight" style={{ color: 'var(--ag-text)' }}>
+            {shownPeriod ? shownPeriod.name : 'Slide through time'}
+          </span>
+          {shownPeriod && onPeriodSelect && (
+            <svg className={`shrink-0 transition-transform duration-200 ${selectedPeriod ? 'rotate-180' : ''}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(236,199,124,0.9)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
           )}
         </button>
 
-        {/* Right: Live stats */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <div className="text-right">
-            <div className="flex items-center gap-1">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.6)" strokeWidth="2">
-                <path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              <span className="text-[10px] font-bold tabular-nums" style={{ color: 'rgba(212,165,74,0.8)' }}>
-                {regionCount}
-              </span>
-            </div>
-          </div>
-          <div className="text-right">
-            <div className="flex items-center gap-1">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.6)" strokeWidth="2">
-                <path d="M4 12h16M12 4l8 8-8 8" />
-              </svg>
-              <span className="text-[10px] font-bold tabular-nums" style={{ color: 'rgba(212,165,74,0.8)' }}>
-                {arcCount}
-              </span>
-            </div>
-          </div>
-          <div
-            className="ag-tint px-2 py-0.5 rounded-full text-[8px] font-bold tracking-wide uppercase"
-            style={{ ['--c' as string]: currentEra.color } as React.CSSProperties}
-          >
-            {currentEra.material}
+        <button type="button" className="tl-step" onClick={() => jump(nextPeriod)} disabled={!nextPeriod}
+          aria-label={nextPeriod ? `Forward to ${nextPeriod.name}` : 'No later period'} title={nextPeriod ? nextPeriod.name : undefined}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+
+        <div className="pl-2 text-right shrink-0">
+          <div className="text-lg md:text-xl font-light tabular-nums leading-none tracking-tight" style={{ color: '#ecc77c' }}>
+            {formatYear(currentYear)}
           </div>
         </div>
       </div>
 
-      {/* ── ERA MATERIAL BAR ── */}
-      <div className={`ag-groove relative h-[14px] mb-1 rounded-full overflow-hidden ${compact ? 'hidden' : 'flex'}`}>
-        {eraSegments.map((seg) => {
-          const widthPct = seg.endPct - seg.startPct
-          if (widthPct <= 0) return null
-          const isCurrent = currentYear >= ERA_TIERS.find(t => t.material === seg.material)!.minYear &&
-                           currentYear <= ERA_TIERS.find(t => t.material === seg.material)!.maxYear
-          return (
-            <div
-              key={seg.material}
-              className="relative h-full flex items-center justify-center overflow-hidden"
-              style={{
-                width: `${widthPct}%`,
-                background: isCurrent ? `${seg.color}30` : `${seg.color}12`,
-                borderRight: '1px solid rgba(0,0,0,0.3)',
-                transition: 'background 0.3s ease',
-              }}
-            >
-              {widthPct > 6 && (
-                <span
-                  className="text-[7px] md:text-[8px] font-bold tracking-wider uppercase whitespace-nowrap"
-                  style={{
-                    color: isCurrent ? `${seg.color}` : `${seg.color}60`,
-                    transition: 'color 0.3s ease',
-                  }}
-                >
-                  {seg.material}
-                </span>
-              )}
-            </div>
-          )
-        })}
-        {/* Playhead line on era bar */}
-        <div
-          className="absolute top-0 bottom-0 w-px z-10"
-          style={{
-            left: `${thumbPercent}%`,
-            background: 'rgba(255,255,255,0.6)',
-          }}
-        />
-      </div>
+      {/* ── Row 2: quiet facts ── */}
+      {!compact && (
+        <div className="mt-1 flex items-center gap-x-2 pl-[38px] pr-1 text-[10.5px] md:text-[11px] tabular-nums min-w-0" style={{ color: 'var(--ag-dim)' }}>
+          <span className="truncate">{facts}</span>
+          <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
+          <span className="shrink-0">{regionCount} regions</span>
+          <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
+          <span className="shrink-0">{arcCount.toLocaleString()} links</span>
+        </div>
+      )}
 
-      {/* ── LABELS ABOVE TRACK ── */}
-      <div className={`relative pointer-events-none ${compact ? 'h-[22px]' : 'h-[28px] mb-0.5'}`}>
-        {!compact && labels.filter(l => l.above).map((l) => (
-          <div
-            key={l.period.id}
-            className="absolute"
-            style={{
-              left: `${l.pct}%`,
-              bottom: 0,
-              transform: 'translateX(-50%)',
-            }}
-          >
+      {/* ── Row 3: the track. Equal-width era segments, a glow up to the handle, the picked period
+             shown as a bright band, and the native slider on top for touch, mouse and keys. ── */}
+      <div ref={trackRef} className={`tl-wrap relative ${compact ? 'mt-1' : 'mt-2'}`} style={{ height: 'var(--h)' }}>
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full overflow-hidden ag-groove flex" aria-hidden="true">
+          {TIERS.map((t) => (
             <div
-              className="absolute left-1/2 -translate-x-1/2"
+              key={t.material}
+              className="h-full"
               style={{
-                bottom: '-4px',
-                width: '1px',
-                height: '8px',
-                background: `${l.color}60`,
+                width: `${100 / N}%`,
+                background: t.material === era.material ? `${t.color}cc` : `${t.color}55`,
+                borderRight: '1px solid rgba(0,0,0,0.45)',
+                transition: 'background 0.2s ease',
               }}
             />
-            <div className="text-center whitespace-nowrap">
-              <span
-                className="text-[8px] md:text-[9px] font-bold block leading-tight"
-                style={{ color: l.color }}
-              >
-                {l.period.shortName}
-              </span>
-              <span
-                className="text-[6px] md:text-[7px] font-medium block leading-tight"
-                style={{ color: 'rgba(255,255,255,0.3)' }}
-              >
-                {formatYear(l.period.startYear)}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* ── SLIDER AREA ── */}
-      <div className="relative" ref={trackRef}>
-        {/* Floating year label */}
+          ))}
+        </div>
+        {/* progress glow from the start to the handle */}
         <div
-          className="absolute pointer-events-none z-20"
-          style={{
-            left: clampedLabelLeft(thumbPercent),
-            transform: labelTransform(thumbPercent),
-            top: '-18px',
-          }}
-        >
-          <span
-            className="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full whitespace-nowrap backdrop-blur-md border tabular-nums"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full pointer-events-none"
+          style={{ width: `${pct}%`, background: 'linear-gradient(90deg, rgba(236,199,124,0) 0%, rgba(236,199,124,0.35) 100%)' }}
+          aria-hidden="true"
+        />
+        {band && (
+          <div
+            className="absolute top-1/2 -translate-y-1/2 h-[10px] rounded-full pointer-events-none"
             style={{
-              color: 'rgba(255,226,170,1)',
-              background: 'linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04)), rgba(10,10,14,0.7)',
-              borderColor: 'rgba(255,255,255,0.18)',
-              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 12px -4px rgba(0,0,0,0.6)',
+              left: `${band.left}%`,
+              width: `${Math.max(1.2, band.right - band.left)}%`,
+              background: 'rgba(255,255,255,0.22)',
+              boxShadow: '0 0 0 1px rgba(255,255,255,0.45), 0 0 12px rgba(236,199,124,0.5)',
             }}
-          >
-            {formattedYear}
-          </span>
-        </div>
-
-        {/* Chapter segments (YouTube-style clickable sections) */}
-        <div className="ag-groove absolute top-1/2 left-0 right-0 h-3.5 -translate-y-1/2 rounded-full overflow-hidden flex z-[5]">
-          {chapters.map((ch) => {
-            const widthPct = ch.endPct - ch.startPct
-            if (widthPct <= 0) return null
-            const isSelected = selectedPeriod?.id === ch.period.id
-            const isHovered = hoveredChapter === ch.period.id
-            const isActive = activePeriod?.id === ch.period.id && !selectedPeriod
-
-            return (
-              <button
-                key={ch.period.id}
-                className="relative h-full transition-all duration-150"
-                style={{
-                  width: `${widthPct}%`,
-                  left: `${ch.startPct}%`,
-                  position: 'absolute',
-                  background: isSelected
-                    ? `${ch.color}`
-                    : isActive
-                      ? `${ch.color}A0`
-                      : isHovered
-                        ? `${ch.color}90`
-                        : `${ch.color}55`,
-                  borderRight: '1px solid rgba(0,0,0,0.4)',
-                  opacity: isSelected ? 1 : isActive ? 0.95 : isHovered ? 0.9 : 0.7,
-                }}
-                onClick={() => handleChapterClick(ch.period)}
-                onMouseEnter={() => setHoveredChapter(ch.period.id)}
-                onMouseLeave={() => setHoveredChapter(null)}
-                title={`${ch.period.name} (${formatYear(ch.period.startYear)} – ${ch.period.ongoing ? 'Present' : formatYear(ch.period.endYear)})`}
-                aria-label={`Select ${ch.period.name}`}
-              >
-                {isSelected && (
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      boxShadow: `inset 0 0 8px ${ch.color}, 0 0 6px ${ch.color}80`,
-                    }}
-                  />
-                )}
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Enhanced hover tooltip for chapters */}
-        {hoveredChapter && (() => {
-          const ch = chapters.find(c => c.period.id === hoveredChapter)
-          if (!ch) return null
-          const centerPct = (ch.startPct + ch.endPct) / 2
-          return (
-            <div
-              className="absolute z-30 pointer-events-none"
-              style={{
-                left: clampedLabelLeft(centerPct),
-                transform: labelTransform(centerPct),
-                top: '-68px',
-              }}
-            >
-              <div
-                className="px-3 py-2 rounded-lg backdrop-blur-md whitespace-nowrap"
-                style={{
-                  background: 'rgba(0,0,0,0.9)',
-                  border: `1px solid ${ch.color}50`,
-                  boxShadow: `0 0 15px ${ch.color}15`,
-                }}
-              >
-                <div className="flex items-center gap-1.5 mb-0.5">
-                  <span className="text-xs">{ch.period.icon}</span>
-                  <span className="text-[11px] font-bold" style={{ color: ch.color }}>
-                    {ch.period.shortName}
-                  </span>
-                  <span className="text-[9px] font-medium" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                    {formatYear(ch.period.startYear)} to {ch.period.ongoing ? 'Present' : formatYear(ch.period.endYear)}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[8px]" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                    {ch.period.primaryRegions.filter(r => r !== 'global').length} regions
-                  </span>
-                  <span className="text-[8px]" style={{ color: 'rgba(255,255,255,0.2)' }}>·</span>
-                  <span className="text-[8px]" style={{ color: 'rgba(255,255,255,0.35)' }}>
-                    {ch.period.keyCharacteristics[0]}
-                  </span>
-                </div>
-              </div>
-            </div>
-          )
-        })()}
-
-        {/* Range input */}
+            aria-hidden="true"
+          />
+        )}
         <input
           type="range"
-          min={MIN_YEAR}
-          max={MAX_YEAR}
-          step={STEP}
-          value={currentYear}
-          onChange={handleChange}
-          onInput={handleChange as any}
-          onTouchStart={handleTouchStart}
-          className="globe-timeline-range relative z-10 w-full"
-          aria-label={`Timeline: ${formattedYear}`}
-          aria-valuemin={MIN_YEAR}
-          aria-valuemax={MAX_YEAR}
-          aria-valuenow={currentYear}
-          aria-valuetext={formattedYear}
+          className="tl-range"
+          min={0}
+          max={STEPS}
+          step={1}
+          value={Math.round(pos)}
+          onInput={handleInput}
+          onChange={handleInput}
+          onTouchStart={() => { try { navigator.vibrate?.(6) } catch { /* not supported */ } }}
+          aria-label="Year"
+          aria-valuetext={`${formatYear(currentYear)}${activePeriod ? `, ${activePeriod.name}` : ''}`}
         />
       </div>
 
-      {/* ── LABELS BELOW TRACK ── */}
-      <div className={`relative h-[26px] mt-0.5 pointer-events-none ${compact ? 'hidden' : ''}`}>
-        {labels.filter(l => !l.above).map((l) => (
-          <div
-            key={l.period.id}
-            className="absolute"
-            style={{
-              left: `${l.pct}%`,
-              top: 0,
-              transform: 'translateX(-50%)',
-            }}
-          >
+      {/* ── Row 4: era names under their segments ── */}
+      {!compact && (
+        <div className="relative mt-1 flex" aria-hidden="true">
+          {TIERS.map((t) => (
             <div
-              className="absolute left-1/2 -translate-x-1/2"
+              key={t.material}
+              className="text-center text-[8.5px] md:text-[9.5px] font-semibold uppercase tracking-[0.12em] truncate"
               style={{
-                top: '-4px',
-                width: '1px',
-                height: '8px',
-                background: `${l.color}60`,
+                width: `${100 / N}%`,
+                color: t.material === era.material ? '#ecc77c' : 'var(--ag-faint)',
+                transition: 'color 0.2s ease',
+                visibility: trackWidth > 0 && trackWidth / N < 34 ? 'hidden' : 'visible',
               }}
-            />
-            <div className="text-center whitespace-nowrap pt-1">
-              <span
-                className="text-[8px] md:text-[9px] font-bold block leading-tight"
-                style={{ color: l.color }}
-              >
-                {l.period.shortName}
-              </span>
-              <span
-                className="text-[6px] md:text-[7px] font-medium block leading-tight"
-                style={{ color: 'rgba(255,255,255,0.3)' }}
-              >
-                {formatYear(l.period.startYear)}
-              </span>
+            >
+              {t.label}
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
