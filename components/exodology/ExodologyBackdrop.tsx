@@ -44,7 +44,7 @@ export default function ExodologyBackdrop() {
 
   // The paths: one origin below the screen, fanning out to the top edge.
   const art = useMemo(() => {
-    const origin = { x: 720, y: 980 }
+    const origin = { x: 720, y: 930 }
     const count = 29
     const curves: { d: string; points: Pt[]; weight: number }[] = []
     for (let k = 0; k < count; k++) {
@@ -53,8 +53,8 @@ export default function ExodologyBackdrop() {
       const spread = end.x - origin.x
       // A gentle, repeatable wobble so the fan feels drawn, not ruled.
       const wobble = Math.sin(k * 1.7) * 60
-      const c1 = { x: origin.x + spread * 0.08, y: 700 + wobble * 0.4 }
-      const c2 = { x: origin.x + spread * 0.9 + wobble, y: 320 - Math.abs(wobble) }
+      const c1 = { x: origin.x + spread * 0.12, y: 760 + wobble * 0.4 }
+      const c2 = { x: origin.x + spread * 1.05 + wobble, y: 380 - Math.abs(wobble) }
       const d = `M${origin.x} ${origin.y} C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y}`
       const points = [0.42, 0.62, 0.8].map((t) => bezier(origin, c1, c2, end, t))
       curves.push({ d, points, weight: k % 4 === 0 ? 1.4 : 0.8 })
@@ -90,18 +90,18 @@ export default function ExodologyBackdrop() {
       />
 
       {/* Ribbons of light in the Exodology colours */}
-      <div className="absolute inset-0" style={{ opacity: night ? 0.5 : 0.55, mixBlendMode: night ? 'screen' : 'multiply' }}>
+      <div className="absolute inset-0" style={{ opacity: night ? 0.75 : 0.9, mixBlendMode: night ? 'screen' : 'multiply' }}>
         <div
           className="exo-ribbon exo-ribbon-a"
-          style={{ left: '-20%', top: '8%', width: '75%', height: '42%', background: `radial-gradient(closest-side, ${night ? 'rgba(245, 158, 11, 0.35)' : 'rgba(251, 191, 36, 0.45)'}, transparent)` }}
+          style={{ left: '-20%', top: '8%', width: '75%', height: '42%', background: `radial-gradient(closest-side, ${night ? 'rgba(245, 158, 11, 0.35)' : 'rgba(251, 191, 36, 0.6)'}, transparent)` }}
         />
         <div
           className="exo-ribbon exo-ribbon-b"
-          style={{ left: '22%', top: '-6%', width: '70%', height: '48%', background: `radial-gradient(closest-side, ${night ? 'rgba(45, 212, 191, 0.38)' : 'rgba(45, 212, 191, 0.42)'}, transparent)` }}
+          style={{ left: '22%', top: '-6%', width: '70%', height: '48%', background: `radial-gradient(closest-side, ${night ? 'rgba(45, 212, 191, 0.38)' : 'rgba(45, 212, 191, 0.55)'}, transparent)` }}
         />
         <div
           className="exo-ribbon exo-ribbon-c"
-          style={{ right: '-22%', top: '18%', width: '70%', height: '46%', background: `radial-gradient(closest-side, ${night ? 'rgba(168, 85, 247, 0.4)' : 'rgba(192, 132, 252, 0.4)'}, transparent)` }}
+          style={{ right: '-22%', top: '18%', width: '70%', height: '46%', background: `radial-gradient(closest-side, ${night ? 'rgba(168, 85, 247, 0.4)' : 'rgba(192, 132, 252, 0.55)'}, transparent)` }}
         />
       </div>
 
@@ -120,9 +120,9 @@ export default function ExodologyBackdrop() {
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="exo-path-fade" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" style={{ stopColor: ink, stopOpacity: night ? 0.05 : 0.04 }} />
-            <stop offset="0.45" style={{ stopColor: ink, stopOpacity: night ? 0.2 : 0.14 }} />
-            <stop offset="1" style={{ stopColor: ink, stopOpacity: night ? 0.08 : 0.05 }} />
+            <stop offset="0" style={{ stopColor: ink, stopOpacity: night ? 0.1 : 0.08 }} />
+            <stop offset="0.45" style={{ stopColor: ink, stopOpacity: night ? 0.32 : 0.22 }} />
+            <stop offset="1" style={{ stopColor: ink, stopOpacity: night ? 0.12 : 0.08 }} />
           </linearGradient>
         </defs>
         <g fill="none" stroke="url(#exo-path-fade)" strokeLinecap="round">
@@ -130,22 +130,26 @@ export default function ExodologyBackdrop() {
             <path key={k} d={curve.d} strokeWidth={curve.weight} />
           ))}
         </g>
-        <g fill="none" strokeWidth={0.8} strokeDasharray="3 6" style={{ stroke: ink, strokeOpacity: night ? 0.16 : 0.1 }}>
+        <g fill="none" strokeWidth={0.8} strokeDasharray="3 6" style={{ stroke: ink, strokeOpacity: night ? 0.26 : 0.16 }}>
           {art.links.map((d, k) => (
             <path key={k} d={d} />
           ))}
         </g>
-        <g style={{ fill: ink, fillOpacity: night ? 0.55 : 0.28 }}>
+        <g style={{ fill: ink, fillOpacity: night ? 0.7 : 0.4 }}>
           {art.nodes.map((p, k) => (
             <circle key={k} cx={p.x} cy={p.y} r={k % 5 === 0 ? 3.2 : 2} />
           ))}
         </g>
       </svg>
 
-      {/* Settles into the page colour at the very bottom, so the sections below read cleanly */}
+      {/* The place every path starts from: a low glow on the horizon, like first light */}
       <div
-        className="absolute inset-x-0 bottom-0 h-1/3"
-        style={{ background: 'linear-gradient(180deg, transparent, color-mix(in srgb, var(--background) 45%, transparent))' }}
+        className="absolute left-1/2 top-full h-[70vh] w-[140vw] -translate-x-1/2 -translate-y-[42%] rounded-[50%] sm:w-[90vw]"
+        style={{
+          background: night
+            ? 'radial-gradient(closest-side, rgba(45, 212, 191, 0.28), rgba(168, 85, 247, 0.12) 55%, transparent)'
+            : 'radial-gradient(closest-side, rgba(251, 191, 36, 0.45), rgba(45, 212, 191, 0.16) 55%, transparent)',
+        }}
       />
     </div>
   )
