@@ -434,9 +434,9 @@ export default function CampusTour() {
                 >
                   {i === index && (
                     <span
-                      key={`${index}-${round}`}
-                      className={`absolute inset-0 rounded-full ${playing ? 'exo-tour-fill' : ''}`}
-                      style={{ background: stop.hex, transform: playing ? undefined : 'scaleX(1)' }}
+                      key={`${index}-${round}-${playing}`}
+                      className={`absolute inset-0 rounded-full ${reduced ? '' : 'exo-tour-fill'}`}
+                      style={{ background: stop.hex }}
                       aria-hidden="true"
                     />
                   )}
