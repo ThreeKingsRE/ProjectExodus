@@ -99,12 +99,18 @@ export default function GlobeTimeline({
   const arcCount = useMemo(() => getArcsForYear(currentYear).length, [currentYear])
   const regionCount = useMemo(() => getPointsForYear(currentYear).length, [currentYear])
 
-  // Period stepping: the previous and next period starts around the current year
+  // Period stepping: jump to the previous / next period start. Several periods can start in the same
+  // year, so the button is named after the period the timeline will actually show there.
   const prevPeriod = useMemo(() => {
-    for (let i = SORTED_PERIODS.length - 1; i >= 0; i--) if (SORTED_PERIODS[i].startYear < currentYear) return SORTED_PERIODS[i]
+    for (let i = SORTED_PERIODS.length - 1; i >= 0; i--) {
+      if (SORTED_PERIODS[i].startYear < currentYear) return getCurrentPeriodForYear(SORTED_PERIODS[i].startYear) ?? SORTED_PERIODS[i]
+    }
     return null
   }, [currentYear])
-  const nextPeriod = useMemo(() => SORTED_PERIODS.find((p) => p.startYear > currentYear) ?? null, [currentYear])
+  const nextPeriod = useMemo(() => {
+    const p = SORTED_PERIODS.find((x) => x.startYear > currentYear)
+    return p ? (getCurrentPeriodForYear(p.startYear) ?? p) : null
+  }, [currentYear])
 
   const handleInput = useCallback((e: React.FormEvent<HTMLInputElement>) => {
     const v = parseInt((e.target as HTMLInputElement).value, 10)
