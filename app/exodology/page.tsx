@@ -182,7 +182,7 @@ export default function ExodologyPage() {
       {/* Start here: three quick ways in, in one slim bar */}
       <section className="border-y border-[var(--border)] py-6">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Start here" className={`mx-auto grid max-w-4xl divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${panel}`}>
+          <div role="navigation" aria-label="Start here" className={`mx-auto grid max-w-4xl divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${panel}`}>
             {[
               { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'text-amber-500' },
               { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your path', color: 'text-teal-500' },
@@ -197,7 +197,7 @@ export default function ExodologyPage() {
                 <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-x-0.5" />
               </Link>
             ))}
-          </nav>
+          </div>
         </div>
       </section>
 
@@ -294,7 +294,7 @@ export default function ExodologyPage() {
             </motion.div>
 
             {/* The four kinds of work: the name and what it means at a glance, the rest on a click */}
-            <div className="mb-4 grid gap-3 sm:grid-cols-2">
+            <div className="mb-4 grid items-start gap-3 sm:grid-cols-2">
               {[
                 { icon: PencilRuler, name: 'Architecture', short: 'Design it', color: 'text-amber-500', text: 'Design the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
                 { icon: Briefcase, name: 'Entrepreneurship', short: 'Pay for it', color: 'text-teal-500', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
