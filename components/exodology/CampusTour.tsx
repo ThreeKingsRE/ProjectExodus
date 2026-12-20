@@ -3,24 +3,19 @@
 /* eslint-disable @next/next/no-img-element -- page views are plain images inside hand drawn browser frames */
 
 /**
- * "Walk the Exodology campus": the hero of /exodology.
+ * The top of /exodology: a welcome, then a campus tour you click through.
  *
- * A pinned, full screen stage, built like the Riverknoll walkthrough: scrolling holds each stop,
- * then dives through it into the next while the caption rises in. Each stop is a real feature
- * of the site that learners can use. The stage is transparent so the site's own sky shows behind
- * it, the same as the hero it replaces. Between stops the camera flies through a field of stars
- * drawn on a canvas in the theme's own text colour, so it works on the night, starry and day skies.
- * Words sit on soft glass panels so they stay readable over any sky.
- *
- * The site's hidden page overflow breaks CSS "sticky", so the stage is pinned by hand (fixed while
- * the section is on screen, absolute before and after).
+ * The tour is a carousel of real pages of the site that learners can use, each with its label.
+ * It moves on by itself every few seconds, and stops while you hover, touch or focus it, or when
+ * you press pause. Arrows, dots, swipes and the arrow keys move it by hand. Slides fade gently into
+ * one another; with reduced motion on, it never moves by itself.
  */
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, ArrowUpRight, Award, BookOpen, Briefcase, Camera, ChevronDown, ChevronRight, Droplet, Fish,
-  GitBranch, GraduationCap, HelpCircle, Home, Play, Rocket, Scale, Sparkles, Wheat, Zap, type LucideIcon
+  ArrowRight, ArrowUpRight, Award, BookOpen, Briefcase, Camera, ChevronLeft, ChevronRight, Droplet, Fish,
+  GitBranch, GraduationCap, HelpCircle, Home, Pause, Play, Rocket, Scale, Sparkles, Wheat, Zap, type LucideIcon
 } from 'lucide-react'
 
 type Stop = {
@@ -38,12 +33,6 @@ type Stop = {
   /** A deeper shade of the same colour for the button, so white text stays readable */
   deep: string
   window: ReactNode
-}
-
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
-const smooth = (edge0: number, edge1: number, value: number) => {
-  const t = clamp((value - edge0) / (edge1 - edge0))
-  return t * t * (3 - 2 * t)
 }
 
 function useReducedMotion() {
@@ -185,408 +174,295 @@ const stops: Stop[] = [
   },
 ]
 
+/** How long each stop stays before the tour moves on by itself */
+const STOP_MS = 7000
+
 const tourStyles = `
-@keyframes exoTourFlip { 0%, 38% { transform: rotateY(0deg) } 50%, 88% { transform: rotateY(180deg) } 100% { transform: rotateY(360deg) } }
-.exo-tour-flip-inner { transform-style: preserve-3d; animation: exoTourFlip 7s ease-in-out infinite; }
-@keyframes exoTourCaret { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
-.exo-tour-caret { animation: exoTourCaret 1s steps(1) infinite; }
-@media (prefers-reduced-motion: reduce) { .exo-tour-flip-inner, .exo-tour-caret { animation: none; } }
+@keyframes exoTourFill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.exo-tour-fill { transform-origin: left; animation: exoTourFill ${STOP_MS}ms linear forwards; }
+.exo-tour-paused .exo-tour-fill { animation-play-state: paused; }
 `
 
 /* ------------------------------------------------------------------ */
-/* The tour                                                           */
+/* Welcome and tour                                                    */
 /* ------------------------------------------------------------------ */
 
 export default function CampusTour() {
-  const section = useRef<HTMLElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const scenes = useRef<(HTMLDivElement | null)[]>([])
-  const windows = useRef<(HTMLDivElement | null)[]>([])
-  const captions = useRef<(HTMLDivElement | null)[]>([])
-  const bar = useRef<HTMLDivElement>(null)
-  const counter = useRef<HTMLSpanElement>(null)
-  const hint = useRef<HTMLDivElement>(null)
-  const chrome = useRef<HTMLDivElement>(null)
-  const starCanvas = useRef<HTMLCanvasElement>(null)
-  const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
-  // Scene 0 is the welcome; the stops follow it.
-  const count = stops.length + 1
+  const [index, setIndex] = useState(0)
+  const [held, setHeld] = useState(false) // hover, touch or focus
+  const [stopped, setStopped] = useState(false) // the pause button
+  const [hidden, setHidden] = useState(false) // the tab is in the background
+  const [round, setRound] = useState(0) // restarts the timer after a manual move
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const count = stops.length
+  const playing = !reduced && !stopped && !held && !hidden
+
+  const go = useCallback((next: number) => {
+    setIndex(((next % count) + count) % count)
+    setRound((r) => r + 1)
+  }, [count])
 
   useEffect(() => {
-    let frame = 0
-    let lastActive = -1
-    // The visuals follow an eased copy of the scroll position, so a jumpy scroll (a phone flick,
-    // a mouse wheel notch) still glides from stop to stop instead of snapping.
-    let eased = -1
-    let starColor = ''
-    const readColor = () => { starColor = getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim() || '#ffffff' }
-    readColor()
-    const themeWatch = new MutationObserver(readColor)
-    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
-    // Stars for the flight between stops: x and y spread around the centre, z is depth (0 near, 1 far).
-    // Stars placed like seeds in a sunflower: each one turned by the golden angle from the last,
-    // with its depth spread by the golden ratio, so the field is even with no clumps or gaps.
-    const PHI = (1 + Math.sqrt(5)) / 2
-    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
-    const stars = Array.from({ length: 144 }, (_, n) => {
-      const r = Math.sqrt((n + 0.5) / 144) * 1.2
-      return { x: r * Math.cos(n * GOLDEN_ANGLE), y: r * Math.sin(n * GOLDEN_ANGLE), z: (n * PHI) % 1 }
-    })
-    const drawStars = (raw: number, dive: number) => {
-      const canvas = starCanvas.current
-      if (!canvas) return
-      const ratio = Math.min(2, window.devicePixelRatio || 1)
-      const w = canvas.clientWidth
-      const h = canvas.clientHeight
-      if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
-        canvas.width = Math.round(w * ratio)
-        canvas.height = Math.round(h * ratio)
-      }
-      const ctx = canvas.getContext('2d')
-      if (!ctx) return
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      ctx.clearRect(0, 0, w, h)
-      if (reduced) return
-      ctx.fillStyle = starColor
-      const cx = w / 2
-      const cy = h / 2
-      const fov = Math.max(w, h) * 0.32
-      // A calm drift: the stars ease a little closer as you walk and glow a touch brighter
-      // between stops. No streaks, no rush.
-      const between = Math.sin(Math.PI * dive)
-      for (const star of stars) {
-        const z = ((((star.z - raw * 0.16) % 1) + 1) % 1) * 0.94 + 0.06
-        const px = cx + (star.x / z) * fov
-        const py = cy + (star.y / z) * fov
-        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue
-        const near = 1 - z
-        // Fade in from the far distance so no star pops into view
-        const arrive = Math.min(1, near * 4)
-        ctx.globalAlpha = Math.min(0.6, (0.14 + between * 0.12) * (0.4 + near) * arrive)
-        ctx.beginPath()
-        ctx.arc(px, py, 0.5 + near * 1.3, 0, Math.PI * 2)
-        ctx.fill()
-      }
-      ctx.globalAlpha = 1
-    }
-    const draw = () => {
-      frame = 0
-      const node = section.current
-      const pinned = stage.current
-      if (!node || !pinned) return
-      const viewport = window.innerHeight
-      const rect = node.getBoundingClientRect()
-      const travel = Math.max(1, rect.height - viewport)
+    const onVisibility = () => setHidden(document.hidden)
+    onVisibility()
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
 
-      // While pinned, the stage is tied to both edges of the screen, so a phone's address bar can
-      // grow and shrink without the stage jumping. Before and after, it sits in the page at one height.
-      if (rect.top > 0) {
-        Object.assign(pinned.style, { position: 'absolute', top: '0px', bottom: 'auto', height: `${viewport}px`, left: '0px', width: '100%' })
-      } else if (rect.bottom < viewport) {
-        Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, bottom: 'auto', height: `${viewport}px`, left: '0px', width: '100%' })
-      } else {
-        Object.assign(pinned.style, { position: 'fixed', top: '0px', bottom: '0px', height: 'auto', left: `${rect.left}px`, width: `${rect.width}px` })
-      }
+  useEffect(() => {
+    if (!playing) return
+    const timer = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % count)
+      setRound((r) => r + 1)
+    }, STOP_MS)
+    return () => window.clearTimeout(timer)
+  }, [playing, index, round, count])
 
-      const target = clamp(-rect.top / travel) * (count - 1)
-      if (eased < 0 || reduced) eased = target
-      else eased += (target - eased) * 0.1
-      if (Math.abs(target - eased) < 0.0005) eased = target
-      const raw = eased
-      const index = Math.min(count - 1, Math.floor(raw))
-      const local = raw - index
-      const dive = index === count - 1 ? 0 : smooth(0.5, 1, local)
-
-      scenes.current.forEach((scene, i) => {
-        if (!scene) return
-        const presence = i === index ? 1 - dive : i === index + 1 ? dive : 0
-        scene.style.visibility = presence > 0.001 ? 'visible' : 'hidden'
-        scene.style.pointerEvents = presence > 0.5 ? 'auto' : 'none'
-      })
-
-      // One stop leaves before the next arrives, with the stars drifting in between, so two
-      // stops never sit on top of each other (on a phone they share the same column).
-      windows.current.forEach((win, i) => {
-        if (!win) return
-        let opacity = 0
-        let scale = 1
-        if (i === index) {
-          opacity = 1 - smooth(0, 0.5, dive)
-          scale = reduced ? 1 : 1 + 0.03 * smooth(0, 0.5, dive)
-        } else if (i === index + 1) {
-          opacity = smooth(0.5, 0.95, dive)
-          scale = reduced ? 1 : 0.975 + 0.025 * smooth(0.5, 1, dive)
-        }
-        win.style.opacity = opacity.toFixed(3)
-        win.style.transform = `translate3d(0,0,0) scale(${scale.toFixed(4)})`
-      })
-
-      captions.current.forEach((caption, i) => {
-        if (!caption) return
-        let shown = 0
-        let lift = 0
-        if (i === index) {
-          shown = 1 - smooth(0, 0.4, dive)
-          lift = -8 * (1 - shown)
-        } else if (i === index + 1) {
-          shown = smooth(0.55, 1, dive)
-          lift = 12 * (1 - shown)
-        }
-        caption.style.opacity = shown.toFixed(3)
-        caption.style.transform = reduced ? 'none' : `translate3d(0, ${lift.toFixed(1)}px, 0)`
-      })
-
-      drawStars(raw, dive)
-
-      if (bar.current) bar.current.style.transform = `scaleX(${(raw / (count - 1)).toFixed(4)})`
-      const current = dive > 0.5 ? index + 1 : index
-      if (counter.current) counter.current.textContent = String(Math.max(1, current)).padStart(2, '0')
-      if (hint.current) hint.current.style.opacity = String(1 - smooth(0, 0.2, raw))
-      // The tour's title line and dots appear once the walk starts.
-      if (chrome.current) {
-        // Only after the welcome has gone, so the title line never sits over its words.
-        const shown = smooth(0.72, 0.95, raw)
-        chrome.current.style.opacity = String(shown)
-        chrome.current.style.visibility = shown > 0.01 ? 'visible' : 'hidden'
-      }
-      if (current !== lastActive) {
-        lastActive = current
-        setActive(current)
-      }
-      if (eased !== target) request()
-    }
-    const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
-    draw()
-    window.addEventListener('scroll', request, { passive: true })
-    window.addEventListener('resize', request)
-    return () => {
-      cancelAnimationFrame(frame)
-      themeWatch.disconnect()
-      window.removeEventListener('scroll', request)
-      window.removeEventListener('resize', request)
-    }
-  }, [count, reduced])
-
-  const skip = useCallback(() => {
-    const node = section.current
-    if (!node) return
-    const end = node.getBoundingClientRect().top + window.scrollY + node.offsetHeight
-    window.scrollTo({ top: end - 72, behavior: reduced ? 'auto' : 'smooth' })
+  const toTour = useCallback(() => {
+    document.getElementById('campus-tour')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }, [reduced])
 
-  const jump = useCallback((i: number) => {
-    const node = section.current
-    if (!node) return
-    const travel = node.offsetHeight - window.innerHeight
-    const top = node.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior: reduced ? 'auto' : 'smooth' })
-  }, [count, reduced])
-
-  const sceneRef = (i: number) => (node: HTMLDivElement | null) => { scenes.current[i] = node }
-  const windowRef = (i: number) => (node: HTMLDivElement | null) => { windows.current[i] = node }
-  const captionRef = (i: number) => (node: HTMLDivElement | null) => { captions.current[i] = node }
+  const stop = stops[index]
 
   return (
-    <section ref={section} aria-label="Walk the Exodology campus" className="relative" style={{ height: `${count * 80}svh` }}>
+    <>
       <style>{tourStyles}</style>
-      <div
-        ref={stage}
-        onClick={(event) => {
-          if ((event.target as HTMLElement).closest('a, button')) return
-          if (active >= count - 1) skip()
-          else jump(active + 1)
-        }}
-        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden"
-      >
-        {/* The star field the camera flies through between stops */}
-        <canvas ref={starCanvas} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" />
 
-        {/* A faint warm glow so the words read over any sky */}
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-72 w-[46rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
-
-        {/* 0. Welcome: the brand, then an invitation to walk */}
-        <div ref={sceneRef(0)} className="absolute inset-0 flex items-center justify-center px-4 pt-16" aria-hidden={active !== 0}>
-          {/* A soft wash of the page colour behind the words, so stars never sit right under the text */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            aria-hidden="true"
-            style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 55%, color-mix(in srgb, var(--background) 82%, transparent) 0%, color-mix(in srgb, var(--background) 55%, transparent) 45%, transparent 75%)' }}
-          />
-          <div ref={(node) => { windows.current[0] = node; captions.current[0] = null }} className="relative max-w-4xl text-center will-change-transform">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
-              <GitBranch className="h-4 w-4 text-amber-500" />
-              <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
-            </div>
-            <h1 className="mb-3 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:mb-4 sm:text-7xl">
-              EXODOLOGY
-            </h1>
-            <p className="mb-4 text-base font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
-            <p className="font-body-serif mx-auto mb-5 hidden max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:block sm:text-lg">
-              We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
-            </p>
-            <div className="mb-4 flex flex-wrap justify-center gap-2 sm:mb-5 sm:gap-3">
-              {[
-                { icon: Home, label: 'Housing', color: 'text-rose-500' },
-                { icon: Wheat, label: 'Food', color: 'text-amber-500' },
-                { icon: Droplet, label: 'Water', color: 'text-teal-500' },
-                { icon: Zap, label: 'Energy', color: 'text-purple-500' },
-              ].map(({ icon: Icon, label, color }) => (
-                <div key={label} className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-1 shadow-sm sm:gap-2 sm:px-4 sm:py-2">
-                  <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} />
-                  <span className="text-[13px] font-semibold text-[var(--foreground)] sm:text-base">{label}</span>
-                </div>
-              ))}
-            </div>
-            <p className="font-body-serif mx-auto mb-5 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)] sm:text-lg">
-              Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => jump(1)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 py-3 text-base font-bold text-[var(--background)] shadow-lg transition-opacity hover:opacity-90"
-              >
-                <Play className="h-5 w-5" />
-                Take the campus tour
-              </button>
-              <Link
-                href="/exodology/start"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/60 px-6 py-3 text-base font-bold text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
-              >
-                <Sparkles className="h-5 w-5" />
-                Find My Path
-              </Link>
-            </div>
+      {/* Welcome: the brand and the creed */}
+      <section aria-label="Exodology" className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center px-4 py-16 sm:min-h-[calc(100svh-5rem)]">
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 50%, color-mix(in srgb, var(--background) 82%, transparent) 0%, color-mix(in srgb, var(--background) 55%, transparent) 45%, transparent 75%)' }}
+        />
+        <div className="relative max-w-4xl text-center">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
+            <GitBranch className="h-4 w-4 text-amber-500" />
+            <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
+          </div>
+          <h1 className="mb-3 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:mb-4 sm:text-7xl">
+            EXODOLOGY
+          </h1>
+          <p className="mb-4 text-base font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
+          <p className="font-body-serif mx-auto mb-5 hidden max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:block sm:text-lg">
+            We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
+          </p>
+          <div className="mb-4 flex flex-wrap justify-center gap-2 sm:mb-5 sm:gap-3">
+            {[
+              { icon: Home, label: 'Housing', color: 'text-rose-500' },
+              { icon: Wheat, label: 'Food', color: 'text-amber-500' },
+              { icon: Droplet, label: 'Water', color: 'text-teal-500' },
+              { icon: Zap, label: 'Energy', color: 'text-purple-500' },
+            ].map(({ icon: Icon, label, color }) => (
+              <div key={label} className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-1 shadow-sm sm:gap-2 sm:px-4 sm:py-2">
+                <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} />
+                <span className="text-[13px] font-semibold text-[var(--foreground)] sm:text-base">{label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="font-body-serif mx-auto mb-6 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)] sm:text-lg">
+            Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={toTour}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 py-3 text-base font-bold text-[var(--background)] shadow-lg transition-opacity hover:opacity-90"
+            >
+              <Play className="h-5 w-5" />
+              Take the campus tour
+            </button>
+            <Link
+              href="/exodology/start"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/60 px-6 py-3 text-base font-bold text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+            >
+              <Sparkles className="h-5 w-5" />
+              Find My Path
+            </Link>
           </div>
         </div>
+      </section>
 
-        {/* 1 to N. The stops: a real page of the site, and its label */}
-        {stops.map((stop, n) => {
-          const i = n + 1
-          const Icon = stop.icon
-          const last = i === count - 1
-          return (
-            <div
-              key={stop.chapter}
-              ref={sceneRef(i)}
-              className="invisible absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 pb-[4.75rem] pt-[7.5rem] sm:gap-4 sm:px-8 sm:pt-[8rem] lg:flex-row lg:gap-12 lg:px-12 lg:pb-14 lg:pt-28"
-              aria-hidden={active !== i}
+      {/* The campus tour: a carousel of real pages */}
+      <section
+        id="campus-tour"
+        aria-roledescription="carousel"
+        aria-label="Exodology campus tour"
+        className={`relative scroll-mt-16 px-4 pb-16 pt-6 sm:px-8 sm:pb-20 ${playing ? '' : 'exo-tour-paused'}`}
+        onMouseEnter={() => setHeld(true)}
+        onMouseLeave={() => setHeld(false)}
+        onFocusCapture={() => setHeld(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false)
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight') { event.preventDefault(); go(index + 1) }
+          if (event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1) }
+        }}
+      >
+        <div className="mx-auto mb-6 max-w-6xl text-center sm:mb-8">
+          <div className="mb-2 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-[var(--muted-foreground)]">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-500" aria-hidden="true" />
+            Campus tour
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-purple-500" aria-hidden="true" />
+          </div>
+          <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+            The classroom is{' '}
+            <em
+              className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text pr-1 font-normal italic text-transparent"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              <div
-                ref={windowRef(i)}
-                className="relative isolate flex min-h-0 w-full max-w-[34rem] flex-1 flex-col justify-center opacity-0 will-change-transform [@media(max-height:540px)]:hidden lg:order-2 lg:block lg:max-h-none lg:max-w-[46rem] lg:flex-1 sm:max-h-[36rem]"
-              >
+              the whole site
+            </em>
+          </h2>
+        </div>
+
+        <div
+          className="mx-auto max-w-6xl"
+          onTouchStart={(event) => {
+            const t = event.touches[0]
+            touchStart.current = { x: t.clientX, y: t.clientY }
+            setHeld(true)
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStart.current
+            touchStart.current = null
+            const t = event.changedTouches[0]
+            if (start && t) {
+              const dx = t.clientX - start.x
+              const dy = t.clientY - start.y
+              if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(index + (dx < 0 ? 1 : -1))
+            }
+            setHeld(false)
+          }}
+        >
+          {/* Every slide sits in the same grid cell, so the height never jumps between stops */}
+          <div className="grid" aria-live={playing ? 'off' : 'polite'}>
+            {stops.map((s, i) => {
+              const Icon = s.icon
+              const on = i === index
+              return (
                 <div
-                  className="pointer-events-none absolute -inset-10 -z-10"
-                  aria-hidden="true"
-                  style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${stop.hex} 26%, transparent), transparent)` }}
-                />
-                {stop.window}
-              </div>
-
-              <div ref={captionRef(i)} className="w-full max-w-[34rem] flex-none opacity-0 will-change-transform lg:order-1 lg:w-[24rem] lg:max-w-none">
-                <article
-                  className="relative overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/92 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]"
-                  style={{ boxShadow: `0 24px 60px -24px rgba(0,0,0,0.45), inset 0 1px 0 color-mix(in srgb, ${stop.hex} 18%, transparent)` }}
+                  key={s.chapter}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${count}: ${s.chapter}`}
+                  aria-hidden={!on}
+                  inert={!on}
+                  className={`flex flex-col items-center gap-4 [grid-area:1/1] lg:flex-row lg:items-center lg:gap-12 ${reduced ? '' : 'transition-[opacity,transform] duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  style={reduced ? undefined : { transform: on ? 'translate3d(0,0,0)' : 'translate3d(0,6px,0)' }}
                 >
-                  {/* The stop's colour, as a bar along the top */}
-                  <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${stop.hex}, color-mix(in srgb, ${stop.hex} 15%, transparent))` }} aria-hidden="true" />
-                  {/* The stop number, large and faint, behind the words */}
-                  <span
-                    className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.07]"
-                    style={{ color: stop.hex, fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(5rem, 14vw, 8.5rem)' }}
-                    aria-hidden="true"
+                  <div className="relative isolate flex h-[min(46svh,26rem)] w-full max-w-[34rem] flex-col justify-center lg:order-2 lg:h-auto lg:max-w-none lg:flex-1">
+                    <div
+                      className="pointer-events-none absolute -inset-10 -z-10"
+                      aria-hidden="true"
+                      style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${s.hex} 24%, transparent), transparent)` }}
+                    />
+                    {s.window}
+                  </div>
+
+                  <article
+                    className="relative w-full max-w-[34rem] overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/92 lg:order-1 lg:w-[24rem] lg:flex-none"
+                    style={{ boxShadow: `0 24px 60px -24px rgba(0,0,0,0.45), inset 0 1px 0 color-mix(in srgb, ${s.hex} 18%, transparent)` }}
                   >
-                    {String(i).padStart(2, '0')}
-                  </span>
-
-                  <div className="relative p-4 sm:p-6">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="flex h-8 w-8 flex-none items-center justify-center rounded-xl sm:h-9 sm:w-9"
-                        style={{ background: `color-mix(in srgb, ${stop.hex} 15%, transparent)`, color: stop.hex }}
-                      >
-                        <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
-                      </span>
-                      <div className="min-w-0 leading-tight">
-                        <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-                          Stop {String(i).padStart(2, '0')} of {String(stops.length).padStart(2, '0')}
-                        </div>
-                        <div className="truncate text-sm font-bold text-[var(--foreground)]">{stop.chapter}</div>
-                      </div>
-                    </div>
-
-                    <h2
-                      className="mt-3 font-black tracking-tight text-[var(--foreground)] sm:mt-4"
-                      style={{ fontSize: 'clamp(1.45rem, 5.6vw, 2.6rem)', lineHeight: 1.06 }}
+                    <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 15%, transparent))` }} aria-hidden="true" />
+                    <span
+                      className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.07]"
+                      style={{ color: s.hex, fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(5rem, 14vw, 8.5rem)' }}
+                      aria-hidden="true"
                     >
-                      {stop.lead}{' '}
-                      <em className={`font-normal italic ${stop.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stop.accent}</em>
-                    </h2>
-
-                    <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] [@media(max-height:700px)]:line-clamp-3 sm:mt-3 sm:text-base sm:leading-7">
-                      {stop.note}
-                    </p>
-
-                    <div className="mt-3 flex items-center justify-between gap-3 sm:mt-5">
-                      <Link
-                        href={stop.href}
-                        className="no-min-size inline-flex min-w-0 items-center gap-2 rounded-full py-2 pl-4 pr-3 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5"
-                        style={{ background: stop.deep }}
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div className="relative p-4 sm:p-6">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="flex h-8 w-8 flex-none items-center justify-center rounded-xl sm:h-9 sm:w-9"
+                          style={{ background: `color-mix(in srgb, ${s.hex} 15%, transparent)`, color: s.hex }}
+                        >
+                          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                        </span>
+                        <div className="min-w-0 leading-tight">
+                          <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+                            Stop {String(i + 1).padStart(2, '0')} of {String(count).padStart(2, '0')}
+                          </div>
+                          <div className="truncate text-sm font-bold text-[var(--foreground)]">{s.chapter}</div>
+                        </div>
+                      </div>
+                      <h3
+                        className="mt-3 font-black tracking-tight text-[var(--foreground)] sm:mt-4"
+                        style={{ fontSize: 'clamp(1.45rem, 5.6vw, 2.6rem)', lineHeight: 1.06 }}
                       >
-                        <span className="truncate">{stop.linkLabel}</span>
+                        {s.lead}{' '}
+                        <em className={`font-normal italic ${s.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{s.accent}</em>
+                      </h3>
+                      <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] sm:mt-3 sm:text-base sm:leading-7">{s.note}</p>
+                      <Link
+                        href={s.href}
+                        className="no-min-size mt-4 inline-flex max-w-full items-center gap-2 rounded-full py-2 pl-4 pr-3 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 sm:mt-5"
+                        style={{ background: s.deep }}
+                      >
+                        <span className="truncate">{s.linkLabel}</span>
                         <ArrowRight className="h-4 w-4 flex-none" />
                       </Link>
-                      <button
-                        type="button"
-                        onClick={() => (last ? skip() : jump(i + 1))}
-                        className="no-min-size inline-flex flex-none items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)]/80 py-2 pl-3.5 pr-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
-                      >
-                        {last ? 'Finish' : 'Next'} <ChevronRight className="h-4 w-4" />
-                      </button>
                     </div>
-                  </div>
-                </article>
-              </div>
-            </div>
-          )
-        })}
+                  </article>
+                </div>
+              )
+            })}
+          </div>
 
-        {/* Title line, counter and skip, once the walk has started */}
-        <div ref={chrome} className="pointer-events-none invisible absolute inset-0 opacity-0">
-          <div className="mx-auto mt-[4.75rem] flex w-fit items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)]/70 py-1.5 pl-4 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] backdrop-blur-md sm:mt-[5.25rem] sm:gap-4 sm:text-xs sm:tracking-[0.22em]">
-            <span>Campus tour</span>
-            <span aria-hidden="true" className="opacity-50">·</span>
-            <span className="tabular-nums"><span ref={counter}>01</span> / {String(stops.length).padStart(2, '0')}</span>
-            <button type="button" onClick={skip} aria-label="Skip the tour" className="no-min-size pointer-events-auto ml-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-[var(--foreground)] backdrop-blur sm:px-3 sm:text-xs">
-              <span className="sm:hidden">Skip</span><span className="hidden sm:inline">Skip the tour</span>
+          {/* Controls: back, a dot for each stop (the current one fills while it plays), pause, next */}
+          <div className="mt-6 flex items-center justify-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => go(index - 1)}
+              aria-label="Previous stop"
+              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-2.5">
+              {stops.map((s, i) => (
+                <button
+                  key={s.chapter}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Go to stop ${i + 1}: ${s.chapter}`}
+                  aria-current={i === index ? 'step' : undefined}
+                  className={`no-min-size relative h-2 overflow-hidden rounded-full transition-all duration-300 ${i === index ? 'w-8 bg-[var(--muted-foreground)]/25' : 'w-2 bg-[var(--muted-foreground)]/35 hover:bg-[var(--muted-foreground)]/70'}`}
+                >
+                  {i === index && (
+                    <span
+                      key={`${index}-${round}`}
+                      className={`absolute inset-0 rounded-full ${playing ? 'exo-tour-fill' : ''}`}
+                      style={{ background: stop.hex, transform: playing ? undefined : 'scaleX(1)' }}
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+            {!reduced && <button
+              type="button"
+              onClick={() => setStopped((v) => !v)}
+              aria-label={stopped ? 'Play the tour' : 'Pause the tour'}
+              aria-pressed={stopped}
+              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+            >
+              {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>}
+            <button
+              type="button"
+              onClick={() => go(index + 1)}
+              aria-label="Next stop"
+              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+            >
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
-          <nav aria-label="Tour stops" className="pointer-events-auto absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-2.5 lg:flex">
-            {stops.map((stop, n) => (
-              <button
-                key={stop.chapter}
-                type="button"
-                onClick={() => jump(n + 1)}
-                aria-label={`Go to ${stop.chapter}`}
-                aria-current={n + 1 === active ? 'step' : undefined}
-                className={`no-min-size h-2 rounded-full transition-all duration-300 ${n + 1 === active ? 'w-6 bg-teal-500' : 'w-2 bg-[var(--muted-foreground)]/40 hover:bg-[var(--muted-foreground)]/80'}`}
-              />
-            ))}
-          </nav>
         </div>
-
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-5 sm:px-10">
-          <div className="mx-auto h-px w-full max-w-3xl bg-[var(--border)]">
-            <div ref={bar} className="h-px origin-left bg-teal-500" style={{ transform: 'scaleX(0)' }} />
-          </div>
-        </div>
-
-        <div ref={hint} className="pointer-events-none absolute bottom-9 left-1/2 flex [@media(max-height:760px)]:hidden -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--background)]/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--foreground)] backdrop-blur-md">
-          Scroll to walk the campus <ChevronDown className="h-3.5 w-3.5" />
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
