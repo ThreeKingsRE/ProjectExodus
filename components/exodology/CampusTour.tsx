@@ -53,14 +53,14 @@ function useReducedMotion() {
 
 function Frame({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <div className="max-h-full w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+    <div className="flex h-full w-full flex-col overflow-hidden">
       <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-teal-400/80" />
         <span className="ml-3 truncate text-[11px] font-semibold text-[var(--muted-foreground)]">{label}</span>
       </div>
-      <div className="p-4 sm:p-5">{children}</div>
+      <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">{children}</div>
     </div>
   )
 }
@@ -72,7 +72,7 @@ function Frame({ label, children }: { label: string; children?: ReactNode }) {
  */
 function Shot({ src, path, alt }: { src: string; path: string; alt: string }) {
   return (
-    <div className="flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl lg:flex-none">
+    <div className="flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden">
       <div className="flex flex-none items-center gap-1.5 border-b border-[var(--border)] px-3 py-2 sm:px-4">
         <span className="h-2.5 w-2.5 flex-none rounded-full bg-rose-400/80" />
         <span className="h-2.5 w-2.5 flex-none rounded-full bg-amber-400/80" />
@@ -340,55 +340,48 @@ export default function CampusTour() {
               const Icon = s.icon
               const on = i === index
               return (
-                <div
+                <article
                   key={s.chapter}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${count}: ${s.chapter}`}
                   aria-hidden={!on}
                   inert={!on}
-                  className={`flex min-w-0 flex-col items-center gap-4 [grid-area:1/1] lg:flex-row lg:items-center lg:gap-12 ${reduced ? '' : 'transition-[opacity,transform] duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-                  style={reduced ? undefined : { transform: on ? 'translate3d(0,0,0)' : 'translate3d(0,6px,0)' }}
+                  className={`relative mx-auto flex w-full min-w-0 max-w-[34rem] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-sm [grid-area:1/1] lg:max-w-none lg:flex-row ${reduced ? '' : 'transition-[opacity,transform] duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  style={{ boxShadow: '0 20px 50px -30px rgba(0,0,0,0.5)', ...(reduced ? {} : { transform: on ? 'translate3d(0,0,0)' : 'translate3d(0,6px,0)' }) }}
                 >
-                  <div className="relative isolate flex h-[min(46svh,26rem)] w-full max-w-[34rem] flex-col justify-center lg:order-2 lg:h-auto lg:max-w-none lg:flex-1">
-                    <div
-                      className="pointer-events-none absolute -inset-10 -z-10"
-                      aria-hidden="true"
-                      style={{ background: `radial-gradient(closest-side, color-mix(in srgb, ${s.hex} 24%, transparent), transparent)` }}
-                    />
+                  {/* One card: the stop's colour along the top, the words, then the page itself */}
+                  <div className="absolute inset-x-0 top-0 z-10 h-0.5" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 10%, transparent))` }} aria-hidden="true" />
+                  <div className="relative flex flex-none flex-col justify-center p-4 sm:p-6 lg:w-[22rem] lg:p-8">
+                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
+                      <Icon className={`h-3.5 w-3.5 flex-none ${s.tone}`} />
+                      <span className="truncate">{s.chapter}</span>
+                      <span className="ml-auto flex-none tabular-nums">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+                    </div>
+                    <h3
+                      className="mt-3 font-semibold tracking-tight text-[var(--foreground)]"
+                      style={{ fontSize: 'clamp(1.35rem, 4.8vw, 2.1rem)', lineHeight: 1.1 }}
+                    >
+                      {s.lead}{' '}
+                      <em className={`font-normal italic ${s.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{s.accent}</em>
+                    </h3>
+                    <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] sm:mt-3 sm:leading-7">{s.note}</p>
+                    <Link
+                      href={s.href}
+                      className="no-min-size mt-4 inline-flex h-10 max-w-full items-center gap-2 self-start rounded-lg px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:mt-5"
+                      style={{ background: s.deep }}
+                    >
+                      <span className="truncate">{s.linkLabel}</span>
+                      <ArrowRight className="h-4 w-4 flex-none" />
+                    </Link>
+                  </div>
+                  <div
+                    className="relative flex h-[min(38svh,22rem)] min-w-0 flex-col border-t border-[var(--border)] lg:h-auto lg:flex-1 lg:border-l lg:border-t-0"
+                    style={{ background: `color-mix(in srgb, ${s.hex} 6%, var(--card))` }}
+                  >
                     {s.window}
                   </div>
-
-                  <article
-                    className="relative w-full max-w-[34rem] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-sm lg:order-1 lg:w-[23rem] lg:flex-none"
-                    style={{ boxShadow: '0 16px 40px -28px rgba(0,0,0,0.45)' }}
-                  >
-                    <div className="h-0.5 w-full" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 10%, transparent))` }} aria-hidden="true" />
-                    <div className="relative p-4 sm:p-6">
-                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-                        <Icon className={`h-3.5 w-3.5 flex-none ${s.tone}`} />
-                        <span className="truncate">{s.chapter}</span>
-                        <span className="ml-auto flex-none tabular-nums">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
-                      </div>
-                      <h3
-                        className="mt-3 font-semibold tracking-tight text-[var(--foreground)]"
-                        style={{ fontSize: 'clamp(1.4rem, 5vw, 2.2rem)', lineHeight: 1.1 }}
-                      >
-                        {s.lead}{' '}
-                        <em className={`font-normal italic ${s.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{s.accent}</em>
-                      </h3>
-                      <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] sm:mt-3 sm:leading-7">{s.note}</p>
-                      <Link
-                        href={s.href}
-                        className="no-min-size mt-4 inline-flex h-10 max-w-full items-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:mt-5"
-                        style={{ background: s.deep }}
-                      >
-                        <span className="truncate">{s.linkLabel}</span>
-                        <ArrowRight className="h-4 w-4 flex-none" />
-                      </Link>
-                    </div>
-                  </article>
-                </div>
+                </article>
               )
             })}
           </div>
