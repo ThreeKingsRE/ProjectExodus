@@ -2830,14 +2830,14 @@ body[data-menu-open] .sage-fab { display: none; }
    --exo-*-d for large display words (headline gradients)
    ------------------------------------------------------------------ */
 .exo-classroom {
-  --exo-gold: color-mix(in oklab, #d97706 45%, var(--foreground));
-  --exo-teal: color-mix(in oklab, #0d9488 45%, var(--foreground));
-  --exo-violet: color-mix(in oklab, #9333ea 45%, var(--foreground));
-  --exo-rose: color-mix(in oklab, #e11d48 45%, var(--foreground));
-  --exo-blue: color-mix(in oklab, #2563eb 45%, var(--foreground));
-  --exo-gold-d: color-mix(in oklab, #f59e0b 60%, var(--foreground));
-  --exo-teal-d: color-mix(in oklab, #14b8a6 60%, var(--foreground));
-  --exo-violet-d: color-mix(in oklab, #a855f7 60%, var(--foreground));
+  --exo-gold: color-mix(in oklab, #ea580c 50%, var(--foreground));
+  --exo-teal: color-mix(in oklab, #0d9488 50%, var(--foreground));
+  --exo-violet: color-mix(in oklab, #9333ea 50%, var(--foreground));
+  --exo-rose: color-mix(in oklab, #e11d48 50%, var(--foreground));
+  --exo-blue: color-mix(in oklab, #2563eb 50%, var(--foreground));
+  --exo-gold-d: color-mix(in oklab, #f97316 62%, var(--foreground));
+  --exo-teal-d: color-mix(in oklab, #14b8a6 62%, var(--foreground));
+  --exo-violet-d: color-mix(in oklab, #a855f7 62%, var(--foreground));
 }
 @supports (color: oklch(from red l c h)) {
   .exo-classroom {
@@ -2858,6 +2858,7 @@ body[data-menu-open] .sage-fab { display: none; }
 .exo-classroom .exo-ink-blue { color: var(--exo-blue); }
 .exo-classroom .exo-ink-gradient {
   background-image: linear-gradient(90deg, var(--exo-gold-d), var(--exo-teal-d) 50%, var(--exo-violet-d));
+  background-image: linear-gradient(90deg in oklch, var(--exo-gold-d), var(--exo-teal-d) 50%, var(--exo-violet-d));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
