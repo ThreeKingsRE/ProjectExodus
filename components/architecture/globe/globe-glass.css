@@ -1,0 +1,98 @@
+/* Architecture globe landing: hazy glass panels with a bright top edge, after the Stystat
+   video room and My Career glass. Scoped to .ag so nothing else on the site changes.
+   The globe sits in dark space in both themes, so the glass is always light-on-dark; the
+   day theme warms the glass, the night theme cools it. */
+
+.ag {
+  --ag-gold: #d4a54a;
+  --ag-ln: rgba(255, 255, 255, .14);
+  --ag-hi: rgba(255, 255, 255, .30);
+  --ag-blur: blur(16px) saturate(160%);
+  --ag-top: rgba(255, 238, 210, .13);
+  --ag-bot: rgba(255, 238, 210, .035);
+  --ag-text: rgba(255, 255, 255, .92);
+  --ag-dim: rgba(255, 255, 255, .58);
+  --ag-faint: rgba(255, 255, 255, .38);
+}
+.ag[data-tone='night'] {
+  --ag-top: rgba(196, 214, 255, .12);
+  --ag-bot: rgba(196, 214, 255, .03);
+}
+
+/* hazy glass panel */
+.ag .ag-panel {
+  background: linear-gradient(180deg, var(--ag-top) 0%, var(--ag-bot) 100%), rgba(8, 10, 14, .38);
+  -webkit-backdrop-filter: var(--ag-blur); backdrop-filter: var(--ag-blur);
+  border: 1px solid var(--ag-ln);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 var(--ag-hi), inset 0 -1px 0 rgba(0, 0, 0, .25), 0 18px 40px -18px rgba(0, 0, 0, .7);
+  color: var(--ag-text);
+}
+.ag .ag-panel-sm { border-radius: 14px; }
+
+/* glass pill button */
+.ag .ag-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+  min-height: 2.25rem; padding: 0 .9rem; border-radius: 999px;
+  font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ag-text);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05)), rgba(8, 10, 14, .35);
+  -webkit-backdrop-filter: var(--ag-blur); backdrop-filter: var(--ag-blur);
+  border: 1px solid var(--ag-ln);
+  box-shadow: inset 0 1px 0 var(--ag-hi), 0 8px 20px -12px rgba(0, 0, 0, .7);
+  transition: background .15s, box-shadow .15s, transform .08s;
+}
+.ag .ag-btn:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .08)), rgba(8, 10, 14, .35); }
+.ag .ag-btn:active { transform: scale(.96); }
+/* gold, glowing: the "on" state */
+.ag .ag-btn.on, .ag .ag-btn[aria-pressed='true'] {
+  color: #1a1206;
+  border-color: rgba(255, 226, 160, .8);
+  background: linear-gradient(160deg, #f1cf86 0%, var(--ag-gold) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 0 22px -6px var(--ag-gold);
+}
+
+/* small glass chip (hints, tags) */
+.ag .ag-chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .3rem .7rem; border-radius: 999px;
+  font-size: .625rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255, 226, 170, .95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)), rgba(8, 10, 14, .4);
+  -webkit-backdrop-filter: var(--ag-blur); backdrop-filter: var(--ag-blur);
+  border: 1px solid var(--ag-ln);
+  box-shadow: inset 0 1px 0 var(--ag-hi);
+}
+
+/* era-tinted tag: set --c on the element */
+.ag .ag-tint {
+  --c: var(--ag-gold);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, transparent) 0%, color-mix(in srgb, var(--c) 8%, transparent) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  color: color-mix(in srgb, var(--c) 55%, #fff);
+}
+button.ag-tint { transition: background .12s, box-shadow .12s, transform .08s; }
+.ag button.ag-tint:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 16px -6px var(--c); }
+.ag button.ag-tint:active { transform: scale(.97); }
+
+/* a recessed glass groove (the era bar and the slider track sit in these) */
+.ag .ag-groove {
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+/* thin divider inside panels */
+.ag .ag-rule { height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); }
+
+/* scroll areas inside glass panels */
+.ag .ag-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+
+/* phones and older browsers without backdrop blur: a little more solid so text stays readable */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .ag .ag-panel, .ag .ag-btn, .ag .ag-chip { background-color: rgba(12, 14, 18, .86); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ag .ag-panel, .ag .ag-btn, .ag .ag-chip { background-color: rgba(12, 14, 18, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useCallback, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef, useSyncExternalStore, useDeferredValue } from 'react'
 import dynamic from 'next/dynamic'
 import GlobeTimeline from './GlobeTimeline'
 import MobileGlobeFallback from './MobileGlobeFallback'
@@ -8,6 +8,7 @@ import { PeriodDetailPanel } from './PeriodDetailPanel'
 import { ConnectionInfoPanel } from './ConnectionInfoPanel'
 import { RegionArchitecturePanel } from './RegionArchitecturePanel'
 import { useTimeTheme } from '@/components/providers/TimeThemeProvider'
+import './globe-glass.css'
 import { ARCHITECTURAL_PERIODS, type PeriodDefinition } from '@/data/architecture/periods'
 import {
   formatYear,
@@ -186,8 +187,19 @@ export default function GlobeLanding() {
     return () => clearTimeout(fallback)
   }, [])
 
+  // The slider and its labels follow the finger right away; the globe redraws with the "deferred"
+  // year, so a fast drag never queues up a backlog of globe updates. While the slider is moving the
+  // arcs switch instantly; 250ms after it stops they go back to growing in gently.
+  const globeYear = useDeferredValue(timelineYear)
+  const [scrubbing, setScrubbing] = useState(false)
+  const scrubTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (scrubTimerRef.current) clearTimeout(scrubTimerRef.current) }, [])
+
   const handleTimelineChange = useCallback((year: number) => {
     setTimelineYear(year)
+    setScrubbing(true)
+    if (scrubTimerRef.current) clearTimeout(scrubTimerRef.current)
+    scrubTimerRef.current = setTimeout(() => setScrubbing(false), 250)
     setShowHints(false)
     // Clear period selection when manually sliding
     if (selectedPeriod) setSelectedPeriod(null)
@@ -238,7 +250,8 @@ export default function GlobeLanding() {
           the address bar grows and shrinks while scrolling; 100vh/bottom:0 made the globe resize (and redraw)
           on every scroll and left extra dead scroll before the page content arrived. */}
       <div
-        className="fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] sm:top-[calc(5rem+env(safe-area-inset-top))] h-[calc(100svh-4rem-env(safe-area-inset-top))] sm:h-[calc(100svh-5rem-env(safe-area-inset-top))] overflow-hidden"
+        data-tone={isDay ? 'day' : 'night'}
+        className="ag fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] sm:top-[calc(5rem+env(safe-area-inset-top))] h-[calc(100svh-4rem-env(safe-area-inset-top))] sm:h-[calc(100svh-5rem-env(safe-area-inset-top))] overflow-hidden"
         style={{ zIndex: 11, touchAction: 'pan-y' }}
         aria-label="Interactive Architecture Globe"
         aria-roledescription="3D globe visualization"
@@ -252,20 +265,21 @@ export default function GlobeLanding() {
         >
           {flatMap === null ? null : flatMap ? (
             <MobileGlobeFallback
-              currentYear={timelineYear}
+              currentYear={globeYear}
               selectedPeriod={selectedPeriod}
               onRegionClick={(region) => setSelectedRegion((prev) => (prev === region ? null : region))}
             />
           ) : (
             <ArchitectureGlobe
-              currentYear={timelineYear}
+              currentYear={globeYear}
+              scrubbing={scrubbing}
               isDayTheme={isDay}
               onReady={handleGlobeReady}
               selectedPeriod={selectedPeriod}
               onPointClick={handlePointClick}
               showArcs={showArcs}
               sphereOnly={phone}
-              insetTop={phone ? (short ? 8 : 64) : 24}
+              insetTop={phone ? (short ? 8 : 80) : 24}
               insetBottom={timelineHeight}
             />
           )}
@@ -280,10 +294,7 @@ export default function GlobeLanding() {
               transition: 'opacity 1s ease-out',
             }}
           >
-            <div
-              className="flex flex-col items-center gap-2 px-5 py-3 rounded-xl backdrop-blur-sm"
-              style={{ background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(212,165,74,0.2)' }}
-            >
+            <div className="ag-panel flex flex-col items-center gap-2 px-5 py-3">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.8)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M8 12h8M12 8l4 4-4 4" />
                 <path d="M16 12H8M12 16l-4-4 4-4" opacity="0.4" />
@@ -305,7 +316,7 @@ export default function GlobeLanding() {
 
         {/* ── Top left: Title + period (or detail panel when selected) ── */}
         <div
-          className={`absolute top-3 left-3 md:top-6 md:left-6 z-10 md:max-w-none! ${selectedPeriod ? 'right-3 md:right-auto' : 'max-w-[52vw]!'}`}
+          className={`absolute top-3 left-3 md:top-6 md:left-6 z-10 md:max-w-none! ${selectedPeriod ? 'right-3 md:right-auto' : 'max-w-[46vw]!'}`}
           style={fadeIn(0.1)}
         >
           {selectedPeriod ? (
@@ -315,17 +326,17 @@ export default function GlobeLanding() {
               onNavigate={handleNavigateToPeriod}
             />
           ) : (
-            <div className="pointer-events-none">
+            <div className="ag-panel pointer-events-none px-3.5 py-2.5 md:px-5 md:py-4">
               <h1
-                className="text-2xl md:text-4xl lg:text-5xl font-light tracking-tight"
-                style={{ color: 'rgba(255,255,255,0.85)' }}
+                className="text-xl md:text-3xl lg:text-4xl font-light tracking-tight leading-none"
+                style={{ color: 'var(--ag-text)' }}
               >
                 Architecture
               </h1>
               <p
-                className="text-xs md:text-sm font-medium mt-1.5"
+                className="text-[11px] md:text-sm font-medium mt-1.5 md:mt-2 leading-snug"
                 style={{
-                  color: 'rgba(212,165,74,0.85)',
+                  color: '#ecc77c',
                   opacity: currentPeriod ? 1 : 0,
                   transition: 'opacity 0.6s ease-out',
                 }}
@@ -354,78 +365,56 @@ export default function GlobeLanding() {
             className={`absolute top-3 right-3 md:top-6 md:right-6 z-10 text-right ${selectedPeriod ? 'hidden md:block' : ''}`}
             style={fadeIn(0.25)}
           >
-            {/* View toggle button */}
-            <button
-              onClick={() => {
-                setShowArcs(prev => !prev)
-                setSelectedRegion(null)
-              }}
-              className="mb-2 md:mb-3 px-3 py-2 md:py-1.5 rounded-full text-[10px] font-medium tracking-wider uppercase transition-all pointer-events-auto"
-              style={{
-                background: showArcs ? 'rgba(212,165,74,0.15)' : 'rgba(212,165,74,0.3)',
-                border: '1px solid rgba(212,165,74,0.3)',
-                color: showArcs ? 'rgba(212,165,74,0.8)' : 'rgba(212,165,74,1)',
-                backdropFilter: 'blur(8px)',
-              }}
-              title={showArcs ? 'Switch to Regions view — hide arcs and click regions to explore' : 'Switch to Connections view — show influence arcs'}
-            >
-              {showArcs ? (
-                <span className="flex items-center gap-1.5">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="10" />
+            <div className="ag-panel ag-panel-sm p-1.5 md:p-2.5 flex flex-col items-end gap-1.5 md:gap-2">
+              {/* View switch: connection arcs, or regions to tap */}
+              <div className="ag-groove flex gap-1 p-0.5 rounded-full" role="group" aria-label="Globe view">
+                <button
+                  type="button"
+                  onClick={() => { setShowArcs(true); setSelectedRegion(null) }}
+                  aria-pressed={showArcs}
+                  className="ag-btn"
+                  style={{ minHeight: '2rem', padding: '0 .75rem', backdropFilter: 'none', WebkitBackdropFilter: 'none' }}
+                  title="Show influence arcs between regions"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M4 18c3-9 13-9 16 0" />
+                  </svg>
+                  Arcs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShowArcs(false); setSelectedRegion(null) }}
+                  aria-pressed={!showArcs}
+                  className="ag-btn"
+                  style={{ minHeight: '2rem', padding: '0 .75rem', backdropFilter: 'none', WebkitBackdropFilter: 'none' }}
+                  title="Hide arcs and tap a region to explore its buildings"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
                     <circle cx="12" cy="12" r="3" />
                   </svg>
-                  Regions View
-                </span>
-              ) : (
-                <span className="flex items-center gap-1.5">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                  Connections View
-                </span>
-              )}
-            </button>
+                  Regions
+                </button>
+              </div>
 
-            <div className="pointer-events-none">
-              <div className="flex flex-col items-end gap-1">
+              <div className="pointer-events-none flex items-baseline justify-end gap-3 px-1.5 pb-0.5">
                 {showArcs && (
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="text-[10px] md:text-[11px] font-medium tracking-widest uppercase"
-                      style={{ color: 'rgba(255,255,255,0.35)' }}
-                    >
-                      Connections
-                    </span>
-                    <span
-                      className="text-base md:text-lg font-light tabular-nums min-w-[2ch]"
-                      style={{ color: 'rgba(212,165,74,0.85)' }}
-                    >
-                      {arcCount}
-                    </span>
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-base md:text-lg font-light tabular-nums" style={{ color: '#ecc77c' }}>{arcCount}</span>
+                    <span className="text-[9px] md:text-[10px] font-semibold tracking-widest uppercase" style={{ color: 'var(--ag-faint)' }}>Links</span>
                   </div>
                 )}
-                <div className="flex items-center gap-2">
-                  <span
-                    className="text-[10px] md:text-[11px] font-medium tracking-widest uppercase"
-                    style={{ color: 'rgba(255,255,255,0.35)' }}
-                  >
-                    Regions
-                  </span>
-                  <span
-                    className="text-base md:text-lg font-light tabular-nums min-w-[2ch]"
-                    style={{ color: 'rgba(212,165,74,0.85)' }}
-                  >
-                    {regionCount}
-                  </span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-base md:text-lg font-light tabular-nums" style={{ color: '#ecc77c' }}>{regionCount}</span>
+                  <span className="text-[9px] md:text-[10px] font-semibold tracking-widest uppercase" style={{ color: 'var(--ag-faint)' }}>Regions</span>
                 </div>
               </div>
               <p
-                className="text-[10px] md:text-[11px] mt-2 max-w-[200px] leading-relaxed hidden sm:block"
-                style={{ color: 'rgba(255,255,255,0.28)' }}
+                className="pointer-events-none text-[11px] max-w-[210px] leading-relaxed hidden md:block text-right px-1.5 pb-0.5"
+                style={{ color: 'var(--ag-dim)' }}
               >
                 {!showArcs
-                  ? 'Click any region to explore its architectural heritage and the real buildings that connected civilizations.'
+                  ? 'Tap any region to explore its architectural heritage and the real buildings that connected civilizations.'
                   : selectedPeriod
                     ? 'Showing connections for this period only.'
                     : 'Arcs show how building knowledge spread between civilizations.'}
@@ -451,14 +440,7 @@ export default function GlobeLanding() {
                 transition: 'opacity 1s ease-out',
               }}
             >
-              <span
-                className="text-[10px] font-medium tracking-[0.12em] uppercase px-3 py-1 rounded-full backdrop-blur-sm border"
-                style={{
-                  color: 'rgba(212,165,74,0.8)',
-                  background: 'rgba(0,0,0,0.4)',
-                  border: '1px solid rgba(212,165,74,0.15)',
-                }}
-              >
+              <span className="ag-chip">
                 {phone ? 'Slide through time · tap the period name for details' : 'Slide to reveal connections through time'}
               </span>
             </div>

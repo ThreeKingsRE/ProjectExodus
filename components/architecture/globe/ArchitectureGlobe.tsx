@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useEffect, useMemo } from 'react'
+import { memo, useRef, useState, useEffect, useMemo, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import {
   getArcsForYear,
@@ -35,6 +35,8 @@ interface ArchitectureGlobeProps {
   insetTop?: number
   /** Pixels at the bottom of the canvas covered by the timeline */
   insetBottom?: number
+  /** True while the timeline slider is being dragged: arcs and dots switch instantly instead of animating */
+  scrubbing?: boolean
 }
 
 interface GeoJSONFeature {
@@ -74,10 +76,31 @@ function idleAltitudeFor(width: number, height: number, insetTop: number, insetB
 }
 
 // ---------------------------------------------------------------------------
+// Layer accessors. Kept outside the component so they never change between renders: globe.gl
+// rebuilds a whole layer (all 250 country outlines, every arc) whenever an accessor function is
+// new, which is what made the timeline slider stutter.
+// ---------------------------------------------------------------------------
+
+const arcStartLat = (d: any) => d.fromLat
+const arcStartLng = (d: any) => d.fromLng
+const arcEndLat = (d: any) => d.toLat
+const arcEndLng = (d: any) => d.toLng
+const arcColor = (d: any) => d.eraColor
+const arcAltitude = (d: any) => d.eraAltitude
+const pointLat = (d: any) => d.lat
+const pointLng = (d: any) => d.lng
+const pointColor = (d: any) => (d.isBuilding ? '#FFFFFF' : '#D4A54A')
+const pointAltitude = (d: any) => (d.isBuilding ? 0.015 : 0.01)
+const pointLabel = (d: any) => d.name
+const clearColor = () => 'rgba(0,0,0,0)'
+// Golden polygon borders — subtle, cinematic
+const polygonStrokeColor = () => 'rgba(212, 165, 74, 0.3)'
+
+// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
 
-export default function ArchitectureGlobe({
+function ArchitectureGlobe({
   currentYear,
   isDayTheme,
   onReady,
@@ -87,6 +110,7 @@ export default function ArchitectureGlobe({
   sphereOnly = false,
   insetTop = 0,
   insetBottom = 0,
+  scrubbing = false,
 }: ArchitectureGlobeProps) {
   const globeRef = useRef<any>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -355,12 +379,14 @@ export default function ArchitectureGlobe({
     return getBuildingPointsForPeriod(selectedPeriod.id)
   }, [selectedPeriod])
 
-  // Merge region points + building points into a single points array
+  // Merge region points + building points into a single points array. The same dot keeps the same
+  // object from one year to the next, so moving the slider updates dots in place instead of
+  // deleting and redrawing every one of them.
+  const pointCacheRef = useRef(new Map<string, any>())
   const allPoints = useMemo(() => {
-    if (!selectedPeriod) return pointsData
-    // Region points (larger, gold) + building points (smaller, white)
-    return [
+    const merged: any[] = !selectedPeriod ? pointsData : [
       ...pointsData,
+      // Region points (larger, gold) + building points (smaller, white)
       ...buildingPointsData.map(b => ({
         lat: b.lat,
         lng: b.lng,
@@ -370,10 +396,35 @@ export default function ArchitectureGlobe({
         isBuilding: true,
       })),
     ]
+    const cache = pointCacheRef.current
+    return merged.map((p) => {
+      const key = `${p.region}|${p.name}|${p.lat}|${p.lng}|${p.connectionCount}`
+      const hit = cache.get(key)
+      if (hit) return hit
+      cache.set(key, p)
+      return p
+    })
   }, [pointsData, buildingPointsData, selectedPeriod])
 
-  // Golden polygon borders — subtle, cinematic
-  const polygonBorderColor = 'rgba(212, 165, 74, 0.3)'
+  const pointRadius = useCallback((d: any) => dotScale * (d.isBuilding
+    ? 0.25
+    : !showArcs
+      ? Math.max(0.5, Math.min(1.2, d.connectionCount * 0.1))
+      : Math.max(0.3, Math.min(1.0, d.connectionCount * 0.08))), [dotScale, showArcs])
+
+  const onPointClickRef = useRef(onPointClick)
+  onPointClickRef.current = onPointClick
+  const handlePointClick = useCallback((point: any) => {
+    if (point && point.region && point.region !== 'building') {
+      onPointClickRef.current?.({ region: point.region, name: point.name, lat: point.lat, lng: point.lng })
+    }
+  }, [])
+
+  const materialProps = useMemo(() => (globeMaterial
+    ? { globeMaterial, globeImageUrl: '' }
+    : { globeImageUrl: isDayTheme
+        ? '//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
+        : '//unpkg.com/three-globe/example/img/earth-night.jpg' }), [globeMaterial, isDayTheme])
 
   // -------------------------------------------------------------------------
   // Render
@@ -391,53 +442,40 @@ export default function ArchitectureGlobe({
           ref={globeRef}
           width={dimensions.width}
           height={dimensions.height}
-          {...(globeMaterial
-            ? { globeMaterial, globeImageUrl: '' }
-            : { globeImageUrl: isDayTheme
-                ? '//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
-                : '//unpkg.com/three-globe/example/img/earth-night.jpg'
-            }
-          )}
+          {...materialProps}
           backgroundImageUrl={null as any}
           showAtmosphere={true}
           atmosphereColor="rgba(212, 165, 74, 0.8)"
           atmosphereAltitude={0.18}
           // Arcs
           arcsData={arcsData}
-          arcStartLat={(d: any) => d.fromLat}
-          arcStartLng={(d: any) => d.fromLng}
-          arcEndLat={(d: any) => d.toLat}
-          arcEndLng={(d: any) => d.toLng}
-          arcColor={(d: any) => d.eraColor}
-          arcAltitude={(d: any) => d.eraAltitude}
+          arcStartLat={arcStartLat}
+          arcStartLng={arcStartLng}
+          arcEndLat={arcEndLat}
+          arcEndLng={arcEndLng}
+          arcColor={arcColor}
+          arcAltitude={arcAltitude}
           arcStroke={0.4}
           arcDashLength={1}
           arcDashGap={0}
           arcDashAnimateTime={0}
-          arcsTransitionDuration={500}
+          // While the slider moves, new arcs appear at once; when it settles they grow in gently
+          arcsTransitionDuration={scrubbing ? 0 : 350}
           // Points (region centroids + building locations when period selected)
           pointsData={allPoints}
-          pointLat={(d: any) => d.lat}
-          pointLng={(d: any) => d.lng}
-          pointColor={(d: any) => d.isBuilding ? '#FFFFFF' : '#D4A54A'}
-          pointAltitude={(d: any) => d.isBuilding ? 0.015 : 0.01}
-          pointRadius={(d: any) => dotScale * (d.isBuilding
-            ? 0.25
-            : !showArcs
-              ? Math.max(0.5, Math.min(1.2, d.connectionCount * 0.1))
-              : Math.max(0.3, Math.min(1.0, d.connectionCount * 0.08)))
-          }
-          pointLabel={(d: any) => d.name}
-          onPointClick={onPointClick ? (point: any) => {
-            if (point && point.region && point.region !== 'building') {
-              onPointClick({ region: point.region, name: point.name, lat: point.lat, lng: point.lng })
-            }
-          } : undefined}
+          pointLat={pointLat}
+          pointLng={pointLng}
+          pointColor={pointColor}
+          pointAltitude={pointAltitude}
+          pointRadius={pointRadius}
+          pointsTransitionDuration={scrubbing ? 0 : 300}
+          pointLabel={pointLabel}
+          onPointClick={handlePointClick}
           // Country borders
           polygonsData={countries}
-          polygonCapColor={() => 'rgba(0,0,0,0)'}
-          polygonSideColor={() => 'rgba(0,0,0,0)'}
-          polygonStrokeColor={() => polygonBorderColor}
+          polygonCapColor={clearColor}
+          polygonSideColor={clearColor}
+          polygonStrokeColor={polygonStrokeColor}
           polygonAltitude={0.001}
         />
         </div>
@@ -445,3 +483,7 @@ export default function ArchitectureGlobe({
     </div>
   )
 }
+
+// Memoised: the timeline re-renders the landing on every slider step, but the globe only
+// needs to redraw when its own inputs change.
+export default memo(ArchitectureGlobe)

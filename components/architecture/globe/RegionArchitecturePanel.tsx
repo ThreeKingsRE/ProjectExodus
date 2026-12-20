@@ -156,35 +156,15 @@ export function RegionArchitecturePanel({
   return (
     <div
       className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[380px] max-h-[calc(100%-14rem)] md:max-h-[calc(100%-120px)]
-                 flex flex-col rounded-lg overflow-hidden"
-      style={{
-        background: 'rgba(0, 0, 0, 0.8)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        border: '1px solid rgba(212, 165, 74, 0.25)',
-        boxShadow: '0 0 30px rgba(212, 165, 74, 0.08), inset 0 0 30px rgba(212, 165, 74, 0.03)',
-      }}
+                 flex flex-col overflow-hidden ag-panel"
     >
-      {/* Scan line overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none rounded-lg"
-        style={{
-          background: `repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 2px,
-            rgba(212,165,74,0.015) 2px,
-            rgba(212,165,74,0.015) 4px
-          )`,
-        }}
-      />
 
       {/* Header */}
       <div
         className="relative flex items-center justify-between px-4 py-3 flex-shrink-0"
         style={{
-          borderBottom: '1px solid rgba(212, 165, 74, 0.15)',
-          background: 'rgba(212, 165, 74, 0.04)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+          background: 'transparent',
         }}
       >
         <div>
@@ -232,7 +212,7 @@ export function RegionArchitecturePanel({
 
       {/* Scrollable influences list */}
       <div
-        className="relative flex-1 overflow-y-auto overscroll-contain min-h-0 px-4 py-3"
+        className="ag-scroll relative flex-1 overflow-y-auto overscroll-contain min-h-0 px-4 py-3"
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: 'rgba(212,165,74,0.3) transparent',

@@ -15,27 +15,9 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
 
   return (
     <div
-      className="relative w-full md:max-w-[320px] max-h-[calc(100svh-17rem)] md:max-h-none overflow-y-auto overscroll-contain md:overflow-hidden rounded-lg backdrop-blur-md"
-      style={{
-        background: 'rgba(0,0,0,0.8)',
-        border: `1px solid ${eraColor}40`,
-        boxShadow: `0 0 20px ${eraColor}15, inset 0 0 20px ${eraColor}05`,
-        /* CSS animation removed — Turbopack compat */
-      }}
+      className="ag-panel ag-scroll relative w-full md:max-w-[340px] max-h-[calc(100svh-17rem)] md:max-h-none overflow-y-auto overscroll-contain md:overflow-hidden"
+      style={{ boxShadow: `inset 0 1px 0 var(--ag-hi), inset 0 -1px 0 rgba(0,0,0,.25), 0 18px 40px -18px rgba(0,0,0,.7), 0 0 28px -12px ${eraColor}` }}
     >
-      {/* Scan line overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 3px,
-            rgba(212,165,74,0.02) 3px,
-            rgba(212,165,74,0.02) 6px
-          )`,
-        }}
-      />
 
       <div className="relative p-4">
         {/* Header */}

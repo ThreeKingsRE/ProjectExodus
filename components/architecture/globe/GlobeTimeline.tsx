@@ -189,17 +189,7 @@ export default function GlobeTimeline({
   )
 
   return (
-    <div
-      className="relative w-full bg-black/60 backdrop-blur-md px-4 pb-2 md:px-5 select-none"
-      style={{
-        borderTop: '1px solid rgba(212,165,74,0.3)',
-        borderLeft: '1px solid rgba(212,165,74,0.1)',
-        borderRight: '1px solid rgba(212,165,74,0.1)',
-        borderBottom: '1px solid rgba(212,165,74,0.05)',
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 2% 100%, 0 85%)',
-        paddingTop: '10px',
-      }}
-    >
+    <div className="ag-panel relative w-full px-3.5 pt-2.5 pb-2 md:px-5 select-none">
       <style jsx>{`
         .globe-timeline-range {
           -webkit-appearance: none;
@@ -230,9 +220,9 @@ export default function GlobeTimeline({
           width: 20px;
           height: 20px;
           border-radius: 50%;
-          background: #D4A54A;
-          border: 2px solid rgba(255,255,255,0.9);
-          box-shadow: 0 0 10px rgba(212,165,74,0.7), 0 0 20px rgba(212,165,74,0.3);
+          background: radial-gradient(circle at 35% 30%, #fff3d6 0%, #e9c06a 45%, #b8862f 100%);
+          border: 1.5px solid rgba(255,255,255,0.85);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 14px rgba(212,165,74,0.75), 0 2px 8px rgba(0,0,0,0.5);
           margin-top: -3px;
           cursor: grab;
           transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -241,9 +231,9 @@ export default function GlobeTimeline({
           width: 20px;
           height: 20px;
           border-radius: 50%;
-          background: #D4A54A;
-          border: 2px solid rgba(255,255,255,0.9);
-          box-shadow: 0 0 10px rgba(212,165,74,0.7), 0 0 20px rgba(212,165,74,0.3);
+          background: radial-gradient(circle at 35% 30%, #fff3d6 0%, #e9c06a 45%, #b8862f 100%);
+          border: 1.5px solid rgba(255,255,255,0.85);
+          box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 14px rgba(212,165,74,0.75), 0 2px 8px rgba(0,0,0,0.5);
           cursor: grab;
           transition: box-shadow 0.2s ease, transform 0.2s ease;
         }
@@ -278,7 +268,7 @@ export default function GlobeTimeline({
             under the slider, so on touch screens they can't be tapped). */}
         <button
           type="button"
-          className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-md -mx-1 px-1 py-1 hover:bg-white/5 disabled:cursor-default"
+          className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-xl -mx-1 px-1.5 py-1 transition-colors hover:bg-white/[0.07] active:bg-white/10 disabled:cursor-default"
           onClick={() => activePeriod && onPeriodSelect?.(selectedPeriod?.id === activePeriod.id ? null : activePeriod)}
           disabled={!activePeriod || !onPeriodSelect}
           aria-label={activePeriod ? `Show details for ${activePeriod.name}` : undefined}
@@ -349,12 +339,8 @@ export default function GlobeTimeline({
             </div>
           </div>
           <div
-            className="px-1.5 py-0.5 rounded text-[8px] font-bold tracking-wide uppercase"
-            style={{
-              color: currentEra.color,
-              background: `${currentEra.color}15`,
-              border: `1px solid ${currentEra.color}30`,
-            }}
+            className="ag-tint px-2 py-0.5 rounded-full text-[8px] font-bold tracking-wide uppercase"
+            style={{ ['--c' as string]: currentEra.color } as React.CSSProperties}
           >
             {currentEra.material}
           </div>
@@ -362,7 +348,7 @@ export default function GlobeTimeline({
       </div>
 
       {/* ── ERA MATERIAL BAR ── */}
-      <div className={`relative h-[14px] mb-1 rounded-full overflow-hidden ${compact ? 'hidden' : 'flex'}`}>
+      <div className={`ag-groove relative h-[14px] mb-1 rounded-full overflow-hidden ${compact ? 'hidden' : 'flex'}`}>
         {eraSegments.map((seg) => {
           const widthPct = seg.endPct - seg.startPct
           if (widthPct <= 0) return null
@@ -399,7 +385,6 @@ export default function GlobeTimeline({
           style={{
             left: `${thumbPercent}%`,
             background: 'rgba(255,255,255,0.6)',
-            transition: 'left 0.08s ease-out',
           }}
         />
       </div>
@@ -451,17 +436,16 @@ export default function GlobeTimeline({
           style={{
             left: clampedLabelLeft(thumbPercent),
             transform: labelTransform(thumbPercent),
-            transition: 'left 0.08s ease-out',
             top: '-18px',
           }}
         >
           <span
-            className="inline-block px-2 py-0.5 text-[11px] font-bold rounded-md whitespace-nowrap backdrop-blur-sm border tabular-nums"
+            className="inline-block px-2 py-0.5 text-[11px] font-bold rounded-full whitespace-nowrap backdrop-blur-md border tabular-nums"
             style={{
-              color: 'rgba(255,220,160,1)',
-              background: 'rgba(0,0,0,0.85)',
-              borderColor: 'rgba(212,165,74,0.4)',
-              boxShadow: '0 0 8px rgba(212,165,74,0.15)',
+              color: 'rgba(255,226,170,1)',
+              background: 'linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04)), rgba(10,10,14,0.7)',
+              borderColor: 'rgba(255,255,255,0.18)',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 12px -4px rgba(0,0,0,0.6)',
             }}
           >
             {formattedYear}
@@ -469,7 +453,7 @@ export default function GlobeTimeline({
         </div>
 
         {/* Chapter segments (YouTube-style clickable sections) */}
-        <div className="absolute top-1/2 left-0 right-0 h-3.5 -translate-y-1/2 rounded-full overflow-hidden flex z-[5]">
+        <div className="ag-groove absolute top-1/2 left-0 right-0 h-3.5 -translate-y-1/2 rounded-full overflow-hidden flex z-[5]">
           {chapters.map((ch) => {
             const widthPct = ch.endPct - ch.startPct
             if (widthPct <= 0) return null
