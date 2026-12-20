@@ -105,6 +105,12 @@ export const authConfig = {
         )
       }
 
+      // My Career is where new workers and businesses arrive from a shared link:
+      // send them to a short sign-up that comes straight back, not the sign-in form
+      if (!isLoggedIn && pathname === '/my/career') {
+        return Response.redirect(new URL('/auth/signup?callbackUrl=%2Fmy%2Fcareer', nextUrl))
+      }
+
       // All other matched routes require authentication
       // The proxy matcher in proxy.ts controls which routes reach this point
       if (!isLoggedIn) {

@@ -46,6 +46,25 @@ export default function CareersPage() {
         </div>
       </section>
 
+      {/* My Career */}
+      <section className="py-12 bg-[var(--background)]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-4xl flex-col items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:flex-row sm:items-center sm:p-6">
+            <div className="flex-1">
+              <h2 className="text-xl font-black text-[var(--foreground)] sm:text-2xl">Show the work you do</h2>
+              <p className="mt-1 text-sm text-theme-muted sm:text-base">
+                My Career is a free portfolio for workers and businesses. Take a photo of a job, add a caption, and it lands
+                on your page. Paste your website and socials and your profile fills itself in. Run your own page and your
+                business page from one account.
+              </p>
+            </div>
+            <Link href="/my/career" prefetch={false}>
+              <Button size="lg" className="font-black">Start my page</Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Mission */}
       <section className="py-20 bg-[var(--background)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
