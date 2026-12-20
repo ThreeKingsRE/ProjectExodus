@@ -1,31 +1,27 @@
 'use client'
 
 /**
- * The art behind the Exodology page: "many ways out".
+ * The art behind the Exodology page: many ways out, drawn with the golden ratio.
  *
  * Exodology is the class with no single right answer, so the page is drawn as one starting point
- * with many paths fanning out from it. A few of the paths are joined where they cross the same
- * height, like a constellation or a network of people. Under them sits a faint drafting grid
- * (the architecture side of the field) and three slow ribbons of light in the Exodology colours.
+ * with many paths leaving it. The paths are golden spirals (each grows by the golden ratio, about
+ * 1.618, every quarter turn): 13 turn one way and 21 the other, two Fibonacci numbers, the same
+ * pattern as the seeds in a sunflower head. Where they cross, they form a net, like people
+ * meeting on the way. Around the start sit faint rings spaced by the golden ratio, and seeds placed
+ * by the golden angle (about 137.5 degrees). Behind it all, three slow ribbons of light in the
+ * Exodology colours.
  *
  * Day: a pale morning sky that settles into the page colour, with ink lines.
- * Dusk and night: the site's own starry sky stays visible, and the lines and ribbons glow softly.
- * Everything is static or moves only with transform, so it stays smooth on phones.
+ * Dusk and night: the site's own starry sky stays visible, and the lines glow softly.
+ * The drawing is worked out once and never animates, so it costs nothing while scrolling.
  */
 
 import { useMemo } from 'react'
 import { useSkyTheme } from '@/components/theme/SkyThemeProvider'
 
 const NIGHT_PHASES = ['dusk', 'evening', 'night', 'midnight']
-
-type Pt = { x: number; y: number }
-const bezier = (p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt => {
-  const u = 1 - t
-  return {
-    x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-    y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
-  }
-}
+/** Where every path starts: the middle of the bottom edge, just below it */
+const CENTER = { x: 720, y: 960 }
 
 const styles = `
 @keyframes exoDriftA { from { transform: translate3d(-4%, 0, 0) scale(1) } to { transform: translate3d(5%, 3%, 0) scale(1.08) } }
@@ -42,35 +38,38 @@ export default function ExodologyBackdrop() {
   const { currentPhase } = useSkyTheme()
   const night = NIGHT_PHASES.includes(currentPhase)
 
-  // The paths: one origin below the screen, fanning out to the top edge.
   const art = useMemo(() => {
-    const origin = { x: 720, y: 930 }
-    const count = 29
-    const curves: { d: string; points: Pt[]; weight: number }[] = []
-    for (let k = 0; k < count; k++) {
-      const f = k / (count - 1)
-      const end = { x: -260 + f * 1960, y: -60 }
-      const spread = end.x - origin.x
-      // A gentle, repeatable wobble so the fan feels drawn, not ruled.
-      const wobble = Math.sin(k * 1.7) * 60
-      const c1 = { x: origin.x + spread * 0.12, y: 760 + wobble * 0.4 }
-      const c2 = { x: origin.x + spread * 1.05 + wobble, y: 380 - Math.abs(wobble) }
-      const d = `M${origin.x} ${origin.y} C${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y}`
-      const points = [0.42, 0.62, 0.8].map((t) => bezier(origin, c1, c2, end, t))
-      curves.push({ d, points, weight: k % 4 === 0 ? 1.4 : 0.8 })
+    const PHI = (1 + Math.sqrt(5)) / 2
+    const GROWTH = Math.log(PHI) / (Math.PI / 2) // a golden spiral grows by PHI each quarter turn
+    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+    const c = CENTER
+    const r0 = 6
+    const rMax = 1500
+    const turnEnd = Math.log(rMax / r0) / GROWTH
+    const spiral = (rotation: number, direction: 1 | -1) => {
+      let d = ''
+      for (let t = 0; t <= turnEnd; t += 0.09) {
+        const r = r0 * Math.exp(GROWTH * t)
+        const a = direction * t + rotation
+        d += `${d ? 'L' : 'M'}${(c.x + r * Math.cos(a)).toFixed(1)} ${(c.y - r * Math.sin(a)).toFixed(1)}`
+      }
+      return d
     }
-    // Nodes on every third path, joined to the next node at the same height: a loose network.
-    const marked = curves.filter((_, k) => k % 3 === 1)
-    const links: string[] = []
-    const nodes: Pt[] = []
-    marked.forEach((curve, i) => {
-      curve.points.forEach((p, j) => {
-        nodes.push(p)
-        const next = marked[i + 1]?.points[j]
-        if (next && (i + j) % 2 === 0) links.push(`M${p.x.toFixed(1)} ${p.y.toFixed(1)} L${next.x.toFixed(1)} ${next.y.toFixed(1)}`)
-      })
+    // 13 one way, 21 the other: neighbouring Fibonacci numbers, as in a sunflower
+    const spirals = [
+      ...Array.from({ length: 13 }, (_, k) => spiral((2 * Math.PI * k) / 13, -1)),
+      ...Array.from({ length: 21 }, (_, k) => spiral((2 * Math.PI * k) / 21 + 0.11, 1)),
+    ]
+    // Rings at 34 times each power of the golden ratio: 34, 55, 89, 144, 233, 377, 610, 987, 1597
+    const rings = Array.from({ length: 9 }, (_, k) => 34 * Math.pow(PHI, k))
+    // 377 seeds, each a golden angle round from the last
+    const seeds = Array.from({ length: 377 }, (_, i) => {
+      const n = i + 1
+      const r = 52 * Math.sqrt(n)
+      const a = n * GOLDEN_ANGLE
+      return { x: c.x + r * Math.cos(a), y: c.y - r * Math.sin(a), size: 0.9 + 1.7 * (n / 377) }
     })
-    return { curves, nodes, links }
+    return { spirals, rings, seeds }
   }, [])
 
   const ink = night ? '#e2e8f0' : 'var(--foreground)'
@@ -105,40 +104,37 @@ export default function ExodologyBackdrop() {
         />
       </div>
 
-      {/* A faint drafting grid, strongest in the middle of the screen */}
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(circle, color-mix(in srgb, ${ink} ${night ? 22 : 16}%, transparent) 1px, transparent 1.4px)`,
-          backgroundSize: '26px 26px',
-          maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 80%)',
-        }}
-      />
-
-      {/* Many ways out: one start, many paths, some of them joined */}
+      {/* Many ways out: golden spirals from one start, golden rings, golden angle seeds */}
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <linearGradient id="exo-path-fade" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" style={{ stopColor: ink, stopOpacity: night ? 0.1 : 0.08 }} />
-            <stop offset="0.45" style={{ stopColor: ink, stopOpacity: night ? 0.32 : 0.22 }} />
-            <stop offset="1" style={{ stopColor: ink, stopOpacity: night ? 0.12 : 0.08 }} />
-          </linearGradient>
+          {/* Quiet at the very start, where the lines crowd, and fading again far out */}
+          <radialGradient id="exo-golden-fade" gradientUnits="userSpaceOnUse" cx={CENTER.x} cy={CENTER.y} r="1300">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.05" stopColor="#fff" stopOpacity="0.15" />
+            <stop offset="0.22" stopColor="#fff" stopOpacity="1" />
+            <stop offset="0.62" stopColor="#fff" stopOpacity="0.85" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0.25" />
+          </radialGradient>
+          <mask id="exo-golden-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
+            <rect x="0" y="0" width="1440" height="900" fill="url(#exo-golden-fade)" />
+          </mask>
         </defs>
-        <g fill="none" stroke="url(#exo-path-fade)" strokeLinecap="round">
-          {art.curves.map((curve, k) => (
-            <path key={k} d={curve.d} strokeWidth={curve.weight} />
-          ))}
-        </g>
-        <g fill="none" strokeWidth={0.8} strokeDasharray="3 6" style={{ stroke: ink, strokeOpacity: night ? 0.26 : 0.16 }}>
-          {art.links.map((d, k) => (
-            <path key={k} d={d} />
-          ))}
-        </g>
-        <g style={{ fill: ink, fillOpacity: night ? 0.7 : 0.4 }}>
-          {art.nodes.map((p, k) => (
-            <circle key={k} cx={p.x} cy={p.y} r={k % 5 === 0 ? 3.2 : 2} />
-          ))}
+        <g mask="url(#exo-golden-mask)">
+          <g fill="none" strokeWidth={0.75} strokeLinecap="round" style={{ stroke: ink, strokeOpacity: night ? 0.2 : 0.13 }}>
+            {art.spirals.map((d, k) => (
+              <path key={k} d={d} />
+            ))}
+          </g>
+          <g fill="none" strokeWidth={0.8} strokeDasharray="2 7" style={{ stroke: ink, strokeOpacity: night ? 0.22 : 0.14 }}>
+            {art.rings.map((r, k) => (
+              <circle key={k} cx={CENTER.x} cy={CENTER.y} r={r} />
+            ))}
+          </g>
+          <g style={{ fill: ink, fillOpacity: night ? 0.55 : 0.3 }}>
+            {art.seeds.map((p, k) => (
+              <circle key={k} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.size.toFixed(2)} />
+            ))}
+          </g>
         </g>
       </svg>
 

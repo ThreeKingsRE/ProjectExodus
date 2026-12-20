@@ -225,7 +225,14 @@ export default function CampusTour() {
     const themeWatch = new MutationObserver(readColor)
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
     // Stars for the flight between stops: x and y spread around the centre, z is depth (0 near, 1 far).
-    const stars = Array.from({ length: 140 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }))
+    // Stars placed like seeds in a sunflower: each one turned by the golden angle from the last,
+    // with its depth spread by the golden ratio, so the field is even with no clumps or gaps.
+    const PHI = (1 + Math.sqrt(5)) / 2
+    const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
+    const stars = Array.from({ length: 144 }, (_, n) => {
+      const r = Math.sqrt((n + 0.5) / 144) * 1.2
+      return { x: r * Math.cos(n * GOLDEN_ANGLE), y: r * Math.sin(n * GOLDEN_ANGLE), z: (n * PHI) % 1 }
+    })
     const drawStars = (raw: number, dive: number) => {
       const canvas = starCanvas.current
       if (!canvas) return
@@ -242,29 +249,24 @@ export default function CampusTour() {
       ctx.clearRect(0, 0, w, h)
       if (reduced) return
       ctx.fillStyle = starColor
-      ctx.strokeStyle = starColor
-      ctx.lineCap = 'round'
       const cx = w / 2
       const cy = h / 2
       const fov = Math.max(w, h) * 0.32
-      // Speed peaks in the middle of each dive; at rest the stars only drift.
-      const rush = Math.sin(Math.PI * dive)
-      const trail = 0.012 + rush * 0.14
+      // A calm drift: the stars ease a little closer as you walk and glow a touch brighter
+      // between stops. No streaks, no rush.
+      const between = Math.sin(Math.PI * dive)
       for (const star of stars) {
-        const z = ((((star.z - raw * 0.9) % 1) + 1) % 1) * 0.98 + 0.02
+        const z = ((((star.z - raw * 0.16) % 1) + 1) % 1) * 0.94 + 0.06
         const px = cx + (star.x / z) * fov
         const py = cy + (star.y / z) * fov
-        if (px < -40 || px > w + 40 || py < -40 || py > h + 40) continue
+        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue
         const near = 1 - z
-        ctx.globalAlpha = Math.min(0.85, (0.12 + rush * 0.6) * (0.35 + near))
-        const tz = Math.min(1, z + trail)
-        const tx = cx + (star.x / tz) * fov
-        const ty = cy + (star.y / tz) * fov
-        ctx.lineWidth = 0.6 + near * 1.8
+        // Fade in from the far distance so no star pops into view
+        const arrive = Math.min(1, near * 4)
+        ctx.globalAlpha = Math.min(0.6, (0.14 + between * 0.12) * (0.4 + near) * arrive)
         ctx.beginPath()
-        ctx.moveTo(tx, ty)
-        ctx.lineTo(px, py)
-        ctx.stroke()
+        ctx.arc(px, py, 0.5 + near * 1.3, 0, Math.PI * 2)
+        ctx.fill()
       }
       ctx.globalAlpha = 1
     }
@@ -289,7 +291,7 @@ export default function CampusTour() {
 
       const target = clamp(-rect.top / travel) * (count - 1)
       if (eased < 0 || reduced) eased = target
-      else eased += (target - eased) * 0.14
+      else eased += (target - eased) * 0.1
       if (Math.abs(target - eased) < 0.0005) eased = target
       const raw = eased
       const index = Math.min(count - 1, Math.floor(raw))
@@ -303,7 +305,7 @@ export default function CampusTour() {
         scene.style.pointerEvents = presence > 0.5 ? 'auto' : 'none'
       })
 
-      // One stop leaves before the next arrives, with the stars rushing past in between, so two
+      // One stop leaves before the next arrives, with the stars drifting in between, so two
       // stops never sit on top of each other (on a phone they share the same column).
       windows.current.forEach((win, i) => {
         if (!win) return
@@ -311,10 +313,10 @@ export default function CampusTour() {
         let scale = 1
         if (i === index) {
           opacity = 1 - smooth(0, 0.5, dive)
-          scale = reduced ? 1 : 1 + 0.015 * local + 0.22 * smooth(0, 0.5, dive)
+          scale = reduced ? 1 : 1 + 0.03 * smooth(0, 0.5, dive)
         } else if (i === index + 1) {
           opacity = smooth(0.5, 0.95, dive)
-          scale = reduced ? 1 : 0.92 + 0.08 * smooth(0.5, 1, dive)
+          scale = reduced ? 1 : 0.975 + 0.025 * smooth(0.5, 1, dive)
         }
         win.style.opacity = opacity.toFixed(3)
         win.style.transform = `translate3d(0,0,0) scale(${scale.toFixed(4)})`
@@ -326,10 +328,10 @@ export default function CampusTour() {
         let lift = 0
         if (i === index) {
           shown = 1 - smooth(0, 0.4, dive)
-          lift = -16 * (1 - shown)
+          lift = -8 * (1 - shown)
         } else if (i === index + 1) {
           shown = smooth(0.55, 1, dive)
-          lift = 24 * (1 - shown)
+          lift = 12 * (1 - shown)
         }
         caption.style.opacity = shown.toFixed(3)
         caption.style.transform = reduced ? 'none' : `translate3d(0, ${lift.toFixed(1)}px, 0)`
