@@ -39,7 +39,6 @@ import {
 import { ExperienceEditModal, EducationEditModal, SkillsEditModal } from './modals'
 import {
   COMMANDMENTS,
-  COMMANDMENT_LIST,
   DEFAULT_COMMANDMENT,
   resolveCommandmentSlug,
   type CommandmentSlug,
@@ -898,42 +897,28 @@ export function ProfileBusinessCard({ userId, onClose, onSave: onSaveCallback, i
       </div>
 
       <CardContent className="p-4">
-        {/* Commandment Selector — only visible to the profile owner. */}
+        {/* Archetype: set by the Projxodus archetype survey, not picked by hand. */}
         {isOwnProfile && isFullView && (
-          <div className="mb-4 p-3 bg-[var(--muted)] rounded-xl border-2 border-[var(--border)]">
-            <p className="text-xs font-black text-[var(--muted-foreground)] uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Crown className="w-4 h-4" />
-              Choose Your Most Resonant Commandment
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {COMMANDMENT_LIST.map((arch) => {
-                const Icon = arch.icon
-                const isSelected = selectedCommandment === arch.id
-                return (
-                  <button
-                    key={arch.id}
-                    onClick={() => setSelectedCommandment(arch.id)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 transition-all ${
-                      isSelected
-                        ? 'border-transparent text-white shadow-lg scale-105'
-                        : 'border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] hover:scale-102'
-                    }`}
-                    style={isSelected ? { background: arch.colors.gradient } : {}}
-                    title={arch.title}
-                  >
-                    <div
-                      className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ background: isSelected ? 'rgba(255,255,255,0.2)' : arch.colors.gradient }}
-                    >
-                      <Icon className="w-4 h-4 text-white" />
-                    </div>
-                    <span className={`text-xs font-bold ${isSelected ? 'text-white' : 'text-[var(--foreground)]'}`}>
-                      {arch.name}
-                    </span>
-                  </button>
-                )
-              })}
+          <div className="mb-4 p-3 bg-[var(--muted)] rounded-xl border-2 border-[var(--border)] flex flex-wrap items-center gap-3">
+            <div
+              className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+              style={{ background: commandment.colors.gradient }}
+            >
+              <commandment.icon className="w-5 h-5 text-white" />
             </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-black text-[var(--muted-foreground)] uppercase tracking-wider flex items-center gap-1.5">
+                <Crown className="w-3.5 h-3.5" /> Your archetype
+              </p>
+              <p className="text-sm font-bold">{commandment.name}: {commandment.title}</p>
+            </div>
+            <a
+              href="/my/archetype"
+              className="text-xs font-bold px-3 py-2 rounded-lg text-white shadow"
+              style={{ background: commandment.colors.gradient }}
+            >
+              Archetype survey
+            </a>
           </div>
         )}
 

@@ -263,7 +263,7 @@ export default function CareerDashboard() {
         )}
 
         {!form && (headerPerson && headerProfile
-          ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts}
+          ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts} owner
               actions={<>
                 <button type="button" onClick={() => setForm(active ? 'business-edit' : 'worker')} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> {active ? 'Edit page' : 'Edit profile'}</button>
                 <Link href={`/career/${headerProfile.handle}`} prefetch={false} className={btn2}><ExternalLink className="h-3.5 w-3.5" aria-hidden /> View page</Link>
