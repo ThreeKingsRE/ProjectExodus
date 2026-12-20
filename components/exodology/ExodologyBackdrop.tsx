@@ -184,6 +184,25 @@ function buildArt() {
     })
   }
 
+  // On a phone only the middle band of the drawing shows, so add a few smaller rectangles there too
+  for (let n = 1; n <= 14; n++) {
+    const x = 470 + ((0.5 + n / g) % 1) * 500
+    const y = ((0.5 + n / (g * g)) % 1) * 900
+    const height = 14 * Math.pow(PHI, Math.floor(rand() * 3)) // 14, 23, 37
+    const shape = goldenRectangle(height, 5 + Math.floor(rand() * 4))
+    const look = rand()
+    motifs.push({
+      x, y,
+      rotate: ((n * 3 * GOLDEN_ANGLE) * 180) / Math.PI % 360,
+      mirror: rand() < 0.5,
+      squares: look < 0.7 ? shape.squares : undefined,
+      spiral: look > 0.3 ? shape.spiral : undefined,
+      width: shape.width,
+      height,
+      strength: 0.45 + rand() * 0.3,
+    })
+  }
+
   // 3. Branching from the lower corners and down from the top
   const trees = [
     goldenTree(rand, 70, 930, -Math.PI / 2 + 0.28, 150, 8),
