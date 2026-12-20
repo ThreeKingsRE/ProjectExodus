@@ -46,12 +46,30 @@ export default function ExodologyBackdrop() {
     const r0 = 6
     const rMax = 1500
     const turnEnd = Math.log(rMax / r0) / GROWTH
+    // Each spiral is drawn as smooth curves: every piece is a cubic whose handles follow the
+    // spiral's own direction, so the line has no corners however large the screen.
     const spiral = (rotation: number, direction: 1 | -1) => {
-      let d = ''
-      for (let t = 0; t <= turnEnd; t += 0.09) {
+      const step = 0.25
+      const at = (t: number) => {
         const r = r0 * Math.exp(GROWTH * t)
         const a = direction * t + rotation
-        d += `${d ? 'L' : 'M'}${(c.x + r * Math.cos(a)).toFixed(1)} ${(c.y - r * Math.sin(a)).toFixed(1)}`
+        const cos = Math.cos(a)
+        const sin = Math.sin(a)
+        return {
+          x: c.x + r * cos,
+          y: c.y - r * sin,
+          // the spiral's direction at this point (how x and y change as t grows)
+          dx: GROWTH * r * cos - direction * r * sin,
+          dy: -GROWTH * r * sin - direction * r * cos,
+        }
+      }
+      let prev = at(0)
+      let d = `M${prev.x.toFixed(1)} ${prev.y.toFixed(1)}`
+      for (let t = step; t <= turnEnd + step; t += step) {
+        const next = at(t)
+        const k = step / 3
+        d += `C${(prev.x + prev.dx * k).toFixed(1)} ${(prev.y + prev.dy * k).toFixed(1)} ${(next.x - next.dx * k).toFixed(1)} ${(next.y - next.dy * k).toFixed(1)} ${next.x.toFixed(1)} ${next.y.toFixed(1)}`
+        prev = next
       }
       return d
     }
@@ -120,7 +138,7 @@ export default function ExodologyBackdrop() {
           </mask>
         </defs>
         <g mask="url(#exo-golden-mask)">
-          <g fill="none" strokeWidth={0.75} strokeLinecap="round" style={{ stroke: ink, strokeOpacity: night ? 0.2 : 0.13 }}>
+          <g fill="none" strokeWidth={0.85} strokeLinecap="round" style={{ stroke: ink, strokeOpacity: night ? 0.24 : 0.17 }}>
             {art.spirals.map((d, k) => (
               <path key={k} d={d} />
             ))}
