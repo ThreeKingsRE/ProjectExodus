@@ -14,6 +14,8 @@
  * - Small sunflowers of 21, 34 or 55 seeds sit between them.
  * - From the lower corners and the top, branches split in two again and again, each a golden
  *   ratio shorter than the one before, at angles from the pentagon (36 degrees), each a little bent.
+ * - Specimens, as if under a microscope: golden cells cut inside golden cells, finer and finer
+ *   toward the middle, with small spirals, nuclei and seeds inside, each fading at its edge.
  * Every variation comes from one fixed seed, so the drawing is the same for everyone and on every
  * visit. Spots are chosen by a golden ratio sequence, so they spread evenly with no clumps.
  *
@@ -106,6 +108,82 @@ function goldenTree(rand: () => number, x: number, y: number, angle: number, len
   }
   grow(x, y, angle, length, depth)
   return d
+}
+
+
+/**
+ * A specimen, as if under a microscope: a square cut by the golden ratio again and again, the
+ * cells getting finer toward the middle until they are a couple of pixels wide. Some cells hold a
+ * quarter circle, some a small golden spiral of their own (the same figure, one size smaller),
+ * some a dot like a cell's nucleus, and golden angle seeds are sprinkled through it all.
+ * Drawn around 0,0 in a square of side 2R.
+ */
+function specimen(rand: () => number, R: number, finest: number) {
+  let lines = ''
+  let arcs = ''
+  let nuclei = ''
+  const cellSize = (x: number, y: number) => finest + Math.pow(Math.min(1, Math.hypot(x, y) / R), 2.1) * R * 0.3
+  const line = (x1: number, y1: number, x2: number, y2: number) => {
+    if (Math.hypot((x1 + x2) / 2, (y1 + y2) / 2) > R * 1.05) return
+    lines += `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`
+  }
+  const innerSpiral = (x0: number, y0: number, w0: number, h0: number) => {
+    let x = x0, y = y0, w = w0, h = h0
+    const start = Math.floor(rand() * 4)
+    const steps = 4 + Math.floor(rand() * 3)
+    for (let k = 0; k < steps; k++) {
+      const side = (start + k) % 4
+      if (side === 0) { const q = Math.min(h, w); arcs += `M${f1(x)} ${f1(y + q)}A${f1(q)} ${f1(q)} 0 0 1 ${f1(x + q)} ${f1(y)}`; x += q; w -= q }
+      else if (side === 1) { const q = Math.min(w, h); arcs += `M${f1(x + w - q)} ${f1(y)}A${f1(q)} ${f1(q)} 0 0 1 ${f1(x + w)} ${f1(y + q)}`; y += q; h -= q }
+      else if (side === 2) { const q = Math.min(h, w); arcs += `M${f1(x + w)} ${f1(y + h - q)}A${f1(q)} ${f1(q)} 0 0 1 ${f1(x + w - q)} ${f1(y + h)}`; w -= q }
+      else { const q = Math.min(w, h); arcs += `M${f1(x + q)} ${f1(y + h)}A${f1(q)} ${f1(q)} 0 0 1 ${f1(x)} ${f1(y + h - q)}`; h -= q }
+      if (w < 0.6 || h < 0.6) break
+    }
+  }
+  const leaf = (x: number, y: number, w: number, h: number) => {
+    const cx = x + w / 2
+    const cy = y + h / 2
+    if (Math.hypot(cx, cy) > R) return
+    const q = Math.min(w, h)
+    const r = rand()
+    if (q > 5 && r < 0.45) { innerSpiral(x, y, w, h); return }
+    if (r < 0.75) {
+      const c = Math.floor(rand() * 4)
+      const [sx, sy, ex, ey] = c === 0 ? [x, y + q, x + q, y] : c === 1 ? [x + w - q, y, x + w, y + q] : c === 2 ? [x + w, y + h - q, x + w - q, y + h] : [x + q, y + h, x, y + h - q]
+      arcs += `M${f1(sx)} ${f1(sy)}A${f1(q)} ${f1(q)} 0 0 1 ${f1(ex)} ${f1(ey)}`
+    } else if (r < 0.88 && q > 2.2) {
+      nuclei += dot(cx, cy, Math.min(1.2, q / 6))
+    }
+  }
+  const cut = (x: number, y: number, w: number, h: number) => {
+    const cx = x + w / 2
+    const cy = y + h / 2
+    if (Math.hypot(cx, cy) - Math.hypot(w, h) / 2 > R) return // wholly outside the circle
+    if (Math.max(w, h) < cellSize(cx, cy) * PHI) { leaf(x, y, w, h); return }
+    const bigFirst = rand() < 0.5
+    if (w >= h) {
+      const a = w / PHI
+      const xs = bigFirst ? x + a : x + w - a
+      line(xs, y, xs, y + h)
+      cut(x, y, xs - x, h)
+      cut(xs, y, x + w - xs, h)
+    } else {
+      const a = h / PHI
+      const ys = bigFirst ? y + a : y + h - a
+      line(x, ys, x + w, ys)
+      cut(x, y, w, ys - y)
+      cut(x, ys, w, y + h - ys)
+    }
+  }
+  cut(-R, -R, 2 * R, 2 * R)
+  let seeds = ''
+  const n = Math.round(R * 0.9)
+  for (let i = 1; i <= n; i++) {
+    const r = R * 0.98 * Math.sqrt(i / n)
+    const a = i * GOLDEN_ANGLE
+    seeds += dot(r * Math.cos(a), r * Math.sin(a), 0.35 + 0.25 * rand())
+  }
+  return { lines, arcs, nuclei, seeds }
 }
 
 function buildArt() {
@@ -211,7 +289,20 @@ function buildArt() {
     goldenTree(rand, 1110, -30, Math.PI / 2 - 0.2, 95, 7),
   ]
 
-  return { spirals, rings, seeds, motifs, rosettes, trees }
+  // 4. Specimens under the microscope, each turned by the golden angle from the one before.
+  // Some sit where a phone can see them (the middle band), some overlap at the edges.
+  const sampleRand = seeded(6180)
+  const specimens = ([
+    [200, 200, 240], [1250, 170, 210], [1205, 720, 260], [230, 770, 230],
+    [610, 110, 150], [880, 790, 175], [1010, 330, 120], [520, 600, 125],
+    [725, 905, 140], [55, 470, 120], [1405, 445, 130],
+  ] as const).map(([x, y, R], k) => ({
+    x, y, R,
+    rotate: ((k * GOLDEN_ANGLE * 180) / Math.PI) % 360,
+    ...specimen(sampleRand, R, 2.2),
+  }))
+
+  return { spirals, rings, seeds, motifs, rosettes, trees, specimens }
 }
 
 const styles = `
@@ -274,10 +365,44 @@ export default function ExodologyBackdrop() {
             <stop offset="0.62" stopColor="#fff" stopOpacity="0.85" />
             <stop offset="1" stopColor="#fff" stopOpacity="0.25" />
           </radialGradient>
+          {/* Each specimen fades out toward its edge, like the round view of a microscope */}
+          <radialGradient id="exo-specimen-fade" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#fff" stopOpacity="1" />
+            <stop offset="0.55" stopColor="#fff" stopOpacity="0.85" />
+            <stop offset="0.85" stopColor="#fff" stopOpacity="0.3" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <mask id="exo-specimen-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+            <rect x="0" y="0" width="1" height="1" fill="url(#exo-specimen-fade)" />
+          </mask>
+          {/* Quieter behind the words in the middle of the first screen */}
+          <radialGradient id="exo-words-fade" gradientUnits="userSpaceOnUse" cx="720" cy="420" r="460">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.3" />
+            <stop offset="0.6" stopColor="#fff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#fff" stopOpacity="1" />
+          </radialGradient>
+          <mask id="exo-words-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1640" height="1100">
+            <rect x="-100" y="-100" width="1640" height="1100" fill="url(#exo-words-fade)" />
+          </mask>
           <mask id="exo-golden-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900">
             <rect x="0" y="0" width="1440" height="900" fill="url(#exo-golden-fade)" />
           </mask>
         </defs>
+        {/* Specimens under the microscope: golden cells within golden cells, finest at the middle */}
+        <g mask="url(#exo-words-mask)">
+          {art.specimens.map((sp, k) => (
+            <g key={k} transform={`translate(${sp.x} ${sp.y}) rotate(${sp.rotate.toFixed(1)})`} mask="url(#exo-specimen-mask)">
+              <rect x={-sp.R} y={-sp.R} width={2 * sp.R} height={2 * sp.R} fill="none" stroke="none" />
+              <g fill="none" strokeLinecap="round" style={{ stroke: ink }}>
+                <path d={sp.lines} strokeWidth={0.35} style={{ strokeOpacity: night ? 0.2 : 0.14 }} />
+                <path d={sp.arcs} strokeWidth={0.42} style={{ strokeOpacity: night ? 0.26 : 0.17 }} />
+              </g>
+              <path d={sp.nuclei} style={{ fill: ink, fillOpacity: night ? 0.3 : 0.18 }} />
+              <path d={sp.seeds} style={{ fill: ink, fillOpacity: night ? 0.32 : 0.18 }} />
+            </g>
+          ))}
+        </g>
+
         {/* The golden rectangles, the small sunflowers and the branches, all across the sky */}
         <g fill="none" strokeLinecap="round" style={{ stroke: ink }}>
           {art.motifs.map((m, k) => (

@@ -237,48 +237,45 @@ export default function CampusTour() {
           style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 50%, color-mix(in srgb, var(--background) 82%, transparent) 0%, color-mix(in srgb, var(--background) 55%, transparent) 45%, transparent 75%)' }}
         />
         <div className="relative max-w-4xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
-            <GitBranch className="h-4 w-4 text-amber-500" />
-            <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
-          </div>
+          <p className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
+            <GitBranch className="h-3.5 w-3.5 text-amber-500" />
+            A new field, still being built
+          </p>
           <h1 className="mb-3 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:mb-4 sm:text-7xl">
             EXODOLOGY
           </h1>
-          <p className="mb-4 text-base font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
-          <p className="font-body-serif mx-auto mb-5 hidden max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:block sm:text-lg">
-            We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
-          </p>
-          <div className="mb-4 flex flex-wrap justify-center gap-2 sm:mb-5 sm:gap-3">
+          <p className="mb-4 text-base font-medium text-[var(--foreground)] sm:text-xl">Architecture, entrepreneurship and philanthropy, built with people</p>
+          <p className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-[var(--muted-foreground)]">
             {[
-              { icon: Home, label: 'Housing', color: 'text-rose-500' },
-              { icon: Wheat, label: 'Food', color: 'text-amber-500' },
-              { icon: Droplet, label: 'Water', color: 'text-teal-500' },
-              { icon: Zap, label: 'Energy', color: 'text-purple-500' },
-            ].map(({ icon: Icon, label, color }) => (
-              <div key={label} className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-1 shadow-sm sm:gap-2 sm:px-4 sm:py-2">
-                <Icon className={`h-4 w-4 sm:h-5 sm:w-5 ${color}`} />
-                <span className="text-[13px] font-semibold text-[var(--foreground)] sm:text-base">{label}</span>
-              </div>
+              { label: 'Housing', dot: 'bg-rose-500' },
+              { label: 'Food', dot: 'bg-amber-500' },
+              { label: 'Water', dot: 'bg-teal-500' },
+              { label: 'Energy', dot: 'bg-purple-500' },
+            ].map(({ label, dot }) => (
+              <span key={label} className="inline-flex items-center gap-1.5">
+                <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
+                {label}
+              </span>
             ))}
-          </div>
-          <p className="font-body-serif mx-auto mb-6 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)] sm:text-lg">
+          </p>
+          <p className="font-body-serif mx-auto mb-7 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)]/90 sm:text-lg">
             Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2">
             <button
               type="button"
               onClick={toTour}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 py-3 text-base font-bold text-[var(--background)] shadow-lg transition-opacity hover:opacity-90"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-5 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90"
             >
-              <Play className="h-5 w-5" />
+              <Play className="h-4 w-4" />
               Take the campus tour
             </button>
             <Link
               href="/exodology/start"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/60 px-6 py-3 text-base font-bold text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/50 px-5 text-sm font-semibold text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
             >
-              <Sparkles className="h-5 w-5" />
-              Find My Path
+              <Sparkles className="h-4 w-4" />
+              Find my path
             </Link>
           </div>
         </div>
@@ -302,12 +299,12 @@ export default function CampusTour() {
         }}
       >
         <div className="mx-auto mb-6 max-w-6xl text-center sm:mb-8">
-          <div className="mb-2 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-[var(--muted-foreground)]">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-500" aria-hidden="true" />
+          <div className="mb-2 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
+            <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
             Campus tour
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-purple-500" aria-hidden="true" />
+            <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
           </div>
-          <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+          <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
             The classroom is{' '}
             <em
               className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text pr-1 font-normal italic text-transparent"
@@ -363,43 +360,27 @@ export default function CampusTour() {
                   </div>
 
                   <article
-                    className="relative w-full max-w-[34rem] overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/92 lg:order-1 lg:w-[24rem] lg:flex-none"
-                    style={{ boxShadow: `0 24px 60px -24px rgba(0,0,0,0.45), inset 0 1px 0 color-mix(in srgb, ${s.hex} 18%, transparent)` }}
+                    className="relative w-full max-w-[34rem] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-sm lg:order-1 lg:w-[23rem] lg:flex-none"
+                    style={{ boxShadow: '0 16px 40px -28px rgba(0,0,0,0.45)' }}
                   >
-                    <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 15%, transparent))` }} aria-hidden="true" />
-                    <span
-                      className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.07]"
-                      style={{ color: s.hex, fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(5rem, 14vw, 8.5rem)' }}
-                      aria-hidden="true"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
+                    <div className="h-0.5 w-full" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 10%, transparent))` }} aria-hidden="true" />
                     <div className="relative p-4 sm:p-6">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className="flex h-8 w-8 flex-none items-center justify-center rounded-xl sm:h-9 sm:w-9"
-                          style={{ background: `color-mix(in srgb, ${s.hex} 15%, transparent)`, color: s.hex }}
-                        >
-                          <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
-                        </span>
-                        <div className="min-w-0 leading-tight">
-                          <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-                            Stop {String(i + 1).padStart(2, '0')} of {String(count).padStart(2, '0')}
-                          </div>
-                          <div className="truncate text-sm font-bold text-[var(--foreground)]">{s.chapter}</div>
-                        </div>
+                      <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
+                        <Icon className="h-3.5 w-3.5 flex-none" style={{ color: s.hex }} />
+                        <span className="truncate">{s.chapter}</span>
+                        <span className="ml-auto flex-none tabular-nums">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
                       </div>
                       <h3
-                        className="mt-3 font-black tracking-tight text-[var(--foreground)] sm:mt-4"
-                        style={{ fontSize: 'clamp(1.45rem, 5.6vw, 2.6rem)', lineHeight: 1.06 }}
+                        className="mt-3 font-semibold tracking-tight text-[var(--foreground)]"
+                        style={{ fontSize: 'clamp(1.4rem, 5vw, 2.2rem)', lineHeight: 1.1 }}
                       >
                         {s.lead}{' '}
                         <em className={`font-normal italic ${s.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{s.accent}</em>
                       </h3>
-                      <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] sm:mt-3 sm:text-base sm:leading-7">{s.note}</p>
+                      <p className="mt-2 text-[0.92rem] leading-6 text-[var(--muted-foreground)] sm:mt-3 sm:leading-7">{s.note}</p>
                       <Link
                         href={s.href}
-                        className="no-min-size mt-4 inline-flex max-w-full items-center gap-2 rounded-full py-2 pl-4 pr-3 text-sm font-bold text-white shadow-md transition-transform hover:-translate-y-0.5 sm:mt-5"
+                        className="no-min-size mt-4 inline-flex h-10 max-w-full items-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:mt-5"
                         style={{ background: s.deep }}
                       >
                         <span className="truncate">{s.linkLabel}</span>
@@ -418,11 +399,11 @@ export default function CampusTour() {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous stop"
-              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-2.5">
+            <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-2 backdrop-blur-sm">
               {stops.map((s, i) => (
                 <button
                   key={s.chapter}
@@ -448,7 +429,7 @@ export default function CampusTour() {
               onClick={() => setStopped((v) => !v)}
               aria-label={stopped ? 'Play the tour' : 'Pause the tour'}
               aria-pressed={stopped}
-              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
             >
               {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>}
@@ -456,7 +437,7 @@ export default function CampusTour() {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next stop"
-              className="no-min-size flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
