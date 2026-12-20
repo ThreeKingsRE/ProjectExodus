@@ -96,3 +96,7 @@ button.ag-tint { transition: background .12s, box-shadow .12s, transform .08s; }
 @media (prefers-reduced-transparency: reduce) {
   .ag .ag-panel, .ag .ag-btn, .ag .ag-chip { background-color: rgba(12, 14, 18, .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Lift the site's Sage button above the timeline while the globe screen is showing */
+html.ag-lift-sage .sage-fab { bottom: calc(var(--ag-dock, 0px) + 0.75rem) !important; }
+.sage-fab { transition: bottom .3s cubic-bezier(.16, 1, .3, 1); }

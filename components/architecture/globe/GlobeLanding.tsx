@@ -141,6 +141,22 @@ export default function GlobeLanding() {
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  // The site's floating Sage button sits bottom right, right over the end of the timeline (today).
+  // While the globe screen is in view, lift it to just above the timeline; drop it back down once
+  // the page content scrolls over the globe.
+  useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--ag-dock', `${timelineHeight}px`)
+    const update = () => root.classList.toggle('ag-lift-sage', window.scrollY < window.innerHeight * 0.5)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      root.classList.remove('ag-lift-sage')
+      root.style.removeProperty('--ag-dock')
+    }
+  }, [timelineHeight])
   const globeReadyRef = useRef(false)
 
   const { isDay } = useTimeTheme()
