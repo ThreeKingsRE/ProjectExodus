@@ -1,6 +1,7 @@
 'use client'
 
 import { getCourseByPath } from '@/data/exodology-courses'
+import CampusTour from '@/components/exodology/CampusTour'
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { Card, CardContent } from '@/components/ui/Card'
@@ -116,104 +117,9 @@ export default function ExodologyPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
-      {/* Hero Section: the site's own sky shows through, as on the homepage, and
-          eases into the page colour at the bottom. */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20 lg:pt-24 pb-24 sm:pb-28 lg:pb-32">
-        {/* A faint warm glow behind the title so it reads over any sky */}
-        <div className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2 w-[46rem] max-w-[100vw] h-72 rounded-full bg-teal-500/10 blur-3xl" aria-hidden="true" />
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm mb-6"
-            >
-              <GitBranch className="w-4 h-4 text-amber-500" />
-              <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
-            </motion.div>
-
-            {/* Title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl sm:text-7xl lg:text-8xl leading-none tracking-tight font-black mb-5 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-transparent"
-              style={{ filter: 'drop-shadow(0 0 28px rgba(45, 212, 191, 0.22))' }}
-            >
-              EXODOLOGY
-            </motion.h1>
-
-            {/* Tagline */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl sm:text-2xl font-semibold text-[var(--foreground)] mb-6"
-            >
-              Architecture, entrepreneurship and philanthropy, built with people
-            </motion.p>
-
-            {/* What it is, in one breath */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-[42rem] mx-auto mb-10"
-            >
-              <p className="font-body-serif text-lg sm:text-xl leading-relaxed text-[var(--foreground)]/90">
-                We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
-              </p>
-            </motion.div>
-
-            {/* Key focus areas */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-wrap justify-center gap-4 mb-8"
-            >
-              {[
-                { icon: Home, label: 'Housing', color: 'text-rose-500' },
-                { icon: Wheat, label: 'Food', color: 'text-amber-500' },
-                { icon: Droplet, label: 'Water', color: 'text-teal-500' },
-                { icon: Zap, label: 'Energy', color: 'text-purple-500' }
-              ].map(({ icon: Icon, label, color }) => (
-                <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)]/70 backdrop-blur-sm border border-[var(--border)] shadow-sm">
-                  <Icon className={`w-5 h-5 ${color}`} />
-                  <span className="font-semibold text-[var(--foreground)]">{label}</span>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Getting Started CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-wrap justify-center gap-4"
-            >
-              <Link
-                href="/exodology/start"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold bg-[var(--foreground)] text-[var(--background)] shadow-lg hover:opacity-90 transition-opacity"
-              >
-                <Sparkles className="w-5 h-5" />
-                Find My Path
-              </Link>
-              <Link
-                href="/exodology/preview"
-                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-bold border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)] hover:bg-[var(--card)] transition-colors"
-              >
-                <Play className="w-5 h-5" />
-                Try Sample Lesson
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* Hero: a walking tour of the Exodology campus. The first scene is the brand,
+          then each stop is a feature learners can use. */}
+      <CampusTour />
 
       {/* Everything below the hero sits on the page colour, as on the homepage */}
       <div className="relative bg-[var(--background)]">
