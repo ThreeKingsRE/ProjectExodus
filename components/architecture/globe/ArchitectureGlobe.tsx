@@ -2,6 +2,7 @@
 
 import { memo, useRef, useState, useEffect, useMemo, useCallback } from 'react'
 import dynamic from 'next/dynamic'
+import { Vector3 } from 'three'
 import {
   getArcsForYear,
   getPointsForYear,
@@ -203,11 +204,10 @@ function ArchitectureGlobe({
         controls.autoRotate = false
         controls.enableRotate = true
 
-        // Touch gestures on phones and tablets:
-        //   1 finger up/down        -> page scroll (touch-action: pan-y, set below)
-        //   1 finger sideways drag  -> spin the globe
-        //   2 finger drag           -> full rotation, including tilting up and down
-        // Default OrbitControls TWO is DOLLY_PAN; DOLLY_ROTATE (3) gives tilt back on touch.
+        // Touch gestures on phones and tablets (see the touch rule effect below):
+        //   a touch that starts on the sphere -> spins the globe in any direction, page stays still
+        //   a touch anywhere else             -> scrolls the page, globe stays still
+        // Default OrbitControls TWO is DOLLY_PAN; DOLLY_ROTATE (3) keeps two-finger tilt on the sphere.
         if (controls.touches) {
           controls.touches.TWO = 3 // THREE.TOUCH.DOLLY_ROTATE
         }
@@ -241,8 +241,9 @@ function ArchitectureGlobe({
     if (controls) {
       // Phones: no pinch zoom, so a stray gesture never zooms the globe while someone scrolls
       controls.enableZoom = !sphereOnly
-      // OrbitControls sets the canvas to touch-action 'none', which traps page scrolling.
-      // pan-y hands every up/down swipe back to the page; sideways drags still spin the globe.
+      // OrbitControls sets the canvas to touch-action 'none', which traps page scrolling everywhere.
+      // pan-y lets a swipe beside the sphere scroll the page; the touch rule effect holds the page
+      // still when the finger starts on the sphere.
       if (controls.domElement) controls.domElement.style.touchAction = 'pan-y'
     }
     // Move the camera to the right distance when the mode changes after the first load
@@ -252,6 +253,75 @@ function ArchitectureGlobe({
     }
     lastModeRef.current = sphereOnly
   }, [globeReady, sphereOnly]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Touch rule: a finger that lands on the sphere itself locks the page and only turns the globe,
+  // up, down and sideways. A finger that lands anywhere else (beside the sphere, on an arc out in
+  // space, on empty stage) scrolls the page and leaves the globe alone. The hit test uses the
+  // sphere's outline on screen, not the whole canvas. Mouse and pen keep the usual drag to spin.
+  useEffect(() => {
+    const globe = globeRef.current
+    const host = containerRef.current
+    if (!globeReady || !globe || !host) return
+    const controls = globe.controls?.()
+    const canvas: HTMLElement | undefined = controls?.domElement
+    if (!controls || !canvas) return
+
+    const centre = new Vector3()
+    const onSphere = (clientX: number, clientY: number) => {
+      const camera = globe.camera?.()
+      if (!camera) return false
+      const rect = canvas.getBoundingClientRect()
+      if (rect.width <= 0 || rect.height <= 0) return false
+      // Where the centre of the earth lands on screen (includes the view offset)
+      centre.set(0, 0, 0).project(camera)
+      const cx = rect.left + ((centre.x + 1) / 2) * rect.width
+      const cy = rect.top + ((1 - centre.y) / 2) * rect.height
+      // How big the sphere's outline is on screen
+      const R = globe.getGlobeRadius?.() ?? 100
+      const d = camera.position.length()
+      if (d <= R) return true
+      const halfFov = ((camera.fov ?? 50) * Math.PI) / 360
+      const r = ((rect.height / 2) * Math.tan(Math.asin(R / d))) / Math.tan(halfFov)
+      return Math.hypot(clientX - cx, clientY - cy) <= r + 4
+    }
+
+    const touches = new Set<number>()
+    let locked = false // this gesture started on the sphere
+
+    // Capture phase on the wrapper, so this runs before the controls see the finger
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return
+      if (touches.size === 0) {
+        locked = onSphere(e.clientX, e.clientY)
+        controls.enabled = locked
+      }
+      touches.add(e.pointerId)
+    }
+    const onEnd = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') return
+      touches.delete(e.pointerId)
+      if (touches.size === 0) {
+        locked = false
+        controls.enabled = true
+      }
+    }
+    // Stops the page from scrolling while a finger that started on the sphere moves
+    const onTouchMove = (e: TouchEvent) => {
+      if (locked && e.cancelable) e.preventDefault()
+    }
+
+    host.addEventListener('pointerdown', onDown, true)
+    window.addEventListener('pointerup', onEnd, true)
+    window.addEventListener('pointercancel', onEnd, true)
+    canvas.addEventListener('touchmove', onTouchMove, { passive: false })
+    return () => {
+      host.removeEventListener('pointerdown', onDown, true)
+      window.removeEventListener('pointerup', onEnd, true)
+      window.removeEventListener('pointercancel', onEnd, true)
+      canvas.removeEventListener('touchmove', onTouchMove)
+      controls.enabled = true
+    }
+  }, [globeReady])
 
   // Keep the sphere the right size when the space changes (turning the phone, the timeline being
   // measured). Phones have no zoom so this always applies; on desktop only until the visitor zooms or drags.
