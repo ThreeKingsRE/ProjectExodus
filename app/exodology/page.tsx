@@ -2,7 +2,8 @@
 
 import { getCourseByPath } from '@/data/exodology-courses'
 import CampusTour from '@/components/exodology/CampusTour'
-import { useState, useEffect } from 'react'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import { useState, useEffect, type ReactNode } from 'react'
 import { useSession } from 'next-auth/react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { motion } from 'framer-motion'
@@ -110,6 +111,29 @@ const trinityPillars = [
   { name: 'Stewardship', icon: Shield, description: 'Leading ethical transitions' }
 ]
 
+/** The small label over each section title, between two fine lines in the Exodology colours */
+function SectionEyebrow({ children }: { children?: ReactNode }) {
+  return (
+    <div className="mb-3 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-[var(--muted-foreground)]">
+      <span className="h-px w-8 bg-gradient-to-r from-transparent to-amber-500" aria-hidden="true" />
+      {children}
+      <span className="h-px w-8 bg-gradient-to-l from-transparent to-purple-500" aria-hidden="true" />
+    </div>
+  )
+}
+
+/** The last words of a section title, in the serif italic the campus tour uses */
+function SectionAccent({ children }: { children?: ReactNode }) {
+  return (
+    <em
+      className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text pr-1 font-normal italic text-transparent"
+      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+    >
+      {children}
+    </em>
+  )
+}
+
 export default function ExodologyPage() {
   const { data: session, status } = useSession()
   const isAuthenticated = status === 'authenticated' && !!session?.user
@@ -117,12 +141,14 @@ export default function ExodologyPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
       {/* Hero: a walking tour of the Exodology campus. The first scene is the brand,
           then each stop is a feature learners can use. */}
       <CampusTour />
 
-      {/* Everything below the hero sits on the page colour, as on the homepage */}
-      <div className="relative bg-[var(--background)]">
+      {/* Everything below the hero sits on a veil of the page colour, so the art behind the
+          page still shows through faintly while the words stay easy to read */}
+      <div className="relative bg-[var(--background)]/80">
       {/* Getting Started Section */}
       <section className="py-12 bg-gradient-to-r from-amber-500/5 via-teal-500/5 to-purple-500/5 border-y border-[var(--border)]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -267,14 +293,17 @@ export default function ExodologyPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
-              <motion.h2
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
+                className="mb-4"
               >
-                WHAT AN EXODOLOGIST DOES
-              </motion.h2>
+                <SectionEyebrow>The practice</SectionEyebrow>
+                <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+                  What an Exodologist <SectionAccent>does</SectionAccent>
+                </h2>
+              </motion.div>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -419,14 +448,17 @@ export default function ExodologyPage() {
       <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <motion.h2
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
+              className="mb-4"
             >
-              FROM LITERACY TO MASTERY
-            </motion.h2>
+              <SectionEyebrow>The path</SectionEyebrow>
+              <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+                From literacy <SectionAccent>to mastery</SectionAccent>
+              </h2>
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -536,14 +568,17 @@ export default function ExodologyPage() {
       <section id="paths" className="py-20 bg-[var(--muted)]/30 scroll-mt-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <motion.h2
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
+              className="mb-4"
             >
-              EXODOLOGY LEARNING PATHS
-            </motion.h2>
+              <SectionEyebrow>The courses</SectionEyebrow>
+              <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+                Exodology <SectionAccent>learning paths</SectionAccent>
+              </h2>
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -710,14 +745,17 @@ export default function ExodologyPage() {
       <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <motion.h2
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
+              className="mb-4"
             >
-              READING AND REFERENCE
-            </motion.h2>
+              <SectionEyebrow>The library</SectionEyebrow>
+              <h2 className="text-3xl font-black tracking-tight text-[var(--foreground)] sm:text-5xl">
+                Reading and <SectionAccent>reference</SectionAccent>
+              </h2>
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
