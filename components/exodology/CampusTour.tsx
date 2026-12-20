@@ -61,7 +61,7 @@ function useReducedMotion() {
 
 function Frame({ label, children }: { label: string; children?: ReactNode }) {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]/95 shadow-2xl backdrop-blur">
+    <div className="w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
       <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -389,8 +389,16 @@ export default function CampusTour() {
   useEffect(() => {
     let frame = 0
     let lastActive = -1
+    // The visuals follow an eased copy of the scroll position, so a jumpy scroll (a phone flick,
+    // a mouse wheel notch) still glides from stop to stop instead of snapping.
+    let eased = -1
+    let starColor = ''
+    const readColor = () => { starColor = getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim() || '#ffffff' }
+    readColor()
+    const themeWatch = new MutationObserver(readColor)
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
     // Stars for the flight between stops: x and y spread around the centre, z is depth (0 near, 1 far).
-    const stars = Array.from({ length: 180 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }))
+    const stars = Array.from({ length: 140 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }))
     const drawStars = (raw: number, dive: number) => {
       const canvas = starCanvas.current
       if (!canvas) return
@@ -406,9 +414,8 @@ export default function CampusTour() {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       ctx.clearRect(0, 0, w, h)
       if (reduced) return
-      const color = getComputedStyle(document.documentElement).getPropertyValue('--foreground').trim() || '#ffffff'
-      ctx.fillStyle = color
-      ctx.strokeStyle = color
+      ctx.fillStyle = starColor
+      ctx.strokeStyle = starColor
       ctx.lineCap = 'round'
       const cx = w / 2
       const cy = h / 2
@@ -452,7 +459,11 @@ export default function CampusTour() {
         Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px`, width: `${rect.width}px` })
       }
 
-      const raw = clamp(-rect.top / travel) * (count - 1)
+      const target = clamp(-rect.top / travel) * (count - 1)
+      if (eased < 0 || reduced) eased = target
+      else eased += (target - eased) * 0.14
+      if (Math.abs(target - eased) < 0.0005) eased = target
+      const raw = eased
       const index = Math.min(count - 1, Math.floor(raw))
       const local = raw - index
       const dive = index === count - 1 ? 0 : smooth(0.5, 1, local)
@@ -468,19 +479,15 @@ export default function CampusTour() {
         if (!win) return
         let opacity = 0
         let scale = 1
-        let blur = 0
         if (i === index) {
-          opacity = 1 - dive
-          scale = reduced ? 1 : 1 + 0.03 * local + 0.55 * dive * dive
-          blur = reduced ? 0 : dive * 6
+          opacity = 1 - smooth(0, 0.85, dive)
+          scale = reduced ? 1 : 1 + 0.02 * local + 0.35 * dive * dive
         } else if (i === index + 1) {
-          opacity = dive
-          scale = reduced ? 1 : 0.82 + 0.18 * dive
-          blur = reduced ? 0 : (1 - dive) * 6
+          opacity = smooth(0.15, 1, dive)
+          scale = reduced ? 1 : 0.86 + 0.14 * dive
         }
         win.style.opacity = opacity.toFixed(3)
-        win.style.transform = `scale(${scale.toFixed(4)})`
-        win.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'
+        win.style.transform = `translate3d(0,0,0) scale(${scale.toFixed(4)})`
       })
 
       captions.current.forEach((caption, i) => {
@@ -488,8 +495,7 @@ export default function CampusTour() {
         const presence = i === index ? 1 - dive : i === index + 1 ? dive : 0
         const shown = smooth(0.35, 1, presence)
         caption.style.opacity = shown.toFixed(3)
-        caption.style.transform = reduced ? 'none' : `translateY(${((1 - shown) * (i === index ? -18 : 28)).toFixed(1)}px)`
-        caption.style.filter = !reduced && shown < 0.98 ? `blur(${((1 - shown) * 5).toFixed(2)}px)` : 'none'
+        caption.style.transform = reduced ? 'none' : `translate3d(0, ${((1 - shown) * (i === index ? -14 : 22)).toFixed(1)}px, 0)`
       })
 
       drawStars(raw, dive)
@@ -508,6 +514,7 @@ export default function CampusTour() {
         lastActive = current
         setActive(current)
       }
+      if (eased !== target) request()
     }
     const request = () => { if (!frame) frame = requestAnimationFrame(draw) }
     draw()
@@ -515,6 +522,7 @@ export default function CampusTour() {
     window.addEventListener('resize', request)
     return () => {
       cancelAnimationFrame(frame)
+      themeWatch.disconnect()
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
@@ -623,18 +631,18 @@ export default function CampusTour() {
             <div
               key={stop.chapter}
               ref={sceneRef(i)}
-              className="invisible absolute inset-0 flex flex-col items-center justify-center gap-5 px-5 pb-14 pt-28 sm:pt-32 lg:flex-row lg:gap-16 lg:px-16 lg:pt-24"
+              className="invisible absolute inset-0 flex flex-col items-center justify-start gap-4 px-5 pb-12 pt-36 sm:gap-5 sm:pt-40 lg:flex-row lg:justify-center lg:gap-16 lg:px-16 lg:pt-28"
               aria-hidden={active !== i}
             >
-              <div ref={windowRef(i)} className="relative w-full max-w-[21rem] opacity-0 will-change-transform sm:max-w-[27rem] lg:order-2 lg:max-w-[30rem]">
+              <div ref={windowRef(i)} className="relative w-full max-w-[19rem] opacity-0 will-change-transform sm:max-w-[27rem] lg:order-2 lg:max-w-[30rem]">
                 <div className={`pointer-events-none absolute -inset-8 rounded-full ${stop.glow} blur-3xl`} aria-hidden="true" />
                 <div className="relative">{stop.window}</div>
               </div>
-              <div ref={captionRef(i)} className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--background)]/75 p-5 opacity-0 shadow-xl backdrop-blur-md will-change-transform sm:p-6 lg:order-1">
+              <div ref={captionRef(i)} className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--background)]/85 p-4 opacity-0 shadow-xl will-change-transform sm:p-6 lg:order-1">
                 <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:text-xs ${stop.tone}`}>
                   {String(i).padStart(2, '0')} · {stop.chapter}
                 </div>
-                <h2 className="font-black tracking-tight text-[var(--foreground)]" style={{ fontSize: 'clamp(1.75rem, 4.4vw, 3.4rem)', lineHeight: 1.05 }}>
+                <h2 className="font-black tracking-tight text-[var(--foreground)]" style={{ fontSize: 'clamp(1.6rem, 4.4vw, 3.4rem)', lineHeight: 1.05 }}>
                   {stop.lead}{' '}
                   <em className={`font-normal italic ${stop.tone}`} style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>{stop.accent}</em>
                 </h2>
@@ -651,7 +659,7 @@ export default function CampusTour() {
 
         {/* Title line, counter and skip, once the walk has started */}
         <div ref={chrome} className="pointer-events-none invisible absolute inset-0 opacity-0">
-          <div className="mx-auto mt-20 flex w-fit items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)]/70 py-1.5 pl-4 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] backdrop-blur-md sm:mt-24 sm:gap-4 sm:text-xs sm:tracking-[0.22em]">
+          <div className="mx-auto mt-[4.75rem] flex w-fit items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--background)]/70 py-1.5 pl-4 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] backdrop-blur-md sm:mt-[5.25rem] sm:gap-4 sm:text-xs sm:tracking-[0.22em]">
             <span>Campus tour</span>
             <span aria-hidden="true" className="opacity-50">·</span>
             <span className="tabular-nums"><span ref={counter}>01</span> / {String(stops.length).padStart(2, '0')}</span>
