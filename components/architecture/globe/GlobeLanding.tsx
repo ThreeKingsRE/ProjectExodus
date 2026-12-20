@@ -277,7 +277,7 @@ export default function GlobeLanding() {
               onPointClick={handlePointClick}
               showArcs={showArcs}
               sphereOnly={phone}
-              insetTop={phone ? (short ? 8 : 52) : 24}
+              insetTop={phone ? (short ? 8 : 44) : 20}
               insetBottom={timelineHeight}
             />
           )}
@@ -355,9 +355,9 @@ export default function GlobeLanding() {
                     onClick={() => { setShowArcs(o.set); setSelectedRegion(null) }}
                     aria-pressed={o.on}
                     title={o.title}
-                    className="rounded-full px-3 md:px-3.5 text-[10.5px] md:text-[11px] font-semibold tracking-wide transition-colors"
+                    className="rounded-full px-2.5 md:px-3 text-[10px] md:text-[10.5px] font-semibold tracking-wide transition-colors"
                     style={{
-                      minHeight: phone ? '2.25rem' : '1.875rem',
+                      minHeight: phone ? '1.75rem' : '1.5rem',
                       color: o.on ? '#17110a' : 'var(--ag-dim)',
                       background: o.on ? 'linear-gradient(160deg, #f1d391 0%, #d4a54a 100%)' : 'transparent',
                       boxShadow: o.on ? 'inset 0 1px 0 rgba(255,255,255,.55), 0 0 18px -6px #d4a54a' : 'none',
@@ -379,7 +379,7 @@ export default function GlobeLanding() {
         {/* ── Timeline ── */}
         <div
           ref={timelineRef}
-          className="absolute bottom-0 left-0 right-0 z-10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-5 md:pb-4"
+          className="absolute bottom-0 left-0 right-0 z-10 px-2 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:px-5 md:pb-3"
           style={fadeIn(0.4)}
           role="group"
           aria-label="Timeline controls"

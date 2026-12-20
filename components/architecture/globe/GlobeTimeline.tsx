@@ -130,7 +130,7 @@ export default function GlobeTimeline({
     : ''
 
   return (
-    <div className={`ag-panel w-full select-none ${compact ? 'px-3 pt-2 pb-2' : 'px-3.5 pt-3 pb-2.5 md:px-5 md:pt-3.5 md:pb-3'}`}>
+    <div className={`ag-panel w-full select-none ${compact ? 'px-2.5 pt-1 pb-1' : 'px-2.5 pt-1.5 pb-1 md:px-4 md:pt-2 md:pb-1.5'}`}>
       <style jsx>{`
         .tl-range {
           -webkit-appearance: none;
@@ -151,9 +151,9 @@ export default function GlobeTimeline({
         .tl-range::-webkit-slider-thumb {
           -webkit-appearance: none;
           appearance: none;
-          width: 18px;
-          height: 18px;
-          margin-top: calc((var(--h) - 18px) / 2);
+          width: 16px;
+          height: 16px;
+          margin-top: calc((var(--h) - 16px) / 2);
           border-radius: 50%;
           background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #efcd84 50%, #c4923a 100%);
           border: 1.5px solid rgba(255,255,255,0.9);
@@ -161,8 +161,8 @@ export default function GlobeTimeline({
           transition: box-shadow 0.15s ease, transform 0.15s ease;
         }
         .tl-range::-moz-range-thumb {
-          width: 18px;
-          height: 18px;
+          width: 16px;
+          height: 16px;
           border-radius: 50%;
           background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #efcd84 50%, #c4923a 100%);
           border: 1.5px solid rgba(255,255,255,0.9);
@@ -170,40 +170,40 @@ export default function GlobeTimeline({
         }
         .tl-range:active::-webkit-slider-thumb { transform: scale(1.15); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 7px rgba(212,165,74,0.2), 0 0 18px rgba(212,165,74,0.8); }
         .tl-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(255,255,255,0.35), 0 0 14px rgba(212,165,74,0.7); }
-        .tl-wrap { --h: 28px; }
+        .tl-wrap { --h: 20px; }
         @media (pointer: coarse) {
-          .tl-wrap { --h: 36px; }
-          .tl-range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: calc((var(--h) - 24px) / 2); }
-          .tl-range::-moz-range-thumb { width: 24px; height: 24px; }
+          .tl-wrap { --h: 28px; }
+          .tl-range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: calc((var(--h) - 20px) / 2); }
+          .tl-range::-moz-range-thumb { width: 20px; height: 20px; }
         }
         .tl-step {
           display: grid; place-items: center; flex-shrink: 0;
-          width: 30px; height: 30px; border-radius: 999px;
+          width: 24px; height: 24px; border-radius: 999px;
           color: rgba(255,255,255,0.75);
           transition: background 0.12s, color 0.12s, transform 0.08s;
         }
         .tl-step:hover:not(:disabled) { background: rgba(255,255,255,0.08); color: #fff; }
         .tl-step:active:not(:disabled) { transform: scale(0.92); }
         .tl-step:disabled { opacity: 0.25; cursor: default; }
-        @media (pointer: coarse) { .tl-step { width: 36px; height: 36px; } }
+        @media (pointer: coarse) { .tl-step { width: 30px; height: 30px; } }
       `}</style>
 
       {/* ── Row 1: step back · period (tap for details) · step forward ........ year ── */}
       <div className="flex items-center gap-1">
         <button type="button" className="tl-step" onClick={() => jump(prevPeriod)} disabled={!prevPeriod}
           aria-label={prevPeriod ? `Back to ${prevPeriod.name}` : 'No earlier period'} title={prevPeriod ? prevPeriod.name : undefined}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
         </button>
 
         <button
           type="button"
-          className="flex-1 min-w-0 flex items-center gap-1.5 rounded-xl px-1.5 py-1 text-left transition-colors hover:bg-white/[0.06] active:bg-white/10 disabled:cursor-default"
+          className="min-w-0 flex items-center gap-1.5 rounded-lg px-1.5 py-0.5 text-left transition-colors hover:bg-white/[0.06] active:bg-white/10 disabled:cursor-default"
           onClick={() => shownPeriod && onPeriodSelect?.(selectedPeriod?.id === shownPeriod.id ? null : shownPeriod)}
           disabled={!shownPeriod || !onPeriodSelect}
           aria-expanded={!!selectedPeriod}
           aria-label={shownPeriod ? `${selectedPeriod ? 'Hide' : 'Show'} details for ${shownPeriod.name}` : undefined}
         >
-          <span className="min-w-0 truncate text-[13px] md:text-sm font-semibold tracking-tight" style={{ color: 'var(--ag-text)' }}>
+          <span className="min-w-0 truncate text-[12px] md:text-[13px] font-semibold tracking-tight" style={{ color: 'var(--ag-text)' }}>
             {shownPeriod ? shownPeriod.name : 'Slide through time'}
           </span>
           {shownPeriod && onPeriodSelect && (
@@ -213,31 +213,32 @@ export default function GlobeTimeline({
 
         <button type="button" className="tl-step" onClick={() => jump(nextPeriod)} disabled={!nextPeriod}
           aria-label={nextPeriod ? `Forward to ${nextPeriod.name}` : 'No later period'} title={nextPeriod ? nextPeriod.name : undefined}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
         </button>
 
+        {/* Quiet facts, inline on wider screens only, so the bar stays one line tall */}
+        {!compact && (
+          <div className="hidden md:flex flex-1 min-w-0 items-center gap-x-2 pl-3 text-[11px] tabular-nums" style={{ color: 'var(--ag-dim)' }}>
+            <span className="truncate">{facts}</span>
+            <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
+            <span className="shrink-0">{regionCount} regions</span>
+            <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
+            <span className="shrink-0">{arcCount.toLocaleString()} links</span>
+          </div>
+        )}
+        <div className="flex-1 md:hidden" />
+
         <div className="pl-2 text-right shrink-0">
-          <div className="text-lg md:text-xl font-light tabular-nums leading-none tracking-tight" style={{ color: '#ecc77c' }}>
+          <div className="text-[15px] md:text-base font-light tabular-nums leading-none tracking-tight" style={{ color: '#ecc77c' }}>
             {formatYear(currentYear)}
           </div>
         </div>
       </div>
 
-      {/* ── Row 2: quiet facts ── */}
-      {!compact && (
-        <div className="mt-1 flex items-center gap-x-2 pl-[38px] pr-1 text-[10.5px] md:text-[11px] tabular-nums min-w-0" style={{ color: 'var(--ag-dim)' }}>
-          <span className="truncate">{facts}</span>
-          <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
-          <span className="shrink-0">{regionCount} regions</span>
-          <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
-          <span className="shrink-0">{arcCount.toLocaleString()} links</span>
-        </div>
-      )}
-
       {/* ── Row 3: the track. Equal-width era segments, a glow up to the handle, the picked period
              shown as a bright band, and the native slider on top for touch, mouse and keys. ── */}
-      <div ref={trackRef} className={`tl-wrap relative ${compact ? 'mt-1' : 'mt-2'}`} style={{ height: 'var(--h)' }}>
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full overflow-hidden ag-groove flex" aria-hidden="true">
+      <div ref={trackRef} className="tl-wrap relative mt-0.5" style={{ height: 'var(--h)' }}>
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[4px] rounded-full overflow-hidden ag-groove flex" aria-hidden="true">
           {TIERS.map((t) => (
             <div
               key={t.material}
@@ -253,13 +254,13 @@ export default function GlobeTimeline({
         </div>
         {/* progress glow from the start to the handle */}
         <div
-          className="absolute left-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full pointer-events-none"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-[4px] rounded-full pointer-events-none"
           style={{ width: `${pct}%`, background: 'linear-gradient(90deg, rgba(236,199,124,0) 0%, rgba(236,199,124,0.35) 100%)' }}
           aria-hidden="true"
         />
         {band && (
           <div
-            className="absolute top-1/2 -translate-y-1/2 h-[10px] rounded-full pointer-events-none"
+            className="absolute top-1/2 -translate-y-1/2 h-[8px] rounded-full pointer-events-none"
             style={{
               left: `${band.left}%`,
               width: `${Math.max(1.2, band.right - band.left)}%`,
@@ -286,11 +287,11 @@ export default function GlobeTimeline({
 
       {/* ── Row 4: era names under their segments ── */}
       {!compact && (
-        <div className="relative mt-1 flex" aria-hidden="true">
+        <div className="relative -mt-0.5 flex" aria-hidden="true">
           {TIERS.map((t) => (
             <div
               key={t.material}
-              className="text-center text-[8.5px] md:text-[9.5px] font-semibold uppercase tracking-[0.12em] truncate"
+              className="text-center text-[7.5px] md:text-[8.5px] font-semibold uppercase tracking-[0.12em] truncate"
               style={{
                 width: `${100 / N}%`,
                 color: t.material === era.material ? '#ecc77c' : 'var(--ag-faint)',

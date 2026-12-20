@@ -15,7 +15,7 @@ import {
   type RegionBounds,
 } from '@/data/architecture/globeConnections'
 import type { PeriodDefinition } from '@/data/architecture/periods'
-import { useThemeGlobeMaterial } from './useThemeGlobeMaterial'
+import { useThemeGlobeMaterial, preferLiteGlobe, GLOBE_TEXTURES } from './useThemeGlobeMaterial'
 
 const GlobeGL = dynamic(() => import('react-globe.gl'), { ssr: false })
 
@@ -70,8 +70,8 @@ const HALF_FOV_TAN = Math.tan((25 * Math.PI) / 180)
 function idleAltitudeFor(width: number, height: number, insetTop: number, insetBottom: number, phone: boolean): number {
   if (width <= 0 || height <= 0) return IDLE_ALTITUDE
   const free = Math.max(120, height - insetTop - insetBottom)
-  // Sphere radius in pixels: phones leave room at the sides for arcs; desktop matches the old look
-  const radiusPx = phone ? Math.min(width * 0.3, free * 0.4) : Math.min(width * 0.3, free * 0.32)
+  // Sphere radius in pixels: as large as the free space allows, while leaving room for the arcs
+  const radiusPx = phone ? Math.min(width * 0.36, free * 0.44) : Math.min(width * 0.3, free * 0.38)
   const distance = (height / 2) / (HALF_FOV_TAN * radiusPx) // in globe radii
   return Math.min(6, Math.max(1.2, distance - 1))
 }
@@ -135,7 +135,9 @@ function ArchitectureGlobe({
   // Material — always use theme material (day/night texture)
   // -------------------------------------------------------------------------
 
-  const globeMaterial = useThemeGlobeMaterial(isDayTheme)
+  // Weak devices get a lighter globe (no relief, ocean shine or clouds)
+  const [lite] = useState(() => preferLiteGlobe())
+  const globeMaterial = useThemeGlobeMaterial(isDayTheme, lite)
 
   // -------------------------------------------------------------------------
   // Container resize
@@ -323,6 +325,113 @@ function ArchitectureGlobe({
     }
   }, [globeReady])
 
+  // Scene for a realistic look: a sun that lights the globe from just above and left of the viewer
+  // (so whatever you turn toward you is lit, with soft shade toward the edge), drifting clouds,
+  // and a quiet field of stars behind. Clouds are left out on the lite globe and in Regions view,
+  // where they would sit over the region outlines.
+  const showArcsRef = useRef(showArcs)
+  showArcsRef.current = showArcs
+  const isDayRef = useRef(isDayTheme)
+  isDayRef.current = isDayTheme
+  const cloudsRef = useRef<any>(null)
+  useEffect(() => {
+    const globe = globeRef.current
+    if (!globeReady || !globe) return
+    let raf = 0
+    let disposed = false
+    const added: any[] = []
+
+    import('three').then((THREE) => {
+      if (disposed) return
+      const scene = globe.scene?.()
+      const camera = globe.camera?.()
+      if (!scene || !camera) return
+      const R = globe.getGlobeRadius?.() ?? 100
+      const noHit = () => {}
+
+      // Light
+      const ambient = new THREE.AmbientLight(0xffffff, 0)
+      const sun = new THREE.DirectionalLight(0xffffff, 0)
+      // Swap globe.gl's default flat lighting for ours
+      for (const o of [...scene.children]) if ((o as any).isLight) scene.remove(o)
+      scene.add(ambient, sun); added.push(ambient, sun)
+
+      // Stars: a few thousand points far behind the globe; no download needed
+      const count = lite ? 900 : 2200
+      const pos = new Float32Array(count * 3)
+      const col = new Float32Array(count * 3)
+      for (let i = 0; i < count; i++) {
+        const u = Math.random() * 2 - 1
+        const t = Math.random() * Math.PI * 2
+        const k = Math.sqrt(1 - u * u)
+        const dist = R * (28 + Math.random() * 10)
+        pos[i * 3] = dist * k * Math.cos(t)
+        pos[i * 3 + 1] = dist * u
+        pos[i * 3 + 2] = dist * k * Math.sin(t)
+        const b = 0.35 + Math.random() * 0.65
+        col[i * 3] = b; col[i * 3 + 1] = b; col[i * 3 + 2] = Math.min(1, b * 1.08)
+      }
+      const starGeo = new THREE.BufferGeometry()
+      starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+      starGeo.setAttribute('color', new THREE.BufferAttribute(col, 3))
+      const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+        size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false,
+      }))
+      stars.raycast = noHit
+      scene.add(stars); added.push(stars)
+
+      // Clouds: a thin see-through shell just above the ground, below the arcs and points
+      if (!lite) {
+        new THREE.TextureLoader().setCrossOrigin('anonymous').load(GLOBE_TEXTURES.clouds, (tex: any) => {
+          if (disposed) { tex.dispose(); return }
+          tex.colorSpace = THREE.SRGBColorSpace
+          const clouds = new THREE.Mesh(
+            new THREE.SphereGeometry(R * 1.004, 72, 72),
+            new THREE.MeshPhongMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.8 }),
+          )
+          clouds.raycast = noHit
+          clouds.renderOrder = 1
+          scene.add(clouds); added.push(clouds)
+          cloudsRef.current = clouds
+        }, undefined, () => { /* no clouds, no problem */ })
+      }
+
+      const lightDir = new THREE.Vector3()
+      let last = performance.now()
+      const tick = (now: number) => {
+        const dt = Math.min(100, now - last)
+        last = now
+        // Sun sits up and to the left of the camera, so the lit side always faces the viewer
+        lightDir.set(-0.55, 0.45, 1).applyQuaternion(camera.quaternion)
+        sun.position.copy(lightDir).multiplyScalar(R * 10)
+        const day = isDayRef.current
+        ambient.intensity = day ? 0.55 * Math.PI : 0.28 * Math.PI
+        sun.intensity = day ? 0.8 * Math.PI : 0.45 * Math.PI
+        const clouds = cloudsRef.current
+        if (clouds) {
+          clouds.visible = showArcsRef.current
+          clouds.rotation.y += dt * 0.0000045 // one slow turn every few minutes
+          clouds.material.opacity = day ? 0.8 : 0.32
+        }
+        raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+    }).catch(() => {})
+
+    return () => {
+      disposed = true
+      cancelAnimationFrame(raf)
+      const scene = globe.scene?.()
+      for (const o of added) {
+        scene?.remove(o)
+        o.geometry?.dispose?.()
+        o.material?.map?.dispose?.()
+        o.material?.dispose?.()
+      }
+      cloudsRef.current = null
+    }
+  }, [globeReady, lite])
+
   // Keep the sphere the right size when the space changes (turning the phone, the timeline being
   // measured). Phones have no zoom so this always applies; on desktop only until the visitor zooms or drags.
   useEffect(() => {
@@ -492,9 +601,7 @@ function ArchitectureGlobe({
 
   const materialProps = useMemo(() => (globeMaterial
     ? { globeMaterial, globeImageUrl: '' }
-    : { globeImageUrl: isDayTheme
-        ? '//unpkg.com/three-globe/example/img/earth-blue-marble.jpg'
-        : '//unpkg.com/three-globe/example/img/earth-night.jpg' }), [globeMaterial, isDayTheme])
+    : { globeImageUrl: isDayTheme ? GLOBE_TEXTURES.day : GLOBE_TEXTURES.night }), [globeMaterial, isDayTheme])
 
   // -------------------------------------------------------------------------
   // Render
@@ -515,8 +622,8 @@ function ArchitectureGlobe({
           {...materialProps}
           backgroundImageUrl={null as any}
           showAtmosphere={true}
-          atmosphereColor="rgba(212, 165, 74, 0.8)"
-          atmosphereAltitude={0.18}
+          atmosphereColor={isDayTheme ? '#8cc4ff' : '#4d7ee6'}
+          atmosphereAltitude={0.2}
           // Arcs
           arcsData={arcsData}
           arcStartLat={arcStartLat}
