@@ -282,7 +282,7 @@ export default function CareerDashboard() {
           posts === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
             : <PortfolioGrid posts={posts}
-                empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
+                empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
                 renderFooter={(p, close) => {
                   const [Icon, label] = VIS[p.visibility as keyof typeof VIS] ?? VIS.PUBLIC
                   return (
@@ -301,7 +301,7 @@ export default function CareerDashboard() {
                 }} />
         ) : (
           <PortfolioGrid posts={tagged} showAuthor
-            empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">When a crewmate tags you in their work, it shows here and on your portfolio.</p>}
+            empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">When a crewmate tags you in their work, it shows here and on your portfolio.</p>}
             renderFooter={(p, close) => (
               <div className="border-t border-[var(--border)] pt-2 text-right">
                 <button type="button" onClick={() => untag(p, close)} className={btn}>Remove me from this post</button>

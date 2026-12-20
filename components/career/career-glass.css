@@ -16,10 +16,10 @@
   min-height: 100vh;
   color: var(--foreground);
   background:
-    radial-gradient(55% 40% at 10% 0%, color-mix(in srgb, #d68c48 26%, transparent), transparent 72%),
-    radial-gradient(42% 36% at 95% 6%, color-mix(in srgb, #60a5fa 18%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 90% 92%, color-mix(in srgb, #34d399 16%, transparent), transparent 72%),
-    radial-gradient(45% 36% at 6% 96%, color-mix(in srgb, #a855f7 12%, transparent), transparent 72%),
+    radial-gradient(55% 40% at 10% 0%, color-mix(in srgb, #d68c48 34%, transparent), transparent 72%),
+    radial-gradient(42% 36% at 95% 6%, color-mix(in srgb, #60a5fa 24%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 90% 92%, color-mix(in srgb, #34d399 22%, transparent), transparent 72%),
+    radial-gradient(45% 36% at 6% 96%, color-mix(in srgb, #a855f7 18%, transparent), transparent 72%),
     var(--background);
 }
 /* faint vertical grain, like the Stystat room wall */
