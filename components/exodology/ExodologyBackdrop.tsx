@@ -19,6 +19,7 @@
  * Every variation comes from one fixed seed, so the drawing is the same for everyone and on every
  * visit. Spots are chosen by a golden ratio sequence, so they spread evenly with no clumps.
  *
+ * Underneath it all, an aurora: soft curtains of gold, teal, violet, rose and blue drifting slowly.
  * Day: a pale morning sky that settles into the page colour, with ink lines.
  * Dusk and night: the site's own starry sky stays visible, and the lines glow softly.
  * The drawing is worked out once and never animates, so it costs nothing while scrolling.
@@ -306,14 +307,22 @@ function buildArt() {
 }
 
 const styles = `
-@keyframes exoDriftA { from { transform: translate3d(-4%, 0, 0) scale(1) } to { transform: translate3d(5%, 3%, 0) scale(1.08) } }
-@keyframes exoDriftB { from { transform: translate3d(3%, 2%, 0) scale(1.05) } to { transform: translate3d(-5%, -2%, 0) scale(0.97) } }
-@keyframes exoDriftC { from { transform: translate3d(0, -3%, 0) scale(1) } to { transform: translate3d(-3%, 4%, 0) scale(1.1) } }
-.exo-ribbon { position: absolute; border-radius: 9999px; will-change: transform; }
-.exo-ribbon-a { animation: exoDriftA 38s ease-in-out infinite alternate; }
-.exo-ribbon-b { animation: exoDriftB 46s ease-in-out infinite alternate; }
-.exo-ribbon-c { animation: exoDriftC 54s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .exo-ribbon-a, .exo-ribbon-b, .exo-ribbon-c { animation: none; } }
+@keyframes exoAuroraA { 0% { transform: translate3d(-6%, -2%, 0) rotate(-14deg) scale(1) } 100% { transform: translate3d(8%, 4%, 0) rotate(-6deg) scale(1.12) } }
+@keyframes exoAuroraB { 0% { transform: translate3d(4%, -4%, 0) rotate(8deg) scale(1.05) } 100% { transform: translate3d(-7%, 3%, 0) rotate(-4deg) scale(0.95) } }
+@keyframes exoAuroraC { 0% { transform: translate3d(0, 3%, 0) rotate(-20deg) scale(1) } 100% { transform: translate3d(-6%, -4%, 0) rotate(-10deg) scale(1.15) } }
+@keyframes exoAuroraD { 0% { transform: translate3d(-4%, 4%, 0) rotate(12deg) scale(1.08) } 100% { transform: translate3d(6%, -2%, 0) rotate(22deg) scale(0.96) } }
+@keyframes exoAuroraE { 0% { transform: translate3d(5%, 0, 0) rotate(-8deg) scale(1) } 100% { transform: translate3d(-4%, 5%, 0) rotate(4deg) scale(1.1) } }
+@keyframes exoAuroraVeil { 0% { transform: rotate(-6deg) scale(1.1) } 100% { transform: rotate(6deg) scale(1.2) } }
+.exo-aurora { position: absolute; border-radius: 50%; will-change: transform; }
+.exo-aurora-a { animation: exoAuroraA 44s ease-in-out infinite alternate; }
+.exo-aurora-b { animation: exoAuroraB 52s ease-in-out infinite alternate; }
+.exo-aurora-c { animation: exoAuroraC 60s ease-in-out infinite alternate; }
+.exo-aurora-d { animation: exoAuroraD 48s ease-in-out infinite alternate; }
+.exo-aurora-e { animation: exoAuroraE 56s ease-in-out infinite alternate; }
+.exo-aurora-veil { position: absolute; will-change: transform; transform-origin: 50% 0%; animation: exoAuroraVeil 70s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .exo-aurora, .exo-aurora-veil { animation: none !important; }
+}
 `
 
 export default function ExodologyBackdrop() {
@@ -334,23 +343,39 @@ export default function ExodologyBackdrop() {
         style={{
           background: night
             ? 'linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.2) 55%, rgba(2, 6, 23, 0.5) 100%)'
-            : 'linear-gradient(180deg, color-mix(in srgb, #bae6fd 55%, var(--background)) 0%, color-mix(in srgb, #e0f2fe 30%, var(--background)) 38%, var(--background) 78%)',
+            : 'linear-gradient(180deg, color-mix(in srgb, #e0f2fe 45%, var(--background)) 0%, color-mix(in srgb, #f5f3ff 30%, var(--background)) 40%, var(--background) 80%)',
         }}
       />
 
-      {/* Ribbons of light in the Exodology colours */}
-      <div className="absolute inset-0" style={{ opacity: night ? 0.75 : 0.9, mixBlendMode: night ? 'screen' : 'multiply' }}>
+      {/* Aurora: soft curtains of the five Exodology colours, drifting slowly. Only transforms move,
+          so the browser just slides finished layers around. Phones get three curtains, not five. */}
+      <div className="absolute inset-0" style={{ opacity: night ? 0.9 : 1, mixBlendMode: night ? 'screen' : 'multiply' }}>
+        {[
+          { cls: 'exo-aurora-a', box: { left: '-25%', top: '-8%', width: '85%', height: '46%' }, day: ['rgba(251,191,36,0.55)', 'rgba(251,146,60,0.25)'], dark: ['rgba(245,158,11,0.42)', 'rgba(234,88,12,0.16)'], phone: true },
+          { cls: 'exo-aurora-b', box: { left: '10%', top: '-14%', width: '90%', height: '52%' }, day: ['rgba(45,212,191,0.55)', 'rgba(56,189,248,0.22)'], dark: ['rgba(45,212,191,0.5)', 'rgba(14,165,233,0.2)'], phone: true },
+          { cls: 'exo-aurora-c', box: { right: '-28%', top: '6%', width: '80%', height: '50%' }, day: ['rgba(192,132,252,0.55)', 'rgba(167,139,250,0.22)'], dark: ['rgba(168,85,247,0.48)', 'rgba(124,58,237,0.18)'], phone: true },
+          { cls: 'exo-aurora-d', box: { left: '-20%', top: '48%', width: '70%', height: '40%' }, day: ['rgba(251,113,133,0.4)', 'rgba(244,114,182,0.16)'], dark: ['rgba(244,63,94,0.32)', 'rgba(219,39,119,0.12)'], phone: false },
+          { cls: 'exo-aurora-e', box: { right: '-18%', top: '52%', width: '72%', height: '42%' }, day: ['rgba(96,165,250,0.45)', 'rgba(129,140,248,0.18)'], dark: ['rgba(59,130,246,0.38)', 'rgba(99,102,241,0.14)'], phone: false },
+        ].map(({ cls, box, day, dark, phone }) => {
+          const [inner, outer] = night ? dark : day
+          return (
+            <div
+              key={cls}
+              className={`exo-aurora ${cls} ${phone ? '' : 'hidden sm:block'}`}
+              style={{ ...box, background: `radial-gradient(closest-side, ${inner}, ${outer} 55%, transparent 78%)` }}
+            />
+          )
+        })}
+        {/* Faint rays falling from the top, like the folds of an aurora curtain */}
         <div
-          className="exo-ribbon exo-ribbon-a"
-          style={{ left: '-20%', top: '8%', width: '75%', height: '42%', background: `radial-gradient(closest-side, ${night ? 'rgba(245, 158, 11, 0.35)' : 'rgba(251, 191, 36, 0.6)'}, transparent)` }}
-        />
-        <div
-          className="exo-ribbon exo-ribbon-b"
-          style={{ left: '22%', top: '-6%', width: '70%', height: '48%', background: `radial-gradient(closest-side, ${night ? 'rgba(45, 212, 191, 0.38)' : 'rgba(45, 212, 191, 0.55)'}, transparent)` }}
-        />
-        <div
-          className="exo-ribbon exo-ribbon-c"
-          style={{ right: '-22%', top: '18%', width: '70%', height: '46%', background: `radial-gradient(closest-side, ${night ? 'rgba(168, 85, 247, 0.4)' : 'rgba(192, 132, 252, 0.55)'}, transparent)` }}
+          className="exo-aurora-veil"
+          style={{
+            left: '-20%', right: '-20%', top: '-10%', height: '80%',
+            opacity: night ? 0.55 : 0.4,
+            background: `repeating-conic-gradient(from 160deg at 50% -20%, transparent 0deg, ${night ? 'rgba(94,234,212,0.10)' : 'rgba(45,212,191,0.10)'} 3deg, transparent 7deg, ${night ? 'rgba(196,181,253,0.08)' : 'rgba(167,139,250,0.08)'} 11deg, transparent 15deg)`,
+            WebkitMaskImage: 'linear-gradient(180deg, #000 0%, rgba(0,0,0,0.6) 45%, transparent 85%)',
+            maskImage: 'linear-gradient(180deg, #000 0%, rgba(0,0,0,0.6) 45%, transparent 85%)',
+          }}
         />
       </div>
 
