@@ -372,21 +372,21 @@ export default function CampusTour() {
             style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 55%, color-mix(in srgb, var(--background) 82%, transparent) 0%, color-mix(in srgb, var(--background) 55%, transparent) 45%, transparent 75%)' }}
           />
           <div ref={(node) => { windows.current[0] = node; captions.current[0] = null }} className="relative max-w-4xl text-center will-change-transform">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-4 py-2 shadow-sm backdrop-blur-sm">
               <GitBranch className="h-4 w-4 text-amber-500" />
               <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
             </div>
             <h1
-              className="mb-5 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:text-7xl lg:text-8xl"
+              className="mb-4 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:text-7xl"
               style={{ filter: 'drop-shadow(0 0 28px rgba(45, 212, 191, 0.22))' }}
             >
               EXODOLOGY
             </h1>
-            <p className="mb-5 text-xl font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
-            <p className="font-body-serif mx-auto mb-7 max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:text-xl">
+            <p className="mb-4 text-lg font-semibold text-[var(--foreground)] sm:text-2xl">Architecture, entrepreneurship and philanthropy, built with people</p>
+            <p className="font-body-serif mx-auto mb-5 max-w-[42rem] text-base leading-relaxed text-[var(--foreground)]/90 sm:text-lg">
               We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them. Every plan and every number is out in the open, and the people it is for have a real say.
             </p>
-            <div className="mb-7 flex flex-wrap justify-center gap-2.5 sm:gap-4">
+            <div className="mb-5 flex flex-wrap justify-center gap-2.5 sm:gap-3">
               {[
                 { icon: Home, label: 'Housing', color: 'text-rose-500' },
                 { icon: Wheat, label: 'Food', color: 'text-amber-500' },
@@ -399,7 +399,7 @@ export default function CampusTour() {
                 </div>
               ))}
             </div>
-            <p className="font-body-serif mx-auto mb-6 max-w-2xl text-base italic text-[var(--foreground)] sm:text-lg">
+            <p className="font-body-serif mx-auto mb-5 max-w-2xl text-base italic text-[var(--foreground)] sm:text-lg">
               Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
