@@ -314,7 +314,7 @@ export default function GlobeLanding() {
           ) : (
             <div className="pointer-events-none pt-1 md:pt-0">
               <h1
-                className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.32em]"
+                className="text-[11px]! md:text-xs! leading-none! font-semibold uppercase tracking-[0.32em]!"
                 style={{ color: 'var(--ag-text)' }}
               >
                 Architecture

@@ -26,7 +26,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
             <span className="text-xl">{period.icon}</span>
             <div>
               <h2
-                className="text-sm font-semibold tracking-wide leading-tight"
+                className="text-sm! font-semibold tracking-wide! leading-tight!"
                 style={{ color: eraColor }}
               >
                 {period.name}

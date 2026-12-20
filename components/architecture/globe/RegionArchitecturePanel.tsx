@@ -169,7 +169,7 @@ export function RegionArchitecturePanel({
       >
         <div>
           <h3
-            className="text-sm font-bold tracking-wide"
+            className="text-sm! leading-snug! font-bold tracking-wide!"
             style={{ color: '#D4A54A' }}
           >
             {region.name}
