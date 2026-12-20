@@ -5,6 +5,7 @@ import { auth } from '@/auth'
 import { cache } from 'react'
 import { loadPortfolio, loadPublicPortfolio } from '@/lib/career/server'
 import PortfolioView from './PortfolioView'
+import '@/components/career/career-glass.css'
 
 // One load per request and viewer: a signed-out visit used to load the portfolio twice
 // (metadata, then page). Signed-out visits read a 5-minute cache shared by everyone.
@@ -30,7 +31,7 @@ export default async function CareerPortfolioPage({ params, searchParams }: Prop
   const data = await getPortfolio(handle, session?.user?.id ?? null)
   if (!data) notFound()
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+    <div className="cg">
       <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
         <PortfolioView data={data} tab={tab} />
         {!data.isOwner && <p className="pt-2 text-center text-xs text-[var(--muted-foreground)]">Proud of your work too? <Link href="/my/career" prefetch={false} className="font-semibold text-[var(--primary)] underline">Start your own portfolio</Link> or a page for your business. It&apos;s free.</p>}

@@ -14,7 +14,7 @@ const VIS: { id: Visibility; label: string }[] = [
   { id: 'MEMBERS', label: 'Members only' },
   { id: 'PRIVATE', label: 'Only me' },
 ]
-const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
+const input = 'cg-input'
 const SUGGESTED = ['mowing', 'landscaping', 'hedges', 'brickwork', 'masonry', 'concrete', 'carpentry', 'framing', 'roofing', 'drywall', 'painting', 'tile', 'plumbing', 'electrical', 'welding', 'hvac', 'paving', 'fencing']
 
 function TagPeople({ people, onChange }: { people: Person[]; onChange: (p: Person[]) => void }) {
@@ -33,7 +33,7 @@ function TagPeople({ people, onChange }: { people: Person[]; onChange: (p: Perso
       {people.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
           {people.map((p) => (
-            <li key={p.id} className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] py-0.5 pl-0.5 pr-1 text-xs font-semibold">
+            <li key={p.id} className="cg-btn cg-btn-sm !min-h-8 !gap-1 !py-0.5 !pl-0.5 !pr-1">
               <Avatar p={p} size={20} />{p.name}
               <button type="button" aria-label={`Untag ${p.name}`} onClick={() => onChange(people.filter((x) => x.id !== p.id))} className="rounded-full p-0.5 hover:bg-[var(--background)]"><X className="h-3 w-3" /></button>
             </li>
@@ -43,10 +43,10 @@ function TagPeople({ people, onChange }: { people: Person[]; onChange: (p: Perso
       <div className="relative">
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tag your crew (type a name)" aria-label="Tag people" className={input} />
         {results.length > 0 && (
-          <ul className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl">
+          <ul className="cg-float absolute left-0 right-0 top-full z-20 mt-1.5 overflow-hidden p-1">
             {results.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => { onChange([...people, p]); setQ(''); setFound([]) }} className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-[var(--muted)]">
+                <button type="button" onClick={() => { onChange([...people, p]); setQ(''); setFound([]) }} className="flex w-full items-center gap-2 rounded-2xl px-3 py-2 text-left text-sm hover:bg-[color-mix(in_srgb,var(--foreground)_9%,transparent)]">
                   <Avatar p={p} size={24} /> <span className="font-semibold">{p.name}</span>{p.handle && <span className="text-xs text-[var(--muted-foreground)]">@{p.handle}</span>}
                 </button>
               </li>
@@ -119,10 +119,10 @@ export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, p
   const addPhotos = () => { setExpanded(true); fileRef.current?.click() }
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-[var(--foreground)] sm:p-4">
+    <form onSubmit={submit} className="cg-panel space-y-3 p-3 text-[var(--foreground)] sm:p-4">
       <div className="flex flex-wrap gap-2">
         {photos.map((ph, i) => (
-          <div key={ph.url} className="relative h-16 w-16 overflow-hidden rounded-lg bg-[var(--muted)] sm:h-20 sm:w-20">
+          <div key={ph.url} className="cg-tile relative h-16 w-16 overflow-hidden bg-[var(--muted)] sm:h-20 sm:w-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={ph.url} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" />
             {ph.label && <span className="absolute bottom-0.5 left-0.5 rounded bg-black/65 px-1 text-[9px] font-bold uppercase text-white">{ph.label}</span>}
@@ -130,7 +130,7 @@ export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, p
           </div>
         ))}
         {photos.length < MAX_PHOTOS && (
-          <button type="button" onClick={addPhotos} className={`flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] ${photos.length ? 'h-16 w-16 sm:h-20 sm:w-20' : 'h-20 w-full text-sm font-semibold'}`} aria-label="Add photos">
+          <button type="button" onClick={addPhotos} className={`cg-tint flex items-center justify-center gap-2 rounded-[14px] border-dashed text-[var(--foreground)] ${photos.length ? 'h-16 w-16 sm:h-20 sm:w-20' : 'h-24 w-full text-sm font-bold'}`} aria-label="Add photos">
             <ImagePlus className="h-5 w-5" aria-hidden />{!photos.length && 'Add photos of work you’re proud of'}
           </button>
         )}
@@ -148,7 +148,7 @@ export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, p
             <div className="flex flex-wrap gap-1">
               {[...new Set([...tags, ...SUGGESTED])].map((t) => (
                 <button key={t} type="button" aria-pressed={tags.includes(t)} onClick={() => toggleTag(t)}
-                  className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${tags.includes(t) ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)]'}`}>#{t}</button>
+                  className="cg-tint min-h-8 rounded-full px-3 text-xs font-bold">#{t}</button>
               ))}
             </div>
             <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">Or write your own #tags in the caption.</p>
@@ -171,17 +171,17 @@ export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, p
             </div>
           )}
 
-          {sealed && <p className="rounded-lg bg-amber-500/10 p-2 text-xs">This post is vouched. Changing the photos, title, role, dates or city removes the seal. The caption, tags and crew are safe to change.</p>}
+          {sealed && <p className="cg-tint rounded-2xl p-2.5 text-xs" style={{ '--c': '#f59e0b' } as React.CSSProperties}>This post is vouched. Changing the photos, title, role, dates or city removes the seal. The caption, tags and crew are safe to change.</p>}
           {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
 
           <div className="flex flex-wrap items-center gap-2">
-            <select value={visibility} onChange={(e) => setVisibility(e.target.value as Visibility)} aria-label="Who can see this" className="min-h-10 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-semibold">
+            <select value={visibility} onChange={(e) => setVisibility(e.target.value as Visibility)} aria-label="Who can see this" className="cg-btn cg-btn-sm !min-h-10 !text-xs">
               {VIS.map((v) => <option key={v.id} value={v.id}>{v.label}</option>)}
             </select>
             <label className="inline-flex items-center gap-1.5 text-xs font-semibold"><input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} className="h-4 w-4" /> Pin to top</label>
             <div className="ml-auto flex gap-2">
-              {onCancel && <button type="button" onClick={onCancel} className="min-h-10 rounded-full px-4 text-sm font-semibold hover:bg-[var(--muted)]">Cancel</button>}
-              <button type="submit" disabled={busy || (!story.trim() && !title.trim() && !photos.length)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-50">
+              {onCancel && <button type="button" onClick={onCancel} className="cg-btn">Cancel</button>}
+              <button type="submit" disabled={busy || (!story.trim() && !title.trim() && !photos.length)} className="cg-btn cg-go !px-5 !text-sm">
                 {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {initial ? 'Save' : postingAs ? `Share as ${postingAs.length > 18 ? `${postingAs.slice(0, 17)}…` : postingAs}` : 'Share'}
               </button>
             </div>

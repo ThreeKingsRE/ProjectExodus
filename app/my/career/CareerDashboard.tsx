@@ -12,13 +12,14 @@ import { ProfileForm, type BusinessView, type WorkerView } from '@/components/ca
 import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MAX_BUSINESSES } from '@/lib/career/business'
+import '@/components/career/career-glass.css'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
 type OwnerPost = WorkPost & { vouches: Vouch[] }
 type Profile = WorkerView & CareerProfileView & { person: Person; businesses: BusinessView[] }
 
-const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
-const btn = 'inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
+const input = 'cg-input'
+const btn = 'cg-btn cg-btn-sm'
 const STATE: Record<Vouch['state'], string> = {
   requested: 'waiting for them', 'awaiting-email': 'signed, waiting for their email confirmation', sealed: 'vouched',
   edited: 'seal removed after an edit', declined: 'declined', expired: 'link expired',
@@ -43,7 +44,7 @@ function Vouching({ post, onChange }: { post: OwnerPost; onChange: () => void })
   }
   const remove = async (id: string) => { await fetch(`/api/career/posts/${post.id}/vouches/${id}`, { method: 'DELETE' }); onChange() }
   return (
-    <div className="rounded-xl bg-[var(--muted)] p-2.5 text-xs">
+    <div className="cg-panel cg-panel-sm p-2.5 text-xs">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center gap-1.5 font-semibold">
         <BadgeCheck className="h-4 w-4 text-emerald-600" aria-hidden /> Ask your boss or client to vouch <span className="font-normal text-[var(--muted-foreground)]">(optional)</span>
         <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden />
@@ -64,7 +65,7 @@ function Vouching({ post, onChange }: { post: OwnerPost; onChange: () => void })
           {result ? (
             <div className="space-y-1.5">
               <p className="font-semibold">{result.emailed ? 'Emailed.' : 'Request ready.'} You can also text them this link:</p>
-              <p className="break-all rounded bg-[var(--background)] p-2 font-mono text-[11px]">{result.url}</p>
+              <p className="cg-input break-all font-mono !text-[11px]">{result.url}</p>
               <div className="flex gap-2">
                 <button type="button" className={btn} onClick={() => navigator.clipboard?.writeText(result.url)}>Copy link</button>
                 <button type="button" className={btn} onClick={() => setResult(null)}>Done</button>
@@ -76,7 +77,7 @@ function Vouching({ post, onChange }: { post: OwnerPost; onChange: () => void })
               <input value={role} onChange={(e) => setRole(e.target.value)} placeholder="Foreman, homeowner…" aria-label="Their role" className={input} />
               <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email (optional)" aria-label="Their email" className={input} />
               {error && <p role="alert" className="text-red-600 sm:col-span-3">{error}</p>}
-              <button type="submit" disabled={busy} className="inline-flex min-h-9 items-center justify-center gap-1 rounded-full bg-[var(--primary)] px-3 font-bold text-[var(--primary-foreground)] disabled:opacity-60 sm:col-span-3 sm:justify-self-start">
+              <button type="submit" disabled={busy} className="cg-btn cg-btn-sm cg-go sm:col-span-3 sm:justify-self-start">
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <Send className="h-3.5 w-3.5" aria-hidden />} Create request
               </button>
             </form>
@@ -109,17 +110,17 @@ function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
     return () => document.removeEventListener('mousedown', close)
   }, [open])
   const current = active ? bizPerson(active) : me
-  const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-sm hover:bg-[var(--muted)]'
+  const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-left text-sm transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_9%,transparent)]'
   return (
     <div ref={ref} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="menu"
-        className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] py-1 pl-1 pr-3 text-sm font-bold hover:bg-[var(--muted)]">
+        className="cg-btn max-w-full !min-h-11 !py-1 !pl-1 !pr-3 !text-sm">
         <Logo p={current} size={30} business={!!active} />
         <span className="truncate">{active ? active.name : `${me.name} (you)`}</span>
         <ChevronsUpDown className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
       </button>
       {open && (
-        <div role="menu" className="absolute left-0 z-40 mt-1.5 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-xl">
+        <div role="menu" className="cg-float absolute left-0 z-40 mt-2 w-72 max-w-[calc(100vw-1.5rem)] p-1.5">
           <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Switch page</p>
           <button type="button" role="menuitem" className={row} onClick={() => { onPick(null); setOpen(false) }}>
             <Logo p={me} size={32} />
@@ -134,7 +135,7 @@ function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
             </button>
           ))}
           {businesses.length < MAX_BUSINESSES && (
-            <button type="button" role="menuitem" className={`${row} border-t border-[var(--border)] font-semibold text-[var(--primary)]`} onClick={() => { onAdd(); setOpen(false) }}>
+            <button type="button" role="menuitem" className={`${row} mt-1 border-t border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] font-semibold text-[var(--primary)]`} onClick={() => { onAdd(); setOpen(false) }}>
               <span className="grid h-8 w-8 place-items-center rounded-2xl border-2 border-dashed border-current"><Plus className="h-4 w-4" aria-hidden /></span> Add a business page
             </button>
           )}
@@ -146,20 +147,20 @@ function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
 
 /** First visit: pick who the page is for, then paste links */
 function StartPanel({ onWorker, onBusiness, onSkip }: { onWorker: () => void; onBusiness: () => void; onSkip: () => void }) {
-  const card = 'flex min-h-20 flex-1 items-center gap-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--background)] p-3 text-left hover:border-[var(--primary)]'
+  const card = 'cg-tint flex min-h-20 flex-1 items-center gap-3 rounded-[18px] p-3 text-left'
   return (
-    <section className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4" aria-labelledby="career-start">
+    <section className="cg-panel space-y-3 p-4 sm:p-5" aria-labelledby="career-start">
       <div>
         <h2 id="career-start" className="text-lg font-black">Show the work you do</h2>
         <p className="text-sm text-[var(--muted-foreground)]">Snap a photo of a job, add a caption, and it lands in your portfolio. Who is this page for?</p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="button" onClick={onWorker} className={card}>
-          <User className="h-7 w-7 shrink-0 text-[var(--primary)]" aria-hidden />
+        <button type="button" onClick={onWorker} className={card} style={{ '--c': '#34d399' } as React.CSSProperties}>
+          <span className="cg-orb h-11 w-11"><User className="h-5 w-5" aria-hidden /></span>
           <span><span className="block font-bold">Me</span><span className="text-xs text-[var(--muted-foreground)]">A portfolio of my own work</span></span>
         </button>
-        <button type="button" onClick={onBusiness} className={card}>
-          <Building2 className="h-7 w-7 shrink-0 text-[var(--primary)]" aria-hidden />
+        <button type="button" onClick={onBusiness} className={card} style={{ '--c': '#60a5fa' } as React.CSSProperties}>
+          <span className="cg-orb h-11 w-11"><Building2 className="h-5 w-5" aria-hidden /></span>
           <span><span className="block font-bold">My business</span><span className="text-xs text-[var(--muted-foreground)]">A page for the company, with its own posts</span></span>
         </button>
       </div>
@@ -226,14 +227,14 @@ export default function CareerDashboard() {
   const counts = { posts: posts?.length ?? 0, tagged: active ? 0 : tagged.length, vouched: posts?.filter((p) => p.seals.length > 0).length ?? 0 }
   const empty = !!profile && !profile.headline && !profile.about && profile.links.length === 0 && profile.businesses.length === 0 && posts?.length === 0
   const showStart = empty && !startDismissed && !form && !active
-  const btn2 = 'inline-flex min-h-9 items-center gap-1 rounded-full border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--muted)]'
+  const btn2 = 'cg-btn cg-btn-sm'
 
   const headerPerson: Person | null = profile ? (active ? bizPerson(active) : profile.person) : null
   const headerProfile: CareerProfileView | null = profile ? (active ? { ...active, kind: 'business' } : { ...profile, kind: 'worker' }) : null
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[var(--border)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />
+    <div className="cg">
+      <TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />
       <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
         {profile && (
           <AccountSwitcher me={profile.person} businesses={profile.businesses} active={active} onPick={pick}
@@ -267,25 +268,25 @@ export default function CareerDashboard() {
                 <button type="button" onClick={() => setForm(active ? 'business-edit' : 'worker')} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> {active ? 'Edit page' : 'Edit profile'}</button>
                 <Link href={`/career/${headerProfile.handle}`} prefetch={false} className={btn2}><ExternalLink className="h-3.5 w-3.5" aria-hidden /> View page</Link>
               </>} />
-          : <div className="h-32 animate-pulse rounded-2xl bg-[var(--muted)]" />)}
+          : <div className="cg-panel h-32 animate-pulse" />)}
 
-        {note && <p role="status" className="rounded-lg bg-[var(--muted)] p-2 text-xs">{note}</p>}
+        {note && <p role="status" className="cg-panel cg-panel-sm p-2.5 text-xs">{note}</p>}
 
         {profile && !form && (editing
           ? <PostComposer key={editing.id} initial={editing} sealed={editing.seals.length > 0}
               onSaved={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
           : <PostComposer key={activeId ?? 'me'} businessId={activeId} postingAs={active?.name} onSaved={() => { setNote(null); reload() }} />)}
 
-        {active ? <div className="border-t border-[var(--border)]" /> : <Tabs tab={tab} counts={counts} onSelect={setTab} />}
+        {active ? null : <Tabs tab={tab} counts={counts} onSelect={setTab} />}
         {tab === 'work' || active ? (
           posts === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
             : <PortfolioGrid posts={posts}
-                empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
+                empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
                 renderFooter={(p, close) => {
                   const [Icon, label] = VIS[p.visibility as keyof typeof VIS] ?? VIS.PUBLIC
                   return (
-                    <div className="space-y-2 border-t border-[var(--border)] pt-2">
+                    <div className="space-y-2 border-t border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] pt-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><Icon className="h-3.5 w-3.5" aria-hidden />{label}</span>
                         <div className="ml-auto flex flex-wrap gap-1.5">
@@ -300,7 +301,7 @@ export default function CareerDashboard() {
                 }} />
         ) : (
           <PortfolioGrid posts={tagged} showAuthor
-            empty={<p className="py-12 text-center text-sm text-[var(--muted-foreground)]">When a crewmate tags you in their work, it shows here and on your portfolio.</p>}
+            empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">When a crewmate tags you in their work, it shows here and on your portfolio.</p>}
             renderFooter={(p, close) => (
               <div className="border-t border-[var(--border)] pt-2 text-right">
                 <button type="button" onClick={() => untag(p, close)} className={btn}>Remove me from this post</button>

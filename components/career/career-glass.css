@@ -1,0 +1,145 @@
+/* My Career glass look, after the Stystat video room: a softly lit room behind hazy
+   glass panels with a bright top edge, glass pill buttons, and colour-tinted buttons
+   that glow when active. Scoped to .cg so nothing outside My Career changes.
+   Built on the site's own theme colours, so day and night themes both work. */
+
+.cg {
+  --cg-ln: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --cg-hi: rgba(255, 255, 255, .22);
+  --cg-blur: blur(22px) saturate(165%);
+  --cg-glass: linear-gradient(180deg,
+    color-mix(in srgb, var(--card) 62%, rgba(255, 255, 255, .10)) 0%,
+    color-mix(in srgb, var(--card) 38%, transparent) 100%);
+  --cg-go: var(--primary);
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--foreground);
+  background:
+    radial-gradient(55% 40% at 10% 0%, color-mix(in srgb, #d68c48 34%, transparent), transparent 72%),
+    radial-gradient(42% 36% at 95% 6%, color-mix(in srgb, #60a5fa 24%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 90% 92%, color-mix(in srgb, #34d399 22%, transparent), transparent 72%),
+    radial-gradient(45% 36% at 6% 96%, color-mix(in srgb, #a855f7 18%, transparent), transparent 72%),
+    var(--background);
+}
+/* faint vertical grain, like the Stystat room wall */
+.cg::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--foreground) 2%, transparent) 0 2px, transparent 2px 7px);
+}
+
+/* hazy glass panel */
+.cg .cg-panel {
+  background: var(--cg-glass);
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
+  border: 1px solid var(--cg-ln);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 var(--cg-hi), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 18px 40px -16px rgba(0, 0, 0, .35);
+}
+.cg .cg-panel-sm { border-radius: 16px; }
+
+/* glass pill button */
+.cg .cg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+  min-height: 2.5rem; padding: 0 .9rem; border-radius: 999px;
+  font-size: .8125rem; font-weight: 700; color: var(--foreground);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 9%, transparent), color-mix(in srgb, var(--foreground) 3%, transparent));
+  border: 1px solid var(--cg-ln);
+  box-shadow: inset 0 1px 0 var(--cg-hi);
+  transition: background .12s, transform .08s, box-shadow .12s;
+}
+.cg .cg-btn:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 15%, transparent), color-mix(in srgb, var(--foreground) 6%, transparent)); }
+.cg .cg-btn:active { transform: scale(.96); }
+.cg .cg-btn:disabled { opacity: .45; transform: none; }
+.cg .cg-btn-sm { min-height: 2.25rem; padding: 0 .75rem; font-size: .75rem; }
+
+/* the main action: tinted with the site colour, glowing */
+.cg .cg-go {
+  color: var(--primary-foreground);
+  border-color: color-mix(in srgb, var(--cg-go) 70%, #fff);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--cg-go) 88%, #fff) 0%, var(--cg-go) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 26px -6px var(--cg-go);
+}
+.cg .cg-go:hover { background: linear-gradient(160deg, color-mix(in srgb, var(--cg-go) 80%, #fff) 0%, color-mix(in srgb, var(--cg-go) 92%, #fff) 100%); }
+
+/* tinted tile: set --c on the element (Start panel choices, picked chips) */
+.cg .cg-tint {
+  --c: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--cg-ln));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, transparent) 0%, color-mix(in srgb, var(--c) 6%, transparent) 100%);
+  box-shadow: inset 0 1px 0 var(--cg-hi), inset 0 -10px 24px -14px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: background .12s, box-shadow .12s, transform .08s;
+}
+.cg .cg-tint:hover { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 32%, transparent) 0%, color-mix(in srgb, var(--c) 10%, transparent) 100%); box-shadow: inset 0 1px 0 var(--cg-hi), 0 0 22px -6px var(--c); }
+.cg .cg-tint:active { transform: scale(.98); }
+.cg .cg-tint[aria-pressed='true'], .cg .cg-tint.on {
+  color: #06100a;
+  border-color: color-mix(in srgb, var(--c) 70%, #fff);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 90%, #fff) 0%, var(--c) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 24px -6px var(--c);
+}
+.cg .cg-orb {
+  display: grid; place-items: center; flex-shrink: 0; border-radius: 999px; color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c, var(--primary)) 85%, #fff) 0%, var(--c, var(--primary)) 60%, color-mix(in srgb, var(--c, var(--primary)) 70%, #000) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 4px 14px -4px var(--c, var(--primary));
+}
+
+/* glass fields */
+.cg .cg-input {
+  width: 100%; border-radius: 14px; padding: .55rem .8rem; font-size: .875rem; color: var(--foreground); outline: none;
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+  border: 1px solid var(--cg-ln);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+  transition: border-color .12s, box-shadow .12s;
+}
+.cg .cg-input:focus { border-color: color-mix(in srgb, var(--primary) 70%, transparent); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12), 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent); }
+.cg .cg-input::placeholder { color: var(--muted-foreground); }
+
+/* segmented tabs (Work / Tagged) */
+.cg .cg-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; }
+.cg .cg-seg > * {
+  flex: 1; min-height: 2.25rem; display: grid; place-items: center; border-radius: 999px;
+  font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground);
+  transition: background .12s, color .12s;
+}
+.cg .cg-seg > [aria-current='page'], .cg .cg-seg > [aria-pressed='true'] {
+  color: var(--foreground);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 14%, transparent), color-mix(in srgb, var(--foreground) 5%, transparent));
+  box-shadow: inset 0 1px 0 var(--cg-hi), 0 4px 14px -6px rgba(0, 0, 0, .4);
+}
+
+/* portfolio tiles: rounded glass edge and a soft glare, like the Stystat TV */
+.cg .cg-tile { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--cg-ln); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .55); }
+.cg .cg-tile::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .04) 24%, transparent 42%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+/* letter avatars become lit orbs */
+.cg .cg-av { background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--primary) 80%, #fff) 0%, var(--primary) 60%, color-mix(in srgb, var(--primary) 70%, #000) 100%); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 18px -8px var(--primary); }
+.cg img.cg-av { background: none; }
+
+/* the post viewer and menus float as darker glass */
+.cg .cg-float, .cg .cg-card {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 24px 50px rgba(0, 0, 0, .5);
+}
+.cg .cg-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 18px 40px -16px rgba(0, 0, 0, .45); }
+.cg .cg-scrim { background: rgba(6, 8, 7, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.cg .cg-roundbtn {
+  border-radius: 999px; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .07));
+  border: 1px solid rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .cg .cg-panel, .cg .cg-float, .cg .cg-card { background: color-mix(in srgb, var(--card) 94%, transparent); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cg .cg-panel, .cg .cg-float, .cg .cg-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }
+}
