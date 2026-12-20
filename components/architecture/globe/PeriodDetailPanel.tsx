@@ -59,7 +59,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
             {period.keyCharacteristics.slice(0, 4).map((char, i) => (
               <span
                 key={i}
-                className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm"
+                className="text-[9px] font-medium px-2 py-0.5 rounded-full"
                 style={{
                   color: 'rgba(255,255,255,0.6)',
                   background: `${eraColor}15`,
@@ -128,7 +128,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
                     <button
                       key={id}
                       onClick={() => onNavigate(id)}
-                      className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm hover:brightness-125 transition-all cursor-pointer"
+                      className="text-[9px] font-medium px-2.5 py-1 rounded-xl hover:brightness-125 transition-all cursor-pointer"
                       style={{
                         color: getEraColor(p.startYear),
                         background: `${getEraColor(p.startYear)}15`,
@@ -158,7 +158,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
                     <button
                       key={id}
                       onClick={() => onNavigate(id)}
-                      className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm hover:brightness-125 transition-all cursor-pointer"
+                      className="text-[9px] font-medium px-2.5 py-1 rounded-xl hover:brightness-125 transition-all cursor-pointer"
                       style={{
                         color: getEraColor(p.startYear),
                         background: `${getEraColor(p.startYear)}15`,
