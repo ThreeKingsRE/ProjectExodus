@@ -2820,3 +2820,45 @@ body[data-menu-open] .sage-fab { display: none; }
   outline-offset: 2px;
   border-radius: 0.5rem;
 }
+
+/* ------------------------------------------------------------------
+   Exodology inks: the coloured text on the Exodology page.
+   Each colour takes its lightness from the page's own text colour, so it
+   stays as readable as the text itself in day, dusk and night (dark inks
+   on a light page, light inks on a dark one), keeping its hue.
+   --exo-*   for words in a line (labels, subtitles, accents)
+   --exo-*-d for large display words (headline gradients)
+   ------------------------------------------------------------------ */
+.exo-classroom {
+  --exo-gold: color-mix(in oklab, #d97706 45%, var(--foreground));
+  --exo-teal: color-mix(in oklab, #0d9488 45%, var(--foreground));
+  --exo-violet: color-mix(in oklab, #9333ea 45%, var(--foreground));
+  --exo-rose: color-mix(in oklab, #e11d48 45%, var(--foreground));
+  --exo-blue: color-mix(in oklab, #2563eb 45%, var(--foreground));
+  --exo-gold-d: color-mix(in oklab, #f59e0b 60%, var(--foreground));
+  --exo-teal-d: color-mix(in oklab, #14b8a6 60%, var(--foreground));
+  --exo-violet-d: color-mix(in oklab, #a855f7 60%, var(--foreground));
+}
+@supports (color: oklch(from red l c h)) {
+  .exo-classroom {
+    --exo-gold: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.15 75);
+    --exo-teal: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.12 185);
+    --exo-violet: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.17 305);
+    --exo-rose: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.17 15);
+    --exo-blue: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.16 260);
+    --exo-gold-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.4) 0.16 75);
+    --exo-teal-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.4) 0.13 185);
+    --exo-violet-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.4) 0.18 305);
+  }
+}
+.exo-classroom .exo-ink-gold { color: var(--exo-gold); }
+.exo-classroom .exo-ink-teal { color: var(--exo-teal); }
+.exo-classroom .exo-ink-violet { color: var(--exo-violet); }
+.exo-classroom .exo-ink-rose { color: var(--exo-rose); }
+.exo-classroom .exo-ink-blue { color: var(--exo-blue); }
+.exo-classroom .exo-ink-gradient {
+  background-image: linear-gradient(90deg, var(--exo-gold-d), var(--exo-teal-d) 50%, var(--exo-violet-d));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

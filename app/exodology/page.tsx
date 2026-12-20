@@ -31,7 +31,7 @@ const exodologyPaths = [
     color: 'from-amber-500 to-orange-600',
     bgColor: 'bg-amber-500/10',
     borderColor: 'border-amber-500/30',
-    textColor: 'text-amber-600',
+    textColor: 'exo-ink-gold',
     topics: [
       'Exit vs reform vs collapse',
       'Why people leave systems',
@@ -53,7 +53,7 @@ const exodologyPaths = [
     color: 'from-teal-500 to-cyan-600',
     bgColor: 'bg-teal-500/10',
     borderColor: 'border-teal-500/30',
-    textColor: 'text-teal-600',
+    textColor: 'exo-ink-teal',
     topics: [
       'Designing exit ready systems',
       'Decentralized food networks',
@@ -75,7 +75,7 @@ const exodologyPaths = [
     color: 'from-purple-500 to-indigo-600',
     bgColor: 'bg-purple-500/10',
     borderColor: 'border-purple-500/30',
-    textColor: 'text-purple-600',
+    textColor: 'exo-ink-violet',
     topics: [
       'Scaling exits without collapse',
       'Exit compatible governance',
@@ -97,7 +97,7 @@ const exodologyPaths = [
     color: 'from-blue-500 to-indigo-600',
     bgColor: 'bg-blue-500/10',
     borderColor: 'border-blue-500/30',
-    textColor: 'text-blue-600',
+    textColor: 'exo-ink-blue',
     topics: [
       'Research, not advocacy',
       'Interviews and research ethics',
@@ -134,7 +134,7 @@ function SectionEyebrow({ children }: { children?: ReactNode }) {
 function SectionAccent({ children }: { children?: ReactNode }) {
   return (
     <em
-      className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text pr-1 font-normal italic text-transparent"
+      className="exo-ink-gradient pr-1 font-normal italic"
       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
     >
       {children}
@@ -184,9 +184,9 @@ export default function ExodologyPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div role="navigation" aria-label="Start here" className={`mx-auto grid max-w-4xl divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${panel}`}>
             {[
-              { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'text-amber-500' },
-              { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your path', color: 'text-teal-500' },
-              { href: '/exodology/glossary', icon: Layers, title: 'Glossary', subtitle: 'The words of the field', color: 'text-purple-500' },
+              { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'exo-ink-gold' },
+              { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your path', color: 'exo-ink-teal' },
+              { href: '/exodology/glossary', icon: Layers, title: 'Glossary', subtitle: 'The words of the field', color: 'exo-ink-violet' },
             ].map((item) => (
               <Link key={item.href} href={item.href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--muted)]/60 sm:first:rounded-l-2xl sm:last:rounded-r-2xl">
                 <item.icon className={`h-4 w-4 flex-none ${item.color}`} />
@@ -213,7 +213,7 @@ export default function ExodologyPage() {
             <div className="grid divide-y divide-[var(--border)] md:grid-cols-2 md:divide-x md:divide-y-0">
               {[
                 { name: 'Sustainability', icon: Globe, color: 'text-[var(--primary)]', lead: 'Improves and maintains', rest: 'existing systems to reduce harm and increase efficiency.', points: ['Reform from within', 'Incremental improvement', 'System optimization'] },
-                { name: 'Exodology', icon: Compass, color: 'text-amber-500', lead: 'Leaves what no longer works', rest: 'and builds something better with the people it affects.', points: ['A fair way out', 'A better alternative, built together', 'Plans and numbers in the open'] },
+                { name: 'Exodology', icon: Compass, color: 'exo-ink-gold', lead: 'Leaves what no longer works', rest: 'and builds something better with the people it affects.', points: ['A fair way out', 'A better alternative, built together', 'Plans and numbers in the open'] },
               ].map(({ name, icon: Icon, color, lead, rest, points }) => (
                 <div key={name} className="p-6">
                   <div className="mb-3 flex items-center gap-2">
@@ -296,10 +296,10 @@ export default function ExodologyPage() {
             {/* The four kinds of work: the name and what it means at a glance, the rest on a click */}
             <div className="mb-4 grid items-start gap-3 sm:grid-cols-2">
               {[
-                { icon: PencilRuler, name: 'Architecture', short: 'Design it', color: 'text-amber-500', text: 'Design the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
-                { icon: Briefcase, name: 'Entrepreneurship', short: 'Pay for it', color: 'text-teal-500', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
-                { icon: HeartHandshake, name: 'Philanthropy', short: 'Keep it in reach', color: 'text-purple-500', text: 'Keep it affordable with volunteer labor, rescued and donated materials, community fundraising and nonprofit ownership where they fit.' },
-                { icon: Users, name: 'People', short: 'Build it together', color: 'text-rose-500', text: 'Design and build with people, not for them. They see every plan and every number, their input changes the work, and they can help build it. When it is someone\'s home, it is their say.' },
+                { icon: PencilRuler, name: 'Architecture', short: 'Design it', color: 'exo-ink-gold', text: 'Design the alternative for the people who will live with it, not for ego or profit. The design follows real demand, checked with research and with the people affected.' },
+                { icon: Briefcase, name: 'Entrepreneurship', short: 'Pay for it', color: 'exo-ink-teal', text: 'Work out what it costs, who pays and how it keeps running. A plan with no honest budget is still only an idea.' },
+                { icon: HeartHandshake, name: 'Philanthropy', short: 'Keep it in reach', color: 'exo-ink-violet', text: 'Keep it affordable with volunteer labor, rescued and donated materials, community fundraising and nonprofit ownership where they fit.' },
+                { icon: Users, name: 'People', short: 'Build it together', color: 'exo-ink-rose', text: 'Design and build with people, not for them. They see every plan and every number, their input changes the work, and they can help build it. When it is someone\'s home, it is their say.' },
               ].map(({ icon: Icon, name, short, color, text }) => (
                 <details key={name} className={`group ${panel} px-5 py-4`}>
                   <summary className={summaryBase}>
@@ -316,7 +316,7 @@ export default function ExodologyPage() {
             {/* Entrepreneurial mindset, folded */}
             <details className={`group mb-10 ${panel} px-5 py-4`}>
               <summary className={summaryBase}>
-                <Lightbulb className="h-4 w-4 flex-none text-teal-500" />
+                <Lightbulb className="h-4 w-4 flex-none exo-ink-teal" />
                 <span className="text-sm font-semibold text-[var(--foreground)]">Entrepreneurial mindset</span>
                 <span className="hidden text-sm text-[var(--muted-foreground)] sm:inline">How an Exodologist thinks</span>
                 <OpenMark />
@@ -342,7 +342,7 @@ export default function ExodologyPage() {
               viewport={{ once: true }}
               className={`${panel} p-6`}
             >
-              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-600">
+              <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] exo-ink-gold">
                 <Home className="h-3.5 w-3.5" />
                 A worked case from Projxodus
               </div>
@@ -428,7 +428,7 @@ export default function ExodologyPage() {
               { name: 'Finish with a plan', text: 'Application and Stewardship end with a capstone plan, and Mastery is a real project presented in public.' },
             ].map(({ name, text }) => (
               <p key={name} className="flex items-start gap-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-teal-500" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none exo-ink-teal" />
                 <span><strong className="font-semibold text-[var(--foreground)]">{name}.</strong> {text}</span>
               </p>
             ))}
@@ -511,7 +511,7 @@ export default function ExodologyPage() {
           >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-600">
+                <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] exo-ink-gold">
                   <Award className="h-3.5 w-3.5" />
                   Projxodus course certificates
                 </div>

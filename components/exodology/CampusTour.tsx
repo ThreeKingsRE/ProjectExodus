@@ -128,48 +128,48 @@ const stops: Stop[] = [
   {
     chapter: 'Ask', icon: HelpCircle, lead: 'Every lesson starts', accent: 'with a question.',
     note: 'Not a formula to memorize. What is a system? Who does it serve? What do you see that others walk past?',
-    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'text-amber-600', hex: '#d97706', deep: '#b45309',
+    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309',
     window: <Shot src="lesson" path="/exodology/preview" alt="The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt" />,
   },
   {
     chapter: 'Look at every answer', icon: Scale, lead: 'There is no', accent: 'one right answer.',
     note: 'The grocery store is closing. Who loses most? What would it cost? Who already shares? The answer is to look at all of them, the way Riverknoll did in the open.',
-    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'text-rose-500', hex: '#f43f5e', deep: '#be123c',
+    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'exo-ink-rose', hex: '#f43f5e', deep: '#be123c',
     window: <Shot src="casestudy" path="/exodology/research/case-studies/riverknoll-renewal" alt="The Riverknoll Renewal case study page" />,
   },
   {
     chapter: 'Words to think with', icon: BookOpen, lead: 'Name what', accent: 'you notice.',
     note: 'A shared language for a new field, so you can see a thing clearly and say it plainly.',
-    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'text-teal-600', hex: '#0d9488', deep: '#0f766e',
+    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e',
     window: <Shot src="glossary" path="/exodology/glossary" alt="The Exodology glossary page with 40 terms" />,
   },
   {
     chapter: 'Four courses', icon: GraduationCap, lead: 'You become', accent: 'the answer.',
     note: 'Understand, build, lead, and then carry a real project into the world with the people it is for.',
-    href: '#paths', linkLabel: 'See the four courses', tone: 'text-blue-600', hex: '#2563eb', deep: '#1d4ed8',
+    href: '#paths', linkLabel: 'See the four courses', tone: 'exo-ink-blue', hex: '#2563eb', deep: '#1d4ed8',
     window: <Shot src="mastery" path="/exodology/paths/mastery" alt="The EXO 401 Exodology Mastery course page" />,
   },
   {
     chapter: 'Initiatives', icon: Rocket, lead: 'Then go', accent: 'build it.',
     note: 'A startup, a nonprofit, a project for your block. Started in the open, with a team, where anyone can read the plan.',
-    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', hex: '#f43f5e', deep: '#be123c',
+    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'exo-ink-rose', hex: '#f43f5e', deep: '#be123c',
     window: <Shot src="initiatives" path="/community/projects" alt="The Initiatives page listing member projects, with Riverknoll Renewal first" />,
   },
   {
     chapter: 'Fish Tank', icon: Fish, lead: 'You are not', accent: 'alone in this.',
     note: 'Meet the members, follow the people you learn from, and find the ones you will build with.',
-    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', hex: '#0d9488', deep: '#0f766e',
+    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e',
     window: <Shot src="fishtank" path="/fishbowl" alt="The Fish Tank page for member profiles" />,
   },
   {
     chapter: 'My Career', icon: Briefcase, lead: 'Your work', accent: 'speaks for you.',
     note: 'Every job and every build becomes part of a portfolio that shows who you are becoming.',
-    href: '/my/career', linkLabel: 'Start your page', tone: 'text-amber-600', hex: '#d97706', deep: '#b45309', window: CareerWindow,
+    href: '/my/career', linkLabel: 'Start your page', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309', window: CareerWindow,
   },
   {
     chapter: 'Certificates', icon: Award, lead: 'A record of', accent: 'the journey.',
     note: 'Not a grade on one right answer. Proof of the work you did to get there.',
-    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'text-purple-600', hex: '#9333ea', deep: '#7e22ce',
+    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce',
     window: <Shot src="cert" path="/exodology/certifications" alt="The Exodology certifications page" />,
   },
 ]
@@ -238,10 +238,10 @@ export default function CampusTour() {
         />
         <div className="relative max-w-4xl text-center">
           <p className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
-            <GitBranch className="h-3.5 w-3.5 text-amber-500" />
+            <GitBranch className="exo-ink-gold h-3.5 w-3.5" />
             A new field, still being built
           </p>
-          <h1 className="mb-3 bg-gradient-to-r from-amber-400 via-teal-400 to-purple-400 bg-clip-text text-5xl font-black leading-none tracking-tight text-transparent sm:mb-4 sm:text-7xl">
+          <h1 className="exo-ink-gradient mb-3 text-5xl font-black leading-none tracking-tight sm:mb-4 sm:text-7xl">
             EXODOLOGY
           </h1>
           <p className="mb-4 text-base font-medium text-[var(--foreground)] sm:text-xl">Architecture, entrepreneurship and philanthropy, built with people</p>
@@ -307,7 +307,7 @@ export default function CampusTour() {
           <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
             The classroom is{' '}
             <em
-              className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text pr-1 font-normal italic text-transparent"
+              className="exo-ink-gradient pr-1 font-normal italic"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               the whole site
@@ -366,7 +366,7 @@ export default function CampusTour() {
                     <div className="h-0.5 w-full" style={{ background: `linear-gradient(90deg, ${s.hex}, color-mix(in srgb, ${s.hex} 10%, transparent))` }} aria-hidden="true" />
                     <div className="relative p-4 sm:p-6">
                       <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
-                        <Icon className="h-3.5 w-3.5 flex-none" style={{ color: s.hex }} />
+                        <Icon className={`h-3.5 w-3.5 flex-none ${s.tone}`} />
                         <span className="truncate">{s.chapter}</span>
                         <span className="ml-auto flex-none tabular-nums">{String(i + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
                       </div>
