@@ -2125,10 +2125,10 @@ export default function ExodologyPathPage() {
             <div className="flex flex-wrap gap-2 sm:gap-3">
               {[
                 { icon: Clock, label: path.duration },
-                { icon: Clock, label: studyHours },
+                { icon: Clock, label: pathId === 'mastery' ? `${studyHours} of lessons` : studyHours },
                 { icon: BookOpen, label: `${totalModules} Modules` },
                 { icon: Target, label: `${totalLessons} Lessons` },
-                { icon: Award, label: 'Certificate of completion' },
+                { icon: Award, label: pathId === 'mastery' ? 'Builds toward Master Exodologist' : 'Certificate of completion' },
               ].map(({ icon: ChipIcon, label }) => (
                 <div key={label} className="flex items-center gap-2 border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-sm font-semibold text-[var(--foreground)]">
                   <ChipIcon className={`w-4 h-4 ${accent.icon}`} />
@@ -2194,8 +2194,8 @@ export default function ExodologyPathPage() {
                       ['Course', `${course.code}: ${course.title}`],
                       ['Level', `${course.level} (${course.pillar})`],
                       ['Prerequisite', course.prerequisite],
-                      ['Study time', `${studyHours} over ${path.duration}`],
-                      ['Assessment', 'A knowledge check for every module (pass at 70%)'],
+                      ['Study time', pathId === 'mastery' ? `${studyHours} of lessons over ${path.duration}, plus weekly team fieldwork` : `${studyHours} over ${path.duration}`],
+                      ['Assessment', pathId === 'mastery' ? 'Weekly updates, a midpoint report, a stewardship proposal and a public showcase' : 'A knowledge check for every module (pass at 70%)'],
                       ['Certificate', course.credential],
                     ].map(([label, value]) => (
                       <div key={label} className="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
