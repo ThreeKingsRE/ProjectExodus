@@ -137,6 +137,16 @@ export default function GlobeLanding() {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [showArcs, setShowArcs] = useState(true)
   const mountTimeRef = useRef(Date.now())
+  // Height of the timeline overlay, so the globe centres itself in the space above it
+  const timelineRef = useRef<HTMLDivElement>(null)
+  const [timelineHeight, setTimelineHeight] = useState(0)
+  useEffect(() => {
+    const el = timelineRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setTimelineHeight(Math.round(el.getBoundingClientRect().height)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const globeReadyRef = useRef(false)
 
   const { isDay } = useTimeTheme()
@@ -235,11 +245,9 @@ export default function GlobeLanding() {
       >
         {/* Globe */}
         <div
-          className={`absolute inset-0 ${phone
-            ? short
-              ? 'px-[4vw] pt-2 pb-[calc(5.5rem+env(safe-area-inset-bottom))]'
-              : 'px-[4vw] pt-16 pb-[calc(11.5rem+env(safe-area-inset-bottom))]'
-            : 'px-[2vw] pt-[2vh] pb-[27vh] md:pb-[12vh]'}`}
+          // The 3D canvas fills the whole stage, edge to edge, so connection arcs are never cut off.
+          // Only the flat-map stand-in (no 3D support) keeps padding.
+          className={`absolute inset-0 ${flatMap ? 'px-[4vw] pt-16 pb-[calc(11.5rem+env(safe-area-inset-bottom))] md:px-[2vw] md:pt-[2vh] md:pb-[12vh]' : ''}`}
           onPointerDown={() => setShowHints(false)}
         >
           {flatMap === null ? null : flatMap ? (
@@ -257,6 +265,8 @@ export default function GlobeLanding() {
               onPointClick={handlePointClick}
               showArcs={showArcs}
               sphereOnly={phone}
+              insetTop={phone ? (short ? 8 : 64) : 24}
+              insetBottom={timelineHeight}
             />
           )}
         </div>
@@ -426,6 +436,7 @@ export default function GlobeLanding() {
 
         {/* ── Timeline ── */}
         <div
+          ref={timelineRef}
           className="absolute bottom-0 left-0 right-0 z-10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-5 md:pb-4"
           style={fadeIn(0.4)}
           role="group"

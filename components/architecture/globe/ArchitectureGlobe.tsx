@@ -29,8 +29,12 @@ interface ArchitectureGlobeProps {
   selectedPeriod?: PeriodDefinition | null
   onPointClick?: (point: { region: string; name: string; lat: number; lng: number }) => void
   showArcs?: boolean
-  /** Phones: only the sphere itself spins (sideways drags); up/down swipes always scroll the page */
+  /** Phones: no pinch zoom; up/down swipes always scroll the page, sideways drags spin the globe */
   sphereOnly?: boolean
+  /** Pixels at the top of the canvas covered by the title (the globe is centred in the free space) */
+  insetTop?: number
+  /** Pixels at the bottom of the canvas covered by the timeline */
+  insetBottom?: number
 }
 
 interface GeoJSONFeature {
@@ -50,10 +54,24 @@ interface GeoJSONFeature {
 const SEED_LAT = 31.8
 const SEED_LNG = 35.2
 
-// Camera altitude — standard viewing distance
+// Camera altitude — standard viewing distance (the period zoom levels in the data are tuned to it)
 const IDLE_ALTITUDE = 2.4
-/** Closer camera on phones so the sphere fills its round touch area */
-const PHONE_IDLE_ALTITUDE = 1.72
+/** globe.gl's camera: 50 degree vertical field of view, so tan(25 degrees) */
+const HALF_FOV_TAN = Math.tan((25 * Math.PI) / 180)
+
+/**
+ * Camera distance that draws the sphere at a set size in the space left between the title and
+ * the timeline. The canvas itself fills the whole screen, so connection arcs (which rise up to
+ * 0.7 globe radii above the surface) are never cut off by the edge of a smaller box.
+ */
+function idleAltitudeFor(width: number, height: number, insetTop: number, insetBottom: number, phone: boolean): number {
+  if (width <= 0 || height <= 0) return IDLE_ALTITUDE
+  const free = Math.max(120, height - insetTop - insetBottom)
+  // Sphere radius in pixels: phones leave room at the sides for arcs; desktop matches the old look
+  const radiusPx = phone ? Math.min(width * 0.3, free * 0.4) : Math.min(width * 0.3, free * 0.32)
+  const distance = (height / 2) / (HALF_FOV_TAN * radiusPx) // in globe radii
+  return Math.min(6, Math.max(1.2, distance - 1))
+}
 
 // ---------------------------------------------------------------------------
 // Component
@@ -67,13 +85,16 @@ export default function ArchitectureGlobe({
   onPointClick,
   showArcs = true,
   sphereOnly = false,
+  insetTop = 0,
+  insetBottom = 0,
 }: ArchitectureGlobeProps) {
   const globeRef = useRef<any>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
-  // Phones: the round touch area is a square as big as the space allows
-  const side = Math.floor(Math.min(dimensions.width, dimensions.height))
+  const idleAltitude = idleAltitudeFor(dimensions.width, dimensions.height, insetTop, insetBottom, sphereOnly)
+  const idleAltitudeRef = useRef(idleAltitude)
+  idleAltitudeRef.current = idleAltitude
   /** Phones: region dots drawn a little larger so a fingertip can hit them */
   const dotScale = sphereOnly ? 1.5 : 1
   const [countries, setCountries] = useState<GeoJSONFeature[]>([])
@@ -138,6 +159,7 @@ export default function ArchitectureGlobe({
   // -------------------------------------------------------------------------
 
   const [globeReady, setGlobeReady] = useState(false)
+  const userMovedRef = useRef(false)
 
   useEffect(() => {
     let raf: number
@@ -148,7 +170,7 @@ export default function ArchitectureGlobe({
 
       // Phones have very dense screens; cap the resolution so the globe stays smooth
       try { globe.renderer?.()?.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)) } catch { /* keep default */ }
-      globe.pointOfView({ lat: SEED_LAT, lng: SEED_LNG, altitude: sphereOnly ? PHONE_IDLE_ALTITUDE : IDLE_ALTITUDE })
+      globe.pointOfView({ lat: SEED_LAT, lng: SEED_LNG, altitude: idleAltitudeRef.current })
 
       const controls = globe.controls()
       if (controls) {
@@ -165,6 +187,8 @@ export default function ArchitectureGlobe({
         if (controls.touches) {
           controls.touches.TWO = 3 // THREE.TOUCH.DOLLY_ROTATE
         }
+        // Once someone drags or zooms, stop resizing the sphere for them
+        controls.addEventListener?.('start', () => { userMovedRef.current = true })
       }
 
       globeInitializedRef.current = true
@@ -200,10 +224,35 @@ export default function ArchitectureGlobe({
     // Move the camera to the right distance when the mode changes after the first load
     if (lastModeRef.current !== null && lastModeRef.current !== sphereOnly && !selectedPeriod) {
       const pov = globe.pointOfView()
-      globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: sphereOnly ? PHONE_IDLE_ALTITUDE : IDLE_ALTITUDE }, 600)
+      globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: idleAltitudeRef.current }, 600)
     }
     lastModeRef.current = sphereOnly
   }, [globeReady, sphereOnly]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Keep the sphere the right size when the space changes (turning the phone, the timeline being
+  // measured). Phones have no zoom so this always applies; on desktop only until the visitor zooms or drags.
+  useEffect(() => {
+    const globe = globeRef.current
+    if (!globeReady || !globe || selectedPeriod || (!sphereOnly && userMovedRef.current)) return
+    const pov = globe.pointOfView()
+    if (Math.abs(pov.altitude - idleAltitude) > 0.05) {
+      globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: idleAltitude }, 300)
+    }
+  }, [globeReady, sphereOnly, idleAltitude]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Centre the sphere in the free space between the title and the timeline, while the canvas
+  // itself still runs edge to edge (a camera view offset shifts the picture without a smaller box).
+  useEffect(() => {
+    const globe = globeRef.current
+    const { width, height } = dimensions
+    if (!globeReady || !globe || width <= 0 || height <= 0) return
+    const camera = globe.camera?.()
+    if (!camera) return
+    const shift = Math.round((insetBottom - insetTop) / 2)
+    if (shift === 0) camera.clearViewOffset?.()
+    else camera.setViewOffset(width, height, 0, shift, width, height)
+    camera.updateProjectionMatrix()
+  }, [globeReady, dimensions, insetTop, insetBottom])
 
   // Phones: stop drawing the globe once page content covers it, so scrolling stays smooth
   useEffect(() => {
@@ -242,7 +291,8 @@ export default function ArchitectureGlobe({
       const bounds = getRegionBoundsForPeriod(selectedPeriod.id)
       if (bounds) {
         globe.pointOfView(
-          { lat: bounds.center.lat, lng: bounds.center.lng, altitude: bounds.altitude },
+          // Scaled so a period frames the same area whatever the screen shape
+          { lat: bounds.center.lat, lng: bounds.center.lng, altitude: bounds.altitude * (idleAltitudeRef.current / IDLE_ALTITUDE) },
           1500
         )
       }
@@ -333,16 +383,14 @@ export default function ArchitectureGlobe({
     <div ref={containerRef} className="w-full h-full flex items-center justify-center" style={{ touchAction: 'pan-y' }}>
       {dimensions.width > 0 && dimensions.height > 0 && (
         <div
-          // Phones: a round touch area the size of the sphere. Up/down swipes scroll the page everywhere;
-          // sideways drags on the sphere spin it.
-          style={sphereOnly
-            ? { width: side, height: side, borderRadius: '50%', overflow: 'hidden', touchAction: 'pan-y', flex: 'none' }
-            : { width: '100%', height: '100%' }}
+          // The canvas fills the whole stage on every screen, so nothing (no round frame, no box edge)
+          // cuts off the connection arcs. Up/down swipes scroll the page; sideways drags spin the globe.
+          style={{ width: '100%', height: '100%', touchAction: 'pan-y' }}
         >
         <GlobeGL
           ref={globeRef}
-          width={sphereOnly ? side : dimensions.width}
-          height={sphereOnly ? side : dimensions.height}
+          width={dimensions.width}
+          height={dimensions.height}
           {...(globeMaterial
             ? { globeMaterial, globeImageUrl: '' }
             : { globeImageUrl: isDayTheme
