@@ -19,8 +19,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, BookOpen, Check, ChevronDown, Download, Droplet, Flame, GitBranch, GraduationCap, Home, Library,
-  Play, Sparkles, StickyNote, Users, Wheat, Zap, Award, CalendarDays, Camera, RotateCcw, MessageCircle
+  ArrowRight, Camera, ChevronDown, Droplet, GitBranch, Home, Play, Sparkles, Wheat, Zap
 } from 'lucide-react'
 
 type Stop = {
@@ -73,201 +72,23 @@ function Frame({ label, children }: { label: string; children?: ReactNode }) {
   )
 }
 
-const CoursesWindow = (
-  <Frame label="Exodology · four courses">
-    <div className="grid grid-cols-2 gap-2.5">
-      {[
-        { code: 'EXO 101', name: 'Literacy', q: 'Who does a system serve?', dot: 'bg-amber-500' },
-        { code: 'EXO 201', name: 'Application', q: 'How do we build the alternative?', dot: 'bg-teal-500' },
-        { code: 'EXO 301', name: 'Stewardship', q: 'How do we pay for it and lead?', dot: 'bg-purple-500' },
-        { code: 'EXO 401', name: 'Mastery', q: 'Can we build it with them?', dot: 'bg-blue-500' },
-      ].map((c, i) => (
-        <div key={c.code} className="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3">
-          <div className="flex items-center gap-2">
-            <span className={`flex h-5 w-5 items-center justify-center rounded-full ${c.dot} text-[10px] font-black text-white`}>{i + 1}</span>
-            <span className="text-[10px] font-bold tracking-widest text-[var(--muted-foreground)]">{c.code}</span>
-          </div>
-          <p className="mt-1.5 text-sm font-bold text-[var(--foreground)]">{c.name}</p>
-          <p className="text-[11px] leading-snug text-[var(--muted-foreground)]">{c.q}</p>
-        </div>
-      ))}
-    </div>
-  </Frame>
-)
-
-const PracticeWindow = (
-  <Frame label="Guided exercise · step 2 of 4">
-    <p className="text-[11px] font-bold uppercase tracking-widest text-teal-600">Scenario</p>
-    <p className="mt-1 text-sm font-semibold leading-snug text-[var(--foreground)]">The only grocery store on the block is closing. What do you look at first?</p>
-    <div className="mt-3 space-y-2">
-      {['Who loses the most if it closes', 'What the building costs to buy', 'Which neighbors already share food'].map((o, i) => (
-        <div key={o} className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs ${i === 0 ? 'border-teal-500/60 bg-teal-500/10 font-semibold text-[var(--foreground)]' : 'border-[var(--border)] text-[var(--muted-foreground)]'}`}>
-          <span className={`flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border ${i === 0 ? 'border-teal-500 bg-teal-500 text-white' : 'border-[var(--border)]'}`}>{i === 0 && <Check className="h-3 w-3" />}</span>
-          {o}
-        </div>
-      ))}
-    </div>
-    <p className="mt-3 text-[11px] text-[var(--muted-foreground)]">Guidance appears after you choose.</p>
-  </Frame>
-)
-
-const FlashcardWindow = (
-  <Frame label="Flashcards">
-    <div className="exo-tour-flip mx-auto h-36 w-full max-w-[19rem] [perspective:900px]">
-      <div className="exo-tour-flip-inner relative h-full w-full">
-        <div className="absolute inset-0 flex flex-col items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/10 [backface-visibility:hidden]">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600">Term</span>
-          <span className="mt-1 text-2xl font-black text-[var(--foreground)]">Stewardship</span>
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center rounded-xl border border-amber-500/40 bg-[var(--background)] p-4 text-center text-xs leading-relaxed text-[var(--foreground)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          Guiding a transition toward good outcomes while taking responsibility for its consequences.
-        </div>
+/** A real page of the site, captured from the preview build and shown in a browser frame. */
+function Shot({ src, path, alt }: { src: string; path: string; alt: string }) {
+  return (
+    <div className="w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+      <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-3 py-2 sm:px-4">
+        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+        <span className="h-2.5 w-2.5 rounded-full bg-teal-400/80" />
+        <span className="ml-2 truncate rounded-md bg-[var(--muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]">projxodus.com{path}</span>
       </div>
+      <img src={`/images/exodology/tour/${src}.webp`} alt={alt} width={1264} height={592} loading="lazy" decoding="async" className="block aspect-[1264/592] w-full object-cover object-top" />
     </div>
-    <div className="mt-4 flex items-center justify-between rounded-lg border border-[var(--border)] px-3 py-2">
-      <span className="text-xs font-semibold text-[var(--foreground)]">Module assessment</span>
-      <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-600">Pass at 70%</span>
-    </div>
-  </Frame>
-)
-
-const ReflectWindow = (
-  <Frame label="Reflection · your answers">
-    <p className="text-xs font-semibold text-[var(--foreground)]">Whose home is this plan really for?</p>
-    <div className="mt-2 rounded-lg border border-[var(--border)] bg-[var(--background)]/60 p-3 text-xs leading-relaxed text-[var(--muted-foreground)]">
-      The people who live there now. I want them in the room before anything is drawn<span className="exo-tour-caret ml-0.5 inline-block h-3.5 w-px translate-y-0.5 bg-[var(--foreground)]" />
-    </div>
-    <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/15 px-2.5 py-1 text-[11px] font-bold text-teal-600"><Check className="h-3 w-3" /> Saved</span>
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)]"><Download className="h-3 w-3" /> Download my answers</span>
-    </div>
-    <div className="mt-3 flex items-start gap-2 rounded-lg bg-amber-500/10 p-2.5 text-[11px] text-[var(--foreground)]">
-      <StickyNote className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-amber-500" /> Lesson notes: ask about the survey results next week.
-    </div>
-  </Frame>
-)
-
-const ReviewWindow = (
-  <Frame label="Your dashboard">
-    <div className="flex items-center justify-between">
-      <span className="text-xs font-bold text-[var(--foreground)]">Due for review today</span>
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-rose-500"><Flame className="h-3 w-3" /> 5 day streak</span>
-    </div>
-    <div className="mt-2 space-y-1.5">
-      {['Dependency mapping', 'Partial and hybrid exits'].map((t) => (
-        <div key={t} className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)]">
-          <RotateCcw className="h-3.5 w-3.5 text-purple-500" /> {t}
-        </div>
-      ))}
-    </div>
-    <div className="mt-3 space-y-2">
-      {[
-        { name: 'EXO 101', pct: 80, bar: 'bg-amber-500' },
-        { name: 'EXO 201', pct: 35, bar: 'bg-teal-500' },
-        { name: 'EXO 301', pct: 0, bar: 'bg-purple-500' },
-      ].map((c) => (
-        <div key={c.name} className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
-          <span className="w-12 font-bold">{c.name}</span>
-          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]"><span className={`block h-full ${c.bar}`} style={{ width: `${c.pct}%` }} /></span>
-          <span className="w-8 text-right tabular-nums">{c.pct}%</span>
-        </div>
-      ))}
-    </div>
-  </Frame>
-)
-
-const LibraryWindow = (
-  <Frame label="Exodology library">
-    <div className="rounded-xl border border-purple-500/40 bg-purple-500/10 p-3">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-purple-600">Glossary</p>
-      <p className="mt-0.5 text-base font-black text-[var(--foreground)]">Transition</p>
-      <p className="text-[11px] leading-snug text-[var(--muted-foreground)]">A deep change in a system from one stable way of working to another.</p>
-    </div>
-    <div className="mt-3 grid grid-cols-2 gap-2">
-      {[
-        { label: 'Case studies', icon: BookOpen },
-        { label: 'Bibliography', icon: Library },
-        { label: 'The charter', icon: GitBranch },
-        { label: 'Style guide', icon: Sparkles },
-      ].map(({ label, icon: Icon }) => (
-        <div key={label} className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-2.5 py-2 text-xs font-semibold text-[var(--foreground)]">
-          <Icon className="h-3.5 w-3.5 text-purple-500" /> {label}
-        </div>
-      ))}
-    </div>
-  </Frame>
-)
-
-const CaseWindow = (
-  <Frame label="Case study · Riverknoll Renewal">
-    <div className="relative overflow-hidden rounded-xl">
-      <img
-        src="/images/riverknoll-renewal/courtyard-site-plan-tour-20261214-small.webp"
-        alt="Proposed Riverknoll townhome rows on the RIT campus, seen from above at golden hour"
-        className="aspect-[16/10] w-full object-cover"
-        loading="lazy"
-        decoding="async"
-      />
-      <span className="absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">Proposal</span>
-    </div>
-    <p className="mt-2.5 text-xs text-[var(--muted-foreground)]">A real housing proposal, with every version kept public side by side.</p>
-  </Frame>
-)
-
-const InitiativeWindow = (
-  <Frame label="Initiatives · your project">
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-rose-500">Nonprofit · Housing</p>
-        <p className="text-base font-black text-[var(--foreground)]">Your initiative</p>
-      </div>
-      <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-600">Public</span>
-    </div>
-    <div className="mt-3 space-y-1.5">
-      {[
-        { v: 'Version 3', note: 'Budget after the resident survey', now: true },
-        { v: 'Version 2', note: 'First design with neighbors', now: false },
-        { v: 'Version 1', note: 'The idea', now: false },
-      ].map((r) => (
-        <div key={r.v} className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs ${r.now ? 'border-rose-500/50 bg-rose-500/10' : 'border-[var(--border)]'}`}>
-          <span className="w-16 font-bold text-[var(--foreground)]">{r.v}</span>
-          <span className="flex-1 text-[var(--muted-foreground)]">{r.note}</span>
-        </div>
-      ))}
-    </div>
-    <div className="mt-3 flex items-center justify-between">
-      <span className="flex -space-x-1.5">
-        {['bg-amber-500', 'bg-teal-500', 'bg-purple-500', 'bg-blue-500'].map((c) => <span key={c} className={`h-6 w-6 rounded-full border-2 border-[var(--card)] ${c}`} />)}
-      </span>
-      <span className="rounded-full bg-[var(--foreground)] px-2.5 py-1 text-[11px] font-bold text-[var(--background)]">Join the team</span>
-    </div>
-  </Frame>
-)
-
-const CommunityWindow = (
-  <Frame label="Fish Tank · member profiles">
-    <div className="flex -space-x-2">
-      {['bg-amber-500', 'bg-teal-500', 'bg-purple-500', 'bg-blue-500', 'bg-rose-500'].map((c) => (
-        <span key={c} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--card)] ${c} text-white`}><Users className="h-3.5 w-3.5" /></span>
-      ))}
-      <span className="flex h-8 items-center pl-4 text-[11px] font-semibold text-[var(--muted-foreground)]">See profiles, follow people</span>
-    </div>
-    <div className="mt-3 space-y-2">
-      <div className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] px-3 py-2 text-xs text-[var(--foreground)]">
-        <CalendarDays className="h-4 w-4 text-teal-500" />
-        <span className="flex-1"><span className="font-semibold">Town meeting</span><span className="block text-[11px] text-[var(--muted-foreground)]">Agenda, how to join, minutes after</span></span>
-      </div>
-      <div className="flex items-center gap-2.5 rounded-lg border border-dashed border-[var(--border)] px-3 py-2 text-xs text-[var(--muted-foreground)]">
-        <MessageCircle className="h-4 w-4" />
-        <span className="flex-1">Course discussions</span>
-        <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide">Coming soon</span>
-      </div>
-    </div>
-  </Frame>
-)
+  )
+}
 
 const CareerWindow = (
-  <Frame label="My Career · portfolio">
+  <Frame label="My Career · sketch of a portfolio">
     <div className="grid grid-cols-3 gap-1.5">
       {['from-amber-300 to-orange-400', 'from-teal-300 to-cyan-500', 'from-stone-300 to-stone-500', 'from-purple-300 to-indigo-400', 'from-rose-300 to-amber-300', 'from-sky-300 to-blue-500'].map((g) => (
         <div key={g} className={`flex aspect-square items-center justify-center rounded-lg bg-gradient-to-br ${g}`}><Camera className="h-4 w-4 text-white/80" /></div>
@@ -285,76 +106,53 @@ const CareerWindow = (
   </Frame>
 )
 
-const CertificateWindow = (
-  <Frame label="Certificates">
-    <div className="rounded-xl border-2 border-amber-500/40 bg-gradient-to-br from-amber-500/10 to-purple-500/10 p-4 text-center">
-      <Award className="mx-auto h-9 w-9 text-amber-500" />
-      <p className="mt-1.5 text-[10px] font-bold uppercase tracking-widest text-[var(--muted-foreground)]">Certificate of completion · EXO 101</p>
-      <p className="text-lg font-black text-[var(--foreground)]">Exodological Literacy</p>
-      <p className="text-[11px] text-[var(--muted-foreground)]">Every lesson done and every module passed</p>
-    </div>
-    <div className="mt-3 flex items-center justify-center gap-2">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)]"><Download className="h-3 w-3" /> Download</span>
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 px-2.5 py-1 text-[11px] font-semibold text-blue-600"><GraduationCap className="h-3 w-3" /> Master Exodologist</span>
-    </div>
-  </Frame>
-)
-
 const stops: Stop[] = [
   {
-    chapter: 'The courses', lead: 'Four courses,', accent: 'one path.',
-    note: 'Start with Literacy in EXO 101 and finish with a Mastery capstone in EXO 401, where your team builds a real project with the people it serves.',
-    href: '#paths', linkLabel: 'See the courses', tone: 'text-amber-600', glow: 'bg-amber-500/20', window: CoursesWindow,
+    chapter: 'Ask', lead: 'Every lesson starts', accent: 'with a question.',
+    note: 'Not a formula to memorize. What is a system? Who does it serve? What do you see that others walk past?',
+    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'text-amber-600', glow: 'bg-amber-500/20',
+    window: <Shot src="lesson" path="/exodology/preview" alt="The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt" />,
   },
   {
-    chapter: 'Practice', lead: 'Learn by', accent: 'doing it.',
-    note: 'Every module has guided exercises and scenario choices, so you practice the decision instead of only reading about it.',
-    href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'text-teal-600', glow: 'bg-teal-500/20', window: PracticeWindow,
+    chapter: 'Look at every answer', lead: 'There is no', accent: 'one right answer.',
+    note: 'The grocery store is closing. Who loses most? What would it cost? Who already shares? The answer is to look at all of them, and Riverknoll kept every version in the open to do just that.',
+    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'text-rose-500', glow: 'bg-rose-500/20',
+    window: <Shot src="casestudy" path="/exodology/research/case-studies/riverknoll-renewal" alt="The Riverknoll Renewal case study page" />,
   },
   {
-    chapter: 'Games and quizzes', lead: 'Remember', accent: 'what matters.',
-    note: 'Some lessons add flashcards, matching, sorting and timeline games, and modules in the first three courses end with a short assessment. Pass at 70% to move on.',
-    tone: 'text-amber-600', glow: 'bg-amber-500/20', window: FlashcardWindow,
+    chapter: 'Words to think with', lead: 'Name what', accent: 'you notice.',
+    note: 'A shared language for a new field, so you can see a thing clearly and say it plainly.',
+    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'text-teal-600', glow: 'bg-teal-500/20',
+    window: <Shot src="glossary" path="/exodology/glossary" alt="The Exodology glossary page with 40 terms" />,
   },
   {
-    chapter: 'Notes and reflections', lead: 'Your thinking,', accent: 'kept.',
-    note: 'Keep notes on any lesson. Reflection answers save as you write, and you can download them any time.',
-    tone: 'text-teal-600', glow: 'bg-teal-500/20', window: ReflectWindow,
+    chapter: 'Four courses', lead: 'You become', accent: 'the answer.',
+    note: 'Understand, build, lead, and then carry a real project into the world with the people it is for.',
+    href: '#paths', linkLabel: 'See the courses', tone: 'text-blue-600', glow: 'bg-blue-500/20',
+    window: <Shot src="mastery" path="/exodology/paths/mastery" alt="The EXO 401 Exodology Mastery course page" />,
   },
   {
-    chapter: 'Review and progress', lead: 'Lessons that', accent: 'come back.',
-    note: 'Finished lessons return for a quick review so they stick. Your dashboard shows each course and your learning streak.',
-    href: '/exodology/dashboard', linkLabel: 'Open the dashboard', tone: 'text-purple-600', glow: 'bg-purple-500/20', window: ReviewWindow,
+    chapter: 'Initiatives', lead: 'Then go', accent: 'build it.',
+    note: 'A startup, a nonprofit, a project for your block. Started in the open, with a team, where anyone can read the plan.',
+    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', glow: 'bg-rose-500/20',
+    window: <Shot src="initiatives" path="/community/projects" alt="The Initiatives page listing member projects, with Riverknoll Renewal first" />,
   },
   {
-    chapter: 'The library', lead: 'A new field,', accent: 'in its own words.',
-    note: 'A glossary, case studies, a bibliography of real sources and the Exodology charter, all open to read.',
-    href: '/exodology/research', linkLabel: 'Visit the library', tone: 'text-purple-600', glow: 'bg-purple-500/20', window: LibraryWindow,
+    chapter: 'Fish Tank', lead: 'You are not', accent: 'alone in this.',
+    note: 'Meet the members, follow the people you learn from, and find the ones you will build with.',
+    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', glow: 'bg-teal-500/20',
+    window: <Shot src="fishtank" path="/fishbowl" alt="The Fish Tank page for member profiles" />,
   },
   {
-    chapter: 'Real cases', lead: 'Learn from', accent: 'a real proposal.',
-    note: 'Riverknoll Renewal, a housing proposal on Projxodus, runs through the lessons as a worked example.',
-    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the case study', tone: 'text-rose-500', glow: 'bg-rose-500/20', window: CaseWindow,
+    chapter: 'My Career', lead: 'Your work', accent: 'speaks for you.',
+    note: 'Every job and every build becomes part of a portfolio that shows who you are becoming.',
+    href: '/my/career', linkLabel: 'Start your page', tone: 'text-amber-600', glow: 'bg-amber-500/20', window: CareerWindow,
   },
   {
-    chapter: 'Initiatives', lead: 'Turn what you learn', accent: 'into something real.',
-    note: 'Start your own initiative on Projxodus, a startup, a nonprofit or a project for your block. Make it public so every plan and number is out in the open, and build it with a team.',
-    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', glow: 'bg-rose-500/20', window: InitiativeWindow,
-  },
-  {
-    chapter: 'Community and networking', lead: 'Learn', accent: 'with others.',
-    note: 'Meet members from anywhere in the Fish Tank, follow them and find the people to build an initiative with. Keep up with local government meetings that members add. Course discussions are coming soon.',
-    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', glow: 'bg-teal-500/20', window: CommunityWindow,
-  },
-  {
-    chapter: 'My Career', lead: 'Build credibility', accent: 'one job at a time.',
-    note: 'Document your work as you go. A photo and a caption land on your My Career portfolio, you can tag the crewmates who worked with you, and one account runs your own page and a business page.',
-    href: '/my/career', linkLabel: 'Start a portfolio', tone: 'text-amber-600', glow: 'bg-amber-500/20', window: CareerWindow,
-  },
-  {
-    chapter: 'Certificates', lead: 'Finish with', accent: 'a record.',
-    note: 'Each course ends in a certificate of completion you can download. They are not college credit; they show the work you finished here.',
-    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'text-blue-600', glow: 'bg-blue-500/20', window: CertificateWindow,
+    chapter: 'Certificates', lead: 'A record of', accent: 'the journey.',
+    note: 'Not a grade on one right answer. Proof of the work you did to get there.',
+    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'text-purple-600', glow: 'bg-purple-500/20',
+    window: <Shot src="cert" path="/exodology/certifications" alt="The Exodology certifications page" />,
   },
 ]
 
@@ -601,8 +399,8 @@ export default function CampusTour() {
                 </div>
               ))}
             </div>
-            <p className="mx-auto mb-5 max-w-xl text-sm font-semibold text-[var(--foreground)] sm:text-base">
-              The classroom is the whole site: lessons, real initiatives, a network and a portfolio, all built around Exodology.
+            <p className="font-body-serif mx-auto mb-6 max-w-2xl text-base italic text-[var(--foreground)] sm:text-lg">
+              Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
@@ -631,14 +429,14 @@ export default function CampusTour() {
             <div
               key={stop.chapter}
               ref={sceneRef(i)}
-              className="invisible absolute inset-0 flex flex-col items-center justify-start gap-4 px-5 pb-12 pt-36 sm:gap-5 sm:pt-40 lg:flex-row lg:justify-center lg:gap-16 lg:px-16 lg:pt-28"
+              className="invisible absolute inset-0 flex flex-col items-center justify-start gap-4 px-4 pb-10 pt-32 sm:gap-5 sm:px-8 sm:pt-36 lg:flex-row lg:justify-center lg:gap-10 lg:px-12 lg:pt-28"
               aria-hidden={active !== i}
             >
-              <div ref={windowRef(i)} className="relative w-full max-w-[19rem] opacity-0 will-change-transform sm:max-w-[27rem] lg:order-2 lg:max-w-[30rem]">
+              <div ref={windowRef(i)} className="relative w-full max-w-[34rem] opacity-0 will-change-transform lg:order-2 lg:max-w-[46rem] lg:flex-1">
                 <div className={`pointer-events-none absolute -inset-8 rounded-full ${stop.glow} blur-3xl`} aria-hidden="true" />
                 <div className="relative">{stop.window}</div>
               </div>
-              <div ref={captionRef(i)} className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--background)]/85 p-4 opacity-0 shadow-xl will-change-transform sm:p-6 lg:order-1">
+              <div ref={captionRef(i)} className="w-full max-w-[34rem] rounded-3xl lg:max-w-sm lg:flex-none border border-[var(--border)] bg-[var(--background)]/85 p-4 opacity-0 shadow-xl will-change-transform sm:p-6 lg:order-1">
                 <div className={`mb-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:text-xs ${stop.tone}`}>
                   {String(i).padStart(2, '0')} · {stop.chapter}
                 </div>

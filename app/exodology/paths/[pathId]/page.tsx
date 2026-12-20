@@ -2116,7 +2116,7 @@ export default function ExodologyPathPage() {
                   {course ? `${course.code} · ` : ''}{path.level.toUpperCase()}
                 </span>
                 <h1 className="text-3xl sm:text-5xl lg:text-6xl leading-tight font-black tracking-tight text-[var(--foreground)]">{path.title}</h1>
-                <p className={`mt-1 text-lg sm:text-xl font-semibold bg-gradient-to-r ${accent.title} bg-clip-text text-transparent`}>{path.subtitle}</p>
+                <p className={`mt-2 inline-block rounded-full bg-[var(--card)]/75 px-3 py-0.5 text-base sm:text-lg font-semibold ${accent.text} backdrop-blur-sm`}>{path.subtitle}</p>
               </div>
             </div>
 
