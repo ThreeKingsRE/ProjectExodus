@@ -15,7 +15,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
 
   return (
     <div
-      className="relative max-w-[320px] rounded-lg backdrop-blur-md overflow-hidden"
+      className="relative w-full md:max-w-[320px] max-h-[calc(100svh-17rem)] md:max-h-none overflow-y-auto overscroll-contain md:overflow-hidden rounded-lg backdrop-blur-md"
       style={{
         background: 'rgba(0,0,0,0.8)',
         border: `1px solid ${eraColor}40`,
@@ -61,7 +61,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
           {/* Close button */}
           <button
             onClick={onClose}
-            className="flex items-center justify-center w-6 h-6 rounded-full hover:bg-white/10 transition-colors"
+            className="flex items-center justify-center w-9 h-9 -m-1.5 md:m-0 md:w-6 md:h-6 rounded-full hover:bg-white/10 transition-colors shrink-0"
             style={{ color: 'rgba(255,255,255,0.5)' }}
             aria-label="Close period details"
           >

@@ -29,7 +29,7 @@ interface ArchitectureGlobeProps {
   selectedPeriod?: PeriodDefinition | null
   onPointClick?: (point: { region: string; name: string; lat: number; lng: number }) => void
   showArcs?: boolean
-  /** Phones: only the sphere itself rotates; everything around it scrolls the page */
+  /** Phones: only the sphere itself spins (sideways drags); up/down swipes always scroll the page */
   sphereOnly?: boolean
 }
 
@@ -74,6 +74,8 @@ export default function ArchitectureGlobe({
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
   // Phones: the round touch area is a square as big as the space allows
   const side = Math.floor(Math.min(dimensions.width, dimensions.height))
+  /** Phones: region dots drawn a little larger so a fingertip can hit them */
+  const dotScale = sphereOnly ? 1.5 : 1
   const [countries, setCountries] = useState<GeoJSONFeature[]>([])
 
   const globeInitializedRef = useRef(false)
@@ -135,6 +137,8 @@ export default function ArchitectureGlobe({
   // Globe init — set camera + enable user rotation (no auto-spin)
   // -------------------------------------------------------------------------
 
+  const [globeReady, setGlobeReady] = useState(false)
+
   useEffect(() => {
     let raf: number
 
@@ -152,32 +156,19 @@ export default function ArchitectureGlobe({
         controls.dampingFactor = 0.1
         controls.autoRotate = false
         controls.enableRotate = true
-        // Phones: no zoom, so a stray gesture can never zoom the globe while someone is scrolling
-        controls.enableZoom = !sphereOnly
 
-        // Touch gestures on iPad/mobile:
-        //   1 finger vertical drag  -> page scroll (handled by touch-action: pan-y)
-        //   1 finger horizontal drag -> globe rotate (longitude)
-        //   2 finger drag           -> full 360 rotation including up/down tilt
-        //   2 finger pinch          -> zoom
-        // Default OrbitControls TWO is DOLLY_PAN; switching to DOLLY_ROTATE (3)
-        // gives users full latitude rotation back on touch.
+        // Touch gestures on phones and tablets:
+        //   1 finger up/down        -> page scroll (touch-action: pan-y, set below)
+        //   1 finger sideways drag  -> spin the globe
+        //   2 finger drag           -> full rotation, including tilting up and down
+        // Default OrbitControls TWO is DOLLY_PAN; DOLLY_ROTATE (3) gives tilt back on touch.
         if (controls.touches) {
           controls.touches.TWO = 3 // THREE.TOUCH.DOLLY_ROTATE
-        }
-
-        // OrbitControls sets the canvas's touch-action to 'none' internally,
-        // which blocks vertical page scroll on iPad/mobile. Override so the
-        // page can scroll vertically while horizontal drag still rotates the
-        // globe and 2-finger drag rotates fully.
-        // (On phones the round touch area keeps 'none' so a drag on the sphere only ever rotates it,
-        // and everything outside the circle scrolls the page.)
-        if (controls.domElement && !sphereOnly) {
-          controls.domElement.style.touchAction = 'pan-y'
         }
       }
 
       globeInitializedRef.current = true
+      setGlobeReady(true)
       onReadyRef.current?.()
     }
 
@@ -191,6 +182,28 @@ export default function ArchitectureGlobe({
     raf = requestAnimationFrame(poll)
     return () => cancelAnimationFrame(raf)
   }, [])
+
+  // Settings that depend on phone vs. larger screen. Re-applied whenever that changes,
+  // for example when a phone is turned sideways, so a rotated phone never keeps the wrong ones.
+  const lastModeRef = useRef<boolean | null>(null)
+  useEffect(() => {
+    const globe = globeRef.current
+    if (!globeReady || !globe) return
+    const controls = globe.controls()
+    if (controls) {
+      // Phones: no pinch zoom, so a stray gesture never zooms the globe while someone scrolls
+      controls.enableZoom = !sphereOnly
+      // OrbitControls sets the canvas to touch-action 'none', which traps page scrolling.
+      // pan-y hands every up/down swipe back to the page; sideways drags still spin the globe.
+      if (controls.domElement) controls.domElement.style.touchAction = 'pan-y'
+    }
+    // Move the camera to the right distance when the mode changes after the first load
+    if (lastModeRef.current !== null && lastModeRef.current !== sphereOnly && !selectedPeriod) {
+      const pov = globe.pointOfView()
+      globe.pointOfView({ lat: pov.lat, lng: pov.lng, altitude: sphereOnly ? PHONE_IDLE_ALTITUDE : IDLE_ALTITUDE }, 600)
+    }
+    lastModeRef.current = sphereOnly
+  }, [globeReady, sphereOnly]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Phones: stop drawing the globe once page content covers it, so scrolling stays smooth
   useEffect(() => {
@@ -320,9 +333,10 @@ export default function ArchitectureGlobe({
     <div ref={containerRef} className="w-full h-full flex items-center justify-center" style={{ touchAction: 'pan-y' }}>
       {dimensions.width > 0 && dimensions.height > 0 && (
         <div
-          // Phones: a round touch area the size of the sphere. Touches outside the circle fall through to page scroll.
+          // Phones: a round touch area the size of the sphere. Up/down swipes scroll the page everywhere;
+          // sideways drags on the sphere spin it.
           style={sphereOnly
-            ? { width: side, height: side, borderRadius: '50%', overflow: 'hidden', touchAction: 'none', flex: 'none' }
+            ? { width: side, height: side, borderRadius: '50%', overflow: 'hidden', touchAction: 'pan-y', flex: 'none' }
             : { width: '100%', height: '100%' }}
         >
         <GlobeGL
@@ -359,11 +373,11 @@ export default function ArchitectureGlobe({
           pointLng={(d: any) => d.lng}
           pointColor={(d: any) => d.isBuilding ? '#FFFFFF' : '#D4A54A'}
           pointAltitude={(d: any) => d.isBuilding ? 0.015 : 0.01}
-          pointRadius={(d: any) => d.isBuilding
+          pointRadius={(d: any) => dotScale * (d.isBuilding
             ? 0.25
             : !showArcs
               ? Math.max(0.5, Math.min(1.2, d.connectionCount * 0.1))
-              : Math.max(0.3, Math.min(1.0, d.connectionCount * 0.08))
+              : Math.max(0.3, Math.min(1.0, d.connectionCount * 0.08)))
           }
           pointLabel={(d: any) => d.name}
           onPointClick={onPointClick ? (point: any) => {

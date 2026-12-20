@@ -155,7 +155,7 @@ export function RegionArchitecturePanel({
 
   return (
     <div
-      className="absolute top-4 right-4 md:top-6 md:right-6 z-20 w-[320px] md:w-[380px] max-h-[calc(100%-120px)]
+      className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[380px] max-h-[calc(100%-14rem)] md:max-h-[calc(100%-120px)]
                  flex flex-col rounded-lg overflow-hidden"
       style={{
         background: 'rgba(0, 0, 0, 0.8)',
@@ -204,7 +204,7 @@ export function RegionArchitecturePanel({
 
         <button
           onClick={onClose}
-          className="flex items-center justify-center w-7 h-7 rounded-full transition-colors hover:bg-white/10"
+          className="flex items-center justify-center w-9 h-9 -m-1 md:m-0 md:w-7 md:h-7 rounded-full transition-colors hover:bg-white/10 shrink-0"
           style={{ color: 'rgba(255,255,255,0.5)' }}
           aria-label="Close panel"
         >
@@ -232,7 +232,7 @@ export function RegionArchitecturePanel({
 
       {/* Scrollable influences list */}
       <div
-        className="relative flex-1 overflow-y-auto min-h-0 px-4 py-3"
+        className="relative flex-1 overflow-y-auto overscroll-contain min-h-0 px-4 py-3"
         style={{
           scrollbarWidth: 'thin',
           scrollbarColor: 'rgba(212,165,74,0.3) transparent',

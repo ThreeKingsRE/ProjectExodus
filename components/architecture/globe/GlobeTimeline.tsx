@@ -18,6 +18,8 @@ interface GlobeTimelineProps {
   onChange: (year: number) => void
   selectedPeriod?: PeriodDefinition | null
   onPeriodSelect?: (period: PeriodDefinition | null) => void
+  /** Short screens (phone turned sideways): hide the era bar and label rows to leave room for the globe */
+  compact?: boolean
 }
 
 // Timeline range
@@ -139,6 +141,7 @@ export default function GlobeTimeline({
   onChange,
   selectedPeriod,
   onPeriodSelect,
+  compact = false,
 }: GlobeTimelineProps) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [hoveredChapter, setHoveredChapter] = useState<string | null>(null)
@@ -255,6 +258,12 @@ export default function GlobeTimeline({
         .globe-timeline-range:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.05); }
         .globe-timeline-range:active::-moz-range-thumb { cursor: grabbing; transform: scale(1.05); }
         .globe-timeline-range:focus { outline: none; }
+        /* Touch screens: a taller hit area and a bigger thumb, so a fingertip can grab it */
+        @media (pointer: coarse) {
+          .globe-timeline-range { height: 32px; margin: -9px 0; }
+          .globe-timeline-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -7px; }
+          .globe-timeline-range::-moz-range-thumb { width: 28px; height: 28px; }
+        }
         .globe-timeline-range:focus::-webkit-slider-thumb {
           box-shadow: 0 0 0 3px rgba(212,165,74,0.25), 0 0 10px rgba(212,165,74,0.7);
         }
@@ -264,9 +273,16 @@ export default function GlobeTimeline({
       `}</style>
 
       {/* ── ACTIVE PERIOD STRIP ── */}
-      <div className="flex items-center justify-between gap-3 mb-2 px-1 min-h-[24px]">
-        {/* Left: Active period info */}
-        <div className="flex items-center gap-2 min-w-0 flex-1">
+      <div className={`flex items-center justify-between gap-3 ${compact ? 'mb-1' : 'mb-2'} px-1 min-h-[24px]`}>
+        {/* Left: Active period info. Tapping it opens that period's details (the chapter segments sit
+            under the slider, so on touch screens they can't be tapped). */}
+        <button
+          type="button"
+          className="flex items-center gap-2 min-w-0 flex-1 text-left rounded-md -mx-1 px-1 py-1 hover:bg-white/5 disabled:cursor-default"
+          onClick={() => activePeriod && onPeriodSelect?.(selectedPeriod?.id === activePeriod.id ? null : activePeriod)}
+          disabled={!activePeriod || !onPeriodSelect}
+          aria-label={activePeriod ? `Show details for ${activePeriod.name}` : undefined}
+        >
           {activePeriod ? (
             <>
               <span className="text-sm md:text-base flex-shrink-0">{activePeriod.icon}</span>
@@ -301,7 +317,13 @@ export default function GlobeTimeline({
               Slide to explore
             </span>
           )}
-        </div>
+          {activePeriod && onPeriodSelect && (
+            <svg className="flex-shrink-0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.7)" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          )}
+        </button>
 
         {/* Right: Live stats */}
         <div className="flex items-center gap-3 flex-shrink-0">
@@ -340,7 +362,7 @@ export default function GlobeTimeline({
       </div>
 
       {/* ── ERA MATERIAL BAR ── */}
-      <div className="relative h-[14px] mb-1 rounded-full overflow-hidden flex">
+      <div className={`relative h-[14px] mb-1 rounded-full overflow-hidden ${compact ? 'hidden' : 'flex'}`}>
         {eraSegments.map((seg) => {
           const widthPct = seg.endPct - seg.startPct
           if (widthPct <= 0) return null
@@ -383,8 +405,8 @@ export default function GlobeTimeline({
       </div>
 
       {/* ── LABELS ABOVE TRACK ── */}
-      <div className="relative h-[28px] pointer-events-none mb-0.5">
-        {labels.filter(l => l.above).map((l) => (
+      <div className={`relative pointer-events-none ${compact ? 'h-[22px]' : 'h-[28px] mb-0.5'}`}>
+        {!compact && labels.filter(l => l.above).map((l) => (
           <div
             key={l.period.id}
             className="absolute"
@@ -557,7 +579,7 @@ export default function GlobeTimeline({
       </div>
 
       {/* ── LABELS BELOW TRACK ── */}
-      <div className="relative h-[26px] mt-0.5 pointer-events-none">
+      <div className={`relative h-[26px] mt-0.5 pointer-events-none ${compact ? 'hidden' : ''}`}>
         {labels.filter(l => !l.above).map((l) => (
           <div
             key={l.period.id}

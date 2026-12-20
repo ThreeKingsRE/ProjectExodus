@@ -36,13 +36,22 @@ function hasWebGL() {
   }
 }
 const noopSubscribe = () => () => {}
-/** True on phone-width screens (the 3D globe is the same; only how it is touched differs) */
-function usePhone(): boolean {
+/**
+ * True on phones: narrow screens, plus phones turned sideways (wide but short, touch).
+ * The 3D globe is the same; only how it is touched and laid out differs.
+ */
+const PHONE_QUERY = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)'
+/** Short screens (a phone turned sideways): the timeline drops its label rows to leave room for the globe */
+const SHORT_QUERY = '(max-height: 500px)'
+function useMedia(query: string): boolean {
   return useSyncExternalStore(
-    (onChange) => { const mq = window.matchMedia('(max-width: 767px)'); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange) },
-    () => window.matchMedia('(max-width: 767px)').matches,
+    (onChange) => { const mq = window.matchMedia(query); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange) },
+    () => window.matchMedia(query).matches,
     () => false
   )
+}
+function usePhone(): boolean {
+  return useMedia(PHONE_QUERY)
 }
 function useFlatMap(): boolean | null {
   return useSyncExternalStore(noopSubscribe, () => !hasWebGL(), () => null)
@@ -122,6 +131,7 @@ export default function GlobeLanding() {
   const [isLoading, setIsLoading] = useState(true)
   const flatMap = useFlatMap()
   const phone = usePhone()
+  const short = useMedia(SHORT_QUERY)
   const [showHints, setShowHints] = useState(true)
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodDefinition | null>(null)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
@@ -211,18 +221,25 @@ export default function GlobeLanding() {
     <>
       <PageLoadingOverlay visible={isLoading} />
 
-      {/* Globe — FIXED, starts below header */}
+      {/* Globe — FIXED. The black backdrop fills the whole screen, so no empty band shows above it once
+          the site header scrolls away. */}
+      <div className="fixed inset-0 bg-black pointer-events-none" style={{ zIndex: 11 }} aria-hidden="true" />
+      {/* The stage starts below the header and is sized to the SMALL viewport height (svh). On iPhone Safari
+          the address bar grows and shrinks while scrolling; 100vh/bottom:0 made the globe resize (and redraw)
+          on every scroll and left extra dead scroll before the page content arrived. */}
       <div
-        className="fixed top-16 sm:top-20 left-0 right-0 bottom-0 overflow-hidden"
+        className="fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] sm:top-[calc(5rem+env(safe-area-inset-top))] h-[calc(100svh-4rem-env(safe-area-inset-top))] sm:h-[calc(100svh-5rem-env(safe-area-inset-top))] overflow-hidden"
         style={{ zIndex: 11, touchAction: 'pan-y' }}
         aria-label="Interactive Architecture Globe"
         aria-roledescription="3D globe visualization"
       >
-        <div className="absolute inset-0 bg-black" />
-
         {/* Globe */}
         <div
-          className="absolute inset-0 px-[2vw] pt-[2vh] pb-[27vh] md:pb-[12vh]"
+          className={`absolute inset-0 ${phone
+            ? short
+              ? 'px-[4vw] pt-2 pb-[calc(5.5rem+env(safe-area-inset-bottom))]'
+              : 'px-[4vw] pt-16 pb-[calc(11.5rem+env(safe-area-inset-bottom))]'
+            : 'px-[2vw] pt-[2vh] pb-[27vh] md:pb-[12vh]'}`}
           onPointerDown={() => setShowHints(false)}
         >
           {flatMap === null ? null : flatMap ? (
@@ -265,15 +282,20 @@ export default function GlobeLanding() {
                 className="text-[11px] font-medium tracking-[0.15em] uppercase"
                 style={{ color: 'rgba(255,255,255,0.6)' }}
               >
-                Drag to explore
+                {phone ? 'Swipe sideways to spin' : 'Drag to explore'}
               </span>
+              {phone && (
+                <span className="text-[10px] tracking-wide" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                  Two fingers to tilt · swipe up to scroll
+                </span>
+              )}
             </div>
           </div>
         )}
 
         {/* ── Top left: Title + period (or detail panel when selected) ── */}
         <div
-          className="absolute top-4 left-4 md:top-6 md:left-6 z-10 max-w-[52vw]! md:max-w-none!"
+          className={`absolute top-3 left-3 md:top-6 md:left-6 z-10 md:max-w-none! ${selectedPeriod ? 'right-3 md:right-auto' : 'max-w-[52vw]!'}`}
           style={fadeIn(0.1)}
         >
           {selectedPeriod ? (
@@ -285,7 +307,7 @@ export default function GlobeLanding() {
           ) : (
             <div className="pointer-events-none">
               <h1
-                className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight"
+                className="text-2xl md:text-4xl lg:text-5xl font-light tracking-tight"
                 style={{ color: 'rgba(255,255,255,0.85)' }}
               >
                 Architecture
@@ -319,7 +341,7 @@ export default function GlobeLanding() {
           />
         ) : (
           <div
-            className="absolute top-4 right-4 md:top-6 md:right-6 z-10 text-right"
+            className={`absolute top-3 right-3 md:top-6 md:right-6 z-10 text-right ${selectedPeriod ? 'hidden md:block' : ''}`}
             style={fadeIn(0.25)}
           >
             {/* View toggle button */}
@@ -328,7 +350,7 @@ export default function GlobeLanding() {
                 setShowArcs(prev => !prev)
                 setSelectedRegion(null)
               }}
-              className="mb-3 px-3 py-1.5 rounded-full text-[10px] font-medium tracking-wider uppercase transition-all pointer-events-auto"
+              className="mb-2 md:mb-3 px-3 py-2 md:py-1.5 rounded-full text-[10px] font-medium tracking-wider uppercase transition-all pointer-events-auto"
               style={{
                 background: showArcs ? 'rgba(212,165,74,0.15)' : 'rgba(212,165,74,0.3)',
                 border: '1px solid rgba(212,165,74,0.3)',
@@ -404,13 +426,13 @@ export default function GlobeLanding() {
 
         {/* ── Timeline ── */}
         <div
-          className="absolute bottom-0 left-0 right-0 z-10 px-3 pb-3 md:px-5 md:pb-4"
+          className="absolute bottom-0 left-0 right-0 z-10 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-5 md:pb-4"
           style={fadeIn(0.4)}
           role="group"
           aria-label="Timeline controls"
         >
           {/* Timeline hint */}
-          {!isLoading && (
+          {!isLoading && !(phone && short) && (
             <div
               className="flex justify-center mb-1.5 pointer-events-none"
               style={{
@@ -426,7 +448,7 @@ export default function GlobeLanding() {
                   border: '1px solid rgba(212,165,74,0.15)',
                 }}
               >
-                Slide to reveal connections through time
+                {phone ? 'Slide through time · tap the period name for details' : 'Slide to reveal connections through time'}
               </span>
             </div>
           )}
@@ -435,13 +457,16 @@ export default function GlobeLanding() {
             onChange={handleTimelineChange}
             selectedPeriod={selectedPeriod}
             onPeriodSelect={handlePeriodSelect}
+            compact={phone && short}
           />
         </div>
       </div>
 
-      {/* Spacer — pointer-events-none so it doesn't block the fixed globe underneath */}
+      {/* Spacer — pointer-events-none so it doesn't block the fixed globe underneath. Exactly one screen
+          (small viewport height, minus the 68px/84px header), so the page content starts right at the
+          bottom edge on every phone instead of after a stretch of dead scrolling. */}
       <div
-        className="h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] pointer-events-none"
+        className="h-[calc(100svh-68px-env(safe-area-inset-top))] sm:h-[calc(100svh-84px-env(safe-area-inset-top))] pointer-events-none"
         aria-hidden="true"
       />
     </>
