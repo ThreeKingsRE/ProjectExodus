@@ -214,6 +214,36 @@ const CaseWindow = (
   </Frame>
 )
 
+const InitiativeWindow = (
+  <Frame label="Initiatives · your project">
+    <div className="flex items-start justify-between gap-3">
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-rose-500">Nonprofit · Housing</p>
+        <p className="text-base font-black text-[var(--foreground)]">Your initiative</p>
+      </div>
+      <span className="rounded-full bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-teal-600">Public</span>
+    </div>
+    <div className="mt-3 space-y-1.5">
+      {[
+        { v: 'Version 3', note: 'Budget after the resident survey', now: true },
+        { v: 'Version 2', note: 'First design with neighbors', now: false },
+        { v: 'Version 1', note: 'The idea', now: false },
+      ].map((r) => (
+        <div key={r.v} className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs ${r.now ? 'border-rose-500/50 bg-rose-500/10' : 'border-[var(--border)]'}`}>
+          <span className="w-16 font-bold text-[var(--foreground)]">{r.v}</span>
+          <span className="flex-1 text-[var(--muted-foreground)]">{r.note}</span>
+        </div>
+      ))}
+    </div>
+    <div className="mt-3 flex items-center justify-between">
+      <span className="flex -space-x-1.5">
+        {['bg-amber-500', 'bg-teal-500', 'bg-purple-500', 'bg-blue-500'].map((c) => <span key={c} className={`h-6 w-6 rounded-full border-2 border-[var(--card)] ${c}`} />)}
+      </span>
+      <span className="rounded-full bg-[var(--foreground)] px-2.5 py-1 text-[11px] font-bold text-[var(--background)]">Join the team</span>
+    </div>
+  </Frame>
+)
+
 const CommunityWindow = (
   <Frame label="Fish Tank · member profiles">
     <div className="flex -space-x-2">
@@ -246,6 +276,11 @@ const CareerWindow = (
     <div className="mt-3 flex items-center justify-between">
       <span className="text-xs font-semibold text-[var(--foreground)]">Photos of your work, in one link</span>
       <span className="rounded-full bg-[var(--foreground)] px-2.5 py-1 text-[11px] font-bold text-[var(--background)]">Post work</span>
+    </div>
+    <div className="mt-2.5 flex flex-wrap gap-1.5">
+      <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">Crewmates tagged</span>
+      <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">Business page</span>
+      <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">#carpentry</span>
     </div>
   </Frame>
 )
@@ -302,13 +337,18 @@ const stops: Stop[] = [
     href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the case study', tone: 'text-rose-500', glow: 'bg-rose-500/20', window: CaseWindow,
   },
   {
+    chapter: 'Initiatives', lead: 'Turn what you learn', accent: 'into something real.',
+    note: 'Start your own initiative on Projxodus, a startup, a nonprofit or a project for your block. Make it public so every plan and number is out in the open, and build it with a team.',
+    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'text-rose-500', glow: 'bg-rose-500/20', window: InitiativeWindow,
+  },
+  {
     chapter: 'Community and networking', lead: 'Learn', accent: 'with others.',
-    note: 'Meet other members in the Fish Tank, see their profiles and follow them, and keep up with local government meetings that members add. Course discussions are coming soon.',
+    note: 'Meet members from anywhere in the Fish Tank, follow them and find the people to build an initiative with. Keep up with local government meetings that members add. Course discussions are coming soon.',
     href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'text-teal-600', glow: 'bg-teal-500/20', window: CommunityWindow,
   },
   {
-    chapter: 'Career portfolio', lead: 'Show the work', accent: 'you did.',
-    note: 'Post photos of your projects to a My Career portfolio and share it with one link.',
+    chapter: 'My Career', lead: 'Build credibility', accent: 'one job at a time.',
+    note: 'Document your work as you go. A photo and a caption land on your My Career portfolio, you can tag the crewmates who worked with you, and one account runs your own page and a business page.',
     href: '/my/career', linkLabel: 'Start a portfolio', tone: 'text-amber-600', glow: 'bg-amber-500/20', window: CareerWindow,
   },
   {
@@ -553,6 +593,9 @@ export default function CampusTour() {
                 </div>
               ))}
             </div>
+            <p className="mx-auto mb-5 max-w-xl text-sm font-semibold text-[var(--foreground)] sm:text-base">
+              The classroom is the whole site: lessons, real initiatives, a network and a portfolio, all built around Exodology.
+            </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button
                 type="button"
