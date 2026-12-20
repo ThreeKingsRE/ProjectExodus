@@ -118,7 +118,7 @@ const CareerWindow = (
   <Frame label="My Career · sketch of a portfolio">
     <div className="grid grid-cols-3 gap-1.5">
       {['from-amber-300 to-orange-400', 'from-teal-300 to-cyan-500', 'from-stone-300 to-stone-500', 'from-purple-300 to-indigo-400', 'from-rose-300 to-amber-300', 'from-sky-300 to-blue-500'].map((g) => (
-        <div key={g} className={`flex aspect-square items-center justify-center rounded-lg bg-gradient-to-br ${g}`}><Camera className="h-4 w-4 text-white/80" /></div>
+        <div key={g} className={`flex aspect-[4/3] items-center justify-center rounded-lg bg-gradient-to-br ${g}`}><Camera className="h-4 w-4 text-white/80" /></div>
       ))}
     </div>
     <div className="mt-3 flex items-center justify-between">
@@ -466,7 +466,7 @@ export default function CampusTour() {
             <div
               key={stop.chapter}
               ref={sceneRef(i)}
-              className="invisible absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 pb-[4.75rem] pt-[7.25rem] sm:gap-4 sm:px-8 sm:pt-[8rem] lg:flex-row lg:gap-12 lg:px-12 lg:pb-14 lg:pt-28"
+              className="invisible absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 pb-[4.75rem] pt-[7.5rem] sm:gap-4 sm:px-8 sm:pt-[8rem] lg:flex-row lg:gap-12 lg:px-12 lg:pb-14 lg:pt-28"
               aria-hidden={active !== i}
             >
               <div
@@ -483,14 +483,14 @@ export default function CampusTour() {
 
               <div ref={captionRef(i)} className="w-full max-w-[34rem] flex-none opacity-0 will-change-transform lg:order-1 lg:w-[24rem] lg:max-w-none">
                 <article
-                  className="relative overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/90 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)] backdrop-blur-md"
+                  className="relative overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-[var(--background)]/92 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.45)]"
                   style={{ boxShadow: `0 24px 60px -24px rgba(0,0,0,0.45), inset 0 1px 0 color-mix(in srgb, ${stop.hex} 18%, transparent)` }}
                 >
                   {/* The stop's colour, as a bar along the top */}
                   <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${stop.hex}, color-mix(in srgb, ${stop.hex} 15%, transparent))` }} aria-hidden="true" />
                   {/* The stop number, large and faint, behind the words */}
                   <span
-                    className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.09]"
+                    className="pointer-events-none absolute -right-1 -top-3 select-none font-black italic leading-none opacity-[0.07]"
                     style={{ color: stop.hex, fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(5rem, 14vw, 8.5rem)' }}
                     aria-hidden="true"
                   >
