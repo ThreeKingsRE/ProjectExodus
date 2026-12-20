@@ -338,7 +338,7 @@ export default function CampusTour() {
           }}
         >
           {/* Every slide sits in the same grid cell, so the height never jumps between stops */}
-          <div className="grid" aria-live={playing ? 'off' : 'polite'}>
+          <div className="grid grid-cols-1" aria-live={playing ? 'off' : 'polite'}>
             {stops.map((s, i) => {
               const Icon = s.icon
               const on = i === index
@@ -350,7 +350,7 @@ export default function CampusTour() {
                   aria-label={`${i + 1} of ${count}: ${s.chapter}`}
                   aria-hidden={!on}
                   inert={!on}
-                  className={`flex flex-col items-center gap-4 [grid-area:1/1] lg:flex-row lg:items-center lg:gap-12 ${reduced ? '' : 'transition-[opacity,transform] duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  className={`flex min-w-0 flex-col items-center gap-4 [grid-area:1/1] lg:flex-row lg:items-center lg:gap-12 ${reduced ? '' : 'transition-[opacity,transform] duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                   style={reduced ? undefined : { transform: on ? 'translate3d(0,0,0)' : 'translate3d(0,6px,0)' }}
                 >
                   <div className="relative isolate flex h-[min(46svh,26rem)] w-full max-w-[34rem] flex-col justify-center lg:order-2 lg:h-auto lg:max-w-none lg:flex-1">
