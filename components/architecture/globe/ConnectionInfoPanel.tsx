@@ -50,13 +50,13 @@ export function ConnectionInfoPanel({
 
   return (
     <div
-      className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[340px] max-h-[calc(100%-14rem)] md:max-h-[calc(100%-120px)]
+      className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[340px] max-h-[calc(100%-var(--ag-dock,5rem)-1.25rem)] md:max-h-[calc(100%-var(--ag-dock,6rem)-2.5rem)]
                  flex flex-col overflow-hidden ag-panel"
     >
 
       {/* Header */}
       <div
-        className="relative flex items-center justify-between px-4 py-3 flex-shrink-0"
+        className="relative flex items-center justify-between px-4 py-2.5 flex-shrink-0"
         style={{
           borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
           background: 'transparent',
@@ -91,7 +91,7 @@ export function ConnectionInfoPanel({
 
       {/* Coordinates display */}
       <div
-        className="relative flex gap-4 px-4 py-2 flex-shrink-0"
+        className="relative hidden md:flex gap-4 px-4 py-2 flex-shrink-0"
         style={{ borderBottom: '1px solid rgba(212, 165, 74, 0.08)' }}
       >
         <span className="text-[9px] font-mono" style={{ color: 'rgba(212,165,74,0.5)' }}>
@@ -162,7 +162,7 @@ export function ConnectionInfoPanel({
                   return (
                     <button
                       key={arc.id}
-                      className="w-full text-left px-2.5 py-2 rounded-md transition-all hover:bg-white/[0.04] group"
+                      className="w-full text-left px-2.5 py-1.5 rounded-md transition-all hover:bg-white/[0.04] group"
                       onClick={() => onArcClick?.(arc)}
                     >
                       <div className="flex items-start gap-2">

@@ -71,7 +71,7 @@ function idleAltitudeFor(width: number, height: number, insetTop: number, insetB
   if (width <= 0 || height <= 0) return IDLE_ALTITUDE
   const free = Math.max(120, height - insetTop - insetBottom)
   // Sphere radius in pixels: as large as the free space allows, while leaving room for the arcs
-  const radiusPx = phone ? Math.min(width * 0.36, free * 0.44) : Math.min(width * 0.3, free * 0.38)
+  const radiusPx = phone ? Math.min(width * 0.31, free * 0.38) : Math.min(width * 0.3, free * 0.38)
   const distance = (height / 2) / (HALF_FOV_TAN * radiusPx) // in globe radii
   return Math.min(6, Math.max(1.2, distance - 1))
 }

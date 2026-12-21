@@ -155,13 +155,13 @@ export function RegionArchitecturePanel({
 
   return (
     <div
-      className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[380px] max-h-[calc(100%-14rem)] md:max-h-[calc(100%-120px)]
+      className="absolute top-3 left-3 right-3 md:left-auto md:top-6 md:right-6 z-20 md:w-[380px] max-h-[calc(100%-var(--ag-dock,5rem)-1.25rem)] md:max-h-[calc(100%-var(--ag-dock,6rem)-2.5rem)]
                  flex flex-col overflow-hidden ag-panel"
     >
 
       {/* Header */}
       <div
-        className="relative flex items-center justify-between px-4 py-3 flex-shrink-0"
+        className="relative flex items-center justify-between px-4 py-2.5 flex-shrink-0"
         style={{
           borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
           background: 'transparent',
