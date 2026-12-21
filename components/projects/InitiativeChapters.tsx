@@ -84,9 +84,9 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const kinds = paragraphs.map(kindOf)
   const chapters = buildChapters(paragraphs)
-  // Prototype only (Stef, Dec 19): section 4 keeps just the FoodShare pictures; the home pictures already show in the tour and Open up a home.
+  // Prototype only (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, and the Arrive at Riverknoll pictures under section 1 are gone; all of them still show in the tour and Open up a home.
   const previewOnly = slug === 'riverknoll-renewal' && !compact && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
-  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(previewOnly && stop.id.startsWith('homes-'))) : []
+  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(previewOnly && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
   // Prototype only: preview builds and local dev. Rendered anywhere else (or in the workspace), the cards stay as they are.
   const conversationWalk = slug === 'riverknoll-renewal' && !compact && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const chapterOf = (index: number, id?: string) => {
