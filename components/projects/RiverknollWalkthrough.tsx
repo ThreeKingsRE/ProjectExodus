@@ -319,7 +319,7 @@ function ScrollWalk() {
   }, [count, reduced])
 
   return (
-    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: skipped === null ? `${count * 95}svh` : `${skipped}px` }}>
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: skipped === null ? `${count * 142}svh` : `${skipped}px` }}>
       <style>{walkStyles}</style>
       {/* Tap anywhere on the walk for the next scene; the last tap moves on to the explorer. */}
       <div ref={stage} onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden bg-[#0f0d0b]">

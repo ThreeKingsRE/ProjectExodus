@@ -114,7 +114,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </span>
     </InitiativeStickyBar>
     <header className="bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]">
-      <div className={`mx-auto grid max-w-6xl gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
+      <div className={`mx-auto grid max-w-6xl ${showWalkthrough ? '!max-w-6xl' : ''} gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
         <div className="min-w-0">
           <Link href="/initiatives" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← All initiatives</Link>
           <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
@@ -141,9 +141,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </div>
     </header>
     {/* Prototype order: cover, then mission and goal, then the walkthrough */}
-    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
+    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl !max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
-    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10' : ''}`}>
+    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
+      {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
       <div className="min-w-0 space-y-5 sm:space-y-8">
       {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
       {showWalkthrough && <div aria-label="Quick links" className="grid gap-2.5">
@@ -171,11 +172,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {!showWalkthrough && missionGoal}
       {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} stacked={showWalkthrough} /></section>}
       </div>
-      {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
     </div>
     {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {showWalkthrough && <RiverknollExplorer />}
-    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12 lg:max-w-6xl lg:pr-[calc(33.333%+2rem)]' : ''}`}>
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:pl-[calc(33.333%+2rem)]' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />

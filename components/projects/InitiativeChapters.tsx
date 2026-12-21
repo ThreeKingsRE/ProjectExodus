@@ -168,7 +168,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
       if (c === ctaChapter) {
         const links = indexes.filter(i => kinds[i] === 'links')
         const rest = indexes.filter(i => kinds[i] !== 'links')
-        return <section key={c} aria-labelledby={chapter.id ?? undefined} className="my-6 sm:my-10 grid gap-5 rounded-2xl bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8">
+        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={`my-6 sm:my-10 grid gap-5 rounded-2xl bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 ${stacked ? '' : 'lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8'}`}>
           <div className="space-y-3 [&_a]:underline [&_h2]:!text-[var(--init-on-dark)] [&_p]:!text-[var(--init-on-dark)] [&_p]:opacity-90">
             {chapter.heading && <h2 id={chapter.id ?? undefined} className="scroll-mt-24">{inline(chapter.heading)}</h2>}
             {rest.map(block)}
@@ -204,7 +204,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
       }
 
       return <section key={c} aria-labelledby={chapter.id ?? undefined} className="border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 sm:py-8">
-        <div className={`grid items-start gap-3 sm:gap-6 ${compact ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
+        <div className={`grid items-start gap-3 sm:gap-6 ${compact || stacked ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
           <div className="min-w-0">{heading}</div>
           <div className="min-w-0 space-y-3">
             {/* Prototype only: a chapter with its own subheadings keeps its tables and links in reading order. */}
