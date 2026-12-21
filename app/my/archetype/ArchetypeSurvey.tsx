@@ -7,13 +7,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, IdCard, RotateCcw, Sparkles } from 'lucide-react'
 import { SurveyStepper } from '@/components/career/SurveyStepper'
-import { ARCHETYPE_QUESTIONS, type ArchetypeResult } from '@/lib/archetype-survey'
+import { ARCHETYPE_QUESTIONS, scoreArchetype, type ArchetypeResult } from '@/lib/archetype-survey'
+import { ArchetypeChip } from '@/components/career/ArchetypeChip'
 import { COMMANDMENTS, type CommandmentSlug } from '@/lib/commandments'
 import '@/components/career/career-glass.css'
 
+export function DemoNote() {
+  return <p role="note" className="cg-panel cg-panel-sm px-3 py-2 text-center text-xs font-semibold">Preview only: your answers aren’t saved anywhere. Results show on this screen and are gone when you leave.</p>
+}
+
 const QUESTIONS = ARCHETYPE_QUESTIONS.map((q) => ({ q: q.q, choices: q.answers.map((a) => a.text) }))
 
-function Reveal({ slug, ranked, onRetake }: { slug: CommandmentSlug; ranked?: ArchetypeResult['ranked']; onRetake: () => void }) {
+function Reveal({ slug, ranked, onRetake, demo }: { slug: CommandmentSlug; ranked?: ArchetypeResult['ranked']; onRetake: () => void; demo?: boolean }) {
   const c = COMMANDMENTS[slug]
   const Icon = c.icon
   const next = ranked?.slice(1, 3) ?? []
@@ -47,16 +52,33 @@ function Reveal({ slug, ranked, onRetake }: { slug: CommandmentSlug; ranked?: Ar
           })}
         </section>
       )}
+      {demo && (
+        <section className="cg-panel cg-panel-sm space-y-2 p-4 text-sm">
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">How it shows on a career profile</p>
+          <div className="flex items-center gap-3">
+            <span className="cg-av grid h-12 w-12 place-items-center rounded-full font-black text-white" style={{ background: c.colors.gradient }}>Y</span>
+            <div><p className="font-black">Your Name</p><p className="text-xs text-[var(--muted-foreground)]">@yourname</p><div className="mt-1"><ArchetypeChip slug={slug} /></div></div>
+          </div>
+          <p className="text-xs text-[var(--muted-foreground)]">The Digital ID and Volition page take on these same colours.</p>
+        </section>
+      )}
       <div className="flex flex-wrap justify-center gap-2" style={{ '--cg-go': c.colors.from } as React.CSSProperties}>
-        <Link href="/my/volition" prefetch={false} className="cg-btn cg-go"><IdCard className="h-4 w-4" aria-hidden /> See it on your Digital ID</Link>
-        <Link href="/my/career" prefetch={false} className="cg-btn">My Career <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+        {demo ? (
+          <Link href="/survey-preview/work" prefetch={false} className="cg-btn cg-go">Try the work survey <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+        ) : (
+          <>
+            <Link href="/my/volition" prefetch={false} className="cg-btn cg-go"><IdCard className="h-4 w-4" aria-hidden /> See it on your Digital ID</Link>
+            <Link href="/my/career" prefetch={false} className="cg-btn">My Career <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+          </>
+        )}
         <button type="button" onClick={onRetake} className="cg-btn"><RotateCcw className="h-4 w-4" aria-hidden /> Retake</button>
       </div>
     </div>
   )
 }
 
-export default function ArchetypeSurvey({ current }: { current: CommandmentSlug | null }) {
+/** demo: the look-through version on test links. Scores in the browser and saves nothing. */
+export default function ArchetypeSurvey({ current, demo = false }: { current: CommandmentSlug | null; demo?: boolean }) {
   const [mode, setMode] = useState<'intro' | 'survey' | 'result'>(current ? 'result' : 'intro')
   const [result, setResult] = useState<{ slug: CommandmentSlug; ranked?: ArchetypeResult['ranked'] } | null>(current ? { slug: current } : null)
   const [busy, setBusy] = useState(false)
@@ -65,6 +87,11 @@ export default function ArchetypeSurvey({ current }: { current: CommandmentSlug 
 
   const submit = async (answers: number[]) => {
     setBusy(true); setError(null)
+    if (demo) {
+      const r = scoreArchetype(answers)
+      if (r) { setResult({ slug: r.archetype, ranked: r.ranked }); setMode('result') }
+      setBusy(false); return
+    }
     try {
       const res = await fetch('/api/archetype', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers }) })
       const j = await res.json()
@@ -78,6 +105,7 @@ export default function ArchetypeSurvey({ current }: { current: CommandmentSlug 
   return (
     <main className="cg px-4 pb-16 pt-6 sm:px-6">
       <div className="mx-auto max-w-xl space-y-4">
+        {demo && <DemoNote />}
         {mode === 'intro' && (
           <section className="cg-panel space-y-3 p-5 text-center sm:p-7">
             <span className="cg-orb mx-auto h-14 w-14" style={{ '--c': 'var(--primary)' } as React.CSSProperties}><Sparkles className="h-6 w-6" aria-hidden /></span>
@@ -93,7 +121,7 @@ export default function ArchetypeSurvey({ current }: { current: CommandmentSlug 
             {current && <button type="button" onClick={() => setMode('result')} className="mx-auto block text-xs underline">Keep my current archetype</button>}
           </>
         )}
-        {mode === 'result' && result && <Reveal slug={result.slug} ranked={result.ranked} onRetake={start} />}
+        {mode === 'result' && result && <Reveal slug={result.slug} ranked={result.ranked} onRetake={start} demo={demo} />}
       </div>
     </main>
   )

@@ -9,13 +9,15 @@ import Link from 'next/link'
 import { ArrowLeft, ArrowRight, ClipboardCheck, ExternalLink, RotateCcw, Trash2 } from 'lucide-react'
 import { SurveyStepper } from '@/components/career/SurveyStepper'
 import { WorkResult } from '@/components/career/WorkResult'
-import { WORK_SCALE, WORK_STATEMENTS, type WorkSurveyResult } from '@/lib/career/work-survey'
+import { WORK_SCALE, WORK_STATEMENTS, scoreWorkSurvey, type WorkSurveyResult } from '@/lib/career/work-survey'
+import { DemoNote } from '@/app/my/archetype/ArchetypeSurvey'
 import '@/components/career/career-glass.css'
 
 const SCALE_COLORS = ['#ef4444', '#f59e0b', '#eab308', '#22c55e', '#10b981']
 const QUESTIONS = WORK_STATEMENTS.map((s) => ({ q: s.text, choices: [...WORK_SCALE], colors: SCALE_COLORS }))
 
-export default function WorkSurvey({ current, handle }: { current: WorkSurveyResult | null; handle: string | null }) {
+/** demo: the look-through version on test links. Scores in the browser and saves nothing. */
+export default function WorkSurvey({ current, handle, demo = false }: { current: WorkSurveyResult | null; handle: string | null; demo?: boolean }) {
   const [mode, setMode] = useState<'intro' | 'survey' | 'result'>(current ? 'result' : 'intro')
   const [result, setResult] = useState<WorkSurveyResult | null>(current)
   const [busy, setBusy] = useState(false)
@@ -25,6 +27,11 @@ export default function WorkSurvey({ current, handle }: { current: WorkSurveyRes
 
   const submit = async (answers: number[]) => {
     setBusy(true); setError(null)
+    if (demo) {
+      const r = scoreWorkSurvey(answers.map((n) => n + 1), new Date().toISOString())
+      if (r) { setResult(r); setMode('result') }
+      setBusy(false); return
+    }
     try {
       const res = await fetch('/api/career/work-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answers.map((n) => n + 1) }) })
       const j = await res.json()
@@ -47,7 +54,9 @@ export default function WorkSurvey({ current, handle }: { current: WorkSurveyRes
   return (
     <main className="cg px-4 pb-16 pt-6 sm:px-6">
       <div className="mx-auto max-w-xl space-y-4">
-        <Link href="/my/career" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> My Career</Link>
+        {demo
+          ? <><Link href="/survey-preview" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Both surveys</Link><DemoNote /></>
+          : <Link href="/my/career" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> My Career</Link>}
         {mode === 'intro' && (
           <section className="cg-panel space-y-3 p-5 text-center sm:p-7">
             <span className="cg-orb mx-auto h-14 w-14"><ClipboardCheck className="h-6 w-6" aria-hidden /></span>
@@ -65,11 +74,13 @@ export default function WorkSurvey({ current, handle }: { current: WorkSurveyRes
         )}
         {mode === 'result' && result && (
           <>
+            {demo && <p className="text-center text-xs text-[var(--muted-foreground)]">This card is what shows on a career profile, under the header.</p>}
             <WorkResult result={result} />
             <div className="flex flex-wrap justify-center gap-2">
-              {savedHandle && <Link href={`/career/${savedHandle}`} prefetch={false} className="cg-btn cg-go"><ExternalLink className="h-4 w-4" aria-hidden /> See it on your page</Link>}
+              {!demo && savedHandle && <Link href={`/career/${savedHandle}`} prefetch={false} className="cg-btn cg-go"><ExternalLink className="h-4 w-4" aria-hidden /> See it on your page</Link>}
+              {demo && <Link href="/survey-preview/archetype" prefetch={false} className="cg-btn cg-go">Try the archetype survey</Link>}
               <button type="button" onClick={start} className="cg-btn"><RotateCcw className="h-4 w-4" aria-hidden /> Retake</button>
-              <button type="button" onClick={remove} className="cg-btn"><Trash2 className="h-4 w-4" aria-hidden /> Remove from my page</button>
+              {!demo && <button type="button" onClick={remove} className="cg-btn"><Trash2 className="h-4 w-4" aria-hidden /> Remove from my page</button>}
             </div>
           </>
         )}
