@@ -18,6 +18,7 @@ import {
   Play, RotateCcw, Sparkles, Target, type LucideIcon,
 } from 'lucide-react'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import { enterExodologyDemo, isExodologyDemo } from '@/lib/exodology/demo'
 
 /* ------------------------------------------------------------------ */
 /* Data from the API                                                    */
@@ -102,13 +103,16 @@ export default function ExodologyDashboard() {
 
   useEffect(() => {
     // ?demo=1 works on preview deployments only (the server refuses it elsewhere)
-    const wantsDemo = new URLSearchParams(window.location.search).get('demo') === '1'
+    const wantsDemo = new URLSearchParams(window.location.search).get('demo') === '1' || isExodologyDemo()
     if (!wantsDemo && status !== 'authenticated') return
     setDemo(wantsDemo)
     let live = true
     fetch(wantsDemo ? '/api/exodology/dashboard?demo=1' : '/api/exodology/dashboard', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((d: Dashboard) => { if (live) setData(d) })
+      .then((d: Dashboard & { demo?: boolean }) => {
+        if (d.demo) enterExodologyDemo() // carry the preview on to the course and lesson pages
+        if (live) setData(d)
+      })
       .catch(() => { if (live) setFailed(true) })
     return () => { live = false }
   }, [status])

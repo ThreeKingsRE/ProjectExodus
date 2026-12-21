@@ -49,7 +49,8 @@ type Inputs = {
 export async function GET(request: Request) {
   // Preview deployments only: ?demo=1 shows the layout with made up progress, so it can be
   // looked at without an account. It reads nothing from the database.
-  if (new URL(request.url).searchParams.get('demo') === '1') {
+  const wantsDemo = new URL(request.url).searchParams.get('demo') === '1' || /(?:^|;\s*)exo_demo=1(?:;|$)/.test(request.headers.get('cookie') ?? '')
+  if (wantsDemo) {
     if (process.env.VERCEL_ENV !== 'preview') return NextResponse.json({ error: 'Not found' }, { status: 404 })
     return NextResponse.json({ ...build(demoInputs()), demo: true }, { headers: { 'Cache-Control': 'no-store' } })
   }

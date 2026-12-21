@@ -9,12 +9,18 @@ import {
   ArrowLeft, ArrowRight, BookOpen, Clock, CheckCircle2,
   Lightbulb, ChevronRight, Play, Brain, Gamepad2, FileText,
   Quote, ExternalLink, RefreshCw, Check, X, Shuffle, Timer,
-  Target, Lock, Loader2, Trophy, Keyboard, StickyNote, Save, Download, ClipboardCheck
+  Target, Lock, Loader2, Trophy, Keyboard, StickyNote, Save, Download, ClipboardCheck,
+  Layers, Award, MessageSquare
 } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useParams, useRouter } from 'next/navigation'
 import { exodologyGlossary } from '@/data/exodology-curriculum'
 import { getExodologyLesson, getPathLessonOrder } from '@/lib/exodology/lessons'
+import { moduleOf, moduleTitle } from '@/lib/exodology/moduleTitles'
+import { getModuleAssessment } from '@/lib/exodology/assessments'
+import { getCourseByPath } from '@/data/exodology-courses'
+import { isExodologyDemo } from '@/lib/exodology/demo'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 
 
 // ============================================================================
@@ -1604,13 +1610,92 @@ function getModuleNumber(lessonId: string): number | null {
   return match ? Number(match[1]) : null
 }
 
-const SIDEBAR_CARD = 'rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5'
+const SIDEBAR_CARD = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 p-5'
+
+/**
+ * In this module: the module's lessons with your progress, its check, and its notebook,
+ * discussion and practice, like the content list beside a campus course's page.
+ */
+function ModuleNav({ pathId, lessonId, signedIn }: { pathId: string; lessonId: string; signedIn: boolean }) {
+  const moduleId = moduleOf(lessonId)
+  const lessons = getPathLessonOrder(pathId).filter((l) => moduleOf(l.id) === moduleId)
+  const mod = moduleTitle(moduleId)
+  const hasCheck = Boolean(getModuleAssessment(moduleId))
+  const [done, setDone] = useState<Set<string>>(new Set())
+  useEffect(() => {
+    if (!signedIn) return
+    let live = true
+    fetch(`/api/exodology/progress?pathId=${pathId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!live || !d?.progress) return
+        setDone(new Set((d.progress as { lessonId: string; status: string }[]).filter((p) => p.status === 'COMPLETED').map((p) => p.lessonId)))
+      })
+      .catch(() => {})
+    return () => { live = false }
+  }, [pathId, signedIn])
+  const moduleHref = (tab?: string) => `/exodology/paths/${pathId}?module=${moduleId}${tab ? `&tab=${tab}` : ''}#module-${moduleId}`
+  return (
+    <nav aria-label="In this module" className={SIDEBAR_CARD}>
+      <p className={SIDEBAR_HEADING}><Layers className="w-4 h-4" /> In this module</p>
+      {mod && (
+        <Link href={moduleHref()} className="no-min-size mb-3 block text-sm font-semibold leading-snug text-[var(--foreground)] hover:underline">
+          Week {mod.week} · {mod.title}
+        </Link>
+      )}
+      <ol className="-mx-2 space-y-0.5">
+        {lessons.map((l, i) => {
+          const current = l.id === lessonId
+          const finished = done.has(l.id)
+          return (
+            <li key={l.id}>
+              <Link
+                href={`/exodology/paths/${pathId}/lessons/${l.id}`}
+                aria-current={current ? 'page' : undefined}
+                className={`no-min-size flex items-start gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-snug transition-colors ${current ? 'bg-[var(--muted)]/70 font-semibold text-[var(--foreground)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]'}`}
+              >
+                {finished
+                  ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-none text-teal-500" aria-label="Done" />
+                  : <span className="mt-px w-3.5 flex-none text-center text-[11px] tabular-nums">{i + 1}</span>}
+                <span className="min-w-0">{l.title}</span>
+              </Link>
+            </li>
+          )
+        })}
+        {hasCheck && (
+          <li>
+            <Link href={`/exodology/paths/${pathId}/assessments/${moduleId}`} className="no-min-size flex items-start gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-snug text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]">
+              {done.has(`${moduleId}-assessment`)
+                ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-none text-teal-500" aria-label="Passed" />
+                : <Award className="mt-0.5 h-3.5 w-3.5 flex-none" />}
+              <span>Module check</span>
+            </Link>
+          </li>
+        )}
+      </ol>
+      <div className="mt-3 grid grid-cols-3 gap-1 border-t border-[var(--border)] pt-3">
+        {[
+          { tab: 'notebook', label: 'Notebook', Icon: StickyNote },
+          { tab: 'discussion', label: 'Discuss', Icon: MessageSquare },
+          { tab: 'practice', label: 'Practice', Icon: Brain },
+        ].map(({ tab, label, Icon }) => (
+          <Link key={tab} href={moduleHref(tab)} className="no-min-size flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]">
+            <Icon className="h-4 w-4" /> {label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  )
+}
 const SIDEBAR_HEADING = 'text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-3 flex items-center gap-2'
 
 export default function LessonPage() {
   const params = useParams()
   const router = useRouter()
   const { data: session } = useSession()
+  // The look-only preview (preview deployments only) opens the lesson without an account
+  const [demo, setDemo] = useState(false)
+  useEffect(() => setDemo(isExodologyDemo()), [])
 
   const pathId = params.pathId as string
   const lessonId = params.lessonId as string
@@ -1708,34 +1793,35 @@ export default function LessonPage() {
   // Shared lesson header: breadcrumb, lesson facts and title
   const lessonHeader = (locked: boolean) => (
     <header className="relative overflow-hidden">
-      {/* The site's sky shows through, as on the homepage, and eases into the page colour */}
-      <div className={`pointer-events-none absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full ${meta.accentSoft} blur-3xl`} aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-6xl mx-auto pt-6 pb-12 sm:pt-8 sm:pb-16">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
             <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />
-            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{meta.title}</Link>
+            <Link href="/exodology/dashboard" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Exodology</Link>
+            <ChevronRight className="w-4 h-4 opacity-60" />
+            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{getCourseByPath(pathId)?.code ?? meta.title}</Link>
             {moduleNumber && (
               <>
                 <ChevronRight className="w-4 h-4 opacity-60" />
-                <span className="text-[var(--foreground)]">Module {moduleNumber}</span>
+                <Link href={`/exodology/paths/${pathId}?module=${moduleOf(lessonData.id)}#module-${moduleOf(lessonData.id)}`} className="no-min-size text-[var(--foreground)] hover:underline">
+                  Module {moduleNumber}{moduleTitle(moduleOf(lessonData.id)) ? `: ${moduleTitle(moduleOf(lessonData.id))!.title}` : ''}
+                </Link>
               </>
             )}
           </nav>
 
           <div className="flex flex-wrap items-center gap-2 mb-4 text-sm font-semibold text-[var(--foreground)]">
-            <span className={`inline-flex items-center gap-1.5 rounded-full border ${meta.accentBorder} bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full border ${meta.accentBorder} bg-[var(--card)]/80 px-3 py-1`}>
               {locked ? <Lock className={`w-4 h-4 ${meta.accentIcon}`} /> : <TypeIcon className={`w-4 h-4 ${meta.accentIcon}`} />}
               {locked ? 'Sign in to open' : getLessonTypeLabel(lessonData.type)}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1">
               <Clock className={`w-4 h-4 ${meta.accentIcon}`} />
               {lessonData.duration}
             </span>
             {currentIndex !== -1 && (
-              <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm px-3 py-1">
+              <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1">
                 Lesson {currentIndex + 1} of {totalLessons}
               </span>
             )}
@@ -1766,13 +1852,14 @@ export default function LessonPage() {
     </header>
   )
 
-  // Show sign-in prompt for unauthenticated users
-  if (!session) {
+  // Show sign-in prompt for unauthenticated users (the proxy normally sends them to sign in first)
+  if (!session && !demo) {
     return (
       <div className="exo-classroom min-h-screen">
+        <ExodologyBackdrop />
         {lessonHeader(true)}
 
-        <div className="bg-[var(--background)]">
+        <div style={{ background: 'color-mix(in srgb, var(--background) 84%, transparent)' }}>
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="max-w-2xl mx-auto">
             <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
@@ -1794,7 +1881,7 @@ export default function LessonPage() {
                 </p>
 
                 <div className="space-y-4">
-                  <Link href="/auth/signin" className="block">
+                  <Link href={`/auth/signin?callbackUrl=${encodeURIComponent(`/exodology/paths/${pathId}/lessons/${lessonId}`)}`} className="block">
                     <Button className={`w-full font-bold text-lg py-6 bg-gradient-to-r ${meta.gradient}`}>
                       Sign In to Continue <ChevronRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -1882,15 +1969,21 @@ export default function LessonPage() {
         )}
       </AnimatePresence>
 
+      <ExodologyBackdrop />
       {lessonHeader(false)}
 
       {/* Main Content */}
-      <div className="bg-[var(--background)]">
+      <div style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 86%, transparent) 10rem)' }}>
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
           {/* Lesson */}
           <div className="min-w-0">
             <article className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 sm:p-8 lg:p-12">
+              {demo && !session && (
+                <p className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-[var(--foreground)]">
+                  Preview without an account. Signed in, your answers, notes and progress save.
+                </p>
+              )}
               {/* Instruction Content - has sections */}
               {lessonData.type === 'instruction' && lessonData.content?.sections && (
                 <InstructionContent content={lessonData.content} accent={meta} />
@@ -1988,7 +2081,7 @@ export default function LessonPage() {
                 <Button
                   className={`w-full sm:w-auto sm:flex-shrink-0 bg-gradient-to-r ${meta.gradient}`}
                   onClick={() => markCompleted()}
-                  disabled={saving}
+                  disabled={saving || !session}
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -2033,6 +2126,7 @@ export default function LessonPage() {
 
           {/* Sidebar */}
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-4">
+            <ModuleNav pathId={pathId} lessonId={lessonData.id} signedIn={Boolean(session)} />
             {/* In this lesson */}
             {showsContents && sections && (
               <div className={`${SIDEBAR_CARD} hidden lg:block`}>

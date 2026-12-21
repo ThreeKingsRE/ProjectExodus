@@ -44,7 +44,8 @@ export const authConfig = {
       }
       return session
     },
-    authorized({ auth, request: { nextUrl, method } }) {
+    authorized({ auth, request }) {
+      const { nextUrl, method } = request
       const isLoggedIn = !!auth?.user
       const isOnAdmin = nextUrl.pathname.startsWith('/admin')
       const isOnAuth = nextUrl.pathname.startsWith('/auth')
@@ -101,8 +102,8 @@ export const authConfig = {
       // a signed-out visitor goes to sign in with a plain path to come back to afterwards.
       if (pathname.startsWith('/exodology/')) {
         if (/\/opengraph-image[^/]*$/.test(pathname)) return true
-        // Preview deployments only: the dashboard's look-only demo, with made up progress
-        if (pathname === '/exodology/dashboard' && nextUrl.searchParams.get('demo') === '1' && process.env.VERCEL_ENV === 'preview') return true
+        // Preview deployments only: the look-only demo of the learner pages (lib/exodology/demo.ts)
+        if (process.env.VERCEL_ENV === 'preview' && (nextUrl.searchParams.get('demo') === '1' || request.cookies.get('exo_demo')?.value === '1')) return true
         if (!isLoggedIn) {
           const back = `${pathname}${nextUrl.search}`
           return Response.redirect(new URL(`/auth/signin?callbackUrl=${encodeURIComponent(back)}`, nextUrl))
