@@ -101,6 +101,8 @@ export const authConfig = {
       // a signed-out visitor goes to sign in with a plain path to come back to afterwards.
       if (pathname.startsWith('/exodology/')) {
         if (/\/opengraph-image[^/]*$/.test(pathname)) return true
+        // Preview deployments only: the dashboard's look-only demo, with made up progress
+        if (pathname === '/exodology/dashboard' && nextUrl.searchParams.get('demo') === '1' && process.env.VERCEL_ENV === 'preview') return true
         if (!isLoggedIn) {
           const back = `${pathname}${nextUrl.search}`
           return Response.redirect(new URL(`/auth/signin?callbackUrl=${encodeURIComponent(back)}`, nextUrl))

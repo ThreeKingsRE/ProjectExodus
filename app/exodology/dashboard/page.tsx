@@ -1,504 +1,529 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useSession } from 'next-auth/react'
-import { Card, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { motion } from 'framer-motion'
-import {
-  ArrowLeft, ArrowRight, Award, BookOpen, ChevronRight, Clock,
-  Compass, Crown, Flame, Map, Target, Trophy, TrendingUp,
-  Calendar, CheckCircle2, Play, Zap
-, GraduationCap } from 'lucide-react'
+/**
+ * My Exodology: the learner's home, laid out like a campus learning system (course tiles,
+ * work to do, a calendar, the course's module list) in the Exodology look.
+ *
+ * Phones get one column in the order a learner needs it: where to pick up, what is due, the
+ * courses, then the rest. Wide screens put the widgets in a column on the right.
+ * Everything comes from /api/exodology/dashboard, the learner's own records only.
+ */
+
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import { useSession } from 'next-auth/react'
+import {
+  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronRight, Circle, ClipboardCheck,
+  Compass, Flame, GraduationCap, HelpCircle, Layers, ListChecks, Map, MessagesSquare, NotebookPen,
+  Play, RotateCcw, Sparkles, Target, type LucideIcon,
+} from 'lucide-react'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 
-// Path data
-const paths = [
-  {
-    id: 'foundations',
-    name: 'Foundations of Exodology',
-    icon: Compass,
-    color: 'amber',
-    gradient: 'from-amber-500 to-orange-600',
-    totalLessons: 44,
-    certName: 'Exodological Literacy'
-  },
-  {
-    id: 'applied',
-    name: 'Applied Exodology',
-    icon: Map,
-    color: 'teal',
-    gradient: 'from-teal-500 to-cyan-600',
-    totalLessons: 36,
-    certName: 'Exodological Application'
-  },
-  {
-    id: 'strategic',
-    name: 'Strategic Exodology',
-    icon: Target,
-    color: 'purple',
-    gradient: 'from-purple-500 to-indigo-600',
-    totalLessons: 40,
-    certName: 'Exodological Stewardship'
-  },
-  {
-    id: 'mastery',
-    name: 'Exodology Mastery',
-    icon: GraduationCap,
-    color: 'blue',
-    gradient: 'from-blue-500 to-indigo-600',
-    totalLessons: 18,
-    certName: 'All EXO 401 lessons done'
-  }
-]
+/* ------------------------------------------------------------------ */
+/* Data from the API                                                    */
+/* ------------------------------------------------------------------ */
 
-// Type for progress data
-type PathProgressData = {
-  completed: number
-  inProgress: number
-  total: number
+type LessonRef = { pathId: string; lessonId: string; title: string | null; moduleId: string; moduleTitle: string | null; code: string | null }
+type Course = {
+  pathId: string; code: string; title: string; level: string; lessons: number; completed: number; started: boolean
+  lastAccessedAt: string | null; next: LessonRef | null; currentModule: { id: string; title: string; week: number } | null
+  modules: { id: string; week: number; title: string; lessons: number; lessonsDone: number; hasCheck: boolean; checkPassed: boolean }[]
+}
+type Todo = { kind: 'review' | 'check' | 'lesson'; pathId: string; code: string | null; id: string; title: string; moduleTitle: string | null; due?: string }
+type Dashboard = {
+  firstName: string | null
+  resume: (LessonRef & { status: string; at: string }) | null
+  courses: Course[]
+  todo: Todo[]
+  upcoming: (LessonRef & { due: string })[]
+  activity: string[]
+  notes: { kind: 'module' | 'lesson'; pathId: string; moduleId: string; lessonId: string | null; title: string; excerpt: string; updatedAt: string }[]
+  certificates: { pathId: string; code: string; name: string; completed: number; required: number; ready: boolean; earnedAt: string | null }[]
+  streak: { currentStreak: number; longestStreak: number; totalLearningDays: number }
 }
 
-type CertProgressData = {
-  foundations: { completed: number; required: number; earned: boolean }
-  applied: { completed: number; required: number; earned: boolean }
-  strategic: { completed: number; required: number; earned: boolean }
-  master: { earned: boolean }
+/* ------------------------------------------------------------------ */
+/* Look                                                                 */
+/* ------------------------------------------------------------------ */
+
+const COURSE_LOOK: Record<string, { icon: LucideIcon; ink: string; band: string; bar: string }> = {
+  foundations: { icon: Compass, ink: 'exo-ink-gold', band: 'from-amber-400/70 via-orange-500/60 to-rose-500/50', bar: 'bg-amber-500' },
+  applied: { icon: Map, ink: 'exo-ink-teal', band: 'from-teal-400/70 via-cyan-500/60 to-sky-500/50', bar: 'bg-teal-500' },
+  strategic: { icon: Target, ink: 'exo-ink-violet', band: 'from-violet-400/70 via-purple-500/60 to-indigo-500/50', bar: 'bg-violet-500' },
+  mastery: { icon: GraduationCap, ink: 'exo-ink-blue', band: 'from-sky-400/70 via-blue-500/60 to-indigo-600/50', bar: 'bg-blue-500' },
 }
+
+const panel = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/85'
+const btnPrimary = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-4 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90'
+const btnQuiet = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/60 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]'
+
+const lessonHref = (pathId: string, lessonId: string) => `/exodology/paths/${pathId}/lessons/${lessonId}`
+const moduleHref = (pathId: string, moduleId: string, tab?: 'notebook' | 'discussion' | 'practice') =>
+  `/exodology/paths/${pathId}?module=${moduleId}${tab ? `&tab=${tab}` : ''}#module-${moduleId}`
+const checkHref = (pathId: string, moduleId: string) => `/exodology/paths/${pathId}/assessments/${moduleId}`
+
+const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0)
+const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })
+
+/** A widget's frame: a small title with an icon, then its body */
+function Widget({ icon: Icon, title, action, children, className = '' }: { icon: LucideIcon; title: string; action?: ReactNode; children?: ReactNode; className?: string }) {
+  return (
+    <section className={`${panel} p-4 sm:p-5 ${className}`}>
+      <div className="mb-3 flex items-center gap-2">
+        <Icon className="h-4 w-4 text-[var(--muted-foreground)]" />
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">{title}</h2>
+        {action && <div className="ml-auto">{action}</div>}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function Bar({ value, className }: { value: number; className: string }) {
+  return (
+    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
+      <div className={`h-full rounded-full ${className}`} style={{ width: `${Math.max(value, value > 0 ? 3 : 0)}%` }} />
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Page                                                                 */
+/* ------------------------------------------------------------------ */
 
 export default function ExodologyDashboard() {
-  const { data: session } = useSession()
-  const [loading, setLoading] = useState(true)
-  const [progressByPath, setProgressByPath] = useState<Record<string, PathProgressData>>({})
-  const [certifications, setCertifications] = useState<CertProgressData | null>(null)
-  const [recentActivity, setRecentActivity] = useState<Array<{ lessonId: string; pathId: string; lastAccessedAt: string }>>([])
-  const [streakData, setStreakData] = useState<{
-    currentStreak: number
-    longestStreak: number
-    totalLearningDays: number
-    isActiveToday: boolean
-  } | null>(null)
+  const { status } = useSession()
+  const [data, setData] = useState<Dashboard | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [mapFor, setMapFor] = useState<string | null>(null)
 
-  // Fetch dashboard data
+  const [demo, setDemo] = useState(false)
+
   useEffect(() => {
-    async function fetchDashboardData() {
-      if (!session?.user) {
-        setLoading(false)
-        return
-      }
+    // ?demo=1 works on preview deployments only (the server refuses it elsewhere)
+    const wantsDemo = new URLSearchParams(window.location.search).get('demo') === '1'
+    if (!wantsDemo && status !== 'authenticated') return
+    setDemo(wantsDemo)
+    let live = true
+    fetch(wantsDemo ? '/api/exodology/dashboard?demo=1' : '/api/exodology/dashboard', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d: Dashboard) => { if (live) setData(d) })
+      .catch(() => { if (live) setFailed(true) })
+    return () => { live = false }
+  }, [status])
 
-      try {
-        // Fetch progress, certifications, and streak in parallel
-        const [progressRes, certRes, streakRes] = await Promise.all([
-          fetch('/api/exodology/progress'),
-          fetch('/api/exodology/certifications'),
-          fetch('/api/exodology/streak')
-        ])
-
-        if (progressRes.ok) {
-          const progressData = await progressRes.json()
-          setProgressByPath(progressData.byPath || {})
-          setRecentActivity(progressData.progress?.slice(0, 5) || [])
-        }
-
-        if (certRes.ok) {
-          const certData = await certRes.json()
-          setCertifications(certData.progress || null)
-        }
-
-        if (streakRes.ok) {
-          const streakInfo = await streakRes.json()
-          setStreakData(streakInfo.streak || null)
-        }
-      } catch (error) {
-        console.error('Error fetching dashboard data:', error)
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchDashboardData()
-  }, [session])
-
-  // Calculate totals
-  const totalCompleted = Object.values(progressByPath).reduce((sum, p) => sum + (p?.completed || 0), 0)
-  const totalLessons = paths.reduce((sum, p) => sum + p.totalLessons, 0)
-  const completionPercentage = Math.round((totalCompleted / totalLessons) * 100)
-  const earnedCerts = certifications
-    ? [certifications.foundations.earned, certifications.applied.earned, certifications.strategic.earned, certifications.master.earned].filter(Boolean).length
-    : 0
-
-  // Find recommended next lesson/path
-  const getRecommendedPath = () => {
-    // Start with foundations if no progress
-    if (!progressByPath.foundations?.completed && !progressByPath.foundations?.total) {
-      return paths[0]
-    }
-
-    // Find the path with most progress that isn't complete
-    for (const path of paths) {
-      const progress = progressByPath[path.id]
-      if (!progress || progress.completed < path.totalLessons) {
-        return path
-      }
-    }
-    return null
-  }
-
-  const recommendedPath = getRecommendedPath()
-
-  if (!session) {
-    return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
-        <Card className="max-w-md w-full mx-4">
-          <CardContent className="p-8 text-center">
-            <BookOpen className="w-16 h-16 mx-auto mb-4 text-[var(--primary)]" />
-            <h1 className="text-2xl font-bold mb-2">Sign In to Track Progress</h1>
-            <p className="text-[var(--muted-foreground)] mb-6">
-              Create an account to track your progress and get certificates when you finish a course.
-            </p>
-            <Link href="/auth/signin">
-              <Button className="w-full">Sign In</Button>
-            </Link>
-          </CardContent>
-        </Card>
-      </div>
-    )
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--primary)]" />
-      </div>
-    )
-  }
+  // The course whose module list shows: the one picked, else the one in progress, else EXO 101
+  const mapCourse = useMemo(() => {
+    if (!data) return null
+    return data.courses.find((c) => c.pathId === mapFor)
+      ?? data.courses.find((c) => c.pathId === data.resume?.pathId)
+      ?? data.courses.find((c) => c.started && c.completed < c.lessons)
+      ?? data.courses[0]
+  }, [data, mapFor])
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-amber-500 via-orange-500 to-purple-600 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <div className="relative" style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 82%, transparent) 16rem)' }}>
+        <div className="container mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-[var(--foreground)]" aria-current="page">My Exodology</span>
+          </nav>
 
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-              <div>
-                <h1 className="text-4xl font-black mb-2">Learning Dashboard</h1>
-                <p className="text-white/80">
-                  Welcome back, {session.user?.name || 'Learner'}! Track your progress across all paths.
-                </p>
-              </div>
-
-              {/* Quick Stats */}
-              <div className="flex gap-6">
-                <div className="text-center">
-                  <div className="text-3xl font-black">{totalCompleted}</div>
-                  <div className="text-xs text-white/70">Lessons Done</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-black">{earnedCerts}</div>
-                  <div className="text-xs text-white/70">Certifications</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-black flex items-center justify-center gap-1">
-                    <Flame className={`w-6 h-6 ${streakData?.isActiveToday ? 'text-orange-300' : 'text-white/50'}`} />
-                    {streakData?.currentStreak || 0}
-                  </div>
-                  <div className="text-xs text-white/70">Day Streak</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-black">{streakData?.totalLearningDays || 0}</div>
-                  <div className="text-xs text-white/70">Total Days</div>
-                </div>
-              </div>
+          {demo && (
+            <p className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-[var(--foreground)]">
+              Preview with made up progress. Signed in, this page shows your own.
+            </p>
+          )}
+          {!data && !failed && <Loading />}
+          {failed && (
+            <div className={`${panel} p-6 text-center`}>
+              <p className="mb-4 text-sm text-[var(--muted-foreground)]">Your dashboard did not load. Your progress is safe.</p>
+              <button type="button" onClick={() => window.location.reload()} className={btnQuiet}><RotateCcw className="h-4 w-4" /> Try again</button>
             </div>
-          </div>
+          )}
+          {data && mapCourse && <Home data={data} mapCourse={mapCourse} onPickMap={setMapFor} />}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Loading() {
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]" aria-busy="true" aria-label="Loading your dashboard">
+      <div className="space-y-5">
+        <div className={`${panel} h-40 animate-pulse`} />
+        <div className="grid gap-4 sm:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className={`${panel} h-48 animate-pulse`} />)}</div>
+      </div>
+      <div className="space-y-5">{[0, 1, 2].map((i) => <div key={i} className={`${panel} h-36 animate-pulse`} />)}</div>
+    </div>
+  )
+}
+
+function Home({ data, mapCourse, onPickMap }: { data: Dashboard; mapCourse: Course; onPickMap: (pathId: string) => void }) {
+  const totalDone = data.courses.reduce((n, c) => n + c.completed, 0)
+  const earned = data.certificates.filter((c) => c.earnedAt).length
+  const fresh = totalDone === 0 && !data.resume
+
+  return (
+    <>
+      {/* Greeting and the numbers that matter */}
+      <header className="mb-6">
+        <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">My Exodology</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          {fresh ? 'Welcome' : 'Welcome back'}{data.firstName ? `, ${data.firstName}` : ''}
+        </h1>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            { icon: Flame, label: `${data.streak.currentStreak} day streak`, ink: 'exo-ink-gold' },
+            { icon: CheckCircle2, label: `${totalDone} ${totalDone === 1 ? 'lesson' : 'lessons'} done`, ink: 'exo-ink-teal' },
+            { icon: CalendarDays, label: `${data.streak.totalLearningDays} study ${data.streak.totalLearningDays === 1 ? 'day' : 'days'}`, ink: 'exo-ink-violet' },
+            { icon: Award, label: `${earned} of 3 certificates`, ink: 'exo-ink-rose' },
+          ].map(({ icon: Icon, label, ink }) => (
+            <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1.5 text-xs font-medium text-[var(--foreground)]">
+              <Icon className={`h-3.5 w-3.5 ${ink}`} /> {label}
+            </span>
+          ))}
         </div>
       </header>
 
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-8">
-            {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Overall Progress */}
-              <Card className="border-2 border-[var(--border)]">
-                <CardContent className="p-6">
-                  <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-                    <TrendingUp className="w-5 h-5 text-[var(--primary)]" />
-                    Overall Progress
-                  </h2>
-                  <div className="mb-4">
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-[var(--muted-foreground)]">Total Completion</span>
-                      <span className="font-bold">{totalCompleted} / {totalLessons} lessons</span>
-                    </div>
-                    <div className="h-4 bg-[var(--muted)] rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${completionPercentage}%` }}
-                        transition={{ duration: 1 }}
-                        className="h-full bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500"
-                      />
-                    </div>
-                    <div className="text-right text-sm font-bold mt-1">{completionPercentage}%</div>
-                  </div>
-                </CardContent>
-              </Card>
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        {/* Main column */}
+        <div className="min-w-0 space-y-5">
+          <Resume data={data} />
+          {/* On phones, what is due comes right after where to pick up */}
+          <div className="lg:hidden"><WorkToDo data={data} /></div>
+          <MyCourses data={data} />
+          <CourseMap course={mapCourse} courses={data.courses} onPick={onPickMap} />
+        </div>
 
-              {/* Path Progress Cards */}
-              <div className="space-y-4">
-                <h2 className="text-xl font-black flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[var(--primary)]" />
-                  Learning Paths
-                </h2>
+        {/* Widgets */}
+        <aside className="min-w-0 space-y-5">
+          <div className="hidden lg:block"><WorkToDo data={data} /></div>
+          <Calendar data={data} />
+          <Certificates data={data} />
+          <Notes data={data} />
+          <Widget icon={Sparkles} title="What's new">
+            <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+              <strong className="font-semibold text-[var(--foreground)]">Every module now has a workspace.</strong> Open a module for its notebook, a discussion with the others taking it, and practice games on its key terms.
+            </p>
+          </Widget>
+          <nav aria-label="More for learners" className={`${panel} grid grid-cols-2 divide-x divide-y divide-[var(--border)] overflow-hidden`}>
+            {[
+              { href: '/exodology/reviews', icon: RotateCcw, label: 'Reviews' },
+              { href: '/exodology/glossary', icon: Layers, label: 'Glossary' },
+              { href: '/exodology/community/discussions', icon: MessagesSquare, label: 'Forum' },
+              { href: '/exodology/start', icon: HelpCircle, label: 'Path quiz' },
+            ].map(({ href, icon: Icon, label }) => (
+              <Link key={href} href={href} className="no-min-size flex items-center gap-2 px-4 py-3 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/60">
+                <Icon className="h-4 w-4 text-[var(--muted-foreground)]" /> {label}
+              </Link>
+            ))}
+          </nav>
+        </aside>
+      </div>
+    </>
+  )
+}
 
-                {paths.map((path, i) => {
-                  const progress = progressByPath[path.id] || { completed: 0, inProgress: 0, total: 0 }
-                  const percentage = Math.round((progress.completed / path.totalLessons) * 100)
-                  const isComplete = progress.completed >= path.totalLessons
-                  const Icon = path.icon
+/* Where to pick up, with the module's tools one tap away */
+function Resume({ data }: { data: Dashboard }) {
+  const r = data.resume ?? (data.courses[0].next ? { ...data.courses[0].next, status: 'START', at: '' } : null)
+  if (!r) return null
+  const course = data.courses.find((c) => c.pathId === r.pathId)!
+  const look = COURSE_LOOK[r.pathId] ?? COURSE_LOOK.foundations
+  const mod = course.modules.find((m) => m.id === r.moduleId)
+  const label = r.status === 'IN_PROGRESS' ? 'Pick up where you left off' : r.status === 'NEXT' ? 'Up next' : 'Start here'
+  return (
+    <section className={`relative overflow-hidden ${panel}`}>
+      <div className={`h-1 bg-gradient-to-r ${look.band}`} aria-hidden="true" />
+      <div className="p-5 sm:p-6">
+        <p className="mb-2 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">
+          <span className={look.ink}>{course.code}</span>
+          <span aria-hidden="true">·</span>
+          <span>{label}</span>
+        </p>
+        <h2 className="text-xl font-semibold leading-snug text-[var(--foreground)] sm:text-2xl">{r.title}</h2>
+        {mod && (
+          <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+            Week {mod.week} · {mod.title} · {mod.lessonsDone} of {mod.lessons} lessons done
+          </p>
+        )}
+        <div className="mt-4"><Bar value={pct(course.completed, course.lessons)} className={look.bar} /></div>
+        <p className="mt-1.5 text-xs text-[var(--muted-foreground)]">{course.title}: {pct(course.completed, course.lessons)}% done</p>
 
-                  return (
-                    <motion.div
-                      key={path.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.1 }}
-                    >
-                      <Card className={`border-2 ${isComplete ? 'border-green-500/50' : 'border-[var(--border)]'}`}>
-                        <CardContent className="p-6">
-                          <div className="flex items-center gap-4">
-                            <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${
-                              isComplete ? 'from-green-500 to-emerald-600' : path.gradient
-                            } flex items-center justify-center shadow-lg flex-shrink-0`}>
-                              {isComplete ? (
-                                <CheckCircle2 className="w-7 h-7 text-white" />
-                              ) : (
-                                <Icon className="w-7 h-7 text-white" />
-                              )}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center justify-between mb-1">
-                                <h3 className="font-bold text-[var(--foreground)] truncate">{path.name}</h3>
-                                <span className="text-sm font-medium text-[var(--muted-foreground)]">
-                                  {progress.completed}/{path.totalLessons}
-                                </span>
-                              </div>
-                              <div className="h-2 bg-[var(--muted)] rounded-full overflow-hidden mb-2">
-                                <motion.div
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${percentage}%` }}
-                                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                                  className={`h-full ${isComplete ? 'bg-green-500' : `bg-gradient-to-r ${path.gradient}`}`}
-                                />
-                              </div>
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs text-[var(--muted-foreground)]">
-                                  {isComplete ? `${path.certName} ✓` : `${percentage}% complete`}
-                                </span>
-                                <Link href={`/exodology/paths/${path.id}`}>
-                                  <Button variant="ghost" size="sm">
-                                    {isComplete ? 'Review' : 'Continue'}
-                                    <ChevronRight className="w-4 h-4 ml-1" />
-                                  </Button>
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  )
-                })}
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Streak Card */}
-              {streakData && (
-                <Card className="border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-transparent">
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-black mb-4 flex items-center gap-2">
-                      <Flame className="w-5 h-5 text-orange-500" />
-                      Learning Streak
-                    </h3>
-                    <div className="text-center mb-4">
-                      <div className={`text-5xl font-black ${streakData.currentStreak > 0 ? 'text-orange-500' : 'text-[var(--muted-foreground)]'}`}>
-                        {streakData.currentStreak}
-                      </div>
-                      <div className="text-sm text-[var(--muted-foreground)]">
-                        {streakData.currentStreak === 1 ? 'day streak' : 'day streak'}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 text-center">
-                      <div>
-                        <div className="text-xl font-bold text-[var(--foreground)]">{streakData.longestStreak}</div>
-                        <div className="text-xs text-[var(--muted-foreground)]">Best Streak</div>
-                      </div>
-                      <div>
-                        <div className="text-xl font-bold text-[var(--foreground)]">{streakData.totalLearningDays}</div>
-                        <div className="text-xs text-[var(--muted-foreground)]">Total Days</div>
-                      </div>
-                    </div>
-                    {!streakData.isActiveToday && (
-                      <div className="mt-4 p-3 bg-orange-500/10 rounded-lg text-center">
-                        <p className="text-sm text-orange-600 font-medium">
-                          Complete a lesson today to maintain your streak!
-                        </p>
-                      </div>
-                    )}
-                    {streakData.isActiveToday && (
-                      <div className="mt-4 p-3 bg-green-500/10 rounded-lg text-center">
-                        <p className="text-sm text-green-600 font-medium flex items-center justify-center gap-2">
-                          <CheckCircle2 className="w-4 h-4" />
-                          Active today!
-                        </p>
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Recommended Next */}
-              {recommendedPath && (
-                <Card className="border-2 border-[var(--primary)]/30 bg-gradient-to-br from-[var(--primary)]/5 to-transparent">
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-black mb-4 flex items-center gap-2">
-                      <Zap className="w-5 h-5 text-[var(--primary)]" />
-                      Recommended Next
-                    </h3>
-                    <p className="text-sm text-[var(--muted-foreground)] mb-4">
-                      Your next lesson:
-                    </p>
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${recommendedPath.gradient} flex items-center justify-center`}>
-                        <recommendedPath.icon className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="font-bold text-[var(--foreground)]">{recommendedPath.name}</p>
-                        <p className="text-xs text-[var(--muted-foreground)]">
-                          {progressByPath[recommendedPath.id]?.completed || 0} of {recommendedPath.totalLessons} lessons
-                        </p>
-                      </div>
-                    </div>
-                    <Link href={`/exodology/paths/${recommendedPath.id}`}>
-                      <Button className={`w-full bg-gradient-to-r ${recommendedPath.gradient}`}>
-                        <Play className="w-4 h-4 mr-2" />
-                        Continue Learning
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Certifications */}
-              <Card className="border-2 border-[var(--border)]">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-black mb-4 flex items-center gap-2">
-                    <Award className="w-5 h-5 text-[var(--primary)]" />
-                    Certifications
-                  </h3>
-                  <div className="space-y-3">
-                    {[
-                      { name: 'Exodological Literacy', earned: certifications?.foundations.earned, icon: Compass, color: 'amber' },
-                      { name: 'Exodological Application', earned: certifications?.applied.earned, icon: Map, color: 'teal' },
-                      { name: 'Exodological Stewardship', earned: certifications?.strategic.earned, icon: Target, color: 'purple' },
-                      { name: 'Master Exodologist', earned: certifications?.master.earned, icon: Crown, color: 'yellow' }
-                    ].map((cert) => (
-                      <div key={cert.name} className={`flex items-center gap-3 p-2 rounded-lg ${cert.earned ? 'bg-green-500/10' : ''}`}>
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          cert.earned ? 'bg-green-500' : 'bg-[var(--muted)]'
-                        }`}>
-                          {cert.earned ? (
-                            <CheckCircle2 className="w-4 h-4 text-white" />
-                          ) : (
-                            <cert.icon className="w-4 h-4 text-[var(--muted-foreground)]" />
-                          )}
-                        </div>
-                        <span className={`text-sm ${cert.earned ? 'font-bold text-green-600' : 'text-[var(--muted-foreground)]'}`}>
-                          {cert.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link href="/exodology/certifications">
-                    <Button variant="outline" className="w-full mt-4">
-                      View All Certifications
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-
-              {/* Recent Activity */}
-              {recentActivity.length > 0 && (
-                <Card className="border-2 border-[var(--border)]">
-                  <CardContent className="p-6">
-                    <h3 className="text-lg font-black mb-4 flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-[var(--primary)]" />
-                      Recent Activity
-                    </h3>
-                    <div className="space-y-3">
-                      {recentActivity.map((activity, i) => (
-                        <div key={i} className="flex items-center gap-3 text-sm">
-                          <Calendar className="w-4 h-4 text-[var(--muted-foreground)]" />
-                          <span className="text-[var(--muted-foreground)]">
-                            {new Date(activity.lastAccessedAt).toLocaleDateString()}
-                          </span>
-                          <span className="text-[var(--foreground)] truncate">
-                            {activity.lessonId}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Quick Links */}
-              <Card className="border-2 border-[var(--border)]">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-black mb-4">Quick Links</h3>
-                  <div className="space-y-2">
-                    <Link href="/exodology">
-                      <Button variant="ghost" className="w-full justify-start">
-                        <BookOpen className="w-4 h-4 mr-2" />
-                        Exodology Home
-                      </Button>
-                    </Link>
-                    <Link href="/exodology/reviews">
-                      <Button variant="ghost" className="w-full justify-start">
-                        <TrendingUp className="w-4 h-4 mr-2" />
-                        Spaced Repetition
-                      </Button>
-                    </Link>
-                    <Link href="/exodology/certifications">
-                      <Button variant="ghost" className="w-full justify-start">
-                        <Award className="w-4 h-4 mr-2" />
-                        Certifications
-                      </Button>
-                    </Link>
-                    <Link href="/learn">
-                      <Button variant="ghost" className="w-full justify-start">
-                        <ArrowRight className="w-4 h-4 mr-2" />
-                        Other Courses
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link href={lessonHref(r.pathId, r.lessonId)} className={`${btnPrimary} sm:w-auto`}>
+            <Play className="h-4 w-4" /> {r.status === 'IN_PROGRESS' ? 'Continue' : 'Start the lesson'}
+          </Link>
+          {/* The module's tools, like a course's own nav bar */}
+          <div className="grid grid-cols-4 gap-1 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-1 sm:ml-auto">
+            {[
+              { href: moduleHref(r.pathId, r.moduleId, 'notebook'), icon: NotebookPen, label: 'Notebook' },
+              { href: moduleHref(r.pathId, r.moduleId, 'discussion'), icon: MessagesSquare, label: 'Discuss' },
+              { href: moduleHref(r.pathId, r.moduleId, 'practice'), icon: Sparkles, label: 'Practice' },
+              mod?.hasCheck
+                ? { href: checkHref(r.pathId, r.moduleId), icon: ClipboardCheck, label: 'Check' }
+                : { href: moduleHref(r.pathId, r.moduleId), icon: BookOpen, label: 'Module' },
+            ].map(({ href, icon: Icon, label: l }) => (
+              <Link key={l} href={href} className="no-min-size flex flex-col items-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--card)] hover:text-[var(--foreground)]">
+                <Icon className="h-4 w-4" /> {l}
+              </Link>
+            ))}
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
+  )
+}
+
+/* Course tiles */
+function MyCourses({ data }: { data: Dashboard }) {
+  return (
+    <section aria-labelledby="my-courses">
+      <div className="mb-3 flex items-end justify-between">
+        <h2 id="my-courses" className="text-lg font-semibold text-[var(--foreground)]">My courses</h2>
+        <Link href="/exodology#classroom" className="no-min-size text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">All courses</Link>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {data.courses.map((c) => {
+          const look = COURSE_LOOK[c.pathId] ?? COURSE_LOOK.foundations
+          const Icon = look.icon
+          const p = pct(c.completed, c.lessons)
+          const state = c.completed >= c.lessons && c.lessons > 0 ? 'Complete' : c.started ? 'In progress' : 'Not started'
+          return (
+            <Link key={c.pathId} href={`/exodology/paths/${c.pathId}`} className={`group no-min-size block overflow-hidden ${panel} transition-shadow hover:shadow-lg`}>
+              {/* The tile's banner: the course colour over a golden spiral */}
+              <div className={`relative h-20 bg-gradient-to-br ${look.band}`}>
+                <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 160 80" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+                  <g fill="none" stroke="white" strokeWidth="0.8">
+                    <rect x="31" y="0" width="129" height="80" />
+                    <path d="M111 0V80M111 49H160M141 49V80M141 68H111M111 68" />
+                    <path d="M31 80A80 80 0 0 1 111 0A49 49 0 0 1 160 49A31 31 0 0 1 129 80" />
+                  </g>
+                </svg>
+                <span className="absolute left-4 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-semibold tracking-[0.12em] text-white">
+                  <Icon className="h-3.5 w-3.5" /> {c.code}
+                </span>
+                <span className="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-neutral-800">{state}</span>
+              </div>
+              <div className="p-4">
+                <h3 className="text-[15px] font-semibold text-[var(--foreground)] group-hover:underline">{c.title}</h3>
+                <p className="mb-3 text-xs text-[var(--muted-foreground)]">{c.level} · {c.modules.length} modules</p>
+                <Bar value={p} className={look.bar} />
+                <p className="mt-1.5 flex justify-between text-xs text-[var(--muted-foreground)]">
+                  <span>{c.completed} of {c.lessons} lessons</span>
+                  <span className="font-medium text-[var(--foreground)]">{p}%</span>
+                </p>
+                {c.next && (
+                  <p className="mt-3 truncate border-t border-[var(--border)] pt-3 text-xs text-[var(--muted-foreground)]">
+                    Next: <span className="text-[var(--foreground)]">{c.next.title}</span>
+                  </p>
+                )}
+              </div>
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+/* The course's modules, like the Content list of a campus course */
+function CourseMap({ course, courses, onPick }: { course: Course; courses: Course[]; onPick: (pathId: string) => void }) {
+  const look = COURSE_LOOK[course.pathId] ?? COURSE_LOOK.foundations
+  return (
+    <section className={`${panel} overflow-hidden`} aria-labelledby="course-map">
+      <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
+        <ListChecks className="h-4 w-4 text-[var(--muted-foreground)]" />
+        <h2 id="course-map" className="text-sm font-semibold text-[var(--foreground)]">Course content</h2>
+        <div className="ml-auto flex gap-1 rounded-lg bg-[var(--muted)]/50 p-0.5" role="tablist" aria-label="Pick a course">
+          {courses.map((c) => (
+            <button
+              key={c.pathId}
+              type="button"
+              role="tab"
+              aria-selected={c.pathId === course.pathId}
+              onClick={() => onPick(c.pathId)}
+              className={`no-min-size rounded-md px-2 py-1 text-[11px] font-semibold tabular-nums transition-colors ${c.pathId === course.pathId ? 'bg-[var(--card)] text-[var(--foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
+            >
+              {c.code.replace('EXO ', '')}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ol className="divide-y divide-[var(--border)]">
+        {course.modules.map((m) => {
+          const doneAll = m.lessons > 0 && m.lessonsDone === m.lessons && (!m.hasCheck || m.checkPassed)
+          const current = course.currentModule?.id === m.id
+          return (
+            <li key={m.id}>
+              <Link href={moduleHref(course.pathId, m.id)} className={`no-min-size flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--muted)]/50 sm:px-5 ${current ? 'bg-[var(--muted)]/40' : ''}`}>
+                {doneAll
+                  ? <CheckCircle2 className="h-4 w-4 flex-none exo-ink-teal" aria-label="Done" />
+                  : current
+                    ? <Play className={`h-4 w-4 flex-none ${look.ink}`} aria-label="You are here" />
+                    : <Circle className="h-4 w-4 flex-none text-[var(--muted-foreground)]/60" aria-hidden="true" />}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-[var(--foreground)]">{m.title}</span>
+                  <span className="block text-xs text-[var(--muted-foreground)]">
+                    Week {m.week} · {m.lessons > 0 ? `${m.lessonsDone} of ${m.lessons} lessons` : 'Project work'}
+                    {m.hasCheck && (m.checkPassed ? ' · Check passed' : ' · Module check')}
+                  </span>
+                </span>
+                <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)]" />
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
+/* Work to do */
+function WorkToDo({ data }: { data: Dashboard }) {
+  const KIND: Record<Todo['kind'], { icon: LucideIcon; label: string }> = {
+    review: { icon: RotateCcw, label: 'Review due' },
+    check: { icon: ClipboardCheck, label: 'Ready for the check' },
+    lesson: { icon: BookOpen, label: 'Half done' },
+  }
+  return (
+    <Widget icon={ListChecks} title="Work to do">
+      {data.todo.length === 0 ? (
+        <p className="text-sm text-[var(--muted-foreground)]">You are all caught up. Your next lesson is waiting above.</p>
+      ) : (
+        <ul className="-mx-2 space-y-0.5">
+          {data.todo.map((t) => {
+            const { icon: Icon, label } = KIND[t.kind]
+            const href = t.kind === 'review' ? '/exodology/reviews' : t.kind === 'check' ? checkHref(t.pathId, t.id) : lessonHref(t.pathId, t.id)
+            return (
+              <li key={`${t.kind}-${t.pathId}-${t.id}`}>
+                <Link href={href} className="no-min-size flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[var(--muted)]/50">
+                  <Icon className={`mt-0.5 h-4 w-4 flex-none ${(COURSE_LOOK[t.pathId] ?? COURSE_LOOK.foundations).ink}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-medium leading-snug text-[var(--foreground)]">{t.title}</span>
+                    <span className="block text-xs text-[var(--muted-foreground)]">{t.code} · {label}</span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </Widget>
+  )
+}
+
+/* Calendar: the last four weeks of study, and the reviews coming up */
+function Calendar({ data }: { data: Dashboard }) {
+  const days = useMemo(() => {
+    const studied = new Set(data.activity.map((iso) => dayKey(new Date(iso))))
+    const today = new Date()
+    // Four weeks ending this Saturday, starting on a Sunday
+    const end = new Date(today.getFullYear(), today.getMonth(), today.getDate() + (6 - today.getDay()))
+    return Array.from({ length: 28 }, (_, i) => {
+      const d = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 27 + i)
+      return { d, studied: studied.has(dayKey(d)), today: dayKey(d) === dayKey(today), future: d > today }
+    })
+  }, [data.activity])
+  return (
+    <Widget icon={CalendarDays} title="Calendar">
+      <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase text-[var(--muted-foreground)]">
+        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => <span key={i}>{l}</span>)}
+      </div>
+      <div className="mt-1 grid grid-cols-7 gap-1" role="img" aria-label={`${days.filter((x) => x.studied).length} study days in the last four weeks`}>
+        {days.map(({ d, studied, today, future }) => (
+          <span
+            key={d.toISOString()}
+            className={`flex aspect-square items-center justify-center rounded-md text-[11px] tabular-nums ${
+              studied ? 'bg-teal-500/80 font-semibold text-white' : future ? 'text-[var(--muted-foreground)]/50' : 'bg-[var(--muted)]/60 text-[var(--muted-foreground)]'
+            } ${today ? 'ring-2 ring-[var(--foreground)]/60' : ''}`}
+          >
+            {d.getDate()}
+          </span>
+        ))}
+      </div>
+      <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+        <span className="h-2.5 w-2.5 rounded-sm bg-teal-500/80" aria-hidden="true" /> A day you studied
+      </p>
+      <div className="mt-4 border-t border-[var(--border)] pt-3">
+        <p className="mb-2 text-xs font-semibold text-[var(--foreground)]">Coming up</p>
+        {data.upcoming.length === 0 ? (
+          <p className="text-xs text-[var(--muted-foreground)]">Nothing scheduled this week. Lessons you finish come back for a quick review later.</p>
+        ) : (
+          <ul className="space-y-1.5">
+            {data.upcoming.slice(0, 4).map((u) => (
+              <li key={`${u.pathId}-${u.lessonId}`} className="flex items-baseline gap-2 text-xs">
+                <span className="w-20 flex-none text-[var(--muted-foreground)]">{shortDate(u.due)}</span>
+                <span className="min-w-0 truncate text-[var(--foreground)]">Review: {u.title}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Widget>
+  )
+}
+
+/* Certificates */
+function Certificates({ data }: { data: Dashboard }) {
+  return (
+    <Widget icon={Award} title="Certificates" action={<Link href="/exodology/certifications" className="no-min-size text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">All</Link>}>
+      <ul className="space-y-3">
+        {data.certificates.map((c) => {
+          const look = COURSE_LOOK[c.pathId] ?? COURSE_LOOK.foundations
+          return (
+            <li key={c.pathId}>
+              <div className="mb-1 flex items-baseline justify-between gap-2">
+                <span className="min-w-0 truncate text-sm font-medium text-[var(--foreground)]">{c.name}</span>
+                {c.earnedAt ? (
+                  <Link href="/exodology/certifications" className="no-min-size flex-none text-xs font-semibold exo-ink-teal">Earned</Link>
+                ) : c.ready ? (
+                  <Link href="/exodology/certifications" className="no-min-size flex-none text-xs font-semibold exo-ink-gold">Claim it</Link>
+                ) : (
+                  <span className="flex-none text-xs tabular-nums text-[var(--muted-foreground)]">{c.completed}/{c.required}</span>
+                )}
+              </div>
+              <Bar value={c.earnedAt ? 100 : pct(c.completed, c.required)} className={look.bar} />
+              <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{c.code}: every lesson and module check</p>
+            </li>
+          )
+        })}
+      </ul>
+    </Widget>
+  )
+}
+
+/* Notebook: the newest notes, from the module notebooks and the lessons */
+function Notes({ data }: { data: Dashboard }) {
+  return (
+    <Widget icon={NotebookPen} title="My notebook">
+      {data.notes.length === 0 ? (
+        <p className="text-sm text-[var(--muted-foreground)]">Notes you write in a module&apos;s notebook or a lesson show up here.</p>
+      ) : (
+        <ul className="-mx-2 space-y-0.5">
+          {data.notes.map((n) => (
+            <li key={`${n.kind}-${n.pathId}-${n.lessonId ?? n.moduleId}`}>
+              <Link
+                href={n.kind === 'module' ? moduleHref(n.pathId, n.moduleId, 'notebook') : lessonHref(n.pathId, n.lessonId!)}
+                className="no-min-size block rounded-lg px-2 py-2 transition-colors hover:bg-[var(--muted)]/50"
+              >
+                <span className="block truncate text-sm font-medium text-[var(--foreground)]">{n.title}</span>
+                <span className="line-clamp-2 text-xs text-[var(--muted-foreground)]">{n.excerpt}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted-foreground)]">
+        <ArrowRight className="mr-1 inline h-3 w-3" />Open any module for its notebook and discussion.
+      </p>
+    </Widget>
   )
 }

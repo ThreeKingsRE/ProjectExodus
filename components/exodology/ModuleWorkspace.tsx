@@ -31,12 +31,15 @@ export default function ModuleWorkspace({
   moduleId,
   moduleTitle,
   quizHref,
+  initialTab,
 }: {
   pathId: string
   moduleId: string
   moduleTitle: string
   /** The module quiz, when the module has one */
   quizHref?: string
+  /** The tab to open on, when a link asked for one */
+  initialTab?: Tab
 }) {
   const { data: session, status } = useSession()
   const isSignedIn = Boolean(session?.user?.id)
@@ -44,7 +47,7 @@ export default function ModuleWorkspace({
   const topicId = exodologyTopicId(pathId)
   const noteKey = moduleNoteKey(moduleId)
 
-  const [tab, setTab] = useState<Tab>('notebook')
+  const [tab, setTab] = useState<Tab>(initialTab ?? 'notebook')
   const [notice, setNotice] = useState<string | null>(null)
   const [ageBandPrompt, setAgeBandPrompt] = useState<{ retry?: () => void } | null>(null)
   const [ageBandError, setAgeBandError] = useState<string | null>(null)

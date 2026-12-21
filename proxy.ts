@@ -34,5 +34,6 @@ export const config = {
     '/exodology/paths/:path*',
     '/exodology/preview',
     '/exodology/dashboard',
+    '/exodology/reviews',
   ],
 }

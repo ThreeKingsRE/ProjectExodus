@@ -1940,6 +1940,20 @@ export default function ExodologyPathPage() {
   const studyHours = basePath ? getPathStudyHoursLabel(pathId as CertPathId) : ''
   const { data: session } = useSession()
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set())
+  // A link like ?module=f-m3&tab=discussion (from My Exodology) opens that module at that tab
+  const [linkedModule, setLinkedModule] = useState<{ id: string; tab?: 'notebook' | 'discussion' | 'practice' } | null>(null)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const id = params.get('module')
+    if (!id || !/^[a-z]-m\d+$/.test(id)) return
+    const tab = params.get('tab')
+    setLinkedModule({ id, tab: tab === 'notebook' || tab === 'discussion' || tab === 'practice' ? tab : undefined })
+    setExpandedModules((prev) => new Set(prev).add(id))
+    const timer = window.setTimeout(() => {
+      document.getElementById(`module-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, [])
   const [userProgress, setUserProgress] = useState<LessonProgressData[]>([])
   const [progressLoading, setProgressLoading] = useState(false)
 
@@ -2243,7 +2257,7 @@ export default function ExodologyPathPage() {
                           const moduleProgress = getModuleProgress(courseModule)
 
                           return (
-                            <div key={courseModule.id} className={`border rounded-2xl overflow-hidden shadow-sm transition-shadow hover:shadow-md ${
+                            <div key={courseModule.id} id={`module-${courseModule.id}`} className={`scroll-mt-24 border rounded-2xl overflow-hidden shadow-sm transition-shadow hover:shadow-md ${
                               moduleProgress.percentage === 100
                                 ? 'border-green-500/50 bg-green-500/5'
                                 : isExpanded ? accent.border : 'border-[var(--border)]'
@@ -2410,6 +2424,7 @@ export default function ExodologyPathPage() {
                                         moduleId={courseModule.id}
                                         moduleTitle={courseModule.title}
                                         quizHref={courseModule.assessment && session ? `/exodology/paths/${pathId}/assessments/${courseModule.id}` : undefined}
+                                        initialTab={linkedModule?.id === courseModule.id ? linkedModule.tab : undefined}
                                       />
                                     </div>
                                   </motion.div>
