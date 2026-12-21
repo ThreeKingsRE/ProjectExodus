@@ -20,7 +20,7 @@ export interface TimelinePart { label: string; text: string; quote: boolean }
 export interface TimelineCard { title: string; dates: { label: string; value: string }[]; status: string | null; parts: TimelinePart[] }
 
 const START = /^:::\s*timeline\b/i
-const DATE_LABELS = new Set(['asked', 'replied', 'sent', 'met', 'date', 'when'])
+const DATE_LABELS = new Set(['asked', 'replied', 'sent', 'met', 'date', 'when', 'read', 'seen'])
 const LABELED = /^([A-Z][A-Za-z0-9'’ ,/&()-]{0,40}):\s+(.+)$/
 
 export function isTimelineBlock(paragraph: string) {

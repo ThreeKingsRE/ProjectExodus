@@ -176,7 +176,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     </div>
     {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {showWalkthrough && <RiverknollExplorer />}
-    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:pl-[calc(33.333%+2rem)]' : ''}`}>
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:space-y-0 lg:columns-2 lg:gap-x-10 lg:[&>*]:mb-8 [&>*]:break-inside-avoid' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />
@@ -191,10 +191,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           </a></li>)}
         </ul>
       </section>}
-      {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} compact={showWalkthrough} />}
+      {previews.length > 0 && <div className={showWalkthrough ? 'lg:[column-span:all]' : undefined}><FilePreviews slug={project.slug} items={previews} compact={showWalkthrough} /></div>}
       <ChangeLog projectId={project.id} />
       {project.updates && project.updates.length > 0 && (
-        <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">
+        <section aria-label="Latest updates" className={`border-t border-[var(--init-line)] pt-5 ${showWalkthrough ? 'lg:[column-span:all]' : ''}`}>
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
           {/* Prototype (Stef, Dec 21): a short list of titles; tap one to read it. */}
           {showWalkthrough ? <div className="divide-y divide-[var(--init-line)] rounded-2xl border border-[var(--init-line)]">
@@ -226,14 +226,14 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <SignInLink callbackUrl={path} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">Sign in to like, comment, and follow <ArrowRight size={16} /></SignInLink>
         </section>
       )}
-      <aside className="flex flex-col gap-4 rounded-2xl bg-[var(--init-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <aside className={`flex flex-col gap-4 rounded-2xl bg-[var(--init-tint)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 ${showWalkthrough ? 'lg:[column-span:all]' : ''}`}>
         <div>
           <h2 className="flex items-center gap-2"><Lock size={18} aria-hidden="true" /> Join the conversation</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team's workspace is for collaborators the organizer invites; followers can ask to join.</p>
         </div>
         <SignInLink callbackUrl={path} style={{ color: 'var(--init-on-acc)' }} className={`${primary} shrink-0`}>Sign in to get involved <ArrowRight size={16} /></SignInLink>
       </aside>
-      <p className="border-t border-[var(--init-line)] pt-3 text-xs text-[var(--init-mut)]">Something here break the <Link href="/terms" className="underline underline-offset-4">Terms</Link>? <ReportButton target="initiative" contentId={project.id} what={`initiative ${project.name}`} /></p>
+      <p className={`border-t border-[var(--init-line)] pt-3 text-xs text-[var(--init-mut)] ${showWalkthrough ? 'lg:[column-span:all]' : ''}`}>Something here break the <Link href="/terms" className="underline underline-offset-4">Terms</Link>? <ReportButton target="initiative" contentId={project.id} what={`initiative ${project.name}`} /></p>
     </div>
   </main>
 
