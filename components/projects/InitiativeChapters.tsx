@@ -71,7 +71,7 @@ export function storyOutline(text: string) {
 
 const external = (href: string) => /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?projxodus\.com/i.test(href)
 
-export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false, commentsProjectId }: {
+export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false, commentsProjectId, stacked = false }: {
   text: string
   tables?: Record<string, LiveTableView>
   projectId?: string
@@ -81,6 +81,8 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   commentsProjectId?: string
   /** Narrow containers (the workspace) stack pictures under the text. */
   compact?: boolean
+  /** Text above pictures at every width, for a column that is already narrow. */
+  stacked?: boolean
 }) {
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const kinds = paragraphs.map(kindOf)
@@ -102,7 +104,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const inline = (value: string) => <LinkedText text={value} />
   const ctaChapter = chapters.findIndex(chapter => /help|join|involved|take part|contribute|volunteer/i.test(chapter.heading ?? '') && kinds.slice(chapter.from, chapter.to + 1).includes('links'))
   const numberOf = (c: number) => String(chapters.slice(0, c + 1).filter((chapter, i) => chapter.heading && i !== ctaChapter).length)
-  const twoColumns = compact ? '' : 'lg:grid-cols-[1.05fr_1fr] lg:gap-10'
+  const twoColumns = compact || stacked ? '' : 'lg:grid-cols-[1.05fr_1fr] lg:gap-10'
 
   function block(index: number): ReactNode {
     const paragraph = paragraphs[index]

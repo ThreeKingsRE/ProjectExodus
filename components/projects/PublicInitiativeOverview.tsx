@@ -20,6 +20,9 @@ import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrou
 import { riverknollPreviewStory, riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { RiverknollSurveyBar } from './RiverknollSurveyBar'
+import { InitiativeOutline, type OutlineItem, type OutlineLink } from './InitiativeOutline'
+import { RIVERKNOLL_DETAIL_PAGES } from './riverknollPreviewText'
+import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
@@ -29,8 +32,8 @@ import type { PreviewItem } from '@/lib/projects/public-previews'
  * spreadsheet: `tables` supplies its rows (public page), or with `projectId` the
  * workspace loads them for members, who can also refresh it.
  */
-export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug, layout = 'plain', compact = false, commentsProjectId }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string; layout?: 'plain' | 'chapters'; compact?: boolean; commentsProjectId?: string }) {
-  if (layout === 'chapters') return <InitiativeChapters text={text} tables={tables} projectId={projectId} canRefresh={canRefresh} slug={slug} compact={compact} commentsProjectId={commentsProjectId} />
+export function InitiativeStory({ text, tables, projectId, canRefresh = false, slug, layout = 'plain', compact = false, commentsProjectId, stacked = false }: { text: string; tables?: Record<string, LiveTableView>; projectId?: string; canRefresh?: boolean; slug?: string; layout?: 'plain' | 'chapters'; compact?: boolean; commentsProjectId?: string; stacked?: boolean }) {
+  if (layout === 'chapters') return <InitiativeChapters text={text} tables={tables} projectId={projectId} canRefresh={canRefresh} slug={slug} compact={compact} commentsProjectId={commentsProjectId} stacked={stacked} />
   const inline = (value: string) => <LinkedText text={value} />
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
@@ -84,6 +87,20 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const previewText = riverknollPreviewText(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const mission = previewText?.mission ?? project.mission
   const goal = previewText?.goal ?? project.goal
+  // Prototype only: the table of contents beside the story on wide screens (the story keeps two thirds).
+  const timelineTitles = story ? parseTimeline(story.split(/\n\s*\n/).find(isTimelineBlock) ?? '').map(card => card.title) : []
+  const outlineItems: OutlineItem[] = showWalkthrough ? outline.map(section => ({
+    id: section.id,
+    number: section.number,
+    label: section.title,
+    children: /who we.?ve asked/i.test(section.title) ? timelineTitles.map(title => ({ label: title, href: `#${section.id}` }))
+      : /see the details/i.test(section.title) ? RIVERKNOLL_DETAIL_PAGES.map(page => ({ label: page.title, href: `/initiatives/${project.slug}/details/${page.id}` }))
+      : undefined,
+  })) : []
+  const outlineLinks: OutlineLink[] = showWalkthrough ? [
+    ...(project.surveyUrl ? [{ label: 'Take the survey', href: project.surveyUrl, hint: 'Opens the survey in a new tab' }] : []),
+    ...[...latest].sort((a, b) => Number(/pitch/i.test(a.group)) - Number(/pitch/i.test(b.group))).map(item => ({ label: /pitch/i.test(item.group) ? 'Latest pitch deck' : 'Latest financials', href: previewHref(item), hint: item.title })),
+  ] : []
   const missionGoal = (mission || goal) ? <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
     {mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{mission}</p></section>}
     {goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{goal}</p></section>}
@@ -126,7 +143,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     {/* Prototype order: cover, then mission and goal, then the walkthrough */}
     {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
-    <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
+    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10' : ''}`}>
+      <div className="min-w-0 space-y-5 sm:space-y-8">
       {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
       {showWalkthrough && <div aria-label="Quick links" className="grid gap-2.5">
         {project.surveyUrl && <RiverknollSurveyBar surveyUrl={project.surveyUrl} />}
@@ -151,11 +169,13 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       </nav>}
       {!showWalkthrough && project.slug === 'riverknoll-renewal' && <RiverknollRitNotice />}
       {!showWalkthrough && missionGoal}
-      {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
+      {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} stacked={showWalkthrough} /></section>}
+      </div>
+      {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
     </div>
     {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {showWalkthrough && <RiverknollExplorer />}
-    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12' : ''}`}>
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12 lg:max-w-6xl lg:pr-[calc(33.333%+2rem)]' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />
