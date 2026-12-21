@@ -341,7 +341,7 @@ export default function ExodologyBackdrop() {
 
   return (
     <div
-      className="pointer-events-none fixed left-0 top-0 -z-10 h-[100lvh] w-full overflow-hidden"
+      className="pointer-events-none fixed left-0 top-0 -z-10 h-[100lvh] w-full overflow-hidden print:hidden"
       style={{ contain: 'strict' }}
       aria-hidden="true"
     >

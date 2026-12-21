@@ -11,6 +11,8 @@ import {
 import Link from 'next/link'
 import { useParams, notFound } from 'next/navigation'
 import { caseStudies } from '@/data/exodology-case-studies'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 export default function CaseStudyPage() {
   const params = useParams()
@@ -24,6 +26,8 @@ export default function CaseStudyPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Case study" />
       {/* Header: the sky shows through, then fades into the page */}
       <header className="relative overflow-hidden">
         <div className="absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true" />
@@ -42,10 +46,10 @@ export default function CaseStudyPage() {
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-500">
                 {study.category}
               </span>
-              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 {study.scale}
               </span>
-              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 {study.status}
               </span>
             </div>
@@ -54,11 +58,11 @@ export default function CaseStudyPage() {
             <p className="text-xl font-semibold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent mb-4">{study.subtitle}</p>
 
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 <Globe className="w-4 h-4 text-amber-500" />
                 {study.location}
               </span>
-              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 backdrop-blur-sm text-[var(--foreground)]">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 <Clock className="w-4 h-4 text-amber-500" />
                 {study.duration}
               </span>
@@ -71,7 +75,7 @@ export default function CaseStudyPage() {
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-4xl mx-auto">
           {/* Summary */}
-          <Card className="border-2 border-[var(--border)] mb-8">
+          <Card className="border border-[var(--border)] mb-8">
             <CardContent className="p-6 sm:p-8">
               <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Summary</h2>
               <p className="text-[var(--muted-foreground)] leading-relaxed">

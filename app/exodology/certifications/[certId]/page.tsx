@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useParams, notFound, useRouter } from 'next/navigation'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Certificate data
 const certificateInfo = {
@@ -135,7 +137,8 @@ export default function CertificateViewPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
+      <div className="exo-classroom min-h-screen flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--primary)]" />
       </div>
     )
@@ -143,7 +146,8 @@ export default function CertificateViewPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
+      <div className="exo-classroom min-h-screen flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Sign in to view certificate</h1>
           <Link href="/auth/signin">
@@ -156,7 +160,8 @@ export default function CertificateViewPage() {
 
   if (!certData) {
     return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
+      <div className="exo-classroom min-h-screen flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Certificate not found</h1>
           <p className="text-[var(--muted-foreground)] mb-4">You haven&apos;t earned this certificate yet.</p>
@@ -175,7 +180,9 @@ export default function CertificateViewPage() {
   })
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Certificate" />
       {/* Header (hidden when printing) */}
       <header className="py-6 bg-[var(--card)] border-b border-[var(--border)] print:hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -265,7 +272,7 @@ export default function CertificateViewPage() {
                   <div className="pt-8 flex justify-center">
                     <div className="relative">
                       <div className={`w-24 h-24 rounded-full bg-gradient-to-br ${certInfo.gradient} flex items-center justify-center shadow-lg`}>
-                        <div className="w-20 h-20 rounded-full border-4 border-white/50 flex items-center justify-center">
+                        <div className="w-20 h-20 rounded-full border border-white/50 flex items-center justify-center">
                           <CheckCircle2 className="w-10 h-10 text-white" />
                         </div>
                       </div>

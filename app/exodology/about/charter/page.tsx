@@ -6,35 +6,39 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ScrollText, Download, Share2 } from 'lucide-react'
 import Link from 'next/link'
 import { exodologyCharter } from '@/data/exodology-founding'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 export default function CharterPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Charter" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white flex items-center justify-center">
                 <ScrollText className="w-8 h-8" />
               </div>
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">{exodologyCharter.title}</h1>
-                <p className="text-xl text-white/80">
+                <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyCharter.subtitle}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 mt-6 text-sm text-white/70">
+            <div className="flex items-center gap-4 mt-6 text-sm text-[var(--muted-foreground)]">
               <span>Version {exodologyCharter.version}</span>
             </div>
           </div>
@@ -49,7 +53,7 @@ export default function CharterPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <Card className="border-2 border-[var(--border)] mb-8">
+            <Card className="border border-[var(--border)] mb-8">
               <CardContent className="p-8">
                 <h2 className="text-lg font-black text-[var(--foreground)] uppercase tracking-wider mb-4">
                   Preamble
@@ -103,7 +107,7 @@ export default function CharterPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 + exodologyCharter.articles.length * 0.1 }}
           >
-            <Card className="border-2 border-[var(--border)] mt-8">
+            <Card className="border border-[var(--border)] mt-8">
               <CardContent className="p-8">
                 <h2 className="text-lg font-black text-[var(--foreground)] uppercase tracking-wider mb-4">
                   Closing Statement

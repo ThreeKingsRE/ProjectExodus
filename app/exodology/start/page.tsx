@@ -9,6 +9,8 @@ import {
   BookOpen, Lightbulb, Wrench, Crown, CheckCircle, RefreshCw
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Quiz questions to determine learning path
 const quizQuestions = [
@@ -143,7 +145,9 @@ export default function StartPage() {
   const progress = ((currentQuestion + 1) / quizQuestions.length) * 100
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="exo-classroom min-h-screen flex flex-col" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Path quiz" />
       {/* Minimal Header */}
       <header className="p-4 flex items-center justify-between">
         <Link

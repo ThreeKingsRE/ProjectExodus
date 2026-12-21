@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { practitioners, expertiseAreas, Practitioner } from '@/data/exodology-practitioners'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const certificationColors = {
   'founding': 'bg-gradient-to-r from-amber-500 to-orange-600',
@@ -48,26 +50,28 @@ export default function PractitionerDirectoryPage() {
   const featuredPractitioners = practitioners.filter(p => p.featured)
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Practitioner directory" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Link
               href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Exodology
             </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-700 text-white flex items-center justify-center">
                 <Users className="w-8 h-8" />
               </div>
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">Practitioner Directory</h1>
-                <p className="text-xl text-white/80">
+                <p className="text-xl text-[var(--muted-foreground)]">
                   People working on Exodology who have agreed to be listed
                 </p>
               </div>
@@ -76,17 +80,17 @@ export default function PractitionerDirectoryPage() {
             {/* Quick Stats */}
             {practitioners.length > 0 && (
             <div className="grid grid-cols-3 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
                 <div className="text-3xl font-black">{practitioners.length}</div>
-                <div className="text-sm text-white/70">Practitioners</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Practitioners</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
                 <div className="text-3xl font-black">{practitioners.filter(p => p.certificationLevel === 'founding' || p.certificationLevel === 'master').length}</div>
-                <div className="text-sm text-white/70">Senior Members</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Senior Members</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
                 <div className="text-3xl font-black">{new Set(practitioners.map(p => p.location.split(', ').pop())).size}</div>
-                <div className="text-sm text-white/70">Countries</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Countries</div>
               </div>
             </div>
             )}

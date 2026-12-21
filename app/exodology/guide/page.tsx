@@ -10,6 +10,8 @@ import {
   Lightbulb, Zap, Globe, Users, GraduationCap
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const guideSteps = [
   {
@@ -73,7 +75,9 @@ export default function GuidePage() {
   const progress = ((currentStep + 1) / guideSteps.length) * 100
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="exo-classroom min-h-screen flex flex-col" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Quick guide" />
       {/* Header */}
       <header className="p-4 flex items-center justify-between">
         <Link
@@ -307,7 +311,7 @@ function CTAVisual() {
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-0 rounded-full border-4 border-dashed border-[var(--primary)]/30"
+        className="absolute inset-0 rounded-full border border-dashed border-[var(--primary)]/30"
       />
       <div className="absolute inset-4 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center">
         <GraduationCap className="w-12 h-12 text-white" />

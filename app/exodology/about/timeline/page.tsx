@@ -5,6 +5,8 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, Globe, Calendar, ChevronRight, Lightbulb } from 'lucide-react'
 import Link from 'next/link'
 import { exodologyTimeline, exodologyFoundingStory } from '@/data/exodology-founding'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const eraColors = [
   'from-slate-500 to-slate-600',
@@ -16,32 +18,34 @@ const eraColors = [
 
 export default function TimelinePage() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Timeline" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-cyan-600 via-blue-600 to-indigo-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-600 to-indigo-700 text-white flex items-center justify-center">
                 <Globe className="w-8 h-8" />
               </div>
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black">{exodologyTimeline.title}</h1>
-                <p className="text-xl text-white/80">
+                <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyTimeline.subtitle}
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 text-lg text-white/80 max-w-2xl">
+            <p className="mt-6 text-lg text-[var(--muted-foreground)] max-w-2xl">
               Exodology is a new field, started on Projxodus and not yet recognized by any university. It draws on
               older work, from systems thinking to transition studies. This page says why it was started, then lists those roots.
             </p>

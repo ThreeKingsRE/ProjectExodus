@@ -10,6 +10,8 @@ import {
   Lock, Unlock
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Sample lesson content
 const lessonContent = [
@@ -107,7 +109,9 @@ export default function PreviewPage() {
     (section.type === 'interaction' && showFeedback && selectedAnswer && section.options?.find(o => o.id === selectedAnswer)?.correct)
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="exo-classroom min-h-screen flex flex-col" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Sample lesson" />
       {/* Header */}
       <header className="p-4 border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto flex items-center justify-between">

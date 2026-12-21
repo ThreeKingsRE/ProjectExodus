@@ -11,6 +11,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { exodologyCourses, CREDIT_NOTE } from '@/data/exodology-courses'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const exo401 = exodologyCourses.find((c) => c.code === 'EXO 401')
 
@@ -301,7 +303,9 @@ export default function CertificationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Certificates" />
       {/* Confetti Celebration */}
       <Confetti active={showConfetti} duration={5000} />
 
@@ -324,24 +328,24 @@ export default function CertificationsPage() {
       </AnimatePresence>
 
       {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-amber-500 via-orange-500 to-purple-600 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <Link
               href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Exodology
             </Link>
 
             <div className="flex items-center gap-6">
-              <div className="w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-purple-600 text-white flex items-center justify-center">
                 <Award className="w-10 h-10" />
               </div>
               <div>
                 <h1 className="text-4xl sm:text-5xl font-black mb-2">Certifications</h1>
-                <p className="text-lg text-white/80">
+                <p className="text-lg text-[var(--muted-foreground)]">
                   Certificates of completion for the Projxodus Exodology courses
                 </p>
               </div>
@@ -354,7 +358,7 @@ export default function CertificationsPage() {
         <div className="max-w-4xl mx-auto">
           {/* Not signed in */}
           {!session && (
-            <Card className="border-4 border-[var(--primary)]/30 mb-8">
+            <Card className="border border-[var(--primary)]/30 mb-8">
               <CardContent className="p-8 text-center">
                 <Lock className="w-12 h-12 text-[var(--primary)] mx-auto mb-4" />
                 <h2 className="text-2xl font-black text-[var(--foreground)] mb-2">
@@ -405,7 +409,7 @@ export default function CertificationsPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.1 }}
                   >
-                    <Card className={`border-4 ${
+                    <Card className={`border ${
                       earned
                         ? `border-${cert.color}-500/50 bg-gradient-to-br from-${cert.color}-500/10 to-transparent`
                         : 'border-[var(--border)]'
@@ -553,7 +557,7 @@ export default function CertificationsPage() {
           )}
 
           {/* Info Box */}
-          <Card className="mt-8 border-2 border-[var(--border)]">
+          <Card className="mt-8 border border-[var(--border)]">
             <CardContent className="p-6">
               <h3 className="text-lg font-black text-[var(--foreground)] mb-2">What These Certificates Are</h3>
               <p className="text-[var(--muted-foreground)] text-sm mb-4">

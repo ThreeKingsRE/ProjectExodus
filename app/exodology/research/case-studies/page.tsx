@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { caseStudies, caseStudyCategories } from '@/data/exodology-case-studies'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const categoryIcons = {
   energy: Zap,
@@ -41,6 +43,8 @@ export default function CaseStudiesPage() {
 
   return (
     <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Case studies" />
       {/* Header: the sky shows through, then fades into the page */}
       <header className="relative overflow-hidden">
         <div className="absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true" />
@@ -141,7 +145,7 @@ export default function CaseStudiesPage() {
                   transition={{ delay: i * 0.05 }}
                 >
                   <Link href={`/exodology/research/case-studies/${study.id}`}>
-                    <Card className="border-2 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer">
+                    <Card className="border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer">
                       <CardContent className="p-6">
                         <div className="flex flex-col lg:flex-row lg:items-start gap-6">
                           {/* Icon */}
