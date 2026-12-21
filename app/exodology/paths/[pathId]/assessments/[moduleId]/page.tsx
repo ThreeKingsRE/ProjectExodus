@@ -87,7 +87,7 @@ function CheckShell({ pathId, moduleId, gradient, badge, title, sub, icon: Icon,
           <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
             <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="h-3 w-3" />
-            <Link href="/exodology/dashboard" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Exodology</Link>
+            <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
             <ChevronRight className="h-3 w-3" />
             <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{getCourseByPath(pathId)?.code ?? pathId}</Link>
             <ChevronRight className="h-3 w-3" />

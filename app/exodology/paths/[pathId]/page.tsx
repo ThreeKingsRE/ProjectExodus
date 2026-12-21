@@ -1946,7 +1946,7 @@ export default function ExodologyPathPage() {
   useEffect(() => setDemo(isExodologyDemo()), [])
   const seated = Boolean(session) || demo
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set())
-  // A link like ?module=f-m3&tab=discussion (from My Exodology) opens that module at that tab
+  // A link like ?module=f-m3&tab=discussion (from My Learning) opens that module at that tab
   const [linkedModule, setLinkedModule] = useState<{ id: string; tab?: 'notebook' | 'discussion' | 'practice' } | null>(null)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -2164,7 +2164,7 @@ export default function ExodologyPathPage() {
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
           <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/exodology/dashboard" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Exodology</Link>
+          <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-[var(--foreground)]" aria-current="page">{course?.code ?? path.title}</span>
         </nav>
@@ -2241,8 +2241,8 @@ export default function ExodologyPathPage() {
                 {item.label}
               </a>
             ))}
-            <Link href="/exodology/dashboard" className="no-min-size ml-auto flex-none rounded-md px-3 py-1.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]">
-              My Exodology
+            <Link href="/my/learning" className="no-min-size ml-auto flex-none rounded-md px-3 py-1.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]">
+              My Learning
             </Link>
           </nav>
         </header>

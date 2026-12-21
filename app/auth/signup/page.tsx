@@ -24,7 +24,7 @@ function SignUpForm() {
   // Coming from My Career or an Exodology course: go straight back there after signing up
   // (no fish design first), so the visitor lands where they were heading
   const callbackUrl = safeCallbackUrl(useSearchParams().get('callbackUrl'))
-  const career = callbackUrl.startsWith('/my/career') || callbackUrl.startsWith('/exodology')
+  const career = callbackUrl.startsWith('/my/career') || callbackUrl.startsWith('/exodology') || callbackUrl.startsWith('/my/learning')
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
     name: '',

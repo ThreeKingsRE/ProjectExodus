@@ -12,7 +12,7 @@ import { ChevronRight } from 'lucide-react'
 
 const PLACES = [
   { href: '/exodology#classroom', match: '/exodology/paths', label: 'Classroom' },
-  { href: '/exodology/dashboard', match: '/exodology/dashboard', label: 'My Exodology' },
+  { href: '/my/learning', match: '/my/learning', label: 'My Learning' },
   { href: '/exodology/certifications', match: '/exodology/certifications', label: 'Certificates' },
   { href: '/exodology/research', match: '/exodology/research', label: 'Library' },
   { href: '/exodology/glossary', match: '/exodology/glossary', label: 'Glossary' },

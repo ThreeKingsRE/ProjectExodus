@@ -1798,7 +1798,7 @@ export default function LessonPage() {
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
             <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />
-            <Link href="/exodology/dashboard" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Exodology</Link>
+            <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />
             <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{getCourseByPath(pathId)?.code ?? meta.title}</Link>
             {moduleNumber && (

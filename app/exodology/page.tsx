@@ -207,7 +207,7 @@ export default function ExodologyPage() {
                 : <Lock className="mt-0.5 h-5 w-5 flex-none exo-ink-gold" />}
               <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
                 {isAuthenticated ? (
-                  <><strong className="font-semibold text-[var(--foreground)]">Your seat is saved.</strong> Your notes, progress and certificates are in your dashboard.</>
+                  <><strong className="font-semibold text-[var(--foreground)]">Your seat is saved.</strong> Your notes, progress and certificates are in My Learning.</>
                 ) : (
                   <><strong className="font-semibold text-[var(--foreground)]">The courses are free, with an account.</strong> Sign in so your notes, progress and certificates stay yours.</>
                 )}
@@ -215,8 +215,8 @@ export default function ExodologyPage() {
             </div>
             <div className="flex flex-none gap-2">
               {isAuthenticated ? (
-                <Link href="/exodology/dashboard" className={btnPrimary}>
-                  My dashboard
+                <Link href="/my/learning" className={btnPrimary}>
+                  My Learning
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
