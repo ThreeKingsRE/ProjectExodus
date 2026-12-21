@@ -189,6 +189,10 @@
 @keyframes cg-drawer-in { from { transform: translateX(-104%); } to { transform: none; } }
 .cg .cg-drawer { animation: cg-drawer-in .26s cubic-bezier(.2, .8, .2, 1) both; border-radius: 0 28px 28px 0; }
 @media (prefers-reduced-motion: reduce) { .cg .cg-drawer { animation: none; } }
+/* the drawer's own wrapper on the page body: carries the look, not the room */
+.cg.cg-portal { position: fixed; min-height: 0; background: none; isolation: auto; }
+.cg.cg-portal::before { display: none; }
+body:has(.cg-portal) .sage-fab { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .cg .cg-topbar, .cg .cg-tabbar { background: var(--card); }
 }

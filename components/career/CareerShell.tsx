@@ -9,6 +9,7 @@
 // Post, My Career and More.
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { Bell, Briefcase, Compass, Home, Menu, Plus, Search, X } from 'lucide-react'
 import { Avatar, type Person } from './WorkCard'
@@ -55,8 +56,8 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
           {me ? <Avatar p={me} size={34} /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
         </button>
         <p className="min-w-0 flex-1 truncate text-base font-black">{title}</p>
-        <Link href="/explore" prefetch={false} className="cg-roundbtn no-min-size h-10 w-10" aria-label="Search"><Search className="h-4 w-4" aria-hidden /></Link>
-        {me && <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size h-10 w-10" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>}
+        <Link href="/explore" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Search"><Search className="h-4 w-4" aria-hidden /></Link>
+        {me && <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>}
       </div>
       {top}
 
@@ -97,17 +98,19 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
       </nav>
 
       {/* phone: drawer with your card, pages and shortcuts */}
-      {drawer && (
-        <div className="fixed inset-0 z-[120] md:hidden" role="dialog" aria-modal="true" aria-label={leftLabel}>
+      {/* drawn on the page body so it sits above the site header */}
+      {drawer && createPortal(
+        <div className="cg cg-portal fixed inset-0 z-[300] md:hidden" role="dialog" aria-modal="true" aria-label={leftLabel}>
           <button type="button" className="cg-scrim absolute inset-0" aria-label="Close" onClick={() => setDrawer(false)} />
           <div className="cg-float cg-drawer absolute inset-y-0 left-0 w-[86vw] max-w-sm overflow-y-auto rounded-none rounded-r-3xl p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
             <div className="mb-2 flex items-center justify-between">
               <p className="px-1 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{leftLabel}</p>
-              <button type="button" onClick={() => setDrawer(false)} className="cg-roundbtn no-min-size h-9 w-9" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>
+              <button type="button" onClick={() => setDrawer(false)} className="cg-roundbtn no-min-size grid h-9 w-9 shrink-0 place-items-center" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>
             </div>
             <div className="space-y-3" onClick={(e) => { if ((e.target as HTMLElement).closest('a, [data-closes]')) setDrawer(false) }}>{left}</div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )
