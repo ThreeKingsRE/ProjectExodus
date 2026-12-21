@@ -7,7 +7,8 @@ import type { KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
 
 type Slide = { src: string; title: string; alt: string; note?: string }
 
-const OpenGallery = createContext<((src: string, opener: HTMLElement) => boolean) | null>(null)
+// A picture group passes its own sources so the viewer only flips through that group (Stef, Dec 21).
+const OpenGallery = createContext<((src: string, opener: HTMLElement, group?: string[]) => boolean) | null>(null)
 const GallerySlides = createContext<Slide[]>([])
 
 const controlClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
@@ -64,7 +65,7 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
   const canStep = slides.length > 1
 
   function step(offset: number) {
-    setIndex(previous => (previous + offset + slides.length) % slides.length)
+    setIndex(previous => (previous + offset + shown.length) % shown.length)
   }
 
   function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -132,12 +133,12 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
   )
 }
 
-export function RiverknollRenderLink({ href, children }: { href: string; children: ReactNode }) {
+export function RiverknollRenderLink({ href, group, children }: { href: string; group?: string[]; children: ReactNode }) {
   const openGallery = useContext(OpenGallery)
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    if (openGallery?.(href, event.currentTarget)) event.preventDefault()
+    if (openGallery?.(href, event.currentTarget, group)) event.preventDefault()
   }
 
   return (
@@ -159,13 +160,16 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
   const swipeStart = useRef<number | null>(null)
   const titleId = useId()
   const [index, setIndex] = useState<number | null>(null)
-  const current = index === null ? null : slides[index]
+  const [shown, setShown] = useState<Slide[]>(slides)
+  const current = index === null ? null : shown[index]
 
-  function openGallery(src: string, clicked: HTMLElement) {
+  function openGallery(src: string, clicked: HTMLElement, group?: string[]) {
     const element = dialog.current
-    const start = slides.findIndex(slide => slide.src === src)
+    const list = group?.length ? group.map(g => slides.find(slide => slide.src === g)).filter((slide): slide is Slide => Boolean(slide)) : slides
+    const start = list.findIndex(slide => slide.src === src)
     if (!element || element.open || start < 0) return false
     opener.current = clicked
+    setShown(list)
     setIndex(start)
     element.showModal()
     closeButton.current?.focus()
@@ -218,7 +222,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
             const dx = event.changedTouches[0].clientX - start
             if (Math.abs(dx) > 50) moveSlide(dx < 0 ? 1 : -1)
           }}>
-            <SlideStage slides={slides} index={index} labelled className="aspect-[3/2] max-h-[70dvh] w-full" />
+            <SlideStage slides={shown} index={index} labelled className="aspect-[3/2] max-h-[70dvh] w-full" />
           </div>
         )}
         {current && index !== null && (
@@ -228,7 +232,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
             </button>
             <div aria-live="polite" aria-atomic="true" className="min-w-0 text-center">
               <p className="text-sm font-semibold">{current.title}</p>
-              <p className="mt-0.5 text-xs text-neutral-300">{index + 1} of {slides.length}</p>
+              <p className="mt-0.5 text-xs text-neutral-300">{index + 1} of {shown.length}</p>
               {current.note && <p className="mt-1 text-xs leading-4 text-neutral-300">{current.note}</p>}
             </div>
             <button type="button" aria-label="Next render" className={controlClass} onClick={() => moveSlide(1)}>
