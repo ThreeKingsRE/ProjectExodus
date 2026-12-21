@@ -10,7 +10,7 @@ import { linkName, platformLabel, type CareerLink } from '@/lib/career/links'
 
 export interface LinkSuggestion { name: string | null; about: string | null; logo: string | null; area: string | null }
 
-const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
+const input = 'cg-input'
 
 export function LinkReader({ links, onChange, onSuggestion }: {
   links: CareerLink[]
@@ -53,7 +53,7 @@ export function LinkReader({ links, onChange, onSuggestion }: {
       {links.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
           {links.map((l) => (
-            <li key={l.url} className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)] py-0.5 pl-2.5 pr-1 text-xs">
+            <li key={l.url} className="cg-btn cg-btn-sm max-w-full !gap-1 !py-0.5 !pl-2.5 !pr-1 !font-normal">
               <span className="font-semibold">{platformLabel(l.platform)}</span>
               <span className="truncate text-[var(--muted-foreground)]">{linkName(l)}</span>
               <button type="button" onClick={() => onChange(links.filter((x) => x.url !== l.url))} aria-label={`Remove ${platformLabel(l.platform)} link`} className="rounded-full p-1 hover:bg-[var(--muted)]"><X className="h-3 w-3" /></button>
@@ -64,12 +64,12 @@ export function LinkReader({ links, onChange, onSuggestion }: {
       <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} aria-label="Paste your links"
         placeholder={'Paste your links, one per line:\ninstagram.com/yourname\nyourwebsite.com'} className={input} />
       <button type="button" onClick={read} disabled={busy || !text.trim()}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-50">
+        className="cg-btn cg-go !text-sm">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
         {busy ? 'Reading your links…' : 'Add links'}
       </button>
       <p className="text-[11px] text-[var(--muted-foreground)]">Instagram, Facebook, TikTok, LinkedIn, Google reviews, your website and more. We read your website to fill in your profile. Social pages are linked, not copied.</p>
-      {note && <p className="rounded-lg bg-[var(--muted)] p-2 text-xs">{note}</p>}
+      {note && <p className="cg-tint rounded-2xl p-2.5 text-xs" style={{ '--c': '#34d399' } as React.CSSProperties}>{note}</p>}
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
     </div>
   )

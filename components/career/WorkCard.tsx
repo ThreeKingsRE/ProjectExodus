@@ -21,8 +21,8 @@ export const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/p
 export function Avatar({ p, size = 32 }: { p: Person; size?: number }) {
   return p.image
     // eslint-disable-next-line @next/next/no-img-element
-    ? <img src={p.image} alt="" width={size} height={size} className="shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
-    : <span className="grid shrink-0 place-items-center rounded-full bg-[var(--primary)] font-bold text-[var(--primary-foreground)]" style={{ width: size, height: size, fontSize: size * 0.42 }}>{p.name[0]?.toUpperCase()}</span>
+    ? <img src={p.image} alt="" width={size} height={size} className="cg-av shrink-0 rounded-full object-cover" style={{ width: size, height: size }} />
+    : <span className="cg-av grid shrink-0 place-items-center rounded-full bg-[var(--primary)] font-bold text-[var(--primary-foreground)]" style={{ width: size, height: size, fontSize: size * 0.42 }}>{p.name[0]?.toUpperCase()}</span>
 }
 
 export function VouchSeal({ seal }: { seal: Seal }) {
@@ -56,7 +56,7 @@ export function WorkCard({ post, footer, showAuthor = false }: { post: WorkPost;
   const inCaption = new Set([...(post.story ?? '').matchAll(/#([A-Za-z0-9-]+)/g)].map((m) => m[1].toLowerCase()))
   const extraTags = post.trades.filter((t) => !inCaption.has(t))
   return (
-    <article className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+    <article className="cg-card overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
       {showAuthor && post.author && (
         <Link href={personHref(post.author)} className="flex items-center gap-2 px-3 py-2 text-sm font-semibold">
           <Avatar p={post.author} size={28} /> {post.author.name}
@@ -89,7 +89,7 @@ export function WorkCard({ post, footer, showAuthor = false }: { post: WorkPost;
           <p className="flex flex-wrap items-center gap-1.5 text-xs">
             <span className="text-[var(--muted-foreground)]">With</span>
             {post.people.map((p) => (
-              <Link key={p.id} href={personHref(p)} className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] py-0.5 pl-0.5 pr-2 font-semibold">
+              <Link key={p.id} href={personHref(p)} className="cg-btn cg-btn-sm !min-h-7 !py-0.5 !pl-0.5 !pr-2.5 rounded-full bg-[var(--muted)]">
                 <Avatar p={p} size={18} />{p.name}
               </Link>
             ))}

@@ -4,6 +4,7 @@ import { auth } from '@/auth'
 import { careerQrSvg, loadPortfolio } from '@/lib/career/server'
 import { dateRange, monthYear } from '@/lib/career/career'
 import PrintBar from './PrintBar'
+import '@/components/career/career-glass.css'
 
 export const metadata: Metadata = { title: 'Printable portfolio', robots: { index: false } }
 
@@ -20,20 +21,21 @@ export default async function PrintPortfolio({ params, searchParams }: Props) {
   const qr = careerQrSvg(data.profile.handle)
 
   return (
-    <div className="career-print-page min-h-screen bg-[var(--background)] px-3 py-4 sm:py-8">
+    <div className="career-print-page cg px-3 py-4 sm:py-8">
       <style>{`
         @page { margin: 12mm }
         .career-print img { print-color-adjust: exact; -webkit-print-color-adjust: exact }
         @media print {
           html, body { background: #fff !important }
           .career-print-page { background: #fff !important; padding: 0 !important; min-height: 0 !important }
-          .career-print { box-shadow: none !important; margin: 0 !important; max-width: none !important; padding: 0 !important }
+          .career-print { box-shadow: none !important; margin: 0 !important; max-width: none !important; padding: 0 !important; border-radius: 0 !important }
+          .career-print-page.cg::before { display: none !important }
           .no-print { display: none !important }
           .career-print article { break-inside: avoid }
         }
       `}</style>
       <PrintBar handle={data.profile.handle} show={show} hasPinned={hasPinned} />
-      <div className="career-print mx-auto max-w-[210mm] bg-white p-6 text-black shadow-xl sm:p-10" style={{ colorScheme: 'light' }}>
+      <div className="career-print mx-auto max-w-[210mm] rounded-[22px] bg-white p-6 text-black shadow-[0_30px_70px_-20px_rgba(0,0,0,.7)] sm:p-10" style={{ colorScheme: 'light' }}>
         <div className="flex items-start gap-4 border-b border-black/15 pb-4">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/55">Work portfolio</p>

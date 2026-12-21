@@ -20,7 +20,7 @@ export interface WorkerView {
 
 type Mode = { kind: 'worker'; initial: WorkerView } | { kind: 'business'; initial?: BusinessView }
 
-const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
+const input = 'cg-input'
 const label = 'text-xs font-semibold'
 
 /** Shrink a logo on the phone before upload: 512px max, PNG keeps transparency. */
@@ -110,7 +110,7 @@ export function ProfileForm({ mode, ownerName, onSaved, onDeleted, onClose }: {
   }
 
   return (
-    <form onSubmit={save} className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4">
+    <form onSubmit={save} className="cg-panel space-y-3 p-4 sm:p-5">
       <h2 className="text-base font-black">{business ? (editing ? 'Edit business page' : 'Add your business') : 'Your profile'}</h2>
 
       {business && (
@@ -129,10 +129,10 @@ export function ProfileForm({ mode, ownerName, onSaved, onDeleted, onClose }: {
           <Logo p={{ id: 'logo', name: name || 'B', image: logo, handle: null }} size={56} business />
           <div className="flex flex-wrap gap-1.5">
             <button type="button" onClick={() => fileRef.current?.click()} disabled={logoBusy}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[var(--border)] px-3 text-xs font-semibold hover:bg-[var(--muted)] disabled:opacity-60">
+              className="cg-btn cg-btn-sm">
               {logoBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : <ImagePlus className="h-3.5 w-3.5" aria-hidden />} {logo ? 'Change logo' : 'Upload logo'}
             </button>
-            {logo && <button type="button" onClick={() => setLogo(null)} className="min-h-9 rounded-full px-3 text-xs font-semibold hover:bg-[var(--muted)]">Remove</button>}
+            {logo && <button type="button" onClick={() => setLogo(null)} className="cg-btn cg-btn-sm">Remove</button>}
           </div>
           <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { pickLogo(e.target.files?.[0]); e.target.value = '' }} />
         </div>
@@ -162,12 +162,12 @@ export function ProfileForm({ mode, ownerName, onSaved, onDeleted, onClose }: {
       {error && <p role="alert" className="text-xs text-red-600">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="submit" disabled={busy || logoBusy} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-60">
+        <button type="submit" disabled={busy || logoBusy} className="cg-btn cg-go !px-5 !text-sm">
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {business && !editing ? 'Create page' : 'Save'}
         </button>
-        <button type="button" onClick={onClose} className="min-h-10 rounded-full px-4 text-sm font-semibold hover:bg-[var(--muted)]">Cancel</button>
+        <button type="button" onClick={onClose} className="cg-btn">Cancel</button>
         {business && editing && (
-          <button type="button" onClick={remove} className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-red-600 hover:bg-red-500/10">
+          <button type="button" onClick={remove} className="cg-tint ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-full px-3 text-xs font-bold text-red-600 dark:text-red-400" style={{ '--c': '#ef4444' } as React.CSSProperties}>
             <Trash2 className="h-3.5 w-3.5" aria-hidden /> Delete page
           </button>
         )}

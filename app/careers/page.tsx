@@ -1,138 +1,84 @@
-import { Card, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
-import { Briefcase, Heart, Users, Zap, Globe, Leaf } from 'lucide-react'
 import Link from 'next/link'
+import { Briefcase, Hammer, Heart, Users, Zap, Globe, Leaf } from 'lucide-react'
+import '@/components/career/career-glass.css'
 
+// Careers, in the same liquid glass as My Career: lit room, hazy panels,
+// tinted tiles that glow, glass pill buttons.
 export default function CareersPage() {
   const values = [
-    {
-      icon: Leaf,
-      title: 'Unpaid, for now',
-      description: 'There are no paid jobs. Everyone who works on the project is a volunteer.'
-    },
-    {
-      icon: Users,
-      title: 'Small group',
-      description: 'A student runs the project with a few volunteer collaborators.'
-    },
-    {
-      icon: Heart,
-      title: 'Real work',
-      description: 'Code for the site, lesson writing, research for initiatives, and design.'
-    },
-    {
-      icon: Zap,
-      title: 'Your own pace',
-      description: 'Help on one task or stay longer. Tell us how much time you have.'
-    }
+    { icon: Leaf, color: '#34d399', title: 'Unpaid, for now', description: 'There are no paid jobs. Everyone who works on the project is a volunteer.' },
+    { icon: Users, color: '#60a5fa', title: 'Small group', description: 'A student runs the project with a few volunteer collaborators.' },
+    { icon: Heart, color: '#f472b6', title: 'Real work', description: 'Code for the site, lesson writing, research for initiatives, and design.' },
+    { icon: Zap, color: '#fbbf24', title: 'Your own pace', description: 'Help on one task or stay longer. Tell us how much time you have.' },
   ]
 
   return (
-    <div className="min-h-screen">
-      {/* Hero */}
-      <section className="py-24 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_15%,var(--background))] via-[color-mix(in_srgb,var(--accent)_15%,var(--background))] to-[var(--muted)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] mb-6 shadow-xl">
-              <Briefcase className="w-10 h-10 text-[var(--primary-foreground)]" />
-            </div>
-            <h1 className="text-5xl md:text-6xl font-black text-[var(--foreground)]">
-              VOLUNTEER WITH PROJECT EXODUS
-            </h1>
-            <p className="text-xl font-semibold text-theme-muted max-w-2xl mx-auto">
-              There are no paid positions. If you want to help as a volunteer collaborator, this page explains what that looks like.
+    <div className="cg">
+      <div className="mx-auto max-w-5xl space-y-5 px-3 py-6 sm:space-y-6 sm:px-6 sm:py-12">
+        {/* Hero */}
+        <section className="cg-panel px-5 py-10 text-center sm:px-10 sm:py-14">
+          <span className="cg-orb mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20" style={{ '--c': 'var(--primary)' } as React.CSSProperties}>
+            <Briefcase className="h-8 w-8 sm:h-10 sm:w-10" aria-hidden />
+          </span>
+          <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 3.5rem)', lineHeight: 1.05 }} className="font-black text-[var(--foreground)]">
+            VOLUNTEER WITH PROJECT EXODUS
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base font-semibold text-[var(--muted-foreground)] sm:text-xl">
+            There are no paid positions. If you want to help as a volunteer collaborator, this page explains what that looks like.
+          </p>
+        </section>
+
+        {/* My Career */}
+        <section className="cg-panel cg-tint flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-center sm:p-6" style={{ '--c': '#34d399' } as React.CSSProperties}>
+          <span className="cg-orb h-12 w-12"><Hammer className="h-6 w-6" aria-hidden /></span>
+          <div className="flex-1">
+            <h2 className="text-xl font-black text-[var(--foreground)] sm:text-2xl">Show the work you do</h2>
+            <p className="mt-1 text-sm text-[var(--muted-foreground)] sm:text-base">
+              My Career is a free portfolio for workers and businesses. Take a photo of a job, add a caption, and it lands
+              on your page. Paste your website and socials and your profile fills itself in. Run your own page and your
+              business page from one account.
             </p>
           </div>
-        </div>
-      </section>
+          <Link href="/my/career" prefetch={false} className="cg-btn cg-go !min-h-12 !px-6 !text-base">Start my page</Link>
+        </section>
 
-      {/* My Career */}
-      <section className="py-12 bg-[var(--background)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-4xl flex-col items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:flex-row sm:items-center sm:p-6">
-            <div className="flex-1">
-              <h2 className="text-xl font-black text-[var(--foreground)] sm:text-2xl">Show the work you do</h2>
-              <p className="mt-1 text-sm text-theme-muted sm:text-base">
-                My Career is a free portfolio for workers and businesses. Take a photo of a job, add a caption, and it lands
-                on your page. Paste your website and socials and your profile fills itself in. Run your own page and your
-                business page from one account.
-              </p>
-            </div>
-            <Link href="/my/career" prefetch={false}>
-              <Button size="lg" className="font-black">Start my page</Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+        {/* Mission */}
+        <section className="cg-panel p-6 text-center sm:p-10">
+          <h2 className="mb-4 text-2xl font-black text-[var(--foreground)] sm:text-3xl">WHAT VOLUNTEERS DO</h2>
+          <p className="mx-auto max-w-3xl text-base font-medium leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
+            The site is built and written by volunteers. Help is useful on the Next.js code,
+            on sustainability and Exodology lessons, on research for initiatives such as the
+            Riverknoll Renewal proposal, and on design. You can do this alongside school or work.
+            There is no pay, no contract and no office.
+          </p>
+        </section>
 
-      {/* Mission */}
-      <section className="py-20 bg-[var(--background)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <Card className="border-4 border-theme-primary shadow-xl">
-              <CardContent className="p-10 text-center">
-                <h2 className="text-3xl font-black mb-6 text-[var(--foreground)]">
-                  WHAT VOLUNTEERS DO
-                </h2>
-                <p className="text-lg font-medium text-theme-muted leading-relaxed">
-                  The site is built and written by volunteers. Help is useful on the Next.js code,
-                  on sustainability and Exodology lessons, on research for initiatives such as the
-                  Riverknoll Renewal proposal, and on design. You can do this alongside school or work.
-                  There is no pay, no contract and no office.
-                </p>
-              </CardContent>
-            </Card>
+        {/* Values */}
+        <section className="space-y-4">
+          <h2 className="text-center text-2xl font-black text-[var(--foreground)] sm:text-3xl">HOW IT WORKS</h2>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {values.map((value) => (
+              <div key={value.title} className="cg-panel cg-tint p-6 text-center" style={{ '--c': value.color } as React.CSSProperties}>
+                <span className="cg-orb mx-auto mb-4 h-14 w-14"><value.icon className="h-7 w-7" aria-hidden /></span>
+                <h3 className="mb-2 text-lg font-black text-[var(--foreground)]">{value.title}</h3>
+                <p className="text-sm font-medium text-[var(--muted-foreground)]">{value.description}</p>
+              </div>
+            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Values */}
-      <section className="py-20 bg-[var(--muted)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-black mb-12 text-center text-[var(--foreground)]">
-              HOW IT WORKS
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {values.map((value, i) => (
-                <Card key={i} className="border-4 border-theme-accent hover:border-theme-primary transition-all text-center">
-                  <CardContent className="p-8">
-                    <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center shadow-lg">
-                      <value.icon className="w-8 h-8 text-[var(--primary-foreground)]" />
-                    </div>
-                    <h3 className="text-xl font-black mb-3 text-[var(--foreground)]">
-                      {value.title}
-                    </h3>
-                    <p className="text-sm font-medium text-theme-muted">
-                      {value.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+        {/* Get in touch */}
+        <section className="cg-panel px-5 py-10 text-center sm:py-14">
+          <span className="cg-orb mx-auto mb-4 h-14 w-14" style={{ '--c': '#60a5fa' } as React.CSSProperties}><Globe className="h-7 w-7" aria-hidden /></span>
+          <h2 className="text-3xl font-black text-[var(--foreground)] sm:text-4xl">WANT TO HELP?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-base font-semibold text-[var(--muted-foreground)] sm:text-xl">
+            Send a short note through the contact page about what you would like to work on and how much time you have.
+          </p>
+          <div className="pt-6">
+            <Link href="/contact" className="cg-btn cg-go !min-h-12 !px-8 !text-base font-black">GET IN TOUCH</Link>
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-[var(--primary)] via-[var(--accent)] to-[var(--secondary)] text-[var(--primary-foreground)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Globe className="w-16 h-16 mx-auto" />
-            <h2 className="text-4xl font-black">WANT TO HELP?</h2>
-            <p className="text-xl font-semibold opacity-90">
-              Send a short note through the contact page about what you would like to work on and how much time you have.
-            </p>
-            <div className="pt-4">
-              <Link href="/contact">
-                <Button size="lg" className="text-lg px-10 py-6 bg-[var(--primary-foreground)] text-[var(--primary)] hover:opacity-90 font-black shadow-xl">
-                  GET IN TOUCH
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   )
 }
