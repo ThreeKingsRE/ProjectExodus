@@ -79,7 +79,7 @@ const stops: Stop[] = [
     labels: ['A real question', 'Your answer, no key', 'Five short steps'],
     href: '/exodology/preview', linkLabel: 'Try a sample lesson', hex: '#d97706', deep: '#b45309',
     page: 'lesson', path: '/exodology/preview', alt: 'The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt',
-    desk: { ...DESK, title: [760, 200, 480], marks: [
+    desk: { ...DESK, title: [740, 196, 500], marks: [
       { ring: [380, 322, 326, 46], at: [60, 222] },
       { ring: [150, 602, 118, 36], at: [60, 742] },
       { ring: [400, 185, 394, 20], at: [850, 150] },
@@ -110,7 +110,7 @@ const stops: Stop[] = [
     href: '/learn', linkLabel: 'Open the library', hex: '#9333ea', deep: '#7e22ce',
     page: 'scroll', path: '/learn/topics/green-building', alt: 'A book open in the Digital Scroll, with the reading level, notes you can share, and a button for the learners in this chapter',
     desk: { ...DESK, title: [40, 470, 520], marks: [
-      { ring: [952, 44, 68, 22], at: [670, 26] },
+      { ring: [952, 44, 68, 22], at: [630, 26] },
       { ring: [779, 244, 24, 18], at: [820, 320] },
       { ring: [948, 738, 124, 20], at: [830, 640] },
     ] },
@@ -126,7 +126,7 @@ const stops: Stop[] = [
     href: '/articles', linkLabel: 'Read the articles', hex: '#e11d48', deep: '#be123c',
     page: 'articles', path: '/articles', alt: 'The Articles page, Knowledge Shared, with articles written by members of the community on its shelves',
     desk: { ...DESK, title: [390, 598, 490], marks: [
-      { ring: [634, 302, 200, 40], at: [240, 232] },
+      { ring: [634, 302, 200, 40], at: [190, 232] },
       { ring: [634, 497, 132, 34], at: [812, 516] },
       { ring: [112, 330, 92, 190], at: [240, 430] },
     ] },
@@ -141,12 +141,12 @@ const stops: Stop[] = [
     labels: ['Meet the members', 'Make your profile', 'Follow who you learn from'],
     href: '/fishbowl', linkLabel: 'Visit the Fish Tank', hex: '#2563eb', deep: '#1d4ed8',
     page: 'fishtank', path: '/fishbowl', alt: 'The Fish Tank page, where members browse profiles, follow people and set up their own',
-    desk: { ...DESK, title: [30, 170, 446], marks: [
+    desk: { ...DESK, title: [24, 150, 452], marks: [
       { ring: [634, 340, 170, 44], at: [900, 250] },
       { ring: [757, 523, 110, 28], at: [930, 500] },
       { ring: [634, 788, 110, 18], at: [250, 676] },
     ] },
-    phone: { ...PHONE, title: [24, 684, 440], marks: [
+    phone: { ...PHONE, title: [24, 670, 440], marks: [
       { ring: [244, 243, 100, 30], at: [16, 112] },
       { ring: [244, 461, 106, 26], at: [16, 530] },
       { ring: [244, 656, 70, 18], at: [200, 580] },
@@ -157,12 +157,12 @@ const stops: Stop[] = [
     labels: ['Real projects, in the open', 'Read every plan and source', 'Join a team'],
     href: '/community/projects', linkLabel: 'See the initiatives', hex: '#d97706', deep: '#b45309',
     page: 'initiatives', path: '/community/projects', alt: 'The Initiatives page, with member projects such as Riverknoll Renewal that anyone can read',
-    desk: { ...DESK, title: [30, 130, 470], marks: [
+    desk: { ...DESK, title: [30, 120, 500], marks: [
       { ring: [222, 728, 200, 74], at: [470, 705] },
-      { ring: [634, 375, 322, 34], at: [960, 290] },
+      { ring: [634, 375, 322, 34], at: [930, 290] },
       { ring: [757, 467, 110, 28], at: [930, 470] },
     ] },
-    phone: { ...PHONE, title: [24, 684, 440], marks: [
+    phone: { ...PHONE, title: [24, 670, 440], marks: [
       { ring: [127, 165, 112, 125], at: [264, 318], width: 210, lines: 2 },
       { ring: [89, 633, 74, 28], at: [264, 470], width: 210, lines: 2 },
       null,
@@ -175,7 +175,7 @@ const stops: Stop[] = [
     page: 'portfolio', path: '/my/career', alt: 'The Start your portfolio page for My Career: free, add your links and first photo, and your business can have its own page too',
     desk: { ...DESK, title: [700, 380, 500], marks: [
       { ring: [634, 244, 234, 32], at: [930, 118] },
-      { ring: [882, 283, 166, 17], at: [960, 316] },
+      { ring: [882, 283, 166, 17], at: [940, 316] },
       { ring: [244, 283, 26, 16], at: [60, 322] },
     ] },
     phone: { ...PHONE, title: [24, 600, 440], marks: [
@@ -207,7 +207,7 @@ const tourStyles = `
 
 /** Sizes of the drawn guide, in the picture's pixels, for each kind of view */
 const INK = {
-  desk: { font: 17, line: 19.5, pad: 8, num: 22, gap: 8, char: 7.8, stroke: 3, titleFont: 40, cta: 40, ctaFont: 15, chapter: 13 },
+  desk: { font: 20, line: 22, pad: 8, num: 26, gap: 8, char: 9.2, stroke: 3, titleFont: 44, cta: 44, ctaFont: 16, chapter: 14 },
   phone: { font: 20, line: 23, pad: 10, num: 26, gap: 8, char: 9.2, stroke: 4, titleFont: 34, cta: 46, ctaFont: 17, chapter: 14 },
 } as const
 
