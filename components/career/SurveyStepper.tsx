@@ -32,6 +32,7 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
   const [submitted, setSubmitted] = useState(false)
   const advance = useRef<ReturnType<typeof setTimeout> | null>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
+  const box = useRef<HTMLDivElement | null>(null)
   const done = answers.every((a) => a !== null)
   const answered = answers.filter((a) => a !== null).length
   const scale = !!questions[0]?.colors
@@ -51,6 +52,13 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
     if (answers.some((a) => a !== null)) localStorage.setItem(key, JSON.stringify({ answers, index } satisfies Saved))
   }, [answers, index, key, submitted])
   useEffect(() => () => { if (advance.current) clearTimeout(advance.current) }, [])
+  // keep the question's top in view on phones (it can start scrolled past)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top
+    if (top < 0 || top > window.innerHeight * 0.5) window.scrollBy({ top: top - 80, behavior: 'smooth' })
+  }, [index, review])
 
   const go = useCallback((to: number) => {
     if (advance.current) clearTimeout(advance.current)
@@ -131,7 +139,7 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
   const firstOpen = answers.findIndex((a) => a === null)
   const pct = Math.round(((review ? n : answered) / n) * 100)
   return (
-    <div className="cg-panel space-y-4 p-4 sm:p-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div ref={box} className="cg-panel scroll-mt-20 space-y-4 p-4 sm:p-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
           <span className="font-semibold tabular-nums">{review ? 'Review your answers' : `Question ${index + 1} of ${n}`}{!review && q.topic ? ` · ${q.topic}` : ''}</span>
