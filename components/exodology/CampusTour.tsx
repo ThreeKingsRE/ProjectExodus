@@ -14,8 +14,8 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowRight, ArrowUpRight, Award, BookOpen, Briefcase, Camera, ChevronLeft, ChevronRight, Droplet, Fish,
-  CheckCircle2, Compass, GitBranch, Globe, GraduationCap, HelpCircle, Home, Layers, Lightbulb, Network, Pause, Play, Rocket, Scale, Sparkles, Wheat, Zap, type LucideIcon
+  ArrowRight, ArrowUpRight, Award, BookOpen, Briefcase, Camera, CheckCircle2, ChevronLeft, ChevronRight, Clock, Fish,
+  GitBranch, Globe, GraduationCap, HelpCircle, Pause, Play, Rocket, type LucideIcon
 } from 'lucide-react'
 
 type Stop = {
@@ -33,6 +33,8 @@ type Stop = {
   /** A deeper shade of the same colour for the button, so white text stays readable */
   deep: string
   window: ReactNode
+  /** Replay the window's entrance each time the stop comes round */
+  replay?: boolean
 }
 
 function useReducedMotion() {
@@ -120,190 +122,121 @@ const CareerWindow = (
       <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">Crewmates tagged</span>
       <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">Business page</span>
       <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">#carpentry</span>
+      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]"><Award className="exo-ink-violet h-3 w-3" />EXO 101 certificate</span>
     </div>
   </Frame>
 )
 
-/* The ideas behind the field, drawn as small windows of their own */
+/* The opener: one real question, four answers that can all be right */
 
-const CompareWindow = (
-  <Frame label="Sustainability and Exodology">
-    <div className="grid grid-cols-2 gap-3 sm:gap-5">
-      {[
-        { name: 'Sustainability', icon: Globe, ink: 'text-[var(--muted-foreground)]', lead: 'Improves and maintains', rest: 'the systems we have.', points: ['Reform from within', 'Small steps', 'Optimize what exists'] },
-        { name: 'Exodology', icon: Compass, ink: 'exo-ink-gold', lead: 'Leaves what no longer works', rest: 'and builds better, with the people it affects.', points: ['A fair way out', 'A better alternative', 'Plans and numbers in the open'] },
-      ].map(({ name, icon: Icon, ink, lead, rest, points }) => (
-        <div key={name} className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 sm:p-4">
-          <div className="mb-1.5 flex items-center gap-1.5">
-            <Icon className={`h-3.5 w-3.5 flex-none ${ink}`} />
-            <span className="text-xs font-semibold text-[var(--foreground)] sm:text-sm">{name}</span>
-          </div>
-          <p className="mb-2 text-[11px] leading-snug text-[var(--muted-foreground)] sm:text-xs">
-            <strong className="font-semibold text-[var(--foreground)]">{lead}</strong> {rest}
-          </p>
-          <ul className="space-y-1">
-            {points.map((point) => (
-              <li key={point} className="flex items-start gap-1.5 text-[11px] leading-snug text-[var(--muted-foreground)] sm:text-xs">
-                <CheckCircle2 className={`mt-px h-3 w-3 flex-none ${ink}`} />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
+const answers = [
+  { lens: 'Architecture', ink: 'exo-ink-gold', dot: '#d97706', text: 'Turn the empty store into a market hall' },
+  { lens: 'Entrepreneurship', ink: 'exo-ink-teal', dot: '#0d9488', text: 'Start a cooperative the neighbors own' },
+  { lens: 'Philanthropy', ink: 'exo-ink-violet', dot: '#9333ea', text: 'Fund a delivery run for those who cannot drive' },
+  { lens: 'People', ink: 'exo-ink-rose', dot: '#e11d48', text: 'Ask the neighbors what they need first' },
+]
+
+const QuestionWindow = (
+  <Frame label="Every lesson starts with a real question">
+    <p className="font-body-serif mb-3 text-center text-[15px] font-semibold italic leading-snug text-[var(--foreground)] sm:mb-4 sm:text-xl">
+      The only grocery store in town is closing. What do you do?
+    </p>
+    <ul className="mx-auto w-full max-w-md space-y-1.5 sm:space-y-2">
+      {answers.map((a, i) => (
+        <li
+          key={a.lens}
+          className="exo-answer flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)]/70 px-3 py-1.5 sm:py-2"
+          style={{ animationDelay: `${350 + i * 450}ms` }}
+        >
+          <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-none ${a.ink}`} />
+          <span className="min-w-0">
+            <span className={`block text-[10px] font-bold uppercase tracking-[0.14em] ${a.ink}`}>{a.lens}</span>
+            <span className="block text-xs leading-snug text-[var(--foreground)] sm:text-sm">{a.text}</span>
+          </span>
+        </li>
       ))}
-    </div>
-    <p className="mt-3 text-center text-[11px] text-[var(--muted-foreground)] sm:text-xs">
-      <strong className="font-semibold text-[var(--foreground)]">Exodology picks up where reform runs out.</strong>
+    </ul>
+    <p className="exo-answer mt-3 text-center text-xs font-semibold text-[var(--foreground)] sm:text-sm" style={{ animationDelay: '2300ms' }}>
+      All four can be right. <span className="exo-ink-gradient">Which one is yours?</span>
     </p>
   </Frame>
 )
 
-const DisciplineWindow = (
-  <Frame label="Where four kinds of work meet">
-    <svg viewBox="0 0 440 380" className="mx-auto block h-full max-h-[19rem] w-auto max-w-full" role="img" aria-label="Four overlapping circles: Architecture, Entrepreneurship, Philanthropy and People. Where all four meet is Exodology.">
-      <defs>
-        <linearGradient id="exoTourHub" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f59e0b" />
-          <stop offset="35%" stopColor="#14b8a6" />
-          <stop offset="70%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#f43f5e" />
-        </linearGradient>
-      </defs>
-      <circle cx="140" cy="125" r="118" fill="#f59e0b" fillOpacity="0.12" stroke="#f59e0b" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="300" cy="125" r="118" fill="#14b8a6" fillOpacity="0.12" stroke="#14b8a6" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="300" cy="255" r="118" fill="#8b5cf6" fillOpacity="0.12" stroke="#8b5cf6" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="140" cy="255" r="118" fill="#f43f5e" fillOpacity="0.1" stroke="#f43f5e" strokeOpacity="0.45" strokeWidth="1" />
-      <circle cx="220" cy="190" r="46" style={{ fill: 'var(--card)' }} stroke="url(#exoTourHub)" strokeWidth="2" />
-      <g textAnchor="middle" fontFamily="inherit">
-        <text x="102" y="95" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Architecture</text>
-        <text x="102" y="114" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Design it</text>
-        <text x="338" y="95" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Entrepreneurship</text>
-        <text x="338" y="114" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Pay for it</text>
-        <text x="338" y="288" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Philanthropy</text>
-        <text x="338" y="307" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Keep it in reach</text>
-        <text x="102" y="288" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>People</text>
-        <text x="102" y="307" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Build it together</text>
-        <text x="220" y="195" fontSize="14" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Exodology</text>
-      </g>
-    </svg>
-  </Frame>
-)
+/* The Digital Scroll's chapter discussion. It needs a sign in, so this is a labeled sketch of it. */
 
-const MindsetWindow = (
-  <Frame label="How an Exodologist thinks">
-    <div className="grid grid-cols-2 gap-2 sm:gap-3">
-      {[
-        { icon: Sparkles, ink: 'exo-ink-gold', name: 'Social entrepreneur', text: 'Starts things that do good and can keep going.' },
-        { icon: Network, ink: 'exo-ink-teal', name: 'Systems thinker', text: 'Sees who depends on what, and what breaks if one part fails.' },
-        { icon: Lightbulb, ink: 'exo-ink-violet', name: 'Design thinker', text: 'Starts with the people, tests early, changes the plan.' },
-        { icon: Rocket, ink: 'exo-ink-rose', name: 'Resourceful', text: 'Starts with what is on hand and finds the rest along the way.' },
-      ].map(({ icon: Icon, ink, name, text }) => (
-        <div key={name} className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-2.5 sm:p-3.5">
-          <Icon className={`mb-1.5 h-4 w-4 ${ink}`} />
-          <div className="text-xs font-semibold text-[var(--foreground)] sm:text-sm">{name}</div>
-          <p className="mt-0.5 text-[11px] leading-snug text-[var(--muted-foreground)] sm:text-xs">{text}</p>
-        </div>
-      ))}
+const ScrollWindow = (
+  <Frame label="Digital Scroll · sketch of a chapter discussion">
+    <div className="mb-2.5 flex items-center justify-between gap-2">
+      <div className="flex gap-1">
+        <span className="rounded-full bg-[var(--foreground)] px-2.5 py-1 text-[10px] font-bold text-[var(--background)] sm:text-[11px]">Discussion</span>
+        <span className="rounded-full border border-[var(--border)] px-2.5 py-1 text-[10px] font-semibold text-[var(--muted-foreground)] sm:text-[11px]">Shared notes</span>
+      </div>
+      <span className="truncate text-[10px] font-semibold text-[var(--muted-foreground)] sm:text-[11px]">Chapter 3 · your level</span>
     </div>
-  </Frame>
-)
-
-const CourseWindow = (
-  <Frame label="Four courses, from literacy to mastery">
-    <svg viewBox="0 0 400 360" className="mx-auto block h-full max-h-[19rem] w-auto max-w-full" role="img" aria-label="Four overlapping circles around Exodology: Literacy (EXO 101), Application (EXO 201), Stewardship (EXO 301) and Mastery (EXO 401).">
-      <defs>
-        <linearGradient id="exoTourCourseRing" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f59e0b" />
-          <stop offset="35%" stopColor="#14b8a6" />
-          <stop offset="70%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#3b82f6" />
-        </linearGradient>
-      </defs>
-      <circle cx="130" cy="120" r="108" fill="#f59e0b" fillOpacity="0.12" stroke="#f59e0b" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="270" cy="120" r="108" fill="#14b8a6" fillOpacity="0.12" stroke="#14b8a6" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="270" cy="240" r="108" fill="#8b5cf6" fillOpacity="0.12" stroke="#8b5cf6" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="130" cy="240" r="108" fill="#3b82f6" fillOpacity="0.12" stroke="#3b82f6" strokeOpacity="0.5" strokeWidth="1" />
-      <circle cx="200" cy="180" r="44" style={{ fill: 'var(--card)' }} stroke="url(#exoTourCourseRing)" strokeWidth="2" />
-      <g textAnchor="middle" fontFamily="inherit">
-        <text x="96" y="74" fontSize="10.5" fontWeight="600" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 101</text>
-        <text x="96" y="95" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Literacy</text>
-        <text x="96" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Understand</text>
-        <text x="304" y="74" fontSize="10.5" fontWeight="600" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 201</text>
-        <text x="304" y="95" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Application</text>
-        <text x="304" y="113" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Build</text>
-        <text x="304" y="258" fontSize="10.5" fontWeight="600" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 301</text>
-        <text x="304" y="279" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Stewardship</text>
-        <text x="304" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Lead</text>
-        <text x="96" y="258" fontSize="10.5" fontWeight="600" letterSpacing="1.5" style={{ fill: 'var(--muted-foreground)' }}>EXO 401</text>
-        <text x="96" y="279" fontSize="16" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Mastery</text>
-        <text x="96" y="297" fontSize="12.5" style={{ fill: 'var(--muted-foreground)' }}>Research</text>
-        <text x="200" y="185" fontSize="13.5" fontWeight="700" style={{ fill: 'var(--foreground)' }}>Exodology</text>
-      </g>
-    </svg>
+    <ul className="space-y-1.5 sm:space-y-2">
+      {[
+        { who: 'A', ring: 'from-amber-300 to-orange-400', place: 'Ana', text: 'Our town tried a food cooperative. Here is what went wrong first.', translate: true },
+        { who: 'K', ring: 'from-teal-300 to-cyan-500', place: 'Kofi', text: 'My note on page 4 maps who depends on the store. Steal it.', translate: false },
+        { who: 'M', ring: 'from-purple-300 to-indigo-400', place: 'Mateo', text: 'Anyone want to turn this into a real initiative for my block?', translate: true },
+      ].map((post) => (
+        <li key={post.who} className="flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)]/70 px-2.5 py-1.5 sm:px-3 sm:py-2">
+          <span className={`flex h-6 w-6 flex-none items-center justify-center rounded-full bg-gradient-to-br ${post.ring} text-[10px] font-bold text-white`}>{post.who}</span>
+          <span className="min-w-0">
+            <span className="block text-[10px] font-semibold text-[var(--muted-foreground)]">
+              {post.place}
+              {post.translate && <span className="exo-ink-teal ml-1.5 font-semibold">Translate</span>}
+            </span>
+            <span className="block text-[11px] leading-snug text-[var(--foreground)] sm:text-xs">{post.text}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+    <p className="mt-2.5 text-center text-[10px] text-[var(--muted-foreground)] sm:text-[11px]">Learners reading the same chapter, at the same level, in your age group</p>
   </Frame>
 )
 
 const stops: Stop[] = [
   {
-    chapter: 'What it is', icon: Compass, lead: 'Where reform runs out,', accent: 'we build what comes next.',
-    note: 'We leave systems that no longer serve people or the planet and build better ones in their place, with the people who will live with them.',
-    href: '/exodology/guide', linkLabel: 'Read the quick guide', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309', window: CompareWindow,
-  },
-  {
-    chapter: 'The practice', icon: Layers, lead: 'Four kinds of work,', accent: 'one practice.',
-    note: 'Design it, pay for it, keep it in reach, and build it together with the people it is for. Leave one out and the work falls short.',
-    href: '/exodology/about/charter', linkLabel: 'Read the founding documents', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e', window: DisciplineWindow,
-  },
-  {
-    chapter: 'The mindset', icon: Lightbulb, lead: 'Think like', accent: 'a social entrepreneur.',
-    note: 'See the whole system, start with the people, test ideas early, and begin with what is on hand.',
-    href: '/exodology/start', linkLabel: 'Find my path', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce', window: MindsetWindow,
-  },
-  {
-    chapter: 'Ask', icon: HelpCircle, lead: 'Every lesson starts', accent: 'with a question.',
-    note: 'Not a formula to memorize. What is a system? Who does it serve? What do you see that others walk past?',
+    chapter: 'Start here', icon: HelpCircle, lead: 'No answer key.', accent: 'You become the answer.',
+    note: 'Every lesson opens on a real problem with more than one good answer. You weigh them all, ask who each one serves, and choose your own.',
     href: '/exodology/preview', linkLabel: 'Try a sample lesson', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309',
-    window: <Shot src="lesson" path="/exodology/preview" alt="The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt" />,
+    window: QuestionWindow, replay: true,
   },
   {
-    chapter: 'Look at every answer', icon: Scale, lead: 'There is no', accent: 'one right answer.',
-    note: 'The grocery store is closing. Who loses most? What would it cost? Who already shares? The answer is to look at all of them, the way Riverknoll did in the open.',
-    href: '/exodology/research/case-studies/riverknoll-renewal', linkLabel: 'Read the Riverknoll case', tone: 'exo-ink-rose', hex: '#f43f5e', deep: '#be123c',
-    window: <Shot src="casestudy" path="/exodology/research/case-studies/riverknoll-renewal" alt="The Riverknoll Renewal case study page" />,
+    chapter: 'You learn your way', icon: Clock, lead: 'Class starts', accent: 'when you do.',
+    note: 'No bell, no semester, no deadline. Open a lesson at midnight or on the bus, take it as fast or as slow as you like, and pick up right where you left off.',
+    href: '/exodology/start', linkLabel: 'Find my path', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e',
+    window: <Shot src="lesson" path="/exodology/preview" alt="An Exodology lesson page, opening on the question What is a System? with a reflection prompt" />,
   },
   {
-    chapter: 'Words to think with', icon: BookOpen, lead: 'Name what', accent: 'you notice.',
-    note: 'A shared language for a new field, so you can see a thing clearly and say it plainly.',
-    href: '/exodology/glossary', linkLabel: 'Open the glossary', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e',
-    window: <Shot src="glossary" path="/exodology/glossary" alt="The Exodology glossary page with 40 terms" />,
+    chapter: 'A classroom without walls', icon: Globe, lead: 'Study with the world,', accent: 'not just your class.',
+    note: 'In the Digital Scroll, the books in our library, you discuss each chapter with learners reading it at your level, wherever they live. Share notes, trade advice, translate posts, and find people to build with.',
+    href: '/learn', linkLabel: 'Open the library', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce',
+    window: ScrollWindow,
   },
   {
-    chapter: 'Four courses', icon: GraduationCap, lead: 'You become', accent: 'the answer.',
-    note: 'Understand, build, lead, and then carry a real project into the world with the people it is for.',
-    href: '#classroom', linkLabel: 'Go to the classroom', tone: 'exo-ink-blue', hex: '#2563eb', deep: '#1d4ed8', window: CourseWindow,
+    chapter: 'Knowledge shared', icon: BookOpen, lead: 'What you learn,', accent: 'the world learns too.',
+    note: 'Nothing here is locked in a classroom. Any member can write up what they found and publish it free, for anyone anywhere to read.',
+    href: '/articles', linkLabel: 'Read the articles', tone: 'exo-ink-rose', hex: '#f43f5e', deep: '#be123c',
+    window: <Shot src="articles" path="/articles" alt="The Articles page, Knowledge Shared, with articles written by members of the community" />,
   },
   {
-    chapter: 'Initiatives', icon: Rocket, lead: 'Then go', accent: 'build it.',
-    note: 'A startup, a nonprofit, a project for your block. Started in the open, with a team, where anyone can read the plan.',
-    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'exo-ink-rose', hex: '#f43f5e', deep: '#be123c',
-    window: <Shot src="initiatives" path="/community/projects" alt="The Initiatives page listing member projects, with Riverknoll Renewal first" />,
-  },
-  {
-    chapter: 'Fish Tank', icon: Fish, lead: 'You are not', accent: 'alone in this.',
-    note: 'Meet the members, follow the people you learn from, and find the ones you will build with.',
-    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'exo-ink-teal', hex: '#0d9488', deep: '#0f766e',
+    chapter: 'Fish Tank', icon: Fish, lead: 'Find your people', accent: 'before you need them.',
+    note: 'Meet the members, follow the people you learn from, and connect with the ones you will build with next.',
+    href: '/fishbowl', linkLabel: 'Visit the Fish Tank', tone: 'exo-ink-blue', hex: '#2563eb', deep: '#1d4ed8',
     window: <Shot src="fishtank" path="/fishbowl" alt="The Fish Tank page for member profiles" />,
   },
   {
-    chapter: 'My Career', icon: Briefcase, lead: 'Your work', accent: 'speaks for you.',
-    note: 'Every job and every build becomes part of a portfolio that shows who you are becoming.',
-    href: '/my/career', linkLabel: 'Start your page', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309', window: CareerWindow,
+    chapter: 'Initiatives', icon: Rocket, lead: 'Don\u2019t just study change.', accent: 'Start it.',
+    note: 'Turn an idea from class into a real startup, nonprofit or project for your block. Build a team, plan in the open, and work with the people it is for.',
+    href: '/community/projects', linkLabel: 'See the initiatives', tone: 'exo-ink-gold', hex: '#d97706', deep: '#b45309',
+    window: <Shot src="initiatives" path="/community/projects" alt="The Initiatives page listing member projects, with Riverknoll Renewal first" />,
   },
   {
-    chapter: 'Certificates', icon: Award, lead: 'A record of', accent: 'the journey.',
-    note: 'Not a grade on one right answer. Proof of the work you did to get there. They are not college credit or a professional license.',
-    href: '/exodology/certifications', linkLabel: 'See the certificates', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce',
-    window: <Shot src="cert" path="/exodology/certifications" alt="The Exodology certifications page" />,
+    chapter: 'Credibility', icon: Briefcase, lead: 'Your everyday work', accent: 'becomes your proof.',
+    note: 'Every shift, every build and every course you finish adds up. Post it to your My Career page, tag the crew you built it with, and earn certificates along the way.',
+    href: '/my/career', linkLabel: 'Start your page', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce',
+    window: CareerWindow,
   },
 ]
 
@@ -314,6 +247,8 @@ const tourStyles = `
 @keyframes exoTourFill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 .exo-tour-fill { transform-origin: left; animation: exoTourFill ${STOP_MS}ms linear forwards; }
 .exo-tour-paused .exo-tour-fill { animation-play-state: paused; }
+@keyframes exoAnswerIn { from { opacity: 0; transform: translate3d(0,8px,0) } to { opacity: 1; transform: none } }
+.exo-replay .exo-answer { opacity: 0; animation: exoAnswerIn 600ms ease-out forwards; }
 `
 
 /* ------------------------------------------------------------------ */
@@ -517,7 +452,7 @@ export default function CampusTour() {
                     className="relative flex h-[min(38svh,22rem)] min-w-0 flex-col border-t border-[var(--border)] lg:h-auto lg:flex-1 lg:border-l lg:border-t-0"
                     style={{ background: `color-mix(in srgb, ${s.hex} 6%, var(--card))` }}
                   >
-                    {s.window}
+                    {s.replay ? <div key={on ? `on-${round}` : 'off'} className={`flex h-full min-h-0 flex-1 flex-col ${on && !reduced ? 'exo-replay' : ''}`}>{s.window}</div> : s.window}
                   </div>
                 </article>
               )
