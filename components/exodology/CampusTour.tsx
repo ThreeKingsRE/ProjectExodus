@@ -272,11 +272,12 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
   const marks = stop.labels
     .map((label, i) => ({ text: view.marks[i]?.text ?? label, i, mark: view.marks[i] }))
     .filter((m): m is { text: string; i: number; mark: Mark } => Boolean(m.mark))
-  // Wide screens fit the whole page in the window. Phones use the full width
-  // (the page may run a little taller than the screen) so the page is big enough to read.
+  // The whole stop fits in the window: on wide screens the page beside the
+  // controls; on phones the headline note, the page and the controls together
+  // (11.5rem covers the note, the caption, the controls and a little room).
   const width = kind === 'desk'
     ? `min(100%, calc((100svh - 13rem) * ${(w / h).toFixed(4)}))`
-    : 'min(100%, 34rem)'
+    : `min(100%, 34rem, calc((100svh - 11.5rem) * ${(w / h).toFixed(4)}))`
 
   return (
     <div
@@ -398,9 +399,9 @@ function PhoneHeadline({ stop, index, count, live, className }: { stop: Stop; in
   const Icon = stop.icon
   return (
     <div
-      className={`exo-pop mx-auto mb-3 w-full ${className}`}
+      className={`exo-pop mx-auto mb-2 w-full ${className}`}
       style={{
-        maxWidth: '34rem', padding: '10px 14px', background: PAPER, color: PAPER_INK,
+        maxWidth: '34rem', padding: '7px 12px', background: PAPER, color: PAPER_INK,
         border: `2.5px solid ${stop.deep}`, borderRadius: SKETCH_RADIUS, boxShadow: '3px 5px 0 rgba(0,0,0,0.16)',
         transform: 'rotate(-0.6deg)', ['--tilt' as string]: '-0.6deg', ['--d' as string]: '60ms',
       } as CSSProperties}
@@ -411,7 +412,7 @@ function PhoneHeadline({ stop, index, count, live, className }: { stop: Stop; in
         <span className="ml-auto flex-none tabular-nums">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
       </div>
       <div className="mt-1 flex items-end justify-between gap-3">
-        <h3 className="min-w-0 font-bold" style={{ fontFamily: "'Caveat', cursive", fontSize: 27, lineHeight: 1.05 }}>
+        <h3 className="min-w-0 font-bold" style={{ fontFamily: "'Caveat', cursive", fontSize: 23, lineHeight: 1.05 }}>
           <span className="block">{stop.lead}</span>
           <span className="block" style={{ color: stop.deep }}>{stop.accent}</span>
         </h3>
@@ -467,7 +468,9 @@ export default function CampusTour() {
   }, [playing, index, round, count])
 
   const toTour = useCallback(() => {
-    document.getElementById('campus-tour')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+    // Phones and tablets go straight to the stop, so the headline, page and controls all show
+    const target = window.matchMedia('(min-width: 1024px)').matches ? 'campus-tour' : 'campus-tour-stops'
+    document.getElementById(target)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }, [reduced])
 
   const toClassroom = useCallback(() => {
@@ -568,7 +571,8 @@ export default function CampusTour() {
         </div>
 
         <div
-          className="mx-auto max-w-6xl"
+          id="campus-tour-stops"
+          className="mx-auto max-w-6xl scroll-mt-2"
           onTouchStart={(event) => {
             const t = event.touches[0]
             touchStart.current = { x: t.clientX, y: t.clientY }
@@ -606,7 +610,7 @@ export default function CampusTour() {
                   <GuidedPage stop={s} view={s.phone} kind="phone" index={i} count={count} live={on} className="lg:hidden" />
                   <GuidedPage stop={s} view={s.desk} kind="desk" index={i} count={count} live={on} className="hidden lg:block" />
                   <p className="sr-only">{s.labels.join('. ')}.</p>
-                  <div className="mt-2 text-center">
+                  <div className="mt-1 text-center sm:mt-2">
                     <Link
                       href={s.path}
                       tabIndex={on ? 0 : -1}
@@ -622,7 +626,7 @@ export default function CampusTour() {
           </div>
 
           {/* Controls: back, a dot for each stop (the current one fills while it plays), pause, next */}
-          <div className="mt-6 flex items-center justify-center gap-2 sm:gap-3">
+          <div className="mt-3 flex items-center justify-center gap-2 sm:mt-6 sm:gap-3">
             <button
               type="button"
               onClick={() => go(index - 1)}
