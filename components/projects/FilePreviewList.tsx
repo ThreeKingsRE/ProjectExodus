@@ -16,8 +16,9 @@ type Card = { id: string; title: string; summary?: string; current?: boolean }
  * is open, the rest show a title and a count. Files are compact rows, not big cards.
  * Closed groups stay in the HTML, so readers without scripts still see everything.
  */
-export function FilePreviewList({ slug, groups }: { slug: string; groups: [string, Card[]][] }) {
-  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set(groups.slice(0, 1).map(([name]) => name)))
+export function FilePreviewList({ slug, groups, compact = false }: { slug: string; groups: [string, Card[]][]; compact?: boolean }) {
+  // compact (Riverknoll preview, Stef Dec 21): every group starts closed and rows show short titles only.
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set(compact ? [] : groups.slice(0, 1).map(([name]) => name)))
   const allOpen = openGroups.size === groups.length
   const toggle = (name: string, open: boolean) => setOpenGroups(previous => {
     const next = new Set(previous)
@@ -43,10 +44,10 @@ export function FilePreviewList({ slug, groups }: { slug: string; groups: [strin
                 <Link href={`/community/projects/${encodeURIComponent(slug)}/preview/${encodeURIComponent(item.id)}`} className="flex items-center gap-3 px-4 py-2.5 text-[var(--init-ink)] transition hover:bg-[var(--init-tint)]">
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium">{item.title}</span>
+                      <span className="font-medium">{compact ? item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '') : item.title}</span>
                       {item.current && <span className="rounded-full bg-[var(--init-acc)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--init-on-acc)]">Latest</span>}
                     </span>
-                    {item.summary && <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-[var(--init-mut)]">{item.summary}</span>}
+                    {!compact && item.summary && <span className="mt-0.5 line-clamp-2 block text-xs leading-5 text-[var(--init-mut)]">{item.summary}</span>}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold">Preview <ArrowRight size={14} aria-hidden="true" /></span>
                 </Link>
