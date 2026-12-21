@@ -77,12 +77,15 @@ export const authConfig = {
         '/community/projects',
         '/fishbowl',
       ]
-      const pathname = nextUrl.pathname.replace(/\/$/, '') || '/'
+      // /initiatives is the new address of /community/projects; the same rules apply.
+      const pathname = nextUrl.pathname.replace(/\/$/, '').replace(/^\/initiatives(?=\/|$)/, '/community/projects') || '/'
       if (publicCommunityPages.includes(pathname)) return true
       if (/^\/community\/projects\/[^/]+$/.test(pathname) && pathname !== '/community/projects/new') return true
       if (/^\/community\/projects\/[^/]+\/opengraph-image$/.test(pathname)) return true
       // Read-only file previews; the page checks the initiative is public.
       if (/^\/community\/projects\/[^/]+\/preview\/[^/]+(\/[^/]+)?$/.test(pathname)) return true
+      // Prototype detail pages behind a public initiative's story; the page itself only serves preview builds.
+      if (/^\/community\/projects\/[^/]+\/details\/[^/]+$/.test(pathname)) return true
       // Survey pages check the survey's own audience (members, signed in, or anyone).
       if (/^\/community\/projects\/[^/]+\/surveys\/[^/]+$/.test(pathname)) return true
 

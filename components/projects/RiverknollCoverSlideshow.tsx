@@ -7,7 +7,8 @@ import type { KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
 
 type Slide = { src: string; title: string; alt: string; note?: string }
 
-const OpenGallery = createContext<((src: string, opener: HTMLElement) => boolean) | null>(null)
+// A picture group passes its own sources so the viewer only flips through that group (Stef, Dec 21).
+const OpenGallery = createContext<((src: string, opener: HTMLElement, group?: string[]) => boolean) | null>(null)
 const GallerySlides = createContext<Slide[]>([])
 
 const controlClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
@@ -46,7 +47,7 @@ function SlideStage({ slides, index, labelled = false, className }: { slides: Sl
             loading="eager"
             draggable={false}
             style={{ transform: `translateX(${Math.max(-1, Math.min(1, d)) * 100}%)` }}
-            className={`absolute inset-0 h-full w-full select-none object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${Math.abs(d) <= 1 ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full! w-full select-none object-contain transition-transform duration-500 ease-out motion-reduce:transition-none ${Math.abs(d) <= 1 ? 'opacity-100' : 'opacity-0'}`}
           />
         )
       })}
@@ -101,9 +102,6 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
         className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <SlideStage slides={slides.length > 0 ? slides : [{ src: coverImage, title: current.title, alt: '' }]} index={slides.length > 0 ? index : 0} className="aspect-[3/2] max-h-[62vh] w-full rounded-2xl" />
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-neutral-950/90 px-3 py-2 text-sm font-semibold text-white sm:bottom-4 sm:right-4">
-          <Images size={16} aria-hidden="true" /> View {count} renders
-        </span>
         {canStep && (
           <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-neutral-950/75 px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:left-4 sm:top-4">
             {index + 1} / {slides.length}
@@ -120,16 +118,27 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
           </button>
         </>
       )}
+      {/* Sits under the picture, not on it, so the whole render stays in view. */}
+      <div className="mt-2 flex justify-start">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={event => openGallery?.(current.src, event.currentTarget)}
+          className="no-min-size inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-[var(--foreground)] opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <Images size={14} aria-hidden="true" /> View all {count} renders
+        </button>
+      </div>
     </div>
   )
 }
 
-export function RiverknollRenderLink({ href, children }: { href: string; children: ReactNode }) {
+export function RiverknollRenderLink({ href, group, children }: { href: string; group?: string[]; children: ReactNode }) {
   const openGallery = useContext(OpenGallery)
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    if (openGallery?.(href, event.currentTarget)) event.preventDefault()
+    if (openGallery?.(href, event.currentTarget, group)) event.preventDefault()
   }
 
   return (
@@ -151,13 +160,16 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
   const swipeStart = useRef<number | null>(null)
   const titleId = useId()
   const [index, setIndex] = useState<number | null>(null)
-  const current = index === null ? null : slides[index]
+  const [shown, setShown] = useState<Slide[]>(slides)
+  const current = index === null ? null : shown[index]
 
-  function openGallery(src: string, clicked: HTMLElement) {
+  function openGallery(src: string, clicked: HTMLElement, group?: string[]) {
     const element = dialog.current
-    const start = slides.findIndex(slide => slide.src === src)
+    const list = group?.length ? group.map(g => slides.find(slide => slide.src === g)).filter((slide): slide is Slide => Boolean(slide)) : slides
+    const start = list.findIndex(slide => slide.src === src)
     if (!element || element.open || start < 0) return false
     opener.current = clicked
+    setShown(list)
     setIndex(start)
     element.showModal()
     closeButton.current?.focus()
@@ -169,7 +181,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
   }
 
   function moveSlide(offset: number) {
-    setIndex(previous => previous === null ? null : (previous + offset + slides.length) % slides.length)
+    setIndex(previous => previous === null ? null : (previous + offset + shown.length) % shown.length)
   }
 
   function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
@@ -210,7 +222,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
             const dx = event.changedTouches[0].clientX - start
             if (Math.abs(dx) > 50) moveSlide(dx < 0 ? 1 : -1)
           }}>
-            <SlideStage slides={slides} index={index} labelled className="aspect-[3/2] max-h-[70dvh] w-full" />
+            <SlideStage slides={shown} index={index} labelled className="aspect-[3/2] max-h-[70dvh] w-full" />
           </div>
         )}
         {current && index !== null && (
@@ -220,7 +232,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
             </button>
             <div aria-live="polite" aria-atomic="true" className="min-w-0 text-center">
               <p className="text-sm font-semibold">{current.title}</p>
-              <p className="mt-0.5 text-xs text-neutral-300">{index + 1} of {slides.length}</p>
+              <p className="mt-0.5 text-xs text-neutral-300">{index + 1} of {shown.length}</p>
               {current.note && <p className="mt-1 text-xs leading-4 text-neutral-300">{current.note}</p>}
             </div>
             <button type="button" aria-label="Next render" className={controlClass} onClick={() => moveSlide(1)}>

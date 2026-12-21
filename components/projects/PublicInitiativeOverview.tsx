@@ -16,7 +16,10 @@ import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders,
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { RiverknollRitNotice } from './RiverknollRitNotice'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
+import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrough'
+import { riverknollPreviewStory, riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
+import { RiverknollSurveyBar } from './RiverknollSurveyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
@@ -68,12 +71,23 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
-  const outline = project.story ? storyOutline(project.story) : []
+  const story = riverknollPreviewStory(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development', project.story)
+  const outline = story ? storyOutline(story) : []
   const latest = previews.filter(item => item.current)
   const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
   const hasCover = Boolean(coverImage)
+  // Prototype motion study: preview deployments and local dev only, never the live site.
+  const showWalkthrough = project.slug === 'riverknoll-renewal' && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
   const button = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]'
   const primary = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold'
+  // Prototype only: Stef's new Riverknoll mission and goal, on preview builds and local dev, never live.
+  const previewText = riverknollPreviewText(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  const mission = previewText?.mission ?? project.mission
+  const goal = previewText?.goal ?? project.goal
+  const missionGoal = (mission || goal) ? <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
+    {mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{mission}</p></section>}
+    {goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{goal}</p></section>}
+  </div> : null
   const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
     <InitiativeStickyBar>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
@@ -85,7 +99,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     <header className="bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]">
       <div className={`mx-auto grid max-w-6xl gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
         <div className="min-w-0">
-          <Link href="/community/projects" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Community initiatives</Link>
+          <Link href="/initiatives" className="mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← All initiatives</Link>
           <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
             <span className="rounded-full bg-[var(--init-pill)] px-2.5 py-0.5 capitalize text-[var(--init-accink)]">{status}</span>
             <span>Community initiative{project.ventureType ? ` · ${project.ventureType}` : ''} · {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</span>
@@ -93,11 +107,11 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
           {project.tagline && <p className="mt-2 text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
           <p className={`mt-3 max-w-xl break-words text-sm leading-6 text-[var(--init-mut)] sm:text-lg sm:leading-8 ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
-          <div className={`mt-4 flex flex-wrap gap-2 sm:mt-6 [&>:not(dialog)]:min-h-10 ${hasCover ? '' : 'justify-center'}`}>
+          <div className={`mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap [&>:not(dialog)]:min-h-10 max-sm:[&>:not(dialog)]:px-3 max-sm:[&>:not(dialog)]:text-center max-sm:[&>:not(dialog)]:leading-tight ${hasCover ? '' : 'sm:justify-center'}`}>
             {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={primary}><ClipboardList size={16} /> Take the survey</a>}
             <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> Follow this initiative</SignInLink>
             <SignInLink callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</SignInLink>
-            <InitiativeShare slug={project.slug} name={project.name} />
+            <InitiativeShare slug={project.slug} name={project.name} className={button} />
           </div>
           <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
         </div>
@@ -109,8 +123,19 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </figure>}
       </div>
     </header>
+    {/* Prototype order: cover, then mission and goal, then the walkthrough */}
+    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
+    {showWalkthrough && <RiverknollWalkthrough />}
     <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
-      {(latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+      {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
+      {showWalkthrough && <div aria-label="Quick links" className="grid gap-2.5">
+        {project.surveyUrl && <RiverknollSurveyBar surveyUrl={project.surveyUrl} />}
+        {[...latest].sort((a, b) => Number(/pitch/i.test(a.group)) - Number(/pitch/i.test(b.group))).map(item => <Link key={item.id} href={previewHref(item)} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+          <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">{/pitch/i.test(item.group) ? 'Latest pitch deck' : 'Latest financials'}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
+          <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+        </Link>)}
+      </div>}
+      {!showWalkthrough && (latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
           <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {item.group.replace(/s$/i, '').toLowerCase()}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
@@ -121,15 +146,16 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
         </a></li>}
       </ul>}
-      {outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
+      {!showWalkthrough && outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
         {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
       </nav>}
-      {project.slug === 'riverknoll-renewal' && <RiverknollRitNotice />}
-      {(project.mission || project.goal) && <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
-        {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
-        {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
-      </div>}
-      {project.story && <section aria-label="Public initiative story"><InitiativeStory text={project.story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
+      {!showWalkthrough && project.slug === 'riverknoll-renewal' && <RiverknollRitNotice />}
+      {!showWalkthrough && missionGoal}
+      {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
+    </div>
+    {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
+    {showWalkthrough && <RiverknollExplorer />}
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />

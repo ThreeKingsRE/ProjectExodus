@@ -154,6 +154,7 @@ export function Header() {
     { name: 'Learn', href: '/learn' },
     { name: 'Articles', href: '/articles' },
     { name: 'Community', href: '/community' },
+    { name: 'Initiatives', href: '/initiatives' },
     { name: 'Meetings', href: '/meetings' },
   ].filter((item) => isLinkLive(item.href))
 
@@ -167,7 +168,6 @@ export function Header() {
   const communityMenuItems = [
     { label: 'Current Events', href: '/community', myLabel: 'Current Events' },
     { label: 'Discussions', href: '/community/discussions', myLabel: 'Discussions' },
-    { label: 'Initiatives', href: '/community/projects', myLabel: 'Initiatives' },
     { label: 'Fish Tank', href: '/fishbowl', myLabel: 'Fish Tank' },
   ]
 
@@ -242,7 +242,8 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navigation.map((item) => {
               const isActive = pathname === item.href ||
-                (item.name === 'Community' && (pathname.startsWith('/community') || pathname === '/fishbowl')) ||
+                (item.name === 'Community' && ((pathname.startsWith('/community') && !pathname.startsWith('/community/projects')) || pathname === '/fishbowl')) ||
+                (item.name === 'Initiatives' && (pathname.startsWith('/initiatives') || pathname.startsWith('/community/projects'))) ||
                 (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology')))
 
               // Learn gets a hover dropdown with Exodology for logged-in users

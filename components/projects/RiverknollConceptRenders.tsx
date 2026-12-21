@@ -192,7 +192,7 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
           const imagePath = renderImageStem(file)
           return (
             <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${(id === 'homes-featured' && position === 0) || (id === 'arrival' && file === 'courtyard-site-plan') ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <RiverknollRenderLink href={`${imagePath}.webp`}>
+              <RiverknollRenderLink href={`${imagePath}.webp`} group={stop.renders.map(render => `${renderImageStem(render.file)}.webp`)}>
                 <Image
                   src={`${imagePath}-small.webp`}
                   unoptimized

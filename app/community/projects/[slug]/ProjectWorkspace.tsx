@@ -70,6 +70,8 @@ import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
 import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
+
+import { riverknollPreviewText } from '@/components/projects/riverknollPreviewText'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -725,6 +727,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const coverImage = initiativeCoverImage(slug, project.coverImage)
 
   const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
+  // Prototype only: Stef's new Riverknoll mission and goal, on preview builds and local dev, never live.
+  const previewText = riverknollPreviewText(slug, process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  const missionText = previewText?.mission ?? project?.layoutConfig?.mission
+  const goalText = previewText?.goal ?? project?.goal
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
@@ -913,11 +919,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     {project.layoutConfig.tagline}
                   </p>
                 )}
-                {project.layoutConfig?.mission && (
+                {missionText && (
                   <Card className="mb-3 sm:mb-5 border border-theme-primary/30 bg-[var(--card)]/70">
                     <CardContent className="p-3 sm:p-5">
                       <p className="mb-1 sm:mb-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-theme-primary">Initiative &amp; invitation</p>
-                      <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-theme-muted">{project.layoutConfig.mission}</p>
+                      <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-theme-muted">{missionText}</p>
                     </CardContent>
                   </Card>
                 )}
@@ -1084,7 +1090,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   {project.layoutConfig?.publicStory && <section aria-label="Initiative story" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-6"><InitiativeStory text={project.layoutConfig.publicStory} projectId={project.id} canRefresh={isMember} slug={slug} layout="chapters" compact commentsProjectId={project.id} /></section>}
                   {publicPreviews.length > 0 && <FilePreviews slug={slug} items={publicPreviews} />}
                   {/* Goal Section - Editable */}
-                  {(project.goal || isCreator) && (
+                  {(goalText || isCreator) && (
                     <Card className="border-2 border-theme-accent">
                       <CardContent className="p-4 sm:p-6">
                         <div className="flex items-start gap-4">
@@ -1141,7 +1147,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                               </div>
                             ) : (
                               <p className="text-[var(--foreground)] font-semibold">
-                                {project.goal || 'Click edit to add a project goal'}
+                                {goalText || 'Click edit to add a project goal'}
                               </p>
                             )}
                           </div>
