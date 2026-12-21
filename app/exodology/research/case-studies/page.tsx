@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { caseStudies, caseStudyCategories } from '@/data/exodology-case-studies'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const categoryIcons = {
   energy: Zap,
@@ -40,33 +42,39 @@ export default function CaseStudiesPage() {
   })
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Case studies" />
+      {/* Header: the sky shows through, then fades into the page */}
+      <header className="relative overflow-hidden">
+        <div className="absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
           <div className="max-w-6xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center">
-                <Library className="w-7 h-7" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center flex-shrink-0">
+                <Library className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-black">Case Study Library</h1>
-                <p className="text-white/80">
-                  {caseStudies.length} real transitions from history, written up using the ideas in the Exodology courses
+                <h1 className="text-4xl font-semibold text-[var(--foreground)]">Case Study Library</h1>
+                <p className="text-[var(--muted-foreground)]">
+                  Real transitions from history, and one being worked on now, written up using the ideas in the Exodology courses
                 </p>
               </div>
             </div>
           </div>
         </div>
       </header>
+
+      <div className="bg-[var(--background)]">
 
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-6xl mx-auto">
@@ -137,7 +145,7 @@ export default function CaseStudiesPage() {
                   transition={{ delay: i * 0.05 }}
                 >
                   <Link href={`/exodology/research/case-studies/${study.id}`}>
-                    <Card className="border-2 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer">
+                    <Card className="border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer">
                       <CardContent className="p-6">
                         <div className="flex flex-col lg:flex-row lg:items-start gap-6">
                           {/* Icon */}
@@ -163,7 +171,7 @@ export default function CaseStudiesPage() {
                               </span>
                             </div>
 
-                            <h2 className="text-xl font-black text-[var(--foreground)] mb-1">
+                            <h2 className="text-xl font-semibold text-[var(--foreground)] mb-1">
                               {study.title}
                             </h2>
                             <p className="text-[var(--primary)] font-medium text-sm mb-2">
@@ -224,6 +232,7 @@ export default function CaseStudiesPage() {
           )}
         </div>
       </main>
+      </div>
     </div>
   )
 }

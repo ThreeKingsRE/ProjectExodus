@@ -107,7 +107,7 @@ The Principle of Humility applies with special force: no generation can see far 
       },
       {
         author: 'Krznaric, Roman',
-        title: 'The Good Ancestor: How to Think Long Term in a Short Term World',
+        title: 'The Good Ancestor: How to Think Long Term in a Short-Term World',
         year: 2020,
         publisher: 'WH Allen',
         relevance: 'An accessible survey of long term thinking and of practices for taking future generations into account.',

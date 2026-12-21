@@ -11,6 +11,8 @@ import {
   Award, Play, Compass, Map, Target, Star, ThumbsUp
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Path metadata for display
 const pathMeta = {
@@ -38,6 +40,8 @@ type ReviewItem = {
   id: string
   pathId: string
   lessonId: string
+  lessonTitle?: string | null
+  moduleTitle?: string | null
   nextReviewDate: string
   interval: number
   easeFactor: number
@@ -121,7 +125,8 @@ export default function ReviewsPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
+      <div className="exo-classroom min-h-screen flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
         <Card className="max-w-md w-full mx-4">
           <CardContent className="p-8 text-center">
             <Brain className="w-16 h-16 mx-auto mb-4 text-[var(--primary)]" />
@@ -140,7 +145,8 @@ export default function ReviewsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center">
+      <div className="exo-classroom min-h-screen flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--primary)]" />
       </div>
     )
@@ -152,27 +158,29 @@ export default function ReviewsPage() {
     const Icon = meta?.icon || BookOpen
 
     return (
-      <div className="min-h-screen bg-[var(--background)]">
+      <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Reviews" />
         {/* Header */}
-        <header className={`py-6 bg-gradient-to-r ${meta?.gradient || 'from-amber-500 to-orange-600'} text-white`}>
+        <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-4xl mx-auto">
               <button
                 onClick={() => setActiveReview(null)}
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 font-medium text-sm"
+                className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-4 font-medium text-sm"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Reviews
               </button>
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center">
                   <Icon className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20">
-                    REVIEW
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+                    Review{activeReview.moduleTitle ? ` · ${activeReview.moduleTitle}` : ''}
                   </span>
-                  <h1 className="text-2xl font-black">Review: {activeReview.lessonId.replace(/-/g, ' ')}</h1>
+                  <h1 className="text-2xl font-semibold">Review: {activeReview.lessonTitle ?? activeReview.lessonId.replace(/-/g, ' ')}</h1>
                 </div>
               </div>
             </div>
@@ -181,18 +189,18 @@ export default function ReviewsPage() {
 
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="max-w-2xl mx-auto">
-            <Card className="border-2 border-[var(--border)]">
+            <Card className="border border-[var(--border)]">
               <CardContent className="p-8 text-center">
                 <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[var(--primary)]/10 flex items-center justify-center">
                   <Brain className="w-10 h-10 text-[var(--primary)]" />
                 </div>
 
-                <h2 className="text-2xl font-black text-[var(--foreground)] mb-4">
+                <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
                   How well do you remember this lesson?
                 </h2>
 
                 <p className="text-[var(--muted-foreground)] mb-8 max-w-md mx-auto">
-                  Think about the key concepts from "{activeReview.lessonId.replace(/-/g, ' ')}" and rate your recall.
+                  Think about the key concepts from "{activeReview.lessonTitle ?? activeReview.lessonId.replace(/-/g, ' ')}" and rate your recall.
                 </p>
 
                 <Link
@@ -277,26 +285,21 @@ export default function ReviewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Reviews" />
       {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-purple-500 via-indigo-500 to-blue-600 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
               <div>
-                <h1 className="text-4xl font-black mb-2 flex items-center gap-3">
-                  <RefreshCw className="w-10 h-10" />
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2 flex items-center gap-3">
+                  <RefreshCw className="w-8 h-8 exo-ink-teal" />
                   Spaced Repetition
                 </h1>
-                <p className="text-white/80">
+                <p className="text-[var(--muted-foreground)]">
                   Review lessons again at growing intervals so you remember them longer.
                 </p>
               </div>
@@ -304,16 +307,16 @@ export default function ReviewsPage() {
               {/* Stats */}
               <div className="flex gap-6">
                 <div className="text-center">
-                  <div className="text-3xl font-black text-orange-300">{stats.due}</div>
-                  <div className="text-xs text-white/70">Due Now</div>
+                  <div className="text-3xl font-semibold exo-ink-gold">{stats.due}</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">Due Now</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-black">{stats.upcoming}</div>
-                  <div className="text-xs text-white/70">Upcoming</div>
+                  <div className="text-3xl font-semibold">{stats.upcoming}</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">Upcoming</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-black">{stats.total}</div>
-                  <div className="text-xs text-white/70">Total</div>
+                  <div className="text-3xl font-semibold">{stats.total}</div>
+                  <div className="text-xs text-[var(--muted-foreground)]">Total</div>
                 </div>
               </div>
             </div>
@@ -325,7 +328,7 @@ export default function ReviewsPage() {
         <div className="max-w-6xl mx-auto">
           {/* Due Reviews */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Flame className="w-6 h-6 text-orange-500" />
               Due for Review
               {stats.due > 0 && (
@@ -336,7 +339,7 @@ export default function ReviewsPage() {
             </h2>
 
             {dueReviews.length === 0 ? (
-              <Card className="border-2 border-[var(--border)]">
+              <Card className="border border-[var(--border)]">
                 <CardContent className="p-8 text-center">
                   <CheckCircle2 className="w-16 h-16 mx-auto mb-4 text-green-500" />
                   <h3 className="text-xl font-bold text-[var(--foreground)] mb-2">All Caught Up!</h3>
@@ -357,7 +360,7 @@ export default function ReviewsPage() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                     >
-                      <Card className="border-2 border-orange-500/30 hover:border-orange-500/50 transition-colors cursor-pointer"
+                      <Card className="border border-orange-500/30 bg-[var(--card)]/90 hover:border-orange-500/60 transition-colors cursor-pointer"
                             onClick={() => setActiveReview(review)}>
                         <CardContent className="p-4">
                           <div className="flex items-start gap-3">
@@ -366,7 +369,7 @@ export default function ReviewsPage() {
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-bold text-[var(--foreground)] truncate">
-                                {review.lessonId.replace(/-/g, ' ')}
+                                {review.lessonTitle ?? review.lessonId.replace(/-/g, ' ')}
                               </p>
                               <p className="text-xs text-[var(--muted-foreground)]">
                                 {meta?.title || review.pathId}
@@ -396,13 +399,13 @@ export default function ReviewsPage() {
 
           {/* Upcoming Reviews */}
           <section>
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Calendar className="w-6 h-6 text-[var(--primary)]" />
               Upcoming Reviews
             </h2>
 
             {upcomingReviews.length === 0 ? (
-              <Card className="border-2 border-[var(--border)]">
+              <Card className="border border-[var(--border)]">
                 <CardContent className="p-8 text-center">
                   <Calendar className="w-16 h-16 mx-auto mb-4 text-[var(--muted-foreground)]" />
                   <h3 className="text-xl font-bold text-[var(--foreground)] mb-2">No Upcoming Reviews</h3>
@@ -432,7 +435,7 @@ export default function ReviewsPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="font-bold text-[var(--foreground)] truncate">
-                              {review.lessonId.replace(/-/g, ' ')}
+                              {review.lessonTitle ?? review.lessonId.replace(/-/g, ' ')}
                             </p>
                             <p className="text-xs text-[var(--muted-foreground)]">
                               {meta?.title || review.pathId}
@@ -464,7 +467,7 @@ export default function ReviewsPage() {
           {/* Info Card */}
           <Card className="mt-12 border-2 border-[var(--primary)]/20 bg-[var(--primary)]/5">
             <CardContent className="p-6">
-              <h3 className="text-lg font-black text-[var(--foreground)] mb-3 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-[var(--foreground)] mb-3 flex items-center gap-2">
                 <Lightbulb className="w-5 h-5 text-[var(--primary)]" />
                 How Spaced Repetition Works
               </h3>
@@ -475,15 +478,15 @@ export default function ReviewsPage() {
               </p>
               <div className="grid sm:grid-cols-3 gap-4 text-center">
                 <div className="p-3 rounded-lg bg-[var(--background)]">
-                  <p className="text-2xl font-black text-[var(--primary)]">1</p>
+                  <p className="text-2xl font-semibold text-[var(--primary)]">1</p>
                   <p className="text-xs text-[var(--muted-foreground)]">Day after first learning</p>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--background)]">
-                  <p className="text-2xl font-black text-[var(--primary)]">6</p>
+                  <p className="text-2xl font-semibold text-[var(--primary)]">6</p>
                   <p className="text-xs text-[var(--muted-foreground)]">Days after good recall</p>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--background)]">
-                  <p className="text-2xl font-black text-[var(--primary)]">∞</p>
+                  <p className="text-2xl font-semibold text-[var(--primary)]">∞</p>
                   <p className="text-xs text-[var(--muted-foreground)]">Growing intervals forever</p>
                 </div>
               </div>

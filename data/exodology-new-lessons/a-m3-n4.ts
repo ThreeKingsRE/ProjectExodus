@@ -99,7 +99,7 @@ Residual duty applies in both directions. Members of a water commons retain obli
     references: [
       {
         author: 'Ostrom, Elinor; Gardner, Roy; Walker, James',
-        title: 'Rules, Games, and Common Pool Resources',
+        title: 'Rules, Games, and Common-Pool Resources',
         year: 1994,
         publisher: 'University of Michigan Press',
         relevance: 'Builds on Ostrom\'s earlier Governing the Commons with experimental and field studies, including irrigation systems, of how user made rules shape the use of common pool resources.',

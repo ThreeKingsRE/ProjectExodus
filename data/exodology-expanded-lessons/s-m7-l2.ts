@@ -96,7 +96,7 @@ For exit, a story of self might describe the moment a person realized their fami
     references: [
       {
         author: 'Reinsborough, Patrick; Canning, Doyle',
-        title: 'Re:Imagining Change: How to Use Story Based Strategy to Win Campaigns, Build Movements, and Change the World',
+        title: 'Re:Imagining Change: How to Use Story-Based Strategy to Win Campaigns, Build Movements, and Change the World',
         year: 2010,
         publisher: 'PM Press',
         relevance: 'Source of the "battle of the story" idea and a practical guide to story based strategy for movements.',

@@ -108,7 +108,7 @@ Finally, documentation is how a community's exit becomes part of the discipline.
       },
       {
         author: 'Nonaka, Ikujiro and Takeuchi, Hirotaka',
-        title: 'The Knowledge Creating Company',
+        title: 'The Knowledge-Creating Company',
         year: 1995,
         publisher: 'Oxford University Press',
         relevance: 'Distinguishes tacit from explicit knowledge and shows how organizations convert experience into shareable knowledge.',

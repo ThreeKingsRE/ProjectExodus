@@ -121,7 +121,7 @@ Resilience is ultimately a property of relationships as much as of equipment. Ma
       },
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High Risk Technologies',
+        title: 'Normal Accidents: Living with High-Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Source of the distinction between tight and loose coupling that underlies the case for modular, buffered design.',

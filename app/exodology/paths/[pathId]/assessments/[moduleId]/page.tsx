@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type ReactNode } from 'react'
 import { useSession } from 'next-auth/react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -12,6 +12,10 @@ import {
 import Link from 'next/link'
 import { notFound, useParams, useRouter } from 'next/navigation'
 import { getModuleAssessment } from '@/lib/exodology/assessments'
+import { moduleTitle } from '@/lib/exodology/moduleTitles'
+import { getCourseByPath } from '@/data/exodology-courses'
+import { isExodologyDemo } from '@/lib/exodology/demo'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -58,6 +62,60 @@ const pathMeta = {
   }
 }
 
+
+// ============================================================================
+// PAGE FRAME: the Exodology look, breadcrumbs back to the course and module
+// ============================================================================
+
+function CheckShell({ pathId, moduleId, gradient, badge, title, sub, icon: Icon, children }: {
+  pathId: string
+  moduleId: string
+  gradient: string
+  badge: string
+  title: string
+  sub?: string
+  icon: typeof Award
+  children: ReactNode
+}) {
+  const mod = moduleTitle(moduleId)
+  const moduleNumber = Number(moduleId.split('-m')[1]) || null
+  return (
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <div style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 86%, transparent) 14rem)' }}>
+        <div className="container mx-auto max-w-3xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10">
+          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{getCourseByPath(pathId)?.code ?? pathId}</Link>
+            <ChevronRight className="h-3 w-3" />
+            <Link href={`/exodology/paths/${pathId}?module=${moduleId}#module-${moduleId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+              Module {moduleNumber}{mod ? `: ${mod.title}` : ''}
+            </Link>
+            <ChevronRight className="h-3 w-3" />
+            <span className="text-[var(--foreground)]" aria-current="page">Module check</span>
+          </nav>
+          <header className="mb-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]/85">
+            <div className={`h-1 bg-gradient-to-r ${gradient}`} aria-hidden="true" />
+            <div className="flex items-center gap-4 p-5">
+              <div className={`flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gradient-to-br ${gradient}`}>
+                <Icon className="h-6 w-6 text-white" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">{badge}{sub ? ` · ${sub}` : ''}</p>
+                <h1 className="text-xl font-semibold leading-snug text-[var(--foreground)] sm:text-2xl">{title}</h1>
+              </div>
+            </div>
+          </header>
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // ============================================================================
 // ASSESSMENT COMPONENT
 // ============================================================================
@@ -66,6 +124,9 @@ export default function AssessmentPage() {
   const params = useParams()
   const router = useRouter()
   const { data: session } = useSession()
+  // The look-only preview (preview deployments only) opens the check without an account
+  const [demo, setDemo] = useState(false)
+  useEffect(() => setDemo(isExodologyDemo()), [])
 
   const pathId = params.pathId as string
   const moduleId = params.moduleId as string
@@ -86,36 +147,11 @@ export default function AssessmentPage() {
     notFound()
   }
 
-  // Show sign-in prompt for unauthenticated users
-  if (!session) {
+  // Show sign-in prompt for unauthenticated users (the proxy normally sends them to sign in first)
+  if (!session && !demo) {
     return (
-      <div className="min-h-screen bg-[var(--background)]">
-        <header className={`py-6 bg-gradient-to-r ${meta.gradient} text-white`}>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
-              <Link
-                href={`/exodology/paths/${pathId}`}
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 font-medium text-sm"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to {meta.title}
-              </Link>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                  <Lock className="w-6 h-6" />
-                </div>
-                <div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20">
-                    LOCKED
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black">Module Assessment</h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <CheckShell pathId={pathId} moduleId={moduleId} gradient={meta.gradient} badge="Locked" title="Module check" icon={Lock}>
+        <main>
           <div className="max-w-2xl mx-auto">
             <Card className="border-4 border-[var(--primary)]/30 overflow-hidden">
               <div className={`h-2 bg-gradient-to-r ${meta.gradient}`} />
@@ -153,40 +189,15 @@ export default function AssessmentPage() {
             </Card>
           </div>
         </main>
-      </div>
+      </CheckShell>
     )
   }
 
   // If no assessment data, show placeholder
   if (!assessmentData) {
     return (
-      <div className="min-h-screen bg-[var(--background)]">
-        <header className={`py-6 bg-gradient-to-r ${meta.gradient} text-white`}>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
-              <Link
-                href={`/exodology/paths/${pathId}`}
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 font-medium text-sm"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to {meta.title}
-              </Link>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                  <Award className="w-6 h-6" />
-                </div>
-                <div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20">
-                    ASSESSMENT
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black">Module Assessment</h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <CheckShell pathId={pathId} moduleId={moduleId} gradient={meta.gradient} badge="Module check" title="Module check" icon={Award}>
+        <main>
           <div className="max-w-2xl mx-auto text-center">
             <Card className="border-2 border-[var(--border)]">
               <CardContent className="p-12">
@@ -207,7 +218,7 @@ export default function AssessmentPage() {
             </Card>
           </div>
         </main>
-      </div>
+      </CheckShell>
     )
   }
 
@@ -247,7 +258,8 @@ export default function AssessmentPage() {
     setScore(finalScore)
     setShowResults(true)
 
-    // Save to API
+    // Save to API (not in the look-only preview)
+    if (!session) return
     setSaving(true)
     try {
       await fetch('/api/exodology/progress', {
@@ -283,33 +295,8 @@ export default function AssessmentPage() {
     const passed = score >= assessmentData.passingScore
 
     return (
-      <div className="min-h-screen bg-[var(--background)]">
-        <header className={`py-6 bg-gradient-to-r ${passed ? 'from-green-500 to-emerald-600' : meta.gradient} text-white`}>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto">
-              <Link
-                href={`/exodology/paths/${pathId}`}
-                className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 font-medium text-sm"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back to {meta.title}
-              </Link>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                  {passed ? <Trophy className="w-6 h-6" /> : <Award className="w-6 h-6" />}
-                </div>
-                <div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20">
-                    {passed ? 'PASSED' : 'TRY AGAIN'}
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black">{assessmentData.title}</h1>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <CheckShell pathId={pathId} moduleId={moduleId} gradient={passed ? 'from-teal-500 to-emerald-600' : meta.gradient} badge={passed ? 'Passed' : 'Try again'} title={assessmentData.title} icon={passed ? Trophy : Award}>
+        <main>
           <div className="max-w-2xl mx-auto">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -400,45 +387,14 @@ export default function AssessmentPage() {
             </div>
           </div>
         </main>
-      </div>
+      </CheckShell>
     )
   }
 
   // Question view
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      <header className={`py-6 bg-gradient-to-r ${meta.gradient} text-white`}>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <Link
-              href={`/exodology/paths/${pathId}`}
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-4 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to {meta.title}
-            </Link>
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="flex items-center gap-3 mb-1">
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20">
-                    ASSESSMENT
-                  </span>
-                  <span className="flex items-center gap-1 text-sm opacity-80">
-                    <Clock className="w-4 h-4" />
-                    {questions.length} questions
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-black">{assessmentData.title}</h1>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <CheckShell pathId={pathId} moduleId={moduleId} gradient={meta.gradient} badge="Module check" sub={`${questions.length} questions · pass at ${assessmentData.passingScore}%`} title={assessmentData.title} icon={Award}>
+        <main>
         <div className="max-w-2xl mx-auto">
           {/* Progress Bar */}
           <div className="mb-8">
@@ -462,8 +418,8 @@ export default function AssessmentPage() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
             >
-              <Card className="border-2 border-[var(--border)]">
-                <CardContent className="p-6 sm:p-8">
+              <Card className="border border-[var(--border)] bg-[var(--card)]/90">
+                <CardContent className="p-5 sm:p-8">
                   <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
                     {currentQ.question}
                   </h2>
@@ -473,7 +429,7 @@ export default function AssessmentPage() {
                       <button
                         key={option.id}
                         onClick={() => handleAnswer(option.id)}
-                        className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
+                        className={`w-full min-h-[3.25rem] p-4 rounded-xl border-2 text-left transition-colors ${
                           answers[currentQ.id] === option.id
                             ? `bg-[var(--primary)]/20 border-[var(--primary)]`
                             : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/50'
@@ -540,23 +496,27 @@ export default function AssessmentPage() {
           </div>
 
           {/* Question dots */}
-          <div className="flex justify-center gap-2 mt-8">
+          <div className="flex flex-wrap justify-center gap-2 mt-8">
             {questions.map((q, i) => (
               <button
                 key={q.id}
                 onClick={() => setCurrentQuestion(i)}
-                className={`w-3 h-3 rounded-full transition-all ${
+                aria-label={`Question ${i + 1}${answers[q.id] ? ', answered' : ''}`}
+                aria-current={i === currentQuestion ? 'step' : undefined}
+                className={`no-min-size h-8 w-8 rounded-full text-xs font-semibold tabular-nums transition-colors ${
                   i === currentQuestion
-                    ? `bg-gradient-to-r ${meta.gradient} scale-125`
+                    ? `bg-gradient-to-r ${meta.gradient} text-white`
                     : answers[q.id]
-                    ? 'bg-[var(--primary)]/50'
-                    : 'bg-[var(--muted)]'
+                    ? 'bg-[var(--primary)]/25 text-[var(--foreground)]'
+                    : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
                 }`}
-              />
+              >
+                {i + 1}
+              </button>
             ))}
           </div>
         </div>
       </main>
-    </div>
+    </CheckShell>
   )
 }

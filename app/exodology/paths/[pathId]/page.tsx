@@ -17,7 +17,11 @@ import { getPathStudyHoursLabel } from '@/lib/exodology/courses'
 import type { CertPathId } from '@/lib/exodology/requirements'
 import { getCourseByPath, CREDIT_NOTE } from '@/data/exodology-courses'
 import Link from 'next/link'
+import ModuleWorkspace from '@/components/exodology/ModuleWorkspace'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import { isExodologyDemo } from '@/lib/exodology/demo'
 import { notFound, useParams } from 'next/navigation'
+
 
 // ============================================================================
 // COMPREHENSIVE EXODOLOGY CURRICULUM DATA
@@ -89,7 +93,7 @@ const foundationsPath: ExodologyPath = {
   heroEmoji: '🧭',
   color: 'amber',
   gradient: 'from-amber-500 to-orange-600',
-  overview: 'This foundational path builds your conceptual fluency in Exodology—the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, and energy systems, you will build the systems literacy essential for advanced Exodology practice.',
+  overview: 'This foundational path builds your conceptual fluency in Exodology, the study of ethical exits from systems that no longer serve people or the planet. You will learn to distinguish between exit, reform, and collapse; understand why systems fail; and develop the ethical frameworks needed to guide responsible transitions. Through case studies in food, water, energy and housing, you will learn to read a system well enough to know when to fix it, when to leave it and what to build instead.',
   philosophy: 'Before you can design exits, you must understand why people leave, what they leave behind, and what ethical responsibilities departure entails.',
   whatYoullLearn: [
     'Define Exodology and distinguish it from sustainability and collapse studies',
@@ -747,8 +751,8 @@ const appliedPath: ExodologyPath = {
   heroEmoji: '🗺️',
   color: 'teal',
   gradient: 'from-teal-500 to-cyan-600',
-  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
-  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced, through design, building, and supporting communities in transition.',
+  overview: 'Building on your foundational literacy, this intermediate path teaches you to design, evaluate, and support exit capable systems. You will learn practical skills for mapping dependencies, designing decentralized alternatives in food, water, and energy, and managing the complex realities of partial exits and hybrid systems. You will also work out what your designs cost and who pays for them, with real plans such as the Riverknoll Renewal housing proposal as worked examples. By the end, you should be able to give a community a careful first plan, and know where you still need expert help.',
+  philosophy: 'Understanding is necessary but not sufficient. Exodology must be practiced: designing the alternative, finding the money and the people to build it, and supporting communities through the change.',
   whatYoullLearn: [
     'Map system dependencies and identify exit leverage points',
     'Design decentralized food production and distribution systems',
@@ -1267,7 +1271,7 @@ const strategicPath: ExodologyPath = {
   heroEmoji: '🎯',
   color: 'purple',
   gradient: 'from-purple-500 to-indigo-600',
-  overview: 'This advanced path prepares you to guide large scale, ethical transitions at the regional, national, and sector levels. You will learn to navigate policy and governance considerations, address equity and justice concerns, manage risks and backlash, and design exit compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
+  overview: 'This advanced path prepares you to guide large scale, ethical transitions at the regional, national, and sector levels. You will learn to work with policy and the people who hold power, earn their trust through careful stewardship, address equity and justice concerns, manage risks and backlash, and design exit compatible institutions. The path culminates in a capstone project where you design a complete Exodology transition plan.',
   philosophy: 'Strategic Exodology is about stewardship, guiding transitions that protect the vulnerable, maintain stability, and create lasting alternatives.',
   whatYoullLearn: [
     'Apply Exodology at regional and national scales',
@@ -1834,12 +1838,68 @@ const strategicPath: ExodologyPath = {
 
 // ============================================================================
 // PATH LOOKUP
+const masteryPath: ExodologyPath = {
+  id: 'mastery',
+  title: 'EXODOLOGY MASTERY',
+  subtitle: 'Exodology Research and Capstone',
+  description: 'Lead a real project with the people it serves, test what you believe with evidence, and present it in public.',
+  level: 'Master',
+  duration: '15 weeks',
+  heroEmoji: '🎓',
+  color: 'blue',
+  gradient: 'from-blue-500 to-indigo-600',
+  overview: 'EXO 401 is the capstone. In a team of three to five, with a coach who meets you every week, you lead a real project on Projxodus with the people it serves. Residents and neighbors join as design partners, not as subjects. You turn what you care about into questions evidence can answer, listen in the field with consent and care, change your plan when the evidence says so, design together with residents, write a stewardship proposal, and present the work in public with them at the end.',
+  philosophy: 'Mastery is not knowing every answer. It is being honest about what you believe, testing it with the people it affects, and building with them in the open.',
+  whatYoullLearn: [
+    'Choose a real, wanted project and set up a team that works',
+    'Turn beliefs into research questions and test the riskiest ones first',
+    'Interview and survey people ethically, with informed consent',
+    'Tell evidence from claims and cite sources anyone can check',
+    'Run design sessions where residents make real choices',
+    'Write a stewardship proposal and present it in public with residents'
+  ],
+  modules: [
+    { id: 'm-m1', week: 1, title: 'Pick the Project', subtitle: 'Team, Coach and Weekly Rhythm', description: 'How the capstone runs, choosing a project worth a semester, and writing your team contract.', icon: Users, lessons: [] },
+    { id: 'm-m2', week: 2, title: 'Learning Plan', subtitle: 'Research, Not Advocacy', description: 'List the beliefs your project rests on and plan how to test the riskiest ones with residents.', icon: Lightbulb, lessons: [] },
+    { id: 'm-m3', week: 3, title: 'Listening in the Field', subtitle: 'Interviews, Surveys and Ethics', description: 'Structured conversations with residents and partners, kept in a contact sheet and a tally.', icon: Heart, lessons: [] },
+    { id: 'm-m4', week: 5, title: 'Working with Evidence', subtitle: 'Sources, Claims and Weekly Updates', description: 'Find good sources, cite them so anyone can check, and report honestly to your coach every week.', icon: FileText, lessons: [] },
+    { id: 'm-m5', week: 7, title: 'Midpoint Report', subtitle: 'What Held Up and What Changed', description: 'A table of which beliefs held up and which did not, and how the plan changed because of it.', icon: BarChart3, lessons: [] },
+    { id: 'm-m6', week: 9, title: 'Design with Residents', subtitle: 'Design Sessions', description: 'At least two design sessions where residents shape the plan, with the loop closed after each one.', icon: Puzzle, lessons: [] },
+    { id: 'm-m7', week: 11, title: 'Stewardship Proposal', subtitle: 'Need, People, Design, Budget, Governance, Risks', description: 'Build the proposal piece by piece over several weeks and check it against the rubric.', icon: Shield, lessons: [] },
+    { id: 'm-m8', week: 14, title: 'Community Showcase', subtitle: 'Present, Write and Publish', description: 'Present in public with residents, write the final paper, publish a portfolio and your own Exodology Model.', icon: Award, lessons: [] }
+  ],
+  certification: {
+    name: 'Master Exodologist',
+    description: 'A Projxodus certificate. Not college credit or a professional license.',
+    requirements: [
+      'Hold the EXO 101, EXO 201 and EXO 301 certificates',
+      'Complete every lesson in all 8 modules',
+      'Capstone review by people is not set up yet, so for now the capstone is self checked'
+    ]
+  },
+  capstone: {
+    title: 'A Real Initiative, Built with the People It Serves',
+    description: 'Your team leaves with a live Projxodus initiative others can join, a public portfolio, and each member\'s own written model of Exodology.',
+    deliverables: [
+      'Team contract and learning plan',
+      'Weekly written updates to your coach',
+      'Contact sheet and tally from field listening',
+      'Midpoint report',
+      'Notes from at least two design sessions with residents',
+      'Stewardship proposal',
+      'Community showcase presentation',
+      'Final paper, portfolio and your Exodology Model'
+    ]
+  }
+}
+
 // ============================================================================
 
 const pathsData: Record<string, ExodologyPath> = {
   'foundations': foundationsPath,
   'applied': appliedPath,
-  'strategic': strategicPath
+  'strategic': strategicPath,
+  'mastery': masteryPath
 }
 
 // ============================================================================
@@ -1847,10 +1907,11 @@ const pathsData: Record<string, ExodologyPath> = {
 // ============================================================================
 
 // Static class names per path color: Tailwind only generates classes it can read in full
-const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string }> = {
-  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30' },
-  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30' },
-  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30' },
+const PATH_STYLES: Record<string, { text: string; icon: string; soft: string; border: string; line: string; glow: string; title: string; Icon: typeof Compass }> = {
+  amber: { text: 'text-amber-600', icon: 'text-amber-500', soft: 'bg-amber-500/10', border: 'border-amber-500/40', line: 'bg-amber-500/30', glow: 'bg-amber-500/15', title: 'from-amber-300 to-orange-400', Icon: Compass },
+  teal: { text: 'text-teal-600', icon: 'text-teal-500', soft: 'bg-teal-500/10', border: 'border-teal-500/40', line: 'bg-teal-500/30', glow: 'bg-teal-500/15', title: 'from-teal-300 to-cyan-400', Icon: Map },
+  purple: { text: 'text-purple-600', icon: 'text-purple-500', soft: 'bg-purple-500/10', border: 'border-purple-500/40', line: 'bg-purple-500/30', glow: 'bg-purple-500/15', title: 'from-purple-300 to-indigo-400', Icon: Target },
+  blue: { text: 'text-blue-600', icon: 'text-blue-500', soft: 'bg-blue-500/10', border: 'border-blue-500/40', line: 'bg-blue-500/30', glow: 'bg-blue-500/15', title: 'from-blue-300 to-indigo-400', Icon: GraduationCap },
 }
 
 // Type for progress data
@@ -1880,7 +1941,25 @@ export default function ExodologyPathPage() {
   const course = getCourseByPath(pathId)
   const studyHours = basePath ? getPathStudyHoursLabel(pathId as CertPathId) : ''
   const { data: session } = useSession()
+  // The look-only preview (preview deployments only) opens the lessons without an account
+  const [demo, setDemo] = useState(false)
+  useEffect(() => setDemo(isExodologyDemo()), [])
+  const seated = Boolean(session) || demo
   const [expandedModules, setExpandedModules] = useState<Set<string>>(new Set())
+  // A link like ?module=f-m3&tab=discussion (from My Learning) opens that module at that tab
+  const [linkedModule, setLinkedModule] = useState<{ id: string; tab?: 'notebook' | 'discussion' | 'practice' } | null>(null)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const id = params.get('module')
+    if (!id || !/^[a-z]-m\d+$/.test(id)) return
+    const tab = params.get('tab')
+    setLinkedModule({ id, tab: tab === 'notebook' || tab === 'discussion' || tab === 'practice' ? tab : undefined })
+    setExpandedModules((prev) => new Set(prev).add(id))
+    const timer = window.setTimeout(() => {
+      document.getElementById(`module-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, [])
   const [userProgress, setUserProgress] = useState<LessonProgressData[]>([])
   const [progressLoading, setProgressLoading] = useState(false)
 
@@ -2034,475 +2113,398 @@ export default function ExodologyPathPage() {
     )
   }
 
+  const moduleIndex = (id: string) => path.modules.findIndex((m) => m.id === id)
+  const checkPassed = (moduleId: string) => isLessonCompleted(`${moduleId}-assessment`)
+  const nextLessonId = hasProgress ? getNextLesson() : (path.modules[0]?.lessons[0]?.id || 'f-m1-l1')
+  const nextLessonModule = path.modules.find((m) => m.lessons.some((l) => l.id === nextLessonId))
+  const nextLessonTitle = nextLessonModule?.lessons.find((l) => l.id === nextLessonId)?.title
+  const coursePct = totalLessons ? Math.round((completedCount / totalLessons) * 100) : 0
+  const openModule = (id: string) => {
+    setExpandedModules((prev) => new Set(prev).add(id))
+    window.setTimeout(() => document.getElementById(`module-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
+  }
+  const glass = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/85'
+  const toc = (
+  <ol className="max-h-[60vh] overflow-y-auto border-t border-[var(--border)] py-1 lg:max-h-[calc(100vh-12rem)]">
+    {path.modules.map((m, i) => {
+      const p = getModuleProgress(m)
+      const isNext = nextLessonModule?.id === m.id
+      const done = p.total > 0 && p.completed === p.total && (!m.assessment || checkPassed(m.id))
+      return (
+        <li key={m.id}>
+          <button
+            type="button"
+            onClick={() => openModule(m.id)}
+            className={`no-min-size flex w-full items-center gap-2.5 px-4 py-2 text-left transition-colors hover:bg-[var(--muted)]/50 ${isNext ? 'bg-[var(--muted)]/40' : ''}`}
+          >
+            {done
+              ? <CheckCircle2 className="h-4 w-4 flex-none text-teal-500" aria-label="Done" />
+              : <span className={`flex h-4 w-4 flex-none items-center justify-center rounded-full border text-[9px] font-semibold tabular-nums ${isNext ? `${accent.border} ${accent.text}` : 'border-[var(--border)] text-[var(--muted-foreground)]'}`}>{i + 1}</span>}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">{m.title}</span>
+              <span className="block text-[11px] text-[var(--muted-foreground)]">Week {m.week}{seated && p.total ? ` · ${p.completed}/${p.total}` : ''}</span>
+            </span>
+          </button>
+        </li>
+      )
+    })}
+  </ol>
+  )
+  const LESSON_KIND: Record<string, string> = {
+    instruction: 'Reading', interactive: 'Interactive', reflection: 'Reflection', game: 'Game', assessment: 'Check', tool: 'Tool, in development',
+  }
+
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
-      {/* Hero Section */}
-      <section className={`py-12 sm:py-16 lg:py-20 bg-gradient-to-br ${path.gradient} text-white relative overflow-hidden`}>
-        <div className="pointer-events-none absolute inset-0 opacity-15" aria-hidden="true">
-          <div className="absolute -top-16 right-0 w-80 h-80 bg-white rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 left-10 w-96 h-96 bg-white rounded-full blur-3xl" />
-        </div>
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <div className="relative" style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 84%, transparent) 18rem)' }}>
+      <div className="container mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-10 lg:px-8">
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-6xl mx-auto">
-            <Link href="/exodology" className="no-min-size inline-flex items-center gap-2 text-sm text-white/80 hover:text-white mb-8 font-semibold">
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+          <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
+          <ChevronRight className="h-3 w-3" />
+          <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-[var(--foreground)]" aria-current="page">{course?.code ?? path.title}</span>
+        </nav>
+        {demo && !session && (
+          <p className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-[var(--foreground)]">
+            Preview without an account. Signed in, this page shows your progress and saves your work.
+          </p>
+        )}
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 rounded-3xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-5xl sm:text-6xl shadow-lg" aria-hidden="true">
-                {path.heroEmoji}
-              </div>
-              <div className="min-w-0">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-white/20 mb-3">
-                  {course ? `${course.code} · ` : ''}{path.level.toUpperCase()}
-                </span>
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl leading-tight font-black tracking-tight text-white">{path.title}</h1>
-                <p className="mt-1 text-lg sm:text-xl font-medium text-white/90">{path.subtitle}</p>
-              </div>
-            </div>
-
-            <p className="text-base sm:text-lg text-white/90 mb-8 max-w-2xl leading-relaxed">{path.description}</p>
-
-            <div className="flex flex-wrap gap-2 sm:gap-3">
+        {/* Course banner, like a campus course's home page */}
+        <header className={`${glass} overflow-hidden`}>
+          <div className={`relative h-24 bg-gradient-to-br ${path.gradient} sm:h-32`}>
+            <svg className="absolute inset-0 h-full w-full opacity-35" viewBox="0 0 320 100" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <g fill="none" stroke="white" strokeWidth="0.9">
+                <rect x="158" y="0" width="162" height="100" />
+                <path d="M258 0V100M258 62H320M296 62V100M296 85H258" />
+                <path d="M158 100A100 100 0 0 1 258 0A62 62 0 0 1 320 62A38 38 0 0 1 282 100" />
+              </g>
+            </svg>
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/25 px-3 py-1 text-xs font-semibold tracking-[0.12em] text-white sm:left-6">
+              <accent.Icon className="h-3.5 w-3.5" /> {course ? `${course.code} · ` : ''}{path.level}
+            </span>
+          </div>
+          <div className="p-5 sm:p-6">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">{path.title}</h1>
+            <p className={`mt-1 text-sm font-medium sm:text-base ${accent.text}`}>{path.subtitle}</p>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">{path.description}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
               {[
                 { icon: Clock, label: path.duration },
-                { icon: Clock, label: studyHours },
-                { icon: BookOpen, label: `${totalModules} Modules` },
-                { icon: Target, label: `${totalLessons} Lessons` },
-                { icon: Award, label: 'Certificate of completion' },
+                { icon: Clock, label: pathId === 'mastery' ? `${studyHours} of lessons` : studyHours },
+                { icon: BookOpen, label: `${totalModules} modules` },
+                { icon: Target, label: `${totalLessons} lessons` },
+                { icon: Award, label: pathId === 'mastery' ? 'Builds toward Master Exodologist' : 'Certificate of completion' },
               ].map(({ icon: ChipIcon, label }) => (
-                <div key={label} className="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-sm font-semibold">
-                  <ChipIcon className="w-4 h-4" />
-                  {label}
-                </div>
+                <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)]/50 px-3 py-1 text-xs font-medium text-[var(--foreground)]">
+                  <ChipIcon className={`h-3.5 w-3.5 ${accent.icon}`} /> {label}
+                </span>
               ))}
             </div>
 
-            {/* Path progress */}
-            {session && (
-              <div className="mt-8 max-w-xl rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-baseline justify-between gap-3 text-sm mb-2">
-                    <span className="font-semibold">Your progress</span>
-                    <span className="text-white/90">{completedCount} of {totalLessons} lessons</span>
+            {/* Your place in the course */}
+            {seated && (
+              <div className="mt-5 flex flex-col gap-4 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center">
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1.5 flex items-baseline justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+                    <span>{hasProgress ? 'Up next' : 'Start with'}: <span className="font-medium text-[var(--foreground)]">{nextLessonTitle ?? 'the first lesson'}</span></span>
+                    <span className="flex-none tabular-nums">{completedCount}/{totalLessons} · {coursePct}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-white/25 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${totalLessons ? (completedCount / totalLessons) * 100 : 0}%` }}
-                      transition={{ duration: 0.6 }}
-                      className="h-full rounded-full bg-white"
-                    />
+                  <div className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+                    <div className={`h-full rounded-full bg-gradient-to-r ${path.gradient}`} style={{ width: `${coursePct}%` }} />
                   </div>
                 </div>
                 <Link
-                  href={`/exodology/paths/${pathId}/lessons/${hasProgress ? getNextLesson() : (path.modules[0]?.lessons[0]?.id || 'f-m1-l1')}`}
-                  className="no-min-size inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[var(--earth-900)] hover:bg-white/90 transition-colors"
+                  href={`/exodology/paths/${pathId}/lessons/${nextLessonId}`}
+                  className="no-min-size inline-flex h-10 flex-none items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-5 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90"
                 >
-                  {hasProgress ? 'Continue' : 'Begin'} <ChevronRight className="w-4 h-4" />
+                  <Play className="h-4 w-4" /> {hasProgress ? 'Continue' : 'Begin'}
                 </Link>
               </div>
             )}
           </div>
-        </div>
-      </section>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-10 lg:gap-12">
-            {/* Main Content */}
-            <div className="min-w-0 lg:col-span-2 space-y-12">
-              {/* Overview */}
-              <section>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-4 text-[var(--foreground)]">Overview</h2>
-                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed mb-4">
-                  {path.overview}
-                </p>
-                <div className={`p-5 rounded-2xl border-l-4 ${accent.border} ${accent.soft}`}>
-                  <p className="font-body-serif italic text-[var(--foreground)] leading-relaxed">
-                    <strong>Philosophy:</strong> {path.philosophy}
-                  </p>
-                </div>
-              </section>
+          {/* The course's own nav bar */}
+          <nav aria-label="Course sections" className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-[var(--border)] px-2 py-1.5 sm:px-4">
+            {[
+              { href: '#content', label: 'Content' },
+              { href: '#overview', label: 'Overview' },
+              { href: '#outcomes', label: 'Outcomes' },
+              { href: '#certificate', label: pathId === 'mastery' ? 'Credential' : 'Certificate' },
+              ...(path.capstone ? [{ href: '#capstone', label: 'Capstone' }] : []),
+            ].map((item) => (
+              <a key={item.href} href={item.href} className="no-min-size flex-none rounded-md px-3 py-1.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]">
+                {item.label}
+              </a>
+            ))}
+            <Link href="/my/learning" className="no-min-size ml-auto flex-none rounded-md px-3 py-1.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]">
+              My Learning
+            </Link>
+          </nav>
+        </header>
 
-              {/* Course facts */}
-              {course && (
-                <section>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 text-[var(--foreground)]">Course Facts</h2>
-                  <dl className="grid sm:grid-cols-2 gap-4">
-                    {[
-                      ['Course', `${course.code}: ${course.title}`],
-                      ['Level', `${course.level} (${course.pillar})`],
-                      ['Prerequisite', course.prerequisite],
-                      ['Study time', `${studyHours} over ${path.duration}`],
-                      ['Assessment', 'A knowledge check for every module (pass at 70%)'],
-                      ['Certificate', course.credential],
-                    ].map(([label, value]) => (
-                      <div key={label} className="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-                        <dt className="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">{label}</dt>
-                        <dd className="mt-1 font-semibold text-[var(--foreground)]">{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-4 text-sm text-[var(--muted-foreground)]">{CREDIT_NOTE}</p>
-                </section>
-              )}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+          {/* Table of contents: every module, with your progress, like a course's Content list */}
+          <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+            {/* Phones: folded away, one tap to open */}
+            <details className={`${glass} group lg:hidden`}>
+              <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--foreground)] [&::-webkit-details-marker]:hidden">
+                <Layers className="h-4 w-4 text-[var(--muted-foreground)]" />
+                Jump to a module
+                <span className="ml-auto text-xs font-normal text-[var(--muted-foreground)]">{totalModules}</span>
+                <ChevronDown className="h-4 w-4 text-[var(--muted-foreground)] transition-transform group-open:rotate-180" />
+              </summary>
+              {toc}
+            </details>
+            {/* Wide screens: always there beside the content */}
+            <div className={`${glass} hidden lg:block`}>
+              <p className="flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[var(--foreground)]">
+                <Layers className="h-4 w-4 text-[var(--muted-foreground)]" /> Modules
+                <span className="ml-auto text-xs font-normal text-[var(--muted-foreground)]">{totalModules}</span>
+              </p>
+              {toc}
+            </div>
+          </aside>
 
-              {/* Learning outcomes */}
-              <section>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-2 text-[var(--foreground)]">Learning Outcomes</h2>
-                <p className="mb-6 text-[var(--muted-foreground)]">By the end of {course ? course.code : 'this path'}, you will be able to:</p>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {(course?.outcomes ?? path.whatYoullLearn).map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-                      <CheckCircle2 className={`w-5 h-5 mt-0.5 flex-shrink-0 ${accent.icon}`} />
-                      <span className="text-[var(--foreground)]/90 leading-snug">{item}</span>
+          <div className="min-w-0 space-y-10">
+            {/* Content: the modules by week */}
+            <section id="content" className="scroll-mt-24">
+              <h2 className="mb-4 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">Content</h2>
+              <div className="space-y-7">
+                {Object.entries(modulesByWeek).map(([week, modules]) => (
+                  <div key={week}>
+                    <div className="mb-2.5 flex items-center gap-3">
+                      <h3 className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${accent.text}`}>Week {week}</h3>
+                      <div className={`h-px flex-1 ${accent.line}`} />
                     </div>
-                  ))}
-                </div>
-              </section>
+                    <div className="space-y-3">
+                      {modules.map((courseModule) => {
+                        const Icon = courseModule.icon
+                        const isExpanded = expandedModules.has(courseModule.id)
+                        const moduleProgress = getModuleProgress(courseModule)
+                        const idx = moduleIndex(courseModule.id)
+                        const prevModule = path.modules[idx - 1]
+                        const nextModule = path.modules[idx + 1]
+                        const passed = courseModule.assessment ? checkPassed(courseModule.id) : false
+                        const allDone = moduleProgress.total > 0 && moduleProgress.completed === moduleProgress.total && (!courseModule.assessment || passed)
+                        return (
+                          <div key={courseModule.id} id={`module-${courseModule.id}`} className={`scroll-mt-24 overflow-hidden ${glass} ${isExpanded ? accent.border : ''}`}>
+                            {/* Module header */}
+                            <button
+                              type="button"
+                              onClick={() => toggleModule(courseModule.id)}
+                              aria-expanded={isExpanded}
+                              className="flex w-full items-center gap-3 p-4 text-left transition-colors hover:bg-[var(--muted)]/30 sm:gap-4 sm:p-5"
+                            >
+                              <div className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${allDone ? 'from-teal-500 to-emerald-600' : path.gradient}`}>
+                                {allDone ? <CheckCircle2 className="h-5 w-5 text-white" /> : <Icon className="h-5 w-5 text-white" />}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+                                  Module {idx + 1} · {courseModule.lessons.length} lessons{courseModule.assessment ? (passed ? ' · Check passed' : ' · Module check') : ''}
+                                </p>
+                                <h4 className="text-base font-semibold leading-snug text-[var(--foreground)]">{courseModule.title}</h4>
+                                <p className="truncate text-sm text-[var(--muted-foreground)]">{courseModule.subtitle}</p>
+                                {seated && moduleProgress.total > 0 && (
+                                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-[var(--muted)] sm:hidden">
+                                    <div className={`h-full rounded-full bg-gradient-to-r ${path.gradient}`} style={{ width: `${moduleProgress.percentage}%` }} />
+                                  </div>
+                                )}
+                              </div>
+                              <div className="flex flex-shrink-0 items-center gap-3">
+                                {seated && <span className="hidden sm:block"><ProgressRing progress={moduleProgress.percentage} /></span>}
+                                <ChevronDown className={`h-5 w-5 text-[var(--muted-foreground)] transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+                              </div>
+                            </button>
 
-              {/* Curriculum */}
-              <section>
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 text-[var(--foreground)]">Curriculum</h2>
-                <div className="space-y-8">
-                  {Object.entries(modulesByWeek).map(([week, modules]) => (
-                    <div key={week}>
-                      <div className="flex items-center gap-3 mb-3">
-                        <h3 className={`text-xs font-bold uppercase tracking-[0.18em] ${accent.text}`}>
-                          Week {week}
-                        </h3>
-                        <div className={`h-px flex-1 ${accent.line}`} />
-                      </div>
-                      <div className="space-y-3">
-                        {modules.map((courseModule) => {
-                          const Icon = courseModule.icon
-                          const isExpanded = expandedModules.has(courseModule.id)
+                            {/* Module content */}
+                            {isExpanded && (
+                              <div className="border-t border-[var(--border)] bg-[var(--muted)]/15 p-4 sm:p-5">
+                                <p className="mb-4 text-sm leading-relaxed text-[var(--muted-foreground)]">{courseModule.description}</p>
 
-                          const moduleProgress = getModuleProgress(courseModule)
+                                {/* Lessons */}
+                                <ol className="divide-y divide-[var(--border)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+                                  {courseModule.lessons.map((lesson, i) => {
+                                    const isLocked = !seated || !lesson.available
+                                    const completed = isLessonCompleted(lesson.id)
+                                    const inProgress = isLessonInProgress(lesson.id)
+                                    const LessonIcon = getLessonIcon(lesson.type)
+                                    const row = (
+                                      <div className={`flex items-center gap-3 px-3 py-3 sm:px-4 ${isLocked ? 'opacity-55' : 'transition-colors hover:bg-[var(--muted)]/40'}`}>
+                                        <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full ${completed ? 'bg-teal-500 text-white' : inProgress ? `border-2 ${accent.border} ${accent.text}` : 'border border-[var(--border)] text-[var(--muted-foreground)]'}`}>
+                                          {isLocked ? <Lock className="h-3.5 w-3.5" /> : completed ? <CheckCircle2 className="h-4 w-4" /> : <LessonIcon className={`h-4 w-4 ${inProgress ? '' : getLessonColor(lesson.type)}`} />}
+                                        </span>
+                                        <span className="min-w-0 flex-1">
+                                          <span className="block text-sm font-medium leading-snug text-[var(--foreground)]">
+                                            <span className="mr-1.5 text-xs tabular-nums text-[var(--muted-foreground)]">{i + 1}.</span>{lesson.title}
+                                          </span>
+                                          <span className="block truncate text-xs text-[var(--muted-foreground)]">
+                                            {LESSON_KIND[lesson.type as string] ?? lesson.type} · {lesson.duration}{completed ? ' · Done' : inProgress ? ' · In progress' : ''}
+                                          </span>
+                                        </span>
+                                        {!isLocked && <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)]" />}
+                                      </div>
+                                    )
+                                    return (
+                                      <li key={lesson.id}>
+                                        {isLocked ? row : <Link href={`/exodology/paths/${pathId}/lessons/${lesson.id}`} className="no-min-size block">{row}</Link>}
+                                      </li>
+                                    )
+                                  })}
+                                </ol>
 
-                          return (
-                            <div key={courseModule.id} className={`border rounded-2xl overflow-hidden shadow-sm transition-shadow hover:shadow-md ${
-                              moduleProgress.percentage === 100
-                                ? 'border-green-500/50 bg-green-500/5'
-                                : isExpanded ? accent.border : 'border-[var(--border)]'
-                            }`}>
-                              {/* Module Header */}
-                              <button
-                                onClick={() => toggleModule(courseModule.id)}
-                                aria-expanded={isExpanded}
-                                className="w-full flex items-center gap-3 sm:gap-4 p-4 sm:p-5 bg-[var(--card)] hover:bg-[var(--muted)]/40 transition-colors text-left"
-                              >
-                                <div className={`w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 rounded-xl bg-gradient-to-br ${
-                                  moduleProgress.percentage === 100 ? 'from-green-500 to-emerald-600' : path.gradient
-                                } flex items-center justify-center shadow-lg`}>
-                                  {moduleProgress.percentage === 100 ? (
-                                    <CheckCircle2 className="w-6 h-6 text-white" />
-                                  ) : (
-                                    <Icon className="w-6 h-6 text-white" />
+                                {/* Module check */}
+                                {courseModule.assessment && seated && (
+                                  <Link href={`/exodology/paths/${pathId}/assessments/${courseModule.id}`} className="no-min-size mt-3 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-3 transition-colors hover:bg-[var(--muted)]/40 sm:px-4">
+                                    <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full ${passed ? 'bg-teal-500 text-white' : `border ${accent.border} ${accent.text}`}`}>
+                                      {passed ? <CheckCircle2 className="h-4 w-4" /> : <Award className="h-4 w-4" />}
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                      <span className="block text-sm font-medium text-[var(--foreground)]">{courseModule.assessment.title}</span>
+                                      <span className="block text-xs text-[var(--muted-foreground)]">{passed ? 'Passed · counts toward your certificate' : 'Module check · pass at 70% · counts toward your certificate'}</span>
+                                    </span>
+                                    <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)]" />
+                                  </Link>
+                                )}
+
+                                {/* Notebook, discussion and practice */}
+                                <ModuleWorkspace
+                                  pathId={pathId}
+                                  moduleId={courseModule.id}
+                                  moduleTitle={courseModule.title}
+                                  quizHref={courseModule.assessment && seated ? `/exodology/paths/${pathId}/assessments/${courseModule.id}` : undefined}
+                                  initialTab={linkedModule?.id === courseModule.id ? linkedModule.tab : undefined}
+                                />
+
+                                {/* Previous and next module */}
+                                <div className="mt-4 flex items-center justify-between gap-2 text-sm">
+                                  {prevModule ? (
+                                    <button type="button" onClick={() => openModule(prevModule.id)} className="no-min-size inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]">
+                                      <ArrowLeft className="h-4 w-4 flex-none" /> <span className="truncate">{prevModule.title}</span>
+                                    </button>
+                                  ) : <span />}
+                                  {nextModule && (
+                                    <button type="button" onClick={() => openModule(nextModule.id)} className="no-min-size inline-flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1.5 text-right font-medium text-[var(--foreground)] hover:bg-[var(--muted)]/50">
+                                      <span className="truncate">{nextModule.title}</span> <ArrowRight className="h-4 w-4 flex-none" />
+                                    </button>
                                   )}
                                 </div>
-                                <div className="flex-1 min-w-0">
-                                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-                                    Module {path.modules.indexOf(courseModule) + 1} · {courseModule.lessons.length} lessons
-                                  </p>
-                                  <h4 className="text-base font-bold leading-snug text-[var(--foreground)]">{courseModule.title}</h4>
-                                  <p className="text-sm text-[var(--muted-foreground)] truncate">{courseModule.subtitle}</p>
-                                </div>
-                                <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0">
-                                  {/* Progress Ring */}
-                                  {session && <ProgressRing progress={moduleProgress.percentage} />}
-                                  <span className="hidden sm:inline text-sm text-[var(--muted-foreground)]">
-                                    {moduleProgress.completed}/{courseModule.lessons.length}
-                                  </span>
-                                  <ChevronDown className={`w-5 h-5 text-[var(--muted-foreground)] transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
-                                </div>
-                              </button>
-
-                              {/* Module Content */}
-                              <AnimatePresence>
-                                {isExpanded && (
-                                  <motion.div
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="overflow-hidden"
-                                  >
-                                    <div className="p-4 sm:p-5 border-t border-[var(--border)] bg-[var(--muted)]/20">
-                                      <p className="text-sm text-[var(--muted-foreground)] mb-4">
-                                        {courseModule.description}
-                                      </p>
-
-                                      {/* Lessons */}
-                                      <div className="space-y-2">
-                                        {courseModule.lessons.map((lesson, i) => {
-                                          const LessonIcon = getLessonIcon(lesson.type)
-                                          const isLocked = !session || !lesson.available
-                                          const completed = isLessonCompleted(lesson.id)
-                                          const inProgress = isLessonInProgress(lesson.id)
-
-                                          const lessonContent = (
-                                            <div
-                                              className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${
-                                                isLocked
-                                                  ? 'bg-[var(--muted)]/30 border-[var(--border)] cursor-not-allowed opacity-60'
-                                                  : completed
-                                                    ? 'bg-green-500/5 border-green-500/30 hover:border-green-500/50 cursor-pointer group'
-                                                    : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/50 hover:bg-[var(--primary)]/5 cursor-pointer group'
-                                              }`}
-                                            >
-                                              <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                                                isLocked
-                                                  ? 'bg-[var(--muted)]'
-                                                  : completed
-                                                    ? 'bg-gradient-to-br from-green-500 to-emerald-600 shadow-lg'
-                                                    : `bg-gradient-to-br ${path.gradient} shadow-lg group-hover:scale-110`
-                                              }`}>
-                                                {isLocked ? (
-                                                  <Lock className="w-4 h-4 text-[var(--muted-foreground)]" />
-                                                ) : completed ? (
-                                                  <CheckCircle2 className="w-5 h-5 text-white" />
-                                                ) : (
-                                                  <LessonIcon className="w-5 h-5 text-white" />
-                                                )}
-                                              </div>
-                                              <div className="flex-1 min-w-0">
-                                                <div className="flex items-center gap-2">
-                                                  <p className={`text-sm font-bold truncate ${
-                                                    isLocked ? 'text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'
-                                                  }`}>{lesson.title}</p>
-                                                  {completed ? (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-green-500/20 text-green-600">
-                                                      Complete
-                                                    </span>
-                                                  ) : inProgress ? (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-600">
-                                                      In Progress
-                                                    </span>
-                                                  ) : (
-                                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                                                      lesson.type === 'instruction' ? 'bg-blue-500/20 text-blue-600' :
-                                                      lesson.type === 'interactive' ? 'bg-purple-500/20 text-purple-600' :
-                                                      lesson.type === 'reflection' ? 'bg-amber-500/20 text-amber-600' :
-                                                      lesson.type === 'game' ? 'bg-green-500/20 text-green-600' :
-                                                      'bg-red-500/20 text-red-600'
-                                                    }`}>
-                                                      {(lesson.type as string) === 'tool' ? 'tool · in development' : lesson.type}
-                                                    </span>
-                                                  )}
-                                                </div>
-                                                <p className="text-xs text-[var(--muted-foreground)] truncate">{lesson.description}</p>
-                                              </div>
-                                              <div className="flex items-center gap-3 flex-shrink-0">
-                                                <span className="text-xs text-[var(--muted-foreground)] bg-[var(--muted)]/50 px-2 py-1 rounded-full">
-                                                  {lesson.duration}
-                                                </span>
-                                                {!isLocked && (
-                                                  <ChevronRight className={`w-5 h-5 ${completed ? 'text-green-500' : 'text-[var(--primary)]'} group-hover:translate-x-1 transition-transform`} />
-                                                )}
-                                              </div>
-                                            </div>
-                                          )
-
-                                          return isLocked ? (
-                                            <div key={lesson.id}>{lessonContent}</div>
-                                          ) : (
-                                            <Link
-                                              key={lesson.id}
-                                              href={`/exodology/paths/${pathId}/lessons/${lesson.id}`}
-                                            >
-                                              {lessonContent}
-                                            </Link>
-                                          )
-                                        })}
-                                      </div>
-
-                                      {/* Module Assessment */}
-                                      {courseModule.assessment && (
-                                        <Link
-                                          href={session ? `/exodology/paths/${pathId}/assessments/${courseModule.id}` : '#'}
-                                          className={session ? '' : 'pointer-events-none'}
-                                        >
-                                          <div className={`mt-4 p-3 rounded-lg bg-gradient-to-r from-[var(--primary)]/10 to-[var(--accent)]/10 border border-[var(--primary)]/20 transition-all ${
-                                            session ? 'hover:border-[var(--primary)]/50 hover:shadow-md cursor-pointer' : 'opacity-60'
-                                          }`}>
-                                            <div className="flex items-center justify-between">
-                                              <div className="flex items-center gap-2">
-                                                <Award className="w-4 h-4 text-[var(--primary)]" />
-                                                <span className="text-sm font-bold text-[var(--foreground)]">{courseModule.assessment.title}</span>
-                                              </div>
-                                              {session ? (
-                                                <ChevronRight className="w-4 h-4 text-[var(--primary)]" />
-                                              ) : (
-                                                <Lock className="w-4 h-4 text-[var(--muted-foreground)]" />
-                                              )}
-                                            </div>
-                                            <p className="text-xs text-[var(--muted-foreground)] mt-1">{courseModule.assessment.description}</p>
-                                          </div>
-                                        </Link>
-                                      )}
-                                    </div>
-                                  </motion.div>
-                                )}
-                              </AnimatePresence>
-                            </div>
-                          )
-                        })}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              {/* Capstone (for Strategic path) */}
-              {path.capstone && (
-                <section>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 text-[var(--foreground)]">Capstone Project</h2>
-                  <Card className="border-4 border-purple-500/30 bg-gradient-to-br from-purple-500/10 to-indigo-500/10">
-                    <CardContent className="p-6">
-                      <h3 className="text-xl font-black text-[var(--foreground)] mb-2">{path.capstone.title}</h3>
-                      <p className="text-[var(--muted-foreground)] mb-4">{path.capstone.description}</p>
-                      <h4 className="font-bold text-[var(--foreground)] mb-2">Deliverables:</h4>
-                      <ul className="space-y-2">
-                        {path.capstone.deliverables.map((deliverable, i) => (
-                          <li key={i} className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]">
-                            <CheckCircle2 className="w-4 h-4 text-purple-500 flex-shrink-0 mt-0.5" />
-                            {deliverable}
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                </section>
-              )}
-            </div>
-
-            {/* Sidebar */}
-            <div className="min-w-0 space-y-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-4">
-              {/* Sign In / Enroll CTA */}
-              {!session ? (
-                <Card className="border-4 border-[var(--primary)]/50 bg-gradient-to-br from-[var(--primary)]/10 to-[var(--accent)]/10">
-                  <CardContent className="p-6 text-center">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[var(--primary)]/20 flex items-center justify-center">
-                      <Lock className="w-8 h-8 text-[var(--primary)]" />
-                    </div>
-                    <h3 className="text-xl font-black tracking-tight mb-2 text-[var(--foreground)]">Sign In to Learn</h3>
-                    <p className="text-[var(--muted-foreground)] mb-4 text-sm">
-                      Create a free account to access all {totalLessons} lessons and track your progress.
-                    </p>
-                    <Link href="/auth/signin">
-                      <Button className={`w-full font-bold text-lg py-6 bg-gradient-to-r ${path.gradient}`}>
-                        Sign In to Start <ChevronRight className="w-5 h-5 ml-2" />
-                      </Button>
-                    </Link>
-                    <p className="text-xs text-[var(--muted-foreground)] mt-3">
-                      Don't have an account?{' '}
-                      <Link href="/auth/signup" className="text-[var(--primary)] font-bold hover:underline">
-                        Register free
-                      </Link>
-                    </p>
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card className={`border-2 ${accent.border} bg-[var(--card)]`}>
-                  <CardContent className="p-6 text-center">
-                    <div className="text-5xl mb-4">{path.heroEmoji}</div>
-                    <h3 className="text-xl font-black mb-2 text-[var(--foreground)]">
-                      {hasProgress ? 'Continue Learning' : 'Start This Path'}
-                    </h3>
-
-                    {/* Progress Stats */}
-                    {hasProgress ? (
-                      <div className="mb-4">
-                        <div className="flex justify-between text-sm mb-2">
-                          <span className="text-[var(--muted-foreground)]">Progress</span>
-                          <span className="font-bold text-[var(--foreground)]">
-                            {completedCount}/{totalLessons} lessons
-                          </span>
-                        </div>
-                        <div className="w-full h-3 bg-[var(--muted)] rounded-full overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${(completedCount / totalLessons) * 100}%` }}
-                            transition={{ duration: 0.5 }}
-                            className={`h-full bg-gradient-to-r ${path.gradient}`}
-                          />
-                        </div>
-                        <p className="text-xs text-[var(--muted-foreground)] mt-2">
-                          {Math.round((completedCount / totalLessons) * 100)}% complete
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-[var(--muted-foreground)] mb-4">
-                        {totalModules} modules • {totalLessons} lessons
-                      </p>
-                    )}
-
-                    <Link href={`/exodology/paths/${pathId}/lessons/${hasProgress ? getNextLesson() : (path.modules[0]?.lessons[0]?.id || 'f-m1-l1')}`}>
-                      <Button className={`w-full font-bold text-lg py-6 bg-gradient-to-r ${path.gradient}`}>
-                        {hasProgress ? 'Continue' : 'Begin Learning'} <ChevronRight className="w-5 h-5 ml-2" />
-                      </Button>
-                    </Link>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Certification */}
-              <Card className="border-2 border-[var(--border)]">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-black mb-4 text-[var(--foreground)] flex items-center gap-2">
-                    <Award className={`w-6 h-6 ${accent.icon}`} />
-                    Certificate
-                  </h3>
-                  <p className="font-bold text-[var(--foreground)] mb-2">{path.certification.name}</p>
-                  <p className="text-sm text-[var(--muted-foreground)] mb-4">{path.certification.description}</p>
-                  <h4 className="text-sm font-bold text-[var(--foreground)] mb-2">Requirements:</h4>
-                  <ul className="space-y-2">
-                    {path.certification.requirements.map((req, i) => (
-                      <li key={i} className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]">
-                        <CheckCircle2 className={`w-4 h-4 flex-shrink-0 mt-0.5 ${accent.icon}`} />
-                        {req}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-
-              {/* Trinity Progress */}
-              <Card className="border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-purple-500/5">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-black mb-4 text-[var(--foreground)] flex items-center gap-2">
-                    <GitBranch className="w-5 h-5 text-amber-500" />
-                    Exodology Trinity
-                  </h3>
-                  <div className="space-y-3">
-                    <div className={`flex items-center gap-3 p-2 rounded-lg ${pathId === 'foundations' ? 'bg-amber-500/20 border border-amber-500/30' : 'opacity-60'}`}>
-                      <Compass className="w-5 h-5 text-amber-500" />
-                      <span className="text-sm font-medium text-[var(--foreground)]">Foundations</span>
-                      {pathId === 'foundations' && <span className="ml-auto text-xs text-amber-500 font-bold">CURRENT</span>}
-                    </div>
-                    <div className={`flex items-center gap-3 p-2 rounded-lg ${pathId === 'applied' ? 'bg-teal-500/20 border border-teal-500/30' : 'opacity-60'}`}>
-                      <Map className="w-5 h-5 text-teal-500" />
-                      <span className="text-sm font-medium text-[var(--foreground)]">Applied</span>
-                      {pathId === 'applied' && <span className="ml-auto text-xs text-teal-500 font-bold">CURRENT</span>}
-                    </div>
-                    <div className={`flex items-center gap-3 p-2 rounded-lg ${pathId === 'strategic' ? 'bg-purple-500/20 border border-purple-500/30' : 'opacity-60'}`}>
-                      <Target className="w-5 h-5 text-purple-500" />
-                      <span className="text-sm font-medium text-[var(--foreground)]">Strategic</span>
-                      {pathId === 'strategic' && <span className="ml-auto text-xs text-purple-500 font-bold">CURRENT</span>}
+                              </div>
+                            )}
+                          </div>
+                        )
+                      })}
                     </div>
                   </div>
-                  <p className="text-xs text-[var(--muted-foreground)] mt-4 text-center">
-                    Complete all three to get the Master Exodologist certificate
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Capstone */}
+            {path.capstone && (
+              <section id="capstone" className={`scroll-mt-24 ${glass} p-5 sm:p-6`}>
+                <p className={`mb-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${accent.text}`}>Capstone</p>
+                <h2 className="mb-2 text-xl font-semibold text-[var(--foreground)]">{path.capstone.title}</h2>
+                <p className="mb-4 text-sm leading-relaxed text-[var(--muted-foreground)]">{path.capstone.description}</p>
+                <ul className="space-y-2">
+                  {path.capstone.deliverables.map((deliverable, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--foreground)]/90">
+                      <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-shrink-0 ${accent.icon}`} /> {deliverable}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Overview */}
+            <section id="overview" className="scroll-mt-24">
+              <h2 className="mb-3 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">Overview</h2>
+              <p className="mb-4 leading-relaxed text-[var(--muted-foreground)]">{path.overview}</p>
+              <blockquote className={`rounded-2xl border-l-4 ${accent.border} ${accent.soft} p-5`}>
+                <p className="font-body-serif italic leading-relaxed text-[var(--foreground)]">{path.philosophy}</p>
+              </blockquote>
+              {course && (
+                <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {[
+                    ['Course', `${course.code}: ${course.title}`],
+                    ['Level', `${course.level} (${course.pillar})`],
+                    ['Prerequisite', course.prerequisite],
+                    ['Study time', pathId === 'mastery' ? `${studyHours} of lessons over ${path.duration}, plus weekly team fieldwork` : `${studyHours} over ${path.duration}`],
+                    ['Assessment', pathId === 'mastery' ? 'Weekly updates, a midpoint report, a stewardship proposal and a public showcase' : 'A knowledge check for every module (pass at 70%)'],
+                    ['Certificate', course.credential],
+                  ].map(([label, value]) => (
+                    <div key={label} className={`${glass} p-4`}>
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">{label}</dt>
+                      <dd className="mt-1 text-sm font-medium text-[var(--foreground)]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <p className="mt-3 text-xs text-[var(--muted-foreground)]">{CREDIT_NOTE}</p>
+            </section>
+
+            {/* Outcomes */}
+            <section id="outcomes" className="scroll-mt-24">
+              <h2 className="mb-1 text-xl font-semibold tracking-tight text-[var(--foreground)] sm:text-2xl">Outcomes</h2>
+              <p className="mb-4 text-sm text-[var(--muted-foreground)]">By the end of {course ? course.code : 'this course'}, you will be able to:</p>
+              <ul className={`${glass} divide-y divide-[var(--border)]`}>
+                {(course?.outcomes ?? path.whatYoullLearn).map((item, i) => (
+                  <li key={i} className="flex items-start gap-3 px-4 py-3 text-sm text-[var(--foreground)]/90">
+                    <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-shrink-0 ${accent.icon}`} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* Certificate, and where this course sits among the four */}
+            <section id="certificate" className="scroll-mt-24 grid gap-4 md:grid-cols-2">
+              <div className={`${glass} p-5`}>
+                <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">
+                  <Award className={`h-5 w-5 ${accent.icon}`} /> {pathId === 'mastery' ? 'Credential' : 'Certificate'}
+                </h2>
+                <p className="mb-1 text-sm font-semibold text-[var(--foreground)]">{path.certification.name}</p>
+                <p className="mb-3 text-sm text-[var(--muted-foreground)]">{path.certification.description}</p>
+                <ul className="space-y-1.5">
+                  {path.certification.requirements.map((req, i) => (
+                    <li key={i} className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]">
+                      <CheckCircle2 className={`mt-0.5 h-4 w-4 flex-shrink-0 ${accent.icon}`} /> {req}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/exodology/certifications" className="no-min-size mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--foreground)] hover:underline">
+                  Your certificates <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+              <div className={`${glass} p-5`}>
+                <h2 className="mb-3 flex items-center gap-2 text-lg font-semibold text-[var(--foreground)]">
+                  <GitBranch className="h-5 w-5 text-[var(--muted-foreground)]" /> The four courses
+                </h2>
+                <ol className="space-y-1">
+                  {[
+                    { id: 'foundations', code: 'EXO 101', name: 'Foundations', Icon: Compass, ink: 'text-amber-500' },
+                    { id: 'applied', code: 'EXO 201', name: 'Applied', Icon: Map, ink: 'text-teal-500' },
+                    { id: 'strategic', code: 'EXO 301', name: 'Strategic', Icon: Target, ink: 'text-purple-500' },
+                    { id: 'mastery', code: 'EXO 401', name: 'Mastery', Icon: GraduationCap, ink: 'text-blue-500' },
+                  ].map((c) => (
+                    <li key={c.id}>
+                      <Link href={`/exodology/paths/${c.id}`} aria-current={c.id === pathId ? 'page' : undefined} className={`no-min-size flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${c.id === pathId ? 'bg-[var(--muted)]/60' : 'hover:bg-[var(--muted)]/40'}`}>
+                        <c.Icon className={`h-4 w-4 ${c.ink}`} />
+                        <span className="text-sm text-[var(--foreground)]"><span className="tabular-nums text-[var(--muted-foreground)]">{c.code}</span> {c.name}</span>
+                        {c.id === pathId && <span className="ml-auto text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">You are here</span>}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-3 text-xs text-[var(--muted-foreground)]">The three course certificates earn Master Exodologist, and EXO 401 is its capstone.</p>
+              </div>
+            </section>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )

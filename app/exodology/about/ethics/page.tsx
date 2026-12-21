@@ -5,6 +5,8 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, Users, Shield, Scale, AlertTriangle, Heart, Eye, GraduationCap, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
 import { exodologyEthics } from '@/data/exodology-founding'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const principleIcons = [
   Eye,       // Informed Engagement
@@ -18,26 +20,28 @@ const principleIcons = [
 
 export default function EthicsPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Ethics guidelines" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-rose-600 via-pink-600 to-purple-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-600 to-purple-700 text-white flex items-center justify-center">
                 <Users className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">{exodologyEthics.title}</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">{exodologyEthics.title}</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyEthics.subtitle}
                 </p>
               </div>
@@ -64,7 +68,7 @@ export default function EthicsPage() {
           </motion.div>
 
           {/* Principles */}
-          <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Core Ethical Principles</h2>
+          <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Core Ethical Principles</h2>
           <div className="space-y-6 mb-12">
             {exodologyEthics.principles.map((principle, i) => {
               const Icon = principleIcons[i] || Shield
@@ -168,7 +172,7 @@ export default function EthicsPage() {
                 <Link href={item.href}>
                   <Card className="border border-[var(--border)] hover:border-rose-500/50 transition-all cursor-pointer h-full">
                     <CardContent className="p-4">
-                      <h3 className="font-bold text-[var(--foreground)]">{item.title}</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)]">{item.title}</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">{item.desc}</p>
                     </CardContent>
                   </Card>

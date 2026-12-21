@@ -2,7 +2,7 @@ import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import Link from 'next/link'
 import { Fragment } from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
-import { ArrowRight, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
+import { ArrowRight, ChevronDown, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
 import { ChangeLog, Decisions } from '@/components/projects/transparency/Transparency'
@@ -143,7 +143,8 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     {/* Prototype order: cover, then mission and goal, then the walkthrough */}
     {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl !max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
-    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
+    {/* Prototype: room between the dark tour and the survey bar (Stef, Dec 21). */}
+    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
       {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
       <div className="min-w-0 space-y-5 sm:space-y-8">
       {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
@@ -190,12 +191,26 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           </a></li>)}
         </ul>
       </section>}
-      {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} />}
+      {previews.length > 0 && <FilePreviews slug={project.slug} items={previews} compact={showWalkthrough} />}
       <ChangeLog projectId={project.id} />
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className="border-t border-[var(--init-line)] pt-5">
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          {/* Prototype (Stef, Dec 21): a short list of titles; tap one to read it. */}
+          {showWalkthrough ? <div className="divide-y divide-[var(--init-line)] rounded-2xl border border-[var(--init-line)]">
+            {project.updates.map(u => <details key={u.id} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0"><span className="block font-semibold text-[var(--init-ink)]">{u.title || 'Update'}</span><span className="block text-xs text-[var(--init-mut)]">{new Date(u.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span></span>
+                <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-[var(--init-mut)] transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="space-y-2 border-t border-[var(--init-line)] px-4 py-3 [overflow-wrap:anywhere]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {u.image && <img src={u.image} alt="" className="max-h-56 w-full rounded-xl object-cover" loading="lazy" />}
+                <p className="whitespace-pre-wrap text-sm leading-6">{u.excerpt}</p>
+                <p className="text-xs text-[var(--init-mut)]">{u.author ? `${u.author} · ` : ''}{u.likes} likes · {u.comments} comments</p>
+              </div>
+            </details>)}
+          </div> : <ul className="grid gap-3 sm:grid-cols-2">
             {project.updates.map(u => (
               <li key={u.id} className="min-w-0 space-y-2 [overflow-wrap:anywhere] rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -207,7 +222,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
                 </p>
               </li>
             ))}
-          </ul>
+          </ul>}
           <SignInLink callbackUrl={path} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">Sign in to like, comment, and follow <ArrowRight size={16} /></SignInLink>
         </section>
       )}
@@ -229,13 +244,13 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
 
 
 /** Read only previews of the team's files, grouped as the organizer listed them. */
-export function FilePreviews({ slug, items }: { slug: string; items: PreviewItem[] }) {
+export function FilePreviews({ slug, items, compact = false }: { slug: string; items: PreviewItem[]; compact?: boolean }) {
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
   return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" {...initiativeThemeProps(slug)}>
     <h2 className="flex items-center gap-2"><Eye size={22} aria-hidden="true" /> Files you can preview</h2>
     <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] sm:text-base sm:leading-7">Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
-    <FilePreviewList slug={slug} groups={Object.entries(groups).map(([group, list]) => [group, list.map(({ id, title, summary, current }) => ({ id, title, summary, current }))])} />
+    <FilePreviewList slug={slug} compact={compact} groups={Object.entries(groups).map(([group, list]) => [group, list.map(({ id, title, summary, current }) => ({ id, title, summary, current }))])} />
   </section>
 }
