@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { bibliographyEntries, readingLists, bibliographyTopics, BibliographyEntry, ReadingList } from '@/data/exodology-bibliography'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const typeIcons: Record<string, React.ElementType> = {
   book: Book,
@@ -42,26 +44,28 @@ export default function BibliographyPage() {
   const levels = ['foundational', 'intermediate', 'advanced']
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Bibliography" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-teal-600 via-cyan-600 to-emerald-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Bibliography</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Bibliography</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   Published books and papers from older fields that the Exodology courses draw on
                 </p>
               </div>
@@ -69,17 +73,17 @@ export default function BibliographyPage() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{bibliographyEntries.length}</div>
-                <div className="text-sm text-white/70">Bibliography Entries</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{bibliographyEntries.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Bibliography Entries</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{readingLists.length}</div>
-                <div className="text-sm text-white/70">Reading Lists</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{readingLists.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Reading Lists</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{Object.keys(bibliographyTopics).length}</div>
-                <div className="text-sm text-white/70">Topic Areas</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{Object.keys(bibliographyTopics).length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Topic Areas</div>
               </div>
             </div>
           </div>
@@ -257,7 +261,7 @@ export default function BibliographyPage() {
 
           {/* Topic Guide */}
           <section className="mt-16">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Topic Areas</h2>
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Topic Areas</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Object.entries(bibliographyTopics).map(([key, topic]) => {
                 const count = bibliographyEntries.filter(e => e.topics.includes(key)).length
@@ -268,7 +272,7 @@ export default function BibliographyPage() {
                     className="p-4 rounded-xl border border-[var(--border)] text-left hover:border-teal-500/50 transition-all"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-bold text-[var(--foreground)]">{topic.name}</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)]">{topic.name}</h3>
                       <span className="text-sm text-teal-600 font-medium">{count}</span>
                     </div>
                     <p className="text-sm text-[var(--muted-foreground)]">{topic.description}</p>
@@ -331,7 +335,7 @@ function EntryCard({ entry, expanded, onToggle, compact }: {
               </span>
               <span className="text-xs text-[var(--muted-foreground)] capitalize">{entry.type}</span>
             </div>
-            <h3 className="font-bold text-[var(--foreground)] mb-1">{entry.title}</h3>
+            <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{entry.title}</h3>
             <p className="text-sm text-[var(--muted-foreground)]">
               {entry.authors.join(', ')} ({entry.year})
             </p>

@@ -100,7 +100,7 @@ Alignment can also fail. National targets can be announced without local deliver
       },
       {
         author: 'Barrett, Scott',
-        title: 'Environment and Statecraft: The Strategy of Environmental Treaty Making',
+        title: 'Environment and Statecraft: The Strategy of Environmental Treaty-Making',
         year: 2003,
         publisher: 'Oxford University Press',
         relevance: 'Analysis of why international environmental agreements succeed or fail, including the Montreal Protocol and climate treaties.',

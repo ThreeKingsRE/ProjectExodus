@@ -13,7 +13,8 @@ interface Leaf {
 
 export function DecorativeBranches() {
   const pathname = usePathname()
-  const isHeroPage = pathname === '/'
+  // The homepage and the Exodology page draw their own art, so no branches there
+  const isHeroPage = pathname === '/' || pathname === '/exodology'
   const [leaves, setLeaves] = useState<Leaf[]>([])
 
   useEffect(() => {

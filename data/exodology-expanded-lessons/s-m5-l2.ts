@@ -100,7 +100,7 @@ Self care is not a luxury added to stewardship; it is a condition for doing the 
     references: [
       {
         author: 'Kaner, Sam, et al.',
-        title: "Facilitator's Guide to Participatory Decision Making",
+        title: "Facilitator's Guide to Participatory Decision-Making",
         year: 1996,
         publisher: 'New Society Publishers',
         relevance: 'Widely used practical guide to facilitating group discussion and decisions, including how groups move through disagreement.',

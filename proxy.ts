@@ -30,5 +30,11 @@ export const config = {
     '/api/fishbowl/:path*',
     '/api/forum/:path*',
     '/network/:path*',    // Protect social networking features
+    // Exodology: the landing and campus tour stay public as the front door; the courses,
+    // lessons, quizzes, the sample lesson and the learner dashboard need an account
+    '/exodology/paths/:path*',
+    '/exodology/preview',
+    '/exodology/dashboard',
+    '/exodology/reviews',
   ],
 }

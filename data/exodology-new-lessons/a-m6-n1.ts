@@ -115,7 +115,7 @@ Hirschman's analysis of decline is useful here: when members leave quietly or st
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High Risk Technologies',
+        title: 'Normal Accidents: Living with High-Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Shows how failures in complex, tightly connected systems arise from unexpected interactions, supporting a realistic view of how alternatives fail.',

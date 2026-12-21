@@ -100,7 +100,7 @@ The honest picture is that alternative economies have improved many people's liv
       },
       {
         author: 'Cahn, Edgar S.',
-        title: 'No More Throw Away People: The Co Production Imperative',
+        title: 'No More Throw-Away People: The Co-Production Imperative',
         year: 2000,
         publisher: 'Essential Books',
         relevance: 'The founder of modern time banking explains how time credits value work that markets ignore.',

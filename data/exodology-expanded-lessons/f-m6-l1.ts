@@ -110,7 +110,7 @@ The following lessons examine what happens when these dependencies fail, and the
       },
       {
         author: 'Pearce, Fred',
-        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty First Century',
+        title: 'When the Rivers Run Dry: Water, the Defining Crisis of the Twenty-First Century',
         year: 2006,
         publisher: 'Beacon Press',
         relevance: 'Documents river depletion and groundwater overpumping worldwide, illustrating source and climate dependencies.',

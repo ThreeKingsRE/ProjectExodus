@@ -9,6 +9,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { glossaryTerms, glossaryCategories, GlossaryTerm } from '@/data/exodology-glossary'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const categoryIcons: Record<string, React.ElementType> = {
   'core': BookOpen,
@@ -78,26 +80,21 @@ export default function GlossaryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Glossary" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-700 text-white flex items-center justify-center">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Glossary</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Glossary</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   Terms used in the Exodology courses
                 </p>
               </div>
@@ -105,17 +102,17 @@ export default function GlossaryPage() {
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{glossaryTerms.length}</div>
-                <div className="text-sm text-white/70">Terms</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{glossaryTerms.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Terms</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{Object.keys(glossaryCategories).length}</div>
-                <div className="text-sm text-white/70">Categories</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{Object.keys(glossaryCategories).length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Categories</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">3</div>
-                <div className="text-sm text-white/70">Levels</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">3</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Levels</div>
               </div>
             </div>
           </div>
@@ -142,7 +139,7 @@ export default function GlossaryPage() {
               {/* Alphabet Index */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Jump to</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Jump to</h3>
                   <div className="flex flex-wrap gap-1">
                     {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => {
                       const hasTerms = groupedTerms[letter]?.length > 0
@@ -168,7 +165,7 @@ export default function GlossaryPage() {
               {/* Categories */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Categories</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Categories</h3>
                   <div className="space-y-1">
                     <button
                       onClick={() => setSelectedCategory(null)}
@@ -204,7 +201,7 @@ export default function GlossaryPage() {
               {/* Levels */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Complexity Level</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Complexity Level</h3>
                   <div className="space-y-2">
                     {['foundational', 'intermediate', 'advanced'].map(level => (
                       <button
@@ -251,7 +248,7 @@ export default function GlossaryPage() {
                   {alphabet.map(letter => (
                     <div key={letter} id={`letter-${letter}`}>
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-black text-lg">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-semibold text-lg">
                           {letter}
                         </div>
                         <div className="flex-1 h-px bg-[var(--border)]" />
@@ -280,7 +277,7 @@ export default function GlossaryPage() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                                        <h3 className="font-bold text-[var(--foreground)]">{term.term}</h3>
+                                        <h3 className="text-base font-bold text-[var(--foreground)]">{term.term}</h3>
                                         <span className={`text-xs px-2 py-0.5 rounded border ${levelColors[term.level]}`}>
                                           {term.level}
                                         </span>
@@ -380,7 +377,7 @@ export default function GlossaryPage() {
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-8 text-center">
                     <Search className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
-                    <h3 className="font-bold text-[var(--foreground)] mb-2">No terms found</h3>
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-2">No terms found</h3>
                     <p className="text-sm text-[var(--muted-foreground)]">
                       Try adjusting your search or filters.
                     </p>

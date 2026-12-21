@@ -10,21 +10,23 @@ import {
   Lightbulb, Zap, Globe, Users, GraduationCap
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const guideSteps = [
   {
     id: 'welcome',
     title: 'Welcome to Exodology',
-    subtitle: 'The Study of Ethical Exit',
-    content: 'Exodology is the study and practice of designing ethical exits from systems that no longer serve people or the planet. While sustainability focuses on improving existing systems, Exodology asks when leaving is the right response, how to leave well, and what to build so that leaving is possible.',
+    subtitle: 'Architecture, entrepreneurship, philanthropy and people',
+    content: 'Exodology is the study and practice of leaving systems that no longer serve people or the planet, and building better ones with the people they are for. It blends architecture, entrepreneurship, philanthropy and people. While sustainability focuses on improving existing systems, Exodology asks when leaving is the right response, how to leave well, and what to build so that leaving is possible. We design with people, not for them, and we do it in the open. It is learned by doing: the courses use real plans, like the Riverknoll Renewal housing proposal, as worked examples.',
     visual: 'intro',
     icon: Compass
   },
   {
     id: 'trinity',
     title: 'The Exodology Trinity',
-    subtitle: 'Three ideas, three courses',
-    content: 'The courses are built around three ideas: Literacy (why systems fail), Application (building alternatives), and Stewardship (leading transitions). Each course covers one.',
+    subtitle: 'Understand, build, lead',
+    content: 'Four courses are open: Literacy (who a system serves and why it fails), Application (designing and building the alternative), Stewardship (paying for it and leading the change) and Mastery (EXO 401), a capstone where your team leads a real project with the people it serves and presents it in public.',
     visual: 'trinity',
     icon: Award
   },
@@ -73,16 +75,12 @@ export default function GuidePage() {
   const progress = ((currentStep + 1) / guideSteps.length) * 100
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="exo-classroom min-h-screen flex flex-col" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Quick guide" />
       {/* Header */}
-      <header className="p-4 flex items-center justify-between">
-        <Link
-          href="/exodology"
-          className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back
-        </Link>
+      <header className="container mx-auto flex max-w-4xl items-center justify-between px-4 pt-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Quick guide · {currentStep + 1} of {guideSteps.length}</p>
         <Link
           href="/exodology/start"
           className="text-sm text-[var(--primary)] font-medium hover:underline"
@@ -97,11 +95,13 @@ export default function GuidePage() {
           <button
             key={i}
             onClick={() => setCurrentStep(i)}
+            aria-label={`Step ${i + 1}`}
+            aria-current={i === currentStep ? 'step' : undefined}
             className={`w-2.5 h-2.5 rounded-full transition-all ${
               i === currentStep
                 ? 'w-8 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500'
                 : i < currentStep
-                ? 'bg-[var(--primary)]'
+                ? 'bg-[var(--foreground)]/40'
                 : 'bg-[var(--muted)]'
             }`}
           />
@@ -118,7 +118,7 @@ export default function GuidePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="text-center"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/85 px-5 py-10 text-center sm:px-10"
             >
               {/* Visual */}
               <div className="mb-8">
@@ -135,7 +135,7 @@ export default function GuidePage() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] mb-2">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] mb-2">
                   {step.title}
                 </h1>
                 <p className="text-lg text-[var(--muted-foreground)] mb-4">
@@ -155,7 +155,7 @@ export default function GuidePage() {
                   className="mt-8 flex flex-col sm:flex-row gap-3 justify-center"
                 >
                   <Link href="/exodology/start">
-                    <Button size="lg" className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 text-white border-0 px-8">
+                    <Button size="lg" className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0 px-8">
                       Find My Path
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -205,7 +205,7 @@ function IntroVisual() {
       animate={{ scale: 1, opacity: 1 }}
       className="relative w-40 h-40 mx-auto"
     >
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 animate-pulse opacity-20" />
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 opacity-20" />
       <div className="absolute inset-2 rounded-2xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center">
         <Compass className="w-16 h-16 text-white" />
       </div>
@@ -307,7 +307,7 @@ function CTAVisual() {
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        className="absolute inset-0 rounded-full border-4 border-dashed border-[var(--primary)]/30"
+        className="absolute inset-0 rounded-full border border-dashed border-[var(--primary)]/30"
       />
       <div className="absolute inset-4 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center">
         <GraduationCap className="w-12 h-12 text-white" />

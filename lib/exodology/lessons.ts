@@ -16,7 +16,7 @@ const ORIGINAL: Record<string, AnyLesson> = {
   ...(EXPANDED_EXODOLOGY_LESSONS as unknown as Record<string, AnyLesson>),
 }
 
-const PATH_PREFIX: Record<string, string> = { foundations: 'f-', applied: 'a-', strategic: 's-' }
+const PATH_PREFIX: Record<string, string> = { foundations: 'f-', applied: 'a-', strategic: 's-', mastery: 'm-' }
 
 /** Lesson content by id, from the original data or the new lessons. */
 export function getExodologyLesson(pathId: string, lessonId: string): AnyLesson | undefined {

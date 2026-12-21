@@ -12,7 +12,8 @@
  *   tool     — an interactive tool from the outline that will be built later;
  *              listed as "in development", not openable yet
  *
- * Foundations already matched its outline and is not listed here.
+ * Foundations already matched its outline and is not listed here. Mastery
+ * (EXO 401) is made only of new lessons.
  */
 
 export type MergedEntry =
@@ -176,6 +177,41 @@ export const MERGED_MODULE_LESSONS: Record<string, MergedEntry[]> = {
     e('s-m10-l2'),
     n('s-m10-n1', 'Final Presentation Preparation', 'Presenting your strategic exit plan clearly and honestly.'),
     e('s-m10-l3'),
+  ],
+  // ---------------- MASTERY (EXO 401) ----------------
+  'm-m1': [
+    n('m-m1-n1', 'How EXO 401 Works', 'How the capstone runs: a real project in public, a team and coach, residents as design partners, and the weekly rhythm.', 'instruction', '25 min'),
+    n('m-m1-n2', 'Choose Your Project', 'Pick a real, wanted project small enough to move in one semester.', 'interactive', '30 min'),
+    n('m-m1-n3', 'Write Your Team Contract', 'Agree how your team decides, splits work, talks and handles problems.', 'interactive', '20 min'),
+  ],
+  'm-m2': [
+    n('m-m2-n1', 'Research, Not Advocacy', 'Turn what you care about into questions evidence can answer.', 'instruction', '25 min'),
+    n('m-m2-n2', 'Write Your Learning Plan', 'List the beliefs your project rests on and plan how to test the riskiest ones.', 'interactive', '30 min'),
+  ],
+  'm-m3': [
+    n('m-m3-n1', 'Interviews, Surveys and Research Ethics', 'Talk to people well, with consent and care.', 'instruction', '30 min'),
+    n('m-m3-n2', 'Keep a Contact Sheet and Tally', 'Record who you heard, what they agreed to and what they said.', 'interactive', '25 min'),
+  ],
+  'm-m4': [
+    n('m-m4-n1', 'Evidence, Claims and Citations', 'Find good sources, tell evidence from claims, and cite so anyone can check.', 'instruction', '25 min'),
+    n('m-m4-n2', 'Write a Weekly Update', 'The short, honest report you send your coach every week.', 'interactive', '20 min'),
+  ],
+  'm-m5': [
+    n('m-m5-n1', 'Midpoint Report', 'Which beliefs held up, which did not, and what changed.', 'interactive', '40 min'),
+    n('m-m5-n2', 'Reflection: What Changed Your Mind', 'Look back on how the first half changed you.', 'reflection', '15 min'),
+  ],
+  'm-m6': [
+    n('m-m6-n1', 'Designing Together', 'Run design sessions where residents make real choices.', 'instruction', '25 min'),
+    n('m-m6-n2', 'Plan and Run a Design Session', 'Prepare options, run the session and close the loop.', 'interactive', '35 min'),
+  ],
+  'm-m7': [
+    n('m-m7-n1', 'What a Stewardship Proposal Holds', 'The need, people, design, budget, governance and risks.', 'instruction', '25 min'),
+    n('m-m7-n2', 'Build Your Stewardship Proposal', 'Write the proposal piece by piece and check it against the rubric.', 'interactive', '60 min'),
+  ],
+  'm-m8': [
+    n('m-m8-n1', 'The Community Showcase', 'Present the work in public, together with residents.', 'instruction', '20 min'),
+    n('m-m8-n2', 'Final Paper and Portfolio', 'Write the record of the semester and publish a portfolio that respects consent.', 'interactive', '45 min'),
+    n('m-m8-n3', 'Reflection: Your Exodology Model', 'Write your own statement of Exodology practice.', 'reflection', '20 min'),
   ],
 }
 

@@ -138,7 +138,7 @@ These claims describe what managed exit **aims** to do. Whether it succeeds depe
       },
       {
         author: "Perrow, Charles",
-        title: "Normal Accidents: Living with High Risk Technologies",
+        title: "Normal Accidents: Living with High-Risk Technologies",
         year: 1984,
         publisher: "Basic Books",
         relevance: "Explains how tight coupling and interactive complexity make serious failures in technological systems hard to prevent.",

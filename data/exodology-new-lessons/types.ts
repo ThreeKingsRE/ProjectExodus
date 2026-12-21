@@ -25,7 +25,7 @@ export interface NewExodologyLesson {
     keyTakeaways?: string[]
     /** interactive lessons (guided exercises) */
     gameType?: 'guided-exercise'
-    steps?: { instruction: string; prompt: string; example?: string; guidance?: string; tip?: string }[]
+    steps?: { instruction: string; prompt: string; example?: string; guidance?: string; tip?: string; options?: string[] }[]
     completionRequirement?: string
     /** optional self-assessment rubric (capstones) */
     rubric?: { criterion: string; developing: string; proficient: string; exemplary: string }[]
