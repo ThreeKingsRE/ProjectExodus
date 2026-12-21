@@ -23,8 +23,8 @@ import {
 /** A target on the page: an ellipse in the picture's pixels */
 type Ring = [cx: number, cy: number, rx: number, ry: number]
 
-/** One numbered label, the ring it points at, and where the label sits (top left, picture pixels) */
-type Mark = { ring: Ring; at: [x: number, y: number]; width?: number; lines?: number }
+/** One numbered label, the ring it points at, and where the label sits (top left, picture pixels); text swaps in shorter words for this view */
+type Mark = { ring: Ring; at: [x: number, y: number]; width?: number; lines?: number; text?: string }
 
 type View = {
   w: number
@@ -76,118 +76,120 @@ const PHONE = { w: 488, h: 860 }
 const stops: Stop[] = [
   {
     chapter: 'Start here', icon: HelpCircle, lead: 'No answer key.', accent: 'You become the answer.',
-    labels: ['A real question', 'Your answer, no key', 'Five short steps'],
+    labels: ['It starts with a real question', 'You answer it from your own life', 'Then see why systems resist change'],
     href: '/exodology/preview', linkLabel: 'Try a sample lesson', hex: '#d97706', deep: '#b45309',
     page: 'lesson', path: '/exodology/preview', alt: 'The Exodology sample lesson page, opening on the question What is a System? with a reflection prompt',
     desk: { ...DESK, title: [740, 196, 500], marks: [
       { ring: [380, 322, 326, 46], at: [60, 222] },
-      { ring: [150, 602, 118, 36], at: [60, 742] },
-      { ring: [400, 185, 394, 20], at: [850, 150] },
+      { ring: [355, 628, 312, 36], at: [60, 742] },
+      { ring: [400, 185, 394, 20], at: [840, 140] },
     ] },
     phone: { ...PHONE, title: [24, 372, 440], marks: [
-      { ring: [150, 274, 140, 30], at: [282, 254] },
-      { ring: [240, 725, 226, 52], at: [60, 600] },
-      { ring: [102, 203, 92, 22], at: [212, 182] },
+      { ring: [178, 274, 112, 26], at: [200, 318] },
+      { ring: [244, 725, 226, 52], at: [180, 600] },
+      { ring: [102, 203, 92, 22], at: [176, 116] },
     ] },
   },
   {
     chapter: 'You learn your way', icon: Clock, lead: 'Class starts', accent: 'when you do.',
-    labels: ['A guide, not a deadline', 'Finish, earn a certificate'],
+    labels: ['Six weeks is a guide, not a deadline', 'Small lessons that fit your day', 'Finish, and the certificate is yours'],
     href: '/exodology/start', linkLabel: 'Find my path', hex: '#0d9488', deep: '#0f766e',
     page: 'course', path: '/exodology/paths/foundations', alt: 'The EXO 101 Foundations of Exodology course page: 6 weeks, about 17 hours, 11 modules, 49 lessons and a certificate of completion',
     desk: { ...DESK, title: [860, 326, 390], marks: [
-      { ring: [185, 478, 136, 24], at: [70, 560] },
-      { ring: [742, 478, 116, 24], at: [620, 560] },
+      { ring: [199, 478, 145, 22], at: [40, 548] },
+      { ring: [483, 478, 140, 22], at: [330, 612] },
+      { ring: [742, 478, 116, 22], at: [640, 548] },
     ] },
     phone: { ...PHONE, title: [24, 78, 440], marks: [
-      { ring: [140, 496, 136, 22], at: [16, 650] },
-      { ring: [267, 538, 114, 21], at: [180, 590] },
+      { ring: [152, 495, 140, 20], at: [16, 408], width: 250 },
+      { ring: [361, 495, 64, 18], at: [276, 408], width: 200 },
+      { ring: [267, 538, 114, 20], at: [150, 580] },
     ] },
   },
   {
     chapter: 'Digital Scroll', icon: Globe, lead: 'Study with the world,', accent: 'not just your class.',
-    labels: ['Read at your level', 'Share notes at your level', 'Talk, translate, team up'],
+    labels: ['Read it at your level, Elementary to PhD', 'Share your notes with others at your level', 'Then meet everyone reading this page'],
     href: '/learn', linkLabel: 'Open the library', hex: '#9333ea', deep: '#7e22ce',
     page: 'scroll', path: '/learn/topics/green-building', alt: 'A book open in the Digital Scroll, with the reading level, notes you can share, and a button for the learners in this chapter',
     desk: { ...DESK, title: [40, 470, 520], marks: [
-      { ring: [952, 44, 68, 22], at: [630, 26] },
-      { ring: [779, 244, 24, 18], at: [820, 320] },
-      { ring: [948, 738, 124, 20], at: [830, 640] },
+      { ring: [952, 44, 68, 22], at: [520, 26] },
+      { ring: [717, 244, 66, 16], at: [800, 300] },
+      { ring: [948, 738, 124, 20], at: [820, 650] },
     ] },
     phone: { ...PHONE, title: [24, 420, 440], marks: [
-      { ring: [245, 30, 60, 22], at: [16, 62] },
-      { ring: [173, 264, 22, 16], at: [190, 300] },
-      { ring: [258, 765, 112, 20], at: [110, 650] },
+      { ring: [245, 30, 60, 22], at: [16, 64] },
+      { ring: [130, 264, 86, 16], at: [190, 300], width: 290 },
+      { ring: [258, 765, 112, 20], at: [60, 650] },
     ] },
   },
   {
     chapter: 'Knowledge shared', icon: BookOpen, lead: 'What you learn,', accent: 'the world learns too.',
-    labels: ['Written by members', 'Publish yours, free', 'Free for anyone to read'],
+    labels: ['Members shelve what they learned', 'Anyone can read them, no account needed', 'Your turn: write one, free'],
     href: '/articles', linkLabel: 'Read the articles', hex: '#e11d48', deep: '#be123c',
     page: 'articles', path: '/articles', alt: 'The Articles page, Knowledge Shared, with articles written by members of the community on its shelves',
     desk: { ...DESK, title: [390, 598, 490], marks: [
-      { ring: [634, 302, 200, 40], at: [190, 232] },
-      { ring: [634, 497, 132, 34], at: [812, 516] },
-      { ring: [112, 330, 92, 190], at: [240, 430] },
+      { ring: [112, 350, 92, 200], at: [232, 196] },
+      { ring: [634, 422, 108, 26], at: [790, 368] },
+      { ring: [634, 497, 132, 34], at: [800, 536] },
     ] },
     phone: { ...PHONE, title: [24, 655, 440], marks: [
-      { ring: [244, 157, 140, 28], at: [133, 78] },
-      { ring: [244, 322, 108, 26], at: [128, 388] },
-      { ring: [228, 605, 106, 48], at: [110, 470] },
+      { ring: [228, 605, 106, 48], at: [180, 470] },
+      { ring: [244, 262, 80, 22], at: [24, 92] },
+      { ring: [244, 322, 108, 26], at: [120, 380] },
     ] },
   },
   {
     chapter: 'Fish Tank', icon: Fish, lead: 'Find your people', accent: 'before you need them.',
-    labels: ['Meet the members', 'Make your profile', 'Follow who you learn from'],
+    labels: ['See who else is learning here', 'Follow the people you learn from', 'Set up yours so they find you too'],
     href: '/fishbowl', linkLabel: 'Visit the Fish Tank', hex: '#2563eb', deep: '#1d4ed8',
-    page: 'fishtank', path: '/fishbowl', alt: 'The Fish Tank page, where members browse profiles, follow people and set up their own',
-    desk: { ...DESK, title: [24, 150, 420], marks: [
-      { ring: [634, 340, 170, 44], at: [900, 250] },
-      { ring: [757, 523, 110, 28], at: [930, 500] },
-      { ring: [634, 788, 110, 18], at: [250, 676] },
+    page: 'fishtank', path: '/fishbowl', alt: 'The Fish Tank page, where members browse each other, follow people and set up their own profile',
+    desk: { ...DESK, title: [24, 40, 420], marks: [
+      { ring: [222, 668, 204, 40], at: [40, 520] },
+      { ring: [634, 668, 204, 40], at: [470, 520] },
+      { ring: [1046, 668, 204, 40], at: [880, 520] },
     ] },
-    phone: { ...PHONE, title: [24, 670, 440], marks: [
-      { ring: [244, 243, 100, 30], at: [16, 112] },
-      { ring: [244, 461, 106, 26], at: [16, 530] },
-      { ring: [244, 656, 70, 18], at: [200, 580] },
+    phone: { ...PHONE, title: [24, 684, 440], marks: [
+      { ring: [89, 646, 76, 32], at: [16, 560], text: 'See who is here' },
+      { ring: [244, 646, 76, 32], at: [120, 480], text: 'Follow who you learn from' },
+      { ring: [398, 646, 76, 32], at: [290, 560], text: 'Let them find you' },
     ] },
   },
   {
     chapter: 'Initiatives', icon: Rocket, lead: 'Don\u2019t just study change.', accent: 'Start it.',
-    labels: ['Real projects, in the open', 'Read every plan and source', 'Join a team'],
+    labels: ['Members start real projects', 'Every plan and number is open', 'Message the team to join in'],
     href: '/community/projects', linkLabel: 'See the initiatives', hex: '#d97706', deep: '#b45309',
-    page: 'initiatives', path: '/community/projects', alt: 'The Initiatives page, with member projects such as Riverknoll Renewal that anyone can read',
-    desk: { ...DESK, title: [24, 120, 420], marks: [
-      { ring: [222, 728, 200, 74], at: [470, 705] },
-      { ring: [634, 375, 322, 34], at: [930, 290] },
-      { ring: [757, 467, 110, 28], at: [930, 470] },
+    page: 'initiatives', path: '/community/projects/riverknoll-renewal', alt: 'The Riverknoll Renewal initiative page, with its plan, a render of the new homes, the latest pitch deck and financial model, and buttons to follow it or message the organizer',
+    desk: { ...DESK, title: [30, 290, 500], marks: [
+      { ring: [252, 214, 232, 34], at: [620, 108] },
+      { ring: [431, 696, 410, 40], at: [870, 606] },
+      { ring: [138, 614, 116, 28], at: [470, 556] },
     ] },
-    phone: { ...PHONE, title: [24, 670, 440], marks: [
-      { ring: [127, 165, 112, 125], at: [264, 318], width: 210, lines: 2 },
-      { ring: [89, 633, 74, 28], at: [264, 470], width: 210, lines: 2 },
-      null,
+    phone: { ...PHONE, title: [24, 232, 440], marks: [
+      { ring: [151, 190, 140, 22], at: [228, 100] },
+      { ring: [244, 643, 226, 112], at: [16, 775], text: 'Every plan is open to read' },
+      { ring: [122, 488, 108, 24], at: [236, 468], width: 250 },
     ] },
   },
   {
     chapter: 'Credibility', icon: Briefcase, lead: 'Your everyday work', accent: 'becomes your proof.',
-    labels: ['A portfolio of real work', 'Your business gets a page', 'Free to start'],
+    labels: ['Post the work you do every day', 'It adds up to proof anyone can see', 'Your business gets a page too'],
     href: '/my/career', linkLabel: 'Start your page', hex: '#9333ea', deep: '#7e22ce',
     page: 'portfolio', path: '/my/career', alt: 'The Start your portfolio page for My Career: free, add your links and first photo, and your business can have its own page too',
     desk: { ...DESK, title: [700, 380, 500], marks: [
-      { ring: [634, 244, 234, 32], at: [930, 118] },
-      { ring: [882, 283, 166, 17], at: [940, 316] },
-      { ring: [244, 283, 26, 16], at: [60, 322] },
+      { ring: [562, 284, 152, 15], at: [60, 322] },
+      { ring: [634, 242, 226, 26], at: [860, 118] },
+      { ring: [885, 284, 158, 16], at: [900, 322] },
     ] },
     phone: { ...PHONE, title: [24, 600, 440], marks: [
-      { ring: [244, 238, 184, 26], at: [190, 112] },
-      { ring: [330, 306, 150, 26], at: [120, 452] },
-      { ring: [82, 272, 32, 15], at: [16, 520] },
+      { ring: [150, 296, 92, 12], at: [16, 350] },
+      { ring: [244, 238, 184, 24], at: [170, 112] },
+      { ring: [345, 306, 100, 22], at: [200, 440] },
     ] },
   },
 ]
 
 /** How long each stop stays before the tour moves on by itself */
-const STOP_MS = 8000
+const STOP_MS = 10000
 
 const tourStyles = `
 @keyframes exoTourFill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
@@ -207,8 +209,8 @@ const tourStyles = `
 
 /** Sizes of the drawn guide, in the picture's pixels, for each kind of view */
 const INK = {
-  desk: { font: 20, line: 22, pad: 8, num: 26, gap: 8, char: 9.2, stroke: 3, titleFont: 44, cta: 44, ctaFont: 16, chapter: 14 },
-  phone: { font: 20, line: 23, pad: 10, num: 26, gap: 8, char: 9.2, stroke: 4, titleFont: 34, cta: 46, ctaFont: 17, chapter: 14 },
+  desk: { font: 20, line: 22, pad: 8, num: 26, gap: 8, char: 7.4, stroke: 3, titleFont: 44, cta: 44, ctaFont: 16, chapter: 14 },
+  phone: { font: 20, line: 23, pad: 10, num: 26, gap: 8, char: 7.4, stroke: 4, titleFont: 34, cta: 46, ctaFont: 17, chapter: 14 },
 } as const
 
 const PAPER = '#fffaf0'
@@ -268,7 +270,7 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
   const pct = (n: number, of: number) => `${(n / of) * 100}%`
   const Icon = stop.icon
   const marks = stop.labels
-    .map((text, i) => ({ text, i, mark: view.marks[i] }))
+    .map((label, i) => ({ text: view.marks[i]?.text ?? label, i, mark: view.marks[i] }))
     .filter((m): m is { text: string; i: number; mark: Mark } => Boolean(m.mark))
   const width = kind === 'desk'
     ? `min(100%, calc((100svh - 13rem) * ${(w / h).toFixed(4)}))`
