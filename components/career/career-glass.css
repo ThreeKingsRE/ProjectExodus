@@ -173,3 +173,9 @@
 @media (prefers-reduced-motion: reduce) {
   .cg .cg-slide-next, .cg .cg-slide-prev, .cg .cg-rise { animation: none; }
 }
+
+/* The site's global CSS sizes every h1–h3 and caps every div at max-width:100% without a
+   layer, which beats Tailwind's size and width classes. Inside the careers area, a heading
+   or box that sets its own text-* or max-w-* class gets that class back. */
+.cg :is(h1, h2, h3)[class*="text-"] { font-size: revert-layer; line-height: revert-layer; }
+.cg :is(div, main, section, nav, aside, ul, ol, p)[class*="max-w-"] { max-width: revert-layer; }
