@@ -188,9 +188,9 @@ export async function loadArticleInputs(userId: string): Promise<ArticleInputs> 
     prisma.articleReadingProgress.findMany({ where: { userId, updatedAt: { gte: since } }, select: { updatedAt: true }, take: 100 }),
   ])
   return {
-    reading: rows.map((r) => ({ slug: r.article.slug, title: r.article.title, scrollProgress: r.scrollProgress, updatedAt: r.updatedAt })),
+    reading: rows.map((r: { scrollProgress: number; updatedAt: Date; article: { slug: string; title: string } }) => ({ slug: r.article.slug, title: r.article.title, scrollProgress: r.scrollProgress, updatedAt: r.updatedAt })),
     finished,
-    activity: recent.map((r) => r.updatedAt),
+    activity: recent.map((r: { updatedAt: Date }) => r.updatedAt),
   }
 }
 
@@ -200,7 +200,7 @@ export async function articleDemoInputs(): Promise<ArticleInputs> {
     const rows = await prisma.article.findMany({ where: { status: 'PUBLISHED' }, select: { slug: true, title: true }, orderBy: { publishedAt: 'desc' }, take: 2 })
     const now = Date.now()
     return {
-      reading: rows.map((r, i) => ({ ...r, scrollProgress: i === 0 ? 40 : 15, updatedAt: new Date(now - (i + 1) * 30 * 3600000) })),
+      reading: rows.map((r: { slug: string; title: string }, i: number) => ({ ...r, scrollProgress: i === 0 ? 40 : 15, updatedAt: new Date(now - (i + 1) * 30 * 3600000) })),
       finished: 3,
       activity: [new Date(now - 30 * 3600000), new Date(now - 7 * DAY)],
     }
