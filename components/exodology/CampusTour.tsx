@@ -486,7 +486,7 @@ export default function CampusTour() {
       <style>{tourStyles}</style>
 
       {/* Welcome: the brand and the creed */}
-      <section aria-label="Exodology" className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center px-4 pb-20 pt-12 sm:min-h-[calc(100svh-5rem)]">
+      <section aria-label="Exodology" className="relative flex min-h-[calc(82svh-4rem)] items-center justify-center px-4 pb-16 pt-10 sm:min-h-[calc(86svh-5rem)]">
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
@@ -574,7 +574,7 @@ export default function CampusTour() {
         id="campus-tour"
         aria-roledescription="carousel"
         aria-label="Exodology campus tour"
-        className={`relative scroll-mt-16 px-2 pb-16 pt-4 sm:px-8 sm:pb-20 ${playing ? '' : 'exo-tour-paused'}`}
+        className={`relative scroll-mt-16 px-2 pb-6 pt-4 sm:px-8 sm:pb-10 ${playing ? '' : 'exo-tour-paused'}`}
         // Only a real mouse holds the tour; a tap on a phone also sends mouse events, and those
         // would pause it for good
         onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHeld(true) }}
@@ -712,7 +712,7 @@ export default function CampusTour() {
         </div>
 
         {/* The hand-off: the tour ends by walking you to your seat */}
-        <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 text-center sm:mt-14">
+        <div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-2 text-center sm:mt-8">
           <p className="font-body-serif text-[15px] italic text-[var(--foreground)]/85 sm:text-base">
             That is the campus. Your seat is in the classroom.
           </p>
