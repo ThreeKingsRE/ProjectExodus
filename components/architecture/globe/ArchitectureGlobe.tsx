@@ -10,6 +10,7 @@ import {
   getBuildingPointsForPeriod,
   getRegionBoundsForPeriod,
   REGION_CENTROIDS,
+  ERA_TIERS,
   type BuildingPoint,
   type GlobeArc,
   type RegionBounds,
@@ -62,6 +63,9 @@ const IDLE_ALTITUDE = 2.4
 /** globe.gl's camera: 50 degree vertical field of view, so tan(25 degrees) */
 const HALF_FOV_TAN = Math.tan((25 * Math.PI) / 180)
 
+// Highest arc above the ground (in globe radii), plus a little for the line width
+const ARC_SHELL = 1 + Math.max(...ERA_TIERS.map((t) => t.altitude)) + 0.04
+
 /**
  * Camera distance that draws the sphere at a set size in the space left between the title and
  * the timeline. The canvas itself fills the whole screen, so connection arcs (which rise up to
@@ -72,8 +76,18 @@ function idleAltitudeFor(width: number, height: number, insetTop: number, insetB
   const free = Math.max(120, height - insetTop - insetBottom)
   // Sphere radius in pixels: as large as the free space allows, while leaving room for the arcs
   const radiusPx = phone ? Math.min(width * 0.31, free * 0.38) : Math.min(width * 0.3, free * 0.38)
-  const distance = (height / 2) / (HALF_FOV_TAN * radiusPx) // in globe radii
-  return Math.min(6, Math.max(1.2, distance - 1))
+  const focalPx = (height / 2) / HALF_FOV_TAN
+  let distance = focalPx / radiusPx // in globe radii
+
+  // The tallest arcs rise to ARC_SHELL radii from the centre of the earth. Step back far enough
+  // that this whole shell fits in the free space, so no arc ever runs off the screen or under the
+  // timeline, whichever way the globe is turned. (The shell's outline on screen is
+  // A / sqrt(d^2 - A^2) of the focal length, which gives the distance below.)
+  const half = Math.max(40, Math.min(width / 2 - 10, free / 2 + 4))
+  const t = half / focalPx
+  distance = Math.max(distance, ARC_SHELL * Math.sqrt(1 + 1 / (t * t)))
+
+  return Math.min(9, Math.max(1.2, distance - 1))
 }
 
 // ---------------------------------------------------------------------------
@@ -495,7 +509,7 @@ function ArchitectureGlobe({
       if (bounds) {
         globe.pointOfView(
           // Scaled so a period frames the same area whatever the screen shape
-          { lat: bounds.center.lat, lng: bounds.center.lng, altitude: bounds.altitude * (idleAltitudeRef.current / IDLE_ALTITUDE) },
+          { lat: bounds.center.lat, lng: bounds.center.lng, altitude: Math.min(idleAltitudeRef.current, bounds.altitude * (idleAltitudeRef.current / IDLE_ALTITUDE)) },
           1500
         )
       }

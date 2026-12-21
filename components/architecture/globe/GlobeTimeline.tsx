@@ -223,7 +223,7 @@ export default function GlobeTimeline({
             <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
             <span className="shrink-0">{regionCount} regions</span>
             <span aria-hidden="true" style={{ color: 'var(--ag-faint)' }}>·</span>
-            <span className="shrink-0">{arcCount.toLocaleString()} links</span>
+            <span className="shrink-0">{arcCount.toLocaleString()} arcs</span>
           </div>
         )}
         <div className="flex-1 md:hidden" />

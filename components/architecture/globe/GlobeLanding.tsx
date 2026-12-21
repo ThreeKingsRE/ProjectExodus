@@ -346,8 +346,8 @@ export default function GlobeLanding() {
               {/* View switch: connection arcs, or regions to tap */}
               <div className="ag-panel flex gap-0.5 p-0.5 rounded-full" style={{ borderRadius: 999 }} role="group" aria-label="Globe view">
                 {[
-                  { on: showArcs, label: 'Links', title: 'Show how building knowledge spread between regions', set: true },
-                  { on: !showArcs, label: 'Regions', title: 'Hide the links and tap a region to see its buildings', set: false },
+                  { on: showArcs, label: 'Arcs', title: 'Show arcs of how building knowledge spread between regions', set: true },
+                  { on: !showArcs, label: 'Regions', title: 'Hide the arcs and tap a region to see its buildings', set: false },
                 ].map((o) => (
                   <button
                     key={o.label}
