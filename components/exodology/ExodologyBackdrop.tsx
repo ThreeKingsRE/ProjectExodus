@@ -23,6 +23,13 @@
  * Day: a pale morning sky that settles into the page colour, with ink lines.
  * Dusk and night: the site's own starry sky stays visible, and the lines glow softly.
  * The drawing is worked out once and never animates, so it costs nothing while scrolling.
+ *
+ * Smooth scrolling on phones:
+ * - The layer is as tall as the largest viewport (100lvh) and pinned to the top, so it does not
+ *   resize (and redraw the whole drawing) each time a phone's address bar slides in or out.
+ * - The curtains blend normally, not with a blend mode, so the browser only moves finished
+ *   layers; a blend mode made it mix every curtain with the sky again on every frame.
+ * - The rays are still, and the drawing sits on its own layer, painted once.
  */
 
 import { useMemo } from 'react'
@@ -312,16 +319,15 @@ const styles = `
 @keyframes exoAuroraC { 0% { transform: translate3d(0, 3%, 0) rotate(-20deg) scale(1) } 100% { transform: translate3d(-6%, -4%, 0) rotate(-10deg) scale(1.15) } }
 @keyframes exoAuroraD { 0% { transform: translate3d(-4%, 4%, 0) rotate(12deg) scale(1.08) } 100% { transform: translate3d(6%, -2%, 0) rotate(22deg) scale(0.96) } }
 @keyframes exoAuroraE { 0% { transform: translate3d(5%, 0, 0) rotate(-8deg) scale(1) } 100% { transform: translate3d(-4%, 5%, 0) rotate(4deg) scale(1.1) } }
-@keyframes exoAuroraVeil { 0% { transform: rotate(-6deg) scale(1.1) } 100% { transform: rotate(6deg) scale(1.2) } }
 .exo-aurora { position: absolute; border-radius: 50%; will-change: transform; }
 .exo-aurora-a { animation: exoAuroraA 44s ease-in-out infinite alternate; }
 .exo-aurora-b { animation: exoAuroraB 52s ease-in-out infinite alternate; }
 .exo-aurora-c { animation: exoAuroraC 60s ease-in-out infinite alternate; }
 .exo-aurora-d { animation: exoAuroraD 48s ease-in-out infinite alternate; }
 .exo-aurora-e { animation: exoAuroraE 56s ease-in-out infinite alternate; }
-.exo-aurora-veil { position: absolute; will-change: transform; transform-origin: 50% 0%; animation: exoAuroraVeil 70s ease-in-out infinite alternate; }
+.exo-aurora-veil { position: absolute; }
 @media (prefers-reduced-motion: reduce) {
-  .exo-aurora, .exo-aurora-veil { animation: none !important; }
+  .exo-aurora { animation: none !important; }
 }
 `
 
@@ -334,7 +340,11 @@ export default function ExodologyBackdrop() {
   const ink = night ? '#e2e8f0' : 'var(--foreground)'
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div
+      className="pointer-events-none fixed left-0 top-0 -z-10 h-[100lvh] w-full overflow-hidden"
+      style={{ contain: 'strict' }}
+      aria-hidden="true"
+    >
       <style>{styles}</style>
 
       {/* Base: a pale morning sky by day; by night the site's starry sky shows through */}
@@ -349,7 +359,7 @@ export default function ExodologyBackdrop() {
 
       {/* Aurora: soft curtains of the five Exodology colours, drifting slowly. Only transforms move,
           so the browser just slides finished layers around. Phones get three curtains, not five. */}
-      <div className="absolute inset-0" style={{ opacity: night ? 0.9 : 1, mixBlendMode: night ? 'screen' : 'multiply' }}>
+      <div className="absolute inset-0" style={{ opacity: night ? 0.75 : 0.8 }}>
         {[
           { cls: 'exo-aurora-a', box: { left: '-25%', top: '-8%', width: '85%', height: '46%' }, day: ['rgba(251,191,36,0.55)', 'rgba(251,146,60,0.25)'], dark: ['rgba(245,158,11,0.42)', 'rgba(234,88,12,0.16)'], phone: true },
           { cls: 'exo-aurora-b', box: { left: '10%', top: '-14%', width: '90%', height: '52%' }, day: ['rgba(45,212,191,0.55)', 'rgba(56,189,248,0.22)'], dark: ['rgba(45,212,191,0.5)', 'rgba(14,165,233,0.2)'], phone: true },
@@ -380,7 +390,7 @@ export default function ExodologyBackdrop() {
       </div>
 
       {/* Many ways out: golden spirals from one start, golden rings, golden angle seeds */}
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <svg className="absolute inset-0 h-full w-full" style={{ transform: 'translateZ(0)' }} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
         <defs>
           {/* Quiet at the very start, where the lines crowd, and fading again far out */}
           <radialGradient id="exo-golden-fade" gradientUnits="userSpaceOnUse" cx={CENTER.x} cy={CENTER.y} r="1300">

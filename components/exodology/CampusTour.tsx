@@ -16,7 +16,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
-  ArrowRight, BookOpen, Briefcase, ChevronLeft, ChevronRight, Clock, Fish,
+  ArrowRight, BookOpen, Briefcase, ChevronDown, ChevronLeft, ChevronRight, Clock, Fish,
   GitBranch, Globe, GraduationCap, HelpCircle, Pause, Play, Rocket, type LucideIcon
 } from 'lucide-react'
 
@@ -290,8 +290,10 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
         alt={stop.alt}
         width={w}
         height={h}
-        loading="eager"
-        fetchPriority="low"
+        // The first stop loads at once; the rest load as the tour comes near, and the phone or
+        // desktop copy that this screen hides never loads at all
+        loading={index === 0 ? 'eager' : 'lazy'}
+        fetchPriority={index === 0 ? 'high' : 'low'}
         decoding="async"
         className="absolute inset-0 h-full w-full select-none object-cover"
         draggable={false}
@@ -484,7 +486,7 @@ export default function CampusTour() {
       <style>{tourStyles}</style>
 
       {/* Welcome: the brand and the creed */}
-      <section aria-label="Exodology" className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center px-4 py-16 sm:min-h-[calc(100svh-5rem)]">
+      <section aria-label="Exodology" className="relative flex min-h-[calc(100svh-4rem)] items-center justify-center px-4 pb-20 pt-12 sm:min-h-[calc(100svh-5rem)]">
         <div
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
@@ -515,25 +517,56 @@ export default function CampusTour() {
           <p className="font-body-serif mx-auto mb-7 max-w-2xl text-[15px] italic leading-relaxed text-[var(--foreground)]/90 sm:text-lg">
             Exodology is the class with no single right answer. You look at every answer, ask who each one serves, and become the answer yourself.
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
+          {/* Two doors, each saying what is behind it */}
+          <div className="mx-auto grid max-w-xl gap-2 sm:grid-cols-2">
             <button
               type="button"
               onClick={toTour}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-5 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90"
+              className="group flex items-center gap-3 rounded-xl bg-[var(--foreground)] px-4 py-3 text-left text-[var(--background)] transition-opacity hover:opacity-90"
             >
-              <Play className="h-4 w-4" />
-              Take the campus tour
+              <Play className="h-5 w-5 flex-none" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">Take the campus tour</span>
+                <span className="block text-xs opacity-75">7 stops, about a minute</span>
+              </span>
+              <ChevronDown className="h-4 w-4 flex-none opacity-70 transition-transform group-hover:translate-y-0.5" />
             </button>
             <button
               type="button"
               onClick={toClassroom}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/50 px-5 text-sm font-semibold text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+              className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)]/85 px-4 py-3 text-left text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
             >
-              <GraduationCap className="h-4 w-4" />
-              Go to the classroom
+              <GraduationCap className="exo-ink-teal h-5 w-5 flex-none" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">Go to the classroom</span>
+                <span className="block text-xs text-[var(--muted-foreground)]">4 courses, free with an account</span>
+              </span>
+              <ChevronDown className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-y-0.5" />
             </button>
           </div>
         </div>
+
+        {/* The page in three parts, so a visitor knows what is coming and how far there is to go */}
+        <nav aria-label="On this page" className="absolute inset-x-0 bottom-5 hidden justify-center sm:flex">
+          <ol className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+            {[
+              { n: '01', label: 'Welcome', on: undefined },
+              { n: '02', label: 'Campus tour', on: toTour },
+              { n: '03', label: 'Classroom', on: toClassroom },
+            ].map((part, i) => (
+              <li key={part.n} className="flex items-center gap-3">
+                {i > 0 && <span className="h-px w-8 bg-[var(--border)]" aria-hidden="true" />}
+                {part.on ? (
+                  <button type="button" onClick={part.on} className="no-min-size uppercase tracking-[0.2em] transition-colors hover:text-[var(--foreground)]">
+                    <span className="tabular-nums opacity-60">{part.n}</span> {part.label}
+                  </button>
+                ) : (
+                  <span className="text-[var(--foreground)]" aria-current="step"><span className="tabular-nums opacity-60">{part.n}</span> {part.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
       </section>
 
       {/* The campus tour: a carousel of real pages */}
@@ -542,8 +575,10 @@ export default function CampusTour() {
         aria-roledescription="carousel"
         aria-label="Exodology campus tour"
         className={`relative scroll-mt-16 px-2 pb-16 pt-4 sm:px-8 sm:pb-20 ${playing ? '' : 'exo-tour-paused'}`}
-        onMouseEnter={() => setHeld(true)}
-        onMouseLeave={() => setHeld(false)}
+        // Only a real mouse holds the tour; a tap on a phone also sends mouse events, and those
+        // would pause it for good
+        onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHeld(true) }}
+        onPointerLeave={(event) => { if (event.pointerType === 'mouse') setHeld(false) }}
         onFocusCapture={() => setHeld(true)}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false)
@@ -556,7 +591,7 @@ export default function CampusTour() {
         <div className="mx-auto mb-4 max-w-6xl text-center sm:mb-6">
           <div className="mb-2 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
             <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
-            Campus tour
+            <span className="tabular-nums opacity-60">02</span> Campus tour
             <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
           </div>
           <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
@@ -573,10 +608,11 @@ export default function CampusTour() {
         <div
           id="campus-tour-stops"
           className="mx-auto max-w-6xl scroll-mt-2"
+          // A swipe moves the tour. Touching it to scroll the page does nothing else: no pause,
+          // no restart of the progress bar, and no redraw of the slides in the middle of a scroll.
           onTouchStart={(event) => {
             const t = event.touches[0]
             touchStart.current = { x: t.clientX, y: t.clientY }
-            setHeld(true)
           }}
           onTouchEnd={(event) => {
             const start = touchStart.current
@@ -587,7 +623,6 @@ export default function CampusTour() {
               const dy = t.clientY - start.y
               if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(index + (dx < 0 ? 1 : -1))
             }
-            setHeld(false)
           }}
         >
           {/* Every slide sits in the same grid cell, so the height never jumps between stops */}
@@ -631,11 +666,11 @@ export default function CampusTour() {
               type="button"
               onClick={() => go(index - 1)}
               aria-label="Previous stop"
-              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/90 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/70 px-3 py-2 backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/90 px-3 py-2">
               {stops.map((s, i) => (
                 <button
                   key={s.chapter}
@@ -661,7 +696,7 @@ export default function CampusTour() {
               onClick={() => setStopped((v) => !v)}
               aria-label={stopped ? 'Play the tour' : 'Pause the tour'}
               aria-pressed={stopped}
-              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/90 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
             >
               {stopped ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>}
@@ -669,11 +704,26 @@ export default function CampusTour() {
               type="button"
               onClick={() => go(index + 1)}
               aria-label="Next stop"
-              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/70 text-[var(--foreground)] backdrop-blur-sm transition-colors hover:bg-[var(--card)]"
+              className="no-min-size flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)]/90 text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
+        </div>
+
+        {/* The hand-off: the tour ends by walking you to your seat */}
+        <div className="mx-auto mt-10 flex max-w-md flex-col items-center gap-3 text-center sm:mt-14">
+          <p className="font-body-serif text-[15px] italic text-[var(--foreground)]/85 sm:text-base">
+            That is the campus. Your seat is in the classroom.
+          </p>
+          <button
+            type="button"
+            onClick={toClassroom}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/85 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+          >
+            Take your seat
+            <ChevronDown className="h-4 w-4" />
+          </button>
         </div>
       </section>
     </>

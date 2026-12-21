@@ -97,6 +97,17 @@ export const authConfig = {
         if (/^\/api\/projects\/[^/]+\/unsubscribe$/.test(pathname)) return true
       }
 
+      // Exodology learning needs an account. Link previews (the share images) stay public, and
+      // a signed-out visitor goes to sign in with a plain path to come back to afterwards.
+      if (pathname.startsWith('/exodology/')) {
+        if (/\/opengraph-image[^/]*$/.test(pathname)) return true
+        if (!isLoggedIn) {
+          const back = `${pathname}${nextUrl.search}`
+          return Response.redirect(new URL(`/auth/signin?callbackUrl=${encodeURIComponent(back)}`, nextUrl))
+        }
+        return true
+      }
+
       // API callers receive a clear denial, never a sign-in HTML response.
       if (!isLoggedIn && pathname.startsWith('/api/')) {
         return Response.json(

@@ -116,14 +116,16 @@ const certificateCourses = ['Literacy', 'Application', 'Stewardship']
    rounded buttons, plain line icons. The first look says the point; more opens on a click. */
 const btnPrimary = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-4 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90'
 const btnQuiet = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/50 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]'
-const panel = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 backdrop-blur-sm'
+// No backdrop blur: over the moving aurora a blur is worked out again on every frame of a scroll
+const panel = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/85'
 const summaryBase = 'flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden'
 
 /** The small label over each section title */
-function SectionEyebrow({ children }: { children?: ReactNode }) {
+function SectionEyebrow({ n, children }: { n?: string; children?: ReactNode }) {
   return (
     <div className="mb-3 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
       <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
+      {n && <span className="tabular-nums opacity-60">{n}</span>}
       {children}
       <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
     </div>
@@ -143,7 +145,7 @@ function SectionAccent({ children }: { children?: ReactNode }) {
 }
 
 /** A section title with its label and one line under it */
-function SectionHeading({ eyebrow, title, accent, line }: { eyebrow: string; title: string; accent: string; line?: string }) {
+function SectionHeading({ n, eyebrow, title, accent, line }: { n?: string; eyebrow: string; title: string; accent: string; line?: string }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -151,7 +153,7 @@ function SectionHeading({ eyebrow, title, accent, line }: { eyebrow: string; tit
       viewport={{ once: true }}
       className="mx-auto mb-10 max-w-2xl text-center"
     >
-      <SectionEyebrow>{eyebrow}</SectionEyebrow>
+      <SectionEyebrow n={n}>{eyebrow}</SectionEyebrow>
       <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
         {title} <SectionAccent>{accent}</SectionAccent>
       </h2>
@@ -168,164 +170,215 @@ function OpenMark() {
 export default function ExodologyPage() {
   const { data: session, status } = useSession()
   const isAuthenticated = status === 'authenticated' && !!session?.user
+  /** Courses need an account: signed out, a course button goes to sign in and then comes back */
+  const courseHref = (pathId: string) =>
+    isAuthenticated ? `/exodology/paths/${pathId}` : `/auth/signin?callbackUrl=${encodeURIComponent(`/exodology/paths/${pathId}`)}`
 
   return (
     <div className="exo-classroom min-h-screen">
       <ExodologyBackdrop />
-      {/* Hero: the brand, then a carousel of the site's own pages */}
+      {/* 01 Welcome and 02 the campus tour */}
       <CampusTour />
 
-      {/* Everything below the hero sits on a veil of the page colour, so the art behind the
-          page still shows through faintly while the words stay easy to read */}
-      <div className="relative bg-[var(--background)]/80">
+      {/* From here down the page sits on a veil of the page colour. It fades in over a tall band
+          instead of starting at a hard edge, so the tour flows into the classroom. */}
+      <div
+        className="relative"
+        style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 82%, transparent) 14rem)' }}
+      >
 
-      {/* The classroom: where the learning starts */}
-      <section id="classroom" className="scroll-mt-20 py-16">
+      {/* 03 The classroom */}
+      <section id="classroom" className="scroll-mt-16 pb-16 pt-20 sm:pt-24">
         <span id="paths" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            n="03"
             eyebrow="The classroom"
             title="Start"
             accent="learning"
             line="Four courses, each building on the last, from literacy to a capstone you lead with the people it serves."
           />
 
-          {/* Three quick ways in, in one slim bar */}
-          <div className="mb-8">
-          <div role="navigation" aria-label="Start here" className={`mx-auto grid max-w-4xl divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${panel}`}>
-            {[
-              { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'exo-ink-gold' },
-              { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your path', color: 'exo-ink-teal' },
-              { href: '/exodology/glossary', icon: Layers, title: 'Glossary', subtitle: 'The words of the field', color: 'exo-ink-violet' },
-            ].map((item) => (
-              <Link key={item.href} href={item.href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--muted)]/60 sm:first:rounded-l-2xl sm:last:rounded-r-2xl">
-                <item.icon className={`h-4 w-4 flex-none ${item.color}`} />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-[var(--foreground)]">{item.title}</span>
-                  <span className="block truncate text-xs text-[var(--muted-foreground)]">{item.subtitle}</span>
-                </span>
-                <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            ))}
-          </div>
-
-          </div>
-
-          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {exodologyPaths.map((path, index) => {
-              const Icon = path.icon
-              return (
-                <motion.div
-                  key={path.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  className={`relative flex flex-col overflow-hidden ${panel} p-5`}
-                >
-                  <div className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${path.color}`} aria-hidden="true" />
-                  <div className="mb-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
-                    <span className="flex items-center gap-2">
-                      <Icon className={`h-4 w-4 ${path.textColor}`} />
-                      {getCourseByPath(path.id)?.code}
-                    </span>
-                    <span>{path.level}</span>
-                  </div>
-                  <h3 className="text-[15px] font-semibold tracking-wide text-[var(--foreground)]">
-                    <Link href={`/exodology/paths/${path.id}`} className="no-min-size text-[var(--foreground)] hover:underline">{path.title}</Link>
-                  </h3>
-                  <p className={`mb-2 text-sm ${path.textColor}`}>{path.subtitle}</p>
-                  <p className="mb-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{path.short}</p>
-                  <p className="mb-3 text-xs text-[var(--muted-foreground)]">{path.modules} modules · {path.duration}</p>
-
-                  <details className="group mb-4 border-t border-[var(--border)] pt-3">
-                    <summary className={`${summaryBase} text-xs font-semibold text-[var(--foreground)]`}>
-                      What it covers
-                      <OpenMark />
-                    </summary>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">{path.description}</p>
-                    <ul className="mt-2 space-y-1">
-                      {path.topics.map((topic) => (
-                        <li key={topic} className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-                          <span className={`h-1 w-1 flex-none rounded-full bg-current ${path.textColor}`} aria-hidden="true" />
-                          {topic}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-
-                  <Link href={`/exodology/paths/${path.id}`} className={`${btnQuiet} mt-auto w-full`}>
-                    Open the course
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </motion.div>
-              )
-            })}
-          </div>
-          {/* How you learn, in one line each */}
-          <div className="mx-auto mt-10 grid max-w-5xl gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { name: 'Real cases', text: 'Riverknoll Renewal, a real housing proposal on Projxodus, runs through the lessons as a worked example.' },
-              { name: 'Practice', text: 'Guided exercises and scenario choices in every module, not just reading.' },
-              { name: 'Reflect as you go', text: 'Your answers save as you write, and you can download them.' },
-              { name: 'Finish with a plan', text: 'Application and Stewardship end with a capstone plan, and Mastery is a real project presented in public.' },
-            ].map(({ name, text }) => (
-              <p key={name} className="flex items-start gap-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none exo-ink-teal" />
-                <span><strong className="font-semibold text-[var(--foreground)]">{name}.</strong> {text}</span>
+          {/* Your seat: signed out, how to get one; signed in, a way back to your own progress */}
+          <div className={`mx-auto mb-10 flex max-w-3xl flex-col gap-4 p-5 sm:flex-row sm:items-center ${panel}`}>
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              {isAuthenticated
+                ? <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none exo-ink-teal" />
+                : <Lock className="mt-0.5 h-5 w-5 flex-none exo-ink-gold" />}
+              <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                {isAuthenticated ? (
+                  <><strong className="font-semibold text-[var(--foreground)]">Your seat is saved.</strong> Your notes, progress and certificates are in your dashboard.</>
+                ) : (
+                  <><strong className="font-semibold text-[var(--foreground)]">The courses are free, with an account.</strong> Sign in so your notes, progress and certificates stay yours.</>
+                )}
               </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Certificates */}
-      <section className="pb-8">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className={`mx-auto max-w-3xl ${panel} p-6 sm:p-8`}
-          >
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="min-w-0 flex-1">
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] exo-ink-gold">
-                  <Award className="h-3.5 w-3.5" />
-                  Projxodus course certificates
-                </div>
-                <h3 className="mb-1 text-xl font-semibold text-[var(--foreground)]">Proof that you finished a course</h3>
-                <p className="text-sm text-[var(--muted-foreground)]">{certificateCourses.join(' · ')}</p>
-              </div>
-              <Link href={isAuthenticated ? '/exodology/paths/foundations' : '/auth/signin'} className={`${btnPrimary} flex-none`}>
-                {isAuthenticated ? 'Start EXO 101' : 'Sign in to start'}
-                <ChevronRight className="h-4 w-4" />
-              </Link>
             </div>
-            <details className="group mt-5 border-t border-[var(--border)] pt-4">
-              <summary className={`${summaryBase} text-xs font-semibold text-[var(--foreground)]`}>
-                How it works and what it is not
-                <OpenMark />
-              </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
-                Finish every lesson in a course and pass each module check to get a downloadable
-                certificate of completion. These are not college credit or a professional license,
-                and no university recognizes them.
-              </p>
-            </details>
-          </motion.div>
+            <div className="flex flex-none gap-2">
+              {isAuthenticated ? (
+                <Link href="/exodology/dashboard" className={btnPrimary}>
+                  My dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <>
+                  <Link href={`/auth/signin?callbackUrl=${encodeURIComponent('/exodology#classroom')}`} className={btnPrimary}>
+                    Sign in
+                  </Link>
+                  <Link href={`/auth/signup?callbackUrl=${encodeURIComponent('/exodology#classroom')}`} className={btnQuiet}>
+                    Create an account
+                  </Link>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* The four courses as one ladder: a rail joins them, step one says start here */}
+          <div className="relative mx-auto max-w-6xl">
+            <div
+              className="absolute left-[12.5%] right-[12.5%] top-[19px] hidden h-px lg:block"
+              style={{ background: 'linear-gradient(90deg, var(--exo-gold-d), var(--exo-teal-d) 40%, var(--exo-violet-d) 70%, var(--exo-blue))' }}
+              aria-hidden="true"
+            />
+            <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {exodologyPaths.map((path, index) => {
+                const Icon = path.icon
+                const first = index === 0
+                const certificate = index < 3
+                return (
+                  <motion.li
+                    key={path.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                    transition={{ delay: index * 0.06 }}
+                    className="flex flex-col"
+                  >
+                    {/* The step on the rail */}
+                    <div className="mb-3 flex items-center gap-2 lg:justify-center">
+                      <span className={`relative flex h-10 w-10 flex-none items-center justify-center rounded-full border bg-[var(--card)] ${first ? 'border-[var(--foreground)]/40' : 'border-[var(--border)]'}`}>
+                        <Icon className={`h-4 w-4 ${path.textColor}`} />
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)] lg:hidden">
+                        Step {index + 1}
+                      </span>
+                    </div>
+
+                    <div className={`relative flex flex-1 flex-col overflow-hidden p-5 ${panel} ${first ? 'ring-1 ring-[var(--foreground)]/15' : ''}`}>
+                      <div className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${path.color}`} aria-hidden="true" />
+                      <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+                        <span className={path.textColor}>{getCourseByPath(path.id)?.code}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{path.level}</span>
+                        {first && (
+                          <span className="ml-auto rounded-full bg-[var(--foreground)] px-2 py-0.5 text-[10px] tracking-[0.12em] text-[var(--background)]">Start here</span>
+                        )}
+                      </div>
+                      <h3 className="text-[15px] font-semibold tracking-wide text-[var(--foreground)]">
+                        <Link href={courseHref(path.id)} className="no-min-size text-[var(--foreground)] hover:underline">{path.title}</Link>
+                      </h3>
+                      <p className={`mb-2 text-sm ${path.textColor}`}>{path.subtitle}</p>
+                      <p className="mb-3 text-sm leading-relaxed text-[var(--muted-foreground)]">{path.short}</p>
+                      <p className="mb-3 flex flex-wrap items-center gap-x-2 text-xs text-[var(--muted-foreground)]">
+                        <span>{path.modules} modules · {path.duration}</span>
+                        {certificate && (
+                          <span className="inline-flex items-center gap-1 exo-ink-gold">
+                            <Award className="h-3 w-3" /> Certificate
+                          </span>
+                        )}
+                      </p>
+
+                      <details className="group mb-4 border-t border-[var(--border)] pt-3">
+                        <summary className={`${summaryBase} text-xs font-semibold text-[var(--foreground)]`}>
+                          What it covers
+                          <OpenMark />
+                        </summary>
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--muted-foreground)]">{path.description}</p>
+                        <ul className="mt-2 space-y-1">
+                          {path.topics.map((topic) => (
+                            <li key={topic} className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                              <span className={`h-1 w-1 flex-none rounded-full bg-current ${path.textColor}`} aria-hidden="true" />
+                              {topic}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+
+                      <Link href={courseHref(path.id)} className={`${first ? btnPrimary : btnQuiet} mt-auto w-full`}>
+                        {isAuthenticated ? 'Open the course' : 'Sign in to open'}
+                        {isAuthenticated ? <ArrowRight className="h-4 w-4" /> : <Lock className="h-3.5 w-3.5" />}
+                      </Link>
+                    </div>
+                  </motion.li>
+                )
+              })}
+            </ol>
+          </div>
+
+          {/* What a certificate is, in one line, with the fine print a click away */}
+          <details className="group mx-auto mt-6 max-w-3xl text-center">
+            <summary className={`${summaryBase} justify-center text-xs text-[var(--muted-foreground)]`}>
+              <Award className="h-3.5 w-3.5 exo-ink-gold" />
+              EXO 101, 201 and 301 end with a certificate of completion
+              <ChevronRight className="h-3.5 w-3.5 flex-none transition-transform group-open:rotate-90" aria-hidden="true" />
+            </summary>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
+              Finish every lesson in a course and pass each module check to get a downloadable
+              certificate of completion. These are not college credit or a professional license,
+              and no university recognizes them.
+            </p>
+          </details>
+
+          {/* Inside the modules */}
+          <div className="mx-auto mt-16 max-w-5xl">
+            <p className="mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Inside the modules</p>
+            <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { icon: PencilRuler, color: 'exo-ink-gold', name: 'A notebook', text: 'Your notes save as you write, and you choose whether others can read them.' },
+                { icon: Users, color: 'exo-ink-teal', name: 'A discussion', text: 'Talk the module through with the other people taking it.' },
+                { icon: Sparkles, color: 'exo-ink-violet', name: 'Practice', text: 'Games on the key terms, and in 101 to 301 the check that counts toward your certificate.' },
+                { icon: Home, color: 'exo-ink-rose', name: 'Real cases', text: 'Riverknoll Renewal, a real housing proposal on Projxodus, runs through the lessons.' },
+              ].map(({ icon: Icon, color, name, text }) => (
+                <div key={name} className="flex items-start gap-3">
+                  <Icon className={`mt-0.5 h-4 w-4 flex-none ${color}`} />
+                  <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                    <strong className="block font-semibold text-[var(--foreground)]">{name}</strong>
+                    {text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Not sure where to start */}
+          <div className="mx-auto mt-14 max-w-4xl">
+            <p className="mb-3 text-center text-sm text-[var(--muted-foreground)]">Not sure where to start?</p>
+            <div role="navigation" aria-label="Help choosing a course" className={`grid divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${panel}`}>
+              {[
+                { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your course', color: 'exo-ink-teal' },
+                { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'exo-ink-gold' },
+                { href: '/exodology/glossary', icon: Layers, title: 'Glossary', subtitle: 'The words of the field', color: 'exo-ink-violet' },
+              ].map((item) => (
+                <Link key={item.href} href={item.href} className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--muted)]/60 sm:first:rounded-l-2xl sm:last:rounded-r-2xl">
+                  <item.icon className={`h-4 w-4 flex-none ${item.color}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[var(--foreground)]">{item.title}</span>
+                    <span className="block truncate text-xs text-[var(--muted-foreground)]">{item.subtitle}</span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* The library */}
-      <section className="py-16">
+      {/* 04 The library: a quieter close, reading for anyone */}
+      <section className="border-t border-[var(--border)] py-14">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="The library"
-            title="Reading and"
-            accent="reference"
-            line="Case studies, sources, draft founding documents and a place to talk."
-          />
+          <div className="mx-auto mb-6 max-w-4xl text-center">
+            <SectionEyebrow n="04">The library</SectionEyebrow>
+            <p className="text-sm text-[var(--muted-foreground)]">Case studies, sources, draft founding documents and a place to talk. Open to anyone.</p>
+          </div>
 
           <div className={`mx-auto grid max-w-4xl divide-y divide-[var(--border)] sm:grid-cols-2 sm:divide-y-0 ${panel}`}>
             {[
@@ -349,7 +402,6 @@ export default function ExodologyPage() {
             ))}
           </div>
 
-          {/* Quick links */}
           <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2">
             {[
               { label: 'Timeline', href: '/exodology/about/timeline' },
@@ -362,13 +414,8 @@ export default function ExodologyPage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Cross link to Sustainability */}
-      <section className="border-t border-[var(--border)] py-10">
-        <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-sm text-[var(--muted-foreground)]">
+          <p className="mt-10 text-center text-sm text-[var(--muted-foreground)]">
             New to sustainability concepts?{' '}
             <Link href="/learn" className="no-min-size inline-flex items-center gap-1 font-semibold text-[var(--foreground)] hover:underline">
               Start with the Sustainability learning paths

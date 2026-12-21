@@ -134,7 +134,7 @@ function SignInForm() {
 
               <div className="text-center text-sm text-theme-muted">
                 Don't have an account?{' '}
-                <Link href="/auth/signup" className="text-theme-primary hover:opacity-80 font-medium">
+                <Link href={callbackUrl.startsWith('/') && !callbackUrl.startsWith('//') && callbackUrl !== '/' ? `/auth/signup?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/auth/signup'} className="text-theme-primary hover:opacity-80 font-medium">
                   Sign up
                 </Link>
               </div>
