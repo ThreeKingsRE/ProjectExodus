@@ -872,8 +872,15 @@ export function RiverknollWalkthrough() {
   )
 }
 
-/** "Open up a home", shown at the end of the story for now (Stef, Dec 18). */
+/**
+ * "Open up a home", shown at the end of the story (Stef, Dec 18).
+ * Paused (Stef, Dec 21): hidden from the main preview so the rest of the page can be reviewed
+ * without it. It still shows when the address ends in ?home=1, so work on it can go on there.
+ */
 export function RiverknollExplorer() {
+  const [show, setShow] = useState(false)
+  useEffect(() => { setShow(new URLSearchParams(window.location.search).get('home') === '1') }, [])
+  if (!show) return null
   return (
     <div data-rk className="relative bg-[#0f0d0b]">
       <style>{walkStyles}</style>

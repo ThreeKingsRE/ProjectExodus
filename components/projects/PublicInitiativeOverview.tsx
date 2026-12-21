@@ -142,7 +142,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {!showWalkthrough && missionGoal}
       {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} /></section>}
     </div>
-    {/* Prototype order: "Open up a home" comes after the story and the RIT conversations */}
+    {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {showWalkthrough && <RiverknollExplorer />}
     <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
