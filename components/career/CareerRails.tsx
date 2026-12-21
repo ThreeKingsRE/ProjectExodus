@@ -76,7 +76,7 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
           {EXPLORE.map((e) => (
             <li key={e.href}>
               <Link href={e.href} prefetch={false} className="cg-tint flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-xs font-bold" style={{ '--c': e.color } as React.CSSProperties}>
-                <e.icon className="h-4 w-4 shrink-0" style={{ color: e.color }} aria-hidden /> <span className="truncate">{e.text}</span>
+                <e.icon className="h-4 w-4 shrink-0" style={{ color: e.color }} aria-hidden /> <span className="min-w-0 leading-tight">{e.text}</span>
               </Link>
             </li>
           ))}
