@@ -200,3 +200,10 @@ body:has(.cg-portal) .sage-fab { display: none; }
 @media (max-width: 767px) {
   body:has(.cg-tabbar) .sage-fab { bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
+/* round icon buttons on the phone bars and drawer follow the theme (the white glass
+   version is for dark photo overlays) */
+.cg .cg-topbar .cg-roundbtn, .cg.cg-portal .cg-roundbtn {
+  color: var(--foreground);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 10%, transparent), color-mix(in srgb, var(--foreground) 4%, transparent));
+  border-color: var(--cg-ln);
+}
