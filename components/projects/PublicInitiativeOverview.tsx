@@ -89,9 +89,12 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const goal = previewText?.goal ?? project.goal
   // Prototype only: the table of contents beside the story on wide screens (the story keeps two thirds).
   const timelineTitles = story ? parseTimeline(story.split(/\n\s*\n/).find(isTimelineBlock) ?? '').map(card => card.title) : []
+  // The "come help" chapter is unnumbered on the page, so the outline skips it when counting.
+  const isCta = (title: string) => /help|join|involved|take part|contribute|volunteer/i.test(title)
+  let counted = 0
   const outlineItems: OutlineItem[] = showWalkthrough ? outline.map(section => ({
     id: section.id,
-    number: section.number,
+    number: isCta(section.title) ? '' : String(++counted),
     label: section.title,
     children: /who we.?ve asked/i.test(section.title) ? timelineTitles.map(title => ({ label: title, href: `#${section.id}` }))
       : /see the details/i.test(section.title) ? RIVERKNOLL_DETAIL_PAGES.map(page => ({ label: page.title, href: `/initiatives/${project.slug}/details/${page.id}` }))
@@ -191,10 +194,10 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           </a></li>)}
         </ul>
       </section>}
-      {previews.length > 0 && <div className={showWalkthrough ? 'lg:[column-span:all]' : undefined}><FilePreviews slug={project.slug} items={previews} compact={showWalkthrough} /></div>}
+      {previews.length > 0 && <div><FilePreviews slug={project.slug} items={previews} compact={showWalkthrough} /></div>}
       <ChangeLog projectId={project.id} />
       {project.updates && project.updates.length > 0 && (
-        <section aria-label="Latest updates" className={`border-t border-[var(--init-line)] pt-5 ${showWalkthrough ? 'lg:[column-span:all]' : ''}`}>
+        <section aria-label="Latest updates" className={`border-t border-[var(--init-line)] pt-5`}>
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
           {/* Prototype (Stef, Dec 21): a short list of titles; tap one to read it. */}
           {showWalkthrough ? <div className="divide-y divide-[var(--init-line)] rounded-2xl border border-[var(--init-line)]">
