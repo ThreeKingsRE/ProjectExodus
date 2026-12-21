@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   if (!rl.success) return rateLimitResponse(rl.reset)
   const body = await request.json().catch(() => null)
   const answers = body?.answers
-  if (!validWorkAnswers(answers)) return NextResponse.json({ success: false, error: 'Answer all twelve statements.' }, { status: 400 })
+  if (!validWorkAnswers(answers)) return NextResponse.json({ success: false, error: 'Answer all eighteen statements.' }, { status: 400 })
   const profile = await getOrCreateProfile(session.user.id, session.user.name)
   const takenAt = new Date().toISOString()
   await prisma.careerProfile.update({ where: { id: profile.id }, data: { workSurvey: { answers, takenAt } } })

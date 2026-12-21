@@ -22,7 +22,7 @@ export default function SurveyPreview() {
         </Link>
         <Link href="/survey-preview/work" prefetch={false} className="cg-panel flex items-center gap-3 p-4">
           <span className="cg-orb h-12 w-12" style={{ '--c': '#3b82f6' } as React.CSSProperties}><ClipboardCheck className="h-5 w-5" aria-hidden /></span>
-          <span className="min-w-0 flex-1"><strong className="block">Work survey for career profiles</strong><span className="text-xs text-[var(--muted-foreground)]">12 statements. Gives a career personality, a rating out of 5 and six trait scores, marked self-reported.</span></span>
+          <span className="min-w-0 flex-1"><strong className="block">Work survey for career profiles</strong><span className="text-xs text-[var(--muted-foreground)]">18 statements. Gives a career personality, a rating out of 5 and six trait scores, marked self-reported.</span></span>
           <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
         </Link>
       </div>

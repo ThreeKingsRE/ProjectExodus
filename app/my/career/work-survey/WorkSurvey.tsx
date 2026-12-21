@@ -1,20 +1,83 @@
 'use client'
 
-// The work survey for career profiles: twelve statements about how you work,
+// The work survey for career profiles: eighteen statements about how you work,
 // answered Rarely..Always. It gives a career personality, an overall rating and
-// six trait scores. Shown on your career page, always marked self-reported.
+// six trait scores, with strengths and what to work on. Shown on your career
+// page, always marked self-reported.
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ClipboardCheck, ExternalLink, RotateCcw, Trash2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BadgeCheck, Check, ClipboardCheck, Clock, ExternalLink, Eye, RotateCcw, Scale, Sprout, Trash2 } from 'lucide-react'
 import { SurveyStepper } from '@/components/career/SurveyStepper'
 import { WorkResult } from '@/components/career/WorkResult'
-import { WORK_SCALE, WORK_STATEMENTS, scoreWorkSurvey, type WorkSurveyResult } from '@/lib/career/work-survey'
-import { DemoNote } from '@/app/my/archetype/ArchetypeSurvey'
+import { DemoNote, ShareButton } from '@/app/my/archetype/ArchetypeSurvey'
+import { WORK_SCALE, WORK_STATEMENTS, WORK_TRAITS, scoreWorkSurvey, type WorkSurveyResult } from '@/lib/career/work-survey'
 import '@/components/career/career-glass.css'
 
 const SCALE_COLORS = ['#ef4444', '#f59e0b', '#eab308', '#22c55e', '#10b981']
-const QUESTIONS = WORK_STATEMENTS.map((s) => ({ q: s.text, choices: [...WORK_SCALE], colors: SCALE_COLORS }))
+const QUESTIONS = WORK_STATEMENTS.map((s) => ({ q: s.text, topic: WORK_TRAITS[s.trait].name, choices: [...WORK_SCALE], colors: SCALE_COLORS }))
+
+function Intro({ onStart, hasResult, onBack }: { onStart: () => void; hasResult: boolean; onBack: () => void }) {
+  const facts = [
+    { icon: Clock, text: 'Eighteen statements, about three minutes' },
+    { icon: Scale, text: 'Answer how often each is true, from Rarely to Always' },
+    { icon: Eye, text: 'Some are worded the other way round, so read each one' },
+    { icon: BadgeCheck, text: 'Shown on your page as self-reported; vouches come from others' },
+  ]
+  return (
+    <section className="cg-panel cg-rise space-y-4 p-5 sm:p-7">
+      <div className="text-center">
+        <span className="cg-orb mx-auto h-14 w-14" style={{ '--c': '#3b82f6' } as React.CSSProperties}><ClipboardCheck className="h-6 w-6" aria-hidden /></span>
+        <h1 className="mt-3 text-2xl font-black sm:text-3xl">How do you work?</h1>
+        <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted-foreground)]">A look at the quality and ethics of your work. You get a career personality, an overall rating out of 5, your scores on six traits, your strengths and one thing to work on for each weak spot. Answer for how you work on a normal week, not your best one.</p>
+      </div>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {facts.map((f) => (
+          <li key={f.text} className="cg-panel cg-panel-sm flex items-center gap-2.5 p-2.5 text-xs font-semibold">
+            <f.icon className="h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden /> {f.text}
+          </li>
+        ))}
+      </ul>
+      <div>
+        <p className="mb-2 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">The six traits</p>
+        <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+          {Object.values(WORK_TRAITS).map((t) => (
+            <li key={t.name} className="cg-tint rounded-xl px-2.5 py-2 text-xs" style={{ '--c': t.color } as React.CSSProperties}>
+              <span className="block font-black">{t.name}</span><span className="text-[11px] text-[var(--muted-foreground)]">{t.personality}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        <button type="button" onClick={onStart} className="cg-btn cg-go">Start <ArrowRight className="h-4 w-4" aria-hidden /></button>
+        {hasResult && <button type="button" onClick={onBack} className="cg-btn">Back to my result</button>}
+      </div>
+    </section>
+  )
+}
+
+function Details({ result }: { result: WorkSurveyResult }) {
+  const top = result.traits.slice(0, 2)
+  const low = [...result.traits].reverse().slice(0, 2).filter((t) => t.score < 90)
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <section className="cg-panel cg-rise space-y-2 p-4" style={{ animationDelay: '.08s' }}>
+        <h2 className="text-sm font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Your strengths</h2>
+        <ul className="space-y-2 text-sm">
+          {top.map((t) => <li key={t.trait} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: t.color }} aria-hidden /><span><strong>{t.name}.</strong> {WORK_TRAITS[t.trait].strength}</span></li>)}
+        </ul>
+      </section>
+      <section className="cg-panel cg-rise space-y-2 p-4" style={{ animationDelay: '.14s' }}>
+        <h2 className="text-sm font-black uppercase tracking-wider text-amber-600 dark:text-amber-400">To work on</h2>
+        {low.length > 0 ? (
+          <ul className="space-y-2 text-sm">
+            {low.map((t) => <li key={t.trait} className="flex gap-2"><Sprout className="mt-0.5 h-4 w-4 shrink-0" style={{ color: t.color }} aria-hidden /><span><strong>{t.name}.</strong> {WORK_TRAITS[t.trait].grow}</span></li>)}
+          </ul>
+        ) : <p className="text-sm">Nothing stands out. Keep asking clients and crew for feedback so it stays that way.</p>}
+      </section>
+    </div>
+  )
+}
 
 /** demo: the look-through version on test links. Scores in the browser and saves nothing. */
 export default function WorkSurvey({ current, handle, demo = false }: { current: WorkSurveyResult | null; handle: string | null; demo?: boolean }) {
@@ -29,14 +92,14 @@ export default function WorkSurvey({ current, handle, demo = false }: { current:
     setBusy(true); setError(null)
     if (demo) {
       const r = scoreWorkSurvey(answers.map((n) => n + 1), new Date().toISOString())
-      if (r) { setResult(r); setMode('result') }
+      if (r) { setResult(r); setMode('result'); window.scrollTo({ top: 0, behavior: 'smooth' }) }
       setBusy(false); return
     }
     try {
       const res = await fetch('/api/career/work-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answers: answers.map((n) => n + 1) }) })
       const j = await res.json()
       if (!j.success) throw new Error(j.error)
-      setResult(j.data); setMode('result')
+      setResult(j.data); setMode('result'); window.scrollTo({ top: 0, behavior: 'smooth' })
       if (!savedHandle) {
         const p = await fetch('/api/career/profile').then((r) => r.json()).catch(() => null)
         if (p?.data?.handle) setSavedHandle(p.data.handle)
@@ -57,29 +120,26 @@ export default function WorkSurvey({ current, handle, demo = false }: { current:
         {demo
           ? <><Link href="/survey-preview" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Both surveys</Link><DemoNote /></>
           : <Link href="/my/career" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> My Career</Link>}
-        {mode === 'intro' && (
-          <section className="cg-panel space-y-3 p-5 text-center sm:p-7">
-            <span className="cg-orb mx-auto h-14 w-14"><ClipboardCheck className="h-6 w-6" aria-hidden /></span>
-            <h1 className="text-2xl font-black">How do you work?</h1>
-            <p className="text-sm text-[var(--muted-foreground)]">Twelve statements about the quality and ethics of your work: craft, reliability, honesty, safety, teamwork and growth. Answer how often each is true for you. You get a career personality, an overall rating and your trait scores.</p>
-            <p className="text-xs text-[var(--muted-foreground)]">Your result shows on your career page marked “self-reported”, since it comes from your own answers. Be honest: the vouches on your work are where other people back you up.</p>
-            <button type="button" onClick={start} className="cg-btn cg-go">Start <ArrowRight className="h-4 w-4" aria-hidden /></button>
-          </section>
-        )}
+        {mode === 'intro' && <Intro onStart={start} hasResult={!!result} onBack={() => setMode('result')} />}
         {mode === 'survey' && (
           <>
-            <SurveyStepper key={round} questions={QUESTIONS} onDone={submit} busy={busy} error={error} hint="How often is this true for you?" />
-            {result && <button type="button" onClick={() => setMode('result')} className="mx-auto block text-xs underline">Keep my current result</button>}
+            <SurveyStepper key={round} id="work" questions={QUESTIONS} onDone={submit} busy={busy} error={error} accent="#3b82f6" hint="How often is this true for you?" />
+            <button type="button" onClick={() => setMode(result ? 'result' : 'intro')} className="mx-auto block text-xs underline">{result ? 'Keep my current result' : 'Back to the start'}</button>
           </>
         )}
         {mode === 'result' && result && (
           <>
-            {demo && <p className="text-center text-xs text-[var(--muted-foreground)]">This card is what shows on a career profile, under the header.</p>}
-            <WorkResult result={result} />
+            <p className="text-center text-xs text-[var(--muted-foreground)]">This card is what shows on your career profile, under your header.</p>
+            <div className="cg-rise"><WorkResult result={result} /></div>
+            <Details result={result} />
+            <section className="cg-panel cg-panel-sm cg-rise p-4 text-xs text-[var(--muted-foreground)]" style={{ animationDelay: '.2s' }}>
+              <p><strong className="text-[var(--foreground)]">How the rating works:</strong> each answer counts 1 to 5, with the statements worded the other way turned around. Your rating is the average of all eighteen. Each trait’s score out of 100 comes from its three statements. Your personality is your strongest trait; if all six are close and high, you’re The All-Rounder.</p>
+            </section>
             <div className="flex flex-wrap justify-center gap-2">
               {!demo && savedHandle && <Link href={`/career/${savedHandle}`} prefetch={false} className="cg-btn cg-go"><ExternalLink className="h-4 w-4" aria-hidden /> See it on your page</Link>}
               {demo && <Link href="/survey-preview/archetype" prefetch={false} className="cg-btn cg-go">Try the archetype survey</Link>}
-              <button type="button" onClick={start} className="cg-btn"><RotateCcw className="h-4 w-4" aria-hidden /> Retake</button>
+              <ShareButton text={`My Projxodus career personality is ${result.personality}, ${result.rating.toFixed(1)} of 5 (self-reported).`} />
+              <button type="button" onClick={() => setMode('intro')} className="cg-btn"><RotateCcw className="h-4 w-4" aria-hidden /> Retake</button>
               {!demo && <button type="button" onClick={remove} className="cg-btn"><Trash2 className="h-4 w-4" aria-hidden /> Remove from my page</button>}
             </div>
           </>
