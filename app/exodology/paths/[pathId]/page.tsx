@@ -17,6 +17,7 @@ import { getPathStudyHoursLabel } from '@/lib/exodology/courses'
 import type { CertPathId } from '@/lib/exodology/requirements'
 import { getCourseByPath, CREDIT_NOTE } from '@/data/exodology-courses'
 import Link from 'next/link'
+import ModuleWorkspace from '@/components/exodology/ModuleWorkspace'
 import { notFound, useParams } from 'next/navigation'
 
 
@@ -2402,6 +2403,14 @@ export default function ExodologyPathPage() {
                                           </div>
                                         </Link>
                                       )}
+
+                                      {/* Notebook, discussion and practice, from the Digital Scroll */}
+                                      <ModuleWorkspace
+                                        pathId={pathId}
+                                        moduleId={courseModule.id}
+                                        moduleTitle={courseModule.title}
+                                        quizHref={courseModule.assessment && session ? `/exodology/paths/${pathId}/assessments/${courseModule.id}` : undefined}
+                                      />
                                     </div>
                                   </motion.div>
                                 )}

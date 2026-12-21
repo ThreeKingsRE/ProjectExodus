@@ -1,10 +1,8 @@
 import { NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import type { CoreTopic } from '@/data/modules'
-import { getTopicOutline as getTopic } from '@/lib/learning/topic-outline'
 import { LEARNING_LEVELS, LearningLevel } from '@/types/learning'
-import { moduleProgressKeys } from '@/lib/learning/topicVolumes'
+import { enrolledLearners, isKnownTopicModule, isTopicLevel } from '@/lib/learning/learningSpace'
 
 // GET /api/learn/scroll-notes/peers?topic=<id>&module=<moduleKey>&level=<LEVEL>
 //
@@ -32,11 +30,11 @@ export async function GET(request: Request) {
     const moduleKey = params.get('module')
     const levelParam = (params.get('level') ?? '').toUpperCase()
 
-    const topic = getTopic(topicId as CoreTopic)
-    if (!topic || (moduleKey && !moduleProgressKeys(topic.modules).includes(moduleKey))) {
+    // A library book's chapter or an Exodology course module (see lib/learning/learningSpace.ts)
+    if (!isKnownTopicModule(topicId, moduleKey)) {
       return NextResponse.json({ success: false, error: 'Unknown topic or module' }, { status: 404 })
     }
-    if (!(levelParam in LEARNING_LEVELS)) {
+    if (!(levelParam in LEARNING_LEVELS) || !isTopicLevel(topicId, levelParam as LearningLevel)) {
       return NextResponse.json({ success: false, error: 'Invalid level' }, { status: 400 })
     }
     const level = levelParam as LearningLevel
@@ -46,9 +44,9 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: false, code: 'AGE_BAND' }, { status: 403 })
     }
 
-    const enrollment = { topicId, ...(moduleKey ? { moduleKey } : {}) }
-    const isEnrolled = await prisma.topicModuleProgress.findFirst({
-      where: { userId, ...enrollment },
+    const enrolled = enrolledLearners(topicId, moduleKey)
+    const isEnrolled = await prisma.user.findFirst({
+      where: { id: userId, ...enrolled },
       select: { id: true },
     })
     if (!isEnrolled) {
@@ -64,7 +62,7 @@ export async function GET(request: Request) {
         userId: { not: userId },
         user: {
           learnerProfile: { ageBand: profile.ageBand },
-          topicModuleProgress: { some: enrollment },
+          ...enrolled,
         },
       },
       orderBy: { updatedAt: 'desc' },
