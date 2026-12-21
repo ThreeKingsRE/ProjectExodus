@@ -876,7 +876,7 @@ const walkStyles = `
 }
 `
 
-const prototypePill = <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#b8500c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow sm:text-[11px] sm:tracking-[0.18em]">Prototype · preview only</div>
+const prototypePill = <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap text-xs text-white/70">Prototype, preview only</div>
 
 /** The scroll walk, shown near the top of the page. */
 export function RiverknollWalkthrough() {

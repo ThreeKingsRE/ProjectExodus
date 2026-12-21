@@ -14,14 +14,18 @@
 // "Card:" starts a card. Asked, Replied, Sent, Met and Date lines show as dates
 // on the card's top row, Status as a badge. Any other "Label: text" line is a
 // labeled part of the card; a part whose text starts with a quote mark shows
-// as a quote. A line with no label continues the part above it.
+// as a quote. A line with no label continues the part above it. A line like
+// "- 1 bedroom | $15,776" adds a row (name, value) to the part above it, so a
+// list of prices reads as a short table instead of one long sentence.
 
-export interface TimelinePart { label: string; text: string; quote: boolean }
+export interface TimelineRow { name: string; value: string }
+export interface TimelinePart { label: string; text: string; quote: boolean; rows?: TimelineRow[] }
 export interface TimelineCard { title: string; dates: { label: string; value: string }[]; status: string | null; parts: TimelinePart[] }
 
 const START = /^:::\s*timeline\b/i
 const DATE_LABELS = new Set(['asked', 'replied', 'sent', 'met', 'date', 'when', 'read', 'seen'])
 const LABELED = /^([A-Z][A-Za-z0-9'’ ,/&()-]{0,40}):\s+(.+)$/
+const ROW = /^[-•]\s+(.+?)\s*\|\s*(.+)$/
 
 export function isTimelineBlock(paragraph: string) {
   return START.test(paragraph.trim())
@@ -48,6 +52,13 @@ export function parseTimeline(paragraph: string): TimelineCard[] {
       continue
     }
     const last = card.parts[card.parts.length - 1]
+    const row = line.match(ROW)
+    if (row) {
+      const part = last ?? { label: '', text: '', quote: false }
+      if (!last) card.parts.push(part)
+      part.rows = [...(part.rows ?? []), { name: row[1], value: row[2].trim() }]
+      continue
+    }
     if (last) last.text += `\n${line}`
     else card.parts.push({ label: '', text: line, quote: /^["“]/.test(line) })
   }

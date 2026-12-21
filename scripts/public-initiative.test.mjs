@@ -88,3 +88,23 @@ test('knowing an unlisted project ID does not let a new person join', async () =
   await assert.rejects(participate(db, 'user', 'project', 'follow'), error => error.status === 403)
   assert.equal(db.state().creates, 0)
 })
+
+test('a story timeline reads "- name | value" lines as rows under the part above them', async () => {
+  const timelineModule = await import('../lib/projects/story-timeline.ts')
+  const { parseTimeline } = timelineModule.default || timelineModule
+  const [card] = parseTimeline(`:::timeline
+Card: What RIT’s housing page says
+Read: December 21, on RIT Housing’s Riverknoll page
+Status: Published
+What RIT charges: Per person, for the 2026–27 year.
+- 1 bedroom apartment | $15,776
+- 2 bedroom townhouse | $6,532 double, $7,164 single
+Rates went up from the year before.
+What the page does not say: How many beds Riverknoll has.
+:::`)
+  assert.deepEqual(card.dates, [{ label: 'Read', value: 'December 21, on RIT Housing’s Riverknoll page' }])
+  assert.equal(card.parts.length, 2)
+  assert.deepEqual(card.parts[0].rows, [{ name: '1 bedroom apartment', value: '$15,776' }, { name: '2 bedroom townhouse', value: '$6,532 double, $7,164 single' }])
+  assert.equal(card.parts[0].text, 'Per person, for the 2026–27 year.\nRates went up from the year before.')
+  assert.equal(card.parts[1].rows, undefined)
+})

@@ -25,7 +25,7 @@ export function PearlPhoto() {
 
   return <>
     <button type="button" onClick={() => setOpen(true)} aria-label="Enlarge the photo of Pearl" className="no-min-size float-right mb-2 ml-4 mt-1 block w-28 cursor-zoom-in rounded-xl p-0 sm:w-44">
-      <img src={SRC} alt={ALT} width={600} height={859} loading="lazy" className="block w-full rounded-xl object-cover shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)]" style={{ aspectRatio: '600 / 859', height: 'auto' }} />
+      <img src={SRC} alt={ALT} width={600} height={859} loading="lazy" className="block w-full rounded-lg object-cover" style={{ aspectRatio: '600 / 859', height: 'auto' }} />
     </button>
     {open && typeof document !== 'undefined' && createPortal(
       <div role="dialog" aria-modal="true" aria-label={ALT} onClick={() => setOpen(false)}

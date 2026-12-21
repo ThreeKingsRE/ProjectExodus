@@ -73,6 +73,9 @@ export function StoryTimeline({ cards, label = 'Timeline' }: { cards: TimelineCa
               {part.quote
                 ? <blockquote className="!m-0 whitespace-pre-wrap rounded-xl bg-[var(--init-tint)] px-4 py-3.5 text-[15px] leading-relaxed text-[var(--init-ink)] sm:text-base"><LinkedText text={part.text} /></blockquote>
                 : <p className={`!m-0 whitespace-pre-wrap text-[var(--init-ink)] ${short ? 'text-lg leading-snug sm:text-xl' : ''}`}><LinkedText text={part.text} /></p>}
+              {part.rows && <dl className="!m-0 mt-2 divide-y divide-[var(--init-line)] border-y border-[var(--init-line)] text-left text-sm sm:text-base">
+                {part.rows.map((row, r) => <div key={r} className="flex items-baseline justify-between gap-4 py-1.5"><dt className="min-w-0 text-[var(--init-mut)]">{row.name}</dt><dd className="!m-0 shrink-0 font-semibold tabular-nums text-[var(--init-ink)]">{row.value}</dd></div>)}
+              </dl>}
             </div>)}
           </div>
         </article>

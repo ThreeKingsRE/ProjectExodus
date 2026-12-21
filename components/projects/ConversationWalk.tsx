@@ -28,14 +28,19 @@ function useReducedMotion() {
   return reduced
 }
 
-// Each conversation gets its own warm glow, drifting across the stage as you move between them.
+// A faint warm light that shifts a little from one conversation to the next.
 const glows = [
-  ['18% 30%', 'rgba(184,80,12,0.38)'],
-  ['82% 26%', 'rgba(242,163,107,0.26)'],
-  ['24% 72%', 'rgba(150,62,20,0.34)'],
-  ['78% 70%', 'rgba(212,120,60,0.28)'],
-  ['50% 40%', 'rgba(120,90,60,0.30)'],
+  ['20% 20%', 'rgba(184,80,12,0.16)'],
+  ['80% 20%', 'rgba(184,80,12,0.13)'],
 ]
+
+const SHOW = 'riverknoll:show-conversation'
+/** Scroll the page's conversations to one card (the outline's sub-pages use this). False when there are none. */
+export function showConversation(index: number) {
+  if (!document.querySelector('[data-conversations]')) return false
+  window.dispatchEvent(new CustomEvent(SHOW, { detail: index }))
+  return true
+}
 
 export function ConversationWalk({ cards, title = 'What they said' }: { cards: TimelineCard[]; title?: string }) {
   const section = useRef<HTMLElement>(null)
@@ -145,7 +150,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
 
       if (bar.current) bar.current.style.transform = `scaleX(${(count > 1 ? raw / (count - 1) : 1).toFixed(4)})`
       const current = dive > 0.5 ? index + 1 : index
-      if (counter.current) counter.current.textContent = String(current + 1).padStart(2, '0')
+      if (counter.current) counter.current.textContent = String(current + 1)
       if (hint.current) hint.current.style.opacity = String(1 - smooth(0, 0.25, raw))
       if (current !== lastActive) {
         lastActive = current
@@ -192,11 +197,25 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
     window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior: reduced ? 'auto' : 'smooth' })
   }, [count, reduced])
 
+  // Asked for from the outline: open the sequence again if it was skipped, then go to that card.
+  useEffect(() => {
+    const show = (event: Event) => {
+      const index = (event as CustomEvent<number>).detail
+      if (!skippedRef.current) { jump(index); return }
+      skippedRef.current = false
+      setSkipped(null)
+      requestAnimationFrame(() => requestAnimationFrame(() => jump(index)))
+    }
+    window.addEventListener(SHOW, show)
+    return () => window.removeEventListener(SHOW, show)
+  }, [jump])
+
   if (count === 0) return null
 
   return (
     <section
       ref={section}
+      data-conversations
       aria-label={title}
       className="relative my-6 text-white"
       style={{ height: skipped === null ? `${count * 95}svh` : `${skipped}px` }}
@@ -204,27 +223,21 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       <div
         ref={stage}
         onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
-        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden rounded-2xl bg-[#0f0d0b]"
+        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden rounded-xl bg-[#14110e]"
       >
         {cards.map((card, i) => {
           const [at, color] = glows[i % glows.length]
           return <div key={`glow-${i}`} ref={node => { backdrops.current[i] = node }} aria-hidden="true"
             className="pointer-events-none absolute inset-0 will-change-transform"
-            style={{ opacity: i === 0 ? 1 : 0, background: `radial-gradient(60% 55% at ${at}, ${color}, rgba(15,13,11,0) 70%)` }} />
+            style={{ opacity: i === 0 ? 1 : 0, background: `radial-gradient(60% 55% at ${at}, ${color}, rgba(20,17,14,0) 70%)` }} />
         })}
 
-        {/* A large opening quote mark sits behind every conversation. */}
-        <div aria-hidden="true" className="pointer-events-none absolute -left-2 top-16 select-none leading-none text-white/[0.06] sm:left-8 sm:top-20"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 'clamp(14rem, 38vw, 30rem)' }}>“</div>
-
-        <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#b8500c] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow sm:text-[11px] sm:tracking-[0.18em]">Prototype · preview only</div>
-
         {/* One centered line: title, counter, skip. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-center gap-2.5 whitespace-nowrap px-4 pt-20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 sm:gap-4 sm:pt-24 sm:text-xs sm:tracking-[0.22em]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-center gap-2.5 whitespace-nowrap px-4 pt-20 text-[13px] font-medium text-white/80 sm:gap-3 sm:pt-24 sm:text-sm">
           <span>{title}</span>
           <span aria-hidden="true" className="text-white/40">·</span>
-          <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
-          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the conversations" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
+          <span className="tabular-nums"><span ref={counter}>1</span> of {count}</span>
+          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the conversations" className="no-min-size pointer-events-auto ml-1 rounded-md border !border-white/30 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10 sm:px-3">
             Skip
           </button>}
         </div>
@@ -233,26 +246,28 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           {cards.map((card, i) => {
             const quote = card.parts.find(part => part.quote)
             const others = card.parts.filter(part => part !== quote)
-            const replied = card.status && /^replied/i.test(card.status)
+            // One quiet line of dates. The status joins it unless a date already says the same ("Replied December 7").
+            const facts = card.dates.map(date => `${date.label} ${date.value}`)
+            if (card.status && !card.dates.some(date => date.label.toLowerCase() === card.status!.toLowerCase())) facts.unshift(card.status)
             const long = (quote?.text.length ?? 0) > 380
             const medium = (quote?.text.length ?? 0) > 200
             return <div key={i} ref={node => { scenes.current[i] = node }} aria-hidden={i !== active}
-              className="absolute inset-0 mx-auto flex max-w-3xl flex-col justify-center px-5 will-change-transform sm:px-10"
+              className="absolute inset-0 mx-auto flex max-w-3xl flex-col justify-center px-5 will-change-transform sm:pl-10 sm:pr-16"
               style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? 'visible' : 'hidden' }}>
               <div ref={node => { fits.current[i] = node }} className="shrink-0" style={{ transformOrigin: 'left center', maxWidth: 'none' }}>
-              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f2a36b] sm:text-xs">
-                <span>{String(i + 1).padStart(2, '0')}{card.dates.map(date => ` · ${date.label} ${date.value}`).join('')}</span>
-                {card.status && <span className={`rounded-full px-2.5 py-0.5 text-[10px] tracking-[0.12em] sm:text-[11px] ${replied ? 'bg-[#f2a36b] text-[#2a1708]' : 'border border-white/40 text-white/85'}`}>{card.status}</span>}
-              </div>
+              <p className="mb-2.5 text-[13px] font-medium leading-5 text-[#f2a36b] sm:text-sm">{facts.join(' · ')}</p>
               <h3 className="font-semibold tracking-tight" style={{ fontSize: 'clamp(1.55rem, 4.2vw, 2.9rem)', lineHeight: 1.08, color: '#fff' }}>{card.title}</h3>
               <div className="mt-3 space-y-2 sm:mt-4">
-                {others.map((part, p) => <p key={p} className="max-w-2xl text-[13px] leading-5 text-white/75 sm:text-[15px] sm:leading-6">
-                  {part.label && <span className="mr-1.5 font-semibold text-white/90">{part.label}.</span>}<LinkedText text={part.text} />
-                </p>)}
+                {others.map((part, p) => <div key={p} className="text-[13px] leading-5 text-white/75 sm:text-[15px] sm:leading-6">
+                  <p className="max-w-2xl whitespace-pre-line">{part.label && <span className="mr-1.5 font-semibold text-white/90">{part.label}{/[?.]$/.test(part.label) ? '' : '.'}</span>}<LinkedText text={part.text} /></p>
+                  {part.rows && <dl className="my-2 max-w-2xl border-t !border-white/15">
+                    {part.rows.map((row, r) => <div key={r} className="flex items-baseline justify-between gap-4 border-b !border-white/15 py-1.5"><dt className="min-w-0">{row.name}</dt><dd className="shrink-0 font-semibold tabular-nums text-white">{row.value}</dd></div>)}
+                  </dl>}
+                </div>)}
               </div>
               {quote && <figure className="mt-4 sm:mt-6">
-                {quote.label && <figcaption className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55 sm:text-xs">{quote.label}</figcaption>}
-                <blockquote className={`whitespace-pre-wrap border-l-2 border-[#f2a36b] pl-4 italic text-white/95 sm:pl-6 ${long ? 'text-[15px] leading-6 sm:text-lg sm:leading-8' : medium ? 'text-[17px] leading-7 sm:text-xl sm:leading-9' : 'text-xl leading-8 sm:text-3xl sm:leading-[1.3]'}`}
+                {quote.label && <figcaption className="mb-1.5 text-[13px] font-medium text-white/60 sm:text-sm">{quote.label}</figcaption>}
+                <blockquote className={`whitespace-pre-wrap border-l !border-[#f2a36b] pl-4 italic text-white/95 sm:pl-6 ${long ? 'text-[15px] leading-6 sm:text-lg sm:leading-8' : medium ? 'text-[17px] leading-7 sm:text-xl sm:leading-9' : 'text-xl leading-8 sm:text-3xl sm:leading-[1.3]'}`}
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
                   <LinkedText text={quote.text} />
                 </blockquote>
@@ -262,7 +277,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           })}
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:pb-14 sm:pl-10 sm:pr-16">
           <div className="mx-auto h-px w-full max-w-3xl bg-white/20">
             <div ref={bar} className="h-px origin-left bg-[#f2a36b]" style={{ transform: 'scaleX(0)' }} />
           </div>
@@ -275,7 +290,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           ))}
         </nav>
 
-        <div ref={hint} className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/70">Scroll or tap</div>
+        <div ref={hint} className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[13px] text-white/60">Scroll or tap</div>
       </div>
     </section>
   )

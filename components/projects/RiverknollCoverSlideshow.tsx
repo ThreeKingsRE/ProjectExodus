@@ -22,14 +22,14 @@ const coverArrowClass = 'absolute top-1/2 z-10 inline-flex size-9 -translate-y-1
 // the row slides, so stepping is a smooth swipe. The stage never changes size, only the
 // pictures move inside it. The next and previous renders (and any already seen) stay
 // mounted so nothing flashes blank. Every picture is shown whole (contain), never cropped.
-function SlideStage({ slides, index, labelled = false, className }: { slides: Slide[]; index: number; labelled?: boolean; className: string }) {
+function SlideStage({ slides, index, labelled = false, className, backdrop = 'bg-neutral-900' }: { slides: Slide[]; index: number; labelled?: boolean; className: string; backdrop?: string }) {
   const n = slides.length
   const [visited, setVisited] = useState<number[]>([])
   if (!visited.includes(index)) setVisited([...visited, index])
   const mounted = new Set<number>([index, ...visited])
   if (n > 1) for (const offset of [1, -1]) mounted.add((index + offset + n) % n)
   return (
-    <div className={`relative overflow-hidden bg-neutral-900 ${className}`}>
+    <div className={`relative overflow-hidden ${backdrop} ${className}`}>
       {slides.map((slide, i) => {
         if (!mounted.has(i)) return null
         let d = (i - index + n) % n
@@ -55,7 +55,7 @@ function SlideStage({ slides, index, labelled = false, className }: { slides: Sl
   )
 }
 
-export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: string; count: number }) {
+export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { coverImage: string; count: number; /** Frame shaped like the cover picture itself, on the page's own tint, with no shadow. */ plain?: boolean }) {
   const openGallery = useContext(OpenGallery)
   const slides = useContext(GallerySlides)
   const [index, setIndex] = useState(() => Math.max(0, slides.findIndex(slide => slide.src === coverImage)))
@@ -99,9 +99,9 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
           }
           openGallery?.(current.src, event.currentTarget)
         }}
-        className="relative block w-full cursor-pointer rounded-2xl text-left shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4"
+        className={`relative block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 ${plain ? 'rounded-xl' : 'rounded-2xl shadow-[0_24px_50px_-28px_rgba(59,42,20,0.7)]'}`}
       >
-        <SlideStage slides={slides.length > 0 ? slides : [{ src: coverImage, title: current.title, alt: '' }]} index={slides.length > 0 ? index : 0} className="aspect-[3/2] max-h-[62vh] w-full rounded-2xl" />
+        <SlideStage slides={slides.length > 0 ? slides : [{ src: coverImage, title: current.title, alt: '' }]} index={slides.length > 0 ? index : 0} className={plain ? 'aspect-[2/1] w-full rounded-xl' : 'aspect-[3/2] max-h-[62vh] w-full rounded-2xl'} backdrop={plain ? 'bg-[var(--init-tint)]' : undefined} />
         {canStep && (
           <span aria-hidden="true" className="absolute left-3 top-3 rounded-full bg-neutral-950/75 px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 sm:left-4 sm:top-4">
             {index + 1} / {slides.length}

@@ -8,7 +8,7 @@ import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { StoryTimeline } from './StoryTimeline'
 import { ConversationWalk } from './ConversationWalk'
-import { SectionComments } from '@/components/projects/comments/SectionComments'
+import { SectionComments, SectionCommentsNote } from '@/components/projects/comments/SectionComments'
 import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 
@@ -81,7 +81,10 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   commentsProjectId?: string
   /** Narrow containers (the workspace) stack pictures under the text. */
   compact?: boolean
-  /** Text above pictures at every width, for a column that is already narrow. */
+  /**
+   * The plain reading layout, for a column beside an outline: text above pictures at every width,
+   * the number in line with its heading, and lists as ruled rows instead of cards.
+   */
   stacked?: boolean
 }) {
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
@@ -141,11 +144,16 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   function linkItems(index: number, asPanel: boolean) {
     const items = paragraphs[index].trim().split('\n').map(line => line.trim().match(LINK_LINE)!)
     if (asPanel) {
-      return <div key={index} className="flex flex-col gap-2.5">
+      return <div key={index} className={stacked ? 'flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-2' : 'flex flex-col gap-2.5'}>
         {items.map((match, i) => <a key={i} href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
-          className={`inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-center text-sm font-semibold ${i === 0 ? 'bg-[var(--init-acc)] text-[var(--init-on-acc)]' : 'bg-[var(--init-bg)] text-[var(--init-ink)]'}`}>{match[1]}</a>)}
+          className={`inline-flex min-h-11 items-center justify-center ${stacked ? 'rounded-lg px-3.5' : 'rounded-full px-5'} py-2.5 text-center text-sm font-semibold ${i === 0 ? 'bg-[var(--init-acc)] text-[var(--init-on-acc)]' : 'bg-[var(--init-bg)] text-[var(--init-ink)]'}`}>{match[1]}</a>)}
       </div>
     }
+    if (stacked) return <ul key={index} className="divide-y divide-[var(--init-line)] border-y border-[var(--init-line)]">
+      {items.map((match, i) => <li key={i}><a href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
+        className="group flex items-center justify-between gap-4 py-3 text-[var(--init-ink)] transition-colors hover:text-[var(--init-accink)]">
+        <span className="font-medium">{match[1]}</span><ArrowRight size={16} className="shrink-0 text-[var(--init-mut)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></a></li>)}
+    </ul>
     return <ul key={index} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((match, i) => <li key={i}><a href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
         className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-sm font-semibold text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
@@ -153,22 +161,26 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
     </ul>
   }
 
-  const comments = (chapter: Chapter) => commentsProjectId && chapter.heading ? <SectionComments projectId={commentsProjectId} sectionKey={sectionKeyFor(chapter.heading)} title={plainTitle(chapter.heading)} /> : null
+  const comments = (chapter: Chapter) => commentsProjectId && chapter.heading ? <SectionComments projectId={commentsProjectId} sectionKey={sectionKeyFor(chapter.heading)} title={plainTitle(chapter.heading)} quiet={stacked} /> : null
+
+  const sectionStyle = `border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 ${stacked ? 'sm:py-10 sm:leading-7 [&_figure]:rounded-lg [&_figure]:shadow-none' : 'sm:py-8'}`
 
   return <div className="initiative-scope" {...initiativeThemeProps(slug)}>
     {chapters.map((chapter, c) => {
       const indexes = Array.from({ length: chapter.to - chapter.from + 1 }, (_, i) => chapter.from + i)
         .filter(i => kinds[i] !== 'heading')
       const stops = illustrations.filter(illustration => chapterOf(illustration.index, illustration.id) === c).map(illustration => illustration.id)
-      const heading = chapter.heading && <>
+      const heading = chapter.heading && (stacked ? <h2 id={chapter.id ?? undefined} className="flex scroll-mt-24 items-baseline gap-3">
+        <span aria-hidden="true" className="shrink-0 font-normal tabular-nums text-[var(--init-mut)]">{numberOf(c)}</span><span className="min-w-0">{inline(chapter.heading)}</span>
+      </h2> : <>
         <span aria-hidden="true" className="mb-2 inline-grid h-7 w-7 place-items-center rounded-full bg-[var(--init-pill)] text-sm font-bold text-[var(--init-accink)]">{numberOf(c)}</span>
         <h2 id={chapter.id ?? undefined} className="scroll-mt-24">{inline(chapter.heading)}</h2>
-      </>
+      </>)
 
       if (c === ctaChapter) {
         const links = indexes.filter(i => kinds[i] === 'links')
         const rest = indexes.filter(i => kinds[i] !== 'links')
-        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={`my-6 sm:my-10 grid gap-5 rounded-2xl bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 ${stacked ? '' : 'lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8'}`}>
+        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={`my-6 sm:my-10 grid gap-5 ${stacked ? 'rounded-xl sm:leading-7' : 'rounded-2xl'} bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 ${stacked ? '' : 'lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8'}`}>
           <div className="space-y-3 [&_a]:underline [&_h2]:!text-[var(--init-on-dark)] [&_p]:!text-[var(--init-on-dark)] [&_p]:opacity-90">
             {chapter.heading && <h2 id={chapter.id ?? undefined} className="scroll-mt-24">{inline(chapter.heading)}</h2>}
             {rest.map(block)}
@@ -192,9 +204,9 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
       )
 
       if (firstStop) {
-        return <section key={c} aria-labelledby={chapter.id ?? undefined} className="border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 sm:py-8">
+        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={sectionStyle}>
           <div className={`grid items-start gap-4 sm:gap-6 ${twoColumns}`}>
-            <div className={`min-w-0 space-y-3 ${reversed && !compact ? 'lg:order-2' : ''}`}>{heading}{prose.map(block)}</div>
+            <div className={`min-w-0 space-y-3 ${reversed && !compact && !stacked ? 'lg:order-2' : ''}`}>{heading}{prose.map(block)}</div>
             <div className="min-w-0"><RiverknollConceptRenders id={firstStop as Parameters<typeof RiverknollConceptRenders>[0]['id']} compact /></div>
           </div>
           {wide}
@@ -203,7 +215,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </section>
       }
 
-      return <section key={c} aria-labelledby={chapter.id ?? undefined} className="border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 sm:py-8">
+      return <section key={c} aria-labelledby={chapter.id ?? undefined} className={sectionStyle}>
         <div className={`grid items-start gap-3 sm:gap-6 ${compact || stacked ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
           <div className="min-w-0">{heading}</div>
           <div className="min-w-0 space-y-3">
@@ -217,5 +229,6 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         {comments(chapter)}
       </section>
     })}
+    {stacked && commentsProjectId && <SectionCommentsNote projectId={commentsProjectId} />}
   </div>
 }
