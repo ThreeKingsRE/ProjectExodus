@@ -177,12 +177,13 @@ type DiscussionState =
   | { status: 'blocked'; code: BlockCode }
   | { status: 'error' }
 
-function ChapterDiscussion({ topicId, moduleKey, level, refreshKey, onBlocked }: {
+function ChapterDiscussion({ topicId, moduleKey, level, refreshKey, onBlocked, unit = 'chapter' }: {
   topicId: string
   moduleKey: string
   level: LearningLevel
   refreshKey: number
   onBlocked: (code: BlockCode) => void
+  unit?: 'chapter' | 'module'
 }) {
   const [state, setState] = useState<DiscussionState>({ status: 'loading' })
   const [draft, setDraft] = useState('')
@@ -264,18 +265,18 @@ function ChapterDiscussion({ topicId, moduleKey, level, refreshKey, onBlocked }:
         </ul>
       )}
       <div className="mt-4">
-        <label htmlFor="chapter-discussion-input" className="sr-only">Write a post for this chapter</label>
+        <label htmlFor={`discussion-input-${moduleKey}`} className="sr-only">Write a post for this {unit}</label>
         <textarea
-          id="chapter-discussion-input"
+          id={`discussion-input-${moduleKey}`}
           value={draft}
           onChange={(e) => setDraft(e.target.value.slice(0, 1000))}
           onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) post() }}
           rows={3}
-          placeholder="Ask a question or share an idea with learners in this chapter…"
+          placeholder={`Ask a question or share an idea with learners in this ${unit}…`}
           className="w-full rounded-lg border border-[var(--border)] bg-transparent p-2 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--primary)]"
         />
         <div className="mt-1 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-[var(--muted-foreground)]">Public to your chapter group · {draft.length}/1000</span>
+          <span className="text-[11px] text-[var(--muted-foreground)]">Public to your {unit} group · {draft.length}/1000</span>
           <button
             type="button"
             onClick={post}
@@ -316,6 +317,8 @@ export function PeersPanel({
   chapterTitle,
   onNeedAgeBand,
   refreshKey = 0,
+  oneLevel = false,
+  showForumLink = true,
 }: {
   topicId: string
   moduleKey: string | null
@@ -324,7 +327,12 @@ export function PeersPanel({
   onNeedAgeBand: () => void
   /** Change to reload (e.g. after the age group is set) */
   refreshKey?: number
+  /** The topic has one reading level (an Exodology course), so wording leaves the level out and says module */
+  oneLevel?: boolean
+  showForumLink?: boolean
 }) {
+  const levelWords = oneLevel ? '' : ` at the ${LEARNING_LEVELS[level]?.shortLabel ?? level} level`
+  const unit = oneLevel ? 'module' : 'chapter'
   const [state, setState] = useState<PeersState>({ status: 'loading' })
   const [tab, setTab] = useState<'discussion' | 'notes'>(moduleKey ? 'discussion' : 'notes')
   const onDiscussionBlocked = useCallback((code: BlockCode) => setState({ status: 'blocked', code }), [])
@@ -370,19 +378,19 @@ export function PeersPanel({
         {tab === 'discussion' && moduleKey && state.status !== 'blocked' && (
           <>
             <p className="mb-3 text-[11px] text-[var(--muted-foreground)]">
-              A public discussion for learners studying <span className="font-semibold">{chapterTitle}</span> at the{' '}
-              {LEARNING_LEVELS[level]?.shortLabel ?? level} level in your age group, from anywhere in the world.
+              A public discussion for learners studying <span className="font-semibold">{chapterTitle}</span>{levelWords}{' '}
+              in your age group, from anywhere in the world.
             </p>
-            <ChapterDiscussion topicId={topicId} moduleKey={moduleKey} level={level} refreshKey={refreshKey} onBlocked={onDiscussionBlocked} />
+            <ChapterDiscussion topicId={topicId} moduleKey={moduleKey} level={level} refreshKey={refreshKey} onBlocked={onDiscussionBlocked} unit={unit} />
           </>
         )}
 
         {(tab === 'notes' || state.status === 'blocked') && (<>
-        <p className="mb-3 text-[11px] text-[var(--muted-foreground)]">
-          Notes shared by learners studying <span className="font-semibold">{chapterTitle}</span> at the{' '}
-          {LEARNING_LEVELS[level]?.shortLabel ?? level} level in your age group. Share your own with the{' '}
+        {state.status !== 'blocked' && <p className="mb-3 text-[11px] text-[var(--muted-foreground)]">
+          Notes shared by learners studying <span className="font-semibold">{chapterTitle}</span>{levelWords}{' '}
+          in your age group. Share your own with the{' '}
           <Eye className="inline w-3 h-3" /> icon on any note.
-        </p>
+        </p>}
 
         {state.status === 'loading' && <p className="text-sm text-[var(--muted-foreground)]">Loading…</p>}
 
@@ -415,7 +423,7 @@ export function PeersPanel({
             )}
             {state.code === 'NOT_ENROLLED' && (
               <p className="text-sm text-[var(--muted-foreground)]">
-                Start this chapter&apos;s lesson to join its learners.
+                {oneLevel ? 'Open a lesson in this module to join its learners.' : 'Start this chapter\u2019s lesson to join its learners.'}
               </p>
             )}
           </div>
@@ -453,11 +461,13 @@ export function PeersPanel({
         )}
         </>)}
       </div>
-      <div className="border-t border-[var(--border)] p-3 text-center">
-        <Link href="/community/forum" target="_blank" className="text-xs font-medium text-[var(--primary)] hover:underline">
-          Open the Community Forum
-        </Link>
-      </div>
+      {showForumLink && (
+        <div className="border-t border-[var(--border)] p-3 text-center">
+          <Link href="/community/forum" target="_blank" className="text-xs font-medium text-[var(--primary)] hover:underline">
+            Open the Community Forum
+          </Link>
+        </div>
+      )}
     </div>
   )
 }

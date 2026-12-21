@@ -12,7 +12,7 @@ export type CourseStatus = 'open' | 'outline'
 export interface ExodologyCourse {
   code: string
   title: string
-  /** Path id for open courses (foundations, applied, strategic); null for EXO 401 */
+  /** Path id: foundations, applied, strategic or mastery (EXO 401) */
   pathId: string | null
   pillar: string
   level: string
@@ -21,9 +21,9 @@ export interface ExodologyCourse {
   credential: string
   /** Measurable outcomes: what a learner can do after the course */
   outcomes: string[]
-  /** EXO 401 only: planned modules while the course is an outline */
+  /** Planned modules for a course still in outline (none right now) */
   plannedModules?: { title: string; summary: string }[]
-  /** EXO 401 only: planned study time, since its lessons are not written yet */
+  /** Planned study time for a course still in outline */
   plannedHours?: number
 }
 
@@ -89,29 +89,19 @@ export const exodologyCourses: ExodologyCourse[] = [
   {
     code: 'EXO 401',
     title: 'Exodology Research and Capstone',
-    pathId: null,
-    pillar: 'All three pillars',
+    pathId: 'mastery',
+    pillar: 'Mastery',
     level: 'Master',
-    status: 'outline',
+    status: 'open',
     prerequisite: 'EXO 101, EXO 201 and EXO 301 certificates',
     credential: 'Master Exodologist',
-    plannedHours: 40,
     outcomes: [
-      'Frame a researchable question about exit and choose a suitable method (case study, comparison, interviews or document analysis)',
-      'Plan and carry out research ethically, including informed consent and protecting participants',
-      'Situate findings in existing scholarship, including sustainability transitions research and Hirschman’s work on exit and voice',
-      'Write an Exodology case study that follows the Exodology style guide',
-      'Present and defend a capstone before reviewers and respond to their critique'
-    ],
-    plannedModules: [
-      { title: 'Research Questions in Exodology', summary: 'What makes an exit question researchable, and how Exodology research differs from advocacy.' },
-      { title: 'Case Study and Comparative Methods', summary: 'Selecting cases, comparing them fairly and drawing limited, honest conclusions.' },
-      { title: 'Interviews, Surveys and Research Ethics', summary: 'Gathering evidence from people who have left, or are leaving, a system, and protecting them while doing it.' },
-      { title: 'Working with Sources', summary: 'Finding, reading and citing scholarship, and telling evidence apart from claims.' },
-      { title: 'Writing an Exodology Case Study', summary: 'Structure, analysis and style, following the Exodology style guide.' },
-      { title: 'Capstone Proposal', summary: 'Scope, method, sources and success criteria for an original capstone.' },
-      { title: 'Capstone Research and Writing', summary: 'Guided work sessions with checkpoints.' },
-      { title: 'Review and Defense', summary: 'Presenting the capstone to reviewers, answering critique and revising.' }
+      'Choose a real, wanted project with the people it serves and set up a team that decides and works well together',
+      'Turn beliefs into research questions and test the riskiest ones first',
+      'Interview and survey people ethically, with informed consent, and keep an honest record of what they said',
+      'Tell evidence from claims and cite sources so anyone can check them',
+      'Run design sessions where residents make real choices, and close the loop with them',
+      'Write a stewardship proposal and present it in public together with residents'
     ]
   }
 ]

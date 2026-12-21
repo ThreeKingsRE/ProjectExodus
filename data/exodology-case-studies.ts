@@ -40,10 +40,125 @@ export interface CaseStudy {
   }
   lessonsLearned: string[]
   implications: string
-  references: { title: string; author: string; year: number; type: string }[]
+  references: { title: string; author: string; year: number; type: string; url?: string }[]
+  /** Shown at the foot of the page in place of the default note */
+  note?: string
 }
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: 'riverknoll-renewal',
+    title: 'Riverknoll Renewal',
+    subtitle: 'A Student Plan to Rebuild Affordable Campus Housing, Worked in the Open',
+    category: 'urban',
+    scale: 'local',
+    duration: '2026 to 2031 (proposed)',
+    location: 'Henrietta, New York (RIT campus)',
+    year: 2026,
+    status: 'planned',
+    summary: 'RIT plans to close Riverknoll, its lowest cost upperclass apartments, after the 2026 to 2027 school year. Riverknoll Renewal is a student proposal, started on Projxodus, that asks what it would take to rebuild them as 497 beds of all electric townhomes without pushing out the people who live there now. It is the first worked case of Exodology on Projxodus: the exit is from housing that is closing and a plan nobody has published, and the alternative is designed, costed and shown version by version so anyone can check it. RIT has not approved, funded or reviewed it, and every figure here is a screening estimate, not a contractor bid. Figures are from the initiative page as of December 10, 2026.',
+    context: {
+      background: 'In its 2019 financing filing with the Dormitory Authority of the State of New York, RIT planned to renovate Riverknoll, not close it: 24 buildings, 513 beds, a $28M budget (about $56k a bed) over three phases to fall 2022, calling the buildings beyond their service life. One prototype building is confirmed renovated in 2019. In 2026 RIT said rebuilding was neither feasible nor sustainable and announced the closure, without publishing a cost or condition report behind that statement. The tenants organized as Riverknoll Tenants United and published seven demands to RIT.',
+      initialSystem: 'Riverknoll is a set of small, older apartments with downstairs flats, upper flats and little stoops, set into the land near campus. For a lot of students it is the only way to afford living near RIT without the roommate lottery. The tenants also want a permanent home for the FoodShare West food pantry.',
+      pressures: [
+        'Buildings RIT described in 2019 as beyond their service life',
+        'RIT\'s 2026 decision to close Riverknoll after the 2026 to 2027 school year',
+        'Loss of the lowest cost upperclass housing on campus',
+        'A food pantry that needs a permanent home',
+        'No published cost or condition report to test the closure against'
+      ],
+      stakeholders: [
+        'Current tenants, organized as Riverknoll Tenants United',
+        'RIT, which owns the land and would own and apply for the project',
+        'Future students who need low cost housing near campus',
+        'FoodShare West and the students who use the pantry',
+        'The Town of Henrietta, which reviews site plans even on college land',
+        'Alumni, donors and grant makers who could close the funding gap'
+      ]
+    },
+    exodologicalAnalysis: {
+      transitionType: 'Planned replacement, built in phases beside the old system so no current tenant is pushed out',
+      phaseIdentification: 'Proposal stage. The plan has gone through more than twenty published versions, from a first 513 bed concept to the 497 bed audit model, but no owner has adopted it and no contractor has priced it.',
+      keyMechanisms: [
+        'Design follows demand: 497 beds, the number RIT itself planned to keep after its 2019 renovation, in homes sized from RIT\'s own published room sizes',
+        'Every version kept public, from the first concept to the latest audit model, so people can see how and why the plan changed',
+        'The tenants\' seven demands accepted as requirements, credited to them in their own petition',
+        'Phasing that lets tenants stay in their own buildings through the 2027 to 2028 year and gives them first right to the new homes',
+        'Costs checked against local builds instead of national averages'
+      ],
+      resistancePatterns: [
+        'RIT has not signed on, and its own records on cost, condition and asbestos are not public',
+        'Rent at today\'s level carries only about a third of the cost',
+        'Low income housing tax credits and HUD college loans do not apply to student housing',
+        'Town and state approvals take about a year before anything is built'
+      ],
+      catalyticEvents: [
+        'RIT\'s 2019 renovation plan and its one renovated prototype building',
+        'RIT\'s 2026 closure announcement',
+        'The tenants\' petition and seven demands',
+        'The December 2026 audit model, rebuilt line by line so anyone can check it'
+      ]
+    },
+    implementation: {
+      approach: 'One environmental review and one site plan for every phase, then a building permit per phase. Every row is slab on grade, stepped with the land, with doors at grade and no steps on the ground floor. Timber frame, metal roofs, all electric, with a hybrid that uses System 3E perlite blocks only on outside and party walls priced side by side. The old buildings are assumed cleared under RIT\'s own decommissioning.',
+      timeline: [
+        { phase: 'Approvals and preconstruction', duration: 'June 2027 to June 2028', activities: 'Environmental review, one site plan with a phasing diagram, design, pricing' },
+        { phase: 'Phase 1 (pilot)', duration: 'June 2028 to February 2029', activities: 'First homes built after current tenants move out in spring 2028; first students in September 2029' },
+        { phase: 'Phases 2 to 4', duration: 'February 2029 to January 2031', activities: 'Rows built in turn, each opening as the next starts' },
+        { phase: 'Phase 5', duration: 'January to August 2031', activities: 'Last homes built; last students in by September 2031' }
+      ],
+      challenges: [
+        'A funding gap of about $47.0M after what rents can carry',
+        'The unit mix is a placeholder until RIT shares the real one',
+        'RIT\'s decommissioning plan, asbestos survey, utility capacity and zoning are still to confirm',
+        'The schedule has little slack: a full environmental impact statement, or RIT signing on after summer 2027, would push everything back a year'
+      ],
+      adaptations: [
+        'The bed count moved from 513, to 744 when it was set by demand, and back to 497 when the audit tied it to RIT\'s own count and the site\'s sewer, water and parking',
+        'Homes were resized to RIT\'s real room sizes, about 342 sq ft a bed, instead of 1,200 sq ft for two beds',
+        'System 3E blocks moved from the whole building to outside and party walls only, where fire separation matters, with timber everywhere else',
+        'Demolition was taken out of the budget as RIT\'s decommissioning cost, while the plan\'s own estimate of about $22.6M stays visible',
+        'The tenants\' demands were added as requirements, about $2.0M at the earlier 744 bed size, now being costed again'
+      ]
+    },
+    outcomes: {
+      successes: [
+        'A construction cost of about $97,000 a bed, within 1% of what contractors reported for two nearby student housing builds, the Lodge and APEX, in 2026 dollars',
+        'Every model, deck and study from the first concept onward kept public for anyone to check',
+        'A plan that meets every tenant demand instead of trading them away to save money'
+      ],
+      limitations: [
+        'Every figure is a screening estimate from public sources and average allowances, not a bid',
+        'Rents carry about $24.5M of debt, roughly 34% of the cost; the rest would have to come from RIT, gifts, grants or other owners',
+        'Soft costs are rough averages and could run higher',
+        'It remains a proposal until RIT or another owner takes it on'
+      ],
+      unexpectedResults: [
+        'The cost came down by sizing homes to RIT\'s real rooms, pricing their systems for small apartments and using a timber frame, not by cutting what tenants were promised',
+        'The bed count the audit landed on is the one RIT itself planned to keep in 2019'
+      ],
+      metrics: [
+        { label: 'Total project cost', before: '$158.9M (first concept)', after: '$71.6M (audit model)' },
+        { label: 'Cost a bed', before: 'about $310,000', after: 'about $144,000' },
+        { label: 'Beds', before: '513', after: '497' }
+      ]
+    },
+    lessonsLearned: [
+      'Let the design follow the demand. Starting from the owner\'s own numbers made the plan smaller, cheaper and harder to dismiss.',
+      'Publish every version. Showing the $159M concept next to the $71.6M plan explains the work better than the final number alone.',
+      'Treat the people who live there now as the first stakeholders. Their demands set the floor the plan has to meet.',
+      'Say what is not known. Naming the placeholders and the missing records keeps the plan honest and shows exactly what to ask for.',
+      'Check costs against the closest real builds, not national averages.'
+    ],
+    implications: 'Riverknoll Renewal shows the full shape of Exodological work at a small scale: reading why a system is failing, designing what replaces it with the people affected, working out who pays, and doing it all in public so that the people who hold the land and the money can trust it. Learners can follow the live initiative on Projxodus, where every version, file and survey is posted.',
+    references: [
+      { title: 'Riverknoll Renewal initiative', author: 'Projxodus', year: 2026, type: 'Proposal', url: 'https://projxodus.com/community/projects/riverknoll-renewal' },
+      { title: 'Riverwood Student Housing (The Lodge) project page', author: 'Christa Construction', year: 2017, type: 'Project record', url: 'https://christa.com/project/riverwood-student-housing-the-lodge/' },
+      { title: 'APEX Apartments project page', author: 'Christa Construction', year: 2021, type: 'Project record', url: 'https://christa.com/project/apex-apartments' },
+      { title: 'Meet the demands of Riverknoll tenants (petition)', author: 'Riverknoll Tenants United', year: 2026, type: 'Petition', url: 'https://actionnetwork.org/petitions/meet-the-demands-of-riverknoll-tenants' }
+    ],
+    note: 'Written for Projxodus from the Riverknoll Renewal initiative page and the sources listed above. Riverknoll Renewal is a student proposal, not an RIT project, and its figures are screening estimates that will change as the work goes on.'
+  },
   {
     id: 'german-energiewende',
     title: 'The German Energiewende',

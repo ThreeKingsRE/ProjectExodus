@@ -17,9 +17,20 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     id: 'exodology',
     term: 'Exodology',
-    definition: 'The study and practice of designing ethical exits from systems that no longer serve people or the planet. Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible.',
+    definition: 'The study and practice of leaving systems that no longer serve people or the planet, and building better ones with the people they are for. Exodology asks when leaving is the right response, how to leave well, and what must be built so that leaving is possible. It blends architecture, entrepreneurship, philanthropy and people: designing the alternative, working out how it is paid for, keeping it within reach, and doing it with the people it serves, openly and with their input.',
+    examples: [
+      'Riverknoll Renewal, a student proposal on Projxodus to rebuild low cost apartments RIT plans to close, with every cost and version published'
+    ],
     category: 'core',
     relatedTerms: ['transition', 'system', 'stewardship'],
+    level: 'foundational'
+  },
+  {
+    id: 'exodologist',
+    term: 'Exodologist',
+    definition: 'Someone who practices Exodology: a social entrepreneur and systems thinker who uses design thinking, has an entrepreneurial mindset, and works with the people they design and build for, not just for them.',
+    category: 'core',
+    relatedTerms: ['exodology', 'stewardship'],
     level: 'foundational'
   },
   {

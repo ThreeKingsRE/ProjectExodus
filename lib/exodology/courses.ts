@@ -16,6 +16,8 @@ export function getPathStudyMinutes(pathId: CertPathId): number {
     (sum, l) => sum + minutes(getExodologyLesson(pathId, l.id)?.duration),
     0
   )
+  // EXO 401 (mastery) has no module assessments: its work is the capstone
+  if ((pathId as string) === 'mastery') return lessonMinutes
   return lessonMinutes + getPathModuleIds(pathId).length * ASSESSMENT_MINUTES
 }
 

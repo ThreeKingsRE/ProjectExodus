@@ -11,6 +11,8 @@ import {
 import Link from 'next/link'
 import { useParams, notFound } from 'next/navigation'
 import { caseStudies } from '@/data/exodology-case-studies'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 export default function CaseStudyPage() {
   const params = useParams()
@@ -23,45 +25,45 @@ export default function CaseStudyPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
-      {/* Header */}
-      <header className="py-12 bg-gradient-to-br from-amber-500 via-orange-500 to-red-600 text-white">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Case study" />
+      {/* Header: the sky shows through, then fades into the page */}
+      <header className="relative overflow-hidden">
+        <div className="absolute -top-16 -right-10 w-[32rem] max-w-[100vw] h-72 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
+        <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
           <div className="max-w-4xl mx-auto">
             <Link
               href="/exodology/research/case-studies"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Case Studies
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-1 rounded">
+              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-500">
                 {study.category}
               </span>
-              <span className="text-xs bg-white/10 px-2 py-1 rounded">
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 {study.scale}
               </span>
-              <span className={`text-xs px-2 py-1 rounded ${
-                study.status === 'completed' ? 'bg-green-500/30' :
-                study.status === 'ongoing' ? 'bg-amber-500/30' :
-                'bg-blue-500/30'
-              }`}>
+              <span className="text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
                 {study.status}
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black mb-2">{study.title}</h1>
-            <p className="text-xl text-white/90 mb-4">{study.subtitle}</p>
+            <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--foreground)] mb-2">{study.title}</h1>
+            <p className="text-xl font-semibold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent mb-4">{study.subtitle}</p>
 
-            <div className="flex flex-wrap items-center gap-6 text-sm">
-              <span className="flex items-center gap-1">
-                <Globe className="w-4 h-4" />
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
+                <Globe className="w-4 h-4 text-amber-500" />
                 {study.location}
               </span>
-              <span className="flex items-center gap-1">
-                <Clock className="w-4 h-4" />
+              <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/60 text-[var(--foreground)]">
+                <Clock className="w-4 h-4 text-amber-500" />
                 {study.duration}
               </span>
             </div>
@@ -69,12 +71,13 @@ export default function CaseStudyPage() {
         </div>
       </header>
 
+      <div className="bg-[var(--background)]">
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-4xl mx-auto">
           {/* Summary */}
-          <Card className="border-2 border-[var(--border)] mb-8">
+          <Card className="border border-[var(--border)] mb-8">
             <CardContent className="p-6 sm:p-8">
-              <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Summary</h2>
+              <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">Summary</h2>
               <p className="text-[var(--muted-foreground)] leading-relaxed">
                 {study.summary}
               </p>
@@ -83,7 +86,7 @@ export default function CaseStudyPage() {
 
           {/* Context & Background */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[var(--primary)]" />
               Context & Background
             </h2>
@@ -91,14 +94,14 @@ export default function CaseStudyPage() {
             <div className="space-y-6">
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Historical Background</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Historical Background</h3>
                   <p className="text-[var(--muted-foreground)]">{study.context.background}</p>
                 </CardContent>
               </Card>
 
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Initial System Configuration</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Initial System Configuration</h3>
                   <p className="text-[var(--muted-foreground)]">{study.context.initialSystem}</p>
                 </CardContent>
               </Card>
@@ -106,7 +109,7 @@ export default function CaseStudyPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-6">
-                    <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-500" />
                       Pressures
                     </h3>
@@ -123,7 +126,7 @@ export default function CaseStudyPage() {
 
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-6">
-                    <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                       <Users className="w-4 h-4 text-blue-500" />
                       Key Stakeholders
                     </h3>
@@ -143,7 +146,7 @@ export default function CaseStudyPage() {
 
           {/* Exodological Analysis */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Target className="w-6 h-6 text-purple-500" />
               Exodological Analysis
             </h2>
@@ -166,7 +169,7 @@ export default function CaseStudyPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                     <Zap className="w-4 h-4 text-green-500" />
                     Key Mechanisms
                   </h3>
@@ -183,7 +186,7 @@ export default function CaseStudyPage() {
 
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-red-500" />
                     Resistance Patterns
                   </h3>
@@ -201,7 +204,7 @@ export default function CaseStudyPage() {
 
             <Card className="border border-[var(--border)] mt-6">
               <CardContent className="p-6">
-                <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                   <Zap className="w-4 h-4 text-amber-500" />
                   Catalytic Events
                 </h3>
@@ -221,14 +224,14 @@ export default function CaseStudyPage() {
 
           {/* Implementation Timeline */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Clock className="w-6 h-6 text-teal-500" />
               Implementation
             </h2>
 
             <Card className="border border-[var(--border)] mb-6">
               <CardContent className="p-6">
-                <h3 className="font-bold text-[var(--foreground)] mb-3">Approach</h3>
+                <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Approach</h3>
                 <p className="text-[var(--muted-foreground)]">{study.implementation.approach}</p>
               </CardContent>
             </Card>
@@ -253,7 +256,7 @@ export default function CaseStudyPage() {
                   <Card className="flex-1 border border-[var(--border)]">
                     <CardContent className="p-4">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h4 className="font-bold text-[var(--foreground)]">{phase.phase}</h4>
+                        <h4 className="text-sm font-bold text-[var(--foreground)]">{phase.phase}</h4>
                         <span className="text-xs text-[var(--muted-foreground)] bg-[var(--muted)]/50 px-2 py-0.5 rounded">
                           {phase.duration}
                         </span>
@@ -268,7 +271,7 @@ export default function CaseStudyPage() {
 
           {/* Outcomes */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <TrendingUp className="w-6 h-6 text-green-500" />
               Outcomes
             </h2>
@@ -292,7 +295,7 @@ export default function CaseStudyPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card className="border border-green-500/30 bg-green-500/5">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-green-600 mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-green-600 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
                     Successes
                   </h3>
@@ -309,7 +312,7 @@ export default function CaseStudyPage() {
 
               <Card className="border border-amber-500/30 bg-amber-500/5">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-amber-600 mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-amber-600 mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" />
                     Limitations
                   </h3>
@@ -328,7 +331,7 @@ export default function CaseStudyPage() {
 
           {/* Lessons Learned */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Lightbulb className="w-6 h-6 text-amber-500" />
               Lessons Learned
             </h2>
@@ -357,7 +360,7 @@ export default function CaseStudyPage() {
 
           {/* Implications */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Broader Implications</h2>
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Broader Implications</h2>
             <Card className="border-2 border-[var(--primary)]/20 bg-[var(--primary)]/5">
               <CardContent className="p-6">
                 <p className="text-[var(--muted-foreground)] leading-relaxed">
@@ -369,7 +372,7 @@ export default function CaseStudyPage() {
 
           {/* References */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[var(--primary)]" />
               References
             </h2>
@@ -379,7 +382,11 @@ export default function CaseStudyPage() {
                   {study.references.map((ref, i) => (
                     <li key={i} className="text-sm text-[var(--muted-foreground)]">
                       <span className="text-[var(--foreground)]">{ref.author}</span> ({ref.year}).{' '}
-                      <em>{ref.title}</em>.{' '}
+                      {ref.url ? (
+                        <a href={ref.url} target="_blank" rel="noopener noreferrer" className="italic underline decoration-dotted hover:text-[var(--foreground)]">{ref.title}</a>
+                      ) : (
+                        <em>{ref.title}</em>
+                      )}.{' '}
                       <span className="text-xs text-[var(--muted-foreground)]">[{ref.type}]</span>
                     </li>
                   ))}
@@ -391,11 +398,12 @@ export default function CaseStudyPage() {
           {/* About this summary */}
           <Card className="border border-[var(--border)]">
             <CardContent className="p-6 text-sm text-[var(--muted-foreground)]">
-              Summary written for Projxodus from the published sources listed above. It is not peer reviewed.
+              {study.note ?? 'Summary written for Projxodus from the published sources listed above. It is not peer reviewed.'}
             </CardContent>
           </Card>
         </div>
       </main>
+      </div>
     </div>
   )
 }

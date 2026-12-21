@@ -9,6 +9,8 @@ import {
   BookOpen, Lightbulb, Wrench, Crown, CheckCircle, RefreshCw
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Quiz questions to determine learning path
 const quizQuestions = [
@@ -143,16 +145,12 @@ export default function StartPage() {
   const progress = ((currentQuestion + 1) / quizQuestions.length) * 100
 
   return (
-    <div className="min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="exo-classroom min-h-screen flex flex-col" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Path quiz" />
       {/* Minimal Header */}
-      <header className="p-4 flex items-center justify-between">
-        <Link
-          href="/exodology"
-          className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back
-        </Link>
+      <header className="container mx-auto flex max-w-2xl items-center justify-between px-4 pt-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Find your course</p>
         {!showResult && (
           <button
             onClick={restart}
@@ -201,7 +199,7 @@ export default function StartPage() {
                     key={quizQuestions[currentQuestion].id}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-2xl sm:text-3xl font-black text-[var(--foreground)] mb-2"
+                    className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] mb-2"
                   >
                     {quizQuestions[currentQuestion].question}
                   </motion.h1>
@@ -224,26 +222,24 @@ export default function StartPage() {
                         transition={{ delay: i * 0.1 }}
                         onClick={() => !isAnimating && handleAnswer(quizQuestions[currentQuestion].id, option.id)}
                         disabled={isAnimating}
-                        className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 transition-all ${
+                        className={`w-full min-h-[4rem] p-3 sm:p-4 rounded-2xl border text-left flex items-center gap-4 transition-colors ${
                           isSelected
-                            ? 'border-[var(--primary)] bg-[var(--primary)]/10'
-                            : 'border-[var(--border)] hover:border-[var(--primary)]/50 hover:bg-[var(--muted)]/30'
+                            ? 'border-[var(--foreground)]/40 bg-[var(--card)]'
+                            : 'border-[var(--border)] bg-[var(--card)]/85 hover:bg-[var(--card)]'
                         }`}
                       >
                         <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
                           isSelected
-                            ? 'bg-[var(--primary)] text-white'
+                            ? 'bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 text-white'
                             : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
                         }`}>
                           <Icon className="w-6 h-6" />
                         </div>
-                        <span className={`font-medium flex-1 ${
-                          isSelected ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'
-                        }`}>
+                        <span className="font-medium flex-1 text-[var(--foreground)]">
                           {option.label}
                         </span>
                         {isSelected && (
-                          <CheckCircle className="w-5 h-5 text-[var(--primary)]" />
+                          <CheckCircle className="w-5 h-5 text-teal-500" />
                         )}
                       </motion.button>
                     )
@@ -279,7 +275,7 @@ export default function StartPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="text-2xl sm:text-3xl font-black text-[var(--foreground)] mb-2"
+                  className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] mb-2"
                 >
                   Your Recommended Path
                 </motion.h1>
@@ -290,7 +286,7 @@ export default function StartPage() {
                   transition={{ delay: 0.4 }}
                   className="mb-8"
                 >
-                  <h2 className={`text-xl font-black bg-gradient-to-r ${recommendedPath?.color} bg-clip-text text-transparent mb-1`}>
+                  <h2 className={`text-xl font-semibold bg-gradient-to-r ${recommendedPath?.color} bg-clip-text text-transparent mb-1`}>
                     {recommendedPath?.name}
                   </h2>
                   <p className="text-[var(--muted-foreground)]">{recommendedPath?.subtitle}</p>
@@ -302,8 +298,9 @@ export default function StartPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
                 >
-                  <Card className={`border-2 border-transparent bg-gradient-to-br ${recommendedPath?.color} p-[2px] rounded-2xl mb-6`}>
-                    <CardContent className="bg-[var(--background)] rounded-[14px] p-6">
+                  <Card className="mb-6 overflow-hidden border border-[var(--border)] bg-[var(--card)]/90">
+                    <div className={`h-1 bg-gradient-to-r ${recommendedPath?.color}`} aria-hidden="true" />
+                    <CardContent className="p-6">
                       <p className="text-[var(--muted-foreground)] mb-4">
                         {recommendedPath?.description}
                       </p>
@@ -328,7 +325,7 @@ export default function StartPage() {
                   className="flex flex-col sm:flex-row gap-3 justify-center"
                 >
                   <Link href={`/exodology/paths/${recommendedPath?.id}`}>
-                    <Button size="lg" className={`bg-gradient-to-r ${recommendedPath?.color} text-white border-0 px-8`}>
+                    <Button size="lg" className={`bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0 px-8`}>
                       Start Learning
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>

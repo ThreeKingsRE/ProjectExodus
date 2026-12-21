@@ -44,7 +44,8 @@ export const authConfig = {
       }
       return session
     },
-    authorized({ auth, request: { nextUrl, method } }) {
+    authorized({ auth, request }) {
+      const { nextUrl, method } = request
       const isLoggedIn = !!auth?.user
       const isOnAdmin = nextUrl.pathname.startsWith('/admin')
       const isOnAuth = nextUrl.pathname.startsWith('/auth')
@@ -95,6 +96,19 @@ export const authConfig = {
         // (it carries its own signed token).
         if (/^\/api\/projects\/[^/]+\/timeline\/[^/]+\/ics$/.test(pathname)) return true
         if (/^\/api\/projects\/[^/]+\/unsubscribe$/.test(pathname)) return true
+      }
+
+      // Exodology learning and My Learning need an account. Link previews (the share images) stay
+      // public, and a signed-out visitor goes to sign in with a plain path to come back to afterwards.
+      if (pathname.startsWith('/exodology/') || pathname === '/my/learning' || pathname.startsWith('/my/learning/')) {
+        if (/\/opengraph-image[^/]*$/.test(pathname)) return true
+        // Preview deployments only: the look-only demo of the learner pages (lib/exodology/demo.ts)
+        if (process.env.VERCEL_ENV === 'preview' && (nextUrl.searchParams.get('demo') === '1' || request.cookies.get('exo_demo')?.value === '1')) return true
+        if (!isLoggedIn) {
+          const back = `${pathname}${nextUrl.search}`
+          return Response.redirect(new URL(`/auth/signin?callbackUrl=${encodeURIComponent(back)}`, nextUrl))
+        }
+        return true
       }
 
       // API callers receive a clear denial, never a sign-in HTML response.

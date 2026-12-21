@@ -1,22 +1,27 @@
 'use client'
 
 import { getCourseByPath } from '@/data/exodology-courses'
-import { useState, useEffect } from 'react'
+import CampusTour from '@/components/exodology/CampusTour'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import { useState, useEffect, type ReactNode } from 'react'
 import { useSession } from 'next-auth/react'
 import { Card, CardContent } from '@/components/ui/Card'
-import { Button } from '@/components/ui/Button'
 import { motion } from 'framer-motion'
 import {
   Compass, Map, Target, BookOpen, Droplet, Zap, Wheat,
   ChevronRight, Award, CheckCircle2, Lock, ArrowRight,
-  Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle
+  Users, Globe, Shield, Layers, GitBranch, Scale, Play, Sparkles, HelpCircle,
+  PencilRuler, Briefcase, HeartHandshake, Home, Network, Lightbulb, Rocket, GraduationCap
 } from 'lucide-react'
 import Link from 'next/link'
+import { BannerArt, exoLook } from '@/components/learning/hub/shared'
+
 
 // Exodology learning paths data
 const exodologyPaths = [
   {
     id: 'foundations',
+    short: 'Who a system serves, who it leaves out, and when leaving is the right call',
     title: 'FOUNDATIONS OF EXODOLOGY',
     subtitle: 'Exodological Literacy',
     description: 'Understanding exit as a social, ethical, and systems level phenomenon, especially where sustainability efforts reach structural limits.',
@@ -27,7 +32,7 @@ const exodologyPaths = [
     color: 'from-amber-500 to-orange-600',
     bgColor: 'bg-amber-500/10',
     borderColor: 'border-amber-500/30',
-    textColor: 'text-amber-600',
+    textColor: 'exo-ink-gold',
     topics: [
       'Exit vs reform vs collapse',
       'Why people leave systems',
@@ -38,6 +43,7 @@ const exodologyPaths = [
   },
   {
     id: 'applied',
+    short: 'How to design, cost and build the alternative',
     title: 'APPLIED EXODOLOGY',
     subtitle: 'Exodological Application',
     description: 'Designing and evaluating exit capable systems, with emphasis on decentralized food, water, and energy solutions.',
@@ -48,7 +54,7 @@ const exodologyPaths = [
     color: 'from-teal-500 to-cyan-600',
     bgColor: 'bg-teal-500/10',
     borderColor: 'border-teal-500/30',
-    textColor: 'text-teal-600',
+    textColor: 'exo-ink-teal',
     topics: [
       'Designing exit ready systems',
       'Decentralized food networks',
@@ -59,6 +65,7 @@ const exodologyPaths = [
   },
   {
     id: 'strategic',
+    short: 'How to pay for it, govern it and lead the change so nobody is left behind',
     title: 'STRATEGIC EXODOLOGY',
     subtitle: 'Exodological Stewardship',
     description: 'Guiding large scale, ethical transitions and policy aware exits without causing instability or harm.',
@@ -69,7 +76,7 @@ const exodologyPaths = [
     color: 'from-purple-500 to-indigo-600',
     bgColor: 'bg-purple-500/10',
     borderColor: 'border-purple-500/30',
-    textColor: 'text-purple-600',
+    textColor: 'exo-ink-violet',
     topics: [
       'Scaling exits without collapse',
       'Exit compatible governance',
@@ -77,645 +84,302 @@ const exodologyPaths = [
       'Equity and access',
       'Measuring successful transitions'
     ]
+  },
+  {
+    id: 'mastery',
+    short: 'Lead a real project with the people it serves and present it in public',
+    title: 'EXODOLOGY MASTERY',
+    subtitle: 'Research and Capstone',
+    description: 'Lead a real project with the people it serves, test what you believe with evidence, and present it in public with residents.',
+    level: 'Master',
+    duration: '15 weeks',
+    modules: 8,
+    icon: GraduationCap,
+    color: 'from-blue-500 to-indigo-600',
+    bgColor: 'bg-blue-500/10',
+    borderColor: 'border-blue-500/30',
+    textColor: 'exo-ink-blue',
+    topics: [
+      'Research, not advocacy',
+      'Interviews and research ethics',
+      'Designing with residents',
+      'Stewardship proposal',
+      'Community showcase'
+    ]
   }
 ]
 
 // Trinity pillars
-const trinityPillars = [
-  { name: 'Literacy', icon: BookOpen, description: 'Understanding why systems fail' },
-  { name: 'Application', icon: Layers, description: 'Building exit capable alternatives' },
-  { name: 'Stewardship', icon: Shield, description: 'Leading ethical transitions' }
-]
+// The certificates that exist today
+const certificateCourses = ['Literacy', 'Application', 'Stewardship']
+
+/* One quiet visual language for the whole page: hairline borders, soft glass panels, small
+   rounded buttons, plain line icons. The first look says the point; more opens on a click. */
+const btnPrimary = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[var(--foreground)] px-4 text-sm font-semibold text-[var(--background)] transition-opacity hover:opacity-90'
+const btnQuiet = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/50 px-4 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]'
+// No backdrop blur: over the moving aurora a blur is worked out again on every frame of a scroll
+const panel = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/85'
+const summaryBase = 'flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden'
+
+/** The small label over each section title */
+function SectionEyebrow({ n, children }: { n?: string; children?: ReactNode }) {
+  return (
+    <div className="mb-3 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">
+      <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
+      {n && <span className="tabular-nums opacity-60">{n}</span>}
+      {children}
+      <span className="h-px w-6 bg-[var(--border)]" aria-hidden="true" />
+    </div>
+  )
+}
+
+/** The last words of a section title, in the serif italic the campus tour uses */
+function SectionAccent({ children }: { children?: ReactNode }) {
+  return (
+    <em
+      className="exo-ink-gradient pr-1 font-normal italic"
+      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+    >
+      {children}
+    </em>
+  )
+}
+
+/** A section title with its label and one line under it */
+function SectionHeading({ n, eyebrow, title, accent, line }: { n?: string; eyebrow: string; title: string; accent: string; line?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="mx-auto mb-6 max-w-2xl text-center"
+    >
+      <SectionEyebrow n={n}>{eyebrow}</SectionEyebrow>
+      <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+        {title} <SectionAccent>{accent}</SectionAccent>
+      </h2>
+      {line && <p className="mt-3 text-base text-[var(--muted-foreground)]">{line}</p>}
+    </motion.div>
+  )
+}
+
+/** The small arrow that turns when a "more" panel opens */
+function OpenMark() {
+  return <ChevronRight className="ml-auto h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-open:rotate-90" aria-hidden="true" />
+}
 
 export default function ExodologyPage() {
   const { data: session, status } = useSession()
   const isAuthenticated = status === 'authenticated' && !!session?.user
-  const [hoveredPath, setHoveredPath] = useState<string | null>(null)
+  /** Courses need an account: signed out, a course button goes to sign in and then comes back */
+  const courseHref = (pathId: string) =>
+    isAuthenticated ? `/exodology/paths/${pathId}` : `/auth/signin?callbackUrl=${encodeURIComponent(`/exodology/paths/${pathId}`)}`
 
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-900/20 via-[var(--background)] to-purple-900/20" />
+    <div className="exo-classroom min-h-screen">
+      <ExodologyBackdrop />
+      {/* 01 Welcome and 02 the campus tour */}
+      <CampusTour />
 
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-3xl" />
+      {/* From here down the page sits on a veil of the page colour. It fades in over a tall band
+          instead of starting at a hard edge, so the tour flows into the classroom. */}
+      <div
+        className="relative"
+        style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 82%, transparent) 14rem)' }}
+      >
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--muted)] border border-[var(--border)] mb-6"
-            >
-              <GitBranch className="w-4 h-4 text-amber-500" />
-              <span className="text-sm font-bold text-[var(--foreground)]">A New Field, Still Being Built</span>
-            </motion.div>
+      {/* 03 The classroom, laid out like a campus course list: your seat, the four courses as
+          tiles, then one tabbed panel for everything else (no long scroll of extras) */}
+      <section id="classroom" className="scroll-mt-16 pb-14 pt-12 sm:pt-16">
+        <span id="paths" className="block scroll-mt-20" aria-hidden="true" />
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            n="03"
+            eyebrow="The classroom"
+            title="Start"
+            accent="learning"
+            line="Four courses, each building on the last, from literacy to a capstone you lead with the people it serves."
+          />
 
-            {/* Title */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-5xl sm:text-6xl lg:text-7xl leading-none tracking-tight font-black mb-6 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text text-transparent"
-            >
-              EXODOLOGY
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-xl sm:text-2xl font-semibold text-[var(--muted-foreground)] mb-8"
-            >
-              Exodology, the study of ethical exits.
-            </motion.p>
-
-            {/* Philosophy statement */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-[42rem] mx-auto mb-12"
-            >
-              <blockquote className="font-body-serif text-lg sm:text-xl italic leading-relaxed text-[var(--foreground)]">
-                <span className="text-amber-500" aria-hidden="true">&ldquo;</span>Sustainability focuses on improving systems. Exodology focuses on designing ethical exits from systems that no longer serve people or the planet.<span className="text-purple-500" aria-hidden="true">&rdquo;</span>
-              </blockquote>
-            </motion.div>
-
-            {/* Key focus areas */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-wrap justify-center gap-4 mb-8"
-            >
-              {[
-                { icon: Wheat, label: 'Food Systems', color: 'text-amber-500' },
-                { icon: Droplet, label: 'Water Systems', color: 'text-teal-500' },
-                { icon: Zap, label: 'Energy Systems', color: 'text-purple-500' }
-              ].map(({ icon: Icon, label, color }) => (
-                <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--card)] border border-[var(--border)]">
-                  <Icon className={`w-5 h-5 ${color}`} />
-                  <span className="font-semibold text-[var(--foreground)]">{label}</span>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Getting Started CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-wrap justify-center gap-4"
-            >
-              <Link href="/exodology/start">
-                <Button size="lg" className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 text-white border-0 font-bold">
-                  <Sparkles className="w-5 h-5 mr-2" />
-                  Find My Path
-                </Button>
-              </Link>
-              <Link href="/exodology/preview">
-                <Button size="lg" variant="outline" className="font-bold">
-                  <Play className="w-5 h-5 mr-2" />
-                  Try Sample Lesson
-                </Button>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Getting Started Section */}
-      <section className="py-12 bg-gradient-to-r from-amber-500/5 via-teal-500/5 to-purple-500/5 border-y border-[var(--border)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="grid sm:grid-cols-3 gap-4">
-              {[
-                {
-                  href: '/exodology/guide',
-                  icon: BookOpen,
-                  title: 'Quick Guide',
-                  subtitle: 'New here? Start with a 2 min overview',
-                  color: 'text-amber-500'
-                },
-                {
-                  href: '/exodology/start',
-                  icon: HelpCircle,
-                  title: 'Path Quiz',
-                  subtitle: 'Answer 4 questions to find your path',
-                  color: 'text-teal-500'
-                },
-                {
-                  href: '/exodology/glossary',
-                  icon: Layers,
-                  title: 'Glossary',
-                  subtitle: 'Learn the language of transitions',
-                  color: 'text-purple-500'
-                }
-              ].map((item, i) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.1 }}
-                >
-                  <Link href={item.href}>
-                    <Card className="h-full border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer group">
-                      <CardContent className="p-4 flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-xl bg-[var(--muted)] flex items-center justify-center group-hover:scale-110 transition-transform">
-                          <item.icon className={`w-6 h-6 ${item.color}`} />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="text-base font-bold text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-[var(--muted-foreground)]">{item.subtitle}</p>
-                        </div>
-                        <ChevronRight className="w-5 h-5 text-[var(--muted-foreground)] group-hover:text-[var(--primary)] group-hover:translate-x-1 transition-all" />
-                      </CardContent>
-                    </Card>
-                  </Link>
-                </motion.div>
-              ))}
+          {/* Your seat: signed out, how to get one; signed in, a way back to your own progress */}
+          <div className={`mb-4 flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center ${panel}`}>
+            <p className="flex min-w-0 flex-1 items-start gap-2.5 text-sm leading-snug text-[var(--muted-foreground)]">
+              {isAuthenticated
+                ? <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none exo-ink-teal" />
+                : <Lock className="mt-0.5 h-4 w-4 flex-none exo-ink-gold" />}
+              <span>
+                {isAuthenticated
+                  ? <><strong className="font-semibold text-[var(--foreground)]">Your seat is saved.</strong> Progress, notes and certificates are in My Learning.</>
+                  : <><strong className="font-semibold text-[var(--foreground)]">Free, with an account.</strong> Sign in so your notes, progress and certificates stay yours.</>}
+              </span>
+            </p>
+            <div className="flex flex-none gap-2">
+              {isAuthenticated ? (
+                <Link href="/my/learning" className={`${btnPrimary} h-9`}>My Learning <ArrowRight className="h-4 w-4" /></Link>
+              ) : (
+                <>
+                  <Link href={`/auth/signin?callbackUrl=${encodeURIComponent('/exodology#classroom')}`} className={`${btnPrimary} h-9`}>Sign in</Link>
+                  <Link href={`/auth/signup?callbackUrl=${encodeURIComponent('/exodology#classroom')}`} className={`${btnQuiet} h-9`}>Create an account</Link>
+                </>
+              )}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Relationship to Sustainability */}
-      <section className="py-16 bg-[var(--muted)]/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="grid md:grid-cols-2 gap-8">
-              {/* Sustainability */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="p-6 rounded-2xl bg-[var(--card)] border-2 border-[var(--primary)]/30"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-[var(--primary)]/20 flex items-center justify-center">
-                    <Globe className="w-6 h-6 text-[var(--primary)]" />
-                  </div>
-                  <h3 className="text-xl font-black text-[var(--foreground)]">Sustainability</h3>
-                </div>
-                <p className="text-[var(--muted-foreground)] mb-4">
-                  Focuses on <strong className="text-[var(--foreground)]">improving and maintaining</strong> existing systems to reduce harm and increase efficiency.
-                </p>
-                <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--primary)]" />
-                    Reform from within
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--primary)]" />
-                    Incremental improvement
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[var(--primary)]" />
-                    System optimization
-                  </li>
-                </ul>
-              </motion.div>
-
-              {/* Exodology */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="p-6 rounded-2xl bg-[var(--card)] border-2 border-amber-500/30"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-                    <Compass className="w-6 h-6 text-amber-500" />
-                  </div>
-                  <h3 className="text-xl font-black text-[var(--foreground)]">Exodology</h3>
-                </div>
-                <p className="text-[var(--muted-foreground)] mb-4">
-                  Focuses on <strong className="text-[var(--foreground)]">designing ethical transitions</strong> away from systems that have reached their structural limits.
-                </p>
-                <ul className="space-y-2 text-sm text-[var(--muted-foreground)]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Planned departure
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Building alternatives
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-500" />
-                    Replacing what no longer works
-                  </li>
-                </ul>
-              </motion.div>
-            </div>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center text-[var(--muted-foreground)] mt-8"
-            >
-              <strong className="text-[var(--foreground)]">Exodology complements sustainability</strong> by providing frameworks for when reform is no longer viable.
-            </motion.p>
-          </div>
-        </div>
-      </section>
-
-      {/* Trinity Certification Visual */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
-            >
-              THE EXODOLOGY TRINITY
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
-            >
-              The three courses follow these three ideas, from understanding to doing to leading
-            </motion.p>
-          </div>
-
-          {/* Trinity Visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative max-w-lg mx-auto mb-16"
-          >
-            {/* Triangle connecting lines */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 350" preserveAspectRatio="xMidYMid meet">
-              <defs>
-                <linearGradient id="trinityGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgb(245, 158, 11)" stopOpacity="0.5" />
-                  <stop offset="50%" stopColor="rgb(20, 184, 166)" stopOpacity="0.5" />
-                  <stop offset="100%" stopColor="rgb(139, 92, 246)" stopOpacity="0.5" />
-                </linearGradient>
-              </defs>
-              {/* Triangle */}
-              <path
-                d="M200 50 L350 280 L50 280 Z"
-                fill="none"
-                stroke="url(#trinityGradient)"
-                strokeWidth="3"
-                strokeDasharray="10,5"
-              />
-              {/* Center circle */}
-              <circle cx="200" cy="190" r="40" fill="url(#trinityGradient)" opacity="0.2" />
-            </svg>
-
-            {/* Pillar nodes */}
-            <div className="relative h-[350px]">
-              {/* Top - Literacy */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/30">
-                  <BookOpen className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-amber-500">Literacy</span>
-              </motion.div>
-
-              {/* Bottom Left - Application */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute bottom-0 left-8 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-teal-500/30">
-                  <Layers className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-teal-500">Application</span>
-              </motion.div>
-
-              {/* Bottom Right - Stewardship */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="absolute bottom-0 right-8 flex flex-col items-center"
-              >
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
-                  <Shield className="w-10 h-10 text-white" />
-                </div>
-                <span className="mt-2 font-bold text-purple-500">Stewardship</span>
-              </motion.div>
-
-              {/* Center - Certification */}
-              <motion.div
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center"
-              >
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center shadow-xl">
-                  <Award className="w-8 h-8 text-white" />
-                </div>
-                <span className="mt-2 text-sm font-bold text-[var(--foreground)]">Complete</span>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Learning Paths */}
-      <section id="paths" className="py-20 bg-[var(--muted)]/30 scroll-mt-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
-            >
-              EXODOLOGY LEARNING PATHS
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
-            >
-              Three structured courses that build upon each other
-            </motion.p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {/* The four courses as tiles, in order: step one says start here */}
+          <ol className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {exodologyPaths.map((path, index) => {
+              const look = exoLook(path.id)
               const Icon = path.icon
+              const course = getCourseByPath(path.id)
               return (
-                <motion.div
-                  key={path.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15 }}
-                  onMouseEnter={() => setHoveredPath(path.id)}
-                  onMouseLeave={() => setHoveredPath(null)}
-                >
-                  <Link href={`/exodology/paths/${path.id}`}>
-                    <Card className={`h-full border-2 ${path.borderColor} hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer`}>
-                      {/* Header gradient */}
-                      <div className={`h-2 bg-gradient-to-r ${path.color}`} />
-
-                      <CardContent className="p-6">
-                        {/* Icon and level */}
-                        <div className="flex items-center justify-between mb-4">
-                          <motion.div
-                            animate={hoveredPath === path.id ? { rotate: [0, -10, 10, 0] } : {}}
-                            transition={{ duration: 0.5 }}
-                            className={`w-14 h-14 rounded-xl bg-gradient-to-br ${path.color} flex items-center justify-center shadow-lg`}
-                          >
-                            <Icon className="w-7 h-7 text-white" />
-                          </motion.div>
-                          <span className={`text-xs font-bold uppercase tracking-wide ${path.textColor} px-3 py-1 rounded-full ${path.bgColor}`}>
-                            {path.level}
-                          </span>
-                        </div>
-
-                        {/* Title and subtitle */}
-                        <h3 className="text-lg font-black text-[var(--foreground)] mb-1 group-hover:text-[var(--primary)] transition-colors">
-                          {path.title}
-                        </h3>
-                        <p className={`text-sm font-semibold ${path.textColor} mb-3`}>
-                          {path.subtitle}
-                        </p>
-
-                        {/* Description */}
-                        <p className="text-sm text-[var(--muted-foreground)] mb-4 line-clamp-3">
-                          {path.description}
-                        </p>
-
-                        {/* Stats */}
-                        <div className="flex items-center gap-4 mb-4 text-xs text-[var(--muted-foreground)]">
-                          <span className="font-bold text-[var(--foreground)]">{getCourseByPath(path.id)?.code}</span>
-                          <span className="flex items-center gap-1">
-                            <BookOpen className="w-4 h-4" />
-                            {path.modules} modules
-                          </span>
-                          <span>{path.duration}</span>
-                        </div>
-
-                        {/* Topics preview */}
-                        <div className="space-y-1.5 mb-4">
-                          {path.topics.slice(0, 3).map((topic, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
-                              <CheckCircle2 className={`w-3.5 h-3.5 ${path.textColor}`} />
-                              <span>{topic}</span>
-                            </div>
-                          ))}
-                          {path.topics.length > 3 && (
-                            <span className="text-xs text-[var(--muted-foreground)] pl-5">
-                              +{path.topics.length - 3} more topics
-                            </span>
-                          )}
-                        </div>
-
-                        {/* CTA */}
-                        <div className={`flex items-center gap-2 font-bold ${path.textColor} group-hover:gap-3 transition-all`}>
-                          <span>Explore Path</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </div>
-                      </CardContent>
-                    </Card>
+                <li key={path.id} className="flex">
+                  <Link href={courseHref(path.id)} className={`group no-min-size flex w-full flex-col overflow-hidden ${panel} transition-shadow hover:shadow-lg`}>
+                    <div className={`relative h-16 flex-none bg-gradient-to-br sm:h-20 ${look.band}`}>
+                      <BannerArt art="spiral" />
+                      <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/25 px-2 py-0.5 text-[11px] font-semibold tracking-[0.1em] text-white">
+                        <Icon className="h-3.5 w-3.5" /> {course?.code}
+                      </span>
+                      {index === 0 && (
+                        <span className="absolute bottom-2 right-2.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-neutral-800">Start here</span>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-3 sm:p-4">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">Step {index + 1} · {path.level}</p>
+                      <h3 className="mt-0.5 text-sm font-semibold leading-snug text-[var(--foreground)] group-hover:underline sm:text-[15px]">{course?.title ?? path.title}</h3>
+                      <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-[var(--muted-foreground)]">{path.short}</p>
+                      <p className="mt-auto flex flex-wrap items-center gap-x-2 pt-2 text-[11px] text-[var(--muted-foreground)]">
+                        <span>{path.modules} modules · {path.duration}</span>
+                        {index < 3 && <span className="inline-flex items-center gap-1 exo-ink-gold"><Award className="h-3 w-3" /> Certificate</span>}
+                      </p>
+                      <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--foreground)]">
+                        {isAuthenticated ? 'Open the course' : 'Sign in to open'}
+                        {isAuthenticated ? <ArrowRight className="h-3.5 w-3.5" /> : <Lock className="h-3 w-3" />}
+                      </span>
+                    </div>
                   </Link>
-                </motion.div>
+                </li>
               )
             })}
-          </div>
+          </ol>
+
+          <ClassroomTabs />
         </div>
       </section>
+      </div>
+    </div>
+  )
+}
 
-      {/* Certification Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="max-w-4xl mx-auto"
+/* Everything else about the classroom in one tabbed panel, like a course's nav bar, so the
+   page ends after the courses instead of running on */
+type ClassroomTab = 'module' | 'choose' | 'library' | 'certificates'
+function ClassroomTabs() {
+  const [tab, setTab] = useState<ClassroomTab>('module')
+  const TABS: { id: ClassroomTab; label: string }[] = [
+    { id: 'module', label: 'Inside a module' },
+    { id: 'choose', label: 'Help choosing' },
+    { id: 'library', label: 'The library' },
+    { id: 'certificates', label: 'Certificates' },
+  ]
+  const rowLink = 'group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--muted)]/60'
+  return (
+    <section id="library" aria-label="More about the classroom" className={`mt-5 scroll-mt-20 overflow-hidden ${panel}`}>
+      <div className="flex gap-1 overflow-x-auto border-b border-[var(--border)] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="More about the classroom">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => setTab(t.id)}
+            className={`no-min-size flex-none whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-colors ${tab === t.id ? 'bg-[var(--muted)] text-[var(--foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`}
           >
-            <Card className="border-4 border-amber-500/50 bg-gradient-to-br from-amber-500/10 via-[var(--card)] to-purple-500/10 overflow-hidden">
-              <CardContent className="p-8 sm:p-12 text-center">
-                {/* Badge */}
-                <motion.div
-                  animate={{ rotate: [0, 5, -5, 0] }}
-                  transition={{ duration: 4, repeat: Infinity }}
-                  className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center shadow-2xl"
-                >
-                  <Award className="w-12 h-12 text-white" />
-                </motion.div>
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-                <h3 className="text-3xl font-black text-[var(--foreground)] mb-2">
-                  PROJXODUS COURSE CERTIFICATES
-                </h3>
-                <p className="text-lg text-[var(--muted-foreground)] mb-6">
-                  Proof that you finished a course on Projxodus
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-4 mb-8">
-                  {trinityPillars.map(({ name, icon: Icon, description }) => (
-                    <div key={name} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--muted)] border border-[var(--border)]">
-                      <Icon className="w-4 h-4 text-[var(--primary)]" />
-                      <span className="font-semibold text-[var(--foreground)]">{name}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="text-[var(--muted-foreground)] mb-8 max-w-xl mx-auto">
-                  Finish every lesson in a course and pass each module check to get a downloadable
-                  certificate of completion. These are not college credit or a professional license,
-                  and no university recognizes them.
-                </p>
-
-                {isAuthenticated ? (
-                  <Link href="/exodology/paths/foundations">
-                    <Button size="lg" className="font-bold text-lg px-8 py-6 bg-gradient-to-r from-amber-500 to-purple-500 hover:from-amber-600 hover:to-purple-600">
-                      Start EXO 101
-                      <ChevronRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </Link>
-                ) : (
-                  <Link href="/auth/signin">
-                    <Button size="lg" className="font-bold text-lg px-8 py-6">
-                      Sign In to Start
-                      <ChevronRight className="w-5 h-5 ml-2" />
-                    </Button>
-                  </Link>
-                )}
-              </CardContent>
-            </Card>
-          </motion.div>
+      {tab === 'module' && (
+        <div className="grid gap-x-6 gap-y-3 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+          {[
+            { icon: PencilRuler, color: 'exo-ink-gold', name: 'A notebook', text: 'Your notes save as you write, and you choose whether others can read them.' },
+            { icon: Users, color: 'exo-ink-teal', name: 'A discussion', text: 'Talk the module through with the other people taking it.' },
+            { icon: Sparkles, color: 'exo-ink-violet', name: 'Practice', text: 'Games on the key terms, and in 101 to 301 the check that counts toward your certificate.' },
+            { icon: Home, color: 'exo-ink-rose', name: 'Real cases', text: 'Riverknoll Renewal, a real housing proposal on Projxodus, runs through the lessons.' },
+          ].map(({ icon: Icon, color, name, text }) => (
+            <div key={name} className="flex items-start gap-3">
+              <Icon className={`mt-0.5 h-4 w-4 flex-none ${color}`} />
+              <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+                <strong className="block font-semibold text-[var(--foreground)]">{name}</strong>
+                {text}
+              </p>
+            </div>
+          ))}
         </div>
-      </section>
+      )}
 
-      {/* Academic Resources Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl sm:text-4xl font-black text-[var(--foreground)] mb-4"
-            >
-              READING AND REFERENCE
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-lg text-[var(--muted-foreground)] max-w-2xl mx-auto"
-            >
-              Case studies, sources, draft founding documents and a place to talk
-            </motion.p>
-          </div>
+      {tab === 'choose' && (
+        <div className="grid divide-y divide-[var(--border)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {[
+            { href: '/exodology/start', icon: HelpCircle, title: 'Path quiz', subtitle: '4 questions to find your course', color: 'exo-ink-teal' },
+            { href: '/exodology/guide', icon: BookOpen, title: 'Quick guide', subtitle: 'A 2 minute overview', color: 'exo-ink-gold' },
+            { href: '/exodology/glossary', icon: Layers, title: 'Glossary', subtitle: 'The words of the field', color: 'exo-ink-violet' },
+          ].map((item) => (
+            <Link key={item.href} href={item.href} className={rowLink}>
+              <item.icon className={`h-4 w-4 flex-none ${item.color}`} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-[var(--foreground)]">{item.title}</span>
+                <span className="block truncate text-xs text-[var(--muted-foreground)]">{item.subtitle}</span>
+              </span>
+              <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+      )}
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+      {tab === 'library' && (
+        <>
+          <p className="px-4 pt-3 text-xs text-[var(--muted-foreground)]">Case studies, sources, draft founding documents and a place to talk. Open to anyone.</p>
+          <div className="grid sm:grid-cols-2">
             {[
-              {
-                title: 'Research Hub',
-                description: 'Case studies and a bibliography of published work',
-                href: '/exodology/research',
-                icon: BookOpen,
-                gradient: 'from-indigo-500 to-purple-600'
-              },
-              {
-                title: 'Founding Documents',
-                description: 'Draft charter, ethics guidelines and style guide',
-                href: '/exodology/about/charter',
-                icon: Scale,
-                gradient: 'from-violet-500 to-indigo-600'
-              },
-              {
-                title: 'Practitioner Directory',
-                description: 'People working on Exodology, once they agree to be named',
-                href: '/exodology/community/directory',
-                icon: Users,
-                gradient: 'from-teal-500 to-cyan-600'
-              },
-              {
-                title: 'Discussion Forum',
-                description: 'Questions and discussion about the lessons',
-                href: '/exodology/community/discussions',
-                icon: Globe,
-                gradient: 'from-blue-500 to-indigo-600'
-              }
-            ].map((resource, i) => (
-              <motion.div
-                key={resource.href}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Link href={resource.href}>
-                  <Card className="h-full border-2 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all cursor-pointer group">
-                    <CardContent className="p-6">
-                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${resource.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                        <resource.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <h3 className="text-base font-bold text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
-                        {resource.title}
-                      </h3>
-                      <p className="text-sm text-[var(--muted-foreground)]">
-                        {resource.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
+              { title: 'Research Hub', description: 'Case studies and a bibliography of published work', href: '/exodology/research', icon: BookOpen },
+              { title: 'Founding Documents', description: 'Draft charter, ethics guidelines and style guide', href: '/exodology/about/charter', icon: Scale },
+              { title: 'Practitioner Directory', description: 'People working on Exodology, once they agree to be named', href: '/exodology/community/directory', icon: Users },
+              { title: 'Discussion Forum', description: 'Questions and discussion about the lessons', href: '/exodology/community/discussions', icon: Globe },
+            ].map((resource) => (
+              <Link key={resource.href} href={resource.href} className={rowLink}>
+                <resource.icon className="h-4 w-4 flex-none text-[var(--muted-foreground)]" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold text-[var(--foreground)]">{resource.title}</span>
+                  <span className="block text-xs text-[var(--muted-foreground)]">{resource.description}</span>
+                </span>
+                <ChevronRight className="h-4 w-4 flex-none text-[var(--muted-foreground)] transition-transform group-hover:translate-x-0.5" />
+              </Link>
             ))}
           </div>
-
-          {/* Quick links */}
-          <div className="flex flex-wrap justify-center gap-4 mt-8">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--border)] px-4 py-3">
             {[
               { label: 'Timeline', href: '/exodology/about/timeline' },
               { label: 'Ethics Guidelines', href: '/exodology/about/ethics' },
               { label: 'Style Guide', href: '/exodology/about/style-guide' },
-              { label: 'Certifications', href: '/exodology/certifications' }
-            ].map(link => (
-              <Link key={link.href} href={link.href}>
-                <span className="text-sm text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors">
-                  {link.label}
-                </span>
-              </Link>
+              { label: 'Sustainability library', href: '/learn' },
+            ].map((link) => (
+              <Link key={link.href} href={link.href} className="no-min-size text-xs text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]">{link.label}</Link>
             ))}
           </div>
-        </div>
-      </section>
+        </>
+      )}
 
-      {/* Cross-link to Sustainability */}
-      <section className="py-12 bg-[var(--muted)]/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto text-center">
-            <p className="text-[var(--muted-foreground)] mb-4">
-              New to sustainability concepts?
-            </p>
-            <Link href="/learn" className="inline-flex items-center gap-2 text-[var(--primary)] font-bold hover:underline">
-              Start with our Sustainability Learning Paths
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {tab === 'certificates' && (
+        <div className="p-4 sm:p-5">
+          <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+            <Award className="mr-1.5 inline h-4 w-4 exo-ink-gold" />
+            EXO 101, 201 and 301 each end with a certificate of completion: finish every lesson and pass each module
+            check to download it. These are not college credit or a professional license, and no university recognizes them.
+          </p>
+          <Link href="/exodology/certifications" className={`${btnQuiet} mt-3 h-9`}>See the certificates <ArrowRight className="h-4 w-4" /></Link>
         </div>
-      </section>
-    </div>
+      )}
+    </section>
   )
 }

@@ -135,7 +135,7 @@ Middle out examples include the Transition Towns movement, which grew from a 200
     references: [
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
         relevance: 'Develops the multilevel perspective on how niches, regimes and landscape pressures interact in sociotechnical transitions.',
