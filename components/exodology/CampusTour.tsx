@@ -85,9 +85,9 @@ const stops: Stop[] = [
       { ring: [400, 185, 394, 20], at: [840, 140] },
     ] },
     phone: { ...PHONE, title: [24, 372, 440], marks: [
-      { ring: [178, 274, 112, 26], at: [200, 318] },
-      { ring: [244, 725, 226, 52], at: [180, 600] },
-      { ring: [102, 203, 92, 22], at: [176, 116] },
+      { ring: [178, 274, 112, 26], at: [179, 318] },
+      { ring: [244, 725, 226, 52], at: [163, 600] },
+      { ring: [102, 203, 92, 22], at: [147, 116] },
     ] },
   },
   {
@@ -103,7 +103,7 @@ const stops: Stop[] = [
     phone: { ...PHONE, title: [24, 78, 440], marks: [
       { ring: [152, 495, 140, 20], at: [16, 408], width: 250 },
       { ring: [361, 495, 64, 18], at: [276, 408], width: 200 },
-      { ring: [267, 538, 114, 20], at: [150, 580] },
+      { ring: [267, 538, 114, 20], at: [130, 580] },
     ] },
   },
   {
@@ -133,7 +133,7 @@ const stops: Stop[] = [
       { ring: [634, 497, 132, 34], at: [800, 536] },
     ] },
     phone: { ...PHONE, title: [24, 655, 440], marks: [
-      { ring: [228, 605, 106, 48], at: [180, 470] },
+      { ring: [228, 605, 106, 48], at: [163, 470] },
       { ring: [244, 262, 80, 22], at: [24, 92] },
       { ring: [244, 322, 108, 26], at: [120, 380] },
     ] },
@@ -151,7 +151,7 @@ const stops: Stop[] = [
     phone: { ...PHONE, title: [24, 684, 440], marks: [
       { ring: [89, 646, 76, 32], at: [16, 560], text: 'See who is here' },
       { ring: [244, 646, 76, 32], at: [120, 480], text: 'Follow who you learn from' },
-      { ring: [398, 646, 76, 32], at: [290, 560], text: 'Let them find you' },
+      { ring: [398, 646, 76, 32], at: [284, 560], text: 'Let them find you' },
     ] },
   },
   {
@@ -165,9 +165,9 @@ const stops: Stop[] = [
       { ring: [138, 614, 116, 28], at: [470, 556] },
     ] },
     phone: { ...PHONE, title: [24, 232, 440], marks: [
-      { ring: [151, 190, 140, 22], at: [228, 100] },
+      { ring: [151, 190, 140, 22], at: [203, 100] },
       { ring: [244, 643, 226, 112], at: [16, 775], text: 'Every plan is open to read' },
-      { ring: [122, 488, 108, 24], at: [236, 468], width: 250 },
+      { ring: [122, 488, 108, 24], at: [234, 468], width: 250 },
     ] },
   },
   {
@@ -182,8 +182,8 @@ const stops: Stop[] = [
     ] },
     phone: { ...PHONE, title: [24, 600, 440], marks: [
       { ring: [150, 296, 92, 12], at: [16, 350] },
-      { ring: [244, 238, 184, 24], at: [170, 112] },
-      { ring: [345, 306, 100, 22], at: [200, 440] },
+      { ring: [244, 238, 184, 24], at: [147, 112] },
+      { ring: [345, 306, 100, 22], at: [187, 440] },
     ] },
   },
 ]
@@ -210,7 +210,7 @@ const tourStyles = `
 /** Sizes of the drawn guide, in the picture's pixels, for each kind of view */
 const INK = {
   desk: { font: 20, line: 22, pad: 8, num: 26, gap: 8, char: 7.4, stroke: 3, titleFont: 44, cta: 44, ctaFont: 16, chapter: 14 },
-  phone: { font: 20, line: 23, pad: 10, num: 26, gap: 8, char: 7.4, stroke: 4, titleFont: 34, cta: 46, ctaFont: 17, chapter: 14 },
+  phone: { font: 22, line: 25, pad: 10, num: 28, gap: 8, char: 8.1, stroke: 4, titleFont: 34, cta: 46, ctaFont: 17, chapter: 14 },
 } as const
 
 const PAPER = '#fffaf0'
@@ -272,9 +272,11 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
   const marks = stop.labels
     .map((label, i) => ({ text: view.marks[i]?.text ?? label, i, mark: view.marks[i] }))
     .filter((m): m is { text: string; i: number; mark: Mark } => Boolean(m.mark))
+  // Wide screens fit the whole page in the window. Phones use the full width
+  // (the page may run a little taller than the screen) so the page is big enough to read.
   const width = kind === 'desk'
     ? `min(100%, calc((100svh - 13rem) * ${(w / h).toFixed(4)}))`
-    : `min(100%, calc((100svh - 15rem) * ${(w / h).toFixed(4)}))`
+    : 'min(100%, 34rem)'
 
   return (
     <div
@@ -355,8 +357,8 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
           )
         })}
 
-        {/* The stop's headline on a paper note */}
-        <div
+        {/* The stop's headline on a paper note (on phones it sits above the page instead, see PhoneHeadline) */}
+        {kind === 'desk' && <div
           className="exo-pop absolute"
           style={{
             left: pct(view.title[0], w), top: pct(view.title[1], h), width: pct(view.title[2], w),
@@ -384,8 +386,45 @@ function GuidedPage({ stop, view, kind, index, count, live, className }: {
             <span className="truncate">{stop.linkLabel}</span>
             <ArrowRight className="flex-none" style={{ width: u(k.ctaFont + 1), height: u(k.ctaFont + 1) }} />
           </Link>
-        </div>
+        </div>}
 
+      </div>
+    </div>
+  )
+}
+
+/** On phones the headline sits above the page, so it never covers what the notes point at */
+function PhoneHeadline({ stop, index, count, live, className }: { stop: Stop; index: number; count: number; live: boolean; className: string }) {
+  const Icon = stop.icon
+  return (
+    <div
+      className={`exo-pop mx-auto mb-3 w-full ${className}`}
+      style={{
+        maxWidth: '34rem', padding: '10px 14px', background: PAPER, color: PAPER_INK,
+        border: `2.5px solid ${stop.deep}`, borderRadius: SKETCH_RADIUS, boxShadow: '3px 5px 0 rgba(0,0,0,0.16)',
+        transform: 'rotate(-0.6deg)', ['--tilt' as string]: '-0.6deg', ['--d' as string]: '60ms',
+      } as CSSProperties}
+    >
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: '#6b5d52' }}>
+        <Icon className="h-3.5 w-3.5" style={{ color: stop.deep }} />
+        <span className="truncate">{stop.chapter}</span>
+        <span className="ml-auto flex-none tabular-nums">{String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}</span>
+      </div>
+      <div className="mt-1 flex items-end justify-between gap-3">
+        <h3 className="min-w-0 font-bold" style={{ fontFamily: "'Caveat', cursive", fontSize: 27, lineHeight: 1.05 }}>
+          <span className="block">{stop.lead}</span>
+          <span className="block" style={{ color: stop.deep }}>{stop.accent}</span>
+        </h3>
+        <Link
+          href={stop.href}
+          tabIndex={live ? 0 : -1}
+          aria-label={stop.linkLabel}
+          className="no-min-size inline-flex h-10 flex-none items-center gap-1 px-3 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+          style={{ background: stop.deep, borderRadius: SKETCH_RADIUS }}
+        >
+          <span className="max-w-[7.5rem] truncate">{stop.linkLabel}</span>
+          <ArrowRight className="h-4 w-4 flex-none" />
+        </Link>
       </div>
     </div>
   )
@@ -499,7 +538,7 @@ export default function CampusTour() {
         id="campus-tour"
         aria-roledescription="carousel"
         aria-label="Exodology campus tour"
-        className={`relative scroll-mt-16 px-3 pb-16 pt-4 sm:px-8 sm:pb-20 ${playing ? '' : 'exo-tour-paused'}`}
+        className={`relative scroll-mt-16 px-2 pb-16 pt-4 sm:px-8 sm:pb-20 ${playing ? '' : 'exo-tour-paused'}`}
         onMouseEnter={() => setHeld(true)}
         onMouseLeave={() => setHeld(false)}
         onFocusCapture={() => setHeld(true)}
@@ -561,6 +600,9 @@ export default function CampusTour() {
                   inert={!on}
                   className={`relative w-full min-w-0 [grid-area:1/1] ${reduced ? '' : 'transition-opacity duration-700 ease-out'} ${on ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                 >
+                  <div key={on ? 'on' : 'off'} className={on ? 'exo-guide-on lg:hidden' : 'lg:hidden'}>
+                    <PhoneHeadline stop={s} index={i} count={count} live={on} className="" />
+                  </div>
                   <GuidedPage stop={s} view={s.phone} kind="phone" index={i} count={count} live={on} className="lg:hidden" />
                   <GuidedPage stop={s} view={s.desk} kind="desk" index={i} count={count} live={on} className="hidden lg:block" />
                   <p className="sr-only">{s.labels.join('. ')}.</p>
