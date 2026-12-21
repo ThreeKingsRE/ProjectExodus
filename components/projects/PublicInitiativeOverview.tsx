@@ -14,6 +14,7 @@ import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
 import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
+import { RiverknollRitNotice } from './RiverknollRitNotice'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
@@ -123,6 +124,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
         {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
       </nav>}
+      {project.slug === 'riverknoll-renewal' && <RiverknollRitNotice />}
       {(project.mission || project.goal) && <div className="grid gap-4 sm:grid-cols-2 sm:gap-8">
         {project.mission && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our mission</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.mission}</p></section>}
         {project.goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className="whitespace-pre-wrap leading-7 sm:leading-8">{project.goal}</p></section>}
