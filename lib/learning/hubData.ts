@@ -1,10 +1,14 @@
 import { prisma } from '@/lib/db/prisma'
 import { LIBRARY_MODULE_TITLES } from '@/lib/learning/library-module-titles'
 import { ELEMENT_SUMMARIES } from '@/data/architecture/summary'
-import { STRUCTURAL_COMPARISON_SETS } from '@/lib/architecture/structuralComparisonSets'
 
 // The parts of My Learning outside Exodology: the library books (Digital Scroll), Architecture
 // practice, Structural Engineering and the articles being read. Only the learner's own records.
+
+// Structural Engineering keeps no saved progress, so the hub only names its size. Counted from
+// lib/architecture/structuralComparisonSets.ts (that file pulls in drawing components, which a
+// server route should not load). Update if sets are added.
+const STRUCTURAL = { sets: 8, elements: 49 }
 
 const LIBRARY_IDS = LIBRARY_MODULE_TITLES.map((b) => b.id as string)
 const DAY = 86400000
@@ -142,7 +146,6 @@ export async function loadArchitectureInputs(userId: string): Promise<Architectu
 
 /** What the games record: games played, points (XP) and how often answers were right */
 export function buildArchitecture({ progress, sessions }: ArchitectureInputs) {
-  const structuralSets = Object.values(STRUCTURAL_COMPARISON_SETS)
   return {
     started: Boolean(progress && progress.totalGamesPlayed > 0),
     xp: progress?.totalXp ?? 0,
@@ -151,10 +154,7 @@ export function buildArchitecture({ progress, sessions }: ArchitectureInputs) {
     elements: ELEMENT_SUMMARIES.length,
     lastPlayedAt: sessions[0]?.startedAt ?? (progress && progress.totalGamesPlayed > 0 ? progress.updatedAt : null),
     activity: sessions.map((s) => s.startedAt.toISOString()),
-    structural: {
-      sets: structuralSets.length,
-      elements: structuralSets.reduce((n, s) => n + s.elements.length, 0),
-    },
+    structural: STRUCTURAL,
   }
 }
 
