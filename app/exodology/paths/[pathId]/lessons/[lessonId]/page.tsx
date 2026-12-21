@@ -9,12 +9,19 @@ import {
   ArrowLeft, ArrowRight, BookOpen, Clock, CheckCircle2,
   Lightbulb, ChevronRight, Play, Brain, Gamepad2, FileText,
   Quote, ExternalLink, RefreshCw, Check, X, Shuffle, Timer,
-  Target, Lock, Loader2, Trophy, Keyboard, StickyNote, Save, Download, ClipboardCheck
+  Target, Lock, Loader2, Trophy, Keyboard, StickyNote, Save, Download, ClipboardCheck,
+  Layers, Award, MessageSquare
 } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, useParams, useRouter } from 'next/navigation'
 import { exodologyGlossary } from '@/data/exodology-curriculum'
 import { getExodologyLesson, getPathLessonOrder } from '@/lib/exodology/lessons'
+import { moduleOf, moduleTitle } from '@/lib/exodology/moduleTitles'
+import { getModuleAssessment } from '@/lib/exodology/assessments'
+import { getCourseByPath } from '@/data/exodology-courses'
+import { isExodologyDemo } from '@/lib/exodology/demo'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+
 
 // ============================================================================
 // PROGRESS HOOK
@@ -221,14 +228,15 @@ type LessonData = {
     cards?: Array<{ front: string; back: string; hint?: string }>
     pairs?: Array<{ scenario?: string; response?: string; term?: string; definition?: string; cause?: string; explanation?: string }>
     categories?: Array<{ name: string; description: string; examples?: string[] }>
-    items?: Array<{ text: string; correctCategory: string; explanation?: string }>
+    items?: Array<{ text?: string; motivation?: string; dependency?: string; item?: string; correctCategory: string; explanation?: string }>
     events?: Array<{ event: string; date: string; category: string }>
     instructions?: string
     completionRequirement?: string
     // Scenario-specific
     scenario?: string
     context?: string
-    options?: Array<{ id: string; text: string; feedback: string; isOptimal: boolean }>
+    options?: Array<{ id?: string; text?: string; feedback?: string; isOptimal?: boolean; choice?: string; analysis?: string; score?: number }>
+    scenarios?: Array<{ title?: string; description: string; context?: string; lesson?: string; options: Array<{ id?: string; text?: string; feedback?: string; isOptimal?: boolean; choice?: string; analysis?: string; score?: number }> }>
     // Guided exercise
     steps?: Array<{ instruction: string; example?: string; tip?: string; prompt?: string; guidance?: string; options?: string[] }>
     synthesis?: string
@@ -278,6 +286,16 @@ const pathMeta = {
     accentSoft: 'bg-purple-500/10',
     accentBorder: 'border-purple-500/40',
     accentDot: 'bg-purple-500',
+  },
+  mastery: {
+    title: 'Exodology Research and Capstone',
+    color: 'blue',
+    gradient: 'from-blue-500 to-indigo-600',
+    accentText: 'text-blue-600',
+    accentIcon: 'text-blue-500',
+    accentSoft: 'bg-blue-500/10',
+    accentBorder: 'border-blue-500/40',
+    accentDot: 'bg-blue-500',
   }
 }
 
@@ -866,102 +884,377 @@ function MatchingPlayer({ content }: { content: NonNullable<LessonData['content'
   )
 }
 
+// Scenario lessons store several scenarios, each with options scored 1 to 5.
+// An older single scenario shape (scenario, options with id, feedback and
+// isOptimal) is still accepted.
+type ScenarioOption = { id?: string; text?: string; feedback?: string; isOptimal?: boolean; choice?: string; analysis?: string; score?: number }
+type ScenarioItem = { title?: string; description: string; context?: string; lesson?: string; options: ScenarioOption[] }
+
+function getScenarios(content: NonNullable<LessonData['content']>): ScenarioItem[] {
+  if (content.scenarios && content.scenarios.length > 0) return content.scenarios
+  if (content.scenario && content.options && content.options.length > 0) {
+    return [{ description: content.scenario, context: content.context, options: content.options }]
+  }
+  return []
+}
+
+function isStrongest(option: ScenarioOption, options: ScenarioOption[]): boolean {
+  if (typeof option.isOptimal === 'boolean') return option.isOptimal
+  const top = Math.max(...options.map((o) => o.score ?? 0))
+  return (option.score ?? 0) === top
+}
+
 function ScenarioPlayer({ content }: { content: NonNullable<LessonData['content']> }) {
-  const [selected, setSelected] = useState<string | null>(null)
-  const [showFeedback, setShowFeedback] = useState(false)
+  const scenarios = getScenarios(content)
+  const [index, setIndex] = useState(0)
+  const [picks, setPicks] = useState<Record<number, number>>({})
 
-  const options = content.options || []
+  if (scenarios.length === 0) return null
 
-  const handleSelect = (optionId: string) => {
-    setSelected(optionId)
-    setShowFeedback(true)
+  const finished = index >= scenarios.length
+  const strongestCount = Object.entries(picks).filter(([s, o]) => {
+    const sc = scenarios[Number(s)]
+    return sc && isStrongest(sc.options[o], sc.options)
+  }).length
+
+  if (finished) {
+    return (
+      <div className="space-y-6">
+        <div className="p-6 rounded-2xl border-2 border-green-500/30 bg-green-500/5">
+          <h3 className="text-xl font-black text-[var(--foreground)] mb-2 flex items-center gap-2">
+            <Trophy className="w-6 h-6 text-green-500" />
+            All {scenarios.length} {scenarios.length === 1 ? 'scenario' : 'scenarios'} done
+          </h3>
+          <p className="text-[var(--muted-foreground)]">
+            You picked the option this lesson rates strongest in {strongestCount} of {scenarios.length}. The ratings follow the lesson&apos;s reasoning. What matters most is whether you can explain your own choice.
+          </p>
+        </div>
+        <Button onClick={() => { setPicks({}); setIndex(0) }} variant="outline" className="w-full">
+          <RefreshCw className="w-4 h-4 mr-2" />
+          Start over
+        </Button>
+      </div>
+    )
   }
 
-  const selectedOption = options.find(o => o.id === selected)
-
-  if (!content.scenario || options.length === 0) return null
+  const scenario = scenarios[index]
+  const picked = picks[index]
+  const answered = picked !== undefined
 
   return (
     <div className="space-y-6">
-      {/* Scenario */}
+      {content.introduction && index === 0 && !answered && (
+        <p className="text-[var(--muted-foreground)] leading-relaxed">{content.introduction}</p>
+      )}
+
+      {scenarios.length > 1 && (
+        <div className="flex gap-2" aria-label={`Scenario ${index + 1} of ${scenarios.length}`}>
+          {scenarios.map((_, i) => (
+            <div key={i} className={`h-2 flex-1 rounded-full ${i <= index ? 'bg-[var(--primary)]' : 'bg-[var(--muted)]'}`} />
+          ))}
+        </div>
+      )}
+
       <Card className="border-2 border-[var(--border)]">
         <CardContent className="p-6">
-          <h3 className="text-xl font-black text-[var(--foreground)] mb-4">Scenario</h3>
-          <p className="text-lg text-[var(--foreground)] mb-4">{content.scenario}</p>
-          {content.context && (
-            <div className="p-4 rounded-xl bg-[var(--muted)]/30 border border-[var(--border)]">
-              <p className="text-sm text-[var(--muted-foreground)]">{content.context}</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">
+            Scenario {index + 1} of {scenarios.length}
+          </p>
+          {scenario.title && (
+            <h3 className="text-xl font-black text-[var(--foreground)] mb-3">{scenario.title}</h3>
+          )}
+          <p className="text-lg text-[var(--foreground)] leading-relaxed">{scenario.description}</p>
+          {scenario.context && (
+            <div className="mt-4 p-4 rounded-xl bg-[var(--muted)]/30 border border-[var(--border)]">
+              <p className="text-sm text-[var(--muted-foreground)]">{scenario.context}</p>
             </div>
           )}
         </CardContent>
       </Card>
 
-      {/* Options */}
       <div className="space-y-3">
         <h3 className="text-sm font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-          What would you do?
+          {answered ? 'How each option plays out' : 'What would you do?'}
         </h3>
-        {options.map((option) => (
-          <button
-            key={option.id}
-            onClick={() => handleSelect(option.id)}
-            disabled={showFeedback}
-            className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
-              showFeedback && option.id === selected
-                ? option.isOptimal
-                  ? 'bg-green-500/20 border-green-500'
-                  : 'bg-amber-500/20 border-amber-500'
-                : showFeedback && option.isOptimal
-                ? 'bg-green-500/10 border-green-500/50'
-                : selected === option.id
-                ? 'bg-[var(--primary)]/20 border-[var(--primary)]'
-                : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/50'
-            }`}
+        {scenario.options.map((option, i) => {
+          const strongest = isStrongest(option, scenario.options)
+          const chosen = picked === i
+          return (
+            <button
+              key={i}
+              onClick={() => !answered && setPicks((prev) => ({ ...prev, [index]: i }))}
+              disabled={answered}
+              aria-pressed={chosen}
+              className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
+                answered
+                  ? strongest
+                    ? 'bg-green-500/10 border-green-500/60'
+                    : chosen
+                    ? 'bg-amber-500/10 border-amber-500/60'
+                    : 'bg-[var(--card)] border-[var(--border)] opacity-80'
+                  : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]/60'
+              }`}
+            >
+              <span className="font-medium text-[var(--foreground)]">{option.choice ?? option.text}</span>
+              {answered && (
+                <span className="block mt-2 text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  {chosen && <strong className="text-[var(--foreground)]">Your choice. </strong>}
+                  {strongest && <strong className="text-green-600">Strongest by this lesson&apos;s reasoning. </strong>}
+                  {option.analysis ?? option.feedback}
+                </span>
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      {answered && scenario.lesson && (
+        <div className="p-5 rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/20 flex gap-3">
+          <Lightbulb className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+          <p className="text-[var(--foreground)] leading-relaxed">{scenario.lesson}</p>
+        </div>
+      )}
+
+      {answered && (
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Button
+            onClick={() => setPicks((prev) => { const next = { ...prev }; delete next[index]; return next })}
+            variant="outline"
+            className="flex-1"
           >
-            <span className="font-medium text-[var(--foreground)]">{option.text}</span>
-          </button>
+            <RefreshCw className="w-4 h-4 mr-2" />
+            Choose again
+          </Button>
+          <Button onClick={() => setIndex(index + 1)} className="flex-1">
+            {index + 1 < scenarios.length ? 'Next scenario' : 'See how you did'}
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Sort items into categories. Items name their text as text, motivation,
+// dependency or item, depending on the lesson.
+type ClassItem = { text?: string; motivation?: string; dependency?: string; item?: string; correctCategory: string; explanation?: string }
+
+function itemText(item: ClassItem): string {
+  return item.text ?? item.motivation ?? item.dependency ?? item.item ?? ''
+}
+
+function shuffledIndexes(n: number): number[] {
+  const a = [...Array(n).keys()]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+function ClassificationPlayer({ content }: { content: NonNullable<LessonData['content']> }) {
+  const categories = content.categories || []
+  const items = (content.items || []) as ClassItem[]
+  const [order, setOrder] = useState<number[] | null>(null)
+  const [answers, setAnswers] = useState<Record<number, string>>({})
+
+  useEffect(() => { setOrder(shuffledIndexes(items.length)) }, [items.length])
+
+  if (categories.length === 0 || items.length === 0 || !order) return null
+
+  const answeredCount = Object.keys(answers).length
+  const correctCount = Object.entries(answers).filter(([i, c]) => items[Number(i)].correctCategory === c).length
+  const allDone = answeredCount === items.length
+  const percent = Math.round((correctCount / items.length) * 100)
+
+  return (
+    <div className="space-y-6">
+      {content.introduction && (
+        <p className="text-[var(--muted-foreground)] leading-relaxed">{content.introduction}</p>
+      )}
+
+      <div className="grid sm:grid-cols-2 gap-3">
+        {categories.map((cat) => (
+          <div key={cat.name} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--muted)]/20">
+            <p className="font-bold text-[var(--foreground)]">{cat.name}</p>
+            <p className="text-sm text-[var(--muted-foreground)]">{cat.description}</p>
+            {cat.examples && cat.examples.length > 0 && (
+              <p className="text-xs text-[var(--muted-foreground)] mt-1">For example: {cat.examples.join('; ')}</p>
+            )}
+          </div>
         ))}
       </div>
 
-      {/* Feedback */}
-      <AnimatePresence>
-        {showFeedback && selectedOption && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`p-6 rounded-2xl ${
-              selectedOption.isOptimal
-                ? 'bg-gradient-to-br from-green-500/20 to-emerald-500/20 border-2 border-green-500/30'
-                : 'bg-gradient-to-br from-amber-500/20 to-orange-500/20 border-2 border-amber-500/30'
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              {selectedOption.isOptimal ? (
-                <CheckCircle2 className="w-6 h-6 text-green-500 flex-shrink-0" />
-              ) : (
-                <Lightbulb className="w-6 h-6 text-amber-500 flex-shrink-0" />
-              )}
-              <div>
-                <h4 className="font-bold text-[var(--foreground)] mb-2">
-                  {selectedOption.isOptimal ? 'Excellent Choice!' : 'Consider This...'}
-                </h4>
-                <p className="text-[var(--muted-foreground)]">{selectedOption.feedback}</p>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div>
+        <div className="flex justify-between text-sm text-[var(--muted-foreground)] mb-2">
+          <span>{answeredCount} of {items.length} sorted</span>
+          <span>{correctCount} right</span>
+        </div>
+        <div className="h-2 rounded-full bg-[var(--muted)] overflow-hidden">
+          <div className="h-full bg-[var(--primary)] transition-all" style={{ width: `${(answeredCount / items.length) * 100}%` }} />
+        </div>
+      </div>
 
-      {showFeedback && (
-        <Button
-          onClick={() => { setSelected(null); setShowFeedback(false) }}
-          variant="outline"
-          className="w-full"
-        >
-          <RefreshCw className="w-4 h-4 mr-2" />
-          Try Again
+      <ol className="space-y-4">
+        {order.map((i, position) => {
+          const item = items[i]
+          const answer = answers[i]
+          const right = answer === item.correctCategory
+          return (
+            <li key={i} className={`p-4 rounded-xl border-2 ${
+              answer ? (right ? 'border-green-500/50 bg-green-500/5' : 'border-amber-500/50 bg-amber-500/5') : 'border-[var(--border)] bg-[var(--card)]'
+            }`}>
+              <p className="font-medium text-[var(--foreground)] mb-3">
+                <span className="text-[var(--muted-foreground)] mr-2">{position + 1}.</span>
+                {itemText(item)}
+              </p>
+              {answer ? (
+                <p className="text-sm text-[var(--muted-foreground)] flex items-start gap-2">
+                  {right ? <Check className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /> : <X className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />}
+                  <span>
+                    {right ? `Right: ${item.correctCategory}.` : `You chose ${answer}. The lesson files this under ${item.correctCategory}.`}
+                    {item.explanation ? ` ${item.explanation}` : ''}
+                  </span>
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2" role="group" aria-label={`Category for item ${position + 1}`}>
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.name}
+                      onClick={() => setAnswers((prev) => ({ ...prev, [i]: cat.name }))}
+                      className="no-min-size px-3 py-1.5 rounded-full border border-[var(--border)] text-sm text-[var(--foreground)] hover:border-[var(--primary)] hover:bg-[var(--primary)]/10 transition-colors"
+                    >
+                      {cat.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+
+      {allDone && (
+        <div className={`p-5 rounded-2xl border-2 ${percent >= 80 ? 'border-green-500/30 bg-green-500/5' : 'border-amber-500/30 bg-amber-500/5'}`}>
+          <p className="font-bold text-[var(--foreground)]">
+            You sorted {correctCount} of {items.length} the way the lesson does ({percent}%).
+          </p>
+          <p className="text-sm text-[var(--muted-foreground)] mt-1">
+            {percent >= 80
+              ? 'That meets the 80% goal for this activity.'
+              : 'The goal is 80%. Look at the ones you missed, then try again.'}
+          </p>
+        </div>
+      )}
+
+      {answeredCount > 0 && (
+        <Button onClick={() => { setAnswers({}); setOrder(shuffledIndexes(items.length)) }} variant="outline" className="w-full">
+          <Shuffle className="w-4 h-4 mr-2" />
+          Start over
         </Button>
       )}
+    </div>
+  )
+}
+
+// Put events in order. The lesson data lists events in the right order.
+function TimelinePlayer({ content }: { content: NonNullable<LessonData['content']> }) {
+  const events = content.events || []
+  const [order, setOrder] = useState<number[] | null>(null)
+  const [checked, setChecked] = useState(false)
+
+  useEffect(() => {
+    let o = shuffledIndexes(events.length)
+    // Never start already in order
+    if (o.every((v, i) => v === i) && o.length > 1) o = [...o.slice(1), o[0]]
+    setOrder(o)
+  }, [events.length])
+
+  if (events.length === 0 || !order) return null
+
+  const move = (pos: number, dir: -1 | 1) => {
+    const to = pos + dir
+    if (to < 0 || to >= order.length) return
+    const next = [...order]
+    ;[next[pos], next[to]] = [next[to], next[pos]]
+    setOrder(next)
+    setChecked(false)
+  }
+
+  const correct = order.filter((v, i) => v === i).length
+  const goal = Math.ceil(events.length * 0.8)
+
+  return (
+    <div className="space-y-6">
+      {content.introduction && (
+        <p className="text-[var(--muted-foreground)] leading-relaxed">{content.introduction}</p>
+      )}
+      <p className="text-sm text-[var(--muted-foreground)]">
+        Move each event up or down until the earliest is at the top, then check your order.
+      </p>
+
+      <ol className="space-y-2">
+        {order.map((eventIndex, pos) => {
+          const ev = events[eventIndex]
+          const inPlace = eventIndex === pos
+          return (
+            <li key={eventIndex} className={`flex items-center gap-3 p-3 rounded-xl border-2 ${
+              checked ? (inPlace ? 'border-green-500/50 bg-green-500/5' : 'border-amber-500/50 bg-amber-500/5') : 'border-[var(--border)] bg-[var(--card)]'
+            }`}>
+              <span className="w-7 text-center font-bold text-[var(--muted-foreground)]">{pos + 1}</span>
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-[var(--foreground)]">{ev.event}</p>
+                <p className="text-xs text-[var(--muted-foreground)]">
+                  {ev.category}{checked ? ` · ${ev.date}` : ''}
+                </p>
+              </div>
+              <div className="flex flex-col gap-1">
+                <button
+                  onClick={() => move(pos, -1)}
+                  disabled={pos === 0}
+                  aria-label={`Move "${ev.event}" up`}
+                  className="no-min-size p-1.5 rounded-lg border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--muted)]/50"
+                >
+                  <ChevronRight className="w-4 h-4 -rotate-90" />
+                </button>
+                <button
+                  onClick={() => move(pos, 1)}
+                  disabled={pos === order.length - 1}
+                  aria-label={`Move "${ev.event}" down`}
+                  className="no-min-size p-1.5 rounded-lg border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--muted)]/50"
+                >
+                  <ChevronRight className="w-4 h-4 rotate-90" />
+                </button>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+
+      {checked && (
+        <div className={`p-5 rounded-2xl border-2 ${correct >= goal ? 'border-green-500/30 bg-green-500/5' : 'border-amber-500/30 bg-amber-500/5'}`}>
+          <p className="font-bold text-[var(--foreground)]">{correct} of {events.length} events are in the right place.</p>
+          <p className="text-sm text-[var(--muted-foreground)] mt-1">
+            {correct >= goal
+              ? `That meets the goal of ${goal}. Look at the dates for any you missed.`
+              : `The goal is ${goal}. The dates are now showing, so move the highlighted events and check again.`}
+          </p>
+        </div>
+      )}
+
+      <div className="flex flex-col sm:flex-row gap-3">
+        <Button onClick={() => setChecked(true)} className="flex-1">
+          <ClipboardCheck className="w-4 h-4 mr-2" />
+          Check my order
+        </Button>
+        <Button onClick={() => { setOrder(events.map((_, i) => i)); setChecked(true) }} variant="outline" className="flex-1">
+          Show the right order
+        </Button>
+        <Button onClick={() => { setOrder(shuffledIndexes(events.length)); setChecked(false) }} variant="outline" className="flex-1">
+          <Shuffle className="w-4 h-4 mr-2" />
+          Shuffle
+        </Button>
+      </div>
     </div>
   )
 }
@@ -969,26 +1262,48 @@ function ScenarioPlayer({ content }: { content: NonNullable<LessonData['content'
 // Prompt can be either a string or an object with question and optional guidance
 type ReflectionPrompt = string | { question: string; guidance?: string }
 
-function ReflectionContent({ prompts }: { prompts: ReflectionPrompt[] }) {
+function ReflectionContent({ content, lessonId, title }: { content: NonNullable<LessonData['content']>; lessonId: string; title: string }) {
+  const prompts: ReflectionPrompt[] = content.reflectionPrompts || content.prompts || []
   const [responses, setResponses] = useState<Record<number, string>>({})
-  const [saved, setSaved] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const storageKey = `exodology-reflection-${lessonId}`
 
-  const handleSave = () => {
-    setSaved(true)
-    // In a real app, this would save to the backend
+  // Keep answers in this browser so they survive a reload
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey)
+      if (saved) setResponses(JSON.parse(saved))
+    } catch { /* storage unavailable: answers stay in memory only */ }
+    setLoaded(true)
+  }, [storageKey])
+  useEffect(() => {
+    if (!loaded) return
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(responses))
+    } catch { /* ignore */ }
+  }, [responses, storageKey, loaded])
+
+  const getQuestion = (prompt: ReflectionPrompt): string => (typeof prompt === 'string' ? prompt : prompt.question)
+  const getGuidance = (prompt: ReflectionPrompt): string | undefined => (typeof prompt === 'string' ? undefined : prompt.guidance)
+
+  const downloadAnswers = () => {
+    const lines = [title, '', ...prompts.flatMap((p, i) => [
+      `${i + 1}. ${getQuestion(p)}`,
+      '',
+      responses[i] || '(no answer yet)',
+      '',
+    ])]
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${lessonId}-reflection.txt`
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
-  // Helper to extract question text from prompt (handles both string and object formats)
-  const getQuestion = (prompt: ReflectionPrompt): string => {
-    if (typeof prompt === 'string') return prompt
-    return prompt.question
-  }
-
-  // Helper to extract guidance from prompt (only for object format)
-  const getGuidance = (prompt: ReflectionPrompt): string | undefined => {
-    if (typeof prompt === 'string') return undefined
-    return prompt.guidance
-  }
+  if (prompts.length === 0) return null
+  const written = Object.values(responses).filter((r) => r.trim()).length
 
   return (
     <div className="space-y-8">
@@ -997,24 +1312,17 @@ function ReflectionContent({ prompts }: { prompts: ReflectionPrompt[] }) {
           <Lightbulb className="w-6 h-6 text-amber-500" />
           Personal Reflection
         </h3>
-        <p className="text-[var(--muted-foreground)]">
-          Take time to consider these prompts thoughtfully. Your responses are for your own learning and growth.
+        <p className="text-[var(--muted-foreground)] leading-relaxed whitespace-pre-line">
+          {content.introduction || 'Take time to consider these prompts. Your answers are for your own learning.'}
         </p>
       </div>
 
       {prompts.map((prompt, i) => {
         const question = getQuestion(prompt)
         const guidance = getGuidance(prompt)
-
         return (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 * i }}
-            className="space-y-3"
-          >
-            <label className="block text-lg font-bold text-[var(--foreground)]">
+          <div key={i} className="space-y-3">
+            <label htmlFor={`${storageKey}-${i}`} className="block text-lg font-bold text-[var(--foreground)]">
               {i + 1}. {question}
             </label>
             {guidance && (
@@ -1023,29 +1331,31 @@ function ReflectionContent({ prompts }: { prompts: ReflectionPrompt[] }) {
               </p>
             )}
             <textarea
+              id={`${storageKey}-${i}`}
               value={responses[i] || ''}
               onChange={(e) => setResponses(prev => ({ ...prev, [i]: e.target.value }))}
               placeholder="Write your reflection here..."
-              rows={4}
-              className="w-full p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none resize-none"
+              rows={5}
+              className="w-full p-4 rounded-xl border-2 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)] focus:outline-none resize-y"
             />
-          </motion.div>
+          </div>
         )
       })}
 
-      <Button onClick={handleSave} className="w-full" disabled={saved}>
-        {saved ? (
-          <>
-            <Check className="w-4 h-4 mr-2" />
-            Reflection Saved
-          </>
-        ) : (
-          <>
-            <CheckCircle2 className="w-4 h-4 mr-2" />
-            Save Reflection
-          </>
-        )}
-      </Button>
+      {content.closingNote && (
+        <p className="font-body-serif italic text-[var(--foreground)]/80 leading-relaxed">{content.closingNote}</p>
+      )}
+
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <p className="text-sm text-[var(--muted-foreground)] flex-1 flex items-center gap-2">
+          <Save className="w-4 h-4 flex-shrink-0" />
+          {written} of {prompts.length} answered. Saved in this browser only, not sent to Projxodus.
+        </p>
+        <Button onClick={downloadAnswers} variant="outline" disabled={written === 0}>
+          <Download className="w-4 h-4 mr-2" />
+          Download my answers
+        </Button>
+      </div>
     </div>
   )
 }
@@ -1300,13 +1610,92 @@ function getModuleNumber(lessonId: string): number | null {
   return match ? Number(match[1]) : null
 }
 
-const SIDEBAR_CARD = 'rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5'
+const SIDEBAR_CARD = 'rounded-2xl border border-[var(--border)] bg-[var(--card)]/90 p-5'
+
+/**
+ * In this module: the module's lessons with your progress, its check, and its notebook,
+ * discussion and practice, like the content list beside a campus course's page.
+ */
+function ModuleNav({ pathId, lessonId, signedIn }: { pathId: string; lessonId: string; signedIn: boolean }) {
+  const moduleId = moduleOf(lessonId)
+  const lessons = getPathLessonOrder(pathId).filter((l) => moduleOf(l.id) === moduleId)
+  const mod = moduleTitle(moduleId)
+  const hasCheck = Boolean(getModuleAssessment(moduleId))
+  const [done, setDone] = useState<Set<string>>(new Set())
+  useEffect(() => {
+    if (!signedIn) return
+    let live = true
+    fetch(`/api/exodology/progress?pathId=${pathId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!live || !d?.progress) return
+        setDone(new Set((d.progress as { lessonId: string; status: string }[]).filter((p) => p.status === 'COMPLETED').map((p) => p.lessonId)))
+      })
+      .catch(() => {})
+    return () => { live = false }
+  }, [pathId, signedIn])
+  const moduleHref = (tab?: string) => `/exodology/paths/${pathId}?module=${moduleId}${tab ? `&tab=${tab}` : ''}#module-${moduleId}`
+  return (
+    <nav aria-label="In this module" className={SIDEBAR_CARD}>
+      <p className={SIDEBAR_HEADING}><Layers className="w-4 h-4" /> In this module</p>
+      {mod && (
+        <Link href={moduleHref()} className="no-min-size mb-3 block text-sm font-semibold leading-snug text-[var(--foreground)] hover:underline">
+          Week {mod.week} · {mod.title}
+        </Link>
+      )}
+      <ol className="-mx-2 space-y-0.5">
+        {lessons.map((l, i) => {
+          const current = l.id === lessonId
+          const finished = done.has(l.id)
+          return (
+            <li key={l.id}>
+              <Link
+                href={`/exodology/paths/${pathId}/lessons/${l.id}`}
+                aria-current={current ? 'page' : undefined}
+                className={`no-min-size flex items-start gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-snug transition-colors ${current ? 'bg-[var(--muted)]/70 font-semibold text-[var(--foreground)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]'}`}
+              >
+                {finished
+                  ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-none text-teal-500" aria-label="Done" />
+                  : <span className="mt-px w-3.5 flex-none text-center text-[11px] tabular-nums">{i + 1}</span>}
+                <span className="min-w-0">{l.title}</span>
+              </Link>
+            </li>
+          )
+        })}
+        {hasCheck && (
+          <li>
+            <Link href={`/exodology/paths/${pathId}/assessments/${moduleId}`} className="no-min-size flex items-start gap-2 rounded-lg px-2 py-1.5 text-[13px] leading-snug text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]">
+              {done.has(`${moduleId}-assessment`)
+                ? <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-none text-teal-500" aria-label="Passed" />
+                : <Award className="mt-0.5 h-3.5 w-3.5 flex-none" />}
+              <span>Module check</span>
+            </Link>
+          </li>
+        )}
+      </ol>
+      <div className="mt-3 grid grid-cols-3 gap-1 border-t border-[var(--border)] pt-3">
+        {[
+          { tab: 'notebook', label: 'Notebook', Icon: StickyNote },
+          { tab: 'discussion', label: 'Discuss', Icon: MessageSquare },
+          { tab: 'practice', label: 'Practice', Icon: Brain },
+        ].map(({ tab, label, Icon }) => (
+          <Link key={tab} href={moduleHref(tab)} className="no-min-size flex flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]">
+            <Icon className="h-4 w-4" /> {label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  )
+}
 const SIDEBAR_HEADING = 'text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-3 flex items-center gap-2'
 
 export default function LessonPage() {
   const params = useParams()
   const router = useRouter()
   const { data: session } = useSession()
+  // The look-only preview (preview deployments only) opens the lesson without an account
+  const [demo, setDemo] = useState(false)
+  useEffect(() => setDemo(isExodologyDemo()), [])
 
   const pathId = params.pathId as string
   const lessonId = params.lessonId as string
@@ -1403,56 +1792,56 @@ export default function LessonPage() {
 
   // Shared lesson header: breadcrumb, lesson facts and title
   const lessonHeader = (locked: boolean) => (
-    <header className={`relative overflow-hidden bg-gradient-to-br ${meta.gradient} text-white`}>
-      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true">
-        <div className="absolute -top-24 -right-20 w-96 h-96 rounded-full bg-white blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 w-80 h-80 rounded-full bg-white/70 blur-3xl" />
-      </div>
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="max-w-6xl mx-auto pt-6 pb-8 sm:pt-8 sm:pb-12">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-white/80 mb-6 sm:mb-8">
-            <Link href="/exodology" className="no-min-size text-white/80 hover:text-white">Exodology</Link>
+    <header className="relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-6xl mx-auto pt-6 pb-12 sm:pt-8 sm:pb-16">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mb-6 sm:mb-8">
+            <Link href="/exodology" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Exodology</Link>
             <ChevronRight className="w-4 h-4 opacity-60" />
-            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-white/80 hover:text-white">{meta.title}</Link>
+            <Link href="/my/learning" className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">My Learning</Link>
+            <ChevronRight className="w-4 h-4 opacity-60" />
+            <Link href={`/exodology/paths/${pathId}`} className="no-min-size text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{getCourseByPath(pathId)?.code ?? meta.title}</Link>
             {moduleNumber && (
               <>
                 <ChevronRight className="w-4 h-4 opacity-60" />
-                <span className="text-white">Module {moduleNumber}</span>
+                <Link href={`/exodology/paths/${pathId}?module=${moduleOf(lessonData.id)}#module-${moduleOf(lessonData.id)}`} className="no-min-size text-[var(--foreground)] hover:underline">
+                  Module {moduleNumber}{moduleTitle(moduleOf(lessonData.id)) ? `: ${moduleTitle(moduleOf(lessonData.id))!.title}` : ''}
+                </Link>
               </>
             )}
           </nav>
 
-          <div className="flex flex-wrap items-center gap-2 mb-4 text-sm font-semibold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
-              {locked ? <Lock className="w-4 h-4" /> : <TypeIcon className="w-4 h-4" />}
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-sm font-semibold text-[var(--foreground)]">
+            <span className={`inline-flex items-center gap-1.5 rounded-full border ${meta.accentBorder} bg-[var(--card)]/80 px-3 py-1`}>
+              {locked ? <Lock className={`w-4 h-4 ${meta.accentIcon}`} /> : <TypeIcon className={`w-4 h-4 ${meta.accentIcon}`} />}
               {locked ? 'Sign in to open' : getLessonTypeLabel(lessonData.type)}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
-              <Clock className="w-4 h-4" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1">
+              <Clock className={`w-4 h-4 ${meta.accentIcon}`} />
               {lessonData.duration}
             </span>
             {currentIndex !== -1 && (
-              <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-sm px-3 py-1">
+              <span className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1">
                 Lesson {currentIndex + 1} of {totalLessons}
               </span>
             )}
             {!locked && progress?.status === 'COMPLETED' && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-green-700 px-3 py-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/40 bg-green-500/15 text-green-500 px-3 py-1">
                 <CheckCircle2 className="w-4 h-4" />
                 Completed
               </span>
             )}
           </div>
 
-          <h1 className="max-w-4xl text-3xl sm:text-4xl lg:text-5xl leading-tight font-black tracking-tight text-white">
+          <h1 className="max-w-4xl text-3xl sm:text-4xl lg:text-5xl leading-tight font-black tracking-tight text-[var(--foreground)]">
             {lessonData.title}
           </h1>
 
           {currentIndex !== -1 && (
             <div className="mt-8 max-w-md" aria-hidden="true">
-              <div className="h-1.5 rounded-full bg-white/25 overflow-hidden">
+              <div className="h-1.5 rounded-full bg-[var(--muted)] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-white"
+                  className={`h-full rounded-full bg-gradient-to-r ${meta.gradient}`}
                   style={{ width: `${((currentIndex + 1) / totalLessons) * 100}%` }}
                 />
               </div>
@@ -1463,12 +1852,14 @@ export default function LessonPage() {
     </header>
   )
 
-  // Show sign-in prompt for unauthenticated users
-  if (!session) {
+  // Show sign-in prompt for unauthenticated users (the proxy normally sends them to sign in first)
+  if (!session && !demo) {
     return (
-      <div className="exo-classroom min-h-screen bg-[var(--background)]">
+      <div className="exo-classroom min-h-screen">
+        <ExodologyBackdrop />
         {lessonHeader(true)}
 
+        <div style={{ background: 'color-mix(in srgb, var(--background) 84%, transparent)' }}>
         <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="max-w-2xl mx-auto">
             <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm overflow-hidden">
@@ -1490,7 +1881,7 @@ export default function LessonPage() {
                 </p>
 
                 <div className="space-y-4">
-                  <Link href="/auth/signin" className="block">
+                  <Link href={`/auth/signin?callbackUrl=${encodeURIComponent(`/exodology/paths/${pathId}/lessons/${lessonId}`)}`} className="block">
                     <Button className={`w-full font-bold text-lg py-6 bg-gradient-to-r ${meta.gradient}`}>
                       Sign In to Continue <ChevronRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -1528,6 +1919,7 @@ export default function LessonPage() {
             </div>
           </div>
         </main>
+        </div>
       </div>
     )
   }
@@ -1538,7 +1930,7 @@ export default function LessonPage() {
   const isCompleted = progress?.status === 'COMPLETED'
 
   return (
-    <div className="exo-classroom min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen">
       {/* Reading progress */}
       <div className="fixed top-0 inset-x-0 z-[60] h-1 pointer-events-none" aria-hidden="true">
         <div
@@ -1577,14 +1969,21 @@ export default function LessonPage() {
         )}
       </AnimatePresence>
 
+      <ExodologyBackdrop />
       {lessonHeader(false)}
 
       {/* Main Content */}
+      <div style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 86%, transparent) 10rem)' }}>
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto grid gap-8 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
           {/* Lesson */}
           <div className="min-w-0">
             <article className="rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm p-5 sm:p-8 lg:p-12">
+              {demo && !session && (
+                <p className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-xs text-[var(--foreground)]">
+                  Preview without an account. Signed in, your answers, notes and progress save.
+                </p>
+              )}
               {/* Instruction Content - has sections */}
               {lessonData.type === 'instruction' && lessonData.content?.sections && (
                 <InstructionContent content={lessonData.content} accent={meta} />
@@ -1603,10 +2002,10 @@ export default function LessonPage() {
                     <ScenarioPlayer content={lessonData.content} />
                   )}
                   {lessonData.content.gameType === 'drag-drop-classification' && (
-                    <MatchingPlayer content={lessonData.content} />
+                    <ClassificationPlayer content={lessonData.content} />
                   )}
                   {lessonData.content.gameType === 'timeline-ordering' && (
-                    <MatchingPlayer content={lessonData.content} />
+                    <TimelinePlayer content={lessonData.content} />
                   )}
                   {lessonData.content.gameType === 'guided-exercise' && (
                     <GuidedExercisePlayer content={lessonData.content} lessonId={lessonData.id} title={lessonData.title} />
@@ -1632,7 +2031,7 @@ export default function LessonPage() {
 
               {/* Reflection Content */}
               {lessonData.type === 'reflection' && lessonData.content && (
-                <ReflectionContent prompts={lessonData.content.reflectionPrompts || lessonData.content.prompts || []} />
+                <ReflectionContent content={lessonData.content} lessonId={lessonData.id} title={lessonData.title} />
               )}
 
               {/* Fallback for lessons without specific content */}
@@ -1682,7 +2081,7 @@ export default function LessonPage() {
                 <Button
                   className={`w-full sm:w-auto sm:flex-shrink-0 bg-gradient-to-r ${meta.gradient}`}
                   onClick={() => markCompleted()}
-                  disabled={saving}
+                  disabled={saving || !session}
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1727,6 +2126,7 @@ export default function LessonPage() {
 
           {/* Sidebar */}
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pb-4">
+            <ModuleNav pathId={pathId} lessonId={lessonData.id} signedIn={Boolean(session)} />
             {/* In this lesson */}
             {showsContents && sections && (
               <div className={`${SIDEBAR_CARD} hidden lg:block`}>
@@ -1819,6 +2219,7 @@ export default function LessonPage() {
           </aside>
         </div>
       </main>
+      </div>
     </div>
   )
 }

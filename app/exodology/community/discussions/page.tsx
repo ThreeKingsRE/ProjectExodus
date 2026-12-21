@@ -11,6 +11,8 @@ import {
   Bookmark, ThumbsUp, Lock, Plus
 } from 'lucide-react'
 import Link from 'next/link'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 // Forum categories
 const forumCategories = [
@@ -93,32 +95,27 @@ export default function DiscussionsPage() {
   const regularDiscussions = filteredDiscussions.filter(d => !d.pinned)
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Discussions" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-700 text-white flex items-center justify-center">
                 <MessageSquare className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Discussion Forum</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Discussion Forum</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   Questions and discussion about the Exodology lessons
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 text-white/80 max-w-2xl">
+            <p className="mt-6 text-[var(--muted-foreground)] max-w-2xl">
               There are no Exodology threads here yet. Members can post questions about the lessons in the
               Community Forum.
             </p>
@@ -134,7 +131,7 @@ export default function DiscussionsPage() {
               <CardContent className="p-6 flex items-center gap-4">
                 <Lock className="w-8 h-8 text-[var(--primary)]" />
                 <div className="flex-1">
-                  <h3 className="font-bold text-[var(--foreground)]">Sign in to participate</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)]">Sign in to participate</h3>
                   <p className="text-sm text-[var(--muted-foreground)]">
                     You need to sign in to post or reply in the Community Forum.
                   </p>
@@ -152,7 +149,7 @@ export default function DiscussionsPage() {
               {/* Categories */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-4">Categories</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-4">Categories</h3>
                   <div className="space-y-2">
                     <button
                       onClick={() => setSelectedCategory(null)}
@@ -187,7 +184,7 @@ export default function DiscussionsPage() {
               {/* Guidelines */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Community Guidelines</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Community Guidelines</h3>
                   <ul className="text-sm text-[var(--muted-foreground)] space-y-2">
                     <li className="flex items-start gap-2">
                       <span className="text-[var(--primary)]">•</span>
@@ -231,7 +228,7 @@ export default function DiscussionsPage() {
                 </div>
                 {session && (
                   <Link href="/community/forum/new">
-                    <Button className="bg-gradient-to-r from-indigo-500 to-blue-600">
+                    <Button className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0">
                       <Plus className="w-4 h-4 mr-2" />
                       New Topic
                     </Button>
@@ -303,7 +300,7 @@ export default function DiscussionsPage() {
                   <Card className="border border-[var(--border)]">
                     <CardContent className="p-8 text-center">
                       <MessageCircle className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
-                      <h3 className="font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">
                         {searchQuery ? 'Nothing matches that search.' : 'Nothing has been posted here yet. Members who sign in can start a topic in the Community Forum.'}
                       </p>
@@ -337,7 +334,7 @@ function DiscussionCard({ discussion }: { discussion: Discussion }) {
               {discussion.pinned && (
                 <Pin className="w-3 h-3 text-amber-500" />
               )}
-              <h3 className="font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors">
+              <h3 className="text-base font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors">
                 {discussion.title}
               </h3>
             </div>

@@ -10,6 +10,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { researchPapers, paperTypes, paperStatuses, ResearchPaper } from '@/data/exodology-papers'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const statusColors = {
   'draft': 'bg-gray-500/10 text-gray-600',
@@ -39,32 +41,34 @@ export default function ResearchPapersPage() {
   const featuredPapers = researchPapers.filter(p => p.featured)
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Papers" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-purple-600 via-indigo-600 to-violet-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <Link
               href="/exodology/research"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
+              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Research Hub
             </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-violet-700 text-white flex items-center justify-center">
                 <FileText className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Papers</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Papers</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   Working papers and other writing on Exodology
                 </p>
               </div>
             </div>
 
-            <p className="mt-6 text-white/80 max-w-2xl">
+            <p className="mt-6 text-[var(--muted-foreground)] max-w-2xl">
               No Exodology papers have been written or published yet. This page will list them when they are.
             </p>
           </div>
@@ -121,7 +125,7 @@ export default function ResearchPapersPage() {
           {/* Featured Papers */}
           {!selectedType && !selectedStatus && featuredPapers.length > 0 && (
             <section className="mb-12">
-              <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Featured Papers</h2>
+              <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">Featured Papers</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {featuredPapers.map((paper, i) => (
                   <motion.div
@@ -140,7 +144,7 @@ export default function ResearchPapersPage() {
                             {paperTypes[paper.type].name}
                           </span>
                         </div>
-                        <h3 className="font-bold text-[var(--foreground)] mb-2 line-clamp-2">{paper.title}</h3>
+                        <h3 className="text-base font-bold text-[var(--foreground)] mb-2 line-clamp-2">{paper.title}</h3>
                         <p className="text-sm text-[var(--muted-foreground)] mb-2">
                           {paper.authors.join(', ')}
                         </p>
@@ -163,7 +167,7 @@ export default function ResearchPapersPage() {
 
           {/* All Papers */}
           <section>
-            <h2 className="text-xl font-black text-[var(--foreground)] mb-4">
+            <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">
               {selectedType || selectedStatus ? 'Filtered Papers' : 'All Papers'} ({filteredPapers.length})
             </h2>
             <div className="space-y-4">
@@ -199,7 +203,7 @@ export default function ResearchPapersPage() {
                                 {paper.year}
                               </span>
                             </div>
-                            <h3 className="font-bold text-[var(--foreground)] mb-1">{paper.title}</h3>
+                            <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{paper.title}</h3>
                             <p className="text-sm text-[var(--muted-foreground)]">
                               {paper.authors.join(', ')}
                             </p>
@@ -276,7 +280,7 @@ export default function ResearchPapersPage() {
           >
             <Card className="border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 to-indigo-500/5">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
+                <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
                   Want to Write One?
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">

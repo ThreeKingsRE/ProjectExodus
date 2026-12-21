@@ -519,7 +519,7 @@ Exodology seeks to enable exit before collapse becomes inevitable. The window be
         },
         {
           author: 'Meadows, Donella et al.',
-          title: 'Limits to Growth: The 30 Year Update',
+          title: 'Limits to Growth: The 30-Year Update',
           year: 2004,
           relevance: 'Systems analysis of overshoot and collapse dynamics'
         }
@@ -1982,6 +1982,16 @@ These movements create spaces where different social rules apply.`
             { choice: 'Stay and push for internal reform', analysis: 'Valid if reform is possible, but may be captured by hopelessness.', score: 3 },
             { choice: 'Leave loudly, documenting problems publicly', analysis: 'Combines exit with advocacy, but may have personal costs.', score: 4 }
           ]
+        },
+        {
+          title: 'The Departing Organizer',
+          description: 'You started a tenants\' group that now has eighty members. You have been offered a job in another city, starting in two months.',
+          options: [
+            { choice: 'Leave next month without telling anyone until you go', analysis: 'The group loses its contacts, accounts and memory at once. Your exit becomes everyone else\'s crisis.', score: 1 },
+            { choice: 'Turn down the job', analysis: 'Staying out of guilt is not required, and an organizer who resents the work will not serve the group well for long.', score: 2 },
+            { choice: 'Accept, and spend the time before you go training two members, writing down contacts and handing over the accounts', analysis: 'You honor your residual duty and still take the opportunity. The group keeps going without you.', score: 5 }
+          ],
+          lesson: 'A good exit leaves the people who stay stronger, not weaker. Handover is part of leaving.'
         }
       ],
       completionRequirement: 'Complete analysis of all scenarios'
@@ -2140,7 +2150,7 @@ These movements create spaces where different social rules apply.`
     duration: '15 min',
     type: 'interactive' as const,
     content: {
-      introduction: 'Apply a structured decision framework to complex scenarios.',
+      introduction: 'Apply a structured decision framework to complex scenarios. For each one, ask three questions before you choose: can the system still be reformed, what alternative exists or could be built, and who is affected if you leave.',
       gameType: 'scenario-decision',
       scenarios: [
         {
@@ -2151,6 +2161,27 @@ These movements create spaces where different social rules apply.`
             { choice: 'Stay and continue reform campaigns', analysis: 'Reform seems possible here, your presence may matter.', score: 4 },
             { choice: 'Set a timeline: stay 2 more years, then reassess', analysis: 'Strategic patience with exit option preserved.', score: 5 }
           ]
+        },
+        {
+          title: 'The Closing Apartments',
+          description: 'Your university announces it will close the low cost apartments where you and hundreds of other students live, saying a rebuild is not feasible. It has not published the numbers behind that decision. Some neighbors are already looking off campus; others have started organizing.',
+          context: 'This scenario is close to a real one. After answering, read the Riverknoll Renewal case study in the Research Hub.',
+          options: [
+            { choice: 'Find a place off campus now and move on', analysis: 'A fair choice if you need certainty, and nobody should be shamed for it. But the cheapest housing near campus disappears for everyone who comes after you.', score: 3 },
+            { choice: 'Join the tenants, ask for the records, and help put forward a costed alternative in public', analysis: 'This joins voice with a real plan for what comes next. You are not only resisting the closure; you are showing what could replace it. It is slow and uncertain, but it is the option that can help the people after you.', score: 5 },
+            { choice: 'Protest the closure without proposing anything', analysis: 'Voice without an alternative is easy to wait out. It can win time, but it rarely changes the decision.', score: 2 }
+          ],
+          lesson: 'Exit and voice work best together. A credible alternative, published so anyone can check it, gives your voice weight that protest alone does not have.'
+        },
+        {
+          title: 'The Captured Cooperative',
+          description: 'You sell grain through a farm cooperative that has slowly come to be run by a few large members. Their pricing decisions hurt small farms like yours. A private buyer offers you slightly more per bushel.',
+          options: [
+            { choice: 'Sell to the private buyer', analysis: 'Fair for your own farm, but it weakens the small members you leave behind and gives the large members even more control.', score: 3 },
+            { choice: 'Stay and organize the small members to change the board', analysis: 'Reform from inside can work in a cooperative, because members vote. It takes patience and may not succeed.', score: 4 },
+            { choice: 'Stay a member for now while starting a direct sales group with other small farms', analysis: 'This builds the alternative before you leave, keeps your vote in the meantime, and brings others with you instead of leaving alone.', score: 5 }
+          ],
+          lesson: 'When you can, build the alternative before you leave, and build it with the people who would otherwise be left behind.'
         }
       ],
       completionRequirement: 'Complete the decision analysis'
@@ -2685,6 +2716,16 @@ Which dependencies should be addressed first based on criticality and feasibilit
             { choice: 'Survey members and adopt the most popular option', analysis: 'Democratic but may miss hybrid solutions.', score: 3 },
             { choice: 'Facilitate a series of meetings to develop shared governance together', analysis: 'Slower but builds ownership and develops governance skills.', score: 5 }
           ]
+        },
+        {
+          title: 'Paying for the Storefront',
+          description: 'Your cooperative now has sixty members and wants a small storefront. Rent, shelving and refrigeration need about $40,000 that the cooperative does not have.',
+          options: [
+            { choice: 'Accept the whole amount as a loan from one well off member', analysis: 'Fast, but one lender now has outsized influence over a member owned business.', score: 2 },
+            { choice: 'Take a high interest loan from a lender', analysis: 'The repayments could sink the store before it finds its footing.', score: 1 },
+            { choice: 'Combine member shares, a community fundraiser and rescued or donated equipment, and post the budget for all members', analysis: 'Spreads ownership, lowers the cash needed and keeps members informed. Slower, but the store belongs to everyone who paid in.', score: 5 }
+          ],
+          lesson: 'How you pay for an alternative shapes who controls it. Funding from many people keeps it theirs.'
         }
       ],
       completionRequirement: 'Complete all scenarios'
@@ -3122,6 +3163,16 @@ Every exit plan should include explicit answers to these questions.`
             { choice: 'Organize neighbors to petition for zoning amendment', analysis: 'Collective action changes policy for everyone.', score: 5 },
             { choice: 'Move to a less restrictive area', analysis: 'Individual exit, may be appropriate but doesn\'t help community.', score: 3 }
           ]
+        },
+        {
+          title: 'Housing Rules',
+          description: 'City rules block small shared houses and backyard cottages that would let seniors and students live affordably near services. A few neighbors are worried about parking and noise.',
+          options: [
+            { choice: 'Build anyway and hope nobody notices', analysis: 'Risks fines and unsafe buildings, and it destroys the trust you will need from neighbors and officials later.', score: 1 },
+            { choice: 'Apply for an exception for one property', analysis: 'Can work for one home, but it leaves the rule in place for everyone else.', score: 3 },
+            { choice: 'Draft a rule change with neighbors, publish a costed example design that answers the parking worry, and bring it to the planning board', analysis: 'Showing a real design with honest numbers, and answering neighbors\' concerns before the hearing, turns a fight into a proposal people can say yes to.', score: 5 }
+          ],
+          lesson: 'Policy change is easier when people can see exactly what would be built and what it would cost.'
         }
       ],
       completionRequirement: 'Complete all scenarios'
@@ -3228,6 +3279,16 @@ Every exit plan should include explicit answers to these questions.`
             { choice: 'Help them identify what would make them ready to decide', analysis: 'Facilitates their process while addressing the block.', score: 5 },
             { choice: 'Tell them they\'re overthinking it and should just start', analysis: 'May be true but doesn\'t address underlying hesitation.', score: 3 }
           ]
+        },
+        {
+          title: 'The Optimistic Budget',
+          description: 'A founder you advise is pitching a community housing project to donors. Their cost per home is far lower than anything built nearby, and they want to keep it that way so donors are not scared off.',
+          options: [
+            { choice: 'Help polish the pitch as it is', analysis: 'The first real bid will expose the gap, and the donors who were misled are unlikely to come back.', score: 1 },
+            { choice: 'Warn the donors yourself', analysis: 'It may protect the donors, but going around the founder breaks the trust your advice depends on.', score: 2 },
+            { choice: 'Help them show a cost range, compare it with real local builds, and say plainly what is not known yet', analysis: 'Honest numbers earn trust that lasts. A smaller, true ask is worth more than a big one that falls apart.', score: 5 }
+          ],
+          lesson: 'Stewardship includes protecting a project from its own optimism. Transparency is how a project earns the trust of the people who fund it.'
         }
       ],
       completionRequirement: 'Complete all scenarios'

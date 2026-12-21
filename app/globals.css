@@ -508,6 +508,13 @@ h1, h2, h3, h4, h5, h6 {
   color: revert-layer;
 }
 
+/* The site wide "div { max-width: 100% }" rule further down is unlayered, so it beats
+   every Tailwind max-w-* class on a div. Inside the Exodology classroom, let a
+   div that asks for a max width keep it (reading column, containers, quote). */
+.exo-classroom div[class*="max-w-"] {
+  max-width: revert-layer;
+}
+
 /* Links - growing interaction. In the base layer so a link's own text-* utility
    (e.g. a button-styled link) wins; unlayered, this beat every Tailwind color. */
 @layer base {
@@ -2812,4 +2819,48 @@ body[data-menu-open] .sage-fab { display: none; }
   outline: 3px solid var(--init-acc);
   outline-offset: 2px;
   border-radius: 0.5rem;
+}
+
+/* ------------------------------------------------------------------
+   Exodology inks: the coloured text on the Exodology page.
+   Each colour takes its lightness from the page's own text colour, so it
+   stays as readable as the text itself in day, dusk and night (dark inks
+   on a light page, light inks on a dark one), keeping its hue.
+   --exo-*   for words in a line (labels, subtitles, accents)
+   --exo-*-d for large display words (headline gradients)
+   Gold leans copper when it is dark and honey when it is light, so it never turns olive.
+   ------------------------------------------------------------------ */
+.exo-classroom {
+  --exo-gold: color-mix(in oklab, #ea580c 50%, var(--foreground));
+  --exo-teal: color-mix(in oklab, #0d9488 50%, var(--foreground));
+  --exo-violet: color-mix(in oklab, #9333ea 50%, var(--foreground));
+  --exo-rose: color-mix(in oklab, #e11d48 50%, var(--foreground));
+  --exo-blue: color-mix(in oklab, #2563eb 50%, var(--foreground));
+  --exo-gold-d: color-mix(in oklab, #f97316 62%, var(--foreground));
+  --exo-teal-d: color-mix(in oklab, #14b8a6 62%, var(--foreground));
+  --exo-violet-d: color-mix(in oklab, #a855f7 62%, var(--foreground));
+}
+@supports (color: oklch(from red l c h)) {
+  .exo-classroom {
+    --exo-gold: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.15 calc(25 + l * 55));
+    --exo-teal: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.12 185);
+    --exo-violet: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.17 305);
+    --exo-rose: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.17 15);
+    --exo-blue: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.18) 0.16 260);
+    --exo-gold-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.5) 0.17 calc(20 + l * 60));
+    --exo-teal-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.5) 0.14 185);
+    --exo-violet-d: oklch(from var(--foreground) calc(l + (0.55 - l) * 0.5) 0.2 300);
+  }
+}
+.exo-classroom .exo-ink-gold { color: var(--exo-gold); }
+.exo-classroom .exo-ink-teal { color: var(--exo-teal); }
+.exo-classroom .exo-ink-violet { color: var(--exo-violet); }
+.exo-classroom .exo-ink-rose { color: var(--exo-rose); }
+.exo-classroom .exo-ink-blue { color: var(--exo-blue); }
+.exo-classroom .exo-ink-gradient {
+  background-image: linear-gradient(90deg, var(--exo-gold-d), var(--exo-teal-d) 50%, var(--exo-violet-d));
+  background-image: linear-gradient(90deg in oklab, var(--exo-gold-d), var(--exo-teal-d) 50%, var(--exo-violet-d));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

@@ -161,7 +161,7 @@ Signals are evidence, not proof. A few cautions make them more reliable:
       },
       {
         author: "Geels, Frank W.",
-        title: "Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis",
+        title: "Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis",
         year: 2005,
         publisher: "Edward Elgar",
         relevance: "Shows how new practices grow in niches alongside dominant systems, the basis of the hybrid zone between reform and exit.",

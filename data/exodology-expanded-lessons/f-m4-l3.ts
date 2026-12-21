@@ -160,7 +160,7 @@ A worked example ties the patterns together. A town depends on a coal mine and a
       },
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
         relevance: 'Develops the multilevel perspective on socio technical transitions used in the patterns section.',

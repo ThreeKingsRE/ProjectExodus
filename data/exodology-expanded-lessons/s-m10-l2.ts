@@ -104,7 +104,7 @@ Plan on about four hours across several sittings, and expect to revise. Your ans
     references: [
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
         relevance: 'The multilevel view of transitions, from small niches to wider regimes and landscape pressures, behind planning interventions at more than one scale.',
