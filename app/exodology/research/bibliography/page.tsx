@@ -272,7 +272,7 @@ export default function BibliographyPage() {
                     className="p-4 rounded-xl border border-[var(--border)] text-left hover:border-teal-500/50 transition-all"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-bold text-[var(--foreground)]">{topic.name}</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)]">{topic.name}</h3>
                       <span className="text-sm text-teal-600 font-medium">{count}</span>
                     </div>
                     <p className="text-sm text-[var(--muted-foreground)]">{topic.description}</p>
@@ -335,7 +335,7 @@ function EntryCard({ entry, expanded, onToggle, compact }: {
               </span>
               <span className="text-xs text-[var(--muted-foreground)] capitalize">{entry.type}</span>
             </div>
-            <h3 className="font-bold text-[var(--foreground)] mb-1">{entry.title}</h3>
+            <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{entry.title}</h3>
             <p className="text-sm text-[var(--muted-foreground)]">
               {entry.authors.join(', ')} ({entry.year})
             </p>

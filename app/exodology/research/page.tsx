@@ -156,7 +156,7 @@ export default function ResearchPage() {
                             {study.location} • {study.duration}
                           </span>
                         </div>
-                        <h3 className="font-bold text-[var(--foreground)] mb-1">{study.title}</h3>
+                        <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{study.title}</h3>
                         <p className="text-sm text-[var(--muted-foreground)] mb-3">{study.subtitle}</p>
                         <p className="text-sm text-[var(--muted-foreground)] line-clamp-2">
                           {study.summary}

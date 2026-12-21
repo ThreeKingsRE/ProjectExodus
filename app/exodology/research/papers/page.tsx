@@ -144,7 +144,7 @@ export default function ResearchPapersPage() {
                             {paperTypes[paper.type].name}
                           </span>
                         </div>
-                        <h3 className="font-bold text-[var(--foreground)] mb-2 line-clamp-2">{paper.title}</h3>
+                        <h3 className="text-base font-bold text-[var(--foreground)] mb-2 line-clamp-2">{paper.title}</h3>
                         <p className="text-sm text-[var(--muted-foreground)] mb-2">
                           {paper.authors.join(', ')}
                         </p>
@@ -203,7 +203,7 @@ export default function ResearchPapersPage() {
                                 {paper.year}
                               </span>
                             </div>
-                            <h3 className="font-bold text-[var(--foreground)] mb-1">{paper.title}</h3>
+                            <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{paper.title}</h3>
                             <p className="text-sm text-[var(--muted-foreground)]">
                               {paper.authors.join(', ')}
                             </p>

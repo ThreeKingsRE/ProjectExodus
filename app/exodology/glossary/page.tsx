@@ -277,7 +277,7 @@ export default function GlossaryPage() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center gap-2 flex-wrap mb-1">
-                                        <h3 className="font-bold text-[var(--foreground)]">{term.term}</h3>
+                                        <h3 className="text-base font-bold text-[var(--foreground)]">{term.term}</h3>
                                         <span className={`text-xs px-2 py-0.5 rounded border ${levelColors[term.level]}`}>
                                           {term.level}
                                         </span>
@@ -377,7 +377,7 @@ export default function GlossaryPage() {
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-8 text-center">
                     <Search className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
-                    <h3 className="font-bold text-[var(--foreground)] mb-2">No terms found</h3>
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-2">No terms found</h3>
                     <p className="text-sm text-[var(--muted-foreground)]">
                       Try adjusting your search or filters.
                     </p>

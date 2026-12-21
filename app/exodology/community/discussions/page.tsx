@@ -131,7 +131,7 @@ export default function DiscussionsPage() {
               <CardContent className="p-6 flex items-center gap-4">
                 <Lock className="w-8 h-8 text-[var(--primary)]" />
                 <div className="flex-1">
-                  <h3 className="font-bold text-[var(--foreground)]">Sign in to participate</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)]">Sign in to participate</h3>
                   <p className="text-sm text-[var(--muted-foreground)]">
                     You need to sign in to post or reply in the Community Forum.
                   </p>
@@ -149,7 +149,7 @@ export default function DiscussionsPage() {
               {/* Categories */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-4">Categories</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-4">Categories</h3>
                   <div className="space-y-2">
                     <button
                       onClick={() => setSelectedCategory(null)}
@@ -184,7 +184,7 @@ export default function DiscussionsPage() {
               {/* Guidelines */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Community Guidelines</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Community Guidelines</h3>
                   <ul className="text-sm text-[var(--muted-foreground)] space-y-2">
                     <li className="flex items-start gap-2">
                       <span className="text-[var(--primary)]">•</span>
@@ -300,7 +300,7 @@ export default function DiscussionsPage() {
                   <Card className="border border-[var(--border)]">
                     <CardContent className="p-8 text-center">
                       <MessageCircle className="w-12 h-12 text-[var(--muted-foreground)] mx-auto mb-4" />
-                      <h3 className="font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)] mb-2">No discussions yet</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">
                         {searchQuery ? 'Nothing matches that search.' : 'Nothing has been posted here yet. Members who sign in can start a topic in the Community Forum.'}
                       </p>
@@ -334,7 +334,7 @@ function DiscussionCard({ discussion }: { discussion: Discussion }) {
               {discussion.pinned && (
                 <Pin className="w-3 h-3 text-amber-500" />
               )}
-              <h3 className="font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors">
+              <h3 className="text-base font-bold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors">
                 {discussion.title}
               </h3>
             </div>

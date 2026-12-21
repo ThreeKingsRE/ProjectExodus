@@ -192,7 +192,7 @@ export default function StyleGuidePage() {
                 <Link href={item.href}>
                   <Card className="border border-[var(--border)] hover:border-amber-500/50 transition-all cursor-pointer h-full">
                     <CardContent className="p-4">
-                      <h3 className="font-bold text-[var(--foreground)]">{item.title}</h3>
+                      <h3 className="text-base font-bold text-[var(--foreground)]">{item.title}</h3>
                       <p className="text-sm text-[var(--muted-foreground)]">{item.desc}</p>
                     </CardContent>
                   </Card>

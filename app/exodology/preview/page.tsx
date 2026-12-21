@@ -470,7 +470,7 @@ function SummarySection({ section }: { section: typeof lessonContent[4] }) {
       <Card className="border border-[var(--border)] bg-[var(--muted)]/30">
         <CardContent className="p-6 text-center">
           <Unlock className="w-10 h-10 text-[var(--primary)] mx-auto mb-3" />
-          <h3 className="font-bold text-[var(--foreground)] mb-2">
+          <h3 className="text-base font-bold text-[var(--foreground)] mb-2">
             You've completed the sample lesson!
           </h3>
           <p className="text-sm text-[var(--muted-foreground)] mb-4">

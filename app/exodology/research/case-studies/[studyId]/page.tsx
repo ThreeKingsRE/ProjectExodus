@@ -94,14 +94,14 @@ export default function CaseStudyPage() {
             <div className="space-y-6">
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Historical Background</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Historical Background</h3>
                   <p className="text-[var(--muted-foreground)]">{study.context.background}</p>
                 </CardContent>
               </Card>
 
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Initial System Configuration</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Initial System Configuration</h3>
                   <p className="text-[var(--muted-foreground)]">{study.context.initialSystem}</p>
                 </CardContent>
               </Card>
@@ -109,7 +109,7 @@ export default function CaseStudyPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-6">
-                    <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-500" />
                       Pressures
                     </h3>
@@ -126,7 +126,7 @@ export default function CaseStudyPage() {
 
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-6">
-                    <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                       <Users className="w-4 h-4 text-blue-500" />
                       Key Stakeholders
                     </h3>
@@ -169,7 +169,7 @@ export default function CaseStudyPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                     <Zap className="w-4 h-4 text-green-500" />
                     Key Mechanisms
                   </h3>
@@ -186,7 +186,7 @@ export default function CaseStudyPage() {
 
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-red-500" />
                     Resistance Patterns
                   </h3>
@@ -204,7 +204,7 @@ export default function CaseStudyPage() {
 
             <Card className="border border-[var(--border)] mt-6">
               <CardContent className="p-6">
-                <h3 className="font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
+                <h3 className="text-base font-bold text-[var(--foreground)] mb-3 flex items-center gap-2">
                   <Zap className="w-4 h-4 text-amber-500" />
                   Catalytic Events
                 </h3>
@@ -231,7 +231,7 @@ export default function CaseStudyPage() {
 
             <Card className="border border-[var(--border)] mb-6">
               <CardContent className="p-6">
-                <h3 className="font-bold text-[var(--foreground)] mb-3">Approach</h3>
+                <h3 className="text-base font-bold text-[var(--foreground)] mb-3">Approach</h3>
                 <p className="text-[var(--muted-foreground)]">{study.implementation.approach}</p>
               </CardContent>
             </Card>
@@ -256,7 +256,7 @@ export default function CaseStudyPage() {
                   <Card className="flex-1 border border-[var(--border)]">
                     <CardContent className="p-4">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h4 className="font-bold text-[var(--foreground)]">{phase.phase}</h4>
+                        <h4 className="text-sm font-bold text-[var(--foreground)]">{phase.phase}</h4>
                         <span className="text-xs text-[var(--muted-foreground)] bg-[var(--muted)]/50 px-2 py-0.5 rounded">
                           {phase.duration}
                         </span>
@@ -295,7 +295,7 @@ export default function CaseStudyPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card className="border border-green-500/30 bg-green-500/5">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-green-600 mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-green-600 mb-3 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4" />
                     Successes
                   </h3>
@@ -312,7 +312,7 @@ export default function CaseStudyPage() {
 
               <Card className="border border-amber-500/30 bg-amber-500/5">
                 <CardContent className="p-6">
-                  <h3 className="font-bold text-amber-600 mb-3 flex items-center gap-2">
+                  <h3 className="text-base font-bold text-amber-600 mb-3 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" />
                     Limitations
                   </h3>

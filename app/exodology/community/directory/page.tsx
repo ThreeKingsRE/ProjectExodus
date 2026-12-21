@@ -237,7 +237,7 @@ function PractitionerCard({ practitioner, featured }: { practitioner: Practition
             {practitioner.name.split(' ').map(n => n[0]).join('')}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-[var(--foreground)]">{practitioner.name}</h3>
+            <h3 className="text-base font-bold text-[var(--foreground)]">{practitioner.name}</h3>
             <p className="text-sm text-[var(--muted-foreground)]">{practitioner.title}</p>
             <div className="flex items-center gap-1 text-xs text-[var(--muted-foreground)] mt-1">
               <MapPin className="w-3 h-3" />
