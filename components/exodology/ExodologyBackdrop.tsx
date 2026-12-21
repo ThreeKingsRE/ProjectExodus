@@ -335,7 +335,7 @@ export default function ExodologyBackdrop() {
   const { currentPhase } = useSkyTheme()
   const night = NIGHT_PHASES.includes(currentPhase)
 
-  const art = useMemo(buildArt, [])
+  const art = useMemo(() => buildArt(), [])
 
   const ink = night ? '#e2e8f0' : 'var(--foreground)'
 
