@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { TimelineCard } from '@/lib/projects/story-timeline'
 import { LinkedText } from './LinkedText'
 
@@ -48,6 +48,11 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
   const hint = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
+  // Skip ends the sequence in place (Stef, Dec 21): the section shrinks to one screen showing the last
+  // frame, the page keeps its place, and the next swipe is plain page scrolling.
+  const skippedRef = useRef(false)
+  const holdAt = useRef<number | null>(null)
+  const [skipped, setSkipped] = useState<number | null>(null)
   const count = cards.length
 
   useEffect(() => {
@@ -97,7 +102,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       pinned.style.width = `${rect.width}px`
       const size = `${Math.round(rect.width)}x${viewport}`
       if (size !== fitted) { fitted = size; fit() }
-      if (rect.top > 0) {
+      if (skippedRef.current || rect.top > 0) {
         Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px' })
       } else if (rect.bottom < viewport) {
         Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px' })
@@ -105,7 +110,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
         Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px` })
       }
 
-      const raw = count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
+      const raw = skippedRef.current ? Math.max(0, count - 1) : count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
       const index = Math.min(count - 1, Math.floor(raw))
       const local = raw - index
       // Hold each conversation for the first half of its stretch, then move on.
@@ -158,15 +163,26 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
-  }, [count, reduced])
+  }, [count, reduced, skipped])
 
-  // Skip lands just past the conversations, on whatever the story says next.
+  // Skip ends the conversations in place on the last one; the page stays where it is.
   const skip = useCallback(() => {
     const node = section.current
-    if (!node) return
-    const end = node.getBoundingClientRect().top + window.scrollY + node.offsetHeight
-    window.scrollTo({ top: end - 80, behavior: reduced ? 'auto' : 'smooth' })
-  }, [reduced])
+    const pinned = stage.current
+    if (!node || !pinned || skippedRef.current) return
+    holdAt.current = pinned.getBoundingClientRect().top
+    skippedRef.current = true
+    setSkipped(window.innerHeight)
+  }, [])
+  useLayoutEffect(() => {
+    const node = section.current
+    if (skipped === null || holdAt.current === null || !node) return
+    // Keep the last frame exactly where the screen showed the stage: no jump.
+    const top = node.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: Math.max(0, top - holdAt.current), behavior: 'instant' as ScrollBehavior })
+    holdAt.current = null
+    window.dispatchEvent(new Event('scroll'))
+  }, [skipped])
 
   const jump = useCallback((i: number) => {
     const node = section.current
@@ -183,11 +199,11 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       ref={section}
       aria-label={title}
       className="relative my-6 text-white"
-      style={{ height: `${count * 95}svh` }}
+      style={{ height: skipped === null ? `${count * 95}svh` : `${skipped}px` }}
     >
       <div
         ref={stage}
-        onClick={event => { if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
+        onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
         className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden rounded-2xl bg-[#0f0d0b]"
       >
         {cards.map((card, i) => {
@@ -208,9 +224,9 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           <span>{title}</span>
           <span aria-hidden="true" className="text-white/40">·</span>
           <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
-          <button type="button" onClick={skip} aria-label="Skip the conversations" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
+          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the conversations" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
             Skip
-          </button>
+          </button>}
         </div>
 
         <div className="absolute inset-x-0 bottom-20 top-28 sm:bottom-28 sm:top-36">

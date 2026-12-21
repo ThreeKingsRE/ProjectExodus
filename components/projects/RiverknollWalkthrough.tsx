@@ -15,7 +15,7 @@
  * while the section is on screen, absolute before and after), like InitiativeStickyBar.
  */
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react'
 
 const dir = '/images/riverknoll-renewal'
 const img = (stem: string) => `${dir}/${stem}.webp`
@@ -203,6 +203,11 @@ function ScrollWalk() {
   const hint = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
+  // Skip ends the sequence in place (Stef, Dec 21): the section shrinks to one screen showing the last
+  // frame, the page keeps its place, and the next swipe is plain page scrolling.
+  const skippedRef = useRef(false)
+  const holdAt = useRef<number | null>(null)
+  const [skipped, setSkipped] = useState<number | null>(null)
   const count = scenes.length
 
   useEffect(() => {
@@ -219,7 +224,7 @@ function ScrollWalk() {
 
       // Pin the stage by hand: fixed while the section fills the screen.
       pinned.style.height = `${viewport}px`
-      if (rect.top > 0) {
+      if (skippedRef.current || rect.top > 0) {
         Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px', width: '100%' })
       } else if (rect.bottom < viewport) {
         Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px', width: '100%' })
@@ -228,7 +233,7 @@ function ScrollWalk() {
       }
 
       // Overall progress through the scenes, 0 to count - 1.
-      const raw = clamp(-rect.top / travel) * (count - 1)
+      const raw = skippedRef.current ? count - 1 : clamp(-rect.top / travel) * (count - 1)
       const index = Math.min(count - 1, Math.floor(raw))
       const local = raw - index
       // Hold each scene for the first part of its stretch, then dive into the next.
@@ -284,15 +289,26 @@ function ScrollWalk() {
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
-  }, [count, reduced])
+  }, [count, reduced, skipped])
 
-  // Skip lands just past the walk, on whatever comes next on the page (the sticky title bar is about 64px).
-  const skip = () => {
+  // Skip ends the walk in place on the last scene; the page stays where it is.
+  const skip = useCallback(() => {
     const node = section.current
-    if (!node) return
-    const end = node.getBoundingClientRect().top + window.scrollY + node.offsetHeight
-    window.scrollTo({ top: end - 72, behavior: reduced ? 'auto' : 'smooth' })
-  }
+    const pinned = stage.current
+    if (!node || !pinned || skippedRef.current) return
+    holdAt.current = pinned.getBoundingClientRect().top
+    skippedRef.current = true
+    setSkipped(window.innerHeight)
+  }, [])
+  useLayoutEffect(() => {
+    const node = section.current
+    if (skipped === null || holdAt.current === null || !node) return
+    // Keep the last frame exactly where the screen showed the stage: no jump.
+    const top = node.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: Math.max(0, top - holdAt.current), behavior: 'instant' as ScrollBehavior })
+    holdAt.current = null
+    window.dispatchEvent(new Event('scroll'))
+  }, [skipped])
 
   const jump = useCallback((i: number) => {
     const node = section.current
@@ -303,10 +319,10 @@ function ScrollWalk() {
   }, [count, reduced])
 
   return (
-    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: `${count * 95}svh` }}>
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: skipped === null ? `${count * 95}svh` : `${skipped}px` }}>
       <style>{walkStyles}</style>
       {/* Tap anywhere on the walk for the next scene; the last tap moves on to the explorer. */}
-      <div ref={stage} onClick={event => { if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden bg-[#0f0d0b]">
+      <div ref={stage} onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden bg-[#0f0d0b]">
         {scenes.map((scene, i) => (
           <div
             key={scene.src}
@@ -328,9 +344,9 @@ function ScrollWalk() {
           <span>Walk through Riverknoll</span>
           <span aria-hidden="true" className="text-white/40">·</span>
           <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
-          <button type="button" onClick={skip} aria-label="Skip the walk" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
+          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the walk" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
             <span className="sm:hidden">Skip</span><span className="hidden sm:inline">Skip the walk</span>
-          </button>
+          </button>}
         </div>
 
         <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">

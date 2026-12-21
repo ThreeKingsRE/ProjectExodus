@@ -18,6 +18,7 @@ import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrough'
 import { riverknollPreviewStory, riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
+import { RiverknollSurveyBar } from './RiverknollSurveyBar'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import type { PreviewItem } from '@/lib/projects/public-previews'
@@ -125,7 +126,15 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
     <div className="mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12">
-      {(latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
+      {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
+      {showWalkthrough && <div aria-label="Quick links" className="grid gap-2.5">
+        {project.surveyUrl && <RiverknollSurveyBar surveyUrl={project.surveyUrl} />}
+        {[...latest].sort((a, b) => Number(/pitch/i.test(a.group)) - Number(/pitch/i.test(b.group))).map(item => <Link key={item.id} href={previewHref(item)} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
+          <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">{/pitch/i.test(item.group) ? 'Latest pitch deck' : 'Latest financials'}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
+          <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
+        </Link>)}
+      </div>}
+      {!showWalkthrough && (latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
           <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {item.group.replace(/s$/i, '').toLowerCase()}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
@@ -136,7 +145,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <ArrowRight size={16} className="shrink-0 text-[var(--init-accink)]" aria-hidden="true" />
         </a></li>}
       </ul>}
-      {outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
+      {!showWalkthrough && outline.length > 2 && <nav aria-label="Jump to a section" className="-mt-1 flex gap-2 overflow-x-auto pb-1 text-xs sm:text-sm [scrollbar-width:none]">
         {outline.map(section => <a key={section.id} href={`#${section.id}`} className="shrink-0 rounded-full border border-[var(--init-line)] px-3 py-1 text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]">{section.title}</a>)}
       </nav>}
       {!showWalkthrough && missionGoal}

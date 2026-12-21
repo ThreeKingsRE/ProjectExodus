@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import { LinkedText } from './LinkedText'
+import { PearlPhoto } from './PearlPhoto'
 import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { StoryTimeline } from './StoryTimeline'
@@ -129,8 +130,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
     if (kind === 'subheading') return <h3 key={index} className="pt-1">{inline(paragraph.slice(4))}</h3>
     // Prototype only: the photo of Pearl beside the paragraph that names her (preview builds only).
     if (conversationWalk && /\bPearl\b/.test(paragraph)) return <div key={index} className="flow-root max-w-[68ch]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/riverknoll-renewal/riverknoll-courtyard-kitten.webp" alt="Pearl the kitten in a Riverknoll courtyard" width={600} height={859} loading="lazy" className="float-right mb-2 ml-4 mt-1 w-28 rounded-xl object-cover shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] sm:w-44" style={{ aspectRatio: '600 / 859', height: 'auto' }} />
+      <PearlPhoto />
       <p className="whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
     </div>
     return <p key={index} className="max-w-[68ch] whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
