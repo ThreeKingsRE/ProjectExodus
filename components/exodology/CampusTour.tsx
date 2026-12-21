@@ -141,7 +141,7 @@ const stops: Stop[] = [
     labels: ['Meet the members', 'Make your profile', 'Follow who you learn from'],
     href: '/fishbowl', linkLabel: 'Visit the Fish Tank', hex: '#2563eb', deep: '#1d4ed8',
     page: 'fishtank', path: '/fishbowl', alt: 'The Fish Tank page, where members browse profiles, follow people and set up their own',
-    desk: { ...DESK, title: [24, 150, 452], marks: [
+    desk: { ...DESK, title: [24, 150, 420], marks: [
       { ring: [634, 340, 170, 44], at: [900, 250] },
       { ring: [757, 523, 110, 28], at: [930, 500] },
       { ring: [634, 788, 110, 18], at: [250, 676] },
@@ -157,7 +157,7 @@ const stops: Stop[] = [
     labels: ['Real projects, in the open', 'Read every plan and source', 'Join a team'],
     href: '/community/projects', linkLabel: 'See the initiatives', hex: '#d97706', deep: '#b45309',
     page: 'initiatives', path: '/community/projects', alt: 'The Initiatives page, with member projects such as Riverknoll Renewal that anyone can read',
-    desk: { ...DESK, title: [30, 120, 500], marks: [
+    desk: { ...DESK, title: [24, 120, 420], marks: [
       { ring: [222, 728, 200, 74], at: [470, 705] },
       { ring: [634, 375, 322, 34], at: [930, 290] },
       { ring: [757, 467, 110, 28], at: [930, 470] },
