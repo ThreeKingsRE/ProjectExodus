@@ -331,3 +331,31 @@ export async function loadRecentCareer(viewerId: Viewer, take = 12) {
   const out: PublicPost[] = rows.map(publicPost)
   return out
 }
+
+/** Newest public work for the side column and the careers feed: shared by every
+ *  visitor and kept for 5 minutes, so a page view costs no extra database read. */
+export const loadPublicRecent = unstable_cache(
+  () => loadRecentCareer(null, 8),
+  ['career-public-recent'],
+  { revalidate: 300, tags: ['career'] },
+)
+
+export interface RailViewer {
+  name: string; image: string | null; handle: string | null; headline: string | null
+  businesses: { id: string; name: string; handle: string; logo: string | null }[]
+}
+
+/** The signed-in viewer's own card for the left column. One small read; never creates a profile. */
+export async function loadRailViewer(userId: string | null | undefined): Promise<RailViewer | null> {
+  if (!userId) return null
+  const u = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      name: true, image: true,
+      careerProfile: { select: { handle: true, headline: true } },
+      careerBusinesses: { select: { id: true, name: true, handle: true, logo: true }, orderBy: { createdAt: 'asc' } },
+    },
+  })
+  if (!u) return null
+  return { name: u.name || 'You', image: u.image, handle: u.careerProfile?.handle ?? null, headline: u.careerProfile?.headline ?? null, businesses: u.careerBusinesses }
+}

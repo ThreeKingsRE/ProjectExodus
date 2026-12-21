@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { BadgeCheck, Building2, Check, ChevronDown, ChevronsUpDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
+import { BadgeCheck, Building2, Rss, Check, ChevronDown, ChevronsUpDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
 import { PostComposer } from '@/components/career/PostComposer'
 import { PortfolioGrid } from '@/components/career/PortfolioGrid'
 import { Logo, ProfileHeader, Tabs, type CareerProfileView } from '@/components/career/ProfileHeader'
@@ -12,6 +12,8 @@ import { ProfileForm, type BusinessView, type WorkerView } from '@/components/ca
 import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MAX_BUSINESSES } from '@/lib/career/business'
+import { CareerShell } from '@/components/career/CareerShell'
+import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
@@ -145,6 +147,32 @@ function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
   )
 }
 
+/** Left column: every page you run, tap one to post as it */
+function PostingAs({ me, businesses, active, onPick, onAdd }: {
+  me: Person; businesses: BusinessView[]; active: BusinessView | null
+  onPick: (id: string | null) => void; onAdd: () => void
+}) {
+  const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-xl px-2.5 text-left text-sm transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]'
+  return (
+    <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Post as">
+      <p className="px-2.5 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">Posting as</p>
+      <button type="button" className={row} onClick={() => onPick(null)} aria-pressed={!active}>
+        <Logo p={me} size={28} /><span className="min-w-0 flex-1 truncate font-semibold">{me.name}</span>
+        {!active && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
+      </button>
+      {businesses.map((b) => (
+        <button key={b.id} type="button" className={row} onClick={() => onPick(b.id)} aria-pressed={active?.id === b.id}>
+          <Logo p={bizPerson(b)} size={28} business /><span className="min-w-0 flex-1 truncate font-semibold">{b.name}</span>
+          {active?.id === b.id && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
+        </button>
+      ))}
+      {businesses.length < MAX_BUSINESSES && (
+        <button type="button" className={`${row} font-semibold text-[var(--primary)]`} onClick={onAdd}><Plus className="h-4 w-4" aria-hidden /> Add a business page</button>
+      )}
+    </nav>
+  )
+}
+
 /** First visit: pick who the page is for, then paste links */
 function StartPanel({ onWorker, onBusiness, onSkip }: { onWorker: () => void; onBusiness: () => void; onSkip: () => void }) {
   const card = 'cg-tint flex min-h-20 flex-1 items-center gap-3 rounded-[18px] p-3 text-left'
@@ -169,12 +197,14 @@ function StartPanel({ onWorker, onBusiness, onSkip }: { onWorker: () => void; on
   )
 }
 
-export default function CareerDashboard() {
+export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }) {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   const [posts, setPosts] = useState<OwnerPost[] | null>(null)
   const [tagged, setTagged] = useState<WorkPost[]>([])
   const [tab, setTab] = useState<'work' | 'tagged'>('work')
+  const [view, setView] = useState<'feed' | 'page'>('feed')
+  const [feed, setFeed] = useState<WorkPost[] | null>(null)
   const [editing, setEditing] = useState<OwnerPost | null>(null)
   const [form, setForm] = useState<null | 'worker' | 'business-new' | 'business-edit'>(null)
   const [startDismissed, setStartDismissed] = useState(true)
@@ -202,11 +232,13 @@ export default function CareerDashboard() {
 
   const pick = (id: string | null) => {
     if (id === activeId) return
-    setActiveId(id); setEditing(null); setForm(null); setTab('work'); setNote(null)
+    setActiveId(id); setEditing(null); setForm(null); setTab('work'); setNote(null); setView('page')
     if (id) localStorage.setItem(ACTING_KEY, id); else localStorage.removeItem(ACTING_KEY)
     loadPosts(id)
   }
-  const reload = () => loadPosts(activeId)
+  const loadFeed = useCallback(() => fetch('/api/career/recent').then((r) => r.json()).then((j) => { if (j.success) setFeed(j.data) }).catch(() => setFeed([])), [])
+  useEffect(() => { if (view === 'feed' && feed === null) loadFeed() }, [view, feed, loadFeed])
+  const reload = () => { loadPosts(activeId); if (feed !== null) loadFeed() }
   const dismissStart = () => { localStorage.setItem(START_KEY, '1'); setStartDismissed(true) }
 
   const pin = async (p: OwnerPost) => {
@@ -232,13 +264,29 @@ export default function CareerDashboard() {
   const headerPerson: Person | null = profile ? (active ? bizPerson(active) : profile.person) : null
   const headerProfile: CareerProfileView | null = profile ? (active ? { ...active, kind: 'business' } : { ...profile, kind: 'worker' }) : null
 
+  const viewer = profile ? {
+    name: profile.person.name, image: profile.person.image, handle: profile.handle, headline: profile.headline,
+    businesses: profile.businesses.map((b) => ({ id: b.id, name: b.name, handle: b.handle, logo: b.logo })),
+  } : null
+  const left = profile ? (
+    <>
+      <YouCard viewer={viewer} extra={
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" onClick={() => { pick(null); setForm('worker'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> Edit profile</button>
+        </div>
+      } />
+      <PostingAs me={profile.person} businesses={profile.businesses} active={active} onPick={pick} onAdd={() => { setForm('business-new'); dismissStart() }} />
+    </>
+  ) : <div className="cg-panel h-48 animate-pulse" />
+
   return (
-    <div className="cg">
-      <TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />
-      <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
+    <CareerShell left={left} right={<ExploreRail recent={recent} />} leftLabel="Your pages"
+      top={<TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />}>
         {profile && (
-          <AccountSwitcher me={profile.person} businesses={profile.businesses} active={active} onPick={pick}
-            onAdd={() => { setForm('business-new'); dismissStart() }} />
+          <div className="md:hidden">
+            <AccountSwitcher me={profile.person} businesses={profile.businesses} active={active} onPick={pick}
+              onAdd={() => { setForm('business-new'); dismissStart() }} />
+          </div>
         )}
 
         {showStart && <StartPanel onWorker={() => { setForm('worker'); dismissStart() }} onBusiness={() => { setForm('business-new'); dismissStart() }} onSkip={dismissStart} />}
@@ -262,6 +310,25 @@ export default function CareerDashboard() {
             onDeleted={() => { setProfile({ ...profile, businesses: profile.businesses.filter((x) => x.id !== active.id) }); setForm(null); pick(null) }} />
         )}
 
+        {note && <p role="status" className="cg-panel cg-panel-sm p-2.5 text-xs">{note}</p>}
+
+        {profile && !form && (editing
+          ? <PostComposer key={editing.id} initial={editing} sealed={editing.seals.length > 0}
+              onSaved={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
+          : <PostComposer key={activeId ?? 'me'} businessId={activeId} postingAs={active?.name} onSaved={() => { setNote(null); reload() }} />)}
+
+        {profile && !form && (
+          <div className="cg-panel cg-seg" aria-label="Show">
+            <button type="button" aria-pressed={view === 'feed'} onClick={() => setView('feed')}><span className="inline-flex items-center gap-1.5"><Rss className="h-3.5 w-3.5" aria-hidden /> Feed</span></button>
+            <button type="button" aria-pressed={view === 'page'} onClick={() => setView('page')}><span className="inline-flex max-w-full items-center gap-1.5 truncate">{active ? <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> : <User className="h-3.5 w-3.5 shrink-0" aria-hidden />} <span className="truncate">{active ? active.name : 'My page'}</span></span></button>
+          </div>
+        )}
+
+        {view === 'feed' && !form ? (
+          feed === null
+            ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
+            : <FeedList posts={feed} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
+        ) : (<>
         {!form && (headerPerson && headerProfile
           ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts}
               actions={<>
@@ -269,13 +336,6 @@ export default function CareerDashboard() {
                 <Link href={`/career/${headerProfile.handle}`} prefetch={false} className={btn2}><ExternalLink className="h-3.5 w-3.5" aria-hidden /> View page</Link>
               </>} />
           : <div className="cg-panel h-32 animate-pulse" />)}
-
-        {note && <p role="status" className="cg-panel cg-panel-sm p-2.5 text-xs">{note}</p>}
-
-        {profile && !form && (editing
-          ? <PostComposer key={editing.id} initial={editing} sealed={editing.seals.length > 0}
-              onSaved={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
-          : <PostComposer key={activeId ?? 'me'} businessId={activeId} postingAs={active?.name} onSaved={() => { setNote(null); reload() }} />)}
 
         {active ? null : <Tabs tab={tab} counts={counts} onSelect={setTab} />}
         {tab === 'work' || active ? (
@@ -308,7 +368,7 @@ export default function CareerDashboard() {
               </div>
             )} />
         )}
-      </div>
-    </div>
+        </>)}
+    </CareerShell>
   )
 }

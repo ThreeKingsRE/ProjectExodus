@@ -162,3 +162,9 @@
   .cg { background: #fff !important; }
   .cg::before { display: none !important; }
 }
+
+/* side columns: stay in view, scroll on their own if long */
+.cg .cg-rail { max-height: calc(100dvh - 7rem); overflow-y: auto; scrollbar-width: thin; padding-bottom: 2px; }
+@keyframes cg-rise { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.cg .cg-rise { animation: cg-rise .35s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .cg .cg-rise { animation: none; } }

@@ -1,10 +1,16 @@
 import Link from 'next/link'
 import { Briefcase, Hammer, Heart, Users, Zap, Globe, Leaf } from 'lucide-react'
+import { auth } from '@/auth'
+import { loadPublicRecent, loadRailViewer } from '@/lib/career/server'
+import { CareerShell } from '@/components/career/CareerShell'
+import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
 
 // Careers, in the same liquid glass as My Career: lit room, hazy panels,
 // tinted tiles that glow, glass pill buttons.
-export default function CareersPage() {
+export default async function CareersPage() {
+  const session = await auth()
+  const [viewer, recent] = await Promise.all([loadRailViewer(session?.user?.id), loadPublicRecent().catch(() => [])])
   const values = [
     { icon: Leaf, color: '#34d399', title: 'Unpaid, for now', description: 'There are no paid jobs. Everyone who works on the project is a volunteer.' },
     { icon: Users, color: '#60a5fa', title: 'Small group', description: 'A student runs the project with a few volunteer collaborators.' },
@@ -13,8 +19,7 @@ export default function CareersPage() {
   ]
 
   return (
-    <div className="cg">
-      <div className="mx-auto max-w-5xl space-y-5 px-3 py-6 sm:space-y-6 sm:px-6 sm:py-12">
+    <CareerShell left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} hideLatest />}>
         {/* Hero */}
         <section className="cg-panel px-5 py-10 text-center sm:px-10 sm:py-14">
           <span className="cg-orb mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20" style={{ '--c': 'var(--primary)' } as React.CSSProperties}>
@@ -42,6 +47,15 @@ export default function CareersPage() {
           <Link href="/my/career" prefetch={false} className="cg-btn cg-go !min-h-12 !px-6 !text-base">Start my page</Link>
         </section>
 
+        {/* The feed: newest work people posted on My Career */}
+        <section className="space-y-3" aria-labelledby="careers-feed">
+          <div className="flex items-end justify-between gap-2 px-1">
+            <h2 id="careers-feed" className="text-lg font-black text-[var(--foreground)]">Latest work on My Career</h2>
+            <Link href="/my/career" prefetch={false} className="text-xs font-semibold text-[var(--primary)] underline">Post yours</Link>
+          </div>
+          <FeedList posts={recent.slice(0, 4)} empty={<p className="cg-panel px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">No public work yet. Be the first to post a job you&apos;re proud of.</p>} />
+        </section>
+
         {/* Mission */}
         <section className="cg-panel p-6 text-center sm:p-10">
           <h2 className="mb-4 text-2xl font-black text-[var(--foreground)] sm:text-3xl">WHAT VOLUNTEERS DO</h2>
@@ -56,7 +70,7 @@ export default function CareersPage() {
         {/* Values */}
         <section className="space-y-4">
           <h2 className="text-center text-2xl font-black text-[var(--foreground)] sm:text-3xl">HOW IT WORKS</h2>
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
             {values.map((value) => (
               <div key={value.title} className="cg-panel cg-tint p-6 text-center" style={{ '--c': value.color } as React.CSSProperties}>
                 <span className="cg-orb mx-auto mb-4 h-14 w-14"><value.icon className="h-7 w-7" aria-hidden /></span>
@@ -78,7 +92,6 @@ export default function CareersPage() {
             <Link href="/contact" className="cg-btn cg-go !min-h-12 !px-8 !text-base font-black">GET IN TOUCH</Link>
           </div>
         </section>
-      </div>
-    </div>
+    </CareerShell>
   )
 }

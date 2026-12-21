@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { auth } from '@/auth'
 import { normalizeTag } from '@/lib/career/career'
-import { loadTag } from '@/lib/career/server'
+import { loadPublicRecent, loadRailViewer, loadTag } from '@/lib/career/server'
+import { CareerShell } from '@/components/career/CareerShell'
+import { ExploreRail, YouCard } from '@/components/career/CareerRails'
 import TagGrid from './TagGrid'
 import '@/components/career/career-glass.css'
 
@@ -16,10 +18,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TagPage({ params }: Props) {
   const tag = normalizeTag(decodeURIComponent((await params).tag))
   const session = await auth()
-  const posts = tag ? await loadTag(tag, session?.user?.id) : []
+  const [posts, viewer, recent] = await Promise.all([
+    tag ? loadTag(tag, session?.user?.id) : Promise.resolve([]),
+    loadRailViewer(session?.user?.id),
+    loadPublicRecent().catch(() => []),
+  ])
   return (
-    <div className="cg">
-      <div className="mx-auto max-w-3xl space-y-4 px-3 py-4 sm:px-6 sm:py-8">
+    <CareerShell left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
         <header className="cg-panel p-4 sm:p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--primary)] sm:text-xs">My Career</p>
           <h1 style={{ fontSize: 'clamp(1.35rem, 4vw, 1.9rem)', lineHeight: 1.2 }} className="font-black">#{tag}</h1>
@@ -27,7 +32,6 @@ export default async function TagPage({ params }: Props) {
         </header>
         <TagGrid posts={posts} />
         <p className="text-center text-xs text-[var(--muted-foreground)]"><Link href="/my/career" className="font-semibold text-[var(--primary)] underline">Post your own work</Link></p>
-      </div>
-    </div>
+    </CareerShell>
   )
 }
