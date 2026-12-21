@@ -45,6 +45,10 @@ type Tex = { day: any; night: any; bump: any; water: any }
 export function useThemeGlobeMaterial(isDayTheme: boolean, lite: boolean): any | null {
   const materialRef = useRef<any>(null)
   const texRef = useRef<Tex>({ day: null, night: null, bump: null, water: null })
+  const threeRef = useRef<any>(null)
+  const loadRef = useRef<((url: string) => Promise<any>) | null>(null)
+  const isDayThemeRef = useRef(isDayTheme)
+  isDayThemeRef.current = isDayTheme
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -52,28 +56,33 @@ export function useThemeGlobeMaterial(isDayTheme: boolean, lite: boolean): any |
 
     async function init() {
       const THREE = await import('three')
+      threeRef.current = THREE
       const loader = new THREE.TextureLoader()
       loader.setCrossOrigin('anonymous')
       const load = (url: string) =>
-        new Promise<any>((resolve) => loader.load(url, (t) => resolve(t), undefined, () => resolve(null)))
+        new Promise<any>((resolve) => loader.load(url, (t) => {
+          if (cancelled) { t.dispose(); resolve(null); return }
+          t.colorSpace = THREE.SRGBColorSpace
+          t.anisotropy = 4
+          resolve(t)
+        }, undefined, () => resolve(null)))
+      loadRef.current = load
 
-      const [day, night] = await Promise.all([load(GLOBE_TEXTURES.day), load(GLOBE_TEXTURES.night)])
-      if (cancelled) { day?.dispose(); night?.dispose(); return }
-      if (!day || !night) return
-      day.colorSpace = THREE.SRGBColorSpace
-      night.colorSpace = THREE.SRGBColorSpace
-      day.anisotropy = night.anisotropy = 4
-      texRef.current.day = day
-      texRef.current.night = night
+      // Only the look that is showing is fetched up front; the other one loads if the theme changes
+      const day = isDayThemeRef.current
+      const first = await load(day ? GLOBE_TEXTURES.day : GLOBE_TEXTURES.night)
+      if (cancelled || !first) return
+      texRef.current[day ? 'day' : 'night'] = first
 
-      const material = new THREE.MeshPhongMaterial({ map: day })
+      const material = new THREE.MeshPhongMaterial({ map: first })
       materialRef.current = material
+      applyLook(material, texRef.current, day, THREE)
       setReady(true)
 
       // Relief and ocean shine follow, so the globe shows up first and sharpens a moment later
       if (lite) return
       const [bump, water] = await Promise.all([load(GLOBE_TEXTURES.bump), load(GLOBE_TEXTURES.water)])
-      if (cancelled) { bump?.dispose(); water?.dispose(); return }
+      if (cancelled) return
       texRef.current.bump = bump
       texRef.current.water = water
       applyLook(material, texRef.current, isDayThemeRef.current, THREE)
@@ -86,24 +95,36 @@ export function useThemeGlobeMaterial(isDayTheme: boolean, lite: boolean): any |
       materialRef.current?.dispose()
       const t = texRef.current
       t.day?.dispose(); t.night?.dispose(); t.bump?.dispose(); t.water?.dispose()
+      texRef.current = { day: null, night: null, bump: null, water: null }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lite])
 
-  const isDayThemeRef = useRef(isDayTheme)
-  isDayThemeRef.current = isDayTheme
-
+  // Theme change: fetch the other look the first time it is needed, then swap
   useEffect(() => {
     if (!ready || !materialRef.current) return
-    import('three').then((THREE) => applyLook(materialRef.current, texRef.current, isDayTheme, THREE)).catch(() => {})
+    let stale = false
+    const key = isDayTheme ? 'day' : 'night'
+    const apply = () => {
+      if (!stale) applyLook(materialRef.current, texRef.current, isDayTheme, threeRef.current)
+    }
+    if (texRef.current[key]) { apply(); return }
+    loadRef.current?.(isDayTheme ? GLOBE_TEXTURES.day : GLOBE_TEXTURES.night).then((t) => {
+      if (!t) return
+      if (stale) { t.dispose(); return }
+      texRef.current[key] = t
+      apply()
+    })
+    return () => { stale = true }
   }, [isDayTheme, ready])
 
   return ready ? materialRef.current : null
 }
 
 function applyLook(m: any, t: Tex, day: boolean, THREE: any) {
-  if (!m || !t.day || !t.night) return
-  m.map = day ? t.day : t.night
+  const map = day ? t.day : t.night
+  if (!m || !map || !THREE) return
+  m.map = map
   // Relief: mountains catch the light
   m.bumpMap = t.bump || null
   m.bumpScale = day ? 6 : 3
@@ -112,7 +133,7 @@ function applyLook(m: any, t: Tex, day: boolean, THREE: any) {
   m.specular = new THREE.Color(day ? 0x3d5d80 : 0x1d2a40)
   m.shininess = day ? 18 : 10
   // Night: city lights glow by themselves
-  m.emissiveMap = day ? null : t.night
+  m.emissiveMap = day ? null : map
   m.emissive = new THREE.Color(day ? 0x000000 : 0xffe2b0)
   m.emissiveIntensity = day ? 0 : 1.1
   m.needsUpdate = true
