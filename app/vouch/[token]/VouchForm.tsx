@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Loader2, MailCheck } from 'lucide-react'
 
-const input = 'w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--primary)]'
+const input = 'cg-input'
 
 export default function VouchForm({ token, hash, owner, initialName, initialRole }: { token: string; hash: string; owner: string; initialName: string; initialRole: string }) {
   const [name, setName] = useState(initialName), [role, setRole] = useState(initialRole), [company, setCompany] = useState('')
@@ -26,10 +26,10 @@ export default function VouchForm({ token, hash, owner, initialName, initialRole
     setBusy(false)
   }
 
-  if (done === 'declined') return <p className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-sm">Thanks for letting us know. {owner} will see that you declined.</p>
+  if (done === 'declined') return <p className="cg-panel p-4 text-sm">Thanks for letting us know. {owner} will see that you declined.</p>
   if (done) {
     return (
-      <div className="rounded-2xl border border-emerald-600/30 bg-emerald-600/10 p-4 text-sm">
+      <div className="cg-panel cg-tint p-4 text-sm" style={{ '--c': '#10b981' } as React.CSSProperties}>
         <p className="flex items-center gap-2 font-bold"><MailCheck className="h-5 w-5 text-emerald-600" aria-hidden /> One last step: check your email</p>
         <p className="mt-1">{emailed ? `We sent a link to ${email}. Open it and tap “Confirm” so your vouch shows on ${owner}’s portfolio.` : 'We couldn’t send the confirmation email right now. Please try again later.'}</p>
       </div>
@@ -38,7 +38,7 @@ export default function VouchForm({ token, hash, owner, initialName, initialRole
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); send({ action: 'sign', hash, signerName: name, signerRole: role, signerCompany: company, signerEmail: email, comment, anonymous, anonymousAs }) }}
-      className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-xs sm:p-4">
+      className="cg-panel space-y-3 p-4 text-xs sm:p-5">
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="font-semibold">Your name<input required value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className={`${input} mt-1`} /></label>
         <label className="font-semibold">Your email<input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={`${input} mt-1`} />
@@ -59,10 +59,10 @@ export default function VouchForm({ token, hash, owner, initialName, initialRole
       </label>
       {error && <p role="alert" className="text-red-600">{error}</p>}
       <div className="flex flex-wrap items-center gap-2">
-        <button type="submit" disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-60">
+        <button type="submit" disabled={busy} className="cg-btn cg-go !px-5 !text-sm">
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} Vouch for this work
         </button>
-        <button type="button" disabled={busy} onClick={() => { if (confirm('Decline this request?')) send({ action: 'decline' }) }} className="min-h-10 rounded-full px-4 text-sm font-semibold text-[var(--muted-foreground)] hover:bg-[var(--muted)]">I can’t vouch for this</button>
+        <button type="button" disabled={busy} onClick={() => { if (confirm('Decline this request?')) send({ action: 'decline' }) }} className="cg-btn !text-sm text-[var(--muted-foreground)]">I can’t vouch for this</button>
       </div>
     </form>
   )

@@ -303,7 +303,7 @@ export default function CareerDashboard() {
           <PortfolioGrid posts={tagged} showAuthor
             empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">When a crewmate tags you in their work, it shows here and on your portfolio.</p>}
             renderFooter={(p, close) => (
-              <div className="border-t border-[var(--border)] pt-2 text-right">
+              <div className="border-t border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] pt-2 text-right">
                 <button type="button" onClick={() => untag(p, close)} className={btn}>Remove me from this post</button>
               </div>
             )} />

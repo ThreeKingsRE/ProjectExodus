@@ -56,17 +56,17 @@ export function PhotoEditor({ file, onDone, onCancel }: { file: File; onDone: (p
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Prepare photo" className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4">
-      <div className="max-h-[100dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-[var(--card)] p-3 text-[var(--foreground)] sm:rounded-2xl sm:p-4">
+    <div role="dialog" aria-modal="true" aria-label="Prepare photo" className="cg-scrim fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4">
+      <div className="cg-float max-h-[100dvh] w-full max-w-lg overflow-y-auto !rounded-b-none p-3 text-[var(--foreground)] sm:!rounded-[22px] sm:p-4">
         <div className="mb-2 flex items-center justify-between">
           <p className="text-sm font-bold">Prepare photo</p>
-          <button type="button" onClick={onCancel} aria-label="Cancel" className="rounded-full p-1.5 hover:bg-[var(--muted)]"><X className="h-4 w-4" /></button>
+          <button type="button" onClick={onCancel} aria-label="Cancel" className="cg-btn cg-btn-sm !min-h-9 !w-9 !p-0"><X className="h-4 w-4" /></button>
         </div>
         <p className="mb-2 text-xs text-[var(--muted-foreground)]">Drag a box over faces, house numbers or license plates to blur them. Location data is removed automatically.</p>
         <div
           ref={box}
           onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-          className="relative mx-auto touch-none select-none overflow-hidden rounded-lg bg-[var(--muted)]"
+          className="cg-tile relative mx-auto touch-none select-none overflow-hidden bg-[var(--muted)]"
           style={{ cursor: 'crosshair' }}
         >
           {preview
@@ -81,20 +81,20 @@ export function PhotoEditor({ file, onDone, onCancel }: { file: File; onDone: (p
           <span className="font-semibold">Tag:</span>
           {([null, 'before', 'after'] as const).map((l) => (
             <button key={l ?? 'none'} type="button" aria-pressed={label === l} onClick={() => setLabel(l)}
-              className={`rounded-full border px-3 py-1 font-semibold capitalize ${label === l ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border-[var(--border)]'}`}>
+              className="cg-tint min-h-8 rounded-full px-3 font-bold capitalize">
               {l ?? 'None'}
             </button>
           ))}
           {rects.length > 0 && (
-            <button type="button" onClick={() => setRects((r) => r.slice(0, -1))} className="ml-auto inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-3 py-1 font-semibold">
+            <button type="button" onClick={() => setRects((r) => r.slice(0, -1))} className="cg-btn cg-btn-sm ml-auto">
               <Undo2 className="h-3.5 w-3.5" aria-hidden /> Undo blur
             </button>
           )}
         </div>
         {error && <p role="alert" className="mt-2 text-xs text-red-600">{error}</p>}
         <div className="mt-3 flex justify-end gap-2">
-          <button type="button" onClick={onCancel} className="min-h-10 rounded-full px-4 text-sm font-semibold hover:bg-[var(--muted)]">Cancel</button>
-          <button type="button" onClick={save} disabled={!img || busy} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-5 text-sm font-bold text-[var(--primary-foreground)] disabled:opacity-60">
+          <button type="button" onClick={onCancel} className="cg-btn">Cancel</button>
+          <button type="button" onClick={save} disabled={!img || busy} className="cg-btn cg-go !px-5 !text-sm">
             {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />} {busy ? 'Uploading…' : 'Use photo'}
           </button>
         </div>
