@@ -235,8 +235,7 @@ export default function ExodologyPage() {
           {/* The four courses as one ladder: a rail joins them, step one says start here */}
           <div className="relative mx-auto max-w-6xl">
             <div
-              className="absolute left-[12.5%] right-[12.5%] top-[19px] hidden h-px lg:block"
-              style={{ background: 'linear-gradient(90deg, var(--exo-gold-d), var(--exo-teal-d) 40%, var(--exo-violet-d) 70%, var(--exo-blue))' }}
+              className="absolute left-[12.5%] right-[12.5%] top-[19px] hidden h-0.5 rounded-full bg-gradient-to-r from-amber-500/70 via-teal-500/70 to-indigo-500/70 lg:block"
               aria-hidden="true"
             />
             <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -245,14 +244,8 @@ export default function ExodologyPage() {
                 const first = index === 0
                 const certificate = index < 3
                 return (
-                  <motion.li
-                    key={path.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                    transition={{ delay: index * 0.06 }}
-                    className="flex flex-col"
-                  >
+                  // No fade in on scroll: the ladder is simply there, so nothing moves under a thumb
+                  <li key={path.id} className="flex flex-col">
                     {/* The step on the rail */}
                     <div className="mb-3 flex items-center gap-2 lg:justify-center">
                       <span className={`relative flex h-10 w-10 flex-none items-center justify-center rounded-full border bg-[var(--card)] ${first ? 'border-[var(--foreground)]/40' : 'border-[var(--border)]'}`}>
@@ -308,7 +301,7 @@ export default function ExodologyPage() {
                         {isAuthenticated ? <ArrowRight className="h-4 w-4" /> : <Lock className="h-3.5 w-3.5" />}
                       </Link>
                     </div>
-                  </motion.li>
+                  </li>
                 )
               })}
             </ol>
