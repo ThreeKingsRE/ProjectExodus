@@ -386,11 +386,11 @@ export function PeersPanel({
         )}
 
         {(tab === 'notes' || state.status === 'blocked') && (<>
-        <p className="mb-3 text-[11px] text-[var(--muted-foreground)]">
+        {state.status !== 'blocked' && <p className="mb-3 text-[11px] text-[var(--muted-foreground)]">
           Notes shared by learners studying <span className="font-semibold">{chapterTitle}</span>{levelWords}{' '}
           in your age group. Share your own with the{' '}
           <Eye className="inline w-3 h-3" /> icon on any note.
-        </p>
+        </p>}
 
         {state.status === 'loading' && <p className="text-sm text-[var(--muted-foreground)]">Loading…</p>}
 

@@ -422,7 +422,7 @@ function PhoneHeadline({ stop, index, count, live, className }: { stop: Stop; in
           className="no-min-size inline-flex h-10 flex-none items-center gap-1 px-3 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
           style={{ background: stop.deep, borderRadius: SKETCH_RADIUS }}
         >
-          <span className="max-w-[7.5rem] truncate">{stop.linkLabel}</span>
+          <span className="max-w-[10.5rem] truncate">{stop.linkLabel}</span>
           <ArrowRight className="h-4 w-4 flex-none" />
         </Link>
       </div>
