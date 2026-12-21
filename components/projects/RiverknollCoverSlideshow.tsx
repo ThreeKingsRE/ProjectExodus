@@ -65,7 +65,7 @@ export function RiverknollCoverTrigger({ coverImage, count }: { coverImage: stri
   const canStep = slides.length > 1
 
   function step(offset: number) {
-    setIndex(previous => (previous + offset + shown.length) % shown.length)
+    setIndex(previous => (previous + offset + slides.length) % slides.length)
   }
 
   function handleTouchStart(event: TouchEvent<HTMLDivElement>) {
@@ -181,7 +181,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
   }
 
   function moveSlide(offset: number) {
-    setIndex(previous => previous === null ? null : (previous + offset + slides.length) % slides.length)
+    setIndex(previous => previous === null ? null : (previous + offset + shown.length) % shown.length)
   }
 
   function handleKeys(event: KeyboardEvent<HTMLDialogElement>) {
