@@ -26,9 +26,11 @@ test.describe('signed out', () => {
     expect(res?.status()).toBeLessThan(400)
   })
 
-  test('an Exodology lesson asks the visitor to sign in', async ({ page }) => {
+  test('an Exodology lesson sends the visitor to sign in and back', async ({ page }) => {
+    // Courses need an account: the visitor lands on sign in, which returns them to the lesson
     await page.goto(LESSON)
-    await expect(page.getByRole('heading', { name: /sign in to access this lesson/i })).toBeVisible()
+    await expect(page).toHaveURL(/\/auth\/signin\?callbackUrl=/)
+    expect(decodeURIComponent(new URL(page.url()).searchParams.get('callbackUrl') ?? '')).toBe(LESSON)
   })
 
   test('member pages send the visitor to sign in', async ({ page }) => {
