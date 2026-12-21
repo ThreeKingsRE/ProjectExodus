@@ -367,7 +367,7 @@ export default function CertificationsPage() {
                 <p className="text-[var(--muted-foreground)] mb-6">
                   Create a free account to track your progress and get certificates when you finish a course.
                 </p>
-                <Link href="/auth/signin">
+                <Link href="/auth/signin?callbackUrl=%2Fexodology%2Fcertifications">
                   <Button className="bg-gradient-to-r from-amber-500 to-orange-600 font-bold">
                     Sign In to Get Started <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>

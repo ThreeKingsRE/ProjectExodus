@@ -146,7 +146,7 @@ export default function GlossaryPage() {
               {/* Alphabet Index */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Jump to</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Jump to</h3>
                   <div className="flex flex-wrap gap-1">
                     {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => {
                       const hasTerms = groupedTerms[letter]?.length > 0
@@ -172,7 +172,7 @@ export default function GlossaryPage() {
               {/* Categories */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Categories</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Categories</h3>
                   <div className="space-y-1">
                     <button
                       onClick={() => setSelectedCategory(null)}
@@ -208,7 +208,7 @@ export default function GlossaryPage() {
               {/* Levels */}
               <Card className="border border-[var(--border)]">
                 <CardContent className="p-4">
-                  <h3 className="font-bold text-[var(--foreground)] mb-3">Complexity Level</h3>
+                  <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Complexity Level</h3>
                   <div className="space-y-2">
                     {['foundational', 'intermediate', 'advanced'].map(level => (
                       <button

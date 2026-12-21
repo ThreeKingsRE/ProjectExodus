@@ -29,7 +29,7 @@ export default function ExodologySubnav({ title }: { title: string }) {
           <ChevronRight className="h-3 w-3 flex-none" />
           <span className="truncate text-[var(--foreground)]" aria-current="page">{title}</span>
         </nav>
-        <nav aria-label="Exodology" className="-mx-2 flex gap-0.5 overflow-x-auto sm:ml-auto sm:mx-0">
+        <nav aria-label="Exodology" className="-mx-2 flex gap-0.5 overflow-x-auto [scrollbar-width:none] sm:ml-auto sm:mx-0 [&::-webkit-scrollbar]:hidden">
           {PLACES.map((p) => {
             const on = pathname.startsWith(p.match)
             return (

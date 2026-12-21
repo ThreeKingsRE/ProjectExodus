@@ -2229,7 +2229,7 @@ export default function ExodologyPathPage() {
           </div>
 
           {/* The course's own nav bar */}
-          <nav aria-label="Course sections" className="flex gap-1 overflow-x-auto border-t border-[var(--border)] px-2 py-1.5 sm:px-4">
+          <nav aria-label="Course sections" className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-[var(--border)] px-2 py-1.5 sm:px-4">
             {[
               { href: '#content', label: 'Content' },
               { href: '#overview', label: 'Overview' },
