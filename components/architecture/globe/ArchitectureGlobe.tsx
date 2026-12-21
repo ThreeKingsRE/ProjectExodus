@@ -17,7 +17,7 @@ import {
 } from '@/data/architecture/globeConnections'
 import type { PeriodDefinition } from '@/data/architecture/periods'
 import { useThemeGlobeMaterial, preferLiteGlobe, GLOBE_TEXTURES } from './useThemeGlobeMaterial'
-import { makeBeacon, placeBeacon, beaconHeight, beaconMaterials } from './beacons'
+import { makeBeacon, placeBeacon, beaconHeight, setBeaconGlow } from './beacons'
 
 const GlobeGL = dynamic(() => import('react-globe.gl'), { ssr: false })
 
@@ -448,12 +448,7 @@ function ArchitectureGlobe({
         ambient.intensity = day ? 0.55 * Math.PI : 0.28 * Math.PI
         sun.intensity = day ? 0.8 * Math.PI : 0.45 * Math.PI
         // Beacons breathe softly
-        const bm = beaconMaterials()
-        if (bm) {
-          const k = 0.5 + 0.5 * Math.sin(now / 900)
-          bm.glowMat.opacity = 0.5 + 0.3 * k
-          bm.poolMat.opacity = 0.65 + 0.3 * k
-        }
+        setBeaconGlow(0.5 + 0.5 * Math.sin(now / 1100))
         const clouds = cloudsRef.current
         if (clouds) {
           clouds.visible = showArcsRef.current

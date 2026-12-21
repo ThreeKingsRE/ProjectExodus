@@ -2,73 +2,133 @@ import {
   AdditiveBlending,
   CanvasTexture,
   CircleGeometry,
+  Color,
   CylinderGeometry,
   DoubleSide,
   Group,
   Mesh,
   MeshBasicMaterial,
+  ShaderMaterial,
   Vector3,
 } from 'three'
 
 // =============================================================================
 // Region beacons for the Regions view: a straight beam of light standing up from each region,
-// like a beacon in a block-building game. A bright core, a soft glow around it that fades out
-// toward the top, and a small glowing pool on the ground. Beams are built one unit tall and
-// stretched to their height, so they share one set of shapes and materials.
+// like a beacon in a block-building game, drawn as frosted glass to match the panels around it.
+//
+// Each beam is a clear glass tube (bright at its edges, see-through in the middle) with a faint
+// light inside, both fading away softly toward the top so the beam melts into the sky instead of
+// ending in a hard tip. A frosted pool of light sits where it meets the ground. Beams are built one
+// unit tall and stretched to their height, so every beacon shares one set of shapes and materials.
 // =============================================================================
+
+const vertex = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  void main() {
+    vUv = uv;
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vView = normalize(-mv.xyz);
+    vNormal = normalize(normalMatrix * normal);
+    gl_Position = projectionMatrix * mv;
+  }
+`
+
+// uEdge: how much the glass edges light up; uFill: light across the face; uFade: how quickly it fades upward
+const fragment = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  uniform float uEdge;
+  uniform float uFill;
+  uniform float uFade;
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vView;
+  void main() {
+    float facing = abs(dot(normalize(vNormal), normalize(vView)));
+    float edge = pow(1.0 - facing, 1.8);
+    // Soft rise from the ground, then a long, gentle fade into nothing at the top
+    float up = smoothstep(0.0, 0.05, vUv.y) * pow(1.0 - vUv.y, uFade);
+    float a = (uFill + uEdge * edge) * up * uOpacity;
+    gl_FragColor = vec4(uColor, a);
+  }
+`
+
+function beamMaterial(color: number, edge: number, fill: number, fade: number, opacity: number) {
+  return new ShaderMaterial({
+    vertexShader: vertex,
+    fragmentShader: fragment,
+    uniforms: {
+      uColor: { value: new Color(color) },
+      uOpacity: { value: opacity },
+      uEdge: { value: edge },
+      uFill: { value: fill },
+      uFade: { value: fade },
+    },
+    transparent: true,
+    depthWrite: false,
+    blending: AdditiveBlending,
+    side: DoubleSide,
+  })
+}
 
 type Shared = {
   core: CylinderGeometry
-  glow: CylinderGeometry
+  glass: CylinderGeometry
   pool: CircleGeometry
-  coreMat: MeshBasicMaterial
-  glowMat: MeshBasicMaterial
+  coreMat: ShaderMaterial
+  glassMat: ShaderMaterial
   poolMat: MeshBasicMaterial
 }
 
 let shared: Shared | null = null
 
-/** Canvas texture that fades along one axis (or from the centre, for the pool) */
-function fadeTexture(kind: 'up' | 'radial'): CanvasTexture {
+function poolTexture(): CanvasTexture {
   const c = document.createElement('canvas')
-  c.width = kind === 'up' ? 4 : 64
-  c.height = 64
+  c.width = c.height = 64
   const g = c.getContext('2d')!
-  const grad = kind === 'up'
-    ? g.createLinearGradient(0, 64, 0, 0) // canvas bottom is the base of the beam
-    : g.createRadialGradient(32, 32, 0, 32, 32, 32)
-  grad.addColorStop(0, 'rgba(255,255,255,1)')
-  grad.addColorStop(kind === 'up' ? 0.55 : 0.35, 'rgba(255,255,255,0.45)')
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+  grad.addColorStop(0, 'rgba(255,255,255,0.9)')
+  grad.addColorStop(0.3, 'rgba(255,255,255,0.35)')
+  grad.addColorStop(0.62, 'rgba(255,255,255,0.12)')
+  // a faint frosted rim, like the edge of a glass coaster
+  grad.addColorStop(0.8, 'rgba(255,255,255,0.22)')
   grad.addColorStop(1, 'rgba(255,255,255,0)')
   g.fillStyle = grad
-  g.fillRect(0, 0, c.width, c.height)
+  g.fillRect(0, 0, 64, 64)
   return new CanvasTexture(c)
 }
 
 function getShared(R: number): Shared {
   if (shared) return shared
-  const up = fadeTexture('up')
-  const radial = fadeTexture('radial')
-  // Unit-tall cylinders with their base at y = 0
-  const core = new CylinderGeometry(R * 0.0045, R * 0.0045, 1, 8, 1, true)
+  // Unit-tall tubes with their base at y = 0
+  const core = new CylinderGeometry(R * 0.0028, R * 0.0045, 1, 10, 1, true)
   core.translate(0, 0.5, 0)
-  const glow = new CylinderGeometry(R * 0.006, R * 0.016, 1, 20, 1, true)
-  glow.translate(0, 0.5, 0)
-  const pool = new CircleGeometry(R * 0.05, 32)
+  const glass = new CylinderGeometry(R * 0.011, R * 0.019, 1, 28, 1, true)
+  glass.translate(0, 0.5, 0)
+  const pool = new CircleGeometry(R * 0.05, 40)
   pool.rotateX(-Math.PI / 2) // lie flat on the ground, facing out
-  const common = { transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide } as const
   shared = {
-    core, glow, pool,
-    coreMat: new MeshBasicMaterial({ ...common, color: 0xfff4d6, alphaMap: up, opacity: 1 }),
-    glowMat: new MeshBasicMaterial({ ...common, color: 0xe7b55a, alphaMap: up, opacity: 0.7 }),
-    poolMat: new MeshBasicMaterial({ ...common, color: 0xf0c46a, alphaMap: radial, opacity: 0.9 }),
+    core, glass, pool,
+    // faint warm light inside, gone well before the top
+    coreMat: beamMaterial(0xfff1d6, 0.0, 0.55, 3.2, 1),
+    // clear glass tube: cool white edges, almost nothing across the middle
+    glassMat: beamMaterial(0xe6eeff, 0.6, 0.05, 2.2, 0.8),
+    poolMat: new MeshBasicMaterial({
+      color: 0xeef3ff, alphaMap: poolTexture(), transparent: true, opacity: 0.6,
+      depthWrite: false, blending: AdditiveBlending, side: DoubleSide,
+    }),
   }
   return shared
 }
 
-/** Materials, so the scene loop can make the beams breathe softly */
-export function beaconMaterials(): Shared | null {
-  return shared
+/** Set how bright the beacons are (0..1), so the scene loop can make them breathe softly */
+export function setBeaconGlow(k: number) {
+  if (!shared) return
+  shared.glassMat.uniforms.uOpacity.value = 0.65 + 0.3 * k
+  shared.coreMat.uniforms.uOpacity.value = 0.8 + 0.2 * k
+  shared.poolMat.opacity = 0.45 + 0.25 * k
 }
 
 /** Beam height in globe radii for a region with this many connections (stays well inside the arcs' room) */
@@ -83,7 +143,7 @@ export function makeBeacon(R: number): Group {
   const s = getShared(R)
   const group = new Group()
   const beam = new Group()
-  beam.add(new Mesh(s.glow, s.glowMat), new Mesh(s.core, s.coreMat))
+  beam.add(new Mesh(s.glass, s.glassMat), new Mesh(s.core, s.coreMat))
   beam.name = 'beam'
   group.add(beam, new Mesh(s.pool, s.poolMat))
   return group
