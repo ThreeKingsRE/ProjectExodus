@@ -6,6 +6,7 @@ import type { CertPathId } from '@/lib/exodology/requirements'
 import { moduleOf, moduleTitle, pathModules } from '@/lib/exodology/moduleTitles'
 import { EXODOLOGY_PATH_IDS, exodologyPathOf } from '@/lib/exodology/workspaceIds'
 import { getCourseByPath } from '@/data/exodology-courses'
+import { getPathStudyHoursLabel } from '@/lib/exodology/courses'
 
 // Everything the learner's Exodology part of My Learning needs, in one call: each course's progress and
 // next step, what to do now, the week's study days, notes, certificates and the streak.
@@ -107,6 +108,7 @@ export function buildExodology({ progress, certs, streak, reviewsDue, reviewsSoo
   const now = new Date()
   const since = new Date(now.getTime() - 35 * 86400000)
   const done = new Set(progress.filter((p) => p.status === 'COMPLETED').map((p) => `${p.pathId}:${p.lessonId}`))
+  const opened = new Set(progress.map((p) => `${p.pathId}:${p.lessonId}`))
   const titles = new Map<string, string>()
   const orders: Record<string, { id: string; title: string }[]> = {}
   for (const pathId of EXODOLOGY_PATH_IDS) {
@@ -144,6 +146,8 @@ export function buildExodology({ progress, certs, streak, reviewsDue, reviewsSoo
         lessonsDone,
         hasCheck,
         checkPassed: hasCheck && done.has(`${pathId}:${m.id}-assessment`),
+        // The module's lessons, for the course's Content tab
+        lessonList: lessons.map((l) => ({ id: l.id, title: l.title, done: done.has(`${pathId}:${l.id}`), opened: opened.has(`${pathId}:${l.id}`) })),
       }
     })
     const current = next ? modules.find((m) => m.id === moduleOf(next.id)) : undefined
@@ -153,10 +157,21 @@ export function buildExodology({ progress, certs, streak, reviewsDue, reviewsSoo
       code: course?.code ?? '',
       title: course?.title ?? pathId,
       level: course?.level ?? '',
+      pillar: course?.pillar ?? '',
+      prerequisite: course?.prerequisite ?? '',
+      credential: course?.credential ?? '',
+      outcomes: course?.outcomes ?? [],
+      studyTime: getPathStudyHoursLabel(pathId as CertPathId),
       lessons: order.length,
       completed,
       started: mine.length > 0,
       lastAccessedAt: mine[0]?.lastAccessedAt ?? null,
+      // This course's study days, for its own calendar
+      activity: mine
+        .flatMap((p) => [p.lastAccessedAt, p.completedAt, p.startedAt])
+        .filter((d): d is Date => Boolean(d) && (d as Date) >= since)
+        .map((d) => d.toISOString())
+        .slice(0, 200),
       next: next ? lessonRef(pathId, next.id) : null,
       currentModule: current ? { id: current.id, title: current.title, week: current.week } : null,
       modules,

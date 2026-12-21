@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db/prisma'
 import { LIBRARY_MODULE_TITLES } from '@/lib/learning/library-module-titles'
+import { BOOK_OUTCOMES, BOOK_PITCHES } from '@/lib/learning/bookPitches'
 import { ELEMENT_SUMMARIES } from '@/data/architecture/summary'
 
 // The parts of My Learning outside Exodology: the library books (Digital Scroll), Architecture
@@ -57,11 +58,15 @@ export function buildLibrary({ modules, notes }: LibraryInputs) {
       completed,
       started: mine.length > 0,
       lastAt: mine[0]?.updatedAt ?? null,
+      activity: mine.flatMap((m) => [m.updatedAt, m.completedAt, m.createdAt]).filter((d): d is Date => Boolean(d) && (d as Date) >= since).map((d) => d.toISOString()).slice(0, 200),
       next: nextKey ? { key: nextKey, number: index + 1, title: titleOf(b.id, nextKey) ?? '' } : null,
-      // A short run of modules around where the learner is, for the course content list
-      outline: mine.length === 0 ? [] : b.modules
-        .map(([key, title], i) => ({ number: i + 1, key, title, passed: passed.has(key), current: key === nextKey }))
-        .slice(Math.max(0, Math.min(index - 2, b.modules.length - 7)), Math.max(0, Math.min(index - 2, b.modules.length - 7)) + 7),
+      about: BOOK_PITCHES[b.id]?.HIGH_SCHOOL ?? '',
+      outcomes: BOOK_OUTCOMES[b.id]?.HIGH_SCHOOL ?? [],
+      // Every module with where the learner stands, for the book's Content tab
+      moduleList: b.modules.map(([key, title], i) => {
+        const row = mine.find((m) => m.moduleKey === key)
+        return { number: i + 1, key, title, passed: passed.has(key), practiced: Boolean(row?.practiceCompleted), attempts: row?.quizAttempts ?? 0, best: row?.bestQuizScore ?? null, current: key === nextKey }
+      }),
     }
   })
 

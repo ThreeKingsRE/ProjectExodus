@@ -100,7 +100,7 @@ export const authConfig = {
 
       // Exodology learning and My Learning need an account. Link previews (the share images) stay
       // public, and a signed-out visitor goes to sign in with a plain path to come back to afterwards.
-      if (pathname.startsWith('/exodology/') || pathname === '/my/learning') {
+      if (pathname.startsWith('/exodology/') || pathname === '/my/learning' || pathname.startsWith('/my/learning/')) {
         if (/\/opengraph-image[^/]*$/.test(pathname)) return true
         // Preview deployments only: the look-only demo of the learner pages (lib/exodology/demo.ts)
         if (process.env.VERCEL_ENV === 'preview' && (nextUrl.searchParams.get('demo') === '1' || request.cookies.get('exo_demo')?.value === '1')) return true
