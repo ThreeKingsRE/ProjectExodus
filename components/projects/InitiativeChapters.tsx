@@ -205,8 +205,10 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         <div className={`grid items-start gap-3 sm:gap-6 ${compact ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
           <div className="min-w-0">{heading}</div>
           <div className="min-w-0 space-y-3">
-            {prose.map(i => <Fragment key={i}>{block(i)}</Fragment>)}
-            {lower}
+            {/* Prototype only: a chapter with its own subheadings keeps its tables and links in reading order. */}
+            {conversationWalk && indexes.some(i => kinds[i] === 'subheading')
+              ? indexes.filter(i => !timelines.includes(i)).map(i => <Fragment key={i}>{kinds[i] === 'links' ? linkItems(i, false) : block(i)}</Fragment>)
+              : <>{prose.map(i => <Fragment key={i}>{block(i)}</Fragment>)}{lower}</>}
           </div>
         </div>
         {wide}
