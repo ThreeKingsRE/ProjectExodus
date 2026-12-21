@@ -17,6 +17,7 @@ import {
 } from '@/data/architecture/globeConnections'
 import type { PeriodDefinition } from '@/data/architecture/periods'
 import { useThemeGlobeMaterial, preferLiteGlobe, GLOBE_TEXTURES } from './useThemeGlobeMaterial'
+import { makeBeacon, placeBeacon, beaconHeight, beaconMaterials } from './beacons'
 
 const GlobeGL = dynamic(() => import('react-globe.gl'), { ssr: false })
 
@@ -446,6 +447,13 @@ function ArchitectureGlobe({
         const day = isDayRef.current
         ambient.intensity = day ? 0.55 * Math.PI : 0.28 * Math.PI
         sun.intensity = day ? 0.8 * Math.PI : 0.45 * Math.PI
+        // Beacons breathe softly
+        const bm = beaconMaterials()
+        if (bm) {
+          const k = 0.5 + 0.5 * Math.sin(now / 900)
+          bm.glowMat.opacity = 0.5 + 0.3 * k
+          bm.poolMat.opacity = 0.65 + 0.3 * k
+        }
         const clouds = cloudsRef.current
         if (clouds) {
           clouds.visible = showArcsRef.current
@@ -630,6 +638,19 @@ function ArchitectureGlobe({
       ? Math.max(0.5, Math.min(1.2, d.connectionCount * 0.1))
       : Math.max(0.3, Math.min(1.0, d.connectionCount * 0.08))), [dotScale, showArcs])
 
+  // Regions view: a straight beam of light stands up from each region (taller where more knowledge
+  // flowed through it). Tapping a beam opens that region, just like tapping its dot.
+  const beaconData = useMemo(
+    () => (!showArcs && !selectedPeriod ? allPoints.filter((p) => !p.isBuilding) : []),
+    [allPoints, showArcs, selectedPeriod],
+  )
+  const beaconObject = useCallback(() => makeBeacon(globeRef.current?.getGlobeRadius?.() ?? 100), [])
+  const beaconUpdate = useCallback((obj: any, d: any) => {
+    const globe = globeRef.current
+    const c = globe?.getCoords?.(d.lat, d.lng, 0.003)
+    if (c) placeBeacon(obj, c, globe.getGlobeRadius?.() ?? 100, beaconHeight(d.connectionCount))
+  }, [])
+
   const onPointClickRef = useRef(onPointClick)
   onPointClickRef.current = onPointClick
   const handlePointClick = useCallback((point: any) => {
@@ -693,6 +714,12 @@ function ArchitectureGlobe({
           polygonSideColor={clearColor}
           polygonStrokeColor={polygonStrokeColor}
           polygonAltitude={0.001}
+          // Region beacons (Regions view)
+          customLayerData={beaconData}
+          customThreeObject={beaconObject}
+          customThreeObjectUpdate={beaconUpdate}
+          customLayerLabel={pointLabel}
+          onCustomLayerClick={handlePointClick}
         />
         </div>
       )}
