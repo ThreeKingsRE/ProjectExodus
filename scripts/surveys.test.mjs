@@ -5,7 +5,7 @@ const { ARCHETYPE_QUESTIONS, scoreArchetype } = a.default || a
 const c = await import('../lib/commandments.ts')
 const { COMMANDMENT_LIST } = c.default || c
 const w = await import('../lib/career/work-survey.ts')
-const { WORK_STATEMENTS, scoreWorkSurvey, savedWorkSurvey, validWorkAnswers } = w.default || w
+const { WORK_STATEMENTS, scoreWorkSurvey, savedWorkSurvey, validWorkAnswers, integrityLevel } = w.default || w
 
 test('archetype survey: ten questions, four answers, every commandment leads four answers', () => {
   assert.equal(ARCHETYPE_QUESTIONS.length, 10)
@@ -18,6 +18,25 @@ test('archetype survey: ten questions, four answers, every commandment leads fou
     }
   }
   for (const cm of COMMANDMENT_LIST) assert.equal(leads[cm.id], 4, cm.id)
+})
+
+test('exodology: one answer of each quality per question and per commandment', () => {
+  const byLean = {}
+  for (const q of ARCHETYPE_QUESTIONS) {
+    assert.deepEqual(q.answers.map((x) => x.quality).sort(), [0, 1, 2, 3], q.q)
+    assert.ok(q.lesson && q.lesson.length > 40, q.q)
+    for (const ans of q.answers) (byLean[ans.lean] ||= []).push(ans.quality)
+  }
+  for (const cm of COMMANDMENT_LIST) assert.deepEqual(byLean[cm.id].sort(), [0, 1, 2, 3], cm.id)
+  const best = ARCHETYPE_QUESTIONS.map((q) => q.answers.findIndex((x) => x.quality === 3))
+  const worst = ARCHETYPE_QUESTIONS.map((q) => q.answers.findIndex((x) => x.quality === 0))
+  assert.equal(scoreArchetype(best).exodology.rating, 100)
+  assert.equal(scoreArchetype(best).exodology.level, 'Exodologist')
+  assert.equal(scoreArchetype(worst).exodology.rating, 0)
+  assert.equal(scoreArchetype(worst).exodology.level, 'Getting started')
+  const mid = ARCHETYPE_QUESTIONS.map((q) => q.answers.findIndex((x) => x.quality === 2))
+  assert.equal(scoreArchetype(mid).exodology.rating, 67)
+  assert.equal(scoreArchetype(mid).exodology.level, 'Good neighbor')
 })
 
 test('archetype survey: every commandment can be the result', () => {
@@ -48,14 +67,15 @@ test('work survey: eighteen statements, three per trait with one reversed', () =
   const best = scoreWorkSurvey(WORK_STATEMENTS.map((s) => (s.reverse ? 1 : 5)))
   assert.equal(best.rating, 5)
   assert.equal(best.personality, 'The All-Rounder')
-  assert.ok(best.traits.every((t) => t.score === 100))
+  assert.ok(best.traits.every((t) => t.score === 100 && t.rating === 5 && t.level === 'Rock solid'))
+  assert.equal(best.level, 'Rock solid')
   const worst = scoreWorkSurvey(WORK_STATEMENTS.map((s) => (s.reverse ? 5 : 1)))
   assert.equal(worst.rating, 1)
   assert.ok(worst.traits.every((t) => t.score === 0))
   // answering Always to everything: reversed ones pull each trait down
   const yes = scoreWorkSurvey(WORK_STATEMENTS.map(() => 5))
   assert.equal(yes.rating, 3.7)
-  assert.ok(yes.traits.every((t) => t.score === 67))
+  assert.ok(yes.traits.every((t) => t.score === 67 && t.rating === 3.7 && t.level === 'Mixed'))
   // strong on honesty only
   const honest = scoreWorkSurvey(WORK_STATEMENTS.map((s) => (s.trait === 'honesty' ? (s.reverse ? 1 : 5) : 3)))
   assert.equal(honest.lead, 'honesty')
@@ -85,4 +105,11 @@ test('every archetype has a full profile', async () => {
     assert.ok(p.motto && p.atWork && p.withOthers && p.onProjxodus)
   }
   for (const q of ARCHETYPE_QUESTIONS) assert.ok(q.topic, q.q)
+})
+
+test('integrity levels', () => {
+  assert.equal(integrityLevel(5), 'Rock solid'); assert.equal(integrityLevel(4.5), 'Rock solid')
+  assert.equal(integrityLevel(4.4), 'Strong'); assert.equal(integrityLevel(3.8), 'Strong')
+  assert.equal(integrityLevel(3.7), 'Mixed'); assert.equal(integrityLevel(3), 'Mixed')
+  assert.equal(integrityLevel(2.9), 'Needs work')
 })
