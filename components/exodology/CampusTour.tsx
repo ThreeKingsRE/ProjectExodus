@@ -209,7 +209,7 @@ const stops: Stop[] = [
     window: <Shot src="lesson" path="/exodology/preview" alt="An Exodology lesson page, opening on the question What is a System? with a reflection prompt" />,
   },
   {
-    chapter: 'A classroom without walls', icon: Globe, lead: 'Study with the world,', accent: 'not just your class.',
+    chapter: 'Digital Scroll', icon: Globe, lead: 'Study with the world,', accent: 'not just your class.',
     note: 'In the Digital Scroll, the books in our library, you discuss each chapter with learners reading it at your level, wherever they live. Share notes, trade advice, translate posts, and find people to build with.',
     href: '/learn', linkLabel: 'Open the library', tone: 'exo-ink-violet', hex: '#9333ea', deep: '#7e22ce',
     window: ScrollWindow,
