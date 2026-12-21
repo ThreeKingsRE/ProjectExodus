@@ -61,7 +61,7 @@ export default function ResearchPapersPage() {
                 <FileText className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Papers</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Papers</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   Working papers and other writing on Exodology
                 </p>
@@ -125,7 +125,7 @@ export default function ResearchPapersPage() {
           {/* Featured Papers */}
           {!selectedType && !selectedStatus && featuredPapers.length > 0 && (
             <section className="mb-12">
-              <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Featured Papers</h2>
+              <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">Featured Papers</h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {featuredPapers.map((paper, i) => (
                   <motion.div
@@ -167,7 +167,7 @@ export default function ResearchPapersPage() {
 
           {/* All Papers */}
           <section>
-            <h2 className="text-xl font-black text-[var(--foreground)] mb-4">
+            <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">
               {selectedType || selectedStatus ? 'Filtered Papers' : 'All Papers'} ({filteredPapers.length})
             </h2>
             <div className="space-y-4">
@@ -280,7 +280,7 @@ export default function ResearchPapersPage() {
           >
             <Card className="border-2 border-purple-500/30 bg-gradient-to-br from-purple-500/5 to-indigo-500/5">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
+                <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
                   Want to Write One?
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">

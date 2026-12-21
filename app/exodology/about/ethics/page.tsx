@@ -40,7 +40,7 @@ export default function EthicsPage() {
                 <Users className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">{exodologyEthics.title}</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">{exodologyEthics.title}</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyEthics.subtitle}
                 </p>
@@ -68,7 +68,7 @@ export default function EthicsPage() {
           </motion.div>
 
           {/* Principles */}
-          <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Core Ethical Principles</h2>
+          <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Core Ethical Principles</h2>
           <div className="space-y-6 mb-12">
             {exodologyEthics.principles.map((principle, i) => {
               const Icon = principleIcons[i] || Shield

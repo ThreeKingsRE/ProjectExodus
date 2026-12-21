@@ -79,14 +79,8 @@ export default function GuidePage() {
       <ExodologyBackdrop />
       <ExodologySubnav title="Quick guide" />
       {/* Header */}
-      <header className="p-4 flex items-center justify-between">
-        <Link
-          href="/exodology"
-          className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back
-        </Link>
+      <header className="container mx-auto flex max-w-4xl items-center justify-between px-4 pt-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--muted-foreground)]">Quick guide · {currentStep + 1} of {guideSteps.length}</p>
         <Link
           href="/exodology/start"
           className="text-sm text-[var(--primary)] font-medium hover:underline"
@@ -101,11 +95,13 @@ export default function GuidePage() {
           <button
             key={i}
             onClick={() => setCurrentStep(i)}
+            aria-label={`Step ${i + 1}`}
+            aria-current={i === currentStep ? 'step' : undefined}
             className={`w-2.5 h-2.5 rounded-full transition-all ${
               i === currentStep
                 ? 'w-8 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500'
                 : i < currentStep
-                ? 'bg-[var(--primary)]'
+                ? 'bg-[var(--foreground)]/40'
                 : 'bg-[var(--muted)]'
             }`}
           />
@@ -122,7 +118,7 @@ export default function GuidePage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
-              className="text-center"
+              className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/85 px-5 py-10 text-center sm:px-10"
             >
               {/* Visual */}
               <div className="mb-8">
@@ -139,7 +135,7 @@ export default function GuidePage() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.2 }}
               >
-                <h1 className="text-2xl sm:text-3xl font-black text-[var(--foreground)] mb-2">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)] mb-2">
                   {step.title}
                 </h1>
                 <p className="text-lg text-[var(--muted-foreground)] mb-4">
@@ -159,7 +155,7 @@ export default function GuidePage() {
                   className="mt-8 flex flex-col sm:flex-row gap-3 justify-center"
                 >
                   <Link href="/exodology/start">
-                    <Button size="lg" className="bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 text-white border-0 px-8">
+                    <Button size="lg" className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0 px-8">
                       Find My Path
                       <ArrowRight className="w-5 h-5 ml-2" />
                     </Button>
@@ -209,7 +205,7 @@ function IntroVisual() {
       animate={{ scale: 1, opacity: 1 }}
       className="relative w-40 h-40 mx-auto"
     >
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 animate-pulse opacity-20" />
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 opacity-20" />
       <div className="absolute inset-2 rounded-2xl bg-gradient-to-br from-amber-500 via-teal-500 to-purple-500 flex items-center justify-center">
         <Compass className="w-16 h-16 text-white" />
       </div>

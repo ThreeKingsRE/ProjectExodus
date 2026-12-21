@@ -57,20 +57,13 @@ export default function PractitionerDirectoryPage() {
       <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-700 text-white flex items-center justify-center">
                 <Users className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Practitioner Directory</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Practitioner Directory</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   People working on Exodology who have agreed to be listed
                 </p>
@@ -81,15 +74,15 @@ export default function PractitionerDirectoryPage() {
             {practitioners.length > 0 && (
             <div className="grid grid-cols-3 gap-6 mt-8">
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{practitioners.length}</div>
+                <div className="text-3xl font-semibold">{practitioners.length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Practitioners</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{practitioners.filter(p => p.certificationLevel === 'founding' || p.certificationLevel === 'master').length}</div>
+                <div className="text-3xl font-semibold">{practitioners.filter(p => p.certificationLevel === 'founding' || p.certificationLevel === 'master').length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Senior Members</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{new Set(practitioners.map(p => p.location.split(', ').pop())).size}</div>
+                <div className="text-3xl font-semibold">{new Set(practitioners.map(p => p.location.split(', ').pop())).size}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Countries</div>
               </div>
             </div>
@@ -155,7 +148,7 @@ export default function PractitionerDirectoryPage() {
           {/* Featured Practitioners */}
           {featuredPractitioners.length > 0 && !searchQuery && !selectedExpertise && !selectedCertification && (
             <section className="mb-12">
-              <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Featured Contributors</h2>
+              <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">Featured Contributors</h2>
               <div className="grid md:grid-cols-3 gap-6">
                 {featuredPractitioners.map((practitioner, i) => (
                   <motion.div
@@ -173,7 +166,7 @@ export default function PractitionerDirectoryPage() {
 
           {/* All Practitioners */}
           <section>
-            <h2 className="text-xl font-black text-[var(--foreground)] mb-4">
+            <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">
               {searchQuery || selectedExpertise || selectedCertification ? 'Search Results' : 'All Practitioners'} ({filteredPractitioners.length})
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
@@ -204,7 +197,7 @@ export default function PractitionerDirectoryPage() {
           >
             <Card className="border-2 border-teal-500/30 bg-gradient-to-br from-teal-500/5 to-cyan-500/5">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
+                <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
                   Want to Take Part?
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">
@@ -213,7 +206,7 @@ export default function PractitionerDirectoryPage() {
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Link href="/exodology#paths">
-                    <Button className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white border-0">
+                    <Button className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0">
                       Start Learning <ChevronRight className="w-4 h-4 ml-1" />
                     </Button>
                   </Link>

@@ -31,7 +31,7 @@ export default function CharterPage() {
                 <ScrollText className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">{exodologyCharter.title}</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">{exodologyCharter.title}</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyCharter.subtitle}
                 </p>
@@ -55,7 +55,7 @@ export default function CharterPage() {
           >
             <Card className="border border-[var(--border)] mb-8">
               <CardContent className="p-8">
-                <h2 className="text-lg font-black text-[var(--foreground)] uppercase tracking-wider mb-4">
+                <h2 className="text-lg font-semibold text-[var(--foreground)] uppercase tracking-wider mb-4">
                   Preamble
                 </h2>
                 <div className="text-[var(--muted-foreground)] leading-relaxed whitespace-pre-line text-lg italic">
@@ -77,11 +77,11 @@ export default function CharterPage() {
                 <Card className="border border-[var(--border)]">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-black text-lg flex-shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center text-white font-semibold text-lg flex-shrink-0">
                         {article.number}
                       </div>
                       <div className="flex-1">
-                        <h2 className="text-xl font-black text-[var(--foreground)] mb-3">
+                        <h2 className="text-xl font-semibold text-[var(--foreground)] mb-3">
                           Article {article.number}: {article.title}
                         </h2>
                         <div className="text-[var(--muted-foreground)] leading-relaxed prose prose-sm max-w-none">
@@ -109,7 +109,7 @@ export default function CharterPage() {
           >
             <Card className="border border-[var(--border)] mt-8">
               <CardContent className="p-8">
-                <h2 className="text-lg font-black text-[var(--foreground)] uppercase tracking-wider mb-4">
+                <h2 className="text-lg font-semibold text-[var(--foreground)] uppercase tracking-wider mb-4">
                   Closing Statement
                 </h2>
                 <div className="text-[var(--muted-foreground)] leading-relaxed text-lg italic">

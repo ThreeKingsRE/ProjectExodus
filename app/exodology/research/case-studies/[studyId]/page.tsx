@@ -54,7 +54,7 @@ export default function CaseStudyPage() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black text-[var(--foreground)] mb-2">{study.title}</h1>
+            <h1 className="text-3xl sm:text-5xl font-semibold text-[var(--foreground)] mb-2">{study.title}</h1>
             <p className="text-xl font-semibold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent mb-4">{study.subtitle}</p>
 
             <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -77,7 +77,7 @@ export default function CaseStudyPage() {
           {/* Summary */}
           <Card className="border border-[var(--border)] mb-8">
             <CardContent className="p-6 sm:p-8">
-              <h2 className="text-xl font-black text-[var(--foreground)] mb-4">Summary</h2>
+              <h2 className="text-xl font-semibold text-[var(--foreground)] mb-4">Summary</h2>
               <p className="text-[var(--muted-foreground)] leading-relaxed">
                 {study.summary}
               </p>
@@ -86,7 +86,7 @@ export default function CaseStudyPage() {
 
           {/* Context & Background */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[var(--primary)]" />
               Context & Background
             </h2>
@@ -146,7 +146,7 @@ export default function CaseStudyPage() {
 
           {/* Exodological Analysis */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Target className="w-6 h-6 text-purple-500" />
               Exodological Analysis
             </h2>
@@ -224,7 +224,7 @@ export default function CaseStudyPage() {
 
           {/* Implementation Timeline */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Clock className="w-6 h-6 text-teal-500" />
               Implementation
             </h2>
@@ -271,7 +271,7 @@ export default function CaseStudyPage() {
 
           {/* Outcomes */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <TrendingUp className="w-6 h-6 text-green-500" />
               Outcomes
             </h2>
@@ -331,7 +331,7 @@ export default function CaseStudyPage() {
 
           {/* Lessons Learned */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <Lightbulb className="w-6 h-6 text-amber-500" />
               Lessons Learned
             </h2>
@@ -360,7 +360,7 @@ export default function CaseStudyPage() {
 
           {/* Implications */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Broader Implications</h2>
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Broader Implications</h2>
             <Card className="border-2 border-[var(--primary)]/20 bg-[var(--primary)]/5">
               <CardContent className="p-6">
                 <p className="text-[var(--muted-foreground)] leading-relaxed">
@@ -372,7 +372,7 @@ export default function CaseStudyPage() {
 
           {/* References */}
           <section className="mb-12">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-[var(--primary)]" />
               References
             </h2>

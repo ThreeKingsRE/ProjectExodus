@@ -64,7 +64,7 @@ export default function CaseStudiesPage() {
                 <Library className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-4xl font-black text-[var(--foreground)]">Case Study Library</h1>
+                <h1 className="text-4xl font-semibold text-[var(--foreground)]">Case Study Library</h1>
                 <p className="text-[var(--muted-foreground)]">
                   Real transitions from history, and one being worked on now, written up using the ideas in the Exodology courses
                 </p>
@@ -171,7 +171,7 @@ export default function CaseStudiesPage() {
                               </span>
                             </div>
 
-                            <h2 className="text-xl font-black text-[var(--foreground)] mb-1">
+                            <h2 className="text-xl font-semibold text-[var(--foreground)] mb-1">
                               {study.title}
                             </h2>
                             <p className="text-[var(--primary)] font-medium text-sm mb-2">

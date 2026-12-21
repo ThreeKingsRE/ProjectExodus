@@ -102,20 +102,13 @@ export default function DiscussionsPage() {
       <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-700 text-white flex items-center justify-center">
                 <MessageSquare className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Discussion Forum</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Discussion Forum</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   Questions and discussion about the Exodology lessons
                 </p>
@@ -235,7 +228,7 @@ export default function DiscussionsPage() {
                 </div>
                 {session && (
                   <Link href="/community/forum/new">
-                    <Button className="bg-gradient-to-r from-indigo-500 to-blue-600">
+                    <Button className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0">
                       <Plus className="w-4 h-4 mr-2" />
                       New Topic
                     </Button>

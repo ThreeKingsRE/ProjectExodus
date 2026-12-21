@@ -124,8 +124,8 @@ export default function PreviewPage() {
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--muted-foreground)]">SAMPLE LESSON</span>
-            <span className="px-2 py-0.5 bg-amber-500/10 text-amber-600 text-xs font-bold rounded">PREVIEW</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Sample lesson</span>
+            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold exo-ink-gold">Preview</span>
           </div>
 
           <Link
@@ -187,8 +187,8 @@ export default function PreviewPage() {
       </div>
 
       {/* Main Content */}
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="w-full max-w-2xl">
+      <main className="flex-1 flex items-center justify-center p-4 py-8">
+        <div className="w-full max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--card)]/85 p-5 sm:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSection}
@@ -245,7 +245,7 @@ export default function PreviewPage() {
             </Button>
           ) : (
             <Link href="/exodology/start">
-              <Button className="bg-gradient-to-r from-amber-500 to-orange-600 text-white border-0">
+              <Button className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0">
                 Start Full Course
                 <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
@@ -290,7 +290,7 @@ function ContentSection({
         <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center">
           <BookOpen className="w-6 h-6 text-amber-500" />
         </div>
-        <h1 className="text-2xl font-black text-[var(--foreground)]">{section.title}</h1>
+        <h1 className="text-2xl font-semibold text-[var(--foreground)]">{section.title}</h1>
       </div>
 
       {section.content && (
@@ -351,7 +351,7 @@ function InteractionSection({
         <div className="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
           <HelpCircle className="w-6 h-6 text-purple-500" />
         </div>
-        <h1 className="text-2xl font-black text-[var(--foreground)]">{section.title}</h1>
+        <h1 className="text-2xl font-semibold text-[var(--foreground)]">{section.title}</h1>
       </div>
 
       <p className="text-lg text-[var(--muted-foreground)] mb-6">{section.question}</p>
@@ -445,7 +445,7 @@ function SummarySection({ section }: { section: typeof lessonContent[4] }) {
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
           <CheckCircle className="w-6 h-6 text-white" />
         </div>
-        <h1 className="text-2xl font-black text-[var(--foreground)]">{section.title}</h1>
+        <h1 className="text-2xl font-semibold text-[var(--foreground)]">{section.title}</h1>
       </div>
 
       <Card className="border-2 border-amber-500/30 mb-6">
@@ -477,7 +477,7 @@ function SummarySection({ section }: { section: typeof lessonContent[4] }) {
             That was one short sample. The full courses go deeper and are free with an account.
           </p>
           <Link href="/exodology/start">
-            <Button className="bg-gradient-to-r from-amber-500 to-orange-600 text-white border-0">
+            <Button className="bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 border-0 border-0">
               Find My Learning Path
               <ChevronRight className="w-4 h-4 ml-2" />
             </Button>

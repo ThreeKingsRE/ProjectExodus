@@ -64,7 +64,7 @@ export default function BibliographyPage() {
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Bibliography</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Bibliography</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   Published books and papers from older fields that the Exodology courses draw on
                 </p>
@@ -74,15 +74,15 @@ export default function BibliographyPage() {
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-6 mt-8">
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{bibliographyEntries.length}</div>
+                <div className="text-3xl font-semibold">{bibliographyEntries.length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Bibliography Entries</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{readingLists.length}</div>
+                <div className="text-3xl font-semibold">{readingLists.length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Reading Lists</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{Object.keys(bibliographyTopics).length}</div>
+                <div className="text-3xl font-semibold">{Object.keys(bibliographyTopics).length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Topic Areas</div>
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function BibliographyPage() {
 
           {/* Topic Guide */}
           <section className="mt-16">
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6">Topic Areas</h2>
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6">Topic Areas</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Object.entries(bibliographyTopics).map(([key, topic]) => {
                 const count = bibliographyEntries.filter(e => e.topics.includes(key)).length

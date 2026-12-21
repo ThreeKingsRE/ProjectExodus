@@ -38,7 +38,7 @@ export default function TimelinePage() {
                 <Globe className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">{exodologyTimeline.title}</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">{exodologyTimeline.title}</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyTimeline.subtitle}
                 </p>
@@ -68,7 +68,7 @@ export default function TimelinePage() {
                     <Lightbulb className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-black text-[var(--foreground)]">{exodologyFoundingStory.title}</h2>
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--foreground)]">{exodologyFoundingStory.title}</h2>
                     <p className="text-sm text-[var(--muted-foreground)]">{exodologyFoundingStory.attribution}</p>
                   </div>
                 </div>
@@ -102,7 +102,7 @@ export default function TimelinePage() {
                     <div className={`inline-block px-3 py-1 rounded-full bg-gradient-to-br ${eraColors[eraIndex]} text-white text-sm font-bold mb-2`}>
                       {era.period}
                     </div>
-                    <h2 className="text-2xl font-black text-[var(--foreground)]">{era.name}</h2>
+                    <h2 className="text-2xl font-semibold text-[var(--foreground)]">{era.name}</h2>
                     <p className="text-[var(--muted-foreground)] mt-1">{era.description}</p>
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export default function TimelinePage() {
           >
             <Card className="border-2 border-cyan-500/30 bg-gradient-to-br from-cyan-500/5 to-blue-500/5">
               <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-black text-[var(--foreground)] mb-4">
+                <h3 className="text-2xl font-semibold text-[var(--foreground)] mb-4">
                   Take Part
                 </h3>
                 <p className="text-[var(--muted-foreground)] mb-6 max-w-2xl mx-auto">

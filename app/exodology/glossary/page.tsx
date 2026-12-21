@@ -87,20 +87,13 @@ export default function GlossaryPage() {
       <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-cyan-700 text-white flex items-center justify-center">
                 <BookOpen className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Glossary</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Glossary</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   Terms used in the Exodology courses
                 </p>
@@ -110,15 +103,15 @@ export default function GlossaryPage() {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6 mt-8">
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{glossaryTerms.length}</div>
+                <div className="text-3xl font-semibold">{glossaryTerms.length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Terms</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">{Object.keys(glossaryCategories).length}</div>
+                <div className="text-3xl font-semibold">{Object.keys(glossaryCategories).length}</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Categories</div>
               </div>
               <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
-                <div className="text-3xl font-black">3</div>
+                <div className="text-3xl font-semibold">3</div>
                 <div className="text-sm text-[var(--muted-foreground)]">Levels</div>
               </div>
             </div>
@@ -255,7 +248,7 @@ export default function GlossaryPage() {
                   {alphabet.map(letter => (
                     <div key={letter} id={`letter-${letter}`}>
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-black text-lg">
+                        <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white font-semibold text-lg">
                           {letter}
                         </div>
                         <div className="flex-1 h-px bg-[var(--border)]" />

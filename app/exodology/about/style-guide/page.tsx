@@ -39,7 +39,7 @@ export default function StyleGuidePage() {
                 <GraduationCap className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">{exodologyStyleGuide.title}</h1>
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">{exodologyStyleGuide.title}</h1>
                 <p className="text-xl text-[var(--muted-foreground)]">
                   {exodologyStyleGuide.subtitle}
                 </p>
@@ -102,7 +102,7 @@ export default function StyleGuidePage() {
                           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
                             <Icon className="w-6 h-6 text-white" />
                           </div>
-                          <h2 className="text-xl font-black text-[var(--foreground)]">
+                          <h2 className="text-xl font-semibold text-[var(--foreground)]">
                             {i + 1}. {section.title}
                           </h2>
                         </div>
@@ -154,7 +154,7 @@ export default function StyleGuidePage() {
           >
             <Card className="border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/5 to-orange-500/5">
               <CardContent className="p-8">
-                <h3 className="text-xl font-black text-[var(--foreground)] mb-4">
+                <h3 className="text-xl font-semibold text-[var(--foreground)] mb-4">
                   Quick Reference: Key Terms
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
