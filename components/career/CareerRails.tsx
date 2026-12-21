@@ -4,7 +4,10 @@
 import Link from 'next/link'
 import { BadgeCheck, BookOpen, Briefcase, CalendarDays, Fish, GraduationCap, Hammer, HandHeart, Lightbulb, MessagesSquare, Newspaper, Plus, Printer, Sprout } from 'lucide-react'
 import { Logo } from './ProfileHeader'
-import { WorkCard, personHref, type Person, type WorkPost } from './WorkCard'
+import { WorkCard, type Person, type WorkPost } from './WorkCard'
+
+// WorkCard's file is a client module, so its helper can't be called from server pages
+const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/${p.id}`)
 import type { RailViewer } from '@/lib/career/server'
 
 const label = 'px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'
@@ -117,12 +120,48 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
   )
 }
 
-/** The middle column's feed: one post after another, newest first */
-export function FeedList({ posts, empty }: { posts: WorkPost[]; empty?: React.ReactNode }) {
-  if (posts.length === 0) return <>{empty ?? <p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">No work posted yet. Be the first.</p>}</>
+/** Phones: a row of Projxodus shortcuts that scrolls sideways, dropped into the feed */
+export function ExploreChips() {
   return (
-    <ul className="space-y-4" aria-label="Latest work">
-      {posts.map((p) => <li key={p.id}><WorkCard post={p} showAuthor /></li>)}
-    </ul>
+    <section className="cg-panel cg-panel-sm space-y-2 p-3 md:hidden" aria-label="Explore Projxodus">
+      <p className={label}>Explore Projxodus</p>
+      <ul className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+        {EXPLORE.map((e) => (
+          <li key={e.href} className="shrink-0">
+            <Link href={e.href} prefetch={false} className="cg-tint flex min-h-10 items-center gap-1.5 rounded-full px-3 text-xs font-bold" style={{ '--c': e.color } as React.CSSProperties}>
+              <e.icon className="h-4 w-4" style={{ color: e.color }} aria-hidden /> {e.text}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
+}
+
+/** Phones: trades to browse, dropped into the feed */
+export function TradeChips({ recent }: { recent: WorkPost[] }) {
+  const tags = [...new Set(recent.flatMap((p) => p.trades))].slice(0, 12)
+  if (tags.length === 0) return null
+  return (
+    <section className="cg-panel cg-panel-sm space-y-2 p-3 md:hidden" aria-label="Browse by trade">
+      <p className={label}>Browse by trade</p>
+      <p className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+        {tags.map((t) => <Link key={t} href={`/career/tag/${t}`} prefetch={false} className="cg-btn cg-btn-sm shrink-0 !min-h-9 !px-3 !text-xs">#{t}</Link>)}
+      </p>
+    </section>
+  )
+}
+
+/** The middle column's feed: one post after another, newest first. On phones,
+ *  the `breaks` cards are dropped in between posts (after the 2nd, 6th, 10th…). */
+export function FeedList({ posts, empty, breaks = [] }: { posts: WorkPost[]; empty?: React.ReactNode; breaks?: React.ReactNode[] }) {
+  if (posts.length === 0) return <>{empty ?? <p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">No work posted yet. Be the first.</p>}{breaks[0]}</>
+  const out: React.ReactNode[] = []
+  let b = 0
+  posts.forEach((p, i) => {
+    out.push(<li key={p.id}><WorkCard post={p} showAuthor /></li>)
+    if ((i === 1 || (i > 1 && (i - 1) % 4 === 0)) && b < breaks.length && breaks[b]) out.push(<li key={`break-${b}`} className="md:hidden">{breaks[b++]}</li>)
+  })
+  if (b === 0 && breaks[0]) out.push(<li key="break-end" className="md:hidden">{breaks[0]}</li>)
+  return <ul className="space-y-4" aria-label="Latest work">{out}</ul>
 }

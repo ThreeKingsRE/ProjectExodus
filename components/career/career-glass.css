@@ -174,3 +174,25 @@
    or box that sets its own text-* or max-w-* class gets that class back. */
 .cg :is(h1, h2, h3)[class*="text-"] { font-size: revert-layer; line-height: revert-layer; }
 .cg :is(div, main, section, nav, aside, ul, ol, p)[class*="max-w-"] { max-width: revert-layer; }
+
+/* phone app chrome: slim top bar, bottom tab bar, slide-in drawer */
+.cg .cg-topbar, .cg .cg-tabbar {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 72%, transparent), color-mix(in srgb, var(--card) 58%, transparent));
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
+}
+.cg .cg-topbar { border-bottom: 1px solid var(--cg-ln); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .08); }
+.cg .cg-tabbar {
+  border-top: 1px solid var(--cg-ln);
+  box-shadow: inset 0 1px 0 var(--cg-hi), 0 -12px 30px -18px rgba(0, 0, 0, .5);
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+@keyframes cg-drawer-in { from { transform: translateX(-104%); } to { transform: none; } }
+.cg .cg-drawer { animation: cg-drawer-in .26s cubic-bezier(.2, .8, .2, 1) both; border-radius: 0 28px 28px 0; }
+@media (prefers-reduced-motion: reduce) { .cg .cg-drawer { animation: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cg .cg-topbar, .cg .cg-tabbar { background: var(--card); }
+}
+/* keep Sage's floating button above the tab bar on phones */
+@media (max-width: 767px) {
+  body:has(.cg-tabbar) .sage-fab { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}

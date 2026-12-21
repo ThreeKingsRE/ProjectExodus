@@ -31,7 +31,7 @@ export function handleFrom(name: string | null | undefined): string {
   return HANDLE_RE.test(base) ? base : `maker-${randomBytes(3).toString('hex')}`
 }
 
-export const RESERVED_HANDLES = new Set(['admin', 'api', 'new', 'edit', 'settings', 'projxodus', 'exodus', 'support', 'help', 'tag', 'business', 'start', 'my'])
+export const RESERVED_HANDLES = new Set(['admin', 'feed', 'explore', 'api', 'new', 'edit', 'settings', 'projxodus', 'exodus', 'support', 'help', 'tag', 'business', 'start', 'my'])
 
 /** Worker and business pages share /career/<handle>, so a handle must be free in both. */
 export async function handleTaken(handle: string, except?: { profileId?: string; businessId?: string }): Promise<boolean> {

@@ -37,7 +37,7 @@ export default async function CareerPortfolioPage({ params, searchParams }: Prop
   ])
   if (!data) notFound()
   return (
-    <CareerShell left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
+    <CareerShell me={viewer ? { id: 'me', name: viewer.name, image: viewer.image, handle: viewer.handle } : null} title={data.person.name} tab={data.isOwner ? 'mine' : null} left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
       <PortfolioView data={data} tab={tab} />
       {!data.isOwner && <p className="pt-2 text-center text-xs text-[var(--muted-foreground)]">Proud of your work too? <Link href="/my/career" prefetch={false} className="font-semibold text-[var(--primary)] underline">Start your own portfolio</Link> or a page for your business. It&apos;s free.</p>}
     </CareerShell>

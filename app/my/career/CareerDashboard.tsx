@@ -2,9 +2,9 @@
 
 // My Career: your own portfolio of real-world work you're proud of.
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { BadgeCheck, Building2, Rss, Check, ChevronDown, ChevronsUpDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
+import { BadgeCheck, Building2, Rss, Check, ChevronDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
 import { PostComposer } from '@/components/career/PostComposer'
 import { PortfolioGrid } from '@/components/career/PortfolioGrid'
 import { Logo, ProfileHeader, Tabs, type CareerProfileView } from '@/components/career/ProfileHeader'
@@ -13,7 +13,7 @@ import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MAX_BUSINESSES } from '@/lib/career/business'
 import { CareerShell } from '@/components/career/CareerShell'
-import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
+import { ExploreChips, ExploreRail, FeedList, TradeChips, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
@@ -95,58 +95,6 @@ const START_KEY = 'career-start-dismissed'
 
 const bizPerson = (b: BusinessView): Person => ({ id: b.id, name: b.name, image: b.logo, handle: b.handle })
 
-/** Instagram-style switcher between your own portfolio and the business pages you run */
-function AccountSwitcher({ me, businesses, active, onPick, onAdd }: {
-  me: Person
-  businesses: BusinessView[]
-  active: BusinessView | null
-  onPick: (id: string | null) => void
-  onAdd: () => void
-}) {
-  const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const close = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false) }
-    document.addEventListener('mousedown', close)
-    return () => document.removeEventListener('mousedown', close)
-  }, [open])
-  const current = active ? bizPerson(active) : me
-  const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-2xl px-2.5 text-left text-sm transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_9%,transparent)]'
-  return (
-    <div ref={ref} className="relative">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="menu"
-        className="cg-btn max-w-full !min-h-11 !py-1 !pl-1 !pr-3 !text-sm">
-        <Logo p={current} size={30} business={!!active} />
-        <span className="truncate">{active ? active.name : `${me.name} (you)`}</span>
-        <ChevronsUpDown className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
-      </button>
-      {open && (
-        <div role="menu" className="cg-float absolute left-0 z-40 mt-2 w-72 max-w-[calc(100vw-1.5rem)] p-1.5">
-          <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Switch page</p>
-          <button type="button" role="menuitem" className={row} onClick={() => { onPick(null); setOpen(false) }}>
-            <Logo p={me} size={32} />
-            <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{me.name}</span><span className="flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><User className="h-3 w-3" aria-hidden /> Your work</span></span>
-            {!active && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
-          </button>
-          {businesses.map((b) => (
-            <button key={b.id} type="button" role="menuitem" className={row} onClick={() => { onPick(b.id); setOpen(false) }}>
-              <Logo p={bizPerson(b)} size={32} business />
-              <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{b.name}</span><span className="flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><Building2 className="h-3 w-3" aria-hidden /> Business</span></span>
-              {active?.id === b.id && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
-            </button>
-          ))}
-          {businesses.length < MAX_BUSINESSES && (
-            <button type="button" role="menuitem" className={`${row} mt-1 border-t border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] font-semibold text-[var(--primary)]`} onClick={() => { onAdd(); setOpen(false) }}>
-              <span className="grid h-8 w-8 place-items-center rounded-2xl border-2 border-dashed border-current"><Plus className="h-4 w-4" aria-hidden /></span> Add a business page
-            </button>
-          )}
-        </div>
-      )}
-    </div>
-  )
-}
-
 /** Left column: every page you run, tap one to post as it */
 function PostingAs({ me, businesses, active, onPick, onAdd }: {
   me: Person; businesses: BusinessView[]; active: BusinessView | null
@@ -156,18 +104,18 @@ function PostingAs({ me, businesses, active, onPick, onAdd }: {
   return (
     <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Post as">
       <p className="px-2.5 pb-1 pt-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">Posting as</p>
-      <button type="button" className={row} onClick={() => onPick(null)} aria-pressed={!active}>
+      <button type="button" data-closes className={row} onClick={() => onPick(null)} aria-pressed={!active}>
         <Logo p={me} size={28} /><span className="min-w-0 flex-1 truncate font-semibold">{me.name}</span>
         {!active && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
       </button>
       {businesses.map((b) => (
-        <button key={b.id} type="button" className={row} onClick={() => onPick(b.id)} aria-pressed={active?.id === b.id}>
+        <button key={b.id} type="button" data-closes className={row} onClick={() => onPick(b.id)} aria-pressed={active?.id === b.id}>
           <Logo p={bizPerson(b)} size={28} business /><span className="min-w-0 flex-1 truncate font-semibold">{b.name}</span>
           {active?.id === b.id && <Check className="h-4 w-4 text-[var(--primary)]" aria-label="Current" />}
         </button>
       ))}
       {businesses.length < MAX_BUSINESSES && (
-        <button type="button" className={`${row} font-semibold text-[var(--primary)]`} onClick={onAdd}><Plus className="h-4 w-4" aria-hidden /> Add a business page</button>
+        <button type="button" data-closes className={`${row} font-semibold text-[var(--primary)]`} onClick={onAdd}><Plus className="h-4 w-4" aria-hidden /> Add a business page</button>
       )}
     </nav>
   )
@@ -197,13 +145,13 @@ function StartPanel({ onWorker, onBusiness, onSkip }: { onWorker: () => void; on
   )
 }
 
-export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }) {
+export default function CareerDashboard({ recent = [], initialView = 'feed', focusPost = false }: { recent?: WorkPost[]; initialView?: 'feed' | 'page'; focusPost?: boolean }) {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [activeId, setActiveId] = useState<string | null>(null)
   const [posts, setPosts] = useState<OwnerPost[] | null>(null)
   const [tagged, setTagged] = useState<WorkPost[]>([])
   const [tab, setTab] = useState<'work' | 'tagged'>('work')
-  const [view, setView] = useState<'feed' | 'page'>('feed')
+  const [view, setView] = useState<'feed' | 'page'>(initialView)
   const [feed, setFeed] = useState<WorkPost[] | null>(null)
   const [editing, setEditing] = useState<OwnerPost | null>(null)
   const [form, setForm] = useState<null | 'worker' | 'business-new' | 'business-edit'>(null)
@@ -236,6 +184,16 @@ export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }
     if (id) localStorage.setItem(ACTING_KEY, id); else localStorage.removeItem(ACTING_KEY)
     loadPosts(id)
   }
+  useEffect(() => {
+    if (!focusPost || !profile) return
+    const t = setTimeout(() => {
+      const el = document.getElementById('post-composer')
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const field = el?.nextElementSibling?.querySelector<HTMLElement>('textarea, input[type="file"] + *, button')
+      field?.focus({ preventScroll: true })
+    }, 250)
+    return () => clearTimeout(t)
+  }, [focusPost, profile])
   const loadFeed = useCallback(() => fetch('/api/career/recent').then((r) => r.json()).then((j) => { if (j.success) setFeed(j.data) }).catch(() => setFeed([])), [])
   useEffect(() => { if (view === 'feed' && feed === null) loadFeed() }, [view, feed, loadFeed])
   const reload = () => { loadPosts(activeId); if (feed !== null) loadFeed() }
@@ -272,7 +230,7 @@ export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }
     <>
       <YouCard viewer={viewer} extra={
         <div className="flex flex-wrap gap-1.5 pt-1">
-          <button type="button" onClick={() => { pick(null); setForm('worker'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> Edit profile</button>
+          <button type="button" data-closes onClick={() => { pick(null); setForm('worker'); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={btn2}><Pencil className="h-3.5 w-3.5" aria-hidden /> Edit profile</button>
         </div>
       } />
       <PostingAs me={profile.person} businesses={profile.businesses} active={active} onPick={pick} onAdd={() => { setForm('business-new'); dismissStart() }} />
@@ -280,15 +238,9 @@ export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }
   ) : <div className="cg-panel h-48 animate-pulse" />
 
   return (
-    <CareerShell left={left} right={<ExploreRail recent={recent} />} leftLabel="Your pages"
+    <CareerShell left={left} right={<ExploreRail recent={recent} />} leftLabel="Your pages" me={profile ? (active ? bizPerson(active) : profile.person) : null}
+      title={active ? active.name : 'My Career'} tab={focusPost ? 'post' : view === 'page' ? 'mine' : 'feed'}
       top={<TradeIconStrip size={22} gap={18} speed={34} className="border-b border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] py-2.5 text-[var(--primary)] opacity-60 sm:py-3" />}>
-        {profile && (
-          <div className="md:hidden">
-            <AccountSwitcher me={profile.person} businesses={profile.businesses} active={active} onPick={pick}
-              onAdd={() => { setForm('business-new'); dismissStart() }} />
-          </div>
-        )}
-
         {showStart && <StartPanel onWorker={() => { setForm('worker'); dismissStart() }} onBusiness={() => { setForm('business-new'); dismissStart() }} onSkip={dismissStart} />}
 
         {form === 'worker' && profile && (
@@ -312,22 +264,23 @@ export default function CareerDashboard({ recent = [] }: { recent?: WorkPost[] }
 
         {note && <p role="status" className="cg-panel cg-panel-sm p-2.5 text-xs">{note}</p>}
 
+        {profile && !form && <div id="post-composer" className="scroll-mt-20" />}
         {profile && !form && (editing
           ? <PostComposer key={editing.id} initial={editing} sealed={editing.seals.length > 0}
               onSaved={() => { setEditing(null); reload() }} onCancel={() => setEditing(null)} />
           : <PostComposer key={activeId ?? 'me'} businessId={activeId} postingAs={active?.name} onSaved={() => { setNote(null); reload() }} />)}
 
         {profile && !form && (
-          <div className="cg-panel cg-seg" aria-label="Show">
+          <div className="hidden md:block"><div className="cg-panel cg-seg" aria-label="Show">
             <button type="button" aria-pressed={view === 'feed'} onClick={() => setView('feed')}><span className="inline-flex items-center gap-1.5"><Rss className="h-3.5 w-3.5" aria-hidden /> Feed</span></button>
             <button type="button" aria-pressed={view === 'page'} onClick={() => setView('page')}><span className="inline-flex max-w-full items-center gap-1.5 truncate">{active ? <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> : <User className="h-3.5 w-3.5 shrink-0" aria-hidden />} <span className="truncate">{active ? active.name : 'My page'}</span></span></button>
-          </div>
+          </div></div>
         )}
 
         {view === 'feed' && !form ? (
           feed === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
-            : <FeedList posts={feed} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
+            : <FeedList posts={feed} breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
         ) : (<>
         {!form && (headerPerson && headerProfile
           ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts}

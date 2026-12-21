@@ -19,7 +19,7 @@ export default async function CareersPage() {
   ]
 
   return (
-    <CareerShell left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} hideLatest />}>
+    <CareerShell me={viewer ? { id: 'me', name: viewer.name, image: viewer.image, handle: viewer.handle } : null} title="Volunteer" left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} hideLatest />}>
         {/* Hero */}
         <section className="cg-panel px-5 py-10 text-center sm:px-10 sm:py-14">
           <span className="cg-orb mx-auto mb-5 h-16 w-16 sm:h-20 sm:w-20" style={{ '--c': 'var(--primary)' } as React.CSSProperties}>

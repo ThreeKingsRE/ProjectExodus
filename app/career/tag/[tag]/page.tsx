@@ -24,7 +24,7 @@ export default async function TagPage({ params }: Props) {
     loadPublicRecent().catch(() => []),
   ])
   return (
-    <CareerShell left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
+    <CareerShell me={viewer ? { id: 'me', name: viewer.name, image: viewer.image, handle: viewer.handle } : null} title={`#${tag}`} tab="explore" left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
         <header className="cg-panel p-4 sm:p-5">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--primary)] sm:text-xs">My Career</p>
           <h1 style={{ fontSize: 'clamp(1.35rem, 4vw, 1.9rem)', lineHeight: 1.2 }} className="font-black">#{tag}</h1>
