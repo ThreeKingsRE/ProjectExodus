@@ -138,6 +138,9 @@ function Reveal({ slug, ranked, onRetake, demo }: { slug: CommandmentSlug; ranke
           <button type="button" onClick={() => setAll((v) => !v)} className="inline-flex items-center gap-1 text-xs font-semibold underline" aria-expanded={all}>
             {all ? 'Show less' : 'Show all ten'} <ChevronDown className={`h-3.5 w-3.5 transition-transform ${all ? 'rotate-180' : ''}`} aria-hidden />
           </button>
+          {ranked[1] && ranked[1].points === ranked[0].points && (
+            <p className="text-xs">You tied with <strong style={{ color: COMMANDMENTS[ranked[1].slug].colors.from }}>{COMMANDMENTS[ranked[1].slug].name}</strong>. The tie goes to the one you picked as your main answer more often.</p>
+          )}
           <p className="text-[11px] text-[var(--muted-foreground)]">Each bar compares to your top archetype. A close second means you live by both.</p>
         </section>
       )}

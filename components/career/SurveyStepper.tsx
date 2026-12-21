@@ -140,15 +140,17 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
         <div className="h-2 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--foreground)_10%,transparent)]" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Progress">
           <span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${pct}%`, background: accent, boxShadow: `0 0 12px -2px ${accent}` }} />
         </div>
-        <ol className="flex flex-wrap gap-1.5" aria-label="Jump to a question">
+        <ol className="-mx-1 flex flex-wrap" aria-label="Jump to a question">
           {questions.map((_, i) => {
             const reachable = answers[i] !== null || i === firstOpen
             const here = !review && i === index
             return (
               <li key={i}>
                 <button type="button" disabled={!reachable} onClick={() => go(i)} aria-label={`Question ${i + 1}${answers[i] !== null ? ', answered' : ''}`} aria-current={here ? 'step' : undefined}
-                  className="block h-3 w-3 rounded-full transition-transform disabled:opacity-30"
-                  style={{ background: here ? accent : answers[i] !== null ? `color-mix(in srgb, ${accent} 55%, transparent)` : 'color-mix(in srgb, var(--foreground) 18%, transparent)', transform: here ? 'scale(1.35)' : undefined, boxShadow: here ? `0 0 8px ${accent}` : undefined }} />
+                  className="grid place-items-center disabled:opacity-30" style={{ width: 22, height: 22, minHeight: 22, minWidth: 22, padding: 0 }}>
+                  <span className="block rounded-full transition-transform"
+                    style={{ width: 10, height: 10, background: here ? accent : answers[i] !== null ? `color-mix(in srgb, ${accent} 55%, transparent)` : 'color-mix(in srgb, var(--foreground) 22%, transparent)', transform: here ? 'scale(1.4)' : undefined, boxShadow: here ? `0 0 8px ${accent}` : undefined }} />
+                </button>
               </li>
             )
           })}
@@ -165,7 +167,7 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
       {review ? (
         <div key="review" className="cg-slide-next space-y-2">
           <p className="text-sm text-[var(--muted-foreground)]">Check your answers. Tap any of them to change it.</p>
-          <ol className="max-h-[55vh] space-y-1.5 overflow-y-auto pr-1">
+          <ol className="max-h-[48vh] space-y-1.5 overflow-y-auto pr-1">
             {questions.map((qq, i) => (
               <li key={i}>
                 <button type="button" onClick={() => { setBackToReview(true); go(i) }} className="cg-tint flex w-full items-start gap-2.5 rounded-2xl px-3 py-2 text-left text-xs" style={{ '--c': qq.colors?.[answers[i] ?? 0] ?? accent } as React.CSSProperties}>
