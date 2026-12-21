@@ -31,7 +31,7 @@ interface ArchitectureGlobeProps {
   selectedPeriod?: PeriodDefinition | null
   onPointClick?: (point: { region: string; name: string; lat: number; lng: number }) => void
   showArcs?: boolean
-  /** Phones: no pinch zoom; up/down swipes always scroll the page, sideways drags spin the globe */
+  /** Phones: sized for a narrow screen (the touch rule decides between spinning and scrolling) */
   sphereOnly?: boolean
   /** Pixels at the top of the canvas covered by the title (the globe is centred in the free space) */
   insetTop?: number
@@ -255,8 +255,8 @@ function ArchitectureGlobe({
     if (!globeReady || !globe) return
     const controls = globe.controls()
     if (controls) {
-      // Phones: no pinch zoom, so a stray gesture never zooms the globe while someone scrolls
-      controls.enableZoom = !sphereOnly
+      // Zoom in with a pinch (on the globe) or the mouse wheel; zooming out stops at the starting view
+      controls.enableZoom = true
       // OrbitControls sets the canvas to touch-action 'none', which traps page scrolling everywhere.
       // pan-y lets a swipe beside the sphere scroll the page; the touch rule effect holds the page
       // still when the finger starts on the sphere.
@@ -269,6 +269,18 @@ function ArchitectureGlobe({
     }
     lastModeRef.current = sphereOnly
   }, [globeReady, sphereOnly]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Zoom limits: in to just above the ground, out no further than the starting view (where every
+  // arc fits on screen). Follows the starting view when the screen size changes.
+  useEffect(() => {
+    const globe = globeRef.current
+    if (!globeReady || !globe) return
+    const controls = globe.controls?.()
+    if (!controls) return
+    const R = globe.getGlobeRadius?.() ?? 100
+    controls.minDistance = R * 1.15
+    controls.maxDistance = R * (1 + idleAltitude) + 0.5
+  }, [globeReady, idleAltitude])
 
   // Touch rule: a finger that lands on the sphere itself locks the page and only turns the globe,
   // up, down and sideways. A finger that lands anywhere else (beside the sphere, on an arc out in
@@ -322,16 +334,29 @@ function ArchitectureGlobe({
       }
     }
     // Stops the page from scrolling while a finger that started on the sphere moves
+    // Mouse wheel / trackpad: over the globe it zooms; beside the globe, or when already zoomed all
+    // the way out and scrolling further down, it scrolls the page as usual.
+    const onWheel = (e: WheelEvent) => {
+      const camera = globe.camera?.()
+      const atStart = camera && controls.maxDistance && camera.position.length() >= controls.maxDistance - 1
+      if (!onSphere(e.clientX, e.clientY) || (atStart && e.deltaY > 0)) {
+        controls.enableZoom = false
+        requestAnimationFrame(() => { controls.enableZoom = true })
+      }
+    }
+
     const onTouchMove = (e: TouchEvent) => {
       if (locked && e.cancelable) e.preventDefault()
     }
 
     host.addEventListener('pointerdown', onDown, true)
+    host.addEventListener('wheel', onWheel, { capture: true, passive: true })
     window.addEventListener('pointerup', onEnd, true)
     window.addEventListener('pointercancel', onEnd, true)
     canvas.addEventListener('touchmove', onTouchMove, { passive: false })
     return () => {
       host.removeEventListener('pointerdown', onDown, true)
+      host.removeEventListener('wheel', onWheel, true)
       window.removeEventListener('pointerup', onEnd, true)
       window.removeEventListener('pointercancel', onEnd, true)
       canvas.removeEventListener('touchmove', onTouchMove)

@@ -296,7 +296,7 @@ export default function GlobeLanding() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(236,199,124,0.95)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18" />
               </svg>
-              {phone ? 'Drag the globe to spin · swipe beside it to scroll' : 'Drag to spin the globe'}
+              {phone ? 'Drag the globe to spin · swipe beside it to scroll' : 'Drag to spin · scroll on the globe to zoom'}
             </div>
           </div>
         )}
