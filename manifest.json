@@ -1,0 +1,2205 @@
+{
+  "site": "https://www.projxodus.com",
+  "pages": {
+    "/": {
+      "path": "/",
+      "file": "shots/home.jpg",
+      "capturedAt": "2026-12-21T23:36:35.791Z"
+    },
+    "/about": {
+      "path": "/about",
+      "file": "shots/about.jpg",
+      "capturedAt": "2026-12-21T23:36:39.406Z"
+    },
+    "/community": {
+      "path": "/community",
+      "file": "shots/community.jpg",
+      "capturedAt": "2026-12-21T23:36:45.106Z"
+    },
+    "/community/projects": {
+      "path": "/community/projects",
+      "file": "shots/community__projects.jpg",
+      "capturedAt": "2026-12-21T23:36:49.157Z"
+    },
+    "/community/discussions": {
+      "path": "/community/discussions",
+      "file": "shots/community__discussions.jpg",
+      "capturedAt": "2026-12-21T23:36:52.489Z"
+    },
+    "/fishbowl": {
+      "path": "/fishbowl",
+      "file": "shots/fishbowl.jpg",
+      "capturedAt": "2026-12-21T23:36:55.856Z"
+    },
+    "/learn": {
+      "path": "/learn",
+      "file": "shots/learn.jpg",
+      "capturedAt": "2026-12-21T23:36:59.386Z"
+    },
+    "/learn/guide": {
+      "path": "/learn/guide",
+      "file": "shots/learn__guide.jpg",
+      "capturedAt": "2026-12-21T23:37:02.754Z"
+    },
+    "/articles": {
+      "path": "/articles",
+      "file": "shots/articles.jpg",
+      "capturedAt": "2026-12-21T23:37:06.745Z"
+    },
+    "/meetings": {
+      "path": "/meetings",
+      "file": "shots/meetings.jpg",
+      "capturedAt": "2026-12-21T23:37:10.656Z"
+    },
+    "/meetings/browse": {
+      "path": "/meetings/browse",
+      "file": "shots/meetings__browse.jpg",
+      "capturedAt": "2026-12-21T23:37:14.105Z"
+    },
+    "/exodology": {
+      "path": "/exodology",
+      "file": "shots/exodology.jpg",
+      "capturedAt": "2026-12-21T23:37:18.047Z"
+    },
+    "/architecture": {
+      "path": "/architecture",
+      "file": "shots/architecture.jpg",
+      "capturedAt": "2026-12-21T23:37:36.539Z"
+    },
+    "/events": {
+      "path": "/events",
+      "file": "shots/events.jpg",
+      "capturedAt": "2026-12-21T23:37:40.537Z"
+    },
+    "/explore": {
+      "path": "/explore",
+      "file": "shots/explore.jpg",
+      "capturedAt": "2026-12-21T23:37:43.853Z"
+    },
+    "/resources": {
+      "path": "/resources",
+      "file": "shots/resources.jpg",
+      "capturedAt": "2026-12-21T23:37:47.388Z"
+    },
+    "/careers": {
+      "path": "/careers",
+      "file": "shots/careers.jpg",
+      "capturedAt": "2026-12-21T23:37:50.973Z"
+    },
+    "/press": {
+      "path": "/press",
+      "file": "shots/press.jpg",
+      "capturedAt": "2026-12-21T23:37:54.254Z"
+    },
+    "/support": {
+      "path": "/support",
+      "file": "shots/support.jpg",
+      "capturedAt": "2026-12-21T23:37:57.587Z"
+    },
+    "/contact": {
+      "path": "/contact",
+      "file": "shots/contact.jpg",
+      "capturedAt": "2026-12-21T23:38:00.887Z"
+    },
+    "/faq": {
+      "path": "/faq",
+      "file": "shots/faq.jpg",
+      "capturedAt": "2026-12-21T23:38:04.703Z"
+    },
+    "/privacy": {
+      "path": "/privacy",
+      "file": "shots/privacy.jpg",
+      "capturedAt": "2026-12-21T23:38:08.121Z"
+    },
+    "/terms": {
+      "path": "/terms",
+      "file": "shots/terms.jpg",
+      "capturedAt": "2026-12-21T23:38:11.471Z"
+    },
+    "/cookies": {
+      "path": "/cookies",
+      "file": "shots/cookies.jpg",
+      "capturedAt": "2026-12-21T23:38:14.819Z"
+    },
+    "/accessibility": {
+      "path": "/accessibility",
+      "file": "shots/accessibility.jpg",
+      "capturedAt": "2026-12-21T23:38:18.155Z"
+    },
+    "/tools/carbon-calculator": {
+      "path": "/tools/carbon-calculator",
+      "file": "shots/tools__carbon-calculator.jpg",
+      "capturedAt": "2026-12-21T23:38:21.436Z"
+    },
+    "/tools/water-calculator": {
+      "path": "/tools/water-calculator",
+      "file": "shots/tools__water-calculator.jpg",
+      "capturedAt": "2026-12-21T23:38:24.788Z"
+    },
+    "/articles/urban-agriculture-organoponicos-havana-cuba-1764785869898": {
+      "path": "/articles/urban-agriculture-organoponicos-havana-cuba-1764785869898",
+      "file": "shots/articles__urban-agriculture-organoponicos-havana-cuba-1764785869898.jpg",
+      "capturedAt": "2026-12-21T23:38:29.370Z"
+    },
+    "/articles/bedzed-ecovillage-a-sustainability-and-resilience-case-study-1770789938844": {
+      "path": "/articles/bedzed-ecovillage-a-sustainability-and-resilience-case-study-1770789938844",
+      "file": "shots/articles__bedzed-ecovillage-a-sustainability-and-resilience-case-study-1770789938844.jpg",
+      "capturedAt": "2026-12-21T23:38:32.805Z"
+    },
+    "/articles/built-before-proven-mathematics-as-discovered-through-architecture-1778629514971": {
+      "path": "/articles/built-before-proven-mathematics-as-discovered-through-architecture-1778629514971",
+      "file": "shots/articles__built-before-proven-mathematics-as-discovered-through-architecture-1778629514971.jpg",
+      "capturedAt": "2026-12-21T23:38:36.288Z"
+    },
+    "/articles/microdosing-sustainability-a-cph-2025-case-study-1770790188050": {
+      "path": "/articles/microdosing-sustainability-a-cph-2025-case-study-1770790188050",
+      "file": "shots/articles__microdosing-sustainability-a-cph-2025-case-study-1770790188050.jpg",
+      "capturedAt": "2026-12-21T23:38:39.885Z"
+    },
+    "/articles/built-before-proven-mathematics-as-discovered-through-architecture-1778639928886": {
+      "path": "/articles/built-before-proven-mathematics-as-discovered-through-architecture-1778639928886",
+      "file": "shots/articles__built-before-proven-mathematics-as-discovered-through-architecture-1778639928886.jpg",
+      "capturedAt": "2026-12-21T23:38:43.252Z"
+    },
+    "/articles/solar-power-beginners-guide": {
+      "path": "/articles/solar-power-beginners-guide",
+      "file": "shots/articles__solar-power-beginners-guide.jpg",
+      "capturedAt": "2026-12-21T23:38:46.668Z"
+    },
+    "/community/projects/riverknoll-renewal": {
+      "path": "/community/projects/riverknoll-renewal",
+      "file": "shots/community__projects__riverknoll-renewal.jpg",
+      "capturedAt": "2026-12-21T23:38:59.809Z"
+    },
+    "/community/projects/community-garden-mqzg9dd1": {
+      "path": "/community/projects/community-garden-mqzg9dd1",
+      "file": "shots/community__projects__community-garden-mqzg9dd1.jpg",
+      "capturedAt": "2026-12-21T23:39:12.869Z"
+    },
+    "/community/projects/sustainable-modern-residential-construction-midii4pm": {
+      "path": "/community/projects/sustainable-modern-residential-construction-midii4pm",
+      "file": "shots/community__projects__sustainable-modern-residential-construction-midii4pm.jpg",
+      "capturedAt": "2026-12-21T23:39:25.653Z"
+    },
+    "/learn/paths/beginner": {
+      "path": "/learn/paths/beginner",
+      "file": "shots/learn__paths__beginner.jpg",
+      "capturedAt": "2026-12-21T23:39:29.607Z"
+    },
+    "/learn/paths/intermediate": {
+      "path": "/learn/paths/intermediate",
+      "file": "shots/learn__paths__intermediate.jpg",
+      "capturedAt": "2026-12-21T23:39:33.039Z"
+    },
+    "/learn/paths/advanced": {
+      "path": "/learn/paths/advanced",
+      "file": "shots/learn__paths__advanced.jpg",
+      "capturedAt": "2026-12-21T23:39:36.472Z"
+    },
+    "/meetings/united-states": {
+      "path": "/meetings/united-states",
+      "file": "shots/meetings__united-states.jpg",
+      "capturedAt": "2026-12-21T23:39:39.785Z"
+    },
+    "/meetings/alabama": {
+      "path": "/meetings/alabama",
+      "file": "shots/meetings__alabama.jpg",
+      "capturedAt": "2026-12-21T23:39:43.300Z"
+    },
+    "/meetings/alaska": {
+      "path": "/meetings/alaska",
+      "file": "shots/meetings__alaska.jpg",
+      "capturedAt": "2026-12-21T23:39:46.650Z"
+    },
+    "/meetings/american-samoa": {
+      "path": "/meetings/american-samoa",
+      "file": "shots/meetings__american-samoa.jpg",
+      "capturedAt": "2026-12-21T23:39:49.999Z"
+    },
+    "/meetings/arizona": {
+      "path": "/meetings/arizona",
+      "file": "shots/meetings__arizona.jpg",
+      "capturedAt": "2026-12-21T23:39:53.448Z"
+    },
+    "/meetings/arkansas": {
+      "path": "/meetings/arkansas",
+      "file": "shots/meetings__arkansas.jpg",
+      "capturedAt": "2026-12-21T23:39:56.866Z"
+    },
+    "/meetings/california": {
+      "path": "/meetings/california",
+      "file": "shots/meetings__california.jpg",
+      "capturedAt": "2026-12-21T23:40:00.500Z"
+    },
+    "/meetings/colorado": {
+      "path": "/meetings/colorado",
+      "file": "shots/meetings__colorado.jpg",
+      "capturedAt": "2026-12-21T23:40:03.900Z"
+    },
+    "/meetings/commonwealth-of-the-northern-mariana-islands": {
+      "path": "/meetings/commonwealth-of-the-northern-mariana-islands",
+      "file": "shots/meetings__commonwealth-of-the-northern-mariana-islands.jpg",
+      "capturedAt": "2026-12-21T23:40:07.249Z"
+    },
+    "/meetings/connecticut": {
+      "path": "/meetings/connecticut",
+      "file": "shots/meetings__connecticut.jpg",
+      "capturedAt": "2026-12-21T23:40:10.648Z"
+    },
+    "/meetings/delaware": {
+      "path": "/meetings/delaware",
+      "file": "shots/meetings__delaware.jpg",
+      "capturedAt": "2026-12-21T23:40:13.998Z"
+    },
+    "/meetings/district-of-columbia": {
+      "path": "/meetings/district-of-columbia",
+      "file": "shots/meetings__district-of-columbia.jpg",
+      "capturedAt": "2026-12-21T23:40:17.348Z"
+    },
+    "/meetings/florida": {
+      "path": "/meetings/florida",
+      "file": "shots/meetings__florida.jpg",
+      "capturedAt": "2026-12-21T23:40:20.682Z"
+    },
+    "/meetings/georgia": {
+      "path": "/meetings/georgia",
+      "file": "shots/meetings__georgia.jpg",
+      "capturedAt": "2026-12-21T23:40:24.183Z"
+    },
+    "/meetings/guam": {
+      "path": "/meetings/guam",
+      "file": "shots/meetings__guam.jpg",
+      "capturedAt": "2026-12-21T23:40:27.531Z"
+    },
+    "/meetings/hawaii": {
+      "path": "/meetings/hawaii",
+      "file": "shots/meetings__hawaii.jpg",
+      "capturedAt": "2026-12-21T23:40:30.865Z"
+    },
+    "/meetings/idaho": {
+      "path": "/meetings/idaho",
+      "file": "shots/meetings__idaho.jpg",
+      "capturedAt": "2026-12-21T23:40:34.196Z"
+    },
+    "/meetings/illinois": {
+      "path": "/meetings/illinois",
+      "file": "shots/meetings__illinois.jpg",
+      "capturedAt": "2026-12-21T23:40:37.565Z"
+    },
+    "/meetings/indiana": {
+      "path": "/meetings/indiana",
+      "file": "shots/meetings__indiana.jpg",
+      "capturedAt": "2026-12-21T23:40:40.931Z"
+    },
+    "/meetings/iowa": {
+      "path": "/meetings/iowa",
+      "file": "shots/meetings__iowa.jpg",
+      "capturedAt": "2026-12-21T23:40:44.298Z"
+    },
+    "/meetings/kansas": {
+      "path": "/meetings/kansas",
+      "file": "shots/meetings__kansas.jpg",
+      "capturedAt": "2026-12-21T23:40:47.648Z"
+    },
+    "/meetings/kentucky": {
+      "path": "/meetings/kentucky",
+      "file": "shots/meetings__kentucky.jpg",
+      "capturedAt": "2026-12-21T23:40:51.014Z"
+    },
+    "/meetings/louisiana": {
+      "path": "/meetings/louisiana",
+      "file": "shots/meetings__louisiana.jpg",
+      "capturedAt": "2026-12-21T23:40:54.365Z"
+    },
+    "/meetings/maine": {
+      "path": "/meetings/maine",
+      "file": "shots/meetings__maine.jpg",
+      "capturedAt": "2026-12-21T23:40:57.729Z"
+    },
+    "/meetings/maryland": {
+      "path": "/meetings/maryland",
+      "file": "shots/meetings__maryland.jpg",
+      "capturedAt": "2026-12-21T23:41:01.080Z"
+    },
+    "/meetings/massachusetts": {
+      "path": "/meetings/massachusetts",
+      "file": "shots/meetings__massachusetts.jpg",
+      "capturedAt": "2026-12-21T23:41:04.353Z"
+    },
+    "/meetings/michigan": {
+      "path": "/meetings/michigan",
+      "file": "shots/meetings__michigan.jpg",
+      "capturedAt": "2026-12-21T23:41:07.712Z"
+    },
+    "/meetings/minnesota": {
+      "path": "/meetings/minnesota",
+      "file": "shots/meetings__minnesota.jpg",
+      "capturedAt": "2026-12-21T23:41:11.080Z"
+    },
+    "/meetings/mississippi": {
+      "path": "/meetings/mississippi",
+      "file": "shots/meetings__mississippi.jpg",
+      "capturedAt": "2026-12-21T23:41:14.481Z"
+    },
+    "/meetings/missouri": {
+      "path": "/meetings/missouri",
+      "file": "shots/meetings__missouri.jpg",
+      "capturedAt": "2026-12-21T23:41:17.862Z"
+    },
+    "/meetings/montana": {
+      "path": "/meetings/montana",
+      "file": "shots/meetings__montana.jpg",
+      "capturedAt": "2026-12-21T23:41:21.194Z"
+    },
+    "/meetings/nebraska": {
+      "path": "/meetings/nebraska",
+      "file": "shots/meetings__nebraska.jpg",
+      "capturedAt": "2026-12-21T23:41:24.546Z"
+    },
+    "/meetings/nevada": {
+      "path": "/meetings/nevada",
+      "file": "shots/meetings__nevada.jpg",
+      "capturedAt": "2026-12-21T23:41:27.861Z"
+    },
+    "/meetings/new-hampshire": {
+      "path": "/meetings/new-hampshire",
+      "file": "shots/meetings__new-hampshire.jpg",
+      "capturedAt": "2026-12-21T23:41:31.163Z"
+    },
+    "/meetings/new-jersey": {
+      "path": "/meetings/new-jersey",
+      "file": "shots/meetings__new-jersey.jpg",
+      "capturedAt": "2026-12-21T23:41:34.462Z"
+    },
+    "/meetings/new-mexico": {
+      "path": "/meetings/new-mexico",
+      "file": "shots/meetings__new-mexico.jpg",
+      "capturedAt": "2026-12-21T23:41:37.829Z"
+    },
+    "/meetings/new-york": {
+      "path": "/meetings/new-york",
+      "file": "shots/meetings__new-york.jpg",
+      "capturedAt": "2026-12-21T23:41:41.193Z"
+    },
+    "/meetings/north-carolina": {
+      "path": "/meetings/north-carolina",
+      "file": "shots/meetings__north-carolina.jpg",
+      "capturedAt": "2026-12-21T23:41:44.663Z"
+    },
+    "/meetings/north-dakota": {
+      "path": "/meetings/north-dakota",
+      "file": "shots/meetings__north-dakota.jpg",
+      "capturedAt": "2026-12-21T23:41:48.081Z"
+    },
+    "/meetings/ohio": {
+      "path": "/meetings/ohio",
+      "file": "shots/meetings__ohio.jpg",
+      "capturedAt": "2026-12-21T23:41:51.510Z"
+    },
+    "/meetings/oklahoma": {
+      "path": "/meetings/oklahoma",
+      "file": "shots/meetings__oklahoma.jpg",
+      "capturedAt": "2026-12-21T23:41:54.826Z"
+    },
+    "/meetings/oregon": {
+      "path": "/meetings/oregon",
+      "file": "shots/meetings__oregon.jpg",
+      "capturedAt": "2026-12-21T23:41:58.177Z"
+    },
+    "/meetings/pennsylvania": {
+      "path": "/meetings/pennsylvania",
+      "file": "shots/meetings__pennsylvania.jpg",
+      "capturedAt": "2026-12-21T23:42:01.544Z"
+    },
+    "/meetings/puerto-rico": {
+      "path": "/meetings/puerto-rico",
+      "file": "shots/meetings__puerto-rico.jpg",
+      "capturedAt": "2026-12-21T23:42:04.860Z"
+    },
+    "/meetings/rhode-island": {
+      "path": "/meetings/rhode-island",
+      "file": "shots/meetings__rhode-island.jpg",
+      "capturedAt": "2026-12-21T23:42:08.229Z"
+    },
+    "/meetings/south-carolina": {
+      "path": "/meetings/south-carolina",
+      "file": "shots/meetings__south-carolina.jpg",
+      "capturedAt": "2026-12-21T23:42:11.560Z"
+    },
+    "/meetings/south-dakota": {
+      "path": "/meetings/south-dakota",
+      "file": "shots/meetings__south-dakota.jpg",
+      "capturedAt": "2026-12-21T23:42:14.879Z"
+    },
+    "/meetings/tennessee": {
+      "path": "/meetings/tennessee",
+      "file": "shots/meetings__tennessee.jpg",
+      "capturedAt": "2026-12-21T23:42:18.260Z"
+    },
+    "/meetings/texas": {
+      "path": "/meetings/texas",
+      "file": "shots/meetings__texas.jpg",
+      "capturedAt": "2026-12-21T23:42:21.645Z"
+    },
+    "/meetings/u-s-minor-outlying-islands": {
+      "path": "/meetings/u-s-minor-outlying-islands",
+      "file": "shots/meetings__u-s-minor-outlying-islands.jpg",
+      "capturedAt": "2026-12-21T23:42:24.992Z"
+    },
+    "/meetings/united-states-virgin-islands": {
+      "path": "/meetings/united-states-virgin-islands",
+      "file": "shots/meetings__united-states-virgin-islands.jpg",
+      "capturedAt": "2026-12-21T23:42:28.327Z"
+    },
+    "/meetings/utah": {
+      "path": "/meetings/utah",
+      "file": "shots/meetings__utah.jpg",
+      "capturedAt": "2026-12-21T23:42:31.757Z"
+    },
+    "/meetings/vermont": {
+      "path": "/meetings/vermont",
+      "file": "shots/meetings__vermont.jpg",
+      "capturedAt": "2026-12-21T23:42:35.093Z"
+    },
+    "/meetings/virginia": {
+      "path": "/meetings/virginia",
+      "file": "shots/meetings__virginia.jpg",
+      "capturedAt": "2026-12-21T23:42:38.443Z"
+    },
+    "/meetings/washington": {
+      "path": "/meetings/washington",
+      "file": "shots/meetings__washington.jpg",
+      "capturedAt": "2026-12-21T23:42:41.759Z"
+    },
+    "/meetings/west-virginia": {
+      "path": "/meetings/west-virginia",
+      "file": "shots/meetings__west-virginia.jpg",
+      "capturedAt": "2026-12-21T23:42:45.159Z"
+    },
+    "/meetings/wisconsin": {
+      "path": "/meetings/wisconsin",
+      "file": "shots/meetings__wisconsin.jpg",
+      "capturedAt": "2026-12-21T23:42:48.509Z"
+    },
+    "/meetings/wyoming": {
+      "path": "/meetings/wyoming",
+      "file": "shots/meetings__wyoming.jpg",
+      "capturedAt": "2026-12-21T23:42:51.827Z"
+    },
+    "/exodology/start": {
+      "path": "/exodology/start",
+      "file": "shots/exodology__start.jpg",
+      "capturedAt": "2026-12-21T23:42:55.895Z"
+    },
+    "/learn/topics/green-building": {
+      "path": "/learn/topics/green-building",
+      "file": "shots/learn__topics__green-building.jpg",
+      "capturedAt": "2026-12-21T23:43:00.028Z"
+    },
+    "/architecture/play": {
+      "path": "/architecture/play",
+      "file": "shots/architecture__play.jpg",
+      "capturedAt": "2026-12-21T23:43:03.508Z"
+    },
+    "/architecture/explore": {
+      "path": "/architecture/explore",
+      "file": "shots/architecture__explore.jpg",
+      "capturedAt": "2026-12-21T23:43:07.613Z"
+    },
+    "/architecture/play/flashcard": {
+      "path": "/architecture/play/flashcard",
+      "file": "shots/architecture__play__flashcard.jpg",
+      "capturedAt": "2026-12-21T23:43:10.975Z"
+    },
+    "/architecture/dashboard": {
+      "path": "/architecture/dashboard",
+      "file": "shots/architecture__dashboard.jpg",
+      "capturedAt": "2026-12-21T23:43:14.273Z"
+    },
+    "/architecture/structural": {
+      "path": "/architecture/structural",
+      "file": "shots/architecture__structural.jpg",
+      "capturedAt": "2026-12-21T23:43:17.610Z"
+    },
+    "/architecture/play/diagram": {
+      "path": "/architecture/play/diagram",
+      "file": "shots/architecture__play__diagram.jpg",
+      "capturedAt": "2026-12-21T23:43:20.905Z"
+    },
+    "/architecture/play/confusion": {
+      "path": "/architecture/play/confusion",
+      "file": "shots/architecture__play__confusion.jpg",
+      "capturedAt": "2026-12-21T23:43:24.300Z"
+    },
+    "/architecture/spotted": {
+      "path": "/architecture/spotted",
+      "file": "shots/architecture__spotted.jpg",
+      "capturedAt": "2026-12-21T23:43:27.605Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v31": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v31",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v31.jpg",
+      "capturedAt": "2026-12-21T23:43:32.775Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v25": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v25",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v25.jpg",
+      "capturedAt": "2026-12-21T23:43:36.326Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/riverknoll-2031-444-744-keep-open": {
+      "path": "/community/projects/riverknoll-renewal/preview/riverknoll-2031-444-744-keep-open",
+      "file": "shots/community__projects__riverknoll-renewal__preview__riverknoll-2031-444-744-keep-open.jpg",
+      "capturedAt": "2026-12-21T23:43:39.826Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v30": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v30",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v30.jpg",
+      "capturedAt": "2026-12-21T23:43:43.309Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v29": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v29",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v29.jpg",
+      "capturedAt": "2026-12-21T23:43:46.958Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v28": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v28",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v28.jpg",
+      "capturedAt": "2026-12-21T23:43:50.626Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v27": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v27",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v27.jpg",
+      "capturedAt": "2026-12-21T23:43:54.424Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v26": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v26",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v26.jpg",
+      "capturedAt": "2026-12-21T23:43:58.207Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v25": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v25",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v25.jpg",
+      "capturedAt": "2026-12-21T23:44:01.625Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v24": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v24",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v24.jpg",
+      "capturedAt": "2026-12-21T23:44:05.175Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v23": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v23",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v23.jpg",
+      "capturedAt": "2026-12-21T23:44:08.657Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v22": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v22",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v22.jpg",
+      "capturedAt": "2026-12-21T23:44:12.156Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v21": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v21",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v21.jpg",
+      "capturedAt": "2026-12-21T23:44:15.573Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v20": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v20",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v20.jpg",
+      "capturedAt": "2026-12-21T23:44:19.025Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/pitch-v19": {
+      "path": "/community/projects/riverknoll-renewal/preview/pitch-v19",
+      "file": "shots/community__projects__riverknoll-renewal__preview__pitch-v19.jpg",
+      "capturedAt": "2026-12-21T23:44:22.456Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.5": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.5",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.5.jpg",
+      "capturedAt": "2026-12-21T23:44:25.875Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.4": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.4",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.4.jpg",
+      "capturedAt": "2026-12-21T23:44:29.373Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.3": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.3",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.3.jpg",
+      "capturedAt": "2026-12-21T23:44:32.840Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.2": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.2",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.2.jpg",
+      "capturedAt": "2026-12-21T23:44:36.307Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.2-wood-frame": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.2-wood-frame",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.2-wood-frame.jpg",
+      "capturedAt": "2026-12-21T23:44:39.728Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.1": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.1.jpg",
+      "capturedAt": "2026-12-21T23:44:43.189Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24.1-wood-frame": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24.1-wood-frame",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.1-wood-frame.jpg",
+      "capturedAt": "2026-12-21T23:44:46.622Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v24": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v24",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v24.jpg",
+      "capturedAt": "2026-12-21T23:44:50.090Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v23": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v23",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v23.jpg",
+      "capturedAt": "2026-12-21T23:44:53.557Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v22": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v22",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v22.jpg",
+      "capturedAt": "2026-12-21T23:44:57.005Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v21.1": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v21.1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v21.1.jpg",
+      "capturedAt": "2026-12-21T23:45:00.507Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v21": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v21",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v21.jpg",
+      "capturedAt": "2026-12-21T23:45:03.942Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v20.1": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v20.1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v20.1.jpg",
+      "capturedAt": "2026-12-21T23:45:07.423Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v20": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v20",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v20.jpg",
+      "capturedAt": "2026-12-21T23:45:10.876Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v19": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v19",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v19.jpg",
+      "capturedAt": "2026-12-21T23:45:14.338Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v18": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v18",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v18.jpg",
+      "capturedAt": "2026-12-21T23:45:17.905Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v17": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v17",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v17.jpg",
+      "capturedAt": "2026-12-21T23:45:21.406Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v16": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v16",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v16.jpg",
+      "capturedAt": "2026-12-21T23:45:24.842Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v15": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v15",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v15.jpg",
+      "capturedAt": "2026-12-21T23:45:28.321Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v14": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v14",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v14.jpg",
+      "capturedAt": "2026-12-21T23:45:31.805Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v13": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v13",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v13.jpg",
+      "capturedAt": "2026-12-21T23:45:35.292Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v12": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v12",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v12.jpg",
+      "capturedAt": "2026-12-21T23:45:38.703Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-v11": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-v11",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-v11.jpg",
+      "capturedAt": "2026-12-21T23:45:42.120Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/material-list-v2": {
+      "path": "/community/projects/riverknoll-renewal/preview/material-list-v2",
+      "file": "shots/community__projects__riverknoll-renewal__preview__material-list-v2.jpg",
+      "capturedAt": "2026-12-21T23:45:45.721Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/material-list-v1": {
+      "path": "/community/projects/riverknoll-renewal/preview/material-list-v1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__material-list-v1.jpg",
+      "capturedAt": "2026-12-21T23:45:49.186Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-study-v24.5": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-study-v24.5",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-study-v24.5.jpg",
+      "capturedAt": "2026-12-21T23:45:52.652Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-study-v24.4": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-study-v24.4",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-study-v24.4.jpg",
+      "capturedAt": "2026-12-21T23:45:56.034Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/feasibility-study-v16": {
+      "path": "/community/projects/riverknoll-renewal/preview/feasibility-study-v16",
+      "file": "shots/community__projects__riverknoll-renewal__preview__feasibility-study-v16.jpg",
+      "capturedAt": "2026-12-21T23:45:59.419Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/options-compared": {
+      "path": "/community/projects/riverknoll-renewal/preview/options-compared",
+      "file": "shots/community__projects__riverknoll-renewal__preview__options-compared.jpg",
+      "capturedAt": "2026-12-21T23:46:02.835Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/version-history": {
+      "path": "/community/projects/riverknoll-renewal/preview/version-history",
+      "file": "shots/community__projects__riverknoll-renewal__preview__version-history.jpg",
+      "capturedAt": "2026-12-21T23:46:06.302Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/research-library": {
+      "path": "/community/projects/riverknoll-renewal/preview/research-library",
+      "file": "shots/community__projects__riverknoll-renewal__preview__research-library.jpg",
+      "capturedAt": "2026-12-21T23:46:09.717Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/wall-comparison-v1": {
+      "path": "/community/projects/riverknoll-renewal/preview/wall-comparison-v1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__wall-comparison-v1.jpg",
+      "capturedAt": "2026-12-21T23:46:13.502Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/wall-lifecycle-v2": {
+      "path": "/community/projects/riverknoll-renewal/preview/wall-lifecycle-v2",
+      "file": "shots/community__projects__riverknoll-renewal__preview__wall-lifecycle-v2.jpg",
+      "capturedAt": "2026-12-21T23:46:17.019Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/wall-lifecycle-v1": {
+      "path": "/community/projects/riverknoll-renewal/preview/wall-lifecycle-v1",
+      "file": "shots/community__projects__riverknoll-renewal__preview__wall-lifecycle-v1.jpg",
+      "capturedAt": "2026-12-21T23:46:20.618Z"
+    },
+    "/community/projects/riverknoll-renewal/preview/architecture-v10": {
+      "path": "/community/projects/riverknoll-renewal/preview/architecture-v10",
+      "file": "shots/community__projects__riverknoll-renewal__preview__architecture-v10.jpg",
+      "capturedAt": "2026-12-21T23:46:24.033Z"
+    },
+    "/learn/modules/carbon-footprint": {
+      "path": "/learn/modules/carbon-footprint",
+      "file": "shots/learn__modules__carbon-footprint.jpg",
+      "capturedAt": "2026-12-21T23:46:27.349Z"
+    },
+    "/learn/modules/water-conservation": {
+      "path": "/learn/modules/water-conservation",
+      "file": "shots/learn__modules__water-conservation.jpg",
+      "capturedAt": "2026-12-21T23:46:30.682Z"
+    },
+    "/learn/modules/solar-energy": {
+      "path": "/learn/modules/solar-energy",
+      "file": "shots/learn__modules__solar-energy.jpg",
+      "capturedAt": "2026-12-21T23:46:34.030Z"
+    },
+    "/learn/modules/composting": {
+      "path": "/learn/modules/composting",
+      "file": "shots/learn__modules__composting.jpg",
+      "capturedAt": "2026-12-21T23:46:37.330Z"
+    },
+    "/learn/modules/regenerative-agriculture": {
+      "path": "/learn/modules/regenerative-agriculture",
+      "file": "shots/learn__modules__regenerative-agriculture.jpg",
+      "capturedAt": "2026-12-21T23:46:40.617Z"
+    },
+    "/learn/modules/sustainable-wardrobe": {
+      "path": "/learn/modules/sustainable-wardrobe",
+      "file": "shots/learn__modules__sustainable-wardrobe.jpg",
+      "capturedAt": "2026-12-21T23:46:43.982Z"
+    },
+    "/meetings/al-baldwin-county": {
+      "path": "/meetings/al-baldwin-county",
+      "file": "shots/meetings__al-baldwin-county.jpg",
+      "capturedAt": "2026-12-21T23:46:47.666Z"
+    },
+    "/meetings/al-limestone-county": {
+      "path": "/meetings/al-limestone-county",
+      "file": "shots/meetings__al-limestone-county.jpg",
+      "capturedAt": "2026-12-21T23:46:51.117Z"
+    },
+    "/meetings/az-maricopa-county": {
+      "path": "/meetings/az-maricopa-county",
+      "file": "shots/meetings__az-maricopa-county.jpg",
+      "capturedAt": "2026-12-21T23:46:54.448Z"
+    },
+    "/meetings/az-yuma-county": {
+      "path": "/meetings/az-yuma-county",
+      "file": "shots/meetings__az-yuma-county.jpg",
+      "capturedAt": "2026-12-21T23:46:58.000Z"
+    },
+    "/meetings/ca-alameda-county": {
+      "path": "/meetings/ca-alameda-county",
+      "file": "shots/meetings__ca-alameda-county.jpg",
+      "capturedAt": "2026-12-21T23:47:01.367Z"
+    },
+    "/meetings/ca-los-angeles-county": {
+      "path": "/meetings/ca-los-angeles-county",
+      "file": "shots/meetings__ca-los-angeles-county.jpg",
+      "capturedAt": "2026-12-21T23:47:04.788Z"
+    },
+    "/meetings/ca-merced-county": {
+      "path": "/meetings/ca-merced-county",
+      "file": "shots/meetings__ca-merced-county.jpg",
+      "capturedAt": "2026-12-21T23:47:08.081Z"
+    },
+    "/meetings/ca-monterey-county": {
+      "path": "/meetings/ca-monterey-county",
+      "file": "shots/meetings__ca-monterey-county.jpg",
+      "capturedAt": "2026-12-21T23:47:11.415Z"
+    },
+    "/meetings/ca-napa-county": {
+      "path": "/meetings/ca-napa-county",
+      "file": "shots/meetings__ca-napa-county.jpg",
+      "capturedAt": "2026-12-21T23:47:14.847Z"
+    },
+    "/meetings/ca-orange-county": {
+      "path": "/meetings/ca-orange-county",
+      "file": "shots/meetings__ca-orange-county.jpg",
+      "capturedAt": "2026-12-21T23:47:18.250Z"
+    },
+    "/meetings/ca-placer-county": {
+      "path": "/meetings/ca-placer-county",
+      "file": "shots/meetings__ca-placer-county.jpg",
+      "capturedAt": "2026-12-21T23:47:21.587Z"
+    },
+    "/meetings/ca-riverside-county": {
+      "path": "/meetings/ca-riverside-county",
+      "file": "shots/meetings__ca-riverside-county.jpg",
+      "capturedAt": "2026-12-21T23:47:24.916Z"
+    },
+    "/meetings/ca-sacramento-county": {
+      "path": "/meetings/ca-sacramento-county",
+      "file": "shots/meetings__ca-sacramento-county.jpg",
+      "capturedAt": "2026-12-21T23:47:28.265Z"
+    },
+    "/meetings/ca-san-bernardino-county": {
+      "path": "/meetings/ca-san-bernardino-county",
+      "file": "shots/meetings__ca-san-bernardino-county.jpg",
+      "capturedAt": "2026-12-21T23:47:31.580Z"
+    },
+    "/meetings/ca-san-joaquin-county": {
+      "path": "/meetings/ca-san-joaquin-county",
+      "file": "shots/meetings__ca-san-joaquin-county.jpg",
+      "capturedAt": "2026-12-21T23:47:34.898Z"
+    },
+    "/meetings/ca-san-mateo-county": {
+      "path": "/meetings/ca-san-mateo-county",
+      "file": "shots/meetings__ca-san-mateo-county.jpg",
+      "capturedAt": "2026-12-21T23:47:38.446Z"
+    },
+    "/meetings/ca-santa-barbara-county": {
+      "path": "/meetings/ca-santa-barbara-county",
+      "file": "shots/meetings__ca-santa-barbara-county.jpg",
+      "capturedAt": "2026-12-21T23:47:41.781Z"
+    },
+    "/meetings/ca-santa-clara-county": {
+      "path": "/meetings/ca-santa-clara-county",
+      "file": "shots/meetings__ca-santa-clara-county.jpg",
+      "capturedAt": "2026-12-21T23:47:45.098Z"
+    },
+    "/meetings/ca-sonoma-county": {
+      "path": "/meetings/ca-sonoma-county",
+      "file": "shots/meetings__ca-sonoma-county.jpg",
+      "capturedAt": "2026-12-21T23:47:48.414Z"
+    },
+    "/meetings/ca-tehama-county": {
+      "path": "/meetings/ca-tehama-county",
+      "file": "shots/meetings__ca-tehama-county.jpg",
+      "capturedAt": "2026-12-21T23:47:51.796Z"
+    },
+    "/meetings/co-adams-county": {
+      "path": "/meetings/co-adams-county",
+      "file": "shots/meetings__co-adams-county.jpg",
+      "capturedAt": "2026-12-21T23:47:55.180Z"
+    },
+    "/meetings/co-douglas-county": {
+      "path": "/meetings/co-douglas-county",
+      "file": "shots/meetings__co-douglas-county.jpg",
+      "capturedAt": "2026-12-21T23:47:58.664Z"
+    },
+    "/meetings/co-el-paso-county": {
+      "path": "/meetings/co-el-paso-county",
+      "file": "shots/meetings__co-el-paso-county.jpg",
+      "capturedAt": "2026-12-21T23:48:02.080Z"
+    },
+    "/meetings/co-jackson-county": {
+      "path": "/meetings/co-jackson-county",
+      "file": "shots/meetings__co-jackson-county.jpg",
+      "capturedAt": "2026-12-21T23:48:06.098Z"
+    },
+    "/meetings/fl-brevard-county": {
+      "path": "/meetings/fl-brevard-county",
+      "file": "shots/meetings__fl-brevard-county.jpg",
+      "capturedAt": "2026-12-21T23:48:09.480Z"
+    },
+    "/meetings/fl-broward-county": {
+      "path": "/meetings/fl-broward-county",
+      "file": "shots/meetings__fl-broward-county.jpg",
+      "capturedAt": "2026-12-21T23:48:12.811Z"
+    },
+    "/meetings/fl-charlotte-county": {
+      "path": "/meetings/fl-charlotte-county",
+      "file": "shots/meetings__fl-charlotte-county.jpg",
+      "capturedAt": "2026-12-21T23:48:16.195Z"
+    },
+    "/meetings/fl-hernando-county": {
+      "path": "/meetings/fl-hernando-county",
+      "file": "shots/meetings__fl-hernando-county.jpg",
+      "capturedAt": "2026-12-21T23:48:19.945Z"
+    },
+    "/meetings/fl-marion-county": {
+      "path": "/meetings/fl-marion-county",
+      "file": "shots/meetings__fl-marion-county.jpg",
+      "capturedAt": "2026-12-21T23:48:24.063Z"
+    },
+    "/meetings/fl-miami-dade-county": {
+      "path": "/meetings/fl-miami-dade-county",
+      "file": "shots/meetings__fl-miami-dade-county.jpg",
+      "capturedAt": "2026-12-21T23:48:27.379Z"
+    },
+    "/meetings/fl-palm-beach-county": {
+      "path": "/meetings/fl-palm-beach-county",
+      "file": "shots/meetings__fl-palm-beach-county.jpg",
+      "capturedAt": "2026-12-21T23:48:30.745Z"
+    },
+    "/meetings/fl-pinellas-county": {
+      "path": "/meetings/fl-pinellas-county",
+      "file": "shots/meetings__fl-pinellas-county.jpg",
+      "capturedAt": "2026-12-21T23:48:34.062Z"
+    },
+    "/meetings/fl-polk-county": {
+      "path": "/meetings/fl-polk-county",
+      "file": "shots/meetings__fl-polk-county.jpg",
+      "capturedAt": "2026-12-21T23:48:37.735Z"
+    },
+    "/meetings/fl-sarasota-county": {
+      "path": "/meetings/fl-sarasota-county",
+      "file": "shots/meetings__fl-sarasota-county.jpg",
+      "capturedAt": "2026-12-21T23:48:41.112Z"
+    },
+    "/meetings/fl-seminole-county": {
+      "path": "/meetings/fl-seminole-county",
+      "file": "shots/meetings__fl-seminole-county.jpg",
+      "capturedAt": "2026-12-21T23:48:44.463Z"
+    },
+    "/meetings/fl-volusia-county": {
+      "path": "/meetings/fl-volusia-county",
+      "file": "shots/meetings__fl-volusia-county.jpg",
+      "capturedAt": "2026-12-21T23:48:47.779Z"
+    },
+    "/meetings/ga-dekalb-county": {
+      "path": "/meetings/ga-dekalb-county",
+      "file": "shots/meetings__ga-dekalb-county.jpg",
+      "capturedAt": "2026-12-21T23:48:51.494Z"
+    },
+    "/meetings/il-cook-county": {
+      "path": "/meetings/il-cook-county",
+      "file": "shots/meetings__il-cook-county.jpg",
+      "capturedAt": "2026-12-21T23:48:55.562Z"
+    },
+    "/meetings/il-dupage-county": {
+      "path": "/meetings/il-dupage-county",
+      "file": "shots/meetings__il-dupage-county.jpg",
+      "capturedAt": "2026-12-21T23:48:58.977Z"
+    },
+    "/meetings/il-grundy-county": {
+      "path": "/meetings/il-grundy-county",
+      "file": "shots/meetings__il-grundy-county.jpg",
+      "capturedAt": "2026-12-21T23:49:02.593Z"
+    },
+    "/meetings/il-kane-county": {
+      "path": "/meetings/il-kane-county",
+      "file": "shots/meetings__il-kane-county.jpg",
+      "capturedAt": "2026-12-21T23:49:05.929Z"
+    },
+    "/meetings/il-ogle-county": {
+      "path": "/meetings/il-ogle-county",
+      "file": "shots/meetings__il-ogle-county.jpg",
+      "capturedAt": "2026-12-21T23:49:09.277Z"
+    },
+    "/meetings/il-winnebago-county": {
+      "path": "/meetings/il-winnebago-county",
+      "file": "shots/meetings__il-winnebago-county.jpg",
+      "capturedAt": "2026-12-21T23:49:12.578Z"
+    },
+    "/meetings/in-allen-county": {
+      "path": "/meetings/in-allen-county",
+      "file": "shots/meetings__in-allen-county.jpg",
+      "capturedAt": "2026-12-21T23:49:15.926Z"
+    },
+    "/meetings/in-carroll-county": {
+      "path": "/meetings/in-carroll-county",
+      "file": "shots/meetings__in-carroll-county.jpg",
+      "capturedAt": "2026-12-21T23:49:19.278Z"
+    },
+    "/meetings/in-clinton-county": {
+      "path": "/meetings/in-clinton-county",
+      "file": "shots/meetings__in-clinton-county.jpg",
+      "capturedAt": "2026-12-21T23:49:22.593Z"
+    },
+    "/meetings/in-daviess-county": {
+      "path": "/meetings/in-daviess-county",
+      "file": "shots/meetings__in-daviess-county.jpg",
+      "capturedAt": "2026-12-21T23:49:25.894Z"
+    },
+    "/meetings/in-dubois-county": {
+      "path": "/meetings/in-dubois-county",
+      "file": "shots/meetings__in-dubois-county.jpg",
+      "capturedAt": "2026-12-21T23:49:29.177Z"
+    },
+    "/meetings/in-elkhart-county": {
+      "path": "/meetings/in-elkhart-county",
+      "file": "shots/meetings__in-elkhart-county.jpg",
+      "capturedAt": "2026-12-21T23:49:32.493Z"
+    },
+    "/meetings/in-gibson-county": {
+      "path": "/meetings/in-gibson-county",
+      "file": "shots/meetings__in-gibson-county.jpg",
+      "capturedAt": "2026-12-21T23:49:35.811Z"
+    },
+    "/meetings/in-jay-county": {
+      "path": "/meetings/in-jay-county",
+      "file": "shots/meetings__in-jay-county.jpg",
+      "capturedAt": "2026-12-21T23:49:39.109Z"
+    },
+    "/meetings/in-jefferson-county": {
+      "path": "/meetings/in-jefferson-county",
+      "file": "shots/meetings__in-jefferson-county.jpg",
+      "capturedAt": "2026-12-21T23:49:42.426Z"
+    },
+    "/meetings/in-laporte-county": {
+      "path": "/meetings/in-laporte-county",
+      "file": "shots/meetings__in-laporte-county.jpg",
+      "capturedAt": "2026-12-21T23:49:45.777Z"
+    },
+    "/meetings/in-montgomery-county": {
+      "path": "/meetings/in-montgomery-county",
+      "file": "shots/meetings__in-montgomery-county.jpg",
+      "capturedAt": "2026-12-21T23:49:49.126Z"
+    },
+    "/meetings/in-morgan-county": {
+      "path": "/meetings/in-morgan-county",
+      "file": "shots/meetings__in-morgan-county.jpg",
+      "capturedAt": "2026-12-21T23:49:52.457Z"
+    },
+    "/meetings/in-pike-county": {
+      "path": "/meetings/in-pike-county",
+      "file": "shots/meetings__in-pike-county.jpg",
+      "capturedAt": "2026-12-21T23:49:55.843Z"
+    },
+    "/meetings/in-pulaski-county": {
+      "path": "/meetings/in-pulaski-county",
+      "file": "shots/meetings__in-pulaski-county.jpg",
+      "capturedAt": "2026-12-21T23:49:59.275Z"
+    },
+    "/meetings/in-putnam-county": {
+      "path": "/meetings/in-putnam-county",
+      "file": "shots/meetings__in-putnam-county.jpg",
+      "capturedAt": "2026-12-21T23:50:02.625Z"
+    },
+    "/meetings/in-st-joseph-county": {
+      "path": "/meetings/in-st-joseph-county",
+      "file": "shots/meetings__in-st-joseph-county.jpg",
+      "capturedAt": "2026-12-21T23:50:06.008Z"
+    },
+    "/meetings/in-steuben-county": {
+      "path": "/meetings/in-steuben-county",
+      "file": "shots/meetings__in-steuben-county.jpg",
+      "capturedAt": "2026-12-21T23:50:09.324Z"
+    },
+    "/meetings/in-tipton-county": {
+      "path": "/meetings/in-tipton-county",
+      "file": "shots/meetings__in-tipton-county.jpg",
+      "capturedAt": "2026-12-21T23:50:12.640Z"
+    },
+    "/meetings/in-washington-county": {
+      "path": "/meetings/in-washington-county",
+      "file": "shots/meetings__in-washington-county.jpg",
+      "capturedAt": "2026-12-21T23:50:15.941Z"
+    },
+    "/meetings/in-whitley-county": {
+      "path": "/meetings/in-whitley-county",
+      "file": "shots/meetings__in-whitley-county.jpg",
+      "capturedAt": "2026-12-21T23:50:19.293Z"
+    },
+    "/meetings/ia-pottawattamie-county": {
+      "path": "/meetings/ia-pottawattamie-county",
+      "file": "shots/meetings__ia-pottawattamie-county.jpg",
+      "capturedAt": "2026-12-21T23:50:22.623Z"
+    },
+    "/meetings/ks-johnson-county": {
+      "path": "/meetings/ks-johnson-county",
+      "file": "shots/meetings__ks-johnson-county.jpg",
+      "capturedAt": "2026-12-21T23:50:25.990Z"
+    },
+    "/meetings/me-cumberland-county": {
+      "path": "/meetings/me-cumberland-county",
+      "file": "shots/meetings__me-cumberland-county.jpg",
+      "capturedAt": "2026-12-21T23:50:29.442Z"
+    },
+    "/meetings/md-anne-arundel-county": {
+      "path": "/meetings/md-anne-arundel-county",
+      "file": "shots/meetings__md-anne-arundel-county.jpg",
+      "capturedAt": "2026-12-21T23:50:32.841Z"
+    },
+    "/meetings/md-montgomery-county": {
+      "path": "/meetings/md-montgomery-county",
+      "file": "shots/meetings__md-montgomery-county.jpg",
+      "capturedAt": "2026-12-21T23:50:36.140Z"
+    },
+    "/meetings/md-prince-george-s-county": {
+      "path": "/meetings/md-prince-george-s-county",
+      "file": "shots/meetings__md-prince-george-s-county.jpg",
+      "capturedAt": "2026-12-21T23:50:40.106Z"
+    },
+    "/meetings/mi-genesee-county": {
+      "path": "/meetings/mi-genesee-county",
+      "file": "shots/meetings__mi-genesee-county.jpg",
+      "capturedAt": "2026-12-21T23:50:43.575Z"
+    },
+    "/meetings/mn-hennepin-county": {
+      "path": "/meetings/mn-hennepin-county",
+      "file": "shots/meetings__mn-hennepin-county.jpg",
+      "capturedAt": "2026-12-21T23:50:47.464Z"
+    },
+    "/meetings/mn-ramsey-county": {
+      "path": "/meetings/mn-ramsey-county",
+      "file": "shots/meetings__mn-ramsey-county.jpg",
+      "capturedAt": "2026-12-21T23:50:51.225Z"
+    },
+    "/meetings/mn-st-louis-county": {
+      "path": "/meetings/mn-st-louis-county",
+      "file": "shots/meetings__mn-st-louis-county.jpg",
+      "capturedAt": "2026-12-21T23:50:54.640Z"
+    },
+    "/meetings/ms-jones-county": {
+      "path": "/meetings/ms-jones-county",
+      "file": "shots/meetings__ms-jones-county.jpg",
+      "capturedAt": "2026-12-21T23:50:57.942Z"
+    },
+    "/meetings/ms-rankin-county": {
+      "path": "/meetings/ms-rankin-county",
+      "file": "shots/meetings__ms-rankin-county.jpg",
+      "capturedAt": "2026-12-21T23:51:01.255Z"
+    },
+    "/meetings/ms-warren-county": {
+      "path": "/meetings/ms-warren-county",
+      "file": "shots/meetings__ms-warren-county.jpg",
+      "capturedAt": "2026-12-21T23:51:04.556Z"
+    },
+    "/meetings/mo-cass-county": {
+      "path": "/meetings/mo-cass-county",
+      "file": "shots/meetings__mo-cass-county.jpg",
+      "capturedAt": "2026-12-21T23:51:07.888Z"
+    },
+    "/meetings/nv-washoe-county": {
+      "path": "/meetings/nv-washoe-county",
+      "file": "shots/meetings__nv-washoe-county.jpg",
+      "capturedAt": "2026-12-21T23:51:11.256Z"
+    },
+    "/meetings/nh-merrimack-county": {
+      "path": "/meetings/nh-merrimack-county",
+      "file": "shots/meetings__nh-merrimack-county.jpg",
+      "capturedAt": "2026-12-21T23:51:14.572Z"
+    },
+    "/meetings/nj-hudson-county": {
+      "path": "/meetings/nj-hudson-county",
+      "file": "shots/meetings__nj-hudson-county.jpg",
+      "capturedAt": "2026-12-21T23:51:17.872Z"
+    },
+    "/meetings/nj-mercer-county": {
+      "path": "/meetings/nj-mercer-county",
+      "file": "shots/meetings__nj-mercer-county.jpg",
+      "capturedAt": "2026-12-21T23:51:21.222Z"
+    },
+    "/meetings/nj-middlesex-county": {
+      "path": "/meetings/nj-middlesex-county",
+      "file": "shots/meetings__nj-middlesex-county.jpg",
+      "capturedAt": "2026-12-21T23:51:24.589Z"
+    },
+    "/meetings/nj-passaic-county": {
+      "path": "/meetings/nj-passaic-county",
+      "file": "shots/meetings__nj-passaic-county.jpg",
+      "capturedAt": "2026-12-21T23:51:27.988Z"
+    },
+    "/meetings/ny-monroe-county": {
+      "path": "/meetings/ny-monroe-county",
+      "file": "shots/meetings__ny-monroe-county.jpg",
+      "capturedAt": "2026-12-21T23:51:31.389Z"
+    },
+    "/meetings/ny-sullivan-county": {
+      "path": "/meetings/ny-sullivan-county",
+      "file": "shots/meetings__ny-sullivan-county.jpg",
+      "capturedAt": "2026-12-21T23:51:35.204Z"
+    },
+    "/meetings/ny-tompkins-county": {
+      "path": "/meetings/ny-tompkins-county",
+      "file": "shots/meetings__ny-tompkins-county.jpg",
+      "capturedAt": "2026-12-21T23:51:38.671Z"
+    },
+    "/meetings/ny-westchester-county": {
+      "path": "/meetings/ny-westchester-county",
+      "file": "shots/meetings__ny-westchester-county.jpg",
+      "capturedAt": "2026-12-21T23:51:42.687Z"
+    },
+    "/meetings/nc-chatham-county": {
+      "path": "/meetings/nc-chatham-county",
+      "file": "shots/meetings__nc-chatham-county.jpg",
+      "capturedAt": "2026-12-21T23:51:46.155Z"
+    },
+    "/meetings/nc-davidson-county": {
+      "path": "/meetings/nc-davidson-county",
+      "file": "shots/meetings__nc-davidson-county.jpg",
+      "capturedAt": "2026-12-21T23:51:49.820Z"
+    },
+    "/meetings/nc-mecklenburg-county": {
+      "path": "/meetings/nc-mecklenburg-county",
+      "file": "shots/meetings__nc-mecklenburg-county.jpg",
+      "capturedAt": "2026-12-21T23:51:53.238Z"
+    },
+    "/meetings/nc-northampton-county": {
+      "path": "/meetings/nc-northampton-county",
+      "file": "shots/meetings__nc-northampton-county.jpg",
+      "capturedAt": "2026-12-21T23:51:56.588Z"
+    },
+    "/meetings/nc-rutherford-county": {
+      "path": "/meetings/nc-rutherford-county",
+      "file": "shots/meetings__nc-rutherford-county.jpg",
+      "capturedAt": "2026-12-21T23:52:00.021Z"
+    },
+    "/meetings/nc-union-county": {
+      "path": "/meetings/nc-union-county",
+      "file": "shots/meetings__nc-union-county.jpg",
+      "capturedAt": "2026-12-21T23:52:03.537Z"
+    },
+    "/meetings/nd-cass-county": {
+      "path": "/meetings/nd-cass-county",
+      "file": "shots/meetings__nd-cass-county.jpg",
+      "capturedAt": "2026-12-21T23:52:06.853Z"
+    },
+    "/meetings/oh-cuyahoga-county": {
+      "path": "/meetings/oh-cuyahoga-county",
+      "file": "shots/meetings__oh-cuyahoga-county.jpg",
+      "capturedAt": "2026-12-21T23:52:10.186Z"
+    },
+    "/meetings/oh-hamilton-county": {
+      "path": "/meetings/oh-hamilton-county",
+      "file": "shots/meetings__oh-hamilton-county.jpg",
+      "capturedAt": "2026-12-21T23:52:13.487Z"
+    },
+    "/meetings/oh-knox-county": {
+      "path": "/meetings/oh-knox-county",
+      "file": "shots/meetings__oh-knox-county.jpg",
+      "capturedAt": "2026-12-21T23:52:17.139Z"
+    },
+    "/meetings/oh-montgomery-county": {
+      "path": "/meetings/oh-montgomery-county",
+      "file": "shots/meetings__oh-montgomery-county.jpg",
+      "capturedAt": "2026-12-21T23:52:20.720Z"
+    },
+    "/meetings/oh-summit-county": {
+      "path": "/meetings/oh-summit-county",
+      "file": "shots/meetings__oh-summit-county.jpg",
+      "capturedAt": "2026-12-21T23:52:24.096Z"
+    },
+    "/meetings/ok-cleveland-county": {
+      "path": "/meetings/ok-cleveland-county",
+      "file": "shots/meetings__ok-cleveland-county.jpg",
+      "capturedAt": "2026-12-21T23:52:28.135Z"
+    },
+    "/meetings/or-deschutes-county": {
+      "path": "/meetings/or-deschutes-county",
+      "file": "shots/meetings__or-deschutes-county.jpg",
+      "capturedAt": "2026-12-21T23:52:31.586Z"
+    },
+    "/meetings/pa-lehigh-county": {
+      "path": "/meetings/pa-lehigh-county",
+      "file": "shots/meetings__pa-lehigh-county.jpg",
+      "capturedAt": "2026-12-21T23:52:34.934Z"
+    },
+    "/meetings/tn-blount-county": {
+      "path": "/meetings/tn-blount-county",
+      "file": "shots/meetings__tn-blount-county.jpg",
+      "capturedAt": "2026-12-21T23:52:38.686Z"
+    },
+    "/meetings/tn-cumberland-county": {
+      "path": "/meetings/tn-cumberland-county",
+      "file": "shots/meetings__tn-cumberland-county.jpg",
+      "capturedAt": "2026-12-21T23:52:42.018Z"
+    },
+    "/meetings/tx-aransas-county": {
+      "path": "/meetings/tx-aransas-county",
+      "file": "shots/meetings__tx-aransas-county.jpg",
+      "capturedAt": "2026-12-21T23:52:45.300Z"
+    },
+    "/meetings/tx-bell-county": {
+      "path": "/meetings/tx-bell-county",
+      "file": "shots/meetings__tx-bell-county.jpg",
+      "capturedAt": "2026-12-21T23:52:48.618Z"
+    },
+    "/meetings/tx-brazoria-county": {
+      "path": "/meetings/tx-brazoria-county",
+      "file": "shots/meetings__tx-brazoria-county.jpg",
+      "capturedAt": "2026-12-21T23:52:51.985Z"
+    },
+    "/meetings/tx-caldwell-county": {
+      "path": "/meetings/tx-caldwell-county",
+      "file": "shots/meetings__tx-caldwell-county.jpg",
+      "capturedAt": "2026-12-21T23:52:55.370Z"
+    },
+    "/meetings/tx-collin-county": {
+      "path": "/meetings/tx-collin-county",
+      "file": "shots/meetings__tx-collin-county.jpg",
+      "capturedAt": "2026-12-21T23:52:58.687Z"
+    },
+    "/meetings/tx-dallas-county": {
+      "path": "/meetings/tx-dallas-county",
+      "file": "shots/meetings__tx-dallas-county.jpg",
+      "capturedAt": "2026-12-21T23:53:02.053Z"
+    },
+    "/meetings/tx-denton-county": {
+      "path": "/meetings/tx-denton-county",
+      "file": "shots/meetings__tx-denton-county.jpg",
+      "capturedAt": "2026-12-21T23:53:06.151Z"
+    },
+    "/meetings/tx-galveston-county": {
+      "path": "/meetings/tx-galveston-county",
+      "file": "shots/meetings__tx-galveston-county.jpg",
+      "capturedAt": "2026-12-21T23:53:09.618Z"
+    },
+    "/meetings/tx-guadalupe-county": {
+      "path": "/meetings/tx-guadalupe-county",
+      "file": "shots/meetings__tx-guadalupe-county.jpg",
+      "capturedAt": "2026-12-21T23:53:13.051Z"
+    },
+    "/meetings/tx-harris-county": {
+      "path": "/meetings/tx-harris-county",
+      "file": "shots/meetings__tx-harris-county.jpg",
+      "capturedAt": "2026-12-21T23:53:16.417Z"
+    },
+    "/meetings/tx-orange-county": {
+      "path": "/meetings/tx-orange-county",
+      "file": "shots/meetings__tx-orange-county.jpg",
+      "capturedAt": "2026-12-21T23:53:19.867Z"
+    },
+    "/meetings/tx-tarrant-county": {
+      "path": "/meetings/tx-tarrant-county",
+      "file": "shots/meetings__tx-tarrant-county.jpg",
+      "capturedAt": "2026-12-21T23:53:23.517Z"
+    },
+    "/meetings/tx-travis-county": {
+      "path": "/meetings/tx-travis-county",
+      "file": "shots/meetings__tx-travis-county.jpg",
+      "capturedAt": "2026-12-21T23:53:26.901Z"
+    },
+    "/meetings/tx-webb-county": {
+      "path": "/meetings/tx-webb-county",
+      "file": "shots/meetings__tx-webb-county.jpg",
+      "capturedAt": "2026-12-21T23:53:30.233Z"
+    },
+    "/meetings/va-fairfax-county": {
+      "path": "/meetings/va-fairfax-county",
+      "file": "shots/meetings__va-fairfax-county.jpg",
+      "capturedAt": "2026-12-21T23:53:33.602Z"
+    },
+    "/meetings/va-richmond-county": {
+      "path": "/meetings/va-richmond-county",
+      "file": "shots/meetings__va-richmond-county.jpg",
+      "capturedAt": "2026-12-21T23:53:37.101Z"
+    },
+    "/meetings/wa-king-county": {
+      "path": "/meetings/wa-king-county",
+      "file": "shots/meetings__wa-king-county.jpg",
+      "capturedAt": "2026-12-21T23:53:40.434Z"
+    },
+    "/meetings/wa-pierce-county": {
+      "path": "/meetings/wa-pierce-county",
+      "file": "shots/meetings__wa-pierce-county.jpg",
+      "capturedAt": "2026-12-21T23:53:43.772Z"
+    },
+    "/meetings/wa-snohomish-county": {
+      "path": "/meetings/wa-snohomish-county",
+      "file": "shots/meetings__wa-snohomish-county.jpg",
+      "capturedAt": "2026-12-21T23:53:47.081Z"
+    },
+    "/meetings/wi-dane-county": {
+      "path": "/meetings/wi-dane-county",
+      "file": "shots/meetings__wi-dane-county.jpg",
+      "capturedAt": "2026-12-21T23:53:50.433Z"
+    },
+    "/meetings/wi-milwaukee-county": {
+      "path": "/meetings/wi-milwaukee-county",
+      "file": "shots/meetings__wi-milwaukee-county.jpg",
+      "capturedAt": "2026-12-21T23:53:53.866Z"
+    },
+    "/meetings/wi-waukesha-county": {
+      "path": "/meetings/wi-waukesha-county",
+      "file": "shots/meetings__wi-waukesha-county.jpg",
+      "capturedAt": "2026-12-21T23:53:57.265Z"
+    },
+    "/exodology/certifications": {
+      "path": "/exodology/certifications",
+      "file": "shots/exodology__certifications.jpg",
+      "capturedAt": "2026-12-21T23:54:01.306Z"
+    },
+    "/exodology/research": {
+      "path": "/exodology/research",
+      "file": "shots/exodology__research.jpg",
+      "capturedAt": "2026-12-21T23:54:05.583Z"
+    },
+    "/exodology/glossary": {
+      "path": "/exodology/glossary",
+      "file": "shots/exodology__glossary.jpg",
+      "capturedAt": "2026-12-21T23:54:09.511Z"
+    },
+    "/exodology/community/discussions": {
+      "path": "/exodology/community/discussions",
+      "file": "shots/exodology__community__discussions.jpg",
+      "capturedAt": "2026-12-21T23:54:13.394Z"
+    },
+    "/meetings/al-baldwin-foley-city": {
+      "path": "/meetings/al-baldwin-foley-city",
+      "file": "shots/meetings__al-baldwin-foley-city.jpg",
+      "capturedAt": "2026-12-21T23:54:17.098Z"
+    },
+    "/meetings/al-limestone-huntsville-city": {
+      "path": "/meetings/al-limestone-huntsville-city",
+      "file": "shots/meetings__al-limestone-huntsville-city.jpg",
+      "capturedAt": "2026-12-21T23:54:20.682Z"
+    },
+    "/meetings/az-maricopa-paradise-valley-town": {
+      "path": "/meetings/az-maricopa-paradise-valley-town",
+      "file": "shots/meetings__az-maricopa-paradise-valley-town.jpg",
+      "capturedAt": "2026-12-21T23:54:24.316Z"
+    },
+    "/meetings/az-yuma-yuma-city": {
+      "path": "/meetings/az-yuma-yuma-city",
+      "file": "shots/meetings__az-yuma-yuma-city.jpg",
+      "capturedAt": "2026-12-21T23:54:27.831Z"
+    },
+    "/meetings/ca-alameda-alameda-city": {
+      "path": "/meetings/ca-alameda-alameda-city",
+      "file": "shots/meetings__ca-alameda-alameda-city.jpg",
+      "capturedAt": "2026-12-21T23:54:31.748Z"
+    },
+    "/meetings/ca-alameda-dublin-city": {
+      "path": "/meetings/ca-alameda-dublin-city",
+      "file": "shots/meetings__ca-alameda-dublin-city.jpg",
+      "capturedAt": "2026-12-21T23:54:35.214Z"
+    },
+    "/meetings/ca-los-angeles-claremont-city": {
+      "path": "/meetings/ca-los-angeles-claremont-city",
+      "file": "shots/meetings__ca-los-angeles-claremont-city.jpg",
+      "capturedAt": "2026-12-21T23:54:38.816Z"
+    },
+    "/meetings/ca-los-angeles-commerce-city": {
+      "path": "/meetings/ca-los-angeles-commerce-city",
+      "file": "shots/meetings__ca-los-angeles-commerce-city.jpg",
+      "capturedAt": "2026-12-21T23:54:42.565Z"
+    },
+    "/meetings/ca-los-angeles-pomona-city": {
+      "path": "/meetings/ca-los-angeles-pomona-city",
+      "file": "shots/meetings__ca-los-angeles-pomona-city.jpg",
+      "capturedAt": "2026-12-21T23:54:46.014Z"
+    },
+    "/meetings/ca-los-angeles-rolling-hills-estates-city": {
+      "path": "/meetings/ca-los-angeles-rolling-hills-estates-city",
+      "file": "shots/meetings__ca-los-angeles-rolling-hills-estates-city.jpg",
+      "capturedAt": "2026-12-21T23:54:49.580Z"
+    },
+    "/meetings/ca-los-angeles-signal-hill-city": {
+      "path": "/meetings/ca-los-angeles-signal-hill-city",
+      "file": "shots/meetings__ca-los-angeles-signal-hill-city.jpg",
+      "capturedAt": "2026-12-21T23:54:53.215Z"
+    },
+    "/meetings/ca-merced-merced-city": {
+      "path": "/meetings/ca-merced-merced-city",
+      "file": "shots/meetings__ca-merced-merced-city.jpg",
+      "capturedAt": "2026-12-21T23:54:56.630Z"
+    },
+    "/meetings/ca-monterey-monterey-city": {
+      "path": "/meetings/ca-monterey-monterey-city",
+      "file": "shots/meetings__ca-monterey-monterey-city.jpg",
+      "capturedAt": "2026-12-21T23:54:59.996Z"
+    },
+    "/meetings/ca-monterey-salinas-city": {
+      "path": "/meetings/ca-monterey-salinas-city",
+      "file": "shots/meetings__ca-monterey-salinas-city.jpg",
+      "capturedAt": "2026-12-21T23:55:04.012Z"
+    },
+    "/meetings/ca-napa-napa-city": {
+      "path": "/meetings/ca-napa-napa-city",
+      "file": "shots/meetings__ca-napa-napa-city.jpg",
+      "capturedAt": "2026-12-21T23:55:07.513Z"
+    },
+    "/meetings/ca-orange-newport-beach-city": {
+      "path": "/meetings/ca-orange-newport-beach-city",
+      "file": "shots/meetings__ca-orange-newport-beach-city.jpg",
+      "capturedAt": "2026-12-21T23:55:10.895Z"
+    },
+    "/meetings/ca-orange-orange-city": {
+      "path": "/meetings/ca-orange-orange-city",
+      "file": "shots/meetings__ca-orange-orange-city.jpg",
+      "capturedAt": "2026-12-21T23:55:14.697Z"
+    },
+    "/meetings/ca-orange-westminster-city": {
+      "path": "/meetings/ca-orange-westminster-city",
+      "file": "shots/meetings__ca-orange-westminster-city.jpg",
+      "capturedAt": "2026-12-21T23:55:18.164Z"
+    },
+    "/meetings/ca-riverside-murrieta-city": {
+      "path": "/meetings/ca-riverside-murrieta-city",
+      "file": "shots/meetings__ca-riverside-murrieta-city.jpg",
+      "capturedAt": "2026-12-21T23:55:21.546Z"
+    },
+    "/meetings/ca-riverside-riverside-city": {
+      "path": "/meetings/ca-riverside-riverside-city",
+      "file": "shots/meetings__ca-riverside-riverside-city.jpg",
+      "capturedAt": "2026-12-21T23:55:24.917Z"
+    },
+    "/meetings/ca-riverside-temecula-city": {
+      "path": "/meetings/ca-riverside-temecula-city",
+      "file": "shots/meetings__ca-riverside-temecula-city.jpg",
+      "capturedAt": "2026-12-21T23:55:28.328Z"
+    },
+    "/meetings/ca-sacramento-sacramento-city": {
+      "path": "/meetings/ca-sacramento-sacramento-city",
+      "file": "shots/meetings__ca-sacramento-sacramento-city.jpg",
+      "capturedAt": "2026-12-21T23:55:31.731Z"
+    },
+    "/meetings/ca-san-bernardino-chino-city": {
+      "path": "/meetings/ca-san-bernardino-chino-city",
+      "file": "shots/meetings__ca-san-bernardino-chino-city.jpg",
+      "capturedAt": "2026-12-21T23:55:35.102Z"
+    },
+    "/meetings/ca-san-bernardino-fontana-city": {
+      "path": "/meetings/ca-san-bernardino-fontana-city",
+      "file": "shots/meetings__ca-san-bernardino-fontana-city.jpg",
+      "capturedAt": "2026-12-21T23:55:38.445Z"
+    },
+    "/meetings/ca-san-bernardino-hesperia-city": {
+      "path": "/meetings/ca-san-bernardino-hesperia-city",
+      "file": "shots/meetings__ca-san-bernardino-hesperia-city.jpg",
+      "capturedAt": "2026-12-21T23:55:42.029Z"
+    },
+    "/meetings/ca-san-bernardino-rialto-city": {
+      "path": "/meetings/ca-san-bernardino-rialto-city",
+      "file": "shots/meetings__ca-san-bernardino-rialto-city.jpg",
+      "capturedAt": "2026-12-21T23:55:45.447Z"
+    },
+    "/meetings/ca-san-joaquin-lodi-city": {
+      "path": "/meetings/ca-san-joaquin-lodi-city",
+      "file": "shots/meetings__ca-san-joaquin-lodi-city.jpg",
+      "capturedAt": "2026-12-21T23:55:48.895Z"
+    },
+    "/meetings/ca-san-joaquin-manteca-city": {
+      "path": "/meetings/ca-san-joaquin-manteca-city",
+      "file": "shots/meetings__ca-san-joaquin-manteca-city.jpg",
+      "capturedAt": "2026-12-21T23:55:52.428Z"
+    },
+    "/meetings/ca-san-joaquin-stockton-city": {
+      "path": "/meetings/ca-san-joaquin-stockton-city",
+      "file": "shots/meetings__ca-san-joaquin-stockton-city.jpg",
+      "capturedAt": "2026-12-21T23:55:56.445Z"
+    },
+    "/meetings/ca-san-mateo-burlingame-city": {
+      "path": "/meetings/ca-san-mateo-burlingame-city",
+      "file": "shots/meetings__ca-san-mateo-burlingame-city.jpg",
+      "capturedAt": "2026-12-21T23:56:00.213Z"
+    },
+    "/meetings/ca-santa-barbara-goleta-city": {
+      "path": "/meetings/ca-santa-barbara-goleta-city",
+      "file": "shots/meetings__ca-santa-barbara-goleta-city.jpg",
+      "capturedAt": "2026-12-21T23:56:03.862Z"
+    },
+    "/meetings/ca-santa-clara-cupertino-city": {
+      "path": "/meetings/ca-santa-clara-cupertino-city",
+      "file": "shots/meetings__ca-santa-clara-cupertino-city.jpg",
+      "capturedAt": "2026-12-21T23:56:07.879Z"
+    },
+    "/meetings/ca-santa-clara-mountain-view-city": {
+      "path": "/meetings/ca-santa-clara-mountain-view-city",
+      "file": "shots/meetings__ca-santa-clara-mountain-view-city.jpg",
+      "capturedAt": "2026-12-21T23:56:11.260Z"
+    },
+    "/meetings/ca-santa-clara-santa-clara-city": {
+      "path": "/meetings/ca-santa-clara-santa-clara-city",
+      "file": "shots/meetings__ca-santa-clara-santa-clara-city.jpg",
+      "capturedAt": "2026-12-21T23:56:15.444Z"
+    },
+    "/meetings/ca-santa-clara-sunnyvale-city": {
+      "path": "/meetings/ca-santa-clara-sunnyvale-city",
+      "file": "shots/meetings__ca-santa-clara-sunnyvale-city.jpg",
+      "capturedAt": "2026-12-21T23:56:18.862Z"
+    },
+    "/meetings/ca-sonoma-santa-rosa-city": {
+      "path": "/meetings/ca-sonoma-santa-rosa-city",
+      "file": "shots/meetings__ca-sonoma-santa-rosa-city.jpg",
+      "capturedAt": "2026-12-21T23:56:22.226Z"
+    },
+    "/meetings/co-adams-brighton-city": {
+      "path": "/meetings/co-adams-brighton-city",
+      "file": "shots/meetings__co-adams-brighton-city.jpg",
+      "capturedAt": "2026-12-21T23:56:25.743Z"
+    },
+    "/meetings/co-adams-commerce-city-city": {
+      "path": "/meetings/co-adams-commerce-city-city",
+      "file": "shots/meetings__co-adams-commerce-city-city.jpg",
+      "capturedAt": "2026-12-21T23:56:29.142Z"
+    },
+    "/meetings/co-douglas-castle-rock-town": {
+      "path": "/meetings/co-douglas-castle-rock-town",
+      "file": "shots/meetings__co-douglas-castle-rock-town.jpg",
+      "capturedAt": "2026-12-21T23:56:32.593Z"
+    },
+    "/meetings/co-el-paso-colorado-springs-city": {
+      "path": "/meetings/co-el-paso-colorado-springs-city",
+      "file": "shots/meetings__co-el-paso-colorado-springs-city.jpg",
+      "capturedAt": "2026-12-21T23:56:36.328Z"
+    },
+    "/meetings/fl-broward-coconut-creek-city": {
+      "path": "/meetings/fl-broward-coconut-creek-city",
+      "file": "shots/meetings__fl-broward-coconut-creek-city.jpg",
+      "capturedAt": "2026-12-21T23:56:40.275Z"
+    },
+    "/meetings/fl-broward-fort-lauderdale-city": {
+      "path": "/meetings/fl-broward-fort-lauderdale-city",
+      "file": "shots/meetings__fl-broward-fort-lauderdale-city.jpg",
+      "capturedAt": "2026-12-21T23:56:43.993Z"
+    },
+    "/meetings/fl-broward-hollywood-city": {
+      "path": "/meetings/fl-broward-hollywood-city",
+      "file": "shots/meetings__fl-broward-hollywood-city.jpg",
+      "capturedAt": "2026-12-21T23:56:47.544Z"
+    },
+    "/meetings/fl-broward-lauderhill-city": {
+      "path": "/meetings/fl-broward-lauderhill-city",
+      "file": "shots/meetings__fl-broward-lauderhill-city.jpg",
+      "capturedAt": "2026-12-21T23:56:51.176Z"
+    },
+    "/meetings/fl-broward-margate-city": {
+      "path": "/meetings/fl-broward-margate-city",
+      "file": "shots/meetings__fl-broward-margate-city.jpg",
+      "capturedAt": "2026-12-21T23:56:55.093Z"
+    },
+    "/meetings/fl-marion-ocala-city": {
+      "path": "/meetings/fl-marion-ocala-city",
+      "file": "shots/meetings__fl-marion-ocala-city.jpg",
+      "capturedAt": "2026-12-21T23:56:59.044Z"
+    },
+    "/meetings/fl-miami-dade-coral-gables-city": {
+      "path": "/meetings/fl-miami-dade-coral-gables-city",
+      "file": "shots/meetings__fl-miami-dade-coral-gables-city.jpg",
+      "capturedAt": "2026-12-21T23:57:02.959Z"
+    },
+    "/meetings/fl-miami-dade-miami-city": {
+      "path": "/meetings/fl-miami-dade-miami-city",
+      "file": "shots/meetings__fl-miami-dade-miami-city.jpg",
+      "capturedAt": "2026-12-21T23:57:06.259Z"
+    },
+    "/meetings/fl-palm-beach-delray-beach-city": {
+      "path": "/meetings/fl-palm-beach-delray-beach-city",
+      "file": "shots/meetings__fl-palm-beach-delray-beach-city.jpg",
+      "capturedAt": "2026-12-21T23:57:10.441Z"
+    },
+    "/meetings/fl-pinellas-belleair-town": {
+      "path": "/meetings/fl-pinellas-belleair-town",
+      "file": "shots/meetings__fl-pinellas-belleair-town.jpg",
+      "capturedAt": "2026-12-21T23:57:13.861Z"
+    },
+    "/meetings/fl-sarasota-venice-city": {
+      "path": "/meetings/fl-sarasota-venice-city",
+      "file": "shots/meetings__fl-sarasota-venice-city.jpg",
+      "capturedAt": "2026-12-21T23:57:17.308Z"
+    },
+    "/meetings/fl-volusia-orange-city-city": {
+      "path": "/meetings/fl-volusia-orange-city-city",
+      "file": "shots/meetings__fl-volusia-orange-city-city.jpg",
+      "capturedAt": "2026-12-21T23:57:21.026Z"
+    },
+    "/meetings/il-dupage-aurora-city": {
+      "path": "/meetings/il-dupage-aurora-city",
+      "file": "shots/meetings__il-dupage-aurora-city.jpg",
+      "capturedAt": "2026-12-21T23:57:24.524Z"
+    },
+    "/meetings/il-kane-aurora-township": {
+      "path": "/meetings/il-kane-aurora-township",
+      "file": "shots/meetings__il-kane-aurora-township.jpg",
+      "capturedAt": "2026-12-21T23:57:27.909Z"
+    },
+    "/meetings/il-ogle-rockford-city": {
+      "path": "/meetings/il-ogle-rockford-city",
+      "file": "shots/meetings__il-ogle-rockford-city.jpg",
+      "capturedAt": "2026-12-21T23:57:31.892Z"
+    },
+    "/meetings/il-winnebago-rockford-township": {
+      "path": "/meetings/il-winnebago-rockford-township",
+      "file": "shots/meetings__il-winnebago-rockford-township.jpg",
+      "capturedAt": "2026-12-21T23:57:35.943Z"
+    },
+    "/meetings/in-allen-madison-township": {
+      "path": "/meetings/in-allen-madison-township",
+      "file": "shots/meetings__in-allen-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:57:40.074Z"
+    },
+    "/meetings/in-carroll-madison-township": {
+      "path": "/meetings/in-carroll-madison-township",
+      "file": "shots/meetings__in-carroll-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:57:44.092Z"
+    },
+    "/meetings/in-clinton-madison-township": {
+      "path": "/meetings/in-clinton-madison-township",
+      "file": "shots/meetings__in-clinton-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:57:48.243Z"
+    },
+    "/meetings/in-daviess-madison-township": {
+      "path": "/meetings/in-daviess-madison-township",
+      "file": "shots/meetings__in-daviess-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:57:52.276Z"
+    },
+    "/meetings/in-dubois-madison-township": {
+      "path": "/meetings/in-dubois-madison-township",
+      "file": "shots/meetings__in-dubois-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:57:56.373Z"
+    },
+    "/meetings/in-elkhart-cleveland-township": {
+      "path": "/meetings/in-elkhart-cleveland-township",
+      "file": "shots/meetings__in-elkhart-cleveland-township.jpg",
+      "capturedAt": "2026-12-21T23:58:00.308Z"
+    },
+    "/meetings/in-gibson-oakland-city-city": {
+      "path": "/meetings/in-gibson-oakland-city-city",
+      "file": "shots/meetings__in-gibson-oakland-city-city.jpg",
+      "capturedAt": "2026-12-21T23:58:04.481Z"
+    },
+    "/meetings/in-jay-madison-township": {
+      "path": "/meetings/in-jay-madison-township",
+      "file": "shots/meetings__in-jay-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:08.542Z"
+    },
+    "/meetings/in-jefferson-madison-city": {
+      "path": "/meetings/in-jefferson-madison-city",
+      "file": "shots/meetings__in-jefferson-madison-city.jpg",
+      "capturedAt": "2026-12-21T23:58:12.691Z"
+    },
+    "/meetings/in-jefferson-madison-township": {
+      "path": "/meetings/in-jefferson-madison-township",
+      "file": "shots/meetings__in-jefferson-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:16.674Z"
+    },
+    "/meetings/in-laporte-hudson-township": {
+      "path": "/meetings/in-laporte-hudson-township",
+      "file": "shots/meetings__in-laporte-hudson-township.jpg",
+      "capturedAt": "2026-12-21T23:58:20.323Z"
+    },
+    "/meetings/in-montgomery-madison-township": {
+      "path": "/meetings/in-montgomery-madison-township",
+      "file": "shots/meetings__in-montgomery-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:24.340Z"
+    },
+    "/meetings/in-morgan-madison-township": {
+      "path": "/meetings/in-morgan-madison-township",
+      "file": "shots/meetings__in-morgan-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:28.524Z"
+    },
+    "/meetings/in-pike-madison-township": {
+      "path": "/meetings/in-pike-madison-township",
+      "file": "shots/meetings__in-pike-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:32.507Z"
+    },
+    "/meetings/in-pulaski-monterey-town": {
+      "path": "/meetings/in-pulaski-monterey-town",
+      "file": "shots/meetings__in-pulaski-monterey-town.jpg",
+      "capturedAt": "2026-12-21T23:58:35.873Z"
+    },
+    "/meetings/in-putnam-madison-township": {
+      "path": "/meetings/in-putnam-madison-township",
+      "file": "shots/meetings__in-putnam-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:40.013Z"
+    },
+    "/meetings/in-st-joseph-madison-township": {
+      "path": "/meetings/in-st-joseph-madison-township",
+      "file": "shots/meetings__in-st-joseph-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:44.056Z"
+    },
+    "/meetings/in-steuben-hudson-town": {
+      "path": "/meetings/in-steuben-hudson-town",
+      "file": "shots/meetings__in-steuben-hudson-town.jpg",
+      "capturedAt": "2026-12-21T23:58:47.857Z"
+    },
+    "/meetings/in-tipton-madison-township": {
+      "path": "/meetings/in-tipton-madison-township",
+      "file": "shots/meetings__in-tipton-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:51.790Z"
+    },
+    "/meetings/in-washington-madison-township": {
+      "path": "/meetings/in-washington-madison-township",
+      "file": "shots/meetings__in-washington-madison-township.jpg",
+      "capturedAt": "2026-12-21T23:58:55.973Z"
+    },
+    "/meetings/in-whitley-cleveland-township": {
+      "path": "/meetings/in-whitley-cleveland-township",
+      "file": "shots/meetings__in-whitley-cleveland-township.jpg",
+      "capturedAt": "2026-12-21T23:58:59.972Z"
+    },
+    "/meetings/ia-pottawattamie-council-bluffs-city": {
+      "path": "/meetings/ia-pottawattamie-council-bluffs-city",
+      "file": "shots/meetings__ia-pottawattamie-council-bluffs-city.jpg",
+      "capturedAt": "2026-12-21T23:59:03.405Z"
+    },
+    "/meetings/ks-johnson-olathe-city": {
+      "path": "/meetings/ks-johnson-olathe-city",
+      "file": "shots/meetings__ks-johnson-olathe-city.jpg",
+      "capturedAt": "2026-12-21T23:59:06.938Z"
+    },
+    "/meetings/md-anne-arundel-annapolis-city": {
+      "path": "/meetings/md-anne-arundel-annapolis-city",
+      "file": "shots/meetings__md-anne-arundel-annapolis-city.jpg",
+      "capturedAt": "2026-12-21T23:59:10.638Z"
+    },
+    "/meetings/md-montgomery-rockville-city": {
+      "path": "/meetings/md-montgomery-rockville-city",
+      "file": "shots/meetings__md-montgomery-rockville-city.jpg",
+      "capturedAt": "2026-12-21T23:59:14.037Z"
+    },
+    "/meetings/mn-st-louis-duluth-city": {
+      "path": "/meetings/mn-st-louis-duluth-city",
+      "file": "shots/meetings__mn-st-louis-duluth-city.jpg",
+      "capturedAt": "2026-12-21T23:59:17.987Z"
+    },
+    "/meetings/mn-st-louis-duluth-township": {
+      "path": "/meetings/mn-st-louis-duluth-township",
+      "file": "shots/meetings__mn-st-louis-duluth-township.jpg",
+      "capturedAt": "2026-12-21T23:59:22.087Z"
+    },
+    "/meetings/ms-jones-laurel-city": {
+      "path": "/meetings/ms-jones-laurel-city",
+      "file": "shots/meetings__ms-jones-laurel-city.jpg",
+      "capturedAt": "2026-12-21T23:59:25.504Z"
+    },
+    "/meetings/ms-rankin-pearl-city": {
+      "path": "/meetings/ms-rankin-pearl-city",
+      "file": "shots/meetings__ms-rankin-pearl-city.jpg",
+      "capturedAt": "2026-12-21T23:59:28.905Z"
+    },
+    "/meetings/ms-warren-vicksburg-city": {
+      "path": "/meetings/ms-warren-vicksburg-city",
+      "file": "shots/meetings__ms-warren-vicksburg-city.jpg",
+      "capturedAt": "2026-12-21T23:59:32.438Z"
+    },
+    "/meetings/mo-cass-kansas-city-city": {
+      "path": "/meetings/mo-cass-kansas-city-city",
+      "file": "shots/meetings__mo-cass-kansas-city-city.jpg",
+      "capturedAt": "2026-12-21T23:59:35.854Z"
+    },
+    "/meetings/nh-merrimack-concord-city": {
+      "path": "/meetings/nh-merrimack-concord-city",
+      "file": "shots/meetings__nh-merrimack-concord-city.jpg",
+      "capturedAt": "2026-12-21T23:59:39.285Z"
+    },
+    "/meetings/nj-hudson-hoboken-city": {
+      "path": "/meetings/nj-hudson-hoboken-city",
+      "file": "shots/meetings__nj-hudson-hoboken-city.jpg",
+      "capturedAt": "2026-12-21T23:59:42.622Z"
+    },
+    "/meetings/nj-mercer-princeton": {
+      "path": "/meetings/nj-mercer-princeton",
+      "file": "shots/meetings__nj-mercer-princeton.jpg",
+      "capturedAt": "2026-12-21T23:59:46.169Z"
+    },
+    "/meetings/nj-middlesex-south-brunswick-township": {
+      "path": "/meetings/nj-middlesex-south-brunswick-township",
+      "file": "shots/meetings__nj-middlesex-south-brunswick-township.jpg",
+      "capturedAt": "2026-12-21T23:59:49.504Z"
+    },
+    "/meetings/ny-monroe-rochester-city": {
+      "path": "/meetings/ny-monroe-rochester-city",
+      "file": "shots/meetings__ny-monroe-rochester-city.jpg",
+      "capturedAt": "2026-12-21T23:59:52.834Z"
+    },
+    "/meetings/ny-westchester-mount-vernon-city": {
+      "path": "/meetings/ny-westchester-mount-vernon-city",
+      "file": "shots/meetings__ny-westchester-mount-vernon-city.jpg",
+      "capturedAt": "2026-12-21T23:59:56.185Z"
+    },
+    "/meetings/ny-westchester-yonkers-city": {
+      "path": "/meetings/ny-westchester-yonkers-city",
+      "file": "shots/meetings__ny-westchester-yonkers-city.jpg",
+      "capturedAt": "2026-12-21T23:59:59.719Z"
+    },
+    "/meetings/nc-davidson-lexington-city": {
+      "path": "/meetings/nc-davidson-lexington-city",
+      "file": "shots/meetings__nc-davidson-lexington-city.jpg",
+      "capturedAt": "2026-12-22T00:00:03.136Z"
+    },
+    "/meetings/nc-mecklenburg-charlotte-city": {
+      "path": "/meetings/nc-mecklenburg-charlotte-city",
+      "file": "shots/meetings__nc-mecklenburg-charlotte-city.jpg",
+      "capturedAt": "2026-12-22T00:00:06.853Z"
+    },
+    "/meetings/nc-northampton-gaston-town": {
+      "path": "/meetings/nc-northampton-gaston-town",
+      "file": "shots/meetings__nc-northampton-gaston-town.jpg",
+      "capturedAt": "2026-12-22T00:00:10.286Z"
+    },
+    "/meetings/nd-cass-fargo-city": {
+      "path": "/meetings/nd-cass-fargo-city",
+      "file": "shots/meetings__nd-cass-fargo-city.jpg",
+      "capturedAt": "2026-12-22T00:00:13.768Z"
+    },
+    "/meetings/nd-cass-fargo-township": {
+      "path": "/meetings/nd-cass-fargo-township",
+      "file": "shots/meetings__nd-cass-fargo-township.jpg",
+      "capturedAt": "2026-12-22T00:00:17.251Z"
+    },
+    "/meetings/oh-cuyahoga-cleveland-city": {
+      "path": "/meetings/oh-cuyahoga-cleveland-city",
+      "file": "shots/meetings__oh-cuyahoga-cleveland-city.jpg",
+      "capturedAt": "2026-12-22T00:00:21.286Z"
+    },
+    "/meetings/oh-hamilton-cincinnati-city": {
+      "path": "/meetings/oh-hamilton-cincinnati-city",
+      "file": "shots/meetings__oh-hamilton-cincinnati-city.jpg",
+      "capturedAt": "2026-12-22T00:00:25.267Z"
+    },
+    "/meetings/oh-montgomery-trotwood-city": {
+      "path": "/meetings/oh-montgomery-trotwood-city",
+      "file": "shots/meetings__oh-montgomery-trotwood-city.jpg",
+      "capturedAt": "2026-12-22T00:00:28.717Z"
+    },
+    "/meetings/oh-summit-hudson-city": {
+      "path": "/meetings/oh-summit-hudson-city",
+      "file": "shots/meetings__oh-summit-hudson-city.jpg",
+      "capturedAt": "2026-12-22T00:00:32.592Z"
+    },
+    "/meetings/or-deschutes-redmond-city": {
+      "path": "/meetings/or-deschutes-redmond-city",
+      "file": "shots/meetings__or-deschutes-redmond-city.jpg",
+      "capturedAt": "2026-12-22T00:00:35.951Z"
+    },
+    "/meetings/pa-lehigh-allentown-city": {
+      "path": "/meetings/pa-lehigh-allentown-city",
+      "file": "shots/meetings__pa-lehigh-allentown-city.jpg",
+      "capturedAt": "2026-12-22T00:00:39.884Z"
+    },
+    "/meetings/tn-cumberland-crossville-city": {
+      "path": "/meetings/tn-cumberland-crossville-city",
+      "file": "shots/meetings__tn-cumberland-crossville-city.jpg",
+      "capturedAt": "2026-12-22T00:00:43.732Z"
+    },
+    "/meetings/tx-aransas-corpus-christi-city": {
+      "path": "/meetings/tx-aransas-corpus-christi-city",
+      "file": "shots/meetings__tx-aransas-corpus-christi-city.jpg",
+      "capturedAt": "2026-12-22T00:00:47.651Z"
+    },
+    "/meetings/tx-bell-killeen-city": {
+      "path": "/meetings/tx-bell-killeen-city",
+      "file": "shots/meetings__tx-bell-killeen-city.jpg",
+      "capturedAt": "2026-12-22T00:00:51.217Z"
+    },
+    "/meetings/tx-caldwell-san-marcos-city": {
+      "path": "/meetings/tx-caldwell-san-marcos-city",
+      "file": "shots/meetings__tx-caldwell-san-marcos-city.jpg",
+      "capturedAt": "2026-12-22T00:00:55.006Z"
+    },
+    "/meetings/tx-collin-carrollton-city": {
+      "path": "/meetings/tx-collin-carrollton-city",
+      "file": "shots/meetings__tx-collin-carrollton-city.jpg",
+      "capturedAt": "2026-12-22T00:00:58.400Z"
+    },
+    "/meetings/tx-collin-dallas-city": {
+      "path": "/meetings/tx-collin-dallas-city",
+      "file": "shots/meetings__tx-collin-dallas-city.jpg",
+      "capturedAt": "2026-12-22T00:01:02.416Z"
+    },
+    "/meetings/tx-collin-mckinney-city": {
+      "path": "/meetings/tx-collin-mckinney-city",
+      "file": "shots/meetings__tx-collin-mckinney-city.jpg",
+      "capturedAt": "2026-12-22T00:01:06.567Z"
+    },
+    "/meetings/tx-collin-plano-city": {
+      "path": "/meetings/tx-collin-plano-city",
+      "file": "shots/meetings__tx-collin-plano-city.jpg",
+      "capturedAt": "2026-12-22T00:01:09.949Z"
+    },
+    "/meetings/tx-dallas-coppell-city": {
+      "path": "/meetings/tx-dallas-coppell-city",
+      "file": "shots/meetings__tx-dallas-coppell-city.jpg",
+      "capturedAt": "2026-12-22T00:01:13.684Z"
+    },
+    "/meetings/tx-dallas-lewisville-city": {
+      "path": "/meetings/tx-dallas-lewisville-city",
+      "file": "shots/meetings__tx-dallas-lewisville-city.jpg",
+      "capturedAt": "2026-12-22T00:01:17.551Z"
+    },
+    "/meetings/tx-dallas-mesquite-city": {
+      "path": "/meetings/tx-dallas-mesquite-city",
+      "file": "shots/meetings__tx-dallas-mesquite-city.jpg",
+      "capturedAt": "2026-12-22T00:01:21.099Z"
+    },
+    "/meetings/tx-denton-denton-city": {
+      "path": "/meetings/tx-denton-denton-city",
+      "file": "shots/meetings__tx-denton-denton-city.jpg",
+      "capturedAt": "2026-12-22T00:01:25.016Z"
+    },
+    "/meetings/tx-guadalupe-seguin-city": {
+      "path": "/meetings/tx-guadalupe-seguin-city",
+      "file": "shots/meetings__tx-guadalupe-seguin-city.jpg",
+      "capturedAt": "2026-12-22T00:01:29.050Z"
+    },
+    "/meetings/tx-harris-deer-park-city": {
+      "path": "/meetings/tx-harris-deer-park-city",
+      "file": "shots/meetings__tx-harris-deer-park-city.jpg",
+      "capturedAt": "2026-12-22T00:01:32.732Z"
+    },
+    "/meetings/tx-orange-orange-city": {
+      "path": "/meetings/tx-orange-orange-city",
+      "file": "shots/meetings__tx-orange-orange-city.jpg",
+      "capturedAt": "2026-12-22T00:01:36.414Z"
+    },
+    "/meetings/tx-tarrant-keller-city": {
+      "path": "/meetings/tx-tarrant-keller-city",
+      "file": "shots/meetings__tx-tarrant-keller-city.jpg",
+      "capturedAt": "2026-12-22T00:01:40.314Z"
+    },
+    "/meetings/tx-travis-pflugerville-city": {
+      "path": "/meetings/tx-travis-pflugerville-city",
+      "file": "shots/meetings__tx-travis-pflugerville-city.jpg",
+      "capturedAt": "2026-12-22T00:01:44.214Z"
+    },
+    "/meetings/tx-travis-round-rock-city": {
+      "path": "/meetings/tx-travis-round-rock-city",
+      "file": "shots/meetings__tx-travis-round-rock-city.jpg",
+      "capturedAt": "2026-12-22T00:01:47.783Z"
+    },
+    "/meetings/tx-webb-laredo-city": {
+      "path": "/meetings/tx-webb-laredo-city",
+      "file": "shots/meetings__tx-webb-laredo-city.jpg",
+      "capturedAt": "2026-12-22T00:01:51.281Z"
+    },
+    "/meetings/va-fairfax-vienna-town": {
+      "path": "/meetings/va-fairfax-vienna-town",
+      "file": "shots/meetings__va-fairfax-vienna-town.jpg",
+      "capturedAt": "2026-12-22T00:01:55.081Z"
+    },
+    "/meetings/wa-king-seattle-city": {
+      "path": "/meetings/wa-king-seattle-city",
+      "file": "shots/meetings__wa-king-seattle-city.jpg",
+      "capturedAt": "2026-12-22T00:01:58.430Z"
+    },
+    "/meetings/wa-pierce-tacoma-city": {
+      "path": "/meetings/wa-pierce-tacoma-city",
+      "file": "shots/meetings__wa-pierce-tacoma-city.jpg",
+      "capturedAt": "2026-12-22T00:02:01.797Z"
+    },
+    "/meetings/wa-snohomish-snohomish-city": {
+      "path": "/meetings/wa-snohomish-snohomish-city",
+      "file": "shots/meetings__wa-snohomish-snohomish-city.jpg",
+      "capturedAt": "2026-12-22T00:02:05.865Z"
+    },
+    "/meetings/wi-dane-dane-town": {
+      "path": "/meetings/wi-dane-dane-town",
+      "file": "shots/meetings__wi-dane-dane-town.jpg",
+      "capturedAt": "2026-12-22T00:02:09.914Z"
+    },
+    "/meetings/wi-dane-dane-village": {
+      "path": "/meetings/wi-dane-dane-village",
+      "file": "shots/meetings__wi-dane-dane-village.jpg",
+      "capturedAt": "2026-12-22T00:02:13.880Z"
+    },
+    "/meetings/wi-milwaukee-milwaukee-city": {
+      "path": "/meetings/wi-milwaukee-milwaukee-city",
+      "file": "shots/meetings__wi-milwaukee-milwaukee-city.jpg",
+      "capturedAt": "2026-12-22T00:02:17.896Z"
+    },
+    "/meetings/wi-milwaukee-west-allis-city": {
+      "path": "/meetings/wi-milwaukee-west-allis-city",
+      "file": "shots/meetings__wi-milwaukee-west-allis-city.jpg",
+      "capturedAt": "2026-12-22T00:02:21.864Z"
+    },
+    "/meetings/wi-waukesha-waukesha-city": {
+      "path": "/meetings/wi-waukesha-waukesha-city",
+      "file": "shots/meetings__wi-waukesha-waukesha-city.jpg",
+      "capturedAt": "2026-12-22T00:02:25.779Z"
+    },
+    "/meetings/wi-waukesha-waukesha-town": {
+      "path": "/meetings/wi-waukesha-waukesha-town",
+      "file": "shots/meetings__wi-waukesha-waukesha-town.jpg",
+      "capturedAt": "2026-12-22T00:02:29.964Z"
+    },
+    "/exodology/research/case-studies": {
+      "path": "/exodology/research/case-studies",
+      "file": "shots/exodology__research__case-studies.jpg",
+      "capturedAt": "2026-12-22T00:02:34.352Z"
+    },
+    "/exodology/research/bibliography": {
+      "path": "/exodology/research/bibliography",
+      "file": "shots/exodology__research__bibliography.jpg",
+      "capturedAt": "2026-12-22T00:02:38.255Z"
+    },
+    "/exodology/research/papers": {
+      "path": "/exodology/research/papers",
+      "file": "shots/exodology__research__papers.jpg",
+      "capturedAt": "2026-12-22T00:02:42.824Z"
+    },
+    "/exodology/research/case-studies/riverknoll-renewal": {
+      "path": "/exodology/research/case-studies/riverknoll-renewal",
+      "file": "shots/exodology__research__case-studies__riverknoll-renewal.jpg",
+      "capturedAt": "2026-12-22T00:02:47.064Z"
+    },
+    "/exodology/research/case-studies/german-energiewende": {
+      "path": "/exodology/research/case-studies/german-energiewende",
+      "file": "shots/exodology__research__case-studies__german-energiewende.jpg",
+      "capturedAt": "2026-12-22T00:02:51.134Z"
+    },
+    "/exodology/research/case-studies/cuba-urban-agriculture": {
+      "path": "/exodology/research/case-studies/cuba-urban-agriculture",
+      "file": "shots/exodology__research__case-studies__cuba-urban-agriculture.jpg",
+      "capturedAt": "2026-12-22T00:02:55.127Z"
+    },
+    "/exodology/research/case-studies/rotterdam-climate-adaptation": {
+      "path": "/exodology/research/case-studies/rotterdam-climate-adaptation",
+      "file": "shots/exodology__research__case-studies__rotterdam-climate-adaptation.jpg",
+      "capturedAt": "2026-12-22T00:02:59.179Z"
+    },
+    "/exodology/about/charter": {
+      "path": "/exodology/about/charter",
+      "file": "shots/exodology__about__charter.jpg",
+      "capturedAt": "2026-12-22T00:03:03.222Z"
+    },
+    "/exodology/about/timeline": {
+      "path": "/exodology/about/timeline",
+      "file": "shots/exodology__about__timeline.jpg",
+      "capturedAt": "2026-12-22T00:03:07.361Z"
+    },
+    "/exodology/about/ethics": {
+      "path": "/exodology/about/ethics",
+      "file": "shots/exodology__about__ethics.jpg",
+      "capturedAt": "2026-12-22T00:03:11.273Z"
+    },
+    "/exodology/about/style-guide": {
+      "path": "/exodology/about/style-guide",
+      "file": "shots/exodology__about__style-guide.jpg",
+      "capturedAt": "2026-12-22T00:03:15.135Z"
+    },
+    "/exodology/research/case-studies/denmark-wind-power": {
+      "path": "/exodology/research/case-studies/denmark-wind-power",
+      "file": "shots/exodology__research__case-studies__denmark-wind-power.jpg",
+      "capturedAt": "2026-12-22T00:03:19.079Z"
+    },
+    "/exodology/research/case-studies/bhutan-gross-national-happiness": {
+      "path": "/exodology/research/case-studies/bhutan-gross-national-happiness",
+      "file": "shots/exodology__research__case-studies__bhutan-gross-national-happiness.jpg",
+      "capturedAt": "2026-12-22T00:03:23.058Z"
+    }
+  }
+}
