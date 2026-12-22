@@ -148,6 +148,7 @@ export default function CatalogPage() {
                   <li><strong className="text-[var(--foreground)]">Real places and real people.</strong> Major work uses a real site or a live Projxodus initiative.</li>
                   <li><strong className="text-[var(--foreground)]">Free materials.</strong> Open readings and free tools, so cost keeps no one out.</li>
                   <li><strong className="text-[var(--foreground)]">Grace and care.</strong> An early check in and a short grace period on deadlines.</li>
+                  <li><strong className="text-[var(--foreground)]">Your call on prerequisites.</strong> They are recommendations. If you already know the material, you can waive one yourself.</li>
                 </ul>
               </Widget>
               <Link href="/my/learning/plan" className={`${btnQuiet} w-full`}><Route className="h-4 w-4" /> Plan your path in the advisor</Link>
@@ -179,7 +180,7 @@ function CourseRow({ c }: { c: DraftCourse }) {
           <p>
             {c.length}
             {conc && <> · {conc}</>}
-            {c.needs && c.needs.length > 0 && <> · Needs {c.needs.map((g) => g.join(' or ')).join(' and ')}</>}
+            {c.needs && c.needs.length > 0 && <> · Recommended first: {c.needs.map((g) => g.join(' or ')).join(' and ')} (you can waive it)</>}
             {c.feeds && <> · Feeds {c.feeds.join(' and ')}</>}
           </p>
           {c.topics && c.topics.length > 0 && (

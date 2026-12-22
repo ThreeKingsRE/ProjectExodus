@@ -54,7 +54,8 @@ function usePlan() {
   return [items, setItems] as const
 }
 
-type Check = { warn: string[]; hint?: string }
+/* prereq: recommended prerequisites not met yet; waived: the ones the student chose to skip */
+type Check = { warn: string[]; prereq: string[]; waived: string[]; hint?: string }
 
 function useChecks(items: PlanItem[]) {
   return useMemo(() => {
@@ -67,15 +68,18 @@ function useChecks(items: PlanItem[]) {
       const c = byCode.get(x.code)
       const at = termIndex(x.term)
       const warn: string[] = []
+      const unmet: string[] = []
       for (const group of c?.needs ?? []) {
         const ok = group.some((code) => done.has(code) || (where.get(code) ?? 99) < at)
-        if (!ok) warn.push(`Take ${group.join(' or ')} in an earlier term`)
+        if (!ok) unmet.push(group.join(' or '))
       }
+      const prereq = x.waived ? [] : unmet
+      const waived = x.waived ? unmet : []
       if (items.filter((y) => y.code === x.code).length > 1) warn.push('In your plan twice')
       let hint: string | undefined
       const late = (c?.feeds ?? []).filter((code) => (where.get(code) ?? 99) < at)
       if (late.length) hint = `Best before ${late.join(' and ')}`
-      per.set(x.id, { warn, hint })
+      per.set(x.id, { warn, prereq, waived, hint })
     }
     const load = new Map<TermId, number>()
     for (const t of TERMS) load.set(t.id, items.filter((x) => x.term === t.id).reduce((n, x) => n + x.credits, 0))
@@ -87,7 +91,7 @@ function useChecks(items: PlanItem[]) {
     })
     const byKind = (kind: Kind, onlyDone = false) => items.filter((x) => x.kind === kind && (!onlyDone || x.done)).reduce((n, x) => n + x.credits, 0)
     const conc = Object.keys(CONCENTRATIONS).map((k) => ({ id: k, name: CONCENTRATIONS[k as keyof typeof CONCENTRATIONS], n: items.filter((x) => x.code && byCode.get(x.code)?.concentration === k).length }))
-    const prereqCount = [...per.values()].reduce((n, c) => n + c.warn.length, 0)
+    const prereqCount = [...per.values()].filter((c) => c.prereq.length > 0).length
     const total = items.reduce((n, x) => n + x.credits, 0)
     const doneCredits = items.filter((x) => x.done).reduce((n, x) => n + x.credits, 0)
     const coop = items.filter((x) => x.kind === 'coop').length
@@ -171,7 +175,7 @@ function Planner({ items, setItems }: { items: PlanItem[]; setItems: Dispatch<Se
                   <div className="grid gap-3 md:grid-cols-2">
                     {y.terms.map((t) => (
                       <Term key={t} term={t} items={items.filter((x) => x.term === t)} credits={ck.load.get(t) ?? 0} checks={ck.per} inPlan={inPlan}
-                        onToggle={(id, done) => update(id, { done })} onMove={(id, term) => update(id, { term })} onRemove={remove} onAdd={(v) => add(t, v)} />
+                        onToggle={(id, done) => update(id, { done })} onMove={(id, term) => update(id, { term })} onWaive={(id, waived) => update(id, { waived })} onRemove={remove} onAdd={(v) => add(t, v)} />
                     ))}
                   </div>
                 </li>
@@ -191,9 +195,9 @@ function Planner({ items, setItems }: { items: PlanItem[]; setItems: Dispatch<Se
 }
 
 /* One term: its load and its checklist */
-function Term({ term, items, credits, checks, inPlan, onToggle, onMove, onRemove, onAdd }: {
+function Term({ term, items, credits, checks, inPlan, onToggle, onMove, onWaive, onRemove, onAdd }: {
   term: TermId; items: PlanItem[]; credits: number; checks: Map<string, Check>; inPlan: Set<string>
-  onToggle: (id: string, done: boolean) => void; onMove: (id: string, term: TermId) => void; onRemove: (id: string) => void; onAdd: (value: string) => void
+  onToggle: (id: string, done: boolean) => void; onMove: (id: string, term: TermId) => void; onWaive: (id: string, waived: boolean) => void; onRemove: (id: string) => void; onAdd: (value: string) => void
 }) {
   const summer = 'summer' in (TERMS.find((x) => x.id === term) ?? {})
   const tone = summer ? 'bg-emerald-500' : credits > 18 ? 'bg-rose-500' : credits < 12 ? 'bg-amber-500' : 'bg-teal-500'
@@ -223,6 +227,18 @@ function Term({ term, items, credits, checks, inPlan, onToggle, onMove, onRemove
                     {x.credits > 0 && <span>{plural(x.credits, 'credit')}</span>}
                     {c?.hint && <span>{c.hint}</span>}
                   </span>
+                  {c && c.prereq.length > 0 && (
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[10.5px] font-medium text-amber-600 dark:text-amber-400">
+                      <AlertTriangle className="h-3 w-3" /> Recommended first: {c.prereq.join(' and ')}
+                      <button type="button" onClick={() => onWaive(x.id, true)} className="no-min-size font-semibold underline underline-offset-2">Waive it</button>
+                    </span>
+                  )}
+                  {c && c.waived.length > 0 && (
+                    <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[10.5px] text-[var(--muted-foreground)]">
+                      Prerequisite waived: {c.waived.join(' and ')}
+                      <button type="button" onClick={() => onWaive(x.id, false)} className="no-min-size font-semibold underline underline-offset-2">Undo</button>
+                    </span>
+                  )}
                   {c?.warn.map((w) => <span key={w} className="mt-0.5 flex items-center gap-1 text-[10.5px] font-medium text-amber-600 dark:text-amber-400"><AlertTriangle className="h-3 w-3" /> {w}</span>)}
                 </span>
                 <select
@@ -322,14 +338,14 @@ function Warnings({ ck }: { ck: Ck }) {
   return (
     <Widget icon={Gauge} title="Credit loads">
       {n === 0 ? (
-        <p className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]"><Sparkles className="mt-0.5 h-4 w-4 flex-none exo-ink-teal" /> Every term is between 12 and 18 credits and every prerequisite comes first.</p>
+        <p className="flex items-start gap-2 text-sm text-[var(--muted-foreground)]"><Sparkles className="mt-0.5 h-4 w-4 flex-none exo-ink-teal" /> Every term is between 12 and 18 credits, and each recommended prerequisite comes first or is waived.</p>
       ) : (
         <ul className="space-y-1.5 text-xs">
           {ck.loadWarn.map((w) => <li key={w} className="flex items-start gap-1.5 text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 flex-none text-amber-500" /> {w}</li>)}
-          {ck.prereqCount > 0 && <li className="flex items-start gap-1.5 text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 flex-none text-amber-500" /> {plural(ck.prereqCount, 'course')} before its prerequisite, marked on the timeline</li>}
+          {ck.prereqCount > 0 && <li className="flex items-start gap-1.5 text-[var(--foreground)]"><AlertTriangle className="mt-px h-3.5 w-3.5 flex-none text-amber-500" /> {plural(ck.prereqCount, 'course')} before a recommended prerequisite. Take it later, or waive it on the timeline</li>}
         </ul>
       )}
-      <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">12 to 18 credits is a full time term. Summers hold co-op terms.</p>
+      <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">12 to 18 credits is a full time term. Summers hold co-op terms. Prerequisites are recommendations: if you already know the material, you can waive one yourself.</p>
     </Widget>
   )
 }

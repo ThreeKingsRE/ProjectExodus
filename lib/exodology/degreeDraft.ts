@@ -136,7 +136,8 @@ export const TERMS = [
 export type TermId = (typeof TERMS)[number]['id']
 
 /** A slot in a plan: a catalog course, or a placeholder such as a general education course */
-export type PlanItem = { id: string; code?: string; title: string; kind: Kind; credits: number; term: TermId; done: boolean }
+/** waived: the student chose to take it without its recommended prerequisite */
+export type PlanItem = { id: string; code?: string; title: string; kind: Kind; credits: number; term: TermId; done: boolean; waived?: boolean }
 
 const g = (title: string, credits = 3): Omit<PlanItem, 'id' | 'term' | 'done'> => ({ title, kind: 'gened', credits })
 const f = (): Omit<PlanItem, 'id' | 'term' | 'done'> => ({ title: 'Free elective', kind: 'free', credits: 3 })

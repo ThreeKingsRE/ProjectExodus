@@ -326,7 +326,7 @@ function ClassroomTabs() {
             <GraduationCap className="mr-1.5 inline h-4 w-4 exo-ink-teal" />
             A draft of how Exodology could grow into a four year degree: the four core courses above, {FOUNDATIONS.length} short foundation
             courses and {ELECTIVES.length} electives in four concentrations. It is a proposal only. Nothing here earns credit yet, and no
-            university offers it.
+            university offers it. Prerequisites are recommendations, and you can waive one yourself.
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
             <div>
