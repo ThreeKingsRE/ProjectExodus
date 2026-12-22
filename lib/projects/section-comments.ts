@@ -37,5 +37,9 @@ export function replyTargetError(parent: { projectId: string; sectionKey: string
   return null
 }
 
+/** Everyone already in a conversation, except the person writing now. They hear about a new reply. */
+export const conversationWith = (parent: { userId: string }, replies: { userId: string }[], writerId: string): string[] =>
+  [...new Set([parent.userId, ...replies.map(r => r.userId)])].filter(id => id !== writerId).slice(0, 20)
+
 /** A short quote for notifications and emails. */
 export const excerpt = (body: string, max = 140): string => { const t = body.replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t }

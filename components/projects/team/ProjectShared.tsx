@@ -16,7 +16,7 @@ interface Item { id: string; kind: string; title: string; startAt: string | null
  * What followers can see: files, documents, and timeline items the team chose
  * to share. Collaborators see the same view, as a preview of the public side.
  */
-export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; slug: string; isTeam: boolean }) {
+export function ProjectShared({ projectId, slug, isTeam, focusItemId }: { projectId: string; slug: string; isTeam: boolean; focusItemId?: string }) {
   const [files, setFiles] = useState<FileForViewer[] | null>(null)
   const [docs, setDocs] = useState<Doc[] | null>(null)
   const [items, setItems] = useState<Item[] | null>(null)
@@ -81,7 +81,7 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
                         <span className="block shrink-0 text-xs text-theme-muted">{STATUS_LABEL[i.status]} · {when(i)}</span>
                       </div>
                     </div>
-                    <div className="mt-1 pl-7"><ItemComments projectId={projectId} type="TIMELINE_ITEM" id={i.id} count={itemCounts[i.id] ?? 0} /></div>
+                    <div className="mt-1 pl-7"><ItemComments key={String(i.id === focusItemId)} projectId={projectId} type="TIMELINE_ITEM" id={i.id} count={itemCounts[i.id] ?? 0} focus={i.id === focusItemId} /></div>
                   </li>
                 ))}
               </ul>
@@ -122,7 +122,7 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
                       <a href={f.openUrl} target="_blank" rel="noopener noreferrer">
                         <Button size="sm" className="font-bold">{f.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}{f.canEdit ? 'OPEN TO EDIT' : 'OPEN'}</Button>
                       </a>
-                      <ItemComments projectId={projectId} type="FILE" id={f.id} count={fileCounts[f.id] ?? 0} />
+                      <ItemComments key={String(f.id === focusItemId)} projectId={projectId} type="FILE" id={f.id} count={fileCounts[f.id] ?? 0} focus={f.id === focusItemId} />
                     </CardContent>
                   </Card>
                 ))}

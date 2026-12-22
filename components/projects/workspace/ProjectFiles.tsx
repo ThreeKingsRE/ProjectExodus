@@ -28,9 +28,11 @@ interface Props {
   projectId: string
   /** Section chosen from the URL (?section=pitch); defaults to all sections. */
   initialSection?: FileSection | 'ALL'
+  /** File whose comments to open, from a notice */
+  focusItemId?: string
 }
 
-export function ProjectFiles({ projectId, initialSection = 'ALL' }: Props) {
+export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }: Props) {
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({})
   const [section, setSection] = useState<FileSection | 'ALL'>(initialSection)
   const [files, setFiles] = useState<FileForViewer[]>([])
@@ -152,6 +154,7 @@ export function ProjectFiles({ projectId, initialSection = 'ALL' }: Props) {
               key={file.id}
               projectId={projectId}
               commentCount={commentCounts[file.id] ?? 0}
+              focusComments={file.id === focusItemId}
               file={file}
               canManage={canManage}
               onEdit={() => setEditing(file)}
@@ -210,8 +213,8 @@ function Preview({ file, className }: { file: FileForViewer; className: string }
   )
 }
 
-function FileCard({ projectId, commentCount, file, canManage, onEdit, onRemove, onPin, onExpand }: {
-  projectId: string; commentCount: number; file: FileForViewer; canManage: boolean; onEdit: () => void; onRemove: () => void; onPin: () => void; onExpand: () => void
+function FileCard({ projectId, commentCount, focusComments, file, canManage, onEdit, onRemove, onPin, onExpand }: {
+  projectId: string; commentCount: number; focusComments: boolean; file: FileForViewer; canManage: boolean; onEdit: () => void; onRemove: () => void; onPin: () => void; onExpand: () => void
 }) {
   const Icon = KIND_ICON[file.kind] ?? FileIcon
   const [reviewing, setReviewing] = useState(false)
@@ -271,7 +274,7 @@ function FileCard({ projectId, commentCount, file, canManage, onEdit, onRemove, 
             {reviewing && <FileReview projectId={projectId} fileId={file.id} />}
           </div>
         )}
-        <div className="mt-2"><ItemComments projectId={projectId} type="FILE" id={file.id} count={commentCount} /></div>
+        <div className="mt-2"><ItemComments key={String(focusComments)} projectId={projectId} type="FILE" id={file.id} count={commentCount} focus={focusComments} /></div>
       </CardContent>
     </Card>
   )

@@ -4,9 +4,14 @@ Status: build order items 1 to 4 are built and live (visibility levels, roles, m
 
 Also live: emails for public decisions and changes, share cards, comment replies and manager notifications on story sections.
 
-Built, waiting for approval: the weekly summary email (one email on Monday instead of one per update; each person chooses it per initiative, and nobody is switched over).
+Built, on the preview, waiting for approval:
 
-Still open: replies and notifications for comments on files and timeline items, telling the person who reported something what happened, and the Stakeholder donation rule below.
+- The weekly summary email (one email on Monday instead of one per update; each person chooses it per initiative, and nobody is switched over).
+- Replies on file and timeline comments, notices about them, and initiative notices in the site's bell (they used to be saved where nothing showed them). Everyone in a conversation hears about a reply, not only the person who started it.
+
+Next big one (Stef, Dec 22): the initiative workspace redesign. A home for each initiative that works like myCourses: a dashboard people arrange themselves by click, hold and drag, fewer and clearer tabs with sub pages, and the look of the new Riverknoll page. Shown on a preview before it goes live.
+
+Still open: telling the person who reported something what happened, and the Stakeholder donation rule below.
 
 Moderation principle: only conduct is acted on (threats, illegal content, harassment, scams, copyright, spam). Criticism and disagreement are never grounds for removal.
 

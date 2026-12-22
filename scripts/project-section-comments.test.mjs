@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const m = await import('../lib/projects/section-comments.ts')
-const { sectionKeyFor, parseCommentInput, canDeleteComment, replyTargetError, excerpt, COMMENT_MAX } = m.default || m
+const { sectionKeyFor, parseCommentInput, canDeleteComment, replyTargetError, conversationWith, excerpt, COMMENT_MAX } = m.default || m
 
 test('a section key comes from its title and survives bold and links', () => {
   assert.equal(sectionKeyFor('The tenants’ demands'), 'the-tenants-demands')
@@ -43,4 +43,12 @@ test('a reply carries its parent id; a normal comment has none', () => {
 test('excerpts are short and single line', () => {
   assert.equal(excerpt('a\n\n b'), 'a b')
   assert.ok(excerpt('x'.repeat(500)).length <= 140)
+})
+
+test('everyone in a conversation hears about a new reply, once each, except the writer', () => {
+  const by = userId => ({ userId })
+  assert.deepEqual(conversationWith(by('ana'), [by('boss'), by('ana'), by('boss')], 'ana'), ['boss'])
+  assert.deepEqual(conversationWith(by('ana'), [by('boss'), by('ben')], 'boss'), ['ana', 'ben'])
+  assert.deepEqual(conversationWith(by('ana'), [], 'ana'), [])
+  assert.equal(conversationWith(by('ana'), Array.from({ length: 50 }, (_, i) => by(`u${i}`)), 'x').length, 20)
 })

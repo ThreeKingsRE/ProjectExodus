@@ -11,7 +11,7 @@ export type Delivery = 'each' | 'weekly'
 /** What waits for the weekly summary. Replies, meeting reminders and manager notes still come right away. */
 export const SUMMARY_TYPES: readonly EmailType[] = ['meetings', 'polls', 'helpWanted', 'decisions', 'changes']
 
-export const EMAIL_TYPE_INFO: Record<EmailType, { label: string; blurb: string; managersOnly?: boolean }> = {
+export const EMAIL_TYPE_INFO: Record<EmailType, { label: string; blurb: string; managersOnly?: boolean; teamOnly?: boolean }> = {
   meetings: { label: 'New public meetings', blurb: 'When a meeting is added or opened to the public.' },
   reminders: { label: 'Reminders for meetings I RSVPed to', blurb: 'One email the day before a meeting you said you would attend.' },
   polls: { label: 'New polls', blurb: 'When there is something to vote on.' },
@@ -19,8 +19,8 @@ export const EMAIL_TYPE_INFO: Record<EmailType, { label: string; blurb: string; 
   volunteers: { label: 'Offers to help', blurb: 'When someone signs up to help. Owners and managers only.', managersOnly: true },
   decisions: { label: 'Decisions', blurb: 'When the team makes or reverses a public decision.' },
   changes: { label: 'Plan updates', blurb: 'When the public plan changes. At most one email a day per initiative.' },
-  comments: { label: 'New feedback', blurb: 'When someone comments on the plan. At most one email a day. Owners and managers only.', managersOnly: true },
-  replies: { label: 'Replies to my comments', blurb: 'When someone replies to a comment you wrote.' },
+  comments: { label: 'New feedback', blurb: 'When someone comments on the plan, or on a file or date you added or work on. At most one email a day.', teamOnly: true },
+  replies: { label: 'Replies to my comments', blurb: 'When someone replies in a conversation you are part of.' },
 }
 
 const KIND_TO_TYPE: Record<NotifyKind, EmailType> = {

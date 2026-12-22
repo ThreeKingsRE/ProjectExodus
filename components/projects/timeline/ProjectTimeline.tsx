@@ -77,16 +77,22 @@ function toEntry(i: Item): CalEntry | null {
   }
 }
 
-export function ProjectTimeline({ projectId }: { projectId: string }) {
+export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
+  projectId: string
+  /** Item to open, and the day it is on, from a notice about its comments */
+  focusItemId?: string
+  focusDate?: string
+}) {
   const [view, setView] = useState<View>('month')
-  const [cursor, setCursor] = useState(() => startOfDay(new Date()))
+  const [cursor, setCursor] = useState(() => startOfDay(focusDate && /^\d{4}-\d{2}-\d{2}$/.test(focusDate) ? new Date(`${focusDate}T12:00:00`) : new Date()))
+  const toOpen = useRef(focusItemId)
   const [data, setData] = useState<TimelineData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [who, setWho] = useState<string>('all') // 'all' | 'mine' | userId
   const [showDone, setShowDone] = useState(true)
   const [showLinked, setShowLinked] = useState(true)
-  const [editing, setEditing] = useState<{ item: Item | null; defaults?: Partial<Item> } | null>(null)
+  const [editing, setEditing] = useState<{ item: Item | null; defaults?: Partial<Item>; toComments?: boolean } | null>(null)
   const [viewingExternal, setViewingExternal] = useState<CalEntry | null>(null)
   const [calendarsOpen, setCalendarsOpen] = useState(false)
 
@@ -101,6 +107,8 @@ export function ProjectTimeline({ projectId }: { projectId: string }) {
       const json = await res.json()
       if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load the timeline.')
       setData(json.data)
+      const wanted = toOpen.current && json.data.items.find((i: Item) => i.id === toOpen.current)
+      if (wanted) { toOpen.current = undefined; setEditing({ item: wanted, toComments: true }) }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to load the timeline.')
     } finally {
@@ -270,6 +278,7 @@ export function ProjectTimeline({ projectId }: { projectId: string }) {
           projectId={projectId}
           item={editing.item}
           defaults={editing.defaults}
+          toComments={editing.toComments}
           data={data}
           onClose={() => setEditing(null)}
           onSaved={() => { setEditing(null); load() }}
@@ -561,8 +570,8 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
   )
 }
 
-function ItemForm({ projectId, item, defaults, data, onClose, onSaved }: {
-  projectId: string; item: Item | null; defaults?: Partial<Item>; data: TimelineData; onClose: () => void; onSaved: () => void
+function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSaved }: {
+  projectId: string; item: Item | null; toComments?: boolean; defaults?: Partial<Item>; data: TimelineData; onClose: () => void; onSaved: () => void
 }) {
   const base = item ?? ({ kind: 'TASK', allDay: true, status: 'TODO', assigneeIds: [data.me], ...defaults } as Partial<Item>)
   const readOnly = !!item && !item.canEdit
@@ -731,7 +740,7 @@ function ItemForm({ projectId, item, defaults, data, onClose, onSaved }: {
           <p className="mb-1 text-xs font-black uppercase tracking-wide text-theme-muted">
             Comments{item.isPublic ? ' · followers can see and comment' : ' · team only'}
           </p>
-          <ItemComments projectId={projectId} type="TIMELINE_ITEM" id={item.id} defaultOpen />
+          <ItemComments projectId={projectId} type="TIMELINE_ITEM" id={item.id} defaultOpen focus={toComments} />
         </div>
       )}
 

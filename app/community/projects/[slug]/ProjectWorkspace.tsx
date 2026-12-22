@@ -156,6 +156,8 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const { data: session } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
+  // A notice about a comment links straight to its file or timeline item (?tab=shared&item=...)
+  const focusItemId = searchParams.get('item') ?? undefined
   const [project, setProject] = useState<any>(null)
   const [messages, setMessages] = useState<any[]>([])
   const [newMessage, setNewMessage] = useState('')
@@ -1467,7 +1469,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Mind Maps Tab */}
             {activeTab === 'workspace' && isTeam && (
-              <EditModeContext.Provider value={!isCreator || editMode}><ProjectFiles projectId={project.id} initialSection={workspaceSection} /></EditModeContext.Provider>
+              <EditModeContext.Provider value={!isCreator || editMode}><ProjectFiles projectId={project.id} initialSection={workspaceSection} focusItemId={focusItemId} /></EditModeContext.Provider>
             )}
 
             {activeTab === 'updates' && (
@@ -1475,11 +1477,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             )}
 
             {activeTab === 'shared' && isMember && (
-              <ProjectShared projectId={project.id} slug={slug} isTeam={isTeam} />
+              <ProjectShared projectId={project.id} slug={slug} isTeam={isTeam} focusItemId={focusItemId} />
             )}
 
             {activeTab === 'timeline' && isTeam && (
-              <ProjectTimeline projectId={project.id} />
+              <ProjectTimeline key={focusItemId ?? 'calendar'} projectId={project.id} focusItemId={focusItemId} focusDate={searchParams.get('on') ?? undefined} />
             )}
 
             {activeTab === 'surveys' && isMember && (

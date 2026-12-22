@@ -23,7 +23,7 @@ const HEADLINE: Record<NotifyKind, string> = {
   DECISION: 'A decision was made',
   CHANGE: 'The plan was updated',
   COMMENT: 'New feedback on your plan',
-  REPLY: 'Someone replied to your comment',
+  REPLY: 'New reply in your conversation',
 }
 const ACTION: Record<NotifyKind, string> = {
   MEETING: 'See the meeting and RSVP',
@@ -81,6 +81,14 @@ export function inAudience(audience: Audience, role: string): boolean {
   if (audience === 'managers') return MANAGERS.includes(role)
   if (audience === 'team') return TEAM.includes(role)
   return true
+}
+
+/**
+ * Who hears about something. `only` narrows the audience to certain people. `also` adds teammates outside
+ * it, such as the person who added the file a comment is on. Someone no longer on the team is never added.
+ */
+export function pickRecipients<T extends { userId: string; role: string }>(members: T[], { audience, only, also }: { audience: Audience; only?: string[]; also?: string[] }): T[] {
+  return members.filter(m => inAudience(audience, m.role) ? !only || only.includes(m.userId) : !!also?.includes(m.userId) && inAudience('team', m.role))
 }
 
 /** "Wed, Dec 17 at 3:00 PM ET" (date only for an all-day item). Eastern time, where the team meets. */

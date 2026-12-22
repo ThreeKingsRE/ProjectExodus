@@ -39,7 +39,7 @@ export function EmailChoices({ entry, onSave, showName = false }: { entry: Email
 
   const all = !state.emailMuted
   const weekly = state.delivery === 'weekly'
-  const kinds = EMAIL_TYPES.filter(t => !EMAIL_TYPE_INFO[t].managersOnly || state.isManager)
+  const kinds = EMAIL_TYPES.filter(t => (!EMAIL_TYPE_INFO[t].managersOnly || state.isManager) && (!EMAIL_TYPE_INFO[t].teamOnly || state.isManager || state.role !== 'VIEWER'))
   const groups = weekly
     ? [{ title: 'In your Monday email', kinds: kinds.filter(t => SUMMARY_TYPES.includes(t)) }, { title: 'Still sent right away', kinds: kinds.filter(t => !SUMMARY_TYPES.includes(t)) }]
     : [{ title: '', kinds }]

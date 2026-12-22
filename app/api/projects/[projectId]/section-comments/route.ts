@@ -4,7 +4,9 @@ import { prisma } from '@/lib/db'
 import { involvementContext } from '@/lib/projects/involvement-server'
 import { canManageInvolvement } from '@/lib/projects/involvement'
 import { notifyInitiative } from '@/lib/projects/notify-server'
-import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, excerpt, parseCommentInput, replyTargetError } from '@/lib/projects/section-comments'
+import { createNotification } from '@/lib/notifications'
+import { isPublicProject } from '@/lib/projects/public-view'
+import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, conversationWith, excerpt, parseCommentInput, replyTargetError } from '@/lib/projects/section-comments'
 
 type Ctx = { params: Promise<{ projectId: string }> }
 
@@ -59,17 +61,27 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     // Feedback earns a point each, up to a cap, so it counts toward a level without being farmable.
     const earned = await prisma.projectContribution.count({ where: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED' } })
     if (earned < COMMENT_POINT_CAP) await prisma.projectContribution.create({ data: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED', referenceId: comment.id, points: 1 } }).catch(() => null)
-    // Tell the right people: the original commenter about a reply, the owners and managers about new feedback.
+    // Tell the right people: everyone in the conversation about a reply, the owners and managers about new feedback.
     const who = session.user.name || 'Someone'
     const quote = excerpt(parsed.data.body)
+    const anchor = `#comments-${parsed.data.sectionKey}`
     if (parent) {
-      if (parent.userId !== session.user.id) {
-        const asMember = await prisma.projectMember.findFirst({ where: { projectId, userId: parent.userId }, select: { id: true } })
-        if (asMember) notifyInitiative({ projectId, actorId: session.user.id, kind: 'REPLY', title: `${who} replied on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'followers_and_team', anchor: '', onlyUserIds: [parent.userId] })
-        else await prisma.projectNotification.create({ data: { projectId, userId: parent.userId, type: 'PROJECT_ANNOUNCEMENT', title: `Reply: ${who} replied on "${parsed.data.sectionTitle}"`.slice(0, 120), content: quote } }).catch(() => null)
+      const siblings: { userId: string }[] = await prisma.projectSectionComment.findMany({ where: { parentId: parsed.data.parentId }, select: { userId: true }, orderBy: { createdAt: 'desc' }, take: 100 })
+      const people = conversationWith(parent, siblings, session.user.id)
+      if (people.length) {
+        const rows: { userId: string }[] = await prisma.projectMember.findMany({ where: { projectId, userId: { in: people } }, select: { userId: true } })
+        const members = rows.map(r => r.userId)
+        if (members.length) notifyInitiative({ projectId, actorId: session.user.id, kind: 'REPLY', title: `${who} replied on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'followers_and_team', anchor, onlyUserIds: members })
+        // Someone who comments without following has no email settings here, so they get the bell note only.
+        const others = people.filter(id => !members.includes(id))
+        if (others.length) {
+          const project = await prisma.project.findUnique({ where: { id: projectId }, select: { name: true, slug: true, visibility: true, layoutConfig: true } })
+          // If the initiative has gone private since, people outside it are not told what is said there.
+          if (project && isPublicProject(project)) await Promise.all(others.map(userId => createNotification({ userId, type: 'COMMENT_REPLY', title: `Reply: ${who} replied on "${parsed.data.sectionTitle}"`.slice(0, 160), message: `${quote} · ${project.name}`, link: `/initiatives/${encodeURIComponent(project.slug)}${anchor}` })))
+        }
       }
     } else {
-      notifyInitiative({ projectId, actorId: session.user.id, kind: 'COMMENT', title: `${who} commented on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'managers', emailOncePerHours: 24 })
+      notifyInitiative({ projectId, actorId: session.user.id, kind: 'COMMENT', title: `${who} commented on "${parsed.data.sectionTitle}"`, detail: quote, audience: 'managers', anchor, emailOncePerHours: 24 })
     }
     return NextResponse.json({ success: true, data: { id: comment.id } }, { status: 201 })
   } catch (error) {

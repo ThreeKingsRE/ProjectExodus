@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const m = await import('../lib/projects/notify-email.ts')
-const { buildNotifyEmail, inAudience, escapeHtml, cleanLine, formatMeetingTime } = m.default || m
+const { pickRecipients, buildNotifyEmail, inAudience, escapeHtml, cleanLine, formatMeetingTime } = m.default || m
 
 const base = { kind: 'POLL', projectName: 'Riverknoll Renewal', title: 'Which layout?', link: 'https://x.com/p#get-involved', unsubscribeUrl: 'https://x.com/u?t=1' }
 
@@ -61,6 +61,17 @@ test('comment and reply emails say who and what', () => {
   assert.match(c.subject, /New feedback on your plan/)
   assert.match(c.text, /Read the comment: https:\/\/x\/y/)
   const r = buildNotifyEmail({ ...base, kind: 'REPLY', title: 'Ben replied on "Budget"', detail: 'Grants.' })
-  assert.match(r.subject, /Someone replied to your comment/)
+  assert.match(r.subject, /New reply in your conversation/)
   assert.match(r.html, /Read the reply/)
+})
+
+test('who hears about a comment: managers, plus the teammates whose file or date it is', () => {
+  const m = (userId, role) => ({ userId, role })
+  const all = [m('owner', 'OWNER'), m('admin', 'ADMIN'), m('uploader', 'CONTRIBUTOR'), m('teammate', 'CONTRIBUTOR'), m('left', 'VIEWER'), m('fan', 'VIEWER')]
+  const ids = rows => rows.map(r => r.userId)
+  assert.deepEqual(ids(pickRecipients(all, { audience: 'managers', also: ['uploader', 'left', 'stranger'] })), ['owner', 'admin', 'uploader'])
+  assert.deepEqual(ids(pickRecipients(all, { audience: 'managers' })), ['owner', 'admin'])
+  // Replies go to the people in the conversation; on a team-only item, never to someone who has left the team
+  assert.deepEqual(ids(pickRecipients(all, { audience: 'followers_and_team', only: ['fan', 'owner'] })), ['owner', 'fan'])
+  assert.deepEqual(ids(pickRecipients(all, { audience: 'team', only: ['left', 'owner'] })), ['owner'])
 })
