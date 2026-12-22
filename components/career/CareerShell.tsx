@@ -3,6 +3,8 @@
 // The careers area, laid out like LinkedIn or Facebook.
 // Desktop: your card and pages on the left, the feed in the middle, things to
 // explore on the right. Tablet: left column and middle.
+// Signed out, posting and My Career lead to joining or signing in, and the top
+// bars offer Sign in.
 // Phone: works like the apps. The feed fills the screen; a slim glass bar on top
 // has your photo (opens a drawer with your card, pages and page switcher),
 // search and notifications; a glass tab bar along the bottom has Feed, Explore,
@@ -11,7 +13,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { Bell, Briefcase, Compass, Home, Menu, Plus, Search, X } from 'lucide-react'
+import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, X } from 'lucide-react'
 import { Avatar, type Person } from './WorkCard'
 
 export type CareerTab = 'feed' | 'explore' | 'post' | 'mine' | null
@@ -40,13 +42,18 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [drawer])
 
+  // visitors: posting and My Career start with joining or signing in
+  const signedIn = !!me
+  const postHref = signedIn ? '/my/career?post=1' : '/auth/signup?callbackUrl=%2Fmy%2Fcareer%3Fpost%3D1'
+  const mineHref = signedIn ? '/my/career?view=page' : '/auth/signin?callbackUrl=%2Fmy%2Fcareer'
   const tabs: { id: Exclude<CareerTab, null> | 'more'; label: string; href?: string; icon: typeof Home }[] = [
     { id: 'feed', label: 'Feed', href: '/career', icon: Home },
     { id: 'explore', label: 'Explore', href: '/career/explore', icon: Compass },
-    { id: 'post', label: 'Post', href: '/my/career?post=1', icon: Plus },
-    { id: 'mine', label: 'My Career', href: '/my/career?view=page', icon: Briefcase },
+    { id: 'post', label: 'Post', href: postHref, icon: Plus },
+    { id: 'mine', label: 'My Career', href: mineHref, icon: Briefcase },
     { id: 'more', label: 'More', icon: Menu },
   ]
+  const deskTabs = tabs.filter((t) => t.id === 'feed' || t.id === 'explore' || t.id === 'mine')
 
   return (
     <div className="cg cg-app">
@@ -57,7 +64,35 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
         </button>
         <p className="min-w-0 flex-1 truncate text-base font-black">{title}</p>
         <Link href="/explore" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Search"><Search className="h-4 w-4" aria-hidden /></Link>
-        {me && <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>}
+        {me
+          ? <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>
+          : <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-go cg-btn-sm no-min-size shrink-0"><LogIn className="h-4 w-4" aria-hidden /> Sign in</Link>}
+      </div>
+
+      {/* tablet and desktop: Facebook-style tab strip */}
+      <div className="cg-deskbar hidden md:block">
+        <div className="mx-auto flex max-w-[1180px] items-center gap-3 px-5">
+          <p className="w-[220px] shrink-0 truncate text-sm font-black lg:w-[232px] xl:w-[248px]">Projxodus Careers</p>
+          <nav className="flex flex-1 justify-center" aria-label="Careers">
+            {deskTabs.map((t) => {
+              const on = t.id === tab
+              return (
+                <Link key={t.id} href={t.href!} prefetch={false} aria-current={on ? 'page' : undefined}
+                  className={`cg-desktab no-min-size flex h-12 min-w-[7.5rem] items-center justify-center gap-2 px-4 text-sm font-bold ${on ? 'on' : ''}`}>
+                  <t.icon className="h-5 w-5" strokeWidth={on ? 2.5 : 2} aria-hidden /> {t.label}
+                </Link>
+              )
+            })}
+          </nav>
+          <div className="flex w-[220px] shrink-0 justify-end gap-2 lg:w-[272px] xl:w-[288px]">
+            {signedIn
+              ? <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go"><Plus className="h-4 w-4" aria-hidden /> Post work</Link>
+              : <>
+                  <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-btn-sm">Sign in</Link>
+                  <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go">Join free</Link>
+                </>}
+          </div>
+        </div>
       </div>
       {top}
 

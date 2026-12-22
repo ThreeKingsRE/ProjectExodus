@@ -215,3 +215,35 @@ body:has(.cg-portal) .sage-fab { display: none; }
   background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 10%, transparent), color-mix(in srgb, var(--foreground) 4%, transparent));
   border-color: var(--cg-ln);
 }
+
+/* Instagram and Facebook touches */
+/* gradient ring round a poster's photo, like a story */
+.cg .cg-ring { display: inline-grid; place-items: center; border-radius: 999px; padding: 2px;
+  background: conic-gradient(from 210deg, #f59e0b, #ec4899, #8b5cf6, #3b82f6, #f59e0b); }
+.cg .cg-ring > * { box-shadow: 0 0 0 2px var(--card); }
+.cg .cg-ring-lg { padding: 3px; }
+/* a feed post: glass card, softer corners, photos edge to edge */
+.cg .cg-post { border-radius: 22px; border: 1px solid var(--cg-ln); }
+/* round icon actions under a post */
+.cg .cg-act { display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 40px; border-radius: 999px; color: var(--foreground); transition: background .12s, transform .08s; }
+.cg .cg-act:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.cg .cg-act:active { transform: scale(.9); }
+.cg .cg-act-wide { min-height: 40px; transition: background .12s; }
+.cg .cg-act-wide:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+/* "What job did you finish?" */
+.cg .cg-pill { background: color-mix(in srgb, var(--foreground) 6%, transparent); border: 1px solid var(--cg-ln); transition: background .12s; }
+.cg .cg-pill:hover { background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+/* a post with no photo: words on colour, like a Facebook status */
+.cg .cg-status { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 90%, #000) 0%, color-mix(in srgb, var(--primary) 55%, #8b5cf6) 100%); }
+/* visitors' welcome card */
+.cg .cg-join { color: #fff; border: 0;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--primary) 92%, #fff) 0%, var(--primary) 45%, color-mix(in srgb, var(--primary) 60%, #4c1d95) 100%); }
+.cg .cg-join .cg-join-go { background: #fff; color: #111; border-color: transparent; }
+.cg .cg-join .cg-join-alt { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .35); }
+/* tablet and desktop tab strip under the site header */
+.cg .cg-deskbar { border-bottom: 1px solid var(--cg-ln);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, transparent), color-mix(in srgb, var(--card) 50%, transparent));
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur); }
+.cg .cg-desktab { color: var(--muted-foreground); border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; transition: background .12s, color .12s; }
+.cg .cg-desktab:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--foreground); }
+.cg .cg-desktab.on { color: var(--primary); border-bottom-color: var(--primary); }

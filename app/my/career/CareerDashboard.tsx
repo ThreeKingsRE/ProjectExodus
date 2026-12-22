@@ -280,7 +280,7 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
         {view === 'feed' && !form ? (
           feed === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
-            : <FeedList posts={feed} breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
+            : <FeedList posts={feed} signedIn breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
         ) : (<>
         {!form && (headerPerson && headerProfile
           ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts} owner

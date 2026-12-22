@@ -53,7 +53,7 @@ export default async function CareersPage() {
             <h2 id="careers-feed" className="text-lg font-black text-[var(--foreground)]">Latest work on My Career</h2>
             <Link href="/my/career" prefetch={false} className="text-xs font-semibold text-[var(--primary)] underline">Post yours</Link>
           </div>
-          <FeedList posts={recent.slice(0, 4)} empty={<p className="cg-panel px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">No public work yet. Be the first to post a job you&apos;re proud of.</p>} />
+          <FeedList posts={recent.slice(0, 4)} signedIn={!!viewer} empty={<p className="cg-panel px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">No public work yet. Be the first to post a job you&apos;re proud of.</p>} />
         </section>
 
         {/* Mission */}
