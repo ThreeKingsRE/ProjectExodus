@@ -174,7 +174,7 @@ export function MonthCalendar({ items, activeDays, activeLabel = 'Active', empty
           </div>
         )}
         <p className="mt-2 flex flex-wrap gap-x-3 px-1 text-[10px] text-[var(--muted-foreground)]">
-          <span className="inline-flex items-center gap-1"><span className="h-[5px] w-[5px] rounded-full bg-teal-500" aria-hidden="true" /> {activeLabel}</span>
+          {(activeDays || items.some((x) => x.kind === 'done')) && <span className="inline-flex items-center gap-1"><span className="h-[5px] w-[5px] rounded-full bg-teal-500" aria-hidden="true" /> {activeLabel}</span>}
           <span className="inline-flex items-center gap-1"><span className="h-[5px] w-[5px] rounded-full bg-amber-500" aria-hidden="true" /> Coming up</span>
           <span className="ml-auto inline-flex items-center gap-1"><CalendarDays className="h-3 w-3" /> Tap a day</span>
         </p>
