@@ -55,9 +55,25 @@ export function ReviewList({ postId, reviews, owner = false, onChange }: { postI
 /** Big QR code a customer scans on the job to review this post */
 export function ReviewQrButton({ postId, title, className = 'cg-btn cg-btn-sm' }: { postId: string; title?: string | null; className?: string }) {
   const [open, setOpen] = useState(false)
+  const [url, setUrl] = useState<string | null>(null)
+  const [sent, setSent] = useState(false)
+  const show = async () => {
+    setOpen(true); setSent(false)
+    if (url) return
+    const r = await fetch(`/api/career/review-qr/${encodeURIComponent(postId)}?as=link`).then((x) => x.json()).catch(() => null)
+    if (r?.success) setUrl(r.data.url)
+  }
+  // for a customer who isn't there: the phone's share sheet (text, email), or copy
+  const send = async () => {
+    if (!url) return
+    try {
+      if (navigator.share) await navigator.share({ title: 'Leave a review', url })
+      else { await navigator.clipboard.writeText(url); setSent(true) }
+    } catch { /* closed the share sheet */ }
+  }
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className}><QrCode className="h-4 w-4" aria-hidden /> Review QR</button>
+      <button type="button" onClick={show} className={className}><QrCode className="h-4 w-4" aria-hidden /> Review QR</button>
       {open && (
         <CgLayer>
           <div role="dialog" aria-modal="true" aria-label="Review QR code" className="cg-scrim fixed inset-0 grid place-items-center p-4" onClick={() => setOpen(false)}>
@@ -68,6 +84,8 @@ export function ReviewQrButton({ postId, title, className = 'cg-btn cg-btn-sm' }
               <img src={`/api/career/review-qr/${encodeURIComponent(postId)}`} alt="QR code to review this post" className="mx-auto mt-2 w-full" />
               <p className="text-sm text-neutral-600">No account needed. Stars, a few words and a name if they want.</p>
               <button type="button" onClick={() => setOpen(false)} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-black text-base font-bold text-white">Done</button>
+              {url && <button type="button" onClick={send} className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-neutral-300 text-base font-bold">{sent ? 'Link copied' : 'Send the link instead'}</button>}
+              {url && <a href={url} className="mt-2 inline-block text-xs text-neutral-500 underline">Open the review page</a>}
             </div>
           </div>
         </CgLayer>

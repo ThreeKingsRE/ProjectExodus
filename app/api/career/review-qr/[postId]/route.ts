@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import { reviewQrSvg } from '@/lib/career/reviews'
+import { reviewPath, reviewQrSvg } from '@/lib/career/reviews'
 import { surveyPreviewOpen } from '@/lib/survey-preview'
 import { SAMPLE_POSTS } from '@/lib/career/sample-posts'
 
@@ -15,6 +15,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     if (!session?.user?.id) return new Response('Sign in first', { status: 401, headers: { 'Cache-Control': 'no-store' } })
     const own = await prisma.careerPost.findFirst({ where: { id: postId, userId: session.user.id }, select: { id: true } })
     if (!own) return new Response('Post not found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
+  }
+  // ?as=link: the same review link as text, to send to a customer who isn't there
+  if (request.nextUrl.searchParams.get('as') === 'link') {
+    return Response.json({ success: true, data: { url: `${request.nextUrl.origin}${reviewPath(postId)}` } }, { headers: { 'Cache-Control': 'private, no-store' } })
   }
   return new Response(reviewQrSvg(request.nextUrl.origin, postId), {
     headers: {
