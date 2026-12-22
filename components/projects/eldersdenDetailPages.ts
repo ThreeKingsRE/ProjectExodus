@@ -53,10 +53,10 @@ const detailHref = (id: string) => `/initiatives/eldersden/details/${id}`
 const PAGE_ENDING = /^(Drawings of the base home|This is a working plan)/i
 
 /**
- * Splits the saved story: the page text (short sections, then the rows to the detail pages and the
- * page's closing lines) and the detail pages. Sections nobody listed above stay on the page.
+ * Splits the saved story: the page text (short sections, then the rows to the detail pages), the detail
+ * pages, and the page's closing lines, which show in small print under the story. Sections nobody listed above stay on the page.
  */
-export function splitEldersdenStory(story: string): { page: string; details: EldersdenDetailPage[] } {
+export function splitEldersdenStory(story: string): { page: string; details: EldersdenDetailPage[]; ending: string[] } {
   const paragraphs = story.split(/\n\s*\n/).filter(Boolean)
   const sections: { title: string | null; paragraphs: string[] }[] = []
   const ending: string[] = []
@@ -79,9 +79,8 @@ export function splitEldersdenStory(story: string): { page: string; details: Eld
   const page = [
     ...kept,
     ...(details.length ? [`## ${ELDERSDEN_DETAIL_HEADING}`, 'Every number and rule we work from, each on its own page.', rows] : []),
-    ...ending,
   ].join('\n\n')
-  return { page, details }
+  return { page, details, ending }
 }
 
 export function eldersdenDetailLinks(story: string) {

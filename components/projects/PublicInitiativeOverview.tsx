@@ -198,6 +198,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
       {!showWalkthrough && project.slug === 'riverknoll-renewal' && <RiverknollRitNotice />}
       {!showWalkthrough && missionGoal}
       {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} stacked={showWalkthrough} /></section>}
+      {eldersdenStory && eldersdenStory.ending.length > 0 && <div className="space-y-1 border-t border-[var(--init-line)] pt-4 text-xs leading-5 text-[var(--init-mut)]">{eldersdenStory.ending.map((line, i) => <p key={i}>{line}</p>)}</div>}
       </div>
     </div>
     {/* "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
@@ -255,7 +256,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
       <aside className={`flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between ${showWalkthrough ? 'border-t border-[var(--init-line)] pt-5 lg:col-span-2' : 'rounded-2xl bg-[var(--init-tint)] p-5 sm:p-6'}`}>
         <div>
           <h2 className="flex items-center gap-2"><Lock size={18} aria-hidden="true" /> Join the conversation</h2>
-          <p className={`mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? '' : 'sm:text-base sm:leading-7'}`}>{signedIn ? 'Follow the initiative, join its public discussion and see what the team shares in the workspace. The team’s own tabs are for collaborators the organizer invites; followers can ask to join.' : 'This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team\'s workspace is for collaborators the organizer invites; followers can ask to join.'}</p>
+          <p className={`mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? '' : 'sm:text-base sm:leading-7'}`}>{hiddenFromPublic ? 'This initiative is hidden from the public for now, so only its team can follow and discuss it. The team’s own tabs are in the workspace.' : signedIn ? 'Follow the initiative, join its public discussion and see what the team shares in the workspace. The team’s own tabs are for collaborators the organizer invites; followers can ask to join.' : 'This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team\'s workspace is for collaborators the organizer invites; followers can ask to join.'}</p>
         </div>
         <Join to={workspace} callbackUrl={path} style={showWalkthrough ? undefined : { color: 'var(--init-on-acc)' }} className={`${showWalkthrough ? button : primary} shrink-0`}>{signedIn ? 'Open the workspace' : 'Sign in to get involved'}{!showWalkthrough && <> <ArrowRight size={16} /></>}</Join>
       </aside>

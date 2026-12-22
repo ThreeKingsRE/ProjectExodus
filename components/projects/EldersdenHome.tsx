@@ -111,7 +111,7 @@ function FloorStack() {
     { y: 160, label: 'Senior suite · Senior suite' },
     { y: 250, label: 'Kitchen · Living room' },
   ]
-  return <svg viewBox="0 0 360 350" role="img" aria-label="Cut through the home: caregiver suite on the third floor, two senior suites on the second, shared kitchen and living room on the ground floor, with the stair and the elevator running through all three" className="block h-auto w-full max-w-md">
+  return <svg viewBox="0 0 360 350" role="img" aria-label="Cut through the home: caregiver suite on the third floor, two senior suites on the second, shared kitchen and living room on the ground floor, with the stair and the elevator running through all three" className="mx-auto block h-auto w-full max-w-[15rem] sm:max-w-xs lg:mx-0 lg:max-w-md">
     <g fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="2" strokeLinejoin="round">
       <path d="M30 70 L180 14 L330 70" />
       <rect x="40" y="70" width="280" height="270" />
@@ -125,7 +125,7 @@ function FloorStack() {
       <line x1="10" y1="340" x2="350" y2="340" />
     </g>
     {bands.map(band => <text key={band.y} x="158" y={band.y + 50} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600">{band.label}</text>)}
-    <text x="298" y="62" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">lift</text>
+    <text x="298" y="332" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="11">lift</text>
   </svg>
 }
 
