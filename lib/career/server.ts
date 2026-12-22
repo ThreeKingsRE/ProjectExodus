@@ -5,6 +5,8 @@ import { unstable_cache, revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/db/prisma'
 import { HANDLE_RE, isSealed, sealView, type CareerPhoto, type PostInput } from './career'
 import { savedLinks, type CareerLink } from './links'
+import { savedWorkSurvey, type WorkSurveyResult } from './work-survey'
+import { COMMANDMENTS, type CommandmentSlug } from '../commandments'
 
 /**
  * Fingerprint of what a vouch vouches for. Changing photos, title, role, dates or place
@@ -233,14 +235,20 @@ const visibleTo = (viewerId: Viewer) => ({ in: viewerId ? ['PUBLIC', 'MEMBERS'] 
 export interface PortfolioProfile {
   handle: string; headline: string | null; trades: string[]; serviceArea: string | null
   about: string | null; links: CareerLink[]; kind: 'worker' | 'business'
+  /** Projxodus archetype (commandment), shown as a nickname on a worker's profile */
+  archetype?: CommandmentSlug | null
+  /** Self-reported work survey result */
+  work?: WorkSurveyResult | null
 }
+
+export const archetypeOf = (v: string | null | undefined): CommandmentSlug | null => (v && v in COMMANDMENTS ? (v as CommandmentSlug) : null)
 
 /** A portfolio (a worker's or a business's) as one viewer may see it: the owner sees everything. */
 export async function loadPortfolio(handle: string, viewerId: Viewer) {
   const h = handle.toLowerCase()
   const profile = await prisma.careerProfile.findUnique({
     where: { handle: h },
-    select: { handle: true, headline: true, trades: true, serviceArea: true, about: true, links: true, userId: true, user: { select: PERSON_SELECT } },
+    select: { handle: true, headline: true, trades: true, serviceArea: true, about: true, links: true, workSurvey: true, userId: true, user: { select: { ...PERSON_SELECT, guardianArchetype: true } } },
   })
   if (!profile) return loadBusinessPortfolio(h, viewerId)
   const isOwner = viewerId === profile.userId
@@ -260,6 +268,7 @@ export async function loadPortfolio(handle: string, viewerId: Viewer) {
   const p: PortfolioProfile = {
     handle: profile.handle, headline: profile.headline, trades: profile.trades, serviceArea: profile.serviceArea,
     about: profile.about, links: savedLinks(profile.links), kind: 'worker',
+    archetype: archetypeOf(profile.user.guardianArchetype), work: savedWorkSurvey(profile.workSurvey),
   }
   return {
     isOwner,
@@ -287,7 +296,7 @@ async function loadBusinessPortfolio(handle: string, viewerId: Viewer) {
   const work: PublicPost[] = posts.map(publicPost)
   const p: PortfolioProfile = {
     handle: b.handle, headline: b.headline, trades: b.trades, serviceArea: b.serviceArea,
-    about: b.about, links: savedLinks(b.links), kind: 'business',
+    about: b.about, links: savedLinks(b.links), kind: 'business', archetype: null, work: null,
   }
   return {
     isOwner,

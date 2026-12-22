@@ -61,6 +61,7 @@ import AnalyticsDashboard from '@/components/volition/AnalyticsDashboard'
 
 import { ProfileCard } from '@/components/volition/cards/ProfileCard'
 import { ProfileBusinessCard } from '@/components/profile/ProfileBusinessCard'
+import { ArchetypeStrip } from '@/components/volition/ArchetypeStrip'
 import { ProjectCard } from '@/components/volition/cards/ProjectCard'
 import { ProjectPreviewModal } from '@/components/volition/cards/ProjectPreviewModal'
 import { ArticleCard } from '@/components/volition/cards/ArticleCard'
@@ -1131,6 +1132,9 @@ export default function MyVolitionPage() {
           </section>
         )
       )}
+
+      {/* ═══ ARCHETYPE (from the archetype survey) ═══ */}
+      <ArchetypeStrip />
 
       {/* ═══ ACTIVITY FEED & ANALYTICS (Tabbed) ═══ */}
       <section className="py-6 px-4 sm:px-6 lg:px-8">
