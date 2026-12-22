@@ -3,11 +3,9 @@
 /* eslint-disable @next/next/no-img-element -- full-bleed scenes are layered and transformed by hand */
 
 /**
- * PROTOTYPE (preview deployments only, not on the live site until Stef approves).
- *
- * Two motion studies for the Riverknoll renders:
- * 1. "Walk through Riverknoll": a pinned, full-screen stage. Scrolling pushes the camera slowly
- *    into each render, then dives through it into the next one while a serif caption rises in.
+ * The Riverknoll renders as a scroll-through tour (shown where lib/projects/riverknoll-release.ts says so):
+ * 1. "Walk through Riverknoll": a pinned, full-screen stage. Each render is shown whole; scrolling moves
+ *    on to the next one, and rooms with an opposite view turn around to face the other way.
  * 2. "Open up a home": start above the site, tap the homes to dive into a cutaway, then tap a
  *    room to dive into that room. Back pulls the camera out to where you came in.
  *
@@ -15,7 +13,8 @@
  * while the section is on screen, absolute before and after), like InitiativeStickyBar.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react'
+import { clamp, smooth, usePinnedWalk, useReducedMotion } from './usePinnedWalk'
 
 const dir = '/images/riverknoll-renewal'
 const img = (stem: string) => `${dir}/${stem}.webp`
@@ -31,6 +30,10 @@ type Scene = {
   note: string
   /** Where the camera pushes toward, in percent of the picture. */
   focus: [number, number]
+  /** Width over height, when it is not the usual 3:2. */
+  ratio?: number
+  /** The same room facing the other way: the camera turns around to it instead of moving on. */
+  turn?: boolean
 }
 
 const scenes: Scene[] = [
@@ -42,6 +45,7 @@ const scenes: Scene[] = [
     accent: 'from above.',
     note: 'Proposed townhome rows beside the Red Barn and Kimball Drive, on the RIT campus.',
     focus: [44, 62],
+    ratio: 1585 / 992,
   },
   {
     src: img('courtyard-patio-cover-detail-20261214'),
@@ -51,6 +55,7 @@ const scenes: Scene[] = [
     accent: 'face each other.',
     note: 'Back patios open onto a shared courtyard with farm boxes, paths and gardens.',
     focus: [52, 62],
+    ratio: 2,
   },
   {
     src: img('courtyard-rain-garden-tour-detail-20261214'),
@@ -60,6 +65,7 @@ const scenes: Scene[] = [
     accent: 'a garden.',
     note: 'Rain runs from the roofs into planted gardens. The pond is on hold and is not in the current cost estimate.',
     focus: [50, 72],
+    ratio: 1650 / 929,
   },
   {
     src: img('accessible-front-door-tour-detail-20261214'),
@@ -98,6 +104,16 @@ const scenes: Scene[] = [
     focus: [55, 55],
   },
   {
+    src: img('townhouse-kitchen-living-furnished-opposite-20261222'),
+    alt: 'The townhouse living room seen from the kitchen, with the dining table in front, a sofa, a window, the front door and the stair',
+    chapter: 'Kitchen and living, looking back',
+    lead: 'Now',
+    accent: 'turn around.',
+    note: 'From the kitchen: the table, the sofa, the front door and the stair up to the bedrooms.',
+    focus: [50, 50],
+    turn: true,
+  },
+  {
     src: img('townhouse-kitchen-living-unfurnished-tour-20261214'),
     alt: 'Empty townhouse kitchen and living room with a stair, a small bathroom and wood floors',
     chapter: 'Kitchen and living, empty',
@@ -107,6 +123,16 @@ const scenes: Scene[] = [
     focus: [60, 45],
   },
   {
+    src: img('townhouse-kitchen-living-unfurnished-opposite-20261222'),
+    alt: 'The empty townhouse living room seen from the kitchen, with wood floors, a window, the front door and the stair',
+    chapter: 'Kitchen and living, empty, looking back',
+    lead: 'Empty,',
+    accent: 'wall to wall.',
+    note: 'The same view toward the front door, before anything moves in.',
+    focus: [50, 50],
+    turn: true,
+  },
+  {
     src: img('accessible-furnished-interior-tour-detail-20261214'),
     alt: 'Open kitchen and living room with a roll-under counter section, a student in a wheelchair at the counter and another on the sofa',
     chapter: 'Accessible kitchen and living',
@@ -114,6 +140,17 @@ const scenes: Scene[] = [
     accent: 'at every height.',
     note: 'In the single-level accessible homes, part of the counter rolls under, with room to turn.',
     focus: [35, 55],
+    ratio: 1650 / 929,
+  },
+  {
+    src: img('accessible-furnished-interior-opposite-20261222'),
+    alt: 'The accessible living room seen from the counter, with a student on the sofa, a dining table, a window and the front door',
+    chapter: 'Accessible living, looking back',
+    lead: 'All on',
+    accent: 'one level.',
+    note: 'From the counter: the sofa, the table and the front door, with no steps between them.',
+    focus: [50, 50],
+    turn: true,
   },
   {
     src: img('bathroom-tour-detail'),
@@ -125,6 +162,16 @@ const scenes: Scene[] = [
     focus: [42, 55],
   },
   {
+    src: img('bathroom-opposite-20261222'),
+    alt: 'The bathroom seen from inside, with the vanity on the left, the tub on the right and a bedroom through the open door',
+    chapter: 'Bathroom, looking back',
+    lead: 'A few steps',
+    accent: 'from bed.',
+    note: 'Looking out past the vanity and the tub to a bedroom.',
+    focus: [50, 50],
+    turn: true,
+  },
+  {
     src: img('accessible-bathroom-large-shower-tour-detail-20261214'),
     alt: 'Bathroom with a wall-mounted sink, grab bars and a wide curbless shower with a folding seat',
     chapter: 'Accessible bathroom',
@@ -134,6 +181,16 @@ const scenes: Scene[] = [
     focus: [70, 50],
   },
   {
+    src: img('accessible-bathroom-large-shower-opposite-20261222'),
+    alt: 'The accessible bathroom seen from the shower, with the folding seat, open floor, a wall-mounted sink and a wood door',
+    chapter: 'Accessible bathroom, looking back',
+    lead: 'Open floor',
+    accent: 'to the door.',
+    note: 'From the shower: the folding seat, the sink you can roll under and the way out.',
+    focus: [50, 50],
+    turn: true,
+  },
+  {
     src: img('private-bedroom-tour-detail-20261214'),
     alt: 'Private bedroom at night with a student studying at a desk by the window, a made single bed, a bookshelf and a wall lamp',
     chapter: 'Bedroom',
@@ -141,6 +198,16 @@ const scenes: Scene[] = [
     accent: 'of your own.',
     note: 'A private bedroom, lit warm for an evening of study.',
     focus: [38, 50],
+  },
+  {
+    src: img('private-bedroom-opposite-20261222'),
+    alt: 'The bedroom seen from the window side, with the bed, a wall lamp, a bookshelf, a student at the desk and a closed wood door',
+    chapter: 'Bedroom, looking back',
+    lead: 'A door',
+    accent: 'you can close.',
+    note: 'The other side of the room: the bed, the bookshelf and the door.',
+    focus: [50, 50],
+    turn: true,
   },
   {
     src: img('option-one-bedroom-furnished-tour-detail-20261214'),
@@ -169,24 +236,28 @@ const scenes: Scene[] = [
     note: 'FoodShare West keeps serving the community, with a pantry and a community kitchen.',
     focus: [50, 55],
   },
+  {
+    src: img('foodshare-community-kitchen-opposite-20261222'),
+    alt: 'FoodShare West seen from the kitchen, with a shared table by the windows, full pantry shelves and glass doors open to campus',
+    chapter: 'FoodShare West, looking back',
+    lead: 'Doors open',
+    accent: 'to campus.',
+    note: 'From the kitchen: the shared table, the shelves and the way out to the green.',
+    focus: [50, 50],
+    turn: true,
+  },
 ]
 
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
-const smooth = (edge0: number, edge1: number, value: number) => {
-  const t = clamp((value - edge0) / (edge1 - edge0))
-  return t * t * (3 - 2 * t)
-}
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return reduced
+// How much scrolling each scene gets before the next. Opposite views are the same room again, so they take less.
+const stretch = scenes.map(scene => (scene.turn ? 0.75 : 1))
+const starts = stretch.map((_, i) => stretch.slice(0, i).reduce((sum, part) => sum + part, 0))
+const walkLength = starts[starts.length - 1]
+/** Progress through the walk (0 to 1) as a scene number with a fraction. */
+const sceneAt = (progress: number) => {
+  const at = progress * walkLength
+  let i = scenes.length - 1
+  while (i > 0 && starts[i] > at) i--
+  return Math.min(scenes.length - 1, i + (at - starts[i]) / stretch[i])
 }
 
 /* ------------------------------------------------------------------ */
@@ -196,18 +267,17 @@ function useReducedMotion() {
 function ScrollWalk() {
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
-  const layers = useRef<(HTMLDivElement | null)[]>([])
+  const backdrops = useRef<(HTMLImageElement | null)[]>([])
+  const pictures = useRef<(HTMLImageElement | null)[]>([])
   const captions = useRef<(HTMLDivElement | null)[]>([])
   const bar = useRef<HTMLDivElement>(null)
   const counter = useRef<HTMLSpanElement>(null)
   const hint = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
-  // Skip ends the sequence in place (Stef, Dec 21): the section shrinks to one screen showing the last
-  // frame, the page keeps its place, and the next swipe is plain page scrolling.
-  const skippedRef = useRef(false)
-  const holdAt = useRef<number | null>(null)
-  const [skipped, setSkipped] = useState<number | null>(null)
+  // Skipped (Stef, Dec 21) or already scrolled through (Stef, Dec 22): the section is one screen showing the
+  // last frame, the page keeps its place, and scrolling either way is plain page scrolling.
+  const { folded, foldedRef, fold, unfold, traveling } = usePinnedWalk('campus-tour', section)
   const count = scenes.length
 
   useEffect(() => {
@@ -224,7 +294,7 @@ function ScrollWalk() {
 
       // Pin the stage by hand: fixed while the section fills the screen.
       pinned.style.height = `${viewport}px`
-      if (skippedRef.current || rect.top > 0) {
+      if (foldedRef.current || rect.top > 0) {
         Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px', width: '100%' })
       } else if (rect.bottom < viewport) {
         Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px', width: '100%' })
@@ -233,30 +303,47 @@ function ScrollWalk() {
       }
 
       // Overall progress through the scenes, 0 to count - 1.
-      const raw = skippedRef.current ? count - 1 : clamp(-rect.top / travel) * (count - 1)
+      const raw = foldedRef.current ? count - 1 : sceneAt(clamp(-rect.top / travel))
       const index = Math.min(count - 1, Math.floor(raw))
       const local = raw - index
-      // Hold each scene for the first part of its stretch, then dive into the next.
+      // Hold each scene for the first part of its stretch, then move on to the next.
       const dive = index === count - 1 ? 0 : smooth(0.5, 1, local)
+      const turning = Boolean(scenes[index + 1]?.turn)
 
-      layers.current.forEach((layer, i) => {
-        if (!layer) return
+      backdrops.current.forEach((backdrop, i) => {
+        if (!backdrop) return
+        const opacity = i === index ? 1 : i === index + 1 ? dive : 0
+        backdrop.style.opacity = opacity.toFixed(3)
+        backdrop.style.visibility = opacity > 0.001 ? 'visible' : 'hidden'
+      })
+
+      pictures.current.forEach((picture, i) => {
+        if (!picture) return
+        // Every picture rests at its full size, so all of it is on screen (Stef, Dec 22).
         let opacity = 0
         let scale = 1
         let blur = 0
-        if (i === index) {
-          opacity = 1 - dive
-          scale = reduced ? 1 : 1.04 + 0.06 * local + 0.9 * dive * dive
-          blur = reduced ? 0 : dive * 6
-        } else if (i === index + 1) {
-          opacity = dive
-          scale = reduced ? 1 : 1.22 - 0.18 * dive
-          blur = reduced ? 0 : (1 - dive) * 8
+        let slide = 0
+        let edge = 0
+        if (i === index || i === index + 1) {
+          const next = i === index + 1
+          const presence = next ? dive : 1 - dive
+          if (turning && !reduced) {
+            // Turn around: both views pass by side by side, blended where they meet, as one sweep of the camera.
+            opacity = next && dive < 0.001 ? 0 : 1
+            slide = next ? 90 * (1 - dive) : -90 * dive
+            edge = 10 * smooth(0, 0.15, Math.min(dive, 1 - dive))
+          } else {
+            opacity = presence
+            scale = reduced ? 1 : next ? 0.94 + 0.06 * dive : 1 + 0.14 * dive * dive
+            blur = reduced ? 0 : (1 - presence) * 5
+          }
         }
-        layer.style.opacity = opacity.toFixed(3)
-        layer.style.visibility = opacity > 0.001 ? 'visible' : 'hidden'
-        layer.style.transform = `scale(${scale.toFixed(4)})`
-        layer.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'
+        picture.style.opacity = opacity.toFixed(3)
+        picture.style.visibility = opacity > 0.001 ? 'visible' : 'hidden'
+        picture.style.transform = `translate(calc(-50% + ${slide.toFixed(2)}%), -50%) scale(${scale.toFixed(4)})`
+        picture.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none'
+        picture.style.setProperty('--edge', `${edge.toFixed(2)}%`)
       })
 
       captions.current.forEach((caption, i) => {
@@ -289,64 +376,59 @@ function ScrollWalk() {
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
-  }, [count, reduced, skipped])
+  }, [count, folded, foldedRef, reduced])
 
   // Skip ends the walk in place on the last scene; the page stays where it is.
   const skip = useCallback(() => {
-    const node = section.current
-    const pinned = stage.current
-    if (!node || !pinned || skippedRef.current) return
-    holdAt.current = pinned.getBoundingClientRect().top
-    skippedRef.current = true
-    setSkipped(window.innerHeight)
-  }, [])
-  useLayoutEffect(() => {
-    const node = section.current
-    if (skipped === null || holdAt.current === null || !node) return
-    // Keep the last frame exactly where the screen showed the stage: no jump.
-    const top = node.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: Math.max(0, top - holdAt.current), behavior: 'instant' as ScrollBehavior })
-    holdAt.current = null
-    window.dispatchEvent(new Event('scroll'))
-  }, [skipped])
+    if (stage.current) fold('top', stage.current.getBoundingClientRect().top)
+  }, [fold])
 
-  const jump = useCallback((i: number) => {
+  const jump = useCallback((i: number, behavior: ScrollBehavior = reduced ? 'instant' : 'smooth') => {
     const node = section.current
     if (!node) return
+    traveling.current = true
     const travel = node.offsetHeight - window.innerHeight
     const top = node.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior: reduced ? 'auto' : 'smooth' })
-  }, [count, reduced])
+    window.scrollTo({ top: top + (starts[i] / walkLength) * travel + 2, behavior })
+  }, [reduced, traveling])
+
+  const replay = useCallback(() => { unfold(); jump(0, 'instant') }, [jump, unfold])
 
   return (
-    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: skipped === null ? `${count * 142}svh` : `${skipped}px` }}>
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: folded === null ? `${Math.round(walkLength * 142) + 100}svh` : `${folded}px` }}>
       <style>{walkStyles}</style>
       {/* Tap anywhere on the walk for the next scene; the last tap moves on to the explorer. */}
-      <div ref={stage} onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden bg-[#0f0d0b]">
+      <div ref={stage} data-folded={folded === null ? undefined : ''} onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b] ${folded === null ? 'cursor-pointer' : ''}`}>
         {scenes.map((scene, i) => (
-          <div
+          <img key={scene.src} ref={node => { backdrops.current[i] = node }} src={wash(scene.src)} alt="" aria-hidden className="rk-wash absolute inset-0 h-full w-full object-cover" style={{ opacity: i === 0 ? 1 : 0 }} />
+        ))}
+        {scenes.map((scene, i) => (
+          <img
             key={scene.src}
-            ref={node => { layers.current[i] = node }}
-            className="absolute inset-0 will-change-transform"
-            style={{ transformOrigin: `${scene.focus[0]}% ${scene.focus[1]}%`, opacity: i === 0 ? 1 : 0 }}
+            ref={node => { pictures.current[i] = node }}
+            src={scene.src}
+            alt={scene.alt}
             aria-hidden={i !== active}
-          >
-            <img src={wash(scene.src)} alt="" aria-hidden className="rk-wash absolute inset-0 h-full w-full object-cover" />
-            <img src={scene.src} alt={scene.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" className="rk-shot absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${scene.focus[0]}% ${scene.focus[1]}%` }} />
-          </div>
+            loading={i < 2 ? 'eager' : 'lazy'}
+            decoding="async"
+            className="rk-shot absolute will-change-transform"
+            style={{ transformOrigin: `${scene.focus[0]}% ${scene.focus[1]}%`, transform: 'translate(-50%, -50%)', opacity: i === 0 ? 1 : 0, '--ratio': scene.ratio } as CSSProperties}
+          />
         ))}
 
         {/* Shade so the caption reads on any render. */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(10,8,6,0.82)_0%,rgba(10,8,6,0.35)_38%,rgba(10,8,6,0)_62%),linear-gradient(to_bottom,rgba(10,8,6,0.55)_0%,rgba(10,8,6,0)_22%)]" />
+        <div className="rk-shade pointer-events-none absolute inset-0" />
 
         {/* One centered line: title, counter, skip. Nothing wraps, even on a narrow phone. */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center gap-2.5 whitespace-nowrap px-4 pt-20 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 sm:gap-4 sm:pt-24 sm:text-xs sm:tracking-[0.22em]">
+        <div className="pointer-events-none absolute inset-x-0 top-20 flex justify-center px-4 sm:top-[4.75rem]">
+          <div className="flex items-center gap-2.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:gap-3.5 sm:rounded-full sm:bg-black/45 sm:py-1.5 sm:pl-5 sm:pr-1.5 sm:text-xs sm:tracking-[0.2em] sm:backdrop-blur">
           <span>Walk through Riverknoll</span>
           <span aria-hidden="true" className="text-white/40">·</span>
           <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
-          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the walk" className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur sm:px-3 sm:text-xs">
-            <span className="sm:hidden">Skip</span><span className="hidden sm:inline">Skip the walk</span>
-          </button>}
+          <button type="button" onClick={folded === null ? skip : replay} title={folded === null ? 'Go past the tour' : 'Play the tour from the first picture'} className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur transition-colors hover:bg-black/50 sm:px-3 sm:text-xs">
+            {folded === null ? <>Skip<span className="max-sm:sr-only"> the walk</span></> : <>Watch<span className="max-sm:sr-only"> the tour</span> again</>}
+          </button>
+          </div>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
@@ -366,18 +448,19 @@ function ScrollWalk() {
           </div>
         </div>
 
-        <nav aria-label="Scenes" className="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-2.5 sm:flex">
+        {folded === null && <nav aria-label="Scenes" className="absolute right-4 top-1/2 hidden -translate-y-1/2 flex-col gap-2.5 sm:flex">
           {scenes.map((scene, i) => (
             <button
               key={scene.src}
               type="button"
               onClick={() => jump(i)}
               aria-label={`Go to ${scene.chapter}`}
+              title={scene.chapter}
               aria-current={i === active ? 'step' : undefined}
               className={`h-2 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#f2a36b]' : 'w-2 bg-white/45 hover:bg-white/80'}`}
             />
           ))}
-        </nav>
+        </nav>}
 
         <div ref={hint} className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] font-medium uppercase tracking-[0.22em] text-white/70">Scroll or tap</div>
       </div>
@@ -868,21 +951,31 @@ const walkStyles = `
 [data-rk] img.h-full { height: 100% }
 [data-rk] img.h-12 { height: 3rem }
 [data-rk] img.h-\\[90\\%\\] { height: 90% }
-.rk-wash { display: none; transform: scale(1.2); filter: brightness(.55) saturate(1.1) }
-/* Tall screens: show the whole render over a soft wash of itself, so nothing is cut off at the sides. */
+/* Every screen shows the whole render over a soft wash of itself, so nothing is cut off (Stef, Dec 22).
+   --bar is the page's own bar across the top, which the picture sits below. */
+.rk-wash { transform: scale(1.2); filter: brightness(.55) saturate(1.1) }
+.rk-shot {
+  --bar: 57px;
+  left: 50%;
+  top: calc(50% + var(--bar) / 2);
+  width: min(100%, calc((100vh - var(--bar)) * var(--ratio, 1.5)));
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--ratio, 1.5);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 max(var(--edge, 0%), var(--rest, 1.2%)), #000 calc(100% - max(var(--edge, 0%), var(--rest, 1.2%))), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 max(var(--edge, 0%), var(--rest, 1.2%)), #000 calc(100% - max(var(--edge, 0%), var(--rest, 1.2%))), transparent);
+}
+.rk-shade { background: radial-gradient(75% 85% at 0% 100%, rgba(10,8,6,.9) 0%, rgba(10,8,6,.58) 40%, rgba(10,8,6,0) 72%), linear-gradient(to bottom, rgba(10,8,6,.55) 0%, rgba(10,8,6,0) 20%) }
 @media (max-aspect-ratio: 1/1) {
-  .rk-wash { display: block }
-  .rk-shot { object-fit: contain !important; object-position: 50% 36% !important }
+  .rk-shot { --rest: 0%; top: 40% }
+  .rk-shade { background: linear-gradient(to top, rgba(10,8,6,.8) 0%, rgba(10,8,6,.4) 24%, rgba(10,8,6,0) 46%), linear-gradient(to bottom, rgba(10,8,6,.5) 0%, rgba(10,8,6,0) 18%) }
 }
 `
-
-const prototypePill = <div className="pointer-events-none absolute left-1/2 top-3 z-40 -translate-x-1/2 whitespace-nowrap text-xs text-white/70">Prototype, preview only</div>
 
 /** The scroll walk, shown near the top of the page. */
 export function RiverknollWalkthrough() {
   return (
     <div data-rk className="relative bg-[#0f0d0b]">
-      {prototypePill}
       <ScrollWalk />
     </div>
   )
@@ -900,7 +993,6 @@ export function RiverknollExplorer() {
   return (
     <div data-rk className="relative bg-[#0f0d0b]">
       <style>{walkStyles}</style>
-      {prototypePill}
       <Explorer />
     </div>
   )

@@ -1,32 +1,15 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TimelineCard } from '@/lib/projects/story-timeline'
 import { LinkedText } from './LinkedText'
+import { clamp, smooth, usePinnedWalk, useReducedMotion } from './usePinnedWalk'
 
 /**
  * Prototype only (Riverknoll, preview builds): the story's timeline told as a scroll-through, one
  * conversation per scene, with the same pinned stage, dive and caption rise as the Riverknoll walk.
  * The cards come from the story text unchanged, so nothing is lost; the live site keeps StoryTimeline.
  */
-
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
-const smooth = (from: number, to: number, value: number) => {
-  const t = clamp((value - from) / (to - from))
-  return t * t * (3 - 2 * t)
-}
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setReduced(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return reduced
-}
 
 // A faint warm light that shifts a little from one conversation to the next.
 const glows = [
@@ -53,11 +36,9 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
   const hint = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const reduced = useReducedMotion()
-  // Skip ends the sequence in place (Stef, Dec 21): the section shrinks to one screen showing the last
-  // frame, the page keeps its place, and the next swipe is plain page scrolling.
-  const skippedRef = useRef(false)
-  const holdAt = useRef<number | null>(null)
-  const [skipped, setSkipped] = useState<number | null>(null)
+  // Skipped (Stef, Dec 21) or already scrolled through (Stef, Dec 22): the section is one screen showing the
+  // last frame, the page keeps its place, and scrolling either way is plain page scrolling.
+  const { folded, foldedRef, fold, unfold, traveling } = usePinnedWalk('conversations', section)
   const count = cards.length
 
   useEffect(() => {
@@ -107,7 +88,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       pinned.style.width = `${rect.width}px`
       const size = `${Math.round(rect.width)}x${viewport}`
       if (size !== fitted) { fitted = size; fit() }
-      if (skippedRef.current || rect.top > 0) {
+      if (foldedRef.current || rect.top > 0) {
         Object.assign(pinned.style, { position: 'absolute', top: '0px', left: '0px' })
       } else if (rect.bottom < viewport) {
         Object.assign(pinned.style, { position: 'absolute', top: `${travel}px`, left: '0px' })
@@ -115,7 +96,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
         Object.assign(pinned.style, { position: 'fixed', top: '0px', left: `${rect.left}px` })
       }
 
-      const raw = skippedRef.current ? Math.max(0, count - 1) : count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
+      const raw = foldedRef.current ? Math.max(0, count - 1) : count > 1 ? clamp(-rect.top / travel) * (count - 1) : 0
       const index = Math.min(count - 1, Math.floor(raw))
       const local = raw - index
       // Hold each conversation for the first half of its stretch, then move on.
@@ -168,47 +149,30 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
     }
-  }, [count, reduced, skipped])
+  }, [count, folded, foldedRef, reduced])
 
   // Skip ends the conversations in place on the last one; the page stays where it is.
   const skip = useCallback(() => {
-    const node = section.current
-    const pinned = stage.current
-    if (!node || !pinned || skippedRef.current) return
-    holdAt.current = pinned.getBoundingClientRect().top
-    skippedRef.current = true
-    setSkipped(window.innerHeight)
-  }, [])
-  useLayoutEffect(() => {
-    const node = section.current
-    if (skipped === null || holdAt.current === null || !node) return
-    // Keep the last frame exactly where the screen showed the stage: no jump.
-    const top = node.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: Math.max(0, top - holdAt.current), behavior: 'instant' as ScrollBehavior })
-    holdAt.current = null
-    window.dispatchEvent(new Event('scroll'))
-  }, [skipped])
+    if (stage.current) fold('top', stage.current.getBoundingClientRect().top)
+  }, [fold])
 
-  const jump = useCallback((i: number) => {
+  const jump = useCallback((i: number, behavior: ScrollBehavior = reduced ? 'instant' : 'smooth') => {
     const node = section.current
     if (!node || count < 2) return
+    traveling.current = true
     const travel = node.offsetHeight - window.innerHeight
     const top = node.getBoundingClientRect().top + window.scrollY
-    window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior: reduced ? 'auto' : 'smooth' })
-  }, [count, reduced])
+    window.scrollTo({ top: top + (i / (count - 1)) * travel + 2, behavior })
+  }, [count, reduced, traveling])
 
-  // Asked for from the outline: open the sequence again if it was skipped, then go to that card.
+  const replay = useCallback(() => { unfold(); jump(0, 'instant') }, [jump, unfold])
+
+  // Asked for from the outline: open the sequence again if it was folded, then go to that card.
   useEffect(() => {
-    const show = (event: Event) => {
-      const index = (event as CustomEvent<number>).detail
-      if (!skippedRef.current) { jump(index); return }
-      skippedRef.current = false
-      setSkipped(null)
-      requestAnimationFrame(() => requestAnimationFrame(() => jump(index)))
-    }
+    const show = (event: Event) => { unfold(); jump((event as CustomEvent<number>).detail) }
     window.addEventListener(SHOW, show)
     return () => window.removeEventListener(SHOW, show)
-  }, [jump])
+  }, [jump, unfold])
 
   if (count === 0) return null
 
@@ -218,12 +182,12 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
       data-conversations
       aria-label={title}
       className="relative my-6 text-white"
-      style={{ height: skipped === null ? `${count * 95}svh` : `${skipped}px` }}
+      style={{ height: folded === null ? `${count * 95}svh` : `${folded}px` }}
     >
       <div
         ref={stage}
-        onClick={event => { if (skippedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
-        className="absolute left-0 top-0 z-30 h-screen w-full cursor-pointer overflow-hidden rounded-xl bg-[#14110e]"
+        onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
+        className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden rounded-xl bg-[#14110e] ${folded === null ? 'cursor-pointer' : ''}`}
       >
         {cards.map((card, i) => {
           const [at, color] = glows[i % glows.length]
@@ -237,9 +201,9 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           <span>{title}</span>
           <span aria-hidden="true" className="text-white/40">·</span>
           <span className="tabular-nums"><span ref={counter}>1</span> of {count}</span>
-          {skipped === null && <button type="button" onClick={skip} aria-label="Skip the conversations" className="no-min-size pointer-events-auto ml-1 rounded-md border !border-white/30 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10 sm:px-3">
-            Skip
-          </button>}
+          <button type="button" onClick={folded === null ? skip : replay} title={folded === null ? 'Go past the conversations' : 'Go back to the first conversation'} className="no-min-size pointer-events-auto ml-1 rounded-md border !border-white/30 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-white/10 sm:px-3">
+            {folded === null ? 'Skip' : 'Start over'}
+          </button>
         </div>
 
         <div className="absolute inset-x-0 bottom-20 top-28 sm:bottom-28 sm:top-36">
