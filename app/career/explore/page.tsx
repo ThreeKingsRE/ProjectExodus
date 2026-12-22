@@ -36,7 +36,7 @@ export default async function CareerExplorePage() {
       {people.length > 0 && (
         <section className="cg-panel cg-panel-sm space-y-2 p-3">
           <p className={`${label} px-1 text-center`}>People and businesses posting</p>
-          <ul className="grid grid-cols-2 gap-1.5">
+          <ul className="flex flex-wrap justify-center gap-1.5 [&>li]:w-[calc(50%-.1875rem)]">
             {people.map((p) => (
               <li key={p.id}>
                 <Link href={p.handle ? `/career/${p.handle}` : `/profile/${p.id}`} prefetch={false} className="cg-tint flex min-h-12 items-center gap-2 rounded-xl px-2.5 text-xs font-bold">

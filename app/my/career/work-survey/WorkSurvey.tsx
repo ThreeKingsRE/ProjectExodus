@@ -116,7 +116,7 @@ export default function WorkSurvey({ current, handle, demo = false }: { current:
   const start = () => { setRound((r) => r + 1); setError(null); setMode('survey') }
 
   return (
-    <main className="cg px-4 pb-16 pt-6 sm:px-6">
+    <main className="cg cg-survey px-3 pb-16 pt-3 sm:px-6 sm:pt-6">
       <div className="mx-auto max-w-xl space-y-4">
         {demo
           ? <><Link href="/survey-preview" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Both surveys</Link><DemoNote /></>

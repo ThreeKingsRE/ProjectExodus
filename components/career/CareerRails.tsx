@@ -40,8 +40,7 @@ export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: 
   return (
     <>
       <section className="cg-panel overflow-hidden">
-        <div className="h-12 bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--primary)_55%,transparent),transparent_70%)]" />
-        <div className="-mt-7 space-y-2 px-4 pb-4">
+        <div className="space-y-2 p-4">
           <Logo p={me} size={56} />
           <div>
             <p className="truncate font-black leading-tight">{viewer.name}</p>
