@@ -9,7 +9,7 @@ const SRC = '/images/riverknoll-renewal/riverknoll-courtyard-kitten.webp'
 const ALT = 'Pearl the kitten in a Riverknoll courtyard'
 
 /**
- * PROTOTYPE (preview only): the photo of Pearl beside the Why paragraph. Tap it to see it larger,
+ * The photo of Pearl beside the Why paragraph. Tap it to see it larger,
  * centered on a dark backdrop; any tap (on the photo or around it) or Esc closes it (Stef, Dec 21).
  */
 export function PearlPhoto() {

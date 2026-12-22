@@ -11,6 +11,7 @@ import { ConversationWalk } from './ConversationWalk'
 import { SectionComments, SectionCommentsNote } from '@/components/projects/comments/SectionComments'
 import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 
 /**
  * The initiative story laid out as chapters: a numbered heading with its text, and the
@@ -90,11 +91,9 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const kinds = paragraphs.map(kindOf)
   const chapters = buildChapters(paragraphs)
-  // Prototype only (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, and the Arrive at Riverknoll pictures under section 1 are gone; all of them still show in the tour and Open up a home.
-  const previewOnly = slug === 'riverknoll-renewal' && !compact && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
-  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(previewOnly && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
-  // Prototype only: preview builds and local dev. Rendered anywhere else (or in the workspace), the cards stay as they are.
-  const conversationWalk = slug === 'riverknoll-renewal' && !compact && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  // The new Riverknoll page (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, and the Arrive at Riverknoll pictures under section 1 are gone; all of them still show in the tour and Open up a home.
+  const newRiverknoll = !compact && showNewRiverknoll(slug)
+  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(newRiverknoll && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
   const chapterOf = (index: number, id?: string) => {
     if (index >= paragraphs.length && id === 'foodshare') {
       const mention = paragraphs.findIndex(paragraph => /foodshare/i.test(paragraph) && !paragraph.startsWith('#'))
@@ -128,13 +127,13 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </table>
       </div>
     }
-    // Prototype only: Riverknoll's timeline as a scroll-through on preview builds and local dev, never live.
-    if (kind === 'timeline') return conversationWalk
+    // The new Riverknoll page tells its timeline as a scroll-through; the workspace and other initiatives keep the cards.
+    if (kind === 'timeline') return newRiverknoll
       ? <ConversationWalk key={index} cards={parseTimeline(paragraph)} />
       : <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
     if (kind === 'subheading') return <h3 key={index} className="pt-1">{inline(paragraph.slice(4))}</h3>
-    // Prototype only: the photo of Pearl beside the paragraph that names her (preview builds only).
-    if (conversationWalk && /\bPearl\b/.test(paragraph)) return <div key={index} className="flow-root max-w-[68ch]">
+    // The photo of Pearl beside the paragraph that names her.
+    if (newRiverknoll && /\bPearl\b/.test(paragraph)) return <div key={index} className="flow-root max-w-[68ch]">
       <PearlPhoto />
       <p className="whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
     </div>
@@ -219,8 +218,8 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         <div className={`grid items-start gap-3 sm:gap-6 ${compact || stacked ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
           <div className="min-w-0">{heading}</div>
           <div className="min-w-0 space-y-3">
-            {/* Prototype only: a chapter with its own subheadings keeps its tables and links in reading order. */}
-            {conversationWalk && indexes.some(i => kinds[i] === 'subheading')
+            {/* The new Riverknoll page: a chapter with its own subheadings keeps its tables and links in reading order. */}
+            {newRiverknoll && indexes.some(i => kinds[i] === 'subheading')
               ? indexes.filter(i => !timelines.includes(i)).map(i => <Fragment key={i}>{kinds[i] === 'links' ? linkItems(i, false) : block(i)}</Fragment>)
               : <>{prose.map(i => <Fragment key={i}>{block(i)}</Fragment>)}{lower}</>}
           </div>

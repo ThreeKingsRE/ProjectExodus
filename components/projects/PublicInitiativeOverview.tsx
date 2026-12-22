@@ -17,11 +17,11 @@ import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCov
 import { RiverknollRitNotice } from './RiverknollRitNotice'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
 import { RiverknollExplorer, RiverknollWalkthrough } from './RiverknollWalkthrough'
-import { riverknollPreviewStory, riverknollPreviewText } from './riverknollPreviewText'
 import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { RiverknollSurveyBar } from './RiverknollSurveyBar'
 import { InitiativeOutline, type OutlineItem, type OutlineLink } from './InitiativeOutline'
-import { RIVERKNOLL_DETAIL_PAGES } from './riverknollPreviewText'
+import { RIVERKNOLL_DETAIL_PAGES } from './riverknollDetailPages'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
@@ -74,22 +74,18 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
-  const story = riverknollPreviewStory(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development', project.story)
+  const { story, mission, goal } = project
   const outline = story ? storyOutline(story) : []
   const latest = previews.filter(item => item.current)
   const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
   const hasCover = Boolean(coverImage)
-  // Prototype motion study: preview deployments and local dev only, never the live site.
-  const showWalkthrough = project.slug === 'riverknoll-renewal' && (process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
+  // The new Riverknoll page: tour, conversations and the layout around them. One switch decides where it shows.
+  const showWalkthrough = showNewRiverknoll(project.slug)
   const round = showWalkthrough ? 'rounded-lg' : 'rounded-full'
   const button = `inline-flex min-h-10 items-center justify-center gap-2 ${round} border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]`
   const primary = `inline-flex min-h-10 items-center justify-center gap-2 ${round} bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold`
   const quiet = 'no-min-size inline-flex min-h-10 items-center text-sm font-medium text-[var(--init-mut)] underline-offset-4 hover:text-[var(--init-ink)] hover:underline'
-  // Prototype only: Stef's new Riverknoll mission and goal, on preview builds and local dev, never live.
-  const previewText = riverknollPreviewText(project.slug, process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development')
-  const mission = previewText?.mission ?? project.mission
-  const goal = previewText?.goal ?? project.goal
-  // Prototype only: the table of contents beside the story on wide screens (the story keeps two thirds).
+  // The table of contents beside the story on wide screens (the story keeps two thirds).
   const timelineTitles = story ? parseTimeline(story.split(/\n\s*\n/).find(isTimelineBlock) ?? '').map(card => card.title) : []
   // The "come help" chapter is unnumbered on the page, so the outline skips it when counting.
   const isCta = (title: string) => /help|join|involved|take part|contribute|volunteer/i.test(title)
@@ -132,7 +128,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
           {project.tagline && <p className="mt-2 text-pretty text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
           <p className={`mt-3 max-w-xl break-words text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? 'sm:text-base sm:leading-7' : 'sm:text-lg sm:leading-8'} ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
-          {/* Prototype: one main action, one outlined, the rest as plain links. */}
+          {/* New page: one main action, one outlined, the rest as plain links. */}
           {showWalkthrough ? <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6 sm:gap-y-2">
             <span className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
               {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" title="Opens the survey in a new tab" style={{ color: 'var(--init-on-acc)' }} className={primary}>Take the survey</a>}
@@ -156,14 +152,14 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
         </figure>}
       </div>
     </header>
-    {/* Prototype order: cover, then mission and goal, then the walkthrough */}
+    {/* New page order: cover, then mission and goal, then the walkthrough */}
     {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl !max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {showWalkthrough && <RiverknollWalkthrough />}
-    {/* Prototype: room between the dark tour and the survey bar (Stef, Dec 21). */}
+    {/* Room between the dark tour and the survey bar (Stef, Dec 21). */}
     <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
       {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
       <div className="min-w-0 space-y-5 sm:space-y-8">
-      {/* Prototype order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
+      {/* New page order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
       {showWalkthrough && (project.surveyUrl || latestFiles.length > 0) && <section aria-label="Quick links"><RiverknollSurveyBar surveyUrl={project.surveyUrl} files={latestFiles} /></section>}
       {!showWalkthrough && (latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
@@ -184,7 +180,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {story && <section aria-label="Public initiative story"><InitiativeStory text={story} tables={project.liveTables ?? {}} slug={project.slug} layout="chapters" commentsProjectId={project.id} stacked={showWalkthrough} /></section>}
       </div>
     </div>
-    {/* Prototype order: "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
+    {/* "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {showWalkthrough && <RiverknollExplorer />}
     <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:gap-y-10 lg:space-y-0 [&_h2>svg]:hidden' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
@@ -206,7 +202,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
       {project.updates && project.updates.length > 0 && (
         <section aria-label="Latest updates" className={`border-t border-[var(--init-line)] pt-5`}>
           <h2 className="mb-4 flex items-center gap-2"><Megaphone size={20} aria-hidden="true" /> Latest updates</h2>
-          {/* Prototype (Stef, Dec 21): a short list of titles; tap one to read it. */}
+          {/* New page (Stef, Dec 21): a short list of titles; tap one to read it. */}
           {showWalkthrough ? <div className="divide-y divide-[var(--init-line)] border-y border-[var(--init-line)]">
             {project.updates.map(u => <details key={u.id} className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 marker:hidden [&::-webkit-details-marker]:hidden">

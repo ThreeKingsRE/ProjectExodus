@@ -85,8 +85,8 @@ export const authConfig = {
       if (/^\/community\/projects\/[^/]+\/opengraph-image$/.test(pathname)) return true
       // Read-only file previews; the page checks the initiative is public.
       if (/^\/community\/projects\/[^/]+\/preview\/[^/]+(\/[^/]+)?$/.test(pathname)) return true
-      // Prototype detail pages behind a public initiative's story; the page itself only serves preview builds.
-      if (/^\/community\/projects\/[^/]+\/details\/[^/]+$/.test(pathname)) return true
+      // Detail pages behind a public initiative's story; the page itself decides whether it shows. Link previews need its picture too.
+      if (/^\/community\/projects\/[^/]+\/details\/[^/]+(\/opengraph-image)?$/.test(pathname)) return true
       // Survey pages check the survey's own audience (members, signed in, or anyone).
       if (/^\/community\/projects\/[^/]+\/surveys\/[^/]+$/.test(pathname)) return true
 

@@ -108,3 +108,28 @@ What the page does not say: How many beds Riverknoll has.
   assert.equal(card.parts[0].text, 'Per person, for the 2026–27 year.\nRates went up from the year before.')
   assert.equal(card.parts[1].rows, undefined)
 })
+
+test('every picture in the Riverknoll tour is on the site, with the small backdrop behind it', async () => {
+  const { readFileSync, existsSync } = await import('node:fs')
+  const source = readFileSync('components/projects/RiverknollWalkthrough.tsx', 'utf8')
+  const scenes = source.slice(source.indexOf('const scenes: Scene[]'), source.indexOf('const stretch ='))
+  const pictures = [...scenes.matchAll(/src: img\('([^']+)'\)/g)].map(match => match[1])
+  assert.equal(pictures.length, 22)
+  assert.equal(new Set(pictures).size, pictures.length)
+  for (const name of pictures) {
+    assert.ok(existsSync(`public/images/riverknoll-renewal/${name}.webp`), name)
+    assert.ok(existsSync(`public/images/riverknoll-renewal/bg/${name}.jpg`), `${name} backdrop`)
+  }
+  // Each opposite view comes right after the room it looks back at.
+  pictures.forEach((name, i) => { if (name.includes('-opposite-')) assert.ok(pictures[i - 1].startsWith(name.split('-opposite-')[0]), name) })
+})
+
+test('the new Riverknoll page never shows for another initiative', async () => {
+  const release = await import('../lib/projects/riverknoll-release.ts')
+  const { showNewRiverknoll } = release.default || release
+  const before = process.env.VERCEL_ENV
+  process.env.VERCEL_ENV = 'preview'
+  assert.equal(showNewRiverknoll('riverknoll-renewal'), true)
+  assert.equal(showNewRiverknoll('a-user-initiative'), false)
+  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
+})

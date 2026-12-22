@@ -2,16 +2,15 @@ import { NextRequest, NextResponse } from 'next/server'
 import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/db/prisma'
 import { readResultsCsv, summarizeImported, type ImportedResults } from '@/lib/projects/survey-import'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 
-// PROTOTYPE (preview deployments only until Stef approves): public, summary-only results for the
+// Public, summary-only results (shown where riverknoll-release.ts says so) for the
 // Riverknoll housing survey. Only choice questions are shown, as counts. Free-text answers and
 // timestamps never leave the server, and an answer given by just one person is folded into
 // "Other answers" so a write-in can't be read on its own.
 //
 // Neon stays quiet: the sheet link is read once a day; the answers come from Google Sheets, not the
 // database. A normal load is cached for two minutes; Refresh asks Google again.
-
-const preview = () => process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 
 const surveySource = unstable_cache(async () => {
   const survey = await prisma.projectSurvey.findFirst({
@@ -34,7 +33,7 @@ function publicSummary(data: ImportedResults) {
 }
 
 export async function GET(request: NextRequest) {
-  if (!preview()) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
+  if (!showNewRiverknoll()) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
   const fresh = request.nextUrl.searchParams.get('fresh') === '1'
   try {
     const source = await surveySource()

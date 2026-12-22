@@ -6,9 +6,9 @@ import { LinkedText } from './LinkedText'
 import { clamp, smooth, usePinnedWalk, useReducedMotion } from './usePinnedWalk'
 
 /**
- * Prototype only (Riverknoll, preview builds): the story's timeline told as a scroll-through, one
+ * The new Riverknoll page: the story's timeline told as a scroll-through, one
  * conversation per scene, with the same pinned stage, dive and caption rise as the Riverknoll walk.
- * The cards come from the story text unchanged, so nothing is lost; the live site keeps StoryTimeline.
+ * The cards come from the story text unchanged, so nothing is lost; other initiatives keep StoryTimeline.
  */
 
 // A faint warm light that shifts a little from one conversation to the next.

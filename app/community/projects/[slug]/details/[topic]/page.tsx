@@ -3,15 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { LinkedText } from '@/components/projects/LinkedText'
-import { RIVERKNOLL_DETAIL_PAGES } from '@/components/projects/riverknollPreviewText'
+import { RIVERKNOLL_DETAIL_PAGES } from '@/components/projects/riverknollDetailPages'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 
-// PROTOTYPE (preview deployments only until Stef approves): the detail pages behind section 6 of
-// Riverknoll Renewal. Section 6 shows one row for each; the full tables, sources and news live here.
+// The detail pages behind section 6 of Riverknoll Renewal (shown where riverknoll-release.ts says so). Section 6 shows one row for each; the full tables, sources and news live here.
 
 type Props = { params: Promise<{ slug: string; topic: string }> }
 
-const preview = () => process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 const LINK_LINE = /^\[([^\]]+)\]\(([^)\s]+)\)$/
 
 // Lists of links read as ruled rows, the same as section 6 on the initiative page.
@@ -20,7 +19,7 @@ const row = 'group flex items-center justify-between gap-4 py-3 font-medium text
 const arrow = 'shrink-0 text-[var(--init-mut)] transition-transform group-hover:translate-x-0.5'
 
 function findPage(slug: string, topic: string) {
-  if (!preview() || slug !== 'riverknoll-renewal') return null
+  if (!showNewRiverknoll(slug)) return null
   return RIVERKNOLL_DETAIL_PAGES.find(page => page.id === topic) ?? null
 }
 

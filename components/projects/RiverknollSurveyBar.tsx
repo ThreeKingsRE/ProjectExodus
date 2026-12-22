@@ -8,7 +8,7 @@ type Question = { label: string; multi: boolean; answered: number; counts: { opt
 type Results = { responses: number; updatedAt: string | null; questions: Question[] }
 
 /**
- * PROTOTYPE (preview only): one panel of quick links (Stef, Dec 21). The top row takes the survey or
+ * One panel of quick links (Stef, Dec 21). The top row takes the survey or
  * opens its latest results, read fresh when opened, with a Refresh button; under it sit the latest
  * financials and the latest pitch deck.
  */
