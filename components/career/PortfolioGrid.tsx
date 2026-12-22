@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'react'
 import { BadgeCheck, ChevronLeft, ChevronRight, Copy as Multi, Pin, X } from 'lucide-react'
 import { WorkCard, type WorkPost } from './WorkCard'
+import { CgLayer } from './CgLayer'
 
 export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAuthor = false, empty }: {
   posts: T[]
@@ -39,7 +40,7 @@ export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAut
               <button type="button" onClick={() => setOpen(i)} className="cg-tile group relative block aspect-square w-full overflow-hidden bg-[var(--muted)] sm:rounded-lg" aria-label={p.title || p.story?.slice(0, 60) || 'Work post'}>
                 {cover
                   // eslint-disable-next-line @next/next/no-img-element
-                  ? <img src={cover.url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" />
+                  ? <img src={cover.url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform group-hover:scale-105" style={{ width: '100%', height: '100%' }} />
                   : <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--primary)]/15 to-[var(--primary)]/5 p-2 text-center sm:p-3">
                       <span className="line-clamp-4 text-[11px] font-semibold leading-snug text-[var(--foreground)] sm:text-sm">{p.title || p.story}</span>
                     </span>}
@@ -57,7 +58,7 @@ export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAut
         })}
       </ul>
 
-      {post && open !== null && (
+      {post && open !== null && (<CgLayer>
         <div role="dialog" aria-modal="true" aria-label="Work post" className="cg-scrim fixed inset-0 z-[100] overflow-y-auto bg-black/85 p-2 sm:p-6" onClick={() => setOpen(null)}>
           <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="cg-roundbtn fixed right-3 top-3 z-10 rounded-full bg-white/15 p-2 text-white"><X className="h-5 w-5" /></button>
           {open > 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(open - 1) }} aria-label="Previous post" className="cg-roundbtn fixed left-1 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/15 p-2 text-white sm:block"><ChevronLeft className="h-5 w-5" /></button>}
@@ -66,7 +67,7 @@ export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAut
             <WorkCard post={post} showAuthor={showAuthor} footer={renderFooter?.(post, () => setOpen(null))} />
           </div>
         </div>
-      )}
+      </CgLayer>)}
     </>
   )
 }

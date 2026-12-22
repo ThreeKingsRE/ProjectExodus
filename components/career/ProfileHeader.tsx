@@ -10,6 +10,7 @@ import { linkName, platformLabel, type CareerLink } from '@/lib/career/links'
 import { Avatar, personHref, type Person } from './WorkCard'
 import { ArchetypeChip } from './ArchetypeChip'
 import { WorkResult } from './WorkResult'
+import { CgLayer } from './CgLayer'
 import { COMMANDMENTS, type CommandmentSlug } from '@/lib/commandments'
 import type { WorkSurveyResult } from '@/lib/career/work-survey'
 
@@ -68,7 +69,7 @@ export function ShareButtons({ handle }: { handle: string }) {
       </button>
       <button type="button" className={pill} onClick={() => setQr(true)}><QrCode className="h-3.5 w-3.5" aria-hidden /> QR</button>
       <a className={pill} href={`/career/${handle}/print`}><Printer className="h-3.5 w-3.5" aria-hidden /> Print</a>
-      {qr && (
+      {qr && (<CgLayer>
         <div role="dialog" aria-modal="true" aria-label="QR code" className="cg-scrim fixed inset-0 z-[100] grid place-items-center p-4" onClick={() => setQr(false)}>
           <div className="w-full max-w-xs rounded-[22px] bg-white p-4 text-center text-black shadow-[0_24px_50px_rgba(0,0,0,.5)]" onClick={(e) => e.stopPropagation()}>
             <button type="button" onClick={() => setQr(false)} aria-label="Close" className="float-right rounded-full p-1 hover:bg-black/10"><X className="h-4 w-4" /></button>
@@ -79,7 +80,7 @@ export function ShareButtons({ handle }: { handle: string }) {
             <a href={`/api/career/qr/${handle}`} download="my-career-qr.svg" className="mt-3 inline-flex min-h-10 items-center rounded-full bg-black px-5 text-sm font-bold text-white">Download</a>
           </div>
         </div>
-      )}
+      </CgLayer>)}
     </>
   )
 }

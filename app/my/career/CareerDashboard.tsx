@@ -152,6 +152,9 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
   const [tagged, setTagged] = useState<WorkPost[]>([])
   const [tab, setTab] = useState<'work' | 'tagged'>('work')
   const [view, setView] = useState<'feed' | 'page'>(initialView)
+  // the My Career tab (or a link with ?view=page) switches views on an open page too
+  const [seenView, setSeenView] = useState(initialView)
+  if (seenView !== initialView) { setSeenView(initialView); setView(initialView) }
   const [feed, setFeed] = useState<WorkPost[] | null>(null)
   const [editing, setEditing] = useState<OwnerPost | null>(null)
   const [form, setForm] = useState<null | 'worker' | 'business-new' | 'business-edit'>(null)

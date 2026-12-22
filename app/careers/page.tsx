@@ -49,8 +49,8 @@ export default async function CareersPage() {
 
         {/* The feed: newest work people posted on My Career */}
         <section className="space-y-3" aria-labelledby="careers-feed">
-          <div className="flex items-end justify-between gap-2 px-1">
-            <h2 id="careers-feed" className="text-lg font-black text-[var(--foreground)]">Latest work on My Career</h2>
+          <div className="flex items-center justify-between gap-2 px-1">
+            <h2 id="careers-feed" className="!m-0 text-lg font-black text-[var(--foreground)]">Latest work on My Career</h2>
             <Link href="/my/career" prefetch={false} className="text-xs font-semibold text-[var(--primary)] underline">Post yours</Link>
           </div>
           <FeedList posts={recent.slice(0, 4)} signedIn={!!viewer} empty={<p className="cg-panel px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">No public work yet. Be the first to post a job you&apos;re proud of.</p>} />

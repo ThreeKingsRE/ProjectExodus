@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Loader2, Undo2, X } from 'lucide-react'
 import { cleanPhoto, loadImage, readTakenAt, uploadCareerPhoto, type BlurRect } from '@/lib/career/photo'
 import type { CareerPhoto } from '@/lib/career/career'
+import { CgLayer } from './CgLayer'
 
 export function PhotoEditor({ file, onDone, onCancel }: { file: File; onDone: (p: CareerPhoto) => void; onCancel: () => void }) {
   const [img, setImg] = useState<HTMLImageElement | null>(null)
@@ -55,7 +56,7 @@ export function PhotoEditor({ file, onDone, onCancel }: { file: File; onDone: (p
     }
   }
 
-  return (
+  return (<CgLayer>
     <div role="dialog" aria-modal="true" aria-label="Prepare photo" className="cg-scrim fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4">
       <div className="cg-float max-h-[100dvh] w-full max-w-lg overflow-y-auto !rounded-b-none p-3 text-[var(--foreground)] sm:!rounded-[22px] sm:p-4">
         <div className="mb-2 flex items-center justify-between">
@@ -100,5 +101,5 @@ export function PhotoEditor({ file, onDone, onCancel }: { file: File; onDone: (p
         </div>
       </div>
     </div>
-  )
+  </CgLayer>)
 }

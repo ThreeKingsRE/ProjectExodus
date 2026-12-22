@@ -84,7 +84,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
   const goingNow = going && going.from === pathname ? going.to : null
   const guess = guessTab(goingNow ?? pathname)
   const tab = pending || goingNow ? guess.tab : tabProp
-  const title = pending || goingNow ? (guess.title || titleProp) : titleProp
+  const title = pending ? guess.title : goingNow ? (guess.title || titleProp) : titleProp
   const onTab = (href: string) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     const to = href.split('?')[0]
