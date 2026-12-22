@@ -7,11 +7,11 @@
 import type { WorkPost } from '@/components/career/WorkCard'
 
 const img = (name: string, label: 'before' | 'after' | null = null) => ({ url: `/images/career-samples/${name}.webp`, label, takenAt: null })
-const person = (id: string, name: string) => ({ id, name, image: null, handle: null })
+const person = (id: string, name: string, handle: string) => ({ id, name, image: null, handle })
 const base = { role: null, startedOn: null, endedOn: null, place: null, materials: null, visibility: 'PUBLIC', seals: [], pinned: false, people: [] }
-const crew = person('s1', 'Sample Grounds Crew')
-const worker = person('s2', 'Sample Worker')
-const builder = person('s3', 'Sample Hardscapes')
+const crew = person('s1', 'Sample Grounds Crew', 'sample-grounds-crew')
+const worker = person('s2', 'Sample Worker', 'sample-worker')
+const builder = person('s3', 'Sample Hardscapes', 'sample-hardscapes')
 
 export const SAMPLE_POSTS: WorkPost[] = [
   {
@@ -64,3 +64,29 @@ export const SAMPLE_POSTS: WorkPost[] = [
     photos: [img('dock-corner'), img('dock-curb')],
   },
 ]
+
+/** Test links only: a made-up portfolio page for a sample poster, so tapping a
+ *  sample name or the arrow on a sample post opens a page instead of "not found". */
+export function samplePortfolio(handle: string) {
+  const h = handle.toLowerCase()
+  const who = [crew, worker, builder].find((p) => p.handle === h)
+  if (!who) return null
+  const work = SAMPLE_POSTS.filter((p) => p.author?.handle === h)
+  const tagged = SAMPLE_POSTS.filter((p) => p.people.some((x) => x.handle === h))
+  return {
+    isOwner: false,
+    person: who,
+    profile: {
+      handle: h, headline: work.find((w) => w.role)?.role ?? 'Landscaping', trades: [...new Set(work.flatMap((w) => w.trades))].slice(0, 6),
+      serviceArea: null, about: 'A made-up sample page for the test link. The live site shows real people.',
+      links: [], kind: 'worker' as const, archetype: null, work: null,
+    },
+    related: [],
+    work,
+    tagged,
+    counts: { posts: work.length, tagged: tagged.length, vouched: work.filter((x) => x.seals.length > 0).length },
+  }
+}
+
+/** Test links only: sample posts with this tag */
+export const sampleTag = (tag: string) => SAMPLE_POSTS.filter((p) => p.trades.includes(tag))

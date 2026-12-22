@@ -6,6 +6,8 @@ import { loadPublicRecent, loadRailViewer, loadTag } from '@/lib/career/server'
 import { CareerShell } from '@/components/career/CareerShell'
 import { ExploreRail, YouCard } from '@/components/career/CareerRails'
 import TagGrid from './TagGrid'
+import { surveyPreviewOpen } from '@/lib/survey-preview'
+import { sampleTag } from '@/lib/career/sample-posts'
 import '@/components/career/career-glass.css'
 
 type Props = { params: Promise<{ tag: string }> }
@@ -18,11 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TagPage({ params }: Props) {
   const tag = normalizeTag(decodeURIComponent((await params).tag))
   const session = await auth()
-  const [posts, viewer, recent] = await Promise.all([
+  const [found, viewer, recent] = await Promise.all([
     tag ? loadTag(tag, session?.user?.id) : Promise.resolve([]),
     loadRailViewer(session?.user?.id),
     loadPublicRecent().catch(() => []),
   ])
+  // test links only: show the sample posts with this tag while the live site has none
+  const posts = found.length === 0 && surveyPreviewOpen() ? (sampleTag(tag) as unknown as typeof found) : found
   return (
     <CareerShell me={viewer ? { id: 'me', name: viewer.name, image: viewer.image, handle: viewer.handle } : null} title={`#${tag}`} tab="explore" left={<YouCard viewer={viewer} />} right={<ExploreRail recent={recent} />}>
         <header className="cg-panel p-4 sm:p-5">
