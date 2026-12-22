@@ -234,6 +234,10 @@ const scenes: Scene[] = [
 const stretch = scenes.map(scene => (scene.turn ? 0.75 : 1))
 const starts = stretch.map((_, i) => stretch.slice(0, i).reduce((sum, part) => sum + part, 0))
 const walkLength = starts[starts.length - 1]
+/** Which side each opposite view comes in from: right (1), then left (-1), taking turns (Stef, Dec 22). */
+const turnSide = scenes.map((scene, i) => (scene.turn && scenes.slice(0, i).filter(earlier => earlier.turn).length % 2 ? -1 : 1))
+/** Scroll per scene, in percent of the screen height. A third faster than the 142 before it (Stef, Dec 22). */
+const PACE = 107
 /** Progress through the walk (0 to 1) as a scene number with a fraction. */
 const sceneAt = (progress: number) => {
   const at = progress * walkLength
@@ -291,6 +295,7 @@ function ScrollWalk() {
       // Hold each scene for the first part of its stretch, then move on to the next.
       const dive = index === count - 1 ? 0 : smooth(0.5, 1, local)
       const turning = Boolean(scenes[index + 1]?.turn)
+      const side = turnSide[index + 1] ?? 1
 
       backdrops.current.forEach((backdrop, i) => {
         if (!backdrop) return
@@ -313,7 +318,7 @@ function ScrollWalk() {
           if (turning && !reduced) {
             // Turn around: both views pass by side by side, blended where they meet, as one sweep of the camera.
             opacity = next && dive < 0.001 ? 0 : 1
-            slide = next ? 90 * (1 - dive) : -90 * dive
+            slide = side * (next ? 90 * (1 - dive) : -90 * dive)
             edge = 10 * smooth(0, 0.15, Math.min(dive, 1 - dive))
           } else {
             opacity = presence
@@ -377,7 +382,7 @@ function ScrollWalk() {
   const replay = useCallback(() => { unfold(); jump(0, 'instant') }, [jump, unfold])
 
   return (
-    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: folded === null ? `${Math.round(walkLength * 142) + 100}svh` : `${folded}px` }}>
+    <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: folded === null ? `${Math.round(walkLength * PACE) + 100}svh` : `${folded}px` }}>
       <style>{walkStyles}</style>
       {/* Tap anywhere on the walk for the next scene; the last tap moves on to the explorer. */}
       <div ref={stage} data-folded={folded === null ? undefined : ''} onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b] ${folded === null ? 'cursor-pointer' : ''}`}>

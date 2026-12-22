@@ -135,3 +135,17 @@ test('the new Riverknoll page never shows for another initiative', async () => {
   assert.equal(showNewRiverknoll('a-user-initiative'), false)
   if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
 })
+
+test('in the Riverknoll slideshow every opposite view comes right after its own room', async () => {
+  const { existsSync } = await import('node:fs')
+  const renders = await import('../components/projects/RiverknollConceptRenders.tsx')
+  const { riverknollGallerySlides } = renders.default || renders
+  const names = riverknollGallerySlides('/images/riverknoll-renewal/cover.webp').slice(1).map(slide => slide.src.split('/').pop())
+  assert.equal(names.length, 24)
+  assert.equal(new Set(names).size, names.length)
+  assert.equal(names.filter(name => name.includes('-opposite-')).length, 7)
+  names.forEach((name, i) => {
+    assert.ok(existsSync(`public/images/riverknoll-renewal/${name}`), name)
+    if (name.includes('-opposite-')) assert.ok(names[i - 1].startsWith(`${name.split('-opposite-')[0]}-tour`), name)
+  })
+})
