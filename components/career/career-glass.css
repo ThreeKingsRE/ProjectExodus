@@ -358,3 +358,5 @@ html:has(.cg-app) { font-size: 77%; }
 /* shortcut lists: plain icons, no rainbow */
 .cg nav[aria-label='Shortcuts'] svg, .cg [aria-label='Explore Projxodus'] svg { color: var(--muted-foreground) !important; }
 .cg nav[aria-label='Shortcuts'] :is(span, a) { --c: var(--foreground); }
+/* the customer review page: nothing but the form */
+body:has(.cg-review) .sage-fab { display: none; }

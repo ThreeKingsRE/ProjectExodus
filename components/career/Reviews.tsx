@@ -77,11 +77,11 @@ export function ReviewQrButton({ postId, title, className = 'cg-btn cg-btn-sm' }
       {open && (
         <CgLayer>
           <div role="dialog" aria-modal="true" aria-label="Review QR code" className="cg-scrim fixed inset-0 grid place-items-center p-4" onClick={() => setOpen(false)}>
-            <div className="w-full max-w-sm rounded-xl bg-white p-5 text-center text-black" onClick={(e) => e.stopPropagation()}>
+            <div className="w-full max-w-md rounded-xl bg-white p-5 text-center text-black" onClick={(e) => e.stopPropagation()}>
               <p className="text-xl font-black">Scan to review</p>
               {title && <p className="mt-0.5 text-sm text-neutral-600">{title}</p>}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/career/review-qr/${encodeURIComponent(postId)}`} alt="QR code to review this post" className="mx-auto mt-2 w-full" />
+              <img src={`/api/career/review-qr/${encodeURIComponent(postId)}`} alt="QR code to review this post" className="mx-auto -my-4 w-full" />
               <p className="text-sm text-neutral-600">No account needed. Stars, a few words and a name if they want.</p>
               <button type="button" onClick={() => setOpen(false)} className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-black text-base font-bold text-white">Done</button>
               {url && <button type="button" onClick={send} className="mt-2 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-neutral-300 text-base font-bold">{sent ? 'Link copied' : 'Send the link instead'}</button>}

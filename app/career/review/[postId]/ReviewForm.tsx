@@ -29,7 +29,7 @@ export default function ReviewForm({ postId, k, by, href }: { postId: string; k:
       })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.success) setError(j.error || 'That didn’t go through. Please try again.')
-      else setDone({ saved: j.data?.saved !== false })
+      else { setDone({ saved: j.data?.saved !== false }); window.scrollTo({ top: 0, behavior: 'instant' }) }
     } catch {
       setError('No connection. Please try again.')
     } finally {

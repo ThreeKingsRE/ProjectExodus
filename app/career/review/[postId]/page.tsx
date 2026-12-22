@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
 // What a customer sees after scanning a post's QR code: the job, then a short
 // review form. No account and no email; a name is optional.
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="cg"><div className="mx-auto max-w-md space-y-3 px-3 py-5 sm:py-10">{children}</div></div>
+  return <div className="cg cg-review"><div className="mx-auto max-w-md space-y-3 px-3 py-5 sm:py-10">{children}</div></div>
 }
 
 export default async function ReviewPage({ params, searchParams }: { params: Promise<{ postId: string }>; searchParams: Promise<{ k?: string }> }) {
