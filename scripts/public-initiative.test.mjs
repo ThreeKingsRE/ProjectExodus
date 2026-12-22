@@ -110,10 +110,10 @@ What the page does not say: How many beds Riverknoll has.
 })
 
 test('every picture in the Riverknoll tour is on the site, with the small backdrop behind it', async () => {
-  const { readFileSync, existsSync } = await import('node:fs')
-  const source = readFileSync('components/projects/RiverknollWalkthrough.tsx', 'utf8')
-  const scenes = source.slice(source.indexOf('const scenes: Scene[]'), source.indexOf('const stretch ='))
-  const pictures = [...scenes.matchAll(/src: img\('([^']+)'\)/g)].map(match => match[1])
+  const { existsSync } = await import('node:fs')
+  const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
+  const { scenes } = scenesModule.default || scenesModule
+  const pictures = scenes.map(scene => scene.src.split('/').pop().replace('.webp', ''))
   assert.equal(pictures.length, 20)
   assert.equal(new Set(pictures).size, pictures.length)
   for (const name of pictures) {
@@ -136,16 +136,20 @@ test('the new Riverknoll page never shows for another initiative', async () => {
   if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
 })
 
-test('in the Riverknoll slideshow every opposite view comes right after its own room', async () => {
+test('the Riverknoll slideshow is the campus tour, in the same order', async () => {
   const { existsSync } = await import('node:fs')
-  const renders = await import('../components/projects/RiverknollConceptRenders.tsx')
-  const { riverknollGallerySlides } = renders.default || renders
-  const names = riverknollGallerySlides('/images/riverknoll-renewal/cover.webp').slice(1).map(slide => slide.src.split('/').pop())
-  assert.equal(names.length, 24)
-  assert.equal(new Set(names).size, names.length)
-  assert.equal(names.filter(name => name.includes('-opposite-')).length, 7)
-  names.forEach((name, i) => {
-    assert.ok(existsSync(`public/images/riverknoll-renewal/${name}`), name)
-    if (name.includes('-opposite-')) assert.ok(names[i - 1].startsWith(`${name.split('-opposite-')[0]}-tour`), name)
-  })
+  const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
+  const { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
+  const { scenes } = scenesModule.default || scenesModule
+  const tour = scenes.map(scene => scene.src)
+  const cover = initiativeCoverImage('riverknoll-renewal', 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij')
+  assert.deepEqual(riverknollGallerySlides(cover).map(slide => slide.src), tour)
+  // An organizer's own cover, uploaded later, leads and the tour follows.
+  assert.deepEqual(riverknollGallerySlides('/uploads/new-cover.webp').map(slide => slide.src), ['/uploads/new-cover.webp', ...tour])
+  // Section 4's FoodShare pictures open as their own group: the entrance, the kitchen, then the view back.
+  const foodshare = riverknollGroupSlides().map(slide => slide.src).filter(src => src.includes('foodshare'))
+  assert.equal(foodshare.length, 3)
+  assert.match(foodshare[2], /kitchen-opposite/)
+  for (const src of foodshare) assert.ok(existsSync(`public${src}`), src)
 })

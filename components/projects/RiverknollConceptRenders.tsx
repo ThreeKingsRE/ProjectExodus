@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { RiverknollRenderLink } from './RiverknollCoverSlideshow'
+import { scenes } from './riverknollTourScenes'
 
 const renderDirectory = '/images/riverknoll-renewal'
 const refinedRenders = new Set([
@@ -79,22 +80,6 @@ function homeRenders(style: 'unfurnished' | 'furnished') {
   }))
 }
 
-// The same rooms facing the other way. Wherever these pictures flip, each one comes right after its pair (Stef, Dec 22).
-const oppositeViews: Record<string, { title: string; alt: string }> = {
-  'accessible-furnished-interior': { title: 'Accessible living room, looking back', alt: 'The accessible living room seen from the counter, with a student on the sofa, a dining table, a window and the front door' },
-  'private-bedroom': { title: 'Private bedroom, looking back', alt: 'The bedroom seen from the window side, with the bed, a wall lamp, a bookshelf, a student at the desk and a closed wood door' },
-  'bathroom': { title: 'Bathroom, looking back', alt: 'The bathroom seen from inside, with the vanity on the left, the tub on the right and a bedroom through the open door' },
-  'accessible-bathroom-large-shower': { title: 'Accessible bathroom, looking back', alt: 'The accessible bathroom seen from the shower, with the folding seat, open floor, a wall-mounted sink and a wood door' },
-  'townhouse-kitchen-living-furnished': { title: 'Living room, looking back', alt: 'The townhouse living room seen from the kitchen, with the dining table in front, a sofa, a window, the front door and the stair' },
-  'townhouse-kitchen-living-unfurnished': { title: 'Living room, looking back', alt: 'The empty townhouse living room seen from the kitchen, with wood floors, a window, the front door and the stair' },
-  'foodshare-community-kitchen': { title: 'Looking back to the doors', alt: 'FoodShare West seen from the kitchen, with a shared table by the windows, full pantry shelves and glass doors open to campus' },
-}
-
-function withOpposite<T extends { file: string; title: string; alt: string }>(render: T) {
-  const opposite = oppositeViews[render.file]
-  return opposite ? [render, { ...render, file: `${render.file}-opposite-20261222`, ...opposite }] : [render]
-}
-
 const stops = [
   {
     id: 'arrival',
@@ -116,6 +101,8 @@ const stops = [
     renders: [
       { file: 'foodshare-west', title: 'FoodShare West entrance', alt: 'Step-free paved approach to the glazed FoodShare West entry' },
       { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter' },
+      // The same room facing the other way, right after its pair.
+      { file: 'foodshare-community-kitchen-opposite-20261222', title: 'Looking back to the doors', alt: 'FoodShare West seen from the kitchen, with a shared table by the windows, full pantry shelves and glass doors open to campus' },
     ],
   },
   {
@@ -153,40 +140,27 @@ function renderImageStem(file: string) {
   return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}${revisedRenders.has(file) ? '-20261214' : ''}`
 }
 
-// Best pictures first: the flip-through opens with the strongest exteriors and rooms,
-// then follows the story order for everything else.
-const galleryPriority = [
-  'courtyard-rain-garden',
-  'accessible-front-door',
-  'accessible-furnished-interior',
-  'townhouse-kitchen-living-furnished',
-  'foodshare-west',
-  'foodshare-community-kitchen',
-  'private-bedroom',
-  'courtyard-site-plan',
-  'townhouse-cutaway-furnished',
-  'accessible-bathroom-large-shower',
-]
+type GallerySlide = { src: string; title: string; alt: string; note?: string }
 
-export function riverknollGallerySlides(coverImage: string | null | undefined) {
-  const rank = (file: string) => {
-    const at = galleryPriority.indexOf(file)
-    return at === -1 ? galleryPriority.length : at
-  }
-  const rest = stops
-    .flatMap(({ id, renders }) => renders.map(render => ({ ...render, id })))
-    .sort((a, b) => rank(a.file) - rank(b.file)) // stable: unranked keep story order
-    .flatMap(withOpposite)
-    .map(({ id, file, title, alt }) => ({
-      src: `${renderImageStem(file)}.webp`,
-      title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
-      alt,
-      note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
-    }))
-  return [
-    ...(coverImage ? [{ src: coverImage, title: 'Riverknoll courtyard', alt: 'Riverknoll townhomes and courtyard gardens', note: waterFeatureNote }] : []),
-    ...rest,
-  ]
+/**
+ * The slideshow at the top of the page: the campus tour's pictures, in the tour's order (Stef, Dec 22).
+ * A cover an organizer uploads later comes first; the current one is already in the tour.
+ */
+export function riverknollGallerySlides(coverImage: string | null | undefined): GallerySlide[] {
+  const tour = scenes.map(({ src, chapter, alt }) => ({ src, title: chapter, alt, note: /courtyard-(patio-cover|rain-garden)/.test(src) ? waterFeatureNote : undefined }))
+  return coverImage && !tour.some(slide => slide.src === coverImage)
+    ? [{ src: coverImage, title: 'Riverknoll Renewal cover', alt: 'Riverknoll Renewal cover' }, ...tour]
+    : tour
+}
+
+/** Every picture in the story's own groups (FoodShare and the rest), so tapping one flips through its group. */
+export function riverknollGroupSlides(): GallerySlide[] {
+  return stops.flatMap(({ id, renders }) => renders.map(({ file, title, alt }) => ({
+    src: `${renderImageStem(file)}.webp`,
+    title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
+    alt,
+    note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
+  })))
 }
 
 export function placeRiverknollRenders(paragraphs: string[]) {
@@ -199,20 +173,19 @@ export function placeRiverknollRenders(paragraphs: string[]) {
 export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof stops)[number]['id']; compact?: boolean }) {
   const stop = stops.find(candidate => candidate.id === id)
   if (!stop) return null
-  const renders = id === 'foodshare' ? stop.renders.flatMap(withOpposite) : stop.renders
 
   return (
     <section aria-labelledby={`riverknoll-tour-${id}`} className={compact ? '' : 'my-5 sm:my-6'}>
       <h3 id={`riverknoll-tour-${id}`} className={compact ? 'text-sm font-semibold leading-tight' : 'text-base font-semibold leading-tight sm:text-xl'}>{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
       <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' || id === 'arrival' ? 'sm:grid-cols-3' : id === 'foodshare' ? '' : 'lg:grid-cols-4'}`}>
-        {renders.map(({ file, title, alt }, position) => {
+        {stop.renders.map(({ file, title, alt }, position) => {
           const imagePath = renderImageStem(file)
           // FoodShare: the entrance across the top, then the two facing views of the kitchen side by side.
           const across = id === 'foodshare' && position === 0
           return (
             <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${across ? 'col-span-2' : (id === 'homes-featured' && position === 0) || (id === 'arrival' && file === 'courtyard-site-plan') ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <RiverknollRenderLink href={`${imagePath}.webp`} group={renders.map(render => `${renderImageStem(render.file)}.webp`)}>
+              <RiverknollRenderLink href={`${imagePath}.webp`} group={stop.renders.map(render => `${renderImageStem(render.file)}.webp`)}>
                 <Image
                   src={`${imagePath}${across ? '' : '-small'}.webp`}
                   unoptimized

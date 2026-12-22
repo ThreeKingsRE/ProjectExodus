@@ -128,7 +128,8 @@ export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { c
         <button
           type="button"
           aria-haspopup="dialog"
-          onClick={event => openGallery?.(current.src, event.currentTarget)}
+          title="See every picture from the tour, from the first one"
+          onClick={event => openGallery?.(slides[0]?.src ?? current.src, event.currentTarget)}
           className="no-min-size inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-[var(--foreground)] opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <Images size={14} aria-hidden="true" /> View all {count} renders
@@ -158,7 +159,7 @@ export function RiverknollRenderLink({ href, group, children }: { href: string; 
   )
 }
 
-export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[]; children: ReactNode }) {
+export function RiverknollGalleryViewer({ slides, groupSlides = [], children }: { /** The slideshow at the top of the page. */ slides: Slide[]; /** Pictures shown in groups further down, which open as their own short slideshow. */ groupSlides?: Slide[]; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -172,7 +173,7 @@ export function RiverknollGalleryViewer({ slides, children }: { slides: Slide[];
 
   function openGallery(src: string, clicked: HTMLElement, group?: string[]) {
     const element = dialog.current
-    const list = group?.length ? group.map(g => slides.find(slide => slide.src === g)).filter((slide): slide is Slide => Boolean(slide)) : slides
+    const list = group?.length ? group.map(g => [...groupSlides, ...slides].find(slide => slide.src === g)).filter((slide): slide is Slide => Boolean(slide)) : slides
     const start = list.findIndex(slide => slide.src === src)
     if (!element || element.open || start < 0) return false
     opener.current = clicked

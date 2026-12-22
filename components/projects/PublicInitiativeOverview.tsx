@@ -12,7 +12,7 @@ import { InitiativeShare } from './InitiativeShare'
 import { ReportButton } from './reports/ReportButton'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
-import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides } from './RiverknollConceptRenders'
+import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides, riverknollGroupSlides } from './RiverknollConceptRenders'
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { RiverknollRitNotice } from './RiverknollRitNotice'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
@@ -244,7 +244,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
   </main>
 
   return riverknollSlides.length ? (
-    <RiverknollGalleryViewer slides={riverknollSlides}>{overview}</RiverknollGalleryViewer>
+    <RiverknollGalleryViewer slides={riverknollSlides} groupSlides={riverknollGroupSlides()}>{overview}</RiverknollGalleryViewer>
   ) : overview
 }
 
