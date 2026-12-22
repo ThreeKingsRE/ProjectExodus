@@ -96,7 +96,7 @@ Throughout, record uncertainty explicitly. Saying "we do not know how large this
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High Risk Technologies',
+        title: 'Normal Accidents: Living with High-Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Explains why tightly coupled, interactively complex systems produce failures that should be expected rather than treated as anomalies.',

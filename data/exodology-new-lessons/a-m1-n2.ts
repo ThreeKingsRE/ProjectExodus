@@ -113,7 +113,7 @@ Common mistakes to avoid include treating scores as precise when they are estima
     references: [
       {
         author: 'Perrow, Charles',
-        title: 'Normal Accidents: Living with High Risk Technologies',
+        title: 'Normal Accidents: Living with High-Risk Technologies',
         year: 1984,
         publisher: 'Basic Books',
         relevance: 'Introduces tight and loose coupling, which helps identify dependencies where failures spread fastest and buffers matter most.',

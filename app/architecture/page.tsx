@@ -178,7 +178,7 @@ export default function ArchitecturePage() {
       <div className="relative bg-[var(--background)]" style={{ zIndex: 20 }}>
 
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-36 overflow-hidden">
+      <section className="relative py-14 sm:py-24 lg:py-36 overflow-hidden">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-amber-900/20 via-[var(--background)] to-teal-900/20" />
 
@@ -204,7 +204,7 @@ export default function ArchitecturePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-5xl sm:text-6xl lg:text-7xl font-black mb-4 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text text-transparent tracking-tight"
+              className="text-4xl sm:text-6xl lg:text-7xl font-black mb-4 bg-gradient-to-r from-amber-500 via-teal-500 to-purple-500 bg-clip-text text-transparent tracking-tight"
             >
               ARCHITECTURE
             </motion.h1>
@@ -216,7 +216,7 @@ export default function ArchitecturePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-xl sm:text-2xl font-light text-[var(--muted-foreground)] mb-10 mt-4 tracking-wide"
+              className="text-lg sm:text-2xl font-light text-[var(--muted-foreground)] mb-8 sm:mb-10 mt-4 tracking-wide"
             >
               Learn columns, arches, vaults and other building elements through drawings, games and quizzes
             </motion.p>
@@ -267,7 +267,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Guest Speaker Series - Coming Soon */}
-      <section className="py-24 bg-[var(--muted)]/30 overflow-hidden">
+      <section className="py-14 sm:py-24 bg-[var(--muted)]/30 overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -410,9 +410,9 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Game Modes */}
-      <section className="py-24">
+      <section className="py-14 sm:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -496,7 +496,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Ghost Racing Feature */}
-      <section className="py-24 bg-[var(--muted)]/30">
+      <section className="py-14 sm:py-24 bg-[var(--muted)]/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -599,9 +599,9 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Learning Levels */}
-      <section className="py-24">
+      <section className="py-14 sm:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -655,9 +655,9 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Learning Paths */}
-      <section className="py-24 bg-[var(--muted)]/30">
+      <section className="py-14 sm:py-24 bg-[var(--muted)]/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -765,9 +765,9 @@ export default function ArchitecturePage() {
       </section>
 
       {/* Featured Categories */}
-      <section className="py-24">
+      <section className="py-14 sm:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 sm:mb-16">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -826,7 +826,7 @@ export default function ArchitecturePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-amber-500/8 via-teal-500/8 to-purple-500/8">
+      <section className="py-14 sm:py-24 bg-gradient-to-br from-amber-500/8 via-teal-500/8 to-purple-500/8">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

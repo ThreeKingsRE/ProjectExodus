@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
+import { getPathLessonOrder } from '@/lib/exodology/lessons'
+import { moduleOf, moduleTitle } from '@/lib/exodology/moduleTitles'
 
 // SM-2 Algorithm Parameters
 const MIN_EASE_FACTOR = 1.3
@@ -56,8 +58,17 @@ export async function GET(request: NextRequest) {
       }
     })
 
+    // Lesson and module names, so the page can say what each review is about
+    const titles = new Map<string, string>()
+    for (const p of new Set(reviews.map((r: { pathId: string }) => r.pathId))) {
+      for (const l of getPathLessonOrder(p as string)) titles.set(`${p}:${l.id}`, l.title)
+    }
     return NextResponse.json({
-      reviews,
+      reviews: reviews.map((r: { pathId: string; lessonId: string }) => ({
+        ...r,
+        lessonTitle: titles.get(`${r.pathId}:${r.lessonId}`) ?? null,
+        moduleTitle: moduleTitle(moduleOf(r.lessonId))?.title ?? null,
+      })),
       stats: {
         due: dueCount,
         upcoming: upcomingCount,

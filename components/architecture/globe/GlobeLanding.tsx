@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useCallback, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, useCallback, useRef, useSyncExternalStore, useDeferredValue } from 'react'
 import dynamic from 'next/dynamic'
 import GlobeTimeline from './GlobeTimeline'
 import MobileGlobeFallback from './MobileGlobeFallback'
@@ -8,14 +8,8 @@ import { PeriodDetailPanel } from './PeriodDetailPanel'
 import { ConnectionInfoPanel } from './ConnectionInfoPanel'
 import { RegionArchitecturePanel } from './RegionArchitecturePanel'
 import { useTimeTheme } from '@/components/providers/TimeThemeProvider'
+import './globe-glass.css'
 import { ARCHITECTURAL_PERIODS, type PeriodDefinition } from '@/data/architecture/periods'
-import {
-  formatYear,
-  getCurrentPeriodForYear,
-  getArcsForYear,
-  getArcsForPeriod,
-  getPointsForYear,
-} from '@/data/architecture/globeConnections'
 
 // Dynamic imports
 const ArchitectureGlobe = dynamic(() => import('./ArchitectureGlobe'), {
@@ -36,13 +30,22 @@ function hasWebGL() {
   }
 }
 const noopSubscribe = () => () => {}
-/** True on phone-width screens (the 3D globe is the same; only how it is touched differs) */
-function usePhone(): boolean {
+/**
+ * True on phones: narrow screens, plus phones turned sideways (wide but short, touch).
+ * The 3D globe is the same; only how it is touched and laid out differs.
+ */
+const PHONE_QUERY = '(max-width: 767px), (pointer: coarse) and (max-height: 500px)'
+/** Short screens (a phone turned sideways): the timeline drops its label rows to leave room for the globe */
+const SHORT_QUERY = '(max-height: 500px)'
+function useMedia(query: string): boolean {
   return useSyncExternalStore(
-    (onChange) => { const mq = window.matchMedia('(max-width: 767px)'); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange) },
-    () => window.matchMedia('(max-width: 767px)').matches,
+    (onChange) => { const mq = window.matchMedia(query); mq.addEventListener('change', onChange); return () => mq.removeEventListener('change', onChange) },
+    () => window.matchMedia(query).matches,
     () => false
   )
+}
+function usePhone(): boolean {
+  return useMedia(PHONE_QUERY)
 }
 function useFlatMap(): boolean | null {
   return useSyncExternalStore(noopSubscribe, () => !hasWebGL(), () => null)
@@ -122,11 +125,38 @@ export default function GlobeLanding() {
   const [isLoading, setIsLoading] = useState(true)
   const flatMap = useFlatMap()
   const phone = usePhone()
+  const short = useMedia(SHORT_QUERY)
   const [showHints, setShowHints] = useState(true)
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodDefinition | null>(null)
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null)
   const [showArcs, setShowArcs] = useState(true)
   const mountTimeRef = useRef(Date.now())
+  // Height of the timeline overlay, so the globe centres itself in the space above it
+  const timelineRef = useRef<HTMLDivElement>(null)
+  const [timelineHeight, setTimelineHeight] = useState(0)
+  useEffect(() => {
+    const el = timelineRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setTimelineHeight(Math.round(el.getBoundingClientRect().height)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  // The site's floating Sage button sits bottom right, right over the end of the timeline (today).
+  // While the globe screen is in view, lift it to just above the timeline; drop it back down once
+  // the page content scrolls over the globe.
+  useEffect(() => {
+    const root = document.documentElement
+    root.style.setProperty('--ag-dock', `${timelineHeight}px`)
+    const update = () => root.classList.toggle('ag-lift-sage', window.scrollY < window.innerHeight * 0.5)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', update)
+      root.classList.remove('ag-lift-sage')
+      root.style.removeProperty('--ag-dock')
+    }
+  }, [timelineHeight])
   const globeReadyRef = useRef(false)
 
   const { isDay } = useTimeTheme()
@@ -136,14 +166,6 @@ export default function GlobeLanding() {
     const timer = setTimeout(() => setShowHints(false), 5000)
     return () => clearTimeout(timer)
   }, [])
-
-  // Derived
-  const currentPeriod = useMemo(() => getCurrentPeriodForYear(timelineYear), [timelineYear])
-  const arcCount = useMemo(() => {
-    if (selectedPeriod) return getArcsForPeriod(selectedPeriod.id).length
-    return getArcsForYear(timelineYear).length
-  }, [timelineYear, selectedPeriod])
-  const regionCount = useMemo(() => getPointsForYear(timelineYear).length, [timelineYear])
 
   // Globe ready callback
   const handleGlobeReady = useCallback(() => {
@@ -166,8 +188,19 @@ export default function GlobeLanding() {
     return () => clearTimeout(fallback)
   }, [])
 
+  // The slider and its labels follow the finger right away; the globe redraws with the "deferred"
+  // year, so a fast drag never queues up a backlog of globe updates. While the slider is moving the
+  // arcs switch instantly; 250ms after it stops they go back to growing in gently.
+  const globeYear = useDeferredValue(timelineYear)
+  const [scrubbing, setScrubbing] = useState(false)
+  const scrubTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (scrubTimerRef.current) clearTimeout(scrubTimerRef.current) }, [])
+
   const handleTimelineChange = useCallback((year: number) => {
     setTimelineYear(year)
+    setScrubbing(true)
+    if (scrubTimerRef.current) clearTimeout(scrubTimerRef.current)
+    scrubTimerRef.current = setTimeout(() => setScrubbing(false), 250)
     setShowHints(false)
     // Clear period selection when manually sliding
     if (selectedPeriod) setSelectedPeriod(null)
@@ -203,43 +236,49 @@ export default function GlobeLanding() {
     transition: `opacity 1.2s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 1.2s cubic-bezier(0.16,1,0.3,1) ${delay}s`,
   })
 
-  // Display name: selected period or current timeline period
-  const displayPeriod = selectedPeriod || currentPeriod
-  const displayYear = selectedPeriod ? selectedPeriod.startYear : timelineYear
-
   return (
     <>
       <PageLoadingOverlay visible={isLoading} />
 
-      {/* Globe — FIXED, starts below header */}
+      {/* Globe — FIXED. The black backdrop fills the whole screen, so no empty band shows above it once
+          the site header scrolls away. */}
+      <div className="fixed inset-0 bg-black pointer-events-none" style={{ zIndex: 11 }} aria-hidden="true" />
+      {/* The stage starts below the header and is sized to the SMALL viewport height (svh). On iPhone Safari
+          the address bar grows and shrinks while scrolling; 100vh/bottom:0 made the globe resize (and redraw)
+          on every scroll and left extra dead scroll before the page content arrived. */}
       <div
-        className="fixed top-16 sm:top-20 left-0 right-0 bottom-0 overflow-hidden"
+        data-tone={isDay ? 'day' : 'night'}
+        className="ag fixed left-0 right-0 top-[calc(4rem+env(safe-area-inset-top))] sm:top-[calc(5rem+env(safe-area-inset-top))] h-[calc(100svh-4rem-env(safe-area-inset-top))] sm:h-[calc(100svh-5rem-env(safe-area-inset-top))] overflow-hidden"
         style={{ zIndex: 11, touchAction: 'pan-y' }}
         aria-label="Interactive Architecture Globe"
         aria-roledescription="3D globe visualization"
       >
-        <div className="absolute inset-0 bg-black" />
-
         {/* Globe */}
         <div
-          className="absolute inset-0 px-[2vw] pt-[2vh] pb-[27vh] md:pb-[12vh]"
+          // The 3D canvas fills the whole stage, edge to edge, so connection arcs are never cut off.
+          // Only the flat-map stand-in (no 3D support) keeps padding.
+          className={`absolute inset-0 ${flatMap ? 'px-[4vw] pt-16 md:px-[2vw] md:pt-14' : ''}`}
+          style={flatMap ? { paddingBottom: timelineHeight + 16 } : undefined}
           onPointerDown={() => setShowHints(false)}
         >
           {flatMap === null ? null : flatMap ? (
             <MobileGlobeFallback
-              currentYear={timelineYear}
+              currentYear={globeYear}
               selectedPeriod={selectedPeriod}
               onRegionClick={(region) => setSelectedRegion((prev) => (prev === region ? null : region))}
             />
           ) : (
             <ArchitectureGlobe
-              currentYear={timelineYear}
+              currentYear={globeYear}
+              scrubbing={scrubbing}
               isDayTheme={isDay}
               onReady={handleGlobeReady}
               selectedPeriod={selectedPeriod}
               onPointClick={handlePointClick}
               showArcs={showArcs}
               sphereOnly={phone}
+              insetTop={phone ? (short ? 8 : 44) : 20}
+              insetBottom={timelineHeight}
             />
           )}
         </div>
@@ -253,27 +292,18 @@ export default function GlobeLanding() {
               transition: 'opacity 1s ease-out',
             }}
           >
-            <div
-              className="flex flex-col items-center gap-2 px-5 py-3 rounded-xl backdrop-blur-sm"
-              style={{ background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(212,165,74,0.2)' }}
-            >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(212,165,74,0.8)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 12h8M12 8l4 4-4 4" />
-                <path d="M16 12H8M12 16l-4-4 4-4" opacity="0.4" />
+            <div className="ag-chip" style={{ letterSpacing: '0.08em', padding: '.45rem .9rem', color: 'var(--ag-text)' }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(236,199,124,0.95)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18" />
               </svg>
-              <span
-                className="text-[11px] font-medium tracking-[0.15em] uppercase"
-                style={{ color: 'rgba(255,255,255,0.6)' }}
-              >
-                Drag to explore
-              </span>
+              {phone ? 'Drag the globe to spin · swipe beside it to scroll' : 'Drag to spin · scroll on the globe to zoom'}
             </div>
           </div>
         )}
 
         {/* ── Top left: Title + period (or detail panel when selected) ── */}
         <div
-          className="absolute top-4 left-4 md:top-6 md:left-6 z-10 max-w-[52vw]! md:max-w-none!"
+          className={`absolute top-3 left-3 md:top-6 md:left-6 z-10 md:max-w-none! ${selectedPeriod ? 'right-3 md:right-auto' : 'max-w-[50vw]!'}`}
           style={fadeIn(0.1)}
         >
           {selectedPeriod ? (
@@ -283,23 +313,13 @@ export default function GlobeLanding() {
               onNavigate={handleNavigateToPeriod}
             />
           ) : (
-            <div className="pointer-events-none">
+            <div className="pointer-events-none pt-1 md:pt-0">
               <h1
-                className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight"
-                style={{ color: 'rgba(255,255,255,0.85)' }}
+                className="text-[11px]! md:text-xs! leading-none! font-semibold uppercase tracking-[0.32em]!"
+                style={{ color: 'var(--ag-text)' }}
               >
                 Architecture
               </h1>
-              <p
-                className="text-xs md:text-sm font-medium mt-1.5"
-                style={{
-                  color: 'rgba(212,165,74,0.85)',
-                  opacity: currentPeriod ? 1 : 0,
-                  transition: 'opacity 0.6s ease-out',
-                }}
-              >
-                {currentPeriod ? `${currentPeriod.name} · ${formatYear(timelineYear)}` : '\u00A0'}
-              </p>
             </div>
           )}
         </div>
@@ -319,129 +339,66 @@ export default function GlobeLanding() {
           />
         ) : (
           <div
-            className="absolute top-4 right-4 md:top-6 md:right-6 z-10 text-right"
+            className={`absolute top-3 right-3 md:top-6 md:right-6 z-10 text-right ${selectedPeriod ? 'hidden md:block' : ''}`}
             style={fadeIn(0.25)}
           >
-            {/* View toggle button */}
-            <button
-              onClick={() => {
-                setShowArcs(prev => !prev)
-                setSelectedRegion(null)
-              }}
-              className="mb-3 px-3 py-1.5 rounded-full text-[10px] font-medium tracking-wider uppercase transition-all pointer-events-auto"
-              style={{
-                background: showArcs ? 'rgba(212,165,74,0.15)' : 'rgba(212,165,74,0.3)',
-                border: '1px solid rgba(212,165,74,0.3)',
-                color: showArcs ? 'rgba(212,165,74,0.8)' : 'rgba(212,165,74,1)',
-                backdropFilter: 'blur(8px)',
-              }}
-              title={showArcs ? 'Switch to Regions view — hide arcs and click regions to explore' : 'Switch to Connections view — show influence arcs'}
-            >
-              {showArcs ? (
-                <span className="flex items-center gap-1.5">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                  Regions View
-                </span>
-              ) : (
-                <span className="flex items-center gap-1.5">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                  Connections View
+            <div className="flex flex-col items-end gap-1.5">
+              {/* View switch: connection arcs, or regions to tap */}
+              <div className="ag-panel flex gap-0.5 p-0.5 rounded-full" style={{ borderRadius: 999 }} role="group" aria-label="Globe view">
+                {[
+                  { on: showArcs, label: 'Arcs', title: 'Show arcs of how building knowledge spread between regions', set: true },
+                  { on: !showArcs, label: 'Regions', title: 'Hide the arcs and tap a region to see its buildings', set: false },
+                ].map((o) => (
+                  <button
+                    key={o.label}
+                    type="button"
+                    onClick={() => { setShowArcs(o.set); setSelectedRegion(null) }}
+                    aria-pressed={o.on}
+                    title={o.title}
+                    className="rounded-full px-2.5 md:px-3 text-[10px] md:text-[10.5px] font-semibold tracking-wide transition-colors"
+                    style={{
+                      minHeight: phone ? '1.75rem' : '1.5rem',
+                      color: o.on ? '#17110a' : 'var(--ag-dim)',
+                      background: o.on ? 'linear-gradient(160deg, #f1d391 0%, #d4a54a 100%)' : 'transparent',
+                      boxShadow: o.on ? 'inset 0 1px 0 rgba(255,255,255,.55), 0 0 18px -6px #d4a54a' : 'none',
+                    }}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              {!showArcs && (
+                <span className="pointer-events-none text-[10px] md:text-[11px] pr-2" style={{ color: 'var(--ag-dim)' }}>
+                  Tap a region to explore it
                 </span>
               )}
-            </button>
-
-            <div className="pointer-events-none">
-              <div className="flex flex-col items-end gap-1">
-                {showArcs && (
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="text-[10px] md:text-[11px] font-medium tracking-widest uppercase"
-                      style={{ color: 'rgba(255,255,255,0.35)' }}
-                    >
-                      Connections
-                    </span>
-                    <span
-                      className="text-base md:text-lg font-light tabular-nums min-w-[2ch]"
-                      style={{ color: 'rgba(212,165,74,0.85)' }}
-                    >
-                      {arcCount}
-                    </span>
-                  </div>
-                )}
-                <div className="flex items-center gap-2">
-                  <span
-                    className="text-[10px] md:text-[11px] font-medium tracking-widest uppercase"
-                    style={{ color: 'rgba(255,255,255,0.35)' }}
-                  >
-                    Regions
-                  </span>
-                  <span
-                    className="text-base md:text-lg font-light tabular-nums min-w-[2ch]"
-                    style={{ color: 'rgba(212,165,74,0.85)' }}
-                  >
-                    {regionCount}
-                  </span>
-                </div>
-              </div>
-              <p
-                className="text-[10px] md:text-[11px] mt-2 max-w-[200px] leading-relaxed hidden sm:block"
-                style={{ color: 'rgba(255,255,255,0.28)' }}
-              >
-                {!showArcs
-                  ? 'Click any region to explore its architectural heritage and the real buildings that connected civilizations.'
-                  : selectedPeriod
-                    ? 'Showing connections for this period only.'
-                    : 'Arcs show how building knowledge spread between civilizations.'}
-              </p>
             </div>
           </div>
         )}
 
         {/* ── Timeline ── */}
         <div
-          className="absolute bottom-0 left-0 right-0 z-10 px-3 pb-3 md:px-5 md:pb-4"
+          ref={timelineRef}
+          className="absolute bottom-0 left-0 right-0 z-10 px-2 pb-[max(0.375rem,env(safe-area-inset-bottom))] md:px-5 md:pb-3"
           style={fadeIn(0.4)}
           role="group"
           aria-label="Timeline controls"
         >
-          {/* Timeline hint */}
-          {!isLoading && (
-            <div
-              className="flex justify-center mb-1.5 pointer-events-none"
-              style={{
-                opacity: showHints ? 1 : 0,
-                transition: 'opacity 1s ease-out',
-              }}
-            >
-              <span
-                className="text-[10px] font-medium tracking-[0.12em] uppercase px-3 py-1 rounded-full backdrop-blur-sm border"
-                style={{
-                  color: 'rgba(212,165,74,0.8)',
-                  background: 'rgba(0,0,0,0.4)',
-                  border: '1px solid rgba(212,165,74,0.15)',
-                }}
-              >
-                Slide to reveal connections through time
-              </span>
-            </div>
-          )}
           <GlobeTimeline
             currentYear={timelineYear}
             onChange={handleTimelineChange}
             selectedPeriod={selectedPeriod}
             onPeriodSelect={handlePeriodSelect}
+            compact={phone && short}
           />
         </div>
       </div>
 
-      {/* Spacer — pointer-events-none so it doesn't block the fixed globe underneath */}
+      {/* Spacer — pointer-events-none so it doesn't block the fixed globe underneath. Exactly one screen
+          (small viewport height, minus the 68px/84px header), so the page content starts right at the
+          bottom edge on every phone instead of after a stretch of dead scrolling. */}
       <div
-        className="h-[calc(100vh-4rem)] sm:h-[calc(100vh-5rem)] pointer-events-none"
+        className="h-[calc(100svh-68px-env(safe-area-inset-top))] sm:h-[calc(100svh-84px-env(safe-area-inset-top))] pointer-events-none"
         aria-hidden="true"
       />
     </>

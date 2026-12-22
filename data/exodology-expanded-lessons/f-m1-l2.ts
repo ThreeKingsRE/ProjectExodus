@@ -135,7 +135,7 @@ In practice, most people are stronger in one pillar than the others, and that is
       },
       {
         author: 'Geels, Frank W.',
-        title: 'Technological Transitions and System Innovations: A Coevolutionary and Socio technical Analysis',
+        title: 'Technological Transitions and System Innovations: A Co-evolutionary and Socio-technical Analysis',
         year: 2005,
         publisher: 'Edward Elgar',
         relevance: 'Explains how new practices grow from niches into wider system change, a core idea for Stewardship.',

@@ -9,7 +9,9 @@ import { MERGED_MODULE_LESSONS } from './mergedOutline'
 
 export type CertPathId = 'foundations' | 'applied' | 'strategic'
 
-const PREFIX: Record<CertPathId, string> = { foundations: 'f-', applied: 'a-', strategic: 's-' }
+// Mastery (EXO 401) has no automatic certificate: its capstone is reviewed by
+// people. Its prefix is listed so study time can still be added up.
+const PREFIX: Record<string, string> = { foundations: 'f-', applied: 'a-', strategic: 's-', mastery: 'm-' }
 
 /** Module ids for a path, in order. */
 export function getPathModuleIds(pathId: CertPathId): string[] {

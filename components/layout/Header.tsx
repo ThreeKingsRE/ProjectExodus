@@ -158,6 +158,7 @@ export function Header() {
   ].filter((item) => isLinkLive(item.href))
 
   const learnMenuItems = [
+    { label: 'My Learning', href: '/my/learning', requiresAuth: true },
     { label: 'Sustainability', href: '/learn', requiresAuth: false },
     { label: 'Exodology', href: '/exodology', requiresAuth: true },
     { label: 'Architecture', href: '/architecture', requiresAuth: true },
@@ -243,7 +244,7 @@ export function Header() {
             {navigation.map((item) => {
               const isActive = pathname === item.href ||
                 (item.name === 'Community' && (pathname.startsWith('/community') || pathname === '/fishbowl')) ||
-                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology')))
+                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning')))
 
               // Learn gets a hover dropdown with Exodology for logged-in users
               if (item.name === 'Learn') {

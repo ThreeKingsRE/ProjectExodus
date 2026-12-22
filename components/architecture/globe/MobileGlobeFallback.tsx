@@ -2,8 +2,6 @@
 
 import { useMemo } from 'react'
 import {
-  formatYear,
-  getCurrentPeriodForYear,
   getArcsForYear,
   getArcsForPeriod,
   getPointsForYear,
@@ -50,7 +48,6 @@ export default function MobileGlobeFallback({
     if (!selectedPeriod) return []
     return getBuildingPointsForPeriod(selectedPeriod.id)
   }, [selectedPeriod])
-  const period = useMemo(() => getCurrentPeriodForYear(currentYear), [currentYear])
   const eraTier = useMemo(() => getEraTier(currentYear), [currentYear])
 
   const W = 360
@@ -58,19 +55,14 @@ export default function MobileGlobeFallback({
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center relative">
-      {/* Stylized globe circle with map projection inside */}
-      <div
-        className="relative w-full max-w-sm aspect-square rounded-full overflow-hidden border-2"
-        style={{ borderColor: `${eraTier.color}40` }}
-      >
-        {/* Dark background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900 to-black" />
-
+      {/* Flat world map. No round frame or clipping box, so connection arcs are never cut off. */}
+      <div className="relative w-full max-w-2xl" style={{ aspectRatio: `${W} / ${H}` }}>
         {/* Grid lines */}
         <svg
           className="absolute inset-0 w-full h-full"
           viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio="xMidYMid meet"
+          style={{ overflow: 'visible' }}
         >
           {/* Longitude lines */}
           {[-120, -60, 0, 60, 120].map((lng) => (
@@ -154,27 +146,8 @@ export default function MobileGlobeFallback({
           ))}
         </svg>
 
-        {/* Atmosphere glow */}
-        <div
-          className="absolute inset-0 rounded-full pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at 30% 30%, ${eraTier.color}10 0%, transparent 60%)`,
-            boxShadow: `inset 0 0 40px ${eraTier.color}15`,
-          }}
-        />
       </div>
 
-      {/* Period info overlay */}
-      {period && (
-        <div className="mt-4 text-center">
-          <p className="text-sm font-medium" style={{ color: eraTier.color }}>
-            {period.name}
-          </p>
-          <p className="text-xs text-white/50">
-            {formatYear(currentYear)} · {eraTier.material} Era
-          </p>
-        </div>
-      )}
     </div>
   )
 }

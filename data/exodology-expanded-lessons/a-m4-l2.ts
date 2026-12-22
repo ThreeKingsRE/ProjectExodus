@@ -115,7 +115,7 @@ Cooperatives also face known risks. The scholar Jessica Gordon Nembhard has docu
       },
       {
         author: 'Birchall, Johnston',
-        title: 'The International Cooperative Movement',
+        title: 'The International Co-operative Movement',
         year: 1997,
         publisher: 'Manchester University Press',
         relevance: 'An overview of the history, types and principles of cooperatives worldwide, from Rochdale onward.',

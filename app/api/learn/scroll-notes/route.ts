@@ -2,10 +2,8 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import type { CoreTopic } from '@/data/modules'
-import { getTopicOutline as getTopic } from '@/lib/learning/topic-outline'
 import { LEARNING_LEVELS, LearningLevel } from '@/types/learning'
-import { moduleProgressKeys } from '@/lib/learning/topicVolumes'
+import { isKnownTopicModule, isTopicLevel } from '@/lib/learning/learningSpace'
 import { MAX_NOTE_LENGTH } from '@/lib/learning/scrollStorage'
 
 // The signed-in user's own Digital Scroll notes that live on the server.
@@ -60,8 +58,8 @@ export async function PUT(request: Request) {
     }
     const level = levelParam as LearningLevel
 
-    const topic = getTopic(topicId as CoreTopic)
-    if (!topic || (moduleKey && !moduleProgressKeys(topic.modules).includes(moduleKey))) {
+    // A library book's chapter or an Exodology course module (see lib/learning/learningSpace.ts)
+    if (!isKnownTopicModule(topicId, moduleKey) || !isTopicLevel(topicId, level)) {
       return NextResponse.json({ success: false, error: 'Unknown topic or module' }, { status: 404 })
     }
 

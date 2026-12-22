@@ -15,36 +15,19 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
 
   return (
     <div
-      className="relative max-w-[320px] rounded-lg backdrop-blur-md overflow-hidden"
-      style={{
-        background: 'rgba(0,0,0,0.8)',
-        border: `1px solid ${eraColor}40`,
-        boxShadow: `0 0 20px ${eraColor}15, inset 0 0 20px ${eraColor}05`,
-        /* CSS animation removed — Turbopack compat */
-      }}
+      // Tall enough to show everything above the timeline; it only scrolls if a period has more than fits
+      className="ag-panel ag-scroll relative w-full md:max-w-[340px] max-h-[calc(100svh-4rem-env(safe-area-inset-top)-var(--ag-dock,5rem)-1.25rem)] md:max-h-[calc(100svh-5rem-env(safe-area-inset-top)-var(--ag-dock,6rem)-2.5rem)] overflow-y-auto overscroll-contain"
+      style={{ boxShadow: `inset 0 1px 0 var(--ag-hi), inset 0 -1px 0 rgba(0,0,0,.25), 0 18px 40px -18px rgba(0,0,0,.7), 0 0 28px -12px ${eraColor}` }}
     >
-      {/* Scan line overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 3px,
-            rgba(212,165,74,0.02) 3px,
-            rgba(212,165,74,0.02) 6px
-          )`,
-        }}
-      />
 
-      <div className="relative p-4">
+      <div className="relative p-3.5 md:p-4">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex items-start justify-between gap-3 mb-2.5">
           <div className="flex items-center gap-2.5">
             <span className="text-xl">{period.icon}</span>
             <div>
               <h2
-                className="text-sm font-semibold tracking-wide leading-tight"
+                className="text-sm! font-semibold tracking-wide! leading-tight!"
                 style={{ color: eraColor }}
               >
                 {period.name}
@@ -61,7 +44,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
           {/* Close button */}
           <button
             onClick={onClose}
-            className="flex items-center justify-center w-6 h-6 rounded-full hover:bg-white/10 transition-colors"
+            className="flex items-center justify-center w-9 h-9 -m-1.5 md:m-0 md:w-6 md:h-6 rounded-full hover:bg-white/10 transition-colors shrink-0"
             style={{ color: 'rgba(255,255,255,0.5)' }}
             aria-label="Close period details"
           >
@@ -72,12 +55,12 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
         </div>
 
         {/* Key characteristics */}
-        <div className="mb-3">
+        <div className="mb-2.5">
           <div className="flex flex-wrap gap-1">
             {period.keyCharacteristics.slice(0, 4).map((char, i) => (
               <span
                 key={i}
-                className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm"
+                className="text-[9px] font-medium px-2 py-0.5 rounded-full"
                 style={{
                   color: 'rgba(255,255,255,0.6)',
                   background: `${eraColor}15`,
@@ -91,7 +74,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
         </div>
 
         {/* Regions */}
-        <div className="mb-3">
+        <div className="mb-2.5">
           <p
             className="text-[9px] font-medium tracking-wider uppercase mb-1"
             style={{ color: 'rgba(255,255,255,0.35)' }}
@@ -110,7 +93,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
 
         {/* Iconic buildings */}
         {period.iconicBuildings.length > 0 && (
-          <div className="mb-3">
+          <div className="mb-2.5">
             <p
               className="text-[9px] font-medium tracking-wider uppercase mb-1"
               style={{ color: 'rgba(255,255,255,0.35)' }}
@@ -146,7 +129,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
                     <button
                       key={id}
                       onClick={() => onNavigate(id)}
-                      className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm hover:brightness-125 transition-all cursor-pointer"
+                      className="text-[9px] font-medium px-2.5 py-1 rounded-xl hover:brightness-125 transition-all cursor-pointer"
                       style={{
                         color: getEraColor(p.startYear),
                         background: `${getEraColor(p.startYear)}15`,
@@ -176,7 +159,7 @@ export function PeriodDetailPanel({ period, onClose, onNavigate }: PeriodDetailP
                     <button
                       key={id}
                       onClick={() => onNavigate(id)}
-                      className="text-[9px] font-medium px-1.5 py-0.5 rounded-sm hover:brightness-125 transition-all cursor-pointer"
+                      className="text-[9px] font-medium px-2.5 py-1 rounded-xl hover:brightness-125 transition-all cursor-pointer"
                       style={{
                         color: getEraColor(p.startYear),
                         background: `${getEraColor(p.startYear)}15`,

@@ -11,6 +11,8 @@ import Link from 'next/link'
 import { caseStudies } from '@/data/exodology-case-studies'
 import { bibliographyEntries, readingLists } from '@/data/exodology-bibliography'
 import { researchPapers } from '@/data/exodology-papers'
+import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
 const researchSections = [
   {
@@ -47,26 +49,21 @@ const researchSections = [
 
 export default function ResearchPage() {
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="exo-classroom min-h-screen" style={{ background: 'color-mix(in srgb, var(--background) 80%, transparent)' }}>
+      <ExodologyBackdrop />
+      <ExodologySubnav title="Library" />
       {/* Header */}
-      <header className="py-16 bg-gradient-to-br from-indigo-600 via-purple-600 to-violet-700 text-white">
+      <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 font-medium text-sm"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Exodology
-            </Link>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white flex items-center justify-center">
                 <Search className="w-8 h-8" />
               </div>
               <div>
-                <h1 className="text-4xl sm:text-5xl font-black">Research Hub</h1>
-                <p className="text-xl text-white/80">
+                <h1 className="text-3xl sm:text-4xl tracking-tight font-semibold">Research Hub</h1>
+                <p className="text-xl text-[var(--muted-foreground)]">
                   Case studies and readings for the Exodology courses
                 </p>
               </div>
@@ -74,17 +71,17 @@ export default function ResearchPage() {
 
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-6 mt-8">
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{caseStudies.length}</div>
-                <div className="text-sm text-white/70">Case Studies</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{caseStudies.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Case Studies</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{bibliographyEntries.length}</div>
-                <div className="text-sm text-white/70">Bibliography Entries</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{bibliographyEntries.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Bibliography Entries</div>
               </div>
-              <div className="text-center p-4 rounded-xl bg-white/10">
-                <div className="text-3xl font-black">{readingLists.length}</div>
-                <div className="text-sm text-white/70">Reading Lists</div>
+              <div className="text-center p-4 rounded-xl bg-[var(--card)]/80 border border-[var(--border)]">
+                <div className="text-3xl font-semibold">{readingLists.length}</div>
+                <div className="text-sm text-[var(--muted-foreground)]">Reading Lists</div>
               </div>
             </div>
           </div>
@@ -103,12 +100,12 @@ export default function ResearchPage() {
                 transition={{ delay: i * 0.1 }}
               >
                 <Link href={section.href}>
-                  <Card className="h-full border-2 border-[var(--border)] hover:border-[var(--primary)]/50 transition-all group cursor-pointer">
+                  <Card className="h-full border border-[var(--border)] hover:border-[var(--primary)]/50 transition-all group cursor-pointer">
                     <CardContent className="p-6">
                       <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${section.gradient} flex items-center justify-center mb-4`}>
                         <section.icon className="w-7 h-7 text-white" />
                       </div>
-                      <h2 className="text-xl font-black text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
+                      <h2 className="text-xl font-semibold text-[var(--foreground)] mb-2 group-hover:text-[var(--primary)] transition-colors">
                         {section.title}
                       </h2>
                       <p className="text-[var(--muted-foreground)] text-sm mb-4">
@@ -130,7 +127,7 @@ export default function ResearchPage() {
           {/* Featured Case Studies */}
           <section className="mb-16">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-black text-[var(--foreground)] flex items-center gap-2">
+              <h2 className="text-2xl font-semibold text-[var(--foreground)] flex items-center gap-2">
                 <Library className="w-6 h-6 text-amber-500" />
                 Featured Case Studies
               </h2>
@@ -159,7 +156,7 @@ export default function ResearchPage() {
                             {study.location} • {study.duration}
                           </span>
                         </div>
-                        <h3 className="font-bold text-[var(--foreground)] mb-1">{study.title}</h3>
+                        <h3 className="text-base font-bold text-[var(--foreground)] mb-1">{study.title}</h3>
                         <p className="text-sm text-[var(--muted-foreground)] mb-3">{study.subtitle}</p>
                         <p className="text-sm text-[var(--muted-foreground)] line-clamp-2">
                           {study.summary}
@@ -175,7 +172,7 @@ export default function ResearchPage() {
           {/* Reading Lists */}
           <section className="mb-16">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-black text-[var(--foreground)] flex items-center gap-2">
+              <h2 className="text-2xl font-semibold text-[var(--foreground)] flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-teal-500" />
                 Reading Lists
               </h2>
@@ -219,7 +216,7 @@ export default function ResearchPage() {
 
           {/* About Exodology Links */}
           <section>
-            <h2 className="text-2xl font-black text-[var(--foreground)] mb-6 flex items-center gap-2">
+            <h2 className="text-2xl font-semibold text-[var(--foreground)] mb-6 flex items-center gap-2">
               <ScrollText className="w-6 h-6 text-purple-500" />
               Draft Founding Documents
             </h2>
