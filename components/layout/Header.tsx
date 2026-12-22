@@ -154,6 +154,7 @@ export function Header() {
     { name: 'Learn', href: '/learn' },
     { name: 'Articles', href: '/articles' },
     { name: 'Community', href: '/community' },
+    { name: 'Initiatives', href: '/initiatives' },
     { name: 'Meetings', href: '/meetings' },
   ].filter((item) => isLinkLive(item.href))
 
@@ -168,7 +169,6 @@ export function Header() {
   const communityMenuItems = [
     { label: 'Current Events', href: '/community', myLabel: 'Current Events' },
     { label: 'Discussions', href: '/community/discussions', myLabel: 'Discussions' },
-    { label: 'Initiatives', href: '/community/projects', myLabel: 'Initiatives' },
     { label: 'Fish Tank', href: '/fishbowl', myLabel: 'Fish Tank' },
   ]
 
@@ -233,17 +233,18 @@ export function Header() {
             {/* flex + items-center: phones give every link a 44px min height, which
                 left the wordmark sitting at the top of that box, above the leaf */}
             <Link href="/" className="group flex items-center">
-              <span className="block leading-none text-base sm:text-2xl font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
+              <span className="block whitespace-nowrap leading-none text-base sm:text-2xl lg:text-xl 2xl:text-2xl font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
                 PROJECT EXODUS
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-4 2xl:gap-6">
             {navigation.map((item) => {
               const isActive = pathname === item.href ||
-                (item.name === 'Community' && (pathname.startsWith('/community') || pathname === '/fishbowl')) ||
+                (item.name === 'Community' && ((pathname.startsWith('/community') && !pathname.startsWith('/community/projects')) || pathname === '/fishbowl')) ||
+                (item.name === 'Initiatives' && (pathname.startsWith('/initiatives') || pathname.startsWith('/community/projects'))) ||
                 (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning')))
 
               // Learn gets a hover dropdown with Exodology for logged-in users
@@ -256,7 +257,7 @@ export function Header() {
                     onMouseLeave={handleLearnMouseLeave}
                   >
                     <span
-                      className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 cursor-default select-none ${
+                      className={`font-bold text-sm 2xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 cursor-default select-none ${
                         isActive || learnMenuOpen
                           ? 'text-theme-primary'
                           : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -330,7 +331,7 @@ export function Header() {
                       aria-expanded={communityMenuOpen}
                       onClick={() => setCommunityMenuOpen(true)}
                       onKeyDown={(e) => { if (e.key === 'Escape') setCommunityMenuOpen(false) }}
-                      className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 ${
+                      className={`font-bold text-sm 2xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 ${
                         isActive || communityMenuOpen
                           ? 'text-theme-primary'
                           : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -435,7 +436,7 @@ export function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide relative ${
+                  className={`font-bold text-sm 2xl:text-base transition-all uppercase tracking-wide relative ${
                     isActive
                       ? 'text-theme-primary'
                       : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -452,7 +453,7 @@ export function Header() {
           </div>
 
           {/* Desktop Auth Section */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-4">
+          <div className="hidden lg:flex items-center gap-3 2xl:gap-4">
             <ThemeToggle />
             {session && (
               <Link
@@ -475,12 +476,12 @@ export function Header() {
               <div className="relative">
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 xl:gap-3 px-3 xl:px-4 py-2 rounded-lg bg-[var(--muted)] hover:bg-theme-primary hover:text-[var(--primary-foreground)] transition-colors border-2 border-theme-primary"
+                  className="flex items-center gap-2 2xl:gap-3 px-3 2xl:px-4 py-2 rounded-lg bg-[var(--muted)] hover:bg-theme-primary hover:text-[var(--primary-foreground)] transition-colors border-2 border-theme-primary"
                 >
-                  <div className="w-7 h-7 xl:w-8 xl:h-8 rounded-full bg-theme-primary flex items-center justify-center">
-                    <User className="w-4 h-4 xl:w-5 xl:h-5 text-[var(--primary-foreground)]" />
+                  <div className="w-7 h-7 2xl:w-8 2xl:h-8 rounded-full bg-theme-primary flex items-center justify-center">
+                    <User className="w-4 h-4 2xl:w-5 2xl:h-5 text-[var(--primary-foreground)]" />
                   </div>
-                  <span className="font-bold text-sm xl:text-base max-w-[120px] truncate">
+                  <span className="font-bold text-sm 2xl:text-base max-w-[120px] truncate">
                     {session.user?.name || session.user?.email}
                   </span>
                 </button>
@@ -560,13 +561,13 @@ export function Header() {
                 </Link>
                 <Link
                   href="/auth/signin" rel="nofollow"
-                  className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--muted)] bg-transparent"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--muted)] bg-transparent"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/auth/signup" rel="nofollow"
-                  className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
+                  className="inline-flex items-center justify-center whitespace-nowrap rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
                 >
                   Get Started
                 </Link>

@@ -74,6 +74,22 @@ const nextConfig: NextConfig = {
       'suncalc',
     ],
   },
+  // Initiatives have their own home at /initiatives (Stef, Dec 19). The pages
+  // still live under app/community/projects, so /initiatives is served from there, and old
+  // /community/projects links (shared links, link previews, emails) send people to the new address.
+  // The redirects are temporary ones, so browsers don't hold on to them if this ever changes.
+  async redirects() {
+    return [
+      { source: '/community/projects', destination: '/initiatives', permanent: false },
+      { source: '/community/projects/:path*', destination: '/initiatives/:path*', permanent: false },
+    ]
+  },
+  async rewrites() {
+    return [
+      { source: '/initiatives', destination: '/community/projects' },
+      { source: '/initiatives/:path*', destination: '/community/projects/:path*' },
+    ]
+  },
   // Security headers configuration
   async headers() {
     return [

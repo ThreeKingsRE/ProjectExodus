@@ -21,8 +21,19 @@ function loadCounts(projectId: string, fresh = false): Promise<Counts> {
 
 const when = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
-/** Feedback on one section of the story. Closed by default; the count shows on the button. */
-export function SectionComments({ projectId, sectionKey, title }: { projectId: string; sectionKey: string; title: string }) {
+/** One line for signed-out visitors, in place of the same line under every section. */
+export function SectionCommentsNote({ projectId }: { projectId: string }) {
+  const [show, setShow] = useState(false)
+  useEffect(() => { loadCounts(projectId).then(d => setShow(!d.canComment)) }, [projectId])
+  if (!show) return null
+  return <p className="text-sm text-[var(--init-mut)]"><Link href="/auth/signin" className="underline underline-offset-4">Sign in</Link> to comment on any section.</p>
+}
+
+/**
+ * Feedback on one section of the story. Closed by default; the count shows on the button.
+ * `quiet` shows nothing to signed-out visitors while a section has no comments (pair it with SectionCommentsNote).
+ */
+export function SectionComments({ projectId, sectionKey, title, quiet = false }: { projectId: string; sectionKey: string; title: string; quiet?: boolean }) {
   const [count, setCount] = useState<number | null>(null)
   const [open, setOpen] = useState(false)
   const [comments, setComments] = useState<Comment[] | null>(null)
@@ -76,17 +87,18 @@ export function SectionComments({ projectId, sectionKey, title }: { projectId: s
   if (count === null) return null
   const label = count > 0 ? `${count} ${count === 1 ? 'comment' : 'comments'}` : canComment ? 'Comment on this section' : 'No comments yet'
   if (count === 0 && !canComment && !open) {
+    if (quiet) return null
     return <p className="mt-3 text-xs text-[var(--init-mut)]"><Link href="/auth/signin" className="underline underline-offset-4">Sign in</Link> to comment on this section.</p>
   }
   return (
     <div className="mt-4">
       <Hint align="start" label={count > 0 ? 'Read and add comments on this section' : 'Give feedback on this section'}>
-        <button type="button" aria-expanded={open} aria-label={`${label}: ${title}`} onClick={toggle} className="inline-flex items-center gap-2 rounded-full border border-[var(--init-line)] px-3.5 py-1.5 text-sm font-semibold text-[var(--init-ink)] hover:border-[var(--init-acc)]">
-          <MessageCircle size={16} aria-hidden="true" /> {label}
+        <button type="button" aria-expanded={open} aria-label={`${label}: ${title}`} onClick={toggle} className={quiet ? 'inline-flex items-center text-sm text-[var(--init-mut)] underline-offset-4 hover:text-[var(--init-ink)] hover:underline' : 'inline-flex items-center gap-2 rounded-full border border-[var(--init-line)] px-3.5 py-1.5 text-sm font-semibold text-[var(--init-ink)] hover:border-[var(--init-acc)]'}>
+          {!quiet && <MessageCircle size={16} aria-hidden="true" />} {label}
         </button>
       </Hint>
       {open && (
-        <div className="mt-3 max-w-2xl rounded-2xl border border-[var(--init-line)] bg-[var(--init-bg)] p-3 sm:p-4">
+        <div className="mt-3 max-w-2xl rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] p-3 sm:p-4">
           {comments === null ? <p className="text-sm">Loading…</p> : comments.length === 0 ? <p className="text-sm text-[var(--init-mut)]">No comments yet. Be the first.</p> : (
             <ul className="divide-y divide-[var(--init-line)]">
               {comments.filter(c => !c.parentId).map(c => {

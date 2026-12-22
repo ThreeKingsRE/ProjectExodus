@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import { Download, Eye, Lock } from 'lucide-react'
 import { getPreviewItem, getPreviewItems, getPublicSummary, readPreviewSheets, readPreviewText } from '@/lib/projects/public-previews'
 import { InitiativeStory } from '@/components/projects/PublicInitiativeOverview'
@@ -50,7 +51,8 @@ export default async function FilePreviewPage({ params, searchParams }: Props) {
   const sheet = sheets[tab]
   const text = item.kind === 'text' ? toStory(await readPreviewText(slug, item)) : ''
 
-  return <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+  // Same colors as the initiative page it belongs to (Riverknoll keeps its own palette).
+  return <main className="initiative-scope min-h-screen bg-[var(--background)] text-[var(--foreground)]" {...initiativeThemeProps(slug)}>
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-6xl">
         <Link href={`${back}#files`} className="text-sm font-semibold">← {project.name}</Link>
