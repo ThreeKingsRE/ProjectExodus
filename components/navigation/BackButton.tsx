@@ -18,16 +18,9 @@ export function BackButton({
   const router = useRouter()
 
   const handleBack = () => {
-    // Always use fallback URL if provided for consistent navigation
-    if (fallbackUrl) {
-      router.push(fallbackUrl)
-    } else if (window.history.length > 1) {
-      // Only use browser history if no fallback specified
-      router.back()
-    } else {
-      // Default to home
-      router.push('/')
-    }
+    // Go back to the page the visitor came from; the fallback is only for a tab with no history
+    if (window.history.length > 1) router.back()
+    else router.push(fallbackUrl || '/')
   }
 
   return (

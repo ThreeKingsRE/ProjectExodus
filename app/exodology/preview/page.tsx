@@ -10,6 +10,7 @@ import {
   Lock, Unlock
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import ExodologySubnav from '@/components/exodology/ExodologySubnav'
 
@@ -115,13 +116,13 @@ export default function PreviewPage() {
       {/* Header */}
       <header className="p-4 border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link
-            href="/exodology"
+          <BackLink
+            fallback="/exodology"
             className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium text-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
-          </Link>
+          </BackLink>
 
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">Sample lesson</span>

@@ -8,7 +8,7 @@ import {
   ArrowLeft, BookOpen, Search, ExternalLink, ChevronDown, ChevronUp,
   Filter, FileText, Book, Newspaper
 } from 'lucide-react'
-import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { bibliographyEntries, readingLists, bibliographyTopics, BibliographyEntry, ReadingList } from '@/data/exodology-bibliography'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import ExodologySubnav from '@/components/exodology/ExodologySubnav'
@@ -51,13 +51,13 @@ export default function BibliographyPage() {
       <header className="pt-8 pb-10 sm:pt-10 sm:pb-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
-            <Link
-              href="/exodology/research"
+            <BackLink
+              fallback="/exodology/research"
               className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Research Hub
-            </Link>
+              Back
+            </BackLink>
 
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center">

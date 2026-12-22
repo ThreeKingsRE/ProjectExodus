@@ -8,7 +8,7 @@ import {
   AlertTriangle, CheckCircle2, Lightbulb, BookOpen, ChevronRight,
   Download, Share2, Zap
 } from 'lucide-react'
-import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { useParams, notFound } from 'next/navigation'
 import { caseStudies } from '@/data/exodology-case-studies'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
@@ -34,13 +34,13 @@ export default function CaseStudyPage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
           <div className="max-w-4xl mx-auto">
-            <Link
-              href="/exodology/research/case-studies"
+            <BackLink
+              fallback="/exodology/research/case-studies"
               className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Case Studies
-            </Link>
+              Back
+            </BackLink>
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-500">
