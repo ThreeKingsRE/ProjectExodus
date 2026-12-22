@@ -234,14 +234,14 @@ export function Header() {
             {/* flex + items-center: phones give every link a 44px min height, which
                 left the wordmark sitting at the top of that box, above the leaf */}
             <Link href="/" className="group flex items-center">
-              <span className="block leading-none text-base sm:text-2xl font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
+              <span className="block leading-none text-base sm:text-2xl lg:text-xl xl:text-2xl whitespace-nowrap font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
                 PROJECT EXODUS
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+          <div className="hidden lg:flex items-center gap-3 xl:gap-5">
             {navigation.map((item) => {
               const isActive = pathname === item.href ||
                 (item.name === 'Community' && (pathname.startsWith('/community') || pathname === '/fishbowl')) ||
@@ -258,7 +258,7 @@ export function Header() {
                     onMouseLeave={handleLearnMouseLeave}
                   >
                     <span
-                      className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 cursor-default select-none ${
+                      className={`font-bold text-[13px] xl:text-[15px] whitespace-nowrap transition-all uppercase tracking-wide flex items-center gap-1 cursor-default select-none ${
                         isActive || learnMenuOpen
                           ? 'text-theme-primary'
                           : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -332,7 +332,7 @@ export function Header() {
                       aria-expanded={communityMenuOpen}
                       onClick={() => setCommunityMenuOpen(true)}
                       onKeyDown={(e) => { if (e.key === 'Escape') setCommunityMenuOpen(false) }}
-                      className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 ${
+                      className={`font-bold text-[13px] xl:text-[15px] whitespace-nowrap transition-all uppercase tracking-wide flex items-center gap-1 ${
                         isActive || communityMenuOpen
                           ? 'text-theme-primary'
                           : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -437,7 +437,7 @@ export function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`font-bold text-sm xl:text-base transition-all uppercase tracking-wide relative ${
+                  className={`font-bold text-[13px] xl:text-[15px] whitespace-nowrap transition-all uppercase tracking-wide relative ${
                     isActive
                       ? 'text-theme-primary'
                       : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -562,13 +562,13 @@ export function Header() {
                 </Link>
                 <Link
                   href="/auth/signin" rel="nofollow"
-                  className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--muted)] bg-transparent"
+                  className="inline-flex whitespace-nowrap items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm border-2 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--muted)] bg-transparent"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/auth/signup" rel="nofollow"
-                  className="inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
+                  className="inline-flex whitespace-nowrap items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
                 >
                   Get Started
                 </Link>
