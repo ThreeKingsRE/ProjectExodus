@@ -423,8 +423,9 @@ function ScrollWalk() {
         <div className="pointer-events-none absolute inset-x-0 top-20 flex justify-center px-4 sm:top-[4.75rem]">
           <div className="flex items-center gap-2.5 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:gap-3.5 sm:rounded-full sm:bg-black/45 sm:py-1.5 sm:pl-5 sm:pr-1.5 sm:text-xs sm:tracking-[0.2em] sm:backdrop-blur">
           <span>Walk through Riverknoll</span>
-          <span aria-hidden="true" className="text-white/40">·</span>
-          <span className="tabular-nums"><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
+          {/* Once folded, phones drop the counter to make room for "Watch again". */}
+          <span aria-hidden="true" className={`text-white/40 ${folded === null ? '' : 'max-sm:hidden'}`}>·</span>
+          <span className={`tabular-nums ${folded === null ? '' : 'max-sm:hidden'}`}><span ref={counter}>01</span> / {String(count).padStart(2, '0')}</span>
           <button type="button" onClick={folded === null ? skip : replay} title={folded === null ? 'Go past the tour' : 'Play the tour from the first picture'} className="no-min-size pointer-events-auto ml-1 rounded-full border border-white/35 bg-black/30 px-2.5 py-1 text-[11px] font-semibold normal-case tracking-normal text-white backdrop-blur transition-colors hover:bg-black/50 sm:px-3 sm:text-xs">
             {folded === null ? <>Skip<span className="max-sm:sr-only"> the walk</span></> : <>Watch<span className="max-sm:sr-only"> the tour</span> again</>}
           </button>
