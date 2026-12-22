@@ -867,7 +867,7 @@ function Goals({ data, wide = false }: { data: Data; wide?: boolean }) {
         <span className="font-medium tabular-nums text-[var(--foreground)]">{data.badges.length}</span>
       </p>
       <p className="mt-1 flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-        <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-3.5 w-3.5 exo-ink-violet" /> Courses and certificates</span>
+        <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-3.5 w-3.5 exo-ink-violet" /> Certificates</span>
         <Link href="/my/learning" className="no-min-size font-medium text-[var(--foreground)] hover:underline">My Learning</Link>
       </p>
       </div>
