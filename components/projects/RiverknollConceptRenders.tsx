@@ -140,14 +140,14 @@ function renderImageStem(file: string) {
   return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}${revisedRenders.has(file) ? '-20261214' : ''}`
 }
 
-type GallerySlide = { src: string; title: string; alt: string; note?: string }
+type GallerySlide = { src: string; title: string; alt: string; note?: string; ratio?: number; turn?: boolean }
 
 /**
  * The slideshow at the top of the page: the campus tour's pictures, in the tour's order (Stef, Dec 22).
  * A cover an organizer uploads later comes first; the current one is already in the tour.
  */
 export function riverknollGallerySlides(coverImage: string | null | undefined): GallerySlide[] {
-  const tour = scenes.map(({ src, chapter, alt }) => ({ src, title: chapter, alt, note: /courtyard-(patio-cover|rain-garden)/.test(src) ? waterFeatureNote : undefined }))
+  const tour = scenes.map(({ src, chapter, alt, ratio = 1.5, turn }) => ({ src, title: chapter, alt, ratio, turn, note: /courtyard-(patio-cover|rain-garden)/.test(src) ? waterFeatureNote : undefined }))
   return coverImage && !tour.some(slide => slide.src === coverImage)
     ? [{ src: coverImage, title: 'Riverknoll Renewal cover', alt: 'Riverknoll Renewal cover' }, ...tour]
     : tour
@@ -160,6 +160,7 @@ export function riverknollGroupSlides(): GallerySlide[] {
     title: id === 'homes-furnished' ? `${title} · furnished` : id === 'homes-unfurnished' ? `${title} · unfurnished` : title,
     alt,
     note: file === 'courtyard-rain-garden' ? waterFeatureNote : undefined,
+    ...(id === 'foodshare' ? { ratio: 1.5, turn: file.includes('-opposite-') } : {}),
   })))
 }
 

@@ -1,11 +1,25 @@
 'use client'
 
-import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
-import { createContext, useContext, useId, useRef, useState } from 'react'
-import type { KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
+/* eslint-disable @next/next/no-img-element -- plain sources, so the slideshow and the campus tour share one download of each picture */
 
-type Slide = { src: string; title: string; alt: string; note?: string }
+import { ChevronLeft, ChevronRight, Images, Pause, Play, X } from 'lucide-react'
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode, TouchEvent } from 'react'
+import { useReducedMotion } from './usePinnedWalk'
+
+type Slide = {
+  src: string
+  title: string
+  alt: string
+  note?: string
+  /** Width over height. Left out, the picture is fitted into the whole frame. */
+  ratio?: number
+  /** The same room as the picture before it, facing the other way. */
+  turn?: boolean
+}
+
+/** The cover moves on by itself this often (Stef, Dec 22). */
+const AUTO_SWIPE_MS = 7000
 
 // A picture group passes its own sources so the viewer only flips through that group (Stef, Dec 21).
 const OpenGallery = createContext<((src: string, opener: HTMLElement, group?: string[]) => boolean) | null>(null)
@@ -20,46 +34,100 @@ const coverArrowClass = 'absolute top-1/2 z-10 inline-flex size-9 -translate-y-1
 
 const wrap = (position: number, count: number) => ((position % count) + count) % count
 
-// One stage for both the cover and the full-screen viewer. Pictures sit side by side in one endless
-// strip (position 3 of three pictures is the first one again, further along) and the strip moves as one
-// piece, so a picture never crosses the one on show, however few there are or however fast the taps.
-// The neighbours are mounted ahead of time so nothing flashes blank. Every picture is shown whole
-// (contain), never cropped, and the stage never changes size.
+const slideWidth = ({ ratio }: Slide) => (ratio ? `min(100cqw, ${(ratio * 100).toFixed(2)}cqh)` : '100cqw')
+
+// One stage for both the cover and the full-screen viewer. Pictures sit in one endless row (position 3 of
+// three pictures is the first one again, further along) and the row moves as one piece, so a picture never
+// crosses the one on show, however few there are or however fast the taps. A room and its opposite view
+// touch, blended where they meet, so going from one to the other swings around like the turns in the
+// campus tour; different rooms keep a full frame between them. The picture on show is always at rest in
+// the middle, and a step slides the row in from where it was. Neighbours are mounted ahead of time so
+// nothing flashes blank. Every picture is shown whole, never cropped, and the stage never changes size.
 function SlideStage({ slides, position, labelled = false, className, backdrop = 'bg-neutral-900' }: { slides: Slide[]; position: number; labelled?: boolean; className: string; backdrop?: string }) {
+  const row = useRef<HTMLDivElement>(null)
+  const shown = useRef(position)
   const [opened] = useState(position)
   // One neighbour each side until someone starts flipping, then two, so quick taps stay smooth.
   const [flipped, setFlipped] = useState(false)
   if (!flipped && position !== opened) setFlipped(true)
   const reach = slides.length < 2 ? 0 : flipped ? 2 : 1
-  const places = Array.from({ length: reach * 2 + 1 }, (_, i) => position - reach + i)
+  const at = (place: number) => slides[wrap(place, slides.length)]
+  /** From the middle of one picture to the middle of the next. */
+  const gap = (place: number) => (at(place + 1).turn ? `(${slideWidth(at(place))} + ${slideWidth(at(place + 1))}) * 0.46` : '100cqw')
+  const middle = (place: number) => {
+    let sum = '50%'
+    for (let i = position; i < place; i++) sum += ` + ${gap(i)}`
+    for (let i = place; i < position; i++) sum += ` - ${gap(i)}`
+    return `calc(${sum})`
+  }
+
+  useLayoutEffect(() => {
+    const node = row.current
+    const from = shown.current
+    shown.current = position
+    if (!node || from === position || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const before = node.querySelector<HTMLElement>(`[data-place="${from}"]`)
+    const now = node.querySelector<HTMLElement>(`[data-place="${position}"]`)
+    if (!before || !now) return
+    // Pick up from wherever the row is right now, so a tap in the middle of a slide carries on smoothly.
+    const moving = new DOMMatrixReadOnly(getComputedStyle(node).transform).m41
+    node.getAnimations().forEach(animation => animation.cancel())
+    const start = moving + now.offsetLeft + now.offsetWidth / 2 - before.offsetLeft - before.offsetWidth / 2
+    // Quick taps hurry the row along so it keeps up with them.
+    const timing = Math.abs(moving) > 1 ? { duration: 320, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)' } : { duration: 700, easing: 'cubic-bezier(0.3, 0.1, 0.2, 1)' }
+    node.animate([{ transform: `translate3d(${start}px, 0, 0)` }, { transform: 'translate3d(0, 0, 0)' }], timing)
+  }, [position])
+
   return (
     <div className={`relative overflow-hidden ${backdrop} ${className}`}>
-      <div className="absolute inset-0 transition-transform duration-500 ease-out will-change-transform motion-reduce:transition-none" style={{ transform: `translate3d(${position * -100}%, 0, 0)` }}>
-        {places.map(place => {
-          const slide = slides[wrap(place, slides.length)]
-          const current = place === position
-          return (
-            <Image
-              key={place}
-              src={slide.src}
-              alt={labelled && current ? slide.alt : ''}
-              aria-hidden={current ? undefined : true}
-              width={1536}
-              height={1024}
-              unoptimized
-              loading="eager"
-              draggable={false}
-              style={{ left: `${place * 100}%` }}
-              className="absolute top-0 h-full! w-full select-none object-contain"
-            />
-          )
-        })}
+      <style>{stageStyles}</style>
+      <div className="absolute inset-0 overflow-hidden" style={{ containerType: 'size' }}>
+        <div ref={row} className="absolute inset-0 will-change-transform">
+          {Array.from({ length: reach * 2 + 1 }, (_, i) => position - reach + i).map(place => {
+            const slide = at(place)
+            const current = place === position
+            return (
+              <img
+                key={place}
+                data-place={place}
+                data-current={current ? '' : undefined}
+                src={slide.src}
+                alt={labelled && current ? slide.alt : ''}
+                aria-hidden={current ? undefined : true}
+                draggable={false}
+                className="rk-slide absolute top-1/2 max-w-none! select-none object-contain"
+                style={{ left: middle(place), width: slideWidth(slide), height: slide.ratio ? 'auto' : '100%', aspectRatio: slide.ratio } as CSSProperties}
+              />
+            )
+          })}
+        </div>
       </div>
     </div>
   )
 }
 
-export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { coverImage: string; count: number; /** Frame shaped like the cover picture itself, on the page's own tint, with no shadow. */ plain?: boolean }) {
+// Only the picture on show is visible at rest. Its neighbours show while the row moves. The one coming in
+// lies on top with soft edges that firm up as it lands; the one going out stays solid underneath.
+const stageStyles = `
+@property --seam { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.rk-slide {
+  --seam: 8%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--seam), #000 calc(100% - var(--seam)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--seam), #000 calc(100% - var(--seam)), transparent);
+  transition: opacity 260ms ease-out 400ms, --seam 0s 700ms;
+}
+.rk-slide[data-current] { --seam: 0%; opacity: 1; z-index: 1; transition: opacity 90ms ease-out, --seam 250ms ease-in 450ms }
+@media (prefers-reduced-motion: reduce) { .rk-slide, .rk-slide[data-current] { transition: none } }
+`
+
+export function RiverknollCoverTrigger({ coverImage, count, plain = false }: {
+  coverImage: string
+  count: number
+  /** The new Riverknoll page: a frame shaped like the cover picture itself, on the page's own tint, with no shadow, that moves on by itself. */
+  plain?: boolean
+}) {
   const openGallery = useContext(OpenGallery)
   const slides = useContext(GallerySlides)
   const [position, setPosition] = useState(() => Math.max(0, slides.findIndex(slide => slide.src === coverImage)))
@@ -68,6 +136,30 @@ export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { c
   const swiped = useRef(false)
   const current = slides[index] ?? { src: coverImage, title: 'Riverknoll courtyard' }
   const canStep = slides.length > 1
+  const frame = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+  const [onScreen, setOnScreen] = useState(true)
+  // Plays unless the visitor paused it, or asked their device for less motion (they can still press play).
+  const [chosen, setChosen] = useState<boolean | null>(null)
+  const playing = chosen ?? !reduced
+  const auto = plain && canStep
+
+  useEffect(() => {
+    if (!auto || !frame.current) return
+    const watcher = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.4 })
+    watcher.observe(frame.current)
+    return () => watcher.disconnect()
+  }, [auto])
+
+  // The next picture comes a full seven seconds after the last move, whoever made it, and only while
+  // someone can see it: not in a background tab, scrolled away, or behind the open viewer.
+  useEffect(() => {
+    if (!auto || !playing || !onScreen) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !document.querySelector('dialog[open]')) setPosition(previous => previous + 1)
+    }, AUTO_SWIPE_MS)
+    return () => window.clearInterval(timer)
+  }, [auto, playing, onScreen, position])
 
   function step(offset: number) {
     setPosition(previous => previous + offset)
@@ -92,7 +184,7 @@ export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { c
   }
 
   return (
-    <div className="group relative" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+    <div ref={frame} className="group relative" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
       <button
         type="button"
         aria-haspopup="dialog"
@@ -124,7 +216,7 @@ export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { c
         </>
       )}
       {/* Sits under the picture, not on it, so the whole render stays in view. */}
-      <div className="mt-2 flex justify-start">
+      <div className="mt-2 flex items-center justify-start gap-1">
         <button
           type="button"
           aria-haspopup="dialog"
@@ -134,6 +226,16 @@ export function RiverknollCoverTrigger({ coverImage, count, plain = false }: { c
         >
           <Images size={14} aria-hidden="true" /> View all {count} renders
         </button>
+        {auto && (
+          <button
+            type="button"
+            title={playing ? 'Stop the pictures from changing by themselves' : 'Change the picture every 7 seconds'}
+            onClick={() => setChosen(!playing)}
+            className="no-min-size inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-[var(--foreground)] opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            {playing ? <><Pause size={13} aria-hidden="true" /> Pause</> : <><Play size={13} aria-hidden="true" /> Play</>}
+          </button>
+        )}
       </div>
     </div>
   )

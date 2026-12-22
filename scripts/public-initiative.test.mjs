@@ -145,6 +145,10 @@ test('the Riverknoll slideshow is the campus tour, in the same order', async () 
   const tour = scenes.map(scene => scene.src)
   const cover = initiativeCoverImage('riverknoll-renewal', 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij')
   assert.deepEqual(riverknollGallerySlides(cover).map(slide => slide.src), tour)
+  // The six opposite views are marked as turns, so each swings around from its own room, as in the tour.
+  const slides = riverknollGallerySlides(cover)
+  assert.equal(slides.filter(slide => slide.turn).length, 6)
+  slides.forEach((slide, i) => { assert.equal(Boolean(slide.turn), slide.src.includes('-opposite-')); if (slide.turn) assert.ok(slides[i - 1].src.startsWith(slide.src.split('-opposite-')[0])) })
   // An organizer's own cover, uploaded later, leads and the tour follows.
   assert.deepEqual(riverknollGallerySlides('/uploads/new-cover.webp').map(slide => slide.src), ['/uploads/new-cover.webp', ...tour])
   // Section 4's FoodShare pictures open as their own group: the entrance, the kitchen, then the view back.
