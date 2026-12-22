@@ -4,6 +4,7 @@ import { Suspense, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
@@ -66,12 +67,12 @@ function SignInForm() {
       <div className="w-full max-w-md">
         <RedirectIfSignedIn to={callbackUrl} />
         <div className="mb-8">
-          <Link href="/">
+          <BackLink fallback="/">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
+              Back
             </Button>
-          </Link>
+          </BackLink>
         </div>
 
         <Card>
