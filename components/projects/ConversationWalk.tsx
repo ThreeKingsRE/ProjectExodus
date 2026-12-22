@@ -186,7 +186,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
     >
       <div
         ref={stage}
-        onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; if (active >= count - 1) skip(); else jump(active + 1) }}
+        onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button, a')) return; const settled = (section.current?.getBoundingClientRect().top ?? 0) <= 4; if (!settled) jump(active); else if (active >= count - 1) skip(); else jump(active + 1) }}
         className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden rounded-xl bg-[#14110e] ${folded === null ? 'cursor-pointer' : ''}`}
       >
         {cards.map((card, i) => {
@@ -241,7 +241,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
           })}
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:pb-14 sm:pl-10 sm:pr-16">
+        <div className="absolute inset-x-0 bottom-0 pb-10 pl-5 pr-20 sm:pb-14 sm:pl-10 sm:pr-16">
           <div className="mx-auto h-px w-full max-w-3xl bg-white/20">
             <div ref={bar} className="h-px origin-left bg-[#f2a36b]" style={{ transform: 'scaleX(0)' }} />
           </div>

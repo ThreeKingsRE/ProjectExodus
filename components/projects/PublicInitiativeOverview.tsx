@@ -1,6 +1,7 @@
 import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import Link from 'next/link'
 import { Fragment } from 'react'
+import type React from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { ArrowRight, ChevronDown, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
@@ -68,9 +69,15 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false, s
 }
 
 /** The same saved overview works for any initiative whose creator enables public view. */
-export function PublicInitiativeOverview({ project, previews = [] }: { project: PublicProject; previews?: PreviewItem[] }) {
+export function PublicInitiativeOverview({ project, previews = [], signedIn = false }: { project: PublicProject; previews?: PreviewItem[]; signedIn?: boolean }) {
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
+  // Signed-in people see this page too (Riverknoll, Dec 22). Their Follow, comments and the team's
+  // tools live in the workspace, so those links go there instead of to sign in.
+  const workspace = `${path}?view=workspace`
+  const Join = ({ to, callbackUrl, className, style, title, children }: { to: string; callbackUrl: string; className?: string; style?: React.CSSProperties; title?: string; children: React.ReactNode }) => signedIn
+    ? <Link href={to} className={className} style={style} title={title}>{children}</Link>
+    : <SignInLink callbackUrl={callbackUrl} className={className} style={style} title={title}>{children}</SignInLink>
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
@@ -113,7 +120,7 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
     <InitiativeStickyBar contained={showWalkthrough}>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
       <span className="flex shrink-0 gap-2">
-        <SignInLink callbackUrl={path} className={`${button} !min-h-9 !px-3 max-sm:hidden`}>Follow</SignInLink>
+        <Join to={workspace} callbackUrl={path} className={`${button} !min-h-9 !px-3 max-sm:hidden`}>{signedIn ? 'Workspace' : 'Follow'}</Join>
         {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={`${primary} !min-h-9 !px-3`}>Take the survey</a>}
       </span>
     </InitiativeStickyBar>
@@ -132,14 +139,14 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
           {showWalkthrough ? <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6 sm:gap-y-2">
             <span className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
               {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" title="Opens the survey in a new tab" style={{ color: 'var(--init-on-acc)' }} className={primary}>Take the survey</a>}
-              <SignInLink callbackUrl={path} title="Get updates from this initiative" style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}>Follow</SignInLink>
+              <Join to={workspace} callbackUrl={path} title={signedIn ? 'Follow, discuss and see what the team shares' : 'Get updates from this initiative'} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}>{signedIn ? 'Open workspace' : 'Follow'}</Join>
             </span>
-            <SignInLink callbackUrl={contact} title="Send the organizer a private message" className={quiet}>Message</SignInLink>
+            <Join to={contact} callbackUrl={contact} title="Send the organizer a private message" className={quiet}>Message</Join>
             <InitiativeShare slug={project.slug} name={project.name} className={quiet} label="Share" plain />
           </div> : <div className={`mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap [&>:not(dialog)]:min-h-10 max-sm:[&>:not(dialog)]:px-3 max-sm:[&>:not(dialog)]:text-center max-sm:[&>:not(dialog)]:leading-tight ${hasCover ? '' : 'sm:justify-center'}`}>
             {project.surveyUrl && <a href={project.surveyUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--init-on-acc)' }} className={primary}><ClipboardList size={16} /> Take the survey</a>}
-            <SignInLink callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> Follow this initiative</SignInLink>
-            <SignInLink callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</SignInLink>
+            <Join to={workspace} callbackUrl={path} style={project.surveyUrl ? undefined : { color: 'var(--init-on-acc)' }} className={project.surveyUrl ? button : primary}><Users size={16} /> {signedIn ? 'Open the workspace' : 'Follow this initiative'}</Join>
+            <Join to={contact} callbackUrl={contact} className={button}><MessageSquare size={16} /> Message the organizer</Join>
             <InitiativeShare slug={project.slug} name={project.name} className={button} />
           </div>}
           <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
@@ -229,15 +236,15 @@ export function PublicInitiativeOverview({ project, previews = [] }: { project: 
               </li>
             ))}
           </ul>}
-          <SignInLink callbackUrl={path} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">Sign in to like, comment, and follow <ArrowRight size={16} /></SignInLink>
+          <Join to={`${path}?tab=updates`} callbackUrl={path} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">{signedIn ? 'Like and comment in the workspace' : 'Sign in to like, comment, and follow'} <ArrowRight size={16} /></Join>
         </section>
       )}
       <aside className={`flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between ${showWalkthrough ? 'border-t border-[var(--init-line)] pt-5 lg:col-span-2' : 'rounded-2xl bg-[var(--init-tint)] p-5 sm:p-6'}`}>
         <div>
           <h2 className="flex items-center gap-2"><Lock size={18} aria-hidden="true" /> Join the conversation</h2>
-          <p className={`mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? '' : 'sm:text-base sm:leading-7'}`}>This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team's workspace is for collaborators the organizer invites; followers can ask to join.</p>
+          <p className={`mt-2 max-w-2xl text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? '' : 'sm:text-base sm:leading-7'}`}>{signedIn ? 'Follow the initiative, join its public discussion and see what the team shares in the workspace. The team’s own tabs are for collaborators the organizer invites; followers can ask to join.' : 'This overview is open to everyone. Sign in to follow the initiative, join its public discussion, and see what the team shares. The team\'s workspace is for collaborators the organizer invites; followers can ask to join.'}</p>
         </div>
-        <SignInLink callbackUrl={path} style={showWalkthrough ? undefined : { color: 'var(--init-on-acc)' }} className={`${showWalkthrough ? button : primary} shrink-0`}>Sign in to get involved{!showWalkthrough && <> <ArrowRight size={16} /></>}</SignInLink>
+        <Join to={workspace} callbackUrl={path} style={showWalkthrough ? undefined : { color: 'var(--init-on-acc)' }} className={`${showWalkthrough ? button : primary} shrink-0`}>{signedIn ? 'Open the workspace' : 'Sign in to get involved'}{!showWalkthrough && <> <ArrowRight size={16} /></>}</Join>
       </aside>
       <p className={`border-t border-[var(--init-line)] pt-3 text-xs text-[var(--init-mut)] ${showWalkthrough ? 'lg:col-span-2' : ''}`}>Something here break the <Link href="/terms" className="underline underline-offset-4">Terms</Link>? <ReportButton target="initiative" contentId={project.id} what={`initiative ${project.name}`} /></p>
     </div>

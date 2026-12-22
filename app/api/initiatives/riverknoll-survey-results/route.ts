@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { prisma } from '@/lib/db/prisma'
 import { readResultsCsv, summarizeImported, type ImportedResults } from '@/lib/projects/survey-import'
 import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { rateLimit } from '@/lib/rate-limit'
 
 // Public, summary-only results (shown where riverknoll-release.ts says so) for the
 // Riverknoll housing survey. Only choice questions are shown, as counts. Free-text answers and
@@ -21,6 +22,12 @@ const surveySource = unstable_cache(async () => {
   return survey ? { csvUrl: survey.resultsCsvUrl, saved: survey.importedResults as unknown as ImportedResults | null, savedAt: survey.resultsImportedAt?.toISOString() ?? null } : null
 }, ['riverknoll-survey-source'], { revalidate: 86400 })
 
+// A response counts once it answers something: Google Forms can save a row with only a timestamp.
+function answeredRows(data: ImportedResults) {
+  const asked = data.header.map((label, col) => (label && !/^(timestamp|submitted|submitted at|start time|completion time|submission id|id)$/i.test(label) ? col : -1)).filter(col => col >= 0)
+  return data.rows.filter(row => asked.some(col => (row[col] ?? '').trim() !== '')).length
+}
+
 function publicSummary(data: ImportedResults) {
   return summarizeImported(data, 0)
     .filter(q => q.type === 'SINGLE_CHOICE' || q.type === 'MULTIPLE_CHOICE' || q.type === 'SCALE')
@@ -34,7 +41,10 @@ function publicSummary(data: ImportedResults) {
 
 export async function GET(request: NextRequest) {
   if (!showNewRiverknoll()) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
+  // Refresh asks Google again, but at most once every 20 seconds for everyone, and a person who taps it
+  // more than 6 times a minute just gets the saved copy, so nobody can run up the bill by tapping it.
   const fresh = request.nextUrl.searchParams.get('fresh') === '1'
+    && (await rateLimit(request, { id: 'riverknoll-survey-refresh', limit: 6, windowSeconds: 60 })).success
   try {
     const source = await surveySource()
     if (!source) return NextResponse.json({ success: false, error: 'No survey results are connected yet.' }, { status: 404 })
@@ -43,18 +53,18 @@ export async function GET(request: NextRequest) {
     if (source.csvUrl) {
       try {
         const res = await fetch(source.csvUrl, fresh
-          ? { cache: 'no-store', signal: AbortSignal.timeout(12000) }
+          ? { next: { revalidate: 20 }, signal: AbortSignal.timeout(12000) }
           : { next: { revalidate: 120 }, signal: AbortSignal.timeout(12000) })
         if (res.ok) {
           const parsed = readResultsCsv(await res.text())
-          if (parsed.ok) { data = parsed.data; updatedAt = new Date().toISOString() }
+          if (parsed.ok) { data = parsed.data; updatedAt = new Date(res.headers.get('date') || Date.now()).toISOString() }
         }
       } catch { /* fall back to the last saved import below */ }
     }
     if (!data && source.saved) { data = source.saved; updatedAt = source.savedAt }
     if (!data) return NextResponse.json({ success: false, error: 'Couldn’t read the results right now. Try again in a minute.' }, { status: 502 })
     return NextResponse.json(
-      { success: true, data: { responses: data.rows.length, updatedAt, questions: publicSummary(data) } },
+      { success: true, data: { responses: answeredRows(data), updatedAt, questions: publicSummary(data) } },
       { headers: { 'Cache-Control': 'no-store' } },
     )
   } catch (error) {

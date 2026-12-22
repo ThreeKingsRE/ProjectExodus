@@ -528,7 +528,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const cancelEditing = () => {
     setIsEditing(false)
     // Remove edit param from URL
-    router.replace(`/community/projects/${slug}`)
+    router.replace(`/community/projects/${slug}?view=workspace`)
   }
 
   const saveChanges = async () => {
@@ -568,7 +568,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           layoutConfig: data.data.layoutConfig,
         }))
         setIsEditing(false)
-        router.replace(`/community/projects/${slug}`)
+        router.replace(`/community/projects/${slug}?view=workspace`)
       } else {
         alert(data.error || 'Failed to save changes')
       }
