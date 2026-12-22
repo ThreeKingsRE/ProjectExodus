@@ -4203,6 +4203,7 @@ model CareerPost {
   pinned      Boolean          @default(false)
   people      CareerPostTag[]
   vouches     CareerVouch[]
+  reviews     CareerReview[]
   /// Posted as a business page (shows there, not on the poster's own portfolio)
   businessId  String?
   business    CareerBusiness?  @relation(fields: [businessId], references: [id], onDelete: Cascade)
@@ -4214,6 +4215,22 @@ model CareerPost {
 }
 
 /// A crewmate tagged on a work post (shows on their portfolio's Tagged tab)
+/// A customer's review of one post, left from the post's QR code with no account.
+/// The name is optional (blank = anonymous); no email or other contact is kept.
+model CareerReview {
+  id        String     @id @default(cuid())
+  postId    String
+  post      CareerPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  name      String?
+  /// 1 to 5 stars
+  rating    Int
+  /// what they wrote, if anything
+  body      String?    @db.Text
+  createdAt DateTime   @default(now())
+
+  @@index([postId, createdAt])
+}
+
 model CareerPostTag {
   id        String     @id @default(cuid())
   postId    String

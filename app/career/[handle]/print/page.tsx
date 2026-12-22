@@ -4,6 +4,8 @@ import { auth } from '@/auth'
 import { careerQrSvg, loadPortfolio } from '@/lib/career/server'
 import { dateRange, monthYear } from '@/lib/career/career'
 import PrintBar from './PrintBar'
+import { surveyPreviewOpen } from '@/lib/survey-preview'
+import { samplePortfolio } from '@/lib/career/sample-posts'
 import '@/components/career/career-glass.css'
 
 export const metadata: Metadata = { title: 'Printable portfolio', robots: { index: false } }
@@ -13,11 +15,13 @@ type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ show
 export default async function PrintPortfolio({ params, searchParams }: Props) {
   const { handle } = await params
   const session = await auth()
-  const data = await loadPortfolio(handle, session?.user?.id)
+  const data = (await loadPortfolio(handle, session?.user?.id))
+    // test links only: the made-up sample posters can be printed too
+    ?? (surveyPreviewOpen() ? (samplePortfolio(handle) as unknown as Awaited<ReturnType<typeof loadPortfolio>>) : null)
   if (!data) notFound()
   const hasPinned = data.work.some((w) => w.pinned)
   const show = (await searchParams).show === 'all' || !hasPinned ? 'all' : 'pinned'
-  const posts = (show === 'pinned' ? data.work.filter((w) => w.pinned) : data.work.filter((w) => w.visibility !== 'PRIVATE')).slice(0, 24)
+  const posts = data.work.filter((w) => w.visibility !== 'PRIVATE' && (show !== 'pinned' || w.pinned)).slice(0, 24)
   const qr = careerQrSvg(data.profile.handle)
 
   return (

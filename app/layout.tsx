@@ -86,7 +86,7 @@ export default function RootLayout({
   // server for every visit (Vercel function time). The browser now asks for the session itself, so pages without
   // their own per-user data can be served from Vercel's cache. Pages that need the user still call auth() themselves.
   return (
-    <html lang="en" suppressHydrationWarning style={{
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" style={{
       '--font-geist-sans': 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
       '--font-geist-mono': '"SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace'
     } as React.CSSProperties}>
