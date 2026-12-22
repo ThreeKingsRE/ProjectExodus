@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { BannerArt, exoLook } from '@/components/learning/hub/shared'
+import { CONCENTRATIONS, REQUIREMENTS, TOTAL_CREDITS, COOP_TERMS, FOUNDATIONS, ELECTIVES } from '@/lib/exodology/degreeDraft'
 
 
 // Exodology learning paths data
@@ -272,11 +273,12 @@ export default function ExodologyPage() {
 
 /* Everything else about the classroom in one tabbed panel, like a course's nav bar, so the
    page ends after the courses instead of running on */
-type ClassroomTab = 'module' | 'choose' | 'library' | 'certificates'
+type ClassroomTab = 'module' | 'degree' | 'choose' | 'library' | 'certificates'
 function ClassroomTabs() {
   const [tab, setTab] = useState<ClassroomTab>('module')
   const TABS: { id: ClassroomTab; label: string }[] = [
     { id: 'module', label: 'Inside a module' },
+    { id: 'degree', label: 'Degree path (draft)' },
     { id: 'choose', label: 'Help choosing' },
     { id: 'library', label: 'The library' },
     { id: 'certificates', label: 'Certificates' },
@@ -315,6 +317,44 @@ function ClassroomTabs() {
               </p>
             </div>
           ))}
+        </div>
+      )}
+
+      {tab === 'degree' && (
+        <div className="p-4 sm:p-5">
+          <p className="text-sm leading-relaxed text-[var(--muted-foreground)]">
+            <GraduationCap className="mr-1.5 inline h-4 w-4 exo-ink-teal" />
+            A draft of how Exodology could grow into a four year degree: the four core courses above, {FOUNDATIONS.length} short foundation
+            courses and {ELECTIVES.length} electives in four concentrations. It is a proposal only. Nothing here earns credit yet, and no
+            university offers it.
+          </p>
+          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{TOTAL_CREDITS} credits and {COOP_TERMS} co-op terms</p>
+              <ul className="mt-2 space-y-1.5">
+                {REQUIREMENTS.map((r) => (
+                  <li key={r.kind} className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="text-[var(--foreground)]">{r.label}</span>
+                    <span className="flex-none tabular-nums text-[var(--muted-foreground)]">{r.credits}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Concentrations</p>
+              <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+                {Object.entries(CONCENTRATIONS).map(([id, name]) => (
+                  <li key={id} className="flex items-center gap-2 text-sm text-[var(--foreground)]">
+                    <CheckCircle2 className="h-4 w-4 flex-none exo-ink-gold" />{name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/exodology/catalog" className={`${btnQuiet} h-9`}>See the course catalog <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/my/learning/plan" className={`${btnQuiet} h-9`}>Plan with the advisor <ArrowRight className="h-4 w-4" /></Link>
+          </div>
         </div>
       )}
 

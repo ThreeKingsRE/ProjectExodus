@@ -11,7 +11,7 @@ import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import {
   ChevronDown, Compass, Droplet, GraduationCap, Grid3x3, HardHat, Home, Landmark, LayoutDashboard,
-  Leaf, Map, Newspaper, Recycle, RotateCcw, Sprout, Target, Wheat, Zap, type LucideIcon,
+  Leaf, Map, Newspaper, Recycle, RotateCcw, Route, Sprout, Target, Wheat, Zap, type LucideIcon,
 } from 'lucide-react'
 import { enterExodologyDemo, isExodologyDemo } from '@/lib/exodology/demo'
 
@@ -209,6 +209,7 @@ export function BannerArt({ art }: { art: Look['art'] }) {
 
 const AREAS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: '/my/learning', label: 'My Learning', icon: LayoutDashboard },
+  { href: '/my/learning/plan', label: 'Advisor', icon: Route },
   { href: '/exodology', label: 'Exodology', icon: GraduationCap },
   { href: '/learn', label: 'Library', icon: Leaf },
   { href: '/architecture', label: 'Architecture', icon: Landmark },
@@ -224,17 +225,17 @@ export function allCourses(data: Hub) {
   ]
 }
 
-export function LearningNav({ data, current }: { data: Hub | null; current?: string }) {
+export function LearningNav({ data, current, area = '/my/learning' }: { data: Hub | null; current?: string; area?: string }) {
   return (
     <div className={`${panel} mb-4 flex items-center gap-1 p-1`}>
       <nav aria-label="Learning" className={`flex min-w-0 flex-1 gap-1 overflow-x-auto ${hideScrollbar}`}>
-        {AREAS.map(({ href, label, icon: Icon }, i) => (
+        {AREAS.map(({ href, label, icon: Icon }) => (
           <Link
             key={href}
             href={href}
-            aria-current={i === 0 && !current ? 'page' : undefined}
+            aria-current={href === area && !current ? 'page' : undefined}
             className={`no-min-size flex flex-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
-              i === 0 ? 'bg-[var(--foreground)] text-[var(--background)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]'
+              href === area ? 'bg-[var(--foreground)] text-[var(--background)]' : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]'
             }`}
           >
             <Icon className="h-4 w-4" /> {label}
@@ -308,11 +309,11 @@ function CourseSwitcher({ data, current }: { data: Hub; current?: string }) {
 }
 
 /** The frame every My Learning page sits in: the aurora, the veil, the nav bar */
-export function HubFrame({ data, demo, current, children }: { data: Hub | null; demo: boolean; current?: string; children: ReactNode }) {
+export function HubFrame({ data, demo, current, area, children }: { data: Hub | null; demo: boolean; current?: string; area?: string; children: ReactNode }) {
   return (
     <div className="relative" style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 82%, transparent) 14rem)' }}>
       <div className="container mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8">
-        <LearningNav data={data} current={current} />
+        <LearningNav data={data} current={current} area={area} />
         {demo && (
           <p className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs text-[var(--foreground)]">
             Preview with made up progress. Signed in, this page shows your own.
