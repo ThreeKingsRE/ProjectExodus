@@ -177,7 +177,7 @@ function ScrollWalk() {
     <section ref={section} aria-label="Walk through Riverknoll" className="relative bg-[#0f0d0b] text-white" style={{ height: folded === null ? `${Math.round(walkLength * PACE) + 100}svh` : `${folded}px` }}>
       <style>{walkStyles}</style>
       {/* Tap anywhere on the walk for the next scene; the last tap moves on to the explorer. */}
-      <div ref={stage} data-folded={folded === null ? undefined : ''} onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; if (active >= count - 1) skip(); else jump(active + 1) }} className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b] ${folded === null ? 'cursor-pointer' : ''}`}>
+      <div ref={stage} data-folded={folded === null ? undefined : ''} onClick={event => { if (foldedRef.current) return; if ((event.target as HTMLElement).closest('button')) return; const settled = (section.current?.getBoundingClientRect().top ?? 0) <= 4; if (!settled) jump(active); else if (active >= count - 1) skip(); else jump(active + 1) }} className={`absolute left-0 top-0 z-30 h-screen w-full overflow-hidden bg-[#0f0d0b] ${folded === null ? 'cursor-pointer' : ''}`}>
         {scenes.map((scene, i) => (
           <img key={scene.src} ref={node => { backdrops.current[i] = node }} src={wash(scene.src)} alt="" aria-hidden className="rk-wash absolute inset-0 h-full w-full object-cover" style={{ opacity: i === 0 ? 1 : 0 }} />
         ))}
@@ -211,7 +211,7 @@ function ScrollWalk() {
           </div>
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-10 sm:px-10 sm:pb-14">
+        <div className="absolute inset-x-0 bottom-0 pb-10 pl-5 pr-20 sm:px-10 sm:pb-14">{/* pr-20 on phones keeps the words and the progress line clear of the round Sage button */}
           <div className="relative min-h-[9.5rem] max-w-2xl sm:min-h-[11rem]">
             {scenes.map((scene, i) => (
               <div key={scene.src} ref={node => { captions.current[i] = node }} className="absolute inset-x-0 bottom-0 will-change-transform" style={{ opacity: i === 0 ? 1 : 0 }} aria-hidden={i !== active}>
@@ -748,6 +748,8 @@ const walkStyles = `
 .rk-shade { background: radial-gradient(75% 85% at 0% 100%, rgba(10,8,6,.9) 0%, rgba(10,8,6,.58) 40%, rgba(10,8,6,0) 72%), linear-gradient(to bottom, rgba(10,8,6,.55) 0%, rgba(10,8,6,0) 20%) }
 @media (max-aspect-ratio: 1/1) {
   .rk-shot { --rest: 0%; top: 40% }
+  /* Phones: a brighter wash so the whole screen reads as the picture (the render itself stays uncut) */
+  .rk-wash { filter: brightness(.75) saturate(1.15) }
   .rk-shade { background: linear-gradient(to top, rgba(10,8,6,.8) 0%, rgba(10,8,6,.4) 24%, rgba(10,8,6,0) 46%), linear-gradient(to bottom, rgba(10,8,6,.5) 0%, rgba(10,8,6,0) 18%) }
 }
 `

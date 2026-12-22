@@ -47,10 +47,15 @@ export async function GET(
       )
     }
 
+    // Who is going is for signed-in members only, and the join link only for people going (or the host),
+    // so neither can be read by calling this address without an account.
+    const session = await auth()
+    const viewerId = session?.user?.id ?? null
+    const going = !!viewerId && (event.creatorId === viewerId || event.attendees.some((a: { userId: string; status: string }) => a.userId === viewerId && a.status === 'GOING'))
     return NextResponse.json({
       success: true,
-      data: event,
-    })
+      data: { ...event, meetingLink: going ? event.meetingLink : null, attendees: viewerId ? event.attendees : [] },
+    }, { headers: { 'Cache-Control': 'private, no-store' } })
   } catch (error) {
     console.error('Error fetching event:', error)
     return NextResponse.json(
