@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { useScrollPosition } from '@/lib/hooks/useScrollPosition'
 
 // Lazy load decorative/non-critical components (client-only, no SSR)
 const LazySkyBackground = dynamic(
@@ -39,10 +39,8 @@ export function MainLayoutWrapper({
   const ai = aiAssistant ?? <LazyProjectExodusAI />
   const pathname = usePathname()
 
-  // Scroll to top on route change
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [pathname])
+  // New pages open at the top; Back, Forward, reload and #section links do not
+  useScrollPosition(pathname)
 
   // Don't show main site header/footer/decorations on admin pages
   const isAdminRoute = pathname?.startsWith('/admin')

@@ -425,8 +425,10 @@ a, button, input, textarea, select {
               border-color 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Smooth scrolling with organic easing */
-html {
+/* Smooth scrolling with organic easing. The attribute is set once the first page is in
+   place (lib/hooks/useScrollPosition.ts), so Back and reload don't glide down from the
+   top. Next's router looks for the same attribute to open new pages without a glide. */
+html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
 }
 
