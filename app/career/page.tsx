@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { auth } from '@/auth'
-import { loadPublicRecent, loadRailViewer, loadRecentCareer } from '@/lib/career/server'
+import { loadMembersRecent, loadPublicRecent, loadRailViewer } from '@/lib/career/server'
 import { CareerShell } from '@/components/career/CareerShell'
 import { Composer, EmptyFeed, ExploreChips, ExploreRail, FeedList, JoinHero, PeopleRail, StoriesRow, TradeChips, YouCard, postersOf } from '@/components/career/CareerRails'
 import { surveyPreviewOpen } from '@/lib/survey-preview'
@@ -21,7 +21,7 @@ export default async function CareerFeedPage() {
   const [viewer, recent, mine] = await Promise.all([
     loadRailViewer(uid),
     loadPublicRecent().catch(() => []),
-    uid ? loadRecentCareer(uid, 20).catch(() => null) : Promise.resolve(null),
+    uid ? loadMembersRecent().catch(() => null) : Promise.resolve(null),
   ])
   // test links only: made-up posts so the design can be seen while the live site has none
   const sample = (mine ?? recent).length === 0 && surveyPreviewOpen()

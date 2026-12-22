@@ -252,3 +252,25 @@ body:has(.cg-portal) .sage-fab { display: none; }
    scroll box and stops anything sticky from sticking. "clip" hides the overflow the
    same way without that, so the phone bar and the side columns stay put here. */
 html:has(.cg-app), body:has(.cg-app) { overflow-x: clip; }
+
+/* Smooth and light on phones.
+   In-page glass panels sit on this page's own still background, so a live blur
+   behind them looks the same as a soft tint but costs the phone a lot while
+   scrolling and changing pages. They get the tint; the bars and drawer that float
+   over moving photos keep the real blur. */
+.cg .cg-panel {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: var(--cg-glass), color-mix(in srgb, var(--background) 55%, transparent);
+}
+.cg .cg-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--card) 86%, transparent); }
+@media (prefers-reduced-transparency: reduce) { .cg .cg-panel, .cg .cg-card { background: var(--card); } }
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar, .cg .cg-drawer, .cg-portal .cg-float {
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
+}
+/* posts far down the feed aren't drawn until they come near the screen */
+.cg .cg-post { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+/* placeholders while a page loads */
+@keyframes cg-skel { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.cg .cg-skel { display: inline-block; background: color-mix(in srgb, var(--foreground) 10%, transparent); animation: cg-skel 1.2s ease-in-out infinite; }
+.cg div.cg-skel { display: block; }
+@media (prefers-reduced-motion: reduce) { .cg .cg-skel { animation: none; } }

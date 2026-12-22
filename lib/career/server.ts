@@ -349,6 +349,21 @@ export const loadPublicRecent = unstable_cache(
   { revalidate: 300, tags: ['career'] },
 )
 
+/** The same for every signed-in member (public and members-only posts), so one
+ *  read every 5 minutes serves all of them; a new or changed post clears it. */
+export const loadMembersRecent = unstable_cache(
+  () => loadRecentCareer('members', 20),
+  ['career-members-recent'],
+  { revalidate: 300, tags: ['career'] },
+)
+
+/** The community page's strip of newest public work, shared the same way. */
+export const loadPublicRecentWide = unstable_cache(
+  () => loadRecentCareer(null, 12),
+  ['career-public-recent-12'],
+  { revalidate: 300, tags: ['career'] },
+)
+
 export interface RailViewer {
   name: string; image: string | null; handle: string | null; headline: string | null
   businesses: { id: string; name: string; handle: string; logo: string | null }[]

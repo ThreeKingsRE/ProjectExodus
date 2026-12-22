@@ -13,12 +13,54 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, X } from 'lucide-react'
 import { Avatar, type Person } from './WorkCard'
 
 export type CareerTab = 'feed' | 'explore' | 'post' | 'mine' | null
 
-export function CareerShell({ left, right, children, top, me = null, title = 'My Career', tab = null, leftLabel = 'Your pages' }: {
+// which tab and title a careers address belongs to, for the loading frame
+function guessTab(path: string): { tab: CareerTab; title: string } {
+  if (path === '/career') return { tab: 'feed', title: 'Feed' }
+  if (path.startsWith('/career/explore') || path.startsWith('/career/tag/')) return { tab: 'explore', title: 'Explore' }
+  if (path.startsWith('/my/career')) return { tab: 'mine', title: 'My Career' }
+  if (path.startsWith('/careers')) return { tab: null, title: 'Volunteer' }
+  return { tab: null, title: '' }
+}
+
+// grey placeholder cards shown in the middle while the next page loads
+export function CareerSkeletonFeed() {
+  return (
+    <div className="space-y-4" aria-hidden>
+      {[0, 1].map((i) => (
+        <div key={i} className="cg-panel cg-post overflow-hidden">
+          <div className="flex items-center gap-3 p-3">
+            <span className="cg-skel h-10 w-10 rounded-full" />
+            <span className="space-y-1.5"><span className="cg-skel block h-3 w-32 rounded-full" /><span className="cg-skel block h-2.5 w-20 rounded-full" /></span>
+          </div>
+          <div className="cg-skel aspect-[4/5] w-full rounded-none" />
+          <div className="space-y-2 p-4"><span className="cg-skel block h-3 w-3/4 rounded-full" /><span className="cg-skel block h-3 w-1/2 rounded-full" /></div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function SkeletonRail() {
+  return <div className="cg-panel p-4" aria-hidden><span className="cg-skel block h-3 w-24 rounded-full" /><span className="cg-skel mt-3 block h-24 w-full rounded-2xl" /></div>
+}
+
+// The whole careers frame with placeholders, used by loading.tsx so the bars and
+// columns stay put while the next careers page loads instead of the screen going blank.
+export function CareerLoading() {
+  return (
+    <CareerShell pending left={<SkeletonRail />} right={<SkeletonRail />}>
+      <CareerSkeletonFeed />
+    </CareerShell>
+  )
+}
+
+export function CareerShell({ left, right, children, top, me = null, title: titleProp = 'My Career', tab: tabProp = null, leftLabel = 'Your pages', pending = false }: {
   left: React.ReactNode
   right: React.ReactNode
   children: React.ReactNode
@@ -31,8 +73,41 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
   /** Which bottom tab is lit on phones */
   tab?: CareerTab
   leftLabel?: string
+  /** Loading frame: who is signed in isn't known yet */
+  pending?: boolean
 }) {
   const [drawer, setDrawer] = useState(false)
+  const pathname = usePathname() ?? ''
+  // a tapped tab lights up and the middle shows placeholders straight away,
+  // before the next page has even been asked for
+  const [going, setGoing] = useState<{ from: string; to: string } | null>(null)
+  const goingNow = going && going.from === pathname ? going.to : null
+  const guess = guessTab(goingNow ?? pathname)
+  const tab = pending || goingNow ? guess.tab : tabProp
+  const title = pending || goingNow ? (guess.title || titleProp) : titleProp
+  const onTab = (href: string) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
+    const to = href.split('?')[0]
+    if (to === pathname || !to.startsWith('/career') && !to.startsWith('/my/career')) return
+    setGoing({ from: pathname, to })
+  }
+  // if the next page never arrives, put the current one back
+  useEffect(() => {
+    if (!going) return
+    const t = setTimeout(() => setGoing(null), 10000)
+    return () => clearTimeout(t)
+  }, [going])
+  // the stars behind the site keep moving otherwise, unseen under this page
+  useEffect(() => {
+    document.documentElement.dataset.cgApp = '1'
+    window.dispatchEvent(new Event('sky:pause'))
+    return () => {
+      delete document.documentElement.dataset.cgApp
+      // moving to another careers page mounts a new frame straight away: only
+      // wake the sky if nothing covers it a moment later
+      setTimeout(() => { if (!document.documentElement.dataset.cgApp) window.dispatchEvent(new Event('sky:resume')) }, 300)
+    }
+  }, [])
   // the site header stays at the top too, so the phone bar sticks just under it
   useEffect(() => {
     const header = document.querySelector('body > div header, header')
@@ -54,8 +129,8 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
 
   // visitors: posting and My Career start with joining or signing in
   const signedIn = !!me
-  const postHref = signedIn ? '/my/career?post=1' : '/auth/signup?callbackUrl=%2Fmy%2Fcareer%3Fpost%3D1'
-  const mineHref = signedIn ? '/my/career?view=page' : '/auth/signin?callbackUrl=%2Fmy%2Fcareer'
+  const postHref = signedIn || pending ? '/my/career?post=1' : '/auth/signup?callbackUrl=%2Fmy%2Fcareer%3Fpost%3D1'
+  const mineHref = signedIn || pending ? '/my/career?view=page' : '/auth/signin?callbackUrl=%2Fmy%2Fcareer'
   const tabs: { id: Exclude<CareerTab, null> | 'more'; label: string; href?: string; icon: typeof Home }[] = [
     { id: 'feed', label: 'Feed', href: '/career', icon: Home },
     { id: 'explore', label: 'Explore', href: '/career/explore', icon: Compass },
@@ -70,11 +145,13 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
       {/* phone: slim glass top bar */}
       <div className="cg-topbar sticky top-[var(--cg-head,0px)] z-40 flex items-center gap-2 px-3 py-2 md:hidden">
         <button type="button" onClick={() => setDrawer(true)} className="no-min-size grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
-          {me ? <Avatar p={me} size={34} /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
+          {me ? <Avatar p={me} size={34} /> : pending ? <span className="cg-skel h-[34px] w-[34px] rounded-full" /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
         </button>
         <p className="min-w-0 flex-1 truncate text-base font-black">{title}</p>
         <Link href="/explore" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Search"><Search className="h-4 w-4" aria-hidden /></Link>
-        {me
+        {pending
+          ? <span className="cg-skel h-10 w-10 shrink-0 rounded-full" aria-hidden />
+          : me
           ? <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>
           : <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-go cg-btn-sm no-min-size shrink-0"><LogIn className="h-4 w-4" aria-hidden /> Sign in</Link>}
       </div>
@@ -87,7 +164,7 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
             {deskTabs.map((t) => {
               const on = t.id === tab
               return (
-                <Link key={t.id} href={t.href!} prefetch={false} aria-current={on ? 'page' : undefined}
+                <Link key={t.id} href={t.href!} prefetch={false} onClick={onTab(t.href!)} aria-current={on ? 'page' : undefined}
                   className={`cg-desktab no-min-size flex h-12 min-w-[7.5rem] items-center justify-center gap-2 px-4 text-sm font-bold ${on ? 'on' : ''}`}>
                   <t.icon className="h-5 w-5" strokeWidth={on ? 2.5 : 2} aria-hidden /> {t.label}
                 </Link>
@@ -95,7 +172,9 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
             })}
           </nav>
           <div className="flex w-[220px] shrink-0 justify-end gap-2 lg:w-[272px] xl:w-[288px]">
-            {signedIn
+            {pending
+              ? <span className="cg-skel h-9 w-28 rounded-full" aria-hidden />
+              : signedIn
               ? <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go"><Plus className="h-4 w-4" aria-hidden /> Post work</Link>
               : <>
                   <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-btn-sm">Sign in</Link>
@@ -111,7 +190,7 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
           <div className="cg-rail sticky top-24 space-y-3">{left}</div>
         </aside>
         <div className="min-w-0 space-y-4">
-          {children}
+          {goingNow ? <CareerSkeletonFeed /> : children}
           {/* tablets: explore sits under the feed */}
           {right && <div className="hidden space-y-3 md:block lg:hidden">{right}</div>}
         </div>
@@ -134,7 +213,7 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
             return (
               <li key={t.id}>
                 {t.href
-                  ? <Link href={t.href} prefetch={false} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
+                  ? <Link href={t.href} prefetch={false} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
                   : <button type="button" onClick={() => setDrawer(true)} className={cls}>{inner}</button>}
               </li>
             )
