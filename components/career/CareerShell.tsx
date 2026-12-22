@@ -162,23 +162,25 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
   return (
     <div className="cg cg-app">
       {/* phone: slim glass top bar */}
-      <div className="cg-topbar sticky top-[var(--cg-head,0px)] z-40 flex items-center gap-2 px-3 py-2 md:hidden">
-        <button type="button" onClick={() => setDrawer(true)} className="no-min-size grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
+      <div className="cg-topbar sticky top-[var(--cg-head,0px)] z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:hidden">
+        <button type="button" onClick={() => setDrawer(true)} className="no-min-size grid h-10 w-10 shrink-0 place-items-center justify-self-start rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
           {me ? <Avatar p={me} size={34} /> : pending ? <span className="cg-skel h-[34px] w-[34px] rounded-full" /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
         </button>
-        <p className="min-w-0 flex-1 truncate text-base font-black">{title}</p>
+        <p className="min-w-0 max-w-[55vw] truncate text-center text-base font-black">{title}</p>
+        <div className="flex items-center justify-end gap-2">
         <Link href="/explore" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Search"><Search className="h-4 w-4" aria-hidden /></Link>
         {pending
           ? <span className="cg-skel h-10 w-10 shrink-0 rounded-full" aria-hidden />
           : me
           ? <Link href="/notifications" prefetch={false} className="cg-roundbtn no-min-size grid h-10 w-10 shrink-0 place-items-center" aria-label="Notifications"><Bell className="h-4 w-4" aria-hidden /></Link>
           : <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-go cg-btn-sm no-min-size shrink-0"><LogIn className="h-4 w-4" aria-hidden /> Sign in</Link>}
+        </div>
       </div>
 
       {/* tablet and desktop: Facebook-style tab strip */}
       <div className="cg-deskbar hidden md:block">
         <div className="mx-auto flex max-w-[1180px] items-center gap-3 px-5">
-          <p className="w-[220px] shrink-0 truncate text-sm font-black lg:w-[232px] xl:w-[248px]">Projxodus Careers</p>
+          <p className="w-[220px] shrink-0 truncate text-sm font-black lg:w-[256px] xl:w-[272px]">Projxodus Careers</p>
           <nav className="flex flex-1 justify-center" aria-label="Careers">
             {deskTabs.map((t) => {
               const on = t.id === tab
@@ -190,7 +192,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
               )
             })}
           </nav>
-          <div className="flex w-[220px] shrink-0 justify-end gap-2 lg:w-[272px] xl:w-[288px]">
+          <div className="flex w-[220px] shrink-0 justify-end gap-2 lg:w-[256px] xl:w-[272px]">
             {pending
               ? <span className="cg-skel h-9 w-28 rounded-full" aria-hidden />
               : signedIn
@@ -204,7 +206,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
       </div>
       {top}
 
-      <div className="mx-auto grid max-w-[1180px] gap-4 px-2.5 pb-28 pt-3 sm:px-5 sm:py-6 md:grid-cols-[220px_minmax(0,1fr)] md:pb-6 lg:grid-cols-[232px_minmax(0,1fr)_272px] lg:gap-5 xl:grid-cols-[248px_minmax(0,620px)_288px] xl:justify-center">
+      <div className="mx-auto grid max-w-[1180px] gap-4 px-2.5 pb-28 pt-3 sm:px-5 sm:py-6 md:grid-cols-[220px_minmax(0,1fr)] md:pb-6 lg:grid-cols-[256px_minmax(0,1fr)_256px] lg:gap-5 xl:grid-cols-[272px_minmax(0,620px)_272px] xl:justify-center">
         <aside className="hidden md:block" aria-label={leftLabel}>
           <div className="cg-rail sticky top-24 space-y-3">{left}</div>
         </aside>

@@ -216,7 +216,7 @@ export function postersOf(posts: WorkPost[], max = 12): Person[] {
 export function StoriesRow({ me, people }: { me: Person | null; people: Person[] }) {
   return (
     <section className="cg-panel cg-panel-sm px-2 py-3" aria-label="People posting work">
-      <ul className="flex gap-3 overflow-x-auto px-1 [scrollbar-width:none]">
+      <ul className="flex gap-3 overflow-x-auto px-1 [scrollbar-width:none]" style={{ justifyContent: 'safe center' }}>
         <li className="shrink-0">
           <Link href={me ? '/my/career?post=1' : JOIN} prefetch={false} className="no-min-size flex w-[68px] flex-col items-center gap-1 text-center">
             <span className="relative">
@@ -267,15 +267,15 @@ export function Composer({ me }: { me: Person }) {
 /** What a visitor sees first: what this is, and a way in */
 export function JoinHero() {
   return (
-    <section className="cg-panel cg-join overflow-hidden p-5 sm:p-6">
+    <section className="cg-panel cg-join overflow-hidden p-5 text-center sm:p-6">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Projxodus Careers</p>
-      <h1 className="mt-1 text-2xl font-black leading-tight sm:text-3xl">Real work, shown by the people who did it.</h1>
-      <ul className="mt-3 space-y-1.5 text-sm">
+      <h1 className="mx-auto mt-1 max-w-md text-2xl font-black leading-tight sm:text-3xl">Real work, shown by the people who did it.</h1>
+      <ul className="mx-auto mt-3 w-fit max-w-full space-y-1.5 text-left text-sm">
         <li className="flex items-center gap-2"><Camera className="h-4 w-4 shrink-0" aria-hidden /> Snap a job you’re proud of and add a caption</li>
         <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Your boss or client vouches for it by email</li>
         <li className="flex items-center gap-2"><Briefcase className="h-4 w-4 shrink-0" aria-hidden /> Run your own page and your business page from one account</li>
       </ul>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
         <Link href={JOIN} prefetch={false} className="cg-btn cg-join-go">Join free</Link>
         <Link href={SIGN_IN} prefetch={false} className="cg-btn cg-join-alt">Sign in</Link>
       </div>

@@ -88,12 +88,12 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
       )}
 
       {/* actions */}
-      <div className="flex items-center gap-1 px-2 pt-1.5">
+      <div className="relative flex items-center gap-1 px-2 pt-1.5">
         <Link href={href} prefetch={false} className="cg-act" aria-label="Open their page"><ArrowUpRight className="h-[22px] w-[22px]" aria-hidden /></Link>
         <button type="button" onClick={share} className="cg-act" aria-label="Share"><Send className="h-[21px] w-[21px]" aria-hidden /></button>
         {shared && <span className="text-xs font-semibold text-[var(--muted-foreground)]">Link copied</span>}
         {post.photos.length > 1 && (
-          <span className="mx-auto flex gap-1 pr-16" aria-hidden>
+          <span className="pointer-events-none absolute left-1/2 top-1/2 mt-[3px] flex -translate-x-1/2 -translate-y-1/2 gap-1" aria-hidden>
             {post.photos.map((_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full transition-colors ${i === at ? 'bg-[var(--primary)]' : 'bg-[color-mix(in_srgb,var(--foreground)_25%,transparent)]'}`} />)}
           </span>
         )}
