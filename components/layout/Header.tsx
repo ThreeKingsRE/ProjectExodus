@@ -150,6 +150,7 @@ export function Header() {
 
   const navigation = [
     { name: 'Home', href: '/' },
+    { name: 'My Volition', href: '/my/volition' },
     { name: 'Products', href: '/products' },
     { name: 'Learn', href: '/learn' },
     { name: 'Articles', href: '/articles' },
@@ -244,7 +245,8 @@ export function Header() {
             {navigation.map((item) => {
               const isActive = pathname === item.href ||
                 (item.name === 'Community' && (pathname.startsWith('/community') || pathname === '/fishbowl')) ||
-                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning')))
+                (item.name === 'Learn' && (pathname.startsWith('/learn') || pathname.startsWith('/exodology') || pathname.startsWith('/my/learning'))) ||
+                (item.name === 'My Volition' && pathname.startsWith('/my/volition'))
 
               // Learn gets a hover dropdown with Exodology for logged-in users
               if (item.name === 'Learn') {

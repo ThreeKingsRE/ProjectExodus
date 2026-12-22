@@ -33,6 +33,8 @@ export const MENU_SECTIONS: MenuSectionDef[] = [
 
 export const MENU_ITEMS: MenuItemDef[] = [
   { id: 'home', label: 'Home', href: '/', icon: 'Home', exact: '/', access: 'open', home: 'main' },
+  // Your dashboard for everything you do on the site, right under Home
+  { id: 'volition', label: 'My Volition', href: '/my/volition', icon: 'Compass', prefixes: ['/my/volition'], access: 'locked', home: 'main' },
   { id: 'products', label: 'Products', href: '/products', icon: 'ShoppingBag', prefixes: ['/products'], access: 'open', home: 'main' },
   { id: 'articles', label: 'Articles', href: '/articles', icon: 'Newspaper', prefixes: ['/articles'], access: 'open', home: 'main' },
   { id: 'career', label: 'My Career', href: '/my/career', icon: 'Hammer', prefixes: ['/my/career', '/career'], access: 'locked', home: 'career', extra: 'trades' },
@@ -48,7 +50,6 @@ export const MENU_ITEMS: MenuItemDef[] = [
   { id: 'structural', label: 'Structural Engineering', href: '/architecture/structural', icon: 'Ruler', prefixes: ['/architecture/structural'], access: 'locked', home: 'learn' },
   { id: 'messages', label: 'Messages', href: '/messages', icon: 'MessageCircle', prefixes: ['/messages'], access: 'members', home: 'account' },
   { id: 'notifications', label: 'Notifications', href: '/notifications', icon: 'Bell', prefixes: ['/notifications'], access: 'members', home: 'account' },
-  { id: 'volition', label: 'My Volition', href: '/my/volition', icon: 'Compass', prefixes: ['/my/volition'], access: 'members', home: 'account' },
   { id: 'explore', label: 'Search & Explore', href: '/explore', icon: 'Search', prefixes: ['/explore'], access: 'members', home: 'account' },
   { id: 'settings', label: 'Settings', href: '/settings', icon: 'Settings', prefixes: ['/settings'], access: 'members', home: 'account' },
   { id: 'about-us', label: 'About Us', href: '/about', icon: 'Info', prefixes: ['/about'], access: 'open', home: 'about' },
