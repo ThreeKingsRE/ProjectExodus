@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { getFileViewer, filterMemberIds } from '@/lib/projects/files-server'
 import { canEditItem, canReassignOrDelete, parseTimelineInput } from '@/lib/projects/timeline'
 import { notifyInitiative } from '@/lib/projects/notify-server'
+import { formatMeetingTime } from '@/lib/projects/notify-email'
 import { itemForViewer, itemInclude } from '@/lib/projects/timeline-server'
 
 type Params = { params: Promise<{ projectId: string; itemId: string }> }
@@ -53,7 +54,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     // Tell people when a meeting first becomes open to the public.
     const wasOpen = item.kind === 'EVENT' && item.isOpen && item.isPublic
     if (!wasOpen && updated.kind === 'EVENT' && updated.isOpen && updated.isPublic) {
-      notifyInitiative({ projectId, actorId: viewer!.userId, kind: 'MEETING', title: updated.title, detail: updated.startAt ? new Date(updated.startAt).toUTCString() : null, audience: 'followers_and_team', anchor: '#meetings' })
+      notifyInitiative({ projectId, actorId: viewer!.userId, kind: 'MEETING', title: updated.title, detail: updated.startAt ? formatMeetingTime(new Date(updated.startAt), updated.allDay) : null, audience: 'followers_and_team', anchor: '#meetings' })
     }
     return NextResponse.json({ success: true, data: itemForViewer(updated, viewer!) })
   } catch (err) {

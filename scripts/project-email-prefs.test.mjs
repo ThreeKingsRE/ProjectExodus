@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const m = await import('../lib/projects/email-prefs.ts')
-const { readPrefs, parsePrefsUpdate, accountEmailOn, wantsEmail, emailTypeFor } = m.default || m
+const { readDelivery, SUMMARY_TYPES, EMAIL_TYPES, readPrefs, parsePrefsUpdate, accountEmailOn, wantsEmail, emailTypeFor } = m.default || m
 
 test('everything is on until someone switches it off', () => {
   assert.deepEqual(readPrefs(null), { meetings: true, reminders: true, polls: true, helpWanted: true, volunteers: true, decisions: true, changes: true, comments: true, replies: true })
@@ -43,4 +43,22 @@ test('the account-wide switch, the initiative mute and the kind switch all apply
   assert.equal(wantsEmail('POLL', { ...member, emailMuted: true }, null), false)
   assert.equal(wantsEmail('POLL', { ...member, emailPrefs: { polls: false } }, null), false)
   assert.equal(wantsEmail('MEETING', { ...member, emailPrefs: { polls: false } }, null), true)
+})
+
+test('once a week: the news waits for Monday, personal and time-critical emails do not', () => {
+  assert.equal(readDelivery(null), 'each')
+  assert.equal(readDelivery({ delivery: 'hourly' }), 'each')
+  const weekly = { emailMuted: false, emailPrefs: { delivery: 'weekly' } }
+  for (const kind of ['MEETING', 'POLL', 'HELP_WANTED', 'DECISION', 'CHANGE']) assert.equal(wantsEmail(kind, weekly, null), false, kind)
+  for (const kind of ['MEETING_REMINDER', 'VOLUNTEER_SIGNUP', 'COMMENT', 'REPLY']) assert.equal(wantsEmail(kind, weekly, null), true, kind)
+  assert.ok(SUMMARY_TYPES.every(t => EMAIL_TYPES.includes(t)))
+  // Nothing changes for anyone who has not chosen it
+  for (const kind of ['MEETING', 'POLL', 'DECISION', 'CHANGE']) assert.equal(wantsEmail(kind, { emailMuted: false, emailPrefs: { polls: true } }, null), true, kind)
+})
+
+test('how often is saved beside the switches and must be a known choice', () => {
+  assert.deepEqual(parsePrefsUpdate({ delivery: 'weekly' }), { delivery: 'weekly' })
+  assert.deepEqual(parsePrefsUpdate({ delivery: 'each', polls: false }), { delivery: 'each', polls: false })
+  assert.equal(parsePrefsUpdate({ delivery: 'daily' }), null)
+  assert.equal('delivery' in readPrefs({ delivery: 'weekly' }), false)
 })

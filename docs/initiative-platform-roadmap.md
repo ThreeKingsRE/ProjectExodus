@@ -2,7 +2,11 @@
 
 Status: build order items 1 to 4 are built and live (visibility levels, roles, meetings and RSVPs, polls, volunteering, levels, review flow, change log, decisions, templates, email notifications and preferences, meeting reminders, section comments, report button and moderation).
 
-Still open: emails for public decisions and changes, digest emails, comment replies and manager notifications for comments, share cards, and the Stakeholder donation rule below.
+Also live: emails for public decisions and changes, share cards, comment replies and manager notifications on story sections.
+
+Built, waiting for approval: the weekly summary email (one email on Monday instead of one per update; each person chooses it per initiative, and nobody is switched over).
+
+Still open: replies and notifications for comments on files and timeline items, telling the person who reported something what happened, and the Stakeholder donation rule below.
 
 Moderation principle: only conduct is acted on (threats, illegal content, harassment, scams, copyright, spam). Criticism and disagreement are never grounds for removal.
 
