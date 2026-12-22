@@ -14,13 +14,14 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
-  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, ClipboardCheck, Flame, LayoutGrid,
+  ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ClipboardCheck, Flame, LayoutGrid,
   Leaf, ListChecks, Megaphone, NotebookPen, Play, RotateCcw, type LucideIcon,
 } from 'lucide-react'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
+import { CAL_COLORS, MonthCalendar } from '@/components/learning/hub/MonthCalendar'
 import {
   ARCH_LOOK, ARTICLE_LOOK, BannerArt, Bar, HubFrame, LoadFailed, STRUCT_LOOK, Widget, bookHref, bookLook, btnPrimary, checkHref,
-  courseHomeHref, dayKey, exoLook, hideScrollbar, lessonHref, linkQuiet, monthDay, moduleHref, panel, pct, plural, shortDate, useHub,
+  courseHomeHref, dayKey, exoLook, hideScrollbar, lessonHref, linkQuiet, monthDay, moduleHref, panel, pct, plural, useHub,
   type Hub, type Look,
 } from '@/components/learning/hub/shared'
 
@@ -176,7 +177,12 @@ function HubHome({ data }: { data: Hub }) {
         </div>
         <aside className="min-w-0 space-y-4">
           <div className="hidden lg:block"><WorkToDo todo={m.todo} /></div>
-          <Calendar studied={m.studied} events={m.events} />
+          <MonthCalendar
+            items={m.events.map((e) => ({ key: e.key, at: e.due, title: e.label, where: e.course, href: e.href, kind: 'event' as const, allDay: true, color: CAL_COLORS.learning }))}
+            activeDays={m.studied}
+            activeLabel="Studied"
+            emptyActive="You studied on this day."
+          />
           <Announcements items={data.announcements} />
           <Notes notes={m.notes} />
           <Certificates data={data} />
@@ -349,79 +355,6 @@ function WorkToDo({ todo }: { todo: Todo[] }) {
           )}
         </>
       )}
-    </Widget>
-  )
-}
-
-/* Calendar: a month at a time, with the days you studied and what is due in your courses */
-function Calendar({ studied, events }: { studied: Set<string>; events: Event[] }) {
-  const [offset, setOffset] = useState(0)
-  const days = useMemo(() => {
-    const today = new Date()
-    const month = new Date(today.getFullYear(), today.getMonth() + offset, 1)
-    const due = new Set(events.map((e) => dayKey(new Date(e.due))))
-    const start = new Date(month.getFullYear(), month.getMonth(), 1 - month.getDay())
-    const count = Math.ceil((month.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7) * 7
-    return {
-      month,
-      cells: Array.from({ length: count }, (_, i) => {
-        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
-        return { d, inMonth: d.getMonth() === month.getMonth(), studied: studied.has(dayKey(d)), due: due.has(dayKey(d)), today: dayKey(d) === dayKey(today) }
-      }),
-    }
-  }, [studied, events, offset])
-  const startOfToday = new Date(new Date().toDateString()).getTime()
-  const coming = events.filter((e) => Date.parse(e.due) >= startOfToday).slice(0, 3)
-  return (
-    <Widget
-      icon={CalendarDays}
-      title="Calendar"
-      action={
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={() => setOffset((o) => o - 1)} aria-label="Previous month" className="no-min-size rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"><ChevronLeft className="h-3.5 w-3.5" /></button>
-          <span className="min-w-[4.5rem] text-center text-xs font-medium text-[var(--foreground)]">{days.month.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
-          <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="no-min-size rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"><ChevronRight className="h-3.5 w-3.5" /></button>
-        </div>
-      }
-    >
-      <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold uppercase text-[var(--muted-foreground)]">
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => <span key={i}>{l}</span>)}
-      </div>
-      <div className="mt-0.5 grid grid-cols-7 gap-0.5">
-        {days.cells.map(({ d, inMonth, studied: s, due, today: t }) => (
-          <span
-            key={d.toISOString()}
-            className={`relative flex h-8 items-center justify-center rounded-md text-[11px] tabular-nums ${
-              !inMonth ? 'text-[var(--muted-foreground)]/35' : s ? 'bg-teal-500/80 font-semibold text-white' : 'text-[var(--muted-foreground)]'
-            } ${t ? 'ring-2 ring-[var(--foreground)]/60' : ''}`}
-          >
-            {d.getDate()}
-            {due && inMonth && <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-amber-500" aria-hidden="true" />}
-          </span>
-        ))}
-      </div>
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[10px] text-[var(--muted-foreground)]">
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-teal-500/80" aria-hidden="true" /> Studied</span>
-        <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" /> Due</span>
-      </p>
-      <div className="mt-3 border-t border-[var(--border)] pt-2.5">
-        <p className="mb-1.5 text-[11px] font-semibold text-[var(--foreground)]">Upcoming events</p>
-        {coming.length === 0 ? (
-          <p className="text-xs text-[var(--muted-foreground)]">Nothing due in your courses this week.</p>
-        ) : (
-          <ul className="space-y-1">
-            {coming.map((e) => (
-              <li key={e.key}>
-                <Link href={e.href} className="no-min-size flex items-baseline gap-2 text-xs hover:underline">
-                  <span className="w-20 flex-none text-[var(--muted-foreground)]">{shortDate(e.due)}</span>
-                  <span className="min-w-0 truncate text-[var(--foreground)]">{e.label}</span>
-                  <span className="ml-auto flex-none text-[10px] text-[var(--muted-foreground)]">{e.course}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </Widget>
   )
 }

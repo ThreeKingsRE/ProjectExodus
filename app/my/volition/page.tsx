@@ -15,7 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import {
-  ArrowRight, Award, BarChart3, Bell, BookOpen, CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck,
+  ArrowRight, Award, BarChart3, Bell, BookOpen, CalendarDays, CheckCircle2, ChevronDown, ClipboardCheck,
   Compass, ExternalLink, Fish, Flame, GraduationCap, Hammer, IdCard, LayoutGrid, ListChecks, Mail, MapPin, MessagesSquare,
   Newspaper, PenLine, Play, Plus, Printer, QrCode, Rocket, RotateCcw, Trash2, UserPlus, Users, Zap, type LucideIcon,
 } from 'lucide-react'
@@ -29,6 +29,7 @@ import { ProfileBusinessCard } from '@/components/profile/ProfileBusinessCard'
 import { FishSVG, getTierFromScore, getTierName, type FishCustomization } from '@/components/fishbowl/FishSpecies'
 import { FishCustomizer } from '@/components/fishbowl/FishCustomizer'
 import { isExodologyDemo } from '@/lib/exodology/demo'
+import { CAL_COLORS, MonthCalendar, type CalItem } from '@/components/learning/hub/MonthCalendar'
 import type { Volition } from '@/lib/volition/dashboardData'
 
 /* ------------------------------------------------------------------ */
@@ -199,7 +200,6 @@ function VolitionNav() {
 
 type Pickup = { key: string; area: string; look: Look; title: string; detail: string; href: string; second?: { href: string; label: string }; at: number; progress: number | null; cta: string }
 type Todo = { key: string; icon: LucideIcon; ink: string; title: string; detail: string; href: string; group: 'now' | 'keep' }
-type Ev = { key: string; due: string; label: string; where: string; href: string }
 
 function useMerged(data: Data, hub: Hub | null) {
   return useMemo(() => {
@@ -253,13 +253,25 @@ function useMerged(data: Data, hub: Hub | null) {
     }
     if (!data.card) todo.push({ key: 'card', group: 'keep', icon: IdCard, ink: CAREER_LOOK.ink, title: 'Set up your business card', detail: 'My Career', href: '/my/career?view=page' })
 
-    // Calendar: what is coming up in your initiatives and events, and reviews in your courses
-    const events: Ev[] = [...data.events]
+    // Calendar: what is coming up in your initiatives, events and courses, and what you did each day
+    const cal: CalItem[] = data.events.map((e) => {
+      const task = e.key.startsWith('task-')
+      return { key: e.key, at: e.due, title: e.label.replace(/^Task due: /, ''), where: task ? `Task · ${e.where}` : e.where, href: e.href, kind: 'event' as const, allDay: task,
+        color: task ? CAL_COLORS.task : e.key.startsWith('ev-') ? CAL_COLORS.event : CAL_COLORS.initiative }
+    })
     if (hub) {
       const codeOf = (pathId: string) => hub.exodology.courses.find((c) => c.pathId === pathId)?.code ?? 'Exodology'
-      for (const u of hub.exodology.upcoming) events.push({ key: `exo-${u.pathId}-${u.lessonId}`, due: u.due, label: `Review: ${u.title}`, where: codeOf(u.pathId), href: '/exodology/reviews' })
+      const seen = new Set<string>()
+      for (const u of hub.exodology.upcoming) {
+        const k = `exo-${u.pathId}-${u.lessonId}`
+        if (seen.has(k)) continue
+        seen.add(k)
+        cal.push({ key: k, at: u.due, title: `Review: ${u.title}`, where: codeOf(u.pathId), href: '/exodology/reviews', kind: 'event', allDay: true, color: CAL_COLORS.learning })
+      }
     }
-    events.sort((a, b) => Date.parse(a.due) - Date.parse(b.due))
+    for (const a of data.articles) cal.push({ key: `ca-${a.id}`, at: a.updatedAt, title: a.title || 'Untitled draft', where: a.status === 'PUBLISHED' ? 'Article' : 'Article draft', href: a.status === 'PUBLISHED' ? `/articles/${a.slug}` : `/articles/write?edit=${a.id}`, kind: 'done', color: CAL_COLORS.article })
+    for (const p of data.posts) cal.push({ key: `cp-${p.id}`, at: p.createdAt, title: p.title, where: p.where ? `Posted in ${p.where}` : 'Discussion', href: `/community/discussions/${p.id}`, kind: 'done', color: CAL_COLORS.post })
+    for (const w of data.work) cal.push({ key: `cw-${w.id}`, at: w.createdAt, title: w.title, where: 'Added to My Career', href: '/my/career?view=page', kind: 'done', color: CAL_COLORS.career })
 
     // Active days from everything you did, learning included
     const activity = [
@@ -274,7 +286,7 @@ function useMerged(data: Data, hub: Hub | null) {
     let monthDays = 0
     for (let n = 0; n < 30; n++) if (active.has(back(n))) monthDays++
 
-    return { pickups, todo, events, active, streak, monthDays }
+    return { pickups, todo, cal, active, streak, monthDays }
   }, [data, hub])
 }
 
@@ -302,6 +314,8 @@ function Home({ data, hub, demo, reload, setData }: { data: Data; hub: Hub | nul
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        {/* Laptops follow myCourses: your work and the news in the wide column, then Work To Do and the calendar down the side.
+            Phones keep their own order: card and Work To Do right under the pick up row. */}
         <div className="min-w-0 space-y-4">
           <Resume pickups={m.pickups} />
           <div className="space-y-4 lg:hidden">
@@ -309,15 +323,14 @@ function Home({ data, hub, demo, reload, setData }: { data: Data; hub: Hub | nul
             <WorkToDo todo={m.todo} />
           </div>
           <MyWork data={data} hub={hub} demo={demo} onDeleted={reload} />
+          <div className="hidden lg:block"><Notifications data={data} wide /></div>
           <Activity data={data} demo={demo} />
         </div>
         <aside className="min-w-0 space-y-4">
-          <div className="hidden space-y-4 lg:block">
-            <BusinessCard data={data} demo={demo} onFullProfile={() => setFullProfile(true)} />
-            <WorkToDo todo={m.todo} />
-          </div>
-          <Calendar active={m.active} events={m.events} />
-          <Notifications data={data} />
+          <div className="hidden lg:block"><WorkToDo todo={m.todo} /></div>
+          <MonthCalendar items={m.cal} activeDays={m.active} activeLabel="Active" emptyActive="You were active on Projxodus this day." />
+          <div className="hidden lg:block"><BusinessCard data={data} demo={demo} onFullProfile={() => setFullProfile(true)} /></div>
+          <div className="lg:hidden"><Notifications data={data} /></div>
           <People data={data} demo={demo} setData={setData} />
           <Goals data={data} />
         </aside>
@@ -698,87 +711,17 @@ function WorkToDo({ todo }: { todo: Todo[] }) {
   )
 }
 
-/* Calendar: the days you were active, and what is coming up */
-function Calendar({ active, events }: { active: Set<string>; events: Ev[] }) {
-  const [offset, setOffset] = useState(0)
-  const days = useMemo(() => {
-    const today = new Date()
-    const month = new Date(today.getFullYear(), today.getMonth() + offset, 1)
-    const due = new Set(events.map((e) => dayKey(new Date(e.due))))
-    const start = new Date(month.getFullYear(), month.getMonth(), 1 - month.getDay())
-    const count = Math.ceil((month.getDay() + new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate()) / 7) * 7
-    return {
-      month,
-      cells: Array.from({ length: count }, (_, i) => {
-        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
-        return { d, inMonth: d.getMonth() === month.getMonth(), on: active.has(dayKey(d)), due: due.has(dayKey(d)), today: dayKey(d) === dayKey(today) }
-      }),
-    }
-  }, [active, events, offset])
-  const startOfToday = new Date(new Date().toDateString()).getTime()
-  const coming = events.filter((e) => Date.parse(e.due) >= startOfToday).slice(0, 4)
-  return (
-    <Widget
-      icon={CalendarDays}
-      title="Calendar"
-      action={
-        <div className="flex items-center gap-1">
-          <button type="button" onClick={() => setOffset((o) => o - 1)} aria-label="Previous month" className="no-min-size rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"><ChevronLeft className="h-3.5 w-3.5" /></button>
-          <span className="min-w-[4.5rem] text-center text-xs font-medium text-[var(--foreground)]">{days.month.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
-          <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="no-min-size rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"><ChevronRight className="h-3.5 w-3.5" /></button>
-        </div>
-      }
-    >
-      <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] font-semibold uppercase text-[var(--muted-foreground)]">
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => <span key={i}>{l}</span>)}
-      </div>
-      <div className="mt-0.5 grid grid-cols-7 gap-0.5">
-        {days.cells.map(({ d, inMonth, on, due, today: t }) => (
-          <span key={d.toISOString()} className={`relative flex h-8 items-center justify-center rounded-md text-[11px] tabular-nums ${!inMonth ? 'text-[var(--muted-foreground)]/35' : on ? 'bg-teal-500/80 font-semibold text-white' : 'text-[var(--muted-foreground)]'} ${t ? 'ring-2 ring-[var(--foreground)]/60' : ''}`}>
-            {d.getDate()}
-            {due && inMonth && <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-amber-500" aria-hidden="true" />}
-          </span>
-        ))}
-      </div>
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-[10px] text-[var(--muted-foreground)]">
-        <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-teal-500/80" aria-hidden="true" /> Active</span>
-        <span className="inline-flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" /> Coming up</span>
-      </p>
-      <div className="mt-3 border-t border-[var(--border)] pt-2.5">
-        <p className="mb-1.5 text-[11px] font-semibold text-[var(--foreground)]">Upcoming events</p>
-        {coming.length === 0 ? (
-          <p className="text-xs text-[var(--muted-foreground)]">Nothing on the calendar in your initiatives or courses.</p>
-        ) : (
-          <ul className="space-y-1.5">
-            {coming.map((e) => (
-              <li key={e.key}>
-                <Link href={e.href} className="no-min-size flex items-baseline gap-2 text-xs hover:underline">
-                  <span className="w-20 flex-none text-[var(--muted-foreground)]">{shortDate(e.due)}</span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[var(--foreground)]">{e.label}</span>
-                    <span className="block truncate text-[10px] text-[var(--muted-foreground)]">{e.where}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </Widget>
-  )
-}
-
 /* Notifications: the newest two, the rest on the notifications page */
-function Notifications({ data }: { data: Data }) {
+function Notifications({ data, wide = false }: { data: Data; wide?: boolean }) {
   const [all, setAll] = useState(false)
   const items = data.notices
-  const shown = all ? items : items.slice(0, 2)
+  const shown = all ? items : items.slice(0, wide ? 4 : 2)
   return (
     <Widget icon={Bell} title={data.unread > 0 ? `Notifications · ${data.unread} new` : 'Notifications'} action={<Link href="/notifications" className={linkQuiet}>All</Link>}>
       {items.length === 0 ? (
         <p className="text-xs text-[var(--muted-foreground)]">Replies, follows and initiative updates show up here.</p>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className={wide ? 'grid gap-x-6 gap-y-2.5 sm:grid-cols-2' : 'space-y-2.5'}>
           {shown.map((n, i) => {
             const body = (
               <>
@@ -791,14 +734,14 @@ function Notifications({ data }: { data: Data }) {
               </>
             )
             return (
-              <li key={n.id} className={i > 0 ? 'border-t border-[var(--border)] pt-2.5' : ''}>
+              <li key={n.id} className={(wide ? i > 1 : i > 0) ? 'border-t border-[var(--border)] pt-2.5' : ''}>
                 {n.link && n.link.startsWith('/') ? <Link href={n.link} className="no-min-size block hover:opacity-80">{body}</Link> : body}
               </li>
             )
           })}
         </ul>
       )}
-      {items.length > 2 && <button type="button" onClick={() => setAll((a) => !a)} className={`${linkQuiet} mt-2`}>{all ? 'Show less' : `Show ${items.length - 2} more`}</button>}
+      {items.length > shown.length || all ? <button type="button" onClick={() => setAll((a) => !a)} className={`${linkQuiet} mt-2`}>{all ? 'Show less' : `Show ${items.length - shown.length} more`}</button> : null}
     </Widget>
   )
 }
