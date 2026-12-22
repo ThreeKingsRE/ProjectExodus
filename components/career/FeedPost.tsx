@@ -25,7 +25,7 @@ function Caption({ text }: { text: string }) {
   )
 }
 
-export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean }) {
+export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; signedIn: boolean; first?: boolean }) {
   const [at, setAt] = useState(0)
   const [shared, setShared] = useState(false)
   const [open, setOpen] = useState(false)
@@ -74,7 +74,7 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
             {post.photos.map((ph, i) => (
               <figure key={ph.url} className="relative aspect-[4/5] w-full shrink-0 snap-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ph.url} alt={`Photo ${i + 1} of ${post.photos.length}${post.title ? `: ${post.title}` : ''}`} loading="lazy" className="h-full w-full object-cover" style={{ width: '100%', height: '100%' }} />
+                <img src={ph.url} alt={`Photo ${i + 1} of ${post.photos.length}${post.title ? `: ${post.title}` : ''}`} loading={first && i === 0 ? 'eager' : 'lazy'} fetchPriority={first && i === 0 ? 'high' : 'auto'} decoding="async" width={800} height={1000} className="h-full w-full object-cover" style={{ width: '100%', height: '100%' }} />
                 {ph.label && <span className="absolute left-2.5 top-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{ph.label}</span>}
               </figure>
             ))}

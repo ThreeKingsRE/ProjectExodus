@@ -10,10 +10,10 @@
 // search and notifications; a glass tab bar along the bottom has Feed, Explore,
 // Post, My Career and More.
 
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, Sparkles, X } from 'lucide-react'
 import { Avatar, type Person } from './WorkCard'
 
@@ -60,6 +60,18 @@ export function CareerLoading() {
   )
 }
 
+// Pages already fetched ahead in this visit, and when: the router keeps a fetched
+// page for 5 minutes, so ask again only after that.
+const warmed = new Map<string, number>()
+const WARM_MS = 4.5 * 60_000
+function warmPage(router: { prefetch: (href: string, o?: never) => void }, here: string, href: string) {
+  const to = href.split('?')[0]
+  const now = Date.now()
+  if (to === here || (warmed.get(href) ?? 0) > now - WARM_MS) return
+  warmed.set(href, now)
+  router.prefetch(href, { kind: 'full' } as never)
+}
+
 export function CareerShell({ left, right, children, top, me = null, title: titleProp = 'My Career', tab: tabProp = null, leftLabel = 'Your pages', pending = false }: {
   left: React.ReactNode
   right: React.ReactNode
@@ -78,6 +90,16 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
 }) {
   const [drawer, setDrawer] = useState(false)
   const pathname = usePathname() ?? ''
+  const router = useRouter()
+  // Fetch a careers page ahead, whole, so tapping it opens at once. Only on a sign
+  // the person is about to go there (a finger on the tab, a mouse over it), plus
+  // Feed and Explore once the page is idle: a few cheap requests, not one per link.
+  const warm = (href: string) => warmPage(router, pathname, href)
+  const intent = (href: string) => ({
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') warm(href) },
+    onTouchStart: () => warm(href),
+    onFocus: () => warm(href),
+  })
   // a tapped tab lights up and the middle shows placeholders straight away,
   // before the next page has even been asked for
   const [going, setGoing] = useState<{ from: string; to: string } | null>(null)
@@ -85,19 +107,36 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
   const guess = guessTab(goingNow ?? pathname)
   const tab = pending || goingNow ? guess.tab : tabProp
   const title = pending ? guess.title : goingNow ? (guess.title || titleProp) : titleProp
+  const slow = useRef<ReturnType<typeof setTimeout> | null>(null)
   const onTab = (href: string) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     const to = href.split('?')[0]
     if (to === pathname || !to.startsWith('/career') && !to.startsWith('/my/career')) return
-    setGoing({ from: pathname, to })
     window.scrollTo({ top: 0, behavior: 'instant' })
+    // a page fetched ahead opens at once: only show placeholders if it's still
+    // coming a moment later, so a fast change never flashes a grey frame
+    const from = pathname
+    if (slow.current) clearTimeout(slow.current)
+    slow.current = setTimeout(() => setGoing({ from, to }), 140)
   }
+  // the new page arrived: drop any placeholder still waiting to show
+  useEffect(() => () => { if (slow.current) clearTimeout(slow.current) }, [pathname])
   // if the next page never arrives, put the current one back
   useEffect(() => {
     if (!going) return
     const t = setTimeout(() => setGoing(null), 10000)
     return () => clearTimeout(t)
   }, [going])
+  // once this page has settled, fetch Feed and Explore ahead (shared 5-minute
+  // data on the server, so this costs no extra database reads)
+  useEffect(() => {
+    if (pending) return
+    const go = () => { warm('/career'); warm('/career/explore') }
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }
+    const t = setTimeout(() => { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 3000 }); else go() }, 1500)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, pending])
   // the stars behind the site keep moving otherwise, unseen under this page
   useEffect(() => {
     document.documentElement.dataset.cgApp = '1'
@@ -185,7 +224,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
             {deskTabs.map((t) => {
               const on = t.id === tab
               return (
-                <Link key={t.id} href={t.href!} prefetch={false} onClick={onTab(t.href!)} aria-current={on ? 'page' : undefined}
+                <Link key={t.id} href={t.href!} prefetch={false} {...intent(t.href!)} onClick={onTab(t.href!)} aria-current={on ? 'page' : undefined}
                   className={`cg-desktab no-min-size flex h-12 min-w-[7.5rem] items-center justify-center gap-2 px-4 text-sm font-bold ${on ? 'on' : ''}`}>
                   <t.icon className="h-5 w-5" strokeWidth={on ? 2.5 : 2} aria-hidden /> {t.label}
                 </Link>
@@ -234,7 +273,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
             return (
               <li key={t.id}>
                 {t.href
-                  ? <Link href={t.href} prefetch={false} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
+                  ? <Link href={t.href} prefetch={false} {...intent(t.href)} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
                   : <button type="button" onClick={() => setDrawer(true)} className={cls}>{inner}</button>}
               </li>
             )

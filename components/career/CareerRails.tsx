@@ -6,6 +6,7 @@ import { BadgeCheck, BookOpen, Briefcase, Camera, CalendarDays, Compass, Fish, G
 import { Logo } from './ProfileHeader'
 import { Avatar, type Person, type WorkPost } from './WorkCard'
 import { FeedPost } from './FeedPost'
+import { Thumb } from './Thumb'
 
 // WorkCard's file is a client module, so its helper can't be called from server pages
 const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/${p.id}`)
@@ -119,8 +120,7 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
             {latest.map((p) => (
               <li key={p.id}>
                 <Link href={p.author ? personHref(p.author) : '/my/career'} prefetch={false} className="flex items-center gap-2.5 rounded-xl p-1 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.photos[0].url} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                  <Thumb src={p.photos[0].url} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                   <span className="min-w-0 text-xs">
                     <span className="block truncate font-bold">{p.title || p.story?.slice(0, 40) || 'Work post'}</span>
                     {p.author && <span className="block truncate text-[var(--muted-foreground)]">{p.author.name}</span>}
@@ -178,7 +178,7 @@ export function FeedList({ posts, empty, breaks = [], signedIn = false }: { post
   const out: React.ReactNode[] = []
   let b = 0
   posts.forEach((p, i) => {
-    out.push(<li key={p.id}><FeedPost post={p} signedIn={signedIn} /></li>)
+    out.push(<li key={p.id}><FeedPost post={p} signedIn={signedIn} first={out.length === 0} /></li>)
     if ((i === 1 || (i > 1 && (i - 1) % 4 === 0)) && b < breaks.length && breaks[b]) out.push(<li key={`break-${b}`} className="md:hidden">{breaks[b++]}</li>)
   })
   if (b === 0 && breaks[0]) out.push(<li key="break-end" className="md:hidden">{breaks[0]}</li>)
