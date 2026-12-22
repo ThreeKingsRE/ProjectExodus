@@ -33,6 +33,16 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
   leftLabel?: string
 }) {
   const [drawer, setDrawer] = useState(false)
+  // the site header stays at the top too, so the phone bar sticks just under it
+  useEffect(() => {
+    const header = document.querySelector('body > div header, header')
+    if (!header) return
+    const set = () => document.documentElement.style.setProperty('--cg-head', `${(header as HTMLElement).offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(header)
+    return () => ro.disconnect()
+  }, [])
   useEffect(() => {
     if (!drawer) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false) }
@@ -58,7 +68,7 @@ export function CareerShell({ left, right, children, top, me = null, title = 'My
   return (
     <div className="cg cg-app">
       {/* phone: slim glass top bar */}
-      <div className="cg-topbar sticky top-0 z-40 flex items-center gap-2 px-3 py-2 md:hidden">
+      <div className="cg-topbar sticky top-[var(--cg-head,0px)] z-40 flex items-center gap-2 px-3 py-2 md:hidden">
         <button type="button" onClick={() => setDrawer(true)} className="no-min-size grid h-10 w-10 shrink-0 place-items-center rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
           {me ? <Avatar p={me} size={34} /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
         </button>

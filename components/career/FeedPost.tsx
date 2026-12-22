@@ -35,7 +35,7 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
   const when = dateRange(post.startedOn, post.endedOn) || monthYear(post.photos.find((p) => p.takenAt)?.takenAt ?? null)
   const sub = [post.role, post.place].filter(Boolean).join(' · ') || (post.trades[0] ? `#${post.trades[0]}` : '')
   const caption = post.story ?? ''
-  const long = caption.length > 140
+  const long = caption.length > 180
   const inCaption = new Set([...caption.matchAll(/#([A-Za-z0-9-]+)/g)].map((m) => m[1].toLowerCase()))
   const extraTags = post.trades.filter((t) => !inCaption.has(t))
 
