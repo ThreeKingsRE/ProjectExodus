@@ -19,6 +19,7 @@ import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import { Bar, HubFrame, Widget, btnQuiet, linkQuiet, panel, pct, plural } from '@/components/learning/hub/shared'
 import { CAL_COLORS, MonthCalendar, type CalItem } from '@/components/learning/hub/MonthCalendar'
 import { pathModules } from '@/lib/exodology/moduleTitles'
+import { enterExodologyDemo } from '@/lib/exodology/demo'
 import {
   CONCENTRATIONS, CORE, ELECTIVES, FOUNDATIONS, PROGRAM, REQUIREMENTS, TERMS, TOTAL_CREDITS, byCode, samplePlan,
   type Kind, type PlanItem, type TermId,
@@ -96,6 +97,8 @@ function useChecks(items: PlanItem[]) {
 
 export default function AdvisorPage() {
   const [items, setItems] = usePlan()
+  // Preview only: keep the look-only demo on as the visitor moves to My Learning and the courses
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('demo') === '1') enterExodologyDemo() }, [])
   return (
     <div className="exo-classroom min-h-screen">
       <ExodologyBackdrop />
