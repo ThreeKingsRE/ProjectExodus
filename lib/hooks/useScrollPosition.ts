@@ -49,6 +49,18 @@ function readPositions(): Map<string, number> {
   }
 }
 
+let loaded: Map<string, number> | null = null
+/** Shared, so it is up to date for `rememberedPosition` too. */
+const allPositions = () => (loaded ??= readPositions())
+
+/**
+ * Where the reader was on this history entry. Unlike `window.scrollY`, this is right while the
+ * page is still filling in: until then the browser can only scroll as far as the page is tall.
+ */
+export function rememberedPosition() {
+  return allPositions().get(entryKey())
+}
+
 /** Moves to the section named in the address, if it is on the page yet. */
 function moveToSection() {
   // The part after the last #: Next can repeat it (/page#a#a) when a page first opened
@@ -63,7 +75,7 @@ function moveToSection() {
 }
 
 function startScrollKeeper() {
-  const positions = readPositions()
+  const positions = allPositions()
   /** The page on screen; null until the first one is shown. */
   let shown: string | null = null
   /** A Back or Forward whose page is not on screen yet. */
