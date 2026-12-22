@@ -106,17 +106,24 @@ export function MonthCalendar({ items, activeDays, activeLabel = 'Active', empty
               onClick={() => setSel(k)}
               aria-pressed={isSel}
               aria-label={`${d.toDateString()}${day.length ? `, ${day.length} on the calendar` : ''}`}
-              className={`no-min-size mx-[2px] my-px grid min-h-[40px] content-center justify-items-center gap-[3px] rounded-[11px] border-2 text-[15px] tabular-nums transition-colors ${
-                isSel ? 'border-transparent bg-[var(--foreground)] font-bold text-[var(--background)]'
-                  : k === todayKey ? 'border-[var(--foreground)]/80 text-[var(--foreground)]'
-                  : other ? 'border-transparent text-[var(--muted-foreground)]/45 hover:bg-[var(--muted)]/40'
-                  : 'border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]/40'
+              // Colours set inline as well: the site's own button styles would otherwise draw a border on every day
+              style={{
+                borderColor: !isSel && k === todayKey ? 'var(--foreground)' : 'transparent',
+                background: isSel ? 'var(--foreground)' : undefined,
+                color: isSel ? 'var(--background)' : undefined,
+                boxShadow: 'none',
+              }}
+              className={`no-min-size mx-[2px] my-px grid min-h-[40px] content-center justify-items-center gap-[3px] rounded-[11px] border-2 border-solid text-[15px] tabular-nums transition-colors ${
+                isSel ? 'font-bold'
+                  : k === todayKey ? 'bg-transparent text-[var(--foreground)]'
+                  : other ? 'bg-transparent text-[var(--muted-foreground)]/45 hover:bg-[var(--muted)]/40'
+                  : 'bg-transparent text-[var(--foreground)] hover:bg-[var(--muted)]/40'
               }`}
             >
               <span className="leading-none">{d.getDate()}</span>
               <span className="flex h-[5px] gap-[3px]" aria-hidden="true">
-                {done && <i className={`h-[5px] w-[5px] rounded-full ${other ? 'bg-teal-500/40' : 'bg-teal-500'}`} />}
-                {ev && <i className={`h-[5px] w-[5px] rounded-full ${other ? 'bg-amber-500/40' : 'bg-amber-500'}`} />}
+                {done && <i className={`h-[5px] w-[5px] rounded-full ${other ? 'bg-teal-500/40' : isSel ? 'bg-teal-400' : 'bg-teal-500'}`} />}
+                {ev && <i className={`h-[5px] w-[5px] rounded-full ${other ? 'bg-amber-500/40' : isSel ? 'bg-amber-400' : 'bg-amber-500'}`} />}
               </span>
             </button>
           )

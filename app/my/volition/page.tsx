@@ -325,6 +325,7 @@ function Home({ data, hub, demo, reload, setData }: { data: Data; hub: Hub | nul
           <MyWork data={data} hub={hub} demo={demo} onDeleted={reload} />
           <div className="hidden lg:block"><Notifications data={data} wide /></div>
           <Activity data={data} demo={demo} />
+          <div className="hidden lg:block"><Goals data={data} wide /></div>
         </div>
         <aside className="min-w-0 space-y-4">
           <div className="hidden lg:block"><WorkToDo todo={m.todo} /></div>
@@ -332,7 +333,7 @@ function Home({ data, hub, demo, reload, setData }: { data: Data; hub: Hub | nul
           <div className="hidden lg:block"><BusinessCard data={data} demo={demo} onFullProfile={() => setFullProfile(true)} /></div>
           <div className="lg:hidden"><Notifications data={data} /></div>
           <People data={data} demo={demo} setData={setData} />
-          <Goals data={data} />
+          <div className="lg:hidden"><Goals data={data} /></div>
         </aside>
       </div>
 
@@ -838,13 +839,13 @@ function People({ data, demo, setData }: { data: Data; demo: boolean; setData: (
 }
 
 /* Goals and badges, like the certificates on My Learning */
-function Goals({ data }: { data: Data }) {
+function Goals({ data, wide = false }: { data: Data; wide?: boolean }) {
   const earned = data.goals.filter((g) => g.current >= g.target).length
   const next = data.goals.filter((g) => g.current < g.target).slice(0, 3)
   return (
     <Widget icon={Award} title="Goals">
       {next.length > 0 && (
-        <ul className="mb-2.5 space-y-2">
+        <ul className={wide ? 'mb-3 grid gap-x-6 gap-y-2 sm:grid-cols-3' : 'mb-2.5 space-y-2'}>
           {next.map((g) => (
             <li key={g.id}>
               <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
@@ -856,6 +857,7 @@ function Goals({ data }: { data: Data }) {
           ))}
         </ul>
       )}
+      <div className={wide ? 'grid gap-x-6 gap-y-1 sm:grid-cols-3 [&>p]:mt-0' : ''}>
       <p className="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
         <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 exo-ink-teal" /> Goals reached</span>
         <span className="font-medium tabular-nums text-[var(--foreground)]">{earned} of {data.goals.length}</span>
@@ -868,6 +870,7 @@ function Goals({ data }: { data: Data }) {
         <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-3.5 w-3.5 exo-ink-violet" /> Courses and certificates</span>
         <Link href="/my/learning" className="no-min-size font-medium text-[var(--foreground)] hover:underline">My Learning</Link>
       </p>
+      </div>
     </Widget>
   )
 }
