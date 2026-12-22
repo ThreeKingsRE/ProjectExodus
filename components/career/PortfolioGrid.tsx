@@ -8,10 +8,13 @@ import { WorkCard, type WorkPost } from './WorkCard'
 import { CgLayer } from './CgLayer'
 import { Thumb } from './Thumb'
 
-export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAuthor = false, empty }: {
+export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAuthor = false, empty, owner = false, onChange }: {
   posts: T[]
   renderFooter?: (post: T, close: () => void) => React.ReactNode
   showAuthor?: boolean
+  /** the signed-in owner's own posts: reviews get a Remove button */
+  owner?: boolean
+  onChange?: () => void
   empty?: React.ReactNode
 }) {
   const [open, setOpen] = useState<number | null>(null)
@@ -64,7 +67,7 @@ export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAut
           {open > 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(open - 1) }} aria-label="Previous post" className="cg-roundbtn fixed left-1 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/15 p-2 text-white sm:block"><ChevronLeft className="h-5 w-5" /></button>}
           {open < posts.length - 1 && <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(open + 1) }} aria-label="Next post" className="cg-roundbtn fixed right-1 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/15 p-2 text-white sm:block"><ChevronRight className="h-5 w-5" /></button>}
           <div className="mx-auto mt-10 max-w-xl sm:mt-4" onClick={(e) => e.stopPropagation()}>
-            <WorkCard post={post} showAuthor={showAuthor} footer={renderFooter?.(post, () => setOpen(null))} />
+            <WorkCard post={post} showAuthor={showAuthor} owner={owner} onChange={onChange} footer={renderFooter?.(post, () => setOpen(null))} />
           </div>
         </div>
       </CgLayer>)}

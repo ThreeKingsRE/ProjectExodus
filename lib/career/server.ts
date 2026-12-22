@@ -7,6 +7,8 @@ import { HANDLE_RE, isSealed, sealView, type CareerPhoto, type PostInput } from 
 import { savedLinks, type CareerLink } from './links'
 import { savedWorkSurvey, type WorkSurveyResult } from './work-survey'
 import { COMMANDMENTS, type CommandmentSlug } from '../commandments'
+import { loadReviews } from './reviews'
+import type { ReviewView } from './review-shared'
 
 /**
  * Fingerprint of what a vouch vouches for. Changing photos, title, role, dates or place
@@ -115,7 +117,13 @@ export function publicPost(p: PostRow) {
   }
 }
 
-export type PublicPost = ReturnType<typeof publicPost>
+export type PublicPost = ReturnType<typeof publicPost> & { reviews?: ReviewView[] }
+
+/** Public posts with their customer reviews, several lists in one reviews query */
+async function publicLists(...lists: PostRow[][]): Promise<PublicPost[][]> {
+  const reviews = await loadReviews(lists.flat().map((p) => p.id))
+  return lists.map((l) => l.map((p) => ({ ...publicPost(p), reviews: reviews[p.id] ?? [] })))
+}
 
 /** Owner shape: everything, with each vouch's state spelled out. */
 export function ownerPost(p: PostRow) {
@@ -263,8 +271,7 @@ export async function loadPortfolio(handle: string, viewerId: Viewer) {
     }),
     prisma.careerBusiness.findMany({ where: { ownerId: profile.userId }, select: { id: true, name: true, logo: true, handle: true }, orderBy: { createdAt: 'asc' }, take: 10 }),
   ])
-  const work: PublicPost[] = posts.map(publicPost)
-  const taggedPosts: PublicPost[] = tagged.map(publicPost)
+  const [work, taggedPosts] = await publicLists(posts, tagged)
   const p: PortfolioProfile = {
     handle: profile.handle, headline: profile.headline, trades: profile.trades, serviceArea: profile.serviceArea,
     about: profile.about, links: savedLinks(profile.links), kind: 'worker',
@@ -293,7 +300,7 @@ async function loadBusinessPortfolio(handle: string, viewerId: Viewer) {
     where: { businessId: b.id, ...(isOwner ? {} : { visibility: visibleTo(viewerId) }) },
     orderBy: [{ pinned: 'desc' }, { createdAt: 'desc' }], take: 200, include: postInclude(true),
   })
-  const work: PublicPost[] = posts.map(publicPost)
+  const [work] = await publicLists(posts)
   const p: PortfolioProfile = {
     handle: b.handle, headline: b.headline, trades: b.trades, serviceArea: b.serviceArea,
     about: b.about, links: savedLinks(b.links), kind: 'business', archetype: null, work: null,
@@ -327,7 +334,7 @@ export async function loadTag(tag: string, viewerId: Viewer) {
     where: { trades: { has: tag }, visibility: visibleTo(viewerId) },
     orderBy: { createdAt: 'desc' }, take: 120, include: postInclude(true),
   })
-  const out: PublicPost[] = rows.map(publicPost)
+  const [out] = await publicLists(rows)
   return out
 }
 
@@ -337,7 +344,7 @@ export async function loadRecentCareer(viewerId: Viewer, take = 12) {
     where: { visibility: visibleTo(viewerId) },
     orderBy: { createdAt: 'desc' }, take, include: postInclude(true),
   })
-  const out: PublicPost[] = rows.map(publicPost)
+  const [out] = await publicLists(rows)
   return out
 }
 

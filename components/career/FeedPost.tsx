@@ -10,6 +10,7 @@ import Link from 'next/link'
 import { ArrowUpRight, BadgeCheck, Calendar, Hammer, MapPin, Send } from 'lucide-react'
 import { dateRange, monthYear } from '@/lib/career/career'
 import { Avatar, VouchSeal, personHref, type WorkPost } from './WorkCard'
+import { ReviewList, ReviewQrButton } from './Reviews'
 
 /** Same date on server and phone, so the page doesn't flicker when it loads */
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -92,6 +93,8 @@ export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; si
         <Link href={href} prefetch={false} className="cg-act" aria-label="Open their page"><ArrowUpRight className="h-[22px] w-[22px]" aria-hidden /></Link>
         <button type="button" onClick={share} className="cg-act" aria-label="Share"><Send className="h-[21px] w-[21px]" aria-hidden /></button>
         {shared && <span className="text-xs font-semibold text-[var(--muted-foreground)]">Link copied</span>}
+        {/* test links: try the review QR on the sample posts */}
+        {post.id.startsWith('sample-') && <ReviewQrButton postId={post.id} title={post.title} className="cg-act !w-auto gap-1 px-2.5 text-xs font-bold" />}
         {post.photos.length > 1 && (
           <span className="pointer-events-none absolute left-1/2 top-1/2 mt-[3px] flex -translate-x-1/2 -translate-y-1/2 gap-1" aria-hidden>
             {post.photos.map((_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full transition-colors ${i === at ? 'bg-[var(--primary)]' : 'bg-[color-mix(in_srgb,var(--foreground)_25%,transparent)]'}`} />)}
@@ -131,6 +134,7 @@ export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; si
         )}
         {post.seals[0] && <VouchSeal seal={post.seals[0]} />}
         {post.seals.length > 1 && <p className="text-xs text-[var(--muted-foreground)]">and {post.seals.length - 1} more {post.seals.length === 2 ? 'vouch' : 'vouches'}</p>}
+        {post.reviews && <ReviewList postId={post.id} reviews={post.reviews} />}
         <p className="flex items-center gap-1 text-[11px] uppercase tracking-wide text-[var(--muted-foreground)]">
           {when && <><Calendar className="h-3 w-3" aria-hidden />{when} · </>}Posted {shortDate(post.createdAt)}
         </p>
