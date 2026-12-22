@@ -82,7 +82,7 @@ export default function CatalogPage() {
                         </div>
                         <div className="flex flex-1 flex-col p-2.5 sm:p-3">
                           <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">Step {i + 1} · {c.length}</p>
-                          <h3 className="text-sm font-semibold text-[var(--foreground)]">{c.code.startsWith('EXO 401') ? 'Mastery' : c.title}</h3>
+                          <h3 className="text-sm font-semibold text-[var(--foreground)]">{c.code.startsWith('EXO 401') ? 'Exodology Research and Capstone' : c.title}</h3>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--muted-foreground)]">{c.line}</p>
                         </div>
                       </li>

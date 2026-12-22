@@ -18,6 +18,7 @@ import {
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import { Bar, HubFrame, Widget, btnQuiet, linkQuiet, panel, pct, plural } from '@/components/learning/hub/shared'
 import { CAL_COLORS, MonthCalendar, type CalItem } from '@/components/learning/hub/MonthCalendar'
+import { pathModules } from '@/lib/exodology/moduleTitles'
 import {
   CONCENTRATIONS, CORE, ELECTIVES, FOUNDATIONS, PROGRAM, REQUIREMENTS, TERMS, TOTAL_CREDITS, byCode, samplePlan,
   type Kind, type PlanItem, type TermId,
@@ -44,7 +45,8 @@ function usePlan() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-      setItems(Array.isArray(saved) ? saved : samplePlan())
+      // Course names come from the catalog, so a renamed course shows its new name in a saved plan
+      setItems(Array.isArray(saved) ? (saved as PlanItem[]).map((x) => (x.code && byCode.get(x.code) ? { ...x, title: byCode.get(x.code)!.title } : x)) : samplePlan())
     } catch { setItems(samplePlan()) }
   }, [])
   useEffect(() => { if (items) localStorage.setItem(KEY, JSON.stringify(items)) }, [items])
@@ -135,7 +137,7 @@ function Planner({ items, setItems }: { items: PlanItem[]; setItems: Dispatch<Se
         <div className="flex flex-wrap gap-1.5">
           {[
             { icon: GraduationCap, label: `${ck.total} of ${TOTAL_CREDITS} credits planned`, ink: 'exo-ink-violet' },
-            { icon: CheckCircle2, label: `${ck.doneCredits} done`, ink: 'exo-ink-teal' },
+            { icon: CheckCircle2, label: `${ck.doneCredits} credits done`, ink: 'exo-ink-teal' },
             { icon: Briefcase, label: plural(ck.coop, 'co-op term'), ink: 'exo-ink-gold' },
           ].map(({ icon: Icon, label, ink }) => (
             <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-2.5 py-1 text-xs font-medium text-[var(--foreground)]">
@@ -329,7 +331,8 @@ function Warnings({ ck }: { ck: Ck }) {
   )
 }
 
-/* Pace an online course a module a week, shown on the calendar */
+/* Pace an online course by its real modules and weeks, shown on the calendar */
+const PACE_PATH: Record<string, string> = { 'EXO 101': 'foundations', 'EXO 201': 'applied', 'EXO 301': 'strategic', 'EXO 401 I': 'mastery' }
 function Pace() {
   const ONLINE = CORE.filter((c) => c.online)
   const nextMonday = () => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return d.toISOString().slice(0, 10) }
@@ -340,13 +343,16 @@ function Pace() {
   useEffect(() => { if (pace.start) localStorage.setItem(PACE_KEY, JSON.stringify(pace)) }, [pace])
   const course = byCode.get(pace.code)
   const items: CalItem[] = useMemo(() => {
-    if (!pace.start || !course?.topics) return []
+    const mods = pathModules(PACE_PATH[pace.code] ?? '')
+    if (!pace.start || !course || mods.length === 0) return []
     const [y, m, d] = pace.start.split('-').map(Number)
-    return course.topics.map((t, i) => ({
-      key: `pace-${i}`, at: new Date(y, m - 1, d + i * 7, 12).toISOString(), title: `Module ${i + 1}: ${t}`, where: `${course.code} ${course.title}`,
+    // Paced like the course page: each module lands on the Monday of its week
+    return mods.map((mod, i) => ({
+      key: `pace-${i}`, at: new Date(y, m - 1, d + (mod.week - 1) * 7, 12).toISOString(), title: `Module ${i + 1}: ${mod.title}`, where: `${course.code} ${course.title}`,
       kind: 'event' as const, allDay: true, color: CAL_COLORS.learning,
     }))
   }, [pace, course])
+  const weeks = parseInt(course?.length ?? '', 10) || Math.max(0, ...pathModules(PACE_PATH[pace.code] ?? '').map((x) => x.week))
   const end = items.length ? new Date(items[items.length - 1].at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''
   return (
     <div className="space-y-2">
@@ -363,7 +369,7 @@ function Pace() {
             <input type="date" value={pace.start} onChange={(e) => setPace((p) => ({ ...p, start: e.target.value }))} className="no-min-size h-8 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-xs text-[var(--foreground)]" />
           </label>
         </div>
-        {items.length > 0 && <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">One module a week, {plural(items.length, 'week')}, done by {end}. Saved in this browser.</p>}
+        {items.length > 0 && <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">{plural(items.length, 'module')} over {plural(weeks, 'week')}, last one on {end}. Saved in this browser.</p>}
         <Link href="/exodology#classroom" className={`${btnQuiet} mt-2 h-8 w-full text-xs`}>Open the courses <ArrowRight className="h-3.5 w-3.5" /></Link>
       </Widget>
       <MonthCalendar items={items} />

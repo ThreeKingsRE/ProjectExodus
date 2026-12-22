@@ -35,31 +35,31 @@ export const CONCENTRATIONS: Record<Exclude<Concentration, 'open'>, string> = {
 
 export const CORE: DraftCourse[] = [
   {
-    code: 'EXO 101', title: 'Literacy', kind: 'core', credits: 3, online: true, length: '8 weeks',
+    code: 'EXO 101', title: 'Foundations of Exodology', kind: 'core', credits: 3, online: true, length: '6 weeks',
     line: 'Who does this system serve, and who does it leave out?',
     topics: ['Home Story', 'Thinking in systems', 'Did it serve its people?', 'The environment and the home', 'Ethics with people, not for them', 'Listening first', 'Writing for real readers', 'Practitioner voices'],
     work: 'A Home Story and part 1 of your Exodology Model paper.',
   },
   {
-    code: 'EXO 201', title: 'Application', kind: 'core', credits: 3, online: true, length: '10 weeks', needs: [['EXO 101']],
+    code: 'EXO 201', title: 'Applied Exodology', kind: 'core', credits: 3, online: true, length: '8 weeks', needs: [['EXO 101']],
     line: 'How does a home actually get built?',
     topics: ['One tiny home', 'Seeing by hand', 'Plan, section, elevation', 'Three dimensions', 'How buildings are organized', 'The wood frame', 'Comfort without waste', 'Codes and safety', 'Material list and cost', 'Food and water at home'],
     work: 'One tiny home drawn every way, a building notebook and a costed material list.',
   },
   {
-    code: 'EXO 301', title: 'Stewardship', kind: 'core', credits: 3, online: true, length: '10 weeks', needs: [['EXO 201']],
+    code: 'EXO 301', title: 'Strategic Exodology', kind: 'core', credits: 3, online: true, length: '10 weeks', needs: [['EXO 201']],
     line: 'How do we pay for it, govern it and keep it safe?',
     topics: ['Reading the money', 'Money over time', 'The development cycle', 'The project budget', 'Affordable housing finance', 'Nonprofits and cooperatives', 'Fundraising and grants', 'Comparing materials over their whole life', 'Circular stewardship', 'Risk, approvals and do no harm'],
     work: 'A feasibility report on a real local site and a draft nonprofit or cooperative plan.',
   },
   {
-    code: 'EXO 401 I', title: 'Mastery I', kind: 'core', credits: 3, online: true, length: 'One semester', needs: [['EXO 301']],
+    code: 'EXO 401 I', title: 'Exodology Research and Capstone I', kind: 'core', credits: 3, online: true, length: '15 weeks online', needs: [['EXO 301']],
     line: 'Can we lead a real project with the people it serves?',
     topics: ['Pick the project', 'Learning plan', 'Listening in the field', 'Midpoint report'],
     work: 'A live Projxodus initiative, led as a team with a weekly coach.',
   },
   {
-    code: 'EXO 401 II', title: 'Mastery II', kind: 'core', credits: 3, length: 'One semester', needs: [['EXO 401 I']],
+    code: 'EXO 401 II', title: 'Exodology Research and Capstone II', kind: 'core', credits: 3, length: 'One semester', needs: [['EXO 401 I']],
     line: 'The capstone continues: design with residents and present in public.',
     topics: ['Design with residents', 'Stewardship proposal', 'Community showcase'],
     work: 'A community showcase, a final paper and a public portfolio.',
@@ -114,7 +114,7 @@ export const PROGRAM: DraftCourse[] = [
 
 export const REQUIREMENTS: { kind: Kind; label: string; credits: number; note: string }[] = [
   { kind: 'gened', label: 'General education', credits: 40, note: 'Writing, a first year seminar, math, science and liberal arts' },
-  { kind: 'core', label: 'Exodology core', credits: 15, note: 'EXO 101, 201, 301 and Mastery I and II' },
+  { kind: 'core', label: 'Exodology core', credits: 15, note: 'EXO 101, 201, 301 and 401 I and II' },
   { kind: 'foundation', label: 'Foundations', credits: 6, note: 'Any six one credit EXF courses' },
   { kind: 'program', label: 'Program courses', credits: 30, note: 'Ten existing courses in business, design, building and sustainability' },
   { kind: 'elective', label: 'Exodology electives', credits: 18, note: 'Six upper level EXO courses, at least four in one concentration' },
