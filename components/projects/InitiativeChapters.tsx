@@ -91,7 +91,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const kinds = paragraphs.map(kindOf)
   const chapters = buildChapters(paragraphs)
-  // The new Riverknoll page (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, and the Arrive at Riverknoll pictures under section 1 are gone; all of them still show in the tour and Open up a home.
+  // The new Riverknoll page (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, which are not in the tour, and the Arrive at Riverknoll pictures under section 1 are gone; those and the homes show in the tour.
   const newRiverknoll = !compact && showNewRiverknoll(slug)
   const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(newRiverknoll && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
   const chapterOf = (index: number, id?: string) => {

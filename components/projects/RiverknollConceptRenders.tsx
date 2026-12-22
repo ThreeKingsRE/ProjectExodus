@@ -100,6 +100,7 @@ const stops = [
     renders: [
       { file: 'foodshare-west', title: 'FoodShare West entrance', alt: 'Step-free paved approach to the glazed FoodShare West entry' },
       { file: 'foodshare-community-kitchen', title: 'Pantry and community kitchen', alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter' },
+      { file: 'foodshare-community-kitchen-opposite-20261222', title: 'Looking back to the doors', alt: 'FoodShare West seen from the kitchen, with a shared table by the windows, full pantry shelves and glass doors open to campus' },
     ],
   },
   {
@@ -133,6 +134,7 @@ const stops = [
 const waterFeatureNote = 'The pond and micro-hydro are on hold and are excluded from the current cost estimate.'
 
 function renderImageStem(file: string) {
+  if (/-\d{8}$/.test(file)) return `${renderDirectory}/${file}` // already the full, dated name
   return `${renderDirectory}/${file}-tour${refinedRenders.has(file) ? '-detail' : ''}${revisedRenders.has(file) ? '-20261214' : ''}`
 }
 
@@ -144,6 +146,7 @@ const galleryPriority = [
   'accessible-furnished-interior',
   'townhouse-kitchen-living-furnished',
   'foodshare-community-kitchen',
+  'foodshare-community-kitchen-opposite-20261222',
   'private-bedroom',
   'courtyard-site-plan',
   'foodshare-west',
@@ -187,14 +190,16 @@ export function RiverknollConceptRenders({ id, compact = false }: { id: (typeof 
     <section aria-labelledby={`riverknoll-tour-${id}`} className={compact ? '' : 'my-5 sm:my-6'}>
       <h3 id={`riverknoll-tour-${id}`} className={compact ? 'text-sm font-semibold leading-tight' : 'text-base font-semibold leading-tight sm:text-xl'}>{stop.heading}</h3>
       <p className="mt-1 text-sm leading-6 text-[var(--init-mut,var(--muted-foreground))]">{stop.note}</p>
-      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' || id === 'arrival' ? 'sm:grid-cols-3' : stop.renders.length === 2 ? '' : 'lg:grid-cols-4'}`}>
+      <div className={`mt-2 grid grid-cols-2 gap-1 sm:gap-1.5 ${id === 'homes-featured' || id === 'arrival' ? 'sm:grid-cols-3' : id === 'foodshare' ? '' : 'lg:grid-cols-4'}`}>
         {stop.renders.map(({ file, title, alt }, position) => {
           const imagePath = renderImageStem(file)
+          // FoodShare: the entrance across the top, then the two facing views of the kitchen side by side.
+          const across = id === 'foodshare' && position === 0
           return (
-            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${(id === 'homes-featured' && position === 0) || (id === 'arrival' && file === 'courtyard-site-plan') ? 'col-span-2 sm:col-span-1' : ''}`}>
+            <figure key={file} className={`min-w-0 overflow-hidden rounded-xl bg-[var(--init-tint,var(--card))] shadow-[0_10px_24px_-16px_rgba(59,42,20,0.6)] ${across ? 'col-span-2' : (id === 'homes-featured' && position === 0) || (id === 'arrival' && file === 'courtyard-site-plan') ? 'col-span-2 sm:col-span-1' : ''}`}>
               <RiverknollRenderLink href={`${imagePath}.webp`} group={stop.renders.map(render => `${renderImageStem(render.file)}.webp`)}>
                 <Image
-                  src={`${imagePath}-small.webp`}
+                  src={`${imagePath}${across ? '' : '-small'}.webp`}
                   unoptimized
                   alt={alt}
                   width={768}

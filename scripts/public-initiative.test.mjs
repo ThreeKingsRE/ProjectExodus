@@ -114,12 +114,14 @@ test('every picture in the Riverknoll tour is on the site, with the small backdr
   const source = readFileSync('components/projects/RiverknollWalkthrough.tsx', 'utf8')
   const scenes = source.slice(source.indexOf('const scenes: Scene[]'), source.indexOf('const stretch ='))
   const pictures = [...scenes.matchAll(/src: img\('([^']+)'\)/g)].map(match => match[1])
-  assert.equal(pictures.length, 22)
+  assert.equal(pictures.length, 20)
   assert.equal(new Set(pictures).size, pictures.length)
   for (const name of pictures) {
     assert.ok(existsSync(`public/images/riverknoll-renewal/${name}.webp`), name)
     assert.ok(existsSync(`public/images/riverknoll-renewal/bg/${name}.jpg`), `${name} backdrop`)
   }
+  // FoodShare West has its own pictures in section 4 of the story, so the tour leaves it out.
+  assert.ok(!pictures.some(name => name.startsWith('foodshare')))
   // Each opposite view comes right after the room it looks back at.
   pictures.forEach((name, i) => { if (name.includes('-opposite-')) assert.ok(pictures[i - 1].startsWith(name.split('-opposite-')[0]), name) })
 })

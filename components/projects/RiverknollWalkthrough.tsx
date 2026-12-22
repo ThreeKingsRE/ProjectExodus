@@ -36,6 +36,7 @@ type Scene = {
   turn?: boolean
 }
 
+// Homes and site only: FoodShare West has its own pictures in section 4 of the story (Stef, Dec 22).
 const scenes: Scene[] = [
   {
     src: img('courtyard-site-plan-tour-20261214'),
@@ -226,25 +227,6 @@ const scenes: Scene[] = [
     accent: 'its own home.',
     note: 'The same flats unfurnished, the way they are handed over.',
     focus: [50, 50],
-  },
-  {
-    src: img('foodshare-community-kitchen-tour-detail-20261214'),
-    alt: 'FoodShare West interior with grocery shelves, a shared table, and a kitchen with a sink, dishwasher, stove, and prep counter',
-    chapter: 'FoodShare West',
-    lead: 'The pantry',
-    accent: 'that stays.',
-    note: 'FoodShare West keeps serving the community, with a pantry and a community kitchen.',
-    focus: [50, 55],
-  },
-  {
-    src: img('foodshare-community-kitchen-opposite-20261222'),
-    alt: 'FoodShare West seen from the kitchen, with a shared table by the windows, full pantry shelves and glass doors open to campus',
-    chapter: 'FoodShare West, looking back',
-    lead: 'Doors open',
-    accent: 'to campus.',
-    note: 'From the kitchen: the shared table, the shelves and the way out to the green.',
-    focus: [50, 50],
-    turn: true,
   },
 ]
 
