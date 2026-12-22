@@ -2,7 +2,7 @@
 // and My Career (a client page) can both use them.
 
 import Link from 'next/link'
-import { BadgeCheck, BookOpen, Briefcase, Camera, CalendarDays, Compass, Fish, GraduationCap, Hammer, HandHeart, Home, ImagePlus, Lightbulb, MessagesSquare, Newspaper, Plus, Printer, ShieldCheck, Sparkles, Sprout, UserPlus, Users } from 'lucide-react'
+import { BadgeCheck, BookOpen, Briefcase, Camera, CalendarDays, Compass, Fish, GraduationCap, Hammer, HandHeart, Home,  MessagesSquare, Newspaper, Plus, Printer, ShieldCheck, Sparkles, Sprout, UserPlus } from 'lucide-react'
 import { Logo } from './ProfileHeader'
 import { Avatar, type Person, type WorkPost } from './WorkCard'
 import { FeedPost } from './FeedPost'
@@ -13,12 +13,6 @@ const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/
 import type { RailViewer } from '@/lib/career/server'
 
 
-// ", Sam" for the composer; nothing when the name starts with a title like "Mr."
-function greetName(name: string | null | undefined) {
-  const first = (name ?? '').trim().split(/\s+/)[0] ?? ''
-  if (!first || first.endsWith('.') || /^(mr|mrs|ms|mx|dr|miss|sir)$/i.test(first)) return ''
-  return `, ${first}`
-}
 
 export const JOIN = '/auth/signup?callbackUrl=%2Fmy%2Fcareer'
 export const SIGN_IN = '/auth/signin?callbackUrl=%2Fcareer'
@@ -93,18 +87,6 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
   const latest = recent.filter((p) => p.photos[0]).slice(0, 4)
   return (
     <>
-      <nav className="cg-panel cg-panel-sm p-2" aria-label="Explore Projxodus">
-        <p className={`${label} px-1.5 pb-1 pt-1`}>Explore Projxodus</p>
-        <ul className="grid grid-cols-2 gap-1">
-          {EXPLORE.map((e) => (
-            <li key={e.href}>
-              <Link href={e.href} prefetch={false} className="cg-tint flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-xs font-bold" style={{ '--c': e.color } as React.CSSProperties}>
-                <e.icon className="h-4 w-4 shrink-0" style={{ color: e.color }} aria-hidden /> <span className="min-w-0 leading-tight">{e.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
       {tags.length > 0 && (
         <section className="cg-panel cg-panel-sm space-y-2 p-3">
           <p className={label}>Browse by trade</p>
@@ -131,10 +113,6 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
           </ul>
         </section>
       )}
-      <section className="cg-panel cg-panel-sm flex gap-2.5 p-3 text-xs">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden />
-        <p><strong>Tip:</strong> ask your boss or client to vouch for a post. A “Vouched by” seal shows once they confirm by email, and they don’t need an account.</p>
-      </section>
     </>
   )
 }
@@ -243,24 +221,13 @@ export function StoriesRow({ me, people }: { me: Person | null; people: Person[]
   )
 }
 
-/** Facebook-style box to start a post */
+/** One big button to post a job: quick to hit with gloves on, mid-shift */
 export function Composer({ me }: { me: Person }) {
-  const go = '/my/career?post=1'
-  const btn = 'cg-act-wide flex flex-1 items-center justify-center gap-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)] sm:text-sm'
+  void me
   return (
-    <section className="cg-panel space-y-2.5 p-3">
-      <div className="flex items-center gap-2.5">
-        <Avatar p={me} size={40} />
-        <Link href={go} prefetch={false} className="cg-pill flex min-h-11 flex-1 items-center rounded-full px-4 text-sm text-[var(--muted-foreground)]">
-          What job did you finish{greetName(me.name)}?
-        </Link>
-      </div>
-      <div className="flex border-t border-[var(--cg-ln)] pt-2">
-        <Link href={go} prefetch={false} className={btn}><ImagePlus className="h-5 w-5 text-emerald-500" aria-hidden /> Photos</Link>
-        <Link href={go} prefetch={false} className={btn}><Users className="h-5 w-5 text-sky-500" aria-hidden /> Tag crew</Link>
-        <Link href={go} prefetch={false} className={btn}><BadgeCheck className="h-5 w-5 text-amber-500" aria-hidden /> Get vouched</Link>
-      </div>
-    </section>
+    <Link href="/my/career?post=1" prefetch={false} className="cg-btn cg-go w-full !min-h-14 !text-base">
+      <Camera className="h-5 w-5" aria-hidden /> Post a job
+    </Link>
   )
 }
 

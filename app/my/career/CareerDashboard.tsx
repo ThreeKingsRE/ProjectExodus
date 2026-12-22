@@ -13,7 +13,7 @@ import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MAX_BUSINESSES } from '@/lib/career/business'
 import { CareerShell } from '@/components/career/CareerShell'
-import { ExploreChips, ExploreRail, FeedList, TradeChips, YouCard } from '@/components/career/CareerRails'
+import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
@@ -283,7 +283,7 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
         {view === 'feed' && !form ? (
           feed === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
-            : <FeedList posts={feed} signedIn breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
+            : <FeedList posts={feed} signedIn breaks={[]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
         ) : (<>
         {!form && (headerPerson && headerProfile
           ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts} owner

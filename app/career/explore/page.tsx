@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { auth } from '@/auth'
 import { loadPublicRecent, loadRailViewer } from '@/lib/career/server'
 import { CareerShell } from '@/components/career/CareerShell'
-import { ExploreChips, ExploreRail, YouCard } from '@/components/career/CareerRails'
+import { ExploreRail, YouCard } from '@/components/career/CareerRails'
 import { Avatar } from '@/components/career/WorkCard'
 import TagGrid from '../tag/[tag]/TagGrid'
 import { surveyPreviewOpen } from '@/lib/survey-preview'
@@ -47,7 +47,6 @@ export default async function CareerExplorePage() {
           </ul>
         </section>
       )}
-      <ExploreChips />
     </CareerShell>
   )
 }

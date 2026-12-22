@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { auth } from '@/auth'
 import { loadMembersRecent, loadPublicRecent, loadRailViewer } from '@/lib/career/server'
 import { CareerShell } from '@/components/career/CareerShell'
-import { Composer, EmptyFeed, ExploreChips, ExploreRail, FeedList, JoinHero, PeopleRail, StoriesRow, TradeChips, YouCard, postersOf } from '@/components/career/CareerRails'
+import { Composer, EmptyFeed, ExploreRail, FeedList, JoinHero, PeopleRail, YouCard, postersOf } from '@/components/career/CareerRails'
 import { surveyPreviewOpen } from '@/lib/survey-preview'
 import { SAMPLE_POSTS } from '@/lib/career/sample-posts'
 import '@/components/career/career-glass.css'
@@ -33,9 +33,8 @@ export default async function CareerFeedPage() {
       right={<><PeopleRail people={people} /><ExploreRail recent={recent} hideLatest /></>}>
       {sample && <p className="cg-panel cg-panel-sm px-4 py-2.5 text-center text-xs font-semibold">Test link: these are made-up sample posts so you can see the design. The live site shows real posts.</p>}
       {!me && <JoinHero />}
-      <StoriesRow me={me} people={people} />
       {me && <Composer me={me} />}
-      <FeedList posts={posts} signedIn={!!me} breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]}
+      <FeedList posts={posts} signedIn={!!me} breaks={[]}
         empty={<EmptyFeed signedIn={!!me} />} />
     </CareerShell>
   )

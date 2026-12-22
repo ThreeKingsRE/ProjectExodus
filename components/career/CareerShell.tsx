@@ -88,7 +88,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
   /** Loading frame: who is signed in isn't known yet */
   pending?: boolean
 }) {
-  const [drawer, setDrawer] = useState(false)
+  const [drawer, setDrawer] = useState<false | 'left' | 'right'>(false)
   const pathname = usePathname() ?? ''
   const router = useRouter()
   // Fetch a careers page ahead, whole, so tapping it opens at once. Only on a sign
@@ -202,7 +202,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
     <div className="cg cg-app">
       {/* phone: slim glass top bar */}
       <div className="cg-topbar sticky top-[var(--cg-head,0px)] z-40 grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 md:hidden">
-        <button type="button" onClick={() => setDrawer(true)} className="no-min-size grid h-10 w-10 shrink-0 place-items-center justify-self-start rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
+        <button type="button" onClick={() => setDrawer('left')} className="no-min-size grid h-10 w-10 shrink-0 place-items-center justify-self-start rounded-full" aria-label={`Open ${leftLabel.toLowerCase()}`}>
           {me ? <Avatar p={me} size={34} /> : pending ? <span className="cg-skel h-[34px] w-[34px] rounded-full" /> : <span className="cg-orb h-9 w-9"><Menu className="h-4 w-4" aria-hidden /></span>}
         </button>
         <p className="min-w-0 max-w-[55vw] truncate text-center text-base font-black">{title}</p>
@@ -274,7 +274,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
               <li key={t.id}>
                 {t.href
                   ? <Link href={t.href} prefetch={false} {...intent(t.href)} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
-                  : <button type="button" onClick={() => setDrawer(true)} className={cls}>{inner}</button>}
+                  : <button type="button" onClick={() => setDrawer('right')} className={cls}>{inner}</button>}
               </li>
             )
           })}
@@ -286,7 +286,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
       {drawer && createPortal(
         <div className="cg cg-portal fixed inset-0 z-[300] md:hidden" role="dialog" aria-modal="true" aria-label={leftLabel}>
           <button type="button" className="cg-scrim absolute inset-0" aria-label="Close" onClick={() => setDrawer(false)} />
-          <div className="cg-float cg-drawer absolute inset-y-0 left-0 w-[86vw] max-w-sm overflow-y-auto rounded-none rounded-r-3xl p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <div className={`cg-float cg-drawer ${drawer === 'right' ? 'cg-drawer-r right-0' : 'left-0'} absolute inset-y-0 w-[86vw] max-w-sm overflow-y-auto rounded-none p-3 pt-[max(0.75rem,env(safe-area-inset-top))]`}>
             <div className="mb-2 flex items-center justify-between">
               <p className="px-1 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{leftLabel}</p>
               <button type="button" onClick={() => setDrawer(false)} className="cg-roundbtn no-min-size grid h-9 w-9 shrink-0 place-items-center" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>

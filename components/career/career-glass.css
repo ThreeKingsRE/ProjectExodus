@@ -292,3 +292,69 @@ html:has(.cg-app) { font-size: 77%; }
   .cg .text-\[10px\] { font-size: 11px; }
   .cg .text-\[11px\] { font-size: 12px; }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Work look (Dec 22): plain, solid and fast to use mid-shift. Function first:
+   solid panels, square-ish corners, strong text, one accent colour (the site's
+   own), no glow, no glass, no rainbow. Overrides the softer look above.
+   ───────────────────────────────────────────────────────────────────────────── */
+.cg { background: var(--background); --cg-ln: color-mix(in srgb, var(--foreground) 18%, transparent); }
+.cg::before { display: none; }
+.cg .cg-panel, .cg .cg-card {
+  background: var(--card); border: 1px solid var(--cg-ln); border-radius: 10px; box-shadow: none;
+}
+.cg .cg-panel-sm { border-radius: 8px; }
+.cg .cg-float {
+  background: var(--card); border: 1px solid var(--cg-ln); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+.cg .cg-btn {
+  border-radius: 8px; font-weight: 800; box-shadow: none;
+  background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+}
+.cg .cg-btn:hover { background: color-mix(in srgb, var(--foreground) 13%, var(--card)); }
+.cg .cg-go, .cg .cg-go:hover {
+  background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: none;
+}
+.cg .cg-go:hover { filter: brightness(1.08); }
+.cg .cg-tint, .cg .cg-tint:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--card)); border: 1px solid var(--cg-ln);
+  box-shadow: none; border-radius: 8px;
+}
+.cg .cg-tint[aria-pressed='true'], .cg .cg-tint.on {
+  background: color-mix(in srgb, var(--primary) 22%, var(--card)); border-color: var(--primary); box-shadow: none;
+}
+.cg .cg-orb { background: var(--c, var(--primary)); box-shadow: none; border-radius: 8px; }
+.cg .cg-av { background: var(--primary); box-shadow: none; }
+.cg .cg-input { border-radius: 8px; background: var(--background); box-shadow: none; }
+.cg .cg-seg, .cg .cg-seg > * { border-radius: 8px; }
+.cg .cg-seg > [aria-current='page'], .cg .cg-seg > [aria-pressed='true'] {
+  background: var(--foreground); color: var(--background); box-shadow: none;
+}
+.cg .cg-tile { border-radius: 6px; box-shadow: none; }
+.cg .cg-tile::after { display: none; }
+.cg .cg-post { border-radius: 10px; }
+.cg .cg-ring { background: none; padding: 0; }
+.cg .cg-ring > * { box-shadow: none; }
+.cg .cg-status { background: color-mix(in srgb, var(--primary) 70%, #000); }
+.cg .cg-roundbtn { border-radius: 8px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .55); }
+.cg .cg-topbar .cg-roundbtn, .cg.cg-portal .cg-roundbtn { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); }
+/* bars and menus: solid, no blur (also lighter for the phone) */
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar, .cg .cg-drawer, .cg-portal .cg-float {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar { background: var(--card); box-shadow: none; }
+.cg .cg-desktab { border-radius: 0; }
+.cg .cg-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* the menu slides in from the side it was opened on */
+.cg .cg-drawer { border-radius: 0; }
+@keyframes cg-drawer-in-r { from { transform: translateX(104%); } to { transform: none; } }
+.cg .cg-drawer.cg-drawer-r { animation-name: cg-drawer-in-r; }
+/* visitors' welcome: plain card, accent stripe */
+.cg .cg-join { background: var(--card); color: var(--foreground); border: 1px solid var(--cg-ln); border-left: 4px solid var(--primary); }
+.cg .cg-join :is(h1, p, li) { color: var(--foreground); }
+.cg .cg-join .cg-join-go { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.cg .cg-join .cg-join-alt { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); color: var(--foreground); border-color: var(--cg-ln); }
+/* shortcut lists: plain icons, no rainbow */
+.cg nav[aria-label='Shortcuts'] svg, .cg [aria-label='Explore Projxodus'] svg { color: var(--muted-foreground) !important; }
+.cg nav[aria-label='Shortcuts'] :is(span, a) { --c: var(--foreground); }
