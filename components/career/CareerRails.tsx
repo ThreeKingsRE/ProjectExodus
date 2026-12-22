@@ -269,7 +269,7 @@ export function JoinHero() {
   return (
     <section className="cg-panel cg-join overflow-hidden p-5 text-center sm:p-6">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Projxodus Careers</p>
-      <h1 className="mx-auto mt-1 max-w-md text-2xl font-black leading-tight sm:text-3xl">Real work, shown by the people who did it.</h1>
+      <h1 className="mx-auto mt-1 max-w-md text-balance text-2xl font-black leading-tight sm:text-3xl">Real work, shown by the people who did it.</h1>
       <ul className="mx-auto mt-3 w-fit max-w-full space-y-1.5 text-left text-sm">
         <li className="flex items-center gap-2"><Camera className="h-4 w-4 shrink-0" aria-hidden /> Snap a job you’re proud of and add a caption</li>
         <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Your boss or client vouches for it by email</li>
