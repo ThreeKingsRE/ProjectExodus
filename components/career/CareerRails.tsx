@@ -216,14 +216,14 @@ export function StoriesRow({ me, people }: { me: Person | null; people: Person[]
                 : <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-dashed border-[var(--cg-ln)]"><UserPlus className="h-6 w-6 text-[var(--muted-foreground)]" aria-hidden /></span>}
               {me && <span className="absolute bottom-0.5 right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--card)] bg-[var(--primary)] text-[var(--primary-foreground)]"><Plus className="h-3 w-3" strokeWidth={3} aria-hidden /></span>}
             </span>
-            <span className="w-full truncate text-[11px] font-semibold">{me ? 'Your work' : 'Join'}</span>
+            <span className="w-full truncate text-[11px] font-semibold text-[var(--foreground)]">{me ? 'Your work' : 'Join'}</span>
           </Link>
         </li>
         {people.map((p) => (
           <li key={p.id} className="shrink-0">
             <Link href={personHref(p)} prefetch={false} className="no-min-size flex w-[68px] flex-col items-center gap-1 text-center">
               <span className="cg-ring cg-ring-lg"><Avatar p={p} size={56} /></span>
-              <span className="w-full truncate text-[11px]">{p.name.split(' ')[0]}</span>
+              <span className="w-full truncate text-[11px] text-[var(--foreground)]">{p.name}</span>
             </Link>
           </li>
         ))}

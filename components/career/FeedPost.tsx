@@ -56,7 +56,7 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
           <Link href={href} prefetch={false} className="cg-ring no-min-size shrink-0" aria-label={who.name}><Avatar p={who} size={36} /></Link>
         ) : <span className="cg-ring shrink-0"><span className="block h-9 w-9 rounded-full bg-[var(--muted)]" /></span>}
         <div className="min-w-0 flex-1 leading-tight">
-          {who ? <Link href={href} prefetch={false} className="no-min-size block truncate text-sm font-bold">{who.name}</Link> : <p className="text-sm font-bold">Projxodus member</p>}
+          {who ? <Link href={href} prefetch={false} className="no-min-size block truncate text-sm font-bold text-[var(--foreground)]">{who.name}</Link> : <p className="text-sm font-bold">Projxodus member</p>}
           {sub && <p className="truncate text-xs text-[var(--muted-foreground)]">{sub}</p>}
         </div>
         {post.seals.length > 0 && (
@@ -74,7 +74,7 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
             {post.photos.map((ph, i) => (
               <figure key={ph.url} className="relative aspect-[4/5] w-full shrink-0 snap-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={ph.url} alt={`Photo ${i + 1} of ${post.photos.length}${post.title ? `: ${post.title}` : ''}`} loading="lazy" className="h-full w-full object-cover" />
+                <img src={ph.url} alt={`Photo ${i + 1} of ${post.photos.length}${post.title ? `: ${post.title}` : ''}`} loading="lazy" className="h-full w-full object-cover" style={{ width: '100%', height: '100%' }} />
                 {ph.label && <span className="absolute left-2.5 top-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">{ph.label}</span>}
               </figure>
             ))}
@@ -105,7 +105,7 @@ export function FeedPost({ post, signedIn }: { post: WorkPost; signedIn: boolean
         {post.photos.length > 0 && post.title && <p className="font-bold">{post.title}</p>}
         {caption && (
           <p className={`whitespace-pre-line leading-relaxed ${long && !open ? 'line-clamp-3' : ''}`}>
-            {who && <Link href={href} prefetch={false} className="mr-1.5 font-bold">{who.name}</Link>}
+            {who && <Link href={href} prefetch={false} className="mr-1.5 font-bold text-[var(--foreground)]">{who.name}</Link>}
             <Caption text={caption} />
           </p>
         )}

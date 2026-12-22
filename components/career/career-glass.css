@@ -237,7 +237,8 @@ body:has(.cg-portal) .sage-fab { display: none; }
 .cg .cg-status { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 90%, #000) 0%, color-mix(in srgb, var(--primary) 55%, #8b5cf6) 100%); }
 /* visitors' welcome card */
 .cg .cg-join { color: #fff; border: 0;
-  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--primary) 92%, #fff) 0%, var(--primary) 45%, color-mix(in srgb, var(--primary) 60%, #4c1d95) 100%); }
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--primary) 70%, #1e1b4b) 0%, color-mix(in srgb, var(--primary) 45%, #1e1b4b) 50%, color-mix(in srgb, var(--primary) 25%, #4c1d95) 100%); }
+.cg .cg-join :is(h1, p, li) { color: #fff; }
 .cg .cg-join .cg-join-go { background: #fff; color: #111; border-color: transparent; }
 .cg .cg-join .cg-join-alt { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .35); }
 /* tablet and desktop tab strip under the site header */
@@ -247,3 +248,7 @@ body:has(.cg-portal) .sage-fab { display: none; }
 .cg .cg-desktab { color: var(--muted-foreground); border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; transition: background .12s, color .12s; }
 .cg .cg-desktab:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--foreground); }
 .cg .cg-desktab.on { color: var(--primary); border-bottom-color: var(--primary); }
+/* The site hides sideways overflow on html and body, which turns body into its own
+   scroll box and stops anything sticky from sticking. "clip" hides the overflow the
+   same way without that, so the phone bar and the side columns stay put here. */
+html:has(.cg-app), body:has(.cg-app) { overflow-x: clip; }
