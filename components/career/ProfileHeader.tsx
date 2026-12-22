@@ -8,10 +8,18 @@ import Link from 'next/link'
 import { BadgeCheck, Check, Facebook, Github, Globe, Instagram, Link2, Linkedin, MapPin, Printer, QrCode, Star, Twitter, X, Youtube } from 'lucide-react'
 import { linkName, platformLabel, type CareerLink } from '@/lib/career/links'
 import { Avatar, personHref, type Person } from './WorkCard'
+import { ArchetypeChip } from './ArchetypeChip'
+import { WorkResult } from './WorkResult'
+import { COMMANDMENTS, type CommandmentSlug } from '@/lib/commandments'
+import type { WorkSurveyResult } from '@/lib/career/work-survey'
 
 export interface CareerProfileView {
   handle: string; headline: string | null; trades: string[]; serviceArea: string | null
   about?: string | null; links?: CareerLink[]; kind?: 'worker' | 'business'
+  /** Projxodus archetype from the archetype survey (workers only) */
+  archetype?: CommandmentSlug | null
+  /** Self-reported work survey result (workers only) */
+  work?: WorkSurveyResult | null
 }
 
 const ICONS: Record<string, typeof Globe> = { instagram: Instagram, facebook: Facebook, youtube: Youtube, linkedin: Linkedin, github: Github, x: Twitter, google: Star, yelp: Star, website: Globe }
@@ -76,22 +84,28 @@ export function ShareButtons({ handle }: { handle: string }) {
   )
 }
 
-export function ProfileHeader({ person, profile, counts, actions, related = [] }: {
+export function ProfileHeader({ person, profile, counts, actions, related = [], owner = false }: {
   person: Person
   profile: CareerProfileView
   counts: { posts: number; tagged: number; vouched: number }
   actions?: React.ReactNode
   /** Business pages a worker runs */
   related?: Person[]
+  /** Their own view: links to the surveys */
+  owner?: boolean
 }) {
   const business = profile.kind === 'business'
+  const arch = !business && profile.archetype ? COMMANDMENTS[profile.archetype] : null
   return (
-    <header className="cg-panel space-y-3 p-4 sm:p-5">
+    <>
+    <header className="cg-panel space-y-3 p-4 sm:p-5"
+      style={arch ? { '--cg-go': arch.colors.from, borderColor: `color-mix(in srgb, ${arch.colors.from} 45%, transparent)`, boxShadow: `inset 0 1px 0 var(--cg-hi), 0 18px 40px -16px rgba(0,0,0,.35), 0 0 34px -14px ${arch.colors.from}` } as React.CSSProperties : undefined}>
       <div className="flex items-center gap-4 sm:gap-6">
         <Logo p={person} size={72} business={business} />
         <div className="min-w-0 flex-1">
           <h1 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.75rem)', lineHeight: 1.15 }} className="truncate font-black">{person.name}</h1>
           <p className="text-xs text-[var(--muted-foreground)]">@{profile.handle}</p>
+          {arch && profile.archetype && <div className="mt-1"><ArchetypeChip slug={profile.archetype} href={owner ? '/my/archetype' : undefined} /></div>}
           <dl className="mt-1.5 flex gap-4 text-xs sm:text-sm">
             <div><dt className="sr-only">Posts</dt><dd><strong>{counts.posts}</strong> posts</dd></div>
             {!business && <div><dt className="sr-only">Tagged in</dt><dd><strong>{counts.tagged}</strong> tagged</dd></div>}
@@ -118,8 +132,16 @@ export function ProfileHeader({ person, profile, counts, actions, related = [] }
           ))}
         </p>
       )}
+      {owner && !business && (!profile.archetype || !profile.work) && (
+        <p className="flex flex-wrap gap-1.5 text-xs">
+          {!profile.archetype && <Link href="/my/archetype" prefetch={false} className="cg-btn cg-btn-sm">Find your archetype</Link>}
+          {!profile.work && <Link href="/my/career/work-survey" prefetch={false} className="cg-btn cg-btn-sm">Take the work survey</Link>}
+        </p>
+      )}
       <div className="flex flex-wrap gap-1.5">{actions}<ShareButtons handle={profile.handle} /></div>
     </header>
+    {!business && profile.work && <WorkResult result={profile.work} retakeHref={owner ? '/my/career/work-survey' : undefined} />}
+    </>
   )
 }
 

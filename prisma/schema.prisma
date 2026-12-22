@@ -4153,6 +4153,8 @@ model CareerProfile {
   about       String?  @db.Text
   /// [{ platform, url }] — see lib/career/links.ts
   links       Json     @default("[]")
+  /// Self-reported work survey: { answers: number[12], takenAt } — see lib/career/work-survey.ts
+  workSurvey  Json?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
