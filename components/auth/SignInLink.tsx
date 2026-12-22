@@ -11,13 +11,14 @@ export function signInHref(callbackUrl?: string) {
   return callbackUrl ? `/auth/signin?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/auth/signin'
 }
 
-export function SignInLink({ callbackUrl, className, style, children, onNavigate }: {
+export function SignInLink({ callbackUrl, className, style, children, onNavigate, title }: {
   /** Where to come back to after signing in; defaults to the current page */
   callbackUrl?: string
   className?: string
   style?: CSSProperties
   children: ReactNode
   onNavigate?: () => void
+  title?: string
 }) {
   const router = useRouter()
   const go = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -27,5 +28,5 @@ export function SignInLink({ callbackUrl, className, style, children, onNavigate
     onNavigate?.()
     router.push(signInHref(callbackUrl ?? `${window.location.pathname}${window.location.search}`))
   }
-  return <a href="/auth/signin" rel="nofollow" onClick={go} className={className} style={style}>{children}</a>
+  return <a href="/auth/signin" rel="nofollow" onClick={go} className={className} style={style} title={title}>{children}</a>
 }

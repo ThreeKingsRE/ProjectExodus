@@ -4,9 +4,10 @@ import { redirect } from 'next/navigation'
 import { getPublicProject } from '@/lib/projects/get-public-project'
 import { getPreviewItems, isPublicSlug } from '@/lib/projects/public-previews'
 import { PublicInitiativeOverview } from '@/components/projects/PublicInitiativeOverview'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 import ProjectWorkspace from './ProjectWorkspace'
 
-type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ preview?: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ preview?: string; view?: string; tab?: string; section?: string; edit?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
@@ -39,6 +40,14 @@ export default async function ProjectPage({ params, searchParams }: Props) {
       </div>
       {publicView && <PublicInitiativeOverview project={publicView} previews={await getPreviewItems(slug)} />}
     </>
+  }
+  // Riverknoll Renewal (Stef, Dec 22): signed-in people see the same story page as everyone, with the
+  // workspace one tap away. Links into the workspace (?view=workspace, ?tab=, ?section=, ?edit=) open it.
+  const query: { view?: string; tab?: string; section?: string; edit?: string } = (await searchParams) ?? {}
+  const wantsWorkspace = query.view === 'workspace' || !!query.tab || !!query.section || !!query.edit
+  if (session?.user?.id && showNewRiverknoll(slug) && !wantsWorkspace) {
+    const project = await getPublicProject(slug)
+    if (project) return <PublicInitiativeOverview project={project} previews={await getPreviewItems(slug)} signedIn />
   }
   if (session?.user?.id) {
     // Signed-in visitors see the same public previews as everyone else; team files stay in the Workspace.

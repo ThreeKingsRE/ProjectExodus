@@ -88,3 +88,71 @@ test('knowing an unlisted project ID does not let a new person join', async () =
   await assert.rejects(participate(db, 'user', 'project', 'follow'), error => error.status === 403)
   assert.equal(db.state().creates, 0)
 })
+
+test('a story timeline reads "- name | value" lines as rows under the part above them', async () => {
+  const timelineModule = await import('../lib/projects/story-timeline.ts')
+  const { parseTimeline } = timelineModule.default || timelineModule
+  const [card] = parseTimeline(`:::timeline
+Card: What RIT’s housing page says
+Read: December 21, on RIT Housing’s Riverknoll page
+Status: Published
+What RIT charges: Per person, for the 2026–27 year.
+- 1 bedroom apartment | $15,776
+- 2 bedroom townhouse | $6,532 double, $7,164 single
+Rates went up from the year before.
+What the page does not say: How many beds Riverknoll has.
+:::`)
+  assert.deepEqual(card.dates, [{ label: 'Read', value: 'December 21, on RIT Housing’s Riverknoll page' }])
+  assert.equal(card.parts.length, 2)
+  assert.deepEqual(card.parts[0].rows, [{ name: '1 bedroom apartment', value: '$15,776' }, { name: '2 bedroom townhouse', value: '$6,532 double, $7,164 single' }])
+  assert.equal(card.parts[0].text, 'Per person, for the 2026–27 year.\nRates went up from the year before.')
+  assert.equal(card.parts[1].rows, undefined)
+})
+
+test('every picture in the Riverknoll tour is on the site, with the small backdrop behind it', async () => {
+  const { existsSync } = await import('node:fs')
+  const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
+  const { scenes } = scenesModule.default || scenesModule
+  const pictures = scenes.map(scene => scene.src.split('/').pop().replace('.webp', ''))
+  assert.equal(pictures.length, 20)
+  assert.equal(new Set(pictures).size, pictures.length)
+  for (const name of pictures) {
+    assert.ok(existsSync(`public/images/riverknoll-renewal/${name}.webp`), name)
+    assert.ok(existsSync(`public/images/riverknoll-renewal/bg/${name}.jpg`), `${name} backdrop`)
+  }
+  // FoodShare West has its own pictures in section 4 of the story, so the tour leaves it out.
+  assert.ok(!pictures.some(name => name.startsWith('foodshare')))
+  // Each opposite view comes right after the room it looks back at.
+  pictures.forEach((name, i) => { if (name.includes('-opposite-')) assert.ok(pictures[i - 1].startsWith(name.split('-opposite-')[0]), name) })
+})
+
+test('the new Riverknoll page never shows for another initiative', async () => {
+  const release = await import('../lib/projects/riverknoll-release.ts')
+  const { showNewRiverknoll } = release.default || release
+  const before = process.env.VERCEL_ENV
+  for (const place of ['production', 'preview']) { process.env.VERCEL_ENV = place; assert.equal(showNewRiverknoll('riverknoll-renewal'), true, place) }
+  assert.equal(showNewRiverknoll('a-user-initiative'), false)
+  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
+})
+
+test('the Riverknoll slideshow is the campus tour, in the same order', async () => {
+  const { existsSync } = await import('node:fs')
+  const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
+  const { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
+  const { scenes } = scenesModule.default || scenesModule
+  const tour = scenes.map(scene => scene.src)
+  const cover = initiativeCoverImage('riverknoll-renewal', 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij')
+  assert.deepEqual(riverknollGallerySlides(cover).map(slide => slide.src), tour)
+  // The six opposite views are marked as turns, so each swings around from its own room, as in the tour.
+  const slides = riverknollGallerySlides(cover)
+  assert.equal(slides.filter(slide => slide.turn).length, 6)
+  slides.forEach((slide, i) => { assert.equal(Boolean(slide.turn), slide.src.includes('-opposite-')); if (slide.turn) assert.ok(slides[i - 1].src.startsWith(slide.src.split('-opposite-')[0])) })
+  // An organizer's own cover, uploaded later, leads and the tour follows.
+  assert.deepEqual(riverknollGallerySlides('/uploads/new-cover.webp').map(slide => slide.src), ['/uploads/new-cover.webp', ...tour])
+  // Section 4's FoodShare pictures open as their own group: the entrance, the kitchen, then the view back.
+  const foodshare = riverknollGroupSlides().map(slide => slide.src).filter(src => src.includes('foodshare'))
+  assert.equal(foodshare.length, 3)
+  assert.match(foodshare[2], /kitchen-opposite/)
+  for (const src of foodshare) assert.ok(existsSync(`public${src}`), src)
+})

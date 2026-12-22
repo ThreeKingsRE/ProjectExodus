@@ -22,6 +22,7 @@ export const config = {
     // are public and check the session in the page, so the proxy only added a call.
     '/community/((?!(?:projects|discussions)/?$).+)',
     '/fishbowl/:path+',   // Private personal tank; /fishbowl itself is public
+    '/initiatives/:path+', // Initiative pages at their new address (same rules as /community/projects/...)
     '/api/projects/:path*', // Protect underlying community data as well as pages
     '/api/social/:path*',
     '/api/users/:path*',

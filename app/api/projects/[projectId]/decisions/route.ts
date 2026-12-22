@@ -21,6 +21,8 @@ export async function GET(_request: NextRequest, { params }: Ctx) {
       where: { projectId, ...(team ? {} : { isPublic: true }) },
       orderBy: { decidedAt: 'desc' },
       take: 50,
+      // Only what the list shows: no internal user IDs
+      select: { id: true, title: true, outcome: true, rationale: true, status: true, isPublic: true, decidedAt: true },
     })
     return NextResponse.json({ success: true, data: { decisions: rows, canManage: canManageInvolvement(ctx.access) } }, { headers: { 'Cache-Control': 'no-store' } })
   } catch (error) {

@@ -69,7 +69,7 @@ import { QuickTips } from '@/components/projects/QuickTips'
 import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
-import { initiativeCoverImage, riverknollGallerySlides } from '@/components/projects/RiverknollConceptRenders'
+import { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -528,7 +528,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   const cancelEditing = () => {
     setIsEditing(false)
     // Remove edit param from URL
-    router.replace(`/community/projects/${slug}`)
+    router.replace(`/community/projects/${slug}?view=workspace`)
   }
 
   const saveChanges = async () => {
@@ -568,7 +568,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
           layoutConfig: data.data.layoutConfig,
         }))
         setIsEditing(false)
-        router.replace(`/community/projects/${slug}`)
+        router.replace(`/community/projects/${slug}?view=workspace`)
       } else {
         alert(data.error || 'Failed to save changes')
       }
@@ -1982,6 +1982,6 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   )
 
   return riverknollSlides.length ? (
-    <RiverknollGalleryViewer slides={riverknollSlides}>{workspace}</RiverknollGalleryViewer>
+    <RiverknollGalleryViewer slides={riverknollSlides} groupSlides={riverknollGroupSlides()}>{workspace}</RiverknollGalleryViewer>
   ) : workspace
 }
