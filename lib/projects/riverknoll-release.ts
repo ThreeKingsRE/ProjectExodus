@@ -2,12 +2,10 @@
  * The one switch for the new Riverknoll Renewal page: the campus tour, the conversations, the survey
  * results, the detail pages and the page layout around them.
  *
- * false: only preview builds and local dev show it, and the live site keeps the page it has.
- * true: the live site shows it too. Flip it only after Stef has seen a last preview and said yes, and
- * save the new story, mission and goal to the live initiative at the same time (they are already saved in
- * the preview copy of the database), because the page's section 6 links to the detail pages.
+ * On since December 22, 2026, when Stef approved the preview. Setting it to false brings back the page
+ * layout from before; the story, mission and goal are saved with the initiative, so they stay as they are.
  */
-const LIVE: boolean = false
+const LIVE: boolean = true
 
 export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal') {
   if (slug !== 'riverknoll-renewal') return false

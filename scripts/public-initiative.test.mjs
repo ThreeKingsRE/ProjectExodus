@@ -130,8 +130,7 @@ test('the new Riverknoll page never shows for another initiative', async () => {
   const release = await import('../lib/projects/riverknoll-release.ts')
   const { showNewRiverknoll } = release.default || release
   const before = process.env.VERCEL_ENV
-  process.env.VERCEL_ENV = 'preview'
-  assert.equal(showNewRiverknoll('riverknoll-renewal'), true)
+  for (const place of ['production', 'preview']) { process.env.VERCEL_ENV = place; assert.equal(showNewRiverknoll('riverknoll-renewal'), true, place) }
   assert.equal(showNewRiverknoll('a-user-initiative'), false)
   if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
 })
