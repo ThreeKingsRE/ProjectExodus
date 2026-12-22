@@ -11,3 +11,20 @@ export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal
   if (slug !== 'riverknoll-renewal') return false
   return LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 }
+
+/**
+ * EldersDEN in the same page layout as Riverknoll Renewal (Stef, Dec 22). Preview builds and local
+ * development only, and only for EldersDEN's own team while the initiative stays hidden. Going live is
+ * Stef's call: set EldersDEN's LIVE to true then.
+ */
+const ELDERSDEN_LIVE: boolean = false
+
+export function showNewEldersden(slug: string | undefined) {
+  if (slug !== 'eldersden') return false
+  return ELDERSDEN_LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+}
+
+/** The new page layout (hero, mission and goal, outline beside the story, folded lists), for any initiative that has it. */
+export function showNewLayout(slug: string | undefined) {
+  return showNewRiverknoll(slug) || showNewEldersden(slug)
+}

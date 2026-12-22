@@ -22,7 +22,9 @@ import { InitiativeStickyBar } from './InitiativeStickyBar'
 import { RiverknollSurveyBar } from './RiverknollSurveyBar'
 import { InitiativeOutline, type OutlineItem, type OutlineLink } from './InitiativeOutline'
 import { RIVERKNOLL_DETAIL_PAGES } from './riverknollDetailPages'
-import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { showNewLayout, showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { EldersdenHomeSketch, EldersdenHomeWalk, EldersdenKeyNumbers, eldersdenKeyNumbers } from './EldersdenHome'
+import { ELDERSDEN_DETAIL_HEADING, splitEldersdenStory } from './eldersdenDetailPages'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
@@ -69,7 +71,7 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false, s
 }
 
 /** The same saved overview works for any initiative whose creator enables public view. */
-export function PublicInitiativeOverview({ project, previews = [], signedIn = false }: { project: PublicProject; previews?: PreviewItem[]; signedIn?: boolean }) {
+export function PublicInitiativeOverview({ project, previews = [], signedIn = false, hiddenFromPublic = false }: { project: PublicProject; previews?: PreviewItem[]; signedIn?: boolean; /** The team is looking at a hidden initiative's page. */ hiddenFromPublic?: boolean }) {
   const path = `/community/projects/${encodeURIComponent(project.slug)}`
   const contact = `/messages/${project.organizer.id}`
   // Signed-in people see this page too (Riverknoll, Dec 22). Their Follow, comments and the team's
@@ -81,13 +83,19 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
   const coverImage = initiativeCoverImage(project.slug, project.coverImage)
   const riverknollSlides = project.slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
   const status = project.status.toLowerCase().replaceAll('_', ' ')
-  const { story, mission, goal } = project
-  const outline = story ? storyOutline(story) : []
+  const { mission, goal } = project
   const latest = previews.filter(item => item.current)
   const previewHref = (item: PreviewItem) => `/community/projects/${encodeURIComponent(project.slug)}/preview/${encodeURIComponent(item.id)}`
-  const hasCover = Boolean(coverImage)
   // The new Riverknoll page: tour, conversations and the layout around them. One switch decides where it shows.
-  const showWalkthrough = showNewRiverknoll(project.slug)
+  const showWalkthrough = showNewLayout(project.slug)
+  // Riverknoll's own pieces (tour, home explorer, detail pages) stay Riverknoll's; EldersDEN has its own (Dec 22).
+  const riverknoll = showNewRiverknoll(project.slug)
+  const eldersden = showWalkthrough && project.slug === 'eldersden'
+  const eldersdenStory = eldersden && project.story ? splitEldersdenStory(project.story) : null
+  const pageStory = eldersdenStory ? eldersdenStory.page : project.story
+  const story = pageStory
+  const outline = story ? storyOutline(story) : []
+  const hasCover = Boolean(coverImage) || eldersden
   const round = showWalkthrough ? 'rounded-lg' : 'rounded-full'
   const button = `inline-flex min-h-10 items-center justify-center gap-2 ${round} border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-2 text-sm font-semibold text-[var(--init-ink)]`
   const primary = `inline-flex min-h-10 items-center justify-center gap-2 ${round} bg-[var(--init-acc)] px-4 py-2 text-sm font-semibold`
@@ -102,7 +110,8 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     number: isCta(section.title) ? '' : String(++counted),
     label: section.title,
     children: /who we.?ve asked/i.test(section.title) ? timelineTitles.map((title, card) => ({ label: title, href: `#${section.id}`, card }))
-      : /see the details/i.test(section.title) ? RIVERKNOLL_DETAIL_PAGES.map(page => ({ label: page.title, href: `/initiatives/${project.slug}/details/${page.id}` }))
+      : eldersdenStory && section.title === ELDERSDEN_DETAIL_HEADING ? eldersdenStory.details.map(page => ({ label: page.title, href: `/initiatives/${project.slug}/details/${page.id}` }))
+      : riverknoll && /see the details/i.test(section.title) ? RIVERKNOLL_DETAIL_PAGES.map(page => ({ label: page.title, href: `/initiatives/${project.slug}/details/${page.id}` }))
       : undefined,
   })) : []
   // The newest financials, then the newest pitch deck: quick links under the tour, and again under the outline.
@@ -117,6 +126,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     {goal && <section className="border-t border-[var(--init-line)] pt-3"><h2 className="mb-2">Our goal</h2><p className={`whitespace-pre-wrap leading-7 ${showWalkthrough ? '' : 'sm:leading-8'}`}>{goal}</p></section>}
   </div> : null
   const overview = <main className="initiative-scope min-h-screen" {...initiativeThemeProps(project.slug)}>
+    {hiddenFromPublic && <p role="status" className="bg-[var(--init-tint)] px-4 py-2 text-center text-xs text-[var(--init-mut)] sm:text-sm">Hidden from the public. Only the team can see this page.</p>}
     <InitiativeStickyBar contained={showWalkthrough}>
       <span className="min-w-0 truncate text-sm font-bold sm:text-base">{project.name}</span>
       <span className="flex shrink-0 gap-2">
@@ -151,6 +161,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
           </div>}
           <SocialLinkRow links={project.socialLinks} className={`mt-4 ${hasCover ? '' : 'justify-center'}`} />
         </div>
+        {eldersden && !coverImage && <figure className="min-w-0 overflow-hidden rounded-lg"><EldersdenHomeSketch /></figure>}
         {coverImage && <figure className="min-w-0">
           {riverknollSlides.length ? <RiverknollCoverTrigger coverImage={coverImage} count={riverknollSlides.length} plain={showWalkthrough} /> : (
             // eslint-disable-next-line @next/next/no-img-element
@@ -161,13 +172,15 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     </header>
     {/* New page order: cover, then mission and goal, then the walkthrough */}
     {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl !max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
-    {showWalkthrough && <RiverknollWalkthrough />}
+    {riverknoll && <RiverknollWalkthrough />}
+    {eldersden && <EldersdenHomeWalk />}
     {/* Room between the dark tour and the survey bar (Stef, Dec 21). */}
     <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
       {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
       <div className="min-w-0 space-y-5 sm:space-y-8">
       {/* New page order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
       {showWalkthrough && (project.surveyUrl || latestFiles.length > 0) && <section aria-label="Quick links"><RiverknollSurveyBar surveyUrl={project.surveyUrl} files={latestFiles} /></section>}
+      {eldersden && <section aria-label="Key numbers"><EldersdenKeyNumbers tiles={eldersdenKeyNumbers(project.story)} detailsHref={eldersdenStory?.details.some(page => page.id === 'versions') ? `/initiatives/${project.slug}/details/versions` : undefined} /></section>}
       {!showWalkthrough && (latest.length > 0 || project.surveyUrl || project.donateUrl) && <ul aria-label="Quick links" className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]">
         {latest.map(item => <li key={item.id}><Link href={previewHref(item)} className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
           <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Latest {item.group.replace(/s$/i, '').toLowerCase()}</span><span className="block text-sm font-semibold sm:text-base">{item.title.replace(/\s*\(.*?\)/g, '').replace(/:.*$/, '')}</span></span>
@@ -188,7 +201,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
       </div>
     </div>
     {/* "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
-    {showWalkthrough && <RiverknollExplorer />}
+    {riverknoll && <RiverknollExplorer />}
     <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:gap-y-10 lg:space-y-0 [&_h2>svg]:hidden' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />

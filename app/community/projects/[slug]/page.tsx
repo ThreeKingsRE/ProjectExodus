@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import { auth } from '@/auth'
 import { redirect } from 'next/navigation'
-import { getPublicProject } from '@/lib/projects/get-public-project'
+import { getPreviewBuildProjectView, getPublicProject, getTeamProjectView } from '@/lib/projects/get-public-project'
 import { getPreviewItems, isPublicSlug } from '@/lib/projects/public-previews'
 import { PublicInitiativeOverview } from '@/components/projects/PublicInitiativeOverview'
-import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { showNewEldersden, showNewLayout } from '@/lib/projects/riverknoll-release'
 import ProjectWorkspace from './ProjectWorkspace'
 
 type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ preview?: string; view?: string; tab?: string; section?: string; edit?: string }> }
@@ -45,9 +45,13 @@ export default async function ProjectPage({ params, searchParams }: Props) {
   // workspace one tap away. Links into the workspace (?view=workspace, ?tab=, ?section=, ?edit=) open it.
   const query: { view?: string; tab?: string; section?: string; edit?: string } = (await searchParams) ?? {}
   const wantsWorkspace = query.view === 'workspace' || !!query.tab || !!query.section || !!query.edit
-  if (session?.user?.id && showNewRiverknoll(slug) && !wantsWorkspace) {
+  if (session?.user?.id && showNewLayout(slug) && !wantsWorkspace) {
     const project = await getPublicProject(slug)
     if (project) return <PublicInitiativeOverview project={project} previews={await getPreviewItems(slug)} signedIn />
+    // A hidden initiative in the new layout (EldersDEN, Dec 22): its own team sees the page, flagged as
+    // hidden; everyone else keeps the workspace below, which decides what they may see.
+    const teamView = await getTeamProjectView(slug, session.user.id)
+    if (teamView) return <PublicInitiativeOverview project={teamView} previews={[]} signedIn hiddenFromPublic />
   }
   if (session?.user?.id) {
     // Signed-in visitors see the same public previews as everyone else; team files stay in the Workspace.
@@ -55,6 +59,11 @@ export default async function ProjectPage({ params, searchParams }: Props) {
     return <ProjectWorkspace params={Promise.resolve({ slug })} publicPreviews={publicPreviews} />
   }
   const project = await getPublicProject(slug)
+  if (!project && showNewEldersden(slug)) {
+    // EldersDEN stays hidden on the live site; a preview build shows its new page to whoever has the preview link.
+    const previewView = await getPreviewBuildProjectView(slug)
+    if (previewView) return <PublicInitiativeOverview project={previewView} previews={[]} hiddenFromPublic />
+  }
   if (!project) redirect(`/auth/signin?callbackUrl=${encodeURIComponent(`/community/projects/${slug}`)}`)
   const previews = await getPreviewItems(slug)
   return <PublicInitiativeOverview project={project} previews={previews} />
