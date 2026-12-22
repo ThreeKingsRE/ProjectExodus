@@ -18,7 +18,7 @@ export const JOIN = '/auth/signup?callbackUrl=%2Fmy%2Fcareer'
 export const SIGN_IN = '/auth/signin?callbackUrl=%2Fcareer'
 
 const label = 'px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'
-const link = 'flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-sm font-semibold transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]'
+const link = 'flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]'
 
 /** Left column: the viewer's own card and shortcuts, or a way in when signed out */
 export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: React.ReactNode }) {
@@ -53,8 +53,8 @@ export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: 
       </section>
       <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Your pages">
         <Link href="/my/career" prefetch={false} className={link}><Briefcase className="h-4 w-4 text-[var(--primary)]" aria-hidden /> My Career</Link>
-        {viewer.handle && <Link href={`/career/${viewer.handle}`} prefetch={false} className={link}><BadgeCheck className="h-4 w-4 text-emerald-500" aria-hidden /> My public page</Link>}
-        {viewer.handle && <Link href={`/career/${viewer.handle}/print`} prefetch={false} className={link}><Printer className="h-4 w-4 text-sky-500" aria-hidden /> Printable portfolio</Link>}
+        {viewer.handle && <Link href={`/career/${viewer.handle}`} prefetch={false} className={link}><BadgeCheck className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> My public page</Link>}
+        {viewer.handle && <Link href={`/career/${viewer.handle}/print`} prefetch={false} className={link}><Printer className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Printable portfolio</Link>}
         {viewer.businesses.length > 0 && <p className={`${label} pb-0.5 pt-2`}>Your businesses</p>}
         {viewer.businesses.map((b) => (
           <Link key={b.id} href={`/career/${b.handle}`} prefetch={false} className={link}>
@@ -63,8 +63,8 @@ export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: 
         ))}
         {viewer.businesses.length === 0 && <Link href="/my/career" prefetch={false} className={`${link} text-[var(--muted-foreground)]`}><Plus className="h-4 w-4" aria-hidden /> Add a business page</Link>}
         <p className={`${label} pb-0.5 pt-2`}>Your surveys</p>
-        <Link href="/my/archetype" prefetch={false} className={link}><Sparkles className="h-4 w-4 text-fuchsia-500" aria-hidden /> Archetype and Exodologist rating</Link>
-        <Link href="/my/career/work-survey" prefetch={false} className={link}><ShieldCheck className="h-4 w-4 text-emerald-500" aria-hidden /> Work integrity</Link>
+        <Link href="/my/archetype" prefetch={false} className={link}><Sparkles className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Archetype and Exodologist rating</Link>
+        <Link href="/my/career/work-survey" prefetch={false} className={link}><ShieldCheck className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Work integrity</Link>
       </nav>
     </>
   )
@@ -174,9 +174,7 @@ export function Shortcuts() {
     <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Shortcuts">
       {items.map((e) => (
         <Link key={e.href} href={e.href} prefetch={false} className={link}>
-          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: `color-mix(in srgb, ${e.color} 18%, transparent)` }}>
-            <e.icon className="h-4 w-4" style={{ color: e.color }} aria-hidden />
-          </span>
+          <e.icon className="h-[18px] w-[18px] shrink-0 text-[var(--muted-foreground)]" aria-hidden />
           {e.text}
         </Link>
       ))}
