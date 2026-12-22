@@ -11,3 +11,11 @@ export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal
   if (slug !== 'riverknoll-renewal') return false
   return LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 }
+
+/**
+ * The two axons under "Latest version of the plan" (Stef, December 22): preview only until Stef says yes.
+ * Two more are coming after December 26.
+ */
+export function showRiverknollAxons() {
+  return process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+}

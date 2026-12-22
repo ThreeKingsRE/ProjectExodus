@@ -156,3 +156,22 @@ test('the Riverknoll slideshow is the campus tour, in the same order', async () 
   assert.match(foodshare[2], /kitchen-opposite/)
   for (const src of foodshare) assert.ok(existsSync(`public${src}`), src)
 })
+
+test('the axons sit under "Latest version of the plan" on previews only, outside the tour and slideshow', async () => {
+  const { existsSync } = await import('node:fs')
+  const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
+  const { placeRiverknollRenders, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const release = await import('../lib/projects/riverknoll-release.ts')
+  const { showRiverknollAxons } = release.default || release
+  const before = process.env.VERCEL_ENV
+  process.env.VERCEL_ENV = 'production'; assert.equal(showRiverknollAxons(), false)
+  process.env.VERCEL_ENV = 'preview'; assert.equal(showRiverknollAxons(), true)
+  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
+  const story = ['## Latest version of the plan', 'A few homes at a time.', '## What I hope it feels like to live here', 'A kitchen.']
+  assert.equal(placeRiverknollRenders(story).some(stop => stop.id === 'axons'), false)
+  assert.equal(placeRiverknollRenders(story, { axons: true }).find(stop => stop.id === 'axons').index, 2)
+  assert.ok(!riverknollGallerySlides(null).some(slide => slide.src.includes('axon')))
+  const axons = riverknollGroupSlides().filter(slide => slide.src.includes('axon'))
+  assert.equal(axons.length, 2)
+  for (const { src, ratio } of axons) { assert.ok(ratio > 1); assert.ok(existsSync(`public${src}`), src); assert.ok(existsSync(`public${src.replace('.webp', '-small.webp')}`), src) }
+})
