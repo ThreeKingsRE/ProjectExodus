@@ -360,3 +360,11 @@ html:has(.cg-app) { font-size: 77%; }
 .cg nav[aria-label='Shortcuts'] :is(span, a) { --c: var(--foreground); }
 /* the customer review page: nothing but the form */
 body:has(.cg-review) .sage-fab { display: none; }
+/* both surveys: zoomed out on phones like the careers pages, so a question and
+   all its answers fit on one screen */
+@media (max-width: 767px) { html:has(.cg-survey) { font-size: 77%; } }
+
+/* Clean-up: the footer logo's pulse made its own layer and showed on top of the phone tab bar */
+body:has(.cg-tabbar) footer .pulse-alive { animation: none; }
+/* Surveys on a phone: keep Sage's bubble off the answers */
+@media (max-width: 767px) { body:has(.cg-survey) .sage-fab { display: none; } }

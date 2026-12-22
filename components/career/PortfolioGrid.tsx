@@ -66,8 +66,10 @@ export function PortfolioGrid<T extends WorkPost>({ posts, renderFooter, showAut
           <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="cg-roundbtn fixed right-3 top-3 z-10 rounded-full bg-white/15 p-2 text-white"><X className="h-5 w-5" /></button>
           {open > 0 && <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(open - 1) }} aria-label="Previous post" className="cg-roundbtn fixed left-1 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/15 p-2 text-white sm:block"><ChevronLeft className="h-5 w-5" /></button>}
           {open < posts.length - 1 && <button type="button" onClick={(e) => { e.stopPropagation(); setOpen(open + 1) }} aria-label="Next post" className="cg-roundbtn fixed right-1 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-white/15 p-2 text-white sm:block"><ChevronRight className="h-5 w-5" /></button>}
-          <div className="mx-auto mt-10 max-w-xl sm:mt-4" onClick={(e) => e.stopPropagation()}>
-            <WorkCard post={post} showAuthor={showAuthor} owner={owner} onChange={onChange} footer={renderFooter?.(post, () => setOpen(null))} />
+          <div className="flex min-h-full items-center justify-center pb-4 pt-14 sm:py-6">
+            <div className="w-full max-w-xl" onClick={(e) => e.stopPropagation()}>
+              <WorkCard post={post} showAuthor={showAuthor} owner={owner} onChange={onChange} footer={renderFooter?.(post, () => setOpen(null))} />
+            </div>
           </div>
         </div>
       </CgLayer>)}
