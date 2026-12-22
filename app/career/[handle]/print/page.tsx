@@ -21,7 +21,7 @@ export default async function PrintPortfolio({ params, searchParams }: Props) {
   if (!data) notFound()
   const hasPinned = data.work.some((w) => w.pinned)
   const show = (await searchParams).show === 'all' || !hasPinned ? 'all' : 'pinned'
-  const posts = (show === 'pinned' ? data.work.filter((w) => w.pinned) : data.work.filter((w) => w.visibility !== 'PRIVATE')).slice(0, 24)
+  const posts = data.work.filter((w) => w.visibility !== 'PRIVATE' && (show !== 'pinned' || w.pinned)).slice(0, 24)
   const qr = careerQrSvg(data.profile.handle)
 
   return (
