@@ -273,8 +273,9 @@ html:has(.cg-app), body:has(.cg-app) { overflow-x: clip; }
    button answers at once */
 .cg a, .cg button { transition: background-color .12s, color .12s, border-color .12s; }
 
-/* A little zoomed out, so more of each post shows and it invites scrolling */
-html:has(.cg-app) { font-size: 87.5%; }
+/* Zoomed out like a phone browser at about 75%, so more of each post shows and
+   it invites scrolling */
+html:has(.cg-app) { font-size: 77%; }
 @media (min-width: 768px) { html:has(.cg-app) { font-size: 93.75%; } }
 
 /* Phones: Sage's floating button would sit on top of captions; it opens from the
