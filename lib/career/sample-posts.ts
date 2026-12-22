@@ -16,9 +16,15 @@ const builder = person('s3', 'Sample Hardscapes')
 export const SAMPLE_POSTS: WorkPost[] = [
   {
     ...base, id: 'sample-weeding', author: crew, title: 'Weeded and mulched the beds at an apartment complex',
-    story: 'Pulled every weed out of the beds along the buildings, edged them and topped them with fresh black mulch. Swipe for before and after. #weeding #mulch #landscaping',
+    story: 'Pulled every weed out of the beds along the buildings, edged them and topped them with fresh black mulch. Swipe through four spots, each before followed by its after. #weeding #mulch #landscaping',
     trades: ['weeding', 'mulch', 'landscaping'], role: 'Grounds tech', createdAt: '2026-12-21T16:00:00.000Z',
-    photos: [img('beds-before', 'before'), img('beds-after', 'after'), img('entry-before', 'before'), img('entry-after', 'after')],
+    // matched pairs: each before is followed by the after of the same spot
+    photos: [
+      img('entry-before', 'before'), img('entry-after', 'after'),
+      img('beds-before', 'before'), img('beds-after', 'after'),
+      img('wall-before', 'before'), img('wall-after', 'after'),
+      img('corner-before', 'before'), img('corner-after', 'after'),
+    ],
     seals: [{ who: 'Sample client', what: 'Property manager', comment: 'Tenants noticed the same day. Beds look brand new.', date: '2026-12-20T00:00:00.000Z' }],
   },
   {

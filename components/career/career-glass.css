@@ -281,3 +281,14 @@ html:has(.cg-app) { font-size: 77%; }
 /* Phones: Sage's floating button would sit on top of captions; it opens from the
    menu drawer instead */
 @media (max-width: 767px) { body:has(.cg-tabbar) .sage-fab { display: none; } }
+
+/* Phones: the layout stays zoomed out, but words are a size bigger so they're
+   easy to read */
+@media (max-width: 767px) {
+  .cg { font-size: 1.1rem; }
+  .cg .text-xs { font-size: .84rem; }
+  .cg .text-sm { font-size: .98rem; }
+  .cg .text-base { font-size: 1.1rem; }
+  .cg .text-\[10px\] { font-size: 11px; }
+  .cg .text-\[11px\] { font-size: 12px; }
+}
