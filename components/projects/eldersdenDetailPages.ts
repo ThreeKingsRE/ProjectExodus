@@ -8,22 +8,28 @@ export interface EldersdenDetailPage { id: string; title: string; label: string;
 /** Which saved sections go on which detail page, by the start of each section's title. */
 const GROUPS: { id: string; title: string; label: string; sections: RegExp[] }[] = [
   {
+    id: 'costs',
+    title: 'What one home costs, line by line',
+    label: 'What one home costs, line by line',
+    sections: [/^CURRENT/i, /^The materials-only base/i, /^Auditing the material list/i],
+  },
+  {
     id: 'walls',
     title: 'Walls: System 3E or wood frame',
     label: 'Walls: System 3E or wood frame, side by side',
     sections: [/^Walls: System 3E/i, /^50 years of upkeep/i, /^Raising the walls/i, /^Learning System 3E/i, /^Walls alone/i, /^A donated pilot/i],
   },
   {
-    id: 'materials',
-    title: 'The materials-only base and the material audit',
-    label: 'The materials-only base and the material audit',
-    sections: [/^The materials-only base/i, /^Auditing the material list/i],
+    id: 'rent-and-care',
+    title: 'Your rent, SSI and your caregiver',
+    label: 'Your rent, SSI and your caregiver',
+    sections: [/^Seniors on SSI/i, /^Caregiver and landlord rules/i],
   },
   {
-    id: 'rent-and-care',
-    title: 'Rent, SSI and the caregiver',
-    label: 'Rent, SSI and the caregiver',
-    sections: [/^Seniors on SSI/i, /^Caregiver and landlord rules/i],
+    id: 'research',
+    title: 'What the research says',
+    label: 'What the research says',
+    sections: [/^What the research says/i],
   },
   {
     id: 'lots-and-codes',
@@ -33,8 +39,8 @@ const GROUPS: { id: string; title: string; label: string; sections: RegExp[] }[]
   },
   {
     id: 'nonprofit',
-    title: 'Nonprofit, funding and what a lawyer checks',
-    label: 'Nonprofit, funding and what a lawyer checks',
+    title: 'The nonprofit, funding and what a lawyer checks',
+    label: 'The nonprofit, funding and what a lawyer checks',
     sections: [/^Nonprofit, funding and timeline/i, /^What a lawyer checks/i, /^Still to confirm/i],
   },
   {
@@ -45,7 +51,7 @@ const GROUPS: { id: string; title: string; label: string; sections: RegExp[] }[]
   },
 ]
 
-export const ELDERSDEN_DETAIL_HEADING = 'See the details'
+export const ELDERSDEN_DETAIL_HEADING = 'If you want to see the details'
 
 const detailHref = (id: string) => `/initiatives/eldersden/details/${id}`
 
@@ -78,7 +84,7 @@ export function splitEldersdenStory(story: string): { page: string; details: Eld
   const rows = details.map(page => `[${page.label}](${detailHref(page.id)})`).join('\n')
   const page = [
     ...kept,
-    ...(details.length ? [`## ${ELDERSDEN_DETAIL_HEADING}`, 'Every number and rule we work from, each on its own page.', rows] : []),
+    ...(details.length ? [`## ${ELDERSDEN_DETAIL_HEADING}`, 'These are the numbers and rules behind the plan. Tap any one for the full details and sources; anything I worked out myself says so.', rows] : []),
   ].join('\n\n')
   return { page, details, ending }
 }

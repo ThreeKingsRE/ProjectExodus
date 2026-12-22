@@ -9,7 +9,6 @@ import { showNewEldersden, showNewRiverknoll } from '@/lib/projects/riverknoll-r
 import { auth } from '@/auth'
 import { getPreviewBuildProjectView, getPublicProject, getTeamProjectView } from '@/lib/projects/get-public-project'
 import { splitEldersdenStory } from '@/components/projects/eldersdenDetailPages'
-import { InitiativeChapters } from '@/components/projects/InitiativeChapters'
 import { BackToPage } from '@/components/projects/BackToPage'
 
 // The detail pages behind section 6 of Riverknoll Renewal (shown where riverknoll-release.ts says so). Section 6 shows one row for each; the full tables, sources and news live here.
@@ -87,9 +86,12 @@ export default async function RiverknollDetailPage({ params }: Props) {
           <h1 className="mt-1 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{found.page.title}</h1>
         </div>
       </header>
-      <div className="mx-auto !max-w-3xl px-4 pb-12 pt-2 text-sm leading-7 sm:px-8 sm:text-base">
-        <InitiativeChapters text={found.page.text} slug={slug} stacked />
-        <nav aria-label="More details" className="pt-8">
+      <div className="mx-auto !max-w-3xl space-y-4 px-4 pb-12 pt-2 text-sm leading-7 sm:space-y-6 sm:px-8 sm:text-base">
+        {/* The same blocks as Riverknoll's detail pages, with each saved section's title as a small heading. */}
+        {found.page.text.split(/\n\s*\n/).filter(Boolean).map((text, i) => /^## /.test(text.trim()) && !text.trim().includes('\n')
+          ? <h2 key={i} className="!text-lg pt-4 first:pt-0">{text.trim().slice(3)}</h2>
+          : <Block key={i} text={text} />)}
+        <nav aria-label="More details" className="pt-6">
           <h2 className="mb-3 !text-lg">More details</h2>
           <ul className={rows}>
             {found.others.map(other => <li key={other.id}><Link href={`/initiatives/eldersden/details/${other.id}`} className={row}>

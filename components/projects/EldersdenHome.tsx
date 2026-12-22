@@ -3,6 +3,7 @@
 // tour's place on the page holds a floor-by-floor walk through the home, from the saved story.
 
 import { ArrowRight } from 'lucide-react'
+import { EldersdenDrawings } from './EldersdenDrawings'
 
 const LINE = '#eef3f6'
 const PAPER = '#22323c'
@@ -49,26 +50,29 @@ export function EldersdenHomeSketch({ className = '' }: { className?: string }) 
       <Window x={348} y={304} w={28} h={54} cols={3} rows={5} />
       <circle cx="350" cy="334" r="1.6" fill={LINE} stroke="none" />
     </g>
-    <text x="300" y="386" textAnchor="middle" fill={LINE} opacity="0.55" fontSize="11" letterSpacing="2" fontFamily="ui-monospace, monospace">FRONT · 25.5 FT WIDE · 3 STORIES</text>
+    <text x="300" y="386" textAnchor="middle" fill={LINE} opacity="0.6" fontSize="11" fontWeight="600" letterSpacing="2.4">THE FRONT · 3 STORIES · 25.5 FT WIDE</text>
   </svg>
 }
 
-/** The three floors, top to bottom, with what the saved story says about each. */
+/** The three floors, top to bottom, in the same type as the Riverknoll tour: a numbered label, a lead with an italic ending, a note. */
 const FLOORS = [
   {
     level: 'Third floor',
-    title: 'The caregiver’s suite',
-    text: 'The live-in caregiver has a private suite of their own. It is part of the seniors’ lease, at no cost to the caregiver.',
+    lead: 'A suite for',
+    accent: 'your caregiver.',
+    note: 'The person who looks after you lives right upstairs, in a private suite of their own. It’s part of your lease, so they never pay rent for it.',
   },
   {
     level: 'Second floor',
-    title: 'Two senior suites in the base design',
-    text: 'Each senior has their own bedroom and bath, with a roll-in shower and a handheld shower head from day one.',
+    lead: 'Your own room,',
+    accent: 'your own bath.',
+    note: 'Each of you gets a bedroom and a bath with a roll-in shower from day one. The base design has two of you, with room for a third or fourth if that’s what you want.',
   },
   {
     level: 'Ground floor',
-    title: 'The shared kitchen and living room',
-    text: 'Where the household cooks, eats and spends the day together. The research asks us to check two things on the drawings here: a step-free way in at one door, and the elevator stopping on this floor.',
+    lead: 'A kitchen and living room',
+    accent: 'to share.',
+    note: 'Where you cook, eat and spend the day together. I’m still checking two things here: a step-free way in, and the elevator stopping on this floor. Tell me what else it needs.',
   },
 ]
 
@@ -81,25 +85,41 @@ const FACTS = [
   ['Heat', 'Ductless wall-mounted heat pumps, no ducts'],
 ]
 
-/** The floor-by-floor walk: the place the Riverknoll page gives its tour. */
+const EYEBROW = 'text-[11px] font-semibold uppercase tracking-[0.22em] sm:text-xs'
+const SERIF = { fontFamily: "'Playfair Display', Georgia, serif" }
+
+/** The floor-by-floor walk and the drawings: the place the Riverknoll page gives its tour. */
 export function EldersdenHomeWalk() {
   return <section aria-labelledby="eldersden-walk" className="bg-[#1b2830] text-white">
-    <div className="mx-auto max-w-6xl !max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Walk through the home</p>
-      <h2 id="eldersden-walk" className="mt-2 !text-white">One shared home, three floors</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75 sm:text-base sm:leading-7">Two to four adults 55 and over share the home, each with their own room and bath, and the caregiver who looks after them lives upstairs. Renders are coming; this walk is drawn from the floor plans.</p>
-      <div className="mt-6 grid gap-6 sm:mt-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-10">
+    <div className="mx-auto max-w-6xl !max-w-6xl px-4 py-10 sm:px-8 sm:py-16">
+      <div className={`${EYEBROW} text-white/80`}>Walk through the home</div>
+      <h2 id="eldersden-walk" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
+        One home, <em className="font-normal italic text-white/90" style={SERIF}>three floors.</em>
+      </h2>
+      <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7">Drawn from my floor plans. Renders are on the way, and nothing here is final until you’ve had your say.</p>
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
         <FloorStack />
-        <ol className="divide-y divide-white/15 border-y border-white/15">
-          {FLOORS.map((floor, i) => <li key={floor.level} className="grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:py-5">
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-white/55 sm:pt-1">{3 - i} · {floor.level}</span>
-            <span><span className="block text-base font-semibold sm:text-lg">{floor.title}</span><span className="mt-1 block text-sm leading-6 text-white/75">{floor.text}</span></span>
+        <ol className="space-y-8 sm:space-y-10">
+          {FLOORS.map((floor, i) => <li key={floor.level}>
+            <div className={`${EYEBROW} mb-3 text-[#8fd1bf]`}>{String(i + 1).padStart(2, '0')} · {floor.level}</div>
+            <h3 className="font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)', lineHeight: 1.08, color: '#fff' }}>
+              {floor.lead} <em className="font-normal italic text-white/90" style={SERIF}>{floor.accent}</em>
+            </h3>
+            <p className="mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">{floor.note}</p>
           </li>)}
         </ol>
       </div>
-      <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 text-sm sm:grid-cols-3">
-        {FACTS.map(([label, value]) => <div key={label}><dt className="text-xs text-white/55">{label}</dt><dd className="mt-0.5 leading-6 text-white/90">{value}</dd></div>)}
+      <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-3">
+        {FACTS.map(([label, value]) => <div key={label}><dt className="text-xs text-white/60">{label}</dt><dd className="mt-1 text-sm leading-6 text-white/90 sm:text-base">{value}</dd></div>)}
       </dl>
+      <div className="mt-12 border-t border-white/15 pt-10 sm:mt-16">
+        <div className={`${EYEBROW} mb-3 text-[#8fd1bf]`}>04 · The drawings</div>
+        <h3 className="font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)', lineHeight: 1.08, color: '#fff' }}>
+          Plans, section <em className="font-normal italic text-white/90" style={SERIF}>and elevations.</em>
+        </h3>
+        <p className="mb-6 mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">Tap a sheet to see it larger. These are early drawings, and your ideas will change them.</p>
+        <EldersdenDrawings />
+      </div>
     </div>
   </section>
 }
@@ -124,7 +144,7 @@ function FloorStack() {
       <path d="M60 340 L140 250 M60 250 L140 160" strokeWidth="1.4" opacity="0.7" />
       <line x1="10" y1="340" x2="350" y2="340" />
     </g>
-    {bands.map(band => <text key={band.y} x="158" y={band.y + 50} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600">{band.label}</text>)}
+    {bands.map(band => <text key={band.y} x="158" y={band.y + 50} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="600" letterSpacing="0.3">{band.label}</text>)}
     <text x="298" y="332" textAnchor="middle" fill="rgba(255,255,255,0.7)" fontSize="11">lift</text>
   </svg>
 }
@@ -137,26 +157,25 @@ export function eldersdenKeyNumbers(story: string | null | undefined) {
   const start = text.match(/Start building the first homes in ([A-Z][a-z]+ \d{4})/)
   const tiles: { label: string; value: string; note: string }[] = []
   if (current) {
-    tiles.push({ label: 'One home, land not included', value: current[1], note: 'Materials only, labor donated' })
-    tiles.push({ label: 'Per square foot', value: `$${current[3]} all in`, note: `$${current[2]} for the building alone` })
+    tiles.push({ label: 'One home', value: `${current[1]} before land`, note: 'Materials only, with the labor donated' })
+    tiles.push({ label: 'Per square foot', value: `$${current[3]} all in · $${current[2]} building`, note: 'All in counts fees, site work, insurance and a cushion' })
   }
-  if (rent) tiles.push({ label: 'Rent per senior', value: `${rent[1]} a month`, note: 'Utilities included, care arranged separately' })
-  if (start) tiles.push({ label: 'First homes', value: start[1], note: 'After the nonprofit forms in 2027' })
+  if (rent) tiles.push({ label: 'Your rent', value: `${rent[1]} a month, utilities in`, note: 'Care is separate, and you choose it' })
+  if (start) tiles.push({ label: 'First homes', value: `Building starts ${start[1]}`, note: 'After the nonprofit forms in 2027' })
   return tiles
 }
 
 export function EldersdenKeyNumbers({ tiles, detailsHref }: { tiles: ReturnType<typeof eldersdenKeyNumbers>; detailsHref?: string }) {
   if (tiles.length === 0) return null
-  return <div className="rounded-lg border border-[var(--init-line)]">
-    <dl className="grid grid-cols-2 divide-[var(--init-line)] sm:grid-cols-4 sm:divide-x [&>div:nth-child(n+3)]:max-sm:border-t [&>div:nth-child(n+3)]:max-sm:border-[var(--init-line)] [&>div:nth-child(even)]:max-sm:border-l [&>div:nth-child(even)]:max-sm:border-[var(--init-line)]">
-      {tiles.map(tile => <div key={tile.label} className="min-w-0 px-3 py-3 sm:px-4 sm:py-4">
-        <dt className="text-xs text-[var(--init-mut)]">{tile.label}</dt>
-        <dd className="mt-1 text-lg font-bold leading-tight text-[var(--init-ink)] sm:text-xl">{tile.value}</dd>
-        <dd className="mt-1 text-xs leading-5 text-[var(--init-mut)]">{tile.note}</dd>
-      </div>)}
-    </dl>
-    {detailsHref && <a href={detailsHref} className="group flex items-center justify-between gap-3 border-t border-[var(--init-line)] px-3 py-3 text-sm font-semibold text-[var(--init-ink)] hover:text-[var(--init-accink)] sm:px-4">
-      <span>Every version of the plan, side by side</span><ArrowRight size={16} aria-hidden="true" className="shrink-0 text-[var(--init-mut)] transition-transform group-hover:translate-x-0.5" />
+  // The same cells as Riverknoll's survey bar: 1px gaps over a line-colored background draw the dividers.
+  const cell = 'flex min-h-16 items-center justify-between gap-3 bg-[var(--init-bg)] px-4 py-3 text-left text-[var(--init-ink)]'
+  return <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[var(--init-line)] bg-[var(--init-line)]">
+    {tiles.map(tile => <div key={tile.label} className={cell} title={tile.note}>
+      <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">{tile.label}</span><span className="block text-[13px] font-semibold sm:text-base">{tile.value}</span></span>
+    </div>)}
+    {detailsHref && <a href={detailsHref} className={`${cell} col-span-2 transition-colors hover:text-[var(--init-accink)]`}>
+      <span className="min-w-0"><span className="block text-xs text-[var(--init-mut)]">Every version, side by side</span><span className="block text-[13px] font-semibold sm:text-base">See how the plan changed</span></span>
+      <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-[var(--init-mut)]" />
     </a>}
   </div>
 }

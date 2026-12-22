@@ -21,7 +21,8 @@ const ELDERSDEN_LIVE: boolean = false
 
 export function showNewEldersden(slug: string | undefined) {
   if (slug !== 'eldersden') return false
-  return ELDERSDEN_LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+  // NEXT_PUBLIC_VERCEL_ENV too, so components that also run in the browser (the workspace) agree with the server.
+  return ELDERSDEN_LIVE || process.env.VERCEL_ENV === 'preview' || process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
 }
 
 /** The new page layout (hero, mission and goal, outline beside the story, folded lists), for any initiative that has it. */
