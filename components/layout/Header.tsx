@@ -234,7 +234,7 @@ export function Header() {
             {/* flex + items-center: phones give every link a 44px min height, which
                 left the wordmark sitting at the top of that box, above the leaf */}
             <Link href="/" className="group flex items-center">
-              <span className="block leading-none text-base sm:text-2xl lg:text-xl xl:text-2xl whitespace-nowrap font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
+              <span className="block leading-none text-base sm:text-2xl lg:text-lg xl:text-2xl whitespace-nowrap font-black text-[var(--foreground)] group-hover:text-theme-primary transition-colors tracking-tight">
                 PROJECT EXODUS
               </span>
             </Link>
@@ -482,7 +482,7 @@ export function Header() {
                   <div className="w-7 h-7 xl:w-8 xl:h-8 rounded-full bg-theme-primary flex items-center justify-center">
                     <User className="w-4 h-4 xl:w-5 xl:h-5 text-[var(--primary-foreground)]" />
                   </div>
-                  <span className="font-bold text-sm xl:text-base max-w-[120px] truncate">
+                  <span className="hidden xl:block font-bold text-sm xl:text-base max-w-[120px] truncate">
                     {session.user?.name || session.user?.email}
                   </span>
                 </button>
@@ -568,7 +568,7 @@ export function Header() {
                 </Link>
                 <Link
                   href="/auth/signup" rel="nofollow"
-                  className="inline-flex whitespace-nowrap items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
+                  className="hidden xl:inline-flex whitespace-nowrap items-center justify-center rounded-lg font-medium transition-all duration-200 px-3 py-1.5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-500 hover:to-teal-500 shadow-sm hover:shadow-md"
                 >
                   Get Started
                 </Link>
