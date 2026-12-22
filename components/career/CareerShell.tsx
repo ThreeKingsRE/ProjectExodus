@@ -10,11 +10,11 @@
 // search and notifications; a glass tab bar along the bottom has Feed, Explore,
 // Post, My Career and More.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, X } from 'lucide-react'
+import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, Sparkles, X } from 'lucide-react'
 import { Avatar, type Person } from './WorkCard'
 
 export type CareerTab = 'feed' | 'explore' | 'post' | 'mine' | null
@@ -90,6 +90,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
     const to = href.split('?')[0]
     if (to === pathname || !to.startsWith('/career') && !to.startsWith('/my/career')) return
     setGoing({ from: pathname, to })
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
   // if the next page never arrives, put the current one back
   useEffect(() => {
@@ -109,14 +110,32 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
     }
   }, [])
   // the site header stays at the top too, so the phone bar sticks just under it
-  useEffect(() => {
-    const header = document.querySelector('body > div header, header')
+  // follow where the header's bottom edge really is (it can slide away), so the
+  // bar never leaves a gap or slips under it; set before the first paint
+  useLayoutEffect(() => {
+    const header = document.querySelector('header') as HTMLElement | null
     if (!header) return
-    const set = () => document.documentElement.style.setProperty('--cg-head', `${(header as HTMLElement).offsetHeight}px`)
+    let last = -1
+    let raf = 0
+    const set = () => {
+      raf = 0
+      const r = header.getBoundingClientRect()
+      const shown = getComputedStyle(header).opacity !== '0'
+      const px = shown ? Math.max(0, Math.round(r.bottom)) : 0
+      if (px !== last) { last = px; document.documentElement.style.setProperty('--cg-head', `${px}px`) }
+    }
+    const queue = () => { if (!raf) raf = requestAnimationFrame(set) }
     set()
-    const ro = new ResizeObserver(set)
+    const ro = new ResizeObserver(queue)
     ro.observe(header)
-    return () => ro.disconnect()
+    window.addEventListener('scroll', queue, { passive: true })
+    header.addEventListener('transitionend', queue)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('scroll', queue)
+      header.removeEventListener('transitionend', queue)
+      if (raf) cancelAnimationFrame(raf)
+    }
   }, [])
   useEffect(() => {
     if (!drawer) return
@@ -231,7 +250,15 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
               <p className="px-1 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{leftLabel}</p>
               <button type="button" onClick={() => setDrawer(false)} className="cg-roundbtn no-min-size grid h-9 w-9 shrink-0 place-items-center" aria-label="Close"><X className="h-4 w-4" aria-hidden /></button>
             </div>
-            <div className="space-y-3" onClick={(e) => { if ((e.target as HTMLElement).closest('a, [data-closes]')) setDrawer(false) }}>{left}</div>
+            <div className="space-y-3" onClick={(e) => { if ((e.target as HTMLElement).closest('a, [data-closes]')) setDrawer(false) }}>
+              {left}
+              {/* Sage's floating button stays off the feed on phones; it lives here instead */}
+              <button type="button" data-closes onClick={() => window.dispatchEvent(new Event('sage:open'))}
+                className="cg-panel cg-panel-sm flex w-full items-center gap-3 p-3 text-left text-sm font-bold">
+                <span className="cg-orb h-9 w-9 shrink-0" style={{ '--c': 'var(--primary)' } as React.CSSProperties}><Sparkles className="h-4 w-4" aria-hidden /></span>
+                Ask Sage
+              </button>
+            </div>
           </div>
         </div>,
         document.body,

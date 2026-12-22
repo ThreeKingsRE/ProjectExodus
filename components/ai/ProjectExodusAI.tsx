@@ -75,6 +75,12 @@ export function ProjectExodusAI() {
   const pathname = usePathname()
   const isHomepage = pathname === '/'
   const [isOpen, setIsOpen] = useState(false)
+  // other parts of the site (the careers phone menu) can open the chat
+  useEffect(() => {
+    const open = () => setIsOpen(true)
+    window.addEventListener('sage:open', open)
+    return () => window.removeEventListener('sage:open', open)
+  }, [])
 
   // While the chat is open: Esc closes it, and on phones (where it fills the
   // screen) the page behind is pinned so swipes can't scroll it

@@ -11,6 +11,14 @@ import { FeedPost } from './FeedPost'
 const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/${p.id}`)
 import type { RailViewer } from '@/lib/career/server'
 
+
+// ", Sam" for the composer; nothing when the name starts with a title like "Mr."
+function greetName(name: string | null | undefined) {
+  const first = (name ?? '').trim().split(/\s+/)[0] ?? ''
+  if (!first || first.endsWith('.') || /^(mr|mrs|ms|mx|dr|miss|sir)$/i.test(first)) return ''
+  return `, ${first}`
+}
+
 export const JOIN = '/auth/signup?callbackUrl=%2Fmy%2Fcareer'
 export const SIGN_IN = '/auth/signin?callbackUrl=%2Fcareer'
 
@@ -244,7 +252,7 @@ export function Composer({ me }: { me: Person }) {
       <div className="flex items-center gap-2.5">
         <Avatar p={me} size={40} />
         <Link href={go} prefetch={false} className="cg-pill flex min-h-11 flex-1 items-center rounded-full px-4 text-sm text-[var(--muted-foreground)]">
-          What job did you finish, {me.name.split(' ')[0]}?
+          What job did you finish{greetName(me.name)}?
         </Link>
       </div>
       <div className="flex border-t border-[var(--cg-ln)] pt-2">

@@ -263,10 +263,20 @@ html:has(.cg-app), body:has(.cg-app) { overflow-x: clip; }
 .cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar, .cg .cg-drawer, .cg-portal .cg-float {
   -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
 }
-/* posts far down the feed aren't drawn until they come near the screen */
-.cg .cg-post { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 /* placeholders while a page loads */
 @keyframes cg-skel { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .cg .cg-skel { display: inline-block; background: color-mix(in srgb, var(--foreground) 10%, transparent); animation: cg-skel 1.2s ease-in-out infinite; }
 .cg div.cg-skel { display: block; }
 @media (prefers-reduced-motion: reduce) { .cg .cg-skel { animation: none; } }
+
+/* Quick taps: the site fades link and button colours over 0.6s; here a tab or
+   button answers at once */
+.cg a, .cg button { transition: background-color .12s, color .12s, border-color .12s; }
+
+/* A little zoomed out, so more of each post shows and it invites scrolling */
+html:has(.cg-app) { font-size: 87.5%; }
+@media (min-width: 768px) { html:has(.cg-app) { font-size: 93.75%; } }
+
+/* Phones: Sage's floating button would sit on top of captions; it opens from the
+   menu drawer instead */
+@media (max-width: 767px) { body:has(.cg-tabbar) .sage-fab { display: none; } }
