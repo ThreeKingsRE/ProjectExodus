@@ -20,7 +20,7 @@ const menuItems = [
   },
   {
     label: 'Initiatives',
-    href: '/community/projects',
+    href: '/initiatives',
     icon: Rocket,
     description: 'Collaborate on initiatives'
   },

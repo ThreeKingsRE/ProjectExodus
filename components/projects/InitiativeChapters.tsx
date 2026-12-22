@@ -3,12 +3,15 @@ import { ArrowRight } from 'lucide-react'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import type { LiveTableView } from '@/lib/projects/live-tables'
 import { LinkedText } from './LinkedText'
+import { PearlPhoto } from './PearlPhoto'
 import { LiveTable } from './LiveTable'
 import { placeRiverknollRenders, RiverknollConceptRenders } from './RiverknollConceptRenders'
 import { StoryTimeline } from './StoryTimeline'
-import { SectionComments } from '@/components/projects/comments/SectionComments'
+import { ConversationWalk } from './ConversationWalk'
+import { SectionComments, SectionCommentsNote } from '@/components/projects/comments/SectionComments'
 import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
+import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
 
 /**
  * The initiative story laid out as chapters: a numbered heading with its text, and the
@@ -69,7 +72,7 @@ export function storyOutline(text: string) {
 
 const external = (href: string) => /^https?:\/\//i.test(href) && !/^https?:\/\/(www\.)?projxodus\.com/i.test(href)
 
-export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false, commentsProjectId }: {
+export function InitiativeChapters({ text, tables, projectId, canRefresh = false, slug, compact = false, commentsProjectId, stacked = false }: {
   text: string
   tables?: Record<string, LiveTableView>
   projectId?: string
@@ -79,11 +82,18 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   commentsProjectId?: string
   /** Narrow containers (the workspace) stack pictures under the text. */
   compact?: boolean
+  /**
+   * The plain reading layout, for a column beside an outline: text above pictures at every width,
+   * the number in line with its heading, and lists as ruled rows instead of cards.
+   */
+  stacked?: boolean
 }) {
   const paragraphs = text.split(/\n\s*\n/).filter(Boolean)
   const kinds = paragraphs.map(kindOf)
   const chapters = buildChapters(paragraphs)
-  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs) : []
+  // The new Riverknoll page (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, which are not in the tour, and the Arrive at Riverknoll pictures under section 1 are gone; those and the homes show in the tour.
+  const newRiverknoll = !compact && showNewRiverknoll(slug)
+  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(newRiverknoll && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
   const chapterOf = (index: number, id?: string) => {
     if (index >= paragraphs.length && id === 'foodshare') {
       const mention = paragraphs.findIndex(paragraph => /foodshare/i.test(paragraph) && !paragraph.startsWith('#'))
@@ -96,7 +106,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const inline = (value: string) => <LinkedText text={value} />
   const ctaChapter = chapters.findIndex(chapter => /help|join|involved|take part|contribute|volunteer/i.test(chapter.heading ?? '') && kinds.slice(chapter.from, chapter.to + 1).includes('links'))
   const numberOf = (c: number) => String(chapters.slice(0, c + 1).filter((chapter, i) => chapter.heading && i !== ctaChapter).length)
-  const twoColumns = compact ? '' : 'lg:grid-cols-[1.05fr_1fr] lg:gap-10'
+  const twoColumns = compact || stacked ? '' : 'lg:grid-cols-[1.05fr_1fr] lg:gap-10'
 
   function block(index: number): ReactNode {
     const paragraph = paragraphs[index]
@@ -117,19 +127,32 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </table>
       </div>
     }
-    if (kind === 'timeline') return <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
+    // The new Riverknoll page tells its timeline as a scroll-through; the workspace and other initiatives keep the cards.
+    if (kind === 'timeline') return newRiverknoll
+      ? <ConversationWalk key={index} cards={parseTimeline(paragraph)} />
+      : <StoryTimeline key={index} cards={parseTimeline(paragraph)} />
     if (kind === 'subheading') return <h3 key={index} className="pt-1">{inline(paragraph.slice(4))}</h3>
+    // The photo of Pearl beside the paragraph that names her.
+    if (newRiverknoll && /\bPearl\b/.test(paragraph)) return <div key={index} className="flow-root max-w-[68ch]">
+      <PearlPhoto />
+      <p className="whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
+    </div>
     return <p key={index} className="max-w-[68ch] whitespace-pre-wrap break-words text-[var(--init-ink)]">{inline(paragraph)}</p>
   }
 
   function linkItems(index: number, asPanel: boolean) {
     const items = paragraphs[index].trim().split('\n').map(line => line.trim().match(LINK_LINE)!)
     if (asPanel) {
-      return <div key={index} className="flex flex-col gap-2.5">
+      return <div key={index} className={stacked ? 'flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-2' : 'flex flex-col gap-2.5'}>
         {items.map((match, i) => <a key={i} href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
-          className={`inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-center text-sm font-semibold ${i === 0 ? 'bg-[var(--init-acc)] text-[var(--init-on-acc)]' : 'bg-[var(--init-bg)] text-[var(--init-ink)]'}`}>{match[1]}</a>)}
+          className={`inline-flex min-h-11 items-center justify-center ${stacked ? 'rounded-lg px-3.5' : 'rounded-full px-5'} py-2.5 text-center text-sm font-semibold ${i === 0 ? 'bg-[var(--init-acc)] text-[var(--init-on-acc)]' : 'bg-[var(--init-bg)] text-[var(--init-ink)]'}`}>{match[1]}</a>)}
       </div>
     }
+    if (stacked) return <ul key={index} className="divide-y divide-[var(--init-line)] border-y border-[var(--init-line)]">
+      {items.map((match, i) => <li key={i}><a href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
+        className="group flex items-center justify-between gap-4 py-3 text-[var(--init-ink)] transition-colors hover:text-[var(--init-accink)]">
+        <span className="font-medium">{match[1]}</span><ArrowRight size={16} className="shrink-0 text-[var(--init-mut)] transition-transform group-hover:translate-x-0.5" aria-hidden="true" /></a></li>)}
+    </ul>
     return <ul key={index} className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((match, i) => <li key={i}><a href={match[2]} {...(external(match[2]) ? { target: '_blank', rel: 'noreferrer' } : {})}
         className="flex h-full items-center justify-between gap-3 rounded-xl border border-[var(--init-line)] bg-[var(--init-bg)] px-4 py-3 text-sm font-semibold text-[var(--init-ink)] transition hover:border-[var(--init-acc)]">
@@ -137,22 +160,26 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
     </ul>
   }
 
-  const comments = (chapter: Chapter) => commentsProjectId && chapter.heading ? <SectionComments projectId={commentsProjectId} sectionKey={sectionKeyFor(chapter.heading)} title={plainTitle(chapter.heading)} /> : null
+  const comments = (chapter: Chapter) => commentsProjectId && chapter.heading ? <SectionComments projectId={commentsProjectId} sectionKey={sectionKeyFor(chapter.heading)} title={plainTitle(chapter.heading)} quiet={stacked} /> : null
+
+  const sectionStyle = `border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 ${stacked ? 'sm:py-10 sm:leading-7 [&_figure]:rounded-lg [&_figure]:shadow-none' : 'sm:py-8'}`
 
   return <div className="initiative-scope" {...initiativeThemeProps(slug)}>
     {chapters.map((chapter, c) => {
       const indexes = Array.from({ length: chapter.to - chapter.from + 1 }, (_, i) => chapter.from + i)
         .filter(i => kinds[i] !== 'heading')
       const stops = illustrations.filter(illustration => chapterOf(illustration.index, illustration.id) === c).map(illustration => illustration.id)
-      const heading = chapter.heading && <>
+      const heading = chapter.heading && (stacked ? <h2 id={chapter.id ?? undefined} className="flex scroll-mt-24 items-baseline gap-3">
+        <span aria-hidden="true" className="shrink-0 font-normal tabular-nums text-[var(--init-mut)]">{numberOf(c)}</span><span className="min-w-0">{inline(chapter.heading)}</span>
+      </h2> : <>
         <span aria-hidden="true" className="mb-2 inline-grid h-7 w-7 place-items-center rounded-full bg-[var(--init-pill)] text-sm font-bold text-[var(--init-accink)]">{numberOf(c)}</span>
         <h2 id={chapter.id ?? undefined} className="scroll-mt-24">{inline(chapter.heading)}</h2>
-      </>
+      </>)
 
       if (c === ctaChapter) {
         const links = indexes.filter(i => kinds[i] === 'links')
         const rest = indexes.filter(i => kinds[i] !== 'links')
-        return <section key={c} aria-labelledby={chapter.id ?? undefined} className="my-6 sm:my-10 grid gap-5 rounded-2xl bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8">
+        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={`my-6 sm:my-10 grid gap-5 ${stacked ? 'rounded-xl sm:leading-7' : 'rounded-2xl'} bg-[var(--init-dark)] p-5 text-[var(--init-on-dark)] sm:p-8 ${stacked ? '' : 'lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-8'}`}>
           <div className="space-y-3 [&_a]:underline [&_h2]:!text-[var(--init-on-dark)] [&_p]:!text-[var(--init-on-dark)] [&_p]:opacity-90">
             {chapter.heading && <h2 id={chapter.id ?? undefined} className="scroll-mt-24">{inline(chapter.heading)}</h2>}
             {rest.map(block)}
@@ -176,9 +203,9 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
       )
 
       if (firstStop) {
-        return <section key={c} aria-labelledby={chapter.id ?? undefined} className="border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 sm:py-8">
+        return <section key={c} aria-labelledby={chapter.id ?? undefined} className={sectionStyle}>
           <div className={`grid items-start gap-4 sm:gap-6 ${twoColumns}`}>
-            <div className={`min-w-0 space-y-3 ${reversed && !compact ? 'lg:order-2' : ''}`}>{heading}{prose.map(block)}</div>
+            <div className={`min-w-0 space-y-3 ${reversed && !compact && !stacked ? 'lg:order-2' : ''}`}>{heading}{prose.map(block)}</div>
             <div className="min-w-0"><RiverknollConceptRenders id={firstStop as Parameters<typeof RiverknollConceptRenders>[0]['id']} compact /></div>
           </div>
           {wide}
@@ -187,17 +214,20 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
         </section>
       }
 
-      return <section key={c} aria-labelledby={chapter.id ?? undefined} className="border-t border-[var(--init-line)] py-6 first:border-t-0 first:pt-0 sm:py-8">
-        <div className={`grid items-start gap-3 sm:gap-6 ${compact ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
+      return <section key={c} aria-labelledby={chapter.id ?? undefined} className={sectionStyle}>
+        <div className={`grid items-start gap-3 sm:gap-6 ${compact || stacked ? '' : 'lg:grid-cols-[0.8fr_1.2fr] lg:gap-10'}`}>
           <div className="min-w-0">{heading}</div>
           <div className="min-w-0 space-y-3">
-            {prose.map(i => <Fragment key={i}>{block(i)}</Fragment>)}
-            {lower}
+            {/* The new Riverknoll page: a chapter with its own subheadings keeps its tables and links in reading order. */}
+            {newRiverknoll && indexes.some(i => kinds[i] === 'subheading')
+              ? indexes.filter(i => !timelines.includes(i)).map(i => <Fragment key={i}>{kinds[i] === 'links' ? linkItems(i, false) : block(i)}</Fragment>)
+              : <>{prose.map(i => <Fragment key={i}>{block(i)}</Fragment>)}{lower}</>}
           </div>
         </div>
         {wide}
         {comments(chapter)}
       </section>
     })}
+    {stacked && commentsProjectId && <SectionCommentsNote projectId={commentsProjectId} />}
   </div>
 }

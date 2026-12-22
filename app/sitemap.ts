@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     // /community/forum is members-only for now; add it back when the forum opens to the public
     {
-      url: `${baseUrl}/community/projects`,
+      url: `${baseUrl}/initiatives`,
       lastModified: new Date(),
       changeFrequency: 'daily' as const,
       priority: 0.8,

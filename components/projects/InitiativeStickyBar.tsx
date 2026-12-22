@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
  * viewport (not "sticky", which the site's hidden page overflow breaks) and always sits just
  * below the site header when that header is on screen, so the two never overlap.
  */
-export function InitiativeStickyBar({ children, after = 360 }: { children: ReactNode; after?: number }) {
+export function InitiativeStickyBar({ children, after = 360, contained = false }: { children: ReactNode; after?: number; /** Keep the content in line with the page column on wide screens. */ contained?: boolean }) {
   const bar = useRef<HTMLDivElement>(null)
   const line = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
@@ -33,8 +33,8 @@ export function InitiativeStickyBar({ children, after = 360 }: { children: React
     }
   }, [after])
 
-  return <div ref={bar} aria-hidden={!shown} className={`fixed inset-x-0 top-0 z-40 border-b border-[var(--init-line)] bg-[var(--init-bg)]/95 shadow-sm backdrop-blur transition duration-200 ${shown ? 'translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-2 opacity-0'}`}>
-    <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-8">{children}</div>
+  return <div ref={bar} aria-hidden={!shown} className={`fixed inset-x-0 top-0 z-40 border-b border-[var(--init-line)] bg-[var(--init-bg)]/95 shadow-sm backdrop-blur transition duration-200 ${contained ? '!shadow-none' : ''} ${shown ? 'translate-y-0 opacity-100' : 'pointer-events-none invisible -translate-y-2 opacity-0'}`}>
+    <div className={`mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-8 ${contained ? '!max-w-6xl' : ''}`}>{children}</div>
     <div className="h-0.5"><div ref={line} className="h-full bg-[var(--init-acc)]" style={{ width: 0 }} /></div>
   </div>
 }

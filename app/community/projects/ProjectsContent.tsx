@@ -903,7 +903,7 @@ const ROW_ICONS: Record<string, () => React.JSX.Element> = {
 
 function GhostCard({ index = 0 }: { index?: number }) {
   return (
-    <Link href="/community/projects/new" className="flex-shrink-0 w-[260px] sm:w-[300px] group/ghost">
+    <Link href="/initiatives/new" className="flex-shrink-0 w-[260px] sm:w-[300px] group/ghost">
       <div className="aspect-[16/10] rounded-lg overflow-hidden relative border border-dashed border-[var(--border)] transition-colors duration-300 group-hover/ghost:border-[var(--primary)]/40"
         style={{ background: 'linear-gradient(160deg, var(--muted) 0%, var(--background) 100%)' }}
       >
@@ -1012,7 +1012,7 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
 
         {/* The whole card opens the initiative (phones have no hover to reveal the button) */}
         <Link
-          href={`/community/projects/${project.slug}`}
+          href={`/initiatives/${project.slug}`}
           aria-label={`Open ${project.name}`}
           className="absolute inset-0 z-[15] rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
         />
@@ -1025,7 +1025,7 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
             </p>
           )}
           <div className="flex items-center gap-2">
-            <Link href={`/community/projects/${project.slug}`}>
+            <Link href={`/initiatives/${project.slug}`}>
               <Button
                 size="sm"
                 className="h-8 text-[11px] font-bold uppercase tracking-wider rounded-full px-4"
@@ -1351,7 +1351,7 @@ export default function ProjectsPage() {
             </p>
           </div>
           <div className="flex items-center gap-3 mt-1">
-            <Link href="/community/projects/new">
+            <Link href="/initiatives/new">
               <Button className="font-bold text-sm uppercase tracking-wider rounded-full px-6 gap-2">
                 <Plus className="w-4 h-4" />
                 Create Initiative
