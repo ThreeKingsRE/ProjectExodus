@@ -294,7 +294,7 @@ function CourseSwitcher({ data, current }: { data: Hub; current?: string }) {
         <Grid3x3 className="h-4 w-4" /> <span className="hidden sm:inline">Courses</span> <ChevronDown className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 max-h-[70vh] w-72 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-2xl">
+        <div className="absolute right-0 top-full z-[60] mt-2 max-h-[70vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-2xl" style={{ width: 'min(18rem, calc(100vw - 2rem))', maxWidth: 'none' }}>
           <p className="px-2 pb-1 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted-foreground)]">My courses</p>
           {list.mine.length === 0 ? (
             <p className="px-2 pb-2 text-xs text-[var(--muted-foreground)]">Courses you start show up here first.</p>

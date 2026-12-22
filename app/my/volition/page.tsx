@@ -86,7 +86,8 @@ export default function MyVolition() {
     <div className="exo-classroom min-h-screen">
       <ExodologyBackdrop />
       <div className="relative" style={{ background: 'linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--background) 82%, transparent) 14rem)' }}>
-        <div className="container mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 sm:pt-8 lg:px-8">
+        {/* Phones see the page a step smaller, like zooming out, so more fits on screen */}
+        <div className="container mx-auto max-w-6xl px-4 pb-16 pt-5 max-sm:[zoom:0.86] sm:px-6 sm:[zoom:0.95] sm:pt-8 lg:px-8">
           <VolitionNav />
           {demo && (
             <p className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs text-[var(--foreground)]">
@@ -181,10 +182,10 @@ function VolitionNav() {
           <Plus className="h-4 w-4" /> <span className="hidden sm:inline">Create</span> <ChevronDown className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
         </button>
         {open && (
-          <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-2xl">
+          <div className="absolute right-0 top-full z-[60] mt-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-2xl" style={{ width: 'min(16rem, calc(100vw - 2rem))', maxWidth: 'none' }}>
             {CREATE.map(({ href, label, icon: Icon }) => (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className="no-min-size flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/60">
-                <Icon className="h-4 w-4 text-[var(--muted-foreground)]" /> {label}
+              <Link key={href} href={href} onClick={() => setOpen(false)} className="no-min-size flex items-center gap-2.5 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/60">
+                <Icon className="h-4 w-4 flex-none text-[var(--muted-foreground)]" /> {label}
               </Link>
             ))}
           </div>
