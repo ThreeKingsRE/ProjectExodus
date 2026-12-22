@@ -235,7 +235,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
             {pending
               ? <span className="cg-skel h-9 w-28 rounded-full" aria-hidden />
               : signedIn
-              ? <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go"><Plus className="h-4 w-4" aria-hidden /> Post work</Link>
+              ? <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go"><Plus className="h-4 w-4" aria-hidden /> Post a job</Link>
               : <>
                   <Link href="/auth/signin?callbackUrl=%2Fcareer" prefetch={false} className="cg-btn cg-btn-sm">Sign in</Link>
                   <Link href={postHref} prefetch={false} className="cg-btn cg-btn-sm cg-go">Join free</Link>
@@ -273,7 +273,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
             return (
               <li key={t.id}>
                 {t.href
-                  ? <Link href={t.href} prefetch={false} {...intent(t.href)} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post your work' : undefined}>{inner}</Link>
+                  ? <Link href={t.href} prefetch={false} {...intent(t.href)} onClick={onTab(t.href)} className={cls} aria-current={on ? 'page' : undefined} aria-label={t.id === 'post' ? 'Post a job' : undefined}>{inner}</Link>
                   : <button type="button" onClick={() => setDrawer('right')} className={cls}>{inner}</button>}
               </li>
             )

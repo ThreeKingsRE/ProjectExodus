@@ -35,7 +35,11 @@ export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; si
   const href = who ? personHref(who) : '/career'
   const when = dateRange(post.startedOn, post.endedOn) || monthYear(post.photos.find((p) => p.takenAt)?.takenAt ?? null)
   const sub = [post.role, post.place].filter(Boolean).join(' · ') || (post.trades[0] ? `#${post.trades[0]}` : '')
-  const caption = post.story ?? ''
+  const story = post.story ?? ''
+  // a short words-only post already shows in full on the coloured card, so don't print it twice
+  const cardText = post.title || story.replace(/\s*#[A-Za-z0-9-]+/g, '').trim().slice(0, 160)
+  const inCard = post.photos.length === 0 && !post.title && story.length <= 160
+  const caption = inCard ? '' : story
   const long = caption.length > 180
   const inCaption = new Set([...caption.matchAll(/#([A-Za-z0-9-]+)/g)].map((m) => m[1].toLowerCase()))
   const extraTags = post.trades.filter((t) => !inCaption.has(t))
@@ -84,7 +88,7 @@ export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; si
         </div>
       ) : (
         <div className="cg-status grid min-h-[13rem] place-items-center px-6 py-10 text-center">
-          <p className="max-w-md text-xl font-black leading-snug text-white sm:text-2xl">{post.title || caption.slice(0, 160) || 'Finished a job'}</p>
+          <p className="max-w-md text-xl font-black leading-snug text-white sm:text-2xl">{cardText || 'Finished a job'}</p>
         </div>
       )}
 
