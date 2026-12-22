@@ -17,7 +17,8 @@ export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal
  * development only, and only for EldersDEN's own team while the initiative stays hidden. Going live is
  * Stef's call: set EldersDEN's LIVE to true then.
  */
-const ELDERSDEN_LIVE: boolean = false
+// Dec 22: Stef asked to put the new page on the site as the hidden draft. The page itself stays hidden by its own settings.
+const ELDERSDEN_LIVE: boolean = true
 
 export function showNewEldersden(slug: string | undefined) {
   if (slug !== 'eldersden') return false
