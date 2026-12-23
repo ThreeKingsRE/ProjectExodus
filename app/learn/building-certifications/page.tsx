@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { BackLink } from '@/components/navigation/BackLink'
@@ -27,6 +28,8 @@ import {
   FileText,
   BookOpen
 } from 'lucide-react'
+
+export const metadata: Metadata = { title: 'Global Green Building Standards | Project Exodus' }
 
 export default function BuildingCertificationsPage() {
   const certifications = [

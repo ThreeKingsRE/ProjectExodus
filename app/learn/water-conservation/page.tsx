@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Citation } from '@/components/learn/Citation'
@@ -5,6 +6,8 @@ import { BackButton } from '@/components/navigation/BackButton'
 import { Droplet, TrendingUp, AlertTriangle, Leaf, Home, Sprout, CheckCircle, DollarSign, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+
+export const metadata: Metadata = { title: 'Water Conservation | Project Exodus' }
 
 export default function WaterConservationPage() {
   return (

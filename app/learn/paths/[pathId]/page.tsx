@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
@@ -170,6 +171,11 @@ const pathsData: Record<string, {
       'Know how to find and work with local groups'
     ]
   }
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ pathId: string }> }): Promise<Metadata> {
+  const { pathId } = await params
+  return { title: `${pathsData[pathId]?.title ?? 'Learning Path'} | Project Exodus` }
 }
 
 export default async function LearningPathPage({

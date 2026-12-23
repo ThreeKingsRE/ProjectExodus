@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { BackLink } from '@/components/navigation/BackLink'
@@ -26,6 +27,8 @@ import {
   Globe,
   Shield
 } from 'lucide-react'
+
+export const metadata: Metadata = { title: 'Acorn Land Labs | Project Exodus' }
 
 export default function AcornLandLabsPage() {
   const coreAreas = [

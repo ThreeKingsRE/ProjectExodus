@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import type { ComponentType } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Citation } from '@/components/learn/Citation'
@@ -16,6 +17,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { BackLink } from '@/components/navigation/BackLink'
+
+export const metadata: Metadata = { title: 'Case Studies | Project Exodus' }
 
 type Tone = 'primary' | 'accent' | 'secondary'
 

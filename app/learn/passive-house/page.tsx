@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { BackLink } from '@/components/navigation/BackLink'
@@ -23,6 +24,8 @@ import {
   BookOpen,
   Award
 } from 'lucide-react'
+
+export const metadata: Metadata = { title: 'Passive House | Project Exodus' }
 
 export default function PassiveHousePage() {
   const fivePrinciples = [

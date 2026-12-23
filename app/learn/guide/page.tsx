@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
@@ -20,6 +21,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+
+export const metadata: Metadata = { title: 'Sustainability Guide | Project Exodus' }
 
 export default function SustainabilityGuidePage() {
   const guideTopics = [

@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import { siteConfig } from '@/lib/metadata'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
 import { Suspense } from 'react'
@@ -12,6 +14,12 @@ const TreeBranches = dynamic(() => import('@/components/decorative/TreeBranches'
 const FlyingBirds = dynamic(() => import('@/components/decorative/FlyingBirds').then(mod => ({ default: mod.FlyingBirds })))
 const CircularCarousel = dynamic(() => import('@/components/carousel/CircularCarousel').then(mod => ({ default: mod.CircularCarousel })))
 const ProgressiveSkyline = dynamic(() => import('@/components/decorative/ProgressiveSkyline').then(mod => ({ default: mod.ProgressiveSkyline })))
+
+// The home page's own title (the root layout's "Sustainability Hub" is only the fallback).
+export const metadata: Metadata = {
+  title: 'Project Exodus: sustainable infrastructure for food, water and energy',
+  description: siteConfig.description,
+}
 
 export default function Home() {
   const commandments = [
