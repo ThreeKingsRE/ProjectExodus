@@ -1,9 +1,12 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Trophy, Medal, Award, TrendingUp, Users, MessageSquare, Rocket } from 'lucide-react'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
 import { keepLastGoodPage } from '@/lib/http/cache'
+
+export const metadata: Metadata = { title: 'Community Leaderboard | Project Exodus' }
 
 // Rebuilt from the database at most every hour and served from Vercel's cache in between
 export const revalidate = 3600

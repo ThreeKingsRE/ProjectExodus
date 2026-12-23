@@ -4,6 +4,7 @@ import { useState, useEffect, use } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { DeleteConfirmationModal } from '@/components/ui/DeleteConfirmationModal'
@@ -397,12 +398,12 @@ export default function DiscussionPage({ params }: { params: Promise<{ id: strin
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This discussion doesn't exist or has been deleted.
             </p>
-            <Link href="/community">
+            <BackLink href="/community">
               <Button className="font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO COMMUNITY
+                BACK
               </Button>
-            </Link>
+            </BackLink>
           </CardContent>
         </Card>
       </div>

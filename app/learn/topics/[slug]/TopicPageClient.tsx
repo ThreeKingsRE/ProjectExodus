@@ -10,6 +10,7 @@ import { RibbonCustomizer } from '@/components/learning/ribbon/RibbonCustomizer'
 import { OPENING_PAGES, PAGES_PER_CHAPTER, VOLUME_SIZE, volumePageOffset } from '@/lib/learning/topicVolumes'
 import type { CoreTopic } from '@/types/modules'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import type { TopicDefinition } from '@/types/modules'
 import { LearningLevel, LEARNING_LEVELS } from '@/types/learning'
 import { TopicBookBrowser } from '@/components/learning/TopicBookBrowser'
@@ -236,10 +237,10 @@ export default function TopicPageClient({ topic, initialLevel, hasLevelParam = f
         <DustMotes color={BOOK_THEMES[topic.id as CoreTopic]?.foil ?? '#d6c48f'} />
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-6xl">
-            <Link href="/learn" className="mb-6 inline-flex items-center gap-2 font-bold text-theme-muted hover:text-theme-primary">
+            <BackLink href="/learn" className="mb-6 inline-flex items-center gap-2 font-bold text-theme-muted hover:text-theme-primary">
               <ArrowLeft className="h-5 w-5" />
-              Back to Learn
-            </Link>
+              Back
+            </BackLink>
             <h1 className="sr-only">{topic.title}</h1>
             <ScrollHardcover
               topicId={topic.id}

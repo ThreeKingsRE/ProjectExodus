@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { getPusherClient } from '@/lib/pusher-client'
 
 // Notification toast component
@@ -50,7 +51,7 @@ function MessageNotification({
               {message}
             </p>
           </div>
-          <button
+          <button aria-label="Dismiss"
             onClick={onDismiss}
             className="p-1 rounded-lg hover:bg-[var(--muted)] transition-colors"
           >
@@ -248,12 +249,12 @@ export default function ConversationPage({ params }: { params: Promise<{ userId:
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This user doesn't exist or has been removed.
             </p>
-            <Link href="/messages">
+            <BackLink href="/messages">
               <Button className="font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO MESSAGES
+                BACK
               </Button>
-            </Link>
+            </BackLink>
           </CardContent>
         </Card>
       </div>
@@ -278,12 +279,12 @@ export default function ConversationPage({ params }: { params: Promise<{ userId:
             <BackButton label="Back to Messages" fallbackUrl="/messages" />
           </div>
           <div className="max-w-4xl mx-auto">
-            <Link href="/messages">
+            <BackLink href="/messages">
               <Button variant="ghost" className="mb-4 font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO MESSAGES
+                BACK
               </Button>
-            </Link>
+            </BackLink>
 
             <div className="flex items-center gap-4">
               {/* Avatar */}

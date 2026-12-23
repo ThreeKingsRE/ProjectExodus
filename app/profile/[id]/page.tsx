@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
 import { FollowButton } from '@/components/profile/FollowButton'
@@ -142,12 +143,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         <div className="bg-[var(--background)] border-b-2 border-[var(--border)]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div className="max-w-5xl mx-auto">
-              <Link href="/network">
+              <BackLink href="/network">
                 <Button variant="ghost" size="sm" className="font-bold">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Network
+                  Back
                 </Button>
-              </Link>
+              </BackLink>
             </div>
           </div>
         </div>

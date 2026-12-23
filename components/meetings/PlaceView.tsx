@@ -11,6 +11,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { useRouter } from 'next/navigation'
 import { Check, MapPin, Plus } from 'lucide-react'
@@ -74,7 +75,7 @@ export default function PlaceView({ place, upcoming: cachedUpcoming, past: cache
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="mx-auto space-y-4 px-3 py-4 sm:px-6 sm:py-8" style={{ maxWidth: '48rem' }}>
-        <Link href="/meetings" className="text-xs font-semibold text-[var(--primary)]">← My calendar</Link>
+        <BackLink href="/meetings" className="text-xs font-semibold text-[var(--primary)]">← Back</BackLink>
         <header>
           <h1 style={{ fontSize: 'clamp(1.4rem, 5.5vw, 2.1rem)', lineHeight: 1.15 }} className="flex items-center gap-2 font-black"><MapPin className="h-6 w-6 shrink-0 text-[var(--primary)]" aria-hidden />{place.label}</h1>
           <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">{place.subtitle}</p>

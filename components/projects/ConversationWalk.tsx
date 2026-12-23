@@ -220,7 +220,7 @@ export function ConversationWalk({ cards, title = 'What they said' }: { cards: T
               style={{ opacity: i === 0 ? 1 : 0, visibility: i === 0 ? 'visible' : 'hidden' }}>
               <div ref={node => { fits.current[i] = node }} className="shrink-0" style={{ transformOrigin: 'left center', maxWidth: 'none' }}>
               <p className="mb-2.5 text-[13px] font-medium leading-5 text-[#f2a36b] sm:text-sm">{facts.join(' · ')}</p>
-              <h3 className="font-semibold tracking-tight" style={{ fontSize: 'clamp(1.55rem, 4.2vw, 2.9rem)', lineHeight: 1.08, color: '#fff' }}>{card.title}</h3>
+              <h3 className="init-h2 font-semibold tracking-tight" style={{ color: '#fff' }}>{card.title}</h3>
               <div className="mt-3 space-y-2 sm:mt-4">
                 {others.map((part, p) => <div key={p} className="text-[13px] leading-5 text-white/75 sm:text-[15px] sm:leading-6">
                   <p className="max-w-2xl whitespace-pre-line">{part.label && <span className="mr-1.5 font-semibold text-white/90">{part.label}{/[?.]$/.test(part.label) ? '' : '.'}</span>}<LinkedText text={part.text} /></p>

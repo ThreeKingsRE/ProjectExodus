@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from 'react'
 import { Linkedin, Mail, Link2, Check, Share2 } from 'lucide-react'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 interface ShareButtonsProps {
   url: string
@@ -69,13 +70,11 @@ export function ShareButtons({ url, title, description, className = '' }: ShareB
   ]
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url)
+    if (await copyText(url)) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
-    } catch {
-      // clipboard blocked — fall through silently. The other share
-      // targets still work.
+    } else {
+      copyByHand(url)
     }
   }
 

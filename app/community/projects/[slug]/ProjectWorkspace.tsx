@@ -652,12 +652,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This project doesn't exist or has been removed.
             </p>
-            <Link href="/community/projects">
-              <Button className="font-bold">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO PROJECTS
-              </Button>
-            </Link>
+            <BackButton label="Back" fallbackUrl="/initiatives" className="mx-auto" />
           </CardContent>
         </Card>
       </div>
@@ -733,7 +728,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-2 sm:mb-4">
-            <BackButton label="Back to Projects" fallbackUrl="/community/projects" className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
+            <BackButton label="Back" fallbackUrl={`/initiatives/${encodeURIComponent(slug)}`} className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
           </div>
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 sm:gap-6 lg:gap-8">

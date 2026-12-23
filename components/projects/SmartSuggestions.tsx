@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { copyByHand, copyText } from '@/lib/clipboard'
 import {
   Sparkles, Wand2, RefreshCw, ThumbsUp, ThumbsDown, Copy,
   Lightbulb, Tag, Target, FileText, TrendingUp, Zap, Plus,
@@ -230,13 +231,13 @@ export function SmartSuggestions({
     })
   }
 
-  const copyToClipboard = (content: string) => {
-    navigator.clipboard.writeText(content)
+  const copyToClipboard = async (content: string) => {
+    if (!(await copyText(content))) copyByHand(content, 'Copy this:')
   }
 
   if (!showPanel) {
     return (
-      <button
+      <button aria-label="Open AI suggestions"
         onClick={() => setShowPanel(true)}
         className="fixed bottom-24 right-6 z-30 w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
       >
@@ -253,7 +254,7 @@ export function SmartSuggestions({
             <Sparkles className="w-4 h-4 text-purple-500"/>
             AI Suggestions
           </h4>
-          <button
+          <button aria-label="Close"
             onClick={() => setShowPanel(false)}
             className="p-1 hover:bg-[var(--muted)] rounded transition-colors"
           >
@@ -337,7 +338,7 @@ export function SmartSuggestions({
               </p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={() => setShowPanel(false)}
             className="p-1.5 hover:bg-[var(--muted)] rounded transition-colors"
           >
@@ -520,14 +521,14 @@ function SuggestionCard({ suggestion, expanded, onToggleExpanded, onAccept, onRe
               <span className="text-xs font-bold">Use This</span>
             </button>
 
-            <button
+            <button aria-label="Not helpful"
               onClick={() => onReject(suggestion.id)}
               className="p-1 hover:bg-red-500/10 rounded text-red-500 transition-colors"
             >
               <ThumbsDown className="w-3 h-3"/>
             </button>
 
-            <button
+            <button aria-label="Copy"
               onClick={() => onCopy(suggestion.content)}
               className="p-1 hover:bg-[var(--muted)] rounded transition-colors"
             >
@@ -535,7 +536,7 @@ function SuggestionCard({ suggestion, expanded, onToggleExpanded, onAccept, onRe
             </button>
 
             {suggestion.reasoning && (
-              <button
+              <button aria-label="Show or hide the reasoning"
                 onClick={() => onToggleExpanded(suggestion.id)}
                 className="ml-auto p-1 hover:bg-[var(--muted)] rounded transition-colors"
               >
@@ -569,14 +570,14 @@ function CompactSuggestionCard({ suggestion, onAccept, onReject, isLiked }: Comp
     >
       <div className="flex items-center gap-2">
         <p className="text-xs flex-1">{suggestion.content}</p>
-        <button
+        <button aria-label="Add"
           onClick={() => onAccept(suggestion)}
           className="p-1 hover:bg-green-500/10 rounded text-green-600"
           disabled={isLiked}
         >
           <Plus className="w-3.5 h-3.5"/>
         </button>
-        <button
+        <button aria-label="Reject"
           onClick={() => onReject(suggestion.id)}
           className="p-1 hover:bg-red-500/10 rounded text-red-500"
         >

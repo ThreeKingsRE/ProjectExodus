@@ -8,6 +8,7 @@ import {
   ChevronRight, ArrowLeft
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 
 const gameModes = [
   {
@@ -49,12 +50,12 @@ export default function PlayPage() {
       <div className="bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center gap-4">
-            <Link href="/architecture">
+            <BackLink href="/architecture">
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
               </Button>
-            </Link>
+            </BackLink>
             <h1 className="text-sm font-bold text-[var(--foreground)]">Choose Game Mode</h1>
           </div>
         </div>

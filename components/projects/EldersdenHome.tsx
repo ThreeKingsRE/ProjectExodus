@@ -91,9 +91,9 @@ const SERIF = { fontFamily: "'Playfair Display', Georgia, serif" }
 /** The floor-by-floor walk and the drawings: the place the Riverknoll page gives its tour. */
 export function EldersdenHomeWalk() {
   return <section aria-labelledby="eldersden-walk" className="bg-[#1b2830] text-white">
-    <div className="mx-auto max-w-6xl !max-w-6xl px-4 py-10 sm:px-8 sm:py-16">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16">
       <div className={`${EYEBROW} text-white/80`}>Walk through the home</div>
-      <h2 id="eldersden-walk" className="mt-2 font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.9rem, 4vw, 3rem)', lineHeight: 1.1, color: '#fff' }}>
+      <h2 id="eldersden-walk" className="mt-2 font-semibold tracking-tight text-white" style={{ color: '#fff' }}>
         One home, <em className="font-normal italic text-white/90" style={SERIF}>three floors.</em>
       </h2>
       <p className="mt-2 max-w-xl text-sm leading-6 text-white/70 sm:text-base sm:leading-7">Drawn from my floor plans. Renders are on the way, and nothing here is final until you’ve had your say.</p>
@@ -102,7 +102,7 @@ export function EldersdenHomeWalk() {
         <ol className="space-y-8 sm:space-y-10">
           {FLOORS.map((floor, i) => <li key={floor.level}>
             <div className={`${EYEBROW} mb-3 text-[#8fd1bf]`}>{String(i + 1).padStart(2, '0')} · {floor.level}</div>
-            <h3 className="font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)', lineHeight: 1.08, color: '#fff' }}>
+            <h3 className="init-h2 font-semibold tracking-tight text-white" style={{ color: '#fff' }}>
               {floor.lead} <em className="font-normal italic text-white/90" style={SERIF}>{floor.accent}</em>
             </h3>
             <p className="mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">{floor.note}</p>
@@ -114,7 +114,7 @@ export function EldersdenHomeWalk() {
       </dl>
       <div className="mt-12 border-t border-white/15 pt-10 sm:mt-16">
         <div className={`${EYEBROW} mb-3 text-[#8fd1bf]`}>04 · The drawings</div>
-        <h3 className="font-semibold tracking-tight text-white" style={{ fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)', lineHeight: 1.08, color: '#fff' }}>
+        <h3 className="init-h2 font-semibold tracking-tight text-white" style={{ color: '#fff' }}>
           Plans, section <em className="font-normal italic text-white/90" style={SERIF}>and elevations.</em>
         </h3>
         <p className="mb-6 mt-3 max-w-lg text-sm leading-6 text-white/80 sm:text-base sm:leading-7">Tap a sheet to see it larger. These are early drawings, and your ideas will change them.</p>

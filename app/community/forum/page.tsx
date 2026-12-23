@@ -1,8 +1,11 @@
+import type { Metadata } from 'next'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { MessageSquare, Users, Pin } from 'lucide-react'
 import Link from 'next/link'
 import { getForumCategories } from '@/lib/forum/data'
+
+export const metadata: Metadata = { title: 'Community Forum | Project Exodus' }
 
 // Cached under the 'forum' tag; a new post or reply refreshes it.
 export const revalidate = 3600

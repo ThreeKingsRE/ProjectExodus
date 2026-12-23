@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
 import { Button } from '@/components/ui/Button'
@@ -81,7 +82,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Hero - Project Description */}
-      <section className="py-32 bg-gradient-to-br from-moss-50 via-ocean-50 to-sand-50 relative overflow-hidden">
+      <section className="py-32 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_10%,var(--background))] via-[color-mix(in_srgb,var(--accent)_10%,var(--background))] to-[var(--background)] relative overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto text-center space-y-12">
             <h1 className="text-[var(--foreground)]" style={{
@@ -94,7 +95,7 @@ export default function AboutPage() {
             <p className="text-3xl font-black leading-relaxed text-[var(--foreground)]">
               A STUDENT RUN PROJECT ON{' '}
               <span style={{
-                background: 'linear-gradient(135deg, #36763d, #357777)',
+                background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 fontWeight: 900
@@ -104,7 +105,7 @@ export default function AboutPage() {
 
             {/* Food, Water, Energy Icons */}
             <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto pt-8">
-              <Card className="border-4 border-moss-300 bg-gradient-to-br from-moss-50 to-moss-100 shadow-xl">
+              <Card className="border-4 border-moss-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_6%,var(--card))] to-[color-mix(in_srgb,var(--primary)_14%,var(--card))] shadow-xl">
                 <CardContent className="p-8 text-center">
                   <Leaf className="w-16 h-16 text-moss-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--primary)]">FOOD</h3>
@@ -113,7 +114,7 @@ export default function AboutPage() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border-4 border-ocean-300 bg-gradient-to-br from-ocean-50 to-ocean-100 shadow-xl">
+              <Card className="border-4 border-ocean-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--accent)_6%,var(--card))] to-[color-mix(in_srgb,var(--accent)_14%,var(--card))] shadow-xl">
                 <CardContent className="p-8 text-center">
                   <Droplet className="w-16 h-16 text-ocean-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--accent)]">WATER</h3>
@@ -122,7 +123,7 @@ export default function AboutPage() {
                   </p>
                 </CardContent>
               </Card>
-              <Card className="border-4 border-terra-300 bg-gradient-to-br from-terra-50 to-terra-100 shadow-xl">
+              <Card className="border-4 border-terra-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--secondary)_6%,var(--card))] to-[color-mix(in_srgb,var(--secondary)_14%,var(--card))] shadow-xl">
                 <CardContent className="p-8 text-center">
                   <Zap className="w-16 h-16 text-terra-600 mx-auto mb-4" />
                   <h3 className="text-2xl font-black text-[var(--secondary)]">ENERGY</h3>
@@ -143,14 +144,14 @@ export default function AboutPage() {
             <div className="text-center mb-12">
               <h2 className="text-6xl font-black mb-8 text-[var(--foreground)]">OUR MISSION</h2>
             </div>
-            <Card className="border-4 border-moss-300 bg-gradient-to-br from-moss-50 to-ocean-50 shadow-2xl">
+            <Card className="border-4 border-moss-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_6%,var(--card))] to-[color-mix(in_srgb,var(--accent)_10%,var(--card))] shadow-2xl">
               <CardContent className="p-12">
                 <div className="flex items-center justify-center mb-8">
                   <Heart className="w-20 h-20 text-moss-600" />
                 </div>
                 <p className="text-2xl font-bold leading-relaxed text-center text-[var(--foreground)]">
                   It is our <span style={{
-                    background: 'linear-gradient(135deg, #36763d, #357777)',
+                    background: 'linear-gradient(135deg, var(--primary), var(--accent))',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     fontWeight: 900
@@ -168,7 +169,7 @@ export default function AboutPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-20">
-              <h2 className="text-7xl font-black mb-8">THE COMMANDMENTS</h2>
+              <h2 className="text-7xl font-black mb-8 text-white">THE COMMANDMENTS</h2>
               <p className="text-3xl font-bold">OF SUSTAINABLE AGRICULTURE</p>
             </div>
 
@@ -176,7 +177,7 @@ export default function AboutPage() {
               {commandments.map((commandment) => (
                 <Card
                   key={commandment.number}
-                  className="border-4 border-white bg-white/95 shadow-2xl transform hover:scale-105 transition-all"
+                  className="border-4 border-[var(--card)] bg-[var(--card)]/95 shadow-2xl transform hover:scale-105 transition-all"
                 >
                   <CardContent className="p-8">
                     <div className="flex items-start gap-6">
@@ -189,7 +190,7 @@ export default function AboutPage() {
                         {commandment.number}
                       </div>
                       <div className="flex-1">
-                        <h3 className="text-2xl font-black mb-3" style={{ color: commandment.color }}>
+                        <h3 className="text-2xl font-black mb-3 text-[var(--cmd)] dark:text-[color-mix(in_srgb,var(--cmd)_45%,white)]" style={{ '--cmd': commandment.color } as CSSProperties}>
                           {commandment.title}
                         </h3>
                         <p className="text-lg font-bold text-[var(--muted-foreground)]">
@@ -217,7 +218,7 @@ export default function AboutPage() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              <Card className="border-4 border-moss-300 bg-gradient-to-br from-moss-50 to-moss-100 shadow-xl">
+              <Card className="border-4 border-moss-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_6%,var(--card))] to-[color-mix(in_srgb,var(--primary)_14%,var(--card))] shadow-xl">
                 <CardHeader>
                   <div className="text-center">
                     <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-moss-500 to-moss-600 flex items-center justify-center shadow-xl">
@@ -233,7 +234,7 @@ export default function AboutPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border-4 border-ocean-300 bg-gradient-to-br from-ocean-50 to-ocean-100 shadow-xl">
+              <Card className="border-4 border-ocean-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--accent)_6%,var(--card))] to-[color-mix(in_srgb,var(--accent)_14%,var(--card))] shadow-xl">
                 <CardHeader>
                   <div className="text-center">
                     <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-ocean-500 to-ocean-600 flex items-center justify-center shadow-xl">
@@ -249,7 +250,7 @@ export default function AboutPage() {
                 </CardContent>
               </Card>
 
-              <Card className="border-4 border-terra-300 bg-gradient-to-br from-terra-50 to-terra-100 shadow-xl">
+              <Card className="border-4 border-terra-300 bg-gradient-to-br from-[color-mix(in_srgb,var(--secondary)_6%,var(--card))] to-[color-mix(in_srgb,var(--secondary)_14%,var(--card))] shadow-xl">
                 <CardHeader>
                   <div className="text-center">
                     <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-terra-500 to-terra-600 flex items-center justify-center shadow-xl">
@@ -316,7 +317,7 @@ export default function AboutPage() {
       <section className="py-32 bg-gradient-to-br from-moss-500 via-ocean-500 to-terra-500 text-white">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center space-y-8">
-            <h2 className="text-6xl font-black">TAKE PART</h2>
+            <h2 className="text-6xl font-black text-white">TAKE PART</h2>
             <p className="text-2xl font-semibold">
               A free account lets you post in discussions, comment on initiatives and keep track of lessons.
             </p>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Citation } from '@/components/learn/Citation'
 import { BackButton } from '@/components/navigation/BackButton'
@@ -19,6 +20,8 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+
+export const metadata: Metadata = { title: 'Emerging Technologies & Innovations | Project Exodus' }
 
 export default function EmergingTechPage() {
   return (
