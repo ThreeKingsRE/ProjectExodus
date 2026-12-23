@@ -33,7 +33,7 @@ export function Dialog({ title, onClose, onSubmit, wide = false, children }: {
   const box = `max-h-[92dvh] w-full space-y-4 overflow-y-auto overscroll-contain rounded-t-2xl bg-[var(--background)] p-5 shadow-2xl sm:rounded-2xl ${wide ? '!max-w-2xl' : '!max-w-lg'}`
   const inside = <>
     <div className="flex items-center justify-between gap-3">
-      <h3 className="min-w-0 truncate text-lg font-bold">{title}</h3>
+      <h3 className="min-w-0 truncate !text-lg font-bold">{title}</h3>
       <button type="button" onClick={onClose} aria-label="Close" title="Close" className="no-min-size -mr-2 grid h-10 w-10 shrink-0 place-items-center rounded-lg hover:bg-[var(--muted)]"><X className="h-5 w-5" aria-hidden="true" /></button>
     </div>
     {children}

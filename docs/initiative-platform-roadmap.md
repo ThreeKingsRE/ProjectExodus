@@ -15,7 +15,9 @@ Built, on the preview, waiting for approval:
 - The database can sleep: public pages keep their copy for hours instead of 5 to 10 minutes, and any change clears it at once (`lib/projects/public-cache.ts`). A new write that shows on a public page must call `publicPageChanged`.
 - Less Vercel use: the link-preview screenshot job makes about half the requests per page and keeps pictures that can't have changed; the shop pages that are switched off go home before loading anything.
 
-Still open: telling the person who reported something what happened, and the Stakeholder donation rule below.
+Built, waiting on a preview review: telling the person who reported something what a moderator decided.
+
+Still open: the Stakeholder donation rule below.
 
 Moderation principle: only conduct is acted on (threats, illegal content, harassment, scams, copyright, spam). Criticism and disagreement are never grounds for removal.
 

@@ -3,6 +3,9 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { hasPermission } from '@/lib/permissions'
 import { logReportResolution } from '@/lib/audit'
+import type { Prisma } from '@prisma/client'
+import { OPEN_REPORT, REPORT_NOTE_MAX, reportOutcome } from '@/lib/projects/reports'
+import { lookUpReported, tellReporters } from '@/lib/projects/reports-server'
 
 // Get single report details
 export async function GET(
@@ -96,6 +99,37 @@ export async function GET(
   }
 }
 
+/** Resolve or dismiss a report, then tell the person who sent it. Removing the comment closes every open report about it. */
+async function decide({ id, moderatorId, decision, note, remove, ip }: { id: string; moderatorId: string; decision: 'RESOLVED' | 'DISMISSED'; note?: string; remove: boolean; ip?: string }) {
+  const report = await prisma.report.findUnique({ where: { id }, select: { contentType: true, contentId: true, reporterId: true } })
+  if (!report) return NextResponse.json({ error: 'Report not found' }, { status: 404 })
+  // Removing a reported initiative comment is a deliberate step: it needs a resolved report and a written reason.
+  if (remove && report.contentType !== 'initiative_comment') return NextResponse.json({ error: 'Only reported initiative comments can be removed here.' }, { status: 400 })
+  if (remove && (decision !== 'RESOLVED' || !note)) return NextResponse.json({ error: 'Write the reason for removing it first.' }, { status: 400 })
+
+  const about = (await lookUpReported([report])).get(report.contentId)!
+  const closed = { status: decision, resolvedAt: new Date(), resolvedById: moderatorId, resolutionNote: note }
+  const done = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+    // Two moderators can have the same report open. Only the first decision counts, so nobody is told two things.
+    const mine = await tx.report.updateMany({ where: { id, status: { in: [...OPEN_REPORT] } }, data: closed })
+    if (mine.count === 0) return null
+    if (!remove) return { removed: false, others: [] as { id: string; reporterId: string }[] }
+    // Replies go with the comment, along with the points any of them earned
+    const replies = await tx.projectSectionComment.findMany({ where: { parentId: report.contentId }, select: { id: true } })
+    const removed = await tx.projectSectionComment.deleteMany({ where: { id: report.contentId } })
+    await tx.projectContribution.deleteMany({ where: { type: 'SECTION_COMMENTED', referenceId: { in: [report.contentId, ...replies.map(r => r.id)] } } })
+    const others = await tx.report.findMany({ where: { contentType: report.contentType, contentId: report.contentId, status: { in: [...OPEN_REPORT] } }, select: { id: true, reporterId: true } })
+    await tx.report.updateMany({ where: { id: { in: others.map(o => o.id) } }, data: closed })
+    return { removed: removed.count > 0, others }
+  })
+  if (!done) return NextResponse.json({ error: 'Another moderator already decided this one.' }, { status: 409 })
+
+  const outcome = reportOutcome({ decision, removed: done.removed, stillThere: about.stillThere })
+  for (const reportId of [id, ...done.others.map((o: { id: string }) => o.id)]) await logReportResolution(moderatorId, reportId, decision === 'RESOLVED' ? 'resolved' : 'dismissed', note, ip)
+  tellReporters({ reporterIds: [report.reporterId, ...done.others.map((o: { reporterId: string }) => o.reporterId)], deciderId: moderatorId, contentType: report.contentType, outcome, initiative: about.initiative })
+  return NextResponse.json({ success: true, outcome, alsoClosed: done.others.length })
+}
+
 // Update report (assign, change status, resolve)
 export async function PATCH(
   request: NextRequest,
@@ -114,30 +148,21 @@ export async function PATCH(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
-    const body = await request.json()
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') return NextResponse.json({ error: 'Nothing to change.' }, { status: 400 })
     const { status, assignedToId, priority, resolutionNote, removeContent } = body
+    if (status !== undefined && !['PENDING', 'REVIEWING', 'RESOLVED', 'DISMISSED'].includes(status)) return NextResponse.json({ error: 'Unknown status.' }, { status: 400 })
+    if (priority !== undefined && !['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'].includes(priority)) return NextResponse.json({ error: 'Unknown priority.' }, { status: 400 })
+    if (resolutionNote !== undefined && (typeof resolutionNote !== 'string' || resolutionNote.length > REPORT_NOTE_MAX)) return NextResponse.json({ error: `Keep the note under ${REPORT_NOTE_MAX} characters.` }, { status: 400 })
 
-    // Removing a reported initiative comment is a deliberate step: it needs a resolved report and a written reason.
-    if (removeContent === true) {
-      const target = await prisma.report.findUnique({ where: { id }, select: { contentType: true, contentId: true } })
-      if (target?.contentType !== 'initiative_comment') {
-        return NextResponse.json({ error: 'Only reported initiative comments can be removed here.' }, { status: 400 })
-      }
-      if (status !== 'RESOLVED' || typeof resolutionNote !== 'string' || !resolutionNote.trim()) {
-        return NextResponse.json({ error: 'Write the reason for removing it first.' }, { status: 400 })
-      }
-      await prisma.projectSectionComment.deleteMany({ where: { id: target.contentId } })
+    if (status === 'RESOLVED' || status === 'DISMISSED') {
+      return await decide({ id, moderatorId: session.user.id, decision: status, note: resolutionNote?.trim() || undefined, remove: removeContent === true, ip: request.headers.get('x-forwarded-for') || undefined })
     }
+    if (removeContent === true) return NextResponse.json({ error: 'Write the reason for removing it first.' }, { status: 400 })
 
     const updateData: any = {}
 
-    if (status) {
-      updateData.status = status
-      if (status === 'RESOLVED' || status === 'DISMISSED') {
-        updateData.resolvedAt = new Date()
-        updateData.resolvedById = session.user.id
-      }
-    }
+    if (status) updateData.status = status
 
     if (assignedToId !== undefined) {
       updateData.assignedToId = assignedToId || null
@@ -173,17 +198,6 @@ export async function PATCH(
         }
       }
     })
-
-    // Log if resolved/dismissed
-    if (status === 'RESOLVED' || status === 'DISMISSED') {
-      await logReportResolution(
-        session.user.id,
-        id,
-        status === 'RESOLVED' ? 'resolved' : 'dismissed',
-        resolutionNote,
-        request.headers.get('x-forwarded-for') || undefined
-      )
-    }
 
     return NextResponse.json({ success: true, report })
   } catch (error) {
