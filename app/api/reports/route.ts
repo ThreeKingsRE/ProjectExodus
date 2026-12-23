@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { involvementContext } from '@/lib/projects/involvement-server'
-import { REPORTS_PER_HOUR, buildReportReason, parseReportInput, priorityFor } from '@/lib/projects/reports'
+import { tellModerators } from '@/lib/projects/reports-server'
+import { OPEN_REPORT, REPORTS_PER_HOUR, buildReportReason, parseReportInput, priorityFor } from '@/lib/projects/reports'
 
 // POST - A signed-in person reports an initiative or one of its comments to the site's moderators.
 // Reports are only about conduct (threats, illegal content, harassment, scams, copyright, spam), never about disagreement.
@@ -30,21 +31,23 @@ export async function POST(request: NextRequest) {
     // Only people who can see the initiative can report it or what is inside it
     const ctx = await involvementContext(projectId, userId)
     if (!ctx || !ctx.canSee) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
-    const project = await prisma.project.findUnique({ where: { id: projectId }, select: { slug: true, creatorId: true } })
+    const project = await prisma.project.findUnique({ where: { id: projectId }, select: { name: true, slug: true, creatorId: true } })
     if (!project) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
     if (target === 'initiative' && project.creatorId === userId) return NextResponse.json({ success: false, error: 'This is your own initiative.' }, { status: 400 })
 
     const contentType = target
-    const open = await prisma.report.findFirst({ where: { reporterId: userId, contentType, contentId, status: { in: ['PENDING', 'REVIEWING'] } }, select: { id: true } })
+    const open = await prisma.report.findFirst({ where: { reporterId: userId, contentType, contentId, status: { in: [...OPEN_REPORT] } }, select: { id: true } })
     if (open) return NextResponse.json({ success: true, data: { alreadyReported: true } })
 
-    await prisma.report.create({
+    const report = await prisma.report.create({
       data: {
         reporterId: userId, contentType, contentId,
         priority: priorityFor(reason),
-        reason: buildReportReason({ reason, details, excerpt, path: `/community/projects/${project.slug ?? projectId}` }),
+        reason: buildReportReason({ reason, details, excerpt, path: `/initiatives/${project.slug ?? projectId}` }),
       },
+      select: { id: true },
     })
+    tellModerators({ reportId: report.id, reporterId: userId, reason, priority: priorityFor(reason), contentType, initiative: project.name })
     return NextResponse.json({ success: true, data: { alreadyReported: false } }, { status: 201 })
   } catch (error) {
     console.error('Error creating report:', error)

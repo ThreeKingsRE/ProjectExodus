@@ -13,6 +13,14 @@ export function showNewRiverknoll(slug: string | undefined = 'riverknoll-renewal
 }
 
 /**
+ * The two axons under "Latest version of the plan" (Stef, December 22): preview only until Stef says yes.
+ * Two more are coming after December 26.
+ */
+export function showRiverknollAxons() {
+  return process.env.VERCEL_ENV === 'preview' || process.env.NODE_ENV === 'development'
+}
+
+/**
  * EldersDEN in the same page layout as Riverknoll Renewal (Stef, Dec 22). Preview builds and local
  * development only, and only for EldersDEN's own team while the initiative stays hidden. Going live is
  * Stef's call: set EldersDEN's LIVE to true then.

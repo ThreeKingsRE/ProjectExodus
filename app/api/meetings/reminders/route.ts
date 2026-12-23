@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendReminders } from '@/lib/meetings/server'
 import { sendInitiativeMeetingReminders } from '@/lib/projects/meeting-reminders-server'
+import { sendWeeklySummaries } from '@/lib/projects/weekly-summary-server'
 import { isCronAuthorized } from '@/lib/http/cron-auth'
 
 export const maxDuration = 300
@@ -16,5 +17,10 @@ export async function GET(request: NextRequest) {
     console.error('Initiative meeting reminders failed:', error)
     return null
   })
-  return NextResponse.json({ success: true, reminders, initiatives })
+  // Monday's summary for people who chose one email a week. It does nothing on other days.
+  const weekly = await sendWeeklySummaries().catch((error) => {
+    console.error('Weekly summaries failed:', error)
+    return null
+  })
+  return NextResponse.json({ success: true, reminders, initiatives, weekly })
 }

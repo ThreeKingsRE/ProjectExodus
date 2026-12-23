@@ -84,7 +84,7 @@ export function FocusMode({
         <div className="flex items-center gap-4">
           {/* Ambient Sound Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[var(--muted)]">Sounds:</span>
+            <span className="text-xs text-[var(--muted-foreground)]">Sounds:</span>
             <select
               value={ambientSound}
               onChange={(e) => setAmbientSound(e.target.value as AmbientSound)}
@@ -137,7 +137,7 @@ export function FocusMode({
           {/* Word Goal */}
           {onWordGoalChange && (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-[var(--muted)]">Goal:</span>
+              <span className="text-xs text-[var(--muted-foreground)]">Goal:</span>
               <input
                 type="number"
                 value={wordGoal || ''}
@@ -180,7 +180,7 @@ export function FocusMode({
         <div className="absolute bottom-0 left-0 right-0 h-14 bg-[var(--background)]/80 backdrop-blur-sm border-t border-[var(--border)]/50 flex items-center justify-center gap-8 opacity-0 hover:opacity-100 transition-opacity duration-300">
           <div className="text-center">
             <div className="text-lg font-bold text-[var(--foreground)]">{wordCount}</div>
-            <div className="text-[10px] text-[var(--muted)] uppercase tracking-wide">Words</div>
+            <div className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide">Words</div>
           </div>
 
           {wordGoal > 0 && (
@@ -193,7 +193,7 @@ export function FocusMode({
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
-                <span className="text-xs text-[var(--muted)]">
+                <span className="text-xs text-[var(--muted-foreground)]">
                   {Math.round(progressPercent)}% of {wordGoal}
                 </span>
               </div>
@@ -206,7 +206,7 @@ export function FocusMode({
             <div className="text-lg font-bold text-[var(--foreground)]">
               ~{Math.ceil(wordCount / 200)}
             </div>
-            <div className="text-[10px] text-[var(--muted)] uppercase tracking-wide">Min read</div>
+            <div className="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide">Min read</div>
           </div>
 
           <Button

@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
 import { participate, ParticipationError } from '@/lib/projects/participation'
 import { publicPageChanged } from '@/lib/projects/public-cache'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 
 // POST /api/projects/join - explicit follow or collaboration
 export async function POST(request: NextRequest) {
@@ -16,6 +17,7 @@ export async function POST(request: NextRequest) {
     if (typeof body.projectId !== 'string' || !body.projectId || !['follow', 'collaborate'].includes(intent)) return NextResponse.json({ success: false, error: 'A valid initiative and participation choice are required.' }, { status: 400 })
     const result = await participate(prisma, session.user.id, body.projectId, intent, body.message)
     await publicPageChanged(body.projectId)
+    if (result.tellManagers) notifyInitiative({ projectId: body.projectId, actorId: session.user.id, kind: 'JOIN_REQUEST', title: session.user.name || 'A follower', detail: typeof body.message === 'string' ? body.message : null, audience: 'managers', anchor: '?tab=members' })
     return NextResponse.json({ success: true, data: result.member, requested: result.requested, approvalRequired: result.approvalRequired })
   } catch (error) {
     if (error instanceof ParticipationError) return NextResponse.json({ success: false, error: error.message }, { status: error.status })

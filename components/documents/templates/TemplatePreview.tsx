@@ -103,7 +103,7 @@ export function TemplatePreview({
             className={`p-2.5 rounded-xl ${
               template.isBuiltIn
                 ? 'bg-[var(--primary)]/10 text-[var(--primary)]'
-                : 'bg-[var(--secondary)]/20 text-[var(--muted)]'
+                : 'bg-[var(--secondary)]/20 text-[var(--muted-foreground)]'
             }`}
           >
             <IconComponent className="w-6 h-6" />
@@ -115,18 +115,18 @@ export function TemplatePreview({
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500 flex-shrink-0" />
               )}
             </div>
-            <p className="text-sm text-[var(--muted)] mt-1 line-clamp-2">
+            <p className="text-sm text-[var(--muted-foreground)] mt-1 line-clamp-2">
               {template.description || 'No description'}
             </p>
             <div className="flex items-center gap-3 mt-3">
               <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${categoryColor}`}>
                 {template.category}
               </span>
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 ~{wordCount} words
               </span>
               {template.usageCount > 0 && (
-                <span className="text-xs text-[var(--muted)]">
+                <span className="text-xs text-[var(--muted-foreground)]">
                   Used {template.usageCount} times
                 </span>
               )}
@@ -147,7 +147,7 @@ export function TemplatePreview({
               placeholder={template.name}
               className="w-full px-3 py-2.5 text-sm bg-[var(--background)] border-2 border-[var(--border)] rounded-xl focus:outline-none focus:border-[var(--primary)] transition-colors"
             />
-            <p className="text-[10px] text-[var(--muted)] mt-1.5">
+            <p className="text-[10px] text-[var(--muted-foreground)] mt-1.5">
               Leave blank to use template name as title
             </p>
           </div>
@@ -157,8 +157,8 @@ export function TemplatePreview({
       {/* Content preview */}
       <div className="flex-1 overflow-auto p-4">
         <div className="flex items-center gap-2 mb-3">
-          <FileText className="w-4 h-4 text-[var(--muted)]" />
-          <span className="text-xs font-bold text-[var(--muted)] uppercase tracking-wide">
+          <FileText className="w-4 h-4 text-[var(--muted-foreground)]" />
+          <span className="text-xs font-bold text-[var(--muted-foreground)] uppercase tracking-wide">
             Content Preview
           </span>
         </div>
@@ -191,7 +191,7 @@ export function TemplatePreview({
           <CheckCircle className="w-5 h-5 mr-2" />
           Use This Template
         </Button>
-        <p className="text-[10px] text-center text-[var(--muted)] mt-2">
+        <p className="text-[10px] text-center text-[var(--muted-foreground)] mt-2">
           Creates a new document with this template content
         </p>
       </div>

@@ -67,7 +67,7 @@ export function InviteInput({ users, onInvite, isLoading = false }: InviteInputP
 
   return (
     <div className="space-y-2">
-      <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide">
+      <div className="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide">
         Invite People
       </div>
 
@@ -75,7 +75,7 @@ export function InviteInput({ users, onInvite, isLoading = false }: InviteInputP
         {/* Search input */}
         <div className="flex-1 relative" ref={inputRef}>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
             <input
               type="text"
               value={searchTerm}
@@ -113,7 +113,7 @@ export function InviteInput({ users, onInvite, isLoading = false }: InviteInputP
                   )}
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-medium truncate">{user.name}</div>
-                    <div className="text-xs text-[var(--muted)] truncate">{user.email}</div>
+                    <div className="text-xs text-[var(--muted-foreground)] truncate">{user.email}</div>
                   </div>
                 </button>
               ))}
@@ -121,7 +121,7 @@ export function InviteInput({ users, onInvite, isLoading = false }: InviteInputP
           )}
 
           {showDropdown && searchTerm && filteredUsers.length === 0 && (
-            <div className="absolute top-full left-0 right-0 mt-1 bg-[var(--background)] border border-[var(--border)] rounded-lg shadow-lg z-50 p-3 text-center text-sm text-[var(--muted)]">
+            <div className="absolute top-full left-0 right-0 mt-1 bg-[var(--background)] border border-[var(--border)] rounded-lg shadow-lg z-50 p-3 text-center text-sm text-[var(--muted-foreground)]">
               No users found
             </div>
           )}
@@ -166,7 +166,7 @@ export function InviteInput({ users, onInvite, isLoading = false }: InviteInputP
             </div>
           )}
           <span className="text-sm font-medium">{selectedUser.name}</span>
-          <span className="text-xs text-[var(--muted)]">will be added with {permission.toLowerCase()} access</span>
+          <span className="text-xs text-[var(--muted-foreground)]">will be added with {permission.toLowerCase()} access</span>
         </div>
       )}
     </div>

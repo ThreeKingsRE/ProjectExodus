@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { isPublicProject } from '@/lib/projects/public-view'
-import { readPrefs, parsePrefsUpdate } from '@/lib/projects/email-prefs'
+import { readDelivery, readPrefs, parsePrefsUpdate } from '@/lib/projects/email-prefs'
 
 const MANAGER_ROLES = ['OWNER', 'ADMIN']
 
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     .map((r: any) => ({
       projectId: r.projectId, name: r.project.name, slug: r.project.slug, role: r.role,
       isManager: r.project.creatorId === session.user.id || MANAGER_ROLES.includes(r.role),
-      emailMuted: r.emailMuted, prefs: readPrefs(r.emailPrefs),
+      emailMuted: r.emailMuted, prefs: readPrefs(r.emailPrefs), delivery: readDelivery(r.emailPrefs),
     }))
   return NextResponse.json({ success: true, data: { initiatives } }, { headers: { 'Cache-Control': 'no-store' } })
 }
@@ -43,7 +43,7 @@ export async function PUT(request: NextRequest) {
   if (body.prefs !== undefined) {
     const update = parsePrefsUpdate(body.prefs)
     if (!update) return NextResponse.json({ success: false, error: 'Invalid request.' }, { status: 400 })
-    data.emailPrefs = { ...readPrefs(member.emailPrefs), ...update }
+    data.emailPrefs = { ...readPrefs(member.emailPrefs), delivery: readDelivery(member.emailPrefs), ...update }
   }
   if (Object.keys(data).length === 0) return NextResponse.json({ success: false, error: 'Nothing to change.' }, { status: 400 })
   await prisma.projectMember.update({ where: { projectId_userId: { projectId: body.projectId, userId: session.user.id } }, data })

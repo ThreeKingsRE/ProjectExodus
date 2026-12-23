@@ -70,6 +70,9 @@ async function loadPublicProject(slug: string, team = false) {
   }
 }
 
+/** Each preview build reads its own copy. Otherwise a new preview could show hours-old text from the build before it. */
+const buildKey = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_DEPLOYMENT_ID ? [process.env.VERCEL_DEPLOYMENT_ID] : []
+
 /**
  * The public page of an initiative, cached for 6 hours so bots and visitors don't
  * each read the whole initiative (story, cover image, posts, files) from the database.
@@ -79,7 +82,7 @@ async function loadPublicProject(slug: string, team = false) {
 export const getPublicProject = cache(async (slug: string, fresh = false) => {
   const data = fresh
     ? await loadPublicProject(slug)
-    : await unstable_cache(() => loadPublicProject(slug), ['public-project', slug], { tags: [publicSummaryTag(slug)], revalidate: 21600 })()
+    : await unstable_cache(() => loadPublicProject(slug), ['public-project', slug, ...buildKey], { tags: [publicSummaryTag(slug)], revalidate: 21600 })()
   if (!data) return null
   // Hosted file links are signed per request, so a cached copy never hands out an expired link
   return { ...data, publicFiles: data.publicFiles.map(({ hosted, ...f }) => ({ ...f, url: hosted ? signHostedUrl(f.url) : f.url })) }

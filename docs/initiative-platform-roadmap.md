@@ -2,7 +2,22 @@
 
 Status: build order items 1 to 4 are built and live (visibility levels, roles, meetings and RSVPs, polls, volunteering, levels, review flow, change log, decisions, templates, email notifications and preferences, meeting reminders, section comments, report button and moderation).
 
-Still open: emails for public decisions and changes, digest emails, comment replies and manager notifications for comments, share cards, and the Stakeholder donation rule below.
+Also live: emails for public decisions and changes, share cards, comment replies and manager notifications on story sections.
+
+Built, on the preview, waiting for approval:
+
+- The weekly summary email (one email on Monday instead of one per update; each person chooses it per initiative, and nobody is switched over).
+- Replies on file and timeline comments, notices about them, and initiative notices in the site's bell (they used to be saved where nothing showed them). Everyone in a conversation hears about a reply, not only the person who started it.
+
+- The new initiative workspace (Stef, Dec 22), which works like myCourses. Home is a dashboard of cards each person arranges: hold and drag to swap two cards, or use Customize to resize, add, remove and start over. The owner can set the starting layout for the team. Twelve tabs became seven with pages under them (Home, Files, Calendar, Discuss, People, Learn, About), and Settings now holds each person's own email choices. Followers and visitors only get the tabs they can use. Switch: `lib/projects/workspace-release.ts`.
+- Initiative, event and seller product addresses send only what the page needs, which also makes them smaller.
+- Adding and editing files works again (every save failed since Dec 14, because the request was read twice).
+- The database can sleep: public pages keep their copy for hours instead of 5 to 10 minutes, and any change clears it at once (`lib/projects/public-cache.ts`). A new write that shows on a public page must call `publicPageChanged`.
+- Less Vercel use: the link-preview screenshot job makes about half the requests per page and keeps pictures that can't have changed; the shop pages that are switched off go home before loading anything.
+
+Live since December 23: the new initiative workspace, the Monday summary email, and notices for replies, join requests and report decisions.
+
+Still open: the Stakeholder donation rule below.
 
 Moderation principle: only conduct is acted on (threats, illegal content, harassment, scams, copyright, spam). Criticism and disagreement are never grounds for removal.
 

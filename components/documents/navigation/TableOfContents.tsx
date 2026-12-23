@@ -165,7 +165,7 @@ export function TableOfContents({
           </button>
 
           {/* Level indicator */}
-          <span className="opacity-0 group-hover:opacity-100 text-[10px] text-[var(--muted)]">
+          <span className="opacity-0 group-hover:opacity-100 text-[10px] text-[var(--muted-foreground)]">
             H{heading.level}
           </span>
         </div>
@@ -191,7 +191,7 @@ export function TableOfContents({
         <List className="w-4 h-4" />
         <span className="font-semibold text-sm">Outline</span>
         {headings.length > 0 && (
-          <span className="ml-auto text-xs text-[var(--muted)]">{headings.length}</span>
+          <span className="ml-auto text-xs text-[var(--muted-foreground)]">{headings.length}</span>
         )}
       </button>
     )
@@ -225,9 +225,9 @@ export function TableOfContents({
           )
         ) : (
           <div className="text-center py-8">
-            <BookOpen className="w-8 h-8 mx-auto mb-3 text-[var(--muted)] opacity-50" />
-            <p className="text-sm text-[var(--muted)]">No headings yet</p>
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <BookOpen className="w-8 h-8 mx-auto mb-3 text-[var(--muted-foreground)] opacity-50" />
+            <p className="text-sm text-[var(--muted-foreground)]">No headings yet</p>
+            <p className="text-xs text-[var(--muted-foreground)] mt-1">
               Add headings to see the outline
             </p>
           </div>

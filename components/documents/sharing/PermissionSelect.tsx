@@ -115,7 +115,7 @@ export function PermissionSelect({
                   className={`mt-0.5 p-1 rounded ${
                     value === option.value
                       ? 'bg-[var(--primary)]/20 text-[var(--primary)]'
-                      : 'bg-[var(--secondary)]/20 text-[var(--muted)]'
+                      : 'bg-[var(--secondary)]/20 text-[var(--muted-foreground)]'
                   }`}
                 >
                   {option.icon}
@@ -133,7 +133,7 @@ export function PermissionSelect({
                       <Check className="w-3 h-3 text-[var(--primary)]" />
                     )}
                   </div>
-                  <span className="text-xs text-[var(--muted)]">
+                  <span className="text-xs text-[var(--muted-foreground)]">
                     {option.description}
                   </span>
                 </div>

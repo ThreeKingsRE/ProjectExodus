@@ -117,14 +117,14 @@ export function TemplateCard({
       </div>
 
       {/* Description */}
-      <p className="text-xs text-[var(--muted)] line-clamp-2 mb-3 min-h-[2rem]">
+      <p className="text-xs text-[var(--muted-foreground)] line-clamp-2 mb-3 min-h-[2rem]">
         {description}
       </p>
 
       {/* Footer */}
       <div className="flex items-center justify-between">
         {usageCount > 0 && (
-          <span className="text-[10px] text-[var(--muted)]">
+          <span className="text-[10px] text-[var(--muted-foreground)]">
             Used {usageCount} {usageCount === 1 ? 'time' : 'times'}
           </span>
         )}

@@ -110,7 +110,7 @@ export function ShareModal({
         <div className="flex items-center justify-between p-4 border-b border-[var(--border)]">
           <div>
             <h2 className="text-lg font-bold">Share "{documentTitle}"</h2>
-            <p className="text-xs text-[var(--muted)] mt-0.5">
+            <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
               Manage who can access this document
             </p>
           </div>
@@ -131,7 +131,7 @@ export function ShareModal({
             className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === 'people'
                 ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             <Users className="w-4 h-4 inline-block mr-2" />
@@ -142,7 +142,7 @@ export function ShareModal({
             className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === 'link'
                 ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
             }`}
           >
             <Link2 className="w-4 h-4 inline-block mr-2" />
@@ -205,7 +205,7 @@ export function ShareModal({
 
         {/* Footer */}
         <div className="flex items-center justify-between p-4 border-t border-[var(--border)] bg-[var(--secondary)]/5">
-          <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
+          <div className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
             {shareToken ? (
               <>
                 <Globe className="w-3 h-3" />

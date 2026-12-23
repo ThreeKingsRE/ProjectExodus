@@ -5,8 +5,8 @@ import type { ReactNode } from 'react'
  * keyboard focus (and on a tap, since a tap focuses the control). The child keeps
  * its own accessible name; the hint is extra help, so screen readers skip it.
  */
-export function Hint({ label, children, side = 'top', align = 'center', className = '' }: { label: string; children: ReactNode; side?: 'top' | 'bottom'; align?: 'center' | 'start'; className?: string }) {
-  const position = (side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2') + (align === 'start' ? ' left-0 text-left' : ' left-1/2 -translate-x-1/2 text-center')
+export function Hint({ label, children, side = 'top', align = 'center', className = '' }: { label: string; children: ReactNode; side?: 'top' | 'bottom'; align?: 'center' | 'start' | 'end'; className?: string }) {
+  const position = (side === 'top' ? 'bottom-full mb-2' : 'top-full mt-2') + (align === 'start' ? ' left-0 text-left' : align === 'end' ? ' right-0 text-right' : ' left-1/2 -translate-x-1/2 text-center')
   return (
     <span className={`group/hint relative inline-flex ${className}`}>
       {children}

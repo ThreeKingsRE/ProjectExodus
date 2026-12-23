@@ -263,7 +263,7 @@ export function ExportMenu({
             {/* Dropdown */}
             <div className="absolute top-full right-0 mt-1 bg-[var(--background)] border border-[var(--border)] rounded-lg shadow-xl z-50 min-w-[280px] py-1">
               <div className="px-3 py-2 border-b border-[var(--border)]">
-                <div className="text-xs font-medium text-[var(--muted)]">
+                <div className="text-xs font-medium text-[var(--muted-foreground)]">
                   Export "{documentTitle.slice(0, 25)}
                   {documentTitle.length > 25 ? '...' : ''}"
                 </div>
@@ -291,7 +291,7 @@ export function ExportMenu({
                       disabled={isExporting}
                       className="flex-1 flex items-center gap-3 px-3 py-2 text-left hover:bg-[var(--secondary)]/10 transition-colors disabled:opacity-50"
                     >
-                      <div className="p-1.5 rounded bg-[var(--secondary)]/20 text-[var(--muted)]">
+                      <div className="p-1.5 rounded bg-[var(--secondary)]/20 text-[var(--muted-foreground)]">
                         {isExporting ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : isExported ? (
@@ -302,9 +302,9 @@ export function ExportMenu({
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm font-medium">{option.label}</div>
-                        <div className="text-xs text-[var(--muted)]">{option.description}</div>
+                        <div className="text-xs text-[var(--muted-foreground)]">{option.description}</div>
                       </div>
-                      <span className="text-xs text-[var(--muted)]">{option.extension}</span>
+                      <span className="text-xs text-[var(--muted-foreground)]">{option.extension}</span>
                     </button>
 
                     {option.hasSettings && (
@@ -313,7 +313,7 @@ export function ExportMenu({
                         className="p-2 hover:bg-[var(--secondary)]/10 transition-colors rounded"
                         title="Export settings"
                       >
-                        <Settings className="w-4 h-4 text-[var(--muted)]" />
+                        <Settings className="w-4 h-4 text-[var(--muted-foreground)]" />
                       </button>
                     )}
                   </div>
@@ -331,21 +331,21 @@ export function ExportMenu({
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-[var(--secondary)]/10 transition-colors"
                   >
-                    <div className="p-1.5 rounded bg-[var(--secondary)]/20 text-[var(--muted)]">
+                    <div className="p-1.5 rounded bg-[var(--secondary)]/20 text-[var(--muted-foreground)]">
                       <Printer className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-medium">Print</div>
-                      <div className="text-xs text-[var(--muted)]">Open print dialog</div>
+                      <div className="text-xs text-[var(--muted-foreground)]">Open print dialog</div>
                     </div>
-                    <span className="text-xs text-[var(--muted)]">Ctrl+P</span>
+                    <span className="text-xs text-[var(--muted-foreground)]">Ctrl+P</span>
                   </button>
                 </>
               )}
 
               {/* Server export link */}
               <div className="border-t border-[var(--border)] my-1" />
-              <div className="px-3 py-2 text-xs text-[var(--muted)]">
+              <div className="px-3 py-2 text-xs text-[var(--muted-foreground)]">
                 <a
                   href={`/api/documents/${documentId}/export?format=html`}
                   target="_blank"

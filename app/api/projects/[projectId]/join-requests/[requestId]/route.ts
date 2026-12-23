@@ -5,6 +5,7 @@ import { getAccess } from '@/lib/projects/access-server'
 import { isManagerAccess, roleAfterAccepting } from '@/lib/projects/access'
 import type { MemberRole } from '@/lib/projects/files'
 import { publicPageChanged } from '@/lib/projects/public-cache'
+import { notifyInitiative } from '@/lib/projects/notify-server'
 
 // POST - { action: 'approve' | 'decline' } by owners/admins, or { action: 'cancel' } by the requester
 export async function POST(request: NextRequest, { params }: { params: Promise<{ projectId: string; requestId: string }> }) {
@@ -32,8 +33,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ success: false, error: 'Only the owner and admins can answer requests.' }, { status: 403 })
     }
 
+    // The person who asked is told either way
+    const answer = (title: string, detail: string) => notifyInitiative({ projectId, actorId: session.user!.id!, kind: 'JOIN_ANSWER', title, detail, audience: 'followers_and_team', onlyUserIds: [joinRequest.userId] })
+
     if (action === 'decline') {
       await prisma.projectJoinRequest.update({ where: { id: requestId }, data: { status: 'DECLINED', decidedById: session.user.id, decidedAt: new Date() } })
+      answer('Not this time', 'You still follow the initiative and can comment, vote and offer to help.')
       return NextResponse.json({ success: true })
     }
 
@@ -49,6 +54,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       await tx.projectJoinRequest.update({ where: { id: requestId }, data: { status: 'APPROVED', decidedById: session.user!.id!, decidedAt: new Date() } })
     })
     await publicPageChanged(projectId)
+    answer('You’re on the team', 'You can now open the team’s files, calendar and discussion.')
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Error answering join request:', error)

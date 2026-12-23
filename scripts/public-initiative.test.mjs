@@ -52,8 +52,8 @@ function fakeDatabase({ visibility = 'PUBLIC', role = null, creatorId = 'owner' 
       findUniqueOrThrow: async () => member,
     },
     projectJoinRequest: {
-      findFirst: async () => requests.find(r => r.status === 'PENDING') ?? null,
-      create: async ({ data }) => { const r = { id: `r${requests.length}`, status: 'PENDING', ...data }; requests.push(r); return r },
+      findFirst: async ({ where }) => requests.find(r => (!where.status || r.status === where.status) && (!where.createdAt || r.createdAt >= where.createdAt.gte)) ?? null,
+      create: async ({ data }) => { const r = { id: `r${requests.length}`, status: 'PENDING', createdAt: new Date(), ...data }; requests.push(r); return r },
     },
   }
   return { $transaction: fn => fn(tx), state: () => ({ member, creates, requests }) }
@@ -72,6 +72,18 @@ test('repeat follows create one membership; asking to collaborate files one requ
   assert.equal(db.state().requests.length, 1, 'no duplicate pending requests')
   assert.equal(db.state().requests[0].message, 'I can help with costing')
   assert.equal(db.state().creates, 1)
+})
+
+test('managers hear about a request once a day per person, not each time someone cancels and asks again', async () => {
+  const db = fakeDatabase()
+  assert.equal((await participate(db, 'user', 'project', 'follow')).tellManagers, false)
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, true)
+  const [request] = db.state().requests
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, false)
+  request.status = 'CANCELLED'
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, false)
+  db.state().requests.forEach(r => { r.status = 'DECLINED'; r.createdAt = new Date(Date.now() - 25 * 3600000) })
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, true)
 })
 
 test('following or asking never changes an existing role', async () => {
@@ -138,7 +150,9 @@ test('the new Riverknoll page never shows for another initiative', async () => {
 test('the Riverknoll slideshow is the campus tour, in the same order', async () => {
   const { existsSync } = await import('node:fs')
   const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
-  const { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const coverModule = await import('../lib/projects/cover.ts')
+  const { initiativeCoverImage } = coverModule.default || coverModule
+  const { riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
   const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
   const { scenes } = scenesModule.default || scenesModule
   const tour = scenes.map(scene => scene.src)
@@ -155,4 +169,23 @@ test('the Riverknoll slideshow is the campus tour, in the same order', async () 
   assert.equal(foodshare.length, 3)
   assert.match(foodshare[2], /kitchen-opposite/)
   for (const src of foodshare) assert.ok(existsSync(`public${src}`), src)
+})
+
+test('the axons sit under "Latest version of the plan" on previews only, outside the tour and slideshow', async () => {
+  const { existsSync } = await import('node:fs')
+  const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
+  const { placeRiverknollRenders, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const release = await import('../lib/projects/riverknoll-release.ts')
+  const { showRiverknollAxons } = release.default || release
+  const before = process.env.VERCEL_ENV
+  process.env.VERCEL_ENV = 'production'; assert.equal(showRiverknollAxons(), false)
+  process.env.VERCEL_ENV = 'preview'; assert.equal(showRiverknollAxons(), true)
+  if (before === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = before
+  const story = ['## Latest version of the plan', 'A few homes at a time.', '## What I hope it feels like to live here', 'A kitchen.']
+  assert.equal(placeRiverknollRenders(story).some(stop => stop.id === 'axons'), false)
+  assert.equal(placeRiverknollRenders(story, { axons: true }).find(stop => stop.id === 'axons').index, 2)
+  assert.ok(!riverknollGallerySlides(null).some(slide => slide.src.includes('axon')))
+  const axons = riverknollGroupSlides().filter(slide => slide.src.includes('axon'))
+  assert.equal(axons.length, 2)
+  for (const { src, ratio } of axons) { assert.ok(ratio > 1); assert.ok(existsSync(`public${src}`), src); assert.ok(existsSync(`public${src.replace('.webp', '-small.webp')}`), src) }
 })

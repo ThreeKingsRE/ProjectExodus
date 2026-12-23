@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, Users } from 'lucide-react'
 import { prisma } from '@/lib/db'
 import { publicProjectFields } from '@/lib/projects/public-view'
-import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
+import { initiativeCoverImage } from '@/lib/projects/cover'
 import { keepLastGoodPage } from '@/lib/http/cache'
 
 /** Public initiatives anyone can browse without an account. */

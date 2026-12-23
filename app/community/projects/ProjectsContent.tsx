@@ -13,7 +13,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/Button'
 import { JoinProjectButton } from '@/components/projects/JoinProjectButton'
 import { SafeDecoration } from '@/components/community/SafeDecoration'
-import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
+import { initiativeCoverImage } from '@/lib/projects/cover'
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 

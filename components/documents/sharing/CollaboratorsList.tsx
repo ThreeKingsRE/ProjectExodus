@@ -83,7 +83,7 @@ export function CollaboratorsList({
 
   return (
     <div className="space-y-1">
-      <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide mb-2">
+      <div className="text-xs font-medium text-[var(--muted-foreground)] uppercase tracking-wide mb-2">
         Collaborators
       </div>
 
@@ -103,10 +103,10 @@ export function CollaboratorsList({
                 {collaborators.find((c) => c.userId === ownerId)?.user.name || 'Owner'}
               </span>
               {ownerId === currentUserId && (
-                <span className="text-[10px] text-[var(--muted)]">(you)</span>
+                <span className="text-[10px] text-[var(--muted-foreground)]">(you)</span>
               )}
             </div>
-            <span className="text-xs text-[var(--muted)]">Owner</span>
+            <span className="text-xs text-[var(--muted-foreground)]">Owner</span>
           </div>
         </div>
       </div>
@@ -143,10 +143,10 @@ export function CollaboratorsList({
                         {collaborator.user.name || 'Unknown User'}
                       </span>
                       {isSelf && (
-                        <span className="text-[10px] text-[var(--muted)]">(you)</span>
+                        <span className="text-[10px] text-[var(--muted-foreground)]">(you)</span>
                       )}
                     </div>
-                    <span className="text-xs text-[var(--muted)]">
+                    <span className="text-xs text-[var(--muted-foreground)]">
                       {collaborator.user.email}
                     </span>
                   </div>
@@ -175,7 +175,7 @@ export function CollaboratorsList({
                       </Button>
                     </>
                   ) : (
-                    <span className="text-xs text-[var(--muted)] px-2 py-1 bg-[var(--secondary)]/20 rounded">
+                    <span className="text-xs text-[var(--muted-foreground)] px-2 py-1 bg-[var(--secondary)]/20 rounded">
                       {collaborator.permission}
                     </span>
                   )}
@@ -187,7 +187,7 @@ export function CollaboratorsList({
                 <div className="px-2 pb-2">
                   <div className="p-2 bg-[var(--secondary)]/10 rounded-lg space-y-2">
                     {/* Stats */}
-                    <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
+                    <div className="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
                       <span>Joined {formatDistanceToNow(new Date(collaborator.joinedAt), { addSuffix: true })}</span>
                       {collaborator.lastViewedAt && (
                         <span>
@@ -196,7 +196,7 @@ export function CollaboratorsList({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
+                    <div className="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
                       <span>{collaborator.editsCount} edits</span>
                       <span>{collaborator.commentsCount} comments</span>
                     </div>
@@ -278,7 +278,7 @@ export function CollaboratorsList({
         })}
 
       {collaborators.filter((c) => c.userId !== ownerId).length === 0 && (
-        <div className="text-center py-4 text-sm text-[var(--muted)]">
+        <div className="text-center py-4 text-sm text-[var(--muted-foreground)]">
           No collaborators yet. Invite someone to collaborate!
         </div>
       )}

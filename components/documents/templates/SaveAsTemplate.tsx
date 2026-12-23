@@ -86,7 +86,7 @@ export function SaveAsTemplate({
             </div>
             <div>
               <h2 className="font-bold">Save as Template</h2>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 Create a reusable template from this document
               </p>
             </div>
@@ -160,7 +160,7 @@ export function SaveAsTemplate({
             />
             <label htmlFor="isPublic" className="cursor-pointer">
               <span className="font-medium text-sm">Share with project</span>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 Other project members can use this template
               </p>
             </label>
@@ -168,13 +168,13 @@ export function SaveAsTemplate({
 
           {/* Content preview */}
           <div className="p-3 bg-[var(--secondary)]/10 rounded-lg">
-            <div className="text-xs text-[var(--muted)] mb-2">
+            <div className="text-xs text-[var(--muted-foreground)] mb-2">
               Content that will be saved:
             </div>
             <div className="flex items-center gap-4 text-sm">
               <span className="font-medium">{wordCount} words</span>
-              <span className="text-[var(--muted)]">•</span>
-              <span className="text-[var(--muted)]">
+              <span className="text-[var(--muted-foreground)]">•</span>
+              <span className="text-[var(--muted-foreground)]">
                 Based on "{documentTitle}"
               </span>
             </div>

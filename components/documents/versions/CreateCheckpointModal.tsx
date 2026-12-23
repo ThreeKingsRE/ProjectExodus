@@ -67,7 +67,7 @@ export function CreateCheckpointModal({
             </div>
             <div>
               <h2 className="text-lg font-bold">Create Checkpoint</h2>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 Save a named version of your document
               </p>
             </div>
@@ -86,7 +86,7 @@ export function CreateCheckpointModal({
         <div className="p-4 space-y-4">
           {/* Version info */}
           <div className="p-3 bg-[var(--secondary)]/10 rounded-lg">
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-[var(--muted-foreground)]">
               This will create <span className="font-bold text-[var(--foreground)]">version {currentVersion + 1}</span> of your document.
               The current content will be saved as a checkpoint you can restore later.
             </p>
@@ -119,7 +119,7 @@ export function CreateCheckpointModal({
           {/* Description input */}
           <div className="space-y-2">
             <label htmlFor="checkpoint-description" className="text-sm font-medium">
-              Description <span className="text-[var(--muted)]">(optional)</span>
+              Description <span className="text-[var(--muted-foreground)]">(optional)</span>
             </label>
             <textarea
               id="checkpoint-description"
@@ -146,7 +146,7 @@ export function CreateCheckpointModal({
                 <span className="font-medium text-sm">Mark as major version</span>
                 <Star className="w-4 h-4 text-yellow-500" />
               </div>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-[var(--muted-foreground)]">
                 Major versions are highlighted in version history and won't be deleted automatically.
               </p>
             </div>
@@ -154,7 +154,7 @@ export function CreateCheckpointModal({
 
           {/* Suggested names */}
           <div className="space-y-2">
-            <p className="text-xs text-[var(--muted)] font-medium">Quick suggestions:</p>
+            <p className="text-xs text-[var(--muted-foreground)] font-medium">Quick suggestions:</p>
             <div className="flex flex-wrap gap-2">
               {['Draft', 'Review Ready', 'Final Version', 'Preedit Backup', 'Client Feedback'].map((suggestion) => (
                 <button

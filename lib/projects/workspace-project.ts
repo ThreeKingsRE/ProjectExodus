@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/db'
+import { initiativeCoverImage } from './cover'
 
 /** What anyone may see about a member. Their email choices and dashboard stay their own. */
 export const memberFields = { id: true, projectId: true, userId: true, role: true, contributionScore: true, joinedAt: true, user: { select: { id: true, name: true, image: true } } } as const
@@ -13,8 +14,12 @@ export const projectListSelect = {
   coverImage: true, layoutConfig: true, creatorId: true, createdAt: true, updatedAt: true,
   creator: { select: { id: true, name: true, image: true } },
   members: { select: memberFields, take: 5 },
-  _count: { select: { members: true } },
+  _count: { select: { members: true, learningModules: true } },
 } as const
+
+/** A cover saved as text inside the database is swapped for its own picture file, so pages and lists stay small. */
+const lightCover = (project: { slug?: unknown; coverImage?: unknown }) =>
+  typeof project.coverImage === 'string' && typeof project.slug === 'string' ? { coverImage: initiativeCoverImage(project.slug, project.coverImage) } : {}
 
 /** The settings the workspace page reads from layoutConfig. Drafts, settings and anything else stay on the server. */
 const WORKSPACE_LAYOUT_KEYS = [
@@ -30,23 +35,24 @@ export function workspaceLayout(layoutConfig: unknown): Record<string, unknown> 
   return out
 }
 
-export function withoutSecrets<T extends { layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T): Omit<T, 'calendarFeedToken'> {
+export function withoutSecrets<T extends { slug?: unknown; coverImage?: unknown; layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T): Omit<T, 'calendarFeedToken'> {
   const { calendarFeedToken: _token, layoutConfig, ...rest } = project
-  if (!layoutConfig || typeof layoutConfig !== 'object' || Array.isArray(layoutConfig)) return { ...rest, layoutConfig } as unknown as Omit<T, 'calendarFeedToken'>
+  const cover = lightCover(rest)
+  if (!layoutConfig || typeof layoutConfig !== 'object' || Array.isArray(layoutConfig)) return { ...rest, ...cover, layoutConfig } as unknown as Omit<T, 'calendarFeedToken'>
   const { calendarFeedToken: _old, ...layout } = layoutConfig as Record<string, unknown>
-  return { ...rest, layoutConfig: layout } as unknown as Omit<T, 'calendarFeedToken'>
+  return { ...rest, ...cover, layoutConfig: layout } as unknown as Omit<T, 'calendarFeedToken'>
 }
 
 /** One initiative for the workspace page (GET /api/projects?slug=): only the layout keys that page reads. */
-export function forWorkspace<T extends { layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T) {
+export function forWorkspace<T extends { slug?: unknown; coverImage?: unknown; layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T) {
   const { calendarFeedToken: _token, layoutConfig, ...rest } = project
-  return { ...rest, layoutConfig: workspaceLayout(layoutConfig) }
+  return { ...rest, ...lightCover(rest), layoutConfig: workspaceLayout(layoutConfig) }
 }
 
 /** For lists of initiatives: no layoutConfig at all (no list reads it, and the story can be 40 KB each). */
-export function forList<T extends { layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T) {
+export function forList<T extends { slug?: unknown; coverImage?: unknown; layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T) {
   const { calendarFeedToken: _token, layoutConfig: _layout, ...rest } = project
-  return rest
+  return { ...rest, ...lightCover(rest) }
 }
 
 /** Who may open an initiative while signed in: anyone for a public one, otherwise its owner, team and followers. */

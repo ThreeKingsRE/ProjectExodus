@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
   Package,
@@ -23,6 +23,8 @@ import {
 import Link from 'next/link'
 import Image from 'next/image'
 import { useAdminPusher, useAdminEvent } from '@/components/admin/AdminPusherProvider'
+import { DIALOG_ACTIONS, Dialog } from '@/components/projects/Dialog'
+import { REPORT_NOTE_MAX, reportOutcome, reportedThing, reporterNotice } from '@/lib/projects/reports'
 
 interface ModerationItem {
   id: string
@@ -177,19 +179,21 @@ export default function ModerationPage() {
         body: JSON.stringify({
           status: action === 'resolve' ? 'RESOLVED' : 'DISMISSED',
           resolutionNote: resolutionNote.trim() || undefined,
-          removeContent: action === 'resolve' && removeComment ? true : undefined,
+          removeContent: action === 'resolve' && removing ? true : undefined,
         })
       })
 
       if (res.ok) {
-        setShowReportModal(false)
-        setSelectedItem(null)
-        setResolutionNote('')
-        setRemoveComment(false)
+        closeReport()
         fetchQueue()
       } else {
-        const data = await res.json()
+        const data = await res.json().catch(() => ({}))
         alert(data.error || 'Failed to update report')
+        // Someone else decided it first: close it and show the queue as it is now
+        if (res.status === 409) {
+          closeReport()
+          fetchQueue()
+        }
       }
     } catch (error) {
       console.error('Report action error:', error)
@@ -198,6 +202,29 @@ export default function ModerationPage() {
       setActionLoading(false)
     }
   }
+
+  const closeProduct = () => {
+    setShowProductModal(false)
+    setSelectedItem(null)
+    setAffiliateLink('')
+    setRejectionReason('')
+  }
+
+  const closeReport = () => {
+    setShowReportModal(false)
+    setSelectedItem(null)
+    setResolutionNote('')
+    setRemoveComment(false)
+  }
+
+  // What the open report is about, and what the person who sent it will hear for each decision
+  const initiative = selectedItem?.metadata?.initiative as { name: string; slug: string } | null | undefined
+  const aboutInitiative = !!selectedItem?.metadata?.contentType?.startsWith('initiative')
+  const stillThere = selectedItem?.metadata?.stillThere !== false
+  const replies: number = selectedItem?.metadata?.replies ?? 0
+  const removing = removeComment && stillThere
+  const told = (decision: 'RESOLVED' | 'DISMISSED') =>
+    reporterNotice(reportOutcome({ decision, removed: removing && decision === 'RESOLVED', stillThere }), reportedThing(selectedItem?.metadata?.contentType ?? '', initiative?.name)).message
 
   const openActionModal = (item: ModerationItem) => {
     setSelectedItem(item)
@@ -451,7 +478,7 @@ export default function ModerationPage() {
                       <span>{formatDate(item.createdAt)}</span>
                       {item.metadata?.contentType && (
                         <span className="text-theme-muted">
-                          Re: {item.metadata.contentType}
+                          Re: {String(item.metadata.contentType).replace('_', ' ')}
                         </span>
                       )}
                       {item.metadata?.price && (
@@ -470,175 +497,175 @@ export default function ModerationPage() {
 
       {/* Product Review Modal */}
       {showProductModal && selectedItem && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <Card className="bg-[var(--card-bg)] border-[var(--card-border)] w-full max-w-lg">
-            <CardHeader>
-              <CardTitle>Review Product</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
-                <p className="text-sm text-theme-muted mt-1 whitespace-pre-line">{selectedItem.description}</p>
-              </div>
+        <Dialog title="Review product" onClose={closeProduct}>
+          <div>
+            <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
+            <p className="text-sm text-theme-muted mt-1 whitespace-pre-line">{selectedItem.description}</p>
+          </div>
 
-              {selectedItem.image && (
-                <div className="relative w-full h-48 rounded-lg overflow-hidden bg-[var(--muted)]">
-                  <Image
-                    src={selectedItem.image}
-                    alt={selectedItem.title}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-              )}
+          {selectedItem.image && (
+            <div className="relative w-full h-48 rounded-lg overflow-hidden bg-[var(--muted)]">
+              <Image
+                src={selectedItem.image}
+                alt={selectedItem.title}
+                fill
+                className="object-contain"
+              />
+            </div>
+          )}
 
-              <div>
-                <label className="block text-sm font-medium text-theme-secondary mb-1">
-                  Affiliate Link (required for approval)
-                </label>
-                <input
-                  type="url"
-                  value={affiliateLink}
-                  onChange={(e) => setAffiliateLink(e.target.value)}
-                  placeholder="https://..."
-                  className="w-full px-3 py-2 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-lg text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary"
-                />
-              </div>
+          <div>
+            <label className="block text-sm font-medium text-theme-secondary mb-1">
+              Affiliate Link (required for approval)
+            </label>
+            <input
+              type="url"
+              value={affiliateLink}
+              onChange={(e) => setAffiliateLink(e.target.value)}
+              placeholder="https://..."
+              className="w-full px-3 py-2 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-lg text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary"
+            />
+          </div>
 
-              <div>
-                <label className="block text-sm font-medium text-theme-secondary mb-1">
-                  Rejection Reason (required for rejection)
-                </label>
-                <textarea
-                  value={rejectionReason}
-                  onChange={(e) => setRejectionReason(e.target.value)}
-                  placeholder="Explain why this product is being rejected..."
-                  rows={3}
-                  className="w-full px-3 py-2 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-lg text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary resize-none"
-                />
-              </div>
+          <div>
+            <label className="block text-sm font-medium text-theme-secondary mb-1">
+              Rejection Reason (required for rejection)
+            </label>
+            <textarea
+              value={rejectionReason}
+              onChange={(e) => setRejectionReason(e.target.value)}
+              placeholder="Explain why this product is being rejected..."
+              rows={3}
+              className="w-full px-3 py-2 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-lg text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary resize-none"
+            />
+          </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-[var(--card-border)]">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setShowProductModal(false)
-                    setSelectedItem(null)
-                    setAffiliateLink('')
-                    setRejectionReason('')
-                  }}
-                  disabled={actionLoading}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => handleProductAction('reject')}
-                  disabled={actionLoading}
-                  className="border-red-500 text-red-500 hover:bg-red-50"
-                >
-                  {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4 mr-1" />}
-                  Reject
-                </Button>
-                <Button
-                  onClick={() => handleProductAction('approve')}
-                  disabled={actionLoading}
-                >
-                  {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4 mr-1" />}
-                  Approve
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+          <div className={DIALOG_ACTIONS}>
+            <Button
+              variant="outline"
+              onClick={closeProduct}
+              disabled={actionLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleProductAction('reject')}
+              disabled={actionLoading}
+              className="border-red-500 text-red-500 hover:bg-red-50"
+            >
+              {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4 mr-1" />}
+              Reject
+            </Button>
+            <Button
+              onClick={() => handleProductAction('approve')}
+              disabled={actionLoading}
+            >
+              {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4 mr-1" />}
+              Approve
+            </Button>
+          </div>
+        </Dialog>
       )}
 
       {/* Report Review Modal */}
       {showReportModal && selectedItem && (
-        <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-          <Card className="bg-[var(--card-bg)] border-[var(--card-border)] w-full max-w-lg">
-            <CardHeader>
-              <CardTitle>Review Report</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
-                <p className="text-sm text-theme-muted mt-1 whitespace-pre-line">{selectedItem.description}</p>
-              </div>
+        <Dialog title="Review report" onClose={closeReport}>
+          <div>
+            <h4 className="font-semibold text-theme-primary">{selectedItem.title}</h4>
+            <p className="mt-1 whitespace-pre-line break-words text-sm text-theme-muted">{selectedItem.description}</p>
+          </div>
 
-              {selectedItem.metadata?.contentType?.startsWith('initiative') && (
-                <div className="space-y-2 p-3 bg-[var(--muted)] rounded-lg text-sm text-theme-secondary">
+          {initiative && (
+            <Link href={`/initiatives/${encodeURIComponent(initiative.slug)}`} target="_blank" className="inline-flex items-center gap-1 text-sm font-medium text-theme-primary hover:underline">
+              Open {initiative.name}
+              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          )}
+
+          {aboutInitiative && (
+            <div className="space-y-2 rounded-lg border border-[var(--border)] p-3 text-sm text-[var(--foreground)]">
+              {stillThere ? (
+                <>
                   <p>
                     Act only on conduct (threats, illegal content, harassment, scams, copyright, spam). Criticism and
                     disagreement are allowed. If the report is only about an opinion, dismiss it.
                   </p>
-                  {selectedItem.metadata.contentType === 'initiative_comment' && (
-                    <label className="flex items-center gap-2 font-medium text-theme-primary">
-                      <input type="checkbox" checked={removeComment} onChange={(e) => setRemoveComment(e.target.checked)} />
-                      Remove this comment when I resolve (a written note is required)
+                  {selectedItem.metadata?.contentType === 'initiative_comment' && (
+                    <label className="flex items-start gap-2 font-medium text-theme-primary">
+                      <input type="checkbox" className="mt-1" checked={removeComment} onChange={(e) => setRemoveComment(e.target.checked)} />
+                      <span>
+                        Remove this comment when I resolve
+                        {replies > 0 && ` (also removes its ${replies} ${replies === 1 ? 'reply' : 'replies'})`}
+                      </span>
                     </label>
                   )}
-                </div>
+                </>
+              ) : (
+                <p>This is already gone, so there is nothing left to remove. Either button closes the report.</p>
               )}
+            </div>
+          )}
 
-              {selectedItem.metadata?.contentType && !selectedItem.metadata.contentType.startsWith('initiative') && (
-                <div className="flex items-center gap-2 p-3 bg-[var(--muted)] rounded-lg">
-                  <span className="text-sm text-theme-secondary">Reported Content:</span>
-                  <Link
-                    href={`/admin/${selectedItem.metadata.contentType}s/${selectedItem.metadata.contentId}`}
-                    className="text-sm text-theme-primary hover:underline flex items-center gap-1"
-                  >
-                    View {selectedItem.metadata.contentType}
-                    <ExternalLink className="w-3 h-3" />
-                  </Link>
-                </div>
-              )}
+          {selectedItem.metadata?.contentType && !aboutInitiative && (
+            <div className="flex items-center gap-2 rounded-lg border border-[var(--border)] p-3">
+              <span className="text-sm text-theme-secondary">Reported content:</span>
+              <Link
+                href={`/admin/${selectedItem.metadata.contentType}s/${selectedItem.metadata.contentId}`}
+                className="flex items-center gap-1 text-sm text-theme-primary hover:underline"
+              >
+                View {selectedItem.metadata.contentType}
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
 
-              <div>
-                <label className="block text-sm font-medium text-theme-secondary mb-1">
-                  Resolution Note (optional)
-                </label>
-                <textarea
-                  value={resolutionNote}
-                  onChange={(e) => setResolutionNote(e.target.value)}
-                  placeholder="Add notes about how this report was handled..."
-                  rows={3}
-                  className="w-full px-3 py-2 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-lg text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary resize-none"
-                />
-              </div>
+          <div>
+            <label htmlFor="report-note" className="mb-1 block text-sm font-medium text-[var(--foreground)]">
+              Private note {removing ? '(required to remove a comment)' : '(optional)'}
+            </label>
+            <textarea
+              id="report-note"
+              value={resolutionNote}
+              onChange={(e) => setResolutionNote(e.target.value)}
+              maxLength={REPORT_NOTE_MAX}
+              placeholder="Why you decided this. Only moderators see it."
+              rows={3}
+              className="w-full resize-none rounded-lg border border-[var(--input-border)] bg-[var(--input-bg)] px-3 py-2 text-theme-primary focus:outline-none focus:ring-2 focus:ring-theme-primary"
+            />
+          </div>
 
-              <div className="flex justify-end gap-2 pt-4 border-t border-[var(--card-border)]">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setShowReportModal(false)
-                    setSelectedItem(null)
-                    setResolutionNote('')
-                    setRemoveComment(false)
-                  }}
-                  disabled={actionLoading}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => handleReportAction('dismiss')}
-                  disabled={actionLoading}
-                >
-                  {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4 mr-1" />}
-                  Dismiss
-                </Button>
-                <Button
-                  onClick={() => handleReportAction('resolve')}
-                  disabled={actionLoading}
-                >
-                  {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4 mr-1" />}
-                  Resolve
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+          <div className="space-y-1 text-sm text-theme-muted">
+            <p className="font-medium text-[var(--foreground)]">The person who reported it will be told:</p>
+            {stillThere ? (
+              <>
+                {!removing && <p><strong>Dismiss:</strong> {told('DISMISSED')}</p>}
+                <p><strong>Resolve:</strong> {told('RESOLVED')}</p>
+              </>
+            ) : (
+              <p>{told('RESOLVED')}</p>
+            )}
+          </div>
+
+          <div className={DIALOG_ACTIONS}>
+            <Button variant="outline" onClick={closeReport} disabled={actionLoading}>
+              Cancel
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => handleReportAction('dismiss')}
+              disabled={actionLoading || removing}
+              title={removing ? 'Untick "Remove this comment" to dismiss the report' : undefined}
+            >
+              {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4 mr-1" />}
+              Dismiss
+            </Button>
+            <Button onClick={() => handleReportAction('resolve')} disabled={actionLoading || (removing && !resolutionNote.trim())}>
+              {actionLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle className="w-4 h-4 mr-1" />}
+              {removing ? 'Remove and resolve' : 'Resolve'}
+            </Button>
+          </div>
+        </Dialog>
       )}
     </div>
   )

@@ -45,7 +45,8 @@ export async function GET(
         _count: {
           select: {
             members: true,
-            messages: true
+            messages: true,
+            learningModules: true
           }
         }
       }
@@ -163,7 +164,8 @@ export async function PUT(
         },
         _count: {
           select: {
-            members: true
+            members: true,
+            learningModules: true
           }
         }
       }

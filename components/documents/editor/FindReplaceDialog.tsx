@@ -236,7 +236,7 @@ export function FindReplaceDialog({ editor, isOpen, onClose }: FindReplaceDialog
       {/* Search input */}
       <div className="mb-3">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
           <input
             ref={searchInputRef}
             type="text"
@@ -269,7 +269,7 @@ export function FindReplaceDialog({ editor, isOpen, onClose }: FindReplaceDialog
 
         {/* Results count and navigation */}
         <div className="flex items-center justify-between mt-2">
-          <span className="text-xs text-[var(--muted)]">
+          <span className="text-xs text-[var(--muted-foreground)]">
             {results.length > 0
               ? `${currentIndex + 1} of ${results.length} results`
               : searchTerm ? 'No results found' : 'Enter search term'}

@@ -455,7 +455,7 @@ export function EditorToolbar({
           {/* Save Status & Button */}
           <div className="flex items-center gap-2 pl-2 border-l border-[var(--border)]">
             {lastSaved && (
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 {hasUnsavedChanges ? 'Unsaved changes' : `Saved ${lastSaved.toLocaleTimeString()}`}
               </span>
             )}

@@ -15,7 +15,7 @@ export function StandingChip({ projectId }: { projectId: string }) {
   return (
     <Hint label={label} side="bottom">
       <span tabIndex={0} aria-label={`Your level: ${s.label}, ${s.points} points`} className="inline-flex items-center gap-1.5 rounded-full border border-[var(--init-line,var(--border))] px-3 py-1 text-xs font-semibold">
-        <Award size={14} aria-hidden="true" />{s.label} · {s.points} pts
+        <Award size={14} aria-hidden="true" />{s.label}{s.points > 0 && ` · ${s.points} ${s.points === 1 ? 'point' : 'points'}`}
       </span>
     </Hint>
   )

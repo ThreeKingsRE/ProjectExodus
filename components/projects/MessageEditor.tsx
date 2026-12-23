@@ -8,7 +8,7 @@ export function MessageEditor({ projectId, message, onSaved }: { projectId: stri
   const [content, setContent] = useState(message.content)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  if (!editing) return <Button variant="ghost" size="sm" onClick={() => { setContent(message.content); setEditing(true); setError('') }}>Edit message</Button>
+  if (!editing) return <button type="button" aria-label="Edit message" onClick={() => { setContent(message.content); setEditing(true); setError('') }} className="no-min-size -my-1 py-1 underline-offset-2 hover:text-[var(--foreground)] hover:underline">Edit</button>
   async function save(event: React.FormEvent) {
     event.preventDefault()
     setBusy(true)
@@ -22,9 +22,9 @@ export function MessageEditor({ projectId, message, onSaved }: { projectId: stri
     } catch (err) { setError(err instanceof Error ? err.message : 'Please try again.') }
     finally { setBusy(false) }
   }
-  return <form onSubmit={save} className="mt-3 space-y-3 text-left">
-    <label className="block font-semibold">Edit message<textarea value={content} onChange={e => setContent(e.target.value)} rows={10} maxLength={10000} required className="mt-2 w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-[var(--foreground)]" /></label>
+  return <form onSubmit={save} className="mt-3 basis-full space-y-3 text-left text-sm">
+    <label className="block font-semibold">Edit message<textarea value={content} onChange={e => setContent(e.target.value)} rows={4} maxLength={10000} required className="mt-2 w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-[var(--foreground)]" /></label>
     {error && <p role="alert" className="text-red-500">{error}</p>}
-    <div className="flex gap-2"><Button type="submit" disabled={busy || !content.trim()}>{busy ? 'SAVING…' : 'SAVE MESSAGE'}</Button><Button type="button" variant="outline" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button></div>
+    <div className="flex gap-2"><Button type="submit" disabled={busy || !content.trim()}>{busy ? 'Saving…' : 'Save message'}</Button><Button type="button" variant="outline" disabled={busy} onClick={() => setEditing(false)}>Cancel</Button></div>
   </form>
 }
