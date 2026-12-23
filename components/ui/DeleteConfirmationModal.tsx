@@ -58,7 +58,7 @@ export function DeleteConfirmationModal({
                 {title}
               </CardTitle>
             </div>
-            <button
+            <button aria-label="Close"
               onClick={handleClose}
               className="p-2 hover:bg-[var(--muted)] rounded-lg transition-colors"
             >

@@ -51,7 +51,7 @@ function MessageNotification({
               {message}
             </p>
           </div>
-          <button
+          <button aria-label="Dismiss"
             onClick={onDismiss}
             className="p-1 rounded-lg hover:bg-[var(--muted)] transition-colors"
           >
