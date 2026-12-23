@@ -47,7 +47,7 @@ test('public pages are kept for hours, so every change to one clears the kept co
     'app/api/projects/[projectId]/updates/route.ts': 1, 'app/api/projects/[projectId]/updates/[postId]/route.ts': 2,
     'app/api/projects/[projectId]/live-tables/route.ts': 1, 'app/api/projects/[projectId]/members/route.ts': 2,
     'app/api/projects/[projectId]/join-requests/[requestId]/route.ts': 1, 'app/api/projects/[projectId]/invites/[inviteId]/route.ts': 1,
-    'app/api/projects/[projectId]/waivers/[waiverId]/route.ts': 1, 'app/api/projects/join/route.ts': 2, 'app/api/projects/route.ts': 1,
+    'app/api/projects/join/route.ts': 2, 'app/api/projects/route.ts': 1,
     'app/api/social/post/route.ts': 2, 'app/api/social/post/[id]/route.ts': 2, 'app/api/social/like/route.ts': 2, 'app/api/social/comment/route.ts': 1,
     'lib/projects/live-tables-server.ts': 1,
   }
