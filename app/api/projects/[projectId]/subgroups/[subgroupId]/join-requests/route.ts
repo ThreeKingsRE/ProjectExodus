@@ -22,7 +22,8 @@ export async function GET(
     if (teamGate.error) return teamGate.error
     const { searchParams } = new URL(request.url)
     const requested = searchParams.get('status') || 'PENDING'
-    const status = ['PENDING', 'APPROVED', 'DENIED'].includes(requested) ? requested : 'PENDING'
+    const STATUSES = ['PENDING', 'APPROVED', 'DENIED'] as const
+    const status: (typeof STATUSES)[number] = (STATUSES as readonly string[]).includes(requested) ? (requested as (typeof STATUSES)[number]) : 'PENDING'
 
     // Check if user is a leader
     const leader = await prisma.subgroupLeader.findFirst({
