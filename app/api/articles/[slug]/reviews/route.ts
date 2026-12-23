@@ -140,11 +140,11 @@ export async function POST(
     }
 
     const { slug } = await params
-    const body = await request.json()
-    const { content, rating, accuracy, clarity, relevance, parentId } = body
+    const body = await request.json().catch(() => ({}))
+    const { content, rating, accuracy, clarity, relevance, parentId } = body ?? {}
 
     // Validate content
-    if (!content || content.trim().length === 0) {
+    if (typeof content !== 'string' || content.trim().length === 0) {
       return NextResponse.json(
         { success: false, error: 'Review content is required' },
         { status: 400 }
@@ -199,6 +199,21 @@ export async function POST(
     // Check if user already has a RATED review (can only submit one rated review per article)
     // Users can submit unlimited comments (reviews without ratings)
     const hasRating = rating !== undefined && rating !== null && rating > 0
+    // Authors can answer reviews and comments on their own article, but not rate it
+    if (hasRating && article.authorId === session.user.id) {
+      return NextResponse.json(
+        { success: false, error: 'You can’t rate your own article. You can still reply to reviews.' },
+        { status: 403 }
+      )
+    }
+    // Ratings are whole numbers from 1 to 5
+    const badScore = (v: unknown) => v !== undefined && v !== null && v !== 0 && !(Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 5)
+    if (hasRating && [rating, accuracy, clarity, relevance].some(badScore)) {
+      return NextResponse.json(
+        { success: false, error: 'Ratings must be whole numbers between 1 and 5' },
+        { status: 400 }
+      )
+    }
     if (!parentId && hasRating) {
       const existingRatedReview = await prisma.articlePeerReview.findFirst({
         where: {

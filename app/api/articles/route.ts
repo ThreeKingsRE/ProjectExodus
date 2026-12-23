@@ -338,49 +338,59 @@ export async function POST(request: NextRequest) {
     // Use validated word count
     const readTime = body.readTime || Math.max(1, Math.ceil(validation.stats.wordCount / 200))
 
-    // Get or create a default category if none provided
-    let categoryId = body.categoryId
+    // Find the category the writer picked. Only admins may create a new category; anyone else
+    // naming a category that doesn't exist gets the General category instead.
+    let categoryId: string | null = null
+    const requestedCategory = typeof body.categoryId === 'string' ? body.categoryId.trim() : ''
 
     // The frontend sends category slug (like 'sustainability'), not the database ID
     // We need to look up the actual category by slug
-    if (categoryId) {
+    if (requestedCategory) {
       const existingCategory = await prisma.articleCategory.findFirst({
         where: {
           OR: [
-            { id: categoryId },
-            { slug: categoryId },
-            { name: { equals: categoryId, mode: 'insensitive' } },
+            { id: requestedCategory },
+            { slug: requestedCategory },
+            { name: { equals: requestedCategory, mode: 'insensitive' } },
           ]
         },
+        select: { id: true },
       })
       if (existingCategory) {
         categoryId = existingCategory.id
       } else {
-        // Category doesn't exist, create it
-        const safeCategoryName = stripHtml(categoryId).slice(0, 100)
-        const newCategory = await prisma.articleCategory.create({
-          data: {
-            name: safeCategoryName.charAt(0).toUpperCase() + safeCategoryName.slice(1),
-            slug: safeCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-            description: `Articles about ${safeCategoryName}`,
-          },
-        })
-        categoryId = newCategory.id
+        // The role comes from the database, never from the session token
+        const writer = await prisma.user.findUnique({ where: { id: session.user.id }, select: { role: true } })
+        const isAdmin = writer?.role === 'ADMIN' || writer?.role === 'SUPER_ADMIN'
+        const safeCategoryName = stripHtml(requestedCategory).slice(0, 100).trim()
+        const safeSlug = safeCategoryName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+        if (isAdmin && safeSlug) {
+          const newCategory = await prisma.articleCategory.upsert({
+            where: { slug: safeSlug },
+            update: {},
+            create: {
+              name: safeCategoryName.charAt(0).toUpperCase() + safeCategoryName.slice(1),
+              slug: safeSlug,
+              description: `Articles about ${safeCategoryName}`,
+            },
+            select: { id: true },
+          })
+          categoryId = newCategory.id
+        }
       }
-    } else {
+    }
+    if (!categoryId) {
       // Find or create "General" category
-      let generalCategory = await prisma.articleCategory.findFirst({
+      const generalCategory = await prisma.articleCategory.upsert({
         where: { slug: 'general' },
+        update: {},
+        create: {
+          name: 'General',
+          slug: 'general',
+          description: 'General articles from the community',
+        },
+        select: { id: true },
       })
-      if (!generalCategory) {
-        generalCategory = await prisma.articleCategory.create({
-          data: {
-            name: 'General',
-            slug: 'general',
-            description: 'General articles from the community',
-          },
-        })
-      }
       categoryId = generalCategory.id
     }
 
