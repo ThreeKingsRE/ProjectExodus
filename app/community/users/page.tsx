@@ -4,9 +4,10 @@ import { Users, Search, UserPlus, MapPin, Briefcase } from 'lucide-react'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
+import { keepLastGoodPage } from '@/lib/http/cache'
 
-// Rebuilt from the database at most every 5 minutes and served from Vercel's cache in between
-export const revalidate = 300
+// Rebuilt from the database at most every hour and served from Vercel's cache in between
+export const revalidate = 3600
 
 async function getUsers() {
   try {
@@ -14,7 +15,6 @@ async function getUsers() {
       select: {
         id: true,
         name: true,
-        email: true,
         image: true,
         headline: true,
         location: true,
@@ -34,6 +34,7 @@ async function getUsers() {
     return users
   } catch (error) {
     console.error('Error fetching users:', error)
+    await keepLastGoodPage(error)
     return []
   }
 }

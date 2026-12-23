@@ -3,6 +3,7 @@ import { ArrowRight, Users } from 'lucide-react'
 import { prisma } from '@/lib/db'
 import { publicProjectFields } from '@/lib/projects/public-view'
 import { initiativeCoverImage } from '@/components/projects/RiverknollConceptRenders'
+import { keepLastGoodPage } from '@/lib/http/cache'
 
 /** Public initiatives anyone can browse without an account. */
 export async function PublicInitiativesGrid() {
@@ -16,7 +17,7 @@ export async function PublicInitiativesGrid() {
       creator: { select: { id: true, name: true } },
       _count: { select: { members: true } },
     },
-  }).catch(() => null)
+  }).catch(async (e: unknown) => { await keepLastGoodPage(e); return null })
   // null means the database didn't answer: say so instead of showing an empty list
   const unavailable = rows === null
   // publicProjectFields drops owner-hidden initiatives and never exposes private fields

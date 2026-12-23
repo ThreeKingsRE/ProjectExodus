@@ -5,6 +5,8 @@ import { INITIATIVE_STARTERS } from '@/data/initiative-starters'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { projectPublication } from '@/lib/projects/public-view'
+import { forList, projectListInclude, visibleTo, withoutSecrets } from '@/lib/projects/workspace-project'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 export async function GET(request: NextRequest) {
   try {
@@ -17,36 +19,13 @@ export async function GET(request: NextRequest) {
     const slug = searchParams.get('slug')
     const where = {
       ...(slug ? { slug } : {}),
-      OR: [{ visibility: 'PUBLIC' }, { creatorId: session.user.id }, { members: { some: { userId: session.user.id } } }],
+      ...visibleTo(session.user.id),
     }
 
     const [projects, total] = await Promise.all([
       prisma.project.findMany({
         where,
-        include: {
-          creator: {
-            select: {
-              id: true,
-              name: true,
-              image: true
-            }
-          },
-          members: {
-            include: {
-              user: {
-                select: {
-                  id: true,
-                  name: true,
-                  image: true
-                }
-              }
-            },
-            take: 5
-          },
-          _count: {
-            select: { members: true }
-          }
-        },
+        include: projectListInclude,
         orderBy: { createdAt: 'desc' },
         skip,
         take: limit,
@@ -65,7 +44,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: projects.map((p: any) => ({ ...p, viewerRole: roleByProject.get(p.id) ?? null })),
+      data: projects.map((p: any) => ({ ...(slug ? withoutSecrets(p) : forList(p)), viewerRole: roleByProject.get(p.id) ?? null })),
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     })
   } catch (error) {
@@ -167,6 +146,9 @@ export async function POST(request: NextRequest) {
         role: 'ADMIN',
       },
     })
+
+    // The address may have been opened, and remembered as "not found", before it existed
+    await publicPageChanged(project.id)
 
     // Create prerequisites if provided
     if (body.prerequisites && Array.isArray(body.prerequisites) && body.prerequisites.length > 0) {

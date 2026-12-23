@@ -3,6 +3,7 @@ import { readFile } from 'fs/promises'
 import path from 'path'
 import { prisma } from '@/lib/db/prisma'
 import { newestInSeries, readLiveTable, seriesKeyOf, type LiveTableData, type LiveTableView } from './live-tables'
+import { publicPageChanged } from './public-cache'
 export type { LiveTableView }
 
 type TableRow = Parameters<typeof toView>[0]
@@ -65,6 +66,7 @@ export async function refreshLiveTable(tableId: string): Promise<LiveTableView |
     }
   }
   const saved = await prisma.projectLiveTable.update({ where: { id: tableId }, data: update })
+  await publicPageChanged(table.projectId)
   return toView(saved)
 }
 

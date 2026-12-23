@@ -3,6 +3,7 @@ import { findVisiblePost } from '@/lib/social/postAccess-server'
 import { auth } from '@/auth'
 import { shapeMeeting } from '@/lib/discussions/meetings'
 import { prisma } from '@/lib/db'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 export async function GET(
   request: Request,
@@ -128,7 +129,7 @@ export async function PUT(
     // Check if user owns the post
     const post = await prisma.socialPost.findUnique({
       where: { id },
-      select: { userId: true }
+      select: { userId: true, projectId: true }
     })
 
     if (!post) {
@@ -171,6 +172,7 @@ export async function PUT(
       }
     })
 
+    await publicPageChanged(post.projectId)
     return NextResponse.json({
       success: true,
       data: updated
@@ -202,7 +204,7 @@ export async function DELETE(
     // Check if user owns the post
     const post = await prisma.socialPost.findUnique({
       where: { id },
-      select: { userId: true }
+      select: { userId: true, projectId: true }
     })
 
     if (!post) {
@@ -223,6 +225,7 @@ export async function DELETE(
       where: { id }
     })
 
+    await publicPageChanged(post.projectId)
     return NextResponse.json({
       success: true,
       message: 'Discussion deleted successfully'

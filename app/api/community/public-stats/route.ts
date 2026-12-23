@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 
-// Public numbers that change slowly: cache at the edge for 10 min so page views don't each hit the database
-export const revalidate = 600
+// Public numbers that change slowly: cache at the edge for an hour so page views don't each hit the database
+export const revalidate = 3600
 
 // GET /api/community/public-stats - Returns real community statistics (PUBLIC)
 export async function GET() {

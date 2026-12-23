@@ -3,9 +3,10 @@ import { Trophy, Medal, Award, TrendingUp, Users, MessageSquare, Rocket } from '
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
+import { keepLastGoodPage } from '@/lib/http/cache'
 
-// Rebuilt from the database at most every 5 minutes and served from Vercel's cache in between
-export const revalidate = 300
+// Rebuilt from the database at most every hour and served from Vercel's cache in between
+export const revalidate = 3600
 
 async function getLeaderboardData() {
   try {
@@ -14,7 +15,6 @@ async function getLeaderboardData() {
       select: {
         id: true,
         name: true,
-        email: true,
         image: true,
         headline: true,
         expertise: true,
@@ -37,7 +37,6 @@ async function getLeaderboardData() {
       select: {
         id: true,
         name: true,
-        email: true,
         image: true,
         headline: true,
         _count: {
@@ -60,6 +59,7 @@ async function getLeaderboardData() {
     }
   } catch (error) {
     console.error('Error fetching leaderboard data:', error)
+    await keepLastGoodPage(error)
     return {
       topArticleWriters: [],
       mostFollowed: []

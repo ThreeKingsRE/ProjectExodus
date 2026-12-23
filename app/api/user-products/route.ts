@@ -69,12 +69,12 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
-    const status = searchParams.get('status') || 'APPROVED'
     const category = searchParams.get('category')
-    const limit = parseInt(searchParams.get('limit') || '20')
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20') || 20, 1), 50)
 
     const where: any = {
-      approvalStatus: status,
+      // Submissions waiting for review, or turned down, are for the seller and the admins only
+      approvalStatus: 'APPROVED',
     }
 
     if (category && category !== 'all') {

@@ -73,21 +73,9 @@ export default function EventPage({ params }: { params: Promise<{ slug: string }
 
   const fetchEvent = async () => {
     try {
-      // First get all events to find the one with this slug
-      const res = await fetch('/api/events')
+      const res = await fetch(`/api/events/${encodeURIComponent(slug)}`)
       const data = await res.json()
-
-      if (data.success) {
-        const foundEvent = data.data.find((e: Event) => e.slug === slug)
-        if (foundEvent) {
-          // Then fetch full details for this specific event
-          const detailRes = await fetch(`/api/events/${foundEvent.id}`)
-          const detailData = await detailRes.json()
-          if (detailData.success) {
-            setEvent(detailData.data)
-          }
-        }
-      }
+      if (data.success) setEvent(data.data)
     } catch (error) {
       console.error('Error fetching event:', error)
     } finally {

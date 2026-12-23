@@ -8,6 +8,7 @@ import { refreshProjectTables } from '@/lib/projects/live-tables-server'
 import { withSignedLinks } from '@/lib/projects/hosted-files'
 import { cleanReason, needsReason } from '@/lib/projects/changes'
 import { approvalsNeededFrom, logChange } from '@/lib/projects/changes-server'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // GET - Workspace files this member may see, each with the link they may open
 export async function GET(request: NextRequest, { params }: { params: Promise<{ projectId: string }> }) {
@@ -54,13 +55,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ success: false, error: 'Only the owner and admins can add files.' }, { status: 403 })
     }
 
-    const parsed = parseFileInput(await request.json().catch(() => null), false)
+    // Read once: a request's body can't be read a second time, not even from a copy made afterwards
+    const body = await request.json().catch(() => null)
+    const parsed = parseFileInput(body, false)
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
     const input = parsed.data
     const editorIds = await filterMemberIds(projectId, input.editorIds ?? [])
 
     // Publishing needs a reason for the public log, and teammates' approval when the owner asks for it
-    const body = await request.clone().json().catch(() => ({}))
     const reason = cleanReason(body?.reason)
     const viewAccess = input.viewAccess ?? 'MEMBERS'
     if (needsReason(null, { viewAccess, viewUrl: input.viewUrl! })) {
@@ -92,6 +94,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     // A new version of a spreadsheet (…-v13.xlsx) updates the overview tables that follow it
     if (isSpreadsheetUrl(created.viewUrl)) await refreshProjectTables(projectId, created.viewUrl).catch((e) => console.error('Live table refresh failed:', e))
+    if (created.viewAccess === 'PUBLIC') await publicPageChanged(projectId)
 
     return NextResponse.json({ success: true, data: withSignedLinks(fileForViewer(created as StoredFile, viewer)) }, { status: 201 })
   } catch (error) {

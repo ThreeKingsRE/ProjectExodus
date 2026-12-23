@@ -8,14 +8,18 @@
 //   SITE_URL     site to capture (default https://www.projxodus.com)
 //   MAX_PAGES    stop after this many pages (default 600)
 //   ONLY_PATHS   comma-separated paths to capture instead of crawling
+//   KEEP_FROM    folder with the last run's shots/ and manifest.json; pictures that are still good
+//                (lib/link-previews/reuse.ts) are copied from there and their pages are not opened
 import { chromium, type Page } from '@playwright/test'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { isScreenshotPath, normalisePath, PREVIEW_SIZE, previewKey } from '../../lib/link-previews/key'
+import { reusableShots, type Shot } from '../../lib/link-previews/reuse'
 
 const SITE = (process.env.SITE_URL || 'https://www.projxodus.com').replace(/\/$/, '')
 const OUT = process.argv[2] || 'link-previews-out'
 const MAX_PAGES = Number(process.env.MAX_PAGES || 600)
+const KEEP_FROM = process.env.KEEP_FROM || ''
 const ONLY = (process.env.ONLY_PATHS || '').split(',').map((s) => s.trim()).filter(Boolean)
 
 // Where the crawl starts; every same-site public link found on these pages is followed too.
@@ -69,11 +73,44 @@ async function main() {
   // Day theme, as most visitors see it; nothing else is stored, so every page is seen signed out
   await context.addInitScript(() => {
     try { localStorage.setItem('project_exodus_theme_prefs', JSON.stringify({ mode: 'light' })) } catch {}
+    // This browser is never signed in and only needs the page in front of it, so it answers the
+    // "who is signed in?" question itself and skips loading the pages behind the links. That was
+    // over 1,000 calls to the site per run. (Not done with Playwright's request routing: that
+    // switches off the browser's cache, and every page would download the site's code again.)
+    const realFetch = window.fetch.bind(window)
+    window.fetch = (input, init) => {
+      const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, location.href)
+      if (url.origin === location.origin) {
+        if (url.pathname === '/api/auth/session') return Promise.resolve(new Response('null', { headers: { 'content-type': 'application/json' } }))
+        const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
+        if (headers.has('next-router-prefetch')) return Promise.resolve(new Response(null, { status: 204 }))
+      }
+      return realFetch(input, init)
+    }
   })
 
   const queue: string[] = []
   const seen = new Set<string>()
   const add = (p: string | null) => { if (p && !seen.has(p)) { seen.add(p); queue.push(p) } }
+
+  const manifest: Record<string, Shot> = {}
+  const keysTaken = new Set<string>()
+  if (KEEP_FROM && !ONLY.length && existsSync(join(KEEP_FROM, 'manifest.json'))) {
+    try {
+      const last = JSON.parse(readFileSync(join(KEEP_FROM, 'manifest.json'), 'utf8'))
+      for (const [path, shot] of Object.entries(reusableShots(last?.site === SITE ? last.pages : null))) {
+        if (!existsSync(join(KEEP_FROM, shot.file))) continue
+        copyFileSync(join(KEEP_FROM, shot.file), join(OUT, shot.file))
+        manifest[path] = shot
+        keysTaken.add(previewKey(path))
+        seen.add(path)
+      }
+    } catch (e) {
+      console.warn('last pictures not read, taking them all again:', (e as Error).message)
+    }
+    console.log(`Kept ${Object.keys(manifest).length} pictures that are still good.`)
+  }
+  let taken = 0
   if (ONLY.length) ONLY.forEach((p) => add(normalisePath(p)))
   else {
     SEEDS.forEach(add)
@@ -86,12 +123,10 @@ async function main() {
     }
   }
 
-  const manifest: Record<string, { path: string; file: string; capturedAt: string }> = {}
-  const keysTaken = new Set<string>()
   const page = await context.newPage()
   let attempts = 0
 
-  while (queue.length && Object.keys(manifest).length < MAX_PAGES && attempts < MAX_PAGES * 2) {
+  while (queue.length && taken < MAX_PAGES && attempts < MAX_PAGES * 2) {
     const path = queue.shift()!
     attempts++
     try {
@@ -112,6 +147,7 @@ async function main() {
       const file = `shots/${key}.jpg`
       await page.screenshot({ path: join(OUT, file), type: 'jpeg', quality: 82 })
       manifest[path] = { path, file, capturedAt: new Date().toISOString() }
+      taken++
       console.log(`ok   ${path}`)
     } catch (e) {
       console.log(`fail ${path}: ${(e as Error).message.split('\n')[0]}`)
@@ -120,8 +156,8 @@ async function main() {
 
   await browser.close()
   writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ site: SITE, pages: manifest }, null, 2))
-  console.log(`Captured ${Object.keys(manifest).length} pages.`)
-  if (!Object.keys(manifest).length) process.exit(1)
+  console.log(`Captured ${taken} pages, ${Object.keys(manifest).length} pictures in all.`)
+  if (!taken) process.exit(1)
 }
 
 main().catch((e) => { console.error(e); process.exit(1) })

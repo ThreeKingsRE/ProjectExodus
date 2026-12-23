@@ -319,13 +319,13 @@ async function loadBusinessPortfolio(handle: string, viewerId: Viewer) {
 export type Portfolio = NonNullable<Awaited<ReturnType<typeof loadPortfolio>>>
 
 /**
- * What a signed-out visitor sees, cached for 5 minutes (cleared by careerChanged) so
+ * What a signed-out visitor sees, cached for 6 hours (cleared at once by careerChanged) so
  * shared links and crawlers don't each wake the database.
  */
 export const loadPublicPortfolio = unstable_cache(
   async (handle: string) => loadPortfolio(handle, null),
   ['career-public-portfolio'],
-  { revalidate: 300, tags: ['career'] },
+  { revalidate: 21600, tags: ['career'] },
 )
 
 /** Everyone's visible work with one #tag, newest first. */
@@ -349,26 +349,26 @@ export async function loadRecentCareer(viewerId: Viewer, take = 12) {
 }
 
 /** Newest public work for the side column and the careers feed: shared by every
- *  visitor and kept for 5 minutes, so a page view costs no extra database read. */
+ *  visitor and kept for 6 hours (any change clears it), so a page view costs no extra database read. */
 export const loadPublicRecent = unstable_cache(
   () => loadRecentCareer(null, 8),
   ['career-public-recent'],
-  { revalidate: 300, tags: ['career'] },
+  { revalidate: 21600, tags: ['career'] },
 )
 
 /** The same for every signed-in member (public and members-only posts), so one
- *  read every 5 minutes serves all of them; a new or changed post clears it. */
+ *  read every 6 hours serves all of them; a new or changed post clears it. */
 export const loadMembersRecent = unstable_cache(
   () => loadRecentCareer('members', 20),
   ['career-members-recent'],
-  { revalidate: 300, tags: ['career'] },
+  { revalidate: 21600, tags: ['career'] },
 )
 
 /** The community page's strip of newest public work, shared the same way. */
 export const loadPublicRecentWide = unstable_cache(
   () => loadRecentCareer(null, 12),
   ['career-public-recent-12'],
-  { revalidate: 300, tags: ['career'] },
+  { revalidate: 21600, tags: ['career'] },
 )
 
 export interface RailViewer {
