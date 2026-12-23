@@ -61,6 +61,17 @@ export function rememberedPosition() {
   return allPositions().get(entryKey())
 }
 
+/** The entry being left by a control that scrolls it first, and when to stop waiting for the next page. */
+let leaving: { key: string; until: number } | null = null
+
+/**
+ * Call before moving the page yourself on the way to another one, such as jumping to the
+ * top to show placeholders. Otherwise Back would return to there, not to where the reader was.
+ */
+export function keepPositionWhileLeaving() {
+  leaving = { key: entryKey(), until: performance.now() + HOLD_MS }
+}
+
 /** Moves to the section named in the address, if it is on the page yet. */
 function moveToSection() {
   // The part after the last #: Next can repeat it (/page#a#a) when a page first opened
@@ -88,6 +99,7 @@ function startScrollKeeper() {
     // phone chat pins the page behind it, which reads as 0.
     if (returning || letGo || document.body.style.position === 'fixed') return
     const key = entryKey()
+    if (leaving?.key === key && performance.now() < leaving.until) return
     positions.delete(key) // re-adding moves it to the end, so the oldest are dropped first
     positions.set(key, Math.round(window.scrollY))
   }
@@ -172,6 +184,7 @@ function startScrollKeeper() {
       if (path === shown) return
       const first = shown === null
       shown = path
+      leaving = null
       letGo?.()
 
       let back: boolean
@@ -194,7 +207,7 @@ function startScrollKeeper() {
       else save()
 
       // Only now, or the browser glides down from the top while restoring a page (see globals.css)
-      document.documentElement.dataset.scrollBehavior = 'smooth'
+      document.documentElement.dataset.pagePlaced = ''
     },
     stop() {
       letGo?.()

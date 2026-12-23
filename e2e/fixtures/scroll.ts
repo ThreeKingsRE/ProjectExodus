@@ -86,6 +86,37 @@ export function scrollTests() {
     await expectToStayAt(page, 1500)
   })
 
+  // Otherwise the browser glides down from the top while it restores a page on Back or reload
+  test.describe('smooth scrolling', () => {
+    test('is on once the page is in place', async ({ page }) => {
+      await page.goto('/terms')
+      await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'smooth')
+    })
+
+    test.describe('as the page arrives', () => {
+      test.use({ javaScriptEnabled: false })
+      test('is still off', async ({ page }) => {
+        await page.goto('/terms')
+        await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto')
+      })
+    })
+  })
+
+  test('Back returns to the same spot after a careers tab, which scrolls up before it leaves', async ({ page }) => {
+    await page.goto('/career/explore')
+    await waitForHydration(page)
+    // The test data has too few posts to scroll through
+    await page.addStyleTag({ content: 'body { min-height: 3000px }' })
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }))
+    await page.waitForTimeout(100)
+    await page.locator('a[href="/career"]:visible').first().dispatchEvent('click')
+    await page.waitForURL('/career')
+    await expectToStayAt(page, 0)
+    await page.goBack()
+    await page.waitForURL('/career/explore')
+    await expectToStayAt(page, 900)
+  })
+
   test('a #section address opens at that section', async ({ page }) => {
     await page.goto('/about#today')
     await expectAtSection(page, 'today')

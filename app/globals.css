@@ -427,8 +427,9 @@ a, button, input, textarea, select {
 
 /* Smooth scrolling with organic easing. The attribute is set once the first page is in
    place (lib/hooks/useScrollPosition.ts), so Back and reload don't glide down from the
-   top. Next's router looks for the same attribute to open new pages without a glide. */
-html[data-scroll-behavior="smooth"] {
+   top. (data-scroll-behavior, in app/layout.tsx, is for Next's router: it opens new
+   pages without a glide.) */
+html[data-page-placed] {
   scroll-behavior: smooth;
 }
 

@@ -15,6 +15,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { Bell, Briefcase, Compass, Home, LogIn, Menu, Plus, Search, Sparkles, X } from 'lucide-react'
+import { keepPositionWhileLeaving } from '@/lib/hooks/useScrollPosition'
 import { Avatar, type Person } from './WorkCard'
 
 export type CareerTab = 'feed' | 'explore' | 'post' | 'mine' | null
@@ -112,6 +113,7 @@ export function CareerShell({ left, right, children, top, me = null, title: titl
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return
     const to = href.split('?')[0]
     if (to === pathname || !to.startsWith('/career') && !to.startsWith('/my/career')) return
+    keepPositionWhileLeaving()
     window.scrollTo({ top: 0, behavior: 'instant' })
     // a page fetched ahead opens at once: only show placeholders if it's still
     // coming a moment later, so a fast change never flashes a grey frame
