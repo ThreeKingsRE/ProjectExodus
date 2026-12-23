@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { purgeScheduledDeletions } from '@/lib/privacy/purge'
+import { isCronAuthorized } from '@/lib/http/cron-auth'
 
 export async function POST(request: NextRequest) {
   try {
@@ -11,12 +12,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const authHeader = request.headers.get('authorization') || ''
-    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null
-    const queryToken = new URL(request.url).searchParams.get('token')
-    const provided = token || queryToken
-
-    if (provided !== secret) {
+    // Authorization: Bearer <CRON_SECRET> only (never ?token=, which ends up in logs), compared in constant time
+    if (!isCronAuthorized(request.headers.get('authorization'), secret)) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized' },
         { status: 401 }

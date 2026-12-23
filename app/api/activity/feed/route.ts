@@ -1,3 +1,4 @@
+import { publicPostsWhere, publicProjectWhere } from '@/lib/projects/public-filter'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 
@@ -99,6 +100,8 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const limit = parseInt(searchParams.get('limit') || '20')
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+    // Initiatives anyone may see: public and not hidden by their owner
+    const [publicProject, publicPosts] = await Promise.all([publicProjectWhere(), publicPostsWhere()])
 
     // Fetch recent activity from multiple sources in parallel
     const recentUsersPromise = prisma.user.findMany({
@@ -109,7 +112,7 @@ export async function GET(request: NextRequest) {
     })
 
     const recentPostsPromise = prisma.socialPost.findMany({
-      where: { visibility: 'PUBLIC', OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }], createdAt: { gte: sevenDaysAgo } },
+      where: { ...publicPosts, createdAt: { gte: sevenDaysAgo } },
       select: {
         id: true, content: true, createdAt: true,
         user: { select: { id: true, name: true, image: true } }
@@ -119,7 +122,7 @@ export async function GET(request: NextRequest) {
     })
 
     const recentProjectsPromise = prisma.project.findMany({
-      where: { createdAt: { gte: sevenDaysAgo }, visibility: 'PUBLIC' },
+      where: { createdAt: { gte: sevenDaysAgo }, ...publicProject },
       select: {
         id: true, name: true, slug: true, createdAt: true,
         creator: { select: { id: true, name: true, image: true } }
@@ -160,7 +163,8 @@ export async function GET(request: NextRequest) {
     })
 
     const recentCommentsPromise = prisma.socialComment.findMany({
-      where: { createdAt: { gte: sevenDaysAgo } },
+      // Only comments on posts anyone may see
+      where: { createdAt: { gte: sevenDaysAgo }, post: publicPosts },
       select: {
         id: true, content: true, createdAt: true,
         user: { select: { id: true, name: true, image: true } }

@@ -47,18 +47,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" }
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         if (typeof credentials?.email !== 'string' || typeof credentials?.password !== 'string' || !credentials.email.trim() || !credentials.password) {
           throw new Error("Missing credentials")
         }
+        const email = credentials.email.trim().toLowerCase()
 
         // The database client and bcrypt load only here, for an email-and-password sign-in.
         // Every other use of this module (reading the session on a page or API route,
         // the OAuth providers) never touches them, so those functions start faster.
-        const [{ prisma }, { default: bcrypt }] = await Promise.all([import("@/lib/db"), import("bcryptjs")])
+        const [{ prisma }, { default: bcrypt }, { rateLimitKey, clientIp }] = await Promise.all([import("@/lib/db"), import("bcryptjs"), import("@/lib/rate-limit")])
+
+        // Password guessing: at most 10 tries per email and 50 per IP in 15 minutes.
+        // Over the limit it is an ordinary failed sign-in, so it says nothing about the account.
+        const ip = request?.headers ? clientIp(request.headers) : 'unknown'
+        const [byEmail, byIp] = await Promise.all([
+          rateLimitKey(`signin-email:${email}`, { id: 'signin-email', limit: 10, windowSeconds: 15 * 60 }),
+          rateLimitKey(`signin-ip:${ip}`, { id: 'signin-ip', limit: 50, windowSeconds: 15 * 60 }),
+        ])
+        if (!byEmail.success || !byIp.success) return null
+
         const user = await prisma.user.findUnique({
           where: {
-            email: credentials.email.trim().toLowerCase()
+            email
           }
         })
 
@@ -74,6 +85,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!isPasswordValid) {
           throw new Error("Invalid credentials")
         }
+
+        // A ban recorded by an admin (UserBan: active, and permanent or not yet expired) stops the sign-in
+        const ban = await prisma.userBan.findFirst({
+          where: { userId: user.id, active: true, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+          select: { id: true },
+        })
+        if (ban) return null
 
         return {
           id: user.id,

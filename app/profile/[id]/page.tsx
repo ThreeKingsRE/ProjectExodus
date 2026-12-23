@@ -36,6 +36,7 @@ import { auth } from '@/auth'
 import { loadProfile } from '@/lib/profile/loadProfile'
 import { loadProfileInvolvement } from '@/lib/profile/involvement'
 import { InvolvementCard } from '@/components/profile/InvolvementCard'
+import { publicProjectWhere } from '@/lib/projects/public-filter'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
 
@@ -75,6 +76,8 @@ async function getRecentActivity(
   // `Prisma | never[]` union that .catch(() => []) used to produce,
   // which made the downstream .map callbacks infer as `any`).
   try {
+    // Initiatives anyone may see: public and not hidden by their owner
+    const publicProject = await publicProjectWhere()
     const [articles, projects] = await Promise.all([
       prisma.article.findMany({
         where: { authorId: userId, status: 'PUBLISHED' },
@@ -86,7 +89,7 @@ async function getRecentActivity(
         },
       }),
       prisma.project.findMany({
-        where: { creatorId: userId, visibility: 'PUBLIC' },
+        where: { creatorId: userId, ...publicProject },
         orderBy: { createdAt: 'desc' },
         take: 5,
         select: {

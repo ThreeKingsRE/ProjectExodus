@@ -13,6 +13,8 @@ test('initiative updates reach the right audience', () => {
   const guest = { userId: null, followsAuthor: false, projectAccess: null }
   assert.equal(canSeePost(pub, guest), true)
   assert.equal(canSeePost({ ...pub, projectVisibility: 'PRIVATE' }, guest), false, 'a private initiative’s posts never go public')
+  assert.equal(canSeePost({ ...pub, projectHidden: true }, guest), false, 'a hidden initiative’s public updates stay off the public site')
+  assert.equal(canSeePost({ ...pub, projectHidden: true }, { userId: 'f', followsAuthor: false, projectAccess: { userId: 'f', role: 'VIEWER', isCreator: false } }), true, 'its followers still see them')
   const followersOnly = { ...pub, visibility: 'FOLLOWERS_ONLY' }
   assert.equal(canSeePost(followersOnly, { userId: 's', followsAuthor: true, projectAccess: null }), false, 'following the author is not following the initiative')
   assert.equal(canSeePost(followersOnly, { userId: 'f', followsAuthor: false, projectAccess: follower }), true)

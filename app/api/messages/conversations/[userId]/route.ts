@@ -113,18 +113,22 @@ export async function GET(
       )
     }
 
-    // Get the other user's info
-    const otherUser = await prisma.user.findUnique({
+    // Get the other user's info. Their email only if they chose to show it (the same rule as profiles).
+    const other = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
         name: true,
         email: true,
+        showEmail: true,
         image: true,
         bio: true,
         location: true,
       },
     })
+    const otherUser = other
+      ? (({ showEmail, email, ...rest }) => ({ ...rest, email: showEmail || rest.id === session.user.id ? email : null }))(other)
+      : null
 
     return NextResponse.json({
       success: true,

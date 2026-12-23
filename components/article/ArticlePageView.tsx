@@ -11,6 +11,7 @@ import { CountView } from '@/components/analytics/CountView'
 import { ReadingProgress } from '@/components/article/ReadingProgress'
 import { ShareButtons } from '@/components/article/ShareButtons'
 import { siteConfig } from '@/lib/metadata'
+import { jsonLdString } from '@/lib/http/json-ld'
 
 import { ArticleEditLink } from '@/components/article/ArticleEditLink'
 
@@ -66,7 +67,7 @@ export function ArticlePageView({ article, slug, bodyHtml, countView = false }: 
           type="application/ld+json"
           // Structured data isn't user content; it's a controlled object
           // we serialise here. Safe to inject directly.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(articleJsonLd) }}
         />
       )}
 
