@@ -91,17 +91,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   },
   callbacks: {
     // Extend the jwt callback from authConfig
-    async jwt({ token, user, trigger, session }) {
+    async jwt({ token, user }) {
       // Call base jwt callback logic
       if (user) {
         token.id = user.id
         token.role = user.role
       }
 
-      // Handle session update
-      if (trigger === "update" && session) {
-        token = { ...token, ...session }
-      }
+      // No "update" branch: a session update must never copy what the browser
+      // sends into the token, or anyone could set their own id or role.
 
       return token
     },

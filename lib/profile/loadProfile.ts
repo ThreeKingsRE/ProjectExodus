@@ -121,6 +121,14 @@ export async function loadProfile(
   // Drop internal flags from the returned shape.
   delete out.showEmail
   delete out.showPhone
+  // Never send the password hash, to anyone. Account settings are the
+  // owner's alone.
+  delete out.password
+  if (!isOwnProfile) {
+    for (const f of ['role', 'emailVerified', 'privacySettings', 'notificationPreferences', 'themePreference']) {
+      delete out[f]
+    }
+  }
 
   return { user: out, isOwnProfile }
 }
