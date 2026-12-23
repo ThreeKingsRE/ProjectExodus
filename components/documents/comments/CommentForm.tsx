@@ -194,7 +194,7 @@ export function CommentForm({
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-[var(--muted)] hidden sm:inline">
+          <span className="text-[10px] text-[var(--muted-foreground)] hidden sm:inline">
             Ctrl+Enter to submit
           </span>
           {showCancelButton && onCancel && (

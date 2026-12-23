@@ -6,10 +6,12 @@ import { useEditMode } from '@/components/projects/EditMode'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { DIALOG_ACTIONS, Dialog, TopLayer } from '@/components/projects/Dialog'
 import {
   ExternalLink, Plus, Loader2, Pencil, Trash2, Pin, X, Save, FileSpreadsheet, FileText,
-  Presentation, PenTool, Image as ImageIcon, File as FileIcon, Link2, Eye, Lock, Maximize2,
+  Presentation, PenTool, Image as ImageIcon, File as FileIcon, Link2, Eye, Lock, Maximize2, BadgeCheck,
 } from 'lucide-react'
+import { roleLabel } from '@/lib/projects/roles'
 import { ItemComments, fetchCommentCounts } from '@/components/projects/team/ItemComments'
 import { FILE_SECTIONS, SECTION_INFO, type FileForViewer, type FileSection, type FileKind } from '@/lib/projects/files'
 
@@ -89,13 +91,13 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
           <h2 className="text-2xl font-black">Team files</h2>
-          <p className="text-sm text-theme-muted">Pitch decks, financials, designs, schedules, and resources. Click any file to open the real document.</p>
+          <p className="text-sm text-theme-muted max-sm:hidden">Pitch decks, financials, designs, schedules, and resources. Click any file to open the real document.</p>
         </div>
         {canManage && (
-          <Button className="font-bold" onClick={() => setEditing('new')}>
+          <Button className="shrink-0 font-bold" onClick={() => setEditing('new')}>
             <Plus className="w-4 h-4 mr-2" />
             Add file
           </Button>
@@ -177,7 +179,7 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
       )}
 
       {expanded && expanded.previewUrl && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-black/80 p-3 sm:p-6" role="dialog" aria-modal="true" aria-label={expanded.title}>
+        <TopLayer label={expanded.title} onClose={() => setExpanded(null)} className="flex-col bg-black/85 p-3 sm:p-6">
           <div className="mb-3 flex items-center justify-between gap-3 text-white">
             <p className="truncate font-black">{expanded.title}</p>
             <div className="flex shrink-0 gap-2">
@@ -187,8 +189,8 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
               <Button size="sm" variant="secondary" onClick={() => setExpanded(null)} aria-label="Close preview"><X className="w-4 h-4" /></Button>
             </div>
           </div>
-          <Preview file={expanded} className="flex-1 rounded-lg bg-white" />
-        </div>
+          <Preview file={expanded} className="min-h-0 flex-1 rounded-lg bg-white" />
+        </TopLayer>
       )}
     </div>
   )
@@ -218,67 +220,64 @@ function FileCard({ projectId, commentCount, focusComments, file, canManage, onE
 }) {
   const Icon = KIND_ICON[file.kind] ?? FileIcon
   const [reviewing, setReviewing] = useState(false)
+  // Phones get a short row per file: the picture-sized preview opens full screen from its own button.
   return (
-    <Card className={`border-2 overflow-hidden ${file.isPinned ? 'border-theme-primary' : ''}`}>
+    <Card className={`flex flex-col border-2 overflow-hidden ${file.isPinned ? 'border-theme-primary' : ''}`}>
       {file.previewUrl ? (
-        <div className="relative h-56 bg-[var(--muted)]">
+        <div className="relative hidden h-44 bg-[var(--muted)] sm:block">
           <Preview file={file} className="h-full w-full" />
-          <button
-            onClick={onExpand}
-            className="absolute right-2 top-2 rounded-md bg-[var(--background)]/90 p-1.5 shadow hover:bg-[var(--background)]"
-            aria-label={`Expand preview of ${file.title}`}
-          >
-            <Maximize2 className="w-4 h-4" />
-          </button>
+          <Hint label="Bigger preview" side="bottom" align="end" className="!absolute right-2 top-2"><button type="button" onClick={onExpand} className="no-min-size rounded-md bg-[var(--background)]/90 p-1.5 shadow hover:bg-[var(--background)]" aria-label={`Expand preview of ${file.title}`}><Maximize2 className="w-4 h-4" /></button></Hint>
         </div>
       ) : (
-        <a href={file.openUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:flex h-32 items-center justify-center bg-[var(--muted)] hover:opacity-90">
-          <Icon className="w-12 h-12 text-theme-primary" />
+        <a href={file.openUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:flex h-20 items-center justify-center bg-[var(--muted)] hover:opacity-90">
+          <Icon className="w-8 h-8 text-theme-primary" />
         </a>
       )}
-      <CardContent className="p-4">
+      <CardContent className="flex flex-1 flex-col p-3.5 sm:p-4">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-[var(--primary)]/10 shrink-0"><Icon className="w-5 h-5 text-theme-primary" /></div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-black leading-tight">
+            <h3 className="!text-[15px] font-black !leading-5">
               {file.isPinned && <Pin className="mr-1 inline w-3.5 h-3.5 text-theme-primary" aria-label="Pinned" />}
               {file.title}
             </h3>
-            <p className="text-xs text-theme-muted">
+            <p className="mt-0.5 text-xs text-theme-muted">
               {SECTION_INFO[file.section as FileSection]?.label ?? file.section} · {PROVIDER_LABEL[file.provider] ?? 'Link'} · Updated {new Date(file.updatedAt).toLocaleDateString()}
             </p>
           </div>
         </div>
-        {file.description && <p className="mt-2 text-sm text-theme-muted line-clamp-3">{file.description}</p>}
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <a href={file.openUrl} target="_blank" rel="noopener noreferrer">
-            <Button size="sm" className="font-bold">
-              {file.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}
-              {file.canEdit ? 'Open to edit' : 'Open'}
-            </Button>
+        {file.description && <p className="mt-2 text-[13px] leading-5 text-theme-muted line-clamp-2 sm:line-clamp-3">{file.description}</p>}
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 pt-3">
+          <a href={file.openUrl} target="_blank" rel="noopener noreferrer" className="no-min-size inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-sm font-semibold !text-[var(--primary-foreground)] hover:opacity-90">
+            {file.canEdit ? <Pencil className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}{file.canEdit ? 'Open to edit' : 'Open'}
           </a>
-          {!file.canEdit && (
-            <span className="flex items-center gap-1 text-xs text-theme-muted"><Lock className="w-3 h-3" />View only</span>
-          )}
-          {canManage && (
-            <div className="ml-auto flex gap-1">
-              <Button size="sm" variant="ghost" onClick={onPin} aria-label={file.isPinned ? 'Unpin' : 'Pin'}><Pin className="w-4 h-4" /></Button>
-              <Button size="sm" variant="ghost" onClick={onEdit} aria-label="Edit file settings"><Pencil className="w-4 h-4" /></Button>
-              <Button size="sm" variant="ghost" onClick={onRemove} aria-label="Remove file"><Trash2 className="w-4 h-4" /></Button>
+          {!file.canEdit && <span className="hidden items-center gap-1 text-xs text-theme-muted sm:flex"><Lock className="w-3 h-3" aria-hidden="true" />View only</span>}
+          {(canManage || file.previewUrl) && (
+            <div className="ml-auto flex items-center">
+              {file.previewUrl && <button type="button" onClick={onExpand} aria-label={`Preview ${file.title}`} className={`${iconButton} sm:!hidden`}><Maximize2 className="w-4 h-4" /></button>}
+              {canManage && <>
+                <Hint label={file.isPinned ? 'Unpin' : 'Pin to the top'}><button type="button" onClick={onPin} aria-label={file.isPinned ? 'Unpin' : 'Pin'} className={iconButton}><Pin className={`w-4 h-4 ${file.isPinned ? 'fill-current' : ''}`} /></button></Hint>
+                <Hint align="end" label="Change the link or who can see it"><button type="button" onClick={onEdit} aria-label="Edit file settings" className={iconButton}><Pencil className="w-4 h-4" /></button></Hint>
+                <Hint align="end" label="Remove from the workspace (asks first)"><button type="button" onClick={onRemove} aria-label="Remove file" className={iconButton}><Trash2 className="w-4 h-4" /></button></Hint>
+              </>}
             </div>
           )}
         </div>
-        {file.canReview && (
-          <div className="mt-2">
-            <Hint align="start" label="Approve this file, ask for changes, or leave a note"><button type="button" aria-expanded={reviewing} onClick={() => setReviewing(!reviewing)} className="text-xs font-bold underline">{reviewing ? 'Hide review' : 'Review'}</button></Hint>
-            {reviewing && <FileReview projectId={projectId} fileId={file.id} />}
-          </div>
-        )}
-        <div className="mt-2"><ItemComments key={String(focusComments)} projectId={projectId} type="FILE" id={file.id} count={commentCount} focus={focusComments} /></div>
+        <div className="mt-1.5 flex flex-wrap items-start gap-x-5 [&_button]:!min-h-8">
+          <div className="has-[[aria-expanded=true]]:w-full"><ItemComments key={String(focusComments)} projectId={projectId} type="FILE" id={file.id} count={commentCount} focus={focusComments} /></div>
+          {file.canReview && (
+            <div className="has-[[aria-expanded=true]]:w-full">
+              <Hint align="start" label="Approve this file, ask for changes, or leave a note"><button type="button" aria-expanded={reviewing} onClick={() => setReviewing(!reviewing)} className="inline-flex items-center gap-1.5 text-xs font-bold text-theme-muted hover:text-theme-primary"><BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />{reviewing ? 'Hide review' : 'Review'}</button></Hint>
+              {reviewing && <FileReview projectId={projectId} fileId={file.id} />}
+            </div>
+          )}
+        </div>
       </CardContent>
     </Card>
   )
 }
+
+const iconButton = 'no-min-size grid h-9 w-9 place-items-center rounded-lg text-theme-muted transition-colors hover:bg-[var(--muted)] hover:text-theme-primary'
 
 function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
   projectId: string; file: FileForViewer | null; defaultSection: FileSection; onClose: () => void; onSaved: () => void
@@ -330,13 +329,7 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
   const input = 'w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm'
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={file ? 'Edit file' : 'Add file'}>
-      <form onSubmit={submit} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-black">{file ? 'Edit file' : 'Add file'}</h3>
-          <button type="button" onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button>
-        </div>
-
+    <Dialog title={file ? 'Edit file' : 'Add file'} onClose={onClose} onSubmit={submit}>
         <label className="block space-y-1">
           <span className="text-xs font-bold">Section</span>
           <select value={form.section} onChange={e => set('section', e.target.value as FileSection)} className={input}>
@@ -402,7 +395,7 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
                       checked={form.editorIds.includes(m.userId)}
                       onChange={e => set('editorIds', e.target.checked ? [...form.editorIds, m.userId] : form.editorIds.filter(id => id !== m.userId))}
                     />
-                    {m.user.name || 'Member'} <span className="text-xs text-theme-muted">({m.role.toLowerCase()})</span>
+                    {m.user.name || 'Member'} <span className="text-xs text-theme-muted">({roleLabel(m.role)})</span>
                   </label>
                 ))}
             </div>
@@ -416,14 +409,13 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
 
         {error && <p className="text-sm font-bold text-red-500">{error}</p>}
 
-        <div className="flex justify-end gap-2">
+        <div className={DIALOG_ACTIONS}>
           <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
           <Button type="submit" className="font-bold" disabled={saving}>
             {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
-            SAVE
+            Save
           </Button>
         </div>
-      </form>
-    </div>
+    </Dialog>
   )
 }

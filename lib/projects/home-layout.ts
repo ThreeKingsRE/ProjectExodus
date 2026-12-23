@@ -57,6 +57,16 @@ export function chooseLayout({ mine, everyone, role }: { mine: unknown; everyone
   return pick ? pick.filter(p => allowed.has(p.id)) : startingLayout(role)
 }
 
+/**
+ * Until someone arranges the cards, the ones with something to show come first. The empty ones sit
+ * together below, where they stay short instead of stretching beside a full card.
+ */
+export function fullFirst(places: Place[], isFull: (id: HomeCard) => boolean): Place[] {
+  const ids = places.map(p => p.id)
+  const ordered = [...ids.filter(isFull), ...ids.filter(id => !isFull(id))]
+  return places.map((p, i) => ({ ...p, id: ordered[i] }))
+}
+
 /** Two cards trade places. Sizes stay with the places. */
 export function swapCards(places: Place[], a: HomeCard, b: HomeCard): Place[] {
   if (a === b || !places.some(p => p.id === a) || !places.some(p => p.id === b)) return places

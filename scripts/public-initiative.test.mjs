@@ -138,7 +138,9 @@ test('the new Riverknoll page never shows for another initiative', async () => {
 test('the Riverknoll slideshow is the campus tour, in the same order', async () => {
   const { existsSync } = await import('node:fs')
   const rendersModule = await import('../components/projects/RiverknollConceptRenders.tsx')
-  const { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
+  const coverModule = await import('../lib/projects/cover.ts')
+  const { initiativeCoverImage } = coverModule.default || coverModule
+  const { riverknollGallerySlides, riverknollGroupSlides } = rendersModule.default || rendersModule
   const scenesModule = await import('../components/projects/riverknollTourScenes.ts')
   const { scenes } = scenesModule.default || scenesModule
   const tour = scenes.map(scene => scene.src)

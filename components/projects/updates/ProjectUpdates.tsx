@@ -3,23 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { Dialog } from '@/components/projects/Dialog'
 import { FeedPost } from '@/components/social/FeedPost'
 import { ImagePlus, Loader2, Megaphone, MoreHorizontal, Pencil, Pin, PinOff, Send, Trash2, X, Globe, Users, Lock } from 'lucide-react'
+import { shrinkPhoto } from '@/lib/image-shrink'
 import { AUDIENCE_LABEL, MAX_UPDATE_IMAGES, UPDATE_AUDIENCES, type UpdateAudience } from '@/lib/social/updates'
 
 const AUDIENCE_ICON = { PUBLIC: Globe, FOLLOWERS_ONLY: Users, PRIVATE: Lock } as const
-
-/** Shrink a photo in the browser before upload (phone photos are often 5–10 MB). */
-async function toUploadableDataUrl(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height))
-  const canvas = document.createElement('canvas')
-  canvas.width = Math.round(bitmap.width * scale)
-  canvas.height = Math.round(bitmap.height * scale)
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  bitmap.close?.()
-  return canvas.toDataURL('image/jpeg', 0.85)
-}
 
 /**
  * An initiative's updates: a feed of posts, newsletter style. Public updates also
@@ -186,7 +176,7 @@ function Composer({ projectId, onPosted }: { projectId: string; onPosted: () => 
     setUploading(n => n + chosen.length)
     await Promise.all(chosen.map(async file => {
       try {
-        const image = await toUploadableDataUrl(file)
+        const image = await shrinkPhoto(file)
         const res = await fetch('/api/upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image, folder: 'projects' }) })
         const json = await res.json()
         if (!res.ok || !json.success) throw new Error(json.error || 'Upload failed.')
@@ -272,9 +262,7 @@ function EditUpdate({ projectId, post, onClose, onSaved }: { projectId: string; 
   }
   const input = 'w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2'
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Edit update">
-      <div className="w-full max-w-lg space-y-3 rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl">
-        <div className="flex items-center justify-between"><h3 className="text-lg font-black">Edit update</h3><button onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button></div>
+    <Dialog title="Edit update" onClose={onClose}>
         <input className={`${input} font-black`} maxLength={160} value={title} onChange={e => setTitle(e.target.value)} placeholder="Headline (optional)" aria-label="Headline" />
         <textarea className={`${input} text-sm`} rows={6} maxLength={10000} value={content} onChange={e => setContent(e.target.value)} aria-label="Update" />
         <AudiencePicker value={visibility} onChange={setVisibility} />
@@ -283,7 +271,6 @@ function EditUpdate({ projectId, post, onClose, onSaved }: { projectId: string; 
           <Button variant="ghost" onClick={onClose}>Cancel</Button>
           <Button className="font-bold" disabled={saving || !content.trim()} onClick={save}>{saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Save</Button>
         </div>
-      </div>
-    </div>
+    </Dialog>
   )
 }

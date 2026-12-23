@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { Dialog } from '@/components/projects/Dialog'
 import {
   ClipboardList, Plus, Loader2, X, Save, Trash2, ArrowUp, ArrowDown, Link2, Check, Download,
   BarChart3, Pencil, Play, Square, ExternalLink, Users, Globe, Lock, Star,
@@ -270,7 +271,7 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
       )}
 
       {resultsFor && (
-        <Modal title={resultsFor.title} onClose={() => setResultsFor(null)}>
+        <Dialog wide title={resultsFor.title} onClose={() => setResultsFor(null)}>
           {resultsFor.externalUrl && (
             <ResultsImport
               projectId={projectId}
@@ -308,22 +309,8 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
               </ul>
             </details>
           )}
-        </Modal>
+        </Dialog>
       )}
-    </div>
-  )
-}
-
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-lg font-black truncate">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button>
-        </div>
-        {children}
-      </div>
     </div>
   )
 }
@@ -427,7 +414,7 @@ function SurveyLinker({ projectId, survey, onClose, onSaved }: {
   }
 
   return (
-    <Modal title={survey ? 'Edit linked survey' : 'Link an existing survey'} onClose={onClose}>
+    <Dialog wide title={survey ? 'Edit linked survey' : 'Link an existing survey'} onClose={onClose}>
       <p className="text-sm text-theme-muted">Already running a survey in Google Forms, Microsoft Forms, Typeform or elsewhere? Link it here. People answer it there, and its results stay in that tool.</p>
       <div className="space-y-1">
         <label htmlFor="link-survey-url" className="text-sm font-bold">Survey link</label>
@@ -454,7 +441,7 @@ function SurveyLinker({ projectId, survey, onClose, onSaved }: {
           {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}{survey ? 'Save' : 'Link survey'}
         </Button>
       </div>
-    </Modal>
+    </Dialog>
   )
 }
 
@@ -524,7 +511,7 @@ function SurveyBuilder({ projectId, survey, onClose, onSaved }: {
   const input = 'w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm'
 
   return (
-    <Modal title={survey ? 'Edit survey' : 'New survey'} onClose={onClose}>
+    <Dialog wide title={survey ? 'Edit survey' : 'New survey'} onClose={onClose}>
       <label className="block space-y-1">
         <span className="text-xs font-bold">Title</span>
         <input className={input} maxLength={200} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Riverknoll resident housing survey" />
@@ -643,6 +630,6 @@ function SurveyBuilder({ projectId, survey, onClose, onSaved }: {
           </Button>
         )}
       </div>
-    </Modal>
+    </Dialog>
   )
 }

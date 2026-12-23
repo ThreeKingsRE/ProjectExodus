@@ -10,7 +10,7 @@ export class InviteError extends Error {
   constructor(message: string, public status = 400) { super(message) }
 }
 
-const ROLE_WORD: Record<InvitableRole, string> = { CONTRIBUTOR: 'a collaborator', MODERATOR: 'a moderator', ADMIN: 'an admin' }
+const ROLE_WORD: Record<InvitableRole, string> = { CONTRIBUTOR: 'an editor', MODERATOR: 'a moderator', ADMIN: 'a manager' }
 
 /**
  * Invite someone (by account or email) to collaborate. Re-inviting updates the

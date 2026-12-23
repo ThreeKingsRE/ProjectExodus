@@ -753,7 +753,7 @@ export default function DocumentPage({
 
           {/* Secondary toolbar */}
           <div className="flex items-center justify-between px-4 py-1 border-t border-[var(--border)] bg-[var(--secondary)]/5">
-            <div className="flex items-center gap-4 text-xs text-[var(--muted)]">
+            <div className="flex items-center gap-4 text-xs text-[var(--muted-foreground)]">
               <span>v{document.version}</span>
               <span>•</span>
               <span>{stats.wordCount} words</span>
@@ -809,7 +809,7 @@ export default function DocumentPage({
                 ) : collabStatus === 'live' ? (
                   // Collaboration mode: show subtle sync status
                   isSaving ? (
-                    <span className="text-xs text-[var(--muted)] flex items-center gap-1">
+                    <span className="text-xs text-[var(--muted-foreground)] flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
                       Syncing...
                     </span>
@@ -827,7 +827,7 @@ export default function DocumentPage({
                 ) : (
                   // Non-collaboration mode: show traditional save status
                   isSaving ? (
-                    <span className="text-xs text-[var(--muted)]">Saving...</span>
+                    <span className="text-xs text-[var(--muted-foreground)]">Saving...</span>
                   ) : lastSaved ? (
                     <span className="text-xs text-green-500">Saved</span>
                   ) : hasUnsavedChanges ? (
@@ -892,7 +892,7 @@ export default function DocumentPage({
                   className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
                     activeSidebar === 'outline'
                       ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                   title="Outline"
                 >
@@ -903,7 +903,7 @@ export default function DocumentPage({
                   className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
                     activeSidebar === 'comments'
                       ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                   title="Comments"
                 >
@@ -919,7 +919,7 @@ export default function DocumentPage({
                   className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
                     activeSidebar === 'versions'
                       ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                   title="Version History"
                 >
@@ -930,7 +930,7 @@ export default function DocumentPage({
                   className={`flex-1 px-3 py-2 text-xs font-medium transition-colors ${
                     activeSidebar === 'info'
                       ? 'text-[var(--primary)] border-b-2 border-[var(--primary)]'
-                      : 'text-[var(--muted)] hover:text-[var(--foreground)]'
+                      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
                   }`}
                   title="Document Info"
                 >
@@ -995,7 +995,7 @@ export default function DocumentPage({
 
         {/* Bottom status bar */}
         <footer className="sticky bottom-0 z-30 bg-[var(--background)] border-t border-[var(--border)] px-4 py-1">
-          <div className="flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <div className="flex items-center gap-4">
               <span>{stats.wordCount} words</span>
               <span>{stats.charCount} characters</span>

@@ -8,6 +8,7 @@ import {
   TemplateCategory,
 } from '@/data/document-templates'
 import { Button } from '@/components/ui/Button'
+import { TopLayer } from '@/components/projects/Dialog'
 import { sanitizeHtml } from '@/lib/utils/sanitize'
 import { Card, CardContent } from '@/components/ui/Card'
 import {
@@ -154,11 +155,11 @@ export function DocumentTemplateSelector({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-[var(--background)] rounded-2xl shadow-2xl border-2 border-[var(--border)] max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col mx-4">
+    <TopLayer label="New document" onClose={handleClose} className="items-center justify-center bg-black/60 p-3 sm:p-4">
+      <div className="flex max-h-[90dvh] w-full !max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)] shadow-2xl">
         {/* Header */}
-        <div className="p-6 border-b border-[var(--border)]">
-          <div className="flex items-center justify-between mb-4">
+        <div className="border-b border-[var(--border)] p-4 sm:p-6">
+          <div className="mb-3 flex items-center justify-between sm:mb-4">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-[var(--primary)]/10 rounded-lg">
                 <Sparkles className="w-5 h-5 text-[var(--primary)]" />
@@ -167,7 +168,7 @@ export function DocumentTemplateSelector({
                 <h2 className="text-xl font-black text-[var(--foreground)]">
                   {selectedTemplate ? 'Customize Document' : 'Choose a Template'}
                 </h2>
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-[var(--muted-foreground)]">
                   {selectedTemplate
                     ? 'Set a title and create your document'
                     : 'Select a template to get started quickly'}
@@ -184,7 +185,7 @@ export function DocumentTemplateSelector({
           </div>
 
           {!selectedTemplate && (
-            <div className="flex gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
               {/* Category filter */}
               <div className="flex gap-2 overflow-x-auto pb-1">
                 <button
@@ -214,7 +215,7 @@ export function DocumentTemplateSelector({
 
               {/* Search */}
               <div className="relative flex-1 min-w-[200px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
                 <input
                   type="text"
                   placeholder="Search templates..."
@@ -228,7 +229,7 @@ export function DocumentTemplateSelector({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {!selectedTemplate ? (
             // Template Grid
             <div className="space-y-8">
@@ -242,7 +243,7 @@ export function DocumentTemplateSelector({
                       <CategoryIcon className="w-5 h-5 text-[var(--primary)]" />
                       <h3 className="font-bold text-base">{category}</h3>
                       {categoryInfo && (
-                        <span className="text-xs text-[var(--muted)]">
+                        <span className="text-xs text-[var(--muted-foreground)]">
                           - {categoryInfo.description}
                         </span>
                       )}
@@ -274,11 +275,11 @@ export function DocumentTemplateSelector({
                                   </span>
                                 </div>
                               </div>
-                              <p className="text-sm text-[var(--muted)] line-clamp-2 mb-3 min-h-[2.5rem]">
+                              <p className="text-sm text-[var(--muted-foreground)] line-clamp-2 mb-3 min-h-[2.5rem]">
                                 {template.description}
                               </p>
                               <div className="flex items-center justify-between">
-                                <span className="text-xs text-[var(--muted)]">
+                                <span className="text-xs text-[var(--muted-foreground)]">
                                   {template.type.replace(/_/g, ' ')}
                                 </span>
                                 <ChevronRight className="w-4 h-4 text-[var(--primary)] opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -295,10 +296,10 @@ export function DocumentTemplateSelector({
               {Object.keys(groupedTemplates).length === 0 && (
                 <div className="text-center py-16">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--muted)]/30 mb-4">
-                    <FileText className="w-8 h-8 text-[var(--muted)]" />
+                    <FileText className="w-8 h-8 text-[var(--muted-foreground)]" />
                   </div>
                   <h3 className="text-lg font-bold mb-2">No templates found</h3>
-                  <p className="text-sm text-[var(--muted)]">
+                  <p className="text-sm text-[var(--muted-foreground)]">
                     Try adjusting your search or filter
                   </p>
                 </div>
@@ -318,7 +319,7 @@ export function DocumentTemplateSelector({
                 })()}
                 <div className="flex-1">
                   <h3 className="font-black text-xl mb-2">{selectedTemplate.name}</h3>
-                  <p className="text-sm text-[var(--muted)] mb-3">
+                  <p className="text-sm text-[var(--muted-foreground)] mb-3">
                     {selectedTemplate.description}
                   </p>
                   <div className="flex items-center gap-3 text-xs">
@@ -348,7 +349,7 @@ export function DocumentTemplateSelector({
                   className="w-full px-4 py-3 border-2 border-[var(--border)] rounded-xl bg-[var(--background)] text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none font-semibold"
                   autoFocus
                 />
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="text-xs text-[var(--muted-foreground)] mt-1">
                   Leave blank to use default: "{selectedTemplate.name}"
                 </p>
               </div>
@@ -407,7 +408,7 @@ export function DocumentTemplateSelector({
         {/* Footer */}
         {!selectedTemplate && (
           <div className="p-4 border-t border-[var(--border)] bg-[var(--muted)]/20">
-            <p className="text-xs text-[var(--muted)] text-center">
+            <p className="text-xs text-[var(--muted-foreground)] text-center">
               {filteredTemplates.length} template
               {filteredTemplates.length !== 1 ? 's' : ''} available
               {selectedCategory !== 'all' && ` in ${selectedCategory}`}
@@ -415,7 +416,7 @@ export function DocumentTemplateSelector({
           </div>
         )}
       </div>
-    </div>
+    </TopLayer>
   )
 }
 

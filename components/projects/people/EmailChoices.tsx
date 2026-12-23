@@ -17,7 +17,7 @@ function Switch({ on, label, onChange, disabled }: { on: boolean; label: string;
   // Phones give every button a 44px tap area, so the switch is drawn inside the button to keep its shape.
   return (
     <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)} className="inline-flex shrink-0 items-center justify-center rounded-full disabled:opacity-50">
-      <span aria-hidden="true" className={`relative block h-6 w-11 rounded-full transition-colors ${on ? 'bg-green-600' : 'bg-neutral-400'}`}>
+      <span aria-hidden="true" className={`relative block h-6 w-11 rounded-full transition-colors ${on ? 'bg-[var(--init-acc,#16a34a)]' : 'bg-neutral-400'}`}>
         <span className={`absolute top-0.5 size-5 rounded-full bg-white transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
       </span>
     </button>
@@ -58,7 +58,7 @@ export function EmailChoices({ entry, onSave, showName = false }: { entry: Email
             {DELIVERY.map(option => (
               <Hint key={option.value} label={option.hint} className="!flex w-full">
                 <button type="button" role="radio" aria-checked={state.delivery === option.value} onClick={() => { if (state.delivery !== option.value) change({ prefs: { delivery: option.value } }) }}
-                  className={`w-full rounded-md px-2 py-1.5 text-sm font-medium transition-colors ${state.delivery === option.value ? 'bg-green-600 text-white' : 'text-theme-muted hover:bg-[var(--muted)]'}`}>{option.label}</button>
+                  className={`w-full rounded-md px-2 py-1.5 text-sm font-medium transition-colors ${state.delivery === option.value ? 'bg-[var(--init-acc,#16a34a)] text-[var(--init-on-acc,#fff)]' : 'text-theme-muted hover:bg-[var(--muted)]'}`}>{option.label}</button>
               </Hint>
             ))}
           </div>

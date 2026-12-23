@@ -10,13 +10,13 @@ const PLACEHOLDER: Record<SocialPlatformId, string> = {
 /** Owner settings: paste one link per platform. Empty ones are simply not shown to visitors. */
 export function SocialLinksEditor({ value, onChange }: { value: SocialLinks; onChange: (next: SocialLinks) => void }) {
   return (
-    <fieldset className="space-y-2">
+    <fieldset className="min-w-0 space-y-2">
       <legend className="block font-bold">Social links (optional)</legend>
       <p className="text-xs text-theme-muted">Paste a link and visitors get an icon that opens it in a new tab. Leave a box empty to hide it.</p>
       {SOCIAL_PLATFORMS.map(p => (
-        <div key={p.id} className="flex items-center gap-3">
+        <div key={p.id} className="flex items-center gap-2 sm:gap-3">
           <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: SOCIAL_COLORS[p.id] }}><SocialIcon id={p.id} size={18} /></span>
-          <label htmlFor={`social-${p.id}`} className="w-20 shrink-0 text-sm font-semibold">{p.label}</label>
+          <label htmlFor={`social-${p.id}`} className="w-[4.5rem] shrink-0 text-sm sm:w-20 font-semibold">{p.label}</label>
           <input
             id={`social-${p.id}`}
             type="url"

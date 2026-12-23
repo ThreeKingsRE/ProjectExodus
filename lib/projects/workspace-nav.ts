@@ -38,9 +38,9 @@ const AREAS: Area[] = [
   { id: 'about', label: 'About', pages: [{ id: 'overview', label: 'About', hint: 'The story, decisions, polls and help wanted', for: EVERYONE }] },
 ]
 
-/** The tabs this person gets, each with only the pages they may open. A tab with nothing in it is left out. */
-export function areasFor(role: WorkspaceRole): Area[] {
-  return AREAS.map(area => ({ ...area, pages: area.pages.filter(page => page.for.includes(role)) })).filter(area => area.pages.length > 0)
+/** The tabs this person gets, each with only the pages they may open. A tab with nothing in it is left out, and Learn waits for a first lesson. */
+export function areasFor(role: WorkspaceRole, lessons = true): Area[] {
+  return AREAS.filter(area => lessons || area.id !== 'learn').map(area => ({ ...area, pages: area.pages.filter(page => page.for.includes(role)) })).filter(area => area.pages.length > 0)
 }
 
 /** Which tab a page sits under. Settings has its own button, so it sits under none. */

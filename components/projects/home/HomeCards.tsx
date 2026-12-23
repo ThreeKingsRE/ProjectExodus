@@ -5,6 +5,7 @@ import { ArrowUpRight, BarChart3, BookOpen, CalendarRange, Check, CheckSquare, C
 import { ago, dayText, goHref, percent, timeText, type Go, type HomeCards, type TodoItem } from '@/lib/projects/home'
 import type { HomeCard } from '@/lib/projects/home-layout'
 import { SECTION_INFO, type FileSection } from '@/lib/projects/files'
+import { roleLabel } from '@/lib/projects/roles'
 
 export const CARD_ICON: Record<HomeCard, LucideIcon> = {
   todo: CheckSquare, upcoming: CalendarRange, updates: Megaphone, discussion: MessageSquare, files: FolderOpen, progress: BarChart3,
@@ -91,7 +92,7 @@ type Body<K extends HomeCard> = (props: { data: HomeCards[K]; ctx: CardContext; 
 
 export const CARD_BODY: { [K in HomeCard]: Body<K> } = {
   todo: ({ data, ctx, zone }) => data.items.length === 0
-    ? <Empty onGo={ctx.onGo} {...(ctx.team ? { go: { page: 'timeline' }, action: 'Add a task to the calendar' } : {})}>You’re all caught up. Tasks given to you, polls and meetings to answer show up here.</Empty>
+    ? <Empty onGo={ctx.onGo} {...(ctx.team ? { go: { page: 'timeline', add: 'task' }, action: 'Add a task' } : {})}>You’re all caught up. Tasks given to you, polls and meetings to answer show up here.</Empty>
     : <List wide={ctx.wide} phoneRows={5}>{data.items.slice(0, ctx.wide ? 8 : 5).map(item => {
       const Icon = TODO_ICON[item.kind]
       return <li key={item.key} className="flex min-w-0 items-start">
@@ -113,7 +114,7 @@ export const CARD_BODY: { [K in HomeCard]: Body<K> } = {
     })}</List>,
 
   upcoming: ({ data, ctx, zone }) => data.items.length === 0
-    ? <Empty onGo={ctx.onGo} {...(ctx.team ? { go: { page: 'timeline' }, action: 'Add a meeting or milestone' } : {})}>Nothing on the calendar yet.</Empty>
+    ? <Empty onGo={ctx.onGo} {...(ctx.team ? { go: { page: 'timeline', add: 'event' }, action: 'Plan a meeting' } : {})}>Nothing on the calendar yet.</Empty>
     : <List wide={ctx.wide}>{data.items.slice(0, ctx.wide ? 5 : 4).map(item => <li key={item.id} className="min-w-0"><GoLink go={item.go} onGo={ctx.onGo} className={`${row} items-center`}>
       <DateTile at={item.at} allDay={item.allDay} zone={zone} />
       <span className="min-w-0 flex-1"><span className={title}>{item.title}</span><span className={small}>{[item.kind === 'MILESTONE' ? 'Milestone' : item.kind === 'TASK' ? (item.mine ? 'Your task' : 'Task') : null, item.allDay ? null : timeText(item.at, zone), item.location, item.going ? 'You’re going' : null].filter(Boolean).join(' · ') || 'All day'}</span></span>
@@ -138,13 +139,13 @@ export const CARD_BODY: { [K in HomeCard]: Body<K> } = {
 
   files: ({ data, ctx, zone }) => data.items.length === 0
     ? <Empty onGo={ctx.onGo} {...(ctx.canPost ? { go: { page: 'workspace' }, action: 'Add a file' } : {})}>{ctx.team ? 'No files yet. Link a Google Doc, a spreadsheet or a drawing.' : 'The team hasn’t shared any files yet.'}</Empty>
-    : <List wide={ctx.wide}>{data.items.map(file => { const Icon = FILE_ICON[file.kind] ?? FileText; return <li key={file.id} className="min-w-0"><GoLink go={file.go} onGo={ctx.onGo} className={row}>
+    : <List wide={ctx.wide}>{data.items.slice(0, ctx.wide ? 6 : 5).map(file => { const Icon = FILE_ICON[file.kind] ?? FileText; return <li key={file.id} className="min-w-0"><GoLink go={file.go} onGo={ctx.onGo} className={row}>
       <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--init-tint)] text-[var(--init-accink)]"><Icon className="h-4 w-4" /></span>
       <span className="min-w-0 flex-1"><span className={title}>{file.title}</span><span className={small}>{file.pinned ? 'Pinned · ' : ''}{SECTION_INFO[file.section as FileSection]?.label ?? 'File'} · {ago(file.at, ctx.now, zone)}</span></span>
     </GoLink></li> })}</List>,
 
   progress: ({ data, ctx, zone }) => data.tasks.total + data.milestones.total === 0
-    ? <Empty go={{ page: 'timeline' }} action="Add the first milestone" onGo={ctx.onGo}>Add milestones and tasks to see how far along you are.</Empty>
+    ? <Empty go={{ page: 'timeline', add: 'milestone' }} action="Add the first milestone" onGo={ctx.onGo}>Milestones fill in a progress bar as they get done.</Empty>
     : <div className="space-y-3 px-2 py-2">
       {data.milestones.total > 0 && <Bar label="Milestones" {...data.milestones} />}
       {data.tasks.total > 0 && <Bar label="Tasks" {...data.tasks} />}
@@ -172,7 +173,7 @@ export const CARD_BODY: { [K in HomeCard]: Body<K> } = {
     </List>,
 
   people: ({ data, ctx }) => <div className="px-2 py-2">
-    <ul className={ctx.wide ? 'grid gap-x-4 sm:grid-cols-2' : ''}>{data.items.slice(0, ctx.wide ? 6 : 4).map(person => <li key={person.id} className="flex items-center gap-2.5 py-1"><Face name={person.name} image={person.image} /><span className="min-w-0 flex-1 truncate text-sm font-medium">{person.name}</span><span className={`text-xs ${mut}`}>{ROLE_LABEL[person.role] ?? ''}</span></li>)}</ul>
+    <ul className={ctx.wide ? 'grid gap-x-4 sm:grid-cols-2' : ''}>{data.items.slice(0, ctx.wide ? 6 : 4).map(person => <li key={person.id} className="flex items-center gap-2.5 py-1"><Face name={person.name} image={person.image} /><span className="min-w-0 flex-1 truncate text-sm font-medium">{person.name}</span><span className={`text-xs ${mut}`}>{roleLabel(person.role)}</span></li>)}</ul>
     <p className={`mt-1.5 text-[13px] ${mut}`}>{data.team} on the team · {data.total - data.team} {data.total - data.team === 1 ? 'follower' : 'followers'}</p>
     <p className="mt-2.5 border-t border-[var(--init-line)] pt-2.5 text-[13px] leading-5" title={data.standing.blurb}><span className="font-medium">You’re a {data.standing.label}</span><span className={mut}> · {data.standing.points} {data.standing.points === 1 ? 'point' : 'points'}{data.standing.next ? `, ${data.standing.next.needed} more to ${data.standing.next.label}` : ''}</span></p>
   </div>,
@@ -182,8 +183,6 @@ export const CARD_BODY: { [K in HomeCard]: Body<K> } = {
     : <ul className={ctx.wide ? 'grid gap-x-4 sm:grid-cols-2' : ''}>{data.items.map(link => <li key={link.label}><a href={link.href} draggable={false} {...(link.outside ? { target: '_blank', rel: 'noreferrer' } : {})} className={`${row} items-center justify-between`}><span className={title}>{link.label}</span><ArrowUpRight className={`h-4 w-4 shrink-0 ${mut}`} aria-hidden="true" /></a></li>)}</ul>,
 
   learning: ({ data, ctx }) => data.total === 0
-    ? <Empty go={{ page: 'learning' }} action="Open Learn" onGo={ctx.onGo}>No lessons yet.</Empty>
+    ? <Empty onGo={ctx.onGo}>No lessons yet.</Empty>
     : <div className="space-y-2.5 px-2 py-2"><Bar label="Lessons finished" done={data.done} total={data.total} />{data.next.length > 0 && <ul>{data.next.map(lesson => <li key={lesson.id}><GoLink go={{ page: 'learning' }} onGo={ctx.onGo} className="no-min-size flex min-h-8 items-center text-sm font-medium !text-[var(--init-ink)] hover:underline"><span className="truncate">{lesson.title}</span></GoLink></li>)}</ul>}</div>,
 }
-
-export const ROLE_LABEL: Record<string, string> = { OWNER: 'Owner', ADMIN: 'Admin', MODERATOR: 'Moderator', CONTRIBUTOR: 'Team', VIEWER: 'Follower' }

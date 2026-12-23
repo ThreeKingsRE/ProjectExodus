@@ -2078,7 +2078,7 @@ export default function ExodologyPathPage() {
       <div className="relative" style={{ width: size, height: size }}>
         <svg className="transform -rotate-90" width={size} height={size}>
           <circle
-            className="text-[var(--muted)]"
+            className="text-[var(--muted-foreground)]"
             strokeWidth={strokeWidth}
             stroke="currentColor"
             fill="transparent"

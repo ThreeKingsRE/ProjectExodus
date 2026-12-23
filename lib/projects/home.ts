@@ -4,7 +4,7 @@ import type { HomeCard, Place } from './home-layout'
 import type { WorkspacePage, WorkspaceRole } from './workspace-nav'
 
 /** Where a row on a card leads: a page of the workspace, and optionally a heading or an item on it. */
-export interface Go { page: WorkspacePage; anchor?: string; item?: string; section?: string; on?: string }
+export interface Go { page: WorkspacePage; anchor?: string; item?: string; section?: string; on?: string; /** Opens the page with a blank form for one of these. */ add?: 'task' | 'event' | 'milestone' }
 
 export type TodoKind = 'task' | 'poll' | 'survey' | 'meeting' | 'request'
 export interface TodoItem { key: string; kind: TodoKind; title: string; note?: string; due?: string | null; allDay?: boolean; overdue?: boolean; /** A task this person can tick off here. */ taskId?: string; go: Go }
@@ -22,6 +22,17 @@ export interface HomeCards {
   people: { items: { id: string; name: string; image: string | null; role: string }[]; total: number; team: number; standing: { label: string; blurb: string; points: number; next: { label: string; needed: number } | null } }
   links: { items: { label: string; href: string; outside: boolean }[] }
   learning: { done: number; total: number; next: { id: string; title: string }[] }
+}
+
+/** Whether a card has anything to show yet. */
+export function cardIsFull(cards: Partial<HomeCards>, id: HomeCard): boolean {
+  switch (id) {
+    case 'progress': return (cards.progress?.tasks.total ?? 0) + (cards.progress?.milestones.total ?? 0) > 0
+    case 'involved': return (cards.involved?.polls.length ?? 0) + (cards.involved?.needs.length ?? 0) > 0
+    case 'learning': return (cards.learning?.total ?? 0) > 0
+    case 'people': return !!cards.people
+    default: return (cards[id]?.items.length ?? 0) > 0
+  }
 }
 
 export type HomeData = { role: WorkspaceRole; layout: Place[]; /** This person has arranged their own. */ custom: boolean; canSetForEveryone: boolean; cards: Partial<HomeCards>; loadedAt: string }
@@ -53,6 +64,7 @@ export function goHref(go: Go): string {
   if (go.section) query.set('section', go.section)
   if (go.item) query.set('item', go.item)
   if (go.on) query.set('on', go.on)
+  if (go.add) query.set('add', go.add)
   return `?${query}${go.anchor ? `#${go.anchor}` : ''}`
 }
 

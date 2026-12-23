@@ -60,7 +60,7 @@ export function DocumentInfoPanel({
       >
         <Info className="w-4 h-4" />
         <span className="font-semibold text-sm">Document Info</span>
-        <span className="ml-auto text-xs text-[var(--muted)]">{stats.wordCount} words</span>
+        <span className="ml-auto text-xs text-[var(--muted-foreground)]">{stats.wordCount} words</span>
       </button>
     )
   }
@@ -93,10 +93,10 @@ export function DocumentInfoPanel({
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-[var(--primary)]" />
               <span className="font-bold text-lg">{stats.wordCount.toLocaleString()}</span>
-              <span className="text-sm text-[var(--muted)]">words</span>
+              <span className="text-sm text-[var(--muted-foreground)]">words</span>
             </div>
             {wordGoal > 0 && (
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 / {wordGoal.toLocaleString()} goal
               </span>
             )}
@@ -118,7 +118,7 @@ export function DocumentInfoPanel({
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-xs text-[var(--muted)]">
+              <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
                 <span>{Math.round(progressPercent)}% complete</span>
                 {progressPercent < 100 && (
                   <span>{(wordGoal - stats.wordCount).toLocaleString()} to go</span>
@@ -129,7 +129,7 @@ export function DocumentInfoPanel({
 
           {onWordGoalChange && (
             <div className="mt-2 flex items-center gap-2">
-              <Target className="w-3 h-3 text-[var(--muted)]" />
+              <Target className="w-3 h-3 text-[var(--muted-foreground)]" />
               <input
                 type="number"
                 value={wordGoal || ''}
@@ -144,7 +144,7 @@ export function DocumentInfoPanel({
         {/* Stats grid */}
         <div className="grid grid-cols-2 gap-3">
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <Hash className="w-3 h-3" />
               <span className="text-[10px] uppercase">Characters</span>
             </div>
@@ -152,7 +152,7 @@ export function DocumentInfoPanel({
           </div>
 
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <BookOpen className="w-3 h-3" />
               <span className="text-[10px] uppercase">Read time</span>
             </div>
@@ -160,7 +160,7 @@ export function DocumentInfoPanel({
           </div>
 
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <Eye className="w-3 h-3" />
               <span className="text-[10px] uppercase">Views</span>
             </div>
@@ -168,7 +168,7 @@ export function DocumentInfoPanel({
           </div>
 
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <Edit3 className="w-3 h-3" />
               <span className="text-[10px] uppercase">Edits</span>
             </div>
@@ -176,7 +176,7 @@ export function DocumentInfoPanel({
           </div>
 
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <Users className="w-3 h-3" />
               <span className="text-[10px] uppercase">Collaborators</span>
             </div>
@@ -184,7 +184,7 @@ export function DocumentInfoPanel({
           </div>
 
           <div className="p-2 bg-[var(--secondary)]/5 rounded-lg">
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <MessageSquare className="w-3 h-3" />
               <span className="text-[10px] uppercase">Comments</span>
             </div>
@@ -194,7 +194,7 @@ export function DocumentInfoPanel({
 
         {/* Version info */}
         <div className="p-3 bg-[var(--secondary)]/5 rounded-lg">
-          <div className="flex items-center gap-1.5 text-[var(--muted)] mb-2">
+          <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-2">
             <Clock className="w-3 h-3" />
             <span className="text-[10px] uppercase">Version</span>
           </div>
@@ -204,7 +204,7 @@ export function DocumentInfoPanel({
         {/* Created info */}
         <div className="space-y-3">
           <div>
-            <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+            <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
               <Calendar className="w-3 h-3" />
               <span className="text-[10px] uppercase">Created</span>
             </div>
@@ -222,7 +222,7 @@ export function DocumentInfoPanel({
               )}
               <div>
                 <div className="text-sm font-medium">{createdBy.name || 'Unknown'}</div>
-                <div className="text-[10px] text-[var(--muted)]">
+                <div className="text-[10px] text-[var(--muted-foreground)]">
                   {format(new Date(createdAt), 'MMM d, yyyy')}
                 </div>
               </div>
@@ -232,7 +232,7 @@ export function DocumentInfoPanel({
           {/* Last edited info */}
           {lastEditedBy && (
             <div>
-              <div className="flex items-center gap-1.5 text-[var(--muted)] mb-1">
+              <div className="flex items-center gap-1.5 text-[var(--muted-foreground)] mb-1">
                 <Edit3 className="w-3 h-3" />
                 <span className="text-[10px] uppercase">Last edited</span>
               </div>
@@ -250,7 +250,7 @@ export function DocumentInfoPanel({
                 )}
                 <div>
                   <div className="text-sm font-medium">{lastEditedBy.name || 'Unknown'}</div>
-                  <div className="text-[10px] text-[var(--muted)]">
+                  <div className="text-[10px] text-[var(--muted-foreground)]">
                     {formatDistanceToNow(new Date(updatedAt), { addSuffix: true })}
                   </div>
                 </div>

@@ -142,7 +142,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: KeyboardShortcutsMod
                       key={index}
                       className="flex items-center justify-between py-1"
                     >
-                      <span className="text-sm text-[var(--muted)]">
+                      <span className="text-sm text-[var(--muted-foreground)]">
                         {shortcut.description}
                       </span>
                       <div className="flex items-center gap-1">
@@ -152,7 +152,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: KeyboardShortcutsMod
                               {key}
                             </kbd>
                             {keyIndex < shortcut.keys.length - 1 && (
-                              <span className="text-[var(--muted)] mx-0.5">+</span>
+                              <span className="text-[var(--muted-foreground)] mx-0.5">+</span>
                             )}
                           </span>
                         ))}
@@ -167,7 +167,7 @@ export function KeyboardShortcutsModal({ isOpen, onClose }: KeyboardShortcutsMod
 
         {/* Footer */}
         <div className="p-4 border-t border-[var(--border)] text-center">
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-[var(--muted-foreground)]">
             On Mac, use <kbd className="px-1 py-0.5 text-[10px] font-mono bg-[var(--secondary)]/30 border border-[var(--border)] rounded">Cmd</kbd> instead of <kbd className="px-1 py-0.5 text-[10px] font-mono bg-[var(--secondary)]/30 border border-[var(--border)] rounded">Ctrl</kbd>
           </p>
         </div>

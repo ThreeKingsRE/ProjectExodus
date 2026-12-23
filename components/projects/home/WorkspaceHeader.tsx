@@ -40,12 +40,14 @@ function ManageMenu({ items }: { items: MenuItem[] }) {
 }
 
 /** Name, tabs, and the pages under the open tab. Short enough that the dashboard starts near the top of the screen. */
-export function WorkspaceHeader({ name, cover, facts, role, page, menu, side, onGo }: {
+export function WorkspaceHeader({ name, cover, facts, role, page, menu, side, lessons = true, onGo }: {
   name: string; cover: string | null; facts: string[]; role: WorkspaceRole; page: WorkspacePage; menu: MenuItem[]
   /** Follow and ask-to-join controls for people who are not on the team. */
-  side?: ReactNode; onGo: (go: Go) => void
+  side?: ReactNode
+  /** Whether there are any lessons, so the Learn tab never opens onto an empty page. */
+  lessons?: boolean; onGo: (go: Go) => void
 }) {
-  const areas = areasFor(role)
+  const areas = areasFor(role, lessons)
   const openArea = areaOf(page)
   const pages = areas.find(area => area.id === openArea)?.pages ?? []
   return <>
@@ -59,7 +61,7 @@ export function WorkspaceHeader({ name, cover, facts, role, page, menu, side, on
           </div>
         </div>
           <div className="mt-1.5 flex min-w-0 items-center gap-3 sm:gap-4">
-            {cover && <img src={cover} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover sm:h-14 sm:w-[4.5rem]" />}
+            {cover && <img src={cover} alt="" width={72} height={56} className="!h-12 !w-12 shrink-0 rounded-lg object-cover sm:!h-14 sm:!w-[4.5rem]" />}
             <div className="min-w-0">
               <h1 className="break-words !text-xl !leading-tight !tracking-[-0.02em] sm:!text-[1.75rem]">{name}</h1>
               <p className="mt-0.5 text-[13px] leading-5 text-[var(--init-mut)]">{facts.join(' · ')}</p>

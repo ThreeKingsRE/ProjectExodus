@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { DIALOG_ACTIONS, Dialog } from '@/components/projects/Dialog'
 import {
-  CalendarDays, ChevronLeft, ChevronRight, Plus, Loader2, X, Save, Trash2, Diamond, CheckCircle2,
+  CalendarDays, ChevronLeft, ChevronRight, Plus, Loader2, Save, Trash2, Diamond, CheckCircle2,
   Circle, Clock, AlertTriangle, Link2, Check, Upload, CalendarPlus, RefreshCw, MapPin, Users,
 } from 'lucide-react'
+import { roleLabel } from '@/lib/projects/roles'
 import { ItemComments } from '@/components/projects/team/ItemComments'
 import {
   KIND_LABEL, STATUS_LABEL, TIMELINE_KINDS, TIMELINE_STATUSES,
@@ -77,12 +79,11 @@ function toEntry(i: Item): CalEntry | null {
   }
 }
 
-export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
+export function ProjectTimeline({ projectId, focusItemId, focusDate, startNew }: {
   projectId: string
   /** Item to open, and the day it is on, from a notice about its comments */
   focusItemId?: string
-  focusDate?: string
-}) {
+  focusDate?: string; startNew?: TimelineKind }) {
   const [view, setView] = useState<View>('month')
   const [cursor, setCursor] = useState(() => startOfDay(focusDate && /^\d{4}-\d{2}-\d{2}$/.test(focusDate) ? new Date(`${focusDate}T12:00:00`) : new Date()))
   const toOpen = useRef(focusItemId)
@@ -167,6 +168,18 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
     }
   }
 
+  // "Add a task" on the dashboard lands here with the form already open.
+  useEffect(() => {
+    if (!data?.canAdd || !startNew) return
+    const kind = startNew
+    const day = `${localKey(new Date())}T00:00:00.000Z`
+    setEditing({ item: null, defaults: { kind, allDay: true, ...(kind === 'EVENT' ? { startAt: day, endAt: day } : {}) } })
+    // Going back or reloading should show the calendar, not the form again.
+    const url = new URL(window.location.href)
+    url.searchParams.delete('add')
+    window.history.replaceState(null, '', url)
+  }, [data?.canAdd, startNew])
+
   const title = view === 'day' ? fmtDay(cursor, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
     : view === 'week' ? `${fmtDay(from, { month: 'short', day: 'numeric' })}, ${fmtDay(addDays(to, -1), { month: 'short', day: 'numeric', year: 'numeric' })}`
     : view === 'month' ? cursor.toLocaleDateString([], { month: 'long', year: 'numeric' })
@@ -177,10 +190,7 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-black">Team calendar</h2>
-          <p className="max-w-2xl text-sm text-theme-muted">
-            This initiative’s own calendar. Schedule meetings, deadlines, tasks and milestones for the team here; no personal calendar needed.
-            Already use Google, Outlook or Apple Calendar? Linking or importing one is optional.
-          </p>
+          <p className="text-sm text-theme-muted">Meetings, tasks and milestones for the team.<span className="hidden sm:inline"> You can also link your own calendar.</span></p>
         </div>
         <div className="flex flex-wrap gap-2">
           {data?.canAdd && (
@@ -195,7 +205,7 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
       </div>
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 max-sm:[&_button]:!min-h-9">
         <div className="flex rounded-lg border-2 border-[var(--border)] overflow-hidden" role="tablist" aria-label="Calendar view">
           {(['timeline', 'month', 'week', 'day'] as View[]).map(v => (
             <button
@@ -203,27 +213,27 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
               role="tab"
               aria-selected={view === v}
               onClick={() => setView(v)}
-              className={`px-3 py-1.5 text-sm font-bold capitalize ${view === v ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'hover:bg-[var(--muted)]'}`}
+              className={`px-2 py-1.5 text-[13px] font-bold capitalize sm:px-3 sm:text-sm ${view === v ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'hover:bg-[var(--muted)]'}`}
             >
               {v}
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 max-sm:order-2 max-sm:-ml-2">
           <Button size="sm" variant="ghost" onClick={() => move(-1)} aria-label="Previous"><ChevronLeft className="w-4 h-4" /></Button>
           <Button size="sm" variant="outline" className="font-bold" onClick={() => setCursor(startOfDay(new Date()))}>Today</Button>
           <Button size="sm" variant="ghost" onClick={() => move(1)} aria-label="Next"><ChevronRight className="w-4 h-4" /></Button>
         </div>
-        <p className="font-black">{title}</p>
-        <div className="ml-auto flex flex-wrap items-center gap-3 text-sm">
-          <select value={who} onChange={e => setWho(e.target.value)} className="rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm" aria-label="Whose items">
+        <p className="font-black max-sm:order-2 max-sm:text-sm">{title}</p>
+        <div className="text-sm max-sm:contents sm:ml-auto sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+          <select value={who} onChange={e => setWho(e.target.value)} className="max-sm:order-1 max-sm:ml-auto max-sm:max-w-[7rem] max-sm:!text-[13px] rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm" aria-label="Whose items">
             <option value="all">Everyone</option>
             <option value="mine">Just mine</option>
             {data?.members.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
-          <label className="flex items-center gap-1.5"><input type="checkbox" checked={showDone} onChange={e => setShowDone(e.target.checked)} />Done</label>
+          <label title="Show finished tasks and milestones" className="flex items-center gap-1.5 max-sm:order-2 max-sm:ml-auto max-sm:text-[13px]"><input type="checkbox" checked={showDone} onChange={e => setShowDone(e.target.checked)} />Done</label>
           {data && data.feeds.length > 0 && (
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={showLinked} onChange={e => setShowLinked(e.target.checked)} />Linked calendars</label>
+            <label className="flex items-center gap-1.5 max-sm:order-3 max-sm:text-[13px]"><input type="checkbox" checked={showLinked} onChange={e => setShowLinked(e.target.checked)} />Linked calendars</label>
           )}
         </div>
       </div>
@@ -286,12 +296,12 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
       )}
 
       {viewingExternal && (
-        <Modal title={viewingExternal.title} onClose={() => setViewingExternal(null)}>
+        <Dialog title={viewingExternal.title} onClose={() => setViewingExternal(null)}>
           <p className="text-sm">{describeWhen(viewingExternal)}</p>
           {viewingExternal.location && <p className="flex items-center gap-1 text-sm"><MapPin className="w-4 h-4" />{viewingExternal.location}</p>}
           {viewingExternal.description && <p className="whitespace-pre-wrap text-sm text-theme-muted">{viewingExternal.description}</p>}
           <p className="text-xs text-theme-muted">From the linked calendar “{data?.feeds.find(f => f.id === viewingExternal.feedId)?.name}”. Edit it in that calendar.</p>
-        </Modal>
+        </Dialog>
       )}
 
       {calendarsOpen && data && (
@@ -317,7 +327,7 @@ function Chip({ e, onOpen, compact }: { e: CalEntry; onOpen: (e: CalEntry) => vo
   return (
     <button
       onClick={ev => { ev.stopPropagation(); onOpen(e) }}
-      className={`flex w-full items-center gap-1 truncate rounded px-1.5 py-0.5 text-left text-[11px] font-semibold leading-tight ${done ? 'opacity-50 line-through' : ''} ${e.external ? 'border border-dashed' : 'text-white'}`}
+      className={`no-min-size flex w-full items-center gap-1 truncate rounded px-1.5 py-0.5 text-left text-[11px] font-semibold leading-tight ${done ? 'opacity-50 line-through' : ''} ${e.external ? 'border border-dashed' : 'text-white'}`}
       style={e.external ? { borderColor: e.color, background: `${e.color}22` } : { background: e.color }}
       title={e.title}
     >
@@ -351,7 +361,7 @@ function MonthView({ cursor, from, days, onOpen, onNew, onDay }: {
             >
               <button
                 onClick={ev => { ev.stopPropagation(); onDay(d) }}
-                className={`mb-0.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${sameDay(d, today) ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'hover:bg-[var(--muted)]'}`}
+                className={`no-min-size mb-0.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${sameDay(d, today) ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'hover:bg-[var(--muted)]'}`}
                 aria-label={fmtDay(d, { weekday: 'long', month: 'long', day: 'numeric' })}
               >
                 {d.getDate()}
@@ -359,7 +369,7 @@ function MonthView({ cursor, from, days, onOpen, onNew, onDay }: {
               <div className="space-y-0.5">
                 {list.slice(0, 3).map(e => <Chip key={e.key} e={e} onOpen={onOpen} compact />)}
                 {list.length > 3 && (
-                  <button onClick={ev => { ev.stopPropagation(); onDay(d) }} className="text-[11px] font-bold text-theme-muted hover:text-theme-primary">+{list.length - 3} more</button>
+                  <button onClick={ev => { ev.stopPropagation(); onDay(d) }} className="no-min-size text-[11px] font-bold text-theme-muted hover:text-theme-primary">+{list.length - 3} more</button>
                 )}
               </div>
             </div>
@@ -556,20 +566,6 @@ function GanttView({ from, to, items, milestones, memberName, onOpen }: {
   )
 }
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <h3 className="text-lg font-black truncate">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button>
-        </div>
-        {children}
-      </div>
-    </div>
-  )
-}
-
 function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSaved }: {
   projectId: string; item: Item | null; toComments?: boolean; defaults?: Partial<Item>; data: TimelineData; onClose: () => void; onSaved: () => void
 }) {
@@ -643,7 +639,7 @@ function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSave
   const endLabel = kind === 'MILESTONE' ? 'Target date' : kind === 'TASK' ? 'Due' : 'Ends'
 
   return (
-    <Modal title={item ? (readOnly ? item.title : 'Edit') : 'Schedule on the team calendar'} onClose={onClose}>
+    <Dialog title={item ? (readOnly ? item.title : 'Edit') : 'Schedule on the team calendar'} onClose={onClose}>
       <fieldset disabled={readOnly} className="space-y-4">
         <div className="flex rounded-lg border-2 border-[var(--border)] overflow-hidden" role="radiogroup" aria-label="Type">
           {TIMELINE_KINDS.map(k => (
@@ -703,7 +699,7 @@ function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSave
                   checked={assignees.includes(m.id)}
                   onChange={e => setAssignees(a => (e.target.checked ? [...a, m.id] : a.filter(x => x !== m.id)))}
                 />
-                {m.name}{m.id === data.me && ' (you)'} <span className="text-xs text-theme-muted">{m.role.toLowerCase()}</span>
+                {m.name}{m.id === data.me && ' (you)'} <span className="text-xs text-theme-muted">{roleLabel(m.role)}</span>
               </label>
             ))}
           </div>
@@ -744,16 +740,16 @@ function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSave
         </div>
       )}
 
-      <div className="flex flex-wrap justify-end gap-2">
+      <div className={DIALOG_ACTIONS}>
         {item?.canReassign && <Button type="button" variant="ghost" className="mr-auto text-red-500" onClick={remove}><Trash2 className="w-4 h-4 mr-1" />Delete</Button>}
         <Button type="button" variant="ghost" onClick={onClose}>{readOnly ? 'Close' : 'Cancel'}</Button>
         {!readOnly && (
           <Button type="button" className="font-bold" disabled={saving} onClick={save}>
-            {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}SAVE
+            {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}Save
           </Button>
         )}
       </div>
-    </Modal>
+    </Dialog>
   )
 }
 
@@ -845,7 +841,7 @@ function CalendarsPanel({ projectId, canAdd, canManage, onClose, onChanged }: {
   const input = 'w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm'
 
   return (
-    <Modal title="LINK OR IMPORT A CALENDAR (OPTIONAL)" onClose={onClose}>
+    <Dialog title="Link or import a calendar" onClose={onClose}>
       <section className="space-y-2">
         <h4 className="font-black">Add this timeline to your calendar</h4>
         <p className="text-sm text-theme-muted">Subscribe once and the initiative’s milestones, tasks, and events show up in Google Calendar, Outlook, or your phone, updating on their own.</p>
@@ -914,6 +910,6 @@ function CalendarsPanel({ projectId, canAdd, canManage, onClose, onChanged }: {
       )}
 
       {message && <p className={`text-sm font-bold ${message.ok ? 'text-green-600' : 'text-red-500'}`} role="status">{message.text}</p>}
-    </Modal>
+    </Dialog>
   )
 }

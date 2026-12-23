@@ -69,7 +69,7 @@ import { QuickTips } from '@/components/projects/QuickTips'
 import { SocialLinkRow } from '@/components/projects/SocialLinks'
 import { SocialLinksEditor } from '@/components/projects/SocialLinksEditor'
 import { RiverknollGalleryViewer, RiverknollCoverTrigger } from '@/components/projects/RiverknollCoverSlideshow'
-import { initiativeCoverImage, riverknollGallerySlides, riverknollGroupSlides } from '@/components/projects/RiverknollConceptRenders'
+import { riverknollGallerySlides, riverknollGroupSlides } from '@/components/projects/RiverknollConceptRenders'
 import type { PreviewItem } from '@/lib/projects/public-previews'
 import { LiveTableInserter } from '@/components/projects/LiveTableInserter'
 import { InitiativeParticipation } from '@/components/projects/InitiativeParticipation'
@@ -88,6 +88,8 @@ import { ProjectShared } from '@/components/projects/team/ProjectShared'
 import { ProjectUpdates } from '@/components/projects/updates/ProjectUpdates'
 import { FILE_SECTIONS, SECTION_INFO, type FileSection } from '@/lib/projects/files'
 import { WorkspaceHeader, type MenuItem } from '@/components/projects/home/WorkspaceHeader'
+import { roleLabel } from '@/lib/projects/roles'
+import { coverThumb, initiativeCoverImage } from '@/lib/projects/cover'
 import { HomeDashboard } from '@/components/projects/home/HomeDashboard'
 import { SettingsPage } from '@/components/projects/home/SettingsPage'
 import { AboutPage } from '@/components/projects/home/AboutPage'
@@ -261,7 +263,9 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
   const [isDeleting, setIsDeleting] = useState(false)
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    // Only the message box moves: scrollIntoView also dragged the whole page down, past the header.
+    const box = messagesEndRef.current?.parentElement
+    box?.scrollTo({ top: box.scrollHeight, behavior: 'smooth' })
   }
 
   const fetchProject = useCallback(async () => {
@@ -548,11 +552,11 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
   }, [activeTab, project?.id, viewerIsTeam, newWorkspace, fetchLearningModules, fetchResearchPosts, fetchSubgroups, fetchMembersWithBadges, fetchDocuments])
 
   useEffect(() => {
-    // Only auto-scroll if user has interacted with the chat
-    if (hasInteractedWithChat) {
+    // The new workspace opens on the newest message; the old one waits until someone uses the chat
+    if (hasInteractedWithChat || (newWorkspace && activeTab === 'discussions')) {
       scrollToBottom()
     }
-  }, [messages, hasInteractedWithChat])
+  }, [messages, hasInteractedWithChat, newWorkspace, activeTab])
 
   // Check for edit mode from URL and initialize edit values
   useEffect(() => {
@@ -589,10 +593,15 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
     }
   }
 
-  const cancelEditing = () => {
+  const closeEditing = () => {
     setIsEditing(false)
-    // Remove edit param from URL
-    router.replace(`/community/projects/${slug}?view=workspace`)
+    if (newWorkspace) {
+      // Back to the page they came from, without loading everything again
+      const url = new URL(window.location.href)
+      url.searchParams.delete('edit')
+      window.history.replaceState(null, '', url)
+      window.scrollTo({ top: 0 })
+    } else router.replace(`/community/projects/${slug}?view=workspace`)
   }
 
   const saveChanges = async () => {
@@ -631,8 +640,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
           status: editedStatus,
           layoutConfig: data.data.layoutConfig,
         }))
-        setIsEditing(false)
-        router.replace(`/community/projects/${slug}?view=workspace`)
+        closeEditing()
       } else {
         alert(data.error || 'Failed to save changes')
       }
@@ -682,7 +690,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
 
       const data = await res.json()
       if (data.success) {
-        setNewMessage('')
+        setNewMessage(now => (now === newMessage ? '' : now))
         fetchMessages()
       } else {
         alert(data.error || 'Failed to send message')
@@ -741,6 +749,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
   const isTeam = viewerIsTeam
   const isFollowing = viewerFollows
   const isMember = isTeam || isFollowing
+  const managesPeople = isCreator || userMembership?.role === 'ADMIN' || userMembership?.role === 'OWNER'
 
   const getRoleBadge = (member: any) => {
     if (member.userId === project.creatorId) {
@@ -767,6 +776,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
         </div>
       )
     }
+    if (newWorkspace) return <span className="text-xs text-theme-muted">{roleLabel(member.role)}</span>
     return null
   }
 
@@ -805,8 +815,8 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
-      {newWorkspace && !isEditing && <WorkspaceHeader name={project.name} cover={coverImage ?? null} role={viewerRole} page={activeTab} onGo={go} menu={manageMenu}
-        facts={[STATUS_WORD[project.status] ?? project.status, ventureTypeLabel(project.layoutConfig), isCreator ? 'You own this' : isTeam ? `You’re ${userMembership?.role === 'ADMIN' ? 'an admin' : userMembership?.role === 'MODERATOR' ? 'a moderator' : userMembership?.role === 'OWNER' ? 'an owner' : 'on the team'}` : null].filter((fact): fact is string => !!fact)}
+      {newWorkspace && !isEditing && <WorkspaceHeader name={project.name} cover={coverThumb(coverImage)} role={viewerRole} page={activeTab} lessons={activeTab === 'learning' || (project._count?.learningModules ?? 0) > 0} onGo={go} menu={manageMenu}
+        facts={[STATUS_WORD[project.status] ?? project.status, ventureTypeLabel(project.layoutConfig), isCreator ? 'You own this' : isTeam ? `You’re ${userMembership?.role === 'ADMIN' ? 'a manager' : userMembership?.role === 'MODERATOR' ? 'a moderator' : userMembership?.role === 'OWNER' ? 'an owner' : 'on the team'}` : null].filter((fact): fact is string => !!fact)}
         side={!isTeam ? <ParticipationBar projectId={project.id} projectName={project.name} isCreator={isCreator} isTeam={isTeam} isFollowing={isFollowing} onChanged={() => { setHome(null); fetchProject() }} /> : undefined} />}
       {/* Header */}
       {(!newWorkspace || isEditing) && <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
@@ -872,7 +882,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={cancelEditing}
+                        onClick={closeEditing}
                         disabled={isSaving}
                         className="font-bold"
                       >
@@ -1417,7 +1427,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                     <CardContent className="p-6 sm:p-12 text-center">
                       <BookOpen className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
                       <h3 className="text-xl font-black mb-2 text-theme-muted">No lessons yet</h3>
-                      <p className="text-theme-muted">This project hasn't added any learning content yet.</p>
+                      <p className="text-theme-muted">This initiative hasn’t added any lessons yet.</p>
                     </CardContent>
                   </Card>
                 ) : (
@@ -1563,11 +1573,11 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
             )}
 
             {activeTab === 'shared' && isMember && (
-              <ProjectShared projectId={project.id} slug={slug} isTeam={isTeam} focusItemId={focusItemId} />
+              <ProjectShared projectId={project.id} slug={slug} previews={newWorkspace ? publicPreviews : []} isTeam={isTeam} focusItemId={focusItemId} />
             )}
 
             {activeTab === 'timeline' && isTeam && (
-              <ProjectTimeline key={focusItemId ?? 'calendar'} projectId={project.id} focusItemId={focusItemId} focusDate={searchParams.get('on') ?? undefined} />
+              <ProjectTimeline key={focusItemId ?? 'calendar'} projectId={project.id} focusItemId={focusItemId} focusDate={searchParams.get('on') ?? undefined} startNew={({ task: 'TASK', event: 'EVENT', milestone: 'MILESTONE' } as const)[searchParams.get('add') as 'task']} />
             )}
 
             {activeTab === 'surveys' && isMember && (
@@ -1716,7 +1726,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                   </CardHeader>
                   <CardContent>
                     {/* Messages */}
-                    <div className="mb-6 h-96 overflow-y-auto bg-[var(--muted)] rounded-lg p-4 space-y-4">
+                    <div className={`overflow-y-auto bg-[var(--muted)] rounded-lg space-y-4 ${newWorkspace ? `mb-3 p-3 sm:mb-4 sm:p-4 ${messages.length === 0 ? 'h-52 sm:h-64' : 'h-[min(26rem,56dvh)]'}` : 'mb-6 h-96 p-4'}`}>
                       {messages.length === 0 ? (
                         <div className="text-center py-12">
                           <MessageSquare className="w-16 h-16 text-theme-muted mx-auto mb-4 opacity-50" />
@@ -1726,16 +1736,19 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                           </p>
                         </div>
                       ) : (
-                        messages.map((msg: any) => {
+                        messages.map((msg: any, index: number) => {
+                          // A run of messages by one person shows their name once
+                          const before = newWorkspace ? messages[index - 1] : undefined
+                          const sameRun = !!before && before.userId === msg.userId && new Date(msg.createdAt).getTime() - new Date(before.createdAt).getTime() < 600000
                           const isOwnMessage = msg.userId === session?.user?.id
                           const memberData = project.members?.find((m: any) => m.userId === msg.userId)
 
                           return (
                             <div
                               key={msg.id}
-                              className={`flex gap-3 ${isOwnMessage ? 'flex-row-reverse' : ''}`}
+                              className={`flex ${newWorkspace ? `gap-2 sm:gap-3 ${sameRun ? '!mt-1.5' : ''}` : 'gap-3'} ${isOwnMessage ? 'flex-row-reverse' : ''}`}
                             >
-                              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center flex-shrink-0">
+                              <div className={`${newWorkspace ? 'h-8 w-8 sm:h-9 sm:w-9' : 'w-10 h-10'} ${sameRun ? 'invisible !h-0' : ''} rounded-full bg-gradient-to-br from-[var(--primary)] to-[var(--accent)] flex items-center justify-center flex-shrink-0`}>
                                 {msg.user.image ? (
                                   <img
                                     src={msg.user.image}
@@ -1747,7 +1760,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                                 )}
                               </div>
                               <div className={`flex-1 ${isOwnMessage ? 'text-right' : ''}`}>
-                                <div className="flex items-center gap-2 mb-1">
+                                <div className={`${sameRun ? 'hidden' : 'flex'} items-center gap-2 mb-1 ${newWorkspace && isOwnMessage ? 'justify-end' : ''}`}>
                                   {!isOwnMessage && (
                                     <>
                                       <span className="font-black text-sm text-[var(--foreground)]">
@@ -1766,7 +1779,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                                   )}
                                 </div>
                                 <div
-                                  className={`inline-block p-3 rounded-lg ${
+                                  className={`inline-block rounded-lg ${newWorkspace ? 'px-3 py-2 text-sm leading-5' : 'p-3'} ${
                                     isOwnMessage
                                       ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                                       : 'bg-[var(--background)] text-[var(--foreground)]'
@@ -1789,26 +1802,36 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                     </div>
 
                     {/* Message Input */}
-                    <form onSubmit={handleSendMessage} className="flex gap-3">
+                    <form onSubmit={handleSendMessage} className={newWorkspace ? 'flex items-end gap-2' : 'flex gap-3'}>
                       <textarea
-                        rows={3}
+                        rows={newWorkspace ? Math.min(6, Math.max(2, newMessage.split('\n').length)) : 3}
                         maxLength={10000}
+                        aria-label="Message"
+                        onKeyDown={(e) => {
+                          // Enter sends when there is a real keyboard; on a phone it starts a new line, and Send sends.
+                          if (!newWorkspace || e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || !window.matchMedia('(pointer: fine)').matches) return
+                          e.preventDefault()
+                          e.currentTarget.form?.requestSubmit()
+                        }}
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
                         onFocus={() => setHasInteractedWithChat(true)}
                         placeholder={chatChannel === 'TEAM' ? 'Message the team...' : 'Message everyone following...'}
-                        disabled={isSending}
-                        className="flex-1 px-4 py-3 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-semibold focus:border-theme-primary focus:outline-none transition-colors disabled:opacity-50"
+                        // Stays usable while sending, so the cursor doesn't jump out of the box
+                        disabled={isSending && !newWorkspace}
+                        className="min-w-0 flex-1 px-4 py-3 rounded-lg border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-semibold focus:border-theme-primary focus:outline-none transition-colors disabled:opacity-50"
                       />
                       <Button
                         type="submit"
                         disabled={isSending || !newMessage.trim()}
-                        className="font-bold px-6"
+                        aria-label="Send"
+                        className={newWorkspace ? '!h-11 shrink-0 !px-3.5 font-bold sm:!px-5' : 'font-bold px-6'}
                       >
-                        <Send className="w-5 h-5 mr-2" />
-                        Send
+                        <Send className={newWorkspace ? 'h-5 w-5 sm:mr-2' : 'w-5 h-5 mr-2'} />
+                        <span className={newWorkspace ? 'max-sm:sr-only' : ''}>Send</span>
                       </Button>
                     </form>
+                    {newWorkspace && <p className="mt-1.5 hidden text-xs text-theme-muted sm:block">Enter sends. Shift and Enter starts a new line.</p>}
                   </CardContent>
                 </Card>
               </div>
@@ -1877,13 +1900,13 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                   </div>
                 )}
 
-                {(isCreator || userMembership?.role === 'ADMIN' || userMembership?.role === 'OWNER') && <PeoplePanel projectId={project.id} viewer={{ userId: session?.user?.id ?? null, isCreator, role: userMembership?.role ?? null }} />}
+                {managesPeople && <PeoplePanel projectId={project.id} creatorId={project.creatorId} viewer={{ userId: session?.user?.id ?? null, isCreator, role: userMembership?.role ?? null }} />}
 
-                {/* Members List */}
-                <div>
+                {/* Members List. Owners and admins already have everyone in the panel above. */}
+                {!(newWorkspace && managesPeople) && <div>
                   <h2 className="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
                     <Users className="w-6 h-6" />
-                    All members ({project._count?.members ?? project.members?.length ?? 0})
+                    {newWorkspace ? 'Everyone' : 'All members'} ({project._count?.members ?? project.members?.length ?? 0})
                   </h2>
 
                   {loadingMembers ? (
@@ -1893,7 +1916,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {(membersWithBadges.length > 0 ? membersWithBadges : project.members || []).map((member: any) => (
-                        <Link key={member.id} href={`/profile/${member.userId}`}>
+                        <Link key={member.id} href={`/profile/${member.userId}`} className={newWorkspace ? '!text-[var(--init-ink)]' : ''}>
                           <Card className="border-2 hover:border-theme-primary transition-colors cursor-pointer">
                             <CardContent className="p-4">
                               <div className="flex items-start gap-3">
@@ -1937,10 +1960,10 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                       ))}
                     </div>
                   )}
-                </div>
+                </div>}
 
                 {/* Badge Legend */}
-                {isMember && (
+                {isMember && !newWorkspace && (
                   <Card className="border-2">
                     <CardHeader>
                       <CardTitle className="text-xl font-black flex items-center gap-2">
@@ -2054,8 +2077,8 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
         isOpen={showDeleteModal}
         onClose={() => setShowDeleteModal(false)}
         onConfirm={handleDelete}
-        title="Delete Project"
-        description={`Are you sure you want to delete "${project.name}"? This will permanently remove the project and all its messages. This action cannot be undone.`}
+        title="Delete initiative"
+        description={`Are you sure you want to delete "${project.name}"? This removes it and everything in it for good: files, messages, calendar and followers.`}
         isLoading={isDeleting}
       />
 

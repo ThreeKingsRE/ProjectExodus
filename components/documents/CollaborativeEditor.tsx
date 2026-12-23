@@ -304,7 +304,7 @@ export function CollaborativeEditor({
     },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[500px] p-6 prose-headings:text-[var(--foreground)] prose-p:text-[var(--foreground)] prose-strong:text-[var(--foreground)] prose-a:text-[var(--primary)] prose-code:text-[var(--foreground)] prose-pre:bg-[var(--secondary)] prose-blockquote:border-[var(--primary)] prose-blockquote:text-[var(--muted)] text-[var(--foreground)]',
+        class: 'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[500px] p-6 prose-headings:text-[var(--foreground)] prose-p:text-[var(--foreground)] prose-strong:text-[var(--foreground)] prose-a:text-[var(--primary)] prose-code:text-[var(--foreground)] prose-pre:bg-[var(--secondary)] prose-blockquote:border-[var(--primary)] prose-blockquote:text-[var(--muted-foreground)] text-[var(--foreground)]',
       },
     },
   }, [extensions, initialContent, readOnly, canUseCollaboration, collaborationReady, waitingForCollaboration])

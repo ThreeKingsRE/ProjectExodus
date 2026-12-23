@@ -37,14 +37,6 @@ const revisedRenders = new Set([
   'courtyard-site-plan',
 ])
 
-export function initiativeCoverImage(slug: string, savedCover: string | null | undefined) {
-  // Replace the existing Riverknoll cover while honoring later organizer uploads.
-  const previousCourtyard = 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij'
-  return slug === 'riverknoll-renewal' && savedCover?.startsWith(previousCourtyard)
-    ? `${renderDirectory}/courtyard-patio-cover-detail-20261214.webp`
-    : savedCover
-}
-
 const homeViews = [
   {
     file: 'townhouse-cutaway',

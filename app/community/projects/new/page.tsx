@@ -24,6 +24,7 @@ import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { ProjectTemplateGallery } from '@/components/projects/ProjectTemplateGallery'
 import { PROJECT_TEMPLATES, ProjectTemplate } from '@/data/project-templates'
+import { shrinkPhoto } from '@/lib/image-shrink'
 import { VENTURE_TYPES, VENTURE_TYPE_LABEL } from '@/lib/projects/ventureType'
 
 // Guardian-themed steps
@@ -424,12 +425,8 @@ export default function NewProjectPage() {
     const file = e.target.files?.[0]
     if (file && file.type.startsWith('image/')) {
       setCoverImageFile(file)
-      // Create preview URL
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        setCoverImage(reader.result as string)
-      }
-      reader.readAsDataURL(file)
+      // A smaller copy, so the initiative's page opens quickly
+      shrinkPhoto(file, 1400).then(setCoverImage).catch(() => { setCoverImageFile(null); setSubmitMessage('That picture could not be opened. Try a JPG, PNG or WebP.') })
     }
   }
 

@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/db'
+import { initiativeCoverImage } from './cover'
 
 /** What anyone may see about a member. Their email choices and dashboard stay their own. */
 export const memberFields = { id: true, projectId: true, userId: true, role: true, contributionScore: true, joinedAt: true, user: { select: { id: true, name: true, image: true } } } as const
@@ -11,14 +12,15 @@ export const memberFields = { id: true, projectId: true, userId: true, role: tru
 export const projectListInclude = {
   creator: { select: { id: true, name: true, image: true } },
   members: { select: memberFields, take: 5 },
-  _count: { select: { members: true } },
+  _count: { select: { members: true, learningModules: true } },
 } as const
 
-export function withoutSecrets<T extends { layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T): Omit<T, 'calendarFeedToken'> {
+export function withoutSecrets<T extends { slug?: unknown; coverImage?: unknown; layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T): Omit<T, 'calendarFeedToken'> {
   const { calendarFeedToken: _token, layoutConfig, ...rest } = project
-  if (!layoutConfig || typeof layoutConfig !== 'object' || Array.isArray(layoutConfig)) return { ...rest, layoutConfig } as unknown as Omit<T, 'calendarFeedToken'>
+  const cover = typeof rest.coverImage === 'string' && typeof rest.slug === 'string' ? { coverImage: initiativeCoverImage(rest.slug, rest.coverImage) } : {}
+  if (!layoutConfig || typeof layoutConfig !== 'object' || Array.isArray(layoutConfig)) return { ...rest, ...cover, layoutConfig } as unknown as Omit<T, 'calendarFeedToken'>
   const { calendarFeedToken: _old, ...layout } = layoutConfig as Record<string, unknown>
-  return { ...rest, layoutConfig: layout } as unknown as Omit<T, 'calendarFeedToken'>
+  return { ...rest, ...cover, layoutConfig: layout } as unknown as Omit<T, 'calendarFeedToken'>
 }
 
 /** For lists of initiatives: the same without the full written story, which can be 40 KB each and which no list shows. */

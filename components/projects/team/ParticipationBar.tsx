@@ -11,7 +11,7 @@ interface InviteInfo {
   myRequest: { id: string; status: string } | null
 }
 
-const ROLE_WORD: Record<string, string> = { CONTRIBUTOR: 'a collaborator', MODERATOR: 'a moderator', ADMIN: 'an admin' }
+const ROLE_WORD: Record<string, string> = { CONTRIBUTOR: 'an editor', MODERATOR: 'a moderator', ADMIN: 'a manager' }
 
 /**
  * Follow / Ask to collaborate, and the banner for a pending invitation.

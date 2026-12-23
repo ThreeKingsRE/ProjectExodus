@@ -2,8 +2,8 @@ import { prisma } from '@/lib/db'
 import { isCollaborator, isFollower, isManagerAccess, type Access } from './access'
 import type { MemberRole } from './files'
 import { describeFileLink } from './files'
-import { chooseLayout, parseLayout, type HomeCard, type Place } from './home-layout'
-import { isLate, oneLine, sortTodo, type HomeCards, type HomeData, type TodoItem } from './home'
+import { chooseLayout, fullFirst, parseLayout, type HomeCard, type Place } from './home-layout'
+import { cardIsFull, isLate, oneLine, sortTodo, type HomeCards, type HomeData, type TodoItem } from './home'
 import type { WorkspaceRole } from './workspace-nav'
 import { LEVEL_INFO, contributionLevel, pointsToNext, spotsLeft } from './involvement'
 import { userPoints } from './involvement-server'
@@ -106,7 +106,7 @@ const LOAD: { [K in HomeCard]: (c: Ctx) => Promise<HomeCards[K]> } = {
   async files(c) {
     const where = { projectId: c.projectId, ...fileVisible(c) }
     const [rows, total] = await Promise.all([
-      prisma.projectFile.findMany({ where, orderBy: [{ isPinned: 'desc' }, { updatedAt: 'desc' }], take: 5, select: { id: true, title: true, viewUrl: true, section: true, updatedAt: true, isPinned: true } }),
+      prisma.projectFile.findMany({ where, orderBy: [{ isPinned: 'desc' }, { updatedAt: 'desc' }], take: 6, select: { id: true, title: true, viewUrl: true, section: true, updatedAt: true, isPinned: true } }),
       prisma.projectFile.count({ where }),
     ])
     return {
@@ -253,8 +253,11 @@ export async function loadHome(where: { id: string } | { slug: string }, userId:
   const found = await readContext(where, userId)
   if (!found || found.role === 'visitor') return null
   const { ctx, role, mine } = found
-  const layout = chooseLayout({ mine, everyone: (ctx.layout.homeLayout as { team?: unknown; follower?: unknown } | undefined)?.[role], role })
-  const cards = await loadCards(ctx, only ?? layout.map(p => p.id))
+  const everyone = (ctx.layout.homeLayout as { team?: unknown; follower?: unknown } | undefined)?.[role]
+  const chosen = chooseLayout({ mine, everyone, role })
+  const cards = await loadCards(ctx, only ?? chosen.map(p => p.id))
+  const arranged = !!(parseLayout(mine) ?? parseLayout(everyone))
+  const layout = arranged || only ? chosen : fullFirst(chosen, id => cardIsFull(cards, id))
   return { role, layout, custom: parseLayout(mine) !== null, canSetForEveryone: ctx.manager, cards, loadedAt: ctx.now.toISOString() }
 }
 

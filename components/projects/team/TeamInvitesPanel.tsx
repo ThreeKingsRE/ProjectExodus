@@ -9,7 +9,7 @@ interface Invite { id: string; email: string | null; role: string; createdAt: st
 interface JoinRequest { id: string; message: string | null; createdAt: string; user: { id: string; name: string | null; image: string | null; bio?: string | null } }
 interface Person { id: string; name: string | null; image?: string | null }
 
-const ROLE_LABEL: Record<string, string> = { CONTRIBUTOR: 'Collaborator', MODERATOR: 'Moderator', ADMIN: 'Admin' }
+const ROLE_LABEL: Record<string, string> = { CONTRIBUTOR: 'Editor', MODERATOR: 'Moderator', ADMIN: 'Manager' }
 
 /** Owners and admins invite people and answer requests to collaborate. */
 export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; onChanged: () => void }) {
@@ -135,9 +135,9 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
           </div>
           <div className="flex flex-wrap gap-2">
             <select className={`${input} w-auto`} value={role} onChange={e => setRole(e.target.value)} aria-label="Role">
-              <option value="CONTRIBUTOR">Collaborator</option>
+              <option value="CONTRIBUTOR">Editor</option>
               <option value="MODERATOR">Moderator</option>
-              {canInviteAdmins && <option value="ADMIN">Admin</option>}
+              {canInviteAdmins && <option value="ADMIN">Manager</option>}
             </select>
             <input className={`${input} flex-1 min-w-[12rem]`} maxLength={1000} value={message} onChange={e => setMessage(e.target.value)} placeholder="Personal note (optional)" aria-label="Personal note" />
             <Button className="font-bold" disabled={busy === 'invite'} onClick={sendInvite}>

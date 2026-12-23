@@ -6,8 +6,8 @@ import { SortableContext, rectSwappingStrategy, useSortable } from '@dnd-kit/sor
 import { CSS } from '@dnd-kit/utilities'
 import { ArrowLeft, ArrowRight, GripVertical, Loader2, Maximize2, Minimize2, Plus, SlidersHorizontal, X } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
-import { CARD_INFO, addCard, missingCards, nudgeCard, removeCard, resizeCard, sameLayout, startingLayout, swapCards, type HomeCard, type Place } from '@/lib/projects/home-layout'
-import type { Go, HomeData, TodoItem } from '@/lib/projects/home'
+import { CARD_INFO, addCard, fullFirst, missingCards, nudgeCard, removeCard, resizeCard, sameLayout, startingLayout, swapCards, type HomeCard, type Place } from '@/lib/projects/home-layout'
+import { cardIsFull, type Go, type HomeData, type TodoItem } from '@/lib/projects/home'
 import { CARD_BODY, CARD_GO, CARD_ICON, GoLink, useZone, type CardContext } from './HomeCards'
 
 // Press and hold picks a card up. Buttons keep working at any speed, so a slow press on one never starts a move.
@@ -113,7 +113,7 @@ export function HomeDashboard({ projectId, home, onHome, onGo }: { projectId: st
 
   const startOver = async () => {
     setUndo(layout)
-    onHome(now => ({ ...now, layout: startingLayout(role), custom: false }))
+    onHome(now => ({ ...now, layout: fullFirst(startingLayout(role), id => cardIsFull(now.cards, id)), custom: false }))
     pending.current = null
     await flush()
     // The owner may have set a different starting layout, and it may need cards that aren't loaded yet.

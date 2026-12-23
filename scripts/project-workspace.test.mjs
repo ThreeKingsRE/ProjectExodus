@@ -61,6 +61,28 @@ test('moving a card swaps two cards, leaves the sizes in place and never changes
   assert.deepEqual(start, copy)
 })
 
+test('until someone arranges the cards, the ones with something to show come first', () => {
+  const start = layout.startingLayout('team')
+  const cards = { files: { items: [1] }, decisions: { items: [1] }, todo: { items: [] }, progress: { tasks: { done: 0, total: 0 }, milestones: { done: 0, total: 0 } } }
+  const sorted = layout.fullFirst(start, id => home.cardIsFull(cards, id))
+  assert.deepEqual(ids(sorted).slice(0, 4), ['files', 'decisions', 'todo', 'upcoming'])
+  assert.deepEqual(sorted.map(p => p.wide), start.map(p => p.wide), 'the shape of the page stays')
+  assert.deepEqual([...ids(sorted)].sort(), [...ids(start)].sort(), 'no card is lost or doubled')
+  assert.deepEqual(layout.fullFirst(start, () => true), start)
+  assert.deepEqual(layout.fullFirst(start, () => false), start)
+  assert.equal(home.cardIsFull({ progress: { tasks: { done: 0, total: 2 }, milestones: { done: 0, total: 0 } } }, 'progress'), true)
+  assert.equal(home.cardIsFull({ involved: { polls: [], needs: [{}] } }, 'involved'), true)
+  assert.equal(home.cardIsFull({}, 'files'), false, 'a card that was never loaded counts as empty')
+})
+
+test('Learn shows up with the first lesson, and a dashboard link can open a blank form', () => {
+  const tabs = lessons => nav.areasFor('team', lessons).map(area => area.id)
+  assert.ok(tabs(true).includes('learn'))
+  assert.ok(!tabs(false).includes('learn'))
+  assert.equal(nav.canOpen('learning', 'team'), true, 'old links still open')
+  assert.equal(home.goHref({ page: 'timeline', add: 'task' }), '?tab=timeline&add=task')
+})
+
 test('cards can be resized, removed and put back', () => {
   const start = layout.startingLayout('team')
   assert.equal(layout.resizeCard(start, 'files').find(p => p.id === 'files').wide, true)

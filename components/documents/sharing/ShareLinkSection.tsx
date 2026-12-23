@@ -124,7 +124,7 @@ export function ShareLinkSection({
             <div className="p-3 bg-[var(--secondary)]/5 border border-[var(--border)] rounded-lg space-y-3">
               {/* Permission */}
               <div className="flex items-center justify-between">
-                <span className="text-sm text-[var(--muted)]">Anyone with the link can</span>
+                <span className="text-sm text-[var(--muted-foreground)]">Anyone with the link can</span>
                 {canManage ? (
                   <PermissionSelect
                     value={selectedPermission}
@@ -140,7 +140,7 @@ export function ShareLinkSection({
               {/* Expiry */}
               {shareExpiry && (
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-[var(--muted)]">
+                  <span className="text-sm text-[var(--muted-foreground)]">
                     <Calendar className="w-3 h-3 inline mr-1" />
                     Expires
                   </span>
@@ -207,11 +207,11 @@ export function ShareLinkSection({
           {/* No link - create one */}
           <div className="text-center py-6 space-y-4">
             <div className="w-12 h-12 mx-auto rounded-full bg-[var(--secondary)]/20 flex items-center justify-center">
-              <Lock className="w-6 h-6 text-[var(--muted)]" />
+              <Lock className="w-6 h-6 text-[var(--muted-foreground)]" />
             </div>
             <div>
               <h3 className="font-medium">Link sharing is off</h3>
-              <p className="text-sm text-[var(--muted)] mt-1">
+              <p className="text-sm text-[var(--muted-foreground)] mt-1">
                 Only people you invite can access this document
               </p>
             </div>
@@ -219,7 +219,7 @@ export function ShareLinkSection({
             {canManage && (
               <div className="space-y-3">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-sm text-[var(--muted)]">People with the link can</span>
+                  <span className="text-sm text-[var(--muted-foreground)]">People with the link can</span>
                   <PermissionSelect
                     value={selectedPermission}
                     onChange={(value) => setSelectedPermission(value as Permission)}
@@ -251,7 +251,7 @@ export function ShareLinkSection({
       )}
 
       {/* Info text */}
-      <div className="text-xs text-[var(--muted)] text-center">
+      <div className="text-xs text-[var(--muted-foreground)] text-center">
         {shareToken
           ? 'Anyone with this link can access the document according to the permissions set above.'
           : 'Create a link to share this document with people outside your project.'}
