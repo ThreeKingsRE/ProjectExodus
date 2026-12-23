@@ -6,6 +6,7 @@ import { CornerDownRight, MessageCircle, Trash2 } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { COMMENT_MAX } from '@/lib/projects/section-comments'
 import { ReportButton } from '@/components/projects/reports/ReportButton'
+import { isReturning, releasePosition } from '@/lib/hooks/useScrollPosition'
 
 interface Comment { id: string; body: string; createdAt: string; author: string; canDelete: boolean; mine: boolean; parentId: string | null }
 interface Counts { counts: Record<string, number>; canComment: boolean }
@@ -60,7 +61,12 @@ export function SectionComments({ projectId, sectionKey, title, quiet = false }:
   useEffect(() => {
     if (!ready || arrived.current || window.location.hash !== `#comments-${sectionKey}`) return
     arrived.current = true
-    void load().then(() => { setOpen(true); requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'center' })) })
+    void load().then(() => {
+      setOpen(true)
+      if (isReturning()) return // Back or reload: they go to where they were instead
+      releasePosition()
+      requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'center' }))
+    })
   }, [ready, sectionKey, load])
 
   async function toggle() {

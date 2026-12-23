@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { E2E } from './data'
 import { seeded } from './pages'
-import { waitForHydration } from './helpers'
+import { signIn, waitForHydration } from './helpers'
 
 const y = (page: Page) => page.evaluate(() => Math.round(window.scrollY))
 
@@ -138,6 +138,45 @@ export function scrollTests() {
     await page.locator('footer a[href="/about#today"]').click()
     await page.waitForURL('/about#today')
     await expectAtSection(page, 'today')
+  })
+
+  test('a workspace link to a heading opens there without jitter, and Back returns to where the reader went', async ({ page }) => {
+    test.skip(!seeded, 'needs the seeded test data')
+    const heading = `/initiatives/${E2E.publicInitiative.slug}?tab=overview#decisions`
+    await signIn(page, '/contact')
+    await page.addInitScript(() => {
+      const passed: number[] = []
+      Object.assign(window, { passed })
+      const look = () => {
+        if (passed.at(-1) !== Math.round(window.scrollY)) passed.push(Math.round(window.scrollY))
+        requestAnimationFrame(look)
+      }
+      look()
+    })
+    await page.goto(heading)
+    await expect(page.locator('#decisions')).toBeInViewport()
+    // The test initiative is short: room to scroll the heading to the top
+    await page.addStyleTag({ content: 'body { min-height: 4000px }' })
+    await page.waitForTimeout(2500)
+    expect(Math.abs((await page.evaluate(() => document.getElementById('decisions')?.getBoundingClientRect().top ?? NaN)) - 50)).toBeLessThanOrEqual(60)
+    // Down to the heading, with content above it arriving on the way: not back and forth between two places
+    const turns = await page.evaluate(() => {
+      const { passed } = window as unknown as { passed: number[] }
+      return passed.filter((top, i) => i > 1 && Math.sign(top - passed[i - 1]) !== Math.sign(passed[i - 1] - passed[i - 2])).length
+    })
+    expect(turns, 'changes of direction').toBeLessThanOrEqual(3)
+    await page.mouse.move(150, 300)
+    await page.mouse.wheel(0, 700)
+    await page.waitForTimeout(500)
+    const spot = await y(page)
+    await page.reload()
+    await page.addStyleTag({ content: 'body { min-height: 4000px }' })
+    await expectToStayAt(page, spot)
+    await page.locator('header a[href="/"]').first().dispatchEvent('click')
+    await page.waitForURL('/')
+    await page.goBack()
+    await page.waitForURL(heading)
+    await expectToStayAt(page, spot)
   })
 
   test.describe('content that is only drawn after a fetch', () => {

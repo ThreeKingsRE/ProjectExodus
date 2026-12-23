@@ -72,6 +72,24 @@ export function keepPositionWhileLeaving() {
   leaving = { key: entryKey(), until: performance.now() + HOLD_MS }
 }
 
+/** The entry the reader came Back to, went Forward to or reloaded, if their spot on it is known. */
+let returnedTo: string | null = null
+/** Set while a position is being held. Does not save: the address may already be another entry's. */
+let letGo: (() => void) | null = null
+
+/**
+ * True when the reader is being put back where they were. Code that scrolls to a heading
+ * named in the address should leave the page alone then.
+ */
+export function isReturning() {
+  return returnedTo !== null && returnedTo === entryKey()
+}
+
+/** Call before keeping the page in place yourself, so the two do not pull against each other. */
+export function releasePosition() {
+  letGo?.()
+}
+
 /** Moves to the section named in the address, if it is on the page yet. */
 function moveToSection() {
   // The part after the last #: Next can repeat it (/page#a#a) when a page first opened
@@ -91,8 +109,6 @@ function startScrollKeeper() {
   let shown: string | null = null
   /** A Back or Forward whose page is not on screen yet. */
   let returning: { path: string; top: number | undefined } | null = null
-  /** Set while a position is being held. Does not save: the address may already be another entry's. */
-  let letGo: (() => void) | null = null
 
   const save = () => {
     // While returning or holding, the scroll position is not the reader's. Sage's
@@ -115,6 +131,7 @@ function startScrollKeeper() {
   const hold = (move: () => void) => {
     letGo?.()
     const root = document.documentElement
+    const entry = entryKey()
     const started = performance.now()
     let resized = started
     let height = root.scrollHeight
@@ -137,6 +154,8 @@ function startScrollKeeper() {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) stop()
     }
     const step = () => {
+      // Moved on to another entry without a click or key press, such as a tab opened by a script
+      if (entryKey() !== entry) return cancel()
       const now = performance.now()
       if (root.scrollHeight !== height) {
         height = root.scrollHeight
@@ -165,6 +184,7 @@ function startScrollKeeper() {
     // Clicking a #section link also fires popstate, with no state; the browser handles that one
     if (!event.state) return
     const top = positions.get(entryKey())
+    returnedTo = top === undefined ? null : entryKey()
     const path = window.location.pathname
     returning = path === shown ? null : { path, top }
     if (!returning && top !== undefined) hold(() => window.scrollTo({ top, behavior: 'instant' }))
@@ -193,6 +213,7 @@ function startScrollKeeper() {
         const type = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type
         back = type === 'reload' || type === 'back_forward'
         top = back ? positions.get(entryKey()) : undefined
+        returnedTo = top === undefined ? null : entryKey()
       } else {
         back = returning?.path === path
         top = back ? returning?.top : undefined
@@ -200,7 +221,10 @@ function startScrollKeeper() {
       }
 
       const readerMoved = first && window.__readerMoved
-      if (!first && !back) window.scrollTo({ top: 0, behavior: 'instant' })
+      if (!first && !back) {
+        returnedTo = null
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
       if (readerMoved) save()
       else if (top !== undefined) hold(() => window.scrollTo({ top, behavior: 'instant' }))
       else if (window.location.hash) hold(moveToSection)
