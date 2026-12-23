@@ -15,7 +15,6 @@ import { useSession } from 'next-auth/react'
  * are refused outright, because browsers drop tabs and newlines ("/\t/evil.example" becomes "//evil.example").
  */
 export function safeCallbackUrl(value: string | null | undefined, origin: string | undefined = typeof window !== 'undefined' ? window.location.origin : undefined) {
-  // eslint-disable-next-line no-control-regex
   if (!value || /[\u0000-\u001f\u007f\\]/.test(value)) return '/'
   if (value.startsWith('/')) return value.startsWith('//') ? '/' : value
   if (!origin) return '/'

@@ -336,10 +336,10 @@ export async function GET(
       memberships = hidden('projects') ? [] : memberships.filter((m: Membership) =>
         isPublicProject(m.project) || viewerIn.has(m.projectId) || (!!viewerId && m.project.creatorId === viewerId))
     }
-    const projectMemberships = memberships.map((m: Membership) => {
-      const { visibility: _v, layoutConfig: _l, creatorId: _c, ...project } = m.project
-      return { ...m, project }
-    })
+    const projectMemberships = memberships.map((m: Membership) => ({
+      ...m,
+      project: { id: m.project.id, name: m.project.name, description: m.project.description, status: m.project.status },
+    }))
 
     // Filter email/phone based on privacy settings
     const filteredUser = {
