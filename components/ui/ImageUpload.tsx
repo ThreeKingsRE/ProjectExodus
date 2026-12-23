@@ -165,7 +165,7 @@ export function ImageUpload({
             <div className="flex items-center gap-3">
               <AlertCircle className="w-6 h-6 text-[var(--destructive)] flex-shrink-0" />
               <p className="text-base font-bold text-[var(--destructive)]">{error}</p>
-              <button
+              <button aria-label="Dismiss error"
                 onClick={() => setError(null)}
                 className="ml-auto text-[var(--destructive)] hover:opacity-80"
               >

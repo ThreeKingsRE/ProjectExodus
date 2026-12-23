@@ -17,7 +17,7 @@ export interface OutlineLink { label: string; href: string; hint?: string }
  * A table of contents for a long initiative page, set in the narrow column beside the story
  * on wide screens (the story keeps two thirds). It works like the tabs in a document: each
  * section is a line, sections with sub-pages open to show them, and the section being read is
- * marked as you scroll. Phones do not show it; they keep the "Jump to a section" row.
+ * marked as you scroll. Phones and tablets get a compact "Jump to a section" row instead.
  * The column is pinned to the viewport by script because the site's hidden page overflow
  * breaks CSS "sticky".
  */
@@ -64,7 +64,12 @@ export function InitiativeOutline({ items, links = [], title = 'On this page' }:
     return () => { window.removeEventListener('scroll', place); window.removeEventListener('resize', place) }
   }, [])
 
-  return <div ref={column} className="relative hidden lg:block">
+  return <>
+  {/* Phones and tablets: one row of section links that scrolls sideways */}
+  <nav aria-label="Jump to a section" className="-mt-1 mb-5 flex gap-2 overflow-x-auto pb-1 text-xs sm:mb-8 sm:text-sm lg:hidden [scrollbar-width:none]">
+    {items.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1.5 transition-colors ${active === item.id ? 'border-[var(--init-acc)] text-[var(--init-ink)]' : 'border-[var(--init-line)] text-[var(--init-mut)] hover:border-[var(--init-acc)] hover:text-[var(--init-ink)]'}`}>{item.number ? `${item.number} · ` : ''}{item.label}</a>)}
+  </nav>
+  <div ref={column} className="relative hidden lg:block">
     <nav ref={panel} aria-label={title} className="max-h-[calc(100vh-10rem)] overflow-y-auto bg-[var(--init-bg)] pr-2 [scrollbar-width:thin]">
       <p className="mb-2 pl-4 text-sm text-[var(--init-mut)]">{title}</p>
       <ol className="border-l border-[var(--init-line)]">
@@ -92,4 +97,5 @@ export function InitiativeOutline({ items, links = [], title = 'On this page' }:
       </ul>}
     </nav>
   </div>
+  </>
 }

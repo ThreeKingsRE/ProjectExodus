@@ -78,6 +78,7 @@ export default function AuthorAnalyticsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [period, setPeriod] = useState(30)
+  const [loadFailed, setLoadFailed] = useState(false)
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -92,9 +93,13 @@ export default function AuthorAnalyticsPage() {
         const data = await res.json()
         if (data.success) {
           setAnalytics(data.data)
+          setLoadFailed(false)
+        } else {
+          setLoadFailed(true)
         }
       } catch (error) {
         console.error('Error fetching analytics:', error)
+        setLoadFailed(true)
       } finally {
         setIsLoading(false)
       }
@@ -112,9 +117,13 @@ export default function AuthorAnalyticsPage() {
       const data = await res.json()
       if (data.success) {
         setAnalytics(data.data)
+        setLoadFailed(false)
+      } else {
+        setLoadFailed(true)
       }
     } catch (error) {
       console.error('Error refreshing analytics:', error)
+      setLoadFailed(true)
     } finally {
       setIsRefreshing(false)
     }
@@ -126,27 +135,42 @@ export default function AuthorAnalyticsPage() {
     return `${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}m`
   }
 
+  // The loading and empty states sit on a solid card: the page background can be the animated sky,
+  // where muted text on its own was unreadable.
   if ((hasMounted && status === 'loading') || isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-4">
+      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center px-4">
+        <div className="text-center space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-8 py-10 shadow-lg">
           <div className="w-16 h-16 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-lg font-bold text-[var(--muted-foreground)]">Loading analytics...</p>
+          <p className="text-lg font-bold text-[var(--card-foreground)]">Loading analytics...</p>
         </div>
       </div>
     )
   }
 
-  if (!analytics) {
+  if (!analytics || analytics.overview.totalArticles === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center space-y-4">
-          <BarChart3 className="w-16 h-16 text-[var(--muted-foreground)] mx-auto" />
-          <p className="text-lg font-bold text-[var(--foreground)]">No analytics data yet</p>
-          <p className="text-[var(--muted-foreground)]">Start publishing articles to see your analytics</p>
-          <Link href="/articles/write">
-            <Button>Write Your First Article</Button>
-          </Link>
+      <div className="min-h-screen bg-[var(--background)] flex items-center justify-center px-4">
+        <div className="max-w-md text-center space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-8 py-10 shadow-lg">
+          <BarChart3 className="w-16 h-16 text-[var(--primary)] mx-auto" aria-hidden="true" />
+          {loadFailed && !analytics ? (
+            <>
+              <p className="text-lg font-bold text-[var(--card-foreground)]">Couldn’t load your analytics</p>
+              <p className="text-[var(--card-foreground)] opacity-80">Something went wrong on our side. Try again in a minute.</p>
+              <Button onClick={refresh} disabled={isRefreshing} className="gap-2">
+                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+                Try again
+              </Button>
+            </>
+          ) : (
+            <>
+              <p className="text-lg font-bold text-[var(--card-foreground)]">No analytics data yet</p>
+              <p className="text-[var(--card-foreground)] opacity-80">Publish an article and its views, reads and reviews show up here.</p>
+              <Link href="/articles/write" prefetch={false}>
+                <Button>Write Your First Article</Button>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     )

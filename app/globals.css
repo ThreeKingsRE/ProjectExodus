@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-@theme {
-  --color-mode: class;
-}
+/* Tailwind's dark: variant follows the site's own night theme (the class on <html> set by the theme
+   script in app/layout.tsx and TimeThemeProvider), not the visitor's phone or computer setting. */
+@custom-variant dark (&:where(.night, .night *, .dark, .dark *, .midnight, .midnight *));
 
 /*
   Architecture SVG isolation mode
@@ -467,27 +467,30 @@ html[data-page-placed] {
   border-radius: var(--radius-sm);
 }
 
-/* Headings - natural hierarchy */
-h1, h2, h3, h4, h5, h6 {
-  @apply font-semibold tracking-tight;
-  color: var(--foreground);
-}
-
-/* Desktop: historical heading sizes (unlayered, so they win over size utilities) */
-@media (min-width: 769px) {
-  h1 {
-    @apply text-5xl md:text-6xl lg:text-7xl;
-    line-height: 1.1;
+/* Headings - natural hierarchy. In the base layer, so a heading's own text-* size, color and
+   font-* utilities win; these are only the defaults for headings that set none. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    color: var(--foreground);
   }
 
-  h2 {
-    @apply text-4xl md:text-5xl;
-    line-height: 1.2;
-  }
+  /* Desktop: default heading sizes */
+  @media (min-width: 769px) {
+    h1 {
+      @apply text-5xl md:text-6xl lg:text-7xl;
+      line-height: 1.1;
+    }
 
-  h3 {
-    @apply text-3xl md:text-4xl;
-    line-height: 1.2;
+    h2 {
+      @apply text-4xl md:text-5xl;
+      line-height: 1.2;
+    }
+
+    h3 {
+      @apply text-3xl md:text-4xl;
+      line-height: 1.2;
+    }
   }
 }
 
@@ -498,24 +501,6 @@ h1, h2, h3, h4, h5, h6 {
     h2 { font-size: clamp(1.5rem, 6vw, 2.5rem); line-height: 1.2; }
     h3 { font-size: clamp(1.25rem, 5vw, 2rem); line-height: 1.25; }
   }
-}
-
-/* Exodology classroom: headings take their own text-* size and color utilities.
-   The unlayered heading rules above win over every Tailwind utility, which made
-   lesson headings oversized and hero titles dark on colored backgrounds.
-   revert-layer hands these properties back to the layered (utility) styles,
-   so every heading inside .exo-classroom must carry its own text-* size. */
-.exo-classroom :is(h1, h2, h3, h4, h5, h6) {
-  font-size: revert-layer;
-  line-height: revert-layer;
-  color: revert-layer;
-}
-
-/* The site wide "div { max-width: 100% }" rule further down is unlayered, so it beats
-   every Tailwind max-w-* class on a div. Inside the Exodology classroom, let a
-   div that asks for a max width keep it (reading column, containers, quote). */
-.exo-classroom div[class*="max-w-"] {
-  max-width: revert-layer;
 }
 
 /* Links - growing interaction. In the base layer so a link's own text-* utility
@@ -824,9 +809,12 @@ html, body {
   max-width: 100vw;
 }
 
-/* Prevent elements from causing horizontal overflow */
-main, section, article, aside, header, footer, nav, div {
-  max-width: 100%;
+/* Prevent elements from causing horizontal overflow. In the base layer, so an element's own
+   max-w-* class still sets its width. */
+@layer base {
+  main, section, article, aside, header, footer, nav, div {
+    max-width: 100%;
+  }
 }
 
 /* Fix 100vw causing horizontal scroll (accounts for scrollbar width) */
@@ -841,13 +829,20 @@ main, section, article, aside, header, footer, nav, div {
   a:not(.no-min-size) {
     min-height: 44px;
   }
+}
 
-  /* Make images responsive */
-  img {
-    max-width: 100%;
-    height: auto;
+/* Make images responsive on phones. In the base layer, so an image's own h-* / max-w-* class
+   (avatars, cropped covers) still wins. */
+@layer base {
+  @media (max-width: 768px) {
+    img {
+      max-width: 100%;
+      height: auto;
+    }
   }
+}
 
+@media (max-width: 768px) {
   /* Cap oversized heading classes on phones (smaller classes are left alone) */
   :is(h1, h2, h3, h4)[class~="text-4xl"] {
     font-size: clamp(1.75rem, 7vw, 2.25rem);
@@ -2761,6 +2756,12 @@ body.textbook-fullscreen button[aria-label="Open Sage"] { display: none; }
 .mobile-menu-in { animation: mobile-menu-in 180ms ease-out; }
 @media (prefers-reduced-motion: reduce) { .mobile-menu-in { animation: none; } }
 body[data-menu-open] .sage-fab { display: none; }
+/* Sage's floating button sits above the whole page layer (the page is one z-10 layer), so a dialog's
+   own z-index can't lift it over the button. Hide the button while a dialog or tour is open, so it
+   never covers their buttons. */
+body:has([aria-modal="true"]) .sage-fab, body:has(dialog[open]) .sage-fab { display: none; }
+/* Careers has its own bottom tab bar on phones: lift Sage above it. */
+@media (max-width: 767px) { body:has(.cg-tabbar) .sage-fab { bottom: 5.5rem; } }
 
 /* Learn: light specks drifting up behind the floating book */
 @keyframes dust-rise {
@@ -2823,14 +2824,27 @@ body[data-menu-open] .sage-fab { display: none; }
   --init-dark: #1b2830 !important;
   --init-on-dark: #e9efee !important;
 }
+/* Initiative pages: one type scale all the way down (Stef, Dec 22): story, tour, timeline, detail
+   pages and surveys. Headings take these sizes by level; a heading that needs another step of the
+   same scale (a tour caption over a photo) uses .init-h2 / .init-h3 instead of its own size. The page
+   title (h1) is always the largest. Body text is 1rem with .init-small for notes. */
+.initiative-scope {
+  --init-h1: clamp(2rem, 5vw, 3.25rem);
+  --init-h2: clamp(1.35rem, 2.6vw, 1.75rem);
+  --init-h3: 1.05rem;
+  --init-body: 1rem;
+  --init-small: 0.875rem;
+}
 .initiative-scope :is(h1, h2, h3) {
   color: var(--init-ink);
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.initiative-scope h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.04; letter-spacing: -0.04em; }
-.initiative-scope h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.15; }
-.initiative-scope h3 { font-size: 1.05rem; line-height: 1.3; }
+.initiative-scope h1 { font-size: var(--init-h1); line-height: 1.04; letter-spacing: -0.04em; }
+.initiative-scope h2, .initiative-scope .init-h2 { font-size: var(--init-h2); line-height: 1.15; }
+.initiative-scope h3, .initiative-scope .init-h3 { font-size: var(--init-h3); line-height: 1.3; }
+.initiative-scope .init-body { font-size: var(--init-body); line-height: 1.75rem; }
+.initiative-scope .init-small { font-size: var(--init-small); line-height: 1.5rem; }
 .initiative-scope a:focus-visible,
 .initiative-scope button:focus-visible {
   outline: 3px solid var(--init-acc);

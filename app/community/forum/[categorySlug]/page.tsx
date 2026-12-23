@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { MessageSquare, User, Pin, ThumbsUp, Clock } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { formatDate } from '@/lib/utils/format'
 import { getForumCategory } from '@/lib/forum/data'
 
@@ -30,11 +31,11 @@ export default async function CategoryPage({
       <section className="py-16 bg-gradient-to-br from-moss-50 via-ocean-50 to-terra-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
-            <Link href="/community/forum" className="inline-block mb-6">
+            <BackLink href="/community/forum" className="inline-block mb-6">
               <Button variant="outline" size="sm" className="font-bold">
-                ← BACK TO FORUM
+                ← BACK
               </Button>
-            </Link>
+            </BackLink>
 
             <div className="flex items-center gap-4 mb-4">
               <div className="text-5xl">{category.icon}</div>

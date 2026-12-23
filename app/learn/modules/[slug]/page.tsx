@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAllModules } from '@/data/modules'
 import { LearningLevel, LEARNING_LEVELS } from '@/types/learning'
@@ -6,6 +7,12 @@ import ModulePageClient from './ModulePageClient'
 interface PageProps {
   params: Promise<{ slug: string }>
   searchParams: Promise<{ level?: string; topic?: string; view?: string }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const module = getAllModules().find(m => m.slug === slug)
+  return { title: `${module?.title ?? 'Lesson'} | Project Exodus` }
 }
 
 export default async function ModulePage({ params, searchParams }: PageProps) {

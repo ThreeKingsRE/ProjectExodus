@@ -9,6 +9,7 @@ import {
   ChevronRight, Zap, Building, Leaf, Factory, Landmark, Cpu
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { caseStudies, caseStudyCategories } from '@/data/exodology-case-studies'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import ExodologySubnav from '@/components/exodology/ExodologySubnav'
@@ -51,13 +52,13 @@ export default function CaseStudiesPage() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[var(--background)]" aria-hidden="true" />
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-12 sm:pb-16">
           <div className="max-w-6xl mx-auto">
-            <Link
+            <BackLink
               href="/exodology/research"
               className="inline-flex items-center gap-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] mb-6 font-medium text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Research Hub
-            </Link>
+              Back
+            </BackLink>
 
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center flex-shrink-0">

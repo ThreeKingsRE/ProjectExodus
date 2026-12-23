@@ -172,7 +172,7 @@ function ColumnLane({
               </span>
             )}
             {isCustomizing && onRemove && (
-              <button
+              <button aria-label="Remove"
                 onClick={onRemove}
                 className="p-0.5 rounded bg-white/10 hover:bg-red-500/40 transition-colors"
               >
@@ -245,7 +245,7 @@ function ColumnLane({
             </button>
           )}
           {isCustomizing && onRemove && (
-            <button
+            <button aria-label="Remove"
               onClick={onRemove}
               className="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 transition-colors"
             >
@@ -324,7 +324,7 @@ function LaneScroller({ children, viewMode = 'expanded' }: { children: React.Rea
   return (
     <div className="relative pb-24">
       {/* Chevron nav */}
-      <button
+      <button aria-label="Scroll left"
         onClick={() => scroll('left')}
         className={`absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[var(--card)] shadow-xl border border-[var(--border)] flex items-center justify-center transition-all ${
           canScrollLeft ? 'opacity-100 hover:scale-110' : 'opacity-0 pointer-events-none'
@@ -332,7 +332,7 @@ function LaneScroller({ children, viewMode = 'expanded' }: { children: React.Rea
       >
         <ChevronLeft className="w-5 h-5 text-[var(--foreground)]" />
       </button>
-      <button
+      <button aria-label="Scroll right"
         onClick={() => scroll('right')}
         className={`absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-[var(--card)] shadow-xl border border-[var(--border)] flex items-center justify-center transition-all ${
           canScrollRight ? 'opacity-100 hover:scale-110' : 'opacity-0 pointer-events-none'
@@ -1089,14 +1089,14 @@ export default function MyVolitionPage() {
                     <span className="text-center"><span className="text-sm font-bold text-[var(--foreground)] block">{userProfile?._count?.projectMemberships || 0}</span>Projects</span>
                     <span className="text-center"><span className="text-sm font-bold text-[var(--foreground)] block">{userProfile?._count?.articles || 0}</span>Articles</span>
                   </div>
-                  <button
+                  <button aria-label="Open business card"
                     onClick={() => setShowBusinessCardModal(true)}
                     className="p-1.5 rounded-lg bg-[var(--muted)] hover:bg-[var(--primary)]/10 transition-colors ml-2"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[var(--primary)]" />
                   </button>
                   {isCustomizing && (
-                    <button
+                    <button aria-label="Close"
                       onClick={() => toggleLane('profile')}
                       className="p-1 rounded bg-red-500/10 hover:bg-red-500/20 transition-colors"
                     >

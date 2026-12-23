@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { auth } from '@/auth'
+import { isUniqueViolation } from '@/lib/db/errors'
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { email, source } = body
+    const body = await request.json().catch(() => null)
+    const email = typeof body?.email === 'string' ? body.email.trim() : ''
+    const source = typeof body?.source === 'string' ? body.source.slice(0, 50) : undefined
 
-    if (!email) {
+    if (!email || email.length > 254) {
       return NextResponse.json(
         { success: false, error: 'Email is required' },
         { status: 400 }
@@ -42,14 +45,18 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    // Create new subscription
-    await prisma.newsletterSubscription.create({
-      data: {
-        email,
-        source: source || 'footer',
-        status: 'ACTIVE',
-      },
-    })
+    // Create new subscription. A parallel second submit may have created it first: same answer.
+    try {
+      await prisma.newsletterSubscription.create({
+        data: {
+          email,
+          source: source || 'footer',
+          status: 'ACTIVE',
+        },
+      })
+    } catch (createError) {
+      if (!isUniqueViolation(createError)) throw createError
+    }
 
     return NextResponse.json({
       success: true,
@@ -64,32 +71,33 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// Optional: Unsubscribe endpoint
+// Unsubscribe: only your own address, while signed in. There is no signed unsubscribe link for the
+// newsletter yet, so an address in the query alone can't stop someone else's subscription.
 export async function DELETE(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const email = searchParams.get('email')
-
-    if (!email) {
+    const session = await auth()
+    if (!session?.user?.id) {
       return NextResponse.json(
-        { success: false, error: 'Email is required' },
-        { status: 400 }
+        { success: false, error: 'Please sign in to unsubscribe.' },
+        { status: 401 }
+      )
+    }
+    const me = await prisma.user.findUnique({ where: { id: session.user.id }, select: { email: true } })
+    const own = me?.email?.trim().toLowerCase()
+    if (!own) {
+      return NextResponse.json({ success: false, error: 'Please sign in to unsubscribe.' }, { status: 401 })
+    }
+    const asked = new URL(request.url).searchParams.get('email')?.trim().toLowerCase()
+    if (asked && asked !== own) {
+      return NextResponse.json(
+        { success: false, error: 'You can only unsubscribe your own email address.' },
+        { status: 403 }
       )
     }
 
-    const subscription = await prisma.newsletterSubscription.findUnique({
-      where: { email },
-    })
-
-    if (!subscription) {
-      return NextResponse.json(
-        { success: false, error: 'Email not found' },
-        { status: 404 }
-      )
-    }
-
-    await prisma.newsletterSubscription.update({
-      where: { email },
+    // The same answer whether or not the address was subscribed
+    await prisma.newsletterSubscription.updateMany({
+      where: { email: { equals: own, mode: 'insensitive' } },
       data: { status: 'UNSUBSCRIBED' },
     })
 

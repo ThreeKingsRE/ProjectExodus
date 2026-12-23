@@ -1,6 +1,8 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { consumeHistoryPop, listenForHistoryPops, recordPage } from '@/lib/navigation/inAppHistory'
 import dynamic from 'next/dynamic'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -42,6 +44,16 @@ export function MainLayoutWrapper({
   // New pages open at the top; Back, Forward, reload and #section links do not
   useScrollPosition(pathname)
 
+  // The pages visited are recorded, so back buttons know whether there is a previous page
+  const firstPage = useRef(true)
+  useEffect(() => {
+    listenForHistoryPops()
+    if (!pathname) return
+    const initial = firstPage.current
+    firstPage.current = false
+    recordPage(pathname, { initial, fromPop: consumeHistoryPop() })
+  }, [pathname])
+
   // Don't show main site header/footer/decorations on admin pages
   const isAdminRoute = pathname?.startsWith('/admin')
 
@@ -58,7 +70,7 @@ export function MainLayoutWrapper({
   const isArchitectureGame = pathname?.startsWith('/architecture/play')
 
   // Project creation wizard - no footer, full viewport height, no scroll
-  const isProjectWizard = pathname === '/community/projects/new'
+  const isProjectWizard = pathname === '/community/projects/new' || pathname === '/initiatives/new'
 
   // Printable pages (a My Career portfolio for an interview): just the page
   const isPrintPage = /^\/career\/[^/]+\/print$/.test(pathname ?? '')

@@ -62,6 +62,16 @@ export function scrollTests() {
     await expectToStayAt(page, 700)
   })
 
+  test("a page's own back button returns to the same spot too", async ({ page }) => {
+    await readTo(page, '/exodology/research', 300)
+    await page.locator('main a[href="/exodology/research/papers"]').first().dispatchEvent('click')
+    await page.waitForURL('/exodology/research/papers')
+    await expectToStayAt(page, 0)
+    await page.getByRole('link', { name: 'Back', exact: true }).dispatchEvent('click')
+    await page.waitForURL('/exodology/research')
+    await expectToStayAt(page, 300)
+  })
+
   test('two visits to the same page each keep their own spot', async ({ page }) => {
     await readTo(page, '/terms', 1500)
     await goHome(page)

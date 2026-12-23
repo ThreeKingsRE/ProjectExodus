@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { prisma } from '@/lib/db'
 import { ensureFederal } from '@/lib/meetings/server'
 
@@ -13,7 +14,7 @@ export default async function BrowsePage() {
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="mx-auto space-y-4 px-3 py-4 sm:px-6 sm:py-8" style={{ maxWidth: '48rem' }}>
-        <Link href="/meetings" className="text-xs font-semibold text-[var(--primary)]">← Meetings</Link>
+        <BackLink href="/meetings" className="text-xs font-semibold text-[var(--primary)]">← Back</BackLink>
         <h1 style={{ fontSize: 'clamp(1.4rem, 5vw, 2rem)', lineHeight: 1.15 }} className="font-black">Browse by state</h1>
         <p className="text-sm text-[var(--muted-foreground)]">Pick a state, then a county, then a city, town or township.</p>
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">

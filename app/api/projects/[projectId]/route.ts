@@ -6,10 +6,11 @@ import { normalizeSocialLinks } from '@/lib/projects/social-links'
 import { parseVentureType } from '@/lib/projects/ventureType'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
-import { projectPublication } from '@/lib/projects/public-view'
+import { projectPageFields, projectPublication } from '@/lib/projects/public-view'
 import { revalidateTag } from 'next/cache'
 import { publicSummaryTag } from '@/lib/projects/public-previews'
-import { requireVisible } from '@/lib/projects/guard'
+import { involvementContext } from '@/lib/projects/involvement-server'
+import { isCollaborator } from '@/lib/projects/access'
 import { memberFields, withoutSecrets } from '@/lib/projects/workspace-project'
 import { publicListChanged } from '@/lib/projects/public-cache'
 
@@ -19,8 +20,15 @@ export async function GET(
 ) {
   try {
     const { projectId } = await params
-    const seen = await requireVisible(projectId)
-    if (seen.error) return seen.error
+    const session = await auth()
+    if (!session?.user?.id) return NextResponse.json({ success: false, error: 'Sign in first.' }, { status: 401 })
+    // Its members and followers, or anyone for a public initiative that isn't hidden from the public.
+    // The same answer whether it doesn't exist or isn't theirs, so nobody can probe for private ones.
+    const seen = await involvementContext(projectId, session.user.id)
+    if (!seen || !seen.canSee) {
+      return NextResponse.json({ success: false, error: 'Project not found' }, { status: 404 })
+    }
+    const team = isCollaborator(seen.access)
 
     const project = await prisma.project.findUnique({
       where: { id: projectId },
@@ -32,7 +40,8 @@ export async function GET(
             image: true
           }
         },
-        members: { select: memberFields },
+        // The member list is for the team; everyone else gets the count only
+        ...(team ? { members: { select: memberFields } } : {}),
         _count: {
           select: {
             members: true,
@@ -49,9 +58,10 @@ export async function GET(
       )
     }
 
+    // Followers and visitors get only the public page's fields; never the raw config or the calendar link
     return NextResponse.json({
       success: true,
-      data: withoutSecrets(project)
+      data: team ? withoutSecrets(project) : projectPageFields(project)
     })
   } catch (error) {
     console.error('Error fetching project:', error)

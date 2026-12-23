@@ -178,11 +178,9 @@
 .cg .cg-rise { animation: cg-rise .35s cubic-bezier(.2, .8, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .cg .cg-rise { animation: none; } }
 
-/* The site's global CSS sizes every h1–h3 and caps every div at max-width:100% without a
-   layer, which beats Tailwind's size and width classes. Inside the careers area, a heading
-   or box that sets its own text-* or max-w-* class gets that class back. */
+/* The site's phone CSS caps big heading classes (text-4xl and up) without a layer. Inside the
+   careers area, a heading that sets its own text-* class keeps that size. */
 .cg :is(h1, h2, h3)[class*="text-"] { font-size: revert-layer; line-height: revert-layer; }
-.cg :is(div, main, section, nav, aside, ul, ol, p)[class*="max-w-"] { max-width: revert-layer; }
 
 /* phone app chrome: slim top bar, bottom tab bar, slide-in drawer */
 .cg .cg-topbar, .cg .cg-tabbar {

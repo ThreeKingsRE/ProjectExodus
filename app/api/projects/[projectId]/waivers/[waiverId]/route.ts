@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
-import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // GET - Get single waiver details
 export async function GET(
@@ -34,11 +33,10 @@ export async function GET(
             interests: true,
           },
         },
-        reviewer: {
+        approvedBy: {
           select: {
             id: true,
             name: true,
-            
           },
         },
         project: {
@@ -84,9 +82,10 @@ export async function GET(
       )
     }
 
+    // Only granted waivers are stored (each has an approver), so every waiver is APPROVED
     return NextResponse.json({
       success: true,
-      data: waiver,
+      data: { ...waiver, status: 'APPROVED', reviewer: waiver.approvedBy },
     })
   } catch (error) {
     console.error('Error fetching waiver:', error)
@@ -97,7 +96,7 @@ export async function GET(
   }
 }
 
-// PUT - Review waiver (Admin only) - Approve, Deny, or Request More Info
+// PUT - Review a waiver request (Admin only). Only granted waivers are stored, so there is nothing pending to review.
 export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ projectId: string; waiverId: string }> }
@@ -112,8 +111,8 @@ export async function PUT(
     }
 
     const { projectId, waiverId } = await params
-    const body = await request.json()
-    const { action, reviewNotes, aiRecommendation } = body
+    const body = await request.json().catch(() => ({}))
+    const { action } = body
 
     if (!['APPROVED', 'DENIED', 'REQUEST_INFO'].includes(action)) {
       return NextResponse.json(
@@ -150,6 +149,7 @@ export async function PUT(
     // Get the waiver
     const waiver = await prisma.projectPrerequisiteWaiver.findUnique({
       where: { id: waiverId },
+      select: { id: true, projectId: true },
     })
 
     if (!waiver || waiver.projectId !== projectId) {
@@ -159,109 +159,12 @@ export async function PUT(
       )
     }
 
-    if (waiver.status !== 'PENDING') {
-      return NextResponse.json(
-        { success: false, error: 'This waiver has already been reviewed' },
-        { status: 400 }
-      )
-    }
-
-    // Update waiver status
-    const updatedWaiver = await prisma.projectPrerequisiteWaiver.update({
-      where: { id: waiverId },
-      data: {
-        status: action === 'REQUEST_INFO' ? 'PENDING' : action,
-        reviewedBy: session.user.id,
-        reviewedAt: new Date(),
-        reviewNotes: reviewNotes?.trim() || null,
-        aiRecommendation: aiRecommendation || null,
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            
-            email: true,
-          },
-        },
-      },
-    })
-
-    // If approved, update user's membership to CONTRIBUTOR
-    if (action === 'APPROVED') {
-      // Check if user is already a member
-      const existingMembership = await prisma.projectMember.findUnique({
-        where: {
-          projectId_userId: {
-            projectId,
-            userId: waiver.userId,
-          },
-        },
-      })
-
-      if (existingMembership) {
-        // Update role if they were a VIEWER
-        if (existingMembership.role === 'VIEWER') {
-          await prisma.projectMember.update({
-            where: { id: existingMembership.id },
-            data: { role: 'CONTRIBUTOR' },
-          })
-        }
-      } else {
-        // Create new membership as CONTRIBUTOR
-        await prisma.projectMember.create({
-          data: {
-            projectId,
-            userId: waiver.userId,
-            role: 'CONTRIBUTOR',
-            joinedAt: new Date(),
-          },
-        })
-        await publicPageChanged(projectId)
-      }
-    }
-
-    // Send notification to user about waiver decision
-    try {
-      const projectName = project?.name || 'a project'
-      const projectSlug = project?.slug || projectId
-      const isApproved = action === 'APPROVED'
-      const isDenied = action === 'DENIED'
-
-      const notificationTitle = isApproved
-        ? 'Waiver Request Approved'
-        : isDenied
-        ? 'Waiver Request Denied'
-        : 'Additional Information Requested'
-
-      const notificationMessage = isApproved
-        ? `Your prerequisite waiver for "${projectName}" has been approved. You now have contributor access.`
-        : isDenied
-        ? `Your prerequisite waiver for "${projectName}" has been denied.${reviewNotes ? ` Reason: ${reviewNotes.trim()}` : ''}`
-        : `The reviewer has requested additional information for your waiver request on "${projectName}".${reviewNotes ? ` Details: ${reviewNotes.trim()}` : ''}`
-
-      await prisma.notification.create({
-        data: {
-          type: 'PROJECT_INVITE',
-          title: notificationTitle,
-          message: notificationMessage,
-          link: `/community/projects/${projectSlug}`,
-          userId: waiver.userId,
-        },
-      })
-    } catch (notifError) {
-      // Log but do not fail the waiver review if notification creation fails
-      console.error('Failed to create waiver decision notification:', notifError)
-    }
-
-    return NextResponse.json({
-      success: true,
-      data: updatedWaiver,
-      message: action === 'REQUEST_INFO'
-        ? 'Additional information requested'
-        : `Waiver ${action.toLowerCase()}`,
-    })
+    // The schema only stores granted waivers (no pending state), so a stored waiver
+    // has always been reviewed already. To take one back, DELETE it.
+    return NextResponse.json(
+      { success: false, error: 'This waiver has already been granted' },
+      { status: 400 }
+    )
   } catch (error) {
     console.error('Error reviewing waiver:', error)
     return NextResponse.json(
@@ -271,7 +174,7 @@ export async function PUT(
   }
 }
 
-// DELETE - Cancel waiver request (only by requester if pending)
+// DELETE - Remove a granted waiver (initiative admins only)
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ projectId: string; waiverId: string }> }
@@ -298,33 +201,36 @@ export async function DELETE(
       )
     }
 
-    // Only the requester can delete their pending waiver
-    if (waiver.userId !== session.user.id) {
+    // Waivers are granted by initiative admins, so only they (or the creator) can take one back
+    const [membership, project] = await Promise.all([
+      prisma.projectMember.findUnique({
+        where: { projectId_userId: { projectId, userId: session.user.id } },
+        select: { role: true },
+      }),
+      prisma.project.findUnique({ where: { id: projectId }, select: { creatorId: true } }),
+    ])
+    const isOwner = project?.creatorId === session.user.id
+    const isAdmin = membership?.role === 'ADMIN' || membership?.role === 'OWNER' || membership?.role === 'MODERATOR'
+    if (!isOwner && !isAdmin) {
       return NextResponse.json(
-        { success: false, error: 'You can only cancel your own waiver request' },
+        { success: false, error: 'Only initiative admins can remove a waiver' },
         { status: 403 }
       )
     }
 
-    if (waiver.status !== 'PENDING') {
-      return NextResponse.json(
-        { success: false, error: 'Can only cancel pending waiver requests' },
-        { status: 400 }
-      )
-    }
-
-    await prisma.projectPrerequisiteWaiver.delete({
-      where: { id: waiverId },
+    // deleteMany: a second tap after the waiver is gone is not an error
+    await prisma.projectPrerequisiteWaiver.deleteMany({
+      where: { id: waiverId, projectId },
     })
 
     return NextResponse.json({
       success: true,
-      message: 'Waiver request cancelled',
+      message: 'Waiver removed',
     })
   } catch (error) {
     console.error('Error cancelling waiver:', error)
     return NextResponse.json(
-      { success: false, error: 'Failed to cancel waiver request' },
+      { success: false, error: 'Failed to remove waiver' },
       { status: 500 }
     )
   }

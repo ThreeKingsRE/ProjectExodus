@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Users, Search, UserPlus, MapPin, Briefcase } from 'lucide-react'
@@ -5,6 +6,8 @@ import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
 import { prisma } from '@/lib/db'
 import { keepLastGoodPage } from '@/lib/http/cache'
+
+export const metadata: Metadata = { title: 'Member Directory | Project Exodus' }
 
 // Rebuilt from the database at most every hour and served from Vercel's cache in between
 export const revalidate = 3600

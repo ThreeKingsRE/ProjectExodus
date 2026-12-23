@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { publicCache } from '@/lib/http/cache'
+import { publicPostsWhere } from '@/lib/projects/public-filter'
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,8 +11,8 @@ export async function GET(request: NextRequest) {
 
     const posts = await prisma.socialPost.findMany({
       where: {
-        visibility: 'PUBLIC',
-        OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }],
+        // Public posts, and public updates from initiatives that are public and not hidden
+        ...(await publicPostsWhere()),
         createdAt: { gte: thirtyDaysAgo }
       },
       select: {

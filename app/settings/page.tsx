@@ -20,6 +20,7 @@ import {
   Menu as MenuIcon,
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { MenuLayoutEditor } from '@/components/settings/MenuLayoutEditor'
 import { ProfileBusinessCard } from '@/components/profile/ProfileBusinessCard'
 import { YourDataPanel } from '@/components/settings/YourDataPanel'
@@ -194,13 +195,13 @@ export default function SettingsPage() {
         <div className="max-w-6xl mx-auto">
           {/* Header */}
           <div className="mb-8">
-            <Link
+            <BackLink
               href="/my/volition"
               className="inline-flex items-center gap-2 text-theme-primary hover:opacity-80 font-bold mb-4"
             >
               <ArrowLeft className="w-4 h-4" />
-              Back to Volition
-            </Link>
+              Back
+            </BackLink>
             <h1 className="text-4xl font-black text-[var(--foreground)] mb-2">PROFESSIONAL SETTINGS</h1>
             <p className="text-lg font-semibold text-theme-muted">
               Build your professional profile and manage your account

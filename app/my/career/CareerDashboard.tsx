@@ -16,6 +16,7 @@ import { MAX_BUSINESSES } from '@/lib/career/business'
 import { CareerShell } from '@/components/career/CareerShell'
 import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
 type OwnerPost = WorkPost & { vouches: Vouch[] }
@@ -70,7 +71,7 @@ function Vouching({ post, onChange }: { post: OwnerPost; onChange: () => void })
               <p className="font-semibold">{result.emailed ? 'Emailed.' : 'Request ready.'} You can also text them this link:</p>
               <p className="cg-input break-all font-mono !text-[11px]">{result.url}</p>
               <div className="flex gap-2">
-                <button type="button" className={btn} onClick={() => navigator.clipboard?.writeText(result.url)}>Copy link</button>
+                <button type="button" className={btn} onClick={async () => { if (!(await copyText(result.url))) copyByHand(result.url) }}>Copy link</button>
                 <button type="button" className={btn} onClick={() => setResult(null)}>Done</button>
               </div>
             </div>

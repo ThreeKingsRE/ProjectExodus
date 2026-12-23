@@ -54,7 +54,7 @@ export function QuickTips({ storageSuffix }: { storageSuffix: string }) {
         </button>
       </Hint>
       {open && (
-        <div className="fixed inset-0 z-[300] flex items-end justify-center bg-black/40 p-4 sm:items-center" role="presentation" onClick={event => { if (event.target === event.currentTarget) close() }}>
+        <div className="fixed inset-0 z-[300] flex items-end justify-center bg-black/25 p-4 sm:p-6" role="presentation" onClick={event => { if (event.target === event.currentTarget) close() }}>
           <div role="dialog" aria-modal="true" aria-labelledby="quick-tips-title" className="initiative-scope w-full max-w-md rounded-3xl p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <h2 id="quick-tips-title" className="!text-lg font-bold">{touring ? `${OWNER_TIPS[step].title}` : 'Quick tips'}</h2>

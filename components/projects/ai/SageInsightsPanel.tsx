@@ -180,7 +180,7 @@ export function SageInsightsPanel({
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
           {compact && (
-            <button
+            <button aria-label="Close"
               onClick={() => setExpanded(false)}
               className="p-1.5 hover:bg-[var(--muted)] rounded-lg transition-colors"
             >
@@ -217,7 +217,7 @@ export function SageInsightsPanel({
                 exit={{ opacity: 0, x: 10, height: 0 }}
                 className="group relative bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 hover:border-emerald-500/30 transition-colors"
               >
-                <button
+                <button aria-label="Dismiss insight"
                   onClick={() => dismissInsight(insight.id)}
                   className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-1 hover:bg-[var(--muted)] rounded transition-all"
                 >

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { Heart, MessageCircle, Share2, Globe, Users, Lock, Rocket, Pin } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 interface FeedPostProps {
   post: any
@@ -101,8 +102,8 @@ export function FeedPost({ post, onLike, onComment, menu, hideInitiative }: Feed
           url: postUrl
         })
       } else if (method === 'copy') {
-        await navigator.clipboard.writeText(postUrl)
-        alert('Link copied to clipboard!')
+        if (await copyText(postUrl)) alert('Link copied to clipboard!')
+        else copyByHand(postUrl)
       } else if (method === 'twitter') {
         window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(postUrl)}`, '_blank')
       } else if (method === 'facebook') {

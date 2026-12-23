@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Citation } from '@/components/learn/Citation'
@@ -5,6 +6,8 @@ import { BackButton } from '@/components/navigation/BackButton'
 import { Recycle, Trash2, PackageCheck, Leaf, TrendingDown, Home, ShoppingBag, Utensils, CheckCircle, ArrowRight, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+
+export const metadata: Metadata = { title: 'Zero Waste Living | Project Exodus' }
 
 export default function ZeroWastePage() {
   return (

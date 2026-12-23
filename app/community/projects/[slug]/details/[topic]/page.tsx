@@ -9,7 +9,7 @@ import { showNewEldersden, showNewRiverknoll } from '@/lib/projects/riverknoll-r
 import { auth } from '@/auth'
 import { getPreviewBuildProjectView, getPublicProject, getTeamProjectView } from '@/lib/projects/get-public-project'
 import { splitEldersdenStory } from '@/components/projects/eldersdenDetailPages'
-import { BackToPage } from '@/components/projects/BackToPage'
+import { BackLink } from '@/components/navigation/BackLink'
 
 // The detail pages behind section 6 of Riverknoll Renewal (shown where riverknoll-release.ts says so). Section 6 shows one row for each; the full tables, sources and news live here.
 
@@ -80,19 +80,19 @@ export default async function RiverknollDetailPage({ params }: Props) {
     if (!found) notFound()
     return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(slug)}>
       <header>
-        <div className="mx-auto !max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
-          <BackToPage href="/initiatives/eldersden" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackToPage>
+        <div className="mx-auto max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
+          <BackLink href="/initiatives/eldersden" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackLink>
           <p className="mt-3 text-xs font-semibold text-[var(--init-mut)] sm:text-sm">{found.name}</p>
-          <h1 className="mt-1 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{found.page.title}</h1>
+          <h1 className="mt-1 break-words">{found.page.title}</h1>
         </div>
       </header>
-      <div className="mx-auto !max-w-3xl space-y-4 px-4 pb-12 pt-2 text-sm leading-7 sm:space-y-6 sm:px-8 sm:text-base">
+      <div className="mx-auto max-w-3xl init-body space-y-4 px-4 pb-12 pt-2 sm:space-y-6 sm:px-8">
         {/* The same blocks as Riverknoll's detail pages, with each saved section's title as a small heading. */}
         {found.page.text.split(/\n\s*\n/).filter(Boolean).map((text, i) => /^## /.test(text.trim()) && !text.trim().includes('\n')
-          ? <h2 key={i} className="!text-lg pt-4 first:pt-0">{text.trim().slice(3)}</h2>
+          ? <h2 key={i} className="pt-4 first:pt-0">{text.trim().slice(3)}</h2>
           : <Block key={i} text={text} />)}
         <nav aria-label="More details" className="pt-6">
-          <h2 className="mb-3 !text-lg">More details</h2>
+          <h2 className="mb-3">More details</h2>
           <ul className={rows}>
             {found.others.map(other => <li key={other.id}><Link href={`/initiatives/eldersden/details/${other.id}`} className={row}>
               <span>{other.label}</span><ArrowRight size={16} className={arrow} aria-hidden="true" /></Link></li>)}
@@ -107,17 +107,17 @@ export default async function RiverknollDetailPage({ params }: Props) {
 
   return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(slug)}>
     <header>
-      <div className="mx-auto !max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
-        <Link href="/initiatives/riverknoll-renewal" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Riverknoll Renewal</Link>
-        <h1 className="mt-3 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{page.title}</h1>
+      <div className="mx-auto max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
+        <BackLink href={`/initiatives/${slug}`} className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackLink>
+        <h1 className="mt-3 break-words">{page.title}</h1>
       </div>
     </header>
-    <div className="mx-auto !max-w-3xl space-y-4 px-4 pb-12 pt-2 text-sm leading-7 sm:space-y-6 sm:px-8 sm:text-base">
+    <div className="mx-auto max-w-3xl init-body space-y-4 px-4 pb-12 pt-2 sm:space-y-6 sm:px-8">
       {page.blocks.map((text, i) => <Block key={i} text={text} />)}
       <nav aria-label="More details" className="pt-6">
-        <h2 className="mb-3 !text-lg">More details</h2>
+        <h2 className="mb-3">More details</h2>
         <ul className={rows}>
-          {others.map(other => <li key={other.id}><Link href={`/initiatives/riverknoll-renewal/details/${other.id}`}
+          {others.map(other => <li key={other.id}><Link href={`/initiatives/${slug}/details/${other.id}`}
             className={row}>
             <span>{other.label}</span><ArrowRight size={16} className={arrow} aria-hidden="true" /></Link></li>)}
         </ul>

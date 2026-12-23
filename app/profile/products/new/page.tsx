@@ -8,6 +8,7 @@ import { Textarea } from '@/components/ui/Textarea'
 import { Package, Image, DollarSign, Link as LinkIcon, ArrowLeft, Upload, X } from 'lucide-react'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { useRouter } from 'next/navigation'
 
 export default function NewProductPage() {
@@ -94,12 +95,12 @@ export default function NewProductPage() {
             <BackButton label="Back to Dashboard" fallbackUrl="/dashboard" />
           </div>
           <div className="max-w-4xl mx-auto">
-            <Link href="/profile/products">
+            <BackLink href="/profile/products">
               <Button variant="ghost" size="sm" className="mb-4 text-white hover:bg-white/20">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Products
+                Back
               </Button>
-            </Link>
+            </BackLink>
             <h1 className="text-3xl md:text-4xl font-black mb-2">
               SUBMIT A PRODUCT
             </h1>
