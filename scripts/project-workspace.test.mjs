@@ -108,12 +108,15 @@ test('the calendar secret and other people’s email choices never leave the ser
   const text = source('lib/projects/workspace-project.ts').replace("import { prisma } from '@/lib/db'", 'const prisma: any = {}')
   const ts = (await import('typescript')).default
   const compiled = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
-  const { withoutSecrets, memberFields, visibleTo } = await import(`data:text/javascript,${encodeURIComponent(compiled)}`)
+  const { withoutSecrets, forList, memberFields, visibleTo } = await import(`data:text/javascript,${encodeURIComponent(compiled)}`)
   const project = { id: 'p', calendarFeedToken: 'secret-1', layoutConfig: { tagline: 'Hi', calendarFeedToken: 'secret-2' } }
   assert.doesNotMatch(JSON.stringify(withoutSecrets(project)), /secret|calendarFeedToken/)
   assert.equal(withoutSecrets(project).layoutConfig.tagline, 'Hi')
   assert.equal(project.layoutConfig.calendarFeedToken, 'secret-2', 'the original is not touched')
   for (const odd of [null, undefined, 'x', []]) assert.deepEqual(withoutSecrets({ id: 'p', layoutConfig: odd }).layoutConfig, odd)
+  const listed = forList({ id: 'p', calendarFeedToken: 'secret-1', layoutConfig: { tagline: 'Hi', publicStory: 'x'.repeat(40000), calendarFeedToken: 'secret-2' } })
+  assert.deepEqual(listed, { id: 'p', layoutConfig: { tagline: 'Hi' } }, 'lists carry no secret and no full story')
+  for (const odd of [null, undefined, 'x', []]) assert.deepEqual(forList({ id: 'p', layoutConfig: odd }).layoutConfig, odd)
   for (const field of ['emailPrefs', 'emailMuted', 'layoutPreferences', 'permissions']) assert.ok(!(field in memberFields), field)
   assert.ok(!('email' in memberFields.user.select))
   assert.deepEqual(visibleTo('me').OR[0], { visibility: 'PUBLIC' })
@@ -125,4 +128,14 @@ test('every route that reads an initiative checks who is asking', () => {
     const get = text.slice(text.indexOf('export async function GET'))
     assert.match(get.slice(0, get.indexOf('prisma.') + 1), /requireVisible\(/, `${route} asks before it reads the database`)
   }
+})
+
+test('event lists never carry the join link, and names are for signed-in members', () => {
+  const list = source('app/api/events/route.ts')
+  const get = list.slice(list.indexOf('export async function GET'), list.indexOf('export async function POST'))
+  assert.match(get, /omit: \{ meetingLink: true \}/)
+  assert.match(get, /\.\.\.\(viewerId \? \{ attendees:/)
+  assert.match(source('app/api/events/[eventId]/route.ts'), /meetingLink: going \? event\.meetingLink : null/)
+  // Seller submissions waiting for review can't be asked for by name
+  assert.doesNotMatch(source('app/api/user-products/route.ts'), /searchParams\.get\('status'\)/)
 })

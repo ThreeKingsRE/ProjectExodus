@@ -21,6 +21,14 @@ export function withoutSecrets<T extends { layoutConfig?: unknown; calendarFeedT
   return { ...rest, layoutConfig: layout } as unknown as Omit<T, 'calendarFeedToken'>
 }
 
+/** For lists of initiatives: the same without the full written story, which can be 40 KB each and which no list shows. */
+export function forList<T extends { layoutConfig?: unknown; calendarFeedToken?: unknown }>(project: T) {
+  const safe = withoutSecrets(project)
+  if (!safe.layoutConfig || typeof safe.layoutConfig !== 'object' || Array.isArray(safe.layoutConfig)) return safe
+  const { publicStory: _story, ...layout } = safe.layoutConfig as Record<string, unknown>
+  return { ...safe, layoutConfig: layout } as typeof safe
+}
+
 /** Who may open an initiative while signed in: anyone for a public one, otherwise its owner, team and followers. */
 export const visibleTo = (userId: string) => ({ OR: [{ visibility: 'PUBLIC' as const }, { creatorId: userId }, { members: { some: { userId } } }] })
 

@@ -5,7 +5,7 @@ import { INITIATIVE_STARTERS } from '@/data/initiative-starters'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { projectPublication } from '@/lib/projects/public-view'
-import { projectListInclude, visibleTo, withoutSecrets } from '@/lib/projects/workspace-project'
+import { forList, projectListInclude, visibleTo, withoutSecrets } from '@/lib/projects/workspace-project'
 
 export async function GET(request: NextRequest) {
   try {
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: projects.map((p: any) => ({ ...withoutSecrets(p), viewerRole: roleByProject.get(p.id) ?? null })),
+      data: projects.map((p: any) => ({ ...(slug ? withoutSecrets(p) : forList(p)), viewerRole: roleByProject.get(p.id) ?? null })),
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     })
   } catch (error) {

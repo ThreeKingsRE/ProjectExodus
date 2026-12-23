@@ -10,7 +10,8 @@ Built, on the preview, waiting for approval:
 - Replies on file and timeline comments, notices about them, and initiative notices in the site's bell (they used to be saved where nothing showed them). Everyone in a conversation hears about a reply, not only the person who started it.
 
 - The new initiative workspace (Stef, Dec 22), which works like myCourses. Home is a dashboard of cards each person arranges: hold and drag to swap two cards, or use Customize to resize, add, remove and start over. The owner can set the starting layout for the team. Twelve tabs became seven with pages under them (Home, Files, Calendar, Discuss, People, Learn, About), and Settings now holds each person's own email choices. Followers and visitors only get the tabs they can use. Switch: `lib/projects/workspace-release.ts`.
-- Initiative addresses send only what the page needs, which also makes them smaller.
+- Initiative, event and seller product addresses send only what the page needs, which also makes them smaller.
+- Less Vercel use: the link-preview screenshot job makes about half the requests per page and keeps pictures that can't have changed; the shop pages that are switched off go home before loading anything.
 
 Still open: telling the person who reported something what happened, and the Stakeholder donation rule below.
 
