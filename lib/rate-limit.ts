@@ -77,11 +77,23 @@ export async function rateLimit(
   request: NextRequest,
   config: RateLimitConfig
 ): Promise<RateLimitResult> {
-  // Get identifier (IP address or user ID)
-  const forwarded = request.headers.get('x-forwarded-for')
-  const ip = forwarded ? forwarded.split(',')[0].trim() : request.headers.get('x-real-ip') || 'unknown'
+  return rateLimitKey(`${config.id}:${clientIp(request.headers)}`, config)
+}
 
-  const key = `${config.id}:${ip}`
+/** The caller's IP as the proxy reports it (first x-forwarded-for hop, else x-real-ip). */
+export function clientIp(headers: Headers): string {
+  const forwarded = headers.get('x-forwarded-for')
+  return forwarded ? forwarded.split(',')[0].trim() : headers.get('x-real-ip') || 'unknown'
+}
+
+/**
+ * The same limiter for any key (an email address, an IP and a purpose, ...). The caller
+ * builds the whole key; prefix it with the config id so limits don't share counters.
+ */
+export async function rateLimitKey(
+  key: string,
+  config: RateLimitConfig
+): Promise<RateLimitResult> {
   const windowMs0 = config.windowSeconds * 1000
   const shared = await redisWindow(key, windowMs0, config.limit)
   if (shared) return shared
