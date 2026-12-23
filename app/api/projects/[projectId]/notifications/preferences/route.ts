@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
-import { getNotificationTypes, updateNotificationPreferences } from '@/lib/projects/notifications'
+import { getNotificationTypes, updateNotificationPreferences, readNotificationPreferences, NOTIFICATION_PREF_SELECT } from '@/lib/projects/notifications'
 
 // GET - Get user's notification preferences for a project
 export async function GET(
@@ -26,9 +26,7 @@ export async function GET(
           userId: session.user.id,
         },
       },
-      select: {
-        notificationPreferences: true,
-      },
+      select: NOTIFICATION_PREF_SELECT,
     })
 
     if (!membership) {
@@ -42,18 +40,18 @@ export async function GET(
     const availableTypes = getNotificationTypes()
 
     // Merge with user's preferences
-    const userPrefs = membership.notificationPreferences as Record<string, boolean> | null
+    const userPrefs = readNotificationPreferences(membership)
 
     const preferences = availableTypes.map((type: typeof availableTypes[number]) => ({
       ...type,
-      enabled: userPrefs?.[type.type.toLowerCase()] ?? type.defaultEnabled,
+      enabled: userPrefs[type.type.toLowerCase()] ?? type.defaultEnabled,
     }))
 
     return NextResponse.json({
       success: true,
       data: {
         preferences,
-        rawPreferences: userPrefs || {},
+        rawPreferences: userPrefs,
       },
     })
   } catch (error) {
@@ -80,8 +78,8 @@ export async function PUT(
     }
 
     const { projectId } = await params
-    const body = await request.json()
-    const { preferences } = body
+    const body = await request.json().catch(() => ({}))
+    const { preferences } = body ?? {}
 
     if (!preferences || typeof preferences !== 'object') {
       return NextResponse.json(
@@ -98,8 +96,8 @@ export async function PUT(
 
     if (!success) {
       return NextResponse.json(
-        { success: false, error: 'Failed to update preferences' },
-        { status: 500 }
+        { success: false, error: 'Not a member of this project' },
+        { status: 403 }
       )
     }
 
@@ -131,8 +129,8 @@ export async function POST(
     }
 
     const { projectId } = await params
-    const body = await request.json()
-    const { enableAll } = body
+    const body = await request.json().catch(() => ({}))
+    const enableAll = body?.enableAll === true
 
     const availableTypes = getNotificationTypes()
 
@@ -150,8 +148,8 @@ export async function POST(
 
     if (!success) {
       return NextResponse.json(
-        { success: false, error: 'Failed to update preferences' },
-        { status: 500 }
+        { success: false, error: 'Not a member of this project' },
+        { status: 403 }
       )
     }
 

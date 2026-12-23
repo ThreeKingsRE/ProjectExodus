@@ -83,3 +83,20 @@ test('instagram-style: hashtags from the caption become tags; pins and crew tags
   assert.deepEqual(r.data.people, ['cuid_abc123'])
   assert.equal(parsePostInput({ story: 'x', pinned: 'yes' }).data.pinned, false)
 })
+
+test('editing a post keeps every field the request leaves out (PATCH, not replace)', () => {
+  const { mergePostEdit } = c.default || c
+  const saved = { title: 'Deck', story: 'Built a deck', trades: ['carpentry'], role: 'Lead', startedOn: '2026-03-01', endedOn: null, place: 'Rochester, NY', materials: 'Cedar', photos: [{ url: IMG, takenAt: null, label: null }], visibility: 'PUBLIC', pinned: true, people: ['user_abc12'] }
+  const merged = mergePostEdit(saved, { title: 'New deck', story: 'Rebuilt it', place: 'Buffalo' })
+  assert.equal(merged.title, 'New deck')
+  assert.equal(merged.place, 'Buffalo')
+  assert.deepEqual(merged.trades, ['carpentry'])
+  assert.deepEqual(merged.photos, saved.photos)
+  assert.equal(merged.pinned, true)
+  assert.deepEqual(merged.people, ['user_abc12'])
+  const parsed = parsePostInput(merged)
+  assert.ok(parsed.ok)
+  assert.ok(parsed.data.trades.includes('carpentry'))
+  // A field sent as empty is a deliberate clear
+  assert.deepEqual(mergePostEdit(saved, { trades: [] }).trades, [])
+})

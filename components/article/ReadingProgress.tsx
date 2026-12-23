@@ -1,9 +1,13 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { useSession } from 'next-auth/react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils/cn'
 import { CheckCircle2, Clock, BookOpen } from 'lucide-react'
+
+// How often progress is saved while someone reads (plus once when they leave or hide the tab)
+const SAVE_EVERY_MS = 30_000
 
 interface ReadingProgressProps {
   articleSlug: string
@@ -16,6 +20,11 @@ export function ReadingProgress({ articleSlug, estimatedReadTime, className }: R
   const [timeSpent, setTimeSpent] = useState(0)
   const [isCompleted, setIsCompleted] = useState(false)
   const [showCompletion, setShowCompletion] = useState(false)
+  const { status } = useSession()
+  const scrollRef = useRef(0)
+  const timeRef = useRef(0)
+  // What the server already has: time and scroll at the last save, and whether completion was sent
+  const savedRef = useRef({ scroll: 0, time: 0, completed: false })
 
   // Track scroll progress
   useEffect(() => {
@@ -23,7 +32,7 @@ export function ReadingProgress({ articleSlug, estimatedReadTime, className }: R
       const windowHeight = window.innerHeight
       const documentHeight = document.documentElement.scrollHeight - windowHeight
       const scrolled = window.scrollY
-      const progress = Math.min(100, (scrolled / documentHeight) * 100)
+      const progress = documentHeight > 0 ? Math.min(100, (scrolled / documentHeight) * 100) : 0
       setScrollProgress(progress)
     }
 
@@ -33,37 +42,88 @@ export function ReadingProgress({ articleSlug, estimatedReadTime, className }: R
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Track time spent
+  // Track time spent (only while the tab is visible, so a background tab doesn't count as reading)
   useEffect(() => {
     const interval = setInterval(() => {
-      setTimeSpent((prev) => prev + 1)
+      if (document.visibilityState !== 'visible') return
+      timeRef.current += 1
+      setTimeSpent(timeRef.current)
     }, 1000)
 
     return () => clearInterval(interval)
   }, [])
 
-  // Save progress to API (debounced)
+  // Keep the latest scroll position in a ref so the save timer doesn't restart on every change
   useEffect(() => {
-    const timeout = setTimeout(async () => {
-      if (scrollProgress > 5) { // Only save if user has scrolled a bit
-        try {
-          await fetch(`/api/articles/${articleSlug}/progress`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              scrollProgress,
-              timeSpent,
-              completed: scrollProgress >= 90
-            })
-          })
-        } catch (error) {
-          console.error('Error saving progress:', error)
-        }
-      }
-    }, 2000) // Debounce 2 seconds
+    scrollRef.current = scrollProgress
+  }, [scrollProgress])
 
-    return () => clearTimeout(timeout)
-  }, [scrollProgress, timeSpent, articleSlug])
+  // Save progress: every 30 seconds while reading, and when the reader leaves or hides the tab.
+  // Only for signed-in readers (the API needs an account), and only when something changed.
+  useEffect(() => {
+    if (status !== 'authenticated') return
+    const url = `/api/articles/${encodeURIComponent(articleSlug)}/progress`
+
+    const pending = () => {
+      const scroll = scrollRef.current
+      if (scroll <= 5) return null // Only save once the reader has scrolled a bit
+      const delta = timeRef.current - savedRef.current.time
+      const completed = scroll >= 90
+      const changed =
+        Math.abs(scroll - savedRef.current.scroll) >= 2 ||
+        delta >= 15 ||
+        (completed && !savedRef.current.completed)
+      if (!changed) return null
+      // timeSpent is the time since the last save; the API adds it to the total
+      return { scrollProgress: Math.round(scroll * 10) / 10, timeSpent: delta, completed }
+    }
+    const markSaved = (body: { scrollProgress: number; timeSpent: number; completed: boolean }) => {
+      savedRef.current = {
+        scroll: body.scrollProgress,
+        time: savedRef.current.time + body.timeSpent,
+        completed: savedRef.current.completed || body.completed,
+      }
+    }
+
+    const save = async () => {
+      const body = pending()
+      if (!body) return
+      markSaved(body)
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          keepalive: true,
+        })
+      } catch (error) {
+        console.error('Error saving progress:', error)
+      }
+    }
+    // Leaving or hiding the page: sendBeacon survives the page closing
+    const flush = () => {
+      const body = pending()
+      if (!body) return
+      markSaved(body)
+      const blob = new Blob([JSON.stringify(body)], { type: 'application/json' })
+      if (!navigator.sendBeacon?.(url, blob)) {
+        fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {})
+      }
+    }
+    const onVisibility = () => { if (document.visibilityState === 'hidden') flush() }
+
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') void save()
+    }, SAVE_EVERY_MS)
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', flush)
+      flush() // leaving the article within the app (client-side navigation)
+    }
+  }, [status, articleSlug])
 
   // Mark as completed when progress >= 90%
   useEffect(() => {

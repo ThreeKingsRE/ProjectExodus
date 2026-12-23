@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
-import { pusherServer } from '@/lib/pusher'
+import { triggerSafely } from '@/lib/pusher'
 
 const editMessageSchema = z.object({
   content: z
@@ -75,8 +75,8 @@ export async function PATCH(
       },
     })
 
-    // Notify the recipient via Pusher
-    await pusherServer.trigger(
+    // Notify the recipient via Pusher (the change is saved; this never fails the request)
+    await triggerSafely(
       `private-chat-${message.receiverId}`,
       'message-edited',
       { message: updatedMessage }
@@ -139,8 +139,8 @@ export async function DELETE(
       },
     })
 
-    // Notify the recipient via Pusher
-    await pusherServer.trigger(
+    // Notify the recipient via Pusher (the change is saved; this never fails the request)
+    await triggerSafely(
       `private-chat-${message.receiverId}`,
       'message-deleted',
       { messageId }

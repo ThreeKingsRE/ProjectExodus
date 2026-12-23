@@ -138,34 +138,41 @@ export async function POST(
       },
     })
 
-    // Award contribution points
-    const membership = await prisma.projectMember.findUnique({
-      where: {
-        projectId_userId: {
-          projectId,
-          userId: session.user.id,
-        },
-      },
-    })
+    // Award contribution points. The reply is already saved, so a failure here is logged
+    // and the request still succeeds (a retry would post a duplicate).
+    if (isCollaborator(gate.access)) {
+      try {
+        const membership = await prisma.projectMember.findUnique({
+          where: {
+            projectId_userId: {
+              projectId,
+              userId: session.user.id,
+            },
+          },
+          select: { id: true },
+        })
 
-    if (membership && isCollaborator(gate.access)) {
-      await prisma.projectContribution.create({
-        data: {
-          projectId,
-          userId: session.user.id,
-          type: 'REPLY',
-          description: 'Replied to discussion',
-          points: 2,
-          referenceId: reply.id,
-        },
-      })
+        if (membership) {
+          await prisma.projectContribution.create({
+            data: {
+              projectId,
+              userId: session.user.id,
+              type: 'DISCUSSION_REPLY',
+              points: 2,
+              referenceId: reply.id,
+            },
+          })
 
-      await prisma.projectMember.update({
-        where: { id: membership.id },
-        data: {
-          contributionScore: { increment: 2 },
-        },
-      })
+          await prisma.projectMember.update({
+            where: { id: membership.id },
+            data: {
+              contributionScore: { increment: 2 },
+            },
+          })
+        }
+      } catch (contributionError) {
+        console.error('Could not record the reply contribution:', contributionError)
+      }
     }
 
     return NextResponse.json({
@@ -341,7 +348,7 @@ export async function DELETE(
         where: { discussionId },
       }),
       prisma.projectContribution.deleteMany({
-        where: { referenceId: discussionId, type: 'DISCUSSION' },
+        where: { projectId, referenceId: discussionId, type: 'DISCUSSION_STARTED' },
       }),
       prisma.projectDiscussion.delete({
         where: { id: discussionId },

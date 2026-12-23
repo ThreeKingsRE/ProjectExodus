@@ -15,6 +15,7 @@ import { Involvement } from '@/components/projects/involvement/Involvement'
 import { StandingChip } from '@/components/projects/involvement/StandingChip'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
+import { InitiativeEmailPanel } from '@/components/projects/people/EmailChoices'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
 import ProjectSage from '@/components/projects/ai/ProjectSage'
 import {
@@ -1885,7 +1886,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-theme-muted">Notification settings coming soon...</p>
+                        <p className="text-sm text-theme-muted">
+                          Choose which emails you get from this initiative. All your initiatives are also in{' '}
+                          <Link href="/settings" prefetch={false} className="underline">Settings</Link>.
+                        </p>
+                        <InitiativeEmailPanel projectId={project.id} />
                       </CardContent>
                     </Card>
 

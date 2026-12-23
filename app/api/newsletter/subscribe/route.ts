@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
+import { isUniqueViolation } from '@/lib/db/errors'
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const { email, source } = body
+    const body = await request.json().catch(() => null)
+    const email = typeof body?.email === 'string' ? body.email.trim() : ''
+    const source = typeof body?.source === 'string' ? body.source.slice(0, 50) : undefined
 
-    if (!email) {
+    if (!email || email.length > 254) {
       return NextResponse.json(
         { success: false, error: 'Email is required' },
         { status: 400 }
@@ -43,14 +45,18 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    // Create new subscription
-    await prisma.newsletterSubscription.create({
-      data: {
-        email,
-        source: source || 'footer',
-        status: 'ACTIVE',
-      },
-    })
+    // Create new subscription. A parallel second submit may have created it first: same answer.
+    try {
+      await prisma.newsletterSubscription.create({
+        data: {
+          email,
+          source: source || 'footer',
+          status: 'ACTIVE',
+        },
+      })
+    } catch (createError) {
+      if (!isUniqueViolation(createError)) throw createError
+    }
 
     return NextResponse.json({
       success: true,

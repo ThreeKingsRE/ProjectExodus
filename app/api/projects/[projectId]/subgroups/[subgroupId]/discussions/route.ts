@@ -238,7 +238,6 @@ export async function PUT(
       where: {
         subgroupId,
         userId: session.user.id,
-        isLeader: true,
       },
     })
 
@@ -333,7 +332,6 @@ export async function DELETE(
       where: {
         subgroupId,
         userId: session.user.id,
-        isLeader: true,
       },
     })
 

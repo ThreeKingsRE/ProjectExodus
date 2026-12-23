@@ -6,8 +6,11 @@ import { escapeHtml } from '@/lib/article/contentSecurity'
 
 /**
  * Contact form. Sends the message to the site's admins by email (CONTACT_EMAIL
- * if set, otherwise every ADMIN / SUPER_ADMIN account). Nothing is stored.
+ * if set, otherwise every ADMIN / SUPER_ADMIN account). Nothing is stored (the schema has no
+ * table for contact messages), so when email can't go out the visitor is told plainly that the
+ * message was not sent; the form keeps their text so they can try again.
  */
+const NOT_SENT = 'Your message was not sent, and it is not saved anywhere. Your text is still in the form, so please try again in a little while.'
 const LIMITS = { name: 120, email: 254, subject: 200, message: 5000 }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -59,7 +62,7 @@ export async function POST(request: NextRequest) {
     const to = await recipients()
     if (!to.length) {
       console.error('[contact] no recipient: set CONTACT_EMAIL or give an account the ADMIN role')
-      return NextResponse.json({ success: false, error: 'Messages can’t be sent right now. Please try again later.' }, { status: 503 })
+      return NextResponse.json({ success: false, error: NOT_SENT, notSent: true }, { status: 503 })
     }
 
     const text = `New message from the Projxodus contact form\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}\n`
@@ -71,11 +74,12 @@ export async function POST(request: NextRequest) {
       to.map((addr) => sendEmail({ to: addr, subject: `[Contact] ${subject}`, html, text }))
     )
     if (!results.some((r) => r.sent)) {
-      return NextResponse.json({ success: false, error: 'Messages can’t be sent right now. Please try again later.' }, { status: 503 })
+      console.error('[contact] email provider did not send the message')
+      return NextResponse.json({ success: false, error: NOT_SENT, notSent: true }, { status: 503 })
     }
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('[contact] failed:', err)
-    return NextResponse.json({ success: false, error: 'Something went wrong. Please try again.' }, { status: 500 })
+    return NextResponse.json({ success: false, error: NOT_SENT, notSent: true }, { status: 500 })
   }
 }

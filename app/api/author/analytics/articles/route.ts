@@ -34,10 +34,10 @@ type CompletedReadsGroup = {
 type ReviewRatingsGroup = {
   articleId: string
   _avg: {
+    rating: number | null
     clarity: number | null
     accuracy: number | null
-    depth: number | null
-    originality: number | null
+    relevance: number | null
   }
 }
 
@@ -54,15 +54,16 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url)
     const sortBy = searchParams.get('sortBy') || 'views' // views, reads, reviews, date
-    const sortOrder = searchParams.get('sortOrder') || 'desc'
+    const sortOrder = searchParams.get('sortOrder') === 'asc' ? 'asc' : 'desc'
     const status = searchParams.get('status') // PUBLISHED, DRAFT, all
-    const limit = Math.min(parseInt(searchParams.get('limit') || '20'), 50)
-    const offset = parseInt(searchParams.get('offset') || '0')
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20') || 20, 1), 50)
+    const offset = Math.max(parseInt(searchParams.get('offset') || '0') || 0, 0)
 
     // Build where clause
     const whereClause: any = { authorId: session.user.id }
     if (status && status !== 'all') {
-      whereClause.status = status
+      // Unknown values would make Prisma throw; ignore them instead
+      if (['DRAFT', 'PUBLISHED', 'ARCHIVED'].includes(status)) whereClause.status = status
     }
 
     // Build order by
@@ -87,8 +88,17 @@ export async function GET(request: NextRequest) {
       orderBy,
       take: limit,
       skip: offset,
-      include: {
-        category: true,
+      // Only the columns used below (not the article body)
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        status: true,
+        publishedAt: true,
+        coverImage: true,
+        views: true,
+        readTime: true,
+        category: { select: { id: true, name: true, slug: true } },
         _count: {
           select: {
             comments: true,
@@ -119,26 +129,26 @@ export async function GET(request: NextRequest) {
     })
 
     // Get peer review ratings
-    const reviewRatings = await prisma.peerReview.groupBy({
+    // Peer review ratings (top-level reviews only; replies carry no rating)
+    const reviewRatings = await prisma.articlePeerReview.groupBy({
       by: ['articleId'],
-      where: { articleId: { in: articleIds } },
+      where: { articleId: { in: articleIds }, parentId: null },
       _avg: {
+        rating: true,
         clarity: true,
         accuracy: true,
-        depth: true,
-        originality: true
+        relevance: true
       }
     })
 
     // Map stats to articles
     const statsMap = new Map<string, ReadingStatsGroup>(readingStats.map((s: ReadingStatsGroup) => [s.articleId, s]))
     const completedMap = new Map<string, number>(completedReads.map((s: CompletedReadsGroup) => [s.articleId, s._count.id]))
-    const ratingsMap = new Map<string, { clarity: number | null; accuracy: number | null; depth: number | null; originality: number | null; overall: number }>(reviewRatings.map((r: ReviewRatingsGroup) => [r.articleId, {
+    const ratingsMap = new Map<string, { clarity: number | null; accuracy: number | null; relevance: number | null; overall: number | null }>(reviewRatings.map((r: ReviewRatingsGroup) => [r.articleId, {
       clarity: r._avg.clarity,
       accuracy: r._avg.accuracy,
-      depth: r._avg.depth,
-      originality: r._avg.originality,
-      overall: ((r._avg.clarity || 0) + (r._avg.accuracy || 0) + (r._avg.depth || 0) + (r._avg.originality || 0)) / 4
+      relevance: r._avg.relevance,
+      overall: r._avg.rating
     }]))
 
     const articlesWithStats = articles.map((article: ArticleWithRelations) => {

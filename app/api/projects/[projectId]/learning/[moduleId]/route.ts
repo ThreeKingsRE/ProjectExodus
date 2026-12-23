@@ -18,14 +18,6 @@ export async function GET(
     const learningModule = await prisma.projectLearningModule.findUnique({
       where: { id: moduleId },
       include: {
-        creator: {
-          select: {
-            id: true,
-            name: true,
-
-            image: true,
-          },
-        },
         _count: {
           select: {
             progress: true,
@@ -41,10 +33,10 @@ export async function GET(
       )
     }
 
-    // Get user's progress if logged in
+    // Get user's progress if logged in (read only; progress is saved by PUT)
     let userProgress = null
     if (session?.user?.id) {
-      userProgress = await prisma.projectLearningProgress.findUnique({
+      userProgress = await prisma.projectModuleProgress.findUnique({
         where: {
           moduleId_userId: {
             moduleId,
@@ -52,17 +44,6 @@ export async function GET(
           },
         },
       })
-
-      // If no progress exists, create it (started)
-      if (!userProgress) {
-        userProgress = await prisma.projectLearningProgress.create({
-          data: {
-            moduleId,
-            userId: session.user.id,
-            progress: 0,
-          },
-        })
-      }
     }
 
     return NextResponse.json({
@@ -114,7 +95,9 @@ export async function PUT(
 
     // Update progress
     if (action === 'updateProgress') {
-      const existingProgress = await prisma.projectLearningProgress.findUnique({
+      const pct = Math.min(Math.max(Math.round(Number(progress) || 0), 0), 100)
+      const done = pct >= 100
+      const existingProgress = await prisma.projectModuleProgress.findUnique({
         where: {
           moduleId_userId: {
             moduleId,
@@ -123,7 +106,7 @@ export async function PUT(
         },
       })
 
-      const updatedProgress = await prisma.projectLearningProgress.upsert({
+      const updatedProgress = await prisma.projectModuleProgress.upsert({
         where: {
           moduleId_userId: {
             moduleId,
@@ -131,19 +114,22 @@ export async function PUT(
           },
         },
         update: {
-          progress: progress || 0,
-          completedAt: progress >= 100 ? new Date() : null,
+          progress: pct,
+          status: done ? 'COMPLETED' : 'IN_PROGRESS',
+          completedAt: done ? (existingProgress?.completedAt ?? new Date()) : null,
         },
         create: {
           moduleId,
           userId: session.user.id,
-          progress: progress || 0,
-          completedAt: progress >= 100 ? new Date() : null,
+          progress: pct,
+          status: done ? 'COMPLETED' : 'IN_PROGRESS',
+          startedAt: new Date(),
+          completedAt: done ? new Date() : null,
         },
       })
 
       // If just completed (wasn't completed before)
-      if (progress >= 100 && (!existingProgress || !existingProgress.completedAt)) {
+      if (done && (!existingProgress || !existingProgress.completedAt)) {
         // Award contribution points
         const membership = await prisma.projectMember.findUnique({
           where: {
@@ -155,26 +141,30 @@ export async function PUT(
         })
 
         if (membership) {
-          await prisma.projectContribution.create({
-            data: {
-              projectId,
-              userId: session.user.id,
-              type: 'LEARNING',
-              description: `Completed module: ${learningModule.title}`,
-              points: 10,
-              referenceId: moduleId,
-            },
-          })
+          // Points and badges are extras: the saved progress stands even if they fail
+          try {
+            await prisma.projectContribution.create({
+              data: {
+                projectId,
+                userId: session.user.id,
+                type: 'MODULE_COMPLETED',
+                points: 10,
+                referenceId: moduleId,
+              },
+            })
 
-          await prisma.projectMember.update({
-            where: { id: membership.id },
-            data: {
-              contributionScore: { increment: 10 },
-            },
-          })
+            await prisma.projectMember.update({
+              where: { id: membership.id },
+              data: {
+                contributionScore: { increment: 10 },
+              },
+            })
 
-          // Check for Scholar badge
-          await checkAndAwardBadges(projectId, session.user.id)
+            // Check for Scholar badge
+            await checkAndAwardBadges(projectId, session.user.id)
+          } catch (contributionError) {
+            console.error('Could not record the module contribution:', contributionError)
+          }
         }
       }
 
@@ -216,20 +206,10 @@ export async function PUT(
       data: {
         ...(title && { title: title.trim() }),
         ...(description !== undefined && { description: description?.trim() || null }),
-        ...(content !== undefined && { content: content?.trim() || null }),
+        ...(content !== undefined && { textContent: content?.trim() || null }),
         ...(videoUrl !== undefined && { videoUrl: videoUrl?.trim() || null }),
         ...(estimatedMinutes !== undefined && { estimatedMinutes }),
         ...(order !== undefined && { order }),
-      },
-      include: {
-        creator: {
-          select: {
-            id: true,
-            name: true,
-            
-            image: true,
-          },
-        },
       },
     })
 
@@ -291,16 +271,14 @@ export async function DELETE(
       )
     }
 
-    // Delete progress and module
+    // Delete the module (its progress rows go with it: onDelete Cascade) and its contributions.
+    // Scoped to this initiative so a module id from another initiative is left alone.
     await prisma.$transaction([
-      prisma.projectLearningProgress.deleteMany({
-        where: { moduleId },
-      }),
       prisma.projectContribution.deleteMany({
-        where: { referenceId: moduleId, type: 'LEARNING' },
+        where: { projectId, referenceId: moduleId, type: 'MODULE_COMPLETED' },
       }),
-      prisma.projectLearningModule.delete({
-        where: { id: moduleId },
+      prisma.projectLearningModule.deleteMany({
+        where: { id: moduleId, projectId },
       }),
     ])
 

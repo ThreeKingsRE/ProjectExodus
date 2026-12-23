@@ -16,8 +16,8 @@ export async function POST(request: Request) {
       )
     }
 
-    const body = await request.json()
-    const { postId } = body
+    const body = await request.json().catch(() => null)
+    const postId = body?.postId
 
     if (typeof postId !== 'string' || !postId) {
       return NextResponse.json(
@@ -42,8 +42,8 @@ export async function POST(request: Request) {
     })
 
     if (existingLike) {
-      // Unlike
-      await prisma.socialLike.delete({
+      // Unlike (deleteMany: a parallel tap that removed it first is fine)
+      await prisma.socialLike.deleteMany({
         where: { id: existingLike.id }
       })
       await publicPostChanged(postId)
@@ -54,12 +54,13 @@ export async function POST(request: Request) {
         message: 'Post unliked'
       })
     } else {
-      // Like
-      await prisma.socialLike.create({
-        data: {
+      // Like (skipDuplicates: a parallel tap that liked it first is fine)
+      await prisma.socialLike.createMany({
+        data: [{
           postId,
           userId: session.user.id
-        }
+        }],
+        skipDuplicates: true
       })
       await publicPostChanged(postId)
 
