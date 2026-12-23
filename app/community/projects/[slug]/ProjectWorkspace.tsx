@@ -87,9 +87,18 @@ import { TeamInvitesPanel } from '@/components/projects/team/TeamInvitesPanel'
 import { ProjectShared } from '@/components/projects/team/ProjectShared'
 import { ProjectUpdates } from '@/components/projects/updates/ProjectUpdates'
 import { FILE_SECTIONS, SECTION_INFO, type FileSection } from '@/lib/projects/files'
+import { WorkspaceHeader, type MenuItem } from '@/components/projects/home/WorkspaceHeader'
+import { HomeDashboard } from '@/components/projects/home/HomeDashboard'
+import { SettingsPage } from '@/components/projects/home/SettingsPage'
+import { AboutPage } from '@/components/projects/home/AboutPage'
+import { scrollToAnchor } from '@/components/projects/home/scroll-to-anchor'
+import { goHref, messageTime, wasEdited, type Go, type HomeData } from '@/lib/projects/home'
+import { firstPage, isAboutAnchor, type WorkspaceRole } from '@/lib/projects/workspace-nav'
 import { VENTURE_TYPES, VENTURE_TYPE_LABEL, ventureTypeLabel } from '@/lib/projects/ventureType'
 
-type TabType = 'overview' | 'updates' | 'shared' | 'workspace' | 'timeline' | 'surveys' | 'learning' | 'research' | 'discussions' | 'members' | 'documents' | 'settings'
+type TabType = 'home' | 'overview' | 'updates' | 'shared' | 'workspace' | 'timeline' | 'surveys' | 'learning' | 'research' | 'discussions' | 'members' | 'documents' | 'settings'
+
+const STATUS_WORD: Record<string, string> = { ACTIVE: 'Active', PLANNING: 'Planning', COMPLETED: 'Completed' }
 
 interface LearningModule {
   id: string
@@ -151,23 +160,32 @@ interface MemberWithBadges {
   recognitions: Array<{ badge: string }>
 }
 
-export default function ProjectPage({ params, publicPreviews = [] }: { params: Promise<{ slug: string }>; publicPreviews?: PreviewItem[] }) {
+export default function ProjectPage({ params, publicPreviews = [], newWorkspace = false, initialProject = null, initialHome = null }: {
+  params: Promise<{ slug: string }>
+  publicPreviews?: PreviewItem[]
+  /** The dashboard, grouped tabs and compact header (lib/projects/workspace-release.ts decides). */
+  newWorkspace?: boolean
+  /** Read with the page itself, so opening it needs no further requests. */
+  initialProject?: any
+  initialHome?: HomeData | null
+}) {
   const { slug } = use(params)
   const { data: session } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
   // A notice about a comment links straight to its file or timeline item (?tab=shared&item=...)
   const focusItemId = searchParams.get('item') ?? undefined
-  const [project, setProject] = useState<any>(null)
+  const [project, setProject] = useState<any>(initialProject)
   const [messages, setMessages] = useState<any[]>([])
   const [newMessage, setNewMessage] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(!initialProject)
   const [isSending, setIsSending] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const [hasInteractedWithChat, setHasInteractedWithChat] = useState(false)
 
   // Tab state
-  const [activeTab, setActiveTab] = useState<TabType>('overview')
+  const [activeTab, setActiveTab] = useState<TabType>(() => (newWorkspace ? firstPage(searchParams.get('tab'), initialHome || (initialProject && (initialProject.viewerRole || initialProject.viewerIsCreator)) ? 'team' : 'visitor') : 'overview'))
+  const [home, setHome] = useState<HomeData | null>(initialHome)
   const [workspaceSection, setWorkspaceSection] = useState<FileSection | 'ALL'>('ALL')
 
   // New feature states
@@ -215,7 +233,18 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   // Tabs: keep the chosen tab visible in the scrolling row, and on phones bring
   // the tab's content up (the header can be taller than the screen)
   const tabBarRef = useRef<HTMLElement>(null)
+  // The new workspace: every page has its own address, so Back, new tabs and copied links all work.
+  // The address changes in place, without asking the server for the page again.
+  const go = useCallback((to: Go) => {
+    window.history.pushState(null, '', window.location.pathname + goHref(to))
+    setActiveTab(to.page)
+    if (to.section && FILE_SECTIONS.includes(to.section as FileSection)) setWorkspaceSection(to.section as FileSection)
+    else if (to.page === 'workspace') setWorkspaceSection('ALL')
+    if (to.anchor) scrollToAnchor(to.anchor)
+    else window.scrollTo({ top: 0 })
+  }, [])
   const selectTab = (id: TabType) => {
+    if (newWorkspace) { go({ page: id }); return }
     setActiveTab(id)
     const bar = tabBarRef.current
     if (!bar) return
@@ -251,10 +280,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   }, [slug])
 
   // The viewer's standing: collaborators (team) vs followers
-  const viewerIsTeam = !!project && (project.creatorId === session?.user?.id || (!!project.viewerRole && project.viewerRole !== 'VIEWER'))
+  const viewerIsTeam = !!project && (project.viewerIsCreator || project.creatorId === session?.user?.id || (!!project.viewerRole && project.viewerRole !== 'VIEWER'))
   const viewerFollows = !!project && !viewerIsTeam && project.viewerRole === 'VIEWER'
   // Discussion channels: PUBLIC (followers + team) and TEAM (collaborators only)
-  const [chatChannel, setChatChannel] = useState<'PUBLIC' | 'TEAM'>('PUBLIC')
+  const [chatChannel, setChatChannel] = useState<'PUBLIC' | 'TEAM'>(viewerIsTeam ? 'TEAM' : 'PUBLIC')
   const chatChannelChosen = useRef(false)
   useEffect(() => {
     if (viewerIsTeam && !chatChannelChosen.current) {
@@ -263,12 +292,15 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
     }
   }, [viewerIsTeam])
 
+  // Only the newest request may fill the chat, so a slow answer for one channel can't show up in the other
+  const messagesAsked = useRef(0)
   const fetchMessages = useCallback(async () => {
     if (!project?.id) return
+    const asked = ++messagesAsked.current
     try {
       const res = await fetch(`/api/projects/${project.id}/messages?channel=${chatChannel}`)
       const data = await res.json()
-      if (data.success) {
+      if (data.success && asked === messagesAsked.current) {
         setMessages(data.data)
       }
     } catch (error) {
@@ -408,23 +440,53 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   }, [project?.id, slug, router, fetchDocuments])
 
   useEffect(() => {
-    fetchProject()
-  }, [fetchProject])
+    if (!initialProject) fetchProject()
+  }, [fetchProject, initialProject])
+
+  // The new workspace opens on the dashboard, or on whatever the link asked for.
+  const viewerRole: WorkspaceRole = viewerIsTeam ? 'team' : viewerFollows ? 'follower' : 'visitor'
+  const projectId: string | undefined = project?.id
+  useEffect(() => {
+    if (!newWorkspace || !projectId) return
+    const tab = searchParams.get('tab')
+    // Emails and notices link to a heading on the story page (#decisions).
+    const anchor = window.location.hash.slice(1)
+    if (anchor && (!tab || tab === 'overview') && isAboutAnchor(anchor)) { setActiveTab('overview'); scrollToAnchor(anchor) }
+    else setActiveTab(firstPage(tab, viewerRole))
+  }, [newWorkspace, projectId, searchParams, viewerRole])
+
+  // The dashboard comes with the page. It loads again only when someone returns to it after a while.
+  const homeAt = home?.loadedAt
+  useEffect(() => {
+    if (!newWorkspace || !projectId || activeTab !== 'home' || viewerRole === 'visitor') return
+    let gone = false
+    const refresh = async (olderThan: number) => {
+      if (document.hidden || (homeAt && Date.now() - new Date(homeAt).getTime() < olderThan)) return
+      const res = await fetch(`/api/projects/${projectId}/home`).then(r => r.json()).catch(() => null)
+      if (res?.success && !gone) setHome(res.data)
+    }
+    void refresh(60000)
+    const back = () => { void refresh(300000) }
+    document.addEventListener('visibilitychange', back)
+    return () => { gone = true; document.removeEventListener('visibilitychange', back) }
+  }, [newWorkspace, projectId, activeTab, viewerRole, homeAt])
 
   useEffect(() => {
     const rawTab = searchParams.get('tab')
     // Old links to the mind map tab now open the workspace.
     const tab = rawTab === 'mindmaps' ? 'workspace' : rawTab
-    if (tab && ['overview', 'updates', 'shared', 'workspace', 'timeline', 'surveys', 'learning', 'research', 'discussions', 'members', 'documents', 'settings'].includes(tab)) {
+    if (!newWorkspace && tab && ['overview', 'updates', 'shared', 'workspace', 'timeline', 'surveys', 'learning', 'research', 'discussions', 'members', 'documents', 'settings'].includes(tab)) {
       setActiveTab(tab as TabType)
     }
     const section = searchParams.get('section')?.toUpperCase()
     if (section && FILE_SECTIONS.includes(section as FileSection)) setWorkspaceSection(section as FileSection)
-  }, [searchParams])
+  }, [searchParams, newWorkspace])
 
   // Replace polling with Pusher real-time updates
+  // The new workspace only loads the chat, and only stays connected to it, while it is open.
+  const chatOpen = !newWorkspace || activeTab === 'discussions'
   useEffect(() => {
-    if (!project?.id || !(viewerIsTeam || viewerFollows)) return
+    if (!project?.id || !(viewerIsTeam || viewerFollows) || !chatOpen) return
 
     // Initial fetch
     setMessages([])
@@ -458,7 +520,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       channel.unbind_all()
       channel.unsubscribe()
     }
-  }, [project?.id, fetchMessages, viewerIsTeam, viewerFollows, chatChannel])
+  }, [project?.id, fetchMessages, viewerIsTeam, viewerFollows, chatChannel, chatOpen])
 
   // Load tab-specific data
   useEffect(() => {
@@ -478,12 +540,12 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       fetchSubgroups()
     } else if (activeTab === 'documents') {
       fetchDocuments()
-    } else if (activeTab === 'overview') {
+    } else if (activeTab === 'overview' && !newWorkspace) {
       // Load summary data for overview
       fetchSubgroups()
       fetchLearningModules()
     }
-  }, [activeTab, project?.id, viewerIsTeam, fetchLearningModules, fetchResearchPosts, fetchSubgroups, fetchMembersWithBadges, fetchDocuments])
+  }, [activeTab, project?.id, viewerIsTeam, newWorkspace, fetchLearningModules, fetchResearchPosts, fetchSubgroups, fetchMembersWithBadges, fetchDocuments])
 
   useEffect(() => {
     // Only auto-scroll if user has interacted with the chat
@@ -649,14 +711,14 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       <div className="min-h-screen flex items-center justify-center">
         <Card className="border-4 border-theme-secondary">
           <CardContent className="p-6 sm:p-12 text-center">
-            <h2 className="text-3xl font-black mb-4 text-theme-muted">PROJECT NOT FOUND</h2>
+            <h2 className="text-3xl font-black mb-4 text-theme-muted">Project not found</h2>
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This project doesn't exist or has been removed.
             </p>
             <Link href="/community/projects">
               <Button className="font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO PROJECTS
+                Back to projects
               </Button>
             </Link>
           </CardContent>
@@ -672,8 +734,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
   }
 
   const colors = statusColors[project.status as keyof typeof statusColors] || statusColors.PLANNING
-  const isCreator = project.creatorId === session?.user?.id
-  const userMembership = project.members?.find((m: any) => m.userId === session?.user?.id)
+  const isCreator = !!project.viewerIsCreator || project.creatorId === session?.user?.id
+  // The members list holds only the first few people, so the viewer's own role comes separately
+  const userMembership = project.viewerRole ? { role: project.viewerRole } : null
   // Collaborators ("team") are invited or approved; followers can only view what's shared
   const isTeam = viewerIsTeam
   const isFollowing = viewerFollows
@@ -684,7 +747,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       return (
         <div className="inline-flex w-fit items-center gap-1 px-2 py-1 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--primary)] text-[var(--primary-foreground)] text-xs font-black">
           <Crown className="w-3 h-3" />
-          OWNER
+          Owner
         </div>
       )
     }
@@ -692,7 +755,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       return (
         <div className="inline-flex w-fit items-center gap-1 px-2 py-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_80%,var(--background))] text-[var(--primary-foreground)] text-xs font-black">
           <Shield className="w-3 h-3" />
-          ADMIN
+          Admin
         </div>
       )
     }
@@ -700,7 +763,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
       return (
         <div className="inline-flex w-fit items-center gap-1 px-2 py-1 rounded-full bg-[color-mix(in_srgb,var(--secondary)_60%,var(--background))] text-[var(--foreground)] text-xs font-black">
           <Shield className="w-3 h-3" />
-          MOD
+          Mod
         </div>
       )
     }
@@ -728,16 +791,31 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
   const riverknollSlides = slug === 'riverknoll-renewal' ? riverknollGallerySlides(coverImage) : []
 
+  const updateHome = (update: (now: HomeData) => HomeData) => setHome(now => (now ? update(now) : now))
+  const publicHref = slug === 'riverknoll-renewal' ? `/initiatives/${slug}` : `/initiatives/${encodeURIComponent(slug)}?preview=public`
+  const manageMenu: MenuItem[] = !isTeam ? [] : [
+    ...(isCreator ? [
+      { label: 'Edit details', hint: 'Name, story, links and who can see it', onSelect: startEditing },
+      { label: 'Edit mode', hint: 'Show or hide pencils and add buttons', checked: editMode, onSelect: () => setEditMode(!editMode) },
+    ] : []),
+    ...(project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true ? [{ label: 'Public page', hint: 'See what visitors see', href: publicHref }] : []),
+    { label: 'Ask Sage', hint: 'The AI assistant for this initiative', onSelect: () => setShowSage(true) },
+    ...(isCreator ? [{ label: 'Delete initiative', danger: true, onSelect: () => setShowDeleteModal(true) }] : []),
+  ]
+
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
+      {newWorkspace && !isEditing && <WorkspaceHeader name={project.name} cover={coverImage ?? null} role={viewerRole} page={activeTab} onGo={go} menu={manageMenu}
+        facts={[STATUS_WORD[project.status] ?? project.status, ventureTypeLabel(project.layoutConfig), isCreator ? 'You own this' : isTeam ? `You’re ${userMembership?.role === 'ADMIN' ? 'an admin' : userMembership?.role === 'MODERATOR' ? 'a moderator' : userMembership?.role === 'OWNER' ? 'an owner' : 'on the team'}` : null].filter((fact): fact is string => !!fact)}
+        side={!isTeam ? <ParticipationBar projectId={project.id} projectName={project.name} isCreator={isCreator} isTeam={isTeam} isFollowing={isFollowing} onChanged={() => { setHome(null); fetchProject() }} /> : undefined} />}
       {/* Header */}
-      <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
+      {(!newWorkspace || isEditing) && <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-2 sm:mb-4">
+          <div className={newWorkspace ? 'hidden' : 'mb-2 sm:mb-4'}>
             <BackButton label="Back to Projects" fallbackUrl="/community/projects" className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
           </div>
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 sm:gap-6 lg:gap-8">
+            <div className={newWorkspace ? '' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 sm:gap-6 lg:gap-8'}>
               {/* Project Info */}
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 sm:gap-3 mb-2 sm:mb-3 flex-wrap">
@@ -747,9 +825,9 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       onChange={(e) => setEditedStatus(e.target.value)}
                       className="px-4 py-2 rounded-full font-black text-sm uppercase bg-[var(--background)] border-2 border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-theme-primary"
                     >
-                      <option value="PLANNING">PLANNING</option>
-                      <option value="ACTIVE">ACTIVE</option>
-                      <option value="COMPLETED">COMPLETED</option>
+                      <option value="PLANNING">Planning</option>
+                      <option value="ACTIVE">Active</option>
+                      <option value="COMPLETED">Completed</option>
                     </select>
                   ) : (
                     <div className="px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-[var(--init-pill)] text-[var(--init-accink)] font-black text-[10px] sm:text-sm uppercase">
@@ -799,7 +877,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                         className="font-bold"
                       >
                         <X className="w-4 h-4 mr-1" />
-                        CANCEL
+                        Cancel
                       </Button>
                       <Button
                         size="sm"
@@ -808,7 +886,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                         className="font-bold"
                       >
                         <Save className="w-4 h-4 mr-1" />
-                        {isSaving ? 'SAVING...' : 'SAVE'}
+                        {isSaving ? 'Saving…' : 'Save'}
                       </Button>
                     </div>
                   )}
@@ -867,6 +945,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <label className="flex items-start gap-3"><input type="checkbox" checked={editedPublicView} disabled={project.visibility !== 'PUBLIC'} onChange={event => setEditedPublicView(event.target.checked)} className="mt-1 h-4 w-4" /><span><strong>Show the overview to everyone</strong><span className="block text-sm text-theme-muted">On by default: anyone with the link, account or not, can read your overview, story and updates and take your survey. Turn off to show it only to people who are signed in. Team tools always need you to sign in.</span></span></label>
                     <label htmlFor="edit-tagline" className="block font-bold">Tagline (optional)</label>
                     <input id="edit-tagline" type="text" value={editedTagline} onChange={event => setEditedTagline(event.target.value)} maxLength={200} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm" />
+                    {newWorkspace && <>
+                      <label htmlFor="edit-goal" className="block font-bold">Goal (optional)</label>
+                      <textarea id="edit-goal" value={editedGoal} onChange={event => setEditedGoal(event.target.value)} maxLength={2000} rows={3} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 focus:border-theme-primary focus:outline-none" />
+                    </>}
                     <label htmlFor="edit-mission" className="block font-bold">Initiative and invitation (optional)</label>
                     <textarea id="edit-mission" value={editedMission} onChange={event => setEditedMission(event.target.value)} maxLength={2000} rows={4} className="w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-6" />
                     <label htmlFor="edit-survey-url" className="block font-bold">Survey link (optional)</label>
@@ -910,12 +992,12 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                 {!isEditing && !!session?.user?.id && <div className="mb-3"><StandingChip projectId={project.id} /></div>}
                 {!isEditing && !isCreator && <div className="mb-5"><InitiativeParticipation projectId={project.id} role={userMembership?.role || (isCreator ? 'OWNER' : null)} /></div>}
 
-                {project.layoutConfig?.tagline && (
+                {!newWorkspace && project.layoutConfig?.tagline && (
                   <p className="mb-3 text-sm sm:text-base font-bold text-theme-primary">
                     {project.layoutConfig.tagline}
                   </p>
                 )}
-                {project.layoutConfig?.mission && (
+                {!newWorkspace && project.layoutConfig?.mission && (
                   <Card className="mb-3 sm:mb-5 border border-theme-primary/30 bg-[var(--card)]/70">
                     <CardContent className="p-3 sm:p-5">
                       <p className="mb-1 sm:mb-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-theme-primary">Initiative &amp; invitation</p>
@@ -924,7 +1006,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   </Card>
                 )}
 
-                <div className="flex flex-wrap gap-x-3 gap-y-1 sm:gap-4 text-[11px] sm:text-sm font-bold text-theme-muted [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-4 sm:[&_svg]:!h-4">
+                <div className={newWorkspace ? 'hidden' : 'flex flex-wrap gap-x-3 gap-y-1 sm:gap-4 text-[11px] sm:text-sm font-bold text-theme-muted [&_svg]:!w-3.5 [&_svg]:!h-3.5 sm:[&_svg]:!w-4 sm:[&_svg]:!h-4'}>
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4" />
                     <span>{project._count?.members || 0} {(project._count?.members || 0) === 1 ? 'member' : 'members'}</span>
@@ -951,7 +1033,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
               </div>
 
               {/* Cover image: it's what people recognize the initiative by */}
-              {coverImage && (
+              {!newWorkspace && coverImage && (
                 <figure className="min-w-0 lg:order-none lg:self-center">
                   {slug === 'riverknoll-renewal' ? (
                     <RiverknollCoverTrigger coverImage={coverImage} count={riverknollSlides.length} />
@@ -962,7 +1044,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
               )}
 
               {/* Quick Actions Card */}
-              <Card className="min-w-0 lg:col-span-2 border border-[var(--init-line)] bg-[var(--init-bg)] shadow-none h-fit">
+              {!newWorkspace && <Card className="min-w-0 lg:col-span-2 border border-[var(--init-line)] bg-[var(--init-bg)] shadow-none h-fit">
                 <CardContent className="p-2 sm:p-4">
                   <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 sm:gap-3 [&_button]:!h-8 [&_button]:!px-2 [&_button]:!py-0 [&_button]:!text-xs sm:[&_button]:!h-10 sm:[&_button]:!px-4 sm:[&_button]:!text-sm [&>*:only-child]:col-span-2">
                     {publicPreviews.filter(d => d.current).map(d => (
@@ -1009,14 +1091,14 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     )}
                   </div>
                 </CardContent>
-              </Card>
+              </Card>}
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Tab Navigation */}
-      <section ref={tabBarRef} className="initiative-scope border-b border-[var(--init-line)] sticky top-0 z-10" {...initiativeThemeProps(slug)}>
+      {!newWorkspace && <section ref={tabBarRef} className="initiative-scope border-b border-[var(--init-line)] sticky top-0 z-10" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-0 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto relative">
             <div role="tablist" aria-label="Initiative sections" className="flex gap-1 overflow-x-auto py-2 px-4 sm:px-0 scroll-px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -1051,15 +1133,19 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[var(--background)] to-transparent sm:hidden" />
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Tab Content */}
-      <section className="py-5 sm:py-8">
+      {!(newWorkspace && isEditing) && <section className={newWorkspace ? `workspace-soft min-h-[60vh] py-4 sm:py-6 ${activeTab === 'home' ? 'bg-[color-mix(in_srgb,var(--init-tint)_45%,var(--init-bg))]' : ''}` : 'py-5 sm:py-8'}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
+          <div className={newWorkspace ? 'mx-auto !max-w-6xl' : 'max-w-6xl mx-auto'}>
+            {newWorkspace && activeTab === 'home' && (home
+              ? <HomeDashboard projectId={project.id} home={home} onHome={updateHome} onGo={go} />
+              : <p className="flex items-center justify-center gap-2 py-16 text-sm text-[var(--init-mut)]"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Loading your dashboard</p>)}
+            {newWorkspace && activeTab === 'overview' && <AboutPage project={project} slug={slug} cover={coverImage ?? null} slides={riverknollSlides.length} previews={publicPreviews} isMember={isMember} onEdit={isCreator && editMode ? startEditing : undefined} />}
 
             {/* Overview Tab - Newspaper Style with Collapsible Sidebar */}
-            {activeTab === 'overview' && (
+            {!newWorkspace && activeTab === 'overview' && (
               <div className="space-y-6"><UpcomingMeetings projectId={project.id} className="initiative-scope" />
               <Involvement projectId={project.id} className="initiative-scope" />
               <Decisions projectId={project.id} className="initiative-scope" />
@@ -1195,7 +1281,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       <CardHeader className="pb-3">
                         <CardTitle className="text-lg font-black flex items-center gap-2">
                           <Layers className="w-5 h-5 text-theme-primary" />
-                          PROJECT WORKSPACE
+                          Team files
                         </CardTitle>
                       </CardHeader>
                       <CardContent className="flex flex-wrap gap-2">
@@ -1220,7 +1306,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       <CardHeader className="flex flex-row items-center justify-between">
                         <CardTitle className="text-xl font-black flex items-center gap-2">
                           <Layers className="w-5 h-5" />
-                          SUBGROUPS
+                          Subgroups
                         </CardTitle>
                         {isMember && (
                           <Button variant="ghost" size="sm" onClick={() => selectTab('members')}>
@@ -1306,7 +1392,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             {activeTab === 'learning' && isTeam && (
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-xl sm:text-2xl font-black">LEARNING MODULES</h2>
+                  <h2 className="text-xl sm:text-2xl font-black">Lessons</h2>
                   {totalModules > 0 && (
                     <div className="flex items-center gap-3">
                       <div className="text-sm font-bold text-theme-muted">
@@ -1330,7 +1416,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <Card className="border-2 border-dashed">
                     <CardContent className="p-6 sm:p-12 text-center">
                       <BookOpen className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
-                      <h3 className="text-xl font-black mb-2 text-theme-muted">NO LEARNING MODULES YET</h3>
+                      <h3 className="text-xl font-black mb-2 text-theme-muted">No lessons yet</h3>
                       <p className="text-theme-muted">This project hasn't added any learning content yet.</p>
                     </CardContent>
                   </Card>
@@ -1394,10 +1480,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             {activeTab === 'research' && isTeam && (
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-xl sm:text-2xl font-black">RESEARCH & RESOURCES</h2>
+                  <h2 className="text-xl sm:text-2xl font-black">Research</h2>
                   <Button className="font-bold" onClick={() => setShowResearchComposer(true)}>
                     <Plus className="w-4 h-4 mr-2" />
-                    ADD RESEARCH
+                    Add research
                   </Button>
                 </div>
 
@@ -1411,11 +1497,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <Card className="border-2 border-dashed">
                     <CardContent className="p-6 sm:p-12 text-center">
                       <FlaskConical className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
-                      <h3 className="text-xl font-black mb-2 text-theme-muted">NO RESEARCH POSTS YET</h3>
+                      <h3 className="text-xl font-black mb-2 text-theme-muted">No research posts yet</h3>
                       <p className="text-theme-muted mb-4">Share research, articles, and resources with your team.</p>
                       <Button className="font-bold" onClick={() => setShowResearchComposer(true)}>
                         <Plus className="w-4 h-4 mr-2" />
-                        ADD FIRST POST
+                        Add first post
                       </Button>
                     </CardContent>
                   </Card>
@@ -1504,10 +1590,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             {activeTab === 'documents' && isTeam && (
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-xl sm:text-2xl font-black">PROJECT DOCUMENTS</h2>
+                  <h2 className="text-xl sm:text-2xl font-black">Documents</h2>
                   <Button className="font-bold" onClick={() => setShowTemplateSelector(true)}>
                     <Plus className="w-4 h-4 mr-2" />
-                    NEW DOCUMENT
+                    New document
                   </Button>
                 </div>
 
@@ -1519,11 +1605,11 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <Card className="border-2 border-dashed">
                     <CardContent className="p-6 sm:p-12 text-center">
                       <FileText className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
-                      <h3 className="text-xl font-black mb-2 text-theme-muted">NO DOCUMENTS YET</h3>
+                      <h3 className="text-xl font-black mb-2 text-theme-muted">No documents yet</h3>
                       <p className="text-theme-muted mb-4">Create collaborative documents for meeting notes, proposals, reports, and more.</p>
                       <Button className="font-bold" onClick={() => setShowTemplateSelector(true)}>
                         <Plus className="w-4 h-4 mr-2" />
-                        CREATE FIRST DOCUMENT
+                        Create first document
                       </Button>
                     </CardContent>
                   </Card>
@@ -1602,7 +1688,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <CardHeader>
                     <CardTitle className="text-2xl font-black flex items-center gap-2">
                       <MessageSquare className="w-6 h-6" />
-                      DISCUSSION
+                      Discussion
                     </CardTitle>
                     {isTeam ? (
                       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -1688,11 +1774,12 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                                 >
                                   {msg.content}
                                 </div>
-                                {(isOwnMessage || isCreator) && <MessageEditor projectId={project.id} message={msg} onSaved={fetchMessages} />}
-                                {isCreator && <RemoveContribution endpoint={`/api/projects/${project.id}/messages`} messageId={msg.id} label="Remove message" onRemoved={fetchMessages} />}
-                                <p className="text-xs font-medium text-theme-muted mt-1">
-                                  {new Date(msg.createdAt).toLocaleTimeString()}
-                                </p>
+                                <div className={`mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-theme-muted ${isOwnMessage ? 'justify-end' : ''}`}>
+                                  <time dateTime={new Date(msg.createdAt).toISOString()}>{messageTime(msg.createdAt)}</time>
+                                  {wasEdited(msg) && <span>Edited</span>}
+                                  {(isOwnMessage || isCreator) && <MessageEditor projectId={project.id} message={msg} onSaved={fetchMessages} />}
+                                  {isCreator && <RemoveContribution compact endpoint={`/api/projects/${project.id}/messages`} messageId={msg.id} label="Remove" onRemoved={fetchMessages} />}
+                                </div>
                               </div>
                             </div>
                           )
@@ -1719,7 +1806,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                         className="font-bold px-6"
                       >
                         <Send className="w-5 h-5 mr-2" />
-                        SEND
+                        Send
                       </Button>
                     </form>
                   </CardContent>
@@ -1736,7 +1823,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
                       <Layers className="w-6 h-6" />
-                      SUBGROUPS
+                      Subgroups
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {subgroups.map((sg: Subgroup) => (
@@ -1796,7 +1883,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black mb-4 flex items-center gap-2">
                     <Users className="w-6 h-6" />
-                    ALL MEMBERS ({project.members?.length || 0})
+                    All members ({project._count?.members ?? project.members?.length ?? 0})
                   </h2>
 
                   {loadingMembers ? (
@@ -1836,7 +1923,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                                       className="mt-2"
                                     />
                                   )}
-                                  {member.contributionScore && member.contributionScore > 0 && (
+                                  {(member.contributionScore ?? 0) > 0 && (
                                     <div className="flex items-center gap-1 mt-2 text-xs text-theme-muted">
                                       <TrendingUp className="w-3 h-3" />
                                       <span>{member.contributionScore} contribution score</span>
@@ -1858,7 +1945,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                     <CardHeader>
                       <CardTitle className="text-xl font-black flex items-center gap-2">
                         <Award className="w-5 h-5" />
-                        RECOGNITION BADGES
+                        Recognition badges
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -1873,9 +1960,10 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             )}
 
             {/* Settings Tab */}
-            {activeTab === 'settings' && isTeam && (
+            {newWorkspace && activeTab === 'settings' && isMember && <SettingsPage projectId={project.id} isCreator={isCreator} onEdit={startEditing} onDelete={() => setShowDeleteModal(true)} onGo={go} />}
+            {!newWorkspace && activeTab === 'settings' && isTeam && (
               <div className="space-y-6">
-                <h2 className="text-xl sm:text-2xl font-black">PROJECT SETTINGS</h2>
+                <h2 className="text-xl sm:text-2xl font-black">Settings</h2>
 
                 {isCreator ? (
                   <div className="space-y-6">
@@ -1883,7 +1971,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       <CardHeader>
                         <CardTitle className="font-black flex items-center gap-2">
                           <Bell className="w-5 h-5" />
-                          NOTIFICATION PREFERENCES
+                          Notification preferences
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
@@ -1895,7 +1983,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                       <CardHeader>
                         <CardTitle className="font-black text-red-500 flex items-center gap-2">
                           <Trash2 className="w-5 h-5" />
-                          DANGER ZONE
+                          Danger zone
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
@@ -1908,7 +1996,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                           className="font-bold text-red-500 border-red-500 hover:bg-red-500/10"
                         >
                           <Trash2 className="w-4 h-4 mr-2" />
-                          DELETE PROJECT
+                          Delete project
                         </Button>
                       </CardContent>
                     </Card>
@@ -1917,7 +2005,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
                   <Card className="border-2">
                     <CardContent className="p-8 text-center">
                       <Shield className="w-12 h-12 mx-auto mb-4 text-theme-muted" />
-                      <h3 className="text-xl font-black mb-2">MEMBER SETTINGS</h3>
+                      <h3 className="text-xl font-black mb-2">Member settings</h3>
                       <p className="text-theme-muted">
                         Contact the project owner for administrative changes.
                       </p>
@@ -1929,16 +2017,16 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
 
             {/* Not a Member Message for restricted tabs */}
             {((!isMember && ['shared', 'surveys', 'discussions'].includes(activeTab)) ||
-              (!isTeam && ['workspace', 'timeline', 'learning', 'research', 'documents', 'settings'].includes(activeTab))) && (
+              (!isTeam && ['workspace', 'timeline', 'learning', 'research', 'documents'].includes(activeTab)) || (activeTab === 'settings' && !(newWorkspace ? isMember : isTeam))) && (
               <Card className="border-4 border-theme-secondary">
                 <CardContent className="p-6 sm:p-12 text-center">
                   <Lock className="w-16 h-16 text-theme-secondary mx-auto mb-4 opacity-50" />
                   <h3 className="text-2xl font-black mb-4 text-theme-muted">
-                    {isMember ? 'FOR THE TEAM' : 'FOLLOW TO SEE MORE'}
+                    {isMember ? 'For the team' : 'Follow to see more'}
                   </h3>
                   <p className="text-lg font-semibold mb-6 text-theme-muted">
                     {isMember
-                      ? 'This part is for the initiative’s collaborators. Ask to collaborate, or check the Shared tab for what the team has made public.'
+                      ? `This part is for the initiative’s collaborators. Ask to collaborate, or check ${newWorkspace ? 'Files' : 'the Shared tab'} for what the team has shared.`
                       : 'Follow this initiative to join the public discussion and see what the team shares.'}
                   </p>
                   <div className="flex justify-center">
@@ -1949,7 +2037,7 @@ export default function ProjectPage({ params, publicPreviews = [] }: { params: P
             )}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Project Sage AI Modal */}
       {showSage && isTeam && (

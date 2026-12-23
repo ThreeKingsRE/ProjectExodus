@@ -2821,6 +2821,13 @@ body[data-menu-open] .sage-fab { display: none; }
   border-radius: 0.5rem;
 }
 
+/* The new initiative workspace: the pages under each tab keep their content but lose the heavy
+   type and thick outlines, so they match the dashboard and the story pages. */
+.workspace-soft :is(.font-black, .font-bold) { font-weight: 600; }
+.workspace-soft :is(.border-2, .border-4) { border-width: 1px; }
+.workspace-soft :is(.border-theme-primary, .border-theme-accent, .border-theme-secondary) { border-color: var(--init-line); }
+.workspace-soft .shadow-md, .workspace-soft .shadow-lg { box-shadow: none; }
+
 /* ------------------------------------------------------------------
    Exodology inks: the coloured text on the Exodology page.
    Each colour takes its lightness from the page's own text colour, so it

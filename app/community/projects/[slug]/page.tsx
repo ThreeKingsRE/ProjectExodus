@@ -5,6 +5,9 @@ import { getPublicProject } from '@/lib/projects/get-public-project'
 import { getPreviewItems, isPublicSlug } from '@/lib/projects/public-previews'
 import { PublicInitiativeOverview } from '@/components/projects/PublicInitiativeOverview'
 import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { showNewWorkspace } from '@/lib/projects/workspace-release'
+import { getWorkspaceProject } from '@/lib/projects/workspace-project'
+import { loadHome } from '@/lib/projects/home-server'
 import ProjectWorkspace from './ProjectWorkspace'
 
 type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ preview?: string; view?: string; tab?: string; section?: string; edit?: string }> }
@@ -52,6 +55,12 @@ export default async function ProjectPage({ params, searchParams }: Props) {
   if (session?.user?.id) {
     // Signed-in visitors see the same public previews as everyone else; team files stay in the Workspace.
     const publicPreviews = await isPublicSlug(slug) ? await getPreviewItems(slug) : []
+    if (showNewWorkspace()) {
+      // Everything the first screen needs comes with the page: no requests to the site afterwards.
+      const opensHome = !query.tab && !query.edit
+      const [project, home] = await Promise.all([getWorkspaceProject(slug, session.user.id), opensHome ? loadHome({ slug }, session.user.id).catch(() => null) : null])
+      return <ProjectWorkspace key={slug} newWorkspace params={Promise.resolve({ slug })} publicPreviews={publicPreviews} initialProject={project} initialHome={home} />
+    }
     return <ProjectWorkspace params={Promise.resolve({ slug })} publicPreviews={publicPreviews} />
   }
   const project = await getPublicProject(slug)

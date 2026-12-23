@@ -9,6 +9,8 @@ import { prisma } from '@/lib/db'
 import { projectPublication } from '@/lib/projects/public-view'
 import { revalidateTag } from 'next/cache'
 import { publicSummaryTag } from '@/lib/projects/public-previews'
+import { requireVisible } from '@/lib/projects/guard'
+import { memberFields, withoutSecrets } from '@/lib/projects/workspace-project'
 
 export async function GET(
   request: Request,
@@ -16,6 +18,8 @@ export async function GET(
 ) {
   try {
     const { projectId } = await params
+    const seen = await requireVisible(projectId)
+    if (seen.error) return seen.error
 
     const project = await prisma.project.findUnique({
       where: { id: projectId },
@@ -27,17 +31,7 @@ export async function GET(
             image: true
           }
         },
-        members: {
-          include: {
-            user: {
-              select: {
-                id: true,
-                name: true,
-                image: true
-              }
-            }
-          }
-        },
+        members: { select: memberFields },
         _count: {
           select: {
             members: true,
@@ -56,7 +50,7 @@ export async function GET(
 
     return NextResponse.json({
       success: true,
-      data: project
+      data: withoutSecrets(project)
     })
   } catch (error) {
     console.error('Error fetching project:', error)
@@ -131,7 +125,7 @@ export async function PUT(
       data: {
         name: name?.trim() || undefined,
         description: description?.trim() || undefined,
-        goal: goal?.trim() || undefined,
+        goal: typeof goal === 'string' ? goal.trim() || null : undefined,
         status: status || undefined,
         ...(typeof body.hideFromPublic === 'boolean' || typeof body.publicStory === 'string' || typeof body.surveyUrl === 'string' || approvals !== null || typeof body.donateUrl === 'string' || typeof body.tagline === 'string' || typeof body.mission === 'string' || social || venture ? {
           layoutConfig: {
@@ -168,10 +162,10 @@ export async function PUT(
 
     // Keep every version of the story: who changed it, why, and the text before and after
     const oldStory = typeof previousLayout.publicStory === 'string' ? previousLayout.publicStory : ''
-    if (typeof body.publicStory === 'string' && body.publicStory.slice(0, 16000) !== oldStory) {
+    if (typeof body.publicStory === 'string' && body.publicStory.slice(0, 40000) !== oldStory) {
       await logChange({
         projectId, userId: session.user.id, kind: 'STORY', summary: 'Updated the public story',
-        reason: cleanReason(body.changeReason), before: oldStory, after: body.publicStory.slice(0, 16000),
+        reason: cleanReason(body.changeReason), before: oldStory, after: body.publicStory.slice(0, 40000),
         isPublic: publication.hideFromPublic === false,
       })
     }
@@ -181,7 +175,7 @@ export async function PUT(
 
     return NextResponse.json({
       success: true,
-      data: updated
+      data: withoutSecrets(updated)
     })
   } catch (error) {
     console.error('Error updating project:', error)

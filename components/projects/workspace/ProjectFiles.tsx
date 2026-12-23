@@ -91,13 +91,13 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black">PROJECT WORKSPACE</h2>
+          <h2 className="text-2xl font-black">Team files</h2>
           <p className="text-sm text-theme-muted">Pitch decks, financials, designs, schedules, and resources. Click any file to open the real document.</p>
         </div>
         {canManage && (
           <Button className="font-bold" onClick={() => setEditing('new')}>
             <Plus className="w-4 h-4 mr-2" />
-            ADD FILE
+            Add file
           </Button>
         )}
       </div>
@@ -133,7 +133,7 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
         <Card className="border-2 border-dashed">
           <CardContent className="p-6 sm:p-12 text-center">
             <FileSpreadsheet className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
-            <h3 className="text-xl font-black mb-2 text-theme-muted">NO FILES HERE YET</h3>
+            <h3 className="text-xl font-black mb-2 text-theme-muted">No files here yet</h3>
             <p className="text-theme-muted mb-4">
               {canManage
                 ? 'Add a Google Sheet, Excel file, slide deck, Figma board, or any link. Members see a preview and open the real document with the access you give them.'
@@ -142,7 +142,7 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
             {canManage && (
               <Button className="font-bold" onClick={() => setEditing('new')}>
                 <Plus className="w-4 h-4 mr-2" />
-                ADD FIRST FILE
+                Add first file
               </Button>
             )}
           </CardContent>
@@ -182,7 +182,7 @@ export function ProjectFiles({ projectId, initialSection = 'ALL', focusItemId }:
             <p className="truncate font-black">{expanded.title}</p>
             <div className="flex shrink-0 gap-2">
               <a href={expanded.openUrl} target="_blank" rel="noopener noreferrer">
-                <Button size="sm" className="font-bold"><ExternalLink className="w-4 h-4 mr-1" />{expanded.canEdit ? 'OPEN TO EDIT' : 'OPEN'}</Button>
+                <Button size="sm" className="font-bold"><ExternalLink className="w-4 h-4 mr-1" />{expanded.canEdit ? 'Open to edit' : 'Open'}</Button>
               </a>
               <Button size="sm" variant="secondary" onClick={() => setExpanded(null)} aria-label="Close preview"><X className="w-4 h-4" /></Button>
             </div>
@@ -254,7 +254,7 @@ function FileCard({ projectId, commentCount, focusComments, file, canManage, onE
           <a href={file.openUrl} target="_blank" rel="noopener noreferrer">
             <Button size="sm" className="font-bold">
               {file.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}
-              {file.canEdit ? 'OPEN TO EDIT' : 'OPEN'}
+              {file.canEdit ? 'Open to edit' : 'Open'}
             </Button>
           </a>
           {!file.canEdit && (
@@ -333,7 +333,7 @@ function FileForm({ projectId, file, defaultSection, onClose, onSaved }: {
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label={file ? 'Edit file' : 'Add file'}>
       <form onSubmit={submit} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-black">{file ? 'EDIT FILE' : 'ADD FILE'}</h3>
+          <h3 className="text-lg font-black">{file ? 'Edit file' : 'Add file'}</h3>
           <button type="button" onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button>
         </div>
 

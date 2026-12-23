@@ -130,18 +130,18 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black">SURVEYS</h2>
+          <h2 className="text-2xl font-black">Surveys</h2>
           <p className="text-sm text-theme-muted">Build a survey here, or link one you already run (Google Forms, Microsoft Forms, Typeform and others).</p>
         </div>
         {canManage && (
           <div className="flex flex-wrap gap-2">
             <Button className="font-bold" onClick={() => setBuilder('new')}>
               <Plus className="w-4 h-4 mr-2" />
-              NEW SURVEY
+              New survey
             </Button>
             <Button variant="outline" className="font-bold" onClick={() => setLinker('new')}>
               <Link2 className="w-4 h-4 mr-2" />
-              LINK EXISTING SURVEY
+              Link existing survey
             </Button>
           </div>
         )}
@@ -155,14 +155,14 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
         <Card className="border-2 border-dashed">
           <CardContent className="p-6 sm:p-12 text-center">
             <ClipboardList className="w-16 h-16 mx-auto mb-4 text-theme-muted opacity-50" />
-            <h3 className="text-xl font-black mb-2 text-theme-muted">NO SURVEYS YET</h3>
+            <h3 className="text-xl font-black mb-2 text-theme-muted">No surveys yet</h3>
             <p className="text-theme-muted mb-4">
               {canManage ? 'Create a survey here and share its link (anyone can answer, even without an account), or link a survey you already run elsewhere.' : 'Surveys from this initiative will show up here.'}
             </p>
             {canManage && (
               <div className="flex flex-wrap justify-center gap-2">
-                <Button className="font-bold" onClick={() => setBuilder('new')}><Plus className="w-4 h-4 mr-2" />CREATE A SURVEY</Button>
-                <Button variant="outline" className="font-bold" onClick={() => setLinker('new')}><Link2 className="w-4 h-4 mr-2" />LINK EXISTING SURVEY</Button>
+                <Button className="font-bold" onClick={() => setBuilder('new')}><Plus className="w-4 h-4 mr-2" />Create a survey</Button>
+                <Button variant="outline" className="font-bold" onClick={() => setLinker('new')}><Link2 className="w-4 h-4 mr-2" />Link existing survey</Button>
               </div>
             )}
           </CardContent>
@@ -178,7 +178,7 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
                     <div className="min-w-0">
                       <h3 className="font-black text-lg leading-tight">{s.title}</h3>
                       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-theme-muted">
-                        <span className={`rounded-full px-2 py-0.5 font-bold ${STATUS_STYLE[s.status]}`}>{s.accepting ? 'OPEN' : s.status === 'OPEN' ? 'CLOSED' : s.status}</span>
+                        <span className={`rounded-full px-2 py-0.5 font-bold ${STATUS_STYLE[s.status]}`}>{s.accepting ? 'Open' : s.status === 'DRAFT' ? 'Draft' : 'Closed'}</span>
                         {s.externalUrl ? (
                           <span className="flex items-center gap-1"><ExternalLink className="w-3 h-3" />Linked · answered on {(() => { try { return new URL(s.externalUrl).hostname.replace(/^www\./, '') } catch { return 'another site' } })()}</span>
                         ) : (
@@ -197,26 +197,26 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
                   <div className="flex flex-wrap gap-2">
                     {s.externalUrl ? (
                       <a href={s.externalUrl} target="_blank" rel="noreferrer">
-                        <Button size="sm" className="font-bold"><ExternalLink className="w-4 h-4 mr-1" />OPEN SURVEY</Button>
+                        <Button size="sm" className="font-bold"><ExternalLink className="w-4 h-4 mr-1" />Open survey</Button>
                       </a>
                     ) : (
                       <Link href={`/community/projects/${projectSlug}/surveys/${s.id}`}>
                         <Button size="sm" className="font-bold">
                           <ExternalLink className="w-4 h-4 mr-1" />
-                          {s.status === 'DRAFT' ? 'PREVIEW' : s.hasResponded ? 'VIEW' : s.accepting ? 'ANSWER' : 'VIEW'}
+                          {s.status === 'DRAFT' ? 'Preview' : s.hasResponded ? 'View' : s.accepting ? 'Answer' : 'View'}
                         </Button>
                       </Link>
                     )}
                     {s.status !== 'DRAFT' && (
                       <Button size="sm" variant="outline" className="font-bold" onClick={() => copyLink(s)}>
                         {copied === s.id ? <Check className="w-4 h-4 mr-1" /> : <Link2 className="w-4 h-4 mr-1" />}
-                        {copied === s.id ? 'COPIED' : 'COPY LINK'}
+                        {copied === s.id ? 'Copied' : 'Copy link'}
                       </Button>
                     )}
                     {canManage && onFeature && s.status === 'OPEN' && (
                       featuredUrl === answerUrl(s) ? (
                         <Button size="sm" variant="outline" className="font-bold" disabled={featuring !== null} onClick={() => feature(null)} title="Remove the Take the survey button from the initiative page">
-                          <Star className="w-4 h-4 mr-1 fill-current" />FEATURED
+                          <Star className="w-4 h-4 mr-1 fill-current" />Featured
                         </Button>
                       ) : (
                         <Button
@@ -225,14 +225,14 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
                           onClick={() => feature(s)}
                           title={!s.externalUrl && s.audience !== 'PUBLIC' ? 'Set who can answer to “Anyone with the link” to feature it for visitors' : 'Show a Take the survey button for this survey on the initiative page'}
                         >
-                          <Star className="w-4 h-4 mr-1" />FEATURE ON PAGE
+                          <Star className="w-4 h-4 mr-1" />Feature on page
                         </Button>
                       )
                     )}
                     {canManage && (
                       <>
                         <Button size="sm" variant="outline" className="font-bold" onClick={async () => setResultsFor(await loadDetail(s.id))}>
-                          <BarChart3 className="w-4 h-4 mr-1" />RESULTS
+                          <BarChart3 className="w-4 h-4 mr-1" />Results
                         </Button>
                         {s.status === 'OPEN' ? (
                           <Button size="sm" variant="ghost" onClick={() => setStatus(s, 'CLOSED')}><Square className="w-4 h-4 mr-1" />Close</Button>
@@ -283,11 +283,11 @@ export function ProjectSurveys({ projectId, projectSlug, featuredUrl = null, onF
             {resultsFor.responseCount > 0 && (
               <div className="flex flex-wrap gap-2">
                 <a href={`/api/projects/${projectId}/surveys/${resultsFor.id}/pdf`} download>
-                  <Button size="sm" className="font-bold"><Download className="w-4 h-4 mr-1" />DOWNLOAD PDF</Button>
+                  <Button size="sm" className="font-bold"><Download className="w-4 h-4 mr-1" />Download PDF</Button>
                 </a>
                 {!resultsFor.externalUrl && (
                   <a href={`/api/projects/${projectId}/surveys/${resultsFor.id}/export`} download>
-                    <Button size="sm" variant="outline" className="font-bold"><Download className="w-4 h-4 mr-1" />DOWNLOAD CSV</Button>
+                    <Button size="sm" variant="outline" className="font-bold"><Download className="w-4 h-4 mr-1" />Download CSV</Button>
                   </a>
                 )}
               </div>
@@ -392,7 +392,7 @@ function ResultsImport({ projectId, survey, onImported }: { projectId: string; s
           <label htmlFor={`sheet-${survey.id}`} className="sr-only">Google Sheets link</label>
           <input id={`sheet-${survey.id}`} type="url" inputMode="url" value={sheetUrl} onChange={e => setSheetUrl(e.target.value)} placeholder="https://docs.google.com/spreadsheets/…" className="min-w-0 flex-1 rounded-md border-2 border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-xs" />
           <Button size="sm" className="font-bold" disabled={busy !== null || !sheetUrl.trim()} onClick={() => send('connect', { csvUrl: sheetUrl })}>
-            {busy === 'connect' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'CONNECT'}
+            {busy === 'connect' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Connect'}
           </Button>
         </div>
       </details>
@@ -427,7 +427,7 @@ function SurveyLinker({ projectId, survey, onClose, onSaved }: {
   }
 
   return (
-    <Modal title={survey ? 'EDIT LINKED SURVEY' : 'LINK AN EXISTING SURVEY'} onClose={onClose}>
+    <Modal title={survey ? 'Edit linked survey' : 'Link an existing survey'} onClose={onClose}>
       <p className="text-sm text-theme-muted">Already running a survey in Google Forms, Microsoft Forms, Typeform or elsewhere? Link it here. People answer it there, and its results stay in that tool.</p>
       <div className="space-y-1">
         <label htmlFor="link-survey-url" className="text-sm font-bold">Survey link</label>
@@ -451,7 +451,7 @@ function SurveyLinker({ projectId, survey, onClose, onSaved }: {
       <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
         <Button type="button" className="font-bold" disabled={saving || !url.trim() || !title.trim()} onClick={save}>
-          {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}{survey ? 'SAVE' : 'LINK SURVEY'}
+          {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}{survey ? 'Save' : 'Link survey'}
         </Button>
       </div>
     </Modal>
@@ -524,7 +524,7 @@ function SurveyBuilder({ projectId, survey, onClose, onSaved }: {
   const input = 'w-full rounded-lg border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm'
 
   return (
-    <Modal title={survey ? 'EDIT SURVEY' : 'NEW SURVEY'} onClose={onClose}>
+    <Modal title={survey ? 'Edit survey' : 'New survey'} onClose={onClose}>
       <label className="block space-y-1">
         <span className="text-xs font-bold">Title</span>
         <input className={input} maxLength={200} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Riverknoll resident housing survey" />
@@ -624,7 +624,7 @@ function SurveyBuilder({ projectId, survey, onClose, onSaved }: {
         ))}
         {!locked && (
           <Button type="button" variant="outline" className="w-full font-bold" onClick={() => setQuestions(qs => [...qs, blankQuestion()])}>
-            <Plus className="w-4 h-4 mr-2" />ADD QUESTION
+            <Plus className="w-4 h-4 mr-2" />Add question
           </Button>
         )}
       </div>
@@ -634,7 +634,7 @@ function SurveyBuilder({ projectId, survey, onClose, onSaved }: {
       <div className="flex flex-wrap justify-end gap-2">
         <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
         <Button type="button" variant="outline" className="font-bold" disabled={saving} onClick={() => save()}>
-          <Save className="w-4 h-4 mr-2" />{survey ? 'SAVE' : 'SAVE DRAFT'}
+          <Save className="w-4 h-4 mr-2" />{survey ? 'Save' : 'Save draft'}
         </Button>
         {(!survey || survey.status === 'DRAFT') && (
           <Button type="button" className="font-bold" disabled={saving} onClick={() => save('OPEN')}>

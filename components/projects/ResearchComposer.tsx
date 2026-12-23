@@ -36,6 +36,6 @@ export function ResearchComposer({ projectId, initialPost, onSaved, onCancel }: 
     </div>
     <label className="block font-semibold">Tags, separated by commas<input name="tags" defaultValue={initialPost?.tags.join(', ') || ''} maxLength={300} className={inputClass} /></label>
     {error && <p role="alert" className="text-red-500">{error}</p>}
-    <div className="flex gap-3"><Button type="submit" disabled={busy}>{busy ? 'SAVING…' : initialPost ? 'SAVE RESEARCH' : 'PUBLISH RESEARCH'}</Button><Button type="button" variant="outline" disabled={busy} onClick={onCancel}>Cancel</Button></div>
+    <div className="flex gap-3"><Button type="submit" disabled={busy}>{busy ? 'Saving…' : initialPost ? 'Save research' : 'Publish research'}</Button><Button type="button" variant="outline" disabled={busy} onClick={onCancel}>Cancel</Button></div>
   </form>
 }

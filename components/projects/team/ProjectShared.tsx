@@ -38,7 +38,8 @@ export function ProjectShared({ projectId, slug, isTeam, focusItemId }: { projec
   const loading = files === null || docs === null || items === null
   const empty = !loading && !files!.length && !docs!.length && !items!.length
   const when = (i: Item) => {
-    const iso = i.endAt ?? i.startAt
+    // A meeting is listed by when it starts; a task or milestone by when it is due
+    const iso = i.kind === 'EVENT' ? i.startAt ?? i.endAt : i.endAt ?? i.startAt
     if (!iso) return 'No date'
     const d = new Date(iso)
     return i.allDay
@@ -49,7 +50,7 @@ export function ProjectShared({ projectId, slug, isTeam, focusItemId }: { projec
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-black flex items-center gap-2"><Share2 className="w-6 h-6" />SHARED</h2>
+        <h2 className="text-2xl font-black flex items-center gap-2"><Share2 className="w-6 h-6" />Shared</h2>
         <p className="text-sm text-theme-muted">
           {isTeam
             ? 'What followers can see. Share a file, document, or timeline item from its own tab to add it here.'
@@ -120,7 +121,7 @@ export function ProjectShared({ projectId, slug, isTeam, focusItemId }: { projec
                       </div>
                       {f.description && <p className="text-sm text-theme-muted line-clamp-2">{f.description}</p>}
                       <a href={f.openUrl} target="_blank" rel="noopener noreferrer">
-                        <Button size="sm" className="font-bold">{f.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}{f.canEdit ? 'OPEN TO EDIT' : 'OPEN'}</Button>
+                        <Button size="sm" className="font-bold">{f.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}{f.canEdit ? 'Open to edit' : 'Open'}</Button>
                       </a>
                       <ItemComments key={String(f.id === focusItemId)} projectId={projectId} type="FILE" id={f.id} count={fileCounts[f.id] ?? 0} focus={f.id === focusItemId} />
                     </CardContent>

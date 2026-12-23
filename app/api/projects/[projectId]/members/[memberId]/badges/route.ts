@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
+import { requireVisible } from '@/lib/projects/guard'
 import {
   checkAndAwardBadges,
   awardBadge,
@@ -16,6 +17,8 @@ export async function GET(
 ) {
   try {
     const { projectId, memberId } = await params
+    const seen = await requireVisible(projectId)
+    if (seen.error) return seen.error
 
     const badges = await getMemberBadges(projectId, memberId)
 

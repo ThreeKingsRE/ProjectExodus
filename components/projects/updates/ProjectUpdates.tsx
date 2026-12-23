@@ -68,7 +68,7 @@ export function ProjectUpdates({ projectId, projectName }: { projectId: string; 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h2 className="text-2xl font-black flex items-center gap-2"><Megaphone className="w-6 h-6" />UPDATES</h2>
+        <h2 className="text-2xl font-black flex items-center gap-2"><Megaphone className="w-6 h-6" />Updates</h2>
         <p className="text-sm text-theme-muted">News from {projectName}. Public updates also show in the community feed.</p>
       </div>
 
@@ -246,7 +246,7 @@ function Composer({ projectId, onPosted }: { projectId: string; onPosted: () => 
           <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic" multiple className="sr-only" onChange={e => { addPhotos(e.target.files); e.target.value = '' }} />
           <AudiencePicker value={visibility} onChange={setVisibility} />
           <Button className="ml-auto font-bold" disabled={posting || uploading > 0 || !content.trim()} onClick={post}>
-            {posting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}POST
+            {posting ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Send className="w-4 h-4 mr-2" />}Post
           </Button>
         </div>
         <p className="text-xs text-theme-muted">{AUDIENCE_LABEL[visibility]}</p>
@@ -274,14 +274,14 @@ function EditUpdate({ projectId, post, onClose, onSaved }: { projectId: string; 
   return (
     <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/60 sm:items-center sm:p-4" role="dialog" aria-modal="true" aria-label="Edit update">
       <div className="w-full max-w-lg space-y-3 rounded-t-2xl bg-[var(--background)] p-5 sm:rounded-2xl">
-        <div className="flex items-center justify-between"><h3 className="text-lg font-black">EDIT UPDATE</h3><button onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button></div>
+        <div className="flex items-center justify-between"><h3 className="text-lg font-black">Edit update</h3><button onClick={onClose} aria-label="Close"><X className="w-5 h-5" /></button></div>
         <input className={`${input} font-black`} maxLength={160} value={title} onChange={e => setTitle(e.target.value)} placeholder="Headline (optional)" aria-label="Headline" />
         <textarea className={`${input} text-sm`} rows={6} maxLength={10000} value={content} onChange={e => setContent(e.target.value)} aria-label="Update" />
         <AudiencePicker value={visibility} onChange={setVisibility} />
         {error && <p className="text-sm font-bold text-red-500" role="alert">{error}</p>}
         <div className="flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button className="font-bold" disabled={saving || !content.trim()} onClick={save}>{saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}SAVE</Button>
+          <Button className="font-bold" disabled={saving || !content.trim()} onClick={save}>{saving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}Save</Button>
         </div>
       </div>
     </div>

@@ -85,7 +85,7 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
     <Card className="border-2 border-theme-primary">
       <CardContent className="p-4 space-y-5">
         <div>
-          <h2 className="text-xl font-black flex items-center gap-2"><UserPlus className="w-5 h-5" />BUILD YOUR TEAM</h2>
+          <h2 className="text-xl font-black flex items-center gap-2"><UserPlus className="w-5 h-5" />Build your team</h2>
           <p className="text-sm text-theme-muted">Anyone can follow. Collaborators join only when you invite them or approve their request.</p>
         </div>
 
@@ -102,7 +102,7 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" className="font-bold" disabled={!!busy} onClick={() => act(`a-${r.id}`, `/api/projects/${projectId}/join-requests/${r.id}`, { action: 'approve' })}>
-                    {busy === `a-${r.id}` ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}ADD TO TEAM
+                    {busy === `a-${r.id}` ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}Add to team
                   </Button>
                   <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => act(`d-${r.id}`, `/api/projects/${projectId}/join-requests/${r.id}`, { action: 'decline' })}>Decline</Button>
                 </div>
@@ -141,7 +141,7 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
             </select>
             <input className={`${input} flex-1 min-w-[12rem]`} maxLength={1000} value={message} onChange={e => setMessage(e.target.value)} placeholder="Personal note (optional)" aria-label="Personal note" />
             <Button className="font-bold" disabled={busy === 'invite'} onClick={sendInvite}>
-              {busy === 'invite' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Mail className="w-4 h-4 mr-1" />}INVITE
+              {busy === 'invite' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Mail className="w-4 h-4 mr-1" />}Invite
             </Button>
           </div>
           {notice && <p className={`text-sm font-bold ${notice.ok ? 'text-green-600' : 'text-red-500'}`} role="status">{notice.text}</p>}

@@ -6,6 +6,8 @@ import { auth } from '@/auth'
 import { assignableRoles, canChangePerson } from '@/lib/projects/roles'
 import type { MemberRole } from '@/lib/projects/files'
 import { prisma } from '@/lib/db'
+import { requireVisible } from '@/lib/projects/guard'
+import { memberFields } from '@/lib/projects/workspace-project'
 
 // GET - Get all project members
 export async function GET(
@@ -14,6 +16,8 @@ export async function GET(
 ) {
   try {
     const { projectId } = await params
+    const seen = await requireVisible(projectId)
+    if (seen.error) return seen.error
     const { searchParams } = new URL(request.url)
     const role = searchParams.get('role')
     const search = searchParams.get('search')
@@ -26,23 +30,10 @@ export async function GET(
 
     const members = await prisma.projectMember.findMany({
       where: whereClause,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            
-            image: true,
-            bio: true,
-          },
-        },
-        recognitions: {
-          select: {
-            id: true,
-            badge: true,
-            earnedAt: true,
-          },
-        },
+      select: {
+        ...memberFields,
+        user: { select: { id: true, name: true, image: true, bio: true } },
+        recognitions: { select: { id: true, badge: true, earnedAt: true } },
       },
       orderBy: [
         { role: 'asc' }, // Owners first

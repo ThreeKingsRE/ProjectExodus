@@ -176,7 +176,7 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black">TEAM CALENDAR</h2>
+          <h2 className="text-2xl font-black">Team calendar</h2>
           <p className="max-w-2xl text-sm text-theme-muted">
             This initiative’s own calendar. Schedule meetings, deadlines, tasks and milestones for the team here; no personal calendar needed.
             Already use Google, Outlook or Apple Calendar? Linking or importing one is optional.
@@ -185,11 +185,11 @@ export function ProjectTimeline({ projectId, focusItemId, focusDate }: {
         <div className="flex flex-wrap gap-2">
           {data?.canAdd && (
             <Button className="font-bold" onClick={() => newOn(startOfDay(new Date()))}>
-              <Plus className="w-4 h-4 mr-2" />SCHEDULE
+              <Plus className="w-4 h-4 mr-2" />Schedule
             </Button>
           )}
           <Button variant="outline" className="font-bold" onClick={() => setCalendarsOpen(true)} title="Optional: show an existing calendar here, import one, or add this calendar to your own">
-            <CalendarPlus className="w-4 h-4 mr-2" />LINK OR IMPORT
+            <CalendarPlus className="w-4 h-4 mr-2" />Link or import
           </Button>
         </div>
       </div>
@@ -643,7 +643,7 @@ function ItemForm({ projectId, item, defaults, toComments, data, onClose, onSave
   const endLabel = kind === 'MILESTONE' ? 'Target date' : kind === 'TASK' ? 'Due' : 'Ends'
 
   return (
-    <Modal title={item ? (readOnly ? item.title : 'EDIT') : 'SCHEDULE ON THE TEAM CALENDAR'} onClose={onClose}>
+    <Modal title={item ? (readOnly ? item.title : 'Edit') : 'Schedule on the team calendar'} onClose={onClose}>
       <fieldset disabled={readOnly} className="space-y-4">
         <div className="flex rounded-lg border-2 border-[var(--border)] overflow-hidden" role="radiogroup" aria-label="Type">
           {TIMELINE_KINDS.map(k => (
@@ -851,9 +851,9 @@ function CalendarsPanel({ projectId, canAdd, canManage, onClose, onChanged }: {
         <p className="text-sm text-theme-muted">Subscribe once and the initiative’s milestones, tasks, and events show up in Google Calendar, Outlook, or your phone, updating on their own.</p>
         {links ? (
           <div className="flex flex-wrap gap-2">
-            <a href={links.google} target="_blank" rel="noopener noreferrer"><Button size="sm" className="font-bold"><CalendarPlus className="w-4 h-4 mr-1" />ADD TO GOOGLE CALENDAR</Button></a>
-            <a href={links.webcal}><Button size="sm" variant="outline" className="font-bold">APPLE / OUTLOOK</Button></a>
-            <Button size="sm" variant="outline" className="font-bold" onClick={copy}>{copied ? <Check className="w-4 h-4 mr-1" /> : <Link2 className="w-4 h-4 mr-1" />}{copied ? 'COPIED' : 'COPY LINK'}</Button>
+            <a href={links.google} target="_blank" rel="noopener noreferrer"><Button size="sm" className="font-bold"><CalendarPlus className="w-4 h-4 mr-1" />Add to Google Calendar</Button></a>
+            <a href={links.webcal}><Button size="sm" variant="outline" className="font-bold">Apple or Outlook</Button></a>
+            <Button size="sm" variant="outline" className="font-bold" onClick={copy}>{copied ? <Check className="w-4 h-4 mr-1" /> : <Link2 className="w-4 h-4 mr-1" />}{copied ? 'Copied' : 'Copy link'}</Button>
             {canManage && <Button size="sm" variant="ghost" onClick={resetLink}><RefreshCw className="w-4 h-4 mr-1" />Reset link</Button>}
           </div>
         ) : <Loader2 className="w-5 h-5 animate-spin" />}

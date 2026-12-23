@@ -9,7 +9,8 @@ Built, on the preview, waiting for approval:
 - The weekly summary email (one email on Monday instead of one per update; each person chooses it per initiative, and nobody is switched over).
 - Replies on file and timeline comments, notices about them, and initiative notices in the site's bell (they used to be saved where nothing showed them). Everyone in a conversation hears about a reply, not only the person who started it.
 
-Next big one (Stef, Dec 22): the initiative workspace redesign. A home for each initiative that works like myCourses: a dashboard people arrange themselves by click, hold and drag, fewer and clearer tabs with sub pages, and the look of the new Riverknoll page. Shown on a preview before it goes live.
+- The new initiative workspace (Stef, Dec 22), which works like myCourses. Home is a dashboard of cards each person arranges: hold and drag to swap two cards, or use Customize to resize, add, remove and start over. The owner can set the starting layout for the team. Twelve tabs became seven with pages under them (Home, Files, Calendar, Discuss, People, Learn, About), and Settings now holds each person's own email choices. Followers and visitors only get the tabs they can use. Switch: `lib/projects/workspace-release.ts`.
+- Initiative addresses send only what the page needs, which also makes them smaller.
 
 Still open: telling the person who reported something what happened, and the Stakeholder donation rule below.
 
