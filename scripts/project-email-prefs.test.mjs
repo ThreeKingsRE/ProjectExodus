@@ -26,6 +26,13 @@ test('each kind of email maps to its own switch', () => {
   assert.equal(emailTypeFor('CHANGE'), 'changes')
   assert.equal(emailTypeFor('COMMENT'), 'comments')
   assert.equal(emailTypeFor('REPLY'), 'replies')
+  assert.equal(emailTypeFor('JOIN_REQUEST'), 'volunteers')
+  // the answer to a request to join comes with every switch off, unless the initiative or the account is muted
+  const off = Object.fromEntries(EMAIL_TYPES.map(t => [t, false]))
+  assert.equal(wantsEmail('JOIN_ANSWER', { emailMuted: false, emailPrefs: off }, null), true)
+  assert.equal(wantsEmail('JOIN_ANSWER', { emailMuted: false, emailPrefs: { delivery: 'weekly' } }, null), true)
+  assert.equal(wantsEmail('JOIN_ANSWER', { emailMuted: true, emailPrefs: null }, null), false)
+  assert.equal(wantsEmail('JOIN_ANSWER', { emailMuted: false, emailPrefs: null }, { email: false }), false)
   // turning off plan updates keeps decision emails on
   assert.equal(wantsEmail('DECISION', { emailMuted: false, emailPrefs: { changes: false } }, null), true)
   assert.equal(wantsEmail('CHANGE', { emailMuted: false, emailPrefs: { changes: false } }, null), false)

@@ -26,9 +26,12 @@ export async function participate(db: Database, userId: string, projectId: strin
     })
     const member = await tx.projectMember.findUniqueOrThrow({ where: key, select: { id: true, role: true, projectId: true, userId: true } })
     let requested = false
+    // Managers hear about a request once a day per person, so cancelling and asking again can't flood them
+    let tellManagers = false
     if (intent === 'collaborate' && member.role === 'VIEWER' && project.creatorId !== userId) {
       const pending = await tx.projectJoinRequest.findFirst({ where: { projectId, userId, status: 'PENDING' }, select: { id: true } })
       if (!pending) {
+        tellManagers = !(await tx.projectJoinRequest.findFirst({ where: { projectId, userId, createdAt: { gte: new Date(Date.now() - 24 * 3600000) } }, select: { id: true } }))
         await tx.projectJoinRequest.create({
           data: { projectId, userId, message: typeof message === 'string' ? message.trim().slice(0, 1000) || null : null },
         })
@@ -36,6 +39,6 @@ export async function participate(db: Database, userId: string, projectId: strin
       requested = true
     }
     // approvalRequired is kept for older clients: a collaboration request now always needs approval.
-    return { member, requested, approvalRequired: requested }
+    return { member, requested, approvalRequired: requested, tellManagers }
   })
 }

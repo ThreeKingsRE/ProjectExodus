@@ -52,8 +52,8 @@ function fakeDatabase({ visibility = 'PUBLIC', role = null, creatorId = 'owner' 
       findUniqueOrThrow: async () => member,
     },
     projectJoinRequest: {
-      findFirst: async () => requests.find(r => r.status === 'PENDING') ?? null,
-      create: async ({ data }) => { const r = { id: `r${requests.length}`, status: 'PENDING', ...data }; requests.push(r); return r },
+      findFirst: async ({ where }) => requests.find(r => (!where.status || r.status === where.status) && (!where.createdAt || r.createdAt >= where.createdAt.gte)) ?? null,
+      create: async ({ data }) => { const r = { id: `r${requests.length}`, status: 'PENDING', createdAt: new Date(), ...data }; requests.push(r); return r },
     },
   }
   return { $transaction: fn => fn(tx), state: () => ({ member, creates, requests }) }
@@ -72,6 +72,18 @@ test('repeat follows create one membership; asking to collaborate files one requ
   assert.equal(db.state().requests.length, 1, 'no duplicate pending requests')
   assert.equal(db.state().requests[0].message, 'I can help with costing')
   assert.equal(db.state().creates, 1)
+})
+
+test('managers hear about a request once a day per person, not each time someone cancels and asks again', async () => {
+  const db = fakeDatabase()
+  assert.equal((await participate(db, 'user', 'project', 'follow')).tellManagers, false)
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, true)
+  const [request] = db.state().requests
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, false)
+  request.status = 'CANCELLED'
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, false)
+  db.state().requests.forEach(r => { r.status = 'DECLINED'; r.createdAt = new Date(Date.now() - 25 * 3600000) })
+  assert.equal((await participate(db, 'user', 'project', 'collaborate')).tellManagers, true)
 })
 
 test('following or asking never changes an existing role', async () => {

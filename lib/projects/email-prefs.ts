@@ -16,14 +16,14 @@ export const EMAIL_TYPE_INFO: Record<EmailType, { label: string; blurb: string; 
   reminders: { label: 'Reminders for meetings I RSVPed to', blurb: 'One email the day before a meeting you said you would attend.' },
   polls: { label: 'New polls', blurb: 'When there is something to vote on.' },
   helpWanted: { label: 'Help wanted', blurb: 'When the team asks for volunteers.' },
-  volunteers: { label: 'Offers to help', blurb: 'When someone signs up to help. Owners and managers only.', managersOnly: true },
+  volunteers: { label: 'Offers to help', blurb: 'When someone signs up to help or asks to join the team. Owners and managers only.', managersOnly: true },
   decisions: { label: 'Decisions', blurb: 'When the team makes or reverses a public decision.' },
   changes: { label: 'Plan updates', blurb: 'When the public plan changes. At most one email a day per initiative.' },
   comments: { label: 'New feedback', blurb: 'When someone comments on the plan, or on a file or date you added or work on. At most one email a day.', teamOnly: true },
   replies: { label: 'Replies to my comments', blurb: 'When someone replies in a conversation you are part of.' },
 }
 
-const KIND_TO_TYPE: Record<NotifyKind, EmailType> = {
+const KIND_TO_TYPE: Record<NotifyKind, EmailType | null> = {
   MEETING: 'meetings',
   MEETING_REMINDER: 'reminders',
   POLL: 'polls',
@@ -33,9 +33,11 @@ const KIND_TO_TYPE: Record<NotifyKind, EmailType> = {
   CHANGE: 'changes',
   COMMENT: 'comments',
   REPLY: 'replies',
+  JOIN_REQUEST: 'volunteers',
+  JOIN_ANSWER: null, // an answer they are waiting for, so only the wider switches can stop it
 }
 
-export const emailTypeFor = (kind: NotifyKind): EmailType => KIND_TO_TYPE[kind]
+export const emailTypeFor = (kind: NotifyKind): EmailType | null => KIND_TO_TYPE[kind]
 
 /** Saved preferences with the defaults filled in: everything on unless switched off. */
 export function readPrefs(stored: unknown): EmailPrefs {
@@ -74,6 +76,7 @@ export function wantsEmail(kind: NotifyKind, member: { emailMuted: boolean; emai
   if (!accountEmailOn(accountPrefs)) return false
   if (member.emailMuted) return false
   const type = emailTypeFor(kind)
+  if (!type) return true
   if (readDelivery(member.emailPrefs) === 'weekly' && SUMMARY_TYPES.includes(type)) return false // it goes in Monday's summary
   return readPrefs(member.emailPrefs)[type]
 }

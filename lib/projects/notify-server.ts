@@ -10,7 +10,7 @@ const MAX_RECIPIENTS = 200
 /** Up to this many people get the note in their bell at once, without reloading. Bigger groups see it on their next page. */
 const MAX_LIVE = 20
 /** Bell notes start with this, so each says what it is and frequent kinds can be told apart (and the email limited to one a day). */
-const KIND_PREFIX: Record<NotifyKind, string> = { MEETING: 'New meeting: ', MEETING_REMINDER: 'Coming up: ', POLL: 'New poll: ', HELP_WANTED: 'Help wanted: ', VOLUNTEER_SIGNUP: 'Volunteer: ', CHANGE: 'Plan update: ', DECISION: 'Decision: ', COMMENT: 'New comment: ', REPLY: 'Reply: ' }
+const KIND_PREFIX: Record<NotifyKind, string> = { MEETING: 'New meeting: ', MEETING_REMINDER: 'Coming up: ', POLL: 'New poll: ', HELP_WANTED: 'Help wanted: ', VOLUNTEER_SIGNUP: 'Volunteer: ', CHANGE: 'Plan update: ', DECISION: 'Decision: ', COMMENT: 'New comment: ', REPLY: 'Reply: ', JOIN_REQUEST: 'Asked to join: ', JOIN_ANSWER: 'Your request: ' }
 
 function secret() {
   return process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || ''

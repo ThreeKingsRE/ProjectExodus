@@ -1,5 +1,7 @@
 import { prisma } from '@/lib/db'
 import { sendEmail, siteUrl } from '@/lib/email/send'
+import { createNotification } from '@/lib/notifications'
+import { cleanLine } from './notify-email'
 import { normalizeEmail, type InvitableRole } from './access'
 
 function escapeHtml(s: string) {
@@ -60,11 +62,14 @@ export async function createInvite(opts: {
       })
 
   const to = user?.email ?? email
+  const inviter = (await prisma.user.findUnique({ where: { id: opts.invitedById }, select: { name: true } }))?.name || 'Someone'
+  const path = `/initiatives/${encodeURIComponent(project.slug)}`
+  const roleWord = ROLE_WORD[opts.role]
+  // Members also see it in their bell. Sending the same invitation again doesn't add another note.
+  if (user && !existing) await createNotification({ userId: user.id, type: 'SYSTEM', title: cleanLine(`${inviter} invited you to join ${project.name}`, 160), message: `You’d be ${roleWord}. Open the initiative to accept or decline.`, link: path }).catch(error => console.error('Could not add an invitation note:', error))
   let emailed = false
   if (to) {
-    const inviter = (await prisma.user.findUnique({ where: { id: opts.invitedById }, select: { name: true } }))?.name || 'Someone'
-    const link = `${siteUrl()}/community/projects/${project.slug}`
-    const roleWord = ROLE_WORD[opts.role]
+    const link = `${siteUrl()}${path}`
     const result = await sendEmail({
       to,
       subject: `${inviter} invited you to join ${project.name} on Project Exodus`,

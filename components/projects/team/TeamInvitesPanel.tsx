@@ -93,8 +93,8 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
           <section className="space-y-2">
             <h3 className="font-black">Requests to collaborate ({requests.length})</h3>
             {requests.map(r => (
-              <div key={r.id} className="flex flex-wrap items-start gap-3 rounded-lg border-2 border-[var(--border)] p-3">
-                <div className="min-w-0 flex-1">
+              <div key={r.id} className="flex flex-col items-start gap-3 rounded-lg border-2 border-[var(--border)] p-3 sm:flex-row">
+                <div className="min-w-0 sm:flex-1">
                   <p className="font-bold">{r.user.name || 'A follower'}</p>
                   {r.user.bio && <p className="text-xs text-theme-muted line-clamp-2">{r.user.bio}</p>}
                   {r.message && <p className="mt-1 text-sm italic">“{r.message}”</p>}
