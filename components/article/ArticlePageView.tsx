@@ -38,7 +38,7 @@ export function ArticlePageView({ article, slug, bodyHtml, countView = false }: 
           ? {
               '@type': 'Person',
               name: article.author.name,
-              ...(article.author.id ? { url: `${SITE_URL}/users/${article.author.id}` } : {}),
+              ...(article.author.id ? { url: `${SITE_URL}/profile/${article.author.id}` } : {}),
             }
           : undefined,
         publisher: {
