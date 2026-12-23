@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
-import { pusherServer } from '@/lib/pusher'
+import { triggerSafely } from '@/lib/pusher'
+import { isUniqueViolation } from '@/lib/db/errors'
 
 const reactionSchema = z.object({
   emoji: z.string().min(1).max(10), // Emoji character(s)
@@ -71,14 +72,14 @@ export async function POST(
     })
 
     if (existingReaction) {
-      // Remove the reaction (toggle off)
-      await prisma.messageReaction.delete({
+      // Remove the reaction (toggle off). deleteMany: a parallel tap that removed it first is fine.
+      await prisma.messageReaction.deleteMany({
         where: { id: existingReaction.id },
       })
 
       // Notify participants
       const otherUserId = message.senderId === session.user.id ? message.receiverId : message.senderId
-      await pusherServer.trigger(
+      await triggerSafely(
         `private-chat-${otherUserId}`,
         'reaction-removed',
         { messageId, emoji, userId: session.user.id }
@@ -86,21 +87,30 @@ export async function POST(
 
       return NextResponse.json({ success: true, action: 'removed' })
     } else {
-      // Add the reaction
-      const reaction = await prisma.messageReaction.create({
-        data: {
-          messageId,
-          userId: session.user.id,
-          emoji,
-        },
-        include: {
-          user: { select: { id: true, name: true } },
-        },
-      })
+      // Add the reaction. A parallel tap may have added it first; then answer with that one.
+      const include = { user: { select: { id: true, name: true } } }
+      let reaction
+      try {
+        reaction = await prisma.messageReaction.create({
+          data: {
+            messageId,
+            userId: session.user.id,
+            emoji,
+          },
+          include,
+        })
+      } catch (createError) {
+        if (!isUniqueViolation(createError)) throw createError
+        reaction = await prisma.messageReaction.findUnique({
+          where: { messageId_userId_emoji: { messageId, userId: session.user.id, emoji } },
+          include,
+        })
+        return NextResponse.json({ success: true, action: 'added', data: reaction })
+      }
 
       // Notify participants
       const otherUserId = message.senderId === session.user.id ? message.receiverId : message.senderId
-      await pusherServer.trigger(
+      await triggerSafely(
         `private-chat-${otherUserId}`,
         'reaction-added',
         { messageId, reaction }
@@ -174,7 +184,7 @@ export async function DELETE(
 
     if (message) {
       const otherUserId = message.senderId === session.user.id ? message.receiverId : message.senderId
-      await pusherServer.trigger(
+      await triggerSafely(
         `private-chat-${otherUserId}`,
         'reaction-removed',
         { messageId, emoji, userId: session.user.id }
