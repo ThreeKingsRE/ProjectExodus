@@ -1,0 +1,31 @@
+import { NextResponse } from 'next/server'
+import { prisma } from '@/lib/kids/db'
+import { json, requireKid } from '@/lib/kids/http'
+import { clearKidCookie } from '@/lib/kids/signin'
+import { findKidsModule } from '@/lib/kids/content'
+
+// The kid's own plan (what their grown-up put on their list) and what they've finished.
+export async function GET() {
+  const r = await requireKid()
+  if ('error' in r) return 'clear' in r && r.clear ? clearKidCookie(r.error as NextResponse) : r.error
+  const [assignments, progress] = await Promise.all([
+    prisma.kidAssignment.findMany({
+      where: { familyId: r.kid.familyId, OR: [{ kidId: r.kid.id }, { kidId: null }] },
+      select: { id: true, topic: true, moduleSlug: true, note: true, dueOn: true },
+      orderBy: [{ dueOn: 'asc' }, { createdAt: 'asc' }],
+      take: 50,
+    }),
+    prisma.kidLessonProgress.findMany({
+      where: { kidId: r.kid.id },
+      select: { topic: true, moduleSlug: true, lessonId: true, completedAt: true },
+      orderBy: { completedAt: 'desc' },
+      take: 2000,
+    }),
+  ])
+  const plan = assignments.map(a => {
+    const m = findKidsModule(a.topic, a.moduleSlug)
+    const done = progress.filter(p => p.moduleSlug === a.moduleSlug && p.lessonId !== 'quiz').length
+    return { ...a, title: m?.title ?? a.moduleSlug, lessons: m?.lessons.length ?? 0, done }
+  })
+  return json({ success: true, plan, progress })
+}

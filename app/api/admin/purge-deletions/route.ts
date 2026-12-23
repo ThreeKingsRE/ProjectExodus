@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash, timingSafeEqual } from 'crypto'
 import { purgeScheduledDeletions } from '@/lib/privacy/purge'
+import { purgeKidsData } from '@/lib/kids/retention'
 
 export const maxDuration = 60
 
@@ -16,7 +17,8 @@ function isCronRequest(request: NextRequest): boolean {
   return timingSafeEqual(given, expected)
 }
 
-// Daily Vercel cron (vercel.json): deletes the accounts whose deletion grace period has ended.
+// Daily Vercel cron (vercel.json): deletes the accounts whose deletion grace period has ended,
+// and applies the Projxodus Kids retention policy.
 // Vercel crons send GET with "Authorization: Bearer <CRON_SECRET>". There is no query-string
 // secret any more, because query strings end up in logs.
 export async function GET(request: NextRequest) {
@@ -25,7 +27,12 @@ export async function GET(request: NextRequest) {
   }
   try {
     const result = await purgeScheduledDeletions()
-    return NextResponse.json({ success: true, deleted: result.deleted, failed: result.failed })
+    // Projxodus Kids retention policy (lib/kids/retention.ts); a failure here doesn't undo the above
+    const kids = await purgeKidsData().catch(error => {
+      console.error('Kids retention purge error:', error)
+      return null
+    })
+    return NextResponse.json({ success: true, deleted: result.deleted, failed: result.failed, kids })
   } catch (error) {
     console.error('Purge deletions error:', error)
     return NextResponse.json({ success: false, error: 'Failed to purge deletions' }, { status: 500 })

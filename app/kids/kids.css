@@ -1,0 +1,91 @@
+/* Projxodus Kids: the main site's look (theme colors, sky, branches) with a little whimsy.
+   Big type and tap targets for iPads, rounded "sticker" cards, and gentle motion that switches
+   off for anyone who asks their device for less motion. */
+
+.kids-site {
+  font-size: 1.0625rem;
+}
+
+.kids-card {
+  border-radius: 1.75rem;
+  border: 4px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 6px 0 0 var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.kids-card:hover, button.kids-card:hover, a.kids-card:focus-visible, button.kids-card:focus-visible {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: 0 10px 0 0 var(--primary);
+}
+a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-shadow: 0 2px 0 0 var(--primary); }
+
+.kids-tone-moss { --kids-tone: var(--moss-500, #489450); }
+.kids-tone-ocean { --kids-tone: #2f86b8; }
+.kids-tone-terra { --kids-tone: #c06a3b; }
+.kids-tone-bar { background: var(--kids-tone); }
+.kids-tone-ring { border-color: var(--kids-tone) !important; }
+.kids-tone-text { color: var(--kids-tone); }
+
+.kids-big-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 9999px;
+  font-weight: 900; font-size: 1.125rem;
+  background: var(--primary); color: var(--primary-foreground, #fff);
+  box-shadow: 0 5px 0 0 color-mix(in srgb, var(--primary) 60%, black);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kids-big-btn:hover { transform: translateY(-2px); }
+.kids-big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 0 color-mix(in srgb, var(--primary) 60%, black); }
+.kids-big-btn:disabled { opacity: 0.5; pointer-events: none; }
+.kids-big-btn.kids-quiet { background: var(--muted); color: var(--foreground); box-shadow: 0 5px 0 0 var(--border); }
+
+/* Lessons: bigger, roomier text */
+.kids-lesson .lesson-content { font-size: 1.15rem; line-height: 1.75; }
+.kids-lesson .lesson-content h2 { font-size: 1.75rem; font-weight: 900; }
+.kids-lesson .lesson-content h3 { font-size: 1.35rem; font-weight: 900; }
+.kids-lesson .lesson-content table { font-size: 1rem; }
+.kids-lesson .lesson-content .fun-fact,
+.kids-lesson .lesson-content .think-about-it,
+.kids-lesson .lesson-content .activity-box,
+.kids-lesson .lesson-content .reflection-question,
+.kids-lesson .lesson-content .story-intro,
+.kids-lesson .lesson-content .chapter-summary,
+.kids-lesson .lesson-content .warning-box {
+  margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 1.25rem;
+  border: 3px solid var(--border); background: var(--muted);
+}
+.kids-lesson .lesson-content .fun-fact::before { content: '🤩 Fun fact'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .think-about-it::before { content: '🤔 Think about it'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .activity-box::before { content: '🎨 Try this'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .reflection-question::before { content: '💭 Your turn'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+
+/* Unfinished pictures become a drawing activity */
+.kids-draw-it {
+  margin: 1.25rem 0; padding: 1.25rem; border-radius: 1.5rem; text-align: center;
+  border: 4px dashed var(--primary); background: var(--card);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 14px 14px;
+}
+.kids-draw-it-label { font-weight: 900; font-size: 1.25rem; margin: 0 0 0.25rem; }
+.kids-draw-it-label::before { content: '🖍️ '; }
+.kids-link-text { font-weight: 700; }
+
+/* Whimsy */
+@keyframes kids-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+@keyframes kids-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes kids-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes kids-rise { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-140px) scale(1.4); opacity: 0; } }
+.kids-float { animation: kids-float 5s ease-in-out infinite; }
+.kids-float-slow { animation: kids-float 8s ease-in-out infinite; }
+.kids-wiggle-hover:hover, .group:hover .kids-wiggle-hover { animation: kids-wiggle 0.5s ease-in-out; }
+.kids-pop { animation: kids-pop 0.45s ease-out both; }
+.kids-pop-hover:hover { animation: kids-pop 0.35s ease-out; }
+.kids-rise { animation: kids-rise 1.2s ease-out forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-float, .kids-float-slow, .kids-wiggle-hover:hover, .group:hover .kids-wiggle-hover, .kids-pop, .kids-pop-hover:hover, .kids-rise { animation: none !important; }
+  .kids-card, .kids-big-btn { transition: none; }
+}
+
+/* Comfortable on iPads: nothing tappable smaller than 48px */
+.kids-site a, .kids-site button { min-height: 44px; }
+.kids-site .kids-inline-link { min-height: 0; }

@@ -233,6 +233,7 @@ model User {
   meetingEmail              Boolean                 @default(false) // Also email the reminders
   meetingReminders          MeetingReminder[]
   menuLayout                Json? // Their arrangement of the phone menu (see lib/menu/layout.ts)
+  kidsFamily                KidsFamily?             @relation("KidsGuardian") // Projxodus Kids: the family classroom this grown-up runs
 
   @@index([email])
   @@index([role])
@@ -4507,4 +4508,109 @@ model ReplyLike {
 
   @@unique([userId, replyId])
   @@index([replyId])
+}
+
+
+// ============================================
+// PROJXODUS KIDS (kids.projxodus.com)
+// See docs/kids-site-plan.md and docs/kids-safety-program.md before changing anything here.
+// Kids never have email, last names, birthdays, photos, free-text posts or messages. A verified
+// grown-up on the main site gives parental consent (COPPA "email plus") and creates each kid.
+// ============================================
+
+enum KidsFamilyStatus {
+  PENDING_CONSENT // the grown-up asked; the consent email link has not been used yet
+  ACTIVE // consent confirmed; kids can be added
+}
+
+enum KidGradeBand {
+  ELEMENTARY // "Sprouts", ages 6-10
+  MIDDLE_SCHOOL // "Trailblazers", ages 11-13
+}
+
+// One grown-up's family classroom (a home, or a homeschool)
+model KidsFamily {
+  id                   String           @id @default(cuid())
+  guardianId           String           @unique
+  guardian             User             @relation("KidsGuardian", fields: [guardianId], references: [id], onDelete: Cascade)
+  familyCode           String           @unique // what kids type on the kids site to find their family
+  classroomName        String? // e.g. "Maple Street Homeschool"; shown only inside this family
+  status               KidsFamilyStatus @default(PENDING_CONSENT)
+  consentTokenHash     String?          @unique // sha256 of the emailed consent link's token
+  consentRequestedAt   DateTime?
+  consentExpiresAt     DateTime?
+  consentGivenAt       DateTime?
+  consentNoticeVersion String? // which version of the notice the grown-up agreed to
+  consentMethod        String? // "email-plus"
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+
+  kids        KidAccount[]
+  assignments KidAssignment[]
+}
+
+model KidAccount {
+  id             String       @id @default(cuid())
+  familyId       String
+  family         KidsFamily   @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  nickname       String // first name or nickname only, never a full name
+  gradeBand      KidGradeBand
+  avatar         String // a preset picture key (lib/kids/avatars.ts), never an uploaded photo
+  pinHash        String // bcrypt of a 4-digit PIN
+  failedPinCount Int          @default(0) // wrong PINs since the last good sign-in
+  lockedUntil    DateTime?
+  needsGrownUp   Boolean      @default(false) // locked until the grown-up unlocks (too many wrong PINs)
+  sessionVersion Int          @default(1) // bump to sign the kid out on every device
+  lastActiveAt   DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  progress     KidLessonProgress[]
+  signInTokens KidSignInToken[]
+  assignments  KidAssignment[]
+
+  @@index([familyId])
+}
+
+// One-time "sign in on this device" links a grown-up makes (10 minutes, single use)
+model KidSignInToken {
+  id        String     @id @default(cuid())
+  kidId     String
+  kid       KidAccount @relation(fields: [kidId], references: [id], onDelete: Cascade)
+  tokenHash String     @unique
+  expiresAt DateTime
+  createdAt DateTime   @default(now())
+
+  @@index([kidId])
+  @@index([expiresAt])
+}
+
+// A lesson (or a module quiz, lessonId "quiz") a kid finished
+model KidLessonProgress {
+  id          String     @id @default(cuid())
+  kidId       String
+  kid         KidAccount @relation(fields: [kidId], references: [id], onDelete: Cascade)
+  topic       String
+  moduleSlug  String
+  lessonId    String
+  completedAt DateTime   @default(now())
+
+  @@unique([kidId, moduleSlug, lessonId])
+}
+
+// The homeschool plan: a grown-up puts a module on one kid's list (or every kid's)
+model KidAssignment {
+  id         String      @id @default(cuid())
+  familyId   String
+  family     KidsFamily  @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  kidId      String? // null = every kid in the family
+  kid        KidAccount? @relation(fields: [kidId], references: [id], onDelete: Cascade)
+  topic      String
+  moduleSlug String
+  note       String? // a short note from the grown-up, shown only to their own kids
+  dueOn      DateTime? // a day, kept as midnight UTC
+  createdAt  DateTime    @default(now())
+
+  @@index([familyId])
+  @@index([kidId])
 }
