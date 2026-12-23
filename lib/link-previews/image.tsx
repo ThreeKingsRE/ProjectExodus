@@ -1,9 +1,9 @@
 import { ImageResponse } from 'next/og'
 import { isScreenshotPath, normalisePath, PREVIEW_SIZE, screenshotUrl } from './key'
 
-// How long a preview stays cached on Vercel's edge before it is fetched again (6 hours,
-// the same as the screenshot job's schedule). Old copies keep being served while a new one loads.
-const CACHE_SECONDS = 6 * 60 * 60
+// How long a preview stays cached on Vercel's edge before it is fetched again. The screenshot job
+// runs three times a month, so a day is often enough. Old copies keep being served while a new one loads.
+const CACHE_SECONDS = 24 * 60 * 60
 
 /** The page's real screenshot, or null when the job hasn't captured it (yet) */
 async function fetchScreenshot(path: string): Promise<ArrayBuffer | null> {

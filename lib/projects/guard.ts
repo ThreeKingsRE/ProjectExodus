@@ -23,3 +23,13 @@ export function requireCollaborator(projectId: string) {
 export function requireFollowerOrTeam(projectId: string) {
   return gate(projectId, isMemberOrFollower, 'Follow this initiative to take part.')
 }
+
+/** Reading an initiative at all: any signed-in person for a public one, otherwise only its team and followers. */
+export async function requireVisible(projectId: string): Promise<Gate> {
+  const session = await auth()
+  if (!session?.user?.id) return { error: NextResponse.json({ success: false, error: 'Sign in first.' }, { status: 401 }) }
+  const access = await getAccess(projectId, session.user.id)
+  // The same answer whether it doesn't exist or isn't theirs, so nobody can probe for private ones.
+  if (!access || (access.visibility !== 'PUBLIC' && !isMemberOrFollower(access))) return { error: NextResponse.json({ success: false, error: 'Initiative not found.' }, { status: 404 }) }
+  return { access, userId: session.user.id }
+}

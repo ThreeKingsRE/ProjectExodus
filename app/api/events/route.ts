@@ -27,9 +27,14 @@ export async function GET(request: NextRequest) {
       ],
     }
 
+    // The same rule as one event's own address: names only for signed-in members, and the join link
+    // only there, once you're going. The cards show three faces, so that's all that is read.
+    const viewerId = (await auth())?.user?.id ?? null
+
     const [events, total] = await Promise.all([
       prisma.event.findMany({
         where,
+        omit: { meetingLink: true },
         include: {
           creator: {
             select: {
@@ -38,17 +43,7 @@ export async function GET(request: NextRequest) {
               image: true,
             },
           },
-          attendees: {
-            include: {
-              user: {
-                select: {
-                  id: true,
-                  name: true,
-                  image: true,
-                },
-              },
-            },
-          },
+          ...(viewerId ? { attendees: { take: 3, orderBy: { joinedAt: 'asc' as const }, include: { user: { select: { id: true, name: true, image: true } } } } } : {}),
           _count: {
             select: {
               attendees: true,
@@ -64,7 +59,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: events,
+      data: events.map((event: Record<string, unknown>) => ({ attendees: [], ...event, meetingLink: null })),
       pagination: {
         total,
         limit,

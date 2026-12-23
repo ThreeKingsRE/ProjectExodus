@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SHOP_PAGES_LIVE } from "./lib/features";
 
 const nextConfig: NextConfig = {
   // Render page titles and meta tags in the <head> for every visitor, not streamed
@@ -63,6 +64,9 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    // Keep a page the visitor just saw for 30 seconds, so going back to it (a tab,
+    // the Back button) is instant and asks the server for nothing.
+    staleTimes: { dynamic: 30 },
     optimizePackageImports: [
       'lucide-react',
       '@tiptap/react',
@@ -82,6 +86,9 @@ const nextConfig: NextConfig = {
     return [
       { source: '/community/projects', destination: '/initiatives', permanent: false },
       { source: '/community/projects/:path*', destination: '/initiatives/:path*', permanent: false },
+      // While the shop is off, its pages go home before any of their code or database reads run.
+      // (Each page's layout redirects too, but the page would still load its data first.)
+      ...(SHOP_PAGES_LIVE ? [] : ['products', 'shipping', 'vendors', 'marketplace', 'returns'].map(page => ({ source: `/${page}/:path*`, destination: '/', permanent: false }))),
     ]
   },
   async rewrites() {

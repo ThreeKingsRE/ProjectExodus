@@ -52,12 +52,16 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
     if (answers.some((a) => a !== null)) localStorage.setItem(key, JSON.stringify({ answers, index } satisfies Saved))
   }, [answers, index, key, submitted])
   useEffect(() => () => { if (advance.current) clearTimeout(advance.current) }, [])
-  // keep the question's top in view on phones (it can start scrolled past)
+  // Keep the whole question on screen. On phones the card sits right under the
+  // site's top bar, so the question and every answer fit without scrolling.
   useEffect(() => {
     const el = box.current
     if (!el) return
+    const head = document.querySelector('header')
+    const want = (head ? Math.max(0, head.getBoundingClientRect().bottom) : 0) + 6
     const top = el.getBoundingClientRect().top
-    if (top < 0 || top > window.innerHeight * 0.5) window.scrollBy({ top: top - 80, behavior: 'smooth' })
+    const phone = window.innerWidth < 768
+    if (phone ? Math.abs(top - want) > 4 : top < 0 || top > window.innerHeight * 0.5) window.scrollBy({ top: top - (phone ? want : 80), behavior: 'smooth' })
   }, [index, review])
 
   const go = useCallback((to: number) => {
@@ -139,7 +143,7 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
   const firstOpen = answers.findIndex((a) => a === null)
   const pct = Math.round(((review ? n : answered) / n) * 100)
   return (
-    <div ref={box} className="cg-panel scroll-mt-20 space-y-4 p-4 sm:p-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div ref={box} className="cg-panel scroll-mt-20 space-y-3 p-3.5 sm:space-y-4 sm:p-6" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
           <span className="font-semibold tabular-nums">{review ? 'Review your answers' : `Question ${index + 1} of ${n}`}{!review && q.topic ? ` · ${q.topic}` : ''}</span>
@@ -188,14 +192,14 @@ export function SurveyStepper({ id, questions, onDone, busy, error, accent = 'va
           </ol>
         </div>
       ) : (
-        <fieldset key={index} className={`${dir === 'next' ? 'cg-slide-next' : 'cg-slide-prev'} space-y-2.5`}>
+        <fieldset key={index} className={`${dir === 'next' ? 'cg-slide-next' : 'cg-slide-prev'} space-y-2 sm:space-y-2.5`}>
           <legend className="mb-1 text-lg font-black leading-snug sm:text-xl">{q.q}</legend>
           {hint && <p className="pb-1 text-xs text-[var(--muted-foreground)]">{hint}</p>}
           {q.choices.map((c, i) => {
             const on = answers[index] === i
             return (
               <button key={i} type="button" onClick={() => pick(i)} aria-pressed={on}
-                className="cg-tint flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold"
+                className="cg-tint flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left text-sm font-semibold sm:px-4 sm:py-3"
                 style={{ '--c': q.colors?.[i] ?? accent } as React.CSSProperties}>
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/15 text-xs font-black">{on ? <Check className="h-4 w-4" aria-hidden /> : scale ? i + 1 : String.fromCharCode(65 + i)}</span>
                 <span className="min-w-0 flex-1">{c}</span>

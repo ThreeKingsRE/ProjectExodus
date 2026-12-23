@@ -19,12 +19,22 @@ export function isPublicProject(project: { visibility: string; layoutConfig: unk
   return project.visibility === 'PUBLIC' && layout?.hideFromPublic !== true
 }
 
-export function publicProjectFields(project: {
+type ProjectRow = {
   id: string; name: string; slug: string; description: string; goal: string | null;
   status: string; coverImage: string | null; visibility: string; layoutConfig: unknown;
   creator: { id: string; name: string | null }; _count: { members: number };
-}) {
+}
+
+export function publicProjectFields(project: ProjectRow) {
   if (!isPublicProject(project)) return null
+  return projectPageFields(project)
+}
+
+/**
+ * The page fields without the public check. Only for the initiative's own team (a hidden
+ * initiative's page in the new layout, checked by the team before it goes public).
+ */
+export function projectPageFields(project: ProjectRow) {
   const layout = (project.layoutConfig ?? {}) as Record<string, unknown>
   const text = (key: string, max: number) => typeof layout[key] === 'string' ? (layout[key] as string).slice(0, max) : ''
   // Never serialize the full JSON config, membership list, research, or messages.
@@ -43,4 +53,4 @@ export function publicProjectFields(project: {
 
 export interface PublicFile { id: string; title: string; description: string | null; section: string; kind: string; url: string }
 export interface PublicUpdate { id: string; title: string | null; excerpt: string; createdAt: string; author: string | null; image: string | null; likes: number; comments: number }
-export type PublicProject = NonNullable<ReturnType<typeof publicProjectFields>> & { ventureType?: string | null; updates?: PublicUpdate[]; publicFiles?: PublicFile[]; liveTables?: Record<string, import('./live-tables').LiveTableView> }
+export type PublicProject = ReturnType<typeof projectPageFields> & { ventureType?: string | null; updates?: PublicUpdate[]; publicFiles?: PublicFile[]; liveTables?: Record<string, import('./live-tables').LiveTableView> }

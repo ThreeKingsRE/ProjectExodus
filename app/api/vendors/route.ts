@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
+import { SHOP_PAGES_LIVE } from '@/lib/features'
 
 // GET /api/vendors - List all vendors
 export async function GET(request: NextRequest) {
   try {
+    // While the shop is off, only the admin pages use this. Something without a sign-in was asking for it
+    // every few minutes, and each time woke the database.
+    if (!SHOP_PAGES_LIVE && !(await auth())?.user) return NextResponse.json({ success: true, data: [], pagination: { total: 0, limit: 0, offset: 0, hasMore: false } })
+
     const searchParams = request.nextUrl.searchParams
     const limit = parseInt(searchParams.get('limit') || '50')
     const offset = parseInt(searchParams.get('offset') || '0')

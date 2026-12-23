@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { getAccess } from '@/lib/projects/access-server'
 import { isCollaborator, isManagerAccess } from '@/lib/projects/access'
 import { parseUpdateInput } from '@/lib/social/updates'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 type Params = { params: Promise<{ projectId: string; postId: string }> }
 
@@ -44,6 +45,7 @@ export async function PATCH(request: NextRequest, { params }: Params) {
     if (!Object.keys(data).length) return NextResponse.json({ success: false, error: 'Nothing to change.' }, { status: 400 })
 
     await prisma.socialPost.update({ where: { id: postId }, data })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('Error updating initiative update:', err)
@@ -61,6 +63,7 @@ export async function DELETE(_request: NextRequest, { params }: Params) {
       return NextResponse.json({ success: false, error: 'Only the author or an admin can delete this update.' }, { status: 403 })
     }
     await prisma.socialPost.delete({ where: { id: postId } })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('Error deleting initiative update:', err)

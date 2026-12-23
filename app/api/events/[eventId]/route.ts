@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
 
-// GET /api/events/[eventId] - Get a specific event
+// GET /api/events/[eventId] - Get a specific event, by its id or by the slug in its page address
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ eventId: string }> }
@@ -10,8 +10,8 @@ export async function GET(
   try {
     const { eventId } = await params
 
-    const event = await prisma.event.findUnique({
-      where: { id: eventId },
+    const event = await prisma.event.findFirst({
+      where: { OR: [{ id: eventId }, { slug: eventId }] },
       include: {
         creator: {
           select: {

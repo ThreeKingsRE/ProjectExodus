@@ -7,11 +7,18 @@ import { loadPortfolio, loadPublicPortfolio, loadPublicRecent, loadRailViewer } 
 import { CareerShell } from '@/components/career/CareerShell'
 import { ExploreRail, YouCard } from '@/components/career/CareerRails'
 import PortfolioView from './PortfolioView'
+import { surveyPreviewOpen } from '@/lib/survey-preview'
+import { samplePortfolio } from '@/lib/career/sample-posts'
 import '@/components/career/career-glass.css'
 
 // One load per request and viewer: a signed-out visit used to load the portfolio twice
 // (metadata, then page). Signed-out visits read a 5-minute cache shared by everyone.
-const getPortfolio = cache((handle: string, viewerId: string | null) => (viewerId ? loadPortfolio(handle, viewerId) : loadPublicPortfolio(handle.toLowerCase())))
+const getPortfolio = cache(async (handle: string, viewerId: string | null) => {
+  const real = await (viewerId ? loadPortfolio(handle, viewerId) : loadPublicPortfolio(handle.toLowerCase()))
+  // test links only: the made-up sample posters have pages too
+  if (!real && surveyPreviewOpen()) return samplePortfolio(handle) as unknown as Awaited<ReturnType<typeof loadPortfolio>>
+  return real
+})
 
 type Props = { params: Promise<{ handle: string }>; searchParams: Promise<{ tab?: string }> }
 

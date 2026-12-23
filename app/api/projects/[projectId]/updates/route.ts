@@ -5,6 +5,7 @@ import { getAccess } from '@/lib/projects/access-server'
 import { isCollaborator, isManagerAccess, isMemberOrFollower } from '@/lib/projects/access'
 import { parseUpdateInput } from '@/lib/social/updates'
 import { updateInclude } from '@/lib/social/updates-server'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // An initiative's updates feed, newsletter style. Public updates also appear in
 // the community feed and Current Events; followers-only and team-only updates
@@ -86,6 +87,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       },
       include: updateInclude(session.user.id),
     })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true, data: { ...post, isLiked: false, canEdit: true, canModerate: isManagerAccess(access) } }, { status: 201 })
   } catch (error) {
     console.error('Error posting update:', error)

@@ -5,7 +5,11 @@ import { ArrowRight } from 'lucide-react'
 import { LinkedText } from '@/components/projects/LinkedText'
 import { RIVERKNOLL_DETAIL_PAGES } from '@/components/projects/riverknollDetailPages'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
-import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { showNewEldersden, showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { auth } from '@/auth'
+import { getPreviewBuildProjectView, getPublicProject, getTeamProjectView } from '@/lib/projects/get-public-project'
+import { splitEldersdenStory } from '@/components/projects/eldersdenDetailPages'
+import { BackToPage } from '@/components/projects/BackToPage'
 
 // The detail pages behind section 6 of Riverknoll Renewal (shown where riverknoll-release.ts says so). Section 6 shows one row for each; the full tables, sources and news live here.
 
@@ -23,8 +27,23 @@ function findPage(slug: string, topic: string) {
   return RIVERKNOLL_DETAIL_PAGES.find(page => page.id === topic) ?? null
 }
 
+/** EldersDEN's detail pages come from its saved story, for whoever may see the initiative (its team while it is hidden). */
+async function findEldersdenPage(slug: string, topic: string) {
+  if (!showNewEldersden(slug)) return null
+  const session = await auth()
+  const project = await getPublicProject(slug) ?? (session?.user?.id ? await getTeamProjectView(slug, session.user.id) : null) ?? await getPreviewBuildProjectView(slug)
+  if (!project?.story) return null
+  const { details } = splitEldersdenStory(project.story)
+  const page = details.find(detail => detail.id === topic)
+  return page ? { page, others: details.filter(detail => detail.id !== topic), name: project.name } : null
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, topic } = await params
+  if (slug === 'eldersden') {
+    const found = await findEldersdenPage(slug, topic)
+    return { title: found ? `${found.page.title} · EldersDEN | Project Exodus` : 'EldersDEN', robots: { index: false, follow: false } }
+  }
   const page = findPage(slug, topic)
   return { title: page ? `${page.title} · Riverknoll Renewal | Project Exodus` : 'Riverknoll Renewal', robots: { index: false, follow: false } }
 }
@@ -56,6 +75,32 @@ function Block({ text }: { text: string }) {
 
 export default async function RiverknollDetailPage({ params }: Props) {
   const { slug, topic } = await params
+  if (slug === 'eldersden') {
+    const found = await findEldersdenPage(slug, topic)
+    if (!found) notFound()
+    return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(slug)}>
+      <header>
+        <div className="mx-auto !max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
+          <BackToPage href="/initiatives/eldersden" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackToPage>
+          <p className="mt-3 text-xs font-semibold text-[var(--init-mut)] sm:text-sm">{found.name}</p>
+          <h1 className="mt-1 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{found.page.title}</h1>
+        </div>
+      </header>
+      <div className="mx-auto !max-w-3xl space-y-4 px-4 pb-12 pt-2 text-sm leading-7 sm:space-y-6 sm:px-8 sm:text-base">
+        {/* The same blocks as Riverknoll's detail pages, with each saved section's title as a small heading. */}
+        {found.page.text.split(/\n\s*\n/).filter(Boolean).map((text, i) => /^## /.test(text.trim()) && !text.trim().includes('\n')
+          ? <h2 key={i} className="!text-lg pt-4 first:pt-0">{text.trim().slice(3)}</h2>
+          : <Block key={i} text={text} />)}
+        <nav aria-label="More details" className="pt-6">
+          <h2 className="mb-3 !text-lg">More details</h2>
+          <ul className={rows}>
+            {found.others.map(other => <li key={other.id}><Link href={`/initiatives/eldersden/details/${other.id}`} className={row}>
+              <span>{other.label}</span><ArrowRight size={16} className={arrow} aria-hidden="true" /></Link></li>)}
+          </ul>
+        </nav>
+      </div>
+    </main>
+  }
   const page = findPage(slug, topic)
   if (!page) notFound()
   const others = RIVERKNOLL_DETAIL_PAGES.filter(other => other.id !== page.id)

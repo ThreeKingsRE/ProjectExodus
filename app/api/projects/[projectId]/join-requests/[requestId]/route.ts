@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { getAccess } from '@/lib/projects/access-server'
 import { isManagerAccess, roleAfterAccepting } from '@/lib/projects/access'
 import type { MemberRole } from '@/lib/projects/files'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // POST - { action: 'approve' | 'decline' } by owners/admins, or { action: 'cancel' } by the requester
 export async function POST(request: NextRequest, { params }: { params: Promise<{ projectId: string; requestId: string }> }) {
@@ -47,6 +48,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       })
       await tx.projectJoinRequest.update({ where: { id: requestId }, data: { status: 'APPROVED', decidedById: session.user!.id!, decidedAt: new Date() } })
     })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Error answering join request:', error)

@@ -4,10 +4,10 @@ name: Link previews
 # (iMessage, Slack, Facebook, X ...) previews the page it opens instead of a
 # generic card. Pictures go to the `link-previews` branch, which never deploys;
 # each page's opengraph-image route reads its own picture from there.
-# Runs on GitHub's machines twice a day; run it by hand after a big change.
+# Runs on GitHub's machines at the start, middle and end of each month (1st, 15th, 28th); run it by hand after a big change.
 on:
   schedule:
-    - cron: '17 5,17 * * *'
+    - cron: '17 5 1,15,28 * *'
   workflow_dispatch:
     inputs:
       paths:
@@ -52,9 +52,9 @@ jobs:
       - name: Install the browser
         run: npx playwright install --with-deps chromium
 
-      # A run for a few pages keeps everyone else's pictures
+      # A run for a few pages keeps everyone else's pictures; a full run reuses the ones that can't
+      # have changed (lib/link-previews/reuse.ts), so it doesn't open those pages again
       - name: Start from the current pictures
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.paths != '' }}
         run: |
           if git fetch --depth=1 origin link-previews; then
             mkdir -p "$RUNNER_TEMP/out"
@@ -65,6 +65,7 @@ jobs:
       - name: Take the screenshots
         env:
           ONLY_PATHS: ${{ inputs.paths }}
+          KEEP_FROM: ${{ runner.temp }}/out
         run: npx tsx scripts/link-previews/capture.ts "$RUNNER_TEMP/new"
 
       - name: Publish them to the link-previews branch

@@ -5,6 +5,7 @@ import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
 import { z } from 'zod'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { parseDiscussionExtras } from '@/lib/discussions/meetings'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // Schema for social post creation with proper validation
 const mediaSchema = z.object({
@@ -113,6 +114,8 @@ export async function POST(request: NextRequest) {
       }
     })
 
+    await publicPageChanged(post.projectId)
+
     // Award stock points for creating a social post
     incrementStockScore(session.user.id, STOCK_POINTS.SOCIAL_POST).catch(() => {})
 
@@ -166,7 +169,7 @@ export async function DELETE(request: Request) {
     // Check if user owns the post
     const post = await prisma.socialPost.findUnique({
       where: { id: postId },
-      select: { userId: true }
+      select: { userId: true, projectId: true }
     })
 
     if (!post) {
@@ -186,6 +189,7 @@ export async function DELETE(request: Request) {
     await prisma.socialPost.delete({
       where: { id: postId }
     })
+    await publicPageChanged(post.projectId)
 
     return NextResponse.json({
       success: true,

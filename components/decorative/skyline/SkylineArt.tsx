@@ -2394,24 +2394,22 @@ export function SkylineArt({ isNightTime, foreground, iteration = 0 }: { isNight
                               opacity="0.3" />
                       )}
 
-                      {/* Top floor: a bolder window cross, drawn last so it reads at
-                          full size and the night glow can't wash it out */}
-                      {row === 0 && (
-                        <g>
-                          <rect x={windowX + 0.8}
-                                y={windowY + windowHeight / 2 - 0.5}
-                                width={windowWidth - 1.6}
-                                height="1"
-                                fill="#4a5a4a"
-                                opacity="1" />
-                          <rect x={windowX + windowWidth / 2 - 0.5}
-                                y={windowY + 0.8}
-                                width="1"
-                                height={windowHeight - 1.6}
-                                fill="#4a5a4a"
-                                opacity="1" />
-                        </g>
-                      )}
+                      {/* A bolder window cross on every window, drawn after the glass so it
+                          reads at full size and the night glow can't wash it out */}
+                      <g>
+                        <rect x={windowX + 0.8}
+                              y={windowY + windowHeight / 2 - 0.5}
+                              width={windowWidth - 1.6}
+                              height="1"
+                              fill="#4a5a4a"
+                              opacity="1" />
+                        <rect x={windowX + windowWidth / 2 - 0.5}
+                              y={windowY + 0.8}
+                              width="1"
+                              height={windowHeight - 1.6}
+                              fill="#4a5a4a"
+                              opacity="1" />
+                      </g>
 
                       {/* Balcony - every 3rd row */}
                       {hasBalcony && (

@@ -7,13 +7,14 @@ import Link from 'next/link'
 import { BadgeCheck, Building2, Rss, Check, ChevronDown, ExternalLink, Globe, Loader2, Lock, Pencil, Pin, PinOff, Plus, Send, Trash2, User, Users } from 'lucide-react'
 import { PostComposer } from '@/components/career/PostComposer'
 import { PortfolioGrid } from '@/components/career/PortfolioGrid'
+import { ReviewQrButton } from '@/components/career/Reviews'
 import { Logo, ProfileHeader, Tabs, type CareerProfileView } from '@/components/career/ProfileHeader'
 import { ProfileForm, type BusinessView, type WorkerView } from '@/components/career/ProfileForm'
 import type { Person, WorkPost } from '@/components/career/WorkCard'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MAX_BUSINESSES } from '@/lib/career/business'
 import { CareerShell } from '@/components/career/CareerShell'
-import { ExploreChips, ExploreRail, FeedList, TradeChips, YouCard } from '@/components/career/CareerRails'
+import { ExploreRail, FeedList, YouCard } from '@/components/career/CareerRails'
 import '@/components/career/career-glass.css'
 
 interface Vouch { id: string; signerName: string; signerRole: string | null; state: 'requested' | 'awaiting-email' | 'sealed' | 'edited' | 'declined' | 'expired' }
@@ -152,6 +153,9 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
   const [tagged, setTagged] = useState<WorkPost[]>([])
   const [tab, setTab] = useState<'work' | 'tagged'>('work')
   const [view, setView] = useState<'feed' | 'page'>(initialView)
+  // the My Career tab (or a link with ?view=page) switches views on an open page too
+  const [seenView, setSeenView] = useState(initialView)
+  if (seenView !== initialView) { setSeenView(initialView); setView(initialView) }
   const [feed, setFeed] = useState<WorkPost[] | null>(null)
   const [editing, setEditing] = useState<OwnerPost | null>(null)
   const [form, setForm] = useState<null | 'worker' | 'business-new' | 'business-edit'>(null)
@@ -280,7 +284,7 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
         {view === 'feed' && !form ? (
           feed === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
-            : <FeedList posts={feed} breaks={[<ExploreChips key="e" />, <TradeChips key="t" recent={recent} />]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
+            : <FeedList posts={feed} signedIn breaks={[]} empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">Nobody has posted yet. Your first job can start the feed.</p>} />
         ) : (<>
         {!form && (headerPerson && headerProfile
           ? <ProfileHeader person={headerPerson} profile={headerProfile} counts={counts} owner
@@ -294,7 +298,7 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
         {tab === 'work' || active ? (
           posts === null
             ? <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-[var(--primary)]" aria-label="Loading" /></div>
-            : <PortfolioGrid posts={posts}
+            : <PortfolioGrid posts={posts} owner onChange={reload}
                 empty={<p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">{active ? `Post the first job ${active.name} is proud of. It shows on the business page.` : 'Clean mower lines, a straight brick course, a smooth pour… post the first thing you’re proud of.'}</p>}
                 renderFooter={(p, close) => {
                   const [Icon, label] = VIS[p.visibility as keyof typeof VIS] ?? VIS.PUBLIC
@@ -303,6 +307,7 @@ export default function CareerDashboard({ recent = [], initialView = 'feed', foc
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]"><Icon className="h-3.5 w-3.5" aria-hidden />{label}</span>
                         <div className="ml-auto flex flex-wrap gap-1.5">
+                          <ReviewQrButton postId={p.id} title={p.title} className={btn} />
                           <button type="button" onClick={() => { pin(p); close() }} className={btn}>{p.pinned ? <PinOff className="h-3.5 w-3.5" aria-hidden /> : <Pin className="h-3.5 w-3.5" aria-hidden />}{p.pinned ? 'Unpin' : 'Pin'}</button>
                           <button type="button" onClick={() => { setEditing(p); close(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className={btn}><Pencil className="h-3.5 w-3.5" aria-hidden /> Edit</button>
                           <button type="button" onClick={() => remove(p, close)} aria-label="Delete post" className={btn}><Trash2 className="h-3.5 w-3.5" aria-hidden /></button>

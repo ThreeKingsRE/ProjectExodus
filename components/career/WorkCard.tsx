@@ -4,6 +4,8 @@
 // details, and any "Vouched by" seals.
 
 import Link from 'next/link'
+import type { ReviewView } from '@/lib/career/review-shared'
+import { ReviewList } from './Reviews'
 import { BadgeCheck, Calendar, Hammer, MapPin, Pin } from 'lucide-react'
 import { dateRange, monthYear, type CareerPhoto } from '@/lib/career/career'
 
@@ -14,6 +16,8 @@ export interface WorkPost {
   startedOn: string | null; endedOn: string | null; place: string | null; materials: string | null
   photos: CareerPhoto[]; visibility: string; createdAt: string; seals: Seal[]
   pinned: boolean; people: Person[]; author: Person | null
+  /** Customer reviews from the post's QR code */
+  reviews?: ReviewView[]
 }
 
 export const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/${p.id}`)
@@ -51,7 +55,7 @@ function Caption({ text }: { text: string }) {
   )
 }
 
-export function WorkCard({ post, footer, showAuthor = false }: { post: WorkPost; footer?: React.ReactNode; showAuthor?: boolean }) {
+export function WorkCard({ post, footer, showAuthor = false, owner = false, onChange }: { post: WorkPost; footer?: React.ReactNode; showAuthor?: boolean; owner?: boolean; onChange?: () => void }) {
   const when = dateRange(post.startedOn, post.endedOn) || monthYear(post.photos.find((p) => p.takenAt)?.takenAt ?? null)
   const inCaption = new Set([...(post.story ?? '').matchAll(/#([A-Za-z0-9-]+)/g)].map((m) => m[1].toLowerCase()))
   const extraTags = post.trades.filter((t) => !inCaption.has(t))
@@ -104,6 +108,7 @@ export function WorkCard({ post, footer, showAuthor = false }: { post: WorkPost;
         )}
         {post.materials && <p className="text-xs text-[var(--muted-foreground)]"><span className="font-semibold text-[var(--foreground)]">Materials:</span> {post.materials}</p>}
         {post.seals.length > 0 && <div className="space-y-1.5 pt-1">{post.seals.map((s, i) => <VouchSeal key={i} seal={s} />)}</div>}
+        {post.reviews && <ReviewList postId={post.id} reviews={post.reviews} owner={owner} onChange={onChange} />}
         {footer}
       </div>
     </article>
