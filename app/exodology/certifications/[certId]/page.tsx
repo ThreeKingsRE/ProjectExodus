@@ -9,6 +9,7 @@ import {
   Compass, Map, Target, Crown, CheckCircle2
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { useParams, notFound, useRouter } from 'next/navigation'
 import ExodologyBackdrop from '@/components/exodology/ExodologyBackdrop'
 import ExodologySubnav from '@/components/exodology/ExodologySubnav'
@@ -186,9 +187,9 @@ export default function CertificateViewPage() {
       {/* Toolbar (hidden when printing) */}
       <div className="container mx-auto max-w-4xl px-4 pt-6 sm:px-6 lg:px-8 print:hidden">
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)]/85 px-4 py-3">
-          <Link href="/exodology/certifications" className="no-min-size inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            <ArrowLeft className="h-4 w-4" /> All certificates
-          </Link>
+          <BackLink href="/exodology/certifications" className="no-min-size inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            <ArrowLeft className="h-4 w-4" /> Back
+          </BackLink>
           <div className="ml-auto flex gap-2">
             <button type="button" onClick={handlePrint} className="no-min-size inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--muted)]/50">
               <Printer className="h-4 w-4" /> Print

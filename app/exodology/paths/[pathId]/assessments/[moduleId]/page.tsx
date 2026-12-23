@@ -10,6 +10,7 @@ import {
   Clock, Lock, ChevronRight, Trophy, Loader2, RefreshCw
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { notFound, useParams, useRouter } from 'next/navigation'
 import { getModuleAssessment } from '@/lib/exodology/assessments'
 import { moduleTitle } from '@/lib/exodology/moduleTitles'
@@ -208,12 +209,12 @@ export default function AssessmentPage() {
                 <p className="text-[var(--muted-foreground)] mb-6">
                   This module does not have an assessment yet. You can still work through its lessons.
                 </p>
-                <Link href={`/exodology/paths/${pathId}`}>
+                <BackLink href={`/exodology/paths/${pathId}`}>
                   <Button variant="outline">
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    Return to Path
+                    Back
                   </Button>
-                </Link>
+                </BackLink>
               </CardContent>
             </Card>
           </div>

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 import type React from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ArrowRight, ChevronDown, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
@@ -137,7 +138,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     <header className={showWalkthrough ? '' : 'bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]'}>
       <div className={`mx-auto grid max-w-6xl ${showWalkthrough ? '!max-w-6xl' : ''} gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
         <div className="min-w-0">
-          <Link href="/initiatives" className={`${showWalkthrough ? 'max-sm:mb-0' : ''} mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm`}>← All initiatives</Link>
+          <BackLink href="/initiatives" className={`${showWalkthrough ? 'max-sm:mb-0' : ''} mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm`}>← Back</BackLink>
           <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
             {!showWalkthrough && <span className="rounded-full bg-[var(--init-pill)] px-2.5 py-0.5 capitalize text-[var(--init-accink)]">{status}</span>}
             <span>{showWalkthrough && <><span className="capitalize text-[var(--init-accink)]">{status}</span> · </>}Community initiative{project.ventureType ? ` · ${project.ventureType}` : ''} · {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</span>

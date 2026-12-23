@@ -9,6 +9,7 @@ import {
   Clock, Globe, Layers, GraduationCap, Volume2, BookOpen
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ELEMENT_SUMMARIES, searchSummaries, getSummaryById, type ElementSummary } from '@/data/architecture/summary'
 import { useElementDetails } from '@/lib/architecture/useElementDetails'
 import { CATEGORIES } from '@/data/architecture/categories'
@@ -92,12 +93,12 @@ export default function ExplorePage() {
       <div className="sticky top-0 z-20 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4 mb-4">
-            <Link href="/architecture">
+            <BackLink href="/architecture">
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
               </Button>
-            </Link>
+            </BackLink>
             <h1 className="text-xl font-black text-[var(--foreground)]">Explore Elements</h1>
             <span className="text-sm text-[var(--muted-foreground)]">
               {filteredElements.length} of {ELEMENT_SUMMARIES.length}

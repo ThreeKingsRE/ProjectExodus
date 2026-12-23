@@ -3,6 +3,7 @@
 import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { SignInLink } from '@/components/auth/SignInLink'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Loader2, CheckCircle2, ArrowLeft, Send, Eye } from 'lucide-react'
@@ -77,13 +78,13 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
     }
   }
 
-  const backHref = `/community/projects/${survey?.project.slug ?? slug}`
+  const backHref = `/initiatives/${survey?.project.slug ?? slug}`
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <Link href={backHref} className="mb-6 inline-flex items-center gap-1 text-sm font-bold text-theme-muted hover:text-theme-primary">
-        <ArrowLeft className="w-4 h-4" /> {survey?.project.name ?? 'Back to initiative'}
-      </Link>
+      <BackLink href={backHref} className="mb-6 inline-flex items-center gap-1 text-sm font-bold text-theme-muted hover:text-theme-primary">
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
+      </BackLink>
 
       {!survey && !loadError && (
         <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 animate-spin text-theme-primary" /></div>

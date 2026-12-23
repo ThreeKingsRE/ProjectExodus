@@ -11,6 +11,7 @@ import {
   Camera, Brain, Medal, Crown, Shield, Gem, Heart
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ELEMENT_SUMMARIES, ELEMENT_COUNT } from '@/data/architecture/summary'
 import { BADGES } from '@/data/architecture/badges'
 
@@ -89,12 +90,12 @@ export default function DashboardPage() {
       <div className="sticky top-0 z-10 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)]">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
-            <Link href="/architecture">
+            <BackLink href="/architecture">
               <Button variant="ghost" size="sm">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back
               </Button>
-            </Link>
+            </BackLink>
             <h1 className="text-xl font-black text-[var(--foreground)]">My Progress</h1>
           </div>
         </div>

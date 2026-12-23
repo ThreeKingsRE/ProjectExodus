@@ -9,7 +9,7 @@ import { showNewEldersden, showNewRiverknoll } from '@/lib/projects/riverknoll-r
 import { auth } from '@/auth'
 import { getPreviewBuildProjectView, getPublicProject, getTeamProjectView } from '@/lib/projects/get-public-project'
 import { splitEldersdenStory } from '@/components/projects/eldersdenDetailPages'
-import { BackToPage } from '@/components/projects/BackToPage'
+import { BackLink } from '@/components/navigation/BackLink'
 
 // The detail pages behind section 6 of Riverknoll Renewal (shown where riverknoll-release.ts says so). Section 6 shows one row for each; the full tables, sources and news live here.
 
@@ -81,7 +81,7 @@ export default async function RiverknollDetailPage({ params }: Props) {
     return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(slug)}>
       <header>
         <div className="mx-auto !max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
-          <BackToPage href="/initiatives/eldersden" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackToPage>
+          <BackLink href="/initiatives/eldersden" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackLink>
           <p className="mt-3 text-xs font-semibold text-[var(--init-mut)] sm:text-sm">{found.name}</p>
           <h1 className="mt-1 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{found.page.title}</h1>
         </div>
@@ -108,7 +108,7 @@ export default async function RiverknollDetailPage({ params }: Props) {
   return <main className="initiative-scope min-h-screen" {...initiativeThemeProps(slug)}>
     <header>
       <div className="mx-auto !max-w-3xl px-4 pb-4 pt-4 sm:px-8 sm:pb-6 sm:pt-10">
-        <Link href="/initiatives/riverknoll-renewal" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Riverknoll Renewal</Link>
+        <BackLink href={`/initiatives/${slug}`} className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackLink>
         <h1 className="mt-3 break-words !text-[clamp(1.6rem,4vw,2.25rem)] !leading-tight">{page.title}</h1>
       </div>
     </header>
@@ -117,7 +117,7 @@ export default async function RiverknollDetailPage({ params }: Props) {
       <nav aria-label="More details" className="pt-6">
         <h2 className="mb-3 !text-lg">More details</h2>
         <ul className={rows}>
-          {others.map(other => <li key={other.id}><Link href={`/initiatives/riverknoll-renewal/details/${other.id}`}
+          {others.map(other => <li key={other.id}><Link href={`/initiatives/${slug}/details/${other.id}`}
             className={row}>
             <span>{other.label}</span><ArrowRight size={16} className={arrow} aria-hidden="true" /></Link></li>)}
         </ul>

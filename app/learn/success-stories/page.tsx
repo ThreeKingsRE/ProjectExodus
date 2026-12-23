@@ -15,6 +15,7 @@ import {
   Heart
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 
 type Tone = 'primary' | 'accent' | 'secondary'
 
@@ -421,11 +422,11 @@ export default function SuccessStoriesPage() {
                   CARBON CALCULATOR
                 </button>
               </Link>
-              <Link href="/learn">
+              <BackLink href="/learn">
                 <button className="text-xl px-12 py-8 border-4 border-[var(--primary-foreground)] text-[var(--primary-foreground)] hover:bg-[var(--primary-foreground)] hover:text-[var(--primary)] font-black rounded-xl">
-                  BACK TO LEARN
+                  BACK
                 </button>
-              </Link>
+              </BackLink>
             </div>
           </div>
         </div>

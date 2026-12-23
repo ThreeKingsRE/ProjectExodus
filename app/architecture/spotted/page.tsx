@@ -12,6 +12,7 @@ import {
   Trash2, Edit3, Eye, Grid, Map as MapIcon
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ELEMENT_SUMMARIES, searchSummaries, type ElementSummary } from '@/data/architecture/summary'
 
 interface SpottedPhoto {
@@ -121,12 +122,12 @@ export default function SpottedPage() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href="/architecture">
+              <BackLink href="/architecture">
                 <Button variant="ghost" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back
                 </Button>
-              </Link>
+              </BackLink>
               <h1 className="text-xl font-black text-[var(--foreground)]">Spotted in the Wild</h1>
             </div>
 
