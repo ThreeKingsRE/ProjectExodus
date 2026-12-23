@@ -52,5 +52,8 @@ assert.equal(withFailure.data.reminders.sent, 3)
 assert.equal(withFailure.data.initiatives, null)
 assert.ok(!existsSync(new URL('../app/api/meetings/refresh/route.ts', import.meta.url)), 'the calendar import route is gone')
 const { crons } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
-assert.deepEqual(crons, [{ path: '/api/meetings/reminders', schedule: '0 12 * * *' }])
-console.log('Meeting cron checks passed: reminders (meetings and initiatives) need the cron secret, an initiative failure does not hide the rest, and they are the only scheduled job.')
+assert.deepEqual(crons, [
+  { path: '/api/meetings/reminders', schedule: '0 12 * * *' },
+  { path: '/api/admin/purge-deletions', schedule: '30 7 * * *' },
+])
+console.log('Meeting cron checks passed: reminders (meetings and initiatives) need the cron secret, an initiative failure does not hide the rest, and the only other scheduled job is the daily account-deletion purge.')

@@ -14,10 +14,10 @@ export async function GET(request: NextRequest) {
     }
 
     const { searchParams } = new URL(request.url)
-    const limit = parseInt(searchParams.get('limit') || '20')
-    const offset = parseInt(searchParams.get('offset') || '0')
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20') || 20, 1), 50)
+    const offset = Math.max(parseInt(searchParams.get('offset') || '0') || 0, 0)
 
-    let userPoints = await prisma.userPoints.findUnique({
+    const userPoints = await prisma.userPoints.findUnique({
       where: { userId: session.user.id },
       include: {
         transactions: {
@@ -28,21 +28,22 @@ export async function GET(request: NextRequest) {
       }
     })
 
-    // Create points record if doesn't exist
+    // No points yet: answer with zeros instead of writing a row on a GET
     if (!userPoints) {
-      userPoints = await prisma.userPoints.create({
+      return NextResponse.json({
+        success: true,
         data: {
-          userId: session.user.id,
           totalPoints: 0,
           currentPoints: 0,
           weeklyPoints: 0,
           monthlyPoints: 0,
           allTimePoints: 0,
           level: 1,
-          levelProgress: 0
-        },
-        include: {
-          transactions: true
+          levelProgress: 0,
+          pointsToNextLevel: 100,
+          transactions: [],
+          pagination: { total: 0, limit, offset, hasMore: false },
+          breakdown: {}
         }
       })
     }
@@ -76,7 +77,7 @@ export async function GET(request: NextRequest) {
       success: true,
       data: {
         totalPoints: userPoints.totalPoints,
-        currentPoints: userPoints.currentPoints,
+        currentPoints: userPoints.totalPoints,
         weeklyPoints: userPoints.weeklyPoints,
         monthlyPoints: userPoints.monthlyPoints,
         allTimePoints: userPoints.allTimePoints,

@@ -21,14 +21,14 @@ export async function GET(
     const teamGate = await requireCollaborator(projectId)
     if (teamGate.error) return teamGate.error
     const { searchParams } = new URL(request.url)
-    const status = searchParams.get('status') || 'PENDING'
+    const requested = searchParams.get('status') || 'PENDING'
+    const status = ['PENDING', 'APPROVED', 'DENIED'].includes(requested) ? requested : 'PENDING'
 
     // Check if user is a leader
     const leader = await prisma.subgroupLeader.findFirst({
       where: {
         subgroupId,
         userId: session.user.id,
-        isLeader: true,
       },
     })
 
@@ -55,15 +55,9 @@ export async function GET(
             stockScore: true,
           },
         },
-        reviewer: {
-          select: {
-            id: true,
-            name: true,
-            
-          },
-        },
       },
       orderBy: { createdAt: 'desc' },
+      take: 100,
     })
 
     return NextResponse.json({
@@ -96,8 +90,8 @@ export async function POST(
     const { projectId, subgroupId } = await params
     const teamGate = await requireCollaborator(projectId)
     if (teamGate.error) return teamGate.error
-    const body = await request.json()
-    const { message } = body
+    const body = await request.json().catch(() => ({}))
+    const message = typeof body?.message === 'string' ? body.message : ''
 
     // Check subgroup exists and get privacy settings
     const subgroup = await prisma.projectSubgroup.findUnique({
@@ -128,10 +122,12 @@ export async function POST(
       )
     }
 
-    // For public subgroups, add directly
+    // For public subgroups, add directly (upsert: a double tap is not an error)
     if (!subgroup.isPrivate) {
-      const membership = await prisma.subgroupMember.create({
-        data: {
+      const membership = await prisma.subgroupMember.upsert({
+        where: { subgroupId_userId: { subgroupId, userId: session.user.id } },
+        update: {},
+        create: {
           subgroupId,
           userId: session.user.id,
         },
@@ -144,28 +140,31 @@ export async function POST(
       })
     }
 
-    // For private subgroups, check for pending request
-    const existingRequest = await prisma.subgroupJoinRequest.findFirst({
-      where: {
-        subgroupId,
-        userId: session.user.id,
-        status: 'PENDING',
-      },
+    // For private subgroups: one request row per person (unique on subgroup + user)
+    const existingRequest = await prisma.subgroupJoinRequest.findUnique({
+      where: { subgroupId_userId: { subgroupId, userId: session.user.id } },
     })
 
-    if (existingRequest) {
+    if (existingRequest?.status === 'PENDING') {
       return NextResponse.json(
         { success: false, error: 'You already have a pending join request' },
         { status: 400 }
       )
     }
 
-    // Create join request
-    const joinRequest = await prisma.subgroupJoinRequest.create({
-      data: {
+    // A new request, or asking again after an earlier one was decided
+    const joinRequest = await prisma.subgroupJoinRequest.upsert({
+      where: { subgroupId_userId: { subgroupId, userId: session.user.id } },
+      update: {
+        message: message.trim() || null,
+        status: 'PENDING',
+        reviewedAt: null,
+        reviewedBy: null,
+      },
+      create: {
         subgroupId,
         userId: session.user.id,
-        message: message?.trim() || null,
+        message: message.trim() || null,
         status: 'PENDING',
       },
     })
@@ -201,8 +200,8 @@ export async function PUT(
     const { projectId, subgroupId } = await params
     const teamGate = await requireCollaborator(projectId)
     if (teamGate.error) return teamGate.error
-    const body = await request.json()
-    const { requestId, action, reviewNotes } = body
+    const body = await request.json().catch(() => ({}))
+    const { requestId, action } = body ?? {}
 
     if (!requestId) {
       return NextResponse.json(
@@ -223,7 +222,6 @@ export async function PUT(
       where: {
         subgroupId,
         userId: session.user.id,
-        isLeader: true,
       },
     })
 
@@ -253,24 +251,28 @@ export async function PUT(
       )
     }
 
-    // Update request
-    const updatedRequest = await prisma.subgroupJoinRequest.update({
-      where: { id: requestId },
+    // Update request (only while still pending, so two leaders deciding at once can't both win)
+    const changed = await prisma.subgroupJoinRequest.updateMany({
+      where: { id: requestId, status: 'PENDING' },
       data: {
         status: action,
         reviewedBy: session.user.id,
         reviewedAt: new Date(),
-        reviewNotes: reviewNotes?.trim() || null,
       },
     })
+    if (changed.count === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Request has already been reviewed' },
+        { status: 400 }
+      )
+    }
+    const updatedRequest = await prisma.subgroupJoinRequest.findUnique({ where: { id: requestId } })
 
-    // If approved, add as member
+    // If approved, add as member (skipDuplicates: already a member is fine)
     if (action === 'APPROVED') {
-      await prisma.subgroupMember.create({
-        data: {
-          subgroupId,
-          userId: joinRequest.userId,
-        },
+      await prisma.subgroupMember.createMany({
+        data: [{ subgroupId, userId: joinRequest.userId }],
+        skipDuplicates: true,
       })
     }
 
@@ -340,7 +342,7 @@ export async function DELETE(
       )
     }
 
-    await prisma.subgroupJoinRequest.delete({
+    await prisma.subgroupJoinRequest.deleteMany({
       where: { id: requestId },
     })
 

@@ -3,6 +3,23 @@ import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { requireVisible } from '@/lib/projects/guard'
 
+const TYPES = ['EXODUS_COURSE', 'PROJECT_MODULE', 'TAG_MATCH', 'STOCK_LEVEL']
+
+// The table keeps one tag (requiredTag) and a minimum score (minStockScore). Older callers sent
+// requiredTags (a list) and stockLevel; accept both spellings.
+function tagFrom(body: any): string | null | undefined {
+  if (typeof body.requiredTag === 'string') return body.requiredTag.trim() || null
+  if (Array.isArray(body.requiredTags)) return typeof body.requiredTags[0] === 'string' ? body.requiredTags[0].trim() || null : null
+  return undefined
+}
+function scoreFrom(body: any): number | null | undefined {
+  const raw = body.minStockScore !== undefined ? body.minStockScore : body.stockLevel
+  if (raw === undefined) return undefined
+  if (raw === null || raw === '') return null
+  const n = Number(raw)
+  return Number.isFinite(n) ? Math.round(n) : null
+}
+
 // GET - Fetch project prerequisites
 export async function GET(
   request: NextRequest,
@@ -15,7 +32,8 @@ export async function GET(
 
     const prerequisites = await prisma.projectPrerequisite.findMany({
       where: { projectId },
-      orderBy: { order: 'asc' },
+      orderBy: { createdAt: 'asc' },
+      take: 100,
     })
 
     return NextResponse.json({
@@ -46,8 +64,14 @@ export async function POST(
     }
 
     const { projectId } = await params
-    const body = await request.json()
-    const { type, exodusCourseId, projectModuleId, requiredTags, stockLevel, description } = body
+    const body = await request.json().catch(() => ({}))
+    const { type, exodusCourseId, projectModuleId, description, displayName } = body ?? {}
+    if (!TYPES.includes(type)) {
+      return NextResponse.json(
+        { success: false, error: 'Unknown prerequisite type' },
+        { status: 400 }
+      )
+    }
 
     // Check if user is admin/owner of the project
     const membership = await prisma.projectMember.findUnique({
@@ -74,22 +98,17 @@ export async function POST(
       )
     }
 
-    // Get current max order
-    const maxOrder = await prisma.projectPrerequisite.aggregate({
-      where: { projectId },
-      _max: { order: true },
-    })
-
+    // Listed in the order they were added (the table has no order column)
     const prerequisite = await prisma.projectPrerequisite.create({
       data: {
         projectId,
         type,
-        exodusCourseId,
-        projectModuleId,
-        requiredTags: requiredTags || [],
-        stockLevel,
-        description,
-        order: (maxOrder._max.order || 0) + 1,
+        exodusCourseId: exodusCourseId || null,
+        projectModuleId: projectModuleId || null,
+        requiredTag: tagFrom(body) ?? null,
+        minStockScore: scoreFrom(body) ?? null,
+        displayName: typeof displayName === 'string' ? displayName : null,
+        description: typeof description === 'string' ? description : null,
       },
     })
 
@@ -121,8 +140,14 @@ export async function PUT(
     }
 
     const { projectId } = await params
-    const body = await request.json()
-    const { id, type, exodusCourseId, projectModuleId, requiredTags, stockLevel, description, order, isRequired } = body
+    const body = await request.json().catch(() => ({}))
+    const { id, type, exodusCourseId, projectModuleId, description, displayName } = body ?? {}
+    if (type !== undefined && !TYPES.includes(type)) {
+      return NextResponse.json(
+        { success: false, error: 'Unknown prerequisite type' },
+        { status: 400 }
+      )
+    }
 
     if (!id) {
       return NextResponse.json(
@@ -156,19 +181,29 @@ export async function PUT(
       )
     }
 
-    const prerequisite = await prisma.projectPrerequisite.update({
-      where: { id },
+    const tag = tagFrom(body)
+    const score = scoreFrom(body)
+    // Scoped to this initiative, so an admin of one initiative can't edit another's
+    const result = await prisma.projectPrerequisite.updateMany({
+      where: { id, projectId },
       data: {
         ...(type && { type }),
         ...(exodusCourseId !== undefined && { exodusCourseId }),
         ...(projectModuleId !== undefined && { projectModuleId }),
-        ...(requiredTags && { requiredTags }),
-        ...(stockLevel !== undefined && { stockLevel }),
+        ...(tag !== undefined && { requiredTag: tag }),
+        ...(score !== undefined && { minStockScore: score }),
         ...(description !== undefined && { description }),
-        ...(order !== undefined && { order }),
-        ...(isRequired !== undefined && { isRequired }),
+        ...(displayName !== undefined && { displayName }),
       },
     })
+    if (result.count === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Prerequisite not found' },
+        { status: 404 }
+      )
+    }
+
+    const prerequisite = await prisma.projectPrerequisite.findUnique({ where: { id } })
 
     return NextResponse.json({
       success: true,
@@ -233,8 +268,9 @@ export async function DELETE(
       )
     }
 
-    await prisma.projectPrerequisite.delete({
-      where: { id: prerequisiteId },
+    // Scoped to this initiative; a second tap after it's gone is not an error
+    await prisma.projectPrerequisite.deleteMany({
+      where: { id: prerequisiteId, projectId },
     })
 
     return NextResponse.json({

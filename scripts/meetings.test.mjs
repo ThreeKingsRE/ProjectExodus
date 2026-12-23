@@ -72,9 +72,11 @@ test('repeating meetings keep their local time through daylight saving', () => {
 test('Meetings never reads other websites: no scheduled import, no calendar fetchers', async () => {
   const { readFileSync, readdirSync } = await import('node:fs')
   const root = new URL('../', import.meta.url)
-  // Only the morning reminders run on a schedule; meetings come from members
+  // Only the morning reminders run on a schedule for Meetings; meetings come from members.
+  // (The other cron, the daily account-deletion purge, has nothing to do with Meetings.)
   const crons = JSON.parse(readFileSync(new URL('vercel.json', root), 'utf8')).crons ?? []
-  assert.deepEqual(crons.map((c) => c.path), ['/api/meetings/reminders'])
+  assert.deepEqual(crons.map((c) => c.path).filter((p) => p.startsWith('/api/meetings/')), ['/api/meetings/reminders'])
+  assert.deepEqual(crons.map((c) => c.path).sort(), ['/api/admin/purge-deletions', '/api/meetings/reminders'])
   // The importers and their helpers are gone
   const libFiles = readdirSync(new URL('lib/meetings/', root))
   for (const gone of ['legistar.ts', 'legistar-html.ts', 'rochester.ts', 'safe-fetch.ts', 'discover.ts', 'guess.ts', 'known.ts']) assert.ok(!libFiles.includes(gone), gone)

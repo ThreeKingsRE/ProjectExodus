@@ -121,24 +121,28 @@ export async function POST(
       },
     })
 
+    // The comment is already saved: a failure recording points must not fail the request
     if (membership) {
-      await prisma.projectContribution.create({
-        data: {
-          projectId,
-          userId: session.user.id,
-          type: 'COMMENT',
-          description: `Commented on research post`,
-          points: 2,
-          referenceId: comment.id,
-        },
-      })
+      try {
+        await prisma.projectContribution.create({
+          data: {
+            projectId,
+            userId: session.user.id,
+            type: 'RESEARCH_COMMENT',
+            points: 2,
+            referenceId: comment.id,
+          },
+        })
 
-      await prisma.projectMember.update({
-        where: { id: membership.id },
-        data: {
-          contributionScore: { increment: 2 },
-        },
-      })
+        await prisma.projectMember.update({
+          where: { id: membership.id },
+          data: {
+            contributionScore: { increment: 2 },
+          },
+        })
+      } catch (contributionError) {
+        console.error('Could not record the research comment contribution:', contributionError)
+      }
     }
 
     return NextResponse.json({
@@ -304,7 +308,7 @@ export async function DELETE(
 
     await prisma.$transaction([
       prisma.projectContribution.deleteMany({
-        where: { referenceId: commentId, type: 'COMMENT' },
+        where: { projectId, referenceId: commentId, type: 'RESEARCH_COMMENT' },
       }),
       prisma.projectResearchComment.delete({
         where: { id: commentId },
