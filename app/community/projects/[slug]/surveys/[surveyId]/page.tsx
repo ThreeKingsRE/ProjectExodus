@@ -4,6 +4,7 @@ import { use, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { BackLink } from '@/components/navigation/BackLink'
+import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Loader2, CheckCircle2, ArrowLeft, Send, Eye } from 'lucide-react'
@@ -81,7 +82,9 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
   const backHref = `/initiatives/${survey?.project.slug ?? slug}`
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-10">
+    // Same colours and type scale as the initiative's own page (one scale all the way down).
+    <div className="initiative-scope min-h-screen" {...initiativeThemeProps(survey?.project.slug ?? slug)}>
+    <main className="init-body mx-auto max-w-2xl px-4 py-10">
       <BackLink href={backHref} className="mb-6 inline-flex items-center gap-1 text-sm font-bold text-theme-muted hover:text-theme-primary">
         <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
       </BackLink>
@@ -108,7 +111,7 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="space-y-2">
               <p className="text-xs font-bold uppercase tracking-wide text-theme-primary">Survey</p>
-              <h1 className="text-2xl sm:text-3xl font-black">{survey.title}</h1>
+              <h1 className="break-words">{survey.title}</h1>
               {survey.description && <p className="text-theme-muted whitespace-pre-wrap">{survey.description}</p>}
               <p className="text-xs text-theme-muted">
                 {survey.anonymous ? 'Your name is not shown with your answers.' : 'The initiative team can see who responded.'}
@@ -128,7 +131,7 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
                 </div>
                 {results && (
                   <div className="space-y-3">
-                    <h2 className="text-lg font-black">RESULTS SO FAR</h2>
+                    <h2>RESULTS SO FAR</h2>
                     <SurveyResultsView results={results} total={Math.max(...results.map(r => r.answered), 0)} />
                   </div>
                 )}
@@ -156,5 +159,6 @@ export default function SurveyPage({ params }: { params: Promise<{ slug: string;
         </Card>
       )}
     </main>
+    </div>
   )
 }

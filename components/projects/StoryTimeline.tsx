@@ -67,7 +67,7 @@ export function StoryTimeline({ cards, label = 'Timeline' }: { cards: TimelineCa
             {card.status && <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold sm:text-sm ${replied ? 'border-transparent bg-[var(--init-pill)] text-[var(--init-accink)]' : 'border-[var(--init-line)] bg-[var(--init-tint)] text-[var(--init-ink)]'}`}>{card.status}</span>}
           </div>}
           <div className={`flex flex-1 flex-col justify-center ${short ? 'items-center gap-4 text-center' : 'gap-3'}`}>
-            <h3 className={`!m-0 leading-tight ${short ? '!text-2xl sm:!text-3xl' : '!text-xl'}`}>{card.title}</h3>
+            <h3 className={`!m-0 ${short ? 'init-h2' : 'init-h3'}`}>{card.title}</h3>
             {card.parts.map((part, p) => <div key={p} className={short ? 'max-w-[34ch]' : ''}>
               {part.label && <p className="!m-0 mb-0.5 text-xs font-semibold text-[var(--init-mut)] sm:text-sm">{part.label}</p>}
               {part.quote

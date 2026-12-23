@@ -95,7 +95,8 @@ export function Footer() {
   return (
     <footer className="bg-[var(--card)] text-[var(--card-foreground)] border-t-8 border-theme-primary">
       {/* Main Footer Content */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Phones: extra room at the bottom so Sage's floating button doesn't sit on the last links */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 sm:pb-16">
         {/* Top Section - Newsletter */}
         <div className="mb-16 pb-12 border-b border-[var(--border)]">
           <div className="grid grid-cols-1 gap-12 items-center [&>*]:min-w-0">

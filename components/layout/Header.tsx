@@ -692,7 +692,7 @@ export function Header() {
 function MenuGroup({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section>
-      {title && <h2 style={{ fontSize: '0.6875rem', lineHeight: '1rem' }} className="mb-2 px-1 font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">{title}</h2>}
+      {title && <h2 className="mb-2 px-1 text-[0.6875rem] leading-4 font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">{title}</h2>}
       <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)]">
         {children}
       </div>
