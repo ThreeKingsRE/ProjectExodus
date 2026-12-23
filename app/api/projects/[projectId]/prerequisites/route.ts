@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
+import { requireVisible } from '@/lib/projects/guard'
 
 // GET - Fetch project prerequisites
 export async function GET(
@@ -9,6 +10,8 @@ export async function GET(
 ) {
   try {
     const { projectId } = await params
+    const seen = await requireVisible(projectId)
+    if (seen.error) return seen.error
 
     const prerequisites = await prisma.projectPrerequisite.findMany({
       where: { projectId },

@@ -52,7 +52,7 @@ export const publicSummaryTag = (slug: string) => `project-public:${slug}`
 
 /**
  * Just the name and whether the overview is public, read with one small query and
- * cached for 10 minutes. File previews and page images only need this, and bots
+ * cached for a day; saving the initiative clears it at once. File previews and page images only need this, and bots
  * open them thousands of times, so they must not load the whole initiative (story,
  * cover image, posts, files) from the database on every visit.
  */
@@ -65,7 +65,7 @@ export const getPublicSummary = cache(async (slug: string): Promise<{ name: stri
     const row = rows[0]
     if (!row) return null
     return { name: row.name, isPublic: row.visibility === 'PUBLIC' && row.hidden !== 'true' }
-  }, ['project-public-summary', slug], { tags: [publicSummaryTag(slug)], revalidate: 600 })()
+  }, ['project-public-summary', slug], { tags: [publicSummaryTag(slug)], revalidate: 86400 })()
 })
 
 /** True when the initiative exists and its overview is public. */

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
 import { participate, ParticipationError } from '@/lib/projects/participation'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // POST /api/projects/join - explicit follow or collaboration
 export async function POST(request: NextRequest) {
@@ -14,6 +15,7 @@ export async function POST(request: NextRequest) {
     const intent = body.intent || 'follow'
     if (typeof body.projectId !== 'string' || !body.projectId || !['follow', 'collaborate'].includes(intent)) return NextResponse.json({ success: false, error: 'A valid initiative and participation choice are required.' }, { status: 400 })
     const result = await participate(prisma, session.user.id, body.projectId, intent, body.message)
+    await publicPageChanged(body.projectId)
     return NextResponse.json({ success: true, data: result.member, requested: result.requested, approvalRequired: result.approvalRequired })
   } catch (error) {
     if (error instanceof ParticipationError) return NextResponse.json({ success: false, error: error.message }, { status: error.status })
@@ -93,6 +95,7 @@ export async function DELETE(request: NextRequest) {
       },
     })
 
+    await publicPageChanged(projectId)
     return NextResponse.json({
       success: true,
       message: 'Successfully left the project',

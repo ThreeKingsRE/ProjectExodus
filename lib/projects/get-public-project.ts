@@ -35,14 +35,15 @@ async function loadPublicProject(slug: string, team = false) {
     },
   })
   // Live tables in the story: cached rows only, never the source file
-  const liveTables = await liveTablesForText(project!.id, fields.story).catch(() => ({}))
+  // (No catch here or below: a failed read must fail, or a page without its files would be kept for hours)
+  const liveTables = await liveTablesForText(project!.id, fields.story)
   // Files the owner marked Public: title, kind and the view link only (never the edit link)
   const fileRows: { id: string; title: string; description: string | null; section: string; viewUrl: string }[] = await prisma.projectFile.findMany({
     where: { projectId: project!.id, viewAccess: 'PUBLIC' },
     orderBy: [{ isPinned: 'desc' }, { order: 'asc' }, { updatedAt: 'desc' }],
     take: 50,
     select: { id: true, title: true, description: true, section: true, viewUrl: true },
-  }).catch(() => [])
+  })
   const publicFiles = fileRows.map(f => {
     const info = describeFileLink(f.viewUrl)
     return {
@@ -70,15 +71,15 @@ async function loadPublicProject(slug: string, team = false) {
 }
 
 /**
- * The public page of an initiative, cached for 5 minutes so bots and visitors don't
+ * The public page of an initiative, cached for 6 hours so bots and visitors don't
  * each read the whole initiative (story, cover image, posts, files) from the database.
- * Saving the initiative clears the cache at once; new posts and file changes show
- * within 5 minutes. Pass fresh: true to skip the cache (owners checking their page).
+ * Everything that changes the page clears the copy at once (public-cache.ts), so the 6 hours
+ * only matter for small things such as the organizer renaming their account. Pass fresh: true to skip the cache (owners checking their page).
  */
 export const getPublicProject = cache(async (slug: string, fresh = false) => {
   const data = fresh
     ? await loadPublicProject(slug)
-    : await unstable_cache(() => loadPublicProject(slug), ['public-project', slug], { tags: [publicSummaryTag(slug)], revalidate: 300 })()
+    : await unstable_cache(() => loadPublicProject(slug), ['public-project', slug], { tags: [publicSummaryTag(slug)], revalidate: 21600 })()
   if (!data) return null
   // Hosted file links are signed per request, so a cached copy never hands out an expired link
   return { ...data, publicFiles: data.publicFiles.map(({ hosted, ...f }) => ({ ...f, url: hosted ? signHostedUrl(f.url) : f.url })) }

@@ -3,6 +3,7 @@ import { findVisiblePost } from '@/lib/social/postAccess-server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { handlePrismaError } from '@/lib/utils/prisma-errors'
+import { publicPostChanged } from '@/lib/projects/public-cache'
 
 export async function POST(request: Request) {
   try {
@@ -45,6 +46,7 @@ export async function POST(request: Request) {
       await prisma.socialLike.delete({
         where: { id: existingLike.id }
       })
+      await publicPostChanged(postId)
 
       return NextResponse.json({
         success: true,
@@ -59,6 +61,7 @@ export async function POST(request: Request) {
           userId: session.user.id
         }
       })
+      await publicPostChanged(postId)
 
       return NextResponse.json({
         success: true,

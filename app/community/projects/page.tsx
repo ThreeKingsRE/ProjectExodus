@@ -13,7 +13,8 @@ export const metadata: Metadata = pageMetadata({
 })
 
 // Cached for everyone; members get their view in the browser (see MemberSwap)
-export const revalidate = 300
+// Rebuilt when an initiative is added, changed or removed (lib/projects/public-cache.ts), else every 6 hours
+export const revalidate = 21600
 
 export default function Page() {
   return <MemberSwap guest={<CommunityTabLanding tab="initiatives"><PublicInitiativesGrid /></CommunityTabLanding>} member={<ProjectsContent />} />

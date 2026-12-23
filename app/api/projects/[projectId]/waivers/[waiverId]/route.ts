@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // GET - Get single waiver details
 export async function GET(
@@ -217,6 +218,7 @@ export async function PUT(
             joinedAt: new Date(),
           },
         })
+        await publicPageChanged(projectId)
       }
     }
 
