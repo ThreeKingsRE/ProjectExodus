@@ -425,8 +425,10 @@ export function NightSky({ darkness: darknessOverride }: { darkness?: number } =
       twCtx.globalAlpha = 1
     }
 
+    // a page that covers the whole sky (the careers pages) pauses it
+    const covered = () => document.documentElement.dataset.cgApp === '1'
     const start = () => {
-      if (!reduceMotion && !rafId) rafId = requestAnimationFrame(loop)
+      if (!reduceMotion && !rafId && !covered()) rafId = requestAnimationFrame(loop)
     }
     const stop = () => {
       if (rafId) cancelAnimationFrame(rafId)
@@ -450,10 +452,14 @@ export function NightSky({ darkness: darknessOverride }: { darkness?: number } =
     render()
     start()
     minuteTimer = setInterval(() => {
-      if (!document.hidden) render()
+      if (!document.hidden && !covered()) render()
     }, 60000)
+    const onPause = () => stop()
+    const onResume = () => { if (!document.hidden) { render(); start() } }
     window.addEventListener('resize', onResize)
     document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('sky:pause', onPause)
+    window.addEventListener('sky:resume', onResume)
 
     return () => {
       disposed = true
@@ -462,6 +468,8 @@ export function NightSky({ darkness: darknessOverride }: { darkness?: number } =
       if (resizeTimer) clearTimeout(resizeTimer)
       window.removeEventListener('resize', onResize)
       document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('sky:pause', onPause)
+      window.removeEventListener('sky:resume', onResume)
     }
   }, [darknessKey, lat, lon])
 

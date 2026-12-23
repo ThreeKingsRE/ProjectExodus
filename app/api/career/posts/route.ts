@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { withReviews } from '@/lib/career/reviews'
 import { MAX_PINNED, parsePostInput } from '@/lib/career/career'
 import { careerChanged, getOrCreateProfile, ownerPost, postInclude, setPeople, toDbPost } from '@/lib/career/server'
 
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
     take: 200,
     include: postInclude(),
   })
-  return NextResponse.json({ success: true, data: posts.map(ownerPost) }, { headers: { 'Cache-Control': 'private, no-store' } })
+  return NextResponse.json({ success: true, data: await withReviews(posts.map(ownerPost)) }, { headers: { 'Cache-Control': 'private, no-store' } })
 }
 
 // POST /api/career/posts - photos and a caption, with optional details; businessId posts as that page

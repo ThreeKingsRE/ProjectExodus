@@ -63,6 +63,9 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    // Keep a page the visitor just saw for 30 seconds, so going back to it (a tab,
+    // the Back button) is instant and asks the server for nothing.
+    staleTimes: { dynamic: 30 },
     optimizePackageImports: [
       'lucide-react',
       '@tiptap/react',

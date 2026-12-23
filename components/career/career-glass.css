@@ -30,7 +30,8 @@
 
 /* hazy glass panel */
 .cg .cg-panel {
-  background: var(--cg-glass);
+  /* the second layer stands in for the blur: it softens the wall grain behind */
+  background: var(--cg-glass), color-mix(in srgb, var(--background) 55%, transparent);
   -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
   border: 1px solid var(--cg-ln);
   border-radius: 22px;
@@ -122,7 +123,7 @@
 
 /* the post viewer and menus float as darker glass */
 .cg .cg-float, .cg .cg-card {
-  background: color-mix(in srgb, var(--card) 78%, transparent);
+  background: color-mix(in srgb, var(--card) 84%, transparent);
   -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%);
   border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
   border-radius: 22px;
@@ -215,3 +216,155 @@ body:has(.cg-portal) .sage-fab { display: none; }
   background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 10%, transparent), color-mix(in srgb, var(--foreground) 4%, transparent));
   border-color: var(--cg-ln);
 }
+
+/* Instagram and Facebook touches */
+/* gradient ring round a poster's photo, like a story */
+.cg .cg-ring { display: inline-grid; place-items: center; border-radius: 999px; padding: 2px;
+  background: conic-gradient(from 210deg, #f59e0b, #ec4899, #8b5cf6, #3b82f6, #f59e0b); }
+.cg .cg-ring > * { box-shadow: 0 0 0 2px var(--card); }
+.cg .cg-ring-lg { padding: 3px; }
+/* a feed post: glass card, softer corners, photos edge to edge */
+.cg .cg-post { border-radius: 22px; border: 1px solid var(--cg-ln); }
+/* round icon actions under a post */
+.cg .cg-act { display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 40px; border-radius: 999px; color: var(--foreground); transition: background .12s, transform .08s; }
+.cg .cg-act:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+.cg .cg-act:active { transform: scale(.9); }
+.cg .cg-act-wide { min-height: 40px; transition: background .12s; }
+.cg .cg-act-wide:hover { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
+/* "What job did you finish?" */
+.cg .cg-pill { background: color-mix(in srgb, var(--foreground) 6%, transparent); border: 1px solid var(--cg-ln); transition: background .12s; }
+.cg .cg-pill:hover { background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+/* a post with no photo: words on colour, like a Facebook status */
+.cg .cg-status { background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 90%, #000) 0%, color-mix(in srgb, var(--primary) 55%, #8b5cf6) 100%); }
+/* visitors' welcome card */
+.cg .cg-join { color: #fff; border: 0;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--primary) 70%, #1e1b4b) 0%, color-mix(in srgb, var(--primary) 45%, #1e1b4b) 50%, color-mix(in srgb, var(--primary) 25%, #4c1d95) 100%); }
+.cg .cg-join :is(h1, p, li) { color: #fff; }
+.cg .cg-join .cg-join-go { background: #fff; color: #111; border-color: transparent; }
+.cg .cg-join .cg-join-alt { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .35); }
+/* tablet and desktop tab strip under the site header */
+.cg .cg-deskbar { border-bottom: 1px solid var(--cg-ln);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--card) 70%, transparent), color-mix(in srgb, var(--card) 50%, transparent));
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur); }
+.cg .cg-desktab { color: var(--muted-foreground); border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; transition: background .12s, color .12s; }
+.cg .cg-desktab:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--foreground); }
+.cg .cg-desktab.on { color: var(--primary); border-bottom-color: var(--primary); }
+/* The site hides sideways overflow on html and body, which turns body into its own
+   scroll box and stops anything sticky from sticking. "clip" hides the overflow the
+   same way without that, so the phone bar and the side columns stay put here. */
+html:has(.cg-app), body:has(.cg-app) { overflow-x: clip; }
+
+/* Smooth and light on phones.
+   In-page glass panels sit on this page's own still background, so a live blur
+   behind them looks the same as a soft tint but costs the phone a lot while
+   scrolling and changing pages. They get the tint; the bars and drawer that float
+   over moving photos keep the real blur. */
+.cg .cg-panel, .cg .cg-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar, .cg .cg-drawer, .cg-portal .cg-float {
+  -webkit-backdrop-filter: var(--cg-blur); backdrop-filter: var(--cg-blur);
+}
+/* placeholders while a page loads */
+@keyframes cg-skel { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.cg .cg-skel { display: inline-block; background: color-mix(in srgb, var(--foreground) 10%, transparent); animation: cg-skel 1.2s ease-in-out infinite; }
+.cg div.cg-skel { display: block; }
+@media (prefers-reduced-motion: reduce) { .cg .cg-skel { animation: none; } }
+
+/* Quick taps: the site fades link and button colours over 0.6s; here a tab or
+   button answers at once */
+.cg a, .cg button { transition: background-color .12s, color .12s, border-color .12s; }
+
+/* Zoomed out like a phone browser at about 75%, so more of each post shows and
+   it invites scrolling */
+html:has(.cg-app) { font-size: 77%; }
+@media (min-width: 768px) { html:has(.cg-app) { font-size: 93.75%; } }
+
+/* Phones: Sage's floating button would sit on top of captions; it opens from the
+   menu drawer instead */
+@media (max-width: 767px) { body:has(.cg-tabbar) .sage-fab { display: none; } }
+
+/* Phones: the layout stays zoomed out, but words are a size bigger so they're
+   easy to read */
+@media (max-width: 767px) {
+  .cg { font-size: 1.1rem; }
+  .cg .text-xs { font-size: .84rem; }
+  .cg .text-sm { font-size: .98rem; }
+  .cg .text-base { font-size: 1.1rem; }
+  .cg .text-\[10px\] { font-size: 11px; }
+  .cg .text-\[11px\] { font-size: 12px; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Work look (Dec 22): plain, solid and fast to use mid-shift. Function first:
+   solid panels, square-ish corners, strong text, one accent colour (the site's
+   own), no glow, no glass, no rainbow. Overrides the softer look above.
+   ───────────────────────────────────────────────────────────────────────────── */
+.cg { background: var(--background); --cg-ln: color-mix(in srgb, var(--foreground) 18%, transparent); }
+.cg::before { display: none; }
+.cg .cg-panel, .cg .cg-card {
+  background: var(--card); border: 1px solid var(--cg-ln); border-radius: 10px; box-shadow: none;
+}
+.cg .cg-panel-sm { border-radius: 8px; }
+.cg .cg-float {
+  background: var(--card); border: 1px solid var(--cg-ln); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+.cg .cg-btn {
+  border-radius: 8px; font-weight: 800; box-shadow: none;
+  background: color-mix(in srgb, var(--foreground) 7%, var(--card));
+}
+.cg .cg-btn:hover { background: color-mix(in srgb, var(--foreground) 13%, var(--card)); }
+.cg .cg-go, .cg .cg-go:hover {
+  background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); box-shadow: none;
+}
+.cg .cg-go:hover { filter: brightness(1.08); }
+.cg .cg-tint, .cg .cg-tint:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--card)); border: 1px solid var(--cg-ln);
+  box-shadow: none; border-radius: 8px;
+}
+.cg .cg-tint[aria-pressed='true'], .cg .cg-tint.on {
+  background: color-mix(in srgb, var(--primary) 22%, var(--card)); border-color: var(--primary); box-shadow: none;
+}
+.cg .cg-orb { background: var(--c, var(--primary)); box-shadow: none; border-radius: 8px; }
+.cg .cg-av { background: var(--primary); box-shadow: none; }
+.cg .cg-input { border-radius: 8px; background: var(--background); box-shadow: none; }
+.cg .cg-seg, .cg .cg-seg > * { border-radius: 8px; }
+.cg .cg-seg > [aria-current='page'], .cg .cg-seg > [aria-pressed='true'] {
+  background: var(--foreground); color: var(--background); box-shadow: none;
+}
+.cg .cg-tile { border-radius: 6px; box-shadow: none; }
+.cg .cg-tile::after { display: none; }
+.cg .cg-post { border-radius: 10px; }
+.cg .cg-ring { background: none; padding: 0; }
+.cg .cg-ring > * { box-shadow: none; }
+.cg .cg-status { background: color-mix(in srgb, var(--primary) 70%, #000); }
+.cg .cg-roundbtn { border-radius: 8px; -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .55); }
+.cg .cg-topbar .cg-roundbtn, .cg.cg-portal .cg-roundbtn { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); }
+/* bars and menus: solid, no blur (also lighter for the phone) */
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar, .cg .cg-drawer, .cg-portal .cg-float {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.cg .cg-topbar, .cg .cg-tabbar, .cg .cg-deskbar { background: var(--card); box-shadow: none; }
+.cg .cg-desktab { border-radius: 0; }
+.cg .cg-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* the menu slides in from the side it was opened on */
+.cg .cg-drawer { border-radius: 0; }
+@keyframes cg-drawer-in-r { from { transform: translateX(104%); } to { transform: none; } }
+.cg .cg-drawer.cg-drawer-r { animation-name: cg-drawer-in-r; }
+/* visitors' welcome: plain card, accent stripe */
+.cg .cg-join { background: var(--card); color: var(--foreground); border: 1px solid var(--cg-ln); border-left: 4px solid var(--primary); }
+.cg .cg-join :is(h1, p, li) { color: var(--foreground); }
+.cg .cg-join .cg-join-go { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.cg .cg-join .cg-join-alt { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); color: var(--foreground); border-color: var(--cg-ln); }
+/* shortcut lists: plain icons, no rainbow */
+.cg nav[aria-label='Shortcuts'] svg, .cg [aria-label='Explore Projxodus'] svg { color: var(--muted-foreground) !important; }
+.cg nav[aria-label='Shortcuts'] :is(span, a) { --c: var(--foreground); }
+/* the customer review page: nothing but the form */
+body:has(.cg-review) .sage-fab { display: none; }
+/* both surveys: zoomed out on phones like the careers pages, so a question and
+   all its answers fit on one screen */
+@media (max-width: 767px) { html:has(.cg-survey) { font-size: 77%; } }
+
+/* Clean-up: the footer logo's pulse made its own layer and showed on top of the phone tab bar */
+body:has(.cg-tabbar) footer .pulse-alive { animation: none; }
+/* Surveys on a phone: keep Sage's bubble off the answers */
+@media (max-width: 767px) { body:has(.cg-survey) .sage-fab { display: none; } }

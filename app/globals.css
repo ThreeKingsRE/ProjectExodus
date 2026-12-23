@@ -2773,7 +2773,7 @@ body[data-menu-open] .sage-fab { display: none; }
   color: var(--init-ink);
 }
 /* Inside Riverknoll's page, the site's primary color (buttons, chips, links) becomes its orange */
-.initiative-scope[data-initiative-theme="riverknoll"] {
+.initiative-scope:is([data-initiative-theme="riverknoll"], [data-initiative-theme="eldersden"]) {
   --primary: var(--init-acc);
   --primary-foreground: var(--init-on-acc);
   --foreground: var(--init-ink);
@@ -2805,6 +2805,20 @@ body[data-menu-open] .sage-fab { display: none; }
   --init-on-acc: #1a1209 !important;
   --init-dark: #2a2018 !important;
   --init-on-dark: #f3ece2 !important;
+}
+/* EldersDEN's own dark palette (Dec 22), the same way as Riverknoll's */
+:is(html.night, html.dark, html.midnight) .initiative-scope[data-initiative-theme="eldersden"] {
+  --init-bg: #111719 !important;
+  --init-ink: #e9efee !important;
+  --init-mut: #a3b0ae !important;
+  --init-line: #26302f !important;
+  --init-tint: #172022 !important;
+  --init-acc: #5fb39d !important;
+  --init-accink: #8fd1bf !important;
+  --init-pill: #18302a !important;
+  --init-on-acc: #08130f !important;
+  --init-dark: #1b2830 !important;
+  --init-on-dark: #e9efee !important;
 }
 .initiative-scope :is(h1, h2, h3) {
   color: var(--init-ink);

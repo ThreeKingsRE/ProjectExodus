@@ -4,10 +4,10 @@ name: Link previews
 # (iMessage, Slack, Facebook, X ...) previews the page it opens instead of a
 # generic card. Pictures go to the `link-previews` branch, which never deploys;
 # each page's opengraph-image route reads its own picture from there.
-# Runs on GitHub's machines twice a day; run it by hand after a big change.
+# Runs on GitHub's machines at the start, middle and end of each month (1st, 15th, 28th); run it by hand after a big change.
 on:
   schedule:
-    - cron: '17 5,17 * * *'
+    - cron: '17 5 1,15,28 * *'
   workflow_dispatch:
     inputs:
       paths:

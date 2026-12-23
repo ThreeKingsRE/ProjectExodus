@@ -2,35 +2,45 @@
 // and My Career (a client page) can both use them.
 
 import Link from 'next/link'
-import { BadgeCheck, BookOpen, Briefcase, CalendarDays, Fish, GraduationCap, Hammer, HandHeart, Lightbulb, MessagesSquare, Newspaper, Plus, Printer, Sprout } from 'lucide-react'
+import { BadgeCheck, BookOpen, Briefcase, Camera, CalendarDays, Compass, Fish, GraduationCap, Hammer, HandHeart, Home,  MessagesSquare, Newspaper, Plus, Printer, ShieldCheck, Sparkles, Sprout, UserPlus } from 'lucide-react'
 import { Logo } from './ProfileHeader'
-import { WorkCard, type Person, type WorkPost } from './WorkCard'
+import { Avatar, type Person, type WorkPost } from './WorkCard'
+import { FeedPost } from './FeedPost'
+import { Thumb } from './Thumb'
 
 // WorkCard's file is a client module, so its helper can't be called from server pages
 const personHref = (p: Person) => (p.handle ? `/career/${p.handle}` : `/profile/${p.id}`)
 import type { RailViewer } from '@/lib/career/server'
 
+
+
+export const JOIN = '/auth/signup?callbackUrl=%2Fmy%2Fcareer'
+export const SIGN_IN = '/auth/signin?callbackUrl=%2Fcareer'
+
 const label = 'px-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted-foreground)]'
-const link = 'flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-sm font-semibold transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]'
+const link = 'flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]'
 
 /** Left column: the viewer's own card and shortcuts, or a way in when signed out */
 export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: React.ReactNode }) {
   if (!viewer) {
     return (
-      <section className="cg-panel space-y-3 p-4 text-center">
-        <span className="cg-orb mx-auto h-12 w-12"><Hammer className="h-5 w-5" aria-hidden /></span>
-        <p className="font-black">Show the work you do</p>
-        <p className="text-xs text-[var(--muted-foreground)]">A free portfolio for workers and businesses. Snap a job, add a caption, and it’s on your page.</p>
-        <Link href="/my/career" prefetch={false} className="cg-btn cg-go w-full justify-center">Start my page</Link>
-      </section>
+      <>
+        <section className="cg-panel space-y-3 p-4 text-center">
+          <span className="cg-orb mx-auto h-12 w-12"><Hammer className="h-5 w-5" aria-hidden /></span>
+          <p className="font-black">New here?</p>
+          <p className="text-xs text-[var(--muted-foreground)]">Projxodus Careers is a free portfolio for workers and businesses. Snap a job, add a caption, and it’s on your page.</p>
+          <Link href={JOIN} prefetch={false} className="cg-btn cg-go w-full justify-center">Join free</Link>
+          <Link href={SIGN_IN} prefetch={false} className="cg-btn w-full justify-center">Sign in</Link>
+        </section>
+        <Shortcuts />
+      </>
     )
   }
   const me: Person = { id: 'me', name: viewer.name, image: viewer.image, handle: viewer.handle }
   return (
     <>
       <section className="cg-panel overflow-hidden">
-        <div className="h-12 bg-[radial-gradient(120%_120%_at_0%_0%,color-mix(in_srgb,var(--primary)_55%,transparent),transparent_70%)]" />
-        <div className="-mt-7 space-y-2 px-4 pb-4">
+        <div className="space-y-2 p-4">
           <Logo p={me} size={56} />
           <div>
             <p className="truncate font-black leading-tight">{viewer.name}</p>
@@ -42,8 +52,8 @@ export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: 
       </section>
       <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Your pages">
         <Link href="/my/career" prefetch={false} className={link}><Briefcase className="h-4 w-4 text-[var(--primary)]" aria-hidden /> My Career</Link>
-        {viewer.handle && <Link href={`/career/${viewer.handle}`} prefetch={false} className={link}><BadgeCheck className="h-4 w-4 text-emerald-500" aria-hidden /> My public page</Link>}
-        {viewer.handle && <Link href={`/career/${viewer.handle}/print`} prefetch={false} className={link}><Printer className="h-4 w-4 text-sky-500" aria-hidden /> Printable portfolio</Link>}
+        {viewer.handle && <Link href={`/career/${viewer.handle}`} prefetch={false} className={link}><BadgeCheck className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> My public page</Link>}
+        {viewer.handle && <Link href={`/career/${viewer.handle}/print`} prefetch={false} className={link}><Printer className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Printable portfolio</Link>}
         {viewer.businesses.length > 0 && <p className={`${label} pb-0.5 pt-2`}>Your businesses</p>}
         {viewer.businesses.map((b) => (
           <Link key={b.id} href={`/career/${b.handle}`} prefetch={false} className={link}>
@@ -51,6 +61,9 @@ export function YouCard({ viewer, extra }: { viewer: RailViewer | null; extra?: 
           </Link>
         ))}
         {viewer.businesses.length === 0 && <Link href="/my/career" prefetch={false} className={`${link} text-[var(--muted-foreground)]`}><Plus className="h-4 w-4" aria-hidden /> Add a business page</Link>}
+        <p className={`${label} pb-0.5 pt-2`}>Your surveys</p>
+        <Link href="/my/archetype" prefetch={false} className={link}><Sparkles className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Archetype and Exodologist rating</Link>
+        <Link href="/my/career/work-survey" prefetch={false} className={link}><ShieldCheck className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden /> Work integrity</Link>
       </nav>
     </>
   )
@@ -73,18 +86,6 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
   const latest = recent.filter((p) => p.photos[0]).slice(0, 4)
   return (
     <>
-      <nav className="cg-panel cg-panel-sm p-2" aria-label="Explore Projxodus">
-        <p className={`${label} px-1.5 pb-1 pt-1`}>Explore Projxodus</p>
-        <ul className="grid grid-cols-2 gap-1">
-          {EXPLORE.map((e) => (
-            <li key={e.href}>
-              <Link href={e.href} prefetch={false} className="cg-tint flex min-h-11 items-center gap-2 rounded-xl px-2.5 text-xs font-bold" style={{ '--c': e.color } as React.CSSProperties}>
-                <e.icon className="h-4 w-4 shrink-0" style={{ color: e.color }} aria-hidden /> <span className="min-w-0 leading-tight">{e.text}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
       {tags.length > 0 && (
         <section className="cg-panel cg-panel-sm space-y-2 p-3">
           <p className={label}>Browse by trade</p>
@@ -100,8 +101,7 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
             {latest.map((p) => (
               <li key={p.id}>
                 <Link href={p.author ? personHref(p.author) : '/my/career'} prefetch={false} className="flex items-center gap-2.5 rounded-xl p-1 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.photos[0].url} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                  <Thumb src={p.photos[0].url} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                   <span className="min-w-0 text-xs">
                     <span className="block truncate font-bold">{p.title || p.story?.slice(0, 40) || 'Work post'}</span>
                     {p.author && <span className="block truncate text-[var(--muted-foreground)]">{p.author.name}</span>}
@@ -112,10 +112,6 @@ export function ExploreRail({ recent, hideLatest = false }: { recent: WorkPost[]
           </ul>
         </section>
       )}
-      <section className="cg-panel cg-panel-sm flex gap-2.5 p-3 text-xs">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden />
-        <p><strong>Tip:</strong> ask your boss or client to vouch for a post. A “Vouched by” seal shows once they confirm by email, and they don’t need an account.</p>
-      </section>
     </>
   )
 }
@@ -154,14 +150,126 @@ export function TradeChips({ recent }: { recent: WorkPost[] }) {
 
 /** The middle column's feed: one post after another, newest first. On phones,
  *  the `breaks` cards are dropped in between posts (after the 2nd, 6th, 10th…). */
-export function FeedList({ posts, empty, breaks = [] }: { posts: WorkPost[]; empty?: React.ReactNode; breaks?: React.ReactNode[] }) {
+export function FeedList({ posts, empty, breaks = [], signedIn = false }: { posts: WorkPost[]; empty?: React.ReactNode; breaks?: React.ReactNode[]; signedIn?: boolean }) {
   if (posts.length === 0) return <>{empty ?? <p className="cg-panel px-4 py-12 text-center text-sm text-[var(--muted-foreground)]">No work posted yet. Be the first.</p>}{breaks[0]}</>
   const out: React.ReactNode[] = []
   let b = 0
   posts.forEach((p, i) => {
-    out.push(<li key={p.id}><WorkCard post={p} showAuthor /></li>)
+    out.push(<li key={p.id}><FeedPost post={p} signedIn={signedIn} first={out.length === 0} /></li>)
     if ((i === 1 || (i > 1 && (i - 1) % 4 === 0)) && b < breaks.length && breaks[b]) out.push(<li key={`break-${b}`} className="md:hidden">{breaks[b++]}</li>)
   })
   if (b === 0 && breaks[0]) out.push(<li key="break-end" className="md:hidden">{breaks[0]}</li>)
   return <ul className="space-y-4" aria-label="Latest work">{out}</ul>
+}
+
+/** Facebook-style list of places to go, for visitors' left column */
+export function Shortcuts() {
+  const items = [
+    { href: '/career', icon: Home, text: 'Feed', color: 'var(--primary)' },
+    { href: '/career/explore', icon: Compass, text: 'Explore careers', color: '#a78bfa' },
+    ...EXPLORE,
+  ]
+  return (
+    <nav className="cg-panel cg-panel-sm p-1.5" aria-label="Shortcuts">
+      {items.map((e) => (
+        <Link key={e.href} href={e.href} prefetch={false} className={link}>
+          <e.icon className="h-[18px] w-[18px] shrink-0 text-[var(--muted-foreground)]" aria-hidden />
+          {e.text}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+/** The people and businesses behind the newest work, newest first, once each */
+export function postersOf(posts: WorkPost[], max = 12): Person[] {
+  return [...new Map(posts.filter((p) => p.author).map((p) => [p.author!.id, p.author!])).values()].slice(0, max)
+}
+
+/** Instagram-style row of circles across the top of the feed: you first, then the
+ *  people and businesses who posted most recently */
+export function StoriesRow({ me, people }: { me: Person | null; people: Person[] }) {
+  return (
+    <section className="cg-panel cg-panel-sm px-2 py-3" aria-label="People posting work">
+      <ul className="flex gap-3 overflow-x-auto px-1 [scrollbar-width:none]" style={{ justifyContent: 'safe center' }}>
+        <li className="shrink-0">
+          <Link href={me ? '/my/career?post=1' : JOIN} prefetch={false} className="no-min-size flex w-[68px] flex-col items-center gap-1 text-center">
+            <span className="relative">
+              {me ? <span className="block rounded-full p-[3px]"><Avatar p={me} size={58} /></span>
+                : <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-dashed border-[var(--cg-ln)]"><UserPlus className="h-6 w-6 text-[var(--muted-foreground)]" aria-hidden /></span>}
+              {me && <span className="absolute bottom-0.5 right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-[var(--card)] bg-[var(--primary)] text-[var(--primary-foreground)]"><Plus className="h-3 w-3" strokeWidth={3} aria-hidden /></span>}
+            </span>
+            <span className="w-full truncate text-[11px] font-semibold text-[var(--foreground)]">{me ? 'Your work' : 'Join'}</span>
+          </Link>
+        </li>
+        {people.map((p) => (
+          <li key={p.id} className="shrink-0">
+            <Link href={personHref(p)} prefetch={false} className="no-min-size flex w-[68px] flex-col items-center gap-1 text-center">
+              <span className="cg-ring cg-ring-lg"><Avatar p={p} size={56} /></span>
+              <span className="w-full truncate text-[11px] text-[var(--foreground)]">{p.name}</span>
+            </Link>
+          </li>
+        ))}
+        {people.length === 0 && (
+          <li className="flex min-w-0 items-center px-2 text-xs text-[var(--muted-foreground)]">People who post their work show up here.</li>
+        )}
+      </ul>
+    </section>
+  )
+}
+
+/** One big button to post a job: quick to hit with gloves on, mid-shift */
+export function Composer({ me }: { me: Person }) {
+  void me
+  return (
+    <Link href="/my/career?post=1" prefetch={false} className="cg-btn cg-go w-full !min-h-14 !text-base">
+      <Camera className="h-5 w-5" aria-hidden /> Post a job
+    </Link>
+  )
+}
+
+/** What a visitor sees first: what this is, and a way in */
+export function JoinHero() {
+  return (
+    <section className="cg-panel cg-join overflow-hidden p-5 text-center sm:p-6">
+      <p className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Projxodus Careers</p>
+      <h1 className="mx-auto mt-1 max-w-md text-balance text-2xl font-black leading-tight sm:text-3xl">Real work, shown by the people who did it.</h1>
+      <ul className="mx-auto mt-3 w-fit max-w-full space-y-1.5 text-left text-sm">
+        <li className="flex items-center gap-2"><Camera className="h-4 w-4 shrink-0" aria-hidden /> Snap a job you’re proud of and add a caption</li>
+        <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 shrink-0" aria-hidden /> Your boss or client vouches for it by email</li>
+        <li className="flex items-center gap-2"><Briefcase className="h-4 w-4 shrink-0" aria-hidden /> Run your own page and your business page from one account</li>
+      </ul>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Link href={JOIN} prefetch={false} className="cg-btn cg-join-go">Join free</Link>
+        <Link href={SIGN_IN} prefetch={false} className="cg-btn cg-join-alt">Sign in</Link>
+      </div>
+    </section>
+  )
+}
+
+/** Instagram-style empty feed */
+export function EmptyFeed({ signedIn }: { signedIn: boolean }) {
+  return (
+    <section className="cg-panel grid place-items-center gap-3 px-6 py-12 text-center">
+      <span className="grid h-20 w-20 place-items-center rounded-full border-2 border-[var(--foreground)]"><Camera className="h-9 w-9" strokeWidth={1.5} aria-hidden /></span>
+      <p className="text-xl font-black">Share your work</p>
+      <p className="max-w-xs text-sm text-[var(--muted-foreground)]">Nobody has posted public work yet. Your first job can start the feed.</p>
+      <Link href={signedIn ? '/my/career?post=1' : JOIN} prefetch={false} className="cg-btn cg-go">{signedIn ? 'Post your first job' : 'Join free and post'}</Link>
+    </section>
+  )
+}
+
+/** Right column: who's posting, like Facebook's contacts list */
+export function PeopleRail({ people }: { people: Person[] }) {
+  if (people.length === 0) return null
+  return (
+    <section className="cg-panel cg-panel-sm space-y-1 p-2">
+      <p className={`${label} px-1.5 pb-1 pt-1`}>People and businesses posting</p>
+      {people.slice(0, 8).map((p) => (
+        <Link key={p.id} href={personHref(p)} prefetch={false} className={link}>
+          <span className="cg-ring"><Avatar p={p} size={28} /></span> <span className="truncate">{p.name}</span>
+        </Link>
+      ))}
+    </section>
+  )
 }

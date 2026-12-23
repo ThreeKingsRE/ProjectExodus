@@ -124,7 +124,7 @@ export function PostComposer({ initial, sealed, onSaved, onCancel, businessId, p
         {photos.map((ph, i) => (
           <div key={ph.url} className="cg-tile relative h-16 w-16 overflow-hidden bg-[var(--muted)] sm:h-20 sm:w-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ph.url} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" />
+            <img src={ph.url} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" style={{ width: '100%', height: '100%' }} />
             {ph.label && <span className="absolute bottom-0.5 left-0.5 rounded bg-black/65 px-1 text-[9px] font-bold uppercase text-white">{ph.label}</span>}
             <button type="button" aria-label={`Remove photo ${i + 1}`} onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))} className="absolute right-0.5 top-0.5 rounded-full bg-black/65 p-0.5 text-white"><X className="h-3 w-3" /></button>
           </div>
