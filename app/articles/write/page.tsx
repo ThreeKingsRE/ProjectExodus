@@ -6,6 +6,7 @@ import { useHasMounted } from '@/lib/hooks/useHasMounted'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { parseContent, type ParsedReference } from '@/lib/article/contentParser'
@@ -595,12 +596,12 @@ export default function WriteArticlePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Link href="/articles">
+              <BackLink href="/articles">
                 <Button variant="ghost" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back
                 </Button>
-              </Link>
+              </BackLink>
               <div>
                 <h1 className="text-lg font-bold text-[var(--foreground)]">
                   {viewMode === 'paste' ? 'Publish an Article' : articleData.title || 'Untitled Article'}

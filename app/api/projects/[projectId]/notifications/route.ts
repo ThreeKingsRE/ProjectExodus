@@ -19,7 +19,7 @@ export async function GET(
     const { projectId } = await params
     const { searchParams } = new URL(request.url)
     const unreadOnly = searchParams.get('unreadOnly') === 'true'
-    const limit = parseInt(searchParams.get('limit') || '20')
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20') || 20, 1), 50)
 
     const whereClause: any = {
       projectId,
@@ -27,7 +27,7 @@ export async function GET(
     }
 
     if (unreadOnly) {
-      whereClause.read = false
+      whereClause.isRead = false
     }
 
     const notifications = await prisma.projectNotification.findMany({
@@ -41,7 +41,7 @@ export async function GET(
       where: {
         projectId,
         userId: session.user.id,
-        read: false,
+        isRead: false,
       },
     })
 
@@ -85,9 +85,9 @@ export async function PUT(
         where: {
           projectId,
           userId: session.user.id,
-          read: false,
+          isRead: false,
         },
-        data: { read: true },
+        data: { isRead: true },
       })
 
       return NextResponse.json({
@@ -104,7 +104,7 @@ export async function PUT(
           projectId,
           userId: session.user.id,
         },
-        data: { read: true },
+        data: { isRead: true },
       })
 
       return NextResponse.json({
@@ -153,7 +153,7 @@ export async function DELETE(
         where: {
           projectId,
           userId: session.user.id,
-          read: true,
+          isRead: true,
           createdAt: { lt: thirtyDaysAgo },
         },
       })

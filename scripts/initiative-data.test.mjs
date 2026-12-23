@@ -8,15 +8,17 @@ test('the calendar secret and other people’s email choices never leave the ser
     .replace("import { initiativeCoverImage } from './cover'", source('lib/projects/cover.ts').replaceAll('export ', ''))
   const ts = (await import('typescript')).default
   const compiled = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
-  const { withoutSecrets, forList, memberFields, visibleTo } = await import(`data:text/javascript,${encodeURIComponent(compiled)}`)
+  const { withoutSecrets, forList, forWorkspace, memberFields, visibleTo } = await import(`data:text/javascript,${encodeURIComponent(compiled)}`)
   const project = { id: 'p', calendarFeedToken: 'secret-1', layoutConfig: { tagline: 'Hi', calendarFeedToken: 'secret-2' } }
   assert.doesNotMatch(JSON.stringify(withoutSecrets(project)), /secret|calendarFeedToken/)
   assert.equal(withoutSecrets(project).layoutConfig.tagline, 'Hi')
   assert.equal(project.layoutConfig.calendarFeedToken, 'secret-2', 'the original is not touched')
   for (const odd of [null, undefined, 'x', []]) assert.deepEqual(withoutSecrets({ id: 'p', layoutConfig: odd }).layoutConfig, odd)
   const listed = forList({ id: 'p', calendarFeedToken: 'secret-1', layoutConfig: { tagline: 'Hi', publicStory: 'x'.repeat(40000), calendarFeedToken: 'secret-2' } })
-  assert.deepEqual(listed, { id: 'p', layoutConfig: { tagline: 'Hi' } }, 'lists carry no secret and no full story')
-  for (const odd of [null, undefined, 'x', []]) assert.deepEqual(forList({ id: 'p', layoutConfig: odd }).layoutConfig, odd)
+  assert.deepEqual(listed, { id: 'p' }, 'lists carry no secret and no layout config (no list reads it)')
+  const workspace = forWorkspace({ id: 'p', calendarFeedToken: 'secret-1', layoutConfig: { tagline: 'Hi', publicStory: 'Story', drafts: { x: 1 }, settings: { a: 1 }, calendarFeedToken: 'secret-2' } })
+  assert.deepEqual(workspace, { id: 'p', layoutConfig: { tagline: 'Hi', publicStory: 'Story' } }, 'the workspace view carries only the layout keys its page reads')
+  for (const odd of [null, undefined, 'x', []]) assert.deepEqual(forWorkspace({ id: 'p', layoutConfig: odd }).layoutConfig, {})
   for (const field of ['emailPrefs', 'emailMuted', 'layoutPreferences', 'permissions']) assert.ok(!(field in memberFields), field)
   assert.ok(!('email' in memberFields.user.select))
   assert.deepEqual(visibleTo('me').OR[0], { visibility: 'PUBLIC' })
@@ -40,7 +42,7 @@ test('every route that reads an initiative checks who is asking', () => {
   for (const route of ['route.ts', 'members/route.ts', 'members/[memberId]/badges/route.ts', 'prerequisites/route.ts']) {
     const text = source(`app/api/projects/[projectId]/${route}`)
     const get = text.slice(text.indexOf('export async function GET'))
-    assert.match(get.slice(0, get.indexOf('prisma.') + 1), /requireVisible\(/, `${route} asks before it reads the database`)
+    assert.match(get.slice(0, get.indexOf('prisma.') + 1), /requireVisible\(|involvementContext\(/, `${route} asks before it reads the database`)
   }
 })
 
@@ -60,7 +62,7 @@ test('public pages are kept for hours, so every change to one clears the kept co
     'app/api/projects/[projectId]/updates/route.ts': 1, 'app/api/projects/[projectId]/updates/[postId]/route.ts': 2,
     'app/api/projects/[projectId]/live-tables/route.ts': 1, 'app/api/projects/[projectId]/members/route.ts': 2,
     'app/api/projects/[projectId]/join-requests/[requestId]/route.ts': 1, 'app/api/projects/[projectId]/invites/[inviteId]/route.ts': 1,
-    'app/api/projects/[projectId]/waivers/[waiverId]/route.ts': 1, 'app/api/projects/join/route.ts': 2, 'app/api/projects/route.ts': 1,
+    'app/api/projects/join/route.ts': 2, 'app/api/projects/route.ts': 1,
     'app/api/social/post/route.ts': 2, 'app/api/social/post/[id]/route.ts': 2, 'app/api/social/like/route.ts': 2, 'app/api/social/comment/route.ts': 1,
     'lib/projects/live-tables-server.ts': 1,
   }

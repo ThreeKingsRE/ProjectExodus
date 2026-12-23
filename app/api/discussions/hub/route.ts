@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { publicPostsWhere, publicProjectWhere } from '@/lib/projects/public-filter'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,6 +9,9 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url)
     const limit = Math.min(parseInt(searchParams.get('limit') || '40'), 80)
     const category = searchParams.get('category') // optional filter
+
+    // Initiatives anyone may see: public and not hidden by their owner
+    const [publicProject, publicPosts] = await Promise.all([publicProjectWhere(), publicPostsWhere()])
 
     // ── Parallel fetch all activity sources (most recent, no date cutoff) ─
 
@@ -30,7 +34,7 @@ export async function GET(request: NextRequest) {
         take: 3,
       }),
       prisma.socialPost.findMany({
-        where: { visibility: 'PUBLIC', OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }] },
+        where: publicPosts,
         select: {
           id: true, content: true, createdAt: true, hashtags: true,
           media: { select: { url: true }, take: 1 },
@@ -41,8 +45,8 @@ export async function GET(request: NextRequest) {
         take: 5,
       }),
       prisma.project.findMany({
-        // Public initiatives only; private and unlisted ones never appear here
-        where: { visibility: 'PUBLIC' },
+        // Public initiatives only; private, unlisted and owner-hidden ones never appear here
+        where: publicProject,
         select: {
           id: true, name: true, slug: true, description: true, createdAt: true,
           creator: { select: { id: true, name: true, image: true } },
@@ -79,6 +83,8 @@ export async function GET(request: NextRequest) {
         take: 3,
       }),
       prisma.socialComment.findMany({
+        // Only comments on posts anyone may see
+        where: { post: publicPosts },
         select: {
           id: true, content: true, createdAt: true,
           user: { select: { id: true, name: true, image: true } },
@@ -98,7 +104,7 @@ export async function GET(request: NextRequest) {
       }),
       prisma.projectDiscussion.findMany({
         // Only public discussions in public initiatives; team discussions stay private
-        where: { visibility: 'PUBLIC', project: { visibility: 'PUBLIC' } },
+        where: { visibility: 'PUBLIC', project: publicProject },
         select: {
           id: true, title: true, content: true, createdAt: true,
           author: { select: { id: true, name: true, image: true } },
@@ -119,6 +125,8 @@ export async function GET(request: NextRequest) {
         take: 5,
       }),
       prisma.socialLike.findMany({
+        // Only likes on posts anyone may see (the item quotes the post)
+        where: { post: publicPosts },
         select: {
           id: true, createdAt: true,
           user: { select: { id: true, name: true, image: true } },

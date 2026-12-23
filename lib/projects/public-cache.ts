@@ -1,10 +1,13 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/db'
 import { publicSummaryTag } from './public-previews'
+import { HIDDEN_PROJECTS_TAG } from './public-filter'
 
 /** The list at /initiatives (its file is app/community/projects/page.tsx). */
 export function publicListChanged() {
   try { revalidatePath('/community/projects') } catch { /* outside a request (tests, scripts) */ }
+  // Which initiatives are hidden from the public (lib/projects/public-filter.ts) may have changed
+  try { revalidateTag(HIDDEN_PROJECTS_TAG, { expire: 0 }) } catch { /* outside a request */ }
 }
 
 /**

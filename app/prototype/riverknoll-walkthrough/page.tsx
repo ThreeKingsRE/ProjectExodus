@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { notFound } from 'next/navigation'
 import { RiverknollWalkthrough } from '@/components/projects/RiverknollWalkthrough'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
@@ -19,7 +20,7 @@ export default function RiverknollWalkthroughPrototype() {
   if (!allowed) notFound()
   return <main className="initiative-scope min-h-screen" {...initiativeThemeProps('riverknoll-renewal')}>
     <header className="mx-auto max-w-3xl px-4 pb-4 pt-6 text-center sm:px-8 sm:pt-10">
-      <Link href="/community/projects/riverknoll-renewal" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Riverknoll Renewal</Link>
+      <BackLink href="/initiatives/riverknoll-renewal" className="text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm">← Back</BackLink>
       <h1 className="mt-2 break-words">Riverknoll Renewal</h1>
       <p className="mt-2 text-sm leading-6 text-[var(--init-mut)] sm:text-base">Motion prototype. On the initiative page this sits under the title and cover, and everything already on the page stays below it.</p>
     </header>

@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
             bio: true,
             headline: true,
             location: true,
-            phone: true,
+            // No phone or email here: no list shows them, and the person's showPhone/showEmail choice applies on profiles
             interests: true,
             expertise: true,
             guardianArchetype: true,

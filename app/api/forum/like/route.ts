@@ -41,12 +41,11 @@ export async function POST(request: NextRequest) {
 
       if (existing) {
         // Unlike
-        await prisma.postLike.delete({
+        // deleteMany: a parallel second tap that removed it first is fine
+        await prisma.postLike.deleteMany({
           where: {
-            userId_postId: {
-              userId: session.user.id,
-              postId: id,
-            },
+            userId: session.user.id,
+            postId: id,
           },
         })
 
@@ -57,11 +56,13 @@ export async function POST(request: NextRequest) {
         })
       } else {
         // Like
-        await prisma.postLike.create({
-          data: {
+        // skipDuplicates: a parallel second tap that liked it first is fine
+        await prisma.postLike.createMany({
+          data: [{
             userId: session.user.id,
             postId: id,
-          },
+          }],
+          skipDuplicates: true,
         })
 
         refreshForum(postIdForRefresh)
@@ -88,12 +89,11 @@ export async function POST(request: NextRequest) {
 
       if (existing) {
         // Unlike
-        await prisma.replyLike.delete({
+        // deleteMany: a parallel second tap that removed it first is fine
+        await prisma.replyLike.deleteMany({
           where: {
-            userId_replyId: {
-              userId: session.user.id,
-              replyId: id,
-            },
+            userId: session.user.id,
+            replyId: id,
           },
         })
 
@@ -104,11 +104,13 @@ export async function POST(request: NextRequest) {
         })
       } else {
         // Like
-        await prisma.replyLike.create({
-          data: {
+        // skipDuplicates: a parallel second tap that liked it first is fine
+        await prisma.replyLike.createMany({
+          data: [{
             userId: session.user.id,
             replyId: id,
-          },
+          }],
+          skipDuplicates: true,
         })
 
         refreshForum(postIdForRefresh)

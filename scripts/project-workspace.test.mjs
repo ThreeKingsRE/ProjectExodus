@@ -9,7 +9,7 @@ const release = await load('../lib/projects/workspace-release.ts')
 const source = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const ids = places => places.map(p => p.id)
 
-test('the new workspace stays off on the live site until it is switched on', () => {
+test('the live site follows the switch, and previews always show the new workspace', () => {
   const before = { v: process.env.VERCEL_ENV, n: process.env.NODE_ENV }
   try {
     process.env.NODE_ENV = 'production'

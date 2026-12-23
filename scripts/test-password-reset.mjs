@@ -121,8 +121,37 @@ load('auth.ts', {
   'next-auth/providers/google': () => ({}), 'next-auth/providers/github': () => ({}),
   'next-auth/providers/facebook': () => ({}), 'next-auth/providers/apple': () => ({}),
   '@/lib/db': { prisma: { user: { findUnique: async args => { signedInEmail = args.where.email; return null } } } },
+  '@/lib/rate-limit': { rateLimitKey: async () => ({ success: true }), clientIp: () => '203.0.113.1' },
   './auth.config': { authConfig: { callbacks: {} } },
 }, { process: { env: {} } })
 await assert.rejects(authorization, /Invalid credentials/)
 assert.equal(signedInEmail, 'person@example.com')
+
+// Too many tries, or an active ban, is an ordinary failed sign-in (null), checked before the password / after it
+const signInWith = ({ limited = false, ban = null }) => {
+  let authorize
+  const keys = []
+  let looked = false
+  load('auth.ts', {
+    'next-auth': options => { authorize = options.providers.at(-1).authorize; return {} },
+    'next-auth/providers/credentials': options => options,
+    'next-auth/providers/google': () => ({}), 'next-auth/providers/github': () => ({}),
+    'next-auth/providers/facebook': () => ({}), 'next-auth/providers/apple': () => ({}),
+    '@/lib/db': { prisma: {
+      user: { findUnique: async () => { looked = true; return { id: 'u', email: 'person@example.com', password: 'hash', role: 'USER' } } },
+      userBan: { findFirst: async args => { assert.equal(args.where.userId, 'u'); assert.equal(args.where.active, true); return ban } },
+    } },
+    bcryptjs: { compare: async () => true },
+    '@/lib/rate-limit': { rateLimitKey: async key => { keys.push(key); return { success: !limited } }, clientIp: () => '203.0.113.1' },
+    './auth.config': { authConfig: { callbacks: {} } },
+  }, { process: { env: {} } })
+  return authorize({ email: 'Person@Example.com', password: 'pw' }, { headers: new Headers() }).then(result => ({ result, keys, looked }))
+}
+const ok = await signInWith({})
+assert.equal(ok.result.id, 'u')
+assert.deepEqual(ok.keys.sort(), ['signin-email:person@example.com', 'signin-ip:203.0.113.1'])
+const limitedTry = await signInWith({ limited: true })
+assert.equal(limitedTry.result, null)
+assert.equal(limitedTry.looked, false, 'a limited try never reaches the database or the password check')
+assert.equal((await signInWith({ ban: { id: 'ban' } })).result, null, 'a banned account cannot sign in')
 console.log('Password reset checks passed: configuration, delivery, privacy, links, token reuse, and email normalization.')

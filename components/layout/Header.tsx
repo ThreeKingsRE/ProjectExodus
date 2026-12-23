@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { SignInLink } from '@/components/auth/SignInLink'
 import { TradeIconStrip } from '@/components/career/TradeIcons'
 import { MENU_ICONS } from '@/components/layout/menuIcons'
-import { isItemActive, resolveMenu } from '@/lib/menu/layout'
+import { isItemActive, itemById, resolveMenu } from '@/lib/menu/layout'
 import { isLinkLive } from '@/lib/features'
 import { useMenuLayout } from '@/lib/menu/useMenuLayout'
 import Image from 'next/image'
@@ -158,13 +158,11 @@ export function Header() {
     { name: 'Meetings', href: '/meetings' },
   ].filter((item) => isLinkLive(item.href))
 
-  const learnMenuItems = [
-    { label: 'My Learning', href: '/my/learning', requiresAuth: true },
-    { label: 'Sustainability', href: '/learn', requiresAuth: false },
-    { label: 'Exodology', href: '/exodology', requiresAuth: true },
-    { label: 'Architecture', href: '/architecture', requiresAuth: true },
-    { label: 'Structural Engineering', href: '/architecture/structural', requiresAuth: true },
-  ]
+  // Which items need an account comes from the phone menu's list (lib/menu/layout.ts), so both menus agree.
+  const learnMenuItems = ['my-learning', 'sustainability', 'exodology', 'architecture', 'structural'].flatMap((id) => {
+    const entry = itemById.get(id)
+    return entry ? [{ label: entry.label, href: entry.href, requiresAuth: entry.access !== 'open' }] : []
+  })
 
   const communityMenuItems = [
     { label: 'Current Events', href: '/community', myLabel: 'Current Events' },
@@ -255,9 +253,16 @@ export function Header() {
                     className="relative"
                     onMouseEnter={handleLearnMouseEnter}
                     onMouseLeave={handleLearnMouseLeave}
+                    onFocus={handleLearnMouseEnter}
+                    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setLearnMenuOpen(false) }}
                   >
-                    <span
-                      className={`font-bold text-sm 2xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 cursor-default select-none ${
+                    <button
+                      type="button"
+                      aria-haspopup="true"
+                      aria-expanded={learnMenuOpen}
+                      onClick={() => setLearnMenuOpen(true)}
+                      onKeyDown={(e) => { if (e.key === 'Escape') setLearnMenuOpen(false) }}
+                      className={`font-bold text-sm 2xl:text-base transition-all uppercase tracking-wide flex items-center gap-1 select-none ${
                         isActive || learnMenuOpen
                           ? 'text-theme-primary'
                           : 'text-[var(--foreground)] hover:text-theme-primary'
@@ -268,15 +273,15 @@ export function Header() {
                       }}
                     >
                       {item.name}
-                      <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${learnMenuOpen ? 'rotate-180' : ''}`} />
-                    </span>
+                      <ChevronDown aria-hidden="true" className={`w-4 h-4 transition-transform duration-200 ${learnMenuOpen ? 'rotate-180' : ''}`} />
+                    </button>
 
                     {/* Learn Dropdown menu - centered, matching Community dropdown */}
                     <div
                       className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 min-w-[200px] rounded-xl overflow-hidden z-[201] transition-all duration-200 origin-top ${
                         learnMenuOpen
                           ? 'opacity-100 scale-100 translate-y-0'
-                          : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                          : 'invisible opacity-0 scale-95 -translate-y-2 pointer-events-none'
                       }`}
                     >
                       <div className="bg-[var(--card)]/95 backdrop-blur-xl border-2 border-theme-primary shadow-2xl rounded-xl overflow-hidden">
@@ -288,15 +293,19 @@ export function Header() {
                           {learnMenuItems.map((menuItem) => {
                             const isLocked = menuItem.requiresAuth && !session
 
+                            // Same as the phone menu: a locked item is a sign-in link that comes back to it
                             return isLocked ? (
-                              <div
+                              <SignInLink
                                 key={menuItem.label}
-                                className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-[var(--muted-foreground)] opacity-60 cursor-not-allowed whitespace-nowrap"
-                                title="Sign in to access"
+                                callbackUrl={menuItem.href}
+                                onNavigate={() => setLearnMenuOpen(false)}
+                                className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--primary)] transition-colors whitespace-nowrap"
+                                title="Sign in to open"
                               >
-                                <Lock className="w-3.5 h-3.5 flex-shrink-0" />
+                                <Lock className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
                                 <span className="font-medium whitespace-nowrap text-sm">{menuItem.label}</span>
-                              </div>
+                                <span className="sr-only">(sign in)</span>
+                              </SignInLink>
                             ) : (
                               <Link prefetch={false}
                                 key={menuItem.label}
@@ -324,6 +333,7 @@ export function Header() {
                     className="relative"
                     onMouseEnter={handleCommunityMouseEnter}
                     onMouseLeave={handleCommunityMouseLeave}
+                    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setCommunityMenuOpen(false) }}
                   >
                     <button
                       type="button"
@@ -350,7 +360,7 @@ export function Header() {
                       className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 min-w-[200px] w-auto rounded-xl overflow-hidden z-[201] transition-all duration-200 origin-top ${
                         communityMenuOpen
                           ? 'opacity-100 scale-100 translate-y-0'
-                          : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+                          : 'invisible opacity-0 scale-95 -translate-y-2 pointer-events-none'
                       }`}
                     >
                       <div className="bg-[var(--card)]/95 backdrop-blur-xl border-2 border-theme-primary shadow-2xl rounded-xl overflow-hidden">
@@ -359,20 +369,8 @@ export function Header() {
 
                         {/* Navigation links - centered */}
                         <div className="p-2">
-                          {communityMenuItems.map((menuItem) => {
-                            const isLocked = !session
-
-                            return isLocked ? (
-                              <Link prefetch={false}
-                                key={menuItem.label}
-                                href={menuItem.href}
-                                onClick={() => setCommunityMenuOpen(false)}
-                                className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--primary)] transition-colors whitespace-nowrap"
-                              >
-                                <Lock className="w-3.5 h-3.5 flex-shrink-0" />
-                                <span className="text-sm font-medium">{menuItem.label}</span>
-                              </Link>
-                            ) : (
+                          {/* These pages are open to everyone, as in the phone menu (lib/menu/layout.ts) */}
+                          {communityMenuItems.map((menuItem) => (
                               <Link prefetch={false}
                                 key={menuItem.label}
                                 href={menuItem.href}
@@ -381,8 +379,7 @@ export function Header() {
                               >
                                 <span>{menuItem.myLabel}</span>
                               </Link>
-                            )
-                          })}
+                          ))}
                         </div>
 
                         {/* Top 10 Users Section */}
@@ -460,8 +457,9 @@ export function Header() {
                 href="/messages"
                 className="relative p-2 rounded-lg hover:bg-[var(--muted)] transition-colors"
                 title="Messages"
+                aria-label="Messages"
               >
-                <MessageCircle className="w-5 h-5 text-[var(--foreground)]" />
+                <MessageCircle className="w-5 h-5 text-[var(--foreground)]" aria-hidden="true" />
               </Link>
             )}
             {session && <NotificationBell />}
@@ -475,6 +473,9 @@ export function Header() {
             {session ? (
               <div className="relative">
                 <button
+                  type="button"
+                  aria-haspopup="true"
+                  aria-expanded={userMenuOpen}
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
                   className="flex items-center gap-2 2xl:gap-3 px-3 2xl:px-4 py-2 rounded-lg bg-[var(--muted)] hover:bg-theme-primary hover:text-[var(--primary-foreground)] transition-colors border-2 border-theme-primary"
                 >
@@ -556,8 +557,9 @@ export function Header() {
                   href="/explore"
                   className="relative p-2 rounded-lg hover:bg-[var(--muted)] transition-colors"
                   title="Search & Explore"
+                  aria-label="Search & Explore"
                 >
-                  <Search className="w-5 h-5 text-[var(--foreground)]" />
+                  <Search className="w-5 h-5 text-[var(--foreground)]" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/auth/signin" rel="nofollow"
@@ -692,7 +694,7 @@ export function Header() {
 function MenuGroup({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <section>
-      {title && <h2 style={{ fontSize: '0.6875rem', lineHeight: '1rem' }} className="mb-2 px-1 font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">{title}</h2>}
+      {title && <h2 className="mb-2 px-1 text-[0.6875rem] leading-4 font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">{title}</h2>}
       <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)]">
         {children}
       </div>

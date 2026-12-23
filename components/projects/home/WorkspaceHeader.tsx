@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { BookOpen, CalendarRange, ChevronLeft, Compass, FolderOpen, Home, MessageSquare, MoreHorizontal, Settings, Users, type LucideIcon } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import { areaOf, areasFor, type AreaId, type WorkspacePage, type WorkspaceRole } from '@/lib/projects/workspace-nav'
@@ -40,8 +40,9 @@ function ManageMenu({ items }: { items: MenuItem[] }) {
 }
 
 /** Name, tabs, and the pages under the open tab. Short enough that the dashboard starts near the top of the screen. */
-export function WorkspaceHeader({ name, cover, facts, role, page, menu, side, lessons = true, onGo }: {
-  name: string; cover: string | null; facts: string[]; role: WorkspaceRole; page: WorkspacePage; menu: MenuItem[]
+export function WorkspaceHeader({ backHref, name, cover, facts, role, page, menu, side, lessons = true, onGo }: {
+  /** Where Back goes when there is no earlier page in this tab. */
+  backHref: string; name: string; cover: string | null; facts: string[]; role: WorkspaceRole; page: WorkspacePage; menu: MenuItem[]
   /** Follow and ask-to-join controls for people who are not on the team. */
   side?: ReactNode
   /** Whether there are any lessons, so the Learn tab never opens onto an empty page. */
@@ -54,7 +55,7 @@ export function WorkspaceHeader({ name, cover, facts, role, page, menu, side, le
     <div className="border-b border-[var(--init-line)] bg-[var(--init-bg)]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8"><div className="mx-auto !max-w-6xl pt-3 sm:pt-5">
         <div className="flex min-h-9 items-center justify-between gap-3">
-          <Link href="/initiatives" className="no-min-size -ml-1 inline-flex min-h-8 items-center gap-0.5 text-[13px] !text-[var(--init-mut)] hover:!text-[var(--init-ink)]"><ChevronLeft className="h-4 w-4" aria-hidden="true" />Initiatives</Link>
+          <BackLink href={backHref} className="no-min-size -ml-1 inline-flex min-h-8 items-center gap-0.5 text-[13px] !text-[var(--init-mut)] hover:!text-[var(--init-ink)]"><ChevronLeft className="h-4 w-4" aria-hidden="true" />Back</BackLink>
           <div className="flex shrink-0 items-center gap-2">
             {role !== 'visitor' && <Hint label={role === 'team' ? 'Settings' : 'Your email choices'} side="bottom"><button type="button" aria-label="Settings" aria-current={page === 'settings' ? 'page' : undefined} onClick={() => onGo({ page: 'settings' })} className={`no-min-size grid h-9 w-9 place-items-center rounded-lg border border-[var(--init-line)] hover:border-[var(--init-mut)] ${page === 'settings' ? 'bg-[var(--init-pill)] text-[var(--init-accink)]' : ''}`}><Settings className="h-4 w-4" aria-hidden="true" /></button></Hint>}
             {menu.length > 0 && <ManageMenu items={menu} />}

@@ -26,10 +26,11 @@ export async function POST(_request: NextRequest, { params }: { params: Promise<
         select: { id: true },
       })
       if (!existingRead) {
-        await Promise.all([
-          prisma.article.update({ where: { id: article.id }, data: { views: { increment: 1 } } }),
-          prisma.articleRead.create({ data: { userId, articleId: article.id } }),
-        ])
+        // skipDuplicates: a parallel second request (two tabs, a reload) that recorded the read
+        // first is not an error, and the view is only counted by the request that inserted it
+        const inserted = await prisma.articleRead.createMany({ data: [{ userId, articleId: article.id }], skipDuplicates: true })
+        if (inserted.count === 0) return new NextResponse(null, { status: 204 })
+        await prisma.article.update({ where: { id: article.id }, data: { views: { increment: 1 } } })
         const totalReads = await prisma.articleRead.count({ where: { userId } })
         if (totalReads % 5 === 0) {
           incrementStockScore(userId, STOCK_POINTS.ARTICLE_READS_PER_5).catch(() => {})

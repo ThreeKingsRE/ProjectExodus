@@ -5,7 +5,7 @@ import { INITIATIVE_STARTERS } from '@/data/initiative-starters'
 import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { projectPublication } from '@/lib/projects/public-view'
-import { forList, projectListInclude, visibleTo, withoutSecrets } from '@/lib/projects/workspace-project'
+import { forList, forWorkspace, projectListSelect, visibleTo } from '@/lib/projects/workspace-project'
 import { publicPageChanged } from '@/lib/projects/public-cache'
 
 export async function GET(request: NextRequest) {
@@ -25,7 +25,7 @@ export async function GET(request: NextRequest) {
     const [projects, total] = await Promise.all([
       prisma.project.findMany({
         where,
-        include: projectListInclude,
+        select: projectListSelect,
         orderBy: { createdAt: 'desc' },
         skip,
         take: limit,
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      data: projects.map((p: any) => ({ ...(slug ? withoutSecrets(p) : forList(p)), viewerRole: roleByProject.get(p.id) ?? null })),
+      data: projects.map((p: any) => ({ ...(slug ? forWorkspace(p) : forList(p)), viewerRole: roleByProject.get(p.id) ?? null })),
       pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
     })
   } catch (error) {

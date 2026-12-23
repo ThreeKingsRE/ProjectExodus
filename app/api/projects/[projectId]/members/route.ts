@@ -9,6 +9,7 @@ import { prisma } from '@/lib/db'
 import { requireVisible } from '@/lib/projects/guard'
 import { memberFields } from '@/lib/projects/workspace-project'
 import { publicPageChanged } from '@/lib/projects/public-cache'
+import { isPublicProject } from '@/lib/projects/public-view'
 
 // GET - Get all project members
 export async function GET(
@@ -138,6 +139,16 @@ export async function POST(
     }
 
     if (isSelfJoin) {
+      // Following yourself in is only for initiatives anyone can already see in public.
+      // Private, draft and hidden ones are joined by invitation or an approved request.
+      const target = await prisma.project.findUnique({ where: { id: projectId }, select: { visibility: true, layoutConfig: true } })
+      if (!target || !isPublicProject(target)) {
+        return NextResponse.json(
+          { success: false, error: 'This initiative requires an invitation.' },
+          { status: 403 }
+        )
+      }
+
       // User joining themselves - check prerequisites
       const prerequisites = await prisma.projectPrerequisite.findMany({
         where: { projectId },

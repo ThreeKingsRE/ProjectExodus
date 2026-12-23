@@ -16,6 +16,8 @@ export interface PostRef {
   visibility: string
   projectId: string | null
   projectVisibility?: string | null
+  /** The initiative's owner hid it from the public (layoutConfig.hideFromPublic). */
+  projectHidden?: boolean | null
 }
 
 export interface PostViewer {
@@ -28,7 +30,7 @@ export function canSeePost(post: PostRef, v: PostViewer): boolean {
   if (v.userId && post.userId === v.userId) return true
   if (post.projectId) {
     const pa = v.projectAccess
-    if (post.visibility === 'PUBLIC') return post.projectVisibility === 'PUBLIC' || (!!pa && isMemberOrFollower(pa))
+    if (post.visibility === 'PUBLIC') return (post.projectVisibility === 'PUBLIC' && post.projectHidden !== true) || (!!pa && isMemberOrFollower(pa))
     if (post.visibility === 'FOLLOWERS_ONLY') return !!pa && isMemberOrFollower(pa)
     return !!pa && isCollaborator(pa)
   }
@@ -37,11 +39,8 @@ export function canSeePost(post: PostRef, v: PostViewer): boolean {
   return false
 }
 
-/** Prisma filter for posts anyone may see: public personal posts and public updates from public initiatives. */
-export const PUBLIC_POSTS_WHERE = {
-  visibility: 'PUBLIC',
-  OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }],
-} as const
+// The Prisma filter for posts anyone may see is publicPostsWhere() in lib/projects/public-filter.ts
+// (it also leaves out initiatives their owner hid from the public).
 
 export const AUDIENCES = ['PUBLIC', 'FOLLOWERS_ONLY', 'PRIVATE'] as const
 export type Audience = (typeof AUDIENCES)[number]

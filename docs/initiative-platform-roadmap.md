@@ -15,7 +15,7 @@ Built, on the preview, waiting for approval:
 - The database can sleep: public pages keep their copy for hours instead of 5 to 10 minutes, and any change clears it at once (`lib/projects/public-cache.ts`). A new write that shows on a public page must call `publicPageChanged`.
 - Less Vercel use: the link-preview screenshot job makes about half the requests per page and keeps pictures that can't have changed; the shop pages that are switched off go home before loading anything.
 
-Built, waiting on a preview review: telling the person who reported something what a moderator decided.
+Live since December 23: the new initiative workspace, the Monday summary email, and notices for replies, join requests and report decisions.
 
 Still open: the Stakeholder donation rule below.
 

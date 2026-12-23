@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 
+const MAX_LIMIT = 20
+
 // GET /api/users/search - Search and filter users
 export async function GET(request: NextRequest) {
   try {
@@ -15,12 +17,13 @@ export async function GET(request: NextRequest) {
     }
 
     const searchParams = request.nextUrl.searchParams
-    const query = searchParams.get('q') || ''
-    const skills = searchParams.get('skills')?.split(',').filter(Boolean) || []
-    const interests = searchParams.get('interests')?.split(',').filter(Boolean) || []
-    const location = searchParams.get('location') || ''
-    const page = parseInt(searchParams.get('page') || '1')
-    const limit = parseInt(searchParams.get('limit') || '20')
+    const query = (searchParams.get('q') || '').slice(0, 100)
+    const skills = searchParams.get('skills')?.split(',').filter(Boolean).slice(0, 20) || []
+    const interests = searchParams.get('interests')?.split(',').filter(Boolean).slice(0, 20) || []
+    const location = (searchParams.get('location') || '').slice(0, 100)
+    // At most 20 a page (an uncapped limit could read every user in one request)
+    const page = Math.max(parseInt(searchParams.get('page') || '1') || 1, 1)
+    const limit = Math.min(Math.max(parseInt(searchParams.get('limit') || '20') || 20, 1), MAX_LIMIT)
     const skip = (page - 1) * limit
 
     // Build filter conditions
@@ -88,45 +91,52 @@ export async function GET(request: NextRequest) {
       prisma.user.count({ where }),
     ])
 
-    // Get follow/connection status for each user
-    const usersWithStatus = await Promise.all(
-      users.map(async (user: any) => {
-        const [follower, connection] = await Promise.all([
-          prisma.userFollow.findUnique({
-            where: {
-              followerId_followingId: {
-                followerId: session.user.id,
-                followingId: user.id,
-              },
-            },
+    // Follow and connection status for the whole page in two queries (not two per user)
+    const ids = users.map((user: { id: string }) => user.id)
+    const [follows, connections] = ids.length
+      ? await Promise.all([
+          prisma.userFollow.findMany({
+            where: { followerId: session.user.id, followingId: { in: ids } },
+            select: { followingId: true },
           }),
-          prisma.connection.findFirst({
+          prisma.connection.findMany({
             where: {
               OR: [
-                { userId: session.user.id, connectedUserId: user.id },
-                { userId: user.id, connectedUserId: session.user.id },
+                { userId: session.user.id, connectedUserId: { in: ids } },
+                { userId: { in: ids }, connectedUserId: session.user.id },
               ],
             },
+            select: { userId: true, connectedUserId: true, status: true },
           }),
         ])
+      : [[], []]
 
-        let connectionStatus = 'none'
-        if (connection) {
-          if (connection.status === 'ACCEPTED') {
-            connectionStatus = 'connected'
-          } else if (connection.status === 'PENDING') {
-            connectionStatus =
-              connection.userId === session.user.id ? 'pending_sent' : 'pending_received'
-          }
-        }
+    const followed = new Set(follows.map((f: { followingId: string }) => f.followingId))
+    const connectionWith = new Map<string, { userId: string; status: string }>()
+    for (const c of connections as { userId: string; connectedUserId: string; status: string }[]) {
+      const other = c.userId === session.user.id ? c.connectedUserId : c.userId
+      // If there is a row each way, an accepted one wins
+      if (!connectionWith.has(other) || c.status === 'ACCEPTED') connectionWith.set(other, c)
+    }
 
-        return {
-          ...user,
-          isFollowing: !!follower,
-          connectionStatus,
+    const usersWithStatus = users.map((user: any) => {
+      const connection = connectionWith.get(user.id)
+      let connectionStatus = 'none'
+      if (connection) {
+        if (connection.status === 'ACCEPTED') {
+          connectionStatus = 'connected'
+        } else if (connection.status === 'PENDING') {
+          connectionStatus =
+            connection.userId === session.user.id ? 'pending_sent' : 'pending_received'
         }
-      })
-    )
+      }
+
+      return {
+        ...user,
+        isFollowing: followed.has(user.id),
+        connectionStatus,
+      }
+    })
 
     return NextResponse.json({
       success: true,

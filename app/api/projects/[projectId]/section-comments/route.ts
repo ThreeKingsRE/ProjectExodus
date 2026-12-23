@@ -6,7 +6,7 @@ import { canManageInvolvement } from '@/lib/projects/involvement'
 import { notifyInitiative } from '@/lib/projects/notify-server'
 import { createNotification } from '@/lib/notifications'
 import { isPublicProject } from '@/lib/projects/public-view'
-import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, conversationWith, excerpt, parseCommentInput, replyTargetError } from '@/lib/projects/section-comments'
+import { COMMENT_POINT_CAP, COMMENTS_PER_HOUR, canDeleteComment, conversationWith, excerpt, findDuplicateComment, parseCommentInput, replyTargetError } from '@/lib/projects/section-comments'
 
 type Ctx = { params: Promise<{ projectId: string }> }
 
@@ -48,8 +48,6 @@ export async function POST(request: NextRequest, { params }: Ctx) {
     if (!ctx || !ctx.canSee) return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 })
     const parsed = parseCommentInput(await request.json().catch(() => null))
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
-    const recent = await prisma.projectSectionComment.count({ where: { projectId, userId: session.user.id, createdAt: { gte: new Date(Date.now() - 3600000) } } })
-    if (recent >= COMMENTS_PER_HOUR) return NextResponse.json({ success: false, error: 'You are commenting quickly. Try again in a little while.' }, { status: 429 })
     let parent: { userId: string } | null = null
     if (parsed.data.parentId) {
       const found = await prisma.projectSectionComment.findUnique({ where: { id: parsed.data.parentId }, select: { projectId: true, sectionKey: true, parentId: true, userId: true } })
@@ -57,7 +55,25 @@ export async function POST(request: NextRequest, { params }: Ctx) {
       if (problem || !found) return NextResponse.json({ success: false, error: problem ?? 'That comment is gone.' }, { status: 400 })
       parent = found
     }
-    const comment = await prisma.projectSectionComment.create({ data: { projectId, userId: session.user.id, ...parsed.data } })
+    // One transaction per person and initiative (advisory lock), so a double tap can't post the same
+    // comment twice: the second submit finds the first and answers with it. The same read gives the
+    // hourly count, so this costs no extra query beyond the lock.
+    const userId = session.user.id
+    const outcome = await prisma.$transaction(async (tx: typeof prisma) => {
+      await tx.$queryRaw`SELECT 1 AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${`section-comment:${projectId}:${userId}`}))) AS l`
+      const recent = await tx.projectSectionComment.findMany({
+        where: { projectId, userId, createdAt: { gte: new Date(Date.now() - 3600000) } },
+        orderBy: { createdAt: 'desc' }, take: COMMENTS_PER_HOUR,
+        select: { id: true, sectionKey: true, parentId: true, body: true, createdAt: true },
+      })
+      const duplicate = findDuplicateComment(recent, parsed.data)
+      if (duplicate) return { duplicate }
+      if (recent.length >= COMMENTS_PER_HOUR) return { limited: true as const }
+      return { comment: await tx.projectSectionComment.create({ data: { projectId, userId, ...parsed.data } }) }
+    })
+    if ('duplicate' in outcome && outcome.duplicate) return NextResponse.json({ success: true, data: { id: outcome.duplicate.id } }, { status: 201 })
+    if ('limited' in outcome) return NextResponse.json({ success: false, error: 'You are commenting quickly. Try again in a little while.' }, { status: 429 })
+    const comment = outcome.comment!
     // Feedback earns a point each, up to a cap, so it counts toward a level without being farmable.
     const earned = await prisma.projectContribution.count({ where: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED' } })
     if (earned < COMMENT_POINT_CAP) await prisma.projectContribution.create({ data: { projectId, userId: session.user.id, type: 'SECTION_COMMENTED', referenceId: comment.id, points: 1 } }).catch(() => null)

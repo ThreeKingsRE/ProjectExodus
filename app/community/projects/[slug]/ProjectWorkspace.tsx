@@ -15,10 +15,10 @@ import { Involvement } from '@/components/projects/involvement/Involvement'
 import { StandingChip } from '@/components/projects/involvement/StandingChip'
 import { UpcomingMeetings } from '@/components/projects/meetings/UpcomingMeetings'
 import { PeoplePanel } from '@/components/projects/people/PeoplePanel'
+import { InitiativeEmailPanel } from '@/components/projects/people/EmailChoices'
 import { MemberBadges, BadgeGrid } from '@/components/projects/members/MemberBadges'
 import ProjectSage from '@/components/projects/ai/ProjectSage'
 import {
-  ArrowLeft,
   Users,
   Target,
   Calendar,
@@ -723,12 +723,7 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This project doesn't exist or has been removed.
             </p>
-            <Link href="/community/projects">
-              <Button className="font-bold">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to projects
-              </Button>
-            </Link>
+            <BackButton label="Back" fallbackUrl="/initiatives" className="mx-auto" />
           </CardContent>
         </Card>
       </div>
@@ -815,14 +810,14 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
 
   const workspace = (
     <div className="initiative-scope min-h-screen bg-[var(--background)]" {...initiativeThemeProps(slug)}>
-      {newWorkspace && !isEditing && <WorkspaceHeader name={project.name} cover={coverThumb(coverImage)} role={viewerRole} page={activeTab} lessons={activeTab === 'learning' || (project._count?.learningModules ?? 0) > 0} onGo={go} menu={manageMenu}
+      {newWorkspace && !isEditing && <WorkspaceHeader backHref={project.visibility === 'PUBLIC' && project.layoutConfig?.hideFromPublic !== true ? `/initiatives/${encodeURIComponent(slug)}` : '/initiatives'} name={project.name} cover={coverThumb(coverImage)} role={viewerRole} page={activeTab} lessons={activeTab === 'learning' || (project._count?.learningModules ?? 0) > 0} onGo={go} menu={manageMenu}
         facts={[STATUS_WORD[project.status] ?? project.status, ventureTypeLabel(project.layoutConfig), isCreator ? 'You own this' : isTeam ? `You’re ${userMembership?.role === 'ADMIN' ? 'a manager' : userMembership?.role === 'MODERATOR' ? 'a moderator' : userMembership?.role === 'OWNER' ? 'an owner' : 'on the team'}` : null].filter((fact): fact is string => !!fact)}
         side={!isTeam ? <ParticipationBar projectId={project.id} projectName={project.name} isCreator={isCreator} isTeam={isTeam} isFollowing={isFollowing} onChanged={() => { setHome(null); fetchProject() }} /> : undefined} />}
       {/* Header */}
       {(!newWorkspace || isEditing) && <section className="initiative-scope py-4 sm:py-8 bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]" {...initiativeThemeProps(slug)}>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className={newWorkspace ? 'hidden' : 'mb-2 sm:mb-4'}>
-            <BackButton label="Back to Projects" fallbackUrl="/community/projects" className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
+            <BackButton label="Back" fallbackUrl={`/initiatives/${encodeURIComponent(slug)}`} className="!h-8 !px-3 !text-xs sm:!h-10 sm:!px-4 sm:!text-sm" />
           </div>
           <div className="max-w-6xl mx-auto">
             <div className={newWorkspace ? '' : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-3 sm:gap-6 lg:gap-8'}>
@@ -1998,7 +1993,11 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
                         </CardTitle>
                       </CardHeader>
                       <CardContent>
-                        <p className="text-theme-muted">Notification settings coming soon...</p>
+                        <p className="text-sm text-theme-muted">
+                          Choose which emails you get from this initiative. All your initiatives are also in{' '}
+                          <Link href="/settings" prefetch={false} className="underline">Settings</Link>.
+                        </p>
+                        <InitiativeEmailPanel projectId={project.id} />
                       </CardContent>
                     </Card>
 

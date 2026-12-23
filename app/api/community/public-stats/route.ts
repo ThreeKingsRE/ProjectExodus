@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { publicPostsWhere } from '@/lib/projects/public-filter'
 
 // Public numbers that change slowly: cache at the edge for an hour so page views don't each hit the database
 export const revalidate = 3600
@@ -9,6 +10,8 @@ export async function GET() {
   try {
     const now = new Date()
     const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000)
+
+    const publicPosts = await publicPostsWhere()
 
     // Fetch all stats in parallel
     const [
@@ -59,7 +62,8 @@ export async function GET() {
       // Active discussions (posts from last 7 days)
       prisma.socialPost.count({
         where: {
-          visibility: 'PUBLIC',
+          // Public posts, and public updates from initiatives that are public and not hidden
+          ...publicPosts,
           createdAt: { gte: oneWeekAgo }
         }
       })

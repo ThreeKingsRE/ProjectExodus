@@ -9,12 +9,13 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { ArrowLeft } from 'lucide-react'
 import SocialLoginButtons from '@/components/auth/SocialLoginButtons'
-import { RedirectIfSignedIn } from '@/components/auth/RedirectIfSignedIn'
+import { RedirectIfSignedIn, safeCallbackUrl } from '@/components/auth/RedirectIfSignedIn'
 
 function SignInForm() {
   const searchParams = useSearchParams()
   const router = useRouter()
-  const callbackUrl = searchParams.get('callbackUrl') || '/'
+  // Only an address on this site, so a crafted link can't send someone elsewhere (or run script) after signing in
+  const callbackUrl = safeCallbackUrl(searchParams.get('callbackUrl'))
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -134,7 +135,7 @@ function SignInForm() {
 
               <div className="text-center text-sm text-theme-muted">
                 Don't have an account?{' '}
-                <Link href={callbackUrl.startsWith('/') && !callbackUrl.startsWith('//') && callbackUrl !== '/' ? `/auth/signup?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/auth/signup'} className="text-theme-primary hover:opacity-80 font-medium">
+                <Link href={callbackUrl !== '/' ? `/auth/signup?callbackUrl=${encodeURIComponent(callbackUrl)}` : '/auth/signup'} className="text-theme-primary hover:opacity-80 font-medium">
                   Sign up
                 </Link>
               </div>

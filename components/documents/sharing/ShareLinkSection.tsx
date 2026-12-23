@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import { Link2, Copy, Check, Globe, Lock, RefreshCw, Trash2, Calendar, AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { PermissionSelect, type SharePermission } from './PermissionSelect'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 type Permission = SharePermission
 
@@ -61,12 +62,11 @@ export function ShareLinkSection({
   const handleCopy = async () => {
     if (!shareUrl) return
 
-    try {
-      await navigator.clipboard.writeText(shareUrl)
+    if (await copyText(shareUrl)) {
       setIsCopied(true)
       setTimeout(() => setIsCopied(false), 2000)
-    } catch (error) {
-      console.error('Failed to copy:', error)
+    } else {
+      copyByHand(shareUrl)
     }
   }
 

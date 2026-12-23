@@ -1,3 +1,4 @@
+import { publicProjectWhere } from '@/lib/projects/public-filter'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
@@ -35,13 +36,16 @@ export async function GET(request: NextRequest) {
     // Fetch recent activities from followed users in parallel
     const activities: any[] = []
 
+    // Initiatives anyone may see: public and not hidden by their owner
+    const publicProject = await publicProjectWhere()
+
     // Execute all database queries in parallel
     const [projectJoins, events, eventRSVPs, projects] = await Promise.all([
       // 1. New project memberships
       prisma.projectMember.findMany({
         where: {
           userId: { in: followingIds },
-          project: { visibility: 'PUBLIC' },
+          project: publicProject,
         },
         include: {
           user: {
@@ -124,7 +128,7 @@ export async function GET(request: NextRequest) {
       prisma.project.findMany({
         where: {
           creatorId: { in: followingIds },
-          visibility: 'PUBLIC',
+          ...publicProject,
           createdAt: {
             gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
           },

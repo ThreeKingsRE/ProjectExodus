@@ -80,6 +80,21 @@ export function parsePostInput(body: unknown): { ok: true; data: PostInput } | {
   return { ok: true, data }
 }
 
+/** The fields a post edit can change (everything parsePostInput reads). */
+export const POST_FIELDS = ['title', 'story', 'trades', 'role', 'startedOn', 'endedOn', 'place', 'materials', 'photos', 'visibility', 'pinned', 'people'] as const
+
+/**
+ * PATCH semantics for a post edit: every field the request leaves out keeps its saved value,
+ * so sending only { title, story } doesn't wipe the trades, photos or dates.
+ * `saved` is the post as stored, in the same shape the request uses.
+ */
+export function mergePostEdit(saved: Record<string, unknown>, body: unknown): Record<string, unknown> {
+  const b = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>
+  const out: Record<string, unknown> = {}
+  for (const key of POST_FIELDS) out[key] = Object.prototype.hasOwnProperty.call(b, key) ? b[key] : saved[key]
+  return out
+}
+
 export const HANDLE_RE = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/
 
 export interface VouchLike { status: string; signedHash: string | null; signerName: string; signerRole: string | null; signerCompany: string | null; anonymousAs: string | null; comment: string | null; verifiedAt: Date | string | null }

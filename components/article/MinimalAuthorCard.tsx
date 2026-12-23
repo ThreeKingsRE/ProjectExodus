@@ -41,7 +41,8 @@ export function MinimalAuthorCard({ author }: MinimalAuthorCardProps) {
     <Card className="bg-[var(--card)] border-2 border-[var(--border)]">
       <CardContent className="p-4">
         <Link
-          href={`/users/${author.id}`}
+          href={`/profile/${author.id}`}
+          prefetch={false}
           className="flex items-center gap-3 group"
         >
           <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[var(--muted)] border-2 border-theme-primary shrink-0 flex items-center justify-center">

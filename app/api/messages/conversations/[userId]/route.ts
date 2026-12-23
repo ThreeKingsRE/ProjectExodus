@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
-import { pusherServer } from '@/lib/pusher'
+import { triggerSafely } from '@/lib/pusher'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
 import { createNotification } from '@/lib/notifications'
 
@@ -101,9 +101,9 @@ export async function GET(
         },
       })
 
-      // Notify sender that their messages were read via Pusher
+      // Notify sender that their messages were read via Pusher (never fails the request)
       const messageIds = unreadMessages.map((m: { id: string }) => m.id)
-      await pusherServer.trigger(
+      await triggerSafely(
         `private-chat-${userId}`,
         'message-read',
         {
@@ -113,18 +113,22 @@ export async function GET(
       )
     }
 
-    // Get the other user's info
-    const otherUser = await prisma.user.findUnique({
+    // Get the other user's info. Their email only if they chose to show it (the same rule as profiles).
+    const other = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
         name: true,
         email: true,
+        showEmail: true,
         image: true,
         bio: true,
         location: true,
       },
     })
+    const otherUser = other
+      ? (({ showEmail, email, ...rest }) => ({ ...rest, email: showEmail || rest.id === session.user.id ? email : null }))(other)
+      : null
 
     return NextResponse.json({
       success: true,
@@ -231,8 +235,24 @@ export async function POST(
       },
     })
 
-    // ⚡ REAL-TIME: Trigger Pusher event for instant delivery
-    await pusherServer.trigger(
+    // The message is saved. Notify the recipient first, then push it in real time; neither
+    // may fail the request, or the sender would see an error and send it again.
+    const senderName = message.sender?.name || 'Someone'
+    const previewText = content.length > 50 ? content.substring(0, 50) + '...' : content
+    try {
+      await createNotification({
+        userId: userId,
+        type: 'NEW_MESSAGE',
+        title: `New message from ${senderName}`,
+        message: previewText,
+        link: `/messages?user=${session.user.id}`,
+      })
+    } catch (notifyError) {
+      console.error('Could not create the new-message notification:', notifyError)
+    }
+
+    // ⚡ REAL-TIME: instant delivery when Pusher is set up
+    await triggerSafely(
       `private-chat-${userId}`,
       'new-message',
       {
@@ -240,17 +260,6 @@ export async function POST(
         timestamp: new Date().toISOString(),
       }
     )
-
-    // Create notification for the recipient
-    const senderName = message.sender?.name || 'Someone'
-    const previewText = content.length > 50 ? content.substring(0, 50) + '...' : content
-    await createNotification({
-      userId: userId,
-      type: 'NEW_MESSAGE',
-      title: `New message from ${senderName}`,
-      message: previewText,
-      link: `/messages?user=${session.user.id}`,
-    })
 
     return NextResponse.json({
       success: true,

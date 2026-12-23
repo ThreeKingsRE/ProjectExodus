@@ -76,6 +76,13 @@ model User {
   // a small ShieldCheck next to the name. Not currently editable from
   // the UI; flip from the admin dashboard or directly in the DB.
   verified  Boolean  @default(false)
+
+  // Account deletion request (privacy page). The daily purge cron deletes the
+  // account once deletionScheduledFor has passed and the status is REQUESTED.
+  deletionRequestedAt  DateTime?
+  deletionScheduledFor DateTime?
+  deletionStatus       String? // REQUESTED or CANCELED
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

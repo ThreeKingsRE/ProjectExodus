@@ -1,5 +1,7 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -25,6 +27,8 @@ import {
   Globe,
   Shield
 } from 'lucide-react'
+
+export const metadata: Metadata = { title: 'Acorn Land Labs | Project Exodus' }
 
 export default function AcornLandLabsPage() {
   const coreAreas = [
@@ -239,12 +243,12 @@ export default function AcornLandLabsPage() {
       {/* Back Navigation */}
       <div className="bg-[var(--background)] border-b-2 border-theme-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/learn">
+          <BackLink href="/learn">
             <Button variant="ghost" className="font-bold">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              BACK TO LEARN
+              BACK
             </Button>
-          </Link>
+          </BackLink>
         </div>
       </div>
 
