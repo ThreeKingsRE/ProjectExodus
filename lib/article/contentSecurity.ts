@@ -375,6 +375,21 @@ export function sanitizeHtml(html: string): string {
 }
 
 /**
+ * Strip HTML tags from a plain-text field (titles, excerpts, tags). Only real tags: a "<" followed by a
+ * letter, "/" or "!", so prose such as "rents rose <5% while costs rose >20%" survives intact. Runs until
+ * nothing changes, so nested input like "<</b>/script>" can't reassemble into a tag after one pass.
+ */
+export function stripTags(text: string): string {
+  let out = text
+  for (let i = 0; i < 20; i++) {
+    const next = out.replace(/<\/?[a-zA-Z!][^>]*>/g, '')
+    if (next === out) break
+    out = next
+  }
+  return out.trim()
+}
+
+/**
  * Escape HTML entities for safe display
  */
 export function escapeHtml(text: string): string {

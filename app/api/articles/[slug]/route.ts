@@ -3,14 +3,11 @@ import { prisma } from '@/lib/db'
 import { revalidateArticle } from '@/lib/articles/revalidate'
 import { auth } from '@/auth'
 import { loadArticle, shapeArticle } from '@/lib/articles/load-article'
-import { sanitizeHtml, isValidUrl, CONTENT_LIMITS } from '@/lib/article/contentSecurity'
+import { sanitizeHtml, isValidUrl, CONTENT_LIMITS, stripTags } from '@/lib/article/contentSecurity'
 import { deleteArticleContent } from '@/lib/article/contentStorage'
 
-/** Strip HTML tags from plain-text fields */
-function stripHtml(text: string): string {
-  // Only real tags, so prose like "<5%" survives
-  return text.replace(/<\/?[a-zA-Z!][^>]*>/g, '').trim()
-}
+/** Strip HTML tags from plain-text fields (shared, repeats until stable) */
+const stripHtml = stripTags
 
 // Type for peer review with like count
 interface PeerReviewWithCount {

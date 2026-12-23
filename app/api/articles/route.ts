@@ -10,14 +10,11 @@ import {
   escapeHtml,
   isValidUrl,
   CONTENT_LIMITS,
+  stripTags,
 } from '@/lib/article/contentSecurity'
 
-/** Strip HTML tags from plain-text fields to prevent stored XSS */
-function stripHtml(text: string): string {
-  // Only real tags: a "<" followed by a letter, "/" or "!". Prose such as
-  // "rents rose <5% while costs rose >20%" must survive intact.
-  return text.replace(/<\/?[a-zA-Z!][^>]*>/g, '').trim()
-}
+/** Strip HTML tags from plain-text fields (shared, repeats until stable) */
+const stripHtml = stripTags
 
 /** Sanitize a URL to only allow safe protocols, returns empty string for dangerous ones */
 function sanitizeUrl(url: string): string {
