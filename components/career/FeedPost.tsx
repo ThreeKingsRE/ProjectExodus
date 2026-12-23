@@ -11,6 +11,7 @@ import { ArrowUpRight, BadgeCheck, Calendar, Hammer, MapPin, Send } from 'lucide
 import { dateRange, monthYear } from '@/lib/career/career'
 import { Avatar, VouchSeal, personHref, type WorkPost } from './WorkCard'
 import { ReviewList, ReviewQrButton } from './Reviews'
+import { copyByHand, copyText, isShareCancel } from '@/lib/clipboard'
 
 /** Same date on server and phone, so the page doesn't flicker when it loads */
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
@@ -47,10 +48,11 @@ export function FeedPost({ post, signedIn, first = false }: { post: WorkPost; si
   const share = async () => {
     const url = new URL(href, window.location.origin).toString()
     const title = post.title || (who ? `${who.name}'s work` : 'Work on Projxodus')
-    try {
-      if (navigator.share) await navigator.share({ title, url })
-      else { await navigator.clipboard.writeText(url); setShared(true); setTimeout(() => setShared(false), 1800) }
-    } catch { /* closed the share sheet */ }
+    if (navigator.share) {
+      try { await navigator.share({ title, url }); return } catch (error) { if (isShareCancel(error)) return }
+    }
+    if (await copyText(url)) { setShared(true); setTimeout(() => setShared(false), 1800) }
+    else copyByHand(url)
   }
 
   return (

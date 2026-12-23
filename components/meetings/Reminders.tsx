@@ -5,6 +5,7 @@
 
 import { useState } from 'react'
 import { Bell, CalendarSync, Check, Copy, RotateCcw } from 'lucide-react'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 export interface Reminders { today: boolean; day: boolean; week: boolean; email: boolean }
 interface Links { https: string; webcal: string; google: string }
@@ -54,7 +55,7 @@ export function RemindersPanel({ reminders, onChange, hasPlaces }: { reminders: 
               <div className="flex flex-wrap gap-2">
                 <a href={links.webcal} style={{ color: 'var(--primary-foreground)' }} className="no-min-size inline-flex h-10 items-center rounded-full bg-[var(--primary)] px-4 text-sm font-bold">Add to iPhone / Apple Calendar</a>
                 <a href={links.google} target="_blank" rel="noopener noreferrer" className="no-min-size inline-flex h-10 items-center rounded-full bg-[var(--muted)] px-4 text-sm font-bold !text-[var(--foreground)]">Add to Google Calendar</a>
-                <button type="button" onClick={() => navigator.clipboard?.writeText(links.https).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })} className="no-min-size inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--muted)] px-4 text-sm font-bold">{copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}{copied ? 'Copied' : 'Copy link'}</button>
+                <button type="button" onClick={async () => { if (await copyText(links.https)) { setCopied(true); setTimeout(() => setCopied(false), 1500) } else copyByHand(links.https) }} className="no-min-size inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--muted)] px-4 text-sm font-bold">{copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}{copied ? 'Copied' : 'Copy link'}</button>
               </div>
             ) : <p className="text-xs text-[var(--muted-foreground)]">{busy ? 'Making your link…' : ''}</p>}
             <p className="text-[11px] text-[var(--muted-foreground)]">Keep the link private: anyone who has it can see your calendar. <button type="button" onClick={() => loadLinks(true)} className="no-min-size inline-flex items-center gap-0.5 font-semibold text-[var(--primary)] underline"><RotateCcw className="h-3 w-3" aria-hidden />Make a new link</button> if it leaks. Google Calendar refreshes subscriptions slowly and ignores their alerts; Apple Calendar keeps both.</p>

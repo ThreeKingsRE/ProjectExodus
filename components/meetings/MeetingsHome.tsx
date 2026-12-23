@@ -14,6 +14,7 @@ import { MeetingRow } from './MeetingRow'
 import { ContributeCard } from './Contribute'
 import { RemindersPanel, type Reminders } from './Reminders'
 import { dayKey } from './format'
+import { useHasMounted } from '@/lib/hooks/useHasMounted'
 
 interface Me { signedIn: boolean; places: (Place & { remind?: boolean })[]; showHolidays: boolean; reminders?: Reminders }
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -29,6 +30,7 @@ export default function MeetingsHome() {
   const [selected, setSelected] = useState(() => ymd(new Date()))
   const [note, setNote] = useState<string | null>(null)
   const [tick, setTick] = useState(0)
+  const mounted = useHasMounted()
 
   useEffect(() => { fetch('/api/meetings/me').then((r) => r.json()).then((j) => { if (j.success) setMe(j.data) }).catch(() => {}) }, [tick])
 
@@ -100,6 +102,9 @@ export default function MeetingsHome() {
 
       {me?.signedIn && <RemindersPanel reminders={me.reminders ?? { today: true, day: true, week: false, email: false }} onChange={(r) => setMe((m) => (m ? { ...m, reminders: r } : m))} hasPlaces={me.places.length > 0} />}
 
+      {/* Today's date, the month and the selected day depend on the visitor's own clock and time zone,
+          so they are drawn only in the browser; the server's copy (in UTC) caused hydration error #418. */}
+      {mounted ? <>
       <section aria-label="Calendar" className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4">
         <div className="mb-2 flex items-center justify-between">
           <button type="button" onClick={() => move(-1)} aria-label="Previous month" className="no-min-size grid h-9 w-9 place-items-center rounded-full hover:bg-[var(--muted)]"><ChevronLeft className="h-5 w-5" /></button>
@@ -133,6 +138,7 @@ export default function MeetingsHome() {
         {dayMeetings.length > 0 ? <ul className="space-y-2">{dayMeetings.map((m) => <MeetingRow key={m.id} m={m} signedIn={!!me?.signedIn} showPlace />)}</ul>
           : dayHolidays.length === 0 && <p className="rounded-xl border border-dashed border-[var(--border)] p-4 text-center text-sm text-[var(--muted-foreground)]">Nothing on this day.</p>}
       </section>
+      </> : <div aria-busy="true" aria-label="Loading the calendar" className="h-[26rem] rounded-3xl border border-[var(--border)] bg-[var(--card)] sm:h-[29rem]" />}
 
       {upcoming.length > 0 && (
         <section aria-label="Coming up" className="space-y-2">

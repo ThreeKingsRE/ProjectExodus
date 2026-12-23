@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { ChevronDown, CircleSlash, ExternalLink, FileText, MapPin, MessageSquarePlus, Plus, ShieldCheck, Video } from 'lucide-react'
 import type { MeetingView } from '@/lib/meetings/server'
 import { dayKey, whenText } from './format'
+import { useHasMounted } from '@/lib/hooks/useHasMounted'
 
 interface Note { id: string; content: string; createdAt: string; user: { id: string; name: string | null } }
 const field = 'w-full rounded-xl bg-[var(--muted)] px-3 py-2 text-sm outline-none placeholder:text-[var(--muted-foreground)]'
@@ -22,7 +23,9 @@ export function MeetingRow({ m: initial, signedIn, showPlace = false }: { m: Mee
   const [kind, setKind] = useState<'minutesUrl' | 'recordingUrl' | 'agendaUrl'>('minutesUrl')
   const [url, setUrl] = useState('')
   const [msg, setMsg] = useState<string | null>(null)
-  const past = +new Date(m.startsAt) < Date.now() - 3 * 3600000
+  // Times are shown in the visitor's own time zone, so they are drawn only in the browser (hydration error #418).
+  const mounted = useHasMounted()
+  const past = mounted && +new Date(m.startsAt) < Date.now() - 3 * 3600000
   const canceled = m.status === 'CANCELED'
 
   const toggle = () => {
@@ -49,13 +52,13 @@ export function MeetingRow({ m: initial, signedIn, showPlace = false }: { m: Mee
     <li className={`overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] ${canceled ? 'opacity-80' : ''}`}>
       <button type="button" onClick={toggle} aria-expanded={open} className="no-min-size flex w-full items-start gap-3 p-3 text-left">
         <span className="grid w-12 shrink-0 place-items-center rounded-xl bg-[var(--muted)] py-1.5 text-center leading-none">
-          <span className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">{new Date(dayKey(m) + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' })}</span>
-          <span className="text-lg font-black">{+dayKey(m).slice(8, 10)}</span>
+          <span className="text-[10px] font-bold uppercase text-[var(--muted-foreground)]">{mounted ? new Date(dayKey(m) + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' }) : '\u00a0'}</span>
+          <span className="text-lg font-black">{mounted ? +dayKey(m).slice(8, 10) : '\u00a0'}</span>
         </span>
         <span className="min-w-0 flex-1">
           <span className={`block text-[15px] font-bold leading-snug ${canceled ? 'line-through' : ''}`}>{m.title}</span>
           {showPlace && <span className="block truncate text-xs font-semibold text-[var(--primary)]">{m.place.label}</span>}
-          <span className="block text-xs text-[var(--muted-foreground)]">{whenText(m)}</span>
+          <span className="block text-xs text-[var(--muted-foreground)]">{mounted ? whenText(m) : '\u00a0'}</span>
           <span className="mt-1.5 flex flex-wrap items-center gap-1 text-[10px] font-bold">
             {canceled && <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-500/15 px-2 py-0.5 text-rose-600 dark:text-rose-300"><CircleSlash className="h-3 w-3" aria-hidden />Canceled</span>}
             {m.official ? <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-emerald-700 dark:text-emerald-300"><ShieldCheck className="h-3 w-3" aria-hidden />Imported from an official calendar</span> : <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[var(--muted-foreground)]">Added by a member</span>}

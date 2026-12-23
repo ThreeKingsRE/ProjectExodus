@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { copyByHand, copyText } from '@/lib/clipboard'
 import {
   Sparkles, Wand2, RefreshCw, ThumbsUp, ThumbsDown, Copy,
   Lightbulb, Tag, Target, FileText, TrendingUp, Zap, Plus,
@@ -230,8 +231,8 @@ export function SmartSuggestions({
     })
   }
 
-  const copyToClipboard = (content: string) => {
-    navigator.clipboard.writeText(content)
+  const copyToClipboard = async (content: string) => {
+    if (!(await copyText(content))) copyByHand(content, 'Copy this:')
   }
 
   if (!showPanel) {
