@@ -2757,6 +2757,8 @@ body[data-menu-open] .sage-fab { display: none; }
    own z-index can't lift it over the button. Hide the button while a dialog or tour is open, so it
    never covers their buttons. */
 body:has([aria-modal="true"]) .sage-fab, body:has(dialog[open]) .sage-fab { display: none; }
+/* Careers has its own bottom tab bar on phones: lift Sage above it. */
+@media (max-width: 767px) { body:has(.cg-tabbar) .sage-fab { bottom: 5.5rem; } }
 
 /* Learn: light specks drifting up behind the floating book */
 @keyframes dust-rise {
