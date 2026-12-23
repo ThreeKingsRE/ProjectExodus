@@ -78,7 +78,7 @@ export function PresenceIndicator({ typingUsers, maxNames = 3 }: PresenceIndicat
       </div>
 
       {/* Text */}
-      <span className="text-xs text-[var(--muted)]">{formatNames()}</span>
+      <span className="text-xs text-[var(--muted-foreground)]">{formatNames()}</span>
     </div>
   )
 }

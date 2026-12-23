@@ -11,7 +11,7 @@ interface InviteInfo {
   myRequest: { id: string; status: string } | null
 }
 
-const ROLE_WORD: Record<string, string> = { CONTRIBUTOR: 'a collaborator', MODERATOR: 'a moderator', ADMIN: 'an admin' }
+const ROLE_WORD: Record<string, string> = { CONTRIBUTOR: 'an editor', MODERATOR: 'a moderator', ADMIN: 'a manager' }
 
 /**
  * Follow / Ask to collaborate, and the banner for a pending invitation.
@@ -76,7 +76,7 @@ export function ParticipationBar({ projectId, projectName, isCreator, isTeam, is
           </p>
           <div className="flex gap-2">
             <Button size="sm" className="font-bold" disabled={!!busy} onClick={() => call('accept', `/api/projects/${projectId}/invites/${invite.id}`, { action: 'accept' })}>
-              {busy === 'accept' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}ACCEPT
+              {busy === 'accept' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}Accept
             </Button>
             <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => call('decline', `/api/projects/${projectId}/invites/${invite.id}`, { action: 'decline' })}>Decline</Button>
           </div>
@@ -97,11 +97,11 @@ export function ParticipationBar({ projectId, projectName, isCreator, isTeam, is
               }}
               title="Unfollow"
             >
-              <BellRing className="w-4 h-4 mr-1" />FOLLOWING
+              <BellRing className="w-4 h-4 mr-1" />Following
             </Button>
           ) : (
             <Button size="sm" className="font-black" disabled={!!busy} onClick={() => call('follow', '/api/projects/join', { projectId, intent: 'follow' })}>
-              {busy === 'follow' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Bell className="w-4 h-4 mr-1" />}FOLLOW
+              {busy === 'follow' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Bell className="w-4 h-4 mr-1" />}Follow
             </Button>
           )}
 
@@ -112,7 +112,7 @@ export function ParticipationBar({ projectId, projectName, isCreator, isTeam, is
             </>
           ) : !invite && (
             <Button size="sm" variant="outline" className="font-black" disabled={!!busy} onClick={() => (status === 'authenticated' ? setAsking(true) : router.push('/auth/signin'))}>
-              <Handshake className="w-4 h-4 mr-1" />ASK TO COLLABORATE
+              <Handshake className="w-4 h-4 mr-1" />Ask to collaborate
             </Button>
           )}
         </div>
@@ -139,7 +139,7 @@ export function ParticipationBar({ projectId, projectName, isCreator, isTeam, is
             disabled={!!busy}
             onClick={async () => { if (await call('ask', '/api/projects/join', { projectId, intent: 'collaborate', message: note })) { setAsking(false); setNote('') } }}
           >
-            {busy === 'ask' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Handshake className="w-4 h-4 mr-1" />}SEND REQUEST
+            {busy === 'ask' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Handshake className="w-4 h-4 mr-1" />}Send request
           </Button>
         </div>
       )}

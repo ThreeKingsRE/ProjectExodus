@@ -151,7 +151,7 @@ export function InlineCommentPopover({
         {/* Quoted text preview */}
         {selectedText && (
           <div className="mx-3 mt-3 px-3 py-2 bg-yellow-100/50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 rounded-r">
-            <p className="text-xs text-[var(--muted)] italic line-clamp-2">
+            <p className="text-xs text-[var(--muted-foreground)] italic line-clamp-2">
               "{selectedText}"
             </p>
           </div>
@@ -223,7 +223,7 @@ export function InlineCommentPopover({
             </Button>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-[var(--muted)]">
+            <span className="text-[10px] text-[var(--muted-foreground)]">
               Ctrl+Enter to submit
             </span>
             <Button

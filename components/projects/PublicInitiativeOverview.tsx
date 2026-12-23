@@ -14,7 +14,8 @@ import { InitiativeShare } from './InitiativeShare'
 import { ReportButton } from './reports/ReportButton'
 import { LinkedText } from './LinkedText'
 import { LiveTable } from './LiveTable'
-import { initiativeCoverImage, placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides, riverknollGroupSlides } from './RiverknollConceptRenders'
+import { initiativeCoverImage } from '@/lib/projects/cover'
+import { placeRiverknollRenders, RiverknollConceptRenders, riverknollGallerySlides, riverknollGroupSlides } from './RiverknollConceptRenders'
 import { RiverknollCoverTrigger, RiverknollGalleryViewer } from './RiverknollCoverSlideshow'
 import { RiverknollRitNotice } from './RiverknollRitNotice'
 import { InitiativeChapters, storyOutline } from './InitiativeChapters'
@@ -272,13 +273,13 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
 
 
 /** Read only previews of the team's files, grouped as the organizer listed them. */
-export function FilePreviews({ slug, items, compact = false }: { slug: string; items: PreviewItem[]; compact?: boolean }) {
+export function FilePreviews({ slug, items, compact = false, intro }: { slug: string; items: PreviewItem[]; compact?: boolean; /** Replaces the sentence for people without an account. */ intro?: string }) {
   // Latest versions lead each group and are marked, so readers start with what is current.
   const ordered = [...items.filter((item) => item.current), ...items.filter((item) => !item.current)]
   const groups = ordered.reduce<Record<string, PreviewItem[]>>((all, item) => ((all[item.group] ??= []).push(item), all), {})
   return <section id="files" aria-label="Files you can preview" className="initiative-scope scroll-mt-24 border-t border-[var(--init-line)] pt-5" {...initiativeThemeProps(slug)}>
     <h2 className="flex items-center gap-2"><Eye size={22} aria-hidden="true" /> Files you can preview</h2>
-    <p className={`mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] ${compact ? '' : 'sm:text-base sm:leading-7'}`}>Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</p>
+    <p className={`mt-2 max-w-3xl text-sm leading-6 text-[var(--init-mut)] ${compact ? '' : 'sm:text-base sm:leading-7'}`}>{intro ?? <>Read these files without an account. {items.some(item => item.publicDownload) ? 'Public downloads are linked from their previews. Team members who sign in can find more originals in the Workspace.' : 'Team members who sign in can download originals from the Workspace.'}</>}</p>
     <FilePreviewList slug={slug} compact={compact} groups={Object.entries(groups).map(([group, list]) => [group, list.map(({ id, title, summary, current }) => ({ id, title, summary, current }))])} />
   </section>
 }

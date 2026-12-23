@@ -1,5 +1,5 @@
 // Plain-language names for the project roles. The stored roles are unchanged:
-// Owner, Manager (ADMIN), Editor (CONTRIBUTOR), Moderator and Viewer (a follower).
+// Owner, Manager (ADMIN), Editor (CONTRIBUTOR), Moderator and Follower (VIEWER).
 
 import type { MemberRole } from './files'
 
@@ -8,7 +8,7 @@ export const ROLE_INFO: Record<MemberRole, { label: string; summary: string }> =
   ADMIN: { label: 'Manager', summary: 'Manages files, people and settings. Cannot change the owner.' },
   CONTRIBUTOR: { label: 'Editor', summary: 'Sees all team items and edits the files they are given.' },
   MODERATOR: { label: 'Moderator', summary: 'An editor who also moderates discussions.' },
-  VIEWER: { label: 'Viewer', summary: 'A follower: sees what is shared with followers, and can comment.' },
+  VIEWER: { label: 'Follower', summary: 'Sees what is shared with followers, and can comment.' },
 }
 
 const ORDER: MemberRole[] = ['OWNER', 'ADMIN', 'MODERATOR', 'CONTRIBUTOR', 'VIEWER']

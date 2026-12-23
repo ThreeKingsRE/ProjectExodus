@@ -144,7 +144,7 @@ export function CommentThread({
           onClick={() => comment.position && onScrollToPosition?.(comment.position)}
           className="mb-2 w-full text-left"
         >
-          <div className="px-3 py-2 bg-yellow-100/50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 text-sm text-[var(--muted)] italic rounded-r hover:bg-yellow-100 dark:hover:bg-yellow-900/30 transition-colors">
+          <div className="px-3 py-2 bg-yellow-100/50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 text-sm text-[var(--muted-foreground)] italic rounded-r hover:bg-yellow-100 dark:hover:bg-yellow-900/30 transition-colors">
             "{comment.quotedText.length > 100
               ? comment.quotedText.substring(0, 100) + '...'
               : comment.quotedText}"
@@ -176,11 +176,11 @@ export function CommentThread({
             <span className="font-semibold text-sm truncate">
               {comment.author.name || 'Anonymous'}
             </span>
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-xs text-[var(--muted-foreground)]">
               {formatDistanceToNow(createdAt, { addSuffix: true })}
             </span>
             {comment.isEdited && (
-              <span className="text-xs text-[var(--muted)]">(edited)</span>
+              <span className="text-xs text-[var(--muted-foreground)]">(edited)</span>
             )}
             {comment.isResolved && (
               <span className="flex items-center gap-1 text-xs text-green-600">

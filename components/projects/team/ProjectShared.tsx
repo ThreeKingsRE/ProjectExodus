@@ -8,6 +8,8 @@ import { Diamond, Eye, FileText, Loader2, Pencil, Share2, CalendarDays, CheckCir
 import { SECTION_INFO, type FileForViewer, type FileSection } from '@/lib/projects/files'
 import { STATUS_LABEL, type TimelineStatus } from '@/lib/projects/timeline'
 import { ItemComments, fetchCommentCounts } from './ItemComments'
+import { FilePreviews } from '@/components/projects/PublicInitiativeOverview'
+import type { PreviewItem } from '@/lib/projects/public-previews'
 
 interface Doc { id: string; title: string; description: string | null; updatedAt: string; isPublic: boolean; status: string; _count?: { comments: number } }
 interface Item { id: string; kind: string; title: string; startAt: string | null; endAt: string | null; allDay: boolean; status: TimelineStatus; isPublic: boolean }
@@ -16,7 +18,7 @@ interface Item { id: string; kind: string; title: string; startAt: string | null
  * What followers can see: files, documents, and timeline items the team chose
  * to share. Collaborators see the same view, as a preview of the public side.
  */
-export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; slug: string; isTeam: boolean }) {
+export function ProjectShared({ projectId, slug, isTeam, focusItemId, previews = [] }: { projectId: string; slug: string; isTeam: boolean; focusItemId?: string; /** What the public page shows, so followers find the newest versions here too. */ previews?: PreviewItem[] }) {
   const [files, setFiles] = useState<FileForViewer[] | null>(null)
   const [docs, setDocs] = useState<Doc[] | null>(null)
   const [items, setItems] = useState<Item[] | null>(null)
@@ -36,9 +38,10 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
   useEffect(() => { if (items?.length) fetchCommentCounts(projectId, 'TIMELINE_ITEM', items.map(i => i.id)).then(setItemCounts) }, [projectId, items])
 
   const loading = files === null || docs === null || items === null
-  const empty = !loading && !files!.length && !docs!.length && !items!.length
+  const empty = !loading && !files!.length && !docs!.length && !items!.length && !previews.length
   const when = (i: Item) => {
-    const iso = i.endAt ?? i.startAt
+    // A meeting is listed by when it starts; a task or milestone by when it is due
+    const iso = i.kind === 'EVENT' ? i.startAt ?? i.endAt : i.endAt ?? i.startAt
     if (!iso) return 'No date'
     const d = new Date(iso)
     return i.allDay
@@ -49,7 +52,7 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-black flex items-center gap-2"><Share2 className="w-6 h-6" />SHARED</h2>
+        <h2 className="text-2xl font-black flex items-center gap-2"><Share2 className="w-6 h-6" />Shared</h2>
         <p className="text-sm text-theme-muted">
           {isTeam
             ? 'What followers can see. Share a file, document, or timeline item from its own tab to add it here.'
@@ -81,7 +84,7 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
                         <span className="block shrink-0 text-xs text-theme-muted">{STATUS_LABEL[i.status]} · {when(i)}</span>
                       </div>
                     </div>
-                    <div className="mt-1 pl-7"><ItemComments projectId={projectId} type="TIMELINE_ITEM" id={i.id} count={itemCounts[i.id] ?? 0} /></div>
+                    <div className="mt-1 pl-7"><ItemComments key={String(i.id === focusItemId)} projectId={projectId} type="TIMELINE_ITEM" id={i.id} count={itemCounts[i.id] ?? 0} focus={i.id === focusItemId} /></div>
                   </li>
                 ))}
               </ul>
@@ -119,16 +122,20 @@ export function ProjectShared({ projectId, slug, isTeam }: { projectId: string; 
                         <p className="text-xs text-theme-muted">{SECTION_INFO[f.section as FileSection]?.label ?? f.section}</p>
                       </div>
                       {f.description && <p className="text-sm text-theme-muted line-clamp-2">{f.description}</p>}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
                       <a href={f.openUrl} target="_blank" rel="noopener noreferrer">
-                        <Button size="sm" className="font-bold">{f.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}{f.canEdit ? 'OPEN TO EDIT' : 'OPEN'}</Button>
+                        <Button size="sm" className="font-bold">{f.canEdit ? <Pencil className="w-4 h-4 mr-1" /> : <Eye className="w-4 h-4 mr-1" />}{f.canEdit ? 'Open to edit' : 'Open'}</Button>
                       </a>
-                      <ItemComments projectId={projectId} type="FILE" id={f.id} count={fileCounts[f.id] ?? 0} />
+                      <div className="has-[[aria-expanded=true]]:w-full"><ItemComments key={String(f.id === focusItemId)} projectId={projectId} type="FILE" id={f.id} count={fileCounts[f.id] ?? 0} focus={f.id === focusItemId} /></div>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             </section>
           )}
+
+          {previews.length > 0 && <FilePreviews slug={slug} items={previews} intro="The same files the public page shows, with the latest versions first." />}
         </>
       )}
     </div>

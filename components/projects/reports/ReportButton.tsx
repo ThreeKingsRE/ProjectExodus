@@ -11,7 +11,7 @@ export function ReportButton({ target, contentId, what }: { target: ReportTarget
   const [reason, setReason] = useState('')
   const [details, setDetails] = useState('')
   const [busy, setBusy] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState<'sent' | 'again' | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   async function send(event: React.FormEvent) {
@@ -19,12 +19,12 @@ export function ReportButton({ target, contentId, what }: { target: ReportTarget
     setBusy(true); setError(null)
     const res = await fetch('/api/reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target, contentId, reason, details }) })
     const data = await res.json().catch(() => ({}))
-    if (res.ok && data.success) setDone(true)
+    if (res.ok && data.success) setDone(data.data?.alreadyReported ? 'again' : 'sent')
     else setError(res.status === 401 ? 'Sign in to send a report.' : data.error || 'Could not send your report.')
     setBusy(false)
   }
 
-  if (done) return <span role="status" className="text-xs text-[var(--init-mut)]">Thanks. A moderator will take a look.</span>
+  if (done) return <span role="status" className="text-xs text-[var(--init-mut)]">{done === 'again' ? 'You already reported this. We’ll tell you what a moderator decides.' : 'Thanks. A moderator will look, and we’ll tell you what they decide.'}</span>
   return (
     <span className="inline-block">
       <Hint align="start" label="Report threats, illegal content, harassment, scams, copyright or spam. Not for disagreement.">

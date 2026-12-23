@@ -2,12 +2,15 @@ import { createHmac, timingSafeEqual } from 'crypto'
 import { after } from 'next/server'
 import { prisma } from '@/lib/db'
 import { sendEmail, siteUrl } from '@/lib/email/send'
-import { buildNotifyEmail, cleanLine, inAudience, type Audience, type NotifyKind } from './notify-email'
+import { createNotification } from '@/lib/notifications'
+import { buildNotifyEmail, cleanLine, pickRecipients, type Audience, type NotifyKind } from './notify-email'
 import { wantsEmail } from './email-prefs'
 
 const MAX_RECIPIENTS = 200
-/** In-app notes start with this, so frequent kinds can be told apart (and the email limited to one a day). */
-const KIND_PREFIX: Partial<Record<NotifyKind, string>> = { CHANGE: 'Plan update: ', DECISION: 'Decision: ', COMMENT: 'New comment: ', REPLY: 'Reply: ' }
+/** Up to this many people get the note in their bell at once, without reloading. Bigger groups see it on their next page. */
+const MAX_LIVE = 20
+/** Bell notes start with this, so each says what it is and frequent kinds can be told apart (and the email limited to one a day). */
+const KIND_PREFIX: Record<NotifyKind, string> = { MEETING: 'New meeting: ', MEETING_REMINDER: 'Coming up: ', POLL: 'New poll: ', HELP_WANTED: 'Help wanted: ', VOLUNTEER_SIGNUP: 'Volunteer: ', CHANGE: 'Plan update: ', DECISION: 'Decision: ', COMMENT: 'New comment: ', REPLY: 'Reply: ', JOIN_REQUEST: 'Asked to join: ', JOIN_ANSWER: 'Your request: ' }
 
 function secret() {
   return process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || ''
@@ -33,16 +36,18 @@ interface NotifyInput {
   title: string
   detail?: string | null
   audience: Audience
-  /** Page to open, such as "#polls". */
+  /** What to open on the initiative's page, such as "#polls" or "?tab=shared". */
   anchor?: string
   /** For frequent kinds: skip the email for anyone already told about this kind of thing within this many hours. */
   emailOncePerHours?: number
   /** Tell only these people (who must be members), instead of everyone in the audience. */
   onlyUserIds?: string[]
+  /** Also tell these teammates, even if they are outside the audience. */
+  alsoUserIds?: string[]
 }
 
 /**
- * Tell the right people about something new: an in-app note plus an email unless they muted
+ * Tell the right people about something new: a note in their bell plus an email unless they muted
  * this initiative. Runs after the response so it never slows or breaks the action itself.
  */
 export function notifyInitiative(input: NotifyInput): void {
@@ -55,23 +60,29 @@ export function notifyInitiative(input: NotifyInput): void {
         select: { userId: true, role: true, emailMuted: true, emailPrefs: true, user: { select: { email: true, notificationPreferences: true } } },
         take: 1000,
       })
-      const people = members.filter(m => (input.onlyUserIds ? input.onlyUserIds.includes(m.userId) : inAudience(input.audience, m.role))).slice(0, MAX_RECIPIENTS)
+      const people = pickRecipients(members, { audience: input.audience, only: input.onlyUserIds, also: input.alsoUserIds }).slice(0, MAX_RECIPIENTS)
       if (people.length === 0) return
       const title = cleanLine(input.title, 160)
+      const path = `/initiatives/${encodeURIComponent(project.slug)}`
       // Frequent kinds email once per window: anyone already given a note of this kind recently gets the in-app note only.
       let quiet = new Set<string>()
       if (input.emailOncePerHours) {
-        const earlier: { userId: string }[] = await prisma.projectNotification.findMany({
-          where: { projectId: input.projectId, userId: { in: people.map(m => m.userId) }, title: { startsWith: KIND_PREFIX[input.kind] ?? '\u0000' }, createdAt: { gte: new Date(Date.now() - input.emailOncePerHours * 3600000) } },
+        const earlier: { userId: string }[] = await prisma.notification.findMany({
+          where: { userId: { in: people.map(m => m.userId) }, title: { startsWith: KIND_PREFIX[input.kind] }, link: { startsWith: path }, createdAt: { gte: new Date(Date.now() - input.emailOncePerHours * 3600000) } },
           select: { userId: true }, take: 1000,
         })
         quiet = new Set(earlier.map(r => r.userId))
       }
-      await prisma.projectNotification.createMany({
-        data: people.map(m => ({ projectId: input.projectId, userId: m.userId, type: 'PROJECT_ANNOUNCEMENT' as const, title: `${KIND_PREFIX[input.kind] ?? ''}${title}`.slice(0, 120), content: input.detail?.slice(0, 300) ?? null })),
-      })
+      const note = {
+        type: input.kind === 'COMMENT' || input.kind === 'REPLY' ? 'COMMENT_REPLY' as const : 'SYSTEM' as const,
+        title: `${KIND_PREFIX[input.kind]}${title}`.slice(0, 160),
+        message: [cleanLine(input.detail ?? '', 200), cleanLine(project.name, 80)].filter(Boolean).join(' · '),
+        link: `${path}${input.anchor ?? ''}`,
+      }
+      if (people.length <= MAX_LIVE) await Promise.all(people.map(m => createNotification({ userId: m.userId, ...note })))
+      else await prisma.notification.createMany({ data: people.map(m => ({ userId: m.userId, ...note })) })
       const base = siteUrl()
-      const link = `${base}/community/projects/${encodeURIComponent(project.slug)}${input.anchor ?? ''}`
+      const link = `${base}${note.link}`
       const emailable = people.filter(m => m.user?.email && !quiet.has(m.userId) && wantsEmail(input.kind, m, m.user.notificationPreferences))
       // A few at a time, so a big initiative does not open hundreds of connections at once.
       for (let i = 0; i < emailable.length; i += 10) {

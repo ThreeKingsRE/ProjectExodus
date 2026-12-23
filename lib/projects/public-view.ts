@@ -1,3 +1,4 @@
+import { initiativeCoverImage } from './cover'
 import { normalizeSurveyUrl } from './linked-text'
 import { readSocialLinks } from './social-links'
 
@@ -41,7 +42,7 @@ export function projectPageFields(project: ProjectRow) {
   return {
     id: project.id, name: project.name, slug: project.slug,
     description: project.description, goal: project.goal, status: project.status,
-    coverImage: project.coverImage, tagline: text('tagline', 200),
+    coverImage: initiativeCoverImage(project.slug, project.coverImage) ?? null, tagline: text('tagline', 200),
     mission: text('mission', 1000), story: text('publicStory', 40000),
     surveyUrl: normalizeSurveyUrl(layout.surveyUrl) || null,
     donateUrl: normalizeSurveyUrl(layout.donateUrl) || null,

@@ -11,7 +11,7 @@ import { ConversationWalk } from './ConversationWalk'
 import { SectionComments, SectionCommentsNote } from '@/components/projects/comments/SectionComments'
 import { sectionKeyFor } from '@/lib/projects/section-comments'
 import { isTimelineBlock, parseTimeline } from '@/lib/projects/story-timeline'
-import { showNewRiverknoll } from '@/lib/projects/riverknoll-release'
+import { showNewRiverknoll, showRiverknollAxons } from '@/lib/projects/riverknoll-release'
 
 /**
  * The initiative story laid out as chapters: a numbered heading with its text, and the
@@ -93,7 +93,7 @@ export function InitiativeChapters({ text, tables, projectId, canRefresh = false
   const chapters = buildChapters(paragraphs)
   // The new Riverknoll page (Stef, Dec 19 and 21): section 4 keeps just the FoodShare pictures, which are not in the tour, and the Arrive at Riverknoll pictures under section 1 are gone; those and the homes show in the tour.
   const newRiverknoll = !compact && showNewRiverknoll(slug)
-  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs).filter(stop => !(newRiverknoll && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
+  const illustrations = slug === 'riverknoll-renewal' ? placeRiverknollRenders(paragraphs, { axons: newRiverknoll && showRiverknollAxons() }).filter(stop => !(newRiverknoll && (stop.id.startsWith('homes-') || stop.id === 'arrival'))) : []
   const chapterOf = (index: number, id?: string) => {
     if (index >= paragraphs.length && id === 'foodshare') {
       const mention = paragraphs.findIndex(paragraph => /foodshare/i.test(paragraph) && !paragraph.startsWith('#'))

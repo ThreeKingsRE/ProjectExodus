@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { HandCoins, Loader2, Trash2, Users } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
@@ -9,7 +10,7 @@ import type { MemberRole } from '@/lib/projects/files'
 interface Person { id: string; userId: string; role: string; user?: { name: string | null } }
 
 /** Owners and managers: who is on the initiative, what each person can do, and quick role changes. */
-export function PeoplePanel({ projectId, viewer }: { projectId: string; viewer: { userId: string | null; isCreator: boolean; role: MemberRole | null } }) {
+export function PeoplePanel({ projectId, creatorId, viewer }: { projectId: string; creatorId?: string; viewer: { userId: string | null; isCreator: boolean; role: MemberRole | null } }) {
   const [people, setPeople] = useState<Person[] | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
@@ -64,7 +65,7 @@ export function PeoplePanel({ projectId, viewer }: { projectId: string; viewer: 
             const editable = canChangePerson(viewer, person)
             return (
               <li key={person.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                <span className="min-w-0 truncate text-sm font-semibold">{person.user?.name || 'Anonymous'}</span>
+                <Link href={`/profile/${person.userId}`} title="Open their profile" className="no-min-size min-w-0 truncate text-sm font-semibold !text-[var(--init-ink,var(--foreground))] hover:underline">{person.user?.name || 'Anonymous'}</Link>
                 {editable ? (
                   <span className="flex items-center gap-2">
                     <Hint label="Confirm this person donated. They become a Stakeholder (asks first)." side="bottom">
@@ -79,7 +80,7 @@ export function PeoplePanel({ projectId, viewer }: { projectId: string; viewer: 
                       <button type="button" aria-label={`Remove ${person.user?.name || 'this person'}`} disabled={busy === person.id} onClick={() => remove(person)} className="rounded-lg p-1.5 text-theme-muted hover:bg-red-500/10 hover:text-red-600"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                     </Hint>
                   </span>
-                ) : <span className="rounded-full bg-theme-muted/10 px-2.5 py-0.5 text-xs font-semibold">{roleLabel(person.role)}</span>}
+                ) : <span className="rounded-full bg-theme-muted/10 px-2.5 py-0.5 text-xs font-semibold">{person.userId === creatorId ? 'Owner' : roleLabel(person.role)}</span>}
               </li>
             )
           })}

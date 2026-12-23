@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// Create a new report (internal use or public report submission)
+// Create a new report (moderators only)
 export async function POST(request: NextRequest) {
   try {
     const session = await auth()
@@ -109,6 +109,9 @@ export async function POST(request: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+
+    // Everyone else reports through /api/reports, which has the reasons and the limits
+    if (!(await hasPermission(session.user.id, 'reports.resolve'))) return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
 
     const body = await request.json()
     const { contentType, contentId, reason, priority } = body

@@ -87,7 +87,7 @@ export function RestoreVersionModal({
               <p className="font-medium text-yellow-600 dark:text-yellow-400">
                 This will replace the current content
               </p>
-              <p className="text-[var(--muted)] mt-1">
+              <p className="text-[var(--muted-foreground)] mt-1">
                 The document will be restored to version {version.versionNumber}.
                 {currentVersion > version.versionNumber && (
                   <> You will lose {currentVersion - version.versionNumber} version
@@ -117,16 +117,16 @@ export function RestoreVersionModal({
                     {version.name || `Version ${version.versionNumber}`}
                   </span>
                 </div>
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-[var(--muted-foreground)]">
                   Created by {version.createdBy.name} on{' '}
                   {format(new Date(version.createdAt), 'MMM d, yyyy \'at\' h:mm a')}
                 </p>
                 {version.changeDescription && (
-                  <p className="text-sm text-[var(--muted)] mt-1">
+                  <p className="text-sm text-[var(--muted-foreground)] mt-1">
                     "{version.changeDescription}"
                   </p>
                 )}
-                <p className="text-sm text-[var(--muted)] mt-1">
+                <p className="text-sm text-[var(--muted-foreground)] mt-1">
                   {version.wordCount} words
                 </p>
               </div>
@@ -165,7 +165,7 @@ export function RestoreVersionModal({
               />
               <div>
                 <span className="font-medium text-sm">Save current as checkpoint</span>
-                <p className="text-xs text-[var(--muted)]">
+                <p className="text-xs text-[var(--muted-foreground)]">
                   Create a checkpoint of the current version (v{currentVersion}) before restoring,
                   so you can return to it later if needed.
                 </p>

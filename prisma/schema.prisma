@@ -1744,10 +1744,15 @@ model ProjectItemComment {
   userId     String
   user       User                     @relation("ProjectItemCommentAuthor", fields: [userId], references: [id], onDelete: Cascade)
   body       String                   @db.Text
+  /// Set on a reply; replies go one level deep under a top-level comment
+  parentId   String?
+  parent     ProjectItemComment?      @relation("ItemCommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies    ProjectItemComment[]     @relation("ItemCommentReplies")
   createdAt  DateTime                 @default(now())
 
   @@index([projectId, targetType, targetId, createdAt])
   @@index([userId, createdAt])
+  @@index([parentId])
 }
 
 enum ProjectCommentTargetType {

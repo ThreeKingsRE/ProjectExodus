@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 const source = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
 test('the calendar secret and other people’s email choices never leave the server with an initiative', async () => {
   const text = source('lib/projects/workspace-project.ts').replace("import { prisma } from '@/lib/db'", 'const prisma: any = {}')
+    .replace("import { initiativeCoverImage } from './cover'", source('lib/projects/cover.ts').replaceAll('export ', ''))
   const ts = (await import('typescript')).default
   const compiled = ts.transpileModule(text, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
   const { withoutSecrets, forList, forWorkspace, memberFields, visibleTo } = await import(`data:text/javascript,${encodeURIComponent(compiled)}`)
@@ -21,6 +22,20 @@ test('the calendar secret and other people’s email choices never leave the ser
   for (const field of ['emailPrefs', 'emailMuted', 'layoutPreferences', 'permissions']) assert.ok(!(field in memberFields), field)
   assert.ok(!('email' in memberFields.user.select))
   assert.deepEqual(visibleTo('me').OR[0], { visibility: 'PUBLIC' })
+})
+
+test('the picture kept as text in the database is swapped for its file before it reaches a browser', async () => {
+  const m = await import('../lib/projects/cover.ts')
+  const { initiativeCoverImage, coverThumb } = m.default || m
+  const saved = 'data:image/webp;base64,UklGRhjDBwBXRUJQVlA4IAzDBwBQdxKdASqIBq0DPl0ij' + 'A'.repeat(500)
+  const shown = initiativeCoverImage('riverknoll-renewal', saved)
+  assert.match(shown, /^\/images\/riverknoll-renewal\/.+\.webp$/)
+  assert.equal(initiativeCoverImage('someone-else', saved), saved)
+  assert.equal(initiativeCoverImage('riverknoll-renewal', '/uploads/new.webp'), '/uploads/new.webp', 'a later upload wins')
+  for (const picture of [shown, coverThumb(shown)]) assert.ok(existsSync(new URL(`../public${picture}`, import.meta.url)), picture)
+  assert.equal(coverThumb('https://res.cloudinary.com/x/image/upload/v1/a.jpg'), 'https://res.cloudinary.com/x/image/upload/w_240,h_240,c_fill,q_auto,f_auto/v1/a.jpg')
+  assert.equal(coverThumb('https://example.com/a.jpg'), 'https://example.com/a.jpg')
+  assert.equal(coverThumb(null), null)
 })
 
 test('every route that reads an initiative checks who is asking', () => {

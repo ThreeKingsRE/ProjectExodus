@@ -129,7 +129,7 @@ export function VersionHistoryPanel({
       >
         <History className="w-4 h-4" />
         <span className="font-semibold text-sm">Version History</span>
-        <span className="ml-auto text-xs text-[var(--muted)]">v{currentVersion}</span>
+        <span className="ml-auto text-xs text-[var(--muted-foreground)]">v{currentVersion}</span>
       </button>
     )
   }
@@ -225,7 +225,7 @@ export function VersionHistoryPanel({
       {selectedForCompare && (
         <div className="p-2 border-b border-[var(--border)] bg-[var(--primary)]/5">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-xs text-[var(--muted-foreground)]">
               Comparing with v{selectedForCompare.versionNumber}
             </span>
             <Button
@@ -246,7 +246,7 @@ export function VersionHistoryPanel({
           Object.entries(groupedVersions).map(([date, dateVersions]) => (
             <div key={date}>
               {/* Date header */}
-              <div className="sticky top-0 px-3 py-1.5 text-xs font-medium text-[var(--muted)] bg-[var(--background)] border-b border-[var(--border)]">
+              <div className="sticky top-0 px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] bg-[var(--background)] border-b border-[var(--border)]">
                 {format(new Date(date), 'MMMM d, yyyy')}
               </div>
 
@@ -317,7 +317,7 @@ export function VersionHistoryPanel({
                             </>
                           )}
                         </div>
-                        <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
+                        <div className="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
                           <span>{version.createdBy.name}</span>
                           <span>•</span>
                           <span>{format(new Date(version.createdAt), 'h:mm a')}</span>
@@ -325,7 +325,7 @@ export function VersionHistoryPanel({
                           <span>{version.wordCount} words</span>
                         </div>
                         {version.changeDescription && !isExpanded && (
-                          <p className="text-xs text-[var(--muted)] mt-1 truncate">
+                          <p className="text-xs text-[var(--muted-foreground)] mt-1 truncate">
                             {version.changeDescription}
                           </p>
                         )}
@@ -333,7 +333,7 @@ export function VersionHistoryPanel({
 
                       {/* Expand icon */}
                       <ChevronRight
-                        className={`w-4 h-4 text-[var(--muted)] transition-transform ${
+                        className={`w-4 h-4 text-[var(--muted-foreground)] transition-transform ${
                           isExpanded ? 'rotate-90' : ''
                         }`}
                       />
@@ -343,7 +343,7 @@ export function VersionHistoryPanel({
                     {isExpanded && (
                       <div className="px-3 pb-3 space-y-2">
                         {version.changeDescription && (
-                          <p className="text-xs text-[var(--muted)]">
+                          <p className="text-xs text-[var(--muted-foreground)]">
                             {version.changeDescription}
                           </p>
                         )}
@@ -422,8 +422,8 @@ export function VersionHistoryPanel({
           ))
         ) : (
           <div className="p-8 text-center">
-            <History className="w-8 h-8 mx-auto mb-3 text-[var(--muted)] opacity-50" />
-            <p className="text-sm text-[var(--muted)]">
+            <History className="w-8 h-8 mx-auto mb-3 text-[var(--muted-foreground)] opacity-50" />
+            <p className="text-sm text-[var(--muted-foreground)]">
               {searchTerm
                 ? 'No versions match your search'
                 : filter === 'checkpoints'

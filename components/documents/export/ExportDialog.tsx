@@ -128,7 +128,7 @@ export function ExportDialog({
               </div>
               <div>
                 <h2 className="font-bold">Export as {formatInfo.label}</h2>
-                <p className="text-xs text-[var(--muted)]">{formatInfo.description}</p>
+                <p className="text-xs text-[var(--muted-foreground)]">{formatInfo.description}</p>
               </div>
             </div>
             <button
@@ -144,7 +144,7 @@ export function ExportDialog({
             {/* Document info */}
             <div className="p-3 bg-[var(--secondary)]/10 rounded-lg">
               <p className="text-sm">
-                <span className="text-[var(--muted)]">Document:</span>{' '}
+                <span className="text-[var(--muted-foreground)]">Document:</span>{' '}
                 <span className="font-medium">{documentTitle}</span>
               </p>
             </div>
@@ -237,7 +237,7 @@ export function ExportDialog({
                 <div className="grid grid-cols-4 gap-2">
                   {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
                     <div key={side} className="space-y-1">
-                      <label className="text-[10px] text-[var(--muted)] uppercase">
+                      <label className="text-[10px] text-[var(--muted-foreground)] uppercase">
                         {side}
                       </label>
                       <input
@@ -278,7 +278,7 @@ export function ExportDialog({
                 />
                 <div>
                   <span className="text-sm font-medium">Include metadata</span>
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-[var(--muted-foreground)]">
                     Add title, author, and date information
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export function ExportDialog({
                   />
                   <div>
                     <span className="text-sm font-medium">Include table of contents</span>
-                    <p className="text-xs text-[var(--muted)]">
+                    <p className="text-xs text-[var(--muted-foreground)]">
                       Generate a TOC from document headings
                     </p>
                   </div>

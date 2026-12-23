@@ -141,7 +141,7 @@ export function CommentsSidebar({
         <div className="flex items-center gap-2">
           <MessageSquare className="w-4 h-4" />
           <span className="font-bold text-sm">Comments</span>
-          <span className="text-xs text-[var(--muted)]">({stats.total})</span>
+          <span className="text-xs text-[var(--muted-foreground)]">({stats.total})</span>
         </div>
         <div className="flex items-center gap-1">
           <Button
@@ -246,8 +246,8 @@ export function CommentsSidebar({
           </div>
         ) : (
           <div className="p-8 text-center">
-            <MessageSquare className="w-8 h-8 mx-auto mb-3 text-[var(--muted)] opacity-50" />
-            <p className="text-sm text-[var(--muted)]">
+            <MessageSquare className="w-8 h-8 mx-auto mb-3 text-[var(--muted-foreground)] opacity-50" />
+            <p className="text-sm text-[var(--muted-foreground)]">
               {searchTerm
                 ? 'No comments match your search'
                 : filter === 'open'

@@ -31,6 +31,22 @@ export function parseCommentBody(raw: unknown): { ok: true; body: string } | { o
   return { ok: true, body }
 }
 
+interface ReplyTarget { projectId: string; targetType: string; targetId: string; parentId: string | null }
+/** A reply goes under a top-level comment on the same item. Replies to replies are not allowed. */
+export function itemReplyError(parent: ReplyTarget | null, projectId: string, type: CommentTarget, itemId: string): string | null {
+  if (!parent || parent.projectId !== projectId || parent.targetType !== type || parent.targetId !== itemId) return 'That comment is gone.'
+  if (parent.parentId) return 'Reply to the original comment instead.'
+  return null
+}
+
+/** Where a notice about this item leads. Shared items open on the Shared tab, which everyone can see; the rest on the team's own tabs. */
+export function itemLink(type: CommentTarget, id: string, shared: boolean, date?: Date | null): string {
+  const item = encodeURIComponent(id)
+  if (shared) return `?tab=shared&item=${item}`
+  if (type === 'FILE') return `?tab=workspace&item=${item}`
+  return `?tab=timeline&item=${item}${date ? `&on=${date.toISOString().slice(0, 10)}` : ''}`
+}
+
 export function isCommentTarget(v: unknown): v is CommentTarget {
   return typeof v === 'string' && (COMMENT_TARGETS as readonly string[]).includes(v)
 }

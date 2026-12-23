@@ -53,6 +53,16 @@ export function SectionComments({ projectId, sectionKey, title, quiet = false }:
     else setComments([])
   }, [projectId, sectionKey])
 
+  // Arrived from a notice about this section's comments (#comments-<section>): open them and bring them into view
+  const box = useRef<HTMLDivElement>(null)
+  const arrived = useRef(false)
+  const ready = count !== null
+  useEffect(() => {
+    if (!ready || arrived.current || window.location.hash !== `#comments-${sectionKey}`) return
+    arrived.current = true
+    void load().then(() => { setOpen(true); requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'center' })) })
+  }, [ready, sectionKey, load])
+
   async function toggle() {
     const next = !open
     setOpen(next)
@@ -91,7 +101,7 @@ export function SectionComments({ projectId, sectionKey, title, quiet = false }:
     return <p className="mt-3 text-xs text-[var(--init-mut)]"><Link href="/auth/signin" className="underline underline-offset-4">Sign in</Link> to comment on this section.</p>
   }
   return (
-    <div className="mt-4">
+    <div ref={box} id={`comments-${sectionKey}`} className="mt-4 scroll-mt-24">
       <Hint align="start" label={count > 0 ? 'Read and add comments on this section' : 'Give feedback on this section'}>
         <button type="button" aria-expanded={open} aria-label={`${label}: ${title}`} onClick={toggle} className={quiet ? 'inline-flex items-center text-sm text-[var(--init-mut)] underline-offset-4 hover:text-[var(--init-ink)] hover:underline' : 'inline-flex items-center gap-2 rounded-full border border-[var(--init-line)] px-3.5 py-1.5 text-sm font-semibold text-[var(--init-ink)] hover:border-[var(--init-acc)]'}>
           {!quiet && <MessageCircle size={16} aria-hidden="true" />} {label}

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
 import { hasAnyPermission } from '@/lib/permissions'
+import { reportTitle } from '@/lib/projects/reports'
+import { lookUpReported } from '@/lib/projects/reports-server'
 
 export async function GET(request: NextRequest) {
   try {
@@ -85,10 +87,11 @@ export async function GET(request: NextRequest) {
         }
       })
 
+      const about = await lookUpReported(pendingReports)
       items.push(...pendingReports.map((r: any) => ({
         id: r.id,
         type: 'report' as const,
-        title: `${r.contentType.charAt(0).toUpperCase() + r.contentType.slice(1)} Report`,
+        title: reportTitle(r.contentType, about.get(r.contentId)?.initiative?.name),
         description: r.reason.substring(0, 700) + (r.reason.length > 700 ? '...' : ''),
         image: null,
         author: r.reporter,
@@ -98,7 +101,10 @@ export async function GET(request: NextRequest) {
         metadata: {
           contentType: r.contentType,
           contentId: r.contentId,
-          assignedTo: r.assignedTo
+          assignedTo: r.assignedTo,
+          stillThere: about.get(r.contentId)?.stillThere ?? true,
+          replies: about.get(r.contentId)?.replies ?? 0,
+          initiative: about.get(r.contentId)?.initiative ?? null
         }
       })))
     }

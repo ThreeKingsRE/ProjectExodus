@@ -9,7 +9,7 @@ interface Invite { id: string; email: string | null; role: string; createdAt: st
 interface JoinRequest { id: string; message: string | null; createdAt: string; user: { id: string; name: string | null; image: string | null; bio?: string | null } }
 interface Person { id: string; name: string | null; image?: string | null }
 
-const ROLE_LABEL: Record<string, string> = { CONTRIBUTOR: 'Collaborator', MODERATOR: 'Moderator', ADMIN: 'Admin' }
+const ROLE_LABEL: Record<string, string> = { CONTRIBUTOR: 'Editor', MODERATOR: 'Moderator', ADMIN: 'Manager' }
 
 /** Owners and admins invite people and answer requests to collaborate. */
 export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; onChanged: () => void }) {
@@ -85,7 +85,7 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
     <Card className="border-2 border-theme-primary">
       <CardContent className="p-4 space-y-5">
         <div>
-          <h2 className="text-xl font-black flex items-center gap-2"><UserPlus className="w-5 h-5" />BUILD YOUR TEAM</h2>
+          <h2 className="text-xl font-black flex items-center gap-2"><UserPlus className="w-5 h-5" />Build your team</h2>
           <p className="text-sm text-theme-muted">Anyone can follow. Collaborators join only when you invite them or approve their request.</p>
         </div>
 
@@ -93,8 +93,8 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
           <section className="space-y-2">
             <h3 className="font-black">Requests to collaborate ({requests.length})</h3>
             {requests.map(r => (
-              <div key={r.id} className="flex flex-wrap items-start gap-3 rounded-lg border-2 border-[var(--border)] p-3">
-                <div className="min-w-0 flex-1">
+              <div key={r.id} className="flex flex-col items-start gap-3 rounded-lg border-2 border-[var(--border)] p-3 sm:flex-row">
+                <div className="min-w-0 sm:flex-1">
                   <p className="font-bold">{r.user.name || 'A follower'}</p>
                   {r.user.bio && <p className="text-xs text-theme-muted line-clamp-2">{r.user.bio}</p>}
                   {r.message && <p className="mt-1 text-sm italic">“{r.message}”</p>}
@@ -102,7 +102,7 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" className="font-bold" disabled={!!busy} onClick={() => act(`a-${r.id}`, `/api/projects/${projectId}/join-requests/${r.id}`, { action: 'approve' })}>
-                    {busy === `a-${r.id}` ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}ADD TO TEAM
+                    {busy === `a-${r.id}` ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Check className="w-4 h-4 mr-1" />}Add to team
                   </Button>
                   <Button size="sm" variant="ghost" disabled={!!busy} onClick={() => act(`d-${r.id}`, `/api/projects/${projectId}/join-requests/${r.id}`, { action: 'decline' })}>Decline</Button>
                 </div>
@@ -135,13 +135,13 @@ export function TeamInvitesPanel({ projectId, onChanged }: { projectId: string; 
           </div>
           <div className="flex flex-wrap gap-2">
             <select className={`${input} w-auto`} value={role} onChange={e => setRole(e.target.value)} aria-label="Role">
-              <option value="CONTRIBUTOR">Collaborator</option>
+              <option value="CONTRIBUTOR">Editor</option>
               <option value="MODERATOR">Moderator</option>
-              {canInviteAdmins && <option value="ADMIN">Admin</option>}
+              {canInviteAdmins && <option value="ADMIN">Manager</option>}
             </select>
             <input className={`${input} flex-1 min-w-[12rem]`} maxLength={1000} value={message} onChange={e => setMessage(e.target.value)} placeholder="Personal note (optional)" aria-label="Personal note" />
             <Button className="font-bold" disabled={busy === 'invite'} onClick={sendInvite}>
-              {busy === 'invite' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Mail className="w-4 h-4 mr-1" />}INVITE
+              {busy === 'invite' ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Mail className="w-4 h-4 mr-1" />}Invite
             </Button>
           </div>
           {notice && <p className={`text-sm font-bold ${notice.ok ? 'text-green-600' : 'text-red-500'}`} role="status">{notice.text}</p>}

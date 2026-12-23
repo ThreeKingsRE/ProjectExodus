@@ -86,7 +86,7 @@ export function ActiveUsersBar({ users, maxVisible = 5 }: ActiveUsersBarProps) {
       </div>
 
       {/* Count summary */}
-      <div className="text-xs text-[var(--muted)] hidden sm:block">
+      <div className="text-xs text-[var(--muted-foreground)] hidden sm:block">
         {users.length} {users.length === 1 ? 'viewer' : 'viewers'}
       </div>
 
@@ -99,7 +99,7 @@ export function ActiveUsersBar({ users, maxVisible = 5 }: ActiveUsersBarProps) {
           />
           <div className="absolute top-full right-0 mt-2 bg-[var(--background)] border border-[var(--border)] rounded-lg shadow-xl z-50 min-w-[200px] py-1">
             <div className="px-3 py-2 border-b border-[var(--border)]">
-              <div className="text-xs font-medium text-[var(--muted)]">
+              <div className="text-xs font-medium text-[var(--muted-foreground)]">
                 {users.length} people viewing
               </div>
             </div>
@@ -107,7 +107,7 @@ export function ActiveUsersBar({ users, maxVisible = 5 }: ActiveUsersBarProps) {
             {/* Editing users */}
             {editingUsers.length > 0 && (
               <div>
-                <div className="px-3 py-1 text-[10px] font-medium text-[var(--muted)] uppercase">
+                <div className="px-3 py-1 text-[10px] font-medium text-[var(--muted-foreground)] uppercase">
                   Editing ({editingUsers.length})
                 </div>
                 {editingUsers.map((user) => (
@@ -142,7 +142,7 @@ export function ActiveUsersBar({ users, maxVisible = 5 }: ActiveUsersBarProps) {
             {/* Viewing users */}
             {viewingUsers.length > 0 && (
               <div>
-                <div className="px-3 py-1 text-[10px] font-medium text-[var(--muted)] uppercase">
+                <div className="px-3 py-1 text-[10px] font-medium text-[var(--muted-foreground)] uppercase">
                   Viewing ({viewingUsers.length})
                 </div>
                 {viewingUsers.map((user) => (
@@ -165,7 +165,7 @@ export function ActiveUsersBar({ users, maxVisible = 5 }: ActiveUsersBarProps) {
                       </div>
                     )}
                     <span className="text-sm flex-1 truncate">{user.name || 'Anonymous'}</span>
-                    <Eye className="w-3 h-3 text-[var(--muted)]" />
+                    <Eye className="w-3 h-3 text-[var(--muted-foreground)]" />
                   </div>
                 ))}
               </div>

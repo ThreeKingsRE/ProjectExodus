@@ -9,7 +9,7 @@ const manager = { userId: 'm', isCreator: false, role: 'ADMIN' }
 test('plain-language role names', () => {
   assert.equal(roleLabel('ADMIN'), 'Manager')
   assert.equal(roleLabel('CONTRIBUTOR'), 'Editor')
-  assert.equal(roleLabel('VIEWER'), 'Viewer')
+  assert.equal(roleLabel('VIEWER'), 'Follower')
 })
 
 test('only the owner can appoint managers; nobody assigns ownership', () => {

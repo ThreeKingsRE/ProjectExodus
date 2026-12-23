@@ -177,7 +177,7 @@ export function TemplateSelector({
             </div>
             <div>
               <h2 className="text-lg font-bold text-[var(--foreground)]">Create New Document</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-[var(--muted-foreground)]">
                 Start with a template or create a blank document
               </p>
             </div>
@@ -207,7 +207,7 @@ export function TemplateSelector({
             {/* Recent templates */}
             {recentTemplates.length > 0 && (
               <div className="mb-4">
-                <div className="px-3 py-2 text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
+                <div className="px-3 py-2 text-[10px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider">
                   Recent
                 </div>
                 {recentTemplates.map((template) => {
@@ -220,7 +220,7 @@ export function TemplateSelector({
                         selectedTemplate?.id === template.id ? 'bg-[var(--primary)]/10' : ''
                       }`}
                     >
-                      <Clock className="w-3.5 h-3.5 text-[var(--muted)]" />
+                      <Clock className="w-3.5 h-3.5 text-[var(--muted-foreground)]" />
                       <span className="text-sm truncate">{template.name}</span>
                     </button>
                   )
@@ -229,7 +229,7 @@ export function TemplateSelector({
             )}
 
             {/* Categories */}
-            <div className="px-3 py-2 text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider">
+            <div className="px-3 py-2 text-[10px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider">
               Categories
             </div>
 
@@ -244,7 +244,7 @@ export function TemplateSelector({
             >
               <Sparkles className="w-4 h-4" />
               <span className="text-sm">All Templates</span>
-              <span className="ml-auto text-[10px] text-[var(--muted)] bg-[var(--muted)]/30 px-1.5 py-0.5 rounded">
+              <span className="ml-auto text-[10px] text-[var(--muted-foreground)] bg-[var(--muted)]/30 px-1.5 py-0.5 rounded">
                 {DOCUMENT_TEMPLATES.length}
               </span>
             </button>
@@ -264,7 +264,7 @@ export function TemplateSelector({
                 >
                   <Icon className="w-4 h-4" />
                   <span className="text-sm">{category.label}</span>
-                  <span className="ml-auto text-[10px] text-[var(--muted)] bg-[var(--muted)]/30 px-1.5 py-0.5 rounded">
+                  <span className="ml-auto text-[10px] text-[var(--muted-foreground)] bg-[var(--muted)]/30 px-1.5 py-0.5 rounded">
                     {count}
                   </span>
                 </button>
@@ -277,7 +277,7 @@ export function TemplateSelector({
             {/* Search */}
             <div className="p-4 border-b border-[var(--border)]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted-foreground)]" />
                 <input
                   type="text"
                   value={searchTerm}
@@ -301,7 +301,7 @@ export function TemplateSelector({
                         <CategoryIcon className="w-5 h-5 text-[var(--primary)]" />
                         <h3 className="text-base font-bold">{category}</h3>
                         {categoryInfo && (
-                          <span className="text-xs text-[var(--muted)]">
+                          <span className="text-xs text-[var(--muted-foreground)]">
                             - {categoryInfo.description}
                           </span>
                         )}
@@ -327,10 +327,10 @@ export function TemplateSelector({
               ) : (
                 <div className="text-center py-16">
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--muted)]/30 mb-4">
-                    <FileText className="w-8 h-8 text-[var(--muted)]" />
+                    <FileText className="w-8 h-8 text-[var(--muted-foreground)]" />
                   </div>
                   <h3 className="text-lg font-bold mb-2">No templates found</h3>
-                  <p className="text-sm text-[var(--muted)]">
+                  <p className="text-sm text-[var(--muted-foreground)]">
                     {searchTerm
                       ? `No templates match "${searchTerm}"`
                       : 'No templates in this category'}
@@ -369,7 +369,7 @@ export function TemplateSelector({
 
         {/* Footer */}
         <div className="p-3 border-t border-[var(--border)] bg-[var(--muted)]/20">
-          <p className="text-xs text-center text-[var(--muted)]">
+          <p className="text-xs text-center text-[var(--muted-foreground)]">
             {filteredTemplates.length} template{filteredTemplates.length !== 1 ? 's' : ''}{' '}
             available
             {selectedCategory !== 'all' && ` in ${selectedCategory}`}

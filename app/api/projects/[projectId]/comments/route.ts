@@ -2,16 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
 import { getAccess } from '@/lib/projects/access-server'
+import { notifyInitiative } from '@/lib/projects/notify-server'
+import { conversationWith, excerpt } from '@/lib/projects/section-comments'
 import {
-  canCommentOnItem, canDeleteComment, canSeeItem, isCommentTarget, parseCommentBody,
+  canCommentOnItem, canDeleteComment, canSeeItem, isCommentTarget, itemLink, itemReplyError, parseCommentBody,
   MIN_SECONDS_BETWEEN_COMMENTS, type CommentTarget,
 } from '@/lib/projects/item-comments'
 
 // Comments on an initiative's files and timeline items.
 //   GET    ?type=FILE|TIMELINE_ITEM&id=<itemId>       the thread (oldest first)
 //   GET    ?type=FILE|TIMELINE_ITEM&ids=a,b,c         comment counts for visible items
-//   POST   { type, id, body }
-//   DELETE ?commentId=<id>                           author or moderator
+//   POST   { type, id, body, parentId? }              parentId makes it a reply
+//   DELETE ?commentId=<id>                           author or moderator (replies under it go too)
 
 const author = { select: { id: true, name: true, image: true } }
 
@@ -26,6 +28,16 @@ async function itemVisibility(projectId: string, type: CommentTarget, ids: strin
     rows.forEach((r: { id: string; isPublic: boolean }) => map.set(r.id, { sharedWithFollowers: r.isPublic }))
   }
   return map
+}
+
+/** The item's name, who to tell about it, and where a notice about it leads. */
+async function itemForNotice(projectId: string, type: CommentTarget, id: string, shared: boolean) {
+  if (type === 'FILE') {
+    const f = await prisma.projectFile.findFirst({ where: { projectId, id }, select: { title: true, createdById: true } })
+    return f ? { title: f.title as string, owners: [f.createdById as string], link: itemLink(type, id, shared) } : null
+  }
+  const t = await prisma.projectTimelineItem.findFirst({ where: { projectId, id }, select: { title: true, createdById: true, assigneeIds: true, startAt: true, endAt: true } })
+  return t ? { title: t.title as string, owners: [t.createdById, ...t.assigneeIds] as string[], link: itemLink(type, id, shared, t.startAt ?? t.endAt) } : null
 }
 
 function sameOrigin(request: NextRequest) {
@@ -66,11 +78,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       where: { projectId, targetType: type, targetId: id },
       orderBy: { createdAt: 'asc' },
       take: 200,
-      select: { id: true, body: true, createdAt: true, user: author },
+      select: { id: true, body: true, createdAt: true, parentId: true, user: author },
     })
     return NextResponse.json({
       success: true,
-      data: comments.map((c: { id: string; body: string; createdAt: Date; user: { id: string; name: string | null; image: string | null } }) => ({ ...c, canDelete: canDeleteComment({ userId: c.user.id }, access) })),
+      data: comments.map((c: { id: string; body: string; createdAt: Date; parentId: string | null; user: { id: string; name: string | null; image: string | null } }) => ({ ...c, canDelete: canDeleteComment({ userId: c.user.id }, access) })),
       canComment: canCommentOnItem(vis, access),
     })
   } catch (error) {
@@ -101,10 +113,36 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ success: false, error: 'You just commented. Wait a few seconds.' }, { status: 429 })
     }
 
+    let parent: { id: string; userId: string } | null = null
+    if (typeof input.parentId === 'string' && input.parentId) {
+      const found = await prisma.projectItemComment.findUnique({ where: { id: input.parentId }, select: { id: true, userId: true, projectId: true, targetType: true, targetId: true, parentId: true } })
+      const problem = itemReplyError(found, projectId, input.type, input.id)
+      if (problem || !found) return NextResponse.json({ success: false, error: problem ?? 'That comment is gone.' }, { status: 400 })
+      parent = found
+    }
+
     const comment = await prisma.projectItemComment.create({
-      data: { projectId, targetType: input.type, targetId: input.id, userId: session.user.id, body: parsed.body },
-      select: { id: true, body: true, createdAt: true, user: author },
+      data: { projectId, targetType: input.type, targetId: input.id, userId: session.user.id, body: parsed.body, parentId: parent?.id ?? null },
+      select: { id: true, body: true, createdAt: true, parentId: true, user: author },
     })
+    // Tell the right people. A problem here must not lose the comment that was just saved.
+    try {
+      const item = await itemForNotice(projectId, input.type, input.id, vis.sharedWithFollowers)
+      if (item) {
+        const who = session.user.name || 'Someone'
+        const notice = { projectId, actorId: session.user.id, detail: excerpt(parsed.body), anchor: item.link }
+        if (parent) {
+          const siblings: { userId: string }[] = await prisma.projectItemComment.findMany({ where: { parentId: parent.id }, select: { userId: true }, orderBy: { createdAt: 'desc' }, take: 100 })
+          const people = conversationWith(parent, siblings, session.user.id)
+          // On a team-only item, someone who has left the team is not told what is said there.
+          if (people.length) notifyInitiative({ ...notice, kind: 'REPLY', title: `${who} replied on "${item.title}"`, audience: vis.sharedWithFollowers ? 'followers_and_team' : 'team', onlyUserIds: people })
+        } else {
+          notifyInitiative({ ...notice, kind: 'COMMENT', title: `${who} commented on "${item.title}"`, audience: 'managers', alsoUserIds: item.owners, emailOncePerHours: 24 })
+        }
+      }
+    } catch (error) {
+      console.error('Could not send comment notices:', error)
+    }
     return NextResponse.json({ success: true, data: { ...comment, canDelete: true } })
   } catch (error) {
     console.error('Error posting item comment:', error)

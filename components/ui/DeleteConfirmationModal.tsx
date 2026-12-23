@@ -47,7 +47,7 @@ export function DeleteConfirmationModal({
       />
 
       {/* Modal */}
-      <Card className="relative z-10 w-full max-w-md mx-4 border-4 border-[var(--secondary)] shadow-2xl">
+      <Card className="relative z-10 mx-4 w-full !max-w-md border-2 border-[var(--secondary)] shadow-2xl">
         <CardHeader className="pb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -58,8 +58,9 @@ export function DeleteConfirmationModal({
                 {title}
               </CardTitle>
             </div>
-            <button aria-label="Close"
+            <button
               onClick={handleClose}
+              aria-label="Close"
               className="p-2 hover:bg-[var(--muted)] rounded-lg transition-colors"
             >
               <X className="w-5 h-5 text-theme-muted" />
@@ -92,14 +93,14 @@ export function DeleteConfirmationModal({
               disabled={isLoading}
               className="flex-1 font-bold"
             >
-              CANCEL
+              Cancel
             </Button>
             <Button
               onClick={handleConfirm}
               disabled={!isConfirmEnabled || isLoading}
               className="flex-1 font-bold bg-[var(--secondary)] hover:bg-[var(--secondary)]/90"
             >
-              {isLoading ? 'DELETING...' : 'DELETE'}
+              {isLoading ? 'Deleting…' : 'Delete'}
             </Button>
           </div>
         </CardContent>

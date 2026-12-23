@@ -183,7 +183,7 @@ export function VersionDiff({
               <span className="px-2 py-0.5 bg-red-500/10 text-red-500 rounded">
                 v{older.versionNumber}
               </span>
-              <ArrowRight className="w-4 h-4 text-[var(--muted)]" />
+              <ArrowRight className="w-4 h-4 text-[var(--muted-foreground)]" />
               <span className="px-2 py-0.5 bg-green-500/10 text-green-500 rounded">
                 v{newer.versionNumber}
               </span>
@@ -243,12 +243,12 @@ export function VersionDiff({
               <span className="text-sm">
                 {older.name || `v${older.versionNumber}`}
               </span>
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 ({older.wordCount} words)
               </span>
             </div>
 
-            <ArrowLeftRight className="w-4 h-4 text-[var(--muted)]" />
+            <ArrowLeftRight className="w-4 h-4 text-[var(--muted-foreground)]" />
 
             {/* Newer version info */}
             <div className="flex items-center gap-2">
@@ -266,7 +266,7 @@ export function VersionDiff({
               <span className="text-sm">
                 {newer.name || `v${newer.versionNumber}`}
               </span>
-              <span className="text-xs text-[var(--muted)]">
+              <span className="text-xs text-[var(--muted-foreground)]">
                 ({newer.wordCount} words)
               </span>
             </div>
@@ -276,7 +276,7 @@ export function VersionDiff({
           <div className="flex items-center gap-4 text-sm">
             <span className="text-green-500">+{stats.added} added</span>
             <span className="text-red-500">-{stats.removed} removed</span>
-            <span className="text-[var(--muted)]">
+            <span className="text-[var(--muted-foreground)]">
               {Math.abs(newer.wordCount - older.wordCount)} words{' '}
               {newer.wordCount >= older.wordCount ? 'added' : 'removed'}
             </span>
@@ -301,10 +301,10 @@ export function VersionDiff({
                 >
                   {/* Line numbers */}
                   <div className="flex-shrink-0 w-20 flex border-r border-[var(--border)]">
-                    <span className="w-10 px-2 py-0.5 text-right text-xs text-[var(--muted)] bg-[var(--secondary)]/10">
+                    <span className="w-10 px-2 py-0.5 text-right text-xs text-[var(--muted-foreground)] bg-[var(--secondary)]/10">
                       {line.lineNumber1 || ''}
                     </span>
-                    <span className="w-10 px-2 py-0.5 text-right text-xs text-[var(--muted)] bg-[var(--secondary)]/10">
+                    <span className="w-10 px-2 py-0.5 text-right text-xs text-[var(--muted-foreground)] bg-[var(--secondary)]/10">
                       {line.lineNumber2 || ''}
                     </span>
                   </div>
@@ -348,7 +348,7 @@ export function VersionDiff({
                         line.type === 'removed' ? 'bg-red-500/10' : ''
                       }`}
                     >
-                      <span className="w-10 flex-shrink-0 px-2 py-0.5 text-right text-xs text-[var(--muted)] bg-[var(--secondary)]/10 border-r border-[var(--border)]">
+                      <span className="w-10 flex-shrink-0 px-2 py-0.5 text-right text-xs text-[var(--muted-foreground)] bg-[var(--secondary)]/10 border-r border-[var(--border)]">
                         {line.lineNumber1 || ''}
                       </span>
                       <div className={`flex-1 px-2 py-0.5 whitespace-pre-wrap ${
@@ -378,7 +378,7 @@ export function VersionDiff({
                         line.type === 'added' ? 'bg-green-500/10' : ''
                       }`}
                     >
-                      <span className="w-10 flex-shrink-0 px-2 py-0.5 text-right text-xs text-[var(--muted)] bg-[var(--secondary)]/10 border-r border-[var(--border)]">
+                      <span className="w-10 flex-shrink-0 px-2 py-0.5 text-right text-xs text-[var(--muted-foreground)] bg-[var(--secondary)]/10 border-r border-[var(--border)]">
                         {line.lineNumber2 || ''}
                       </span>
                       <div className={`flex-1 px-2 py-0.5 whitespace-pre-wrap ${
@@ -400,7 +400,7 @@ export function VersionDiff({
 
         {/* Footer */}
         <div className="flex items-center justify-between p-4 border-t border-[var(--border)] bg-[var(--secondary)]/5">
-          <div className="text-xs text-[var(--muted)]">
+          <div className="text-xs text-[var(--muted-foreground)]">
             Showing changes from v{older.versionNumber} to v{newer.versionNumber}
           </div>
           <div className="flex items-center gap-2">

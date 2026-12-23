@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 const mod = await import('../lib/projects/item-comments.ts')
-const { canSeeItem, canCommentOnItem, canDeleteComment, parseCommentBody, isCommentTarget } = mod.default || mod
+const { itemReplyError, itemLink, canSeeItem, canCommentOnItem, canDeleteComment, parseCommentBody, isCommentTarget } = mod.default || mod
 
 const owner = { userId: 'owner', role: 'OWNER', isCreator: true }
 const contributor = { userId: 'c', role: 'CONTRIBUTOR', isCreator: false }
@@ -40,4 +40,19 @@ test('comment text and target validation', () => {
   assert.equal(isCommentTarget('FILE'), true)
   assert.equal(isCommentTarget('TIMELINE_ITEM'), true)
   assert.equal(isCommentTarget('DOCUMENT'), false)
+})
+
+test('a reply goes under a top-level comment on the same item', () => {
+  const top = { projectId: 'p1', targetType: 'FILE', targetId: 'f1', parentId: null }
+  assert.equal(itemReplyError(top, 'p1', 'FILE', 'f1'), null)
+  for (const wrong of [null, { ...top, projectId: 'p2' }, { ...top, targetType: 'TIMELINE_ITEM' }, { ...top, targetId: 'f2' }]) assert.match(itemReplyError(wrong, 'p1', 'FILE', 'f1'), /gone/)
+  assert.match(itemReplyError({ ...top, parentId: 'c1' }, 'p1', 'FILE', 'f1'), /original/)
+})
+
+test('a notice opens a tab its reader can see: Shared for shared items, the team tabs for the rest', () => {
+  assert.equal(itemLink('FILE', 'f1', true), '?tab=shared&item=f1')
+  assert.equal(itemLink('TIMELINE_ITEM', 't1', true, new Date('2027-01-05T00:00:00Z')), '?tab=shared&item=t1')
+  assert.equal(itemLink('FILE', 'f1', false), '?tab=workspace&item=f1')
+  assert.equal(itemLink('TIMELINE_ITEM', 't1', false, new Date('2027-01-05T00:00:00Z')), '?tab=timeline&item=t1&on=2027-01-05')
+  assert.equal(itemLink('TIMELINE_ITEM', 'a&b', false, null), '?tab=timeline&item=a%26b')
 })
