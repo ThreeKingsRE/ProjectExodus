@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db'
 import { getAccess } from '@/lib/projects/access-server'
 import { isManagerAccess, normalizeEmail, roleAfterAccepting } from '@/lib/projects/access'
 import type { MemberRole } from '@/lib/projects/files'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // POST - { action: 'accept' | 'decline' } by the invited person, or { action: 'revoke' } by owners/admins
 export async function POST(request: NextRequest, { params }: { params: Promise<{ projectId: string; inviteId: string }> }) {
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       })
       return saved
     })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true, data: member })
   } catch (error) {
     console.error('Error answering invite:', error)

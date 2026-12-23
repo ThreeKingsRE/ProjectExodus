@@ -139,3 +139,36 @@ test('event lists never carry the join link, and names are for signed-in members
   // Seller submissions waiting for review can't be asked for by name
   assert.doesNotMatch(source('app/api/user-products/route.ts'), /searchParams\.get\('status'\)/)
 })
+
+test('public pages are kept for hours, so every change to one clears the kept copy', () => {
+  const clears = {
+    'app/api/projects/[projectId]/files/route.ts': 1, 'app/api/projects/[projectId]/files/[fileId]/route.ts': 2,
+    'app/api/projects/[projectId]/updates/route.ts': 1, 'app/api/projects/[projectId]/updates/[postId]/route.ts': 2,
+    'app/api/projects/[projectId]/live-tables/route.ts': 1, 'app/api/projects/[projectId]/members/route.ts': 2,
+    'app/api/projects/[projectId]/join-requests/[requestId]/route.ts': 1, 'app/api/projects/[projectId]/invites/[inviteId]/route.ts': 1,
+    'app/api/projects/[projectId]/waivers/[waiverId]/route.ts': 1, 'app/api/projects/join/route.ts': 2, 'app/api/projects/route.ts': 1,
+    'app/api/social/post/route.ts': 2, 'app/api/social/post/[id]/route.ts': 2, 'app/api/social/like/route.ts': 2, 'app/api/social/comment/route.ts': 1,
+    'lib/projects/live-tables-server.ts': 1,
+  }
+  for (const [file, count] of Object.entries(clears)) assert.equal(source(file).match(/await public(Page|Post)Changed\(/g)?.length, count, file)
+  assert.equal(source('app/api/projects/[projectId]/route.ts').match(/revalidateTag\(publicSummaryTag/g).length, 2, 'saving and deleting')
+  // A failed read must never be kept as the page
+  const reader = source('lib/projects/get-public-project.ts')
+  assert.doesNotMatch(reader.slice(0, reader.indexOf('return {')), /\.catch\(/)
+  for (const page of ['app/community/page.tsx', 'app/community/users/page.tsx', 'app/community/leaderboard/page.tsx', 'components/community/PublicInitiativesGrid.tsx']) assert.match(source(page), /await keepLastGoodPage\(/, page)
+})
+
+test('bots are asked to stay out of file previews at the current address too', () => {
+  const robots = source('app/robots.ts')
+  assert.match(robots, /'\/community\/projects\/\*\/preview\/', '\/initiatives\/\*\/preview\/'/)
+})
+
+test('no address reads its request body twice (the second read always fails)', async () => {
+  const { readdirSync } = await import('node:fs')
+  const routes = readdirSync('app/api', { recursive: true }).map(String).filter((f) => f.endsWith('route.ts'))
+  assert.ok(routes.length > 150)
+  for (const file of routes) for (const handler of source(`app/api/${file}`).split(/(?=export (?:async function|const) (?:GET|POST|PUT|PATCH|DELETE)\b)/).slice(1)) {
+    const first = handler.search(/\b(?:request|req)\.(?:json|text|formData|arrayBuffer|blob)\(\)/)
+    assert.ok(first < 0 || !/\b(?:request|req)\.clone\(\)/.test(handler.slice(first)), `${file} copies the request after reading it`)
+  }
+})

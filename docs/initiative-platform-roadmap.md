@@ -11,6 +11,8 @@ Built, on the preview, waiting for approval:
 
 - The new initiative workspace (Stef, Dec 22), which works like myCourses. Home is a dashboard of cards each person arranges: hold and drag to swap two cards, or use Customize to resize, add, remove and start over. The owner can set the starting layout for the team. Twelve tabs became seven with pages under them (Home, Files, Calendar, Discuss, People, Learn, About), and Settings now holds each person's own email choices. Followers and visitors only get the tabs they can use. Switch: `lib/projects/workspace-release.ts`.
 - Initiative, event and seller product addresses send only what the page needs, which also makes them smaller.
+- Adding and editing files works again (every save failed since Dec 14, because the request was read twice).
+- The database can sleep: public pages keep their copy for hours instead of 5 to 10 minutes, and any change clears it at once (`lib/projects/public-cache.ts`). A new write that shows on a public page must call `publicPageChanged`.
 - Less Vercel use: the link-preview screenshot job makes about half the requests per page and keeps pictures that can't have changed; the shop pages that are switched off go home before loading anything.
 
 Still open: telling the person who reported something what happened, and the Stakeholder donation rule below.

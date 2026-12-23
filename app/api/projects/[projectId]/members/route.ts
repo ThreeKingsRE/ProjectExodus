@@ -8,6 +8,7 @@ import type { MemberRole } from '@/lib/projects/files'
 import { prisma } from '@/lib/db'
 import { requireVisible } from '@/lib/projects/guard'
 import { memberFields } from '@/lib/projects/workspace-project'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 // GET - Get all project members
 export async function GET(
@@ -171,6 +172,7 @@ export async function POST(
         },
       })
 
+      await publicPageChanged(projectId)
       return NextResponse.json({
         success: true,
         data: member,
@@ -393,6 +395,7 @@ export async function DELETE(
       }),
     ])
 
+    await publicPageChanged(projectId)
     return NextResponse.json({
       success: true,
       message: isLeavingSelf ? 'Left project' : 'Member removed',

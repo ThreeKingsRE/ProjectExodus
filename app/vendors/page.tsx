@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Store, ExternalLink, MapPin, Package, CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
 
 async function getVendors() {
@@ -24,6 +25,8 @@ async function getVendors() {
 }
 
 export default async function VendorsPage() {
+  // Before any data is read: the layout redirects too, but a page still loads its data first, builds included
+  if (!SHOP_PAGES_LIVE) redirect('/')
   const vendors = await getVendors()
 
   // Mock data for demonstration since API might not have vendors yet

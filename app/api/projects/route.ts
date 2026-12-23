@@ -6,6 +6,7 @@ import { auth } from '@/auth'
 import { incrementStockScore, STOCK_POINTS } from '@/lib/stockScore'
 import { projectPublication } from '@/lib/projects/public-view'
 import { forList, projectListInclude, visibleTo, withoutSecrets } from '@/lib/projects/workspace-project'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 export async function GET(request: NextRequest) {
   try {
@@ -145,6 +146,9 @@ export async function POST(request: NextRequest) {
         role: 'ADMIN',
       },
     })
+
+    // The address may have been opened, and remembered as "not found", before it existed
+    await publicPageChanged(project.id)
 
     // Create prerequisites if provided
     if (body.prerequisites && Array.isArray(body.prerequisites) && body.prerequisites.length > 0) {

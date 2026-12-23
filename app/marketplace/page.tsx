@@ -2,6 +2,8 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Package, ExternalLink, Heart, User } from 'lucide-react'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { SHOP_PAGES_LIVE } from '@/lib/features'
 import { prisma } from '@/lib/db'
 
 // Rebuilt from the database at most every 10 minutes and served from Vercel's cache in between
@@ -40,6 +42,8 @@ async function getApprovedProducts() {
 }
 
 export default async function MarketplacePage() {
+  // Before any data is read: the layout redirects too, but a page still loads its data first, builds included
+  if (!SHOP_PAGES_LIVE) redirect('/')
   const products = await getApprovedProducts()
 
   const categories = [

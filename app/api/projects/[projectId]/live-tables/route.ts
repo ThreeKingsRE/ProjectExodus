@@ -5,6 +5,7 @@ import { canManageFiles } from '@/lib/projects/files'
 import { getFileViewer } from '@/lib/projects/files-server'
 import { isSpreadsheetUrl, newestInSeries, readLiveTable, seriesKeyOf, parseRange } from '@/lib/projects/live-tables'
 import { readHostedFile, refreshLiveTable, toView } from '@/lib/projects/live-tables-server'
+import { publicPageChanged } from '@/lib/projects/public-cache'
 
 type Params = { params: Promise<{ projectId: string }> }
 type FileRow = { id: string; title: string; viewUrl: string; updatedAt: Date; createdAt: Date }
@@ -133,6 +134,7 @@ export async function DELETE(request: NextRequest, { params }: Params) {
     const tableId = request.nextUrl.searchParams.get('tableId') ?? ''
     const { count } = await prisma.projectLiveTable.deleteMany({ where: { id: tableId, projectId } })
     if (!count) return NextResponse.json({ success: false, error: 'Table not found.' }, { status: 404 })
+    await publicPageChanged(projectId)
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Error deleting live table:', error)

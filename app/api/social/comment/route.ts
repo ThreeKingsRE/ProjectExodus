@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { findVisiblePost } from '@/lib/social/postAccess-server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db'
+import { publicPostChanged } from '@/lib/projects/public-cache'
 
 export async function POST(request: Request) {
   try {
@@ -53,6 +54,8 @@ export async function POST(request: Request) {
         }
       }
     })
+
+    await publicPostChanged(postId)
 
     // Replying follows the discussion; everyone following it hears about the reply
     try {

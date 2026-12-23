@@ -11,6 +11,7 @@ import { revalidateTag } from 'next/cache'
 import { publicSummaryTag } from '@/lib/projects/public-previews'
 import { requireVisible } from '@/lib/projects/guard'
 import { memberFields, withoutSecrets } from '@/lib/projects/workspace-project'
+import { publicListChanged } from '@/lib/projects/public-cache'
 
 export async function GET(
   request: Request,
@@ -159,6 +160,7 @@ export async function PUT(
     })
     // File previews cache the name and visibility; show changes right away
     revalidateTag(publicSummaryTag(updated.slug), { expire: 0 })
+    publicListChanged()
 
     // Keep every version of the story: who changed it, why, and the text before and after
     const oldStory = typeof previousLayout.publicStory === 'string' ? previousLayout.publicStory : ''
@@ -226,6 +228,7 @@ export async function DELETE(
       where: { id: projectId }
     })
     revalidateTag(publicSummaryTag(project.slug), { expire: 0 })
+    publicListChanged()
 
     return NextResponse.json({
       success: true,
