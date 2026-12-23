@@ -44,3 +44,14 @@ test('excerpts are short and single line', () => {
   assert.equal(excerpt('a\n\n b'), 'a b')
   assert.ok(excerpt('x'.repeat(500)).length <= 140)
 })
+
+test('a second identical submit within a minute is a duplicate, not a new comment', () => {
+  const { findDuplicateComment, DUPLICATE_WINDOW_MS } = m.default || m
+  const now = Date.parse('2026-12-23T12:00:00Z')
+  const recent = [{ id: 'c1', sectionKey: 'timeline', parentId: null, body: 'Good point', createdAt: new Date(now - 5_000) }]
+  assert.equal(findDuplicateComment(recent, { sectionKey: 'timeline', parentId: null, body: 'Good point' }, now)?.id, 'c1')
+  assert.equal(findDuplicateComment(recent, { sectionKey: 'timeline', parentId: null, body: 'Another point' }, now), null)
+  assert.equal(findDuplicateComment(recent, { sectionKey: 'budget', parentId: null, body: 'Good point' }, now), null)
+  assert.equal(findDuplicateComment(recent, { sectionKey: 'timeline', parentId: 'p1', body: 'Good point' }, now), null)
+  assert.equal(findDuplicateComment(recent, { sectionKey: 'timeline', parentId: null, body: 'Good point' }, now + DUPLICATE_WINDOW_MS + 1), null)
+})
