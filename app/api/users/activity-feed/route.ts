@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db/prisma'
 import { auth } from '@/auth'
+import { publicPostsWhere, publicProjectWhere } from '@/lib/projects/public-filter'
 
 interface FeedItem {
   id: string
@@ -38,6 +39,9 @@ export async function GET(request: NextRequest) {
 
     // 1. Articles published by people the user follows
     if (followingIds.length > 0) {
+      // Initiatives anyone may see: public and not hidden by their owner
+      const [publicProject, publicPosts] = await Promise.all([publicProjectWhere(), publicPostsWhere()])
+
       const articles = await prisma.article.findMany({
         where: {
           authorId: { in: followingIds },
@@ -73,8 +77,7 @@ export async function GET(request: NextRequest) {
       const posts = await prisma.socialPost.findMany({
         where: {
           userId: { in: followingIds },
-          visibility: 'PUBLIC',
-          OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }],
+          ...publicPosts,
         },
         select: {
           id: true,
@@ -107,7 +110,7 @@ export async function GET(request: NextRequest) {
       const projects = await prisma.project.findMany({
         where: {
           creatorId: { in: followingIds },
-          visibility: 'PUBLIC',
+          ...publicProject,
         },
         select: {
           id: true,

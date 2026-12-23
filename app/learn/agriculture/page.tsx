@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Citation } from '@/components/learn/Citation'
@@ -5,6 +6,8 @@ import { BackButton } from '@/components/navigation/BackButton'
 import { Sprout, Leaf, Droplet, Bug, TrendingUp, Heart, Shield, Eye, Scale, Users, CheckCircle, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+
+export const metadata: Metadata = { title: 'Regenerative Agriculture | Project Exodus' }
 
 export default function RegenerativeAgriculturePage() {
   const commandments = [

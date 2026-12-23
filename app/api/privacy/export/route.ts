@@ -58,8 +58,6 @@ export async function GET(request: NextRequest) {
         privacySettings: true,
         notificationPreferences: true,
         resume: true,
-        ageConfirmedAt: true,
-        parentalConsent: true,
         deletionRequestedAt: true,
         deletionScheduledFor: true,
         deletionStatus: true,

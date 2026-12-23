@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import { consumeHistoryPop, listenForHistoryPops, recordPage } from '@/lib/navigation/inAppHistory'
 import dynamic from 'next/dynamic'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
@@ -39,9 +40,19 @@ export function MainLayoutWrapper({
   const ai = aiAssistant ?? <LazyProjectExodusAI />
   const pathname = usePathname()
 
-  // Scroll to top on route change
+  const firstPage = useRef(true)
+
+  // Scroll to the top when a link opens a new page. On the browser's Back or Forward button, leave the
+  // scroll position alone so the visitor returns to where they were on the earlier page.
+  // The pages visited are also recorded, so back buttons know whether there is a previous page.
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' })
+    listenForHistoryPops()
+    if (!pathname) return
+    const initial = firstPage.current
+    firstPage.current = false
+    const fromPop = consumeHistoryPop()
+    recordPage(pathname, { initial, fromPop })
+    if (!initial && !fromPop) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [pathname])
 
   // Don't show main site header/footer/decorations on admin pages
@@ -60,7 +71,7 @@ export function MainLayoutWrapper({
   const isArchitectureGame = pathname?.startsWith('/architecture/play')
 
   // Project creation wizard - no footer, full viewport height, no scroll
-  const isProjectWizard = pathname === '/community/projects/new'
+  const isProjectWizard = pathname === '/community/projects/new' || pathname === '/initiatives/new'
 
   // Printable pages (a My Career portfolio for an interview): just the page
   const isPrintPage = /^\/career\/[^/]+\/print$/.test(pathname ?? '')

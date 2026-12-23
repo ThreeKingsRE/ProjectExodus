@@ -80,7 +80,13 @@ export async function POST(
     }
 
     const { slug } = await params
-    const body = await request.json()
+    const body = await request.json().catch(() => null)
+    if (!body || typeof body !== 'object') {
+      return NextResponse.json(
+        { success: false, error: 'Invalid request' },
+        { status: 400 }
+      )
+    }
 
     // Find article by slug
     const article = await prisma.article.findUnique({
@@ -95,41 +101,56 @@ export async function POST(
       )
     }
 
-    const { scrollProgress, timeSpent, lastPosition, completed } = body
+    // Clean inputs. timeSpent is the reading time since the browser's last save (it is added
+    // to the total), capped so one request can't add more than an hour.
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined)
+    const scrollProgress = num(body.scrollProgress) !== undefined ? Math.min(Math.max(num(body.scrollProgress)!, 0), 100) : undefined
+    const timeSpent = num(body.timeSpent) !== undefined ? Math.min(Math.max(Math.round(num(body.timeSpent)!), 0), 3600) : undefined
+    const lastPosition = num(body.lastPosition) !== undefined ? Math.round(num(body.lastPosition)!) : undefined
+    const completed = body.completed === true
+
+    const userId = session.user.id
+    const existing = await prisma.articleReadingProgress.findUnique({
+      where: { userId_articleId: { userId, articleId: article.id } },
+      select: { completed: true }
+    })
+    // Completion is sticky (scrolling back up doesn't undo it), and counts once
+    const firstCompletion = completed && !existing?.completed
 
     // Upsert progress record
     const progress = await prisma.articleReadingProgress.upsert({
       where: {
         userId_articleId: {
-          userId: session.user.id,
+          userId,
           articleId: article.id
         }
       },
       create: {
-        userId: session.user.id,
+        userId,
         articleId: article.id,
         scrollProgress: scrollProgress ?? 0,
         timeSpent: timeSpent ?? 0,
         lastPosition: lastPosition ?? null,
-        completed: completed ?? false,
+        completed,
         completedAt: completed ? new Date() : null
       },
       update: {
-        scrollProgress: scrollProgress !== undefined ? scrollProgress : undefined,
-        timeSpent: timeSpent !== undefined
-          ? { increment: timeSpent }
-          : undefined,
-        lastPosition: lastPosition !== undefined ? lastPosition : undefined,
-        completed: completed !== undefined ? completed : undefined,
-        completedAt: completed ? new Date() : undefined
+        scrollProgress,
+        timeSpent: timeSpent ? { increment: timeSpent } : undefined,
+        lastPosition,
+        ...(firstCompletion ? { completed: true, completedAt: new Date() } : {})
       }
     })
 
-    // Update reading streak if article completed
-    if (completed) {
-      await updateReadingStreak(session.user.id)
-      // Award points for completing an article
-      await awardPoints(session.user.id, 'ARTICLE_READ', 10, `Completed article: ${slug}`)
+    // Streak and points only the first time the article is completed. They are extras:
+    // the saved progress stands even if they fail.
+    if (firstCompletion) {
+      try {
+        await updateReadingStreak(userId)
+        await awardPoints(userId, 'ARTICLE_COMPLETED', 10, `Completed article: ${slug}`)
+      } catch (rewardError) {
+        console.error('Could not record the reading streak or points:', rewardError)
+      }
     }
 
     return NextResponse.json({
@@ -237,13 +258,13 @@ async function awardPoints(userId: string, reason: string, amount: number, descr
     create: {
       userId,
       totalPoints: amount,
-      currentPoints: amount,
+      allTimePoints: amount,
       level: 1,
       levelProgress: amount
     },
     update: {
       totalPoints: { increment: amount },
-      currentPoints: { increment: amount },
+      allTimePoints: { increment: amount },
       levelProgress: { increment: amount }
     }
   })

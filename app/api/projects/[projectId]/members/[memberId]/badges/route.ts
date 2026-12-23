@@ -60,8 +60,8 @@ export async function POST(
     }
 
     const { projectId, memberId } = await params
-    const body = await request.json()
-    const { action, badge, reason } = body
+    const body = await request.json().catch(() => ({}))
+    const { action, badge, reason } = body ?? {}
 
     // Check if self or admin
     const isSelf = memberId === session.user.id
@@ -117,7 +117,7 @@ export async function POST(
         )
       }
 
-      if (!badge) {
+      if (!badge || !BADGE_CRITERIA.some((c: { badge: string }) => c.badge === badge)) {
         return NextResponse.json(
           { success: false, error: 'Badge type required' },
           { status: 400 }
@@ -209,8 +209,9 @@ export async function DELETE(
       )
     }
 
-    await prisma.projectMemberRecognition.delete({
-      where: { id: badgeId },
+    // Scoped to this initiative's members; a second tap after it's gone is not an error
+    await prisma.projectMemberRecognition.deleteMany({
+      where: { id: badgeId, member: { projectId } },
     })
 
     return NextResponse.json({

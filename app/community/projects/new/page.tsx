@@ -987,7 +987,7 @@ export default function NewProjectPage() {
                                     alt={`Inspiration ${idx + 1}`}
                                     className="w-full aspect-square object-cover rounded-lg border-2 border-[var(--border)]"
                                   />
-                                  <button
+                                  <button aria-label="Remove image"
                                     onClick={() => removeInspirationImage(idx)}
                                     className="absolute top-1 right-1 w-6 h-6 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
                                   >
@@ -1134,7 +1134,7 @@ export default function NewProjectPage() {
                               {tags.map((tag) => (
                                 <div key={tag} className="flex items-center gap-1 px-2 py-0.5 bg-[var(--muted)] rounded-full text-xs font-semibold">
                                   <span>#{tag}</span>
-                                  <button onClick={() => removeTag(tag)} className="hover:text-red-500">
+                                  <button aria-label="Remove tag" onClick={() => removeTag(tag)} className="hover:text-red-500">
                                     <X className="w-2.5 h-2.5" />
                                   </button>
                                 </div>
@@ -1305,7 +1305,7 @@ export default function NewProjectPage() {
                                       <p className="font-bold text-sm">{sp.name}</p>
                                       <p className="text-xs text-theme-muted truncate">{sp.description}</p>
                                     </div>
-                                    <button
+                                    <button aria-label="Remove sub-project"
                                       onClick={() => removeSubproject(sp.id)}
                                       className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-500 transition-colors flex-shrink-0 ml-2"
                                     >
@@ -1479,7 +1479,7 @@ export default function NewProjectPage() {
                                         <p className="text-xs text-theme-muted mt-1 leading-snug">{node.description}</p>
                                       )}
                                     </div>
-                                    <button
+                                    <button aria-label="Remove node"
                                       onClick={() => removeMindMapNode(node.id)}
                                       className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-500 transition-colors flex-shrink-0"
                                     >
@@ -1647,7 +1647,7 @@ export default function NewProjectPage() {
                                             {toNode.label}
                                           </div>
                                         </div>
-                                        <button
+                                        <button aria-label="Remove connection"
                                           onClick={() => removeMindMapConnection(conn.id)}
                                           className="p-1.5 hover:bg-red-500/10 rounded-lg text-red-500 transition-colors flex-shrink-0"
                                         >

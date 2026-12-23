@@ -4,6 +4,7 @@ import { BackButton } from '@/components/navigation/BackButton'
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { hasPreviousPage } from '@/lib/navigation/inAppHistory'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import {
@@ -491,7 +492,7 @@ export default function CreateEventPage() {
                     <Button
                       type="button"
                       variant="outline"
-                      onClick={() => router.back()}
+                      onClick={() => { if (hasPreviousPage()) router.back(); else router.push('/events') }}
                       disabled={isSubmitting}
                       className="flex-1 font-bold text-sm sm:text-base"
                     >

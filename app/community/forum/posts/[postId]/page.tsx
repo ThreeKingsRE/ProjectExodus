@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { User, MessageSquare, Pin, Clock } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { formatDate } from '@/lib/utils/format'
 import { getForumPost } from '@/lib/forum/data'
 import { ForumLikeButton, ForumReplyForm } from '../../ForumClient'
@@ -29,11 +30,11 @@ export default async function PostPage({
       <section className="py-12 bg-[var(--card)] border-b-4 border-sand-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <Link href={`/community/forum/${post.category.slug}`} className="inline-block mb-6">
+            <BackLink href={`/community/forum/${post.category.slug}`} className="inline-block mb-6">
               <Button variant="outline" size="sm" className="font-bold">
-                ← BACK TO {post.category.name.toUpperCase()}
+                ← BACK
               </Button>
-            </Link>
+            </BackLink>
 
             <div className="flex items-center gap-3 mb-4">
               {post.pinned && (

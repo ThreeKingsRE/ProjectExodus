@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Leaf, Home, Search, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
+import { hasPreviousPage } from '@/lib/navigation/inAppHistory'
 
 export default function NotFoundPage() {
   return (
@@ -93,10 +94,11 @@ export default function NotFoundPage() {
           {/* Back Link */}
           <div className="pt-8">
             <button
-              onClick={() => window.history.back()}
+              type="button"
+              onClick={() => { if (hasPreviousPage()) window.history.back(); else window.location.assign('/') }}
               className="inline-flex items-center gap-2 text-lg font-bold text-theme-accent hover:opacity-80 transition-colors"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
               GO BACK TO PREVIOUS PAGE
             </button>
           </div>

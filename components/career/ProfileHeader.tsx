@@ -13,6 +13,7 @@ import { WorkResult } from './WorkResult'
 import { CgLayer } from './CgLayer'
 import { COMMANDMENTS, type CommandmentSlug } from '@/lib/commandments'
 import type { WorkSurveyResult } from '@/lib/career/work-survey'
+import { copyByHand, copyText } from '@/lib/clipboard'
 
 export interface CareerProfileView {
   handle: string; headline: string | null; trades: string[]; serviceArea: string | null
@@ -64,7 +65,7 @@ export function ShareButtons({ handle }: { handle: string }) {
   const url = `https://www.projxodus.com/career/${handle}`
   return (
     <>
-      <button type="button" className={pill} onClick={() => navigator.clipboard?.writeText(url).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) })}>
+      <button type="button" className={pill} onClick={async () => { if (await copyText(url)) { setCopied(true); setTimeout(() => setCopied(false), 1500) } else copyByHand(url) }}>
         {copied ? <Check className="h-3.5 w-3.5" aria-hidden /> : <Link2 className="h-3.5 w-3.5" aria-hidden />} {copied ? 'Copied' : 'Copy link'}
       </button>
       <button type="button" className={pill} onClick={() => setQr(true)}><QrCode className="h-3.5 w-3.5" aria-hidden /> QR</button>

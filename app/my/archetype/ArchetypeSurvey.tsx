@@ -12,6 +12,7 @@ import { ARCHETYPE_QUESTIONS, scoreArchetype, type ArchetypeResult } from '@/lib
 import { ARCHETYPE_PROFILES } from '@/lib/archetype-profiles'
 import { COMMANDMENTS, COMMANDMENT_LIST, type CommandmentSlug } from '@/lib/commandments'
 import '@/components/career/career-glass.css'
+import { copyByHand, copyText, isShareCancel } from '@/lib/clipboard'
 
 export function DemoNote() {
   return <p role="note" className="cg-panel cg-panel-sm px-3 py-2 text-center text-xs font-semibold">Preview only: nothing is saved to Projxodus. If you leave partway, your progress waits on this device.</p>
@@ -24,11 +25,11 @@ export function ShareButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false)
   const share = async () => {
     const url = window.location.href.split('#')[0]
-    try {
-      if (navigator.share) { await navigator.share({ text, url }); return }
-      await navigator.clipboard.writeText(`${text} ${url}`)
-      setCopied(true); setTimeout(() => setCopied(false), 2000)
-    } catch { /* closed the share sheet */ }
+    if (navigator.share) {
+      try { await navigator.share({ text, url }); return } catch (error) { if (isShareCancel(error)) return }
+    }
+    if (await copyText(`${text} ${url}`)) { setCopied(true); setTimeout(() => setCopied(false), 2000) }
+    else copyByHand(`${text} ${url}`, 'Copy this:')
   }
   return <button type="button" onClick={share} className="cg-btn">{copied ? <Check className="h-4 w-4" aria-hidden /> : <Share2 className="h-4 w-4" aria-hidden />} {copied ? 'Copied' : 'Share'}</button>
 }

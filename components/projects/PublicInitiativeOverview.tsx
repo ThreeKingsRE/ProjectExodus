@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Fragment } from 'react'
 import type React from 'react'
 import { SignInLink } from '@/components/auth/SignInLink'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ArrowRight, ChevronDown, ClipboardList, Eye, FileText, Globe2, Lock, Megaphone, MessageSquare, Users } from 'lucide-react'
 import { FilePreviewList } from '@/components/projects/FilePreviewList'
 import type { PublicProject } from '@/lib/projects/public-view'
@@ -56,8 +57,8 @@ export function InitiativeStory({ text, tables, projectId, canRefresh = false, s
         const headers = cells(lines[0])
         return <div key={index} className="overflow-x-auto rounded-xl border border-[var(--border)]"><table className="w-full sm:min-w-[420px] border-collapse text-left text-xs leading-5 sm:text-sm sm:leading-6 [&_th]:!px-2 [&_td]:!px-2 [&_th]:!py-2 [&_td]:!py-2 sm:[&_th]:!px-4 sm:[&_td]:!px-4 sm:[&_th]:!py-3 sm:[&_td]:!py-3"><thead className="bg-[var(--muted)]"><tr>{headers.map((heading, i) => <th key={i} scope="col" className="px-4 py-3 font-bold">{inline(heading)}</th>)}</tr></thead><tbody>{lines.slice(2).map((row, r) => <tr key={r} className="border-t border-[var(--border)]">{headers.map((_, c) => <td key={c} className="px-4 py-3 align-top">{inline(cells(row)[c] || '')}</td>)}</tr>)}</tbody></table></div>
       }
-      if (lines.length === 1 && paragraph.startsWith('## ')) return <h2 key={index} className="pt-2 sm:pt-4 text-lg sm:text-2xl font-black leading-tight">{inline(paragraph.slice(3))}</h2>
-      if (lines.length === 1 && paragraph.startsWith('### ')) return <h3 key={index} className="pt-1 sm:pt-2 text-base sm:text-lg font-bold">{inline(paragraph.slice(4))}</h3>
+      if (lines.length === 1 && paragraph.startsWith('## ')) return <h2 key={index} className="pt-2 sm:pt-4">{inline(paragraph.slice(3))}</h2>
+      if (lines.length === 1 && paragraph.startsWith('### ')) return <h3 key={index} className="pt-1 sm:pt-2">{inline(paragraph.slice(4))}</h3>
       return <p key={index} className="whitespace-pre-wrap break-words">{inline(paragraph)}</p>
   }
 
@@ -137,14 +138,14 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     <header className={showWalkthrough ? '' : 'bg-gradient-to-b from-[var(--init-tint)] to-[var(--init-bg)]'}>
       <div className={`mx-auto grid max-w-6xl ${showWalkthrough ? '!max-w-6xl' : ''} gap-4 px-4 pb-4 pt-4 sm:gap-8 sm:px-8 sm:pb-6 sm:pt-8 ${hasCover ? 'lg:grid-cols-[1fr_1.25fr] lg:items-center' : 'max-w-3xl text-center'}`}>
         <div className="min-w-0">
-          <Link href="/initiatives" className={`${showWalkthrough ? 'max-sm:mb-0' : ''} mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm`}>← All initiatives</Link>
+          <BackLink href="/initiatives" className={`${showWalkthrough ? 'max-sm:mb-0' : ''} mb-3 inline-block text-xs font-semibold text-[var(--init-mut)] hover:text-[var(--init-ink)] sm:text-sm`}>← Back</BackLink>
           <div className={`flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--init-mut)] sm:text-sm ${hasCover ? '' : 'justify-center'}`}>
             {!showWalkthrough && <span className="rounded-full bg-[var(--init-pill)] px-2.5 py-0.5 capitalize text-[var(--init-accink)]">{status}</span>}
             <span>{showWalkthrough && <><span className="capitalize text-[var(--init-accink)]">{status}</span> · </>}Community initiative{project.ventureType ? ` · ${project.ventureType}` : ''} · {project.organizer.name}{project.participants > 1 ? ` · ${project.participants} participants` : ''}</span>
           </div>
           <h1 className="mt-2 break-words sm:mt-3">{project.name}</h1>
           {project.tagline && <p className="mt-2 text-pretty text-base font-medium text-[var(--init-ink)] sm:mt-3 sm:text-xl">{project.tagline}</p>}
-          <p className={`mt-3 max-w-xl break-words text-sm leading-6 text-[var(--init-mut)] ${showWalkthrough ? 'sm:text-base sm:leading-7' : 'sm:text-lg sm:leading-8'} ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
+          <p className={`mt-3 max-w-xl break-words text-[var(--init-mut)] ${showWalkthrough ? 'init-body' : 'text-sm leading-6 sm:text-lg sm:leading-8'} ${hasCover ? '' : 'mx-auto'}`}><LinkedText text={project.description} linkClassName="font-semibold text-[var(--init-ink)] underline underline-offset-4 break-all" /></p>
           {/* New page: one main action, one outlined, the rest as plain links. */}
           {showWalkthrough ? <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6 sm:gap-y-2">
             <span className="flex gap-2 max-sm:w-full max-sm:[&>*]:flex-1">
@@ -171,11 +172,11 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
       </div>
     </header>
     {/* New page order: cover, then mission and goal, then the walkthrough */}
-    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl !max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
+    {showWalkthrough && missionGoal && <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">{missionGoal}</div>}
     {riverknoll && <RiverknollWalkthrough />}
     {eldersden && <EldersdenHomeWalk />}
     {/* Room between the dark tour and the survey bar (Stef, Dec 21). */}
-    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-8 sm:pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
+    <div className={`mx-auto max-w-6xl px-4 pb-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-8 sm:pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10' : ''}`}>
       {showWalkthrough && outlineItems.length > 0 && <InitiativeOutline items={outlineItems} links={outlineLinks} title="Pages" />}
       <div className="min-w-0 space-y-5 sm:space-y-8">
       {/* New page order (Stef, Dec 21): right after the tour, the survey (take it, or see the results), then the financials, then the pitch deck; no section tabs. */}
@@ -203,7 +204,7 @@ export function PublicInitiativeOverview({ project, previews = [], signedIn = fa
     </div>
     {/* "Open up a home" comes after the story and the RIT conversations. Paused Dec 21: only shows with ?home=1 */}
     {riverknoll && <RiverknollExplorer />}
-    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? '!max-w-6xl pt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:gap-y-10 lg:space-y-0 [&_h2>svg]:hidden' : ''}`}>
+    <div className={`mx-auto max-w-6xl space-y-5 px-4 pb-8 sm:space-y-8 sm:px-8 sm:pb-12 ${showWalkthrough ? 'pt-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-10 lg:gap-y-10 lg:space-y-0 [&_h2>svg]:hidden' : ''}`}>
       <UpcomingMeetings projectId={project.id} />
       <Involvement projectId={project.id} />
       <Decisions projectId={project.id} />

@@ -30,6 +30,19 @@ const TYPES: Record<string, string> = {
   md: 'text/plain; charset=utf-8', txt: 'text/plain; charset=utf-8',
 }
 
+/** The ways a workspace file can link to a hosted path: site-relative, or absolute on this site's own origin. */
+function siteLinksFor(paths: string[], requestOrigin: string): string[] {
+  const origins = new Set(['https://www.projxodus.com', 'https://projxodus.com', requestOrigin])
+  const configured = process.env.NEXT_PUBLIC_SITE_URL
+  if (configured) { try { origins.add(new URL(configured).origin) } catch { /* not a URL */ } }
+  const links = new Set<string>()
+  for (const p of paths) {
+    links.add(p)
+    for (const origin of origins) links.add(`${origin}${p}`)
+  }
+  return [...links]
+}
+
 const notFound = () => new NextResponse('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } })
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
@@ -41,12 +54,17 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   let allowed = verifyHostedSignature(sitePath, request.nextUrl.searchParams.get('exp'), request.nextUrl.searchParams.get('sig'))
   if (!allowed) {
     const session = await auth()
-    // Workspace files that point at this path (absolute or relative link)
-    const candidates: { id: string; projectId: string; viewAccess: string }[] = await prisma.projectFile.findMany({
-      where: { OR: [{ viewUrl: { endsWith: sitePath } }, { viewUrl: { endsWith: decodedPath } }, { editUrl: { endsWith: sitePath } }] },
-      select: { id: true, projectId: true, viewAccess: true },
-      take: 20,
-    })
+    // Only files of the initiative this folder belongs to (/projects/<slug>/...), whose link is exactly
+    // this file on this site. A link elsewhere that merely ends the same way unlocks nothing.
+    const project = await prisma.project.findUnique({ where: { slug: parts[0] }, select: { id: true } })
+    const exact = siteLinksFor([sitePath, decodedPath], request.nextUrl.origin)
+    const candidates: { id: string; projectId: string; viewAccess: string }[] = project
+      ? await prisma.projectFile.findMany({
+          where: { projectId: project.id, OR: [{ viewUrl: { in: exact } }, { editUrl: { in: exact } }] },
+          select: { id: true, projectId: true, viewAccess: true },
+          take: 20,
+        })
+      : []
     for (const file of candidates) {
       // Public files are readable by anyone; every other level needs a signed-in viewer
       if (file.viewAccess === 'PUBLIC') { allowed = true; break }

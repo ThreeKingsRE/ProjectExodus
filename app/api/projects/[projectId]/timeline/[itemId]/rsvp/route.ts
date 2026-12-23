@@ -5,6 +5,7 @@ import { getFileViewer } from '@/lib/projects/files-server'
 import { isCollaborator } from '@/lib/projects/access'
 import { isPublicProject } from '@/lib/projects/public-view'
 import { canRsvp, isUpcoming } from '@/lib/projects/meetings'
+import { isUniqueViolation } from '@/lib/db/errors'
 
 type Ctx = { params: Promise<{ projectId: string; itemId: string }> }
 
@@ -41,10 +42,16 @@ export async function POST(_request: NextRequest, ctx: Ctx) {
     }
     const existing = await prisma.projectTimelineRsvp.findUnique({ where: { itemId_userId: { itemId: r.item.id, userId: r.userId } } })
     if (!existing) {
-      await prisma.$transaction([
-        prisma.projectTimelineRsvp.create({ data: { itemId: r.item.id, userId: r.userId } }),
-        prisma.projectContribution.create({ data: { projectId: r.projectId, userId: r.userId, type: 'MEETING_ATTENDED', referenceId: r.item.id, points: 1 } }),
-      ])
+      try {
+        await prisma.$transaction([
+          prisma.projectTimelineRsvp.create({ data: { itemId: r.item.id, userId: r.userId } }),
+          prisma.projectContribution.create({ data: { projectId: r.projectId, userId: r.userId, type: 'MEETING_ATTENDED', referenceId: r.item.id, points: 1 } }),
+        ])
+      } catch (error) {
+        // A parallel second tap saved the RSVP (and its credit) first: that is a success.
+        // The transaction rolled back this one, so the credit isn't counted twice.
+        if (!isUniqueViolation(error)) throw error
+      }
     }
     const count = await prisma.projectTimelineRsvp.count({ where: { itemId: r.item.id } })
     return NextResponse.json({ success: true, data: { going: true, count } })

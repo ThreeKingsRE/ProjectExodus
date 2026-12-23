@@ -13,19 +13,6 @@ type ArticleItem = {
   _count: { comments: number; peerReviews: number }
 }
 
-type PeerReviewRating = {
-  clarity: number
-  accuracy: number
-  depth: number
-  originality: number
-}
-
-type ReadingProgressItem = {
-  completed: boolean
-  timeSpent: number
-  scrollProgress: number
-}
-
 type RecentProgressItem = {
   updatedAt: Date
   completed: boolean
@@ -44,24 +31,20 @@ export async function GET(request: NextRequest) {
 
     const { searchParams } = new URL(request.url)
     const period = searchParams.get('period') || '30' // days
-    const periodDays = parseInt(period)
-
-    // Get or create analytics record
-    let analytics = await prisma.authorAnalytics.findUnique({
-      where: { userId: session.user.id }
-    })
-
-    if (!analytics) {
-      analytics = await prisma.authorAnalytics.create({
-        data: { userId: session.user.id }
-      })
-    }
+    const periodDays = Math.min(Math.max(parseInt(period) || 30, 1), 365)
 
     // Get user's articles
     const articles = await prisma.article.findMany({
       where: { authorId: session.user.id },
-      include: {
-        category: true,
+      // Only the columns the dashboard uses (not the article body)
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        status: true,
+        views: true,
+        categoryId: true,
+        category: { select: { id: true, name: true, slug: true } },
         _count: {
           select: {
             comments: true,
@@ -80,44 +63,32 @@ export async function GET(request: NextRequest) {
     const totalComments = articles.reduce((sum: number, a: ArticleItem) => sum + a._count.comments, 0)
     const totalReviews = articles.reduce((sum: number, a: ArticleItem) => sum + a._count.peerReviews, 0)
 
-    // Get peer reviews with ratings
-    const peerReviews = await prisma.peerReview.findMany({
+    // Average peer-review rating (top-level reviews only; replies carry no rating)
+    const reviewStats = await prisma.articlePeerReview.aggregate({
       where: {
-        article: { authorId: session.user.id }
+        article: { authorId: session.user.id },
+        parentId: null,
+        rating: { not: null },
       },
-      select: { clarity: true, accuracy: true, depth: true, originality: true }
+      _avg: { rating: true },
     })
+    const avgRating: number | null = reviewStats._avg.rating ?? null
 
-    // Calculate average rating
-    let avgRating = null
-    if (peerReviews.length > 0) {
-      const totalRating = peerReviews.reduce((sum: number, review: PeerReviewRating) => {
-        const reviewAvg = (review.clarity + review.accuracy + review.depth + review.originality) / 4
-        return sum + reviewAvg
-      }, 0)
-      avgRating = totalRating / peerReviews.length
-    }
+    // Reading progress on the author's articles, summed in the database
+    const readWhere = { article: { authorId: session.user.id } }
+    const [progressStats, totalReads] = await Promise.all([
+      prisma.articleReadingProgress.aggregate({
+        where: readWhere,
+        _sum: { timeSpent: true },
+        _avg: { scrollProgress: true },
+      }),
+      prisma.articleReadingProgress.count({ where: { ...readWhere, completed: true } }),
+    ])
+    const totalTimeSpent: number = progressStats._sum.timeSpent ?? 0
+    const avgCompletion: number | null = progressStats._avg.scrollProgress ?? null
 
-    // Get reading progress data for author's articles
-    const readingProgress = await prisma.articleReadingProgress.findMany({
-      where: {
-        article: { authorId: session.user.id }
-      },
-      select: {
-        completed: true,
-        timeSpent: true,
-        scrollProgress: true
-      }
-    })
-
-    const totalReads = readingProgress.filter((p: ReadingProgressItem) => p.completed).length
-    const totalTimeSpent = readingProgress.reduce((sum: number, p: ReadingProgressItem) => sum + p.timeSpent, 0)
-    const avgCompletion = readingProgress.length > 0
-      ? readingProgress.reduce((sum: number, p: ReadingProgressItem) => sum + p.scrollProgress, 0) / readingProgress.length
-      : null
-
-    // Get follower count
-    const followerCount = await prisma.connection.count({
+    // People who follow the author
+    const followerCount = await prisma.userFollow.count({
       where: { followingId: session.user.id }
     })
 
@@ -183,25 +154,6 @@ export async function GET(request: NextRequest) {
     const engagementTrend = Array.from(engagementByDate.entries())
       .map(([date, data]) => ({ date, ...data }))
       .sort((a, b) => a.date.localeCompare(b.date))
-
-    // Update cached analytics
-    await prisma.authorAnalytics.update({
-      where: { userId: session.user.id },
-      data: {
-        totalArticles,
-        totalViews,
-        totalReads,
-        totalTimeSpent,
-        avgReadCompletion: avgCompletion,
-        avgRating,
-        totalReviews,
-        totalComments,
-        followerCount,
-        topCategories: topCategories,
-        topArticles: topArticles,
-        engagementTrend: engagementTrend
-      }
-    })
 
     return NextResponse.json({
       success: true,

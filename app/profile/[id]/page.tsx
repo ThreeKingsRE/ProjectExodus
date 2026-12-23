@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent } from '@/components/ui/Card'
 import { FollowButton } from '@/components/profile/FollowButton'
@@ -36,6 +37,7 @@ import { auth } from '@/auth'
 import { loadProfile } from '@/lib/profile/loadProfile'
 import { loadProfileInvolvement } from '@/lib/profile/involvement'
 import { InvolvementCard } from '@/components/profile/InvolvementCard'
+import { publicProjectWhere } from '@/lib/projects/public-filter'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
 
@@ -75,6 +77,8 @@ async function getRecentActivity(
   // `Prisma | never[]` union that .catch(() => []) used to produce,
   // which made the downstream .map callbacks infer as `any`).
   try {
+    // Initiatives anyone may see: public and not hidden by their owner
+    const publicProject = await publicProjectWhere()
     const [articles, projects] = await Promise.all([
       prisma.article.findMany({
         where: { authorId: userId, status: 'PUBLISHED' },
@@ -86,7 +90,7 @@ async function getRecentActivity(
         },
       }),
       prisma.project.findMany({
-        where: { creatorId: userId, visibility: 'PUBLIC' },
+        where: { creatorId: userId, ...publicProject },
         orderBy: { createdAt: 'desc' },
         take: 5,
         select: {
@@ -139,12 +143,12 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         <div className="bg-[var(--background)] border-b-2 border-[var(--border)]">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <div className="max-w-5xl mx-auto">
-              <Link href="/network">
+              <BackLink href="/network">
                 <Button variant="ghost" size="sm" className="font-bold">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Network
+                  Back
                 </Button>
-              </Link>
+              </BackLink>
             </div>
           </div>
         </div>

@@ -7,6 +7,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { ArrowLeft, ArrowRight, BadgeCheck, Check, Clock, ExternalLink, Eye, RotateCcw, Scale, ShieldCheck, Sprout, Trash2 } from 'lucide-react'
 import { SurveyStepper } from '@/components/career/SurveyStepper'
 import { WorkResult } from '@/components/career/WorkResult'
@@ -119,8 +120,8 @@ export default function WorkSurvey({ current, handle, demo = false }: { current:
     <main className="cg cg-survey px-3 pb-16 pt-3 sm:px-6 sm:pt-6">
       <div className="mx-auto max-w-xl space-y-4">
         {demo
-          ? <><Link href="/survey-preview" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Both surveys</Link><DemoNote /></>
-          : <Link href="/my/career" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> My Career</Link>}
+          ? <><BackLink href="/survey-preview" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back</BackLink><DemoNote /></>
+          : <BackLink href="/my/career" prefetch={false} className="cg-btn cg-btn-sm"><ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back</BackLink>}
         {mode === 'intro' && <Intro onStart={start} hasResult={!!result} onBack={() => setMode('result')} />}
         {mode === 'survey' && (
           <>

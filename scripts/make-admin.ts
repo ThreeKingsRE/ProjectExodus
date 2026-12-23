@@ -1,7 +1,8 @@
 /**
  * Make User Admin Script
  *
- * Run with: npx tsx scripts/make-admin.ts
+ * Run with: npx tsx scripts/make-admin.ts <email>
+ *       or: ADMIN_EMAIL=<email> npx tsx scripts/make-admin.ts
  */
 
 import { PrismaClient } from '@prisma/client'
@@ -9,7 +10,13 @@ import { PrismaClient } from '@prisma/client'
 const prisma = new PrismaClient()
 
 async function main() {
-  const email = '21srogowski@gmail.com'
+  // The address comes from the command line or ADMIN_EMAIL, never from this file
+  const email = (process.argv[2] || process.env.ADMIN_EMAIL || '').trim().toLowerCase()
+  if (!email || !email.includes('@')) {
+    console.error('Usage: npx tsx scripts/make-admin.ts <email>   (or set ADMIN_EMAIL)')
+    process.exitCode = 1
+    return
+  }
 
   console.log(`🔍 Looking for user: ${email}`)
 

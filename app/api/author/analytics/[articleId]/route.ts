@@ -18,13 +18,11 @@ type ReadingProgressItem = {
 }
 
 type PeerReviewItem = {
-  clarity: number
-  accuracy: number
-  depth: number
-  originality: number
-  summary: string | null
-  strengths: string | null
-  improvements: string | null
+  rating: number | null
+  clarity: number | null
+  accuracy: number | null
+  relevance: number | null
+  content: string
   createdAt: Date
   user: {
     id: string
@@ -50,12 +48,20 @@ export async function GET(
 
     const { articleId } = await params
     const { searchParams } = new URL(request.url)
-    const period = parseInt(searchParams.get('period') || '30') // days
+    const period = Math.min(Math.max(parseInt(searchParams.get('period') || '30') || 30, 1), 365) // days
 
     // Get article and verify ownership
     const article = await prisma.article.findUnique({
       where: { id: articleId },
-      include: {
+      // Only the columns used below (not the article body)
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        status: true,
+        publishedAt: true,
+        readTime: true,
+        views: true,
         category: true,
         author: {
           select: { id: true }
@@ -105,16 +111,15 @@ export async function GET(
     const avgTimeSpent = totalReaders > 0 ? Math.round(totalTimeSpent / totalReaders) : 0
 
     // Get peer reviews with ratings
-    const peerReviews = await prisma.peerReview.findMany({
-      where: { articleId },
+    // Top-level reviews only; replies carry no rating
+    const peerReviews: PeerReviewItem[] = await prisma.articlePeerReview.findMany({
+      where: { articleId, parentId: null },
       select: {
+        rating: true,
         clarity: true,
         accuracy: true,
-        depth: true,
-        originality: true,
-        summary: true,
-        strengths: true,
-        improvements: true,
+        relevance: true,
+        content: true,
         createdAt: true,
         user: {
           select: {
@@ -125,28 +130,30 @@ export async function GET(
           }
         }
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
+      take: 200
     })
 
-    // Calculate rating distribution
+    // Calculate rating distribution (overall star rating)
     const ratingBuckets = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 }
     peerReviews.forEach((review: PeerReviewItem) => {
-      const avg = (review.clarity + review.accuracy + review.depth + review.originality) / 4
-      const bucket = Math.round(avg) as 1 | 2 | 3 | 4 | 5
+      if (review.rating == null) return
+      const bucket = Math.round(review.rating) as 1 | 2 | 3 | 4 | 5
       if (ratingBuckets[bucket] !== undefined) {
         ratingBuckets[bucket]++
       }
     })
 
-    // Calculate average ratings
+    // Average of each rating, over the reviews that gave one
+    const average = (pick: (r: PeerReviewItem) => number | null) => {
+      const values = peerReviews.map(pick).filter((v): v is number => typeof v === 'number')
+      return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null
+    }
     const avgRatings = peerReviews.length > 0 ? {
-      clarity: peerReviews.reduce((sum: number, r: PeerReviewItem) => sum + r.clarity, 0) / peerReviews.length,
-      accuracy: peerReviews.reduce((sum: number, r: PeerReviewItem) => sum + r.accuracy, 0) / peerReviews.length,
-      depth: peerReviews.reduce((sum: number, r: PeerReviewItem) => sum + r.depth, 0) / peerReviews.length,
-      originality: peerReviews.reduce((sum: number, r: PeerReviewItem) => sum + r.originality, 0) / peerReviews.length,
-      overall: peerReviews.reduce((sum: number, r: PeerReviewItem) =>
-        sum + (r.clarity + r.accuracy + r.depth + r.originality) / 4, 0
-      ) / peerReviews.length
+      clarity: average((r) => r.clarity),
+      accuracy: average((r) => r.accuracy),
+      relevance: average((r) => r.relevance),
+      overall: average((r) => r.rating)
     } : null
 
     // Get engagement over time
@@ -251,7 +258,7 @@ export async function GET(
         engagementTrend,
         recentReviews: peerReviews.slice(0, 5).map((review: PeerReviewItem) => ({
           ...review,
-          avgRating: (review.clarity + review.accuracy + review.depth + review.originality) / 4
+          avgRating: review.rating
         })),
         recentComments: comments,
         period

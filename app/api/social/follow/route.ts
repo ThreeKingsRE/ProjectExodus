@@ -13,7 +13,8 @@ export async function POST(request: Request) {
   }
   const key = { postId_userId: { postId, userId: session.user.id } }
   const existing = await prisma.discussionFollow.findUnique({ where: key, select: { id: true } })
-  if (existing) await prisma.discussionFollow.delete({ where: key })
-  else await prisma.discussionFollow.create({ data: { postId, userId: session.user.id } })
+  // deleteMany / skipDuplicates: a parallel second tap that got there first is not an error
+  if (existing) await prisma.discussionFollow.deleteMany({ where: { postId, userId: session.user.id } })
+  else await prisma.discussionFollow.createMany({ data: [{ postId, userId: session.user.id }], skipDuplicates: true })
   return NextResponse.json({ success: true, following: !existing })
 }

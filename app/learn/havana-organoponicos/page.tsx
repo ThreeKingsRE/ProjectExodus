@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Card, CardContent } from '@/components/ui/Card'
 import { Citation } from '@/components/learn/Citation'
 import { BackButton } from '@/components/navigation/BackButton'
@@ -15,6 +16,8 @@ import {
   CheckCircle
 } from 'lucide-react'
 import Link from 'next/link'
+
+export const metadata: Metadata = { title: 'Urban Agriculture: Organopónicos | Project Exodus' }
 
 export default function HavanaOrganoponicosPage() {
   return (

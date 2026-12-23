@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
+import { hasPreviousPage } from '@/lib/navigation/inAppHistory'
 import {
   FileText,
   Link2,
@@ -307,7 +308,7 @@ export function ResearchForm({
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
           <button
             type="button"
-            onClick={() => router.back()}
+            onClick={() => { if (hasPreviousPage()) router.back(); else router.push('/initiatives') }}
             className="px-4 py-2 text-sm border border-[var(--border)] rounded-lg hover:bg-[var(--muted)] transition-colors"
           >
             Cancel

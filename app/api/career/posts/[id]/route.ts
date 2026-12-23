@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/db/prisma'
-import { MAX_PINNED, parsePostInput } from '@/lib/career/career'
+import { MAX_PINNED, mergePostEdit, parsePostInput } from '@/lib/career/career'
 import { careerChanged, getOrCreateProfile, ownerPost, postInclude, setPeople, toDbPost } from '@/lib/career/server'
 
 type Ctx = { params: Promise<{ id: string }> }
@@ -26,19 +26,38 @@ export async function PATCH(request: NextRequest, { params }: Ctx) {
   const o = await own(id)
   if (o.error) return o.error
   const body = await request.json().catch(() => null)
-  const pinOnly = body && typeof body === 'object' && Object.keys(body).length === 1 && typeof body.pinned === 'boolean'
-  const pinning = pinOnly ? body.pinned : parsePostInput(body).ok && body.pinned === true
-  if (pinning && !o.post.pinned && (await tooManyPins(o.user.id, o.post.businessId))) {
-    return NextResponse.json({ success: false, error: `You can pin up to ${MAX_PINNED} posts. Unpin one first.` }, { status: 400 })
-  }
+  if (!body || typeof body !== 'object') return NextResponse.json({ success: false, error: 'Nothing to change.' }, { status: 400 })
+  const pinOnly = Object.keys(body).length === 1 && typeof body.pinned === 'boolean'
   if (pinOnly) {
+    if (body.pinned && !o.post.pinned && (await tooManyPins(o.user.id, o.post.businessId))) {
+      return NextResponse.json({ success: false, error: `You can pin up to ${MAX_PINNED} posts. Unpin one first.` }, { status: 400 })
+    }
     await prisma.careerPost.update({ where: { id }, data: { pinned: body.pinned } })
   } else {
-    const parsed = parsePostInput(body)
+    // Fields the request leaves out keep their saved values (PATCH, not replace)
+    const saved = await prisma.careerPost.findUnique({
+      where: { id },
+      select: { title: true, story: true, trades: true, role: true, startedOn: true, endedOn: true, place: true, materials: true, photos: true, visibility: true, pinned: true, people: { select: { userId: true } } },
+    })
+    if (!saved) return NextResponse.json({ success: false, error: 'Post not found.' }, { status: 404 })
+    const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null)
+    const merged = mergePostEdit({
+      ...saved,
+      startedOn: day(saved.startedOn),
+      endedOn: day(saved.endedOn),
+      people: saved.people.map((p: { userId: string }) => p.userId),
+    }, body)
+    const parsed = parsePostInput(merged)
     if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 })
+    if (parsed.data.pinned && !o.post.pinned && (await tooManyPins(o.user.id, o.post.businessId))) {
+      return NextResponse.json({ success: false, error: `You can pin up to ${MAX_PINNED} posts. Unpin one first.` }, { status: 400 })
+    }
     await prisma.careerPost.update({ where: { id }, data: toDbPost(parsed.data) })
-    const handle = o.post.business?.handle ?? (await getOrCreateProfile(o.user.id, o.user.name)).handle
-    await setPeople(id, o.user, parsed.data.people, `/career/${handle}`)
+    // Tagged crewmates change only when the request says who they are
+    if (Object.prototype.hasOwnProperty.call(body, 'people')) {
+      const handle = o.post.business?.handle ?? (await getOrCreateProfile(o.user.id, o.user.name)).handle
+      await setPeople(id, o.user, parsed.data.people, `/career/${handle}`)
+    }
   }
   careerChanged()
   const post = await prisma.careerPost.findUnique({ where: { id }, include: postInclude() })

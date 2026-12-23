@@ -1,5 +1,7 @@
+import type { Metadata } from 'next'
 import { BackButton } from '@/components/navigation/BackButton'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { Button } from '@/components/ui/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import {
@@ -26,6 +28,8 @@ import {
   FileText,
   BookOpen
 } from 'lucide-react'
+
+export const metadata: Metadata = { title: 'Global Green Building Standards | Project Exodus' }
 
 export default function BuildingCertificationsPage() {
   const certifications = [
@@ -206,12 +210,12 @@ export default function BuildingCertificationsPage() {
             <BackButton label="Back to Learn" fallbackUrl="/learn" />
           </div>
           <div className="max-w-5xl mx-auto">
-            <Link href="/learn">
+            <BackLink href="/learn">
               <Button variant="ghost" className="mb-6 font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO LEARN
+                BACK
               </Button>
-            </Link>
+            </BackLink>
 
             <div className="text-center space-y-6">
               <div className="inline-block px-6 py-3 rounded-full bg-theme-primary text-[var(--primary-foreground)] font-black text-sm uppercase mb-4">

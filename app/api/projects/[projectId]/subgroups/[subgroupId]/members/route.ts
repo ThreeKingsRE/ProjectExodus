@@ -119,7 +119,6 @@ export async function POST(
       where: {
         subgroupId,
         userId: session.user.id,
-        isLeader: true,
       },
     })
 
@@ -185,7 +184,6 @@ export async function POST(
         data: {
           subgroupId,
           userId,
-          isLeader: true,
         },
       })
 
@@ -237,7 +235,6 @@ export async function DELETE(
         where: {
           subgroupId,
           userId: session.user.id,
-          isLeader: true,
         },
       })
 

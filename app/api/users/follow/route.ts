@@ -14,7 +14,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { userId } = await request.json()
+    const body = await request.json().catch(() => null)
+    const userId = typeof body?.userId === 'string' ? body.userId : null
 
     if (!userId) {
       return NextResponse.json(
@@ -30,28 +31,13 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Check if already following
-    const existing = await prisma.userFollow.findUnique({
-      where: {
-        followerId_followingId: {
-          followerId: session.user.id,
-          followingId: userId,
-        },
-      },
-    })
-
-    if (existing) {
-      return NextResponse.json(
-        { success: false, error: 'Already following this user' },
-        { status: 400 }
-      )
-    }
-
-    await prisma.userFollow.create({
-      data: {
+    // One idempotent write: following someone you already follow (or a double tap) is a success
+    await prisma.userFollow.createMany({
+      data: [{
         followerId: session.user.id,
         followingId: userId,
-      },
+      }],
+      skipDuplicates: true,
     })
 
     return NextResponse.json({
@@ -84,12 +70,11 @@ export async function DELETE(request: NextRequest) {
       )
     }
 
-    await prisma.userFollow.delete({
+    // deleteMany: unfollowing twice (or a double tap) is a success, not a 404
+    await prisma.userFollow.deleteMany({
       where: {
-        followerId_followingId: {
-          followerId: session.user.id,
-          followingId: userId,
-        },
+        followerId: session.user.id,
+        followingId: userId,
       },
     })
 

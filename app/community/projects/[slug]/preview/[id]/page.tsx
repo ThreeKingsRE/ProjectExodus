@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 import { notFound } from 'next/navigation'
 import { initiativeThemeProps } from '@/lib/projects/initiative-theme'
 import { Download, Eye, Lock } from 'lucide-react'
@@ -55,7 +56,7 @@ export default async function FilePreviewPage({ params, searchParams }: Props) {
   return <main className="initiative-scope min-h-screen bg-[var(--background)] text-[var(--foreground)]" {...initiativeThemeProps(slug)}>
     <section className="border-b border-[var(--border)] bg-[var(--card)] px-4 py-4 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-6xl">
-        <Link href={`${back}#files`} className="text-sm font-semibold">← {project.name}</Link>
+        <BackLink href={`/initiatives/${encodeURIComponent(slug)}#files`} className="text-sm font-semibold">← Back</BackLink>
         <p className="mt-3 flex items-center gap-2 text-[10px] sm:text-xs font-bold uppercase tracking-wider"><Eye size={15} /> Preview · {item.group}</p>
         <h1 className="mt-2 text-2xl leading-tight font-black break-words sm:text-4xl">{item.title}</h1>
         {item.summary && <p className="mt-2 max-w-4xl text-sm leading-6 sm:text-base sm:leading-7 text-[var(--muted-foreground)]">{item.summary}</p>}

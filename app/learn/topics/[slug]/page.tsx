@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTopic, CoreTopic } from '@/data/modules'
 import { LearningLevel, LEARNING_LEVELS } from '@/types/learning'
@@ -7,6 +8,12 @@ import { toTopicSummary } from '@/lib/learning/topicVolumes'
 interface PageProps {
   params: Promise<{ slug: string }>
   searchParams: Promise<{ level?: string }>
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params
+  const topic = getTopic(slug as CoreTopic)
+  return { title: `${topic?.title ?? 'Topic'} | Project Exodus` }
 }
 
 export default async function TopicPage({ params, searchParams }: PageProps) {

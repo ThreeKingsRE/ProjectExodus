@@ -144,25 +144,29 @@ export async function POST(
       },
     })
 
-    // Award contribution points to the team
+    // Award contribution points to the team. The discussion is already saved, so a failure
+    // here is logged and the request still succeeds (a retry would post a duplicate).
     if (membership && team) {
-      await prisma.projectContribution.create({
-        data: {
-          projectId,
-          userId: session.user.id,
-          type: 'DISCUSSION',
-          description: `Started discussion: ${title.substring(0, 50)}`,
-          points: 5,
-          referenceId: discussion.id,
-        },
-      })
+      try {
+        await prisma.projectContribution.create({
+          data: {
+            projectId,
+            userId: session.user.id,
+            type: 'DISCUSSION_STARTED',
+            points: 5,
+            referenceId: discussion.id,
+          },
+        })
 
-      await prisma.projectMember.update({
-        where: { id: membership.id },
-        data: {
-          contributionScore: { increment: 5 },
-        },
-      })
+        await prisma.projectMember.update({
+          where: { id: membership.id },
+          data: {
+            contributionScore: { increment: 5 },
+          },
+        })
+      } catch (contributionError) {
+        console.error('Could not record the discussion contribution:', contributionError)
+      }
     }
 
     return NextResponse.json({

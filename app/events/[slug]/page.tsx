@@ -23,6 +23,7 @@ import {
   Loader2,
 } from 'lucide-react'
 import Link from 'next/link'
+import { BackLink } from '@/components/navigation/BackLink'
 
 interface Event {
   id: string
@@ -179,12 +180,12 @@ export default function EventPage({ params }: { params: Promise<{ slug: string }
             <p className="text-lg font-semibold mb-8 text-theme-muted">
               This event doesn't exist or has been removed.
             </p>
-            <Link href="/events">
+            <BackLink href="/events">
               <Button className="font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO EVENTS
+                BACK
               </Button>
-            </Link>
+            </BackLink>
           </CardContent>
         </Card>
       </div>
@@ -206,12 +207,12 @@ export default function EventPage({ params }: { params: Promise<{ slug: string }
             <BackButton label="Back to Events" fallbackUrl="/events" />
           </div>
           <div className="max-w-6xl mx-auto">
-            <Link href="/events">
+            <BackLink href="/events">
               <Button variant="ghost" className="mb-6 font-bold">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                BACK TO EVENTS
+                BACK
               </Button>
-            </Link>
+            </BackLink>
 
             <div className="flex flex-col lg:flex-row gap-8">
               {/* Event Info */}

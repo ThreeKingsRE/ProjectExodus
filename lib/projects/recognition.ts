@@ -1,5 +1,15 @@
 import { prisma } from '@/lib/db'
-import { createProjectNotification } from './notifications'
+
+// In-app notice for a new badge. Never lets a notification failure undo the award.
+async function notifyBadge(projectId: string, userId: string, title: string, content: string) {
+  try {
+    await prisma.projectNotification.create({
+      data: { projectId, userId, type: 'BADGE_EARNED', title, content },
+    })
+  } catch (error) {
+    console.error('Could not create the badge notification:', error)
+  }
+}
 
 // Badge types from Prisma schema
 export type RecognitionBadge =
@@ -22,6 +32,7 @@ interface BadgeCriteria {
 }
 
 interface MemberStats {
+  memberId: string
   contributionScore: number
   discussionCount: number
   researchCount: number
@@ -149,6 +160,7 @@ async function getMemberStats(
       projectId_userId: { projectId, userId },
     },
     select: {
+      id: true,
       contributionScore: true,
       joinedAt: true,
     },
@@ -168,11 +180,11 @@ async function getMemberStats(
   const contribMap = new Map<string, number>(contributions.map((c: { type: string; _count: { type: number } }) => [c.type, c._count.type]))
 
   // Get learning progress
-  const learningCompleted = await prisma.projectLearningProgress.count({
+  const learningCompleted = await prisma.projectModuleProgress.count({
     where: {
       userId,
       module: { projectId },
-      completedAt: { not: null },
+      status: 'COMPLETED',
     },
   })
 
@@ -197,10 +209,11 @@ async function getMemberStats(
   )
 
   return {
+    memberId: member.id,
     contributionScore: member.contributionScore || 0,
-    discussionCount: (contribMap.get('DISCUSSION') || 0) + (contribMap.get('REPLY') || 0),
-    researchCount: contribMap.get('RESEARCH') || 0,
-    commentCount: contribMap.get('COMMENT') || 0,
+    discussionCount: (contribMap.get('DISCUSSION_STARTED') || 0) + (contribMap.get('DISCUSSION_REPLY') || 0),
+    researchCount: contribMap.get('RESEARCH_POSTED') || 0,
+    commentCount: (contribMap.get('RESEARCH_COMMENT') || 0) + (contribMap.get('SECTION_COMMENTED') || 0),
     daysSinceJoin,
     learningModulesCompleted: learningCompleted,
     totalMembers: allMembers.length,
@@ -220,7 +233,7 @@ export async function checkAndAwardBadges(
 
     // Get existing badges
     const existingBadges = await prisma.projectMemberRecognition.findMany({
-      where: { projectId, userId },
+      where: { memberId: stats.memberId },
       select: { badge: true },
     })
 
@@ -236,27 +249,16 @@ export async function checkAndAwardBadges(
       const eligible = await criteria.check(stats, projectId, userId)
 
       if (eligible) {
-        // Award the badge
-        await prisma.projectMemberRecognition.create({
-          data: {
-            projectId,
-            userId,
-            badge: criteria.badge,
-            awardedReason: criteria.description,
-          },
+        // Award the badge (skipDuplicates: a parallel check that got there first is fine)
+        const created = await prisma.projectMemberRecognition.createMany({
+          data: [{ memberId: stats.memberId, badge: criteria.badge }],
+          skipDuplicates: true,
         })
+        if (created.count === 0) continue
 
         newBadges.push(criteria.badge)
 
-        // Send notification
-        await createProjectNotification({
-          projectId,
-          userId,
-          type: 'BADGE_EARNED',
-          title: `Badge Earned: ${criteria.name}`,
-          message: criteria.description,
-          metadata: { badge: criteria.badge },
-        })
+        await notifyBadge(projectId, userId, `Badge Earned: ${criteria.name}`, criteria.description)
       }
     }
 
@@ -277,35 +279,27 @@ export async function awardBadge(
   reason?: string
 ): Promise<boolean> {
   try {
-    // Check if already has badge
-    const existing = await prisma.projectMemberRecognition.findFirst({
-      where: { projectId, userId, badge },
+    const member = await prisma.projectMember.findUnique({
+      where: { projectId_userId: { projectId, userId } },
+      select: { id: true },
     })
-
-    if (existing) {
-      return false // Already has badge
-    }
+    if (!member) return false
 
     const criteria = BADGE_CRITERIA.find((c: { badge: string }) => c.badge === badge)
 
-    await prisma.projectMemberRecognition.create({
-      data: {
-        projectId,
-        userId,
-        badge,
-        awardedReason: reason || criteria?.description || 'Awarded by admin',
-      },
+    // skipDuplicates: already having the badge is a plain false, not an error
+    const created = await prisma.projectMemberRecognition.createMany({
+      data: [{ memberId: member.id, badge }],
+      skipDuplicates: true,
     })
+    if (created.count === 0) return false
 
-    // Send notification
-    await createProjectNotification({
+    await notifyBadge(
       projectId,
       userId,
-      type: 'BADGE_EARNED',
-      title: `Badge Earned: ${criteria?.name || badge}`,
-      message: reason || criteria?.description || 'You\'ve been awarded a new badge!',
-      metadata: { badge },
-    })
+      `Badge Earned: ${criteria?.name || badge}`,
+      reason || criteria?.description || 'You\'ve been awarded a new badge!'
+    )
 
     return true
   } catch (error) {
@@ -319,7 +313,7 @@ export async function awardBadge(
  */
 export async function getMemberBadges(projectId: string, userId: string) {
   const badges = await prisma.projectMemberRecognition.findMany({
-    where: { projectId, userId },
+    where: { member: { projectId, userId } },
     orderBy: { earnedAt: 'desc' },
   })
 
@@ -328,7 +322,7 @@ export async function getMemberBadges(projectId: string, userId: string) {
     return {
       ...b,
       name: criteria?.name || b.badge,
-      description: criteria?.description || b.awardedReason,
+      description: criteria?.description || '',
     }
   })
 }
@@ -349,7 +343,6 @@ export async function getProjectLeaderboard(
         select: {
           id: true,
           name: true,
-          username: true,
           image: true,
         },
       },

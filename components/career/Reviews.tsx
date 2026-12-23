@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { QrCode, Star, X } from 'lucide-react'
 import { averageStars, type ReviewView } from '@/lib/career/review-shared'
 import { CgLayer } from './CgLayer'
+import { copyByHand, copyText, isShareCancel } from '@/lib/clipboard'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 
@@ -66,10 +67,11 @@ export function ReviewQrButton({ postId, title, className = 'cg-btn cg-btn-sm' }
   // for a customer who isn't there: the phone's share sheet (text, email), or copy
   const send = async () => {
     if (!url) return
-    try {
-      if (navigator.share) await navigator.share({ title: 'Leave a review', url })
-      else { await navigator.clipboard.writeText(url); setSent(true) }
-    } catch { /* closed the share sheet */ }
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Leave a review', url }); return } catch (error) { if (isShareCancel(error)) return }
+    }
+    if (await copyText(url)) setSent(true)
+    else copyByHand(url)
   }
   return (
     <>

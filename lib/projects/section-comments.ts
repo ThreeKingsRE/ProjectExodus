@@ -39,3 +39,23 @@ export function replyTargetError(parent: { projectId: string; sectionKey: string
 
 /** A short quote for notifications and emails. */
 export const excerpt = (body: string, max = 140): string => { const t = body.replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max - 1) + '…' : t }
+
+/** How long the same text in the same place counts as a double submit rather than a new comment. */
+export const DUPLICATE_WINDOW_MS = 60_000
+
+/**
+ * The comment a new submission duplicates, if any: same section, same reply target and same text,
+ * posted by the same person within DUPLICATE_WINDOW_MS. `recent` is that person's recent comments.
+ */
+export function findDuplicateComment<T extends { sectionKey: string; parentId: string | null; body: string; createdAt: Date }>(
+  recent: T[],
+  input: { sectionKey: string; parentId: string | null; body: string },
+  now: number = Date.now(),
+): T | null {
+  return recent.find(c =>
+    c.sectionKey === input.sectionKey &&
+    (c.parentId ?? null) === (input.parentId ?? null) &&
+    c.body === input.body &&
+    now - new Date(c.createdAt).getTime() <= DUPLICATE_WINDOW_MS,
+  ) ?? null
+}
