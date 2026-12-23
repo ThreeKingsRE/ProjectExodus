@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { SHOP_PAGES_LIVE } from '@/lib/features'
 import { prisma } from '@/lib/db/prisma'
 import { rateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { publicPostsWhere, publicProjectWhere } from '@/lib/projects/public-filter'
 
 const SEARCH_RATE_LIMIT = {
   id: 'search',
@@ -46,6 +47,10 @@ export async function GET(request: NextRequest) {
     // Build all search promises based on requested type
     // Products stay out of results while the product pages are switched off (lib/features.ts)
     const shouldSearch = (t: SearchType) => (type === 'all' || type === t) && (t !== 'products' || SHOP_PAGES_LIVE)
+    // Initiatives anyone may see: public and not hidden by their owner (one small cached read)
+    const [publicProject, publicPosts] = shouldSearch('projects') || shouldSearch('discussions')
+      ? await Promise.all([publicProjectWhere(), publicPostsWhere()])
+      : [{ visibility: 'PUBLIC' as const }, { visibility: 'PUBLIC' as const }]
 
     // Articles (published only)
     const articlesPromise = shouldSearch('articles')
@@ -152,7 +157,7 @@ export async function GET(request: NextRequest) {
       ? Promise.all([
           prisma.project.findMany({
             where: {
-              visibility: 'PUBLIC',
+              ...publicProject,
               status: { in: ['ACTIVE', 'COMPLETED'] },
               OR: [
                 { name: searchFilter },
@@ -185,7 +190,7 @@ export async function GET(request: NextRequest) {
           }),
           prisma.project.count({
             where: {
-              visibility: 'PUBLIC',
+              ...publicProject,
               status: { in: ['ACTIVE', 'COMPLETED'] },
               OR: [
                 { name: searchFilter },
@@ -236,8 +241,7 @@ export async function GET(request: NextRequest) {
       ? Promise.all([
           prisma.socialPost.findMany({
             where: {
-              visibility: 'PUBLIC',
-              OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }],
+              ...publicPosts,
               content: searchFilter,
             },
             select: {
@@ -265,8 +269,7 @@ export async function GET(request: NextRequest) {
           }),
           prisma.socialPost.count({
             where: {
-              visibility: 'PUBLIC',
-              OR: [{ projectId: null }, { project: { visibility: 'PUBLIC' } }],
+              ...publicPosts,
               content: searchFilter,
             },
           }),

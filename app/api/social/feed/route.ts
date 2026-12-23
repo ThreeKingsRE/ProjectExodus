@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { PUBLIC_POSTS_WHERE } from '@/lib/social/postAccess'
+import { publicPostsWhere } from '@/lib/projects/public-filter'
 import { auth } from '@/auth'
 import { shapeMeeting } from '@/lib/discussions/meetings'
 import { prisma } from '@/lib/db'
@@ -20,7 +20,9 @@ export async function GET(request: Request) {
 
     // Get posts from followed users + public posts
     // Public posts, and public updates from public initiatives
-    let whereClause: any = { ...PUBLIC_POSTS_WHERE }
+    // (and not from initiatives their owner hid from the public)
+    const publicPosts = await publicPostsWhere()
+    let whereClause: any = { ...publicPosts }
 
     if (session?.user?.id) {
       // Get user's following list
@@ -42,7 +44,7 @@ export async function GET(request: Request) {
       // Include posts from followed users or public posts
       whereClause = {
         OR: [
-          { ...PUBLIC_POSTS_WHERE },
+          { ...publicPosts },
           {
             AND: [
               { userId: { in: followingIds } },
