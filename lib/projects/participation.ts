@@ -10,12 +10,16 @@ export async function participate(db: Database, userId: string, projectId: strin
   return db.$transaction(async tx => {
     const project = await tx.project.findUnique({
       where: { id: projectId },
-      select: { id: true, visibility: true, creatorId: true },
+      select: { id: true, visibility: true, creatorId: true, layoutConfig: true },
     })
     if (!project) throw new ParticipationError('Initiative not found.', 404)
     const key = { projectId_userId: { projectId, userId } }
     const existing = await tx.projectMember.findUnique({ where: key })
     if (!existing && project.visibility !== 'PUBLIC') throw new ParticipationError('This initiative requires an invitation.', 403)
+    // A public initiative its owner hid from the public is invitation-only for newcomers too.
+    // Existing members and the owner keep their place.
+    const hidden = (project.layoutConfig as Record<string, unknown> | null)?.hideFromPublic === true
+    if (!existing && hidden && project.creatorId !== userId) throw new ParticipationError('This initiative requires an invitation.', 403)
     // Anyone can follow. Collaborators are only added by an owner's invitation
     // or an approved request, so a click never grants collaborator access.
     // An upsert prevents duplicate followers and never overwrites an existing role.
