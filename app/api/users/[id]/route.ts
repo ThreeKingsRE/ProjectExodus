@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { auth } from '@/auth'
+import { isPublicProject } from '@/lib/projects/public-view'
 
 // Whitelist of fields that can be updated
 const ALLOWED_UPDATE_FIELDS = [
@@ -258,7 +259,11 @@ export async function GET(
                 id: true,
                 name: true,
                 description: true,
-                status: true
+                status: true,
+                // Read only to decide who may see it; removed before the reply
+                visibility: true,
+                layoutConfig: true,
+                creatorId: true
               }
             }
           }
@@ -302,12 +307,51 @@ export async function GET(
       )
     }
 
-    // Filter email/phone based on privacy settings
     const isOwnProfile = session?.user?.id === user.id
+    const viewerId = session?.user?.id ?? null
+    const privacy = (user.privacySettings && typeof user.privacySettings === 'object' ? user.privacySettings : {}) as {
+      visibility?: string
+      sections?: Record<string, boolean | undefined>
+    }
+    // The same privacy rules as the profile page (lib/profile/loadProfile.ts): a private profile is the owner's alone
+    if (privacy.visibility === 'private' && !isOwnProfile) {
+      return NextResponse.json(
+        { success: false, error: 'User not found' },
+        { status: 404 }
+      )
+    }
+    const hidden = (section: string) => !isOwnProfile && privacy.sections?.[section] === false
+
+    // Initiatives: only the ones the viewer may see (public and not hidden, or one they belong to)
+    type Membership = (typeof user.projectMemberships)[number]
+    let memberships: Membership[] = user.projectMemberships
+    if (!isOwnProfile) {
+      const mine = viewerId && memberships.length
+        ? await prisma.projectMember.findMany({
+            where: { userId: viewerId, projectId: { in: memberships.map((m: Membership) => m.projectId) } },
+            select: { projectId: true },
+          })
+        : []
+      const viewerIn = new Set(mine.map((m: { projectId: string }) => m.projectId))
+      memberships = hidden('projects') ? [] : memberships.filter((m: Membership) =>
+        isPublicProject(m.project) || viewerIn.has(m.projectId) || (!!viewerId && m.project.creatorId === viewerId))
+    }
+    const projectMemberships = memberships.map((m: Membership) => {
+      const { visibility: _v, layoutConfig: _l, creatorId: _c, ...project } = m.project
+      return { ...m, project }
+    })
+
+    // Filter email/phone based on privacy settings
     const filteredUser = {
       ...user,
       email: (user.showEmail || isOwnProfile) ? user.email : undefined,
       phone: (user.showPhone || isOwnProfile) ? user.phone : undefined,
+      experience: hidden('experience') ? (Array.isArray(user.experience) ? [] : null) : user.experience,
+      education: hidden('education') ? (Array.isArray(user.education) ? [] : null) : user.education,
+      expertise: hidden('skills') ? [] : user.expertise,
+      userBadges: hidden('badges') ? [] : user.userBadges,
+      projectMemberships,
+      _count: { ...user._count, projectMemberships: isOwnProfile ? user._count.projectMemberships : projectMemberships.length },
       // Remove privacy flags from response
       showEmail: undefined,
       showPhone: undefined,
