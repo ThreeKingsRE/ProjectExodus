@@ -36,6 +36,25 @@ gate `LessonPlayer`.)
 - **Same-origin checks** on every change; lesson HTML stripped of links, scripts, frames and handlers.
 - **No ads, no outside analytics** on the kids pages.
 
+## Accessibility (Stef, Dec 24: "a lot of accessibility features" for every kind of disability)
+
+Goal: WCAG 2.2 AA everywhere on the kids site, plus more where kids need it. `/kids/accessibility` explains it to families.
+
+- **Helpers** button in every kids header (`components/kids/a11y/KidsHelpers.tsx`, `lib/kids/a11y.ts`), kept on the device: text size up to 200% (rem-based, still reflows on phones), easy-read letters, more spacing (WCAG 1.4.12), high contrast (black, white, yellow), Calm mode (no motion or decorations), Bigger buttons (64 px), Tap to hear (tap any words to hear them), a reading strip, and read-aloud speed. Device settings for reduced motion and more contrast are followed by default.
+- **Blind and low vision:** skip link, landmarks, labelled controls, decorative emoji hidden from screen readers, alt text on every book picture, announcements for stars and page turns, strong focus outlines, keyboard arrows in the book reader.
+- **Deaf and hard of hearing:** no sound-only content. Read-aloud always has the words on screen, lit up word by word in books. Future recorded readings must keep the page text as their transcript (`BookPage.audio`).
+- **Learning differences:** one page at a time, the same controls in the same places, picture helpers beside words, adjustable pace, no time limits.
+- **Beyond AA:** 48 px targets (AA asks 24 px), Tap to hear, reading strip, Calm mode.
+- Still to check before launch: an automated scan (axe) and a real test with VoiceOver on an iPad and TalkBack on an Android phone; contrast of each day/night theme color on the kids cards.
+
+## Why adults can't pose as kids
+
+Kids can read everything without an account. A kid account exists only when a grown-up with a verified email confirms parental consent and creates it, so nobody can sign up as a kid. Kid accounts can't message, post, follow or be found, and grown-up accounts can't sign in on the kids site. An adult who got a kid's family code and PIN would still find no one to contact.
+
+## Mascot
+
+Placeholder only (`components/kids/Mascot.tsx`, a sprout). Stef is asking an artist friend to design it.
+
 ## Domain: nothing to buy
 
 kids.projxodus.com is a subdomain of projxodus.com, which is already owned. projxodus.com's DNS is at

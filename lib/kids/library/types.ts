@@ -28,10 +28,17 @@ export interface ImageArt {
 export type BookArt = SceneArt | ImageArt
 
 export interface BookPage {
+  /** The words on the page. They are also the transcript of any recorded reading. */
   text: string
   /** What the picture shows, for screen readers and for "pictures off" (data saver) */
   alt: string
   art?: BookArt
+  /**
+   * Optional recorded reading of this page by its author or a volunteer (later). Deaf and hard of
+   * hearing kids always have the same words on screen; with timings, the reader lights up each
+   * word as it is spoken, like the device voice does.
+   */
+  audio?: { src: string; wordStartsMs?: number[] }
 }
 
 export interface BookCredit {

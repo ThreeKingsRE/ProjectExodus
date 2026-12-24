@@ -9,6 +9,8 @@ import { forgetKidPlan, useKidPlan } from './KidPlan'
 import { addGuestStar, guestStars } from './useKid'
 import { KidsQuiz } from './KidsQuiz'
 import { Celebrate } from './Celebrate'
+import { E } from './a11y/E'
+import { announce, kidsSpeak } from '@/lib/kids/a11y'
 
 interface Props {
   band: BandSlug
@@ -56,6 +58,7 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
 
   async function earn(lessonId: string) {
     setParty(p => p + 1)
+    announce(lessonId === 'quiz' ? 'You won the trophy!' : 'You earned a star!')
     if (done.has(lessonId)) return
     setSavedNow(s => [...s, lessonId])
     if (me?.signedIn) {
@@ -72,11 +75,7 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
     if (speaking) { synth.cancel(); setSpeaking(false); return }
     const text = body.current?.innerText || ''
     if (!text) return
-    const u = new SpeechSynthesisUtterance(`${lesson.title}. ${text}`)
-    u.rate = band === 'sprouts' ? 0.9 : 1
-    u.onend = () => setSpeaking(false)
-    synth.cancel()
-    synth.speak(u)
+    kidsSpeak(`${lesson.title}. ${text}`, { onEnd: () => setSpeaking(false) })
     setSpeaking(true)
   }
 
@@ -98,15 +97,15 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
       {/* Page dots: a trail of stepping stones */}
       <nav aria-label="Pages" className="mt-6 flex flex-wrap justify-center gap-2">
         {lessons.map((l, i) => (
-          <button key={l.id} type="button" onClick={() => go(i)} aria-label={`Page ${i + 1}: ${l.title}`} aria-current={page === i ? 'step' : undefined}
+          <button key={l.id} type="button" onClick={() => go(i)} aria-label={`Page ${i + 1}: ${l.title}${done.has(l.id) ? ', star earned' : ''}`} aria-current={page === i ? 'step' : undefined}
             className={`h-12 w-12 rounded-full border-4 text-lg font-black transition-transform hover:scale-110 ${page === i ? 'kids-tone-ring bg-[var(--card)] scale-110' : 'border-[var(--border)] bg-[var(--muted)]'}`}>
-            {done.has(l.id) ? '⭐' : i + 1}
+            <span aria-hidden="true">{done.has(l.id) ? '⭐' : i + 1}</span>
           </button>
         ))}
         {quiz.length > 0 && (
           <button type="button" onClick={() => go(lessons.length)} aria-label="Quiz" aria-current={onQuiz ? 'step' : undefined}
             className={`h-12 rounded-full border-4 px-4 text-lg font-black ${onQuiz ? 'kids-tone-ring bg-[var(--card)]' : 'border-[var(--border)] bg-[var(--muted)]'}`}>
-            {done.has('quiz') ? '🏆' : '❓'} Quiz
+            <span aria-hidden="true">{done.has('quiz') ? '🏆' : '❓'} </span>Quiz
           </button>
         )}
       </nav>
@@ -115,22 +114,22 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
         <article className="kids-card kids-lesson mt-6 p-5 sm:p-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-2xl font-black text-[var(--foreground)]">{lesson.title}</h2>
-            <button type="button" onClick={readAloud} className="kids-big-btn kids-quiet text-base">
-              {speaking ? '⏹️ Stop reading' : '🔊 Read to me'}
+            <button type="button" onClick={readAloud} aria-pressed={speaking} className="kids-big-btn kids-quiet text-base">
+              {speaking ? <><E>⏹️</E>Stop reading</> : <><E>🔊</E>Read to me</>}
             </button>
           </div>
           <div ref={body} dangerouslySetInnerHTML={{ __html: lesson.html }} />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {page > 0 && <button type="button" onClick={() => go(page - 1)} className="kids-big-btn kids-quiet">⬅️ Last page</button>}
+            {page > 0 && <button type="button" onClick={() => go(page - 1)} className="kids-big-btn kids-quiet"><E>⬅️</E>Last page</button>}
             <button type="button" onClick={() => earn(lesson.id)} className="kids-big-btn">
-              {done.has(lesson.id) ? '⭐ Got my star!' : '⭐ I finished this page!'}
+              <E>⭐</E>{done.has(lesson.id) ? 'Got my star!' : 'I finished this page!'}
             </button>
             {page < lessons.length - 1 || quiz.length > 0 ? (
               <button type="button" onClick={() => go(page + 1)} className="kids-big-btn kids-quiet">
-                {page < lessons.length - 1 ? 'Next page ➡️' : 'Quiz time ➡️'}
+                {page < lessons.length - 1 ? 'Next page' : 'Quiz time'}<span aria-hidden="true"> ➡️</span>
               </button>
             ) : (
-              <Link href={`/kids/learn/${band}/${topic}`} className="kids-big-btn kids-quiet">🗺️ Back to the map</Link>
+              <Link href={`/kids/learn/${band}/${topic}`} className="kids-big-btn kids-quiet"><E>🗺️</E>Back to the map</Link>
             )}
           </div>
           {me && !me.signedIn && (

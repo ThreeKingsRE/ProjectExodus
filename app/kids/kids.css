@@ -123,3 +123,75 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 .kids-book-contrast .kids-card { background: #000; border-color: #fff; box-shadow: none; }
 .kids-book-contrast .kids-book-text, .kids-book-contrast .kids-card * { color: #fff; }
 .kids-book-contrast .kids-book-lit { background: #fde047; color: #000; }
+
+/* ---------- Accessibility (Helpers panel, lib/kids/a11y.ts) ---------- */
+
+/* Skip link: first thing a keyboard or switch user reaches */
+.kids-skip {
+  position: absolute; left: 0.75rem; top: -4rem; z-index: 100;
+  background: var(--primary); color: var(--primary-foreground, #fff);
+  padding: 0.75rem 1.25rem; border-radius: 9999px; font-weight: 900;
+}
+.kids-skip:focus { top: 0.75rem; }
+
+/* Strong, always-visible focus for keyboards and switch controls */
+.kids-site :focus-visible {
+  outline: 4px solid #1d4ed8 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #fde047 !important;
+  border-radius: 0.75rem;
+}
+
+/* Text size: everything on the kids site is sized in rem, so it grows and still reflows on a phone */
+html[data-kx-size="125"] { font-size: 125%; }
+html[data-kx-size="150"] { font-size: 150%; }
+html[data-kx-size="200"] { font-size: 200%; }
+
+/* Easy-read letters and more space (WCAG 1.4.12 text spacing) */
+html[data-kx-easy-font] .kids-site, html[data-kx-easy-font] .kids-site * {
+  font-family: Verdana, Tahoma, 'Trebuchet MS', 'Segoe UI', sans-serif !important;
+}
+html[data-kx-spacing] .kids-site p, html[data-kx-spacing] .kids-site li, html[data-kx-spacing] .kids-site h1,
+html[data-kx-spacing] .kids-site h2, html[data-kx-spacing] .kids-site h3, html[data-kx-spacing] .kids-site span,
+html[data-kx-spacing] .kids-site td, html[data-kx-spacing] .kids-site button, html[data-kx-spacing] .kids-site a {
+  letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.8 !important;
+}
+html[data-kx-spacing] .kids-site p { margin-bottom: 1.2em; }
+
+/* High contrast: black, white and yellow, thick outlines */
+html[data-kx-contrast] .kids-site, html[data-kx-contrast] .kids-site main { background: #000 !important; }
+html[data-kx-contrast] .kids-site * {
+  color: #fff !important; background-color: #000 !important; background-image: none !important;
+  border-color: #fff !important; box-shadow: none !important; text-shadow: none !important;
+}
+html[data-kx-contrast] .kids-site a, html[data-kx-contrast] .kids-site button { color: #fde047 !important; text-decoration: underline; }
+html[data-kx-contrast] .kids-site .kids-card, html[data-kx-contrast] .kids-site button { border: 3px solid #fff !important; }
+html[data-kx-contrast] .kids-site .kids-book-lit, html[data-kx-contrast] .kids-site .kids-hearing { background-color: #fde047 !important; color: #000 !important; }
+html[data-kx-contrast] .kids-decor { display: none; }
+
+/* Calm mode: nothing moves, no decorations, plain background */
+html[data-kx-calm] .kids-decor { display: none; }
+html[data-kx-calm] .kids-site *, html[data-kx-calm] .kids-site *::before, html[data-kx-calm] .kids-site *::after {
+  animation: none !important; transition: none !important;
+}
+html[data-kx-calm] .kids-site a.kids-card:hover, html[data-kx-calm] .kids-site button.kids-card:hover { transform: none; }
+html[data-kx-calm] .kids-site [class*="kids-float"] { display: none; }
+html[data-kx-calm] .kids-site .kids-scene .kids-scene-friend { display: inline; }
+@media (prefers-reduced-motion: reduce) { .kids-decor { display: none; } }
+
+/* Bigger buttons */
+html[data-kx-big-buttons] .kids-site a, html[data-kx-big-buttons] .kids-site button,
+html[data-kx-big-buttons] .kids-site input[type="checkbox"] { min-height: 64px; min-width: 64px; }
+html[data-kx-big-buttons] .kids-site .kids-big-btn { font-size: 1.35rem; padding: 1rem 1.75rem; }
+
+/* Tap to hear: words light up while they are read */
+html[data-kx-tap-to-hear] .kids-site p, html[data-kx-tap-to-hear] .kids-site li,
+html[data-kx-tap-to-hear] .kids-site h1, html[data-kx-tap-to-hear] .kids-site h2, html[data-kx-tap-to-hear] .kids-site h3 { cursor: help; }
+.kids-hearing { background: #fde047 !important; color: #1f2937 !important; border-radius: 0.5rem; box-shadow: 0 0 0 0.3em #fde047; }
+
+/* Reading strip */
+.kids-ruler {
+  position: fixed; left: 0; right: 0; height: 56px; z-index: 65; pointer-events: none;
+  background: rgba(253, 224, 71, 0.22); border-top: 3px solid rgba(202, 138, 4, 0.8); border-bottom: 3px solid rgba(202, 138, 4, 0.8);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.18);
+}

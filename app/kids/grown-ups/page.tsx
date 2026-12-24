@@ -55,7 +55,7 @@ export default function GrownUps() {
       </section>
 
       <section className="mt-12 kids-card p-6">
-        <h2 className="text-2xl font-black text-[var(--foreground)]">🛡️ Our safety promises</h2>
+        <h2 className="text-2xl font-black text-[var(--foreground)]"><span aria-hidden="true">🛡️ </span>Our safety promises</h2>
         <ul className="mt-3 space-y-2">
           {PROMISES.map(p => <li key={p} className="flex gap-2 font-semibold text-[var(--foreground)]"><span aria-hidden="true">✅</span>{p}</li>)}
         </ul>

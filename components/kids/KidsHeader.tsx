@@ -7,6 +7,7 @@ import { Leaf } from 'lucide-react'
 import { useBand, useKid } from './useKid'
 import { avatarEmoji } from '@/lib/kids/avatars'
 import { onKidsHost } from '@/lib/kids/site'
+import { KidsHelpers } from './a11y/KidsHelpers'
 
 /** The kids' header: the main site's leaf and wordmark, with a KIDS badge and big, friendly tabs. */
 export function KidsHeader() {
@@ -28,8 +29,10 @@ export function KidsHeader() {
   ]
 
   return (
+    <>
+    <a href="#kids-main" className="kids-skip">Skip to the page</a>
     <header className="kids-header sticky top-0 z-50 bg-[var(--card)]/85 backdrop-blur-md border-b-4 border-dashed border-[var(--border)]">
-      <nav className="container mx-auto px-3 sm:px-6 lg:px-8">
+      <nav aria-label="Projxodus Kids" className="container mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3 h-16 sm:h-20">
           <Link href="/kids" className="group flex items-center gap-2 sm:gap-3 flex-shrink-0" aria-label="Projxodus Kids home">
             <span className="kids-wiggle-hover w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-moss-600 to-ocean-600 flex items-center justify-center shadow-lg">
@@ -50,6 +53,8 @@ export function KidsHeader() {
             ))}
           </div>
 
+          <div className="flex items-center gap-2">
+          <KidsHelpers />
           {me?.signedIn ? (
             <Link href="/kids/me" className="flex items-center gap-2 rounded-full bg-[var(--muted)] pl-1 pr-3 py-1 font-black text-[var(--foreground)]">
               <span className="text-2xl sm:text-3xl" aria-hidden="true">{avatarEmoji(me.avatar || '')}</span>
@@ -60,6 +65,7 @@ export function KidsHeader() {
               Sign in
             </Link>
           )}
+          </div>
         </div>
 
         {/* Phones and small tablets: the tabs as one big row */}
@@ -73,5 +79,6 @@ export function KidsHeader() {
         </div>
       </nav>
     </header>
+    </>
   )
 }

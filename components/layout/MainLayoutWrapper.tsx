@@ -92,8 +92,11 @@ export function MainLayoutWrapper({
   if (isKidsSite) {
     return (
       <>
-        {sky}
-        {branches}
+        {/* Decorations sit in their own box so Calm mode (kids Helpers) can hide them */}
+        <div className="kids-decor" aria-hidden="true">
+          {sky}
+          {branches}
+        </div>
         <div className="relative z-10 kids-site">
           <KidsHeader />
           {children}

@@ -41,7 +41,7 @@ export function KidPlan({ compact = false }: { compact?: boolean }) {
   const show = compact ? open.slice(0, 3) : items
   return (
     <section className="kids-card p-5 sm:p-6">
-      <h2 className="text-2xl font-black text-[var(--foreground)]">📋 My plan</h2>
+      <h2 className="text-2xl font-black text-[var(--foreground)]"><span aria-hidden="true">📋 </span>My plan</h2>
       {!data && <p className="mt-2 font-bold text-theme-muted">Loading your plan…</p>}
       {data && items.length === 0 && <p className="mt-2 font-bold text-theme-muted">No plan yet. Pick anything you like on the map! Your grown-up can add lessons for you.</p>}
       {data && items.length > 0 && open.length === 0 && compact && <p className="mt-2 font-bold text-theme-muted">🎉 You finished everything on your plan!</p>}

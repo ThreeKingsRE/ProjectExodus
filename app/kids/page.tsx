@@ -3,6 +3,7 @@ import { kidsTopics } from '@/lib/kids/content'
 import { BandDoors } from '@/components/kids/BandDoors'
 import { KidPlan } from '@/components/kids/KidPlan'
 import { KidsHello } from '@/components/kids/KidsHello'
+import { Mascot } from '@/components/kids/Mascot'
 
 // The playground's front door. Static: the parts that know who's signed in load in the browser.
 export default function KidsHome() {
@@ -14,6 +15,8 @@ export default function KidsHome() {
         <span aria-hidden="true" className="kids-float-slow absolute right-0 top-4 text-4xl sm:text-6xl">☁️</span>
         <span aria-hidden="true" className="kids-float absolute left-10 bottom-0 text-3xl sm:text-5xl hidden sm:block" style={{ animationDelay: '1.2s' }}>🦋</span>
         <span aria-hidden="true" className="kids-float-slow absolute right-12 -bottom-4 text-3xl sm:text-5xl hidden sm:block" style={{ animationDelay: '0.6s' }}>🌻</span>
+        <Mascot className="kids-float-slow mb-3" />
+        <br />
         <p className="kids-pop inline-block rounded-full bg-amber-300 px-4 py-1 text-sm font-black uppercase tracking-wide text-amber-950">Welcome, explorer!</p>
         <h1 className="kids-pop mt-4 text-4xl sm:text-6xl font-black tracking-tight text-[var(--foreground)]" style={{ animationDelay: '80ms' }}>
           The Learning Playground
@@ -34,7 +37,7 @@ export default function KidsHome() {
       </section>
 
       <section className="mx-auto mt-12 max-w-6xl">
-        <h2 className="mb-2 text-center text-2xl sm:text-3xl font-black text-[var(--foreground)]">🗺️ The adventure map</h2>
+        <h2 className="mb-2 text-center text-2xl sm:text-3xl font-black text-[var(--foreground)]"><span aria-hidden="true">🗺️ </span>The adventure map</h2>
         <p className="mb-6 text-center font-semibold text-theme-muted">Six big worlds to explore. Pick one!</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map((t, i) => (

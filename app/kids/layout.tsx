@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './kids.css'
+import { A11Y_BOOT_SCRIPT } from '@/lib/kids/a11y'
 
 export const metadata: Metadata = {
   title: { default: 'Projxodus Kids · A learning playground', template: '%s · Projxodus Kids' },
@@ -7,5 +8,11 @@ export const metadata: Metadata = {
 }
 
 export default function KidsLayout({ children }: { children: React.ReactNode }) {
-  return <main className="relative">{children}</main>
+  return (
+    <>
+      {/* Saved Helpers (text size, contrast, calm mode...) apply before the page shows */}
+      <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
+      <main id="kids-main" tabIndex={-1} className="relative outline-none">{children}</main>
+    </>
+  )
 }

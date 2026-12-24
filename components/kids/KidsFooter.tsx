@@ -9,6 +9,7 @@ export function KidsFooter() {
         <p className="mt-1 text-sm font-semibold text-theme-muted">No ads. No chats. No strangers. Just you, your grown-ups and big ideas.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-bold">
           <Link href="/kids/grown-ups" className="text-theme-primary hover:underline">For grown-ups</Link>
+          <Link href="/kids/accessibility" className="text-theme-primary hover:underline">Accessibility</Link>
           <Link href="/kids/privacy" className="text-theme-primary hover:underline">Kids&apos; privacy notice</Link>
           <GrownUpsLink className="text-theme-primary hover:underline">Grown-up sign in</GrownUpsLink>
         </div>

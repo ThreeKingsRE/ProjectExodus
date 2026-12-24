@@ -6,6 +6,8 @@ import type { KidsBook } from '@/lib/kids/library/types'
 import { BookArtView } from './BookArtView'
 import { KidsBack } from '../KidsBack'
 import { Celebrate } from '../Celebrate'
+import { E } from '../a11y/E'
+import { announce, kidsSpeak, readA11y } from '@/lib/kids/a11y'
 
 type Size = 's' | 'm' | 'l' | 'xl'
 interface Settings { size: Size; easy: boolean; contrast: boolean; pictures: boolean; autoTurn: boolean }
@@ -58,26 +60,21 @@ export function BookReader({ book }: { book: KidsBook }) {
     if (!keepReading) stop()
     const n = Math.max(0, Math.min(total, to))
     setPage(n)
-    if (n === total) setParty(p => p + 1)
+    if (n === total) { setParty(p => p + 1); announce('The end!') }
     pageRef.current?.focus({ preventScroll: true })
   }, [total, stop])
 
   const speak = useCallback((n: number) => {
-    const synth = window.speechSynthesis
-    if (!synth || n >= total) { stop(); return }
+    if (!window.speechSynthesis || n >= total) { stop(); return }
     const text = book.pages[n].text
     const ws = words(text)
-    const u = new SpeechSynthesisUtterance(text)
-    u.lang = book.language
-    u.rate = book.shelf === 'trailblazers' ? 1 : 0.85
-    u.onboundary = e => {
-      if (e.name && e.name !== 'word') return
-      let i = ws.findIndex(w => w.start >= e.charIndex)
+    const onBoundary = (charIndex: number) => {
+      let i = ws.findIndex(w => w.start >= charIndex)
       if (i < 0) i = ws.length - 1
-      if (ws[i] && ws[i].start > e.charIndex && i > 0) i -= 1
+      if (ws[i] && ws[i].start > charIndex && i > 0) i -= 1
       setLit(i)
     }
-    u.onend = () => {
+    const onEnd = () => {
       setLit(-1)
       if (readingAll.current && n < total - 1) {
         setTimeout(() => { if (readingAll.current) { go(n + 1, true); speak(n + 1) } }, 900)
@@ -85,7 +82,8 @@ export function BookReader({ book }: { book: KidsBook }) {
         readingAll.current = false; setReading(false); go(total, true)
       } else setReading(false)
     }
-    synth.cancel(); synth.speak(u); setReading(true)
+    kidsSpeak(text, { lang: book.language, rate: readA11y().rate, onBoundary, onEnd })
+    setReading(true)
   }, [book, total, go, stop])
 
   function toggleRead() {
@@ -117,11 +115,11 @@ export function BookReader({ book }: { book: KidsBook }) {
         <div className="flex flex-wrap gap-2">
           {canSpeak && page < total && (
             <button type="button" onClick={toggleRead} className="kids-big-btn text-base" aria-pressed={reading}>
-              {reading ? '⏹️ Stop' : '🔊 Read to me'}
+              {reading ? <><E>⏹️</E>Stop</> : <><E>🔊</E>Read to me</>}
             </button>
           )}
           <button type="button" onClick={() => setShowSettings(v => !v)} aria-expanded={showSettings} className="kids-big-btn kids-quiet text-base">
-            🅰️ Reading settings
+            <E>🅰️</E>Reading settings
           </button>
         </div>
       </div>
@@ -179,7 +177,7 @@ export function BookReader({ book }: { book: KidsBook }) {
             <p className="mt-2 text-6xl" aria-hidden="true">📚✨</p>
             {book.talkAboutIt?.length ? (
               <div className="mx-auto mt-6 max-w-xl rounded-3xl bg-[var(--muted)] p-5 text-left">
-                <p className="text-xl font-black text-[var(--foreground)]">💬 Talk about it together</p>
+                <p className="text-xl font-black text-[var(--foreground)]"><span aria-hidden="true">💬 </span>Talk about it together</p>
                 <ul className="mt-2 list-disc space-y-1 pl-6 text-lg font-semibold text-[var(--foreground)]">
                   {book.talkAboutIt.map(q => <li key={q}>{q}</li>)}
                 </ul>
@@ -195,21 +193,21 @@ export function BookReader({ book }: { book: KidsBook }) {
               </p>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={() => go(0)} className="kids-big-btn kids-quiet">🔁 Read it again</button>
-              <Link href="/kids/library" className="kids-big-btn">📚 Pick another book</Link>
+              <button type="button" onClick={() => go(0)} className="kids-big-btn kids-quiet"><E>🔁</E>Read it again</button>
+              <Link href="/kids/library" className="kids-big-btn"><E>📚</E>Pick another book</Link>
             </div>
           </div>
         )}
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => go(page - 1)} disabled={page === 0} className="kids-big-btn kids-quiet" aria-label="Last page">⬅️</button>
+        <button type="button" onClick={() => go(page - 1)} disabled={page === 0} className="kids-big-btn kids-quiet" aria-label="Last page"><span aria-hidden="true">⬅️</span></button>
         <div className="flex flex-1 flex-wrap justify-center gap-1.5" aria-hidden="true">
           {Array.from({ length: total + 1 }, (_, i) => (
             <span key={i} className={`h-3 w-3 rounded-full ${i === page ? 'bg-theme-primary scale-125' : 'bg-[var(--border)]'} transition-transform`} />
           ))}
         </div>
-        <button type="button" onClick={() => go(page + 1)} disabled={page === total} className="kids-big-btn" aria-label="Next page">➡️</button>
+        <button type="button" onClick={() => go(page + 1)} disabled={page === total} className="kids-big-btn" aria-label="Next page"><span aria-hidden="true">➡️</span></button>
       </div>
       <p className="mt-2 text-center text-sm font-bold text-theme-muted">{page < total ? `Page ${page + 1} of ${total}` : 'The end'} · swipe or use the arrow keys</p>
     </div>
