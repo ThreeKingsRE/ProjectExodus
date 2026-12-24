@@ -89,3 +89,37 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 /* Comfortable on iPads: nothing tappable smaller than 48px */
 .kids-site a, .kids-site button { min-height: 44px; }
 .kids-site .kids-inline-link { min-height: 0; }
+
+/* Story Library: built-in scenes for sample books */
+.kids-scene { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.kids-scene-dawn { background: linear-gradient(180deg, #ffd6a5 0%, #ffadad 55%, #bde0fe 100%); }
+.kids-scene-day { background: linear-gradient(180deg, #a2d2ff 0%, #cdeffd 60%, #d9f2c4 100%); }
+.kids-scene-dusk { background: linear-gradient(180deg, #ffb703 0%, #fb8500 45%, #8ecae6 100%); }
+.kids-scene-night { background: linear-gradient(180deg, #14213d 0%, #2b3a67 70%, #3d5a80 100%); }
+.kids-scene-rain { background: linear-gradient(180deg, #8d99ae 0%, #b8c4d6 60%, #d8e2ee 100%); }
+.kids-scene-garden { background: linear-gradient(180deg, #bde0fe 0%, #caffbf 55%, #8ac926 100%); }
+.kids-scene-sea { background: linear-gradient(180deg, #a2d2ff 0%, #48cae4 55%, #0077b6 100%); }
+.kids-scene-snow { background: linear-gradient(180deg, #e0fbfc 0%, #ffffff 70%, #e0e7ff 100%); }
+.kids-scene-hero { font-size: clamp(5rem, 18vw, 9rem); filter: drop-shadow(0 8px 12px rgba(0,0,0,0.18)); }
+.kids-scene-friend { position: absolute; font-size: clamp(2.25rem, 7vw, 3.75rem); }
+.kids-scene-friend-0 { top: 10%; left: 12%; }
+.kids-scene-friend-1 { top: 14%; right: 12%; }
+.kids-scene-friend-2 { bottom: 12%; left: 18%; }
+.kids-scene-friend-3 { bottom: 10%; right: 16%; }
+.kids-book-art { min-height: 14rem; }
+
+/* Story Library: reader text */
+.kids-book-text { font-weight: 700; color: var(--foreground); line-height: 1.6; }
+.kids-book-text-s { font-size: 1.25rem; }
+.kids-book-text-m { font-size: 1.6rem; }
+.kids-book-text-l { font-size: 2rem; }
+.kids-book-text-xl { font-size: 2.6rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .kids-book-text-l { font-size: 1.6rem; }
+  .kids-book-text-xl { font-size: 2rem; }
+}
+.kids-book-easy { font-family: Verdana, Tahoma, 'Trebuchet MS', sans-serif; letter-spacing: 0.06em; word-spacing: 0.25em; line-height: 1.9; }
+.kids-book-lit { background: #fde047; color: #1f2937; border-radius: 0.35rem; box-shadow: 0 0 0 0.15em #fde047; }
+.kids-book-contrast .kids-card { background: #000; border-color: #fff; box-shadow: none; }
+.kids-book-contrast .kids-book-text, .kids-book-contrast .kids-card * { color: #fff; }
+.kids-book-contrast .kids-book-lit { background: #fde047; color: #000; }

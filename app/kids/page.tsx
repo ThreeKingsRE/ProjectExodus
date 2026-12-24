@@ -50,6 +50,17 @@ export default function KidsHome() {
       </section>
 
       <section className="mx-auto mt-14 max-w-5xl">
+        <Link href="/kids/library" className="kids-card group grid gap-5 p-6 sm:grid-cols-[auto,1fr] sm:items-center">
+          <span className="kids-wiggle-hover text-6xl text-center" aria-hidden="true">📚</span>
+          <span>
+            <span className="block text-2xl font-black text-[var(--foreground)]">The Story Library</span>
+            <span className="mt-1 block font-semibold text-theme-muted">Picture books by real authors and artists. Tap “Read to me” and follow along, word by word.</span>
+            <span className="mt-2 block font-black text-theme-primary">Open the library →</span>
+          </span>
+        </Link>
+      </section>
+
+      <section className="mx-auto mt-8 max-w-5xl">
         <div className="kids-card grid gap-5 p-6 sm:grid-cols-[auto,1fr] sm:items-center">
           <span className="text-6xl text-center" aria-hidden="true">🧑‍🏫</span>
           <div>

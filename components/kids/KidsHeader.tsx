@@ -22,6 +22,7 @@ export function KidsHeader() {
   const tabs = [
     { href: '/kids', label: 'Playground', emoji: '🛝', active: path === '/kids' },
     { href: band ? `/kids/learn/${band}` : '/kids/learn', label: 'Explore', emoji: '🗺️', active: path.startsWith('/kids/learn') },
+    { href: '/kids/library', label: 'Stories', emoji: '📚', active: path.startsWith('/kids/library') },
     { href: '/kids/me', label: 'My Stars', emoji: '⭐', active: path.startsWith('/kids/me') },
     { href: '/kids/grown-ups', label: 'Grown-ups', emoji: '🧑‍🏫', active: path.startsWith('/kids/grown-ups') },
   ]
@@ -43,7 +44,7 @@ export function KidsHeader() {
           <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {tabs.map(t => (
               <Link key={t.label} href={t.href}
-                className={`kids-tab rounded-2xl px-3 lg:px-4 py-2 text-base font-black transition-transform hover:-translate-y-0.5 ${t.active ? 'bg-theme-primary text-white shadow-md' : 'text-[var(--foreground)] hover:bg-[var(--muted)]'}`}>
+                className={`kids-tab rounded-2xl px-2.5 lg:px-4 py-2 text-base font-black transition-transform hover:-translate-y-0.5 ${t.active ? 'bg-theme-primary text-white shadow-md' : 'text-[var(--foreground)] hover:bg-[var(--muted)]'}`}>
                 <span aria-hidden="true" className="mr-1">{t.emoji}</span>{t.label}
               </Link>
             ))}
@@ -62,7 +63,7 @@ export function KidsHeader() {
         </div>
 
         {/* Phones and small tablets: the tabs as one big row */}
-        <div className="md:hidden grid grid-cols-4 gap-1 pb-2">
+        <div className="md:hidden grid grid-cols-5 gap-1 pb-2">
           {tabs.map(t => (
             <Link key={t.label} href={t.href}
               className={`flex flex-col items-center rounded-2xl py-1.5 text-xs font-black ${t.active ? 'bg-theme-primary text-white' : 'text-[var(--foreground)]'}`}>
