@@ -25,8 +25,8 @@ export function LearnChooser() {
         const b = BANDS[slug]
         return (
           <Link key={slug} href={`/kids/learn/${slug}${world ? `/${world}` : ''}`} onClick={() => rememberBand(slug)}
-            className={`kids-card kids-pop group flex flex-col items-center gap-2 p-8 text-center ${band === slug ? 'ring-4 ring-amber-300' : ''}`}>
-            <span className="kids-wiggle-hover text-7xl" aria-hidden="true">{b.emoji}</span>
+            className={`kids-card kids-pop group flex flex-col items-center gap-2 p-8 text-center ${band === slug ? 'ring-2 ring-[var(--primary)]' : ''}`}>
+            <span className="text-5xl" aria-hidden="true">{b.emoji}</span>
             <span className="text-3xl font-black text-[var(--foreground)]">{b.name}</span>
             <span className="font-bold text-theme-muted">Ages {b.ages}</span>
             <span className="font-semibold text-theme-muted">{b.blurb}</span>

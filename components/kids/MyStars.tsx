@@ -32,7 +32,7 @@ export function MyStars() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <section className="kids-card p-6 text-center">
-        <p className="kids-float inline-block text-8xl" aria-hidden="true">{avatarEmoji(me.avatar || '')}</p>
+        <p className="inline-block text-6xl" aria-hidden="true">{avatarEmoji(me.avatar || '')}</p>
         <h1 className="mt-2 text-4xl font-black text-[var(--foreground)]">{me.nickname}&apos;s star jar</h1>
         <p className="mt-1 font-bold text-theme-muted">{band.emoji} {band.name} explorer</p>
         <div className="mt-6 grid grid-cols-2 gap-4">

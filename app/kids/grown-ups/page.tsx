@@ -9,7 +9,7 @@ const STEPS = [
   { emoji: '🙋', title: 'Make your grown-up account', text: 'Sign up on Projxodus and confirm your email. Grown-up accounts live on the main site, never on the kids site.' },
   { emoji: '✉️', title: 'Confirm consent', text: 'Read what we keep about your kids (very little), then confirm from the link we email you. That\u2019s what US law (COPPA) asks of us.' },
   { emoji: '🦊', title: 'Add your kids', text: 'A first name or nickname, an animal picture, Sprouts or Trailblazers, and a 4-number PIN. No emails, birthdays or photos.' },
-  { emoji: '📋', title: 'Plan your classroom', text: 'Put lessons on each kid\u2019s list, add a due day and a note, and watch the stars come in. Great for homeschool weeks.' },
+  { emoji: '📋', title: 'Plan and teach', text: 'Plan the week for each kid, teach from the lesson guides, and keep private notes on how each kid is doing.' },
 ]
 
 const PROMISES = [
@@ -33,13 +33,26 @@ export default function GrownUps() {
     <div className="container mx-auto max-w-5xl px-4 sm:px-6 pt-8 pb-8">
       <KidsBack fallback="/kids" />
       <header className="mt-6 text-center">
-        <p className="text-6xl" aria-hidden="true">🧑‍🏫</p>
-        <h1 className="kids-pop mt-2 text-4xl sm:text-5xl font-black text-[var(--foreground)]">A canvas for learning together</h1>
+        <p className="text-5xl" aria-hidden="true">🧑‍🏫</p>
+        <h1 className="kids-pop mt-2 text-3xl sm:text-4xl font-black text-[var(--foreground)]">A canvas for learning together</h1>
         <p className="mx-auto mt-3 max-w-2xl text-lg font-semibold text-theme-muted">
           Projxodus Kids is an extra learning tool for home and homeschool: real lessons about energy, water, soil, food and green homes, written for ages 6 to 13. You set the plan, they explore at their own pace, and you learn side by side.
         </p>
         <GrownUpsLink className="kids-big-btn mt-6">Open my Kids page</GrownUpsLink>
       </header>
+
+      <section className="mt-10 grid gap-4 sm:grid-cols-2">
+        <Link href="/kids/grown-ups/teach" className="kids-card block p-5">
+          <span className="block text-3xl" aria-hidden="true">📖</span>
+          <span className="mt-2 block text-xl font-black text-[var(--foreground)]">Teaching guides</span>
+          <span className="mt-1 block font-semibold text-theme-muted">A guide for every lesson: what to read, what to ask, what to do, and the answers. Ready to print.</span>
+        </Link>
+        <Link href="/kids/grown-ups/teaching-at-home" className="kids-card block p-5">
+          <span className="block text-3xl" aria-hidden="true">🏡</span>
+          <span className="mt-2 block text-xl font-black text-[var(--foreground)]">Teaching at home</span>
+          <span className="mt-1 block font-semibold text-theme-muted">New to it? A short, calm guide: a simple week, teaching kids of different ages, and keeping records.</span>
+        </Link>
+      </section>
 
       <section className="mt-12">
         <h2 className="mb-4 text-2xl font-black text-[var(--foreground)]">How it works</h2>

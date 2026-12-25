@@ -9,7 +9,7 @@ const TOGGLES: { key: keyof KidsA11y; emoji: string; label: string; help: string
   { key: 'spacing', emoji: '↔️', label: 'More space', help: 'More room between letters, words and lines.' },
   { key: 'ruler', emoji: '📏', label: 'Reading strip', help: 'A bright strip follows your finger to help you keep your place.' },
   { key: 'contrast', emoji: '🌓', label: 'High contrast', help: 'Black and white, with thick outlines.' },
-  { key: 'calm', emoji: '🧘', label: 'Calm mode', help: 'No moving pictures and a plain background.' },
+  { key: 'calm', emoji: '🧘', label: 'Quiet colors', help: 'Softer colors everywhere and fewer pictures in stories.' },
   { key: 'bigButtons', emoji: '🔘', label: 'Bigger buttons', help: 'Every button gets bigger and easier to tap.' },
 ]
 
@@ -28,7 +28,6 @@ export function KidsHelpers() {
     const v = readA11y()
     // Follow the device when nothing was picked yet
     if (!localStorage.getItem('kx_a11y')) {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.calm = true
       if (window.matchMedia('(prefers-contrast: more)').matches) v.contrast = true
     }
     setS(v); applyA11y(v)

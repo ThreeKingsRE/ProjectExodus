@@ -23,3 +23,10 @@ export function cleanDay(v: unknown): Date | null {
   const d = new Date(`${v}T00:00:00Z`)
   return Number.isNaN(d.getTime()) ? null : d
 }
+
+/** A grown-up's private teaching note: up to 1000 characters, line breaks kept, nothing empty. */
+export function cleanTeacherNote(v: unknown): string | null {
+  if (typeof v !== 'string') return null
+  const s = v.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1000)
+  return s || null
+}

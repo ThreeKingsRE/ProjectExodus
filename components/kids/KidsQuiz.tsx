@@ -58,7 +58,7 @@ export function KidsQuiz({ questions, alreadyWon, onWin, doneHref }: { questions
       </div>
       {picked !== null && (
         <div className="kids-pop mt-5 rounded-2xl bg-[var(--muted)] p-4">
-          <p className="font-black text-[var(--foreground)]">{picked === q.correctIndex ? <>Yes!<span aria-hidden="true"> 🎉</span></> : 'Not quite, and that\u2019s how we learn!'}</p>
+          <p className="font-black text-[var(--foreground)]">{picked === q.correctIndex ? 'Yes, that\u2019s right.' : 'Not quite, and that\u2019s how we learn!'}</p>
           {q.explanation && <p className="mt-1 font-semibold text-theme-muted">{q.explanation}</p>}
           <button type="button" onClick={next} className="kids-big-btn mt-4">{i < questions.length - 1 ? 'Next question' : 'See my score'}<span aria-hidden="true">{i < questions.length - 1 ? ' ➡️' : ' 🏁'}</span></button>
         </div>

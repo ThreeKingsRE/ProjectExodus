@@ -36,8 +36,8 @@ export default async function KidsWorld({ params }: Props) {
     <div className={`kids-tone-${look.tone} container mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-8`}>
       <KidsBack fallback={`/kids/learn/${band}`} />
       <div className="mt-6 text-center">
-        <span className="kids-float inline-block text-7xl" aria-hidden="true">{look.emoji}</span>
-        <h1 className="kids-pop mt-2 text-4xl sm:text-5xl font-black text-[var(--foreground)]">{look.name}</h1>
+        <span className="inline-block text-5xl" aria-hidden="true">{look.emoji}</span>
+        <h1 className="kids-pop mt-2 text-3xl sm:text-4xl font-black text-[var(--foreground)]">{look.name}</h1>
         <p className="mt-2 text-lg font-semibold text-theme-muted">{look.tagline}</p>
         <p className="mt-2 inline-block rounded-full bg-amber-300 px-3 py-0.5 text-sm font-black text-amber-950">{BANDS[band].emoji} {BANDS[band].name}</p>
       </div>

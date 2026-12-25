@@ -9,7 +9,8 @@ import { BackButton } from '@/components/navigation/BackButton'
 
 type Level = 'ELEMENTARY' | 'MIDDLE_SCHOOL'
 interface Progress { topic: string; moduleSlug: string; lessonId: string; completedAt: string }
-interface Kid { id: string; nickname: string; gradeBand: Level; avatar: string; needsGrownUp: boolean; lockedUntil: string | null; lastActiveAt: string | null; createdAt: string; progress: Progress[] }
+interface Note { id: string; body: string; onDay: string; createdAt: string }
+interface Kid { id: string; nickname: string; gradeBand: Level; avatar: string; needsGrownUp: boolean; lockedUntil: string | null; lastActiveAt: string | null; createdAt: string; progress: Progress[]; notes: Note[] }
 interface Assignment { id: string; kidId: string | null; topic: string; moduleSlug: string; note: string | null; dueOn: string | null }
 interface Family { id: string; familyCode: string; classroomName: string | null; status: 'PENDING_CONSENT' | 'ACTIVE'; consentRequestedAt: string | null; consentGivenAt: string | null; kids: Kid[]; assignments: Assignment[] }
 interface CatalogTopic { topic: string; name: string; emoji: string; modules: { slug: string; title: string; lessonIds: string[] }[] }
@@ -32,6 +33,16 @@ async function call(url: string, method: string, body?: unknown) {
 function day(d: string | null) {
   return d ? new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }) : ''
 }
+/** Monday of the week holding this day, as YYYY-MM-DD (UTC, like the plan's days). */
+function mondayOf(d: Date) {
+  const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
+  x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7))
+  return x
+}
+function iso(d: Date) { return d.toISOString().slice(0, 10) }
+function addDays(d: Date, n: number) { const x = new Date(d); x.setUTCDate(x.getUTCDate() + n); return x }
+function weekday(d: Date) { return d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }) }
+
 function ago(d: string | null) {
   if (!d) return 'not yet'
   return new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
@@ -52,13 +63,13 @@ export function KidsDashboard() {
   useEffect(() => { void load() }, [load])
 
   return (
-    <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="kids-dash container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <BackButton fallbackUrl="/learn" />
       <header>
         <p className="text-sm font-black uppercase tracking-wide text-theme-primary">Projxodus Kids · for grown-ups</p>
         <h1 className="mt-1 text-3xl sm:text-4xl font-black text-[var(--foreground)]">{family?.classroomName || 'My kids'}</h1>
         <p className="mt-1 font-semibold text-theme-muted">
-          Set up your kids, plan their lessons, and see their stars. Kids use <a href={kidsUrl('/kids')} className="text-theme-primary underline">the kids site</a>; you manage everything here.
+          Plan the week, teach from the lesson guides, and keep notes on how each kid is doing. Kids use <a href={kidsUrl('/kids')} className="text-theme-primary underline">the kids site</a>; you manage everything here.
         </p>
       </header>
       {notice && <p role="status" className="rounded-xl bg-[var(--muted)] p-3 font-bold text-[var(--foreground)]">{notice}</p>}
@@ -68,9 +79,10 @@ export function KidsDashboard() {
       {loaded && !error && family?.status === 'ACTIVE' && (
         <>
           <FamilyCode family={family} />
+          {family.kids.length > 0 && <ClassroomPlan family={family} catalog={catalog} reload={load} setNotice={setNotice} />}
           <KidsList family={family} catalog={catalog} reload={load} setNotice={setNotice} />
           <AddKid count={family.kids.length} reload={load} setNotice={setNotice} />
-          {family.kids.length > 0 && <ClassroomPlan family={family} catalog={catalog} reload={load} setNotice={setNotice} />}
+          <TeachingHelp />
           <DangerZone reload={load} setNotice={setNotice} />
         </>
       )}
@@ -183,6 +195,11 @@ function KidsList({ family, catalog, reload, setNotice }: { family: Family; cata
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={btnPrimary} onClick={() => makeLink(k.id)}>Sign in on this device</button>
                 {locked && <button type="button" className={btnQuiet} onClick={() => patch(k.id, { unlock: true }, `${k.nickname} can sign in again.`)}>Unpause sign-in</button>}
+              </div>
+            </div>
+            <details className="mt-3">
+              <summary className="cursor-pointer font-bold text-theme-muted">More for {k.nickname}: PIN, level, sign out, delete</summary>
+              <div className="mt-2 flex flex-wrap gap-2">
                 <button type="button" className={btnQuiet} onClick={() => { setPinFor(pinFor === k.id ? null : k.id); setPin('') }}>New PIN</button>
                 <button type="button" className={btnQuiet} onClick={() => patch(k.id, { gradeBand: k.gradeBand === 'ELEMENTARY' ? 'MIDDLE_SCHOOL' : 'ELEMENTARY' }, `${k.nickname} is now a ${k.gradeBand === 'ELEMENTARY' ? 'Trailblazer' : 'Sprout'}.`)}>
                   Make a {k.gradeBand === 'ELEMENTARY' ? 'Trailblazer' : 'Sprout'}
@@ -190,7 +207,7 @@ function KidsList({ family, catalog, reload, setNotice }: { family: Family; cata
                 <button type="button" className={btnQuiet} onClick={() => patch(k.id, { signOutEverywhere: true }, `${k.nickname} was signed out on every device.`)}>Sign out everywhere</button>
                 <button type="button" className={`${btnQuiet} text-red-600`} onClick={() => remove(k)}>Delete</button>
               </div>
-            </div>
+            </details>
             {link?.kidId === k.id && (
               <div className="mt-4 rounded-xl bg-[var(--muted)] p-4">
                 <p className="font-bold text-[var(--foreground)]">Open this link on {k.nickname}&apos;s device. It works once, for 10 minutes.</p>
@@ -200,6 +217,8 @@ function KidsList({ family, catalog, reload, setNotice }: { family: Family; cata
                 </div>
               </div>
             )}
+            <KidNotes kid={k} reload={reload} setNotice={setNotice} />
+            <p className="mt-3"><Link href={`/my/kids/record/${k.id}`} className="font-bold text-theme-primary underline">Printable record for {k.nickname}</Link></p>
             {pinFor === k.id && (
               <form className="mt-4 flex flex-wrap items-end gap-2" onSubmit={e => { e.preventDefault(); void patch(k.id, { pin }, `${k.nickname}'s new PIN is set.`).then(() => setPinFor(null)) }}>
                 <label className="font-bold text-[var(--foreground)]">New 4-number PIN
@@ -277,87 +296,240 @@ function AddKid({ count, reload, setNotice }: { count: number; reload: () => Pro
   )
 }
 
+// When busy families teach: the days of the week (0 = Monday) a quick plan fills
+const RHYTHMS = {
+  weekdays: { label: 'Weekdays', help: 'Monday to Thursday, Friday free', days: [0, 1, 2, 3] },
+  evenings: { label: 'Three evenings', help: 'Monday, Wednesday and Friday', days: [0, 2, 4] },
+  weekends: { label: 'Weekends', help: 'Saturday and Sunday', days: [5, 6] },
+} as const
+
 function ClassroomPlan({ family, catalog, reload, setNotice }: { family: Family; catalog: CatalogTopic[]; reload: () => Promise<void>; setNotice: (s: string) => void }) {
+  const [week, setWeek] = useState(() => mondayOf(new Date()))
+  const [adding, setAdding] = useState(false)
   const [kidId, setKidId] = useState('')
   const [topic, setTopic] = useState(catalog[0]?.topic || '')
   const [moduleSlug, setModuleSlug] = useState('')
   const [dueOn, setDueOn] = useState('')
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
+  const [rhythm, setRhythm] = useState<keyof typeof RHYTHMS>('weekdays')
   const modules = catalog.find(t => t.topic === topic)?.modules || []
   const lookup = useMemo(() => new Map(catalog.flatMap(t => t.modules.map(m => [m.slug, { ...m, topic: t }] as const))), [catalog])
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(week, i))
+  const inWeek = (a: Assignment) => a.dueOn && a.dueOn.slice(0, 10) >= iso(week) && a.dueOn.slice(0, 10) <= iso(addDays(week, 6))
+  const undated = family.assignments.filter(a => !a.dueOn)
+  const thisWeek = family.assignments.filter(inWeek)
+  const isThisWeek = iso(week) === iso(mondayOf(new Date()))
 
-  async function add() {
+  async function add(body: { kidId: string | null; topic: string; moduleSlug: string; dueOn: string | null; note: string }) {
+    return call('/api/kids/grownup/assignments', 'POST', body)
+  }
+  async function addOne() {
     setBusy(true)
-    const r = await call('/api/kids/grownup/assignments', 'POST', { kidId: kidId || null, topic, moduleSlug, dueOn: dueOn || null, note })
+    const r = await add({ kidId: kidId || null, topic, moduleSlug, dueOn: dueOn || null, note })
     setBusy(false)
     setNotice(r.ok ? 'Added to the plan.' : r.data.error || 'That didn\u2019t work.')
-    if (r.ok) { setNote(''); await reload() }
+    if (r.ok) { setNote(''); setModuleSlug(''); await reload() }
+  }
+  // Put the next lessons of one world that aren't on the plan yet on the days of the chosen rhythm
+  async function planWeek() {
+    const planned = new Set(family.assignments.filter(a => !kidId || !a.kidId || a.kidId === kidId).map(a => a.moduleSlug))
+    // This week: only the days still ahead (today counts); if none are left, plan next week instead
+    let start = week
+    let slots: number[] = [...RHYTHMS[rhythm].days]
+    if (isThisWeek) {
+      const today = (new Date().getDay() + 6) % 7
+      slots = slots.filter(d => d >= today)
+      if (!slots.length) { start = addDays(week, 7); slots = [...RHYTHMS[rhythm].days]; setWeek(start) }
+    }
+    const next = modules.filter(m => !planned.has(m.slug)).slice(0, slots.length)
+    if (!next.length) { setNotice('Every lesson in this world is already on the plan.'); return }
+    setBusy(true)
+    let ok = 0
+    for (let i = 0; i < next.length; i++) {
+      const r = await add({ kidId: kidId || null, topic, moduleSlug: next[i].slug, dueOn: iso(addDays(start, slots[i])), note: '' })
+      if (r.ok) ok++
+    }
+    setBusy(false)
+    setNotice(ok ? `Planned ${ok} ${ok === 1 ? 'lesson' : 'lessons'} for the week of ${day(iso(start))}.` : 'That didn\u2019t work.')
+    await reload()
   }
   async function remove(id: string) {
     const r = await call(`/api/kids/grownup/assignments/${id}`, 'DELETE')
     if (r.ok) await reload()
   }
 
+  function Item({ a }: { a: Assignment }) {
+    const m = lookup.get(a.moduleSlug)
+    const kids = a.kidId ? family.kids.filter(k => k.id === a.kidId) : family.kids
+    const total = m?.lessonIds.length || 0
+    const band = bandFromLevel(kids[0]?.gradeBand || 'ELEMENTARY')
+    const book = a.topic === 'library'
+    return (
+      <li className="rounded-xl border-2 border-[var(--border)] p-3">
+        <p className="font-black text-[var(--foreground)]">{m?.topic.emoji} {m?.title || a.moduleSlug}</p>
+        {a.note && <p className="text-sm font-semibold text-theme-muted">“{a.note}”</p>}
+        {book ? <p className="mt-1 text-sm font-bold text-theme-muted">A story to read together · for {kids.map(k => k.nickname).join(', ')}</p> : <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold text-[var(--foreground)]">
+          {kids.map(k => {
+            const done = new Set(k.progress.filter(p => p.moduleSlug === a.moduleSlug && p.lessonId !== 'quiz').map(p => p.lessonId)).size
+            const quiz = k.progress.some(p => p.moduleSlug === a.moduleSlug && p.lessonId === 'quiz')
+            return <span key={k.id}>{avatarEmoji(k.avatar)} {k.nickname}: {done}/{total}{quiz ? ' · quiz done' : ''}</span>
+          })}
+        </p>}
+        <p className="mt-2 flex flex-wrap gap-2">
+          {m && !book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/grown-ups/teach/${band}/${a.topic}/${a.moduleSlug}`)}>Teaching guide</a>}
+          {m && !book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/learn/${band}/${a.topic}/${a.moduleSlug}`)}>Lesson</a>}
+          {m && book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/library/${a.moduleSlug}`)}>Open the book</a>}
+          <button type="button" className={`${btnQuiet} py-1.5 text-sm`} onClick={() => remove(a.id)}>Remove</button>
+        </p>
+      </li>
+    )
+  }
+
   return (
     <section className={card}>
-      <h2 className="text-2xl font-black text-[var(--foreground)]">📋 Classroom plan</h2>
-      <p className="mt-1 font-semibold text-theme-muted">Put lessons on your kids&apos; lists. They see the plan when they sign in, with your note and the day it&apos;s for.</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="font-bold text-[var(--foreground)]">For
-          <select className={`${select} mt-1`} value={kidId} onChange={e => setKidId(e.target.value)}>
-            <option value="">Every kid</option>
-            {family.kids.map(k => <option key={k.id} value={k.id}>{k.nickname}</option>)}
-          </select>
-        </label>
-        <label className="font-bold text-[var(--foreground)]">World
-          <select className={`${select} mt-1`} value={topic} onChange={e => { setTopic(e.target.value); setModuleSlug('') }}>
-            {catalog.map(t => <option key={t.topic} value={t.topic}>{t.emoji} {t.name}</option>)}
-          </select>
-        </label>
-        <label className="font-bold text-[var(--foreground)] sm:col-span-2">Lesson
-          <select className={`${select} mt-1`} value={moduleSlug} onChange={e => setModuleSlug(e.target.value)}>
-            <option value="">Pick a lesson…</option>
-            {modules.map(m => <option key={m.slug} value={m.slug}>{m.title}</option>)}
-          </select>
-        </label>
-        <label className="font-bold text-[var(--foreground)]">By (optional)
-          <input type="date" className={`${input} mt-1`} value={dueOn} onChange={e => setDueOn(e.target.value)} />
-        </label>
-        <label className="font-bold text-[var(--foreground)] sm:col-span-2 lg:col-span-3">Note for your kids (optional)
-          <input className={`${input} mt-1`} maxLength={200} value={note} onChange={e => setNote(e.target.value)} placeholder="Read this one together after lunch!" />
-        </label>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-black text-[var(--foreground)]">{isThisWeek ? 'This week' : `Week of ${day(iso(week))}`}</h2>
+        <div className="flex gap-2">
+          <button type="button" className={btnQuiet} onClick={() => setWeek(addDays(week, -7))} aria-label="Previous week">←</button>
+          {!isThisWeek && <button type="button" className={btnQuiet} onClick={() => setWeek(mondayOf(new Date()))}>This week</button>}
+          <button type="button" className={btnQuiet} onClick={() => setWeek(addDays(week, 7))} aria-label="Next week">→</button>
+        </div>
       </div>
-      <button type="button" className={`${btnPrimary} mt-4`} onClick={add} disabled={busy || !moduleSlug}>Add to plan</button>
+      <p className="mt-1 font-semibold text-theme-muted">Your kids see their plan when they sign in, with your note and the day it&apos;s for. Each lesson has a teaching guide for you.</p>
 
-      {family.assignments.length > 0 && (
-        <ul className="mt-6 divide-y-2 divide-[var(--border)]">
-          {family.assignments.map(a => {
-            const m = lookup.get(a.moduleSlug)
-            const kids = a.kidId ? family.kids.filter(k => k.id === a.kidId) : family.kids
-            const total = m?.lessonIds.length || 0
+      {thisWeek.length === 0 ? (
+        <p className="mt-4 rounded-xl bg-[var(--muted)] p-4 font-semibold text-[var(--foreground)]">Nothing planned for this week yet. Add a lesson, or plan the whole week from one world.</p>
+      ) : (
+        <ol className="mt-4 space-y-4">
+          {days.map(d => {
+            const items = thisWeek.filter(a => a.dueOn!.slice(0, 10) === iso(d))
+            if (!items.length) return null
             return (
-              <li key={a.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
-                <div className="min-w-0">
-                  <p className="font-black text-[var(--foreground)]">{m?.topic.emoji} {m?.title || a.moduleSlug}{a.dueOn ? <span className="font-bold text-theme-muted"> · by {day(a.dueOn)}</span> : null}</p>
-                  {a.note && <p className="text-sm font-semibold text-theme-muted">“{a.note}”</p>}
-                  <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-[var(--foreground)]">
-                    {kids.map(k => {
-                      const done = new Set(k.progress.filter(p => p.moduleSlug === a.moduleSlug && p.lessonId !== 'quiz').map(p => p.lessonId)).size
-                      const quiz = k.progress.some(p => p.moduleSlug === a.moduleSlug && p.lessonId === 'quiz')
-                      return <span key={k.id}>{avatarEmoji(k.avatar)} {k.nickname}: {done}/{total}{quiz ? ' 🏆' : ''}</span>
-                    })}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  {m && <a className={btnQuiet} href={kidsUrl(`/kids/learn/${bandFromLevel(kids[0]?.gradeBand || 'ELEMENTARY')}/${a.topic}/${a.moduleSlug}`)}>Preview</a>}
-                  <button type="button" className={btnQuiet} onClick={() => remove(a.id)}>Remove</button>
-                </div>
+              <li key={iso(d)}>
+                <h3 className="mb-2 font-black text-[var(--foreground)]">{weekday(d)}</h3>
+                <ul className="grid gap-2 md:grid-cols-2">{items.map(a => <Item key={a.id} a={a} />)}</ul>
               </li>
             )
           })}
+        </ol>
+      )}
+      {undated.length > 0 && (
+        <div className="mt-5">
+          <h3 className="mb-2 font-black text-[var(--foreground)]">Any day</h3>
+          <ul className="grid gap-2 md:grid-cols-2">{undated.map(a => <Item key={a.id} a={a} />)}</ul>
+        </div>
+      )}
+
+      <div className="mt-6 border-t-2 border-[var(--border)] pt-5">
+        {!adding ? (
+          <button type="button" className={btnPrimary} onClick={() => setAdding(true)}>+ Add to the plan</button>
+        ) : (
+          <div>
+            <h3 className="font-black text-[var(--foreground)]">Add to the plan</h3>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="font-bold text-[var(--foreground)]">For
+                <select className={`${select} mt-1`} value={kidId} onChange={e => setKidId(e.target.value)}>
+                  <option value="">Every kid</option>
+                  {family.kids.map(k => <option key={k.id} value={k.id}>{k.nickname}</option>)}
+                </select>
+              </label>
+              <label className="font-bold text-[var(--foreground)]">World
+                <select className={`${select} mt-1`} value={topic} onChange={e => { setTopic(e.target.value); setModuleSlug('') }}>
+                  {catalog.map(t => <option key={t.topic} value={t.topic}>{t.emoji} {t.name}</option>)}
+                </select>
+              </label>
+            </div>
+            {topic !== 'library' && (
+              <div className="mt-4 rounded-xl bg-[var(--muted)] p-4">
+                <p className="font-bold text-[var(--foreground)]">Quick plan for the week of {day(iso(week))}</p>
+                <p className="text-sm font-semibold text-theme-muted">Each lesson takes about 15 minutes. Pick when you teach and we&apos;ll put the next lessons of this world on those days.</p>
+                <fieldset className="mt-3 grid gap-2 sm:grid-cols-3">
+                  <legend className="sr-only">When do you teach?</legend>
+                  {(Object.keys(RHYTHMS) as (keyof typeof RHYTHMS)[]).map(k => (
+                    <label key={k} className={`flex cursor-pointer items-start gap-2 rounded-xl border-2 p-3 ${rhythm === k ? 'border-[var(--primary)]' : 'border-[var(--border)]'}`}>
+                      <input type="radio" name="rhythm" className="mt-1" checked={rhythm === k} onChange={() => setRhythm(k)} />
+                      <span><span className="block font-bold text-[var(--foreground)]">{RHYTHMS[k].label}</span><span className="block text-sm font-semibold text-theme-muted">{RHYTHMS[k].help}</span></span>
+                    </label>
+                  ))}
+                </fieldset>
+                <button type="button" className={`${btnQuiet} mt-3`} onClick={planWeek} disabled={busy}>Plan this week</button>
+              </div>
+            )}
+            <p className="mt-4 font-bold text-[var(--foreground)]">{topic === 'library' ? 'Add a book' : 'Or add one lesson'}</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <label className="font-bold text-[var(--foreground)] sm:col-span-2">{topic === 'library' ? 'Book' : 'Lesson'}
+                <select className={`${select} mt-1`} value={moduleSlug} onChange={e => setModuleSlug(e.target.value)}>
+                  <option value="">{topic === 'library' ? 'Pick a book…' : 'Pick a lesson…'}</option>
+                  {modules.map(m => <option key={m.slug} value={m.slug}>{m.title}</option>)}
+                </select>
+              </label>
+              <label className="font-bold text-[var(--foreground)]">Day (optional)
+                <input type="date" className={`${input} mt-1`} value={dueOn} onChange={e => setDueOn(e.target.value)} />
+              </label>
+              <label className="font-bold text-[var(--foreground)]">Note for your kids (optional)
+                <input className={`${input} mt-1`} maxLength={200} value={note} onChange={e => setNote(e.target.value)} placeholder="Read this one together after lunch!" />
+              </label>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" className={btnPrimary} onClick={addOne} disabled={busy || !moduleSlug}>Add to plan</button>
+              <button type="button" className={btnQuiet} onClick={() => setAdding(false)}>Done</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/** A grown-up's private teaching notes about one kid: a quick line per day, newest first. */
+function KidNotes({ kid, reload, setNotice }: { kid: Kid; reload: () => Promise<void>; setNotice: (s: string) => void }) {
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  async function save() {
+    setBusy(true)
+    const r = await call(`/api/kids/grownup/kids/${kid.id}/notes`, 'POST', { body: text })
+    setBusy(false)
+    if (r.ok) { setText(''); setNotice(`Note saved for ${kid.nickname}.`); await reload() } else setNotice(r.data.error || 'That didn\u2019t work.')
+  }
+  async function remove(id: string) {
+    const r = await call(`/api/kids/grownup/notes/${id}`, 'DELETE')
+    if (r.ok) await reload()
+  }
+  return (
+    <details className="mt-4 rounded-xl border-2 border-[var(--border)] p-3">
+      <summary className="cursor-pointer font-black text-[var(--foreground)]">Teaching notes{kid.notes.length ? ` (${kid.notes.length}${kid.notes.length >= 30 ? '+' : ''})` : ''}</summary>
+      <p className="mt-2 text-sm font-semibold text-theme-muted">Only you see these. Jot what {kid.nickname} enjoyed, found hard, or asked about. They also go in {kid.nickname}&apos;s printable record.</p>
+      <label className="mt-2 block font-bold text-[var(--foreground)]">Today&apos;s note
+        <textarea className={`${input} mt-1 min-h-[5rem]`} maxLength={1000} value={text} onChange={e => setText(e.target.value)} placeholder="Loved the worm hunt. Come back to the water cycle next week." />
+      </label>
+      <button type="button" className={`${btnPrimary} mt-2`} onClick={save} disabled={busy || !text.trim()}>Save note</button>
+      {kid.notes.length > 0 && (
+        <ul className="mt-3 space-y-2">
+          {kid.notes.map(n => (
+            <li key={n.id} className="rounded-lg bg-[var(--muted)] p-3">
+              <p className="text-sm font-black text-theme-muted">{day(n.onDay)}</p>
+              <p className="whitespace-pre-line font-semibold text-[var(--foreground)]">{n.body}</p>
+              <button type="button" className="mt-1 text-sm font-bold text-theme-muted underline" onClick={() => remove(n.id)}>Delete</button>
+            </li>
+          ))}
         </ul>
       )}
+    </details>
+  )
+}
+
+function TeachingHelp() {
+  return (
+    <section className={`${card} grid gap-4 sm:grid-cols-2`}>
+      <a href={kidsUrl('/kids/grown-ups/teach')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
+        <span className="block text-lg font-black text-[var(--foreground)]">Teaching guides</span>
+        <span className="mt-1 block font-semibold text-theme-muted">A guide for every lesson: what to read, what to ask, what to do away from the screen, and the quiz answers.</span>
+      </a>
+      <a href={kidsUrl('/kids/grown-ups/teaching-at-home')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
+        <span className="block text-lg font-black text-[var(--foreground)]">Teaching at home</span>
+        <span className="mt-1 block font-semibold text-theme-muted">A short guide: a simple week, teaching kids of different ages, and keeping records for your state.</span>
+      </a>
     </section>
   )
 }

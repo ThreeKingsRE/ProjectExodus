@@ -2,24 +2,23 @@
 
 import { useEffect, useState } from 'react'
 
-const BITS = ['⭐', '🌟', '✨', '🎉', '🌈', '💚']
-
-/** A little burst of stars when a kid earns one. Hidden from screen readers; still for reduced motion. */
+/**
+ * A quiet "star saved" note when a kid earns a star. Low-stim on purpose (Dec 25): no bursts or
+ * confetti, nothing that flies around; it fades in, stays a moment and goes. Screen readers hear
+ * the same news from the page's own announcement, so this is hidden from them.
+ */
 export function Celebrate({ trigger }: { trigger: number }) {
-  const [burst, setBurst] = useState<{ id: number; items: { x: number; e: string; d: number }[] } | null>(null)
+  const [show, setShow] = useState(0)
   useEffect(() => {
     if (!trigger) return
-    const items = Array.from({ length: 14 }, (_, i) => ({ x: 5 + Math.random() * 90, e: BITS[i % BITS.length], d: Math.random() * 300 }))
-    setBurst({ id: trigger, items })
-    const t = setTimeout(() => setBurst(null), 1600)
+    setShow(trigger)
+    const t = setTimeout(() => setShow(0), 2200)
     return () => clearTimeout(t)
   }, [trigger])
-  if (!burst) return null
+  if (!show) return null
   return (
-    <div key={burst.id} aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] h-0">
-      {burst.items.map((b, i) => (
-        <span key={i} className="kids-rise absolute text-4xl" style={{ left: `${b.x}%`, animationDelay: `${b.d}ms` }}>{b.e}</span>
-      ))}
+    <div key={show} aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-6 z-[60] flex justify-center px-4">
+      <span className="kids-fade rounded-full border-2 border-[var(--border)] bg-[var(--card)] px-5 py-2 text-lg font-bold text-[var(--foreground)] shadow-sm">⭐ Star saved</span>
     </div>
   )
 }

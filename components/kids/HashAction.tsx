@@ -37,7 +37,7 @@ export function HashAction({ kind }: { kind: 'kid-link' | 'consent' }) {
       {state === 'working' && <p className="text-2xl font-black text-[var(--foreground)]">✨ One moment…</p>}
       {state === 'ok' && kind === 'kid-link' && (
         <>
-          <p className="text-7xl" aria-hidden="true">🎉</p>
+          <p className="text-5xl" aria-hidden="true">✅</p>
           <h1 className="mt-2 text-3xl font-black text-[var(--foreground)]">You&apos;re in{name ? `, ${name}` : ''}!</h1>
           <Link href="/kids" className="kids-big-btn mt-6">Go to the playground 🛝</Link>
         </>

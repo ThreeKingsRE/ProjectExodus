@@ -21,11 +21,11 @@ export function KidsHeader() {
   }, [rawPath])
 
   const tabs = [
-    { href: '/kids', label: 'Playground', emoji: '🛝', active: path === '/kids' },
-    { href: band ? `/kids/learn/${band}` : '/kids/learn', label: 'Explore', emoji: '🗺️', active: path.startsWith('/kids/learn') },
-    { href: '/kids/library', label: 'Stories', emoji: '📚', active: path.startsWith('/kids/library') },
-    { href: '/kids/me', label: 'My Stars', emoji: '⭐', active: path.startsWith('/kids/me') },
-    { href: '/kids/grown-ups', label: 'Grown-ups', emoji: '🧑‍🏫', active: path.startsWith('/kids/grown-ups') },
+    { href: '/kids', label: 'Playground', short: 'Play', emoji: '🛝', active: path === '/kids' },
+    { href: band ? `/kids/learn/${band}` : '/kids/learn', label: 'Explore', short: 'Explore', emoji: '🗺️', active: path.startsWith('/kids/learn') },
+    { href: '/kids/library', label: 'Stories', short: 'Stories', emoji: '📚', active: path.startsWith('/kids/library') },
+    { href: '/kids/me', label: 'My Stars', short: 'Stars', emoji: '⭐', active: path.startsWith('/kids/me') },
+    { href: '/kids/grown-ups', label: 'Grown-ups', short: 'Grown-ups', emoji: '🧑‍🏫', active: path.startsWith('/kids/grown-ups') },
   ]
 
   return (
@@ -40,14 +40,15 @@ export function KidsHeader() {
             </span>
             <span className="flex items-center gap-1.5 leading-none">
               <span className="kids-brand-name hidden sm:block whitespace-nowrap text-xl 2xl:text-2xl font-black text-[var(--foreground)] tracking-tight">PROJECT EXODUS</span>
-              <span className="kids-badge rounded-full px-2.5 py-1 text-sm sm:text-base font-black text-white bg-gradient-to-r from-amber-400 via-pink-400 to-sky-400 shadow">KIDS</span>
+              <span className="kids-badge rounded-full px-2.5 py-1 text-sm sm:text-base font-black text-[var(--primary-foreground,#fff)] bg-[var(--primary)]">KIDS</span>
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <div className="hidden xl:flex items-center gap-1 2xl:gap-2">
             {tabs.map(t => (
-              <Link key={t.label} href={t.href}
-                className={`kids-tab rounded-2xl px-2.5 lg:px-4 py-2 text-base font-black transition-transform hover:-translate-y-0.5 ${t.active ? 'bg-theme-primary text-white shadow-md' : 'text-[var(--foreground)] hover:bg-[var(--muted)]'}`}>
+              <Link key={t.label} href={t.href} aria-current={t.active ? 'page' : undefined}
+                style={{ borderColor: t.active ? 'var(--primary)' : 'transparent' }}
+                className={`kids-tab rounded-2xl border-2 px-2.5 lg:px-4 py-2 text-base font-black ${t.active ? 'border-[var(--primary)] bg-[var(--muted)] text-[var(--foreground)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]'}`}>
                 <span aria-hidden="true" className="mr-1">{t.emoji}</span>{t.label}
               </Link>
             ))}
@@ -61,7 +62,7 @@ export function KidsHeader() {
               <span className="max-w-[7rem] truncate">{me.nickname}</span>
             </Link>
           ) : (
-            <Link href="/kids/signin" className="kids-pop-hover rounded-full bg-theme-primary px-4 sm:px-5 py-2.5 font-black text-white shadow-md">
+            <Link href="/kids/signin" className="rounded-full bg-[var(--primary)] px-4 sm:px-5 py-2.5 font-black text-[var(--primary-foreground,#fff)]">
               Sign in
             </Link>
           )}
@@ -69,11 +70,14 @@ export function KidsHeader() {
         </div>
 
         {/* Phones and small tablets: the tabs as one big row */}
-        <div className="lg:hidden grid grid-cols-5 gap-1 pb-2">
+        <div className="xl:hidden grid grid-cols-5 gap-1 pb-2">
           {tabs.map(t => (
-            <Link key={t.label} href={t.href}
-              className={`flex flex-col items-center rounded-2xl py-1.5 text-xs font-black ${t.active ? 'bg-theme-primary text-white' : 'text-[var(--foreground)]'}`}>
-              <span className="text-xl" aria-hidden="true">{t.emoji}</span>{t.label}
+            <Link key={t.label} href={t.href} aria-current={t.active ? 'page' : undefined}
+              // border color inline: the site's global border color would win over a class here
+              style={{ borderColor: t.active ? 'var(--primary)' : 'transparent' }}
+              className={`flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-0.5 py-1.5 text-center text-[0.7rem] sm:text-xs font-black leading-tight ${t.active ? 'border-[var(--primary)] bg-[var(--muted)] text-[var(--foreground)]' : 'border-transparent text-[var(--foreground)]'}`}>
+              <span className="text-xl" aria-hidden="true">{t.emoji}</span>
+              <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
             </Link>
           ))}
         </div>

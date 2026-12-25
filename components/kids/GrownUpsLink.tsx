@@ -22,7 +22,7 @@ export function GrownUpsLink({ path = '/my/kids', className, children }: { path?
   const [wrong, setWrong] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const trigger = useRef<HTMLAnchorElement>(null)
-  useEffect(() => setHref(mainSiteHref(path)), [path])
+  useEffect(() => setHref(/^https:\/\//.test(path) ? path : mainSiteHref(path)), [path])
   useEffect(() => { if (open) input.current?.focus() }, [open])
 
   function ask(e: React.MouseEvent) {
@@ -33,7 +33,10 @@ export function GrownUpsLink({ path = '/my/kids', className, children }: { path?
   function close() { setOpen(false); trigger.current?.focus() }
   function check(e: React.FormEvent) {
     e.preventDefault()
-    if (Number(answer) === q[0] + q[1]) { window.location.href = href; return }
+    if (Number(answer) === q[0] + q[1]) {
+      if (/^https:\/\//.test(path)) { window.open(href, '_blank', 'noopener,noreferrer'); close(); return }
+      window.location.href = href; return
+    }
     setWrong(true); setAnswer('')
     setQ([6 + Math.floor(Math.random() * 13), 3 + Math.floor(Math.random() * 7)])
   }
@@ -47,7 +50,7 @@ export function GrownUpsLink({ path = '/my/kids', className, children }: { path?
             onKeyDown={e => { if (e.key === 'Escape') close() }} className="kids-card kids-pop w-full max-w-md p-6 text-center" data-kx-no-hear>
             <p className="text-5xl" aria-hidden="true">🧑‍🏫</p>
             <h2 id="gate-title" className="mt-2 text-2xl font-black text-[var(--foreground)]">Grown-ups only</h2>
-            <p className="mt-1 font-semibold text-theme-muted">This goes to the grown-ups&apos; part of Projxodus. Kids, ask a grown-up to help!</p>
+            <p className="mt-1 font-semibold text-theme-muted">{/^https:\/\//.test(path) ? 'This opens another website.' : 'This goes to the grown-ups\u2019 part of Projxodus.'} Kids, ask a grown-up to help!</p>
             <label htmlFor="gate-answer" className="mt-4 block text-lg font-black text-[var(--foreground)]">
               What is {WORDS[q[0]]} plus {WORDS[q[1]]}?
             </label>

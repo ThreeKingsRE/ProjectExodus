@@ -7,6 +7,8 @@ import 'server-only'
 import { TOPICS, getTopic, type CoreTopic, type Module } from '@/data/modules'
 import type { KidLevel } from './site'
 import { kidsSafeHtml } from './sanitize'
+import { guideFromHtml } from './guide-build'
+import { KIDS_BOOKS, getKidsBook } from '@/data/kids-library'
 
 /** Kid-facing names and colors for each book, so the shelf reads like a playground map. */
 export const KIDS_TOPIC_LOOK: Record<CoreTopic, { name: string; emoji: string; tagline: string; tone: 'moss' | 'ocean' | 'terra' }> = {
@@ -58,9 +60,17 @@ export function kidsModuleCards(topicId: CoreTopic, level: KidLevel): KidsModule
     }))
 }
 
-/** Every module's title, for the grown-ups' planner (no lesson text). */
+/** The Story Library's "world" in the grown-ups' planner: books go on a plan like lessons do. */
+export const LIBRARY_TOPIC = 'library'
+
+/** Is this something a grown-up can put on a plan: a kids lesson module, or a Story Library book? */
+export function isPlannable(topic: string, slug: string): boolean {
+  return topic === LIBRARY_TOPIC ? !!getKidsBook(slug) : !!findKidsModule(topic, slug)
+}
+
+/** Every module's title, for the grown-ups' planner (no lesson text), then the Story Library. */
 export function kidsCatalog() {
-  return TOPICS.map(t => ({
+  const worlds = TOPICS.map(t => ({
     topic: t.id,
     name: KIDS_TOPIC_LOOK[t.id].name,
     emoji: KIDS_TOPIC_LOOK[t.id].emoji,
@@ -68,6 +78,8 @@ export function kidsCatalog() {
       .filter(m => hasLevel(m, 'ELEMENTARY') || hasLevel(m, 'MIDDLE_SCHOOL'))
       .map(m => ({ slug: m.slug, title: m.title, lessonIds: m.lessons.map(l => l.id) })),
   }))
+  const library = { topic: LIBRARY_TOPIC, name: 'Story Library', emoji: '📚', modules: KIDS_BOOKS.map(b => ({ slug: b.slug, title: b.title, lessonIds: [] as string[] })) }
+  return [...worlds, library]
 }
 
 export function findKidsModule(topicId: string, moduleSlug: string): Module | null {
@@ -103,4 +115,19 @@ export function isKidsLesson(topic: string, moduleSlug: string, lessonId: string
   const m = findKidsModule(topic, moduleSlug)
   if (!m) return false
   return lessonId === 'quiz' || m.lessons.some(l => l.id === lessonId)
+}
+
+/** A grown-up's teaching guide for one module, built from the lessons' own text (lib/kids/guide-build). */
+export function kidsGuide(m: Module, level: KidLevel) {
+  const lessons = m.lessons
+    .filter(l => (l.content?.[level] || '').trim())
+    .sort((a, b) => a.order - b.order)
+    .map(l => guideFromHtml(l.id, l.title, l.duration, l.content[level]))
+  return {
+    title: m.title,
+    description: m.description?.[level] || '',
+    minutes: m.duration?.[level] || lessons.reduce((n, l) => n + (l.minutes || 0), 0),
+    lessons,
+    quiz: kidsQuiz(m, level),
+  }
 }

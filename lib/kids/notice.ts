@@ -7,7 +7,7 @@
  * OWNER TO FILL IN before go-live (docs/owner-todo.md): the operator's legal name, mailing address
  * and phone number. COPPA requires them in the notice. Until they are set the notice says so.
  */
-export const NOTICE_VERSION = '2026-12-23'
+export const NOTICE_VERSION = '2026-12-25'
 
 export const OPERATOR = {
   name: process.env.KIDS_OPERATOR_NAME?.trim() || 'Project Exodus (Projxodus)',
@@ -30,6 +30,7 @@ export const NOTICE_SECTIONS: { heading: string; points: string[] }[] = [
       'A picture they pick from our list of animal pictures. Kids can never upload photos.',
       'A 4-digit PIN you set, stored only as a scrambled hash.',
       'Which lessons and quizzes they finish, and when.',
+      'What you write yourself: your classroom plan (with any note for your kids, which they see) and your private teaching notes about each kid (only you see these).',
       'A sign-in cookie on their device, used only to keep them signed in.',
     ],
   },
@@ -55,7 +56,7 @@ export const NOTICE_SECTIONS: { heading: string; points: string[] }[] = [
     heading: 'Your choices',
     points: [
       'You can see everything we keep about each kid on your Kids page.',
-      'You can change it, reset a PIN, or delete a kid (with all their progress) at any time.',
+      'You can change it, reset a PIN, delete a note, or delete a kid (with all their progress and notes) at any time.',
       'You can take back your consent at any time. We then delete your whole family classroom and every kid in it.',
       'You can agree to us collecting this information without agreeing to any sharing: we do not share it.',
     ],

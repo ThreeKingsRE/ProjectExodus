@@ -4547,6 +4547,7 @@ model KidsFamily {
 
   kids        KidAccount[]
   assignments KidAssignment[]
+  notes       KidNote[]
 }
 
 model KidAccount {
@@ -4568,6 +4569,7 @@ model KidAccount {
   progress     KidLessonProgress[]
   signInTokens KidSignInToken[]
   assignments  KidAssignment[]
+  notes        KidNote[]
 
   @@index([familyId])
 }
@@ -4599,6 +4601,22 @@ model KidLessonProgress {
 }
 
 // The homeschool plan: a grown-up puts a module on one kid's list (or every kid's)
+/// A grown-up's private teaching note about one of their kids ("loved the worm hunt; come back to
+/// the water cycle"). Only that grown-up sees it; kids never do. Deleted with the kid or family.
+model KidNote {
+  id        String     @id @default(cuid())
+  familyId  String
+  family    KidsFamily @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  kidId     String
+  kid       KidAccount @relation(fields: [kidId], references: [id], onDelete: Cascade)
+  body      String // up to 1000 characters
+  onDay     DateTime // the day it's about, kept as midnight UTC
+  createdAt DateTime   @default(now())
+
+  @@index([familyId])
+  @@index([kidId, onDay])
+}
+
 model KidAssignment {
   id         String      @id @default(cuid())
   familyId   String

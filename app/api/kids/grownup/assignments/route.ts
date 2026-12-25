@@ -2,9 +2,9 @@ import { NextRequest } from 'next/server'
 import { prisma } from '@/lib/kids/db'
 import { deny, json, requireGrownUp, sameOrigin } from '@/lib/kids/http'
 import { cleanDay, cleanNote, MAX_ASSIGNMENTS } from '@/lib/kids/grownup'
-import { findKidsModule } from '@/lib/kids/content'
+import { isPlannable } from '@/lib/kids/content'
 
-// The homeschool plan: put a module on one kid's list, or every kid's.
+// The homeschool plan: put a lesson module or a Story Library book on one kid's list, or every kid's.
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return deny('Not allowed.', 403)
   const g = await requireGrownUp(request)
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null)
   const topic = String(body?.topic ?? '')
   const moduleSlug = String(body?.moduleSlug ?? '')
-  if (!findKidsModule(topic, moduleSlug)) return deny('Pick a lesson from the list.')
+  if (!isPlannable(topic, moduleSlug)) return deny('Pick a lesson or book from the list.')
   let kidId: string | null = null
   if (body?.kidId) {
     const kid = await prisma.kidAccount.findFirst({ where: { id: String(body.kidId), familyId: family.id }, select: { id: true } })

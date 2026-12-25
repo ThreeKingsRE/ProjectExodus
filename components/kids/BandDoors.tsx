@@ -13,9 +13,9 @@ export function BandDoors({ to = 'learn' }: { to?: 'learn' }) {
         const b = BANDS[slug]
         return (
           <Link key={slug} href={`/kids/${to}/${slug}`} onClick={() => rememberBand(slug)}
-            className={`kids-card kids-pop group flex items-center gap-4 p-5 sm:p-6 text-left ${current === slug ? 'kids-tone-ring ring-4 ring-amber-300' : ''}`}
+            className={`kids-card kids-pop group flex items-center gap-4 p-5 sm:p-6 text-left ${current === slug ? 'kids-tone-ring ring-2 ring-[var(--primary)]' : ''}`}
             style={{ animationDelay: `${i * 80}ms` }}>
-            <span className="kids-wiggle-hover text-5xl sm:text-6xl" aria-hidden="true">{b.emoji}</span>
+            <span className="text-4xl sm:text-5xl" aria-hidden="true">{b.emoji}</span>
             <span>
               <span className="block text-2xl font-black text-[var(--foreground)]">{b.name}</span>
               <span className="block font-bold text-theme-muted">Ages {b.ages} · {b.blurb}</span>

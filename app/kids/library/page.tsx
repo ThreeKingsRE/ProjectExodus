@@ -11,8 +11,8 @@ export default function StoryLibrary() {
   return (
     <div className="container mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-8">
       <header className="text-center">
-        <span className="kids-float inline-block text-7xl" aria-hidden="true">📚</span>
-        <h1 className="kids-pop mt-2 text-4xl sm:text-5xl font-black text-[var(--foreground)]">The Story Library</h1>
+        <span className="inline-block text-5xl" aria-hidden="true">📚</span>
+        <h1 className="kids-pop mt-2 text-3xl sm:text-4xl font-black text-[var(--foreground)]">The Story Library</h1>
         <p className="mx-auto mt-3 max-w-2xl text-lg font-semibold text-theme-muted">
           Picture books made by real authors and artists, free for every kid, on any phone, tablet or computer. Tap “Read to me” to hear a story.
         </p>

@@ -51,3 +51,33 @@ test('kid sessions: signed, tamper-proof, expiring', async () => {
   assert.equal(await verifyKidSession(`${payload}.AAAA`), null)
   assert.equal(await verifyKidSession('garbage'), null)
 })
+
+const gb = await import('../lib/kids/guide-build.ts')
+const { guideFromHtml } = gb.default || gb
+const { cleanTeacherNote } = v.default || v
+
+test('teaching guides come from the lesson itself', () => {
+  const html = `<div class="lesson-content"><h2>Sunny's Trip</h2><p>A <strong>solar panel</strong> catches light.</p>
+    <blockquote class="scavenger-quote"><p>"The sun gives us free energy."</p><cite>— Key point</cite></blockquote>
+    <h3>How It Works</h3><p>Light hits the cells.</p>
+    <div class="image-placeholder" data-caption="Sunny landing on a roof">[Image]</div>
+    <div class="fun-fact"><h4>Fun Fact!</h4><p>The sun is huge.</p></div>
+    <h3>Be a Solar Detective!</h3><p>Go find:</p><ul><li>A roof with panels</li><li>A solar calculator</li></ul></div>`
+  const g = guideFromHtml('l1', 'Sunshine', 15, html)
+  assert.deepEqual(g.parts, ["Sunny's Trip", 'How It Works', 'Be a Solar Detective!'])
+  assert.deepEqual(g.bigIdeas, ['The sun gives us free energy.'])
+  assert.deepEqual(g.words, ['solar panel'])
+  assert.deepEqual(g.drawIt, ['Sunny landing on a roof'])
+  assert.deepEqual(g.wonder, ['The sun is huge.'])
+  assert.equal(g.activities[0].title, 'Be a Solar Detective!')
+  assert.ok(g.activities[0].steps.includes('A solar calculator'))
+  assert.ok(g.ask.some(q => q.includes('How It Works')))
+  assert.ok(!g.ask.some(q => q.includes('Detective')), 'activity sections are not asked as recall questions')
+})
+
+test('teaching notes: trimmed, capped, never empty', () => {
+  assert.equal(cleanTeacherNote('  loved   it \n\n\n\nmore  '), 'loved it\n\nmore')
+  assert.equal(cleanTeacherNote('   '), null)
+  assert.equal(cleanTeacherNote(42), null)
+  assert.equal(cleanTeacherNote('x'.repeat(1200)).length, 1000)
+})

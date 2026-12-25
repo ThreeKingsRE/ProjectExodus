@@ -1,23 +1,24 @@
-/* Projxodus Kids: the main site's look (theme colors, sky, branches) with a little whimsy.
-   Big type and tap targets for iPads, rounded "sticker" cards, and gentle motion that switches
-   off for anyone who asks their device for less motion. */
+/* Projxodus Kids: the main site's theme colors, calm and low-stimulation by default (Stef, Dec 25:
+   "kids these days got so much overstimulation... I want it low stim"). Plain background, no
+   moving decorations, soft borders, gentle feedback, lots of room. Big type and tap targets. */
 
 .kids-site {
   font-size: 1.0625rem;
+  background: var(--background);
+  min-height: 100vh;
 }
 
 .kids-card {
-  border-radius: 1.75rem;
-  border: 4px solid var(--border);
+  border-radius: 1.25rem;
+  border: 2px solid var(--border);
   background: var(--card);
-  box-shadow: 0 6px 0 0 var(--border);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 0 0 var(--border);
+  transition: border-color 0.2s ease;
 }
 a.kids-card:hover, button.kids-card:hover, a.kids-card:focus-visible, button.kids-card:focus-visible {
-  transform: translateY(-4px) rotate(-0.6deg);
-  box-shadow: 0 10px 0 0 var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
 }
-a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-shadow: 0 2px 0 0 var(--primary); }
+a.kids-card:active, button.kids-card:active { border-color: var(--primary); }
 
 .kids-tone-moss { --kids-tone: var(--moss-500, #489450); }
 .kids-tone-ocean { --kids-tone: #2f86b8; }
@@ -29,15 +30,15 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 .kids-big-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 9999px;
-  font-weight: 900; font-size: 1.125rem;
+  font-weight: 800; font-size: 1.125rem;
   background: var(--primary); color: var(--primary-foreground, #fff);
-  box-shadow: 0 5px 0 0 color-mix(in srgb, var(--primary) 60%, black);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 2px 0 0 color-mix(in srgb, var(--primary) 60%, black);
+  transition: filter 0.15s ease;
 }
-.kids-big-btn:hover { transform: translateY(-2px); }
-.kids-big-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 0 color-mix(in srgb, var(--primary) 60%, black); }
+.kids-big-btn:hover { filter: brightness(1.05); }
+.kids-big-btn:active { filter: brightness(0.95); box-shadow: none; }
 .kids-big-btn:disabled { opacity: 0.5; pointer-events: none; }
-.kids-big-btn.kids-quiet { background: var(--muted); color: var(--foreground); box-shadow: 0 5px 0 0 var(--border); }
+.kids-big-btn.kids-quiet { background: var(--muted); color: var(--foreground); box-shadow: 0 2px 0 0 var(--border); }
 
 /* Lessons: bigger, roomier text */
 .kids-lesson .lesson-content { font-size: 1.15rem; line-height: 1.75; }
@@ -51,8 +52,8 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 .kids-lesson .lesson-content .story-intro,
 .kids-lesson .lesson-content .chapter-summary,
 .kids-lesson .lesson-content .warning-box {
-  margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 1.25rem;
-  border: 3px solid var(--border); background: var(--muted);
+  margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 1rem;
+  border: 2px solid var(--border); background: var(--muted);
 }
 .kids-lesson .lesson-content .fun-fact::before { content: '🤩 Fun fact'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
 .kids-lesson .lesson-content .think-about-it::before { content: '🤔 Think about it'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
@@ -61,28 +62,20 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 
 /* Unfinished pictures become a drawing activity */
 .kids-draw-it {
-  margin: 1.25rem 0; padding: 1.25rem; border-radius: 1.5rem; text-align: center;
-  border: 4px dashed var(--primary); background: var(--card);
-  background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 14px 14px;
+  margin: 1.25rem 0; padding: 1.25rem; border-radius: 1rem; text-align: center;
+  border: 2px dashed var(--border); background: var(--muted);
 }
 .kids-draw-it-label { font-weight: 900; font-size: 1.25rem; margin: 0 0 0.25rem; }
 .kids-draw-it-label::before { content: '🖍️ '; }
 .kids-link-text { font-weight: 700; }
 
-/* Whimsy */
-@keyframes kids-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
-@keyframes kids-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
-@keyframes kids-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes kids-rise { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-140px) scale(1.4); opacity: 0; } }
-.kids-float { animation: kids-float 5s ease-in-out infinite; }
-.kids-float-slow { animation: kids-float 8s ease-in-out infinite; }
-.kids-wiggle-hover:hover, .group:hover .kids-wiggle-hover { animation: kids-wiggle 0.5s ease-in-out; }
-.kids-pop { animation: kids-pop 0.45s ease-out both; }
-.kids-pop-hover:hover { animation: kids-pop 0.35s ease-out; }
-.kids-rise { animation: kids-rise 1.2s ease-out forwards; }
-
+/* Motion: none by default (low-stim). The old whimsy class names stay so pages still build, but
+   they no longer move anything. The only motion left is a short, soft fade for new things. */
+.kids-float, .kids-float-slow, .kids-wiggle-hover, .kids-pop, .kids-pop-hover, .kids-rise { animation: none; }
+@keyframes kids-fade { from { opacity: 0; } to { opacity: 1; } }
+.kids-fade { animation: kids-fade 0.4s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .kids-float, .kids-float-slow, .kids-wiggle-hover:hover, .group:hover .kids-wiggle-hover, .kids-pop, .kids-pop-hover:hover, .kids-rise { animation: none !important; }
+  .kids-fade { animation: none; }
   .kids-card, .kids-big-btn { transition: none; }
 }
 
@@ -91,7 +84,7 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 .kids-site .kids-inline-link { min-height: 0; }
 
 /* Story Library: built-in scenes for sample books */
-.kids-scene { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.kids-scene { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; filter: saturate(0.7); }
 .kids-scene-dawn { background: linear-gradient(180deg, #ffd6a5 0%, #ffadad 55%, #bde0fe 100%); }
 .kids-scene-day { background: linear-gradient(180deg, #a2d2ff 0%, #cdeffd 60%, #d9f2c4 100%); }
 .kids-scene-dusk { background: linear-gradient(180deg, #ffb703 0%, #fb8500 45%, #8ecae6 100%); }
@@ -100,7 +93,7 @@ a.kids-card:active, button.kids-card:active { transform: translateY(2px); box-sh
 .kids-scene-garden { background: linear-gradient(180deg, #bde0fe 0%, #caffbf 55%, #8ac926 100%); }
 .kids-scene-sea { background: linear-gradient(180deg, #a2d2ff 0%, #48cae4 55%, #0077b6 100%); }
 .kids-scene-snow { background: linear-gradient(180deg, #e0fbfc 0%, #ffffff 70%, #e0e7ff 100%); }
-.kids-scene-hero { font-size: clamp(5rem, 18vw, 9rem); filter: drop-shadow(0 8px 12px rgba(0,0,0,0.18)); }
+.kids-scene-hero { font-size: clamp(4.5rem, 16vw, 8rem); }
 .kids-scene-friend { position: absolute; font-size: clamp(2.25rem, 7vw, 3.75rem); }
 .kids-scene-friend-0 { top: 10%; left: 12%; }
 .kids-scene-friend-1 { top: 14%; right: 12%; }
@@ -167,17 +160,14 @@ html[data-kx-contrast] .kids-site * {
 html[data-kx-contrast] .kids-site a, html[data-kx-contrast] .kids-site button { color: #fde047 !important; text-decoration: underline; }
 html[data-kx-contrast] .kids-site .kids-card, html[data-kx-contrast] .kids-site button { border: 3px solid #fff !important; }
 html[data-kx-contrast] .kids-site .kids-book-lit, html[data-kx-contrast] .kids-site .kids-hearing { background-color: #fde047 !important; color: #000 !important; }
-html[data-kx-contrast] .kids-decor { display: none; }
 
-/* Calm mode: nothing moves, no decorations, plain background */
-html[data-kx-calm] .kids-decor { display: none; }
+/* Quiet colors (the Helpers' "calm" switch): softer colors everywhere and no extra pictures in
+   book scenes, for kids who find even the calm default too much. Nothing moves at all. */
+html[data-kx-calm] { filter: saturate(0.45); }
 html[data-kx-calm] .kids-site *, html[data-kx-calm] .kids-site *::before, html[data-kx-calm] .kids-site *::after {
   animation: none !important; transition: none !important;
 }
-html[data-kx-calm] .kids-site a.kids-card:hover, html[data-kx-calm] .kids-site button.kids-card:hover { transform: none; }
-html[data-kx-calm] .kids-site [class*="kids-float"] { display: none; }
-html[data-kx-calm] .kids-site .kids-scene .kids-scene-friend { display: inline; }
-@media (prefers-reduced-motion: reduce) { .kids-decor { display: none; } }
+html[data-kx-calm] .kids-site .kids-scene .kids-scene-friend { display: none; }
 
 /* Bigger buttons */
 html[data-kx-big-buttons] .kids-site a, html[data-kx-big-buttons] .kids-site button,
@@ -206,6 +196,20 @@ html:has(.kids-site), html:has(.kids-site) body { overflow-x: clip; }
 @media (max-width: 1279px) { html[data-kx-size="150"] .kids-book-spread, html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
 @media (max-width: 1799px) { html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
 /* The header's tab row switches the same way, so big text doesn't push Helpers off the screen */
-@media (max-width: 1599px) { html[data-kx-size="150"] .kids-header .lg\:flex, html[data-kx-size="200"] .kids-header .lg\:flex { display: none; } html[data-kx-size="150"] .kids-header .lg\:hidden, html[data-kx-size="200"] .kids-header .lg\:hidden { display: grid; } }
+@media (max-width: 1599px) { html[data-kx-size="150"] .kids-header .xl\:flex, html[data-kx-size="200"] .kids-header .xl\:flex { display: none; } html[data-kx-size="150"] .kids-header .xl\:hidden, html[data-kx-size="200"] .kids-header .xl\:hidden { display: grid; } }
 /* Biggest text: the logo alone, so Helpers and the kid's name still fit on the top row */
 @media (max-width: 1599px) { html[data-kx-size="200"] .kids-header .kids-brand-name { display: none; } }
+
+/* Teaching guides and notes print cleanly: no header, footer or buttons, black on white */
+@media print {
+  .kids-header, .kids-site footer, .kids-skip, .kx-no-print, #kids-announcer { display: none !important; }
+  .kids-site, .kids-site * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .kids-site .kids-card { border: 1px solid #999 !important; break-inside: avoid; }
+  .kids-site details > *:not(summary) { display: block !important; }
+}
+
+/* The site's global "* { border-color }" sits outside Tailwind's layers, so it beat every border
+   color class: selected tabs, Helpers switches, text sizes, PIN dots and picture choices all
+   looked unselected. Here (kids pages and the grown-ups' Kids page only) a border color class wins. */
+.kids-site [class*="border-["], .kids-site [class*="border-transparent"],
+.kids-dash [class*="border-["], .kids-dash [class*="border-transparent"] { border-color: revert-layer; }
