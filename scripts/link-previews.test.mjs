@@ -28,7 +28,7 @@ test('paths and file names', () => {
 })
 
 test('private pages are never screenshotted', () => {
-  for (const p of ['/settings', '/messages/abc', '/auth/signin', '/career/someone', '/community/users/1', '/learn/topics/x/print', '/articles/write', '/kids/signin', '/kids/start', '/kids/me', '/kids/grown-ups/confirm', '/my/kids'])
+  for (const p of ['/settings', '/messages/abc', '/auth/signin', '/career/someone', '/community/users/1', '/learn/topics/x/print', '/articles/write', '/kids/signin', '/kids/start', '/kids/me', '/kids/parents/confirm', '/my/kids'])
     assert.equal(isScreenshotPath(p), false, p)
   for (const p of ['/', '/careers', '/community', '/community/projects/riverknoll-renewal', '/learn/modules/composting'])
     assert.equal(isScreenshotPath(p), true, p)

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Kids\u2019 privacy notice' }
 export default function KidsPrivacy() {
   return (
     <div className="container mx-auto max-w-3xl px-4 sm:px-6 pt-8 pb-8">
-      <KidsBack fallback="/kids/grown-ups" />
+      <KidsBack fallback="/kids/parents" />
       <article className="kids-card mt-6 p-6 sm:p-8">
         <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)]">Kids&apos; privacy notice</h1>
         <p className="mt-2 font-semibold text-theme-muted">For parents and guardians. Projxodus Kids is for children 13 and under. Updated {NOTICE_VERSION}.</p>

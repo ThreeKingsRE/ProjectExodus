@@ -13,5 +13,5 @@ export async function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ band: string; topic: string; module: string }> }) {
   const p = await params
-  return linkPreview(`/kids/grown-ups/teach/${p.band}/${p.topic}/${p.module}`)
+  return linkPreview(`/kids/parents/teach/${p.band}/${p.topic}/${p.module}`)
 }

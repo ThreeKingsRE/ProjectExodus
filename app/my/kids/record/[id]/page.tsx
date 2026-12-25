@@ -15,8 +15,8 @@ type Props = { params: Promise<{ id: string }> }
 const day = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 
 /**
- * One kid's learning record, for the grown-up's homeschool files: every lesson and quiz finished,
- * with dates, and the grown-up's own teaching notes. Only that kid's own grown-up can open it.
+ * One kid's learning record, for the parent's homeschool files: every lesson and quiz finished,
+ * with dates, and the parent's own teaching notes. Only that kid's own parent can open it.
  * Homeschool record rules differ by state (https://hslda.org/legal); this is a log, not a transcript.
  */
 export default async function KidRecord({ params }: Props) {

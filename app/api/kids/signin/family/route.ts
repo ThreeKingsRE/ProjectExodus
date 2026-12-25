@@ -11,13 +11,13 @@ export async function POST(request: NextRequest) {
   if (!rl.success) return rateLimitResponse(rl.reset)
   const body = await request.json().catch(() => null)
   const code = normalizeFamilyCode(body?.familyCode)
-  if (!code) return deny('That code needs 8 letters and numbers. Ask your grown-up!')
+  if (!code) return deny('That code needs 8 letters and numbers. Ask your parent!')
   const family = await prisma.kidsFamily.findUnique({
     where: { familyCode: code },
     select: { status: true, kids: { select: { id: true, nickname: true, avatar: true }, orderBy: { createdAt: 'asc' } } },
   })
   if (!family || family.status !== 'ACTIVE' || family.kids.length === 0) {
-    return deny('We couldn\u2019t find that code. Check it with your grown-up!', 404)
+    return deny('We couldn\u2019t find that code. Check it with your parent!', 404)
   }
   return json({ success: true, kids: family.kids })
 }

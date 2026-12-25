@@ -1,4 +1,4 @@
-// Checks on what grown-ups type for their kids (pure functions, tested in scripts/kids.test.mjs).
+// Checks on what parents type for their kids (pure functions, tested in scripts/kids.test.mjs).
 
 /** Nicknames: letters, spaces, apostrophes and hyphens, up to 20, so no one types an email or a number in. */
 export function cleanNickname(v: unknown): string | null {
@@ -24,7 +24,7 @@ export function cleanDay(v: unknown): Date | null {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
-/** A grown-up's private teaching note: up to 1000 characters, line breaks kept, nothing empty. */
+/** A parent's private teaching note: up to 1000 characters, line breaks kept, nothing empty. */
 export function cleanTeacherNote(v: unknown): string | null {
   if (typeof v !== 'string') return null
   const s = v.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1000)

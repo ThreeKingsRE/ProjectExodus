@@ -60,15 +60,15 @@ export function kidsModuleCards(topicId: CoreTopic, level: KidLevel): KidsModule
     }))
 }
 
-/** The Story Library's "world" in the grown-ups' planner: books go on a plan like lessons do. */
+/** The Story Library's "world" in the parents' planner: books go on a plan like lessons do. */
 export const LIBRARY_TOPIC = 'library'
 
-/** Is this something a grown-up can put on a plan: a kids lesson module, or a Story Library book? */
+/** Is this something a parent can put on a plan: a kids lesson module, or a Story Library book? */
 export function isPlannable(topic: string, slug: string): boolean {
   return topic === LIBRARY_TOPIC ? !!getKidsBook(slug) : !!findKidsModule(topic, slug)
 }
 
-/** Every module's title, for the grown-ups' planner (no lesson text), then the Story Library. */
+/** Every module's title, for the parents' planner (no lesson text), then the Story Library. */
 export function kidsCatalog() {
   const worlds = TOPICS.map(t => ({
     topic: t.id,
@@ -117,7 +117,7 @@ export function isKidsLesson(topic: string, moduleSlug: string, lessonId: string
   return lessonId === 'quiz' || m.lessons.some(l => l.id === lessonId)
 }
 
-/** A grown-up's teaching guide for one module, built from the lessons' own text (lib/kids/guide-build). */
+/** A parent's teaching guide for one module, built from the lessons' own text (lib/kids/guide-build). */
 export function kidsGuide(m: Module, level: KidLevel) {
   const lessons = m.lessons
     .filter(l => (l.content?.[level] || '').trim())

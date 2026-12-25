@@ -64,7 +64,7 @@ export interface KidsBook {
   pages: BookPage[]
   /** Sample books show how the library works until creators' books arrive */
   sample?: boolean
-  /** Shown in the "Talk about it" box at the end, for grown-ups and kids reading together */
+  /** Shown in the "Talk about it" box at the end, for parents and kids reading together */
   talkAboutIt?: string[]
 }
 

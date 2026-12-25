@@ -4,21 +4,21 @@ import { kidsModuleCards, kidsTopics } from '@/lib/kids/content'
 import { BANDS, type BandSlug } from '@/lib/kids/site'
 import { KidsBack } from '@/components/kids/KidsBack'
 
-export const metadata: Metadata = { title: 'Teaching guides for grown-ups' }
+export const metadata: Metadata = { title: 'Teaching guides for parents' }
 
 export default function TeachingGuides() {
   const topics = kidsTopics()
   const bands = Object.keys(BANDS) as BandSlug[]
   return (
     <div className="container mx-auto max-w-4xl px-4 sm:px-6 pt-6 pb-10">
-      <KidsBack fallback="/kids/grown-ups" />
+      <KidsBack fallback="/kids/parents" />
       <header className="mt-6">
         <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)]">Teaching guides</h1>
         <p className="mt-2 text-lg font-semibold text-theme-muted">
           A guide for every lesson, so you can teach it even if you&apos;ve never taught before: what it covers, words to know,
           questions to ask, things to do away from the screen, and the quiz answers. Each one prints on paper too.
         </p>
-        <Link href="/kids/grown-ups/teaching-at-home" className="mt-3 inline-block font-black text-theme-primary">New to teaching at home? Start here →</Link>
+        <Link href="/kids/parents/teaching-at-home" className="mt-3 inline-block font-black text-theme-primary">New to teaching at home? Start here →</Link>
       </header>
 
       {bands.map(band => (
@@ -36,7 +36,7 @@ export default function TeachingGuides() {
                   <ul className="mt-3 divide-y divide-[var(--border)]">
                     {cards.map(c => (
                       <li key={c.slug}>
-                        <Link href={`/kids/grown-ups/teach/${band}/${t.id}/${c.slug}`} className="flex flex-wrap items-baseline justify-between gap-x-3 py-3 font-bold text-[var(--foreground)] hover:text-theme-primary">
+                        <Link href={`/kids/parents/teach/${band}/${t.id}/${c.slug}`} className="flex flex-wrap items-baseline justify-between gap-x-3 py-3 font-bold text-[var(--foreground)] hover:text-theme-primary">
                           <span>{c.title}</span>
                           <span className="text-sm font-semibold text-theme-muted">{c.lessons} {c.lessons === 1 ? 'lesson' : 'lessons'}{c.minutes ? ` · ${c.minutes} min` : ''}</span>
                         </Link>

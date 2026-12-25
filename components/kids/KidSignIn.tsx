@@ -67,7 +67,7 @@ export function KidSignIn() {
         <form onSubmit={e => { e.preventDefault(); void findFamily() }}>
           <p className="text-6xl" aria-hidden="true">🏡</p>
           <h1 className="mt-2 text-3xl font-black text-[var(--foreground)]">What&apos;s your family code?</h1>
-          <p className="mt-1 font-semibold text-theme-muted">Your grown-up has it. It has 8 letters and numbers.</p>
+          <p className="mt-1 font-semibold text-theme-muted">Your parent has it. It has 8 letters and numbers.</p>
           <label htmlFor="family-code" className="sr-only">Family code</label>
           <input id="family-code" value={code} onChange={e => setCode(e.target.value.toUpperCase())} maxLength={12} autoComplete="off" autoCapitalize="characters" spellCheck={false}
             className="mt-5 w-full rounded-2xl border-4 border-[var(--border)] bg-[var(--background)] px-4 py-4 text-center font-mono text-3xl font-black tracking-[0.3em] text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none"
@@ -116,7 +116,7 @@ export function KidSignIn() {
 
       {error && <p role="alert" className="kids-pop mt-5 rounded-2xl bg-amber-100 p-3 font-bold text-amber-950">{error}</p>}
       <p className="mt-6 text-sm font-semibold text-theme-muted">
-        Grown-up? You sign in on the main site, not here. <GrownUpsLink className="kids-inline-link text-theme-primary underline">Open your Kids page</GrownUpsLink>
+        Parent? You sign in on the main site, not here. <GrownUpsLink className="kids-inline-link text-theme-primary underline">Open your Kids page</GrownUpsLink>
       </p>
     </div>
   )

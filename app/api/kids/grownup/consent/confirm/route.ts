@@ -6,7 +6,7 @@ import { deny, json, sameOrigin } from '@/lib/kids/http'
 import { hashToken } from '@/lib/kids/session'
 import { buildConsentConfirmedEmail } from '@/lib/kids/notice'
 
-// Step 2: the grown-up opened the emailed link. That proves the inbox; we mark consent and send
+// Step 2: the parent opened the emailed link. That proves the inbox; we mark consent and send
 // the confirming email (the "plus"), which says how to take consent back.
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return deny('Not allowed.', 403)

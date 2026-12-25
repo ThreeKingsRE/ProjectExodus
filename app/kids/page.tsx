@@ -17,7 +17,7 @@ export default function KidsHome() {
           The Learning Playground
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-theme-muted">
-          Learn about sun, water, gardens and homes, at your own pace, with your grown-ups.
+          Learn about sun, water, gardens and homes, at your own pace, with your parents.
         </p>
         <KidsHello />
       </section>
@@ -62,11 +62,11 @@ export default function KidsHome() {
         <div className="kids-card grid gap-5 p-6 sm:grid-cols-[auto_1fr] sm:items-center">
           <span className="text-5xl text-center" aria-hidden="true">🧑‍🏫</span>
           <div>
-            <h2 className="text-2xl font-black text-[var(--foreground)]">Grown-ups and homeschool families</h2>
+            <h2 className="text-2xl font-black text-[var(--foreground)]">Parents and homeschool families</h2>
             <p className="mt-1 font-semibold text-theme-muted">
               Teach your kids at home with ready-made lesson guides, a weekly plan and notes on how each kid is doing. Kids can&apos;t chat or post, and no stranger can reach them.
             </p>
-            <Link href="/kids/grown-ups" className="kids-big-btn mt-4">How it works</Link>
+            <Link href="/kids/parents" className="kids-big-btn mt-4">How it works</Link>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export const MAX_KIDS = 8
 export const MAX_ASSIGNMENTS = 200
 export const MAX_NOTES_PER_KID = 500
 
-/** Everything the grown-up's Kids page shows, in one read. */
+/** Everything the parent's Kids page shows, in one read. */
 export async function loadDashboard(guardianId: string) {
   const family = await prisma.kidsFamily.findUnique({
     where: { guardianId },

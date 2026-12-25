@@ -1,5 +1,5 @@
 /**
- * Teaching guides for grown-ups, built from each lesson's own text (no made-up facts): the big
+ * Teaching guides for parents, built from each lesson's own text (no made-up facts): the big
  * ideas, words to know, what to ask, hands-on and offline activities, and the quiz with answers.
  * Pure functions (no server-only import) so the tests can run them.
  *
@@ -23,7 +23,7 @@ export interface GuideLesson {
   wonder: string[]         // the lesson's fun facts and questions to think about
   activities: GuideActivity[]
   drawIt: string[]         // picture ideas the kid can draw (offline)
-  ask: string[]            // questions for the grown-up to ask
+  ask: string[]            // questions for the parent to ask
 }
 
 const decode = (s: string) => s

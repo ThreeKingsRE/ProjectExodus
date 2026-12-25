@@ -1,13 +1,13 @@
 /**
- * Kid sessions for Projxodus Kids. Completely separate from the grown-ups' NextAuth session:
+ * Kid sessions for Projxodus Kids. Completely separate from the parents' NextAuth session:
  * - its own cookie, host-only (no Domain attribute, "__Host-" prefix in production), so it is
- *   never sent to projxodus.com and the grown-ups' cookie is never sent to kids.projxodus.com
+ *   never sent to projxodus.com and the parents' cookie is never sent to kids.projxodus.com
  * - SameSite=Strict, HttpOnly, Secure
  * - signed with a key derived for this one purpose, so no other token in the app can pass as one
  * - carries no email, no full name: only the kid's id, family id, nickname, picture and level
  *
  * Reading the cookie checks the signature only (no database read). Anything that writes or reads
- * the kid's own data also checks sessionVersion in the database, so a grown-up can sign a kid out
+ * the kid's own data also checks sessionVersion in the database, so a parent can sign a kid out
  * everywhere at once.
  */
 import { createHash, randomBytes } from 'crypto'

@@ -4,7 +4,7 @@ import { A11Y_BOOT_SCRIPT } from '@/lib/kids/a11y'
 
 export const metadata: Metadata = {
   title: { default: 'Projxodus Kids · A learning playground', template: '%s · Projxodus Kids' },
-  description: 'A safe learning playground about sun power, water, soil, gardens and green homes, for kids and the grown-ups who learn with them.',
+  description: 'A safe learning playground about sun power, water, soil, gardens and green homes, for kids and the parents who learn with them.',
 }
 
 export default function KidsLayout({ children }: { children: React.ReactNode }) {

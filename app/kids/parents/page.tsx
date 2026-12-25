@@ -3,10 +3,10 @@ import type { Metadata } from 'next'
 import { GrownUpsLink } from '@/components/kids/GrownUpsLink'
 import { KidsBack } from '@/components/kids/KidsBack'
 
-export const metadata: Metadata = { title: 'For grown-ups and homeschool families' }
+export const metadata: Metadata = { title: 'For parents and homeschool families' }
 
 const STEPS = [
-  { emoji: '🙋', title: 'Make your grown-up account', text: 'Sign up on Projxodus and confirm your email. Grown-up accounts live on the main site, never on the kids site.' },
+  { emoji: '🙋', title: 'Make your parent account', text: 'Sign up on Projxodus and confirm your email. Parent accounts live on the main site, never on the kids site.' },
   { emoji: '✉️', title: 'Confirm consent', text: 'Read what we keep about your kids (very little), then confirm from the link we email you. That\u2019s what US law (COPPA) asks of us.' },
   { emoji: '🦊', title: 'Add your kids', text: 'A first name or nickname, an animal picture, Sprouts or Trailblazers, and a 4-number PIN. No emails, birthdays or photos.' },
   { emoji: '📋', title: 'Plan and teach', text: 'Plan the week for each kid, teach from the lesson guides, and keep private notes on how each kid is doing.' },
@@ -15,7 +15,7 @@ const STEPS = [
 const PROMISES = [
   'No messages, chats, comments or posts. Kids can\u2019t contact anyone, and no one can contact them.',
   'No public profiles, no search, no followers.',
-  'Grown-up accounts can\u2019t sign in to the kids site at all. Only you see your kids.',
+  'Parent accounts can\u2019t sign in to the kids site at all. Only you see your kids.',
   'No ads, no outside trackers, no selling or sharing of anything about your kids.',
   'You can see, change or delete everything, any time, from your Kids page.',
 ]
@@ -42,12 +42,12 @@ export default function GrownUps() {
       </header>
 
       <section className="mt-10 grid gap-4 sm:grid-cols-2">
-        <Link href="/kids/grown-ups/teach" className="kids-card block p-5">
+        <Link href="/kids/parents/teach" className="kids-card block p-5">
           <span className="block text-3xl" aria-hidden="true">📖</span>
           <span className="mt-2 block text-xl font-black text-[var(--foreground)]">Teaching guides</span>
           <span className="mt-1 block font-semibold text-theme-muted">A guide for every lesson: what to read, what to ask, what to do, and the answers. Ready to print.</span>
         </Link>
-        <Link href="/kids/grown-ups/teaching-at-home" className="kids-card block p-5">
+        <Link href="/kids/parents/teaching-at-home" className="kids-card block p-5">
           <span className="block text-3xl" aria-hidden="true">🏡</span>
           <span className="mt-2 block text-xl font-black text-[var(--foreground)]">Teaching at home</span>
           <span className="mt-1 block font-semibold text-theme-muted">New to it? A short, calm guide: a simple week, teaching kids of different ages, and keeping records.</span>

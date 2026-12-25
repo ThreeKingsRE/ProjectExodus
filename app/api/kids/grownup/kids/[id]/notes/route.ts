@@ -5,7 +5,7 @@ import { cleanDay, cleanTeacherNote, MAX_NOTES_PER_KID } from '@/lib/kids/grownu
 
 type Ctx = { params: Promise<{ id: string }> }
 
-// A grown-up's private teaching note about one of their own kids. Kids never see these.
+// A parent's private teaching note about one of their own kids. Kids never see these.
 export async function POST(request: NextRequest, { params }: Ctx) {
   if (!sameOrigin(request)) return deny('Not allowed.', 403)
   const g = await requireGrownUp(request)

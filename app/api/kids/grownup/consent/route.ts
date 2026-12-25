@@ -7,7 +7,7 @@ import { newFamilyCode, newToken } from '@/lib/kids/session'
 import { buildConsentEmail, NOTICE_VERSION, PENDING_CONSENT_DAYS } from '@/lib/kids/notice'
 import { kidsUrl } from '@/lib/kids/site'
 
-// Step 1 of parental consent ("email plus", 16 CFR 312.5(b)(2)(vi)): the grown-up has read the
+// Step 1 of parental consent ("email plus", 16 CFR 312.5(b)(2)(vi)): the parent has read the
 // notice; we email it with a one-time confirm link to their verified address.
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return deny('Not allowed.', 403)
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
   }
   const base = siteUrl()
-  const confirmUrl = `${base}/kids/grown-ups/confirm#t=${token}`
+  const confirmUrl = `${base}/kids/parents/confirm#t=${token}`
   const noticeUrl = kidsUrl('/kids/privacy').startsWith('http') ? kidsUrl('/kids/privacy') : `${base}/kids/privacy`
   const email = buildConsentEmail(confirmUrl, noticeUrl, classroomName)
   const sent = await sendEmail({ to: g.user.email!, ...email })

@@ -25,7 +25,7 @@ export async function POST(request: NextRequest, ctx: Ctx) {
     prisma.kidSignInToken.deleteMany({ where: { kidId: kid.id, expiresAt: { lt: new Date() } } }),
     prisma.kidSignInToken.create({ data: { kidId: kid.id, tokenHash: hash, expiresAt } }),
   ])
-  // The link opens on the grown-up's own device, so it stays on the site they're using (a preview,
+  // The link opens on the parent's own device, so it stays on the site they're using (a preview,
   // projxodus.com, or the kids domain once live). sameOrigin() above already matched Origin to Host.
   const here = (() => { try { return new URL(request.headers.get('origin') || '').origin } catch { return '' } })()
   const origin = kidsOrigin() || here || siteUrl()

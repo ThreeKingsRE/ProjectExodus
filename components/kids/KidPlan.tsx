@@ -31,7 +31,7 @@ function dueText(d: string | null) {
   return day.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })
 }
 
-/** The list a grown-up made for this kid (homeschool plan). Shows nothing to guests. */
+/** The list a parent made for this kid (homeschool plan). Shows nothing to guests. */
 export function KidPlan({ compact = false }: { compact?: boolean }) {
   const { me, data } = useKidPlan()
   if (!me?.signedIn) return null
@@ -43,7 +43,7 @@ export function KidPlan({ compact = false }: { compact?: boolean }) {
     <section className="kids-card p-5 sm:p-6">
       <h2 className="text-2xl font-black text-[var(--foreground)]"><span aria-hidden="true">📋 </span>My plan</h2>
       {!data && <p className="mt-2 font-bold text-theme-muted">Loading your plan…</p>}
-      {data && items.length === 0 && <p className="mt-2 font-bold text-theme-muted">No plan yet. Pick anything you like on the map! Your grown-up can add lessons for you.</p>}
+      {data && items.length === 0 && <p className="mt-2 font-bold text-theme-muted">No plan yet. Pick anything you like on the map! Your parent can add lessons for you.</p>}
       {data && items.length > 0 && open.length === 0 && compact && <p className="mt-2 font-bold text-theme-muted">You finished everything on your plan.</p>}
       <ul className="mt-3 space-y-3">
         {show.map(i => {

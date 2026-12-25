@@ -50,7 +50,7 @@ export default async function TeachingGuide({ params }: Props) {
   return (
     <div className="kids-guide container mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-10">
       <div className="kx-no-print flex flex-wrap items-center justify-between gap-3">
-        <KidsBack fallback="/kids/grown-ups/teach" />
+        <KidsBack fallback="/kids/parents/teach" />
         <PrintButton />
       </div>
 
@@ -61,7 +61,7 @@ export default async function TeachingGuide({ params }: Props) {
         <p className="mt-2 font-bold text-[var(--foreground)]">{g.lessons.length} {g.lessons.length === 1 ? 'lesson' : 'lessons'}{g.minutes ? `, about ${g.minutes} minutes in all` : ''}{g.quiz.length ? `, and a ${g.quiz.length}-question quiz` : ''}</p>
         <div className="kx-no-print mt-4 flex flex-wrap gap-3">
           <Link href={`/kids/learn/${band}/${topic}/${m.slug}`} className="kids-big-btn text-base">Open the lesson</Link>
-          {otherHas && <Link href={`/kids/grown-ups/teach/${other}/${topic}/${m.slug}`} className="kids-big-btn kids-quiet text-base">{BANDS[other].name} version (ages {BANDS[other].ages})</Link>}
+          {otherHas && <Link href={`/kids/parents/teach/${other}/${topic}/${m.slug}`} className="kids-big-btn kids-quiet text-base">{BANDS[other].name} version (ages {BANDS[other].ages})</Link>}
         </div>
       </header>
 
@@ -149,7 +149,7 @@ export default async function TeachingGuide({ params }: Props) {
           Read this world together, then let each kid go deeper at their own level: Sprouts for ages 6 to 10, Trailblazers for 11 to 13.
           Older kids can read a part to younger ones, or help with the activity.
         </p>
-        <Link href="/kids/grown-ups/teaching-at-home" className="kx-no-print mt-3 inline-block font-black text-theme-primary">More on teaching at home →</Link>
+        <Link href="/kids/parents/teaching-at-home" className="kx-no-print mt-3 inline-block font-black text-theme-primary">More on teaching at home →</Link>
       </section>
     </div>
   )

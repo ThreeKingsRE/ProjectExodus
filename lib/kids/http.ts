@@ -26,8 +26,8 @@ export function isKidsHostRequest(request: NextRequest): boolean {
 }
 
 /**
- * The signed-in grown-up, for the grown-ups' area on the main site. Never answers on the kids
- * domain: grown-up accounts don't exist there. Requires a verified email, because consent is
+ * The signed-in parent, for the parents' area on the main site. Never answers on the kids
+ * domain: parent accounts don't exist there. Requires a verified email, because consent is
  * confirmed through that inbox.
  */
 export async function requireGrownUp(request: NextRequest) {

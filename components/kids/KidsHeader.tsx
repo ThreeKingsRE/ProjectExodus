@@ -25,7 +25,7 @@ export function KidsHeader() {
     { href: band ? `/kids/learn/${band}` : '/kids/learn', label: 'Explore', short: 'Explore', emoji: '🗺️', active: path.startsWith('/kids/learn') },
     { href: '/kids/library', label: 'Stories', short: 'Stories', emoji: '📚', active: path.startsWith('/kids/library') },
     { href: '/kids/me', label: 'My Stars', short: 'Stars', emoji: '⭐', active: path.startsWith('/kids/me') },
-    { href: '/kids/grown-ups', label: 'Grown-ups', short: 'Grown-ups', emoji: '🧑‍🏫', active: path.startsWith('/kids/grown-ups') },
+    { href: '/kids/parents', label: 'Parents', short: 'Parents', emoji: '🧑‍🏫', active: path.startsWith('/kids/parents') },
   ]
 
   return (

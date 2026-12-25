@@ -318,13 +318,13 @@ export default function TopicPageClient({ topic, initialLevel, hasLevelParam = f
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-6xl mx-auto">
           {/* Kids' editions stay readable here; young learners get their own safer site (Projxodus Kids)
-              with kid sign-in, stars and a plan from their grown-ups */}
+              with kid sign-in, stars and a plan from their parents */}
           {(selectedLevel === 'ELEMENTARY' || selectedLevel === 'MIDDLE_SCHOOL') && (
             <div className="mb-8 rounded-2xl border-2 border-dashed border-theme-primary bg-[var(--card)] p-5 text-center">
               <p className="font-black text-theme-primary">🧒 This book has a kids&apos; edition on Projxodus Kids</p>
               <p className="mt-1 text-sm text-theme-muted">
                 Kids can read it one page at a time, hear it read aloud, earn stars and take the quiz, on a playground made just for them
-                (no chats, no strangers). Grown-ups set up their kids and plan lessons from their Kids page.
+                (no chats, no strangers). Parents set up their kids and plan lessons from their Kids page.
               </p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 <a href={kidsUrl(`/kids/learn/${selectedLevel === 'ELEMENTARY' ? 'sprouts' : 'trailblazers'}/${slug}`)}

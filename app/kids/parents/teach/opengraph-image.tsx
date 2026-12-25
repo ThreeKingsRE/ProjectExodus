@@ -7,5 +7,5 @@ export const size = { width: 1200, height: 630 }
 export const revalidate = 21600
 
 export default function Image() {
-  return linkPreview('/kids/grown-ups')
+  return linkPreview('/kids/parents/teach')
 }

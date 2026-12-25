@@ -95,6 +95,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/', has: KIDS_HOST_HAS, destination: '/kids', permanent: false },
+      // "Grown-ups" became "Parents" (Stef, Dec 25): old links still land on the right page
+      { source: '/kids/grown-ups/:path*', destination: '/kids/parents/:path*', permanent: false },
       { source: '/:path((?!kids(?:/|$)|api/|_next/|.*\\.[A-Za-z0-9]+$).+)', has: KIDS_HOST_HAS, destination: '/kids/:path', permanent: false },
       ...(KIDS_ORIGIN.startsWith('https://')
         ? ['projxodus.com', 'www.projxodus.com'].map(host => ({ source: '/kids/:path*', has: [{ type: 'host' as const, value: host }], destination: `${KIDS_ORIGIN}/kids/:path*`, permanent: false }))

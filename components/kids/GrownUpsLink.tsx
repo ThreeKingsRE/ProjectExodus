@@ -7,12 +7,12 @@ import { mainSiteHref } from '@/lib/kids/site'
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
 
 /**
- * A link out of the kids site to the grown-ups' area on the main site. Grown-up accounts never sign
+ * A link out of the kids site to the parents' area on the main site. Parent accounts never sign
  * in on the kids domain, so on kids.projxodus.com this points at www.projxodus.com.
  *
- * Grown-ups only: a small question in words ("What is twelve plus seven?") stands in front of it,
- * so a little one tapping around doesn't wander into grown-up pages. This is the usual "parental
- * gate" of kids' apps; it is a speed bump, not security (the grown-up pages need a sign-in anyway).
+ * Parents only: a small question in words ("What is twelve plus seven?") stands in front of it,
+ * so a little one tapping around doesn't wander into parent pages. This is the usual "parental
+ * gate" of kids' apps; it is a speed bump, not security (the parent pages need a sign-in anyway).
  */
 export function GrownUpsLink({ path = '/my/kids', className, children }: { path?: string; className?: string; children: React.ReactNode }) {
   const [href, setHref] = useState(path)
@@ -49,8 +49,8 @@ export function GrownUpsLink({ path = '/my/kids', className, children }: { path?
           <form role="dialog" aria-modal="true" aria-labelledby="gate-title" onSubmit={check} onClick={e => e.stopPropagation()}
             onKeyDown={e => { if (e.key === 'Escape') close() }} className="kids-card kids-pop w-full max-w-md p-6 text-center" data-kx-no-hear>
             <p className="text-5xl" aria-hidden="true">🧑‍🏫</p>
-            <h2 id="gate-title" className="mt-2 text-2xl font-black text-[var(--foreground)]">Grown-ups only</h2>
-            <p className="mt-1 font-semibold text-theme-muted">{/^https:\/\//.test(path) ? 'This opens another website.' : 'This goes to the grown-ups\u2019 part of Projxodus.'} Kids, ask a grown-up to help!</p>
+            <h2 id="gate-title" className="mt-2 text-2xl font-black text-[var(--foreground)]">Parents only</h2>
+            <p className="mt-1 font-semibold text-theme-muted">{/^https:\/\//.test(path) ? 'This opens another website.' : 'This goes to the parents\u2019 part of Projxodus.'} Kids, ask a parent to help!</p>
             <label htmlFor="gate-answer" className="mt-4 block text-lg font-black text-[var(--foreground)]">
               What is {WORDS[q[0]]} plus {WORDS[q[1]]}?
             </label>

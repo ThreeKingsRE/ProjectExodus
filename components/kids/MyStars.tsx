@@ -16,7 +16,7 @@ export function MyStars() {
       <div className="kids-card mx-auto max-w-xl p-8 text-center">
         <p className="text-7xl" aria-hidden="true">⭐</p>
         <h1 className="mt-2 text-3xl font-black text-[var(--foreground)]">Your star jar</h1>
-        <p className="mt-2 font-semibold text-theme-muted">Sign in to collect stars and see the plan your grown-up made for you.</p>
+        <p className="mt-2 font-semibold text-theme-muted">Sign in to collect stars and see the plan your parent made for you.</p>
         <Link href="/kids/signin" className="kids-big-btn mt-6">🔑 Sign in</Link>
       </div>
     )

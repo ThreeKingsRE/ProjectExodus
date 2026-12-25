@@ -51,7 +51,7 @@ const PRIVATE_PREFIXES = [
   '/onboarding', '/profile', '/vouch', '/career', '/community/users', '/fishbowl/personal',
   '/articles/write', '/events/create', '/community/forum/new', '/community/projects/new',
   // Projxodus Kids: sign-in, one-time links and a kid's own stars are never screenshotted
-  '/kids/signin', '/kids/start', '/kids/me', '/kids/grown-ups/confirm',
+  '/kids/signin', '/kids/start', '/kids/me', '/kids/parents/confirm',
 ]
 
 export function isScreenshotPath(path: string): boolean {

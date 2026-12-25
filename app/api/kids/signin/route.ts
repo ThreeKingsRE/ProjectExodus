@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     select: { id: true, pinHash: true, failedPinCount: true, lockedUntil: true, needsGrownUp: true, family: { select: { familyCode: true, status: true } } },
   })
   if (!kid || kid.family.familyCode !== code || kid.family.status !== 'ACTIVE') return deny('Let\u2019s try that again from the start.', 404)
-  if (kid.needsGrownUp) return deny('Your sign-in is taking a nap. Ask your grown-up to wake it up on their Kids page.', 423)
+  if (kid.needsGrownUp) return deny('Your sign-in is taking a nap. Ask your parent to wake it up on their Kids page.', 423)
   if (kid.lockedUntil && kid.lockedUntil > new Date()) {
     return deny('Too many tries! Take a little break and try again soon.', 423)
   }
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
         lockedUntil: failed % SOFT_LOCK_AFTER === 0 ? new Date(Date.now() + SOFT_LOCK_MINUTES * 60_000) : kid.lockedUntil,
       },
     })
-    return deny(failed >= HARD_LOCK_AFTER ? 'Your sign-in is taking a nap. Ask your grown-up to wake it up.' : 'Oops, those numbers don\u2019t match. Try again!', 401)
+    return deny(failed >= HARD_LOCK_AFTER ? 'Your sign-in is taking a nap. Ask your parent to wake it up.' : 'Oops, those numbers don\u2019t match. Try again!', 401)
   }
   return startKidSession(kid.id)
 }

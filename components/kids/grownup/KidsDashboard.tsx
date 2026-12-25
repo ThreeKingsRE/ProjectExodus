@@ -66,7 +66,7 @@ export function KidsDashboard() {
     <div className="kids-dash container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <BackButton fallbackUrl="/learn" />
       <header>
-        <p className="text-sm font-black uppercase tracking-wide text-theme-primary">Projxodus Kids · for grown-ups</p>
+        <p className="text-sm font-black uppercase tracking-wide text-theme-primary">Projxodus Kids · for parents</p>
         <h1 className="mt-1 text-3xl sm:text-4xl font-black text-[var(--foreground)]">{family?.classroomName || 'My kids'}</h1>
         <p className="mt-1 font-semibold text-theme-muted">
           Plan the week, teach from the lesson guides, and keep notes on how each kid is doing. Kids use <a href={kidsUrl('/kids')} className="text-theme-primary underline">the kids site</a>; you manage everything here.
@@ -377,7 +377,7 @@ function ClassroomPlan({ family, catalog, reload, setNotice }: { family: Family;
           })}
         </p>}
         <p className="mt-2 flex flex-wrap gap-2">
-          {m && !book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/grown-ups/teach/${band}/${a.topic}/${a.moduleSlug}`)}>Teaching guide</a>}
+          {m && !book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/parents/teach/${band}/${a.topic}/${a.moduleSlug}`)}>Teaching guide</a>}
           {m && !book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/learn/${band}/${a.topic}/${a.moduleSlug}`)}>Lesson</a>}
           {m && book && <a className={`${btnQuiet} py-1.5 text-sm`} href={kidsUrl(`/kids/library/${a.moduleSlug}`)}>Open the book</a>}
           <button type="button" className={`${btnQuiet} py-1.5 text-sm`} onClick={() => remove(a.id)}>Remove</button>
@@ -482,7 +482,7 @@ function ClassroomPlan({ family, catalog, reload, setNotice }: { family: Family;
   )
 }
 
-/** A grown-up's private teaching notes about one kid: a quick line per day, newest first. */
+/** A parent's private teaching notes about one kid: a quick line per day, newest first. */
 function KidNotes({ kid, reload, setNotice }: { kid: Kid; reload: () => Promise<void>; setNotice: (s: string) => void }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
@@ -522,11 +522,11 @@ function KidNotes({ kid, reload, setNotice }: { kid: Kid; reload: () => Promise<
 function TeachingHelp() {
   return (
     <section className={`${card} grid gap-4 sm:grid-cols-2`}>
-      <a href={kidsUrl('/kids/grown-ups/teach')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
+      <a href={kidsUrl('/kids/parents/teach')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
         <span className="block text-lg font-black text-[var(--foreground)]">Teaching guides</span>
         <span className="mt-1 block font-semibold text-theme-muted">A guide for every lesson: what to read, what to ask, what to do away from the screen, and the quiz answers.</span>
       </a>
-      <a href={kidsUrl('/kids/grown-ups/teaching-at-home')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
+      <a href={kidsUrl('/kids/parents/teaching-at-home')} className="rounded-xl border-2 border-[var(--border)] p-4 hover:bg-[var(--muted)]">
         <span className="block text-lg font-black text-[var(--foreground)]">Teaching at home</span>
         <span className="mt-1 block font-semibold text-theme-muted">A short guide: a simple week, teaching kids of different ages, and keeping records for your state.</span>
       </a>

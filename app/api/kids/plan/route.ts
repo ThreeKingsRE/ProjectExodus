@@ -5,7 +5,7 @@ import { clearKidCookie } from '@/lib/kids/signin'
 import { findKidsModule, LIBRARY_TOPIC } from '@/lib/kids/content'
 import { getKidsBook } from '@/data/kids-library'
 
-// The kid's own plan (what their grown-up put on their list) and what they've finished.
+// The kid's own plan (what their parent put on their list) and what they've finished.
 export async function GET() {
   const r = await requireKid()
   if ('error' in r) return 'clear' in r && r.clear ? clearKidCookie(r.error as NextResponse) : r.error

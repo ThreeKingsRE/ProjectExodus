@@ -63,7 +63,7 @@ export default function KidsAccessibility() {
         <section className="mt-6">
           <h2 className="text-xl font-black text-[var(--foreground)]">Our goal</h2>
           <p className="mt-2 font-semibold text-[var(--foreground)]">
-            We build to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, and go further where kids need it. If something doesn&apos;t work for your child, a grown-up can tell us at accounts@projxodus.com and we&apos;ll fix it.
+            We build to the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, and go further where kids need it. If something doesn&apos;t work for your child, a parent can tell us at accounts@projxodus.com and we&apos;ll fix it.
           </p>
         </section>
       </article>

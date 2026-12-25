@@ -3,17 +3,17 @@ import type { Metadata } from 'next'
 import { KidsBack } from '@/components/kids/KidsBack'
 import { GrownUpsLink } from '@/components/kids/GrownUpsLink'
 
-export const metadata: Metadata = { title: 'Teaching at home: a short guide for grown-ups' }
+export const metadata: Metadata = { title: 'Teaching at home: a short guide for parents' }
 
 // Each section says where its advice comes from, so parents can read more and judge for themselves.
-// Links to other websites sit behind the grown-ups question, so a kid can't wander off the site.
+// Links to other websites sit behind the parents question, so a kid can't wander off the site.
 const SECTIONS: { title: string; points: string[]; sources?: { name: string; url: string }[] }[] = [
   {
     title: 'You don\u2019t have to be an expert',
     points: [
       'You are your kid\u2019s partner, not a lecturer. Read together, wonder out loud and find answers side by side.',
       'Every lesson here has a teaching guide: what it covers, words to know, questions to ask, things to do and the quiz answers.',
-      '"I don\u2019t know, let\u2019s find out" is one of the best things a kid can hear from a grown-up.',
+      '"I don\u2019t know, let\u2019s find out" is one of the best things a kid can hear from a parent.',
     ],
   },
   {
@@ -85,7 +85,7 @@ const SECTIONS: { title: string; points: string[]; sources?: { name: string; url
 export default function TeachingAtHome() {
   return (
     <div className="container mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-10">
-      <KidsBack fallback="/kids/grown-ups" />
+      <KidsBack fallback="/kids/parents" />
       <header className="mt-6">
         <h1 className="text-3xl sm:text-4xl font-black text-[var(--foreground)]">Teaching at home</h1>
         <p className="mt-2 text-lg font-semibold text-theme-muted">
@@ -111,7 +111,7 @@ export default function TeachingAtHome() {
       ))}
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/kids/grown-ups/teach" className="kids-big-btn text-base">See the teaching guides</Link>
+        <Link href="/kids/parents/teach" className="kids-big-btn text-base">See the teaching guides</Link>
       </div>
     </div>
   )

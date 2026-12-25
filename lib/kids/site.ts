@@ -27,7 +27,7 @@ export function kidsUrl(path: string): string {
   return `${kidsOrigin()}${p}`
 }
 
-/** The main site, for links from the kids site to the grown-ups' area. */
+/** The main site, for links from the kids site to the parents' area. */
 export const MAIN_ORIGIN = 'https://www.projxodus.com'
 
 /** In the browser: is this page on the kids domain? */

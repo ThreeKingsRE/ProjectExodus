@@ -1,5 +1,5 @@
 /**
- * The parental notice for Projxodus Kids (COPPA, 16 CFR 312.4 and 312.5). The grown-up reads
+ * The parental notice for Projxodus Kids (COPPA, 16 CFR 312.4 and 312.5). The parent reads
  * this before asking for consent; the same text is in the consent email and at /kids/privacy.
  * Bump NOTICE_VERSION whenever what we collect or how we use it changes: families who agreed to
  * an older version are asked again.
@@ -16,7 +16,7 @@ export const OPERATOR = {
   email: process.env.KIDS_OPERATOR_EMAIL?.trim() || 'accounts@projxodus.com',
 }
 
-/** Days a family's consent request waits before we delete it (and the grown-up's request). */
+/** Days a family's consent request waits before we delete it (and the parent's request). */
 export const PENDING_CONSENT_DAYS = 14
 /** A kid profile with no sign-in for this long is deleted, with its progress. */
 export const INACTIVE_KID_MONTHS = 12
@@ -39,7 +39,7 @@ export const NOTICE_SECTIONS: { heading: string; points: string[] }[] = [
     points: [
       'Send or receive messages, chat, comment or post anything other people can see.',
       'Have a public profile, follow people, or be found in a search.',
-      'Talk to any grown-up account. Grown-up accounts cannot sign in to the kids site at all.',
+      'Talk to any parent account. Parent accounts cannot sign in to the kids site at all.',
       'See ads. We show no advertising and use no outside tracking or analytics on the kids site.',
     ],
   },
@@ -47,7 +47,7 @@ export const NOTICE_SECTIONS: { heading: string; points: string[] }[] = [
     heading: 'How we use it, and who sees it',
     points: [
       'Only to run the site for your family: sign your kids in, save their stars and show you their progress.',
-      'Only you (the grown-up who created the family) can see your kids and their progress.',
+      'Only you (the parent who created the family) can see your kids and their progress.',
       'We do not sell, share or disclose your kids\u2019 information to anyone. Our hosting and database companies store it for us and may not use it for anything else.',
       'We collected your email address to ask for and confirm your consent.',
     ],
