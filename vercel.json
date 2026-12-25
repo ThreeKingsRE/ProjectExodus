@@ -22,7 +22,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(Googlebot|GoogleOther|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|facebookexternalhit|Twitterbot|Slackbot|LinkedInBot|Discordbot|WhatsApp).*"
+          "value": ".*(Googlebot|GoogleOther|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|facebookexternalhit|Twitterbot|Slackbot|LinkedInBot|Discordbot|WhatsApp|ProjectExodusLinkPreview).*"
         }
       ],
       "mitigate": {
