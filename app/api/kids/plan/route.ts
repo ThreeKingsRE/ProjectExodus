@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/kids/db'
 import { json, requireKid } from '@/lib/kids/http'
 import { clearKidCookie } from '@/lib/kids/signin'
-import { findKidsModule, LIBRARY_TOPIC } from '@/lib/kids/content'
+import { findKidsModule, LIBRARY_TOPIC, kidsLessonIds } from '@/lib/kids/content'
 import { getKidsBook } from '@/data/kids-library'
 
 // The kid's own plan (what their parent put on their list) and what they've finished.
@@ -29,8 +29,9 @@ export async function GET() {
       return { ...a, kind: 'book' as const, title: getKidsBook(a.moduleSlug)?.title ?? a.moduleSlug, lessons: 0, done: 0 }
     }
     const m = findKidsModule(a.topic, a.moduleSlug)
-    const done = progress.filter(p => p.moduleSlug === a.moduleSlug && p.lessonId !== 'quiz').length
-    return { ...a, kind: 'lesson' as const, title: m?.title ?? a.moduleSlug, lessons: m?.lessons.length ?? 0, done }
+    const ids = m ? kidsLessonIds(a.topic, m) : []
+    const done = progress.filter(p => p.moduleSlug === a.moduleSlug && ids.includes(p.lessonId)).length
+    return { ...a, kind: 'lesson' as const, title: m?.title ?? a.moduleSlug, lessons: ids.length, done }
   })
   return json({ success: true, plan, progress })
 }

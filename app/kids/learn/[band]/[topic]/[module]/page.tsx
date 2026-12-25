@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { findKidsModule, isCoreTopic, KIDS_TOPIC_LOOK, kidsLessons, kidsQuiz } from '@/lib/kids/content'
+import { findKidsModule, isCoreTopic, KIDS_TOPIC_LOOK, kidsLessons, kidsQuiz, kidsStory } from '@/lib/kids/content'
 import { BANDS, isBandSlug } from '@/lib/kids/site'
 import { LessonPlayer } from '@/components/kids/LessonPlayer'
 
@@ -13,8 +13,10 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { topic, module } = await params
-  return { title: findKidsModule(topic, module)?.title ?? 'Adventure' }
+  const { band, topic, module } = await params
+  const m = findKidsModule(topic, module)
+  const story = m && isBandSlug(band) ? kidsStory(topic, m, BANDS[band].level) : null
+  return { title: story?.title ?? m?.title ?? 'Adventure' }
 }
 
 export default async function KidsModulePage({ params }: Props) {
@@ -23,9 +25,10 @@ export default async function KidsModulePage({ params }: Props) {
   const m = findKidsModule(topic, module)
   if (!m) notFound()
   const level = BANDS[band].level
-  const lessons = kidsLessons(m, level)
+  const lessons = kidsLessons(m, level, topic)
   if (!lessons.length) notFound()
   const look = KIDS_TOPIC_LOOK[topic]
+  const story = kidsStory(topic, m, level)
   return (
     <div className={`kids-tone-${look.tone}`}>
       <LessonPlayer
@@ -34,10 +37,12 @@ export default async function KidsModulePage({ params }: Props) {
         topicName={look.name}
         topicEmoji={look.emoji}
         moduleSlug={m.slug}
-        title={m.title}
-        description={m.description?.[level] || ''}
+        title={lessons.length === 1 && lessons[0].title !== m.title ? lessons[0].title : m.title}
+        description={story ? `A story about ${m.title}` : m.description?.[level] || ''}
         lessons={lessons}
-        quiz={kidsQuiz(m, level)}
+        quiz={kidsQuiz(m, level, topic)}
+        words={story?.words}
+        bookHref={story ? `/kids/learn/${band}/${topic}/${m.slug}/book` : undefined}
       />
     </div>
   )

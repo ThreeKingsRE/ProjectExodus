@@ -213,3 +213,13 @@ html:has(.kids-site), html:has(.kids-site) body { overflow-x: clip; }
    looked unselected. Here (kids pages and the grown-ups' Kids page only) a border color class wins. */
 .kids-site [class*="border-["], .kids-site [class*="border-transparent"],
 .kids-dash [class*="border-["], .kids-dash [class*="border-transparent"] { border-color: revert-layer; }
+
+/* Willow Bend story chapters (lib/kids/story/render.ts) */
+.kids-story .kids-story-meta { font-family: inherit; font-weight: 800; color: var(--muted-foreground, inherit); opacity: .85; margin-bottom: 1rem; }
+.kids-story .kids-story-callback { font-style: italic; border-left: 4px solid var(--border); padding-left: .75rem; margin-bottom: 1.25rem; }
+.kids-story .kids-story-page { margin: 0 0 1.5rem; }
+.kids-story .kids-story-page p { font-size: 1.15em; line-height: 1.75; }
+.kids-story .kids-draw-it { border: 2px dashed var(--border); border-radius: 1rem; padding: .75rem 1rem; margin-bottom: .75rem; background: var(--muted); }
+.kids-story .kids-draw-it p { font-size: .95em; line-height: 1.5; margin: 0; }
+.kids-story .kids-draw-it .kids-draw-it-label { font-weight: 900; margin-bottom: .25rem; }
+@media print { .kids-story .kids-draw-it { min-height: 8rem; } }

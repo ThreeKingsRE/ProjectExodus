@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { WordMatch } from './story/WordMatch'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KidsLesson, KidsQuizQuestion } from '@/lib/kids/content'
 import type { BandSlug } from '@/lib/kids/site'
@@ -22,10 +23,14 @@ interface Props {
   description: string
   lessons: KidsLesson[]
   quiz: KidsQuizQuestion[]
+  /** A story's words, for the Word match game after the last page */
+  words?: { word: string; meaning: string }[]
+  /** The same story as a page-by-page picture book */
+  bookHref?: string
 }
 
 /** One page at a time, big buttons, a star for each page, a quiz at the end, and "Read to me". */
-export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, title, description, lessons, quiz }: Props) {
+export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, title, description, lessons, quiz, words, bookHref }: Props) {
   const { me, data } = useKidPlan()
   const [page, setPage] = useState(0) // lessons.length = the quiz
   const [guestDone, setGuestDone] = useState<string[]>([])
@@ -118,7 +123,11 @@ export function LessonPlayer({ band, topic, topicName, topicEmoji, moduleSlug, t
               {speaking ? <><E>⏹️</E>Stop reading</> : <><E>🔊</E>Read to me</>}
             </button>
           </div>
+          {bookHref && (
+            <p className="mb-4"><Link href={bookHref} className="kids-inline-link font-black text-theme-primary underline">Read it as a picture book, one page at a time</Link></p>
+          )}
           <div ref={body} dangerouslySetInnerHTML={{ __html: lesson.html }} />
+          {words && page === lessons.length - 1 && <WordMatch words={words} />}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {page > 0 && <button type="button" onClick={() => go(page - 1)} className="kids-big-btn kids-quiet"><E>⬅️</E>Last page</button>}
             <button type="button" onClick={() => earn(lesson.id)} className="kids-big-btn">

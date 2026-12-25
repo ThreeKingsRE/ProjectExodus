@@ -29,7 +29,7 @@ function words(text: string) {
  * contrast, and pictures off to save data. Works signed out; keeps only these settings and the page
  * you were on in each book, on the device.
  */
-export function BookReader({ book }: { book: KidsBook }) {
+export function BookReader({ book, done }: { book: KidsBook; done?: { href: string; label: string } }) {
   const total = book.pages.length
   const [page, setPage] = useState(0) // total = the end page
   const [s, setS] = useState<Settings>(DEFAULTS)
@@ -115,7 +115,7 @@ export function BookReader({ book }: { book: KidsBook }) {
     <div className={`container mx-auto max-w-6xl px-3 sm:px-6 pt-4 pb-6 ${s.contrast ? 'kids-book-contrast' : ''}`}>
       <Celebrate trigger={party} />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <KidsBack fallback="/kids/library" />
+        <KidsBack fallback={done?.href ?? "/kids/library"} />
         <div className="flex flex-wrap gap-2">
           {canSpeak && page < total && (
             <button type="button" onClick={toggleRead} className="kids-big-btn text-base" aria-pressed={reading}>
@@ -198,7 +198,7 @@ export function BookReader({ book }: { book: KidsBook }) {
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button type="button" onClick={() => go(0)} className="kids-big-btn kids-quiet"><E>🔁</E>Read it again</button>
-              <Link href="/kids/library" className="kids-big-btn"><E>📚</E>Pick another book</Link>
+              {done ? <Link href={done.href} className="kids-big-btn"><E>⭐</E>{done.label}</Link> : <Link href="/kids/library" className="kids-big-btn"><E>📚</E>Pick another book</Link>}
             </div>
           </div>
         )}

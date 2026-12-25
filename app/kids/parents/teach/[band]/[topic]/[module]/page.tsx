@@ -40,11 +40,11 @@ export default async function TeachingGuide({ params }: Props) {
   if (!isBandSlug(band) || !isCoreTopic(topic)) notFound()
   const m = findKidsModule(topic, module)
   if (!m) notFound()
-  const g = kidsGuide(m, BANDS[band].level)
+  const g = kidsGuide(m, BANDS[band].level, topic)
   if (!g.lessons.length) notFound()
   const look = KIDS_TOPIC_LOOK[topic]
   const other = (Object.keys(BANDS) as BandSlug[]).find(b => b !== band)!
-  const otherHas = kidsGuide(m, BANDS[other].level).lessons.length > 0
+  const otherHas = kidsGuide(m, BANDS[other].level, topic).lessons.length > 0
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
   return (

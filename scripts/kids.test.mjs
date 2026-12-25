@@ -81,3 +81,26 @@ test('teaching notes: trimmed, capped, never empty', () => {
   assert.equal(cleanTeacherNote(42), null)
   assert.equal(cleanTeacherNote('x'.repeat(1200)).length, 1000)
 })
+
+test('Willow Bend stories: every kids lesson has a calm, sourced, right-level story', async () => {
+  const { spawnSync } = await import('node:child_process')
+  const r = spawnSync('npx', ['tsx', 'scripts/kids-stories-check.ts', '--strict'], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+})
+
+test('story chapters render as lessons, guides and picture books', async () => {
+  const { KIDS_STORIES } = await import('../data/kids-stories/index.ts')
+  const r = await import('../lib/kids/story/render.ts')
+  const e = KIDS_STORIES['renewable-energy'].sprouts['solar-power-basics']
+  assert.ok(e)
+  const html = r.storyHtml(e)
+  assert.ok(html.includes('kids-story-page') && html.includes('The big idea'))
+  assert.ok(!html.includes('<script'))
+  assert.equal(r.storyQuiz(e).length, e.quiz.length)
+  const book = r.storyBook(e, 'sprouts', 'renewable-energy')
+  assert.equal(book.pages.length, e.pages.length)
+  assert.equal(book.shelf, 'sprouts')
+  const g = r.storyGuide(e, 'l1', 20)
+  assert.deepEqual(g.bigIdeas, [e.bigIdea])
+  assert.equal(g.ask[0], e.tellBack)
+})
