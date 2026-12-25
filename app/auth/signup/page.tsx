@@ -202,7 +202,7 @@ function SignUpForm() {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form method="post" onSubmit={handleSubmit} className="space-y-5">
               <Input
                 label="Full Name"
                 type="text"

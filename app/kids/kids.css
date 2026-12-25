@@ -195,3 +195,17 @@ html[data-kx-tap-to-hear] .kids-site h1, html[data-kx-tap-to-hear] .kids-site h2
   background: rgba(253, 224, 71, 0.22); border-top: 3px solid rgba(202, 138, 4, 0.8); border-bottom: 3px solid rgba(202, 138, 4, 0.8);
   box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.18);
 }
+
+/* Keep the kids header (with Helpers) on screen while scrolling. The site's html/body
+   overflow-x: hidden turns body into a scroll box that never scrolls, which stops a sticky header
+   in Safari and WebKit. clip hides sideways overflow the same way without making a scroll box. */
+html:has(.kids-site), html:has(.kids-site) body { overflow-x: clip; }
+
+/* With bigger text, put the picture above the words in a book until the screen is wide enough
+   for both side by side (screen-width rules don't grow with the text size). */
+@media (max-width: 1279px) { html[data-kx-size="150"] .kids-book-spread, html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
+@media (max-width: 1799px) { html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
+/* The header's tab row switches the same way, so big text doesn't push Helpers off the screen */
+@media (max-width: 1599px) { html[data-kx-size="150"] .kids-header .lg\:flex, html[data-kx-size="200"] .kids-header .lg\:flex { display: none; } html[data-kx-size="150"] .kids-header .lg\:hidden, html[data-kx-size="200"] .kids-header .lg\:hidden { display: grid; } }
+/* Biggest text: the logo alone, so Helpers and the kid's name still fit on the top row */
+@media (max-width: 1599px) { html[data-kx-size="200"] .kids-header .kids-brand-name { display: none; } }

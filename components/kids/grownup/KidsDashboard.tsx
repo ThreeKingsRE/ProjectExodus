@@ -19,6 +19,9 @@ const btn = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.
 const btnPrimary = `${btn} bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90`
 const btnQuiet = `${btn} border-2 border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]`
 const input = 'w-full rounded-xl border-2 border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[var(--foreground)] focus:border-[var(--primary)] focus:outline-none'
+// Selects draw their own (light) box on some browsers, which left light text on a light box at night:
+// draw them ourselves, with the page's colors and a chevron
+const select = `${input} appearance-none pr-10 bg-no-repeat bg-[right_0.75rem_center] bg-[length:1rem] [&>option]:bg-[var(--card)] [&>option]:text-[var(--foreground)] bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23888'%3E%3Cpath d='M5.5 7.5l4.5 5 4.5-5z'/%3E%3C/svg%3E")]`
 
 async function call(url: string, method: string, body?: unknown) {
   const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined })
@@ -302,18 +305,18 @@ function ClassroomPlan({ family, catalog, reload, setNotice }: { family: Family;
       <p className="mt-1 font-semibold text-theme-muted">Put lessons on your kids&apos; lists. They see the plan when they sign in, with your note and the day it&apos;s for.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="font-bold text-[var(--foreground)]">For
-          <select className={`${input} mt-1`} value={kidId} onChange={e => setKidId(e.target.value)}>
+          <select className={`${select} mt-1`} value={kidId} onChange={e => setKidId(e.target.value)}>
             <option value="">Every kid</option>
             {family.kids.map(k => <option key={k.id} value={k.id}>{k.nickname}</option>)}
           </select>
         </label>
         <label className="font-bold text-[var(--foreground)]">World
-          <select className={`${input} mt-1`} value={topic} onChange={e => { setTopic(e.target.value); setModuleSlug('') }}>
+          <select className={`${select} mt-1`} value={topic} onChange={e => { setTopic(e.target.value); setModuleSlug('') }}>
             {catalog.map(t => <option key={t.topic} value={t.topic}>{t.emoji} {t.name}</option>)}
           </select>
         </label>
         <label className="font-bold text-[var(--foreground)] sm:col-span-2">Lesson
-          <select className={`${input} mt-1`} value={moduleSlug} onChange={e => setModuleSlug(e.target.value)}>
+          <select className={`${select} mt-1`} value={moduleSlug} onChange={e => setModuleSlug(e.target.value)}>
             <option value="">Pick a lesson…</option>
             {modules.map(m => <option key={m.slug} value={m.slug}>{m.title}</option>)}
           </select>

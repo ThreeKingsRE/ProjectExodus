@@ -39,12 +39,12 @@ export function KidsHeader() {
               <Leaf className="w-5 h-5 sm:w-7 sm:h-7 text-white" aria-hidden="true" />
             </span>
             <span className="flex items-center gap-1.5 leading-none">
-              <span className="hidden sm:block whitespace-nowrap text-xl 2xl:text-2xl font-black text-[var(--foreground)] tracking-tight">PROJECT EXODUS</span>
+              <span className="kids-brand-name hidden sm:block whitespace-nowrap text-xl 2xl:text-2xl font-black text-[var(--foreground)] tracking-tight">PROJECT EXODUS</span>
               <span className="kids-badge rounded-full px-2.5 py-1 text-sm sm:text-base font-black text-white bg-gradient-to-r from-amber-400 via-pink-400 to-sky-400 shadow">KIDS</span>
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
             {tabs.map(t => (
               <Link key={t.label} href={t.href}
                 className={`kids-tab rounded-2xl px-2.5 lg:px-4 py-2 text-base font-black transition-transform hover:-translate-y-0.5 ${t.active ? 'bg-theme-primary text-white shadow-md' : 'text-[var(--foreground)] hover:bg-[var(--muted)]'}`}>
@@ -69,7 +69,7 @@ export function KidsHeader() {
         </div>
 
         {/* Phones and small tablets: the tabs as one big row */}
-        <div className="md:hidden grid grid-cols-5 gap-1 pb-2">
+        <div className="lg:hidden grid grid-cols-5 gap-1 pb-2">
           {tabs.map(t => (
             <Link key={t.label} href={t.href}
               className={`flex flex-col items-center rounded-2xl py-1.5 text-xs font-black ${t.active ? 'bg-theme-primary text-white' : 'text-[var(--foreground)]'}`}>

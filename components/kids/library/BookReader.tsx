@@ -26,7 +26,8 @@ function words(text: string) {
 /**
  * The picture-book reader. One page at a time (a spread on wide screens), swipe or arrow keys to
  * turn, "Read to me" with the word lit up as it's read, bigger text, easy-read spacing, high
- * contrast, and pictures off to save data. Works signed out; saves only these settings, on the device.
+ * contrast, and pictures off to save data. Works signed out; keeps only these settings and the page
+ * you were on (until the tab closes), on the device.
  */
 export function BookReader({ book }: { book: KidsBook }) {
   const total = book.pages.length
@@ -42,7 +43,9 @@ export function BookReader({ book }: { book: KidsBook }) {
 
   useEffect(() => {
     try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) setS({ ...DEFAULTS, ...v }) } catch {}
-  }, [])
+    // Pick up where this device left off, so a kid who wandered off comes back to the same page
+    try { const p = Number(sessionStorage.getItem(`kx_book_${book.slug}`)); if (p > 0 && p < total) setPage(p) } catch {}
+  }, [book.slug, total])
   function set<K extends keyof Settings>(k: K, v: Settings[K]) {
     const next = { ...s, [k]: v }
     setS(next)
@@ -60,9 +63,10 @@ export function BookReader({ book }: { book: KidsBook }) {
     if (!keepReading) stop()
     const n = Math.max(0, Math.min(total, to))
     setPage(n)
+    try { sessionStorage.setItem(`kx_book_${book.slug}`, String(n === total ? 0 : n)) } catch {}
     if (n === total) { setParty(p => p + 1); announce('The end!') }
     pageRef.current?.focus({ preventScroll: true })
-  }, [total, stop])
+  }, [total, stop, book.slug])
 
   const speak = useCallback((n: number) => {
     if (!window.speechSynthesis || n >= total) { stop(); return }
@@ -155,7 +159,7 @@ export function BookReader({ book }: { book: KidsBook }) {
           if (Math.abs(dx) > 50) go(dx < 0 ? page + 1 : page - 1)
         }}>
         {page < total ? (
-          <div className="grid md:grid-cols-2 md:min-h-[28rem]">
+          <div className="kids-book-spread grid md:grid-cols-2 md:min-h-[28rem]">
             {s.pictures && (
               <div className="kids-book-art relative aspect-[4/3] md:aspect-auto">
                 <BookArtView art={p.art} eager />
