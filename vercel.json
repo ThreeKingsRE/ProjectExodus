@@ -1,25 +1,6 @@
 {
   "framework": "nextjs",
   "buildCommand": "npm run vercel-build",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
-      ]
-    }
-  ],
   "crons": [
     {
       "path": "/api/meetings/reminders",
@@ -28,6 +9,25 @@
     {
       "path": "/api/admin/purge-deletions",
       "schedule": "30 7 * * *"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/meetings/(?!browse$).+",
+      "missing": [
+        {
+          "type": "header",
+          "key": "rsc"
+        },
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(Googlebot|GoogleOther|Google-InspectionTool|bingbot|Applebot|DuckDuckBot|facebookexternalhit|Twitterbot|Slackbot|LinkedInBot|Discordbot|WhatsApp).*"
+        }
+      ],
+      "mitigate": {
+        "action": "challenge"
+      }
     }
   ]
 }
