@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
                 {devUrl && <p className="text-xs break-all text-theme-muted">Dev only: <a className="text-theme-primary" href={devUrl}>{devUrl}</a></p>}
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form method="post" onSubmit={handleSubmit} className="space-y-4">
                 <Input label="Email" type="email" name="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
                 <Button type="submit" className="w-full" disabled={loading}>{loading ? 'Sending...' : 'Send reset link'}</Button>
                 {error && <p className="text-sm text-theme-secondary font-semibold">{error}</p>}

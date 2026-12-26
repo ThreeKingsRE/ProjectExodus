@@ -1,0 +1,225 @@
+/* Projxodus Kids: the main site's theme colors, calm and low-stimulation by default (Stef, Dec 25:
+   "kids these days got so much overstimulation... I want it low stim"). Plain background, no
+   moving decorations, soft borders, gentle feedback, lots of room. Big type and tap targets. */
+
+.kids-site {
+  font-size: 1.0625rem;
+  background: var(--background);
+  min-height: 100vh;
+}
+
+.kids-card {
+  border-radius: 1.25rem;
+  border: 2px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 2px 0 0 var(--border);
+  transition: border-color 0.2s ease;
+}
+a.kids-card:hover, button.kids-card:hover, a.kids-card:focus-visible, button.kids-card:focus-visible {
+  border-color: color-mix(in srgb, var(--primary) 70%, var(--border));
+}
+a.kids-card:active, button.kids-card:active { border-color: var(--primary); }
+
+.kids-tone-moss { --kids-tone: var(--moss-500, #489450); }
+.kids-tone-ocean { --kids-tone: #2f86b8; }
+.kids-tone-terra { --kids-tone: #c06a3b; }
+.kids-tone-bar { background: var(--kids-tone); }
+.kids-tone-ring { border-color: var(--kids-tone) !important; }
+.kids-tone-text { color: var(--kids-tone); }
+
+.kids-big-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3.25rem; padding: 0.75rem 1.5rem; border-radius: 9999px;
+  font-weight: 800; font-size: 1.125rem;
+  background: var(--primary); color: var(--primary-foreground, #fff);
+  box-shadow: 0 2px 0 0 color-mix(in srgb, var(--primary) 60%, black);
+  transition: filter 0.15s ease;
+}
+.kids-big-btn:hover { filter: brightness(1.05); }
+.kids-big-btn:active { filter: brightness(0.95); box-shadow: none; }
+.kids-big-btn:disabled { opacity: 0.5; pointer-events: none; }
+.kids-big-btn.kids-quiet { background: var(--muted); color: var(--foreground); box-shadow: 0 2px 0 0 var(--border); }
+
+/* Lessons: bigger, roomier text */
+.kids-lesson .lesson-content { font-size: 1.15rem; line-height: 1.75; }
+.kids-lesson .lesson-content h2 { font-size: 1.75rem; font-weight: 900; }
+.kids-lesson .lesson-content h3 { font-size: 1.35rem; font-weight: 900; }
+.kids-lesson .lesson-content table { font-size: 1rem; }
+.kids-lesson .lesson-content .fun-fact,
+.kids-lesson .lesson-content .think-about-it,
+.kids-lesson .lesson-content .activity-box,
+.kids-lesson .lesson-content .reflection-question,
+.kids-lesson .lesson-content .story-intro,
+.kids-lesson .lesson-content .chapter-summary,
+.kids-lesson .lesson-content .warning-box {
+  margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: 1rem;
+  border: 2px solid var(--border); background: var(--muted);
+}
+.kids-lesson .lesson-content .fun-fact::before { content: '🤩 Fun fact'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .think-about-it::before { content: '🤔 Think about it'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .activity-box::before { content: '🎨 Try this'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+.kids-lesson .lesson-content .reflection-question::before { content: '💭 Your turn'; display: block; font-weight: 900; margin-bottom: 0.25rem; }
+
+/* Unfinished pictures become a drawing activity */
+.kids-draw-it {
+  margin: 1.25rem 0; padding: 1.25rem; border-radius: 1rem; text-align: center;
+  border: 2px dashed var(--border); background: var(--muted);
+}
+.kids-draw-it-label { font-weight: 900; font-size: 1.25rem; margin: 0 0 0.25rem; }
+.kids-draw-it-label::before { content: '🖍️ '; }
+.kids-link-text { font-weight: 700; }
+
+/* Motion: none by default (low-stim). The old whimsy class names stay so pages still build, but
+   they no longer move anything. The only motion left is a short, soft fade for new things. */
+.kids-float, .kids-float-slow, .kids-wiggle-hover, .kids-pop, .kids-pop-hover, .kids-rise { animation: none; }
+@keyframes kids-fade { from { opacity: 0; } to { opacity: 1; } }
+.kids-fade { animation: kids-fade 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .kids-fade { animation: none; }
+  .kids-card, .kids-big-btn { transition: none; }
+}
+
+/* Comfortable on iPads: nothing tappable smaller than 48px */
+.kids-site a, .kids-site button { min-height: 44px; }
+.kids-site .kids-inline-link { min-height: 0; }
+
+/* Story Library: built-in scenes for sample books */
+.kids-scene { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; filter: saturate(0.7); }
+.kids-scene-dawn { background: linear-gradient(180deg, #ffd6a5 0%, #ffadad 55%, #bde0fe 100%); }
+.kids-scene-day { background: linear-gradient(180deg, #a2d2ff 0%, #cdeffd 60%, #d9f2c4 100%); }
+.kids-scene-dusk { background: linear-gradient(180deg, #ffb703 0%, #fb8500 45%, #8ecae6 100%); }
+.kids-scene-night { background: linear-gradient(180deg, #14213d 0%, #2b3a67 70%, #3d5a80 100%); }
+.kids-scene-rain { background: linear-gradient(180deg, #8d99ae 0%, #b8c4d6 60%, #d8e2ee 100%); }
+.kids-scene-garden { background: linear-gradient(180deg, #bde0fe 0%, #caffbf 55%, #8ac926 100%); }
+.kids-scene-sea { background: linear-gradient(180deg, #a2d2ff 0%, #48cae4 55%, #0077b6 100%); }
+.kids-scene-snow { background: linear-gradient(180deg, #e0fbfc 0%, #ffffff 70%, #e0e7ff 100%); }
+.kids-scene-hero { font-size: clamp(4.5rem, 16vw, 8rem); }
+.kids-scene-friend { position: absolute; font-size: clamp(2.25rem, 7vw, 3.75rem); }
+.kids-scene-friend-0 { top: 10%; left: 12%; }
+.kids-scene-friend-1 { top: 14%; right: 12%; }
+.kids-scene-friend-2 { bottom: 12%; left: 18%; }
+.kids-scene-friend-3 { bottom: 10%; right: 16%; }
+.kids-book-art { min-height: 14rem; }
+
+/* Story Library: reader text */
+.kids-book-text { font-weight: 700; color: var(--foreground); line-height: 1.6; }
+.kids-book-text-s { font-size: 1.25rem; }
+.kids-book-text-m { font-size: 1.6rem; }
+.kids-book-text-l { font-size: 2rem; }
+.kids-book-text-xl { font-size: 2.6rem; line-height: 1.5; }
+@media (max-width: 640px) {
+  .kids-book-text-l { font-size: 1.6rem; }
+  .kids-book-text-xl { font-size: 2rem; }
+}
+.kids-book-easy { font-family: Verdana, Tahoma, 'Trebuchet MS', sans-serif; letter-spacing: 0.06em; word-spacing: 0.25em; line-height: 1.9; }
+.kids-book-lit { background: #fde047; color: #1f2937; border-radius: 0.35rem; box-shadow: 0 0 0 0.15em #fde047; }
+.kids-book-contrast .kids-card { background: #000; border-color: #fff; box-shadow: none; }
+.kids-book-contrast .kids-book-text, .kids-book-contrast .kids-card * { color: #fff; }
+.kids-book-contrast .kids-book-lit { background: #fde047; color: #000; }
+
+/* ---------- Accessibility (Helpers panel, lib/kids/a11y.ts) ---------- */
+
+/* Skip link: first thing a keyboard or switch user reaches */
+.kids-skip {
+  position: absolute; left: 0.75rem; top: -4rem; z-index: 100;
+  background: var(--primary); color: var(--primary-foreground, #fff);
+  padding: 0.75rem 1.25rem; border-radius: 9999px; font-weight: 900;
+}
+.kids-skip:focus { top: 0.75rem; }
+
+/* Strong, always-visible focus for keyboards and switch controls */
+.kids-site :focus-visible {
+  outline: 4px solid #1d4ed8 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #fde047 !important;
+  border-radius: 0.75rem;
+}
+
+/* Text size: everything on the kids site is sized in rem, so it grows and still reflows on a phone */
+html[data-kx-size="125"] { font-size: 125%; }
+html[data-kx-size="150"] { font-size: 150%; }
+html[data-kx-size="200"] { font-size: 200%; }
+
+/* Easy-read letters and more space (WCAG 1.4.12 text spacing) */
+html[data-kx-easy-font] .kids-site, html[data-kx-easy-font] .kids-site * {
+  font-family: Verdana, Tahoma, 'Trebuchet MS', 'Segoe UI', sans-serif !important;
+}
+html[data-kx-spacing] .kids-site p, html[data-kx-spacing] .kids-site li, html[data-kx-spacing] .kids-site h1,
+html[data-kx-spacing] .kids-site h2, html[data-kx-spacing] .kids-site h3, html[data-kx-spacing] .kids-site span,
+html[data-kx-spacing] .kids-site td, html[data-kx-spacing] .kids-site button, html[data-kx-spacing] .kids-site a {
+  letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.8 !important;
+}
+html[data-kx-spacing] .kids-site p { margin-bottom: 1.2em; }
+
+/* High contrast: black, white and yellow, thick outlines */
+html[data-kx-contrast] .kids-site, html[data-kx-contrast] .kids-site main { background: #000 !important; }
+html[data-kx-contrast] .kids-site * {
+  color: #fff !important; background-color: #000 !important; background-image: none !important;
+  border-color: #fff !important; box-shadow: none !important; text-shadow: none !important;
+}
+html[data-kx-contrast] .kids-site a, html[data-kx-contrast] .kids-site button { color: #fde047 !important; text-decoration: underline; }
+html[data-kx-contrast] .kids-site .kids-card, html[data-kx-contrast] .kids-site button { border: 3px solid #fff !important; }
+html[data-kx-contrast] .kids-site .kids-book-lit, html[data-kx-contrast] .kids-site .kids-hearing { background-color: #fde047 !important; color: #000 !important; }
+
+/* Quiet colors (the Helpers' "calm" switch): softer colors everywhere and no extra pictures in
+   book scenes, for kids who find even the calm default too much. Nothing moves at all. */
+html[data-kx-calm] { filter: saturate(0.45); }
+html[data-kx-calm] .kids-site *, html[data-kx-calm] .kids-site *::before, html[data-kx-calm] .kids-site *::after {
+  animation: none !important; transition: none !important;
+}
+html[data-kx-calm] .kids-site .kids-scene .kids-scene-friend { display: none; }
+
+/* Bigger buttons */
+html[data-kx-big-buttons] .kids-site a, html[data-kx-big-buttons] .kids-site button,
+html[data-kx-big-buttons] .kids-site input[type="checkbox"] { min-height: 64px; min-width: 64px; }
+html[data-kx-big-buttons] .kids-site .kids-big-btn { font-size: 1.35rem; padding: 1rem 1.75rem; }
+
+/* Tap to hear: words light up while they are read */
+html[data-kx-tap-to-hear] .kids-site p, html[data-kx-tap-to-hear] .kids-site li,
+html[data-kx-tap-to-hear] .kids-site h1, html[data-kx-tap-to-hear] .kids-site h2, html[data-kx-tap-to-hear] .kids-site h3 { cursor: help; }
+.kids-hearing { background: #fde047 !important; color: #1f2937 !important; border-radius: 0.5rem; box-shadow: 0 0 0 0.3em #fde047; }
+
+/* Reading strip */
+.kids-ruler {
+  position: fixed; left: 0; right: 0; height: 56px; z-index: 65; pointer-events: none;
+  background: rgba(253, 224, 71, 0.22); border-top: 3px solid rgba(202, 138, 4, 0.8); border-bottom: 3px solid rgba(202, 138, 4, 0.8);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.18);
+}
+
+/* Keep the kids header (with Helpers) on screen while scrolling. The site's html/body
+   overflow-x: hidden turns body into a scroll box that never scrolls, which stops a sticky header
+   in Safari and WebKit. clip hides sideways overflow the same way without making a scroll box. */
+html:has(.kids-site), html:has(.kids-site) body { overflow-x: clip; }
+
+/* With bigger text, put the picture above the words in a book until the screen is wide enough
+   for both side by side (screen-width rules don't grow with the text size). */
+@media (max-width: 1279px) { html[data-kx-size="150"] .kids-book-spread, html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
+@media (max-width: 1799px) { html[data-kx-size="200"] .kids-book-spread { grid-template-columns: 1fr; } }
+/* The header's tab row switches the same way, so big text doesn't push Helpers off the screen */
+@media (max-width: 1599px) { html[data-kx-size="150"] .kids-header .xl\:flex, html[data-kx-size="200"] .kids-header .xl\:flex { display: none; } html[data-kx-size="150"] .kids-header .xl\:hidden, html[data-kx-size="200"] .kids-header .xl\:hidden { display: grid; } }
+/* Biggest text: the logo alone, so Helpers and the kid's name still fit on the top row */
+@media (max-width: 1599px) { html[data-kx-size="200"] .kids-header .kids-brand-name { display: none; } }
+
+/* Teaching guides and notes print cleanly: no header, footer or buttons, black on white */
+@media print {
+  .kids-header, .kids-site footer, .kids-skip, .kx-no-print, #kids-announcer { display: none !important; }
+  .kids-site, .kids-site * { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  .kids-site .kids-card { border: 1px solid #999 !important; break-inside: avoid; }
+  .kids-site details > *:not(summary) { display: block !important; }
+}
+
+/* The site's global "* { border-color }" sits outside Tailwind's layers, so it beat every border
+   color class: selected tabs, Helpers switches, text sizes, PIN dots and picture choices all
+   looked unselected. Here (kids pages and the grown-ups' Kids page only) a border color class wins. */
+.kids-site [class*="border-["], .kids-site [class*="border-transparent"],
+.kids-dash [class*="border-["], .kids-dash [class*="border-transparent"] { border-color: revert-layer; }
+
+/* Willow Bend story chapters (lib/kids/story/render.ts) */
+.kids-story .kids-story-meta { font-family: inherit; font-weight: 800; color: var(--muted-foreground, inherit); opacity: .85; margin-bottom: 1rem; }
+.kids-story .kids-story-callback { font-style: italic; border-left: 4px solid var(--border); padding-left: .75rem; margin-bottom: 1.25rem; }
+.kids-story .kids-story-page { margin: 0 0 1.5rem; }
+.kids-story .kids-story-page p { font-size: 1.15em; line-height: 1.75; }
+.kids-story .kids-draw-it { border: 2px dashed var(--border); border-radius: 1rem; padding: .75rem 1rem; margin-bottom: .75rem; background: var(--muted); }
+.kids-story .kids-draw-it p { font-size: .95em; line-height: 1.5; margin: 0; }
+.kids-story .kids-draw-it .kids-draw-it-label { font-weight: 900; margin-bottom: .25rem; }
+@media print { .kids-story .kids-draw-it { min-height: 8rem; } }

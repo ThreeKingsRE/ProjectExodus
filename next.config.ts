@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 import { SHOP_PAGES_LIVE } from "./lib/features";
 
+// Projxodus Kids (lib/kids/site.ts). On kids.projxodus.com every page lives under /kids, so any
+// other page address there is sent to its /kids twin (kids.projxodus.com → /kids). The API,
+// Next's own files and anything with a file extension (public/ assets) pass through untouched.
+// Redirects, not rewrites: a rewritten page would render the main site's header on the server.
+// These are routing rules at Vercel's edge, so they add no function calls.
+const KIDS_HOST = 'kids.projxodus.com'
+const KIDS_HOST_HAS = [{ type: 'host' as const, value: KIDS_HOST }]
+// Once NEXT_PUBLIC_KIDS_ORIGIN is set (go-live), /kids pages on the main site move to the kids domain.
+const KIDS_ORIGIN = process.env.NEXT_PUBLIC_KIDS_ORIGIN?.trim().replace(/\/$/, '') || '';
+
 const nextConfig: NextConfig = {
   // Render page titles and meta tags in the <head> for every visitor, not streamed
   // into the body, so readers, link previews and text tools never see them as page text.
@@ -84,6 +94,13 @@ const nextConfig: NextConfig = {
   // The redirects are temporary ones, so browsers don't hold on to them if this ever changes.
   async redirects() {
     return [
+      { source: '/', has: KIDS_HOST_HAS, destination: '/kids', permanent: false },
+      // "Grown-ups" became "Parents" (Stef, Dec 25): old links still land on the right page
+      { source: '/kids/grown-ups/:path*', destination: '/kids/parents/:path*', permanent: false },
+      { source: '/:path((?!kids(?:/|$)|api/|_next/|.*\\.[A-Za-z0-9]+$).+)', has: KIDS_HOST_HAS, destination: '/kids/:path', permanent: false },
+      ...(KIDS_ORIGIN.startsWith('https://')
+        ? ['projxodus.com', 'www.projxodus.com'].map(host => ({ source: '/kids/:path*', has: [{ type: 'host' as const, value: host }], destination: `${KIDS_ORIGIN}/kids/:path*`, permanent: false }))
+        : []),
       { source: '/community/projects', destination: '/initiatives', permanent: false },
       { source: '/community/projects/:path*', destination: '/initiatives/:path*', permanent: false },
       // While the shop is off, its pages go home before any of their code or database reads run.

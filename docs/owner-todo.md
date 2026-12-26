@@ -12,6 +12,7 @@ date; never mark one done without the owner's confirmation.
 5. **Disconnect John's Vercel copy** of the project (it fails its builds).
 6. **Turn on live co-editing in Vercel.** The Cloudflare server is deployed and tested at `exodus-collab.projxodus.workers.dev`. In Vercel → Settings → Environment Variables (Production) add `NEXT_PUBLIC_PARTYKIT_HOST` = `exodus-collab.projxodus.workers.dev` and `PARTYKIT_SECRET` (the value Claude gave you in chat), then Redeploy. Afterwards, revoke the Cloudflare API token you made for Claude (Cloudflare → My Profile → API Tokens → ... → Delete).
 8. **Add a `CRON_SECRET` environment variable in Vercel** (Settings → Environment Variables; any long random string, then Redeploy). It turns on the daily 7–8 AM Eastern job that sends the meeting reminders members asked for and refreshes the meeting calendars. Without it, calendars still update when someone views a town, but reminders won't send.
+9. **Projxodus Kids, before it goes live** (only after you say yes to go-live): add the operator's legal name, mailing address and phone for the kids' privacy notice (COPPA requires them) as Vercel env vars `KIDS_OPERATOR_NAME`, `KIDS_OPERATOR_ADDRESS`, `KIDS_OPERATOR_PHONE`; and in GoDaddy → projxodus.com → DNS, add a CNAME record: Name `kids`, Value `cname.vercel-dns.com`. Nothing to buy. See docs/kids-site-plan.md.
 
 ## Done
 

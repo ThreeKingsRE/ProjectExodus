@@ -98,7 +98,7 @@ function SignInForm() {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form method="post" onSubmit={handleSubmit} className="space-y-4">
               <Input
                 label="Email"
                 type="email"

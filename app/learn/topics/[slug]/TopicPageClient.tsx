@@ -11,6 +11,7 @@ import { OPENING_PAGES, PAGES_PER_CHAPTER, VOLUME_SIZE, volumePageOffset } from 
 import type { CoreTopic } from '@/types/modules'
 import Link from 'next/link'
 import { BackLink } from '@/components/navigation/BackLink'
+import { kidsUrl } from '@/lib/kids/site'
 import type { TopicDefinition } from '@/types/modules'
 import { LearningLevel, LEARNING_LEVELS } from '@/types/learning'
 import { TopicBookBrowser } from '@/components/learning/TopicBookBrowser'
@@ -316,15 +317,20 @@ export default function TopicPageClient({ topic, initialLevel, hasLevelParam = f
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="max-w-6xl mx-auto">
-          {/* Elementary content is open to read; accounts and networking for young
-              learners will live on a separate kids' site */}
-          {selectedLevel === 'ELEMENTARY' && (
+          {/* Kids' editions stay readable here; young learners get their own safer site (Projxodus Kids)
+              with kid sign-in, stars and a plan from their parents */}
+          {(selectedLevel === 'ELEMENTARY' || selectedLevel === 'MIDDLE_SCHOOL') && (
             <div className="mb-8 rounded-2xl border-2 border-dashed border-theme-primary bg-[var(--card)] p-5 text-center">
-              <p className="font-black text-theme-primary">🧒 A kids&apos; site is coming soon</p>
+              <p className="font-black text-theme-primary">🧒 This book has a kids&apos; edition on Projxodus Kids</p>
               <p className="mt-1 text-sm text-theme-muted">
-                We&apos;re building a separate, safer Project Exodus just for young learners. Parents and teachers
-                can read these Elementary lessons with kids today.
+                Kids can read it one page at a time, hear it read aloud, earn stars and take the quiz, on a playground made just for them
+                (no chats, no strangers). Parents set up their kids and plan lessons from their Kids page.
               </p>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                <a href={kidsUrl(`/kids/learn/${selectedLevel === 'ELEMENTARY' ? 'sprouts' : 'trailblazers'}/${slug}`)}
+                  className="rounded-xl bg-[var(--primary)] px-4 py-2 font-bold text-[var(--primary-foreground)]">Open the kids&apos; edition</a>
+                <Link href="/my/kids" className="rounded-xl border-2 border-[var(--border)] px-4 py-2 font-bold text-[var(--foreground)]">Set up my kids</Link>
+              </div>
             </div>
           )}
 
