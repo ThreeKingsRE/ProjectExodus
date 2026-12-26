@@ -6,6 +6,7 @@ import { consumeHistoryPop, listenForHistoryPops, recordPage } from '@/lib/navig
 import dynamic from 'next/dynamic'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { useScrollPosition } from '@/lib/hooks/useScrollPosition'
 
 // Lazy load decorative/non-critical components (client-only, no SSR)
 const LazySkyBackground = dynamic(
@@ -40,19 +41,17 @@ export function MainLayoutWrapper({
   const ai = aiAssistant ?? <LazyProjectExodusAI />
   const pathname = usePathname()
 
-  const firstPage = useRef(true)
+  // New pages open at the top; Back, Forward, reload and #section links do not
+  useScrollPosition(pathname)
 
-  // Scroll to the top when a link opens a new page. On the browser's Back or Forward button, leave the
-  // scroll position alone so the visitor returns to where they were on the earlier page.
-  // The pages visited are also recorded, so back buttons know whether there is a previous page.
+  // The pages visited are recorded, so back buttons know whether there is a previous page
+  const firstPage = useRef(true)
   useEffect(() => {
     listenForHistoryPops()
     if (!pathname) return
     const initial = firstPage.current
     firstPage.current = false
-    const fromPop = consumeHistoryPop()
-    recordPage(pathname, { initial, fromPop })
-    if (!initial && !fromPop) window.scrollTo({ top: 0, behavior: 'instant' })
+    recordPage(pathname, { initial, fromPop: consumeHistoryPop() })
   }, [pathname])
 
   // Don't show main site header/footer/decorations on admin pages

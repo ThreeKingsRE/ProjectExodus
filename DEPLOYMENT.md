@@ -76,7 +76,7 @@ Then set `main` as production branch in Vercel settings.
 ### Deployment URL
 
 - **Production**: https://projxodus.com
-- **Preview**: Auto-generated for each branch/PR
+- **Preview**: Built for a branch only when its latest commit message contains `[preview]`, to save builds (Vercel → Settings → Git → Ignored Build Step). Without it the branch's preview link keeps showing the last one that was built.
 
 ### Build Command
 
