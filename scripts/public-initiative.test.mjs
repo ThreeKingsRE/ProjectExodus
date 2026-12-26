@@ -40,12 +40,12 @@ test('public output contains saved overview fields and no member or private conf
   for (const key of ['members', 'messages', 'layoutConfig', 'settings']) assert.equal(key in output, false)
 })
 
-function fakeDatabase({ visibility = 'PUBLIC', role = null, creatorId = 'owner' } = {}) {
+function fakeDatabase({ visibility = 'PUBLIC', role = null, creatorId = 'owner', layoutConfig = {} } = {}) {
   let member = role ? { id: 'membership', role, projectId: 'project', userId: 'user' } : null
   let creates = 0
   const requests = []
   const tx = {
-    project: { findUnique: async () => ({ id: 'project', visibility, creatorId }) },
+    project: { findUnique: async () => ({ id: 'project', visibility, creatorId, layoutConfig }) },
     projectMember: {
       findUnique: async () => member,
       upsert: async ({ create, update }) => { if (!member) { member = { id: 'membership', ...create }; creates++ } else member = { ...member, ...update }; return member },
@@ -99,6 +99,16 @@ test('knowing an unlisted project ID does not let a new person join', async () =
   const db = fakeDatabase({ visibility: 'UNLISTED' })
   await assert.rejects(participate(db, 'user', 'project', 'follow'), error => error.status === 403)
   assert.equal(db.state().creates, 0)
+})
+
+test('a public initiative its owner hid takes no new followers, but members keep their place', async () => {
+  const hidden = { hideFromPublic: true }
+  const stranger = fakeDatabase({ layoutConfig: hidden })
+  await assert.rejects(participate(stranger, 'user', 'project', 'follow'), error => error.status === 403)
+  assert.equal(stranger.state().creates, 0)
+  const member = fakeDatabase({ layoutConfig: hidden, role: 'VIEWER' })
+  await participate(member, 'user', 'project', 'follow')
+  assert.equal(member.state().member.role, 'VIEWER')
 })
 
 test('a story timeline reads "- name | value" lines as rows under the part above them', async () => {
