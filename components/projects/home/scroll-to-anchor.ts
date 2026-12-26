@@ -1,3 +1,5 @@
+import { releasePosition } from '@/lib/hooks/useScrollPosition'
+
 let stop: (() => void) | undefined
 
 /**
@@ -6,6 +8,7 @@ let stop: (() => void) | undefined
  */
 export function scrollToAnchor(id: string) {
   stop?.()
+  releasePosition()
   const until = Date.now() + 5000
   let settled = 0
   const timer = setInterval(() => {

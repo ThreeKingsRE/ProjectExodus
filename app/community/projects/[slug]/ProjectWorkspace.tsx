@@ -94,6 +94,7 @@ import { HomeDashboard } from '@/components/projects/home/HomeDashboard'
 import { SettingsPage } from '@/components/projects/home/SettingsPage'
 import { AboutPage } from '@/components/projects/home/AboutPage'
 import { scrollToAnchor } from '@/components/projects/home/scroll-to-anchor'
+import { isReturning } from '@/lib/hooks/useScrollPosition'
 import { goHref, messageTime, wasEdited, type Go, type HomeData } from '@/lib/projects/home'
 import { firstPage, isAboutAnchor, type WorkspaceRole } from '@/lib/projects/workspace-nav'
 import { VENTURE_TYPES, VENTURE_TYPE_LABEL, ventureTypeLabel } from '@/lib/projects/ventureType'
@@ -453,9 +454,9 @@ export default function ProjectPage({ params, publicPreviews = [], newWorkspace 
   useEffect(() => {
     if (!newWorkspace || !projectId) return
     const tab = searchParams.get('tab')
-    // Emails and notices link to a heading on the story page (#decisions).
+    // Emails and notices link to a heading on the story page (#decisions). Back and reload go to where they were instead.
     const anchor = window.location.hash.slice(1)
-    if (anchor && (!tab || tab === 'overview') && isAboutAnchor(anchor)) { setActiveTab('overview'); scrollToAnchor(anchor) }
+    if (anchor && (!tab || tab === 'overview') && isAboutAnchor(anchor)) { setActiveTab('overview'); if (!isReturning()) scrollToAnchor(anchor) }
     else setActiveTab(firstPage(tab, viewerRole))
   }, [newWorkspace, projectId, searchParams, viewerRole])
 

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CornerDownRight, MessageSquare, Trash2 } from 'lucide-react'
 import { Hint } from '@/components/ui/Hint'
 import type { CommentTarget } from '@/lib/projects/item-comments'
+import { isReturning } from '@/lib/hooks/useScrollPosition'
 
 interface ItemComment {
   id: string
@@ -57,7 +58,7 @@ export function ItemComments({ projectId, type, id, count = 0, defaultOpen = fal
 
   // Threads opened by default (e.g. inside an item's dialog) load on mount
   useEffect(() => {
-    if (startOpen) void load().then(() => { if (focus) box.current?.scrollIntoView({ block: 'center' }) })
+    if (startOpen) void load().then(() => { if (focus && !isReturning()) box.current?.scrollIntoView({ block: 'center' }) })
   }, [startOpen, focus, load])
   const toggle = () => {
     if (!open && comments === null) void load()

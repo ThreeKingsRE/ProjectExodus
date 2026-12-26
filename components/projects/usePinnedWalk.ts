@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { flushSync } from 'react-dom'
+import { rememberedPosition } from '@/lib/hooks/useScrollPosition'
 
 /** Shared by the two scroll-through sequences on the Riverknoll page: the campus tour and the conversations. */
 
@@ -76,11 +77,14 @@ export function usePinnedWalk(id: string, section: RefObject<HTMLElement | null>
   }, [key])
 
   // Coming back to the page (from a detail page, say): a finished sequence is still folded, so the browser's
-  // remembered scroll position lands on the same text. Reloading from the top starts it over.
+  // remembered scroll position lands on the same text. Reloading from the top starts it over. Where this
+  // sequence sits now does not tell: an unfolded one before it pushes it down, and the page may still be filling in.
   useLayoutEffect(() => {
     if (!saved.get(key) || foldedRef.current) return
     const visit = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (visit?.type === 'reload' && (section.current?.getBoundingClientRect().top ?? 0) >= 0) { saved.set(key, false); return }
+    const top = (section.current?.getBoundingClientRect().top ?? 0) + window.scrollY
+    const reader = rememberedPosition() ?? window.scrollY
+    if (visit?.type === 'reload' && reader < window.innerHeight && reader <= top) { saved.set(key, false); return }
     holdPage()
     foldedRef.current = true
     // eslint-disable-next-line react-hooks/set-state-in-effect -- has to happen before the first paint
